@@ -118,7 +118,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Art. 9 point 1: the 5% premium from 37h45 to 40 weekly hours is resolved when OvertimeEvent.weekly_hours_before is supplied. The hourly event base includes the Art. 15(1) elements; the underlying hours may instead receive compensatory rest under Art. 8 E(2). Pluriperiodal calendar hours offset elsewhere are excluded under Art. 8 E(4); noncollective additional hours in that schedule have a separate 10% premium under Art. 9 clarification 3. Without the worker's schedule and compensatory-rest arrangement, those cases are not determined.",
+        "text": "Art. 9 point 1 and art. 8 E: the 5% premium from 37h45 to 40 weekly hours (OvertimeEvent.weekly_hours_before); the calendared hours of a multi-period schedule compensated within the programme are not excess work (art. 8 E 4). The premium is paid in the month and the hour is paid or rested as the worker states (OvertimeEvent.banked, overtime_bank_share 1; the 50/50 option is two events). The non-collective hours added to a multi-period programme between 37h45 and 40 take 10% in place of 5% (art. 9 chiarimento 3): a rare case the caller states through the closest existing input, OvertimeEvent.multiplier 1.10 (general criterion of 2026-12-06 for rare cases), which matches the 10% band of the weekday and raises no issue.",
         "capability": "overtime",
         "monetary_impact": "yes",
         "limitation": {
@@ -126,12 +126,13 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Supply the weekly position and separately account for pluriperiodal scheduling and the underlying pay/rest arrangement."
+          "remediation": "Resolved: overtime_bank_share 1; the multi-period 10% through OvertimeEvent.multiplier (review of 2026-12-07).",
+          "status": "resolved"
         }
       },
       {
         "kind": "simplification",
-        "text": "Art. 9 punti 9 and 11: the premiums of pluriperiodale work (10% beyond the 8th hour and on Saturday) and of the first 120 hours past the 2,024 of a year (30%), which the engine has no work for. The Saturday of a 4- or 6-day week (point 10, 10%) is modelled (CHIM_SABATO, HolidayWorkKind.SATURDAY_SIXTH_DAY); holiday, night, shift and 3x7 Sunday premiums are modelled.",
+        "text": "Art. 9 punti 9-11: the calendared hours of a multi-period schedule beyond the 8th of the day or on Saturday take 10%, premium only (OT_PLURI_OLTRE_8, OT_PLURI_SABATO; one 10% for an hour that is both). The premio presenza of art. 8 G and art. 9 punto 11 is abolished: 'Gli Art.8 lettera G) e 28 comma 9, b1 e b2 (x quadri e direttivi) inerenti il Premio presenza sono aboliti dal 31.12.2016' (renewal of 15/10/2015, p. 9), before every modelled tranche. The Saturday of a 4- or 6-day week (point 10, 10%) is CHIM_SABATO; holiday, night, shift and 3x7 Sunday premiums are modelled.",
         "capability": "overtime",
         "monetary_impact": "yes",
         "limitation": {
@@ -139,12 +140,13 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Model the pluriperiodale, Saturday and annual-excess premiums of Art. 9 punti 9-11."
+          "remediation": "Resolved: multi-period bands; the premio presenza abolished from 31/12/2016 (review of 2026-12-07).",
+          "status": "resolved"
         }
       },
       {
         "kind": "simplification",
-        "text": "Renewal of 2025, p. 47: the night-shift indemnity in cifra, outside the TFR base (EUR 13.50 per 8 hours, EUR 15.50 from 1/7/2027).",
+        "text": "Art. 9 H (renewal of 2009 p. 64, of 2018 p. 16, of 2025 p. 47): the night-shift indemnity in cifra for the night-shift hours actually worked, on top of the 34%/46% supplement and outside the TFR base: 13.50 EUR per 8 hours from 1/4/2019, 15.50 from 1/7/2027. Modelled as the added band CHIM_TURNO_NOTTURNO_CIFRA, per hour (the 8-hour amount over 8) (outside the TFR base, as every time supplement of the engine).",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -152,12 +154,13 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Model the night-shift indemnity per shift."
+          "remediation": "Resolved: added band CHIM_TURNO_NOTTURNO_CIFRA, per hour of night shift, outside the TFR base (review of 2026-12-07).",
+          "status": "resolved"
         }
       },
       {
         "kind": "simplification",
-        "text": "Art. 12: the Easter quota of 1/25 is of the 'retribuzione globale di fatto'; the engine pays it, as the holidays on a Sunday of art. 20, on the monthly pay of art. 15 point 1 (minimo, IPO, scatti, individual elements), without the other recurring allowances of the global pay (shift and similar).",
+        "text": "Art. 12: the Easter quota of 1/25 is of the 'retribuzione globale di fatto'. The engine pays it on the monthly pay with every fixed element (minimo, IPO, scatti, individual elements and the EAR; the EDR out, 'non hanno riflessi su altri istituti'), and the holidays on a Sunday of art. 11 on the pay of art. 15 punto 1 (art. 20 punto 4), without the EAR and the EDR. Open: the recurring shift and night supplements of a turnista, part of the retribuzione globale di fatto on the worker-favourable reading, are not in the Easter base.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -165,12 +168,12 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Compute the Easter quota on the retribuzione globale di fatto (the recurring allowances of the month included)."
+          "remediation": "Add the recurring shift and night supplements of the month to the base of the Easter quota."
         }
       },
       {
         "kind": "simplification",
-        "text": "Artt. 48-50: the premio di partecipazione, the premio variabile and the elemento perequativo.",
+        "text": "Artt. 48-50 (numbering of the renewal of 19/7/2018, p. 14). The premio di partecipazione is set by the company agreement and the premio variabile PMI by an agreement with the RSU on company parameters: facts of the employer (EmployerProfile.second_level_premium true, its amounts in second_level_elements). An employer with neither pays the elemento perequativo (renewal of 15/10/2015, p. 9, art. 26; table p. 22 from 1/1/2018: A 41, B 37, C 33, D 31, E 26, F 21 a month), modelled as the allowance ELEMENTO_PEREQUATIVO replaced_by second_level_premium.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -178,12 +181,13 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Model the premi of Artt. 48-50 with the employer facts they need."
+          "remediation": "Resolved: elemento perequativo by category, replaced by a second-level premium (review of 2026-12-07).",
+          "status": "resolved"
         }
       },
       {
         "kind": "simplification",
-        "text": "Renewal of 2025, p. 45: the una tantum contribution of EUR 25 withheld in July 2025 from non-member workers.",
+        "text": "Renewal of 2025, p. 45: 'Secondo le modalità definite dalle Organizzazioni sindacali stipulanti il CCNL, le imprese effettueranno ai lavoratori non iscritti alle Organizzazioni sindacali medesime una trattenuta a titolo di contributo straordinario per il rinnovo del contratto fissata in Euro 25 da effettuarsi sulla retribuzione del mese di luglio 2025 e che verrà trasferita alle stesse Organizzazioni.' A one-off deduction from the net pay of July 2025, paid over to the unions: it changes no gross, contribution, tax or TFR. Rare and extinct (general criterion of 2026-12-06 for rare or historical cases): the employer states it for a non-member through the closest existing input, a PersonalWithholding of kind payment_delegation (installment and total_due 25, starts_on the July 2025 payment date), which deducts it from the net within the legal limits.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -191,7 +195,8 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Model the withholding of July 2025 for non-member workers."
+          "remediation": "Resolved: stated as a PersonalWithholding (payment_delegation, 25 EUR) on the July 2025 run (review of 2026-12-07).",
+          "status": "resolved"
         }
       },
       {
@@ -200,7 +205,7 @@
       },
       {
         "kind": "simplification",
-        "text": "The EDR is paid whatever the absences of the month and has no effect on other institutes, while the engine reduces it with the month and counts it in the sickness quota.",
+        "text": "EDR AND ABSENCES (art. 15 B 2, renewal 19/7/2018 p. 14): 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese' and has 'nessun riflesso' on the other institutes: the EDR allowances are absence_relevant false (never deducted for an absence, out of the daily quota of a sickness) and tfr_relevant false. A hire or termination within the month is not an absence: the EDR follows the month's proration as the rest of the pay. Residual: a month in which the employer owes no pay at all (an aspettativa senza assegni over the whole month) owes no EDR, and the engine still pays it there (at most 39 EUR, from July 2027).",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -208,12 +213,13 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Keep the EDR whole in partial months and out of the sickness quota."
+          "remediation": "Resolved: EDR absence_relevant false on the 15 levels (review of 2026-12-07).",
+          "status": "resolved"
         }
       },
       {
         "kind": "simplification",
-        "text": "Absences are deducted at 1/175 an hour, a day taken as 8 hours whatever the company schedule.",
+        "text": "ABSENCE HOURS (art. 20 punti 3-4 and art. 8 chiarimento a verbale 3 of the 2006 text): an unpaid absence deducts the hours of the worker's schedule on the absent day (AbsenceEvent.hours, a fact of the worker's timetable) at 1/175 of the monthly pay of art. 15 punto 1; only the ferie and the causali paying a whole day count a conventional 8-hour day (daily_hours 8). The engine derives the deduction from the stated hours.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -221,7 +227,8 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Take the company daily schedule for the hours of an absent day."
+          "remediation": "Resolved: absence_rules verified, by_hourly on the scheduled hours of the event (review of 2026-12-07).",
+          "status": "resolved"
         }
       },
       {
@@ -252,11 +259,11 @@
       },
       {
         "kind": "info",
-        "text": "HOURLY RATE AND SUPPLEMENTS (artt. 9, 15 punto 1, 20 of the 2006 text): without a caller value the engine derives the hourly base (minimo + IPO + scatti over 175), the 50% on holiday hours (art. 9 punto 3) and the 4% on rotating day shifts (punto 5 a). Not derived, the caller states the amount: ordinary night work of non-shift workers (50%, punto 4), whose 9-hour window the company fixes between 20 and 8 (art. 8 H); Sunday work (50% with compensatory rest, 33% for 3x7 continuous cycles under punto 6, a fact the request does not carry); night shifts (34%, 46% for 3x7, punto 5 b-c), because the fixed amount per 8 hours of art. 9 H in force after the 2022 renewal is unconfirmed (6.50 EUR from 2007, 13.50 from 1 April 2019, 15.50 from 1 July 2027). Art. 9 does not say whether the holiday hours themselves are paid on top of the monthly pay: a derived holiday supplement is provisional. Not modelled: the 5% on hours 37h45m to 40 and the 30% beyond 2,024 annual hours (punti 1 and 11). Absences: art. 20 punti 2-3 deduct 1/175 of the same elements per hour, but work_rules.absence_rules stays derived (its 8-hour day is not in the text), so the engine derives no absence deduction: the caller states AbsenceEvent.hourly_rate."
+        "text": "HOURLY RATE AND SUPPLEMENTS (artt. 9, 15 punto 1, 20 of the 2006 text): without a caller value the engine derives the hourly base (minimo + IPO + scatti over 175) and the supplements of art. 9: holiday 50% (punto 3), ordinary night of non-shift workers 50% (punto 4), rotating day shifts 4% (5 a), night shifts 34% and 46% for 3x7 (5 b-c) with the amount in cifra of art. 9 H per hour, Sunday of the 3x7 cycle 33% (punto 6), Saturday of a 4- or 6-day week 10% (punto 10), the multi-period premiums (punto 9), the premio presenza (punto 11) and the overtime bands from the 5% of punto 1. Art. 9 does not say whether the holiday hours themselves are paid on top of the monthly pay: a derived holiday supplement is provisional. Absences: art. 20 punti 2-3 deduct 1/175 of the same elements for each scheduled hour of the day (art. 8 chiarimento 3), derived from AbsenceEvent.hours."
       },
       {
         "kind": "simplification",
-        "text": "LEAVE, ROL OF THE TURNISTI (Art. 13 A): the turnisti 3x5 and 3x6 have 76 hours in the 2006 text (a secondary source states 88 under the current text, not verified on a primary text), the turnisti on a continuous cycle have no hour bucket (232.5 days a year) and the semicontinui on night shift 2 more rest days. The shift pattern is not an input: the engine accrues the 68 hours of the giornalieri and the turnisti 2x5 and 2x6.",
+        "text": "LEAVE, ROL OF THE TURNISTI (Art. 13 A of the 2006 text, not reprinted by the later renewals): 68 hours for the giornalieri and the turnisti 2x5 and 2x6; 76 for the turnisti 3x5 and 3x6 (role turno_semicontinuo: 8 extra hours), with 2 more rest days (16 hours in the ex festività bucket) for their night-shift work; neither ROL nor ex festività hours for the turnisti a ciclo continuo 3x7 and 2x7 (roles turno_3x7, turno_2x7), whose 28.5 rest days of art. 8 B 3 hold both and are placed by the company agreement. The shift pattern is Employment.roles, a fact of the worker.",
         "capability": "leave",
         "monetary_impact": "yes",
         "limitation": {
@@ -264,7 +271,8 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Source the current hours of the turnisti 3x5 and 3x6 and add the shift pattern as an employment fact."
+          "remediation": "Resolved: extra hours of the role turno_semicontinuo, no ROL for turno_3x7 and turno_2x7 (review of 2026-12-07).",
+          "status": "resolved"
         }
       },
       {
@@ -800,7 +808,7 @@
               "section": "Allegato 'Importi mensili dell'Elemento Distinto della Retribuzione (EDR)', column 'da 01/07/2027', row F",
               "quote": "F 18,00"
             },
-            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false.",
+            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness.",
             "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
             "extraction": {
               "method": "ai",
@@ -811,6 +819,76 @@
               "verified_at": "2026-10-13T07:29:08Z",
               "verification_status": "verified",
               "review_id": "2026-10-13-ai-production"
+            }
+          },
+          "absence_relevant": false
+        },
+        {
+          "code": "ELEMENTO_PEREQUATIVO",
+          "description": "Elemento perequativo delle imprese senza premio di partecipazione (art. 26 come sostituito dal rinnovo 2015; art. 50 nella numerazione 2018), dal 1 gennaio 2018",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2018-01-01",
+                "valid_until": null,
+                "value": "21.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-chimica-rinnovo-2015-10-15",
+                      "title": "Accordo di rinnovo CCNL industria chimica e chimico-farmaceutica, 15 ottobre 2015 (scansione firmata, FILCTEM-CGIL)",
+                      "kind": "associazione",
+                      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/151015_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202016-2018.pdf",
+                      "published_on": "2015-10-15",
+                      "sha256": "e2b00ae64c50403e2352a78b14ed4859609ae4cb1b502d2e7f361ae8ffbea783"
+                    },
+                    "page": "22",
+                    "section": "Tabella allegata 'Elemento Perequativo', Settore Chimico, Chimico-farmaceutico e delle Fibre Chimiche, column 'Importi da 1/1/2018'",
+                    "quote": "F 21,00"
+                  },
+                  "transformation": "Monthly amount of category F from 1 January 2018, for level F.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-07T10:00:00Z",
+                    "effective_from": "2018-01-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-07T10:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
+                  }
+                }
+              }
+            ]
+          },
+          "replaced_by": "second_level_premium",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-chimica-rinnovo-2015-10-15",
+                "title": "Accordo di rinnovo CCNL industria chimica e chimico-farmaceutica, 15 ottobre 2015 (scansione firmata, FILCTEM-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/151015_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202016-2018.pdf",
+                "published_on": "2015-10-15",
+                "sha256": "e2b00ae64c50403e2352a78b14ed4859609ae4cb1b502d2e7f361ae8ffbea783"
+              },
+              "page": "9",
+              "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
+              "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
+            },
+            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T10:00:00Z",
+              "effective_from": "2018-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T10:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
             }
           }
         }
@@ -1083,7 +1161,7 @@
               "section": "Allegato 'Importi mensili dell'Elemento Distinto della Retribuzione (EDR)', column 'da 01/07/2027', row E4",
               "quote": "E4 19,00"
             },
-            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false.",
+            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness.",
             "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
             "extraction": {
               "method": "ai",
@@ -1094,6 +1172,76 @@
               "verified_at": "2026-10-13T07:29:08Z",
               "verification_status": "verified",
               "review_id": "2026-10-13-ai-production"
+            }
+          },
+          "absence_relevant": false
+        },
+        {
+          "code": "ELEMENTO_PEREQUATIVO",
+          "description": "Elemento perequativo delle imprese senza premio di partecipazione (art. 26 come sostituito dal rinnovo 2015; art. 50 nella numerazione 2018), dal 1 gennaio 2018",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2018-01-01",
+                "valid_until": null,
+                "value": "26.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-chimica-rinnovo-2015-10-15",
+                      "title": "Accordo di rinnovo CCNL industria chimica e chimico-farmaceutica, 15 ottobre 2015 (scansione firmata, FILCTEM-CGIL)",
+                      "kind": "associazione",
+                      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/151015_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202016-2018.pdf",
+                      "published_on": "2015-10-15",
+                      "sha256": "e2b00ae64c50403e2352a78b14ed4859609ae4cb1b502d2e7f361ae8ffbea783"
+                    },
+                    "page": "22",
+                    "section": "Tabella allegata 'Elemento Perequativo', Settore Chimico, Chimico-farmaceutico e delle Fibre Chimiche, column 'Importi da 1/1/2018'",
+                    "quote": "E 26,00"
+                  },
+                  "transformation": "Monthly amount of category E from 1 January 2018, for level E4.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-07T10:00:00Z",
+                    "effective_from": "2018-01-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-07T10:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
+                  }
+                }
+              }
+            ]
+          },
+          "replaced_by": "second_level_premium",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-chimica-rinnovo-2015-10-15",
+                "title": "Accordo di rinnovo CCNL industria chimica e chimico-farmaceutica, 15 ottobre 2015 (scansione firmata, FILCTEM-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/151015_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202016-2018.pdf",
+                "published_on": "2015-10-15",
+                "sha256": "e2b00ae64c50403e2352a78b14ed4859609ae4cb1b502d2e7f361ae8ffbea783"
+              },
+              "page": "9",
+              "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
+              "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
+            },
+            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T10:00:00Z",
+              "effective_from": "2018-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T10:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
             }
           }
         }
@@ -1366,7 +1514,7 @@
               "section": "Allegato 'Importi mensili dell'Elemento Distinto della Retribuzione (EDR)', column 'da 01/07/2027', row E3",
               "quote": "E3 19,00"
             },
-            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false.",
+            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness.",
             "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
             "extraction": {
               "method": "ai",
@@ -1377,6 +1525,76 @@
               "verified_at": "2026-10-13T07:29:08Z",
               "verification_status": "verified",
               "review_id": "2026-10-13-ai-production"
+            }
+          },
+          "absence_relevant": false
+        },
+        {
+          "code": "ELEMENTO_PEREQUATIVO",
+          "description": "Elemento perequativo delle imprese senza premio di partecipazione (art. 26 come sostituito dal rinnovo 2015; art. 50 nella numerazione 2018), dal 1 gennaio 2018",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2018-01-01",
+                "valid_until": null,
+                "value": "26.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-chimica-rinnovo-2015-10-15",
+                      "title": "Accordo di rinnovo CCNL industria chimica e chimico-farmaceutica, 15 ottobre 2015 (scansione firmata, FILCTEM-CGIL)",
+                      "kind": "associazione",
+                      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/151015_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202016-2018.pdf",
+                      "published_on": "2015-10-15",
+                      "sha256": "e2b00ae64c50403e2352a78b14ed4859609ae4cb1b502d2e7f361ae8ffbea783"
+                    },
+                    "page": "22",
+                    "section": "Tabella allegata 'Elemento Perequativo', Settore Chimico, Chimico-farmaceutico e delle Fibre Chimiche, column 'Importi da 1/1/2018'",
+                    "quote": "E 26,00"
+                  },
+                  "transformation": "Monthly amount of category E from 1 January 2018, for level E3.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-07T10:00:00Z",
+                    "effective_from": "2018-01-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-07T10:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
+                  }
+                }
+              }
+            ]
+          },
+          "replaced_by": "second_level_premium",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-chimica-rinnovo-2015-10-15",
+                "title": "Accordo di rinnovo CCNL industria chimica e chimico-farmaceutica, 15 ottobre 2015 (scansione firmata, FILCTEM-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/151015_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202016-2018.pdf",
+                "published_on": "2015-10-15",
+                "sha256": "e2b00ae64c50403e2352a78b14ed4859609ae4cb1b502d2e7f361ae8ffbea783"
+              },
+              "page": "9",
+              "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
+              "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
+            },
+            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T10:00:00Z",
+              "effective_from": "2018-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T10:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
             }
           }
         }
@@ -1649,7 +1867,7 @@
               "section": "Allegato 'Importi mensili dell'Elemento Distinto della Retribuzione (EDR)', column 'da 01/07/2027', row E2",
               "quote": "E2 20,00"
             },
-            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false.",
+            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness.",
             "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
             "extraction": {
               "method": "ai",
@@ -1660,6 +1878,76 @@
               "verified_at": "2026-10-13T07:29:08Z",
               "verification_status": "verified",
               "review_id": "2026-10-13-ai-production"
+            }
+          },
+          "absence_relevant": false
+        },
+        {
+          "code": "ELEMENTO_PEREQUATIVO",
+          "description": "Elemento perequativo delle imprese senza premio di partecipazione (art. 26 come sostituito dal rinnovo 2015; art. 50 nella numerazione 2018), dal 1 gennaio 2018",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2018-01-01",
+                "valid_until": null,
+                "value": "26.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-chimica-rinnovo-2015-10-15",
+                      "title": "Accordo di rinnovo CCNL industria chimica e chimico-farmaceutica, 15 ottobre 2015 (scansione firmata, FILCTEM-CGIL)",
+                      "kind": "associazione",
+                      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/151015_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202016-2018.pdf",
+                      "published_on": "2015-10-15",
+                      "sha256": "e2b00ae64c50403e2352a78b14ed4859609ae4cb1b502d2e7f361ae8ffbea783"
+                    },
+                    "page": "22",
+                    "section": "Tabella allegata 'Elemento Perequativo', Settore Chimico, Chimico-farmaceutico e delle Fibre Chimiche, column 'Importi da 1/1/2018'",
+                    "quote": "E 26,00"
+                  },
+                  "transformation": "Monthly amount of category E from 1 January 2018, for level E2.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-07T10:00:00Z",
+                    "effective_from": "2018-01-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-07T10:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
+                  }
+                }
+              }
+            ]
+          },
+          "replaced_by": "second_level_premium",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-chimica-rinnovo-2015-10-15",
+                "title": "Accordo di rinnovo CCNL industria chimica e chimico-farmaceutica, 15 ottobre 2015 (scansione firmata, FILCTEM-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/151015_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202016-2018.pdf",
+                "published_on": "2015-10-15",
+                "sha256": "e2b00ae64c50403e2352a78b14ed4859609ae4cb1b502d2e7f361ae8ffbea783"
+              },
+              "page": "9",
+              "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
+              "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
+            },
+            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T10:00:00Z",
+              "effective_from": "2018-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T10:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
             }
           }
         }
@@ -1932,7 +2220,7 @@
               "section": "Allegato 'Importi mensili dell'Elemento Distinto della Retribuzione (EDR)', column 'da 01/07/2027', row E1",
               "quote": "EI 22,00"
             },
-            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false.",
+            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness.",
             "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
             "extraction": {
               "method": "ai",
@@ -1943,6 +2231,76 @@
               "verified_at": "2026-10-13T07:29:08Z",
               "verification_status": "verified",
               "review_id": "2026-10-13-ai-production"
+            }
+          },
+          "absence_relevant": false
+        },
+        {
+          "code": "ELEMENTO_PEREQUATIVO",
+          "description": "Elemento perequativo delle imprese senza premio di partecipazione (art. 26 come sostituito dal rinnovo 2015; art. 50 nella numerazione 2018), dal 1 gennaio 2018",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2018-01-01",
+                "valid_until": null,
+                "value": "26.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-chimica-rinnovo-2015-10-15",
+                      "title": "Accordo di rinnovo CCNL industria chimica e chimico-farmaceutica, 15 ottobre 2015 (scansione firmata, FILCTEM-CGIL)",
+                      "kind": "associazione",
+                      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/151015_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202016-2018.pdf",
+                      "published_on": "2015-10-15",
+                      "sha256": "e2b00ae64c50403e2352a78b14ed4859609ae4cb1b502d2e7f361ae8ffbea783"
+                    },
+                    "page": "22",
+                    "section": "Tabella allegata 'Elemento Perequativo', Settore Chimico, Chimico-farmaceutico e delle Fibre Chimiche, column 'Importi da 1/1/2018'",
+                    "quote": "E 26,00"
+                  },
+                  "transformation": "Monthly amount of category E from 1 January 2018, for level E1.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-07T10:00:00Z",
+                    "effective_from": "2018-01-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-07T10:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
+                  }
+                }
+              }
+            ]
+          },
+          "replaced_by": "second_level_premium",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-chimica-rinnovo-2015-10-15",
+                "title": "Accordo di rinnovo CCNL industria chimica e chimico-farmaceutica, 15 ottobre 2015 (scansione firmata, FILCTEM-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/151015_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202016-2018.pdf",
+                "published_on": "2015-10-15",
+                "sha256": "e2b00ae64c50403e2352a78b14ed4859609ae4cb1b502d2e7f361ae8ffbea783"
+              },
+              "page": "9",
+              "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
+              "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
+            },
+            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T10:00:00Z",
+              "effective_from": "2018-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T10:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
             }
           }
         }
@@ -2215,7 +2573,7 @@
               "section": "Allegato 'Importi mensili dell'Elemento Distinto della Retribuzione (EDR)', column 'da 01/07/2027', row D3",
               "quote": "D3 24,00"
             },
-            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false.",
+            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness.",
             "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
             "extraction": {
               "method": "ai",
@@ -2226,6 +2584,76 @@
               "verified_at": "2026-10-13T07:29:08Z",
               "verification_status": "verified",
               "review_id": "2026-10-13-ai-production"
+            }
+          },
+          "absence_relevant": false
+        },
+        {
+          "code": "ELEMENTO_PEREQUATIVO",
+          "description": "Elemento perequativo delle imprese senza premio di partecipazione (art. 26 come sostituito dal rinnovo 2015; art. 50 nella numerazione 2018), dal 1 gennaio 2018",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2018-01-01",
+                "valid_until": null,
+                "value": "31.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-chimica-rinnovo-2015-10-15",
+                      "title": "Accordo di rinnovo CCNL industria chimica e chimico-farmaceutica, 15 ottobre 2015 (scansione firmata, FILCTEM-CGIL)",
+                      "kind": "associazione",
+                      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/151015_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202016-2018.pdf",
+                      "published_on": "2015-10-15",
+                      "sha256": "e2b00ae64c50403e2352a78b14ed4859609ae4cb1b502d2e7f361ae8ffbea783"
+                    },
+                    "page": "22",
+                    "section": "Tabella allegata 'Elemento Perequativo', Settore Chimico, Chimico-farmaceutico e delle Fibre Chimiche, column 'Importi da 1/1/2018'",
+                    "quote": "D 31,00"
+                  },
+                  "transformation": "Monthly amount of category D from 1 January 2018, for level D3.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-07T10:00:00Z",
+                    "effective_from": "2018-01-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-07T10:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
+                  }
+                }
+              }
+            ]
+          },
+          "replaced_by": "second_level_premium",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-chimica-rinnovo-2015-10-15",
+                "title": "Accordo di rinnovo CCNL industria chimica e chimico-farmaceutica, 15 ottobre 2015 (scansione firmata, FILCTEM-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/151015_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202016-2018.pdf",
+                "published_on": "2015-10-15",
+                "sha256": "e2b00ae64c50403e2352a78b14ed4859609ae4cb1b502d2e7f361ae8ffbea783"
+              },
+              "page": "9",
+              "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
+              "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
+            },
+            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T10:00:00Z",
+              "effective_from": "2018-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T10:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
             }
           }
         }
@@ -2498,7 +2926,7 @@
               "section": "Allegato 'Importi mensili dell'Elemento Distinto della Retribuzione (EDR)', column 'da 01/07/2027', row D2",
               "quote": "D2 25,00"
             },
-            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false.",
+            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness.",
             "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
             "extraction": {
               "method": "ai",
@@ -2509,6 +2937,76 @@
               "verified_at": "2026-10-13T07:29:08Z",
               "verification_status": "verified",
               "review_id": "2026-10-13-ai-production"
+            }
+          },
+          "absence_relevant": false
+        },
+        {
+          "code": "ELEMENTO_PEREQUATIVO",
+          "description": "Elemento perequativo delle imprese senza premio di partecipazione (art. 26 come sostituito dal rinnovo 2015; art. 50 nella numerazione 2018), dal 1 gennaio 2018",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2018-01-01",
+                "valid_until": null,
+                "value": "31.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-chimica-rinnovo-2015-10-15",
+                      "title": "Accordo di rinnovo CCNL industria chimica e chimico-farmaceutica, 15 ottobre 2015 (scansione firmata, FILCTEM-CGIL)",
+                      "kind": "associazione",
+                      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/151015_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202016-2018.pdf",
+                      "published_on": "2015-10-15",
+                      "sha256": "e2b00ae64c50403e2352a78b14ed4859609ae4cb1b502d2e7f361ae8ffbea783"
+                    },
+                    "page": "22",
+                    "section": "Tabella allegata 'Elemento Perequativo', Settore Chimico, Chimico-farmaceutico e delle Fibre Chimiche, column 'Importi da 1/1/2018'",
+                    "quote": "D 31,00"
+                  },
+                  "transformation": "Monthly amount of category D from 1 January 2018, for level D2.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-07T10:00:00Z",
+                    "effective_from": "2018-01-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-07T10:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
+                  }
+                }
+              }
+            ]
+          },
+          "replaced_by": "second_level_premium",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-chimica-rinnovo-2015-10-15",
+                "title": "Accordo di rinnovo CCNL industria chimica e chimico-farmaceutica, 15 ottobre 2015 (scansione firmata, FILCTEM-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/151015_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202016-2018.pdf",
+                "published_on": "2015-10-15",
+                "sha256": "e2b00ae64c50403e2352a78b14ed4859609ae4cb1b502d2e7f361ae8ffbea783"
+              },
+              "page": "9",
+              "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
+              "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
+            },
+            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T10:00:00Z",
+              "effective_from": "2018-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T10:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
             }
           }
         }
@@ -2781,7 +3279,7 @@
               "section": "Allegato 'Importi mensili dell'Elemento Distinto della Retribuzione (EDR)', column 'da 01/07/2027', row D1",
               "quote": "DI 26,00"
             },
-            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false.",
+            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness.",
             "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
             "extraction": {
               "method": "ai",
@@ -2792,6 +3290,76 @@
               "verified_at": "2026-10-13T07:29:08Z",
               "verification_status": "verified",
               "review_id": "2026-10-13-ai-production"
+            }
+          },
+          "absence_relevant": false
+        },
+        {
+          "code": "ELEMENTO_PEREQUATIVO",
+          "description": "Elemento perequativo delle imprese senza premio di partecipazione (art. 26 come sostituito dal rinnovo 2015; art. 50 nella numerazione 2018), dal 1 gennaio 2018",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2018-01-01",
+                "valid_until": null,
+                "value": "31.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-chimica-rinnovo-2015-10-15",
+                      "title": "Accordo di rinnovo CCNL industria chimica e chimico-farmaceutica, 15 ottobre 2015 (scansione firmata, FILCTEM-CGIL)",
+                      "kind": "associazione",
+                      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/151015_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202016-2018.pdf",
+                      "published_on": "2015-10-15",
+                      "sha256": "e2b00ae64c50403e2352a78b14ed4859609ae4cb1b502d2e7f361ae8ffbea783"
+                    },
+                    "page": "22",
+                    "section": "Tabella allegata 'Elemento Perequativo', Settore Chimico, Chimico-farmaceutico e delle Fibre Chimiche, column 'Importi da 1/1/2018'",
+                    "quote": "D 31,00"
+                  },
+                  "transformation": "Monthly amount of category D from 1 January 2018, for level D1.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-07T10:00:00Z",
+                    "effective_from": "2018-01-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-07T10:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
+                  }
+                }
+              }
+            ]
+          },
+          "replaced_by": "second_level_premium",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-chimica-rinnovo-2015-10-15",
+                "title": "Accordo di rinnovo CCNL industria chimica e chimico-farmaceutica, 15 ottobre 2015 (scansione firmata, FILCTEM-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/151015_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202016-2018.pdf",
+                "published_on": "2015-10-15",
+                "sha256": "e2b00ae64c50403e2352a78b14ed4859609ae4cb1b502d2e7f361ae8ffbea783"
+              },
+              "page": "9",
+              "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
+              "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
+            },
+            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T10:00:00Z",
+              "effective_from": "2018-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T10:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
             }
           }
         }
@@ -3064,7 +3632,7 @@
               "section": "Allegato 'Importi mensili dell'Elemento Distinto della Retribuzione (EDR)', column 'da 01/07/2027', row C2",
               "quote": "c2 27,00"
             },
-            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false.",
+            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness.",
             "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
             "extraction": {
               "method": "ai",
@@ -3075,6 +3643,76 @@
               "verified_at": "2026-10-13T07:29:08Z",
               "verification_status": "verified",
               "review_id": "2026-10-13-ai-production"
+            }
+          },
+          "absence_relevant": false
+        },
+        {
+          "code": "ELEMENTO_PEREQUATIVO",
+          "description": "Elemento perequativo delle imprese senza premio di partecipazione (art. 26 come sostituito dal rinnovo 2015; art. 50 nella numerazione 2018), dal 1 gennaio 2018",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2018-01-01",
+                "valid_until": null,
+                "value": "33.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-chimica-rinnovo-2015-10-15",
+                      "title": "Accordo di rinnovo CCNL industria chimica e chimico-farmaceutica, 15 ottobre 2015 (scansione firmata, FILCTEM-CGIL)",
+                      "kind": "associazione",
+                      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/151015_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202016-2018.pdf",
+                      "published_on": "2015-10-15",
+                      "sha256": "e2b00ae64c50403e2352a78b14ed4859609ae4cb1b502d2e7f361ae8ffbea783"
+                    },
+                    "page": "22",
+                    "section": "Tabella allegata 'Elemento Perequativo', Settore Chimico, Chimico-farmaceutico e delle Fibre Chimiche, column 'Importi da 1/1/2018'",
+                    "quote": "C 33,00"
+                  },
+                  "transformation": "Monthly amount of category C from 1 January 2018, for level C2.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-07T10:00:00Z",
+                    "effective_from": "2018-01-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-07T10:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
+                  }
+                }
+              }
+            ]
+          },
+          "replaced_by": "second_level_premium",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-chimica-rinnovo-2015-10-15",
+                "title": "Accordo di rinnovo CCNL industria chimica e chimico-farmaceutica, 15 ottobre 2015 (scansione firmata, FILCTEM-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/151015_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202016-2018.pdf",
+                "published_on": "2015-10-15",
+                "sha256": "e2b00ae64c50403e2352a78b14ed4859609ae4cb1b502d2e7f361ae8ffbea783"
+              },
+              "page": "9",
+              "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
+              "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
+            },
+            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T10:00:00Z",
+              "effective_from": "2018-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T10:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
             }
           }
         }
@@ -3347,7 +3985,7 @@
               "section": "Allegato 'Importi mensili dell'Elemento Distinto della Retribuzione (EDR)', column 'da 01/07/2027', row C1",
               "quote": "ci 28,00"
             },
-            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false.",
+            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness.",
             "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
             "extraction": {
               "method": "ai",
@@ -3358,6 +3996,76 @@
               "verified_at": "2026-10-13T07:29:08Z",
               "verification_status": "verified",
               "review_id": "2026-10-13-ai-production"
+            }
+          },
+          "absence_relevant": false
+        },
+        {
+          "code": "ELEMENTO_PEREQUATIVO",
+          "description": "Elemento perequativo delle imprese senza premio di partecipazione (art. 26 come sostituito dal rinnovo 2015; art. 50 nella numerazione 2018), dal 1 gennaio 2018",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2018-01-01",
+                "valid_until": null,
+                "value": "33.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-chimica-rinnovo-2015-10-15",
+                      "title": "Accordo di rinnovo CCNL industria chimica e chimico-farmaceutica, 15 ottobre 2015 (scansione firmata, FILCTEM-CGIL)",
+                      "kind": "associazione",
+                      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/151015_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202016-2018.pdf",
+                      "published_on": "2015-10-15",
+                      "sha256": "e2b00ae64c50403e2352a78b14ed4859609ae4cb1b502d2e7f361ae8ffbea783"
+                    },
+                    "page": "22",
+                    "section": "Tabella allegata 'Elemento Perequativo', Settore Chimico, Chimico-farmaceutico e delle Fibre Chimiche, column 'Importi da 1/1/2018'",
+                    "quote": "C 33,00"
+                  },
+                  "transformation": "Monthly amount of category C from 1 January 2018, for level C1.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-07T10:00:00Z",
+                    "effective_from": "2018-01-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-07T10:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
+                  }
+                }
+              }
+            ]
+          },
+          "replaced_by": "second_level_premium",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-chimica-rinnovo-2015-10-15",
+                "title": "Accordo di rinnovo CCNL industria chimica e chimico-farmaceutica, 15 ottobre 2015 (scansione firmata, FILCTEM-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/151015_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202016-2018.pdf",
+                "published_on": "2015-10-15",
+                "sha256": "e2b00ae64c50403e2352a78b14ed4859609ae4cb1b502d2e7f361ae8ffbea783"
+              },
+              "page": "9",
+              "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
+              "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
+            },
+            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T10:00:00Z",
+              "effective_from": "2018-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T10:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
             }
           }
         }
@@ -3630,7 +4338,7 @@
               "section": "Allegato 'Importi mensili dell'Elemento Distinto della Retribuzione (EDR)', column 'da 01/07/2027', row B2",
               "quote": "B2 30,00"
             },
-            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false.",
+            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness.",
             "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
             "extraction": {
               "method": "ai",
@@ -3642,7 +4350,8 @@
               "verification_status": "verified",
               "review_id": "2026-10-13-ai-production"
             }
-          }
+          },
+          "absence_relevant": false
         },
         {
           "code": "EAR",
@@ -3683,6 +4392,75 @@
               "verified_at": "2026-11-08T09:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-08-ai-federchimica-ear-hourly-quota"
+            }
+          }
+        },
+        {
+          "code": "ELEMENTO_PEREQUATIVO",
+          "description": "Elemento perequativo delle imprese senza premio di partecipazione (art. 26 come sostituito dal rinnovo 2015; art. 50 nella numerazione 2018), dal 1 gennaio 2018",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2018-01-01",
+                "valid_until": null,
+                "value": "37.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-chimica-rinnovo-2015-10-15",
+                      "title": "Accordo di rinnovo CCNL industria chimica e chimico-farmaceutica, 15 ottobre 2015 (scansione firmata, FILCTEM-CGIL)",
+                      "kind": "associazione",
+                      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/151015_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202016-2018.pdf",
+                      "published_on": "2015-10-15",
+                      "sha256": "e2b00ae64c50403e2352a78b14ed4859609ae4cb1b502d2e7f361ae8ffbea783"
+                    },
+                    "page": "22",
+                    "section": "Tabella allegata 'Elemento Perequativo', Settore Chimico, Chimico-farmaceutico e delle Fibre Chimiche, column 'Importi da 1/1/2018'",
+                    "quote": "B 37,00"
+                  },
+                  "transformation": "Monthly amount of category B from 1 January 2018, for level B2.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-07T10:00:00Z",
+                    "effective_from": "2018-01-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-07T10:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
+                  }
+                }
+              }
+            ]
+          },
+          "replaced_by": "second_level_premium",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-chimica-rinnovo-2015-10-15",
+                "title": "Accordo di rinnovo CCNL industria chimica e chimico-farmaceutica, 15 ottobre 2015 (scansione firmata, FILCTEM-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/151015_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202016-2018.pdf",
+                "published_on": "2015-10-15",
+                "sha256": "e2b00ae64c50403e2352a78b14ed4859609ae4cb1b502d2e7f361ae8ffbea783"
+              },
+              "page": "9",
+              "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
+              "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
+            },
+            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T10:00:00Z",
+              "effective_from": "2018-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T10:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
             }
           }
         }
@@ -3955,7 +4733,7 @@
               "section": "Allegato 'Importi mensili dell'Elemento Distinto della Retribuzione (EDR)', column 'da 01/07/2027', row B1",
               "quote": "BI 32,00"
             },
-            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false.",
+            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness.",
             "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
             "extraction": {
               "method": "ai",
@@ -3967,7 +4745,8 @@
               "verification_status": "verified",
               "review_id": "2026-10-13-ai-production"
             }
-          }
+          },
+          "absence_relevant": false
         },
         {
           "code": "EAR",
@@ -4008,6 +4787,75 @@
               "verified_at": "2026-11-08T09:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-08-ai-federchimica-ear-hourly-quota"
+            }
+          }
+        },
+        {
+          "code": "ELEMENTO_PEREQUATIVO",
+          "description": "Elemento perequativo delle imprese senza premio di partecipazione (art. 26 come sostituito dal rinnovo 2015; art. 50 nella numerazione 2018), dal 1 gennaio 2018",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2018-01-01",
+                "valid_until": null,
+                "value": "37.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-chimica-rinnovo-2015-10-15",
+                      "title": "Accordo di rinnovo CCNL industria chimica e chimico-farmaceutica, 15 ottobre 2015 (scansione firmata, FILCTEM-CGIL)",
+                      "kind": "associazione",
+                      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/151015_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202016-2018.pdf",
+                      "published_on": "2015-10-15",
+                      "sha256": "e2b00ae64c50403e2352a78b14ed4859609ae4cb1b502d2e7f361ae8ffbea783"
+                    },
+                    "page": "22",
+                    "section": "Tabella allegata 'Elemento Perequativo', Settore Chimico, Chimico-farmaceutico e delle Fibre Chimiche, column 'Importi da 1/1/2018'",
+                    "quote": "B 37,00"
+                  },
+                  "transformation": "Monthly amount of category B from 1 January 2018, for level B1.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-07T10:00:00Z",
+                    "effective_from": "2018-01-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-07T10:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
+                  }
+                }
+              }
+            ]
+          },
+          "replaced_by": "second_level_premium",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-chimica-rinnovo-2015-10-15",
+                "title": "Accordo di rinnovo CCNL industria chimica e chimico-farmaceutica, 15 ottobre 2015 (scansione firmata, FILCTEM-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/151015_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202016-2018.pdf",
+                "published_on": "2015-10-15",
+                "sha256": "e2b00ae64c50403e2352a78b14ed4859609ae4cb1b502d2e7f361ae8ffbea783"
+              },
+              "page": "9",
+              "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
+              "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
+            },
+            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T10:00:00Z",
+              "effective_from": "2018-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T10:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
             }
           }
         }
@@ -4280,7 +5128,7 @@
               "section": "Allegato 'Importi mensili dell'Elemento Distinto della Retribuzione (EDR)', column 'da 01/07/2027', row A3",
               "quote": "AZ 33,00"
             },
-            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false.",
+            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness.",
             "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
             "extraction": {
               "method": "ai",
@@ -4292,7 +5140,8 @@
               "verification_status": "verified",
               "review_id": "2026-10-13-ai-production"
             }
-          }
+          },
+          "absence_relevant": false
         },
         {
           "code": "EAR",
@@ -4333,6 +5182,75 @@
               "verified_at": "2026-11-08T09:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-08-ai-federchimica-ear-hourly-quota"
+            }
+          }
+        },
+        {
+          "code": "ELEMENTO_PEREQUATIVO",
+          "description": "Elemento perequativo delle imprese senza premio di partecipazione (art. 26 come sostituito dal rinnovo 2015; art. 50 nella numerazione 2018), dal 1 gennaio 2018",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2018-01-01",
+                "valid_until": null,
+                "value": "41.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-chimica-rinnovo-2015-10-15",
+                      "title": "Accordo di rinnovo CCNL industria chimica e chimico-farmaceutica, 15 ottobre 2015 (scansione firmata, FILCTEM-CGIL)",
+                      "kind": "associazione",
+                      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/151015_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202016-2018.pdf",
+                      "published_on": "2015-10-15",
+                      "sha256": "e2b00ae64c50403e2352a78b14ed4859609ae4cb1b502d2e7f361ae8ffbea783"
+                    },
+                    "page": "22",
+                    "section": "Tabella allegata 'Elemento Perequativo', Settore Chimico, Chimico-farmaceutico e delle Fibre Chimiche, column 'Importi da 1/1/2018'",
+                    "quote": "A 41,00"
+                  },
+                  "transformation": "Monthly amount of category A from 1 January 2018, for level A3.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-07T10:00:00Z",
+                    "effective_from": "2018-01-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-07T10:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
+                  }
+                }
+              }
+            ]
+          },
+          "replaced_by": "second_level_premium",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-chimica-rinnovo-2015-10-15",
+                "title": "Accordo di rinnovo CCNL industria chimica e chimico-farmaceutica, 15 ottobre 2015 (scansione firmata, FILCTEM-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/151015_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202016-2018.pdf",
+                "published_on": "2015-10-15",
+                "sha256": "e2b00ae64c50403e2352a78b14ed4859609ae4cb1b502d2e7f361ae8ffbea783"
+              },
+              "page": "9",
+              "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
+              "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
+            },
+            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T10:00:00Z",
+              "effective_from": "2018-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T10:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
             }
           }
         }
@@ -4606,7 +5524,7 @@
               "section": "Allegato 'Importi mensili dell'Elemento Distinto della Retribuzione (EDR)', column 'da 01/07/2027', row A2",
               "quote": "A2 34,00"
             },
-            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false.",
+            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness.",
             "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
             "extraction": {
               "method": "ai",
@@ -4618,7 +5536,8 @@
               "verification_status": "verified",
               "review_id": "2026-10-13-ai-production"
             }
-          }
+          },
+          "absence_relevant": false
         },
         {
           "code": "EAR",
@@ -4659,6 +5578,75 @@
               "verified_at": "2026-11-08T09:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-08-ai-federchimica-ear-hourly-quota"
+            }
+          }
+        },
+        {
+          "code": "ELEMENTO_PEREQUATIVO",
+          "description": "Elemento perequativo delle imprese senza premio di partecipazione (art. 26 come sostituito dal rinnovo 2015; art. 50 nella numerazione 2018), dal 1 gennaio 2018",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2018-01-01",
+                "valid_until": null,
+                "value": "41.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-chimica-rinnovo-2015-10-15",
+                      "title": "Accordo di rinnovo CCNL industria chimica e chimico-farmaceutica, 15 ottobre 2015 (scansione firmata, FILCTEM-CGIL)",
+                      "kind": "associazione",
+                      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/151015_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202016-2018.pdf",
+                      "published_on": "2015-10-15",
+                      "sha256": "e2b00ae64c50403e2352a78b14ed4859609ae4cb1b502d2e7f361ae8ffbea783"
+                    },
+                    "page": "22",
+                    "section": "Tabella allegata 'Elemento Perequativo', Settore Chimico, Chimico-farmaceutico e delle Fibre Chimiche, column 'Importi da 1/1/2018'",
+                    "quote": "A 41,00"
+                  },
+                  "transformation": "Monthly amount of category A from 1 January 2018, for level A2.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-07T10:00:00Z",
+                    "effective_from": "2018-01-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-07T10:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
+                  }
+                }
+              }
+            ]
+          },
+          "replaced_by": "second_level_premium",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-chimica-rinnovo-2015-10-15",
+                "title": "Accordo di rinnovo CCNL industria chimica e chimico-farmaceutica, 15 ottobre 2015 (scansione firmata, FILCTEM-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/151015_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202016-2018.pdf",
+                "published_on": "2015-10-15",
+                "sha256": "e2b00ae64c50403e2352a78b14ed4859609ae4cb1b502d2e7f361ae8ffbea783"
+              },
+              "page": "9",
+              "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
+              "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
+            },
+            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T10:00:00Z",
+              "effective_from": "2018-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T10:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
             }
           }
         }
@@ -4932,7 +5920,7 @@
               "section": "Allegato 'Importi mensili dell'Elemento Distinto della Retribuzione (EDR)', column 'da 01/07/2027', row A1",
               "quote": "AI 39,00"
             },
-            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false.",
+            "transformation": "Monthly EDR from 1 July 2027 (p. 46: 'L'EDR (categoria D1) a far data da luglio 2027 sarà di euro 26'). Paid for the months the CCNL provides and outside the TFR base: art. 15 B 2 (renewal 19/7/2018 p. 14, 'non hanno riflessi su altri istituti contrattuali [...] ivi compreso il Trattamento di fine rapporto'): tfr_relevant false. Same clause: 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese': absence_relevant false, neither deducted for an absence nor counted in the daily quota of a sickness.",
             "note": "Scanned PDF without text layer: the quote is the OCR text of the page (tesseract, Italian, 300 dpi); every figure was read on the page image. OCR text: ocr/250415_p49.txt (row label as OCR read it); TFR clause: ocr/180719_p14.txt.",
             "extraction": {
               "method": "ai",
@@ -4944,7 +5932,8 @@
               "verification_status": "verified",
               "review_id": "2026-10-13-ai-production"
             }
-          }
+          },
+          "absence_relevant": false
         },
         {
           "code": "EAR",
@@ -4987,6 +5976,75 @@
               "review_id": "2026-11-08-ai-federchimica-ear-hourly-quota"
             }
           }
+        },
+        {
+          "code": "ELEMENTO_PEREQUATIVO",
+          "description": "Elemento perequativo delle imprese senza premio di partecipazione (art. 26 come sostituito dal rinnovo 2015; art. 50 nella numerazione 2018), dal 1 gennaio 2018",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2018-01-01",
+                "valid_until": null,
+                "value": "41.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-chimica-rinnovo-2015-10-15",
+                      "title": "Accordo di rinnovo CCNL industria chimica e chimico-farmaceutica, 15 ottobre 2015 (scansione firmata, FILCTEM-CGIL)",
+                      "kind": "associazione",
+                      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/151015_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202016-2018.pdf",
+                      "published_on": "2015-10-15",
+                      "sha256": "e2b00ae64c50403e2352a78b14ed4859609ae4cb1b502d2e7f361ae8ffbea783"
+                    },
+                    "page": "22",
+                    "section": "Tabella allegata 'Elemento Perequativo', Settore Chimico, Chimico-farmaceutico e delle Fibre Chimiche, column 'Importi da 1/1/2018'",
+                    "quote": "A 41,00"
+                  },
+                  "transformation": "Monthly amount of category A from 1 January 2018, for level A1.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-07T10:00:00Z",
+                    "effective_from": "2018-01-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-07T10:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
+                  }
+                }
+              }
+            ]
+          },
+          "replaced_by": "second_level_premium",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-chimica-rinnovo-2015-10-15",
+                "title": "Accordo di rinnovo CCNL industria chimica e chimico-farmaceutica, 15 ottobre 2015 (scansione firmata, FILCTEM-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/151015_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202016-2018.pdf",
+                "published_on": "2015-10-15",
+                "sha256": "e2b00ae64c50403e2352a78b14ed4859609ae4cb1b502d2e7f361ae8ffbea783"
+              },
+              "page": "9",
+              "section": "Valorizzazione contrattazione aziendale - Art. 26 (in sostituzione attuale comma 13)",
+              "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
+            },
+            "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
+            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T10:00:00Z",
+              "effective_from": "2018-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T10:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
+            }
+          }
         }
       ],
       "category": "quadro",
@@ -5027,7 +6085,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "fe6a61ab0a51a7a2a8f66fe8f01ddb68dc8c380556b37f45aa239aef2ae0e128",
+    "source_hash": "83ae40640d7f0a0b8cd5542757520dbeb0441ebdb2a8172426948cd39353241e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5655,6 +6713,96 @@
               "review_id": "2026-11-10-ai-excess-hours"
             }
           }
+        },
+        {
+          "code": "OT_PLURI_OLTRE_8",
+          "description": "Lavoro pluriperiodale oltre l'8a ora giornaliera (art. 9 punto 9 a)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2006-05-10",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "plurisettimanale"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-579-ccnl-chimica-2006",
+                "title": "CCNL industria chimica, chimico-farmaceutica, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo definitivo 10 maggio 2006 (CNEL n. 579, file Word)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/579",
+                "published_on": "2006-05-10",
+                "sha256": "a9926705b06590a6d8fbe2e6ab683c75d56dfd9e898e7b0f71fb377d7edef3d6"
+              },
+              "page": null,
+              "section": "Art. 9 punto 9",
+              "quote": "9) Lavoro pluriperiodale (lettera C, punto 2, dell’articolo 8):\na) oltre l’8a ora giornaliera\t10%\nb) nella giornata di sabato\t10%"
+            },
+            "transformation": "The calendared hours of a multi-period schedule beyond the 8th of the day are ordinary hours already in the monthly pay: the band pays the 10% premium only (kind plurisettimanale). An hour beyond the 8th on a Saturday takes one 10%: the premiums 'non sono cumulabili dovendosi intendere che la maggiore assorbe la minore'. No level limit: point 9 is not overtime.",
+            "note": "CNEL n. 579 is a Word file: no page, the section locates the clause.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T10:00:00Z",
+              "effective_from": "2006-05-10",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T10:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
+            }
+          }
+        },
+        {
+          "code": "OT_PLURI_SABATO",
+          "description": "Lavoro pluriperiodale nella giornata di sabato (art. 9 punto 9 b)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2006-05-10",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "plurisettimanale_sabato"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-579-ccnl-chimica-2006",
+                "title": "CCNL industria chimica, chimico-farmaceutica, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo definitivo 10 maggio 2006 (CNEL n. 579, file Word)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/579",
+                "published_on": "2006-05-10",
+                "sha256": "a9926705b06590a6d8fbe2e6ab683c75d56dfd9e898e7b0f71fb377d7edef3d6"
+              },
+              "page": null,
+              "section": "Art. 9 punto 9",
+              "quote": "9) Lavoro pluriperiodale (lettera C, punto 2, dell’articolo 8):\na) oltre l’8a ora giornaliera\t10%\nb) nella giornata di sabato\t10%"
+            },
+            "transformation": "The calendared Saturday hours of a multi-period schedule, already in the monthly pay: the 10% premium only (kind plurisettimanale_sabato).",
+            "note": "CNEL n. 579 is a Word file: no page, the section locates the clause.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T10:00:00Z",
+              "effective_from": "2006-05-10",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T10:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
+            }
+          }
         }
       ],
       "supplement_bands": [
@@ -5947,14 +7095,115 @@
               "review_id": "2026-11-08-ai-chimica-farmaceutica-federchimica-saturday"
             }
           }
+        },
+        {
+          "code": "CHIM_TURNO_NOTTURNO_CIFRA",
+          "description": "Indennità in cifra per le prestazioni effettive in turno notturno, rapportata ad 8 ore, oltre le maggiorazioni del punto 5 (art. 9 H)",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-04-01",
+                "valid_until": "2027-07-01",
+                "value": "1.6875",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-chimica-rinnovo-2018-07-19",
+                      "title": "Accordo di rinnovo CCNL industria chimica e chimico-farmaceutica, 19 luglio 2018 (scansione firmata, FILCTEM-CGIL)",
+                      "kind": "associazione",
+                      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/180719_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%202019-GIUGNO%202022.pdf",
+                      "published_on": "2018-07-19",
+                      "sha256": "8f6f3e6a461bf49d66fed093750c2830ecca6d6efc26b929191fce0d267b2c9c"
+                    },
+                    "page": "16",
+                    "section": "Art. 9 H - Indennità in cifra per il turno notturno",
+                    "quote": "H) Per il lavoro effettuato in turno notturno (..omissis..) sarà corrisposto un importo in cifra, rapportato ad 8 ore, (..omissis..) di 13,50 euro con decorrenza 1/4/2019 (..omissis..)."
+                  },
+                  "transformation": "13.50 EUR per 8 hours of night shift actually worked: 13.50 / 8 = 1.6875 EUR an hour.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-07T10:00:00Z",
+                    "effective_from": "2019-04-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-07T10:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
+                  }
+                }
+              },
+              {
+                "valid_from": "2027-07-01",
+                "valid_until": null,
+                "value": "1.9375",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-chimica-ipotesi-2025-04-15",
+                      "title": "Ipotesi di accordo di rinnovo CCNL addetti industria chimica, chimico-farmaceutica, fibre chimiche, abrasivi, lubrificanti e GPL, 15 aprile 2025 (scansione firmata, FILCTEM-CGIL)",
+                      "kind": "associazione",
+                      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+                      "published_on": "2025-04-15",
+                      "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+                    },
+                    "page": "47",
+                    "section": "Ulteriori incrementi economici - Indennità turno notturno (art. 9 H)",
+                    "quote": "Indennità turno notturno (art.9 H): da 1/7/2027 pari a 15,50 Euro"
+                  },
+                  "transformation": "15.50 EUR per 8 hours from 1 July 2027: 15.50 / 8 = 1.9375 EUR an hour.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-07T10:00:00Z",
+                    "effective_from": "2027-07-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-07T10:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
+                  }
+                }
+              }
+            ]
+          },
+          "fixed_per_hour": true,
+          "hours_paid_apart": false,
+          "added": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-chimica-rinnovo-2009-12-18",
+                "title": "Accordo di rinnovo CCNL industria chimica e chimico-farmaceutica, 18 dicembre 2009 (scansione firmata, FILCTEM-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/091218_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202010-2012.pdf",
+                "published_on": "2009-12-18",
+                "sha256": "a0b24f309c05253dc46e57cba8b0635766270d5be4c28379d2525f0643d330be"
+              },
+              "page": "64",
+              "section": "Trattamento economico - Indennità in cifra per effettive prestazioni in turno notturno ex art. 9 ccnl",
+              "quote": "in attuazione di quanto previsto al secondo comma dell'articolo 2120 c.c., le Parti convengono che tale importo è escluso dalla base di calcolo del trattamento di fine rapporto."
+            },
+            "transformation": "Paid 'in aggiunta alle maggiorazioni previste al punto 5)', 'per le prestazioni effettivamente svolte', as 'un importo in cifra, rapportato ad 8 ore': an amount per hour of night shift worked (the 8-hour amount over 8), on top of the 34% or 46% band, outside the TFR base (the engine keeps every time supplement out of it: pay item policy it/earning/supplement). The renewals of 2018 (p. 16) and 2025 (p. 47) set the amount; the Fibre amounts (5 and 6 EUR) belong to the sector tables outside this file.",
+            "note": "A shift across 1 July 2027 takes the rate of each hour's day (the event date); the amounts before 1 April 2019 (6.50 from 2007, 7.50 from 2010 in the 2009 text) predate the modelled tranches.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T10:00:00Z",
+              "effective_from": "2010-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T10:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
+            }
+          }
         }
-      ]
-    },
-    "absence_rules": {
-      "daily_divisor_method": "by_hourly",
-      "daily_hours": "8",
-      "provenance": {
-        "status": "derived",
+      ],
+      "overtime_bank_share": "1",
+      "overtime_bank_provenance": {
+        "status": "verified",
         "location": {
           "source_document": {
             "document_id": "cnel-579-ccnl-chimica-2006",
@@ -5964,17 +7213,52 @@
             "published_on": "2006-05-10",
             "sha256": "a9926705b06590a6d8fbe2e6ab683c75d56dfd9e898e7b0f71fb377d7edef3d6"
           },
-          "section": "Art. 20 punto 2 and chiarimento a verbale",
-          "quote": "saranno calcolate in base alla retribuzione oraria ottenuta applicando il coefficiente orario (1/175)"
+          "page": null,
+          "section": "Art. 8 E) punti 2-3 - Prestazioni eccedenti l’orario di lavoro settimanale medio e prestazioni straordinarie",
+          "quote": "A far data dal 1° giugno 2006 le prestazioni eccedenti l’orario di lavoro settimanale medio e quelle straordinarie sono compensate, nel mese di competenza, con le maggiorazioni retributive previste dall’articolo 9 e, secondo quanto previsto dal successivo punto 3), con una delle seguenti opzioni:"
         },
-        "transformation": "Unworked hours are deducted at 1/175 of the monthly pay each (art. 20 punto 2); the daily quota 1/25 is for the holiday on a Sunday only (chiarimento a verbale). A day is taken as 8 hours: 8/175 of the monthly pay.",
-        "note": "CNEL n. 579 is a Word file (the archive API returns it in base64; the sha256 is of the decoded file): no page, the section locates the clause. Derived: the CCNL deducts by the hour and sets no daily hours; the average week is 37 hours 45 minutes (art. 8), the 8-hour day is an assumption.",
+        "transformation": "The premium of art. 9 is paid in the month whatever the option; the hour itself is paid (100% di quote orarie retributive), rested (100% di riposi compensativi, accantonati nel conto ore) or half and half, as the worker states ('Il lavoratore dovrà formalmente manifestare la propria volontà'): an hour rested (OvertimeEvent.banked) keeps the whole premium, overtime_bank_share 1. The 50/50 option is two events, half banked.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-13T07:29:08Z",
+          "extraction_timestamp": "2026-12-07T10:00:00Z",
+          "effective_from": "2006-06-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T10:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
+        }
+      }
+    },
+    "absence_rules": {
+      "daily_divisor_method": "by_hourly",
+      "daily_hours": "8",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-579-ccnl-chimica-2006",
+            "title": "CCNL industria chimica, chimico-farmaceutica, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo definitivo 10 maggio 2006 (CNEL n. 579, file Word)",
+            "kind": "cnel",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/579",
+            "published_on": "2006-05-10",
+            "sha256": "a9926705b06590a6d8fbe2e6ab683c75d56dfd9e898e7b0f71fb377d7edef3d6"
+          },
+          "page": null,
+          "section": "Art. 20 punto 3; Art. 8, chiarimento a verbale 3",
+          "quote": "Le quote relative alle ore normali non lavorate, o comunque non retribuibili nell’ambito dell’orario contrattuale, saranno calcolate in base alla retribuzione oraria ottenuta applicando il coefficiente orario (1/175) di cui al successivo punto 4."
+        },
+        "transformation": "Each unworked hour is deducted at 1/175 of the monthly pay of art. 15 punto 1 (art. 20 punti 3-4): by_hourly. The hours of an absent day are those of the worker's schedule (art. 8, chiarimento a verbale 3: 'Sarà pari alle ore di prestazione prevista, secondo il regime di orario adottato, in tutti gli altri casi di assenza retribuita o non retribuita'), stated as AbsenceEvent.hours; a day of ferie or of a causale paying a whole day counts 8 hours whatever the schedule ('sarà considerata pari ad otto ore in caso di ferie e in tutti i casi in cui la relativa causale preveda il diritto ad una giornata di retribuzione'): daily_hours 8.",
+        "note": "CNEL n. 579 is a Word file (the archive API returns it in base64; the sha256 is of the decoded file): no page, the section locates the clause. Part-time: the divisor is (175 x hs)/40 (same text, part-time clause), the hourly base of a part-time worker.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T10:00:00Z",
           "effective_from": "2006-05-10",
-          "verification_status": "unverified"
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T10:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
         }
       }
     },
@@ -6080,7 +7364,45 @@
               "review_id": "2026-10-19-ai-leave"
             },
             "note": "68 = 40 + 20 + 8 hours of the giornalieri and the turnisti 2x5 and 2x6. The hours accrue 'in ragione d'anno' without a month rule: a partial month accrues nothing and the balance is marked inexact."
-          }
+          },
+          "excluded_roles": [
+            "turno_3x7",
+            "turno_2x7"
+          ],
+          "extra_hours": [
+            {
+              "hours": "8",
+              "role": "turno_semicontinuo",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-579-ccnl-chimica-2006",
+                    "title": "CCNL industria chimica, chimico-farmaceutica, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo definitivo 10 maggio 2006 (CNEL n. 579, file Word)",
+                    "kind": "cnel",
+                    "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/579",
+                    "published_on": "2006-05-10",
+                    "sha256": "a9926705b06590a6d8fbe2e6ab683c75d56dfd9e898e7b0f71fb377d7edef3d6"
+                  },
+                  "page": null,
+                  "section": "Art. 13 A) - Riposi aggiuntivi e riduzione dell’orario di lavoro",
+                  "quote": "b)lavoratori turnisti 3x5 e 3x6\n\t40 ore ex Accordo interconfederale 22/1/83\n\t24 ore ex CCNL 6/12/86\n\t12 ore ex CCNL 20/7/90."
+                },
+                "transformation": "The turnisti 3x5 and 3x6 (the 'semi-continue' workers on 3 shifts for 5 or 6 days, role turno_semicontinuo) have 40 + 24 + 12 = 76 hours, 8 more than the 68 of the giornalieri and turnisti 2x5 and 2x6; the turnisti a ciclo continuo (3x7, 2x7) have none: 'Ai lavoratori giornalieri e turnisti non a ciclo continuo sono riconosciute le seguenti riduzioni dell’orario di lavoro' (excluded_roles), their rest days realise the 232.5 working days of art. 8 B.",
+                "note": "The later renewals (2009 to 2025) do not reprint art. 13 A: the 76 hours of the 2006 text stand; an 88-hour figure in a secondary source has no signed text behind it.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T10:00:00Z",
+                  "effective_from": "2006-05-10",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T10:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
+                }
+              }
+            }
+          ]
         },
         {
           "bucket": "ex_festivita",
@@ -6112,7 +7434,45 @@
               "effective_from": "2006-05-10"
             },
             "transformation": "40 hours = 5 days of rest x 8 hours of a day on a 40-hour five-day week; the text states days."
-          }
+          },
+          "extra_hours": [
+            {
+              "hours": "16",
+              "role": "turno_semicontinuo",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-579-ccnl-chimica-2006",
+                    "title": "CCNL industria chimica, chimico-farmaceutica, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo definitivo 10 maggio 2006 (CNEL n. 579, file Word)",
+                    "kind": "cnel",
+                    "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/579",
+                    "published_on": "2006-05-10",
+                    "sha256": "a9926705b06590a6d8fbe2e6ab683c75d56dfd9e898e7b0f71fb377d7edef3d6"
+                  },
+                  "page": null,
+                  "section": "Art. 13 A) - Riposi aggiuntivi e riduzione dell’orario di lavoro",
+                  "quote": "e comunque 2 ulteriori giornate di riposo annue rapportate al lavoro prestato in turno notturno."
+                },
+                "transformation": "The turnisti on semi-continuous work (3 shifts for 5 or 6 days) working the night shift have 2 more rest days a year beside the 5 of the ex festività: 2 days of 8 hours (art. 8 chiarimento 3), 16 hours, for the workers holding the role turno_semicontinuo. The turnisti a ciclo continuo (roles turno_3x7, turno_2x7) take none of the 40 hours: art. 8 B 3, 'La collocazione dei 28,5 giorni conseguenti - che comprendono sia i riposi a fronte di festività, sia quelli a fronte delle ex festività, sia le 40 ore di riduzione di orario [...] - sarà contrattata a livello aziendale' (excluded_roles of the bucket).",
+                "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): 'rapportate al lavoro prestato in turno notturno' does not say by what share; a worker of a 3-shift rotation through the night shift takes the 2 days whole, a part-year worker by the twelfths of the bucket.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T10:00:00Z",
+                  "effective_from": "2006-05-10",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T10:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
+                }
+              }
+            }
+          ],
+          "excluded_roles": [
+            "turno_3x7",
+            "turno_2x7"
+          ]
         }
       ],
       "termination": null
@@ -6273,7 +7633,7 @@
             "section": "Art. 13 - Riposi aggiuntivi e riduzione dell'orario di lavoro",
             "quote": "Inoltre, in occasione del pagamento della retribuzione del mese di agosto, a fronte della ex festività del 4 novembre e in sostituzione del trattamento per detta festività previsto dal precitato Accordo interconfederale, verrà erogato un trattamento aggiuntivo complessivo pari a 8/173 della retribuzione di fatto. Quanto sopra compete in ragione annua."
           },
-          "transformation": "8/173 of the monthly pay of the clause (minimo, IPO, scatti, individual elements) with the August pay, in place of the treatment of 4 November on the first Sunday of November.",
+          "transformation": "8/173 of the retribuzione di fatto (minimo, IPO, scatti, individual elements and the EAR; the EDR out, art. 15 B 2) with the August pay, in place of the treatment of 4 November on the first Sunday of November.",
           "note": "Paid 'in ragione annua': an employment that does not cover the whole year records the clause limitation (its share is not sourced).",
           "extraction": {
             "method": "ai",
@@ -6285,7 +7645,7 @@
         }
       },
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
             "document_id": "cnel-579-ccnl-chimica-2006",
@@ -6298,15 +7658,31 @@
           "section": "Art. 11 - Riposo settimanale - Giorni festivi",
           "quote": "Qualora una delle festività di cui alle lettere b) e c) cadesse di domenica è dovuta al lavoratore giornaliero o all’addetto al turno 2x5 o 2x6 una giornata di retribuzione calcolata secondo le norme di cui all’art. 20."
         },
-        "transformation": "Letters b) (25 aprile, 1 maggio, 2 giugno) and c) (Capodanno, Epifania, Assunzione, Ognissanti, Immacolata, Natale, S. Stefano, the patron saint, the day after Easter) of the national calendar; the patron saint is local and not in it. One daily quota a holiday. Art. 20 point 4: 'La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 25', the retribuzione mensile of art. 15 point 1 (minimo, IPO, scatti, individual elements): the minimo and IPO of the level, the scatti and the individual elements of the pay chain, over 25. Easter (Art. 12: 'Nella ricorrenza pasquale [...] verrà corrisposto a tutti i lavoratori l’importo di una quota giornaliera della retribuzione globale di fatto (1/25)'), always a Sunday, is paid with the same quota.",
-        "note": "The 3x shift workers take rest days instead (Art. 11 last paragraphs): not told apart. 4 October, a holiday from 2026 (L. 151/2025), is not in the 2006 list: its Sunday stays open.",
+        "transformation": "Letters b) (25 aprile, 1 maggio, 2 giugno) and c) (Capodanno, Epifania, Assunzione, Ognissanti, Immacolata, Natale, S. Stefano, the patron saint, the day after Easter) of the national calendar; the patron saint is local and not in it. One daily quota a holiday. Art. 20 point 4: 'La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 25. Agli effetti di cui sopra si intende per retribuzione mensile quella prevista dal punto 1) dell’art. 15': the minimo and IPO of the level, the scatti and the individual elements of the pay chain over 25, without the EAR (art. 15 B 3, outside the hourly and daily quotas of art. 20), the EDR (art. 15 B 2: 'non hanno riflessi su altri istituti contrattuali') and the elemento perequativo (an element of the trattamento economico complessivo beside them, renewal of 2018 p. 14): excluded EAR, EDR and ELEMENTO_PEREQUATIVO. Easter (Art. 12: 'Nella ricorrenza pasquale [...] verrà corrisposto a tutti i lavoratori l’importo di una quota giornaliera della retribuzione globale di fatto (1/25)'), always a Sunday, is paid on the retribuzione globale di fatto: the monthly pay with every fixed element of the month, the EAR included, the EDR still out (day_excluded easter: EDR).",
+        "note": "The 3x shift workers take rest days instead (Art. 11 last paragraphs): not told apart. 4 October, a holiday from 2026 (L. 151/2025), is not in the 2006 list: its Sunday stays open. The ex 4 November of art. 13 ('8/173 della retribuzione di fatto') is on the same fixed pay as Easter, the EAR included (day_excluded 11-04: EDR). The shift and night supplements of the month are not in the Easter base: limitation easter_and_sunday_holiday.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-03T09:59:08Z",
+          "extraction_timestamp": "2026-12-07T10:00:00Z",
           "effective_from": "2006-05-10",
-          "verification_status": "unverified"
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T10:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
         }
+      },
+      "excluded": [
+        "EAR",
+        "EDR",
+        "ELEMENTO_PEREQUATIVO"
+      ],
+      "day_excluded": {
+        "easter": [
+          "EDR"
+        ],
+        "11-04": [
+          "EDR"
+        ]
       }
     },
     "parental_hourly": {
@@ -6623,6 +7999,56 @@
         "checked": [
           "work_rules.time_supplements.overtime_bands",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "The open limitations of the completeness report, read on the CNEL text 579 (Word file, artt. 8, 9, 11, 12, 13, 20) and the signed scans of the renewals of 18/12/2009 (pp. 39-45, 64), 15/10/2015 (pp. 9, 22), 19/7/2018 (pp. 14, 16) and 15/4/2025 (pp. 36-37, 45-47), page images and OCR.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/579",
+            "sha256": "a9926705b06590a6d8fbe2e6ab683c75d56dfd9e898e7b0f71fb377d7edef3d6"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/091218_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202010-2012.pdf",
+            "sha256": "a0b24f309c05253dc46e57cba8b0635766270d5be4c28379d2525f0643d330be"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/180719_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%202019-GIUGNO%202022.pdf",
+            "sha256": "8f6f3e6a461bf49d66fed093750c2830ecca6d6efc26b929191fce0d267b2c9c"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+            "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/151015_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202016-2018.pdf",
+            "sha256": "e2b00ae64c50403e2352a78b14ed4859609ae4cb1b502d2e7f361ae8ffbea783"
+          }
+        ],
+        "findings": [
+          "Night shift: the amount in cifra of art. 9 H, 13.50 EUR per 8 hours from 1/4/2019 and 15.50 from 1/7/2027, is the added band CHIM_TURNO_NOTTURNO_CIFRA, per hour.",
+          "EDR: never deducted for an absence nor counted in the sickness quota (absence_relevant false), as art. 15 B 2 reads.",
+          "Absences: art. 20 punto 3 and art. 8 chiarimento 3 verify the by_hourly rule on the scheduled hours of the day (was derived): the engine derives the deduction.",
+          "ROL: 76 hours for the turnisti 3x5 and 3x6 (role turno_semicontinuo) with 2 more rest days, none for the continuous cycle (turno_3x7, turno_2x7).",
+          "Overtime: rested hours keep the whole premium (art. 8 E 2, bank share 1); 10% on 37h45-40 for the non-collective hours of a multi-period schedule through the event multiplier; multi-period hours beyond the 8th or on Saturday 10% premium only; the premio presenza is abolished from 31/12/2016 (renewal of 2015 p. 9).",
+          "Una tantum withholding of July 2025: a net deduction for non-members, stated as a PersonalWithholding (general criterion for rare or historical cases).",
+          "Sunday holidays: the holidays of art. 11 on the art. 15 punto 1 pay without EAR and EDR; Easter (art. 12) and the ex 4 November of art. 13 on the fixed retribuzione di fatto, EAR included; the shift supplements of the Easter base stay open.",
+          "Premi: the premio di partecipazione and the premio variabile PMI are company-agreement facts; the elemento perequativo of the employers without them (2015 renewal, p. 22: A 41 to F 21 from 1/1/2018) is the allowance ELEMENTO_PEREQUATIVO, replaced by a second-level premium."
+        ],
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.absence_rules",
+          "work_rules.sunday_holidays",
+          "work_rules.leave_rules.permits",
+          "levels.fixed_allowances",
+          "coverage.notes",
+          "levels.fixed_allowances"
         ]
       }
     ],

@@ -19,12 +19,18 @@ sourced.
 from __future__ import annotations
 
 import datetime as dt
-from dataclasses import dataclass, replace
+from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.hourly.base import holidays_by_the_hour
 from ccnl_engine.compensation.sunday_holiday.ccnl_days import clause_days
+from ccnl_engine.compensation.sunday_holiday.posting import (
+    CAPABILITY,
+    SundayHoliday,
+    decision,
+    posted,
+)
 from ccnl_engine.compensation.sunday_holiday.rules import (
     STATUTORY,
     clause_of,
@@ -35,136 +41,18 @@ from ccnl_engine.compensation.sunday_holiday.rules import (
     unsourced,
     whole_year,
 )
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.facade import FixedAllowanceEarning
 from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import (
-    _make_entry,
-    _require_resolution,
-    _treatment_from_resolution,
-)
 
 if TYPE_CHECKING:
     from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
-    from ccnl_engine.event.total.handlers import _EventTotals
-    from ccnl_engine.ledger.models import LedgerEntry
-    from ccnl_engine.pay_item.facade import PayItem
     from ccnl_engine.period.context.services import RunContext
 
 __all__ = ["CAPABILITY", "CLAUSE_LIMITATION", "SundayHoliday", "sunday_holiday"]
 
-#: Capability of the holiday falling on a Sunday.
-CAPABILITY = "sunday_holiday"
 #: Engine limitation of a holiday on a Sunday the CCNL clause is not sourced for.
 CLAUSE_LIMITATION = "sunday_holiday_ccnl_clause"
-_KIND = "fixed_allowance_earning"
-_RULE = "law/sunday-holiday:l260-1949-art5"
 _ZERO = Decimal(0)
 _MONTHS = 12
-
-
-@dataclass(frozen=True)
-class SundayHoliday:
-    """The further quota of the run and what it adds to the totals."""
-
-    items: tuple[PayItem, ...] = ()
-    entries: tuple[LedgerEntry, ...] = ()
-    amount: Decimal = _ZERO
-    taxed: tuple[bool, bool, bool] = (False, False, False)
-    decisions: tuple[CalculationDecision, ...] = ()
-    limitations: frozenset[str] = frozenset()
-
-    def plus(self, other: SundayHoliday) -> SundayHoliday:
-        """Return the two quotas of the run together.
-
-        Returns:
-            The items, entries, amounts, decisions and limitations of both,
-            taxed as the one that pays (both are the same kind of item).
-        """
-        return SundayHoliday(
-            items=self.items + other.items,
-            entries=self.entries + other.entries,
-            amount=self.amount + other.amount,
-            taxed=self.taxed if self.items else other.taxed,
-            decisions=self.decisions + other.decisions,
-            limitations=self.limitations | other.limitations,
-        )
-
-    def added_to(self, totals: _EventTotals) -> _EventTotals:
-        """Return ``totals`` with the quota in its bases and its decision.
-
-        Returns:
-            A copy of ``totals``.
-        """
-        inps, tfr, irpef = (self.amount if t else _ZERO for t in self.taxed)
-        return replace(
-            totals,
-            inps_base=totals.inps_base + inps,
-            tfr_base=totals.tfr_base + tfr,
-            irpef_base=totals.irpef_base + irpef,
-            decisions=totals.decisions + self.decisions,
-            limitations=totals.limitations | self.limitations,
-        )
-
-
-def _decision(
-    ctx: RunContext, reason: str, inputs: dict[str, Decimal | str], amount: Decimal
-) -> CalculationDecision:
-    return CalculationDecision(
-        capability=CAPABILITY,
-        status=CalculationStatus.FINAL,
-        reason_code=reason,
-        rule=_RULE,
-        rule_version=str(ctx.fiscal_year),
-        inputs=inputs,
-        amount=amount,
-    )
-
-
-def _posted(
-    ctx: RunContext,
-    item: tuple[str, Decimal, Decimal, str],
-    reason: str,
-    inputs: dict[str, Decimal | str],
-) -> SundayHoliday:
-    """Return the earning, entry and decision of a quota.
-
-    ``item`` is the item id suffix, the quantity, the amount and the source.
-
-    Returns:
-        The quota posted as a fixed allowance of the month.
-    """
-    suffix, quantity, amount, source = item
-    resolution = _require_resolution(ctx.resolver, _KIND, ctx.policy_context)
-    treatment = _treatment_from_resolution(resolution)
-    item_id = f"{suffix}_{ctx.run_id}"
-    payment = ctx.contract.tctx.payment
-    earning = FixedAllowanceEarning(
-        item_id=item_id,
-        competence_period=ctx.cp,
-        payment_date=payment,
-        quantity=quantity,
-        amount=amount,
-        source=source,
-    )
-    entry = _make_entry(
-        item_id,
-        item_id,
-        _KIND,
-        ctx.cp,
-        payment,
-        AccountKind.CASH_EARNINGS,
-        amount,
-        policy_id=resolution.policy_id,
-    )
-    return SundayHoliday(
-        items=(earning,),
-        entries=(entry,),
-        amount=amount,
-        taxed=(treatment.inps, treatment.tfr, treatment.irpef),
-        decisions=(_decision(ctx, reason, inputs, amount),),
-    )
 
 
 def _section(clause: SundayHolidayPay | None, law: str) -> str:
@@ -181,14 +69,18 @@ def _paid(
     days: list[dt.date],
     by: Decimal,
     half: list[dt.date],
+    found: list[tuple[str, dt.date]],
 ) -> SundayHoliday:
     """Return the earning, entry and decision of ``days`` at the daily quota.
 
     Returns:
-        The quota of the monthly pay of a full month over ``by``, once a day;
-        of the clause's share of a twelfth of the annual pay when it sets one.
+        The quota of the monthly pay of a full month over ``by``, once a day,
+        the pay of a day of ``found`` without its own codes
+        (:attr:`SundayHolidayPay.day_excluded`); of the clause's share of a
+        twelfth of the annual pay when it sets one.
     """
     excluded = frozenset() if clause is None else clause.excluded
+    own = {} if clause is None else clause.own_exclusions(found, days)
     monthly = monthly_pay(ctx.regular_chain, excluded)
     inputs: dict[str, Decimal | str] = {
         "days": ",".join(d.isoformat() for d in days),
@@ -196,17 +88,19 @@ def _paid(
         "divisor": by,
         "monthly": monthly,
     }
-    paid = monthly
+    pays = {d: monthly_pay(ctx.regular_chain, codes) for d, codes in own.items()}
+    inputs |= {f"monthly_{d.isoformat()}": pays[d] for d in sorted(pays)}
+    paid = sum((pays.get(d, monthly) for d in days), monthly * len(half) / 2)
     share = None if clause is None else clause.annual_share
     if share is not None:
         payments = ctx.contract.ccnl.parameters.additional_months.value_at(
             ctx.contract.tctx.competence
         )
-        paid = monthly * payments / _MONTHS * share
+        paid = paid * payments / _MONTHS * share
         inputs |= {"yearly_payments": payments, "annual_share": share}
-    amount = money(paid / by * (len(days) + Decimal(len(half)) / 2))
+    amount = money(paid / by)
     source = _section(clause, "L. 260/1949 art. 5")
-    return _posted(
+    return posted(
         ctx,
         (
             "sunday_holiday",
@@ -232,11 +126,13 @@ def _ex_november_fourth(
     ex = None if clause is None else clause.ex_november_fourth
     if clause is None or ex is None or ctx.request.period_id.month != ex.month:
         return SundayHoliday()
-    monthly = monthly_pay(ctx.regular_chain, clause.excluded)
+    monthly = monthly_pay(
+        ctx.regular_chain, clause.day_excluded.get("11-04", clause.excluded)
+    )
     amount = money(monthly * ex.hours / ex.hourly_divisor)
     location = ex.provenance.location
     section = None if location is None else location.section
-    posted = _posted(
+    found = posted(
         ctx,
         (
             "ex_november_fourth",
@@ -248,8 +144,8 @@ def _ex_november_fourth(
         {"monthly": monthly, "hours": ex.hours, "hourly_divisor": ex.hourly_divisor},
     )
     if whole_year(ctx):
-        return posted
-    return replace(posted, limitations=frozenset({CLAUSE_LIMITATION}))
+        return found
+    return replace(found, limitations=frozenset({CLAUSE_LIMITATION}))
 
 
 def sunday_holiday(ctx: RunContext) -> SundayHoliday:
@@ -285,11 +181,11 @@ def sunday_holiday(ctx: RunContext) -> SundayHoliday:
         unsourced(clause, found, unpayable=bool(days) and by is None)
     )
     if (days or half) and by is not None:
-        result = _paid(ctx, clause, days, by, half)
+        result = _paid(ctx, clause, days, by, half, found)
     elif open_clause:
         listed = ",".join(d.isoformat() for _, d in found)
         result = SundayHoliday(
-            decisions=(_decision(ctx, "not_paid", {"days": listed}, _ZERO),)
+            decisions=(decision(ctx, "not_paid", {"days": listed}, _ZERO),)
         )
     else:
         # No holiday, or all paid apart or not at all.

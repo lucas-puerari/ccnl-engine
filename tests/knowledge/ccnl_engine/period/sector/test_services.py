@@ -603,6 +603,8 @@ def _year(name: str) -> CompetenceYearResult:
             employer=EmployerProfile(
                 headcount=Headcount(s.headcount),
                 provincial_pay_element=s.provincial_pay_element,
+                # Chimica: a premio di partecipazione, no elemento perequativo.
+                second_level_premium=True if s.ccnl == _CHIMICA else None,
                 contractual_funds=frozenset() if s.ccnl == _METAL else None,
                 # The permits of 2026 are carried to 2027 (art. 158): the
                 # year of the oracle pays none of them.

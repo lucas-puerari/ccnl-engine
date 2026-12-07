@@ -75,7 +75,9 @@ def test_the_night_and_shift_premiums(
     (decision,) = (
         d
         for d in _run(event, roles).decisions
-        if d.capability == capability and d.reason_code == "ccnl_supplement_applied"
+        if d.capability == capability
+        and d.reason_code == "ccnl_supplement_applied"
+        and d.inputs["band_code"] == band
     )
 
-    assert (decision.inputs["band_code"], decision.amount) == (band, Decimal(amount))
+    assert decision.amount == Decimal(amount)

@@ -17,12 +17,8 @@ from ccnl_engine.leave.accrual.rules import (
 )
 from ccnl_engine.leave.balance.models import LeaveAccount
 from ccnl_engine.leave.models import FerieAccrual, LeaveEntitlementTier, LeaveRules
-from ccnl_engine.leave.permit.models import (
-    NewHireRamp,
-    PermitHours,
-    PermitRules,
-    RampStep,
-)
+from ccnl_engine.leave.permit.models import PermitHours, PermitRules
+from ccnl_engine.leave.permit.ramp import NewHireRamp, RampStep
 from ccnl_engine.leave.types import LeaveBucket, MonthCredit
 
 _ROL = PermitRules(

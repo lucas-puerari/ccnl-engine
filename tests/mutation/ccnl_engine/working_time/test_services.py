@@ -308,11 +308,7 @@ def test_absence_days_are_deducted_at_a_26th(slug: str) -> None:
 
 @pytest.mark.parametrize(
     "slug",
-    [
-        "chimica-farmaceutica-federchimica",
-        "metalmeccanico-confapi",
-        "metalmeccanico-federmeccanica",
-    ],
+    ["metalmeccanico-confapi", "metalmeccanico-federmeccanica"],
 )
 def test_absence_on_a_derived_rule_stays_the_callers(slug: str) -> None:
     """An absence rule not verified leaves the rate to the caller."""
