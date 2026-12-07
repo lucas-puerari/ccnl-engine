@@ -42,7 +42,6 @@ def test_bundled_engine_limitations_are_path_triggered() -> None:
         "provisional_inps_ruleset",
         "parental_income_condition",
         "parental_hourly_ccnl_rule",
-        "una_tantum_readings",
         "sunday_holiday_ccnl_clause",
     }
     assert {lim.id for lim in limitations} - blocking == {
@@ -53,6 +52,7 @@ def test_bundled_engine_limitations_are_path_triggered() -> None:
         "apprenticeship_midpoint_allowances",
         "apprenticeship_pct_undeclared_components",
         "apprentice_seniority_simplified",
+        "una_tantum_readings",
         "sickness_inps_daily_base",
         "notice_indemnity_tfr",
         "notice_indemnity_extra_months",

@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 30 verified / 83 derived / 1 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 31 verified / 99 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -50,8 +50,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2023-06-20 |
-| **Last review** | 2026-12-05 |
-| **Latest salary tranche** | 2026-09-01 |
+| **Last review** | 2026-12-07 |
+| **Latest salary tranche** | 2027-01-01 |
 
 ## Review history
 
@@ -71,6 +71,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-04 | claude-opus-5-5 (ai) | Overtime by category (art. 27) and seniority increments (art. 40), against the 2020 renewal (CNEL 134696) and the ipotesi of 3 September 2026, OCR checked on the page images by a pi job. | corrected | Overtime was [('OT_DIURNO', 0.3), ('OT_NOTTURNO', 0.5), ('OT_FESTIVO', 0.6), ('OT_NOTTURNO_FESTIVO', 0.7)]; now 28% weekday (30% from 2026), night 50%, festivo 50% operai and 60% impiegati, festivo notturno 60% operai (70% from 2026) and 70% impiegati.<br>Seniority AC1 9.66 (was 10.76); the 2027 table of the ipotesi added.<br>Intermedi follow the operai festivo rate; the engine has no intermedio category. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base.<br>Left out: bands[0:night]: the bundle already has a night band; bands[1:night_shift]: the bundle already has a night_shift band; bands[2:holiday]: the bundle already has a holiday band; bands[3:sunday]: the bundle already has a sunday band; bands[4:rest_day]: the bundle already has a rest_day band; travel: kind share applied by hand. |
 | 2026-12-05 | claude-opus-5-5 (ai) | The trasferta diaria against the signed text. | corrected | The file had no travel allowance. |
+| 2026-12-07 | claude-opus-5-5 (ai) | Artt. 21, 23 and 36 of the CCNL 2010 (FILCA CISL text layer) and the TRATTAMENTO ECONOMICO of the ipotesi of 3 September 2026, pp. 52-53 (page images). | corrected | The 39.00 at AS1 from January 2027, riparametrato as the 95.00 of September 2026, is added to the paga base; the IPCA increases of 2027 and 2028 await the parties' meeting.<br>Art. 23: a 26th of the monthly pay for the holidays of b), c) and d) on a Sunday, not on the compensatory rest day; 4 November absorbed in the reduction of hours (art. 21).<br>The una tantum of December 2026: hires by the 15th count their month, part time by the hours in force, no arrears; the tredicesima of art. 36 is the only additional month. |
 
 ## Salary table
 
@@ -78,22 +79,22 @@ Latest effective values per level (monthly gross, EUR).
 
 | Level | Description | Base salary (monthly) | Effective from |
 |---|---|---:|:---:|
-| `AD3` | Management Area — Level 3 (top management) | € 2,685.16 | 2026-09-01 |
-| `AD2` | Management Area — Level 2 | € 2,623.56 | 2026-09-01 |
-| `AD1` | Management Area — Level 1 | € 2,496.99 | 2026-09-01 |
-| `AC5` | Competency Area — Level 5 (quadri) | € 2,371.09 | 2026-09-01 |
-| `AC4` | Competency Area — Level 4 | € 2,182.35 | 2026-09-01 |
-| `AS4` | Specialist Area — Level 4 | € 1,993.55 | 2026-09-01 |
-| `AC3` | Competency Area — Level 3 | € 1,993.55 | 2026-09-01 |
-| `AC2` | Competency Area — Level 2 | € 1,993.55 | 2026-09-01 |
-| `AS3` | Specialist Area — Level 3 | € 1,899.74 | 2026-09-01 |
-| `AS2` | Specialist Area — Level 2 | € 1,804.61 | 2026-09-01 |
-| `AC1` | Competency Area — Level 1 | € 1,804.61 | 2026-09-01 |
-| `AS1` | Specialist Area — Level 1 | € 1,728.95 | 2026-09-01 |
-| `AE4` | Executive Area — Level 4 (highly skilled workers) | € 1,728.95 | 2026-09-01 |
-| `AE3` | Executive Area — Level 3 (skilled workers) | € 1,634.62 | 2026-09-01 |
-| `AE2` | Executive Area — Level 2 (qualified workers) | € 1,540.24 | 2026-09-01 |
-| `AE1` | Executive Area — Level 1 (general workers) | € 1,301.59 | 2026-09-01 |
+| `AD3` | Management Area — Level 3 (top management) | € 2,746.28 | 2027-01-01 |
+| `AD2` | Management Area — Level 2 | € 2,683.22 | 2027-01-01 |
+| `AD1` | Management Area — Level 1 | € 2,553.74 | 2027-01-01 |
+| `AC5` | Competency Area — Level 5 (quadri) | € 2,424.93 | 2027-01-01 |
+| `AC4` | Competency Area — Level 4 | € 2,231.83 | 2027-01-01 |
+| `AS4` | Specialist Area — Level 4 | € 2,038.66 | 2027-01-01 |
+| `AC3` | Competency Area — Level 3 | € 2,038.66 | 2027-01-01 |
+| `AC2` | Competency Area — Level 2 | € 2,038.66 | 2027-01-01 |
+| `AS3` | Specialist Area — Level 3 | € 1,942.67 | 2027-01-01 |
+| `AS2` | Specialist Area — Level 2 | € 1,845.36 | 2027-01-01 |
+| `AC1` | Competency Area — Level 1 | € 1,845.36 | 2027-01-01 |
+| `AS1` | Specialist Area — Level 1 | € 1,767.95 | 2027-01-01 |
+| `AE4` | Executive Area — Level 4 (highly skilled workers) | € 1,767.95 | 2027-01-01 |
+| `AE3` | Executive Area — Level 3 (skilled workers) | € 1,671.44 | 2027-01-01 |
+| `AE2` | Executive Area — Level 2 (qualified workers) | € 1,574.87 | 2027-01-01 |
+| `AE1` | Executive Area — Level 1 (general workers) | € 1,330.69 | 2027-01-01 |
 
 ## Seniority increments
 
@@ -143,12 +144,12 @@ Destination levels: `AS4`
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
-!!! warning "legno-arredamento-federlegno/renewal_2026_ipotesi · base_salary · impact yes · open"
-    RENEWAL 2026-2028 (ipotesi di accordo of 3 September 2026, pp. 52-53): the paga base from 1 September 2026 and the una tantum of 100.00 of December 2026 are modelled; the ipotesi is not yet a definitive text. Not modelled: the 39.00 a month at AS1 (parametro 134) from January 2027, to be riparametrato on the levels, and the IPCA increases of 1 January 2027 and 2028, which the parties will set in later meetings.
+!!! warning "legno-arredamento-federlegno/renewal_2026_ipca · base_salary · impact yes · awaiting_publication"
+    RENEWAL 2026-2028 (ipotesi di accordo of 3 September 2026, https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf, sha256 3ffe3e57f2e5f83f83018b96f9fe2a66f8213160d361cb247b72b2ea76f85c68, pp. 52-53): the paga base from 1 September 2026, the una tantum of 100.00 of December 2026 and the 39.00 a month at AS1 (parametro 134) from January 2027, riparametrato on the levels into the paga base, are modelled. 'Nei mesi di gennaio 2027 e gennaio 2028, dopo la pubblicazione del dato IPCA generale dell'anno precedente da parte dell'ISTAT, le Parti si incontreranno e definiranno gli incrementi dei minimi contrattuali a valere dal 1° gennaio' (p. 52): the increases of 1 January 2027 and 2028 are not set yet.
 
-    **Applies when:** `base_salary` applies; from 2026-09-01.
+    **Applies when:** `base_salary` applies; from 2027-01-01.
 
-    **Remediation:** Add the 39.00 riparametrato from January 2027 and the 2027 and 2028 IPCA tranches once set, check the definitive text, then remove this note.
+    **Remediation:** Add the IPCA increases of the minimi the parties set in January 2027 (and January 2028) on paga base, contingenza, EDR and three aumenti periodici, with their source.
 
 !!! note "apprenticeship_midpoint_allowances · base_salary · impact yes · resolved"
     A midpoint_to_destination period pays the mean of the whole monthly pay of the pay level and the destination level: base salary and every active fixed allowance (an allowance of one level counts as zero on the other); the base takes the rest of the rounded mean of the totals. A CCNL whose text leaves the averaged components open carries its own limitation <ccnl_id>/apprenticeship_midpoint_components, recorded on the midpoint path.
@@ -304,19 +305,12 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: art. 21 c. 4 TUIR (Normattiva, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art21!vig=, sha256 aafc3e5d5cd7254c7eb52e74051e86f1243b3a7b3cbadcd951daf7bc5e113fc6): 'Gli aventi diritto agli arretrati devono dichiarare al soggetto che li corrisponde l'ammontare delle detrazioni fruite per ciascuno degli anni cui si riferiscono'. The deductions are a fact the worker declares: ArrearsEvent.unused_deductions, and PriorYearTaxFacts.arrears_unused_deductions for the una tantum the engine pays as arrears; unstated, the run carries the missing-fact issue arrears_unused_deductions_unknown. Read on 2026-11-14.
 
-!!! warning "una_tantum_readings · base_salary · impact unknown · open"
+!!! note "una_tantum_readings · base_salary · impact unknown · resolved"
     The una tantum of a renewal is paid from the CCNL data with readings no text read settles in full: a month of service in the covered period counts with the days of the una tantum (15 when the text is silent), over the months of the period; the absences of a month do not reduce it, though a text may pay the months 'di effettiva prestazione'; a part time is paid in proportion to its hours; a run without the employment period is paid none; the share of the covered months of earlier years is taxed apart as arrears.
 
     **Applies when:** `base_salary` applies; the run takes the engine code path.
 
-    **Remediation:** Source the counting of the months, the part time and the taxation of each una tantum from its agreement, then resolve this limitation.
-
-!!! warning "sunday_holiday_ccnl_clause · sunday_holiday · impact yes · open"
-    L. 260/1949 art. 5 pays the workers with a fixed salary a further daily quota only for the civil holidays (25 April, 1 May, 2 June) falling on a Sunday; the other holidays of art. 2 (1 January, 6 January, Easter Monday, 15 August, 4 October, 1 November, 8 December, 25 and 26 December) give it only by CCNL clause, and the payment of 4 November is a CCNL institute. A run of a month with such a holiday on a Sunday, in a CCNL whose clause is not sourced (work_rules.sunday_holidays), pays the statutory holidays only; a public employment is paid as a private one (art. 5 names the "Stato, enti pubblici e datori privati").
-
-    **Applies when:** `sunday_holiday` applies; the run takes the engine code path.
-
-    **Remediation:** Source the CCNL clause on the holidays falling on a Sunday and record it as work_rules.sunday_holidays.
+    **Remediation:** Resolved on 2026-12-07: every bundled una tantum states the clause of each reading (UnaTantum.readings is required); Legno arredamento Federlegno, the last one without them, states those of the ipotesi of 3 September 2026.
 
 !!! note "pension_extra_deduction_first_employed · pension_fund_contribution · impact unknown · resolved"
     A worker first employed after D.Lgs. 252/2005 came into force may deduct, in the twenty years after the fifth year of membership, the contributions above the annual cap within the room the first five years left, up to half the annual cap (art. 8 c. 6). The withholding agent applies it (AdE circ. 70/E/2007: the employer excludes the deductible contributions from the income of the ritenute): the worker states the deduction of the year as PensionFundEnrolment.extra_deduction, and contributions above the cap left with none stated carry the missing fact extra_deduction.

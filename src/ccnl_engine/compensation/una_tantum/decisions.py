@@ -2,12 +2,9 @@
 
 :func:`~ccnl_engine.compensation.una_tantum.rules.una_tantum_events` pays
 the una tantum of the month as arrears; the run also records its own
-decision, so the capability ``una_tantum`` is traced.  It is provisional
-while the readings of the agreement are the open limitation
-:data:`~ccnl_engine.compensation.una_tantum.rules.UNA_TANTUM`; with them
-stated it is final, or incomplete when the run does not state the
-employment period that settles the months owed, or the months of the
-covered period its clause takes off.
+decision, so the capability ``una_tantum`` is traced.  It is final, or
+incomplete when the run does not state the employment period that settles
+the months owed, or the months of the covered period its clause takes off.
 """
 
 from __future__ import annotations
@@ -18,7 +15,6 @@ from typing import TYPE_CHECKING
 from ccnl_engine.compensation.una_tantum.rules import (
     reductions_missing,
     una_tantum_events,
-    unsourced,
 )
 from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
 from ccnl_engine.decision.rules import _ccnl_rule
@@ -40,12 +36,9 @@ def _status(
     """Return the status of the decision and the reason that overrides it.
 
     Returns:
-        Provisional on the path of the limitation; incomplete, with its
-        reason, when the employment period or the months the covered period
-        lost are not stated; final otherwise.
+        Incomplete, with its reason, when the employment period or the
+        months the covered period lost are not stated; final otherwise.
     """
-    if unsourced(met):
-        return CalculationStatus.PROVISIONAL, None
     if request.employment_period is None:
         return CalculationStatus.INCOMPLETE, "una_tantum_employment_period_missing"
     if reductions_missing(request, met):

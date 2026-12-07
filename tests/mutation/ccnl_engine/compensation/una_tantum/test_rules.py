@@ -73,6 +73,7 @@ def _una(**fields: Any) -> UnaTantum:  # noqa: ANN401
             UnaTantumInstallment(paid_in=date(2025, 3, 1), amounts={"A": Decimal(1)}),
         ),
         "provenance": _PROVENANCE,
+        "readings": _FIAIP.parameters.una_tantum[0].readings,
         **fields,
     }
     return UnaTantum(**values)
