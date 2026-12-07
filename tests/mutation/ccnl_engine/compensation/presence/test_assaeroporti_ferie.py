@@ -21,7 +21,7 @@ from ccnl_engine import (
 )
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.compensation.presence.rules import add_daily_presence
+from ccnl_engine.compensation.presence.rules import add_daily_presence, ferie_day_rate
 from ccnl_engine.inputs import EmploymentPeriod, Permanent, WorkerCategory
 from ccnl_engine.leave.inputs import LeaveTakenEvent
 from ccnl_engine.leave.types import LeaveBucket
@@ -104,3 +104,13 @@ def test_no_ferie_share_before_july_2025() -> None:
         Decimal(0),
     )
     assert "G24_SHIFT_DAILY" not in {a.code for a, _ in july.allowances}
+
+
+def test_the_ferie_day_rate_of_the_settlement() -> None:
+    """From July 2025: 5.73 on rotating shifts, 6.97 otherwise; before, none."""
+    rules = load_ccnl("trasporto-aereo-assaeroporti").parameters
+    allowances = rules.daily_presence_allowances
+    shift = frozenset({"rotating_shift_h16_h24", "airport_over_20km"})
+    assert ferie_day_rate(allowances, date(2025, 6, 1), shift) == Decimal(0)
+    assert ferie_day_rate(allowances, date(2025, 7, 1), shift) == Decimal("5.73")
+    assert ferie_day_rate(allowances, date(2026, 1, 1), frozenset()) == Decimal("6.97")

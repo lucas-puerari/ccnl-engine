@@ -2142,7 +2142,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/trasporto-aereo-assaeroporti",
       "ruleset_version": "2026.2",
-      "source_hash": "bf30a2785093cf9c6faae4ba5dbe3c6f0c47e3ee38ad09c50dd5a07dea2058a8",
+      "source_hash": "29290423466eca45e05742cfc851447450315bf586220672efd5369a195944d1",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/trasporto-aereo-assaeroporti.json.gz"

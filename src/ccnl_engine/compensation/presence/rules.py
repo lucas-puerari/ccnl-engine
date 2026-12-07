@@ -81,3 +81,29 @@ def _paid_days(
     if days is None and not ferie:
         return None
     return Decimal(days or 0) + (ferie or Decimal(0))
+
+
+def ferie_day_rate(
+    rules: tuple[DailyPresenceAllowance, ...], as_of: date, roles: frozenset[str]
+) -> Decimal:
+    """Return what the daily allowances add to a day of ferie on ``as_of``.
+
+    Assaeroporti G24 c. 4: the allowance "concorre alla determinazione della
+    retribuzione dei giorni di ferie" from 1 July 2025, so a day of ferie
+    paid at the end of the employment takes it too.
+
+    Returns:
+        The sum of the rates the worker's roles select that are paid on
+        the ferie on ``as_of``; zero for none.
+    """
+    return sum(
+        (
+            rule.rate.value_at(as_of)
+            for rule in rules
+            if rule.ferie_from is not None
+            and rule.ferie_from <= as_of
+            and rule.applies(roles)
+            and rule.rate.applies_on(as_of)
+        ),
+        Decimal(0),
+    )
