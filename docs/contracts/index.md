@@ -224,7 +224,7 @@ on unverified sources, or be well sourced and not cleared for production.
 | 104 | K411 | [CCNL Telecomunicazioni — Assotelecomunicazioni (Asstel)](telecomunicazioni-asstel.md) | telecomunicazioni | ~110k | 2025 | ✅ | — | 22 / 36 / 0 / 0 | 🧪 | 🤖 |
 | 105 | H012 | [CCNL Terziario Distribuzione e Servizi — Confesercenti](terziario-confesercenti.md) | Terziario distribuzione e servizi | ~230k | 2024 | ✅ | — | 106 / 2 / 0 / 0 | 👁 | 🤖✓ |
 | 106 | H011 | [CCNL Terziario, Distribuzione e Servizi (Confcommercio)](commercio-confcommercio.md) | terziario | ~800k | 2024 | ✅ | — | 101 / 2 / 0 / 0 | 🏭 | 🤖✓ |
-| 107 | D018 | [CCNL Tessile-Abbigliamento-Moda PMI (Uniontessile-Confapi)](tessile-pmi-uniontessile.md) | tessile abbigliamento moda PMI | ~48k | 2025 | ⚠️ | base_salary, seniority | 51 / 0 / 5 / 0 | 🧪 | 🔍 |
+| 107 | D018 | [CCNL Tessile-Abbigliamento-Moda PMI (Uniontessile-Confapi)](tessile-pmi-uniontessile.md) | tessile abbigliamento moda PMI | ~48k | 2025 | ✅ | — | 61 / 0 / 0 / 0 | 🧪 | 🔍 |
 | 108 | I810 | [CCNL Trasporto Aereo — Gestori Aeroportuali](trasporto-aereo-assaeroporti.md) | trasporto aereo | ~40k | 2025 | ✅ | — | 54 / 50 / 0 / 0 | 🧪 | 🤖 |
 | 109 | I911 | [CCNL Trasporto a Fune (Funivie Terrestri ed Aeree) - ANEF](funivie-anef.md) | Trasporto a fune | ~15k | 2025 | ✅ | — | 39 / 16 / 0 / 0 | 🧪 | 🤖 |
 | 110 | H058 | [CCNL Turismo (Assoturismo-Confesercenti)](turismo-confesercenti.md) | turismo — alberghi, campeggi, pubblici esercizi, agenzie di viaggi | — | 2024 | ✅ | — | 61 / 5 / 0 / 0 | 🧪 | 🤖 |
@@ -249,7 +249,7 @@ on unverified sources, or be well sourced and not cleared for production.
 | 129 | D014 | [CCNL per i lavoratori dell'industria tessile, abbigliamento, moda (SMI)](tessile-smi.md) | industria | ~160k | — | ✅ | — | 53 / 5 / 0 / 0 | 🧪 | 🤖 |
 | 130 | J271 | [CCNL per i lavoratori delle Banche di Credito Cooperativo, Casse Rurali ed Artigiane](bcc-credito-cooperativo.md) | credito | ~33k | — | ✅ | — | 39 / 8 / 0 / 0 | 🧪 | 🤖 |
 | 131 | K051 | [CCNL per i lavoratori delle imprese produttrici, distributrici di energia elettrica (Elettricita Futura)](elettrico-elettricita-futura.md) | industria | ~60k | — | ✅ | — | 85 / 1 / 0 / 0 | 🧪 | 🤖 |
-| 132 | J241 | [CCNL per i lavoratori dipendenti dalle aziende di credito (ABI)](bancari-abi.md) | credito | ~270k | 2023 | ✅ | — | 50 / 2 / 0 / 0 | 🧪 | 🤖 |
+| 132 | J241 | [CCNL per i lavoratori dipendenti dalle aziende di credito (ABI)](bancari-abi.md) | credito | ~270k | 2023 | ✅ | — | 52 / 2 / 0 / 0 | 🧪 | 🤖 |
 | 133 | K461 | [CCNL per i lavoratori dipendenti delle aziende termali](aziende-termali-federterme.md) | turismo termale | — | — | ✅ | — | 17 / 66 / 0 / 0 | 🧪 | 🤖 |
 | 134 | J121 | [CCNL per il personale dipendente non dirigente delle imprese di assicurazione (ANIA)](assicurazioni-ania.md) | assicurazioni | ~45k | 2026 | ✅ | — | 58 / 11 / 0 / 0 | 🧪 | 🤖 |
 | 135 | N/A | [DPR 24 marzo 2025, n. 53 — Forze di Polizia ad ordinamento civile (Triennio 2022-2024)](forze-polizia-ordinamento-civile.md) | Pubblica Sicurezza — Forze di Polizia ad ordinamento civile | ~130k | 2025 | ✅ | — | 73 / 130 / 0 / 0 | 🧪 | 🤖 |

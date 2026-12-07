@@ -129,6 +129,7 @@ def prepare_year(plan: CompetenceYearPlan, repo: KnowledgeRepository) -> Prepare
         calendar,
         worker_accrual_rule(ccnl, plan.employment.level_code, plan.employment.category),
         maternity_share(ccnl),
+        ccnl.parameters.parental_leave_accrual,
     )
     fractions = {e.kind.value: e.max_fraction for e in calendar.extra_months}
     planned = tuple(

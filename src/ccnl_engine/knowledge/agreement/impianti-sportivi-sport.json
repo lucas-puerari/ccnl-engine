@@ -97,12 +97,12 @@
       },
       {
         "kind": "simplification",
-        "text": "NIGHT OVERTIME (Artt. 83-84, p. 76): the night overtime is paid at 50% (OT_NOTTURNO); the 10% of art. 84 is for 'le ore di lavoro ordinario prestate di notte' (LAVORO_NOTTURNO, ordinary night work only), so the two do not add up on an overtime hour.",
+        "text": "NIGHT OVERTIME (Artt. 83-84, p. 76): the night overtime is paid at 50% (OT_NOTTURNO); the 10% of art. 84 is for 'le ore di lavoro ordinario prestate di notte' (the supplement band U_NIGHT_0, ordinary night work only), so the two do not add up on an overtime hour.",
         "capability": "overtime",
         "monetary_impact": "unknown",
         "limitation": {
           "variant": "night_overtime_cumulation",
-          "remediation": "Resolved: art. 84 covers ordinary night work only; LAVORO_NOTTURNO is not an overtime band, read on 2026-11-05.",
+          "remediation": "Resolved: art. 84 covers ordinary night work only; the ordinary night premium is the supplement band U_NIGHT_0, read on 2026-11-05.",
           "status": "resolved"
         }
       },
@@ -2167,7 +2167,7 @@
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=13",
     "verification_status": "unverified",
     "published_at": "2026-09-11",
-    "source_hash": "559c8a3a773118d139ef96b5ba938a70b4237b14ae1a3c69356e6192155085f0",
+    "source_hash": "398b94e67bef19beba209675828bcd3fef828f713ebf6fd7a5adbdfc305846a2",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
@@ -2356,41 +2356,6 @@
                 "url": "https://www.cusi.it/wp-content/uploads/2024/02/CCNL-Sport-2024-2026.pdf"
               },
               "section": "Art. 83 — straordinario notturno (23:00-06:00): 50%."
-            },
-            "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-11T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-01-01"
-            }
-          }
-        },
-        {
-          "code": "LAVORO_NOTTURNO",
-          "description": "Lavoro notturno ordinario 23-06 (Art. 84 — 10%)",
-          "kind": "percentage",
-          "rate": {
-            "periods": [
-              {
-                "valid_from": "2024-01-01",
-                "valid_until": null,
-                "value": "0.10"
-              }
-            ]
-          },
-          "applies_to_kinds": [
-            "night"
-          ],
-          "provenance": {
-            "status": "derived",
-            "location": {
-              "source_document": {
-                "document_id": "ccnl-cusi-sport-2024",
-                "title": "CCNL Impianti e Attività Sportive 2024–2026 (CUSI)",
-                "kind": "altro",
-                "url": "https://www.cusi.it/wp-content/uploads/2024/02/CCNL-Sport-2024-2026.pdf"
-              },
-              "section": "Art. 84 — indennita lavoro notturno ordinario (non straordinario): 10%."
             },
             "extraction": {
               "method": "manual",
@@ -3620,6 +3585,22 @@
         "checked": [
           "coverage.notes.level_v_first_semester_overpaid",
           "coverage.notes.level_vi_whole_track_at_destination"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-impianti-sportivi-overtime-codes",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Overtime bands against the supplement bands of arts. 83-84.",
+        "outcome": "corrected",
+        "sources": [],
+        "findings": [
+          "LAVORO_NOTTURNO (10%, ordinary night work of art. 84) sat among the overtime bands, which the engine reads only by the OT_ prefix: dead data, duplicating the supplement band U_NIGHT_0 (10%). Removed."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
         ]
       }
     ]

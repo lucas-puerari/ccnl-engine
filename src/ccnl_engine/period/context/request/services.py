@@ -179,6 +179,8 @@ def build_context(
                 ),
                 Decimal(0),
             ),
+            tabellare=full_time.base,
+            week_days=request.full_time_week_days,
         )
     return RunContext(
         request=request,
