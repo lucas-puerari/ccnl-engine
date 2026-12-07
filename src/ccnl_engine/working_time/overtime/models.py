@@ -157,6 +157,7 @@ def _key(band: OvertimeBand) -> tuple[object, ...]:
         frozenset(band.applies_to_kinds),
         band.hour_threshold_per_day,
         band.hour_threshold_per_week,
+        band.hour_threshold_per_year,
     )
 
 

@@ -12,6 +12,7 @@ withheld from the pay, like the INPS employee rate.
 from __future__ import annotations
 
 from dataclasses import replace
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.contribution.results import ContributionComponent
@@ -21,17 +22,22 @@ from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.pay_item.services import _ZERO
 
 if TYPE_CHECKING:
-    from decimal import Decimal
-
     from ccnl_engine.amount.types import _AmountsInput
     from ccnl_engine.contribution.results import ContributionBreakdown
 
-__all__ = ["EMPLOYEE_COMPONENT", "EMPLOYER_COMPONENT", "with_solidarity_fund"]
+__all__ = [
+    "EMPLOYEE_COMPONENT",
+    "EMPLOYER_COMPONENT",
+    "FIXED_COMPONENT",
+    "with_solidarity_fund",
+]
 
 #: Component of the worker's share of the fund contribution.
 EMPLOYEE_COMPONENT = "solidarity_fund_employee"
 #: Component of the employer's share of the fund contribution.
 EMPLOYER_COMPONENT = "solidarity_fund_employer"
+#: Component of the fixed employer amount of the fund for each worker.
+FIXED_COMPONENT = "solidarity_fund_fixed"
 _BASES = ("non_ivs_employer", "ivs_employer")
 
 
@@ -46,10 +52,33 @@ def _base(breakdown: ContributionBreakdown) -> Decimal:
     return next((bases[name] for name in _BASES if name in bases), _ZERO)
 
 
+def _with_fixed(
+    breakdown: ContributionBreakdown, fixed: Decimal
+) -> ContributionBreakdown:
+    """Return ``breakdown`` with the fixed employer amount of the fund.
+
+    Returns:
+        ``breakdown`` unchanged without one; else with the component (its
+        base the amount, at rate one) added to the employer total.
+    """
+    if not fixed:
+        return breakdown
+    component = ContributionComponent(FIXED_COMPONENT, fixed, Decimal(1), fixed)
+    return replace(
+        breakdown,
+        employer=breakdown.employer + fixed,
+        components=(*breakdown.components, component),
+    )
+
+
 def with_solidarity_fund(
     inp: _AmountsInput, breakdown: ContributionBreakdown
 ) -> tuple[ContributionBreakdown, Decimal]:
     """Return ``breakdown`` with the fund contribution of a permanent worker.
+
+    The fixed employer amount of a fund for each worker
+    (``_AmountsInput.solidarity_fixed``) is added whatever the shape of the
+    fund.
 
     Returns:
         The breakdown with the employee and employer components added to
@@ -58,6 +87,7 @@ def with_solidarity_fund(
         fixed term (a fund in place of the FIS sits in the sector rates,
         :func:`~ccnl_engine.fund.solidarity.models.with_solidarity_tiers`).
     """
+    breakdown = _with_fixed(breakdown, inp.solidarity_fixed)
     fund = inp.solidarity_fund
     if fund is None or fund.employee_rate is None or fund.employer_rate is None:
         return breakdown, _ZERO

@@ -19,7 +19,7 @@ shown for reference only, and
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 
-**Complete: 107/136 CCNLs**; complete except declared residuals: 0. Bundle: 77 weak rules, 136 open limitations (136 with a monetary impact), 9 declared residuals.
+**Complete: 108/136 CCNLs**; complete except declared residuals: 0. Bundle: 77 weak rules, 133 open limitations (133 with a monetary impact), 8 declared residuals.
 
 ## Declared window
 
@@ -139,7 +139,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [gas-acqua-utilitalia](../contracts/gas-acqua-utilitalia.md) | `energia-utilities` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [gomma-plastica-federazione-gomma-plastica](../contracts/gomma-plastica-federazione-gomma-plastica.md) | `chimica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [grafica-editoria-aieg](../contracts/grafica-editoria-aieg.md) | `carta-grafica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
-| [igiene-ambientale-utilitalia](../contracts/igiene-ambientale-utilitalia.md) | `energia-utilities` | exploratory | — | 3 rows | tables from 2026-02-01; 3 open requirements; 2 monetary limitations; 1 outside_input limitation; 4 non-native capabilities; 1 declared residual |
+| [igiene-ambientale-utilitalia](../contracts/igiene-ambientale-utilitalia.md) | `energia-utilities` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [impianti-sportivi-sport](../contracts/impianti-sportivi-sport.md) | `sport` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [impiegati-tecnici-agricoli](../contracts/impiegati-tecnici-agricoli.md) | `agricoltura` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [industria-turistica-federturismo](../contracts/industria-turistica-federturismo.md) | `turismo` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |

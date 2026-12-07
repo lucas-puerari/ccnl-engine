@@ -118,7 +118,9 @@ class _AmountsInput:
     pay chain provides in kind, which enters the TFR base only.
     ``inps_minimum`` is the minimum INPS base of
     the run (:mod:`~ccnl_engine.contribution.minimum_base.rules`), ``None``
-    when none is determined.
+    when none is determined.  ``solidarity_fixed`` is the fixed employer
+    amount of the solidarity fund the run owes for the worker
+    (:func:`~ccnl_engine.fund.solidarity.coverage.permanent_amount`).
     """
 
     monthly_gross: Decimal
@@ -172,6 +174,7 @@ class _AmountsInput:
     tfr_excluded: Decimal = Decimal(0)
     public: PublicTerms = field(default_factory=PublicTerms)
     solidarity_fund: SolidarityFund | None = None
+    solidarity_fixed: Decimal = Decimal(0)
     sick_pay_regime: str | None = None
     mother_cap: Decimal | None = None
     social_relief: bool = False

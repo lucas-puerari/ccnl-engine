@@ -30,7 +30,7 @@ from ccnl_engine.family.child.rules import children_within_income_limit
 from ccnl_engine.family.inputs import DependentRelationship
 from ccnl_engine.fund.assistance.policies import assistance_terms
 from ccnl_engine.fund.contractual.rules import contractual_run
-from ccnl_engine.fund.solidarity.coverage import covered_fund
+from ccnl_engine.fund.solidarity.coverage import covered_fund, permanent_amount
 from ccnl_engine.irpef.prior.rules import conguaglio_intake
 from ccnl_engine.leave.services import leave_terms
 from ccnl_engine.pay_item.services import _hours_value
@@ -247,7 +247,7 @@ def amounts_input(
         ulteriore_plan=ulteriore,
         installment_run=ctx.installment_run,
         withholding_agent=ctx.withholding_agent,
-        pension=pension_terms(ctx),
+        pension=pension_terms(ctx, totals.irpef_base + totals.paid_sick_gap),
         contractual_fund=contractual_run(ctx),
         conguaglio=ctx.conguaglio,
         surtax_obligations=ctx.opening.cash.obligations.surtax,
@@ -261,6 +261,7 @@ def amounts_input(
         public=_public_terms(ctx),
         assistance=assistance_terms(contract.ccnl, contract.tctx.competence),
         solidarity_fund=covered_fund(ctx),
+        solidarity_fixed=permanent_amount(ctx),
         sick_pay_regime=_sick_pay_regime(ctx),
     )
 

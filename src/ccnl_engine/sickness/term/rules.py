@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     from ccnl_engine.provenance.source.models import SourceLocation
     from ccnl_engine.sickness.base.models import RegimeDailyBase
     from ccnl_engine.sickness.day.models import SickPayRules
+    from ccnl_engine.sickness.short.models import ShortSicknessDeductions
 
 __all__ = ["DailyQuota", "SicknessTerms"]
 
@@ -82,6 +83,8 @@ class SicknessTerms:
             coefficient; ``None`` uses the clause's full-time week.
         hourly_chain: Full-time hourly wage components before part-time
             proration; the contracted hours scale these exactly once.
+        short_unstated: Deductions on short events the CCNL sets and the
+            employer neither applies nor refuses: a short event notices them.
     """
 
     employed: tuple[date, date] | None = None
@@ -104,3 +107,4 @@ class SicknessTerms:
     monthly_payments: TimeSeries | None = None
     daily_base: RegimeDailyBase | None = None
     holidays: NationalHolidays | None = None
+    short_unstated: ShortSicknessDeductions | None = None

@@ -46,6 +46,8 @@ if TYPE_CHECKING:
 
 __all__ = ["EpisodePay", "episode_pay"]
 
+_PAID_KINDS = frozenset({SickDayKind.CARENZA, SickDayKind.INDEMNIFIED})
+
 
 @dataclass(frozen=True)
 class EpisodePay:
@@ -78,6 +80,20 @@ class EpisodePay:
     def paid(self) -> Decimal:
         """Everything paid back to the worker for the sick days."""
         return self.inps + self.integration + self.carenza
+
+    @property
+    def paid_gap(self) -> Decimal:
+        """The deduction of sick days the CCNL pays less what is paid for them.
+
+        A month whose sick days the payslip pays (Previambiente art. 65 c. 8)
+        is a month paid in full: this amount puts the run back at its pay.
+
+        Returns:
+            ``absence - paid`` when every sick day of the run is a waiting
+            or an indemnified day within the comporto; zero otherwise.
+        """
+        within = all(s.kind in _PAID_KINDS for s in self.segments)
+        return self.absence - self.paid if self.segments and within else _ZERO
 
     @property
     def sick_days(self) -> frozenset[date]:

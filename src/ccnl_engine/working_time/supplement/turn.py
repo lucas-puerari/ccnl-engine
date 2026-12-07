@@ -1,0 +1,69 @@
+"""Supplement of a band paid for each turn worked.
+
+A band paid per turn (``SupplementBand.per_shift``) pays its rate, an
+amount, for each turn of the event (scuola Tabella E1.8).  A band with a
+``shift_divisor`` pays instead a share of the monthly base salary of the
+level over that divisor for each turn: Igiene ambientale art. 32 lett. g,
+"un'indennità pari al 3,65 % della sola retribuzione base parametrale
+mensile del livello di appartenenza", "corrisposte nella misura di 1/22 del
+loro valore mensile, in caso di tre turni su 24 ore".
+"""
+
+from __future__ import annotations
+
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+from ccnl_engine.pay_item.rounding.policies import money
+from ccnl_engine.working_time.hourly.policies import Unstated, reject_underived
+
+if TYPE_CHECKING:
+    from ccnl_engine.event.facade import (
+        HolidayWorkEvent,
+        NightShiftEvent,
+        ShiftWorkEvent,
+    )
+    from ccnl_engine.working_time.hourly.policies import HourlyTerms
+    from ccnl_engine.working_time.supplement.models import SupplementBand
+
+__all__ = ["shift_pay"]
+
+
+def shift_pay(
+    event: NightShiftEvent | HolidayWorkEvent | ShiftWorkEvent,
+    band: SupplementBand,
+    rate: Decimal,
+    terms: HourlyTerms,
+    where: tuple[str, str],
+) -> tuple[Decimal, Decimal]:
+    """Return the supplement of a band paid per turn and the turns.
+
+    Args:
+        event: The event; it states the turns (``shifts``).
+        band: The band, paid per turn.
+        rate: Its rate on the event date.
+        terms: What the base salary of the worker is read from.
+        where: The caller field and the capability, named in a rejection.
+
+    Returns:
+        ``rate * turns``, or ``rate * base salary / shift_divisor * turns``
+        for a band with a divisor, rounded to cents; and the turns.  The
+        event is rejected when it states no turns, or the base salary of the
+        worker is not known.
+    """
+    field, feature = where
+    day = event.event_date
+    shifts = getattr(event, "shifts", None)
+    if shifts is None:
+        name = f"{type(event).__name__}.shifts"
+        why = f"the CCNL band {band.code} pays the turn and {name} is not stated"
+        reject_underived(field, feature, day, Unstated(name, why))
+    turns = Decimal(shifts)
+    divisor = band.shift_divisor
+    if divisor is None:
+        return money(rate * turns), turns
+    chain = terms.chain
+    if chain is None:
+        reason = f"the base salary of the worker on {day} is not known"
+        reject_underived(field, feature, day, reason)
+    return money(rate * chain.base / divisor * turns), turns

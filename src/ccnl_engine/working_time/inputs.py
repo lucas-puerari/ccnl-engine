@@ -77,6 +77,8 @@ class OvertimeEvent:
         multiweek_hours_before: Hours of the multi-week schedule worked
             earlier in its period (at most 12 months from its activation),
             for a CCNL whose premiums rise past a threshold of hours.
+        yearly_overtime_hours_before: Overtime hours of the event's kind
+            worked earlier in the calendar year, for yearly tiers.
     """
 
     event_date: date
@@ -92,6 +94,7 @@ class OvertimeEvent:
     supplementary_hours_before: Decimal | None = None
     agreed_annual_hours: Decimal | None = None
     multiweek_hours_before: Decimal | None = None
+    yearly_overtime_hours_before: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "overtime"
@@ -117,6 +120,7 @@ class OvertimeEvent:
             "supplementary_hours_before",
             "agreed_annual_hours",
             "multiweek_hours_before",
+            "yearly_overtime_hours_before",
         ):
             require_decimal(
                 getattr(self, name),
@@ -145,10 +149,8 @@ class OvertimeEvent:
 class NightShiftEvent:
     """Night-work supplement: INPS + IRPEF on the supplement amount.
 
-    Covers the maggiorazioni and indennita for ordinary night work (D.Lgs.
-    66/2003 art. 1 c. 2 and the CCNL), eligible for the 15% substitute tax
-    within the 1,500 EUR annual cap.  Night overtime is an
-    :class:`OvertimeEvent`.
+    Ordinary night work (D.Lgs. 66/2003 art. 1 c. 2 and the CCNL), within
+    the substitute tax cap; night overtime is an :class:`OvertimeEvent`.
 
     Attributes:
         event_date: Calendar date the night hours were worked.
@@ -197,12 +199,10 @@ class NightShiftEvent:
 class HolidayWorkEvent:
     """Holiday or weekly rest-day supplement: INPS + IRPEF on the supplement.
 
-    Covers the maggiorazioni and indennita for work on public holidays and on
-    weekly rest days as identified by the CCNL, eligible for the 15%
-    substitute tax within the 1,500 EUR annual cap.  TFR is not accrued on
-    holiday supplements under the standard Italian treatment (art. 2120 c.c.
-    excludes accidental pay).  Where the CCNL also pays the hours themselves,
-    the engine does not post them: the run reports it.
+    Public holidays and weekly rest days as the CCNL names them, within the
+    substitute tax cap; no TFR (art. 2120 c.c. excludes accidental pay).
+    Where the CCNL also pays the hours themselves, the engine does not post
+    them: the run reports it.
 
     Attributes:
         event_date: Calendar date the holiday or rest day was worked.

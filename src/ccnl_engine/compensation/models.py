@@ -206,6 +206,10 @@ class Level(BaseModel):
             pay elements when they differ from the contract-wide policy.
         valid_until: First date the level no longer exists, exclusive; for example,
             a level absent from the July 2026 table may end on 2026-07-01.
+        reparametrised_on: Day the level takes a lower parametro, the worker
+            keeping the difference as an assegno ad personam, so its minimum
+            may fall on that day only (Igiene ambientale, classification of
+            1 February 2026: Q from 230 to 220); ``None`` for never.
         base_salary_by_subsector, subsectors: Sub-sector pay and eligibility.
         base_salary_by_cohort, class_tables: Hired-worker or seniority-class tables.
         transition_to, transition_after_months, transition_hire_bands,
@@ -229,6 +233,7 @@ class Level(BaseModel):
     hourly_base_method: HourlyBaseMethod | None = None
     hourly_base_provenance: RuleProvenance | None = None
     valid_until: date | None = None
+    reparametrised_on: date | None = None
     base_salary_by_subsector: dict[str, TimeSeries] = Field(default_factory=dict)
     base_salary_by_cohort: tuple[CohortSalary, ...] = ()
     class_tables: tuple[ClassTable, ...] = ()
@@ -246,10 +251,11 @@ class Level(BaseModel):
 
     @model_validator(mode="after")
     def _check_salary_non_decreasing(self) -> Self:
-        values: list[Decimal] = [
-            p.value for p in self.base_salary.periods if p.value is not None
-        ]
+        periods = [p for p in self.base_salary.periods if p.value is not None]
+        values: list[Decimal] = [p.value for p in periods if p.value is not None]
         for i in range(len(values) - 1):
+            if periods[i + 1].valid_from == self.reparametrised_on:
+                continue
             if values[i + 1] < values[i]:
                 msg = (
                     f"base_salary must be non-decreasing over time: "

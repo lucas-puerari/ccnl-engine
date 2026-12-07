@@ -2,18 +2,30 @@
 
 from __future__ import annotations
 
+import calendar
+from datetime import date
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.inputs import FixedTerm
+from ccnl_engine.run.models import RunKind
 
 if TYPE_CHECKING:
     from ccnl_engine.fund.solidarity.models import SolidarityFund
     from ccnl_engine.period.context.services import RunContext
     from ccnl_engine.period.requests import PeriodCalculationRequest
 
-__all__ = ["covered_fund", "fund_covers", "solidarity_coverage_issue"]
+__all__ = [
+    "covered_fund",
+    "fund_covers",
+    "permanent_amount",
+    "solidarity_coverage_issue",
+]
+
+_ZERO = Decimal(0)
+_MONTHLY = frozenset({RunKind.REGULAR, RunKind.TERMINATION})
 
 
 def fund_covers(fund: SolidarityFund | None, request: PeriodCalculationRequest) -> bool:
@@ -41,6 +53,36 @@ def covered_fund(ctx: RunContext) -> SolidarityFund | None:
     if fund is not None and fund.requires_employer_coverage:
         return fund if ctx.request.employer.solidarity_fund_covered is True else None
     return fund
+
+
+def permanent_amount(ctx: RunContext) -> Decimal:
+    """Return the fixed monthly amount of the fund the run owes for the worker.
+
+    D.I. 103594/2019 art. 9 c. 4 charges it "per dodici mensilità per
+    ciascun dipendente a tempo indeterminato non in prova": on the monthly
+    runs of a permanent worker or an apprentice (a permanent contract,
+    D.Lgs. 81/2015 art. 41 c. 1) out of the probation on the last day of
+    the month, whole whatever the hours or the days employed; an executive
+    only when the fund covers them.
+
+    Returns:
+        ``SolidarityFund.permanent_monthly`` when it is owed, else zero.
+    """
+    fund = covered_fund(ctx)
+    amount = None if fund is None else fund.permanent_monthly
+    if fund is None or amount is None or ctx.run_kind not in _MONTHLY:
+        return _ZERO
+    request = ctx.request
+    executive = ctx.worker_category == WorkerCategory.DIRIGENTE
+    if isinstance(request.contract_type, FixedTerm) or (
+        executive and not fund.covers_executives
+    ):
+        return _ZERO
+    period = request.employment_period
+    probation = None if period is None else period.probation_until
+    year, month = ctx.cp.year, ctx.cp.month
+    last = date(year, month, calendar.monthrange(year, month)[1])
+    return amount if probation is None or probation < last else _ZERO
 
 
 def solidarity_coverage_issue(ctx: RunContext) -> CalculationIssue | None:

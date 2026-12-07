@@ -26,8 +26,8 @@ from ccnl_engine.decision.models import (
 )
 from ccnl_engine.decision.rules import _ccnl_rule
 from ccnl_engine.employment.inputs import Apprentice
-from ccnl_engine.event.facade import SickLeaveEvent, SicknessEpisode
 from ccnl_engine.fund.contractual.rules import contractual_run
+from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.pension_fund.conversion.services import (
     converted_seniority,
 )
@@ -56,17 +56,23 @@ REQUIRED_FACT_MISSING = "required_fact_missing"
 #: Reason code of a run that owes only the contractual contribution.
 CONTRACTUAL_ONLY = "contractual_only"
 FACT = "pension_fund"
-#: Variant of the CCNL limitation a fund due on the pay of the month
-#: traverses on a month paid in part.
-PAID_MONTH_VARIANT = "fund_paid_month"
+_ONE = Decimal(1)
 
 
-def pension_terms(ctx: RunContext) -> PensionFundTerms | None:
+def pension_terms(ctx: RunContext, event_pay: Decimal) -> PensionFundTerms | None:
     """Return the rates of the fund the worker is enrolled in.
 
-    A worker who converted the seniority increments adds their amount to
-    the fixed amount of an enrolled worker; one who confers the TFR alone
-    owes no contribution of either side and no fixed amount (``tfr_only``).
+    A fund due on the pay of the month (``paid_month_only``) takes the
+    conventional base and the fixed amount of an enrolled worker in the
+    share of the month the run pays (:func:`paid_share`).  A worker who
+    converted the seniority increments adds their amount, whole, to the
+    fixed amount of an enrolled worker; one who confers the TFR alone owes
+    no contribution of either side and no fixed amount (``tfr_only``).
+
+    Args:
+        ctx: Context of the run.
+        event_pay: Pay the events of the run add or take away, a sick day
+            the payslip pays counted as paid.
 
     Returns:
         ``None`` when the worker is not enrolled or the enrolment is
@@ -92,6 +98,8 @@ def pension_terms(ctx: RunContext) -> PensionFundTerms | None:
     if named:
         extra = sum((v for a, v in ctx.chain.allowances if a.code in named), _ZERO)
         terms = replace(terms, minimum_base=terms.minimum_base + extra)
+    if terms.fund.paid_month_only:
+        terms = _paid_part(terms, paid_share(ctx, event_pay))
     converted = converted_seniority(ctx)
     if converted:
         terms = replace(terms, enrolled_monthly=terms.enrolled_monthly + converted)
@@ -132,6 +140,7 @@ def _inputs(pension: PensionContribution) -> dict[str, Decimal | str]:
         else str(terms.tfr_to_fund).lower(),
         "contractual": pension.contractual,
         "contribution_base": str(terms.fund.contribution_base),
+        **({"paid_share": terms.paid_share} if terms.fund.paid_month_only else {}),
     }
 
 
@@ -149,29 +158,41 @@ def enrolment_unknown(ctx: RunContext) -> bool:
     )
 
 
-def paid_month_paths(ctx: RunContext, event_inps_base: Decimal) -> frozenset[str]:
-    """Return the limitation path of a fund due on the pay of the month.
+def paid_share(ctx: RunContext, event_pay: Decimal) -> Decimal:
+    """Return the share of the pay of its month a regular run pays.
 
-    Previambiente art. 65 c. 8: no contribution "in caso di assenza non
-    retribuita per il mese"; with a paid absence it "è commisurato alla
-    retribuzione corrisposta".  A month without pay owes none; a month
-    paid in part (an unpaid absence, sickness, a partial month) traverses
-    :data:`PAID_MONTH_VARIANT`, a rule the engine does not compute.
+    Previambiente art. 65 c. 8: with a paid absence the contribution "è
+    commisurato alla retribuzione corrisposta": the gross of the pay chain
+    and what the events add or take away (``event_pay``), a sick day the
+    payslip pays, by the employer or as an advance of the INPS indemnity,
+    counted as paid (maintainer decision of 2026-12-06), so such a month
+    is paid in full.
 
     Returns:
-        The path when the worker is enrolled in such a fund and the regular
-        run pays part of its month, else nothing.
+        That pay over the gross of a fully employed regular month, from
+        zero to one; one without such a gross.
     """
-    terms = pension_terms(ctx)
-    paid = ctx.monthly_gross + event_inps_base
-    if terms is None or not terms.fund.paid_month_only or paid <= 0:
-        return frozenset()
-    sick = any(
-        isinstance(e, (SickLeaveEvent, SicknessEpisode)) for e in ctx.request.events
+    regular = ctx.regular_gross
+    if regular <= 0:
+        return _ONE
+    paid = ctx.monthly_gross + event_pay
+    return min(max(paid / regular, _ZERO), _ONE)
+
+
+def _paid_part(terms: PensionFundTerms, share: Decimal) -> PensionFundTerms:
+    """Return ``terms`` with the base and the fixed amount in ``share``.
+
+    Returns:
+        A copy whose conventional base and fixed amount of an enrolled
+        worker are taken in ``share``, the fixed amount rounded to cents.
+    """
+    base = terms.conventional_base
+    return replace(
+        terms,
+        paid_share=share,
+        conventional_base=None if base is None else base * share,
+        enrolled_monthly=money(terms.enrolled_monthly * share),
     )
-    if not (sick or event_inps_base < 0 or ctx.proration.partial):
-        return frozenset()
-    return frozenset({f"{ctx.contract.ccnl.meta.ccnl_id}/{PAID_MONTH_VARIANT}"})
 
 
 def pension_unresolved(ctx: RunContext) -> bool:

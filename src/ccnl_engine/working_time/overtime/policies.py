@@ -40,7 +40,7 @@ from ccnl_engine.working_time.event_kinds import OvertimeKind
 from ccnl_engine.working_time.models import TimeSupplementKind, WorkKind
 from ccnl_engine.working_time.overtime.decisions import CCNL_BAND_APPLIED, band_decision
 from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
-from ccnl_engine.working_time.overtime.weekly import weekly_rate
+from ccnl_engine.working_time.overtime.weekly import tier_position, weekly_rate
 
 if TYPE_CHECKING:
     from ccnl_engine.event.facade import OvertimeEvent
@@ -200,6 +200,7 @@ def _has_threshold(band: OvertimeBand) -> bool:
     return (
         band.hour_threshold_per_day is not None
         or band.hour_threshold_per_week is not None
+        or band.hour_threshold_per_year is not None
     )
 
 
@@ -227,8 +228,9 @@ def resolve_overtime_rate(
     band, supplement = (None, None) if base is None else base
     if event.multiplier is not None:
         return OvertimeRate(event.multiplier, False, band, supplement, tiers)
-    if event.weekly_hours_before is not None and matching:
-        multiplier, slices = weekly_rate(event, matching)
+    position = tier_position(event, matching)
+    if position is not None:
+        multiplier, slices = weekly_rate(event, matching, position)
         daily = tuple((b, r) for b, r in tiers if b.hour_threshold_per_day is not None)
         return OvertimeRate(
             multiplier,
