@@ -149,6 +149,9 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
     "SecondLevelElement.levels": absence_is_fact("every level"),
     "SecondLevelElement.extra_months": absence_is_fact("paid on the extra months"),
     "SecondLevelElement.tfr_relevant": absence_is_fact("in the TFR base"),
+    "SecondLevelElement.apprenticeship_pct": absence_is_fact(
+        "paid in full to an apprentice"
+    ),
     "SecondLevelRate.valid_until": absence_is_fact("in force, no end"),
     "SecondLevelRate.levels": absence_is_fact("every level"),
     "SecondLevelRate.hours_paid_apart": absence_is_fact(

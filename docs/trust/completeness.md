@@ -19,7 +19,7 @@ shown for reference only, and
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 
-**Complete: 123/136 CCNLs**; complete except declared residuals: 0. Bundle: 68 weak rules, 75 open limitations (75 with a monetary impact), 6 declared residuals.
+**Complete: 123/136 CCNLs**; complete except declared residuals: 0. Bundle: 68 weak rules, 69 open limitations (69 with a monetary impact), 6 declared residuals.
 
 ## Declared window
 
@@ -122,7 +122,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [edilizia-ance-impiegati](../contracts/edilizia-ance-impiegati.md) | `edilizia` | production | — | 42 rows | 42 open requirements; 35 shared weak rules; 1 monetary limitation; 6 outside_input limitations; 2 non-native capabilities |
 | [edilizia-artigianato-cna](../contracts/edilizia-artigianato-cna.md) | `edilizia` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [edilizia-cooperative-ancpl](../contracts/edilizia-cooperative-ancpl.md) | `edilizia` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
-| [edilizia-pmi-confapi-aniem](../contracts/edilizia-pmi-confapi-aniem.md) | `edilizia` | exploratory | — | 6 rows | 6 open requirements; 4 monetary limitations; 2 outside_input limitations; 7 non-native capabilities |
+| [edilizia-pmi-confapi-aniem](../contracts/edilizia-pmi-confapi-aniem.md) | `edilizia` | exploratory | — | 0 rows | 5 non-native capabilities |
 | [elettrico-elettricita-futura](../contracts/elettrico-elettricita-futura.md) | `energia-utilities` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [energia-petrolio-confindustria](../contracts/energia-petrolio-confindustria.md) | `energia-utilities` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [enti-ricerca-aran](../contracts/enti-ricerca-aran.md) | `pubblico-impiego` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |

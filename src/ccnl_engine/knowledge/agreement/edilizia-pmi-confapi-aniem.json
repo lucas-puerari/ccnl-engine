@@ -52,17 +52,9 @@
         "text": "HOURLY DIVISOR: 173, from Art. 25 CCNL: 'dividendo per 173 i valori minimi mensili'. Confirmed by official hourly rate column in FILLEA CGIL salary table."
       },
       {
-        "kind": "simplification",
-        "text": "ITS (Indennita' Territoriale di Settore) not modelled: varies by province/region. National table footnote: 'A questa Tabella occorre aggiungere l'ITS che varia da territorio a territorio'. The national tabular minimum does not include ITS.",
+        "kind": "info",
         "capability": "territorial_supplement",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "territorial_sector_allowance",
-          "applies_when": {
-            "trigger": "owed"
-          },
-          "remediation": "Model the ITS with a fact naming the province, or take it as a second-level element, then remove this limitation."
-        }
+        "text": "INDENNITÀ TERRITORIALE DI SETTORE (Art. 24 point 3, Art. 26, Art. 27): provincial, set by the territorial agreements of the Associazioni ANIEM, of which the bundle holds no table. The employer states it as a territorial SecondLevelElement with code 'its', monthly = the hourly amount x 173 (Art. 11), for the levels of the operai, apprenticeship_pct true: paid on the hours worked, in the base of the 4.95% and of the 18.5% (include_territorial), of the sick pay of Art. 26 and of the injury treatment of Art. 27 (base_allowances 'its'), in the TFR base. Caller input by the general criterion of 2026-12-06 (rare or provincial data through the closest existing input)."
       },
       {
         "kind": "info",
@@ -70,96 +62,33 @@
         "text": "CASSA EDILE: the operai are paid by the hour (Art. 11 and Art. 24: the monthly elements over 173 times PeriodFacts.ordinary_hours_worked) with the 4.95% riposi annui of Art. 5 in cash and the 18.5% of Art. 18 (8.50% ferie, 10% gratifica natalizia) as a gross earning accrued with the Edilcassa, 14.20% of the base withheld from the net pay (Allegato E); both on the Art. 24 point 4 elements of the hours worked and of the paid holidays (8 hours each, Art. 17), and on the normal hours of the sick and injury days within the comporto at the Allegato E rates (parameters.hourly_pay). A month without any hour worked accrues the gross less its real contributions and taxes (Allegato E point 4). The operai take 12 monthly payments; the provincial Edilcassa contributions are stated by the employer."
       },
       {
-        "kind": "simplification",
-        "text": "The Art. 65 loyalty award is paid on the hire anniversary after twenty years, but non-disciplinary dismissal pro rata (whole-month twelfths since the last award) is not calculated on a termination run.",
+        "kind": "info",
         "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "impiegati_premio_fedelta",
-          "applies_when": {
-            "worker_categories": [
-              "impiegato",
-              "quadro"
-            ],
-            "run_kinds": [
-              "termination"
-            ],
-            "seniority_months_from": 240
-          },
-          "remediation": "Calculate the full-month twelfths due on non-disciplinary dismissal after entitlement."
-        }
+        "text": "PREMIO DI FEDELTÀ (Art. 65, PDF p. 96): one month of the Art. 45 items 1-14 each year after twenty uninterrupted years, on the hire anniversary; on a dismissal not for disciplinary reasons after the first award, the whole months since the last award in twelfths (parameters.loyalty_premium.dismissal_pro_rata)."
       },
       {
-        "kind": "simplification",
-        "text": "SENIORITY: Art. 49 (testo armonizzato 15/04/2025, p. 87) gives the scatti to 'L'impiegato' only, by category; the operai accrue the Anzianità professionale edile of Art. 29 (p. 64) through the Fondo Unico APE, out of an employer contribution 'nella misura stabilita per ciascuna circoscrizione territoriale'. The engine pays no scatti to a worker stated as operaio (seniority excluded_categories); the territorial APE contribution is not modelled, a run of levels 1-4 that does not state the category still pays the Art. 49 amounts, and level 1 has no Art. 49 amount (8.22 of the Impiegati 4a is used). Level 1 holds the impiegati di 4ª categoria di primo impiego: art. 49 (p. 87) gives 'Impiegati 4ª 8,22', the amount modelled for level 1 (filleacgil copy sha256 25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba).",
+        "kind": "info",
         "capability": "seniority",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "operai_seniority_ape",
-          "applies_when": {
-            "trigger": "outside_input",
-            "levels": [
-              "1",
-              "2",
-              "3",
-              "4"
-            ],
-            "worker_categories": [
-              "operaio"
-            ]
-          },
-          "remediation": "Add the territorial APE contribution (Fondo Unico APE) of the worker's circoscrizione as an employer cost."
-        }
+        "text": "SENIORITY: Art. 49 (p. 87) gives the scatti to 'L'impiegato' only; the operai accrue the Anzianità professionale edile of Art. 29 (p. 64) through the Fondo Unico APE, out of an employer contribution 'nella misura stabilita per ciascuna circoscrizione territoriale'. The engine pays no scatti to a worker stated as operaio (seniority excluded_categories). The APE contribution is an employer contribution to the provincial Edilcassa at the territorial rate: a territorial fund the employer states with BilateralFundEvent (bilateral_funds), like the other provincial Edilcassa contributions, as for edilizia-cooperative-ancpl. A run of levels 1-4 that does not state the category pays the impiegato scatti; level 1 takes the 8.22 of the Impiegati 4a (art. 49)."
       },
       {
-        "kind": "simplification",
-        "text": "EVR (Elemento Variabile della Retribuzione): conditional, company/territory-specific bonus. Not modelled.",
+        "kind": "info",
         "capability": "territorial_supplement",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "provincial_evr",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Add the provincial EVR as an input."
-        }
+        "text": "EVR (Art. 12 and Art. 39, PDF pp. 35 and 76): provincial, verified on the company indicators, and 'non costituisce base di calcolo per nessun altro istituto contrattuale e retributivo, ivi compreso il trattamento di fine rapporto'. The bundle holds no ANIEM territorial table: the employer states it as a SecondLevelElement of a company agreement (so it joins no percentage base, include_company false) with extra_months false, tfr_relevant false and apprenticeship_pct true (Art. 94 G). Caller input by the general criterion of 2026-12-06."
       },
       {
         "kind": "info",
         "text": "INPS: reuses 2026-edilizia.json (the edilizia rates by employer size and worker category). Cassa Edile ~18.5% contribution is separate and not included in INPS rates (review of 2026-10-30)"
       },
       {
-        "kind": "simplification",
-        "text": "SIMPLIFICATION: Apprenticeship destination conflicts. Art. G defines 4 operai groups and 3 impiegati bands. Engine tracks use disjoint destination_levels: level '2' -> gruppo_4 (36m); level '3' -> gruppo_3 (48m, ref=L2); levels '4'/'5' -> gruppo_2 (51m, ref=L3); levels '6'/'7' -> gruppo_1 (60m, ref=L3). Level '1' has no apprenticeship track (manual labor). Operai gruppo_3 (also exits at level '2', 48m) not modelled separately.",
+        "kind": "info",
         "capability": "base_salary",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "operai_gruppo_3_track_merged",
-          "applies_when": {
-            "contract_types": [
-              "apprentice"
-            ],
-            "levels": [
-              "2"
-            ]
-          },
-          "remediation": "Model the operai gruppo 3 track (48 months, exit at level 2) separately and select it by track name."
-        }
+        "text": "APPRENTICESHIP TRACKS (Art. 94 F-H, PDF pp. 163-164): operai 4th group 36 months to level 2 (gruppo_4, the default of level 2); operai 3rd group 48 months to level 2 (gruppo_3_operai, paid when Apprentice.track names it, since both reach level 2); impiegati of level 3 take the 3rd group (gruppo_3_impiegati_3), levels 4-5 the 2nd group and levels 6-7 the 1st group, on the level 3 elements. Level 1 has no apprenticeship."
       },
       {
-        "kind": "simplification",
-        "text": "SIMPLIFICATION: Apprentice base per Art. G includes ITS and EVR alongside paga_base + contingenza. Engine covers only paga_base + contingenza; apprentice gross is understated where ITS applies.",
+        "kind": "info",
         "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "apprentice_its_evr_missing",
-          "applies_when": {
-            "contract_types": [
-              "apprentice"
-            ]
-          },
-          "remediation": "Add ITS and EVR to the apprentice base of Art. G."
-        }
+        "text": "APPRENTICE BASE (Art. 94 G, PDF p. 164): 'La retribuzione dell’apprendista è determinata mediante l’applicazione delle percentuali sottoindicate sul minimo di paga, indennità di contingenza, indennità territoriale di settore. E.V.R. e percentuale per i riposi annui'. The ITS and the EVR are in the apprentice base though Art. 39 keeps the EVR out of every other institute: Art. 94 G prevails (maintainer decision of 2026-12-07). The engine applies the percentage to the minimo and the contingenza; the ITS and the EVR the employer states (SecondLevelElement, apprenticeship_pct true) take the same percentage."
       },
       {
         "kind": "source",
@@ -211,9 +140,9 @@
           },
           "page": "96",
           "section": "Art. 65, Loyalty premium",
-          "quote": "All’impiegato in servizio quando abbia presso la stessa azienda o gruppo aziendale (intendendosi per tale il complesso industriale facente capo alla stessa società) una anzianità ininterrotta ed effettiva di servizio di vent’anni, va corrisposto, annualmente, un premio di fedeltà pari ad una mensilità degli elementi di cui ai nn. dall’1 al 14 dell’art. 45. Non si computano nei venti anni di servizio ininterrotto ed effettivo le anzianità convenzionali di carattere militare, combattentistiche e simili. Il pagamento del premio deve essere effettuato nella ricorrenza della data di assunzione in servizio dell’impiegato."
+          "quote": "All’impiegato in servizio quando abbia presso la stessa azienda o gruppo aziendale (intendendosi per tale il complesso industriale facente capo alla stessa società) una anzianità ininterrotta ed effettiva di servizio di vent’anni, va corrisposto, annualmente, un premio di fedeltà pari ad una mensilità degli elementi di cui ai nn. dall’1 al 14 dell’art. 45. Non si computano nei venti anni di servizio ininterrotto ed effettivo le anzianità convenzionali di carattere militare, combattentistiche e simili. Il pagamento del premio deve essere effettuato nella ricorrenza della data di assunzione in servizio dell’impiegato. L’impiegato che, avendo già maturato il diritto al premio, venga licenziato non per motivi disciplinari, ha diritto a tanti dodicesimi del premio stesso quanti sono i mesi interi di servizio prestato dall’epoca della maturazione del precedente premio."
         },
-        "transformation": "Twenty uninterrupted actual years (excluding conventional military, combatant and similar seniority) from the caller's uninterrupted actual service start, defaulting to the hire date; payment on the hire anniversary. The run-chain monthly pay approximates Art. 45 items 1–14; no termination pro rata. In the TFR base (art. 72: 'premio annuo e premio di fedeltà').",
+        "transformation": "Twenty uninterrupted actual years (excluding conventional military, combatant and similar seniority) from the caller's uninterrupted actual service start, defaulting to the hire date; payment on the hire anniversary. The run-chain monthly pay approximates Art. 45 items 1–14; on a dismissal not for disciplinary reasons after the first award, the whole months since the last award in twelfths (dismissal_pro_rata). In the TFR base (art. 72: 'premio annuo e premio di fedeltà').",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -221,9 +150,10 @@
           "verification_status": "verified",
           "verified_by": "claude-opus-5-5",
           "verified_at": "2026-11-09T21:30:44Z",
-          "review_id": "2026-11-09-ai-loyalty-service-aniem"
+          "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-apprentices"
         }
-      }
+      },
+      "dismissal_pro_rata": true
     },
     "hourly_divisor": {
       "periods": [
@@ -984,6 +914,89 @@
           "percentage": "1.00"
         }
       ]
+    },
+    {
+      "type": "percentage",
+      "name": "gruppo_3_operai",
+      "destination_levels": [
+        "2"
+      ],
+      "reference_level": "2",
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 6,
+          "percentage": "0.74"
+        },
+        {
+          "months_from": 6,
+          "months_until": 12,
+          "percentage": "0.76"
+        },
+        {
+          "months_from": 12,
+          "months_until": 18,
+          "percentage": "0.79"
+        },
+        {
+          "months_from": 18,
+          "months_until": 24,
+          "percentage": "0.79"
+        },
+        {
+          "months_from": 24,
+          "months_until": 30,
+          "percentage": "0.86"
+        },
+        {
+          "months_from": 30,
+          "months_until": 36,
+          "percentage": "0.86"
+        },
+        {
+          "months_from": 36,
+          "months_until": 42,
+          "percentage": "0.91"
+        },
+        {
+          "months_from": 42,
+          "months_until": 48,
+          "percentage": "0.96"
+        },
+        {
+          "months_from": 48,
+          "months_until": null,
+          "percentage": "1.00"
+        }
+      ],
+      "named_only": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "published_on": "2025-04-15",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          },
+          "page": "163-164",
+          "section": "Art. 94 F, G, H Apprendistato professionalizzante",
+          "quote": "3° Gruppo Lavorazioni esecutive di carattere tradizionale ed a medio contenuto professionale, quali ad esempio muratore, verniciatore, imbianchino, pavimentatore, palchettista, piastrellista, linoleista, moquettista, selciatore, lastricatore. Durata: 48 mesi. [...] Gruppi I sem. II sem. III sem. IV sem. V sem. VI sem. VII sem. VIII sem. IX sem. X sem. [...] 3° 74 76 79 79 86 86 91 96 - - [...] gli apprendisti operai del 3° e 4° gruppo saranno inquadrati"
+        },
+        "transformation": "The operai of the 3rd group (muratore, verniciatore, piastrellista...) reach level 2 after 48 months, eight semesters at 74, 76, 79, 79, 86, 86, 91, 96% of the level 2 elements; level 2 is also the destination of the 4th group (36 months, the default track), so the 3rd group is paid when the caller names it (Apprentice.track 'gruppo_3_operai', from the qualification of the contract).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T21:00:00Z",
+          "effective_from": "2025-04-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T21:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-apprentices"
+        }
+      }
     },
     {
       "type": "percentage",
@@ -2262,7 +2275,7 @@
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
     "verification_status": "verified",
-    "source_hash": "2091f3900a2b01b369153aa23970ea37644252a4a0e003444bd701f72fd870d7",
+    "source_hash": "80576caa55f2b028423fbe0703151adb49bcba2bd87941c710ae8df2c39d5bf7",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -2721,7 +2734,8 @@
         "carenza_min_days": 6,
         "hourly_employer_integration": {
           "base_allowances": [
-            "CONTINGENZA"
+            "CONTINGENZA",
+            "its"
           ],
           "weekly_days": 6,
           "standard_weekly_hours": "40",
@@ -2783,7 +2797,7 @@
             "section": "Art. 26 Trattamento in caso di malattia",
             "quote": "In caso di malattia, l’operaio non in prova ha diritto alla conservazione del posto per un periodo di 270 giorni consecutivi, senza interruzione dell’anzianità. L’operaio con un’anzianità superiore a tre anni e mezzo ha diritto alla conservazione del posto per un periodo di 365 giorni consecutivi, senza interruzione dell’anzianità. Nel caso di più malattie o ricadute nella stessa malattia, l’operaio ha diritto alla conservazione del posto per un periodo massimo complessivo di nove mesi nell’arco di 20 mesi consecutivi. L’operaio con un’anzianità superiore a tre anni e mezzo ha diritto alla conservazione del posto per un periodo massimo complessivo di 12 mesi nell’arco di 24 mesi consecutivi. [...] a) per il 1°, 2° e 3° giorno nel caso la malattia superi 6 giorni: 0,5495; b) per il 1°, 2° e 3° giorno nel caso la malattia superi 12 giorni: 1,0495; c) dal 4° al 20° giorno, per le giornate indennizzate dall’INPS: 0,3795; d) dal 21° al 180° giorno, per le giornate indennizzate dall’INPS: 0,1565; e) dal 181° giorno al compimento del 365° giorno, per le sole giornate non indennizzate dall’INPS: 0,5495. [...] Il trattamento economico giornaliero, come sopra determinato è corrisposto dall’impresa all’operaio per sei giorni la settimana escluse le festività."
           },
-          "transformation": "The operai paid by the hour: the employer pays, six days a week without the holidays, the hourly minimo and ex contingenza (the indennità territoriale di settore is provincial, no table of it is bundled) times one sixth of the weekly hours, times 0.5495 or 1.0495 for the first three days of an illness of more than 6 or 12 days, 0.3795 for days 4-20 and 0.1565 for days 21-180 the INPS pays, 0.5495 for days 181-365; the INPS indemnity is apart. Job kept 270 days for one illness, 365 above three and a half years (comporto_bands, from 42 months as the windows); several illnesses 274 days (nine months) in 20 months, 365 in 24 (comporto_windows). The relapse the INPS recognises follows the INPS for the coefficients (the chain of the episode).",
+          "transformation": "The operai paid by the hour: the employer pays, six days a week without the holidays, the hourly minimo, ex contingenza and the indennità territoriale di settore the employer states (element 'its') times one sixth of the weekly hours, times 0.5495 or 1.0495 for the first three days of an illness of more than 6 or 12 days, 0.3795 for days 4-20 and 0.1565 for days 21-180 the INPS pays, 0.5495 for days 181-365; the INPS indemnity is apart. Job kept 270 days for one illness, 365 above three and a half years (comporto_bands, from 42 months as the windows); several illnesses 274 days (nine months) in 20 months, 365 in 24 (comporto_windows). The relapse the INPS recognises follows the INPS for the coefficients (the chain of the episode).",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -3058,7 +3072,8 @@
       "injury": {
         "hourly_integration": {
           "base_allowances": [
-            "CONTINGENZA"
+            "CONTINGENZA",
+            "its"
           ],
           "standard_weekly_hours": "40",
           "week_days": 7,
@@ -3088,7 +3103,7 @@
             "section": "Art. 27 Trattamento in caso di infortunio sul lavoro o malattia professionale",
             "quote": "Durante l’assenza dal lavoro per infortunio o malattia professionale, l’impresa, entro i limiti della conservazione del posto di cui al presente articolo, è tenuta anche per gli infortuni sul lavoro e le malattie professionali in corso, a erogare mensilmente all’operaio non in prova un trattamento economico giornaliero pari all’importo che risulta moltiplicando le quote orarie sottoindicate della retribuzione costituita dal minimo di paga base, dall’indennità territoriale di settore e dall’ex indennità di contingenza, per il numero delle ore corrispondente alla divisione per sette dell’orario contrattuale settimanale in vigore nella circoscrizione durante l’assenza per infortunio o malattia professionale. [...] a) dal 1° giorno successivo al giorno dell’infortunio o alla data di inizio della malattia professionale e fino al 90° giorno di assenza: 0,2538; b) dal 91° giorno in poi: 0,0574. [...] Il trattamento economico giornaliero come sopra determinato è corrisposto dall’impresa all’operaio per tutte le giornate indennizzate dall’INAIL, comprese le domeniche."
           },
-          "transformation": "Each calendar day of the inability, Sundays and holidays included, from day 1 after the injury (the injury day is 0) to day 90 at 0.2538 and from day 91 at 0.0574 of the hourly base (minimo and contingenza over the hourly divisor) times the weekly hours over seven: the contracted weekly hours of a part-time worker, else 40. Paid to the operai paid by the hour, beside the statutory waiting period and the INAIL indemnity, which INAIL pays to the worker. The indennità territoriale di settore is provincial and the bundle holds no table of it for this CCNL: the base takes the minimo and the contingenza.",
+          "transformation": "Each calendar day of the inability, Sundays and holidays included, from day 1 after the injury (the injury day is 0) to day 90 at 0.2538 and from day 91 at 0.0574 of the hourly base (minimo and contingenza over the hourly divisor) times the weekly hours over seven: the contracted weekly hours of a part-time worker, else 40. Paid to the operai paid by the hour, beside the statutory waiting period and the INAIL indemnity, which INAIL pays to the worker. The indennità territoriale di settore is provincial: the base takes the element 'its' the employer states.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -3509,6 +3524,31 @@
         "checked": [
           "work_rules.sickness_rules",
           "work_rules.sickness_rules_by_category"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-apprentices",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The apprenticeship tracks and the apprentice base (Art. 94 F, G, H) against the text of 15 April 2025 (text layer).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          }
+        ],
+        "findings": [
+          "The operai of the 3rd group, who reach level 2 after 48 months, were paid by the 36-month track of the 4th group: they now have their own track, named by the caller.",
+          "The ITS and the EVR are in the apprentice base (maintainer decision of 2026-12-07: Art. 94 G prevails over Art. 39): the elements the employer states take the apprentice percentage.",
+          "The premio di fedeltà was not paid pro rata on a non-disciplinary dismissal: the whole months since the last award are now paid in twelfths (Art. 65)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "apprenticeship",
+          "coverage.notes",
+          "parameters.loyalty_premium"
         ]
       }
     ],

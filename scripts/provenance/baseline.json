@@ -328,14 +328,6 @@
       "edilizia-ance/provincial_evr_company_verification",
       "edilizia-ance/provincial_travel_and_meal_conditions"
     ],
-    "agreement/edilizia-pmi-confapi-aniem.json": [
-      "edilizia-pmi-confapi-aniem/apprentice_its_evr_missing",
-      "edilizia-pmi-confapi-aniem/impiegati_premio_fedelta",
-      "edilizia-pmi-confapi-aniem/operai_gruppo_3_track_merged",
-      "edilizia-pmi-confapi-aniem/operai_seniority_ape",
-      "edilizia-pmi-confapi-aniem/provincial_evr",
-      "edilizia-pmi-confapi-aniem/territorial_sector_allowance"
-    ],
     "agreement/marittimi-industria-armatoriale.json": [
       "marittimi-industria-armatoriale/una_tantum_2024_2025"
     ],
