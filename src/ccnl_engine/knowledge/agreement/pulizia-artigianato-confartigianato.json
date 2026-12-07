@@ -52,7 +52,7 @@
     "notes": [
       {
         "kind": "info",
-        "text": "Salary model: CONGLOBATO. Contingenza=0 e EDR=0 conglobati dal 1.10.2014. Confermato da ilccnl.it luglio 2026: Paga Base 1693.84 | Contingenza 0 | Terzo Elemento 0 | Totale 1693.84 per livello 1."
+        "text": "Salary model: CONGLOBATO. Contingenza and EDR conglobated into the tabellare from 1 October 2014 (CCNL 18 settembre 2014, art. 35). The monthly pay of a level is the tabellare plus the indennità speciale of art. 37 (IND_SPECIALE), plus the quadri allowance at level 1."
       },
       {
         "kind": "info",
@@ -64,7 +64,7 @@
       },
       {
         "kind": "info",
-        "text": "Seniority: 5 scatti biennali (cadence_months=24, maximum_count=5). Importi mensili da PDF 2022: 1=30.47, 2=26.85, 3S=23.76, 3=21.17, 4=18.59, 5=17.04, 6=15.49 EUR. Il rinnovo dic 2025 estende gli scatti agli apprendisti dal 1.1.2026."
+        "text": "Seniority: 5 biennial increments (art. 39, CCNL 18 settembre 2014, PDF p. 22): 1=30.47, 2=26.85, 3S=23.76, 3=21.17, 4=18.59, 5=17.04, 6=15.49 EUR. The renewal of December 2025 extends the increments to the apprentices from 1 January 2026."
       },
       {
         "kind": "info",
@@ -72,7 +72,7 @@
       },
       {
         "kind": "info",
-        "text": "Reproportioning: tranche_Li = round(tranche_L5 * round(Dec2024_Li/Dec2024_L5, 4), 2). Nessuna tabella parametri ufficiali per livello nel contratto. Ratios: 1=1.2736, 2=1.1675, 3S=1.1316, 3=1.0928, 4=1.0331, 5=1.0000, 6=0.9633."
+        "text": "Reproportioning: the tranches of the renewal of 2025 are printed for every level. The 2022 tranches, printed for level 5 only, are reparametrised on the whole increase of each level between the signed tables of 1 March 2017 and 31 December 2025 (see the provenance of each tabellare)."
       },
       {
         "kind": "info",
@@ -107,11 +107,11 @@
       },
       {
         "kind": "info",
-        "text": "Fonte 2022 PDF: ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf — verificata e scaricata il 2026-09-12. Tranches Nov 2022 — Dec 2024 da questo documento."
+        "text": "Fonte 2022 PDF: ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf (sha256 037e5a83...): the tranches of level 5 from November 2022 to December 2024 and the indennità speciale of level 5."
       },
       {
         "kind": "info",
-        "text": "Fonte accordo rinnovo 2025 (Confartigianato, 17 dic 2025): URL non raggiungibile il 2026-09-12. Tranches Jan 2026 — Dec 2029 verificate incrociatamente con kitech CodiceCateg=83 (Jul 2026, tutti e 7 i livelli, match al centesimo) e ilccnl.it Jul 2026 (L1: Paga Base=Totale=1693.84). Accesso originale: 2026-09-12."
+        "text": "Fonte accordo rinnovo 2025 (17 dicembre 2025, informaimpresa.it, sha256 4bef34ed...): the tabellare of every level at 31 December 2025 and the tranches from January 2026 to December 2029, read on the scanned pages."
       },
       {
         "kind": "info",
@@ -5466,7 +5466,7 @@
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
     "verification_status": "unverified",
     "published_at": "2026-09-12",
-    "source_hash": "29e3e90bf24785f18ac3371c59132e829c688af325fa410c8f4f0fdfe742c8d5",
+    "source_hash": "c198c2203862b029a64a891cfc44e718b3503d12977ae08d04ef3f7f999926ba",
     "source_type": "commercial_secondary"
   },
   "work_rules": {

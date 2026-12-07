@@ -292,17 +292,17 @@ Each simplification below is a model limitation of the registry. An open limitat
 | https://www.informaimpresa.it/wp-content/uploads/2025/12/Rinnovo-CCNL-servizi-di-pulizie_17.12.2025.pdf | tabella_retributiva | 2025-12-17 | [↗](https://www.informaimpresa.it/wp-content/uploads/2025/12/Rinnovo-CCNL-servizi-di-pulizie_17.12.2025.pdf) |
 
 ??? note "Coverage notes"
-    Salary model: CONGLOBATO. Contingenza=0 e EDR=0 conglobati dal 1.10.2014. Confermato da ilccnl.it luglio 2026: Paga Base 1693.84 | Contingenza 0 | Terzo Elemento 0 | Totale 1693.84 per livello 1.
+    Salary model: CONGLOBATO. Contingenza and EDR conglobated into the tabellare from 1 October 2014 (CCNL 18 settembre 2014, art. 35). The monthly pay of a level is the tabellare plus the indennità speciale of art. 37 (IND_SPECIALE), plus the quadri allowance at level 1.
     
     hourly_divisor: 173 — da sezione PARAMETRI E COEFFICIENTI CONTRATTUALI PDF 2022: 'Divisore orario 173, orario 40 ore su 5 giorni'.
     
     additional_months: 13 (tredicesima, entro 20 dicembre). Quattordicesima non prevista: PDF 2022 sezione parametri: 'Altre mensilità aggiuntive: non previste'.
     
-    Seniority: 5 scatti biennali (cadence_months=24, maximum_count=5). Importi mensili da PDF 2022: 1=30.47, 2=26.85, 3S=23.76, 3=21.17, 4=18.59, 5=17.04, 6=15.49 EUR. Il rinnovo dic 2025 estende gli scatti agli apprendisti dal 1.1.2026.
+    Seniority: 5 biennial increments (art. 39, CCNL 18 settembre 2014, PDF p. 22): 1=30.47, 2=26.85, 3S=23.76, 3=21.17, 4=18.59, 5=17.04, 6=15.49 EUR. The renewal of December 2025 extends the increments to the apprentices from 1 January 2026.
     
     Identità CCNL K521: tabella Dec 2024 (PDF direzionelavoro.it 2022) + tranches rinnovo 2025 (Confartigianato) → tabella lug 2026 verificata su tutti e 7 i livelli con kitech CodiceCateg=83 (match al centesimo). Contratto Conflavoro PMI/Fesica Confsal del 26.7.2024 è un CCNL separato non confederale e non corrisponderebbe a questa struttura. FILCAMS dic 2025: livello 1 a regime (dic 2029) = 1884.88 EUR — confermato (ratio Dec2024_L1/Dec2024_L5 a 4 dec = 1.2736).
     
-    Reproportioning: tranche_Li = round(tranche_L5 * round(Dec2024_Li/Dec2024_L5, 4), 2). Nessuna tabella parametri ufficiali per livello nel contratto. Ratios: 1=1.2736, 2=1.1675, 3S=1.1316, 3=1.0928, 4=1.0331, 5=1.0000, 6=0.9633.
+    Reproportioning: the tranches of the renewal of 2025 are printed for every level. The 2022 tranches, printed for level 5 only, are reparametrised on the whole increase of each level between the signed tables of 1 March 2017 and 31 December 2025 (see the provenance of each tabellare).
     
     Gap 2025: il vecchio CCNL scadeva 31.12.2024; il nuovo decorre economicamente dal 1.1.2026. La serie salariale ha un periodo senza aggiornamento 1.12.2024–31.12.2025 (valore costante). Dec 2029 incluso: accordo rinnovo indica esplicitamente il 7° scatto.
     
@@ -316,9 +316,9 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     APPRENTICE INPS RATES (artigianato): 10% of L. 296/2006 art. 1 c. 773 plus the 1.61% NASpI and integrativo, 11.61% for the employer (3.11% and 4.61% in the first two years of a firm up to 9 employees) and 5.84% for the worker. The 0.91 reduction of the artisan employers does not apply to apprentices: 'sul contributo per gli apprendisti non trovano applicazione le riduzioni del cuneo contributivo di cui alle leggi n. 388/2000 e n. 266/2005' (INPS circ. 140/2012 par. 3.3, https://servizi2.inps.it/servizi/Bussola/VisualizzaDoc.aspx?sVirtualURL=/Circolari/Circolare%20numero%20140%20del%2014-12-2012.htm, sha256 67d04317e66825fdb2cf6aa0b3106e644d76461e3e6ec17cd456b307948701a7). The wage-integration contribution of the sector is the FSBA, paid outside INPS (F24, code EBNA), not part of the INPS employer rate.
     
-    Fonte 2022 PDF: ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf — verificata e scaricata il 2026-09-12. Tranches Nov 2022 — Dec 2024 da questo documento.
+    Fonte 2022 PDF: ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf (sha256 037e5a83...): the tranches of level 5 from November 2022 to December 2024 and the indennità speciale of level 5.
     
-    Fonte accordo rinnovo 2025 (Confartigianato, 17 dic 2025): URL non raggiungibile il 2026-09-12. Tranches Jan 2026 — Dec 2029 verificate incrociatamente con kitech CodiceCateg=83 (Jul 2026, tutti e 7 i livelli, match al centesimo) e ilccnl.it Jul 2026 (L1: Paga Base=Totale=1693.84). Accesso originale: 2026-09-12.
+    Fonte accordo rinnovo 2025 (17 dicembre 2025, informaimpresa.it, sha256 4bef34ed...): the tabellare of every level at 31 December 2025 and the tranches from January 2026 to December 2029, read on the scanned pages.
     
     APPRENTICESHIP TRACKS: a level with several candidate tracks (L5: tracks 1 and 3; L4: 3 and 4; L3: 2 and 4) raises OutOfScopeError ambiguous_track unless Apprentice.track names the track: the engine no longer takes the first match (review of 2026-10-30).
     
