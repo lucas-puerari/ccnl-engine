@@ -132,3 +132,47 @@ def test_monthly_payments_by_category(
     ccnl = with_category_months(load_ccnl(_CCNL), category)
 
     assert ccnl.parameters.additional_months.value_at(date(2026, 3, 1)) == months
+
+
+def _november(
+    level: str, category: WorkerCategory, hours: Decimal | None
+) -> PeriodResult:
+    employment = Employment(
+        ccnl_id=_CCNL,
+        level_code=level,
+        category=category,
+        seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
+        pension_fund=NoPensionFund(),
+        contract_type=Permanent(),
+        roles=frozenset(),
+    )
+    return regular_period(
+        employment=employment,
+        month=11,
+        current_year=employment_only(),
+        ordinary_hours_worked=None if hours is None else ContributableHours(hours),
+    )
+
+
+def test_impiegato_is_paid_the_sunday_holiday_and_the_fourth_of_november() -> None:
+    """1 November 2026 is a Sunday: Art. 61 and Art. 47 B pay 1/25 each.
+
+    2,218.96 + 50.19 + 534.28 + 10.33 = 2,813.76; / 25 = 112.55.
+    """
+    result = _november("7", WorkerCategory.IMPIEGATO, None)
+
+    assert _item(result, "sunday_holiday_") == Decimal("112.55")
+    assert _item(result, "ex_november_fourth_") == Decimal("112.55")
+    assert not result.limitations
+
+
+def test_operaio_paid_by_the_hour_takes_no_sunday_quota() -> None:
+    """Art. 20: the holidays of the operai are the hours of their treatment."""
+    result = _november("3", WorkerCategory.OPERAIO, Decimal(160))
+
+    assert not [
+        i
+        for i in result.pay_items
+        if i.item_id.startswith(("sunday_holiday_", "ex_november_fourth_"))
+    ]
+    assert not result.limitations

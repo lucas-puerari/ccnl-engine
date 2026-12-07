@@ -32,10 +32,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, sickness |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | sickness |
 
-3 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -83,6 +83,8 @@ territoriale di settore, E.v.r. e percentuale per i riposi annui spettante al la
 | 2026-12-06 | claude-opus-5-5 (ai) | The INPS rates of the artigianato employees item by item against the statutes, the INPS tables of 2007 and the INPS circulars 140/2012, 70/2023 and 3/2006. | confirmed | INPS RATES (artigianato, contribution/2026/artigianato.json): sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2, ARTIGIANATO and ARTIGIANATO EDILE) and 2013 (Tabella 4.1), whose continuity to 2026 is the maintainer decision of 2026-12-05, and derived item by item from the statutes by maintainer decision of 2026-12-06: IVS 33.00 (23.81 employer, 9.19 worker), NASpI 1.31 + 0.30 less the 0.91 exemption = 0.40 + 0.30 (L. 92/2012 art. 2 c. 25-26, INPS circ. 140/2012 'Artigianato'), Fondo di garanzia TFR 0.20 (D.Lgs. 80/1992 art. 4, INPS circ. 70/2023), CUAF 0.43 and maternità 0.46 taken to zero by the exemptions of L. 388/2000 art. 120 and L. 266/2005 art. 1 c. 361-362, malattia 2.22 for the operai: employer 26.93 operai, 24.71 impiegati. The CIGO of the edili (4.70 operai, 1.70 impiegati, INPS circ. 76/2022) is added through meta.cigo_activities. Resting only on the derivation: the IVS split, the gross CUAF 0.43, the maternità 0.46 and the malattia 2.22. |
 | 2026-12-07 | claude-opus-5-5 (ai) | Whether the FSBA applies to an artisan construction employer, which pays the CIGO of the edili. | corrected | An employer of the construction activity paid both the CIGO of the edili (4.70% operai, 1.70% impiegati) and the FSBA (0.60%, 1.00% above 15). Art. 10 c. 1 lett. m puts 'imprese industriali e artigiane dell'edilizia e affini' under the CIGO; art. 26 c. 1 sets up the funds 'per i settori che non rientrano nell'ambito di applicazione del Titolo I' and art. 27 is its alternative for the artigianato: the run now drops the fund for an activity of meta.cigo_activities.<br>Above 15 employees such an employer, covered by no fund, owes the CIGS (art. 20 c. 3-bis: 'datori di lavoro non coperti dai fondi di cui agli articoli 26, 27 e 40 e che [...] abbiano occupato mediamente più di quindici dipendenti'), 0.90% with 0.30% on the worker (art. 23 c. 1-bis), absent from the artigianato tables: now added. Apprentices keep the CIGO only. |
 | 2026-12-07 | claude-opus-5-5 (ai) | Operai and impiegati of the artisan construction text: the hourly pay of the operai with the 4.95% and the 18.5% Cassa Edile accrual, the monthly payments by category, the hourly base and the overtime bands by category, against the signed text of 20 May 2025. | corrected | additional_months was an assumed 13 for every worker: the impiegati are owed 14 (Art. 63 tredicesima, Art. 64 premio annuo), the operai 12 with the ferie and the gratifica natalizia in the 18.5% of Art. 21.<br>The operai were paid by the month without the 4.95% riposi annui (Art. 7) and the 18.5% Cassa Edile accrual (Art. 21, net 14.20% of Allegato B): now paid by the hour like edilizia-ance.<br>The overtime bands (25% day, 50% night, 50% holiday, from a web page) were wrong: Art. 22 pays the operai 35%, 40% at night, 55% on holidays and 70% at night on holidays, Art. 57 the impiegati 35%, 47%, 55% and 70%.<br>The hourly base of the supplements took the scatti and the EDR: Art. 57 lists Art. 48 items 1-4, 7 and 8, without the scatti (item 6), and neither article lists the EDR. |
+| 2026-12-07 | claude-opus-5-5 (ai) | The anniversary of a hire on 29 February for the premio fedeltà of Art. 65. | confirmed | The CCNL is silent; art. 2963 c.c., to which art. 1187 c.c. sends the terms of the obligations, ends a term on the last day of a month that lacks the day: 28 February, the earlier payment, as the engine already does (maintainer decision of 2026-12-07 (general criterion: worker-favourable reading)). |
+| 2026-12-07 | claude-opus-5-5 (ai) | The holidays falling on a Sunday and 4 November, impiegati and operai. | corrected | The file had no clause for the holidays on a Sunday: Art. 61 pays the impiegati 1/25 of the monthly pay for each holiday of lett. b) and c) on a Sunday, Art. 47 lett. B 1/25 in November for 4 November.<br>The operai paid by the hour are paid each holiday as hours (Art. 20: 8 hours 'a norma di legge', on a Sunday too in the worker-favourable reading; maintainer decision of 2026-12-07 (general criterion: worker-favourable reading)): the engine no longer adds the Sunday quota of the monthly pay on top of the hours of the holiday treatment. |
 
 ## Salary table
 
@@ -147,13 +149,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `sickness` applies; category in operaio.
 
     **Remediation:** Accrue the Art. 21 percentage on the normal hours of the sick and injury days within the comporto, at the Allegato B rates.
-
-!!! warning "edilizia-artigianato-cna/loyalty_service_count · base_salary · impact yes · unsourced"
-    Art. 65 does not specify the anniversary of a hire on 29 February in a common year; the engine uses 28 February.
-
-    **Applies when:** `base_salary` applies; the run takes the engine code path.
-
-    **Remediation:** Source the anniversary rule for a 29 February hire before changing the fallback.
 
 !!! warning "edilizia-artigianato-cna/sickness_pay_bands · sickness · impact yes · open"
     SICKNESS OF THE IMPIEGATI (Art. 66, scanned PDF p. 76): the comporto of one illness is 6 months up to 2 years of seniority and 12 above 6 years, while point 2) (2 to 6 years) states no number of months; pay is in full for 6 months, then 50% (2 to 6 years) or 75% for 3 months and 50% (above 6 years), and the relapse sums with the episode it continues. The engine keeps 180 days for one illness, applies the windows of several illnesses and pays every day of the comporto in full.
@@ -316,13 +311,6 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: art. 21 c. 4 TUIR (Normattiva, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art21!vig=, sha256 aafc3e5d5cd7254c7eb52e74051e86f1243b3a7b3cbadcd951daf7bc5e113fc6): 'Gli aventi diritto agli arretrati devono dichiarare al soggetto che li corrisponde l'ammontare delle detrazioni fruite per ciascuno degli anni cui si riferiscono'. The deductions are a fact the worker declares: ArrearsEvent.unused_deductions, and PriorYearTaxFacts.arrears_unused_deductions for the una tantum the engine pays as arrears; unstated, the run carries the missing-fact issue arrears_unused_deductions_unknown. Read on 2026-11-14.
 
-!!! warning "sunday_holiday_ccnl_clause · sunday_holiday · impact yes · open"
-    L. 260/1949 art. 5 pays the workers with a fixed salary a further daily quota only for the civil holidays (25 April, 1 May, 2 June) falling on a Sunday; the other holidays of art. 2 (1 January, 6 January, Easter Monday, 15 August, 4 October, 1 November, 8 December, 25 and 26 December) give it only by CCNL clause, and the payment of 4 November is a CCNL institute. A run of a month with such a holiday on a Sunday, in a CCNL whose clause is not sourced (work_rules.sunday_holidays), pays the statutory holidays only; a public employment is paid as a private one (art. 5 names the "Stato, enti pubblici e datori privati").
-
-    **Applies when:** `sunday_holiday` applies; the run takes the engine code path.
-
-    **Remediation:** Source the CCNL clause on the holidays falling on a Sunday and record it as work_rules.sunday_holidays.
-
 !!! note "pension_extra_deduction_first_employed · pension_fund_contribution · impact unknown · resolved"
     A worker first employed after D.Lgs. 252/2005 came into force may deduct, in the twenty years after the fifth year of membership, the contributions above the annual cap within the room the first five years left, up to half the annual cap (art. 8 c. 6). The withholding agent applies it (AdE circ. 70/E/2007: the employer excludes the deductible contributions from the income of the ritenute): the worker states the deduction of the year as PensionFundEnrolment.extra_deduction, and contributions above the cap left with none stated carry the missing fact extra_deduction.
 
@@ -361,6 +349,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     Apprenticeship specialistico tracks (Allegato D, verbale 05/09/2023, Art. 9): 1 Sp (54m, livelli 4-5): 0-12=78%, 12-24=80%, 24-36=86%, 36-42=91%, 42-54=96%. 3 Sp (42m, livello 3): 0-12=78%, 12-24=80%, 24-36=86%, 36-42=91%. SIMPLIFICATION: 2 Sp (45m, livelli 3-4): last 8th sem.=3m (not 6m) to reach 45m (the exact boundary of the last period is not published in textual form by any secondary source; total duration of 45m is confirmed). Source: studiodalmaschio.it; fareapprendistato.it; cdltorino.it.
     
     APPRENTICE INPS RATES (artigianato): 10% of L. 296/2006 art. 1 c. 773 plus the 1.61% NASpI and integrativo, 11.61% for the employer (3.11% and 4.61% in the first two years of a firm up to 9 employees) and 5.84% for the worker. The 0.91 reduction of the artisan employers does not apply to apprentices: 'sul contributo per gli apprendisti non trovano applicazione le riduzioni del cuneo contributivo di cui alle leggi n. 388/2000 e n. 266/2005' (INPS circ. 140/2012 par. 3.3, https://servizi2.inps.it/servizi/Bussola/VisualizzaDoc.aspx?sVirtualURL=/Circolari/Circolare%20numero%20140%20del%2014-12-2012.htm, sha256 67d04317e66825fdb2cf6aa0b3106e644d76461e3e6ec17cd456b307948701a7). The wage-integration contribution of the sector is the FSBA, paid outside INPS (F24, code EBNA), not part of the INPS employer rate.
+    
+    PREMIO FEDELTÀ OF A HIRE ON 29 FEBRUARY: Art. 65 (PDF p. 93) pays the premio 'nella ricorrenza della data di assunzione in servizio dell’impiegato' and does not say when that falls in a common year. The engine pays it on 28 February: art. 2963 c.c. ('Se nel mese di scadenza manca tale giorno, il termine si compie con l'ultimo giorno dello stesso mese', Normattiva page sha256 538cecb65f66f35e66d6f4a6d2db89f6fac0ef0cd96b4be3a3947869fe879da7), to which art. 1187 c.c. sends the terms of the obligations, ends a term in months on the last day of the month that lacks the day; it is also the earlier payment (maintainer decision of 2026-12-07 (general criterion: worker-favourable reading)).
     
     COMPORTO OF SEVERAL ILLNESSES, OPERAI (Operai, malattia (CNEL 224212, scanned), PDF p. 44, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224212, sha256 2f0ed6307013f33074f2febb7bebb48911882c1d026590cdf1384c0b8bf0ee95): 'Nel caso di più malattie o ricadute nella stessa malattia, l'operaio ha diritto alla conservazione del posto per un periodo massimo complessivo di nove mesi nell'arco di 20 mesi consecutivi. L'operaio con un'anzianità superiore a tre anni e mezzo ha diritto alla conservazione del posto per un periodo massimo complessivo di 12 mesi nell'arco di 24 mesi consecutivi.' Modelled for the operai (sickness_rules_by_category.operaio, the base rule with the windows): 274 days within 20 months, 365 within 24 above 42 months of seniority. The impiegati keep the base rule: their 9, 12 and 15 months within 30 months by seniority and their pay steps are not modelled (engine limitation sickness_cumulation_window).
     

@@ -166,30 +166,9 @@
         "text": "APPRENTICE INPS RATES (artigianato): 10% of L. 296/2006 art. 1 c. 773 plus the 1.61% NASpI and integrativo, 11.61% for the employer (3.11% and 4.61% in the first two years of a firm up to 9 employees) and 5.84% for the worker. The 0.91 reduction of the artisan employers does not apply to apprentices: 'sul contributo per gli apprendisti non trovano applicazione le riduzioni del cuneo contributivo di cui alle leggi n. 388/2000 e n. 266/2005' (INPS circ. 140/2012 par. 3.3, https://servizi2.inps.it/servizi/Bussola/VisualizzaDoc.aspx?sVirtualURL=/Circolari/Circolare%20numero%20140%20del%2014-12-2012.htm, sha256 67d04317e66825fdb2cf6aa0b3106e644d76461e3e6ec17cd456b307948701a7). The wage-integration contribution of the sector is the FSBA, paid outside INPS (F24, code EBNA), not part of the INPS employer rate."
       },
       {
-        "kind": "simplification",
-        "text": "Art. 65 does not specify the anniversary of a hire on 29 February in a common year; the engine uses 28 February.",
+        "kind": "info",
         "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "loyalty_service_count",
-          "applies_when": {
-            "trigger": "path"
-          },
-          "remediation": "Source the anniversary rule for a 29 February hire before changing the fallback.",
-          "status": "unsourced",
-          "searched": [
-            {
-              "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
-              "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94",
-              "title": "PDF p. 93 (stampata p. 80), art. 65."
-            },
-            {
-              "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2026/01/20251222_CCNL_web.pdf",
-              "sha256": "df6317b0b0054363ea554d724fb49a291b8079128f83bd8ca5904434d1b3d664",
-              "title": "PDF p. 93 (stampata p. 80), art. 65: identico testo contrattuale, senza disciplina del 29 febbraio."
-            }
-          ]
-        }
+        "text": "PREMIO FEDELTÀ OF A HIRE ON 29 FEBRUARY: Art. 65 (PDF p. 93) pays the premio 'nella ricorrenza della data di assunzione in servizio dell’impiegato' and does not say when that falls in a common year. The engine pays it on 28 February: art. 2963 c.c. ('Se nel mese di scadenza manca tale giorno, il termine si compie con l'ultimo giorno dello stesso mese', Normattiva page sha256 538cecb65f66f35e66d6f4a6d2db89f6fac0ef0cd96b4be3a3947869fe879da7), to which art. 1187 c.c. sends the terms of the obligations, ends a term in months on the last day of the month that lacks the day; it is also the earlier payment (maintainer decision of 2026-12-07 (general criterion: worker-favourable reading))."
       },
       {
         "kind": "info",
@@ -2892,7 +2871,7 @@
     "effective_until": "2028-09-30",
     "source": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/",
     "verification_status": "unverified",
-    "source_hash": "e2c35b39e8053c87efec8f3bd33387413bacf43afe98f060d96043c5b0eeb641",
+    "source_hash": "508c4c91c12f27653a68d9662efe505d61c44107b234a90746fb326965c0e071",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3909,6 +3888,80 @@
         },
         "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 df6317b0b0054363ea554d724fb49a291b8079128f83bd8ca5904434d1b3d664)."
       }
+    },
+    "sunday_holidays": {
+      "holidays": [
+        "01-01",
+        "01-06",
+        "easter_monday",
+        "04-25",
+        "05-01",
+        "06-02",
+        "08-15",
+        "11-01",
+        "12-08",
+        "12-25",
+        "12-26",
+        "patron"
+      ],
+      "divisor": "25",
+      "ex_november_fourth": {
+        "month": 11,
+        "hours": "1",
+        "hourly_divisor": "25",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+              "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+              "kind": "associazione",
+              "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+              "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+            },
+            "page": "84",
+            "section": "Art. 47 lett. B (impiegati)",
+            "quote": "In relazione alla festività nazionale del 4 novembre, soppressa dalla citata legge, agli impiegati per il mese di novembre è dovuto, in aggiunta alla normale retribuzione mensile 1/25 della retribuzione stessa."
+          },
+          "transformation": "The impiegati are paid 1/25 of the monthly pay with the pay of November for 4 November, whatever day it falls on: one hour of a divisor of 25.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-07T14:00:00Z",
+            "effective_from": "2025-05-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-07T14:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-07-ai-edilizia-artigianato-cna-sunday-holidays"
+          }
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+            "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          },
+          "page": "90-91",
+          "section": "Art. 61 Giorni festivi e riposo settimanale (impiegati)",
+          "quote": "b) le festività nazionali del 25 aprile, 1° maggio e 2 giugno; [...] In caso di coincidenza con la domenica di una delle festività di cui alle lettere B) e C), agli impiegati è dovuto in aggiunta alla normale retribuzione l’importo di una quota giornaliera della retribuzione di fatto. Detto importo sarà determinato dividendo la retribuzione mensile per venticinque."
+        },
+        "transformation": "Impiegati and quadri: every holiday of lett. b) and c) of Art. 61 falling on a Sunday, the patron saint of the site or of the place of work included, pays a further 1/25 of the monthly retribuzione di fatto. The operai are paid by the hour: each holiday of Art. 20 point 3, on a Sunday too, is the 8 hours of the holiday treatment the run states (PeriodFacts.paid_holiday_days), with the 4.95% and the 18.5% on it; the 4 November of the operai (Art. 20, last comma: 8 hours) is stated the same way.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T14:00:00Z",
+          "effective_from": "2025-05-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T14:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-edilizia-artigianato-cna-sunday-holidays"
+        }
+      }
     }
   },
   "verification": {
@@ -4440,6 +4493,57 @@
           "work_rules.time_supplements.hourly_base_provenance",
           "work_rules.time_supplements.hourly_base_excluded",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-edilizia-artigianato-cna-loyalty-29-february",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The anniversary of a hire on 29 February for the premio fedeltà of Art. 65.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art2963",
+            "sha256": "538cecb65f66f35e66d6f4a6d2db89f6fac0ef0cd96b4be3a3947869fe879da7"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art1187",
+            "sha256": "718d442a22e3220d71d56021068ec5689a3721b1f489ed4ea63ecef8b93d5edc"
+          }
+        ],
+        "findings": [
+          "The CCNL is silent; art. 2963 c.c., to which art. 1187 c.c. sends the terms of the obligations, ends a term on the last day of a month that lacks the day: 28 February, the earlier payment, as the engine already does (maintainer decision of 2026-12-07 (general criterion: worker-favourable reading))."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.loyalty_service_count"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-edilizia-artigianato-cna-sunday-holidays",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The holidays falling on a Sunday and 4 November, impiegati and operai.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          }
+        ],
+        "findings": [
+          "The file had no clause for the holidays on a Sunday: Art. 61 pays the impiegati 1/25 of the monthly pay for each holiday of lett. b) and c) on a Sunday, Art. 47 lett. B 1/25 in November for 4 November.",
+          "The operai paid by the hour are paid each holiday as hours (Art. 20: 8 hours 'a norma di legge', on a Sunday too in the worker-favourable reading; maintainer decision of 2026-12-07 (general criterion: worker-favourable reading)): the engine no longer adds the Sunday quota of the monthly pay on top of the hours of the holiday treatment."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sunday_holidays"
         ]
       }
     ]
