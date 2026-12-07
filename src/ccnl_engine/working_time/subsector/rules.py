@@ -169,11 +169,20 @@ def with_subsector(
 def _check_level(ccnl: CCNL, subsector: str | None, level_code: str | None) -> None:
     """Raise when the level of the run exists only for other sub-sectors.
 
+    A level the stated sub-sector's table does not print
+    (``Level.absent_subsectors``) is rejected too.
+
     Raises:
         InvalidInputError: On ``EmployerProfile.subsector`` when no
             sub-sector is stated, on ``Employment.level_code`` when another is.
     """
     level = next((lv for lv in ccnl.levels if lv.code == level_code), None)
+    if level is not None and subsector in level.absent_subsectors:
+        msg = f"level {level.code!r} of {ccnl.meta.ccnl_id} is not in the table "
+        msg += f"of the sub-sector {subsector!r}"
+        raise InvalidInputError(
+            msg, field="Employment.level_code", feature="employer_facts"
+        )
     if level is None or not level.subsectors or subsector in level.subsectors:
         return
     only = f"level {level.code!r} of {ccnl.meta.ccnl_id} exists only for the "
@@ -220,8 +229,9 @@ def _with_sector_rules(
     """Return the CCNL with the seniority, apprenticeship and rules of the sub-sector.
 
     Tessile-moda artigianato art. 67-68: own increments and apprenticeship
-    tables replace the CCNL's; Vetro art. 28: the lampade e display quadri
-    and impiegati take their own daily quota (``absence_rules_by_category``).
+    tables replace the CCNL's, the track of every sector kept; Vetro art. 28:
+    the lampade e display quadri and impiegati take their own daily quota
+    (``absence_rules_by_category``).
 
     Returns:
         The CCNL, unchanged when neither depends on the sub-sector.
@@ -229,7 +239,9 @@ def _with_sector_rules(
     parameters = ccnl.parameters
     own = parameters.seniority_increments_by_subsector.get(subsector or "")
     named = [t for t in ccnl.apprenticeship if subsector in t.subsectors]
-    tracks = tuple(named or [t for t in ccnl.apprenticeship if not t.subsectors])
+    plain = [t for t in ccnl.apprenticeship if not t.subsectors]
+    everywhere = [t for t in plain if getattr(t, "named_only", False)]
+    tracks = tuple([*named, *everywhere] if named else plain)
     work = ccnl.work_rules
     rules = None if work is None else work.subsector_rules.get(subsector or "")
     if own is None and rules is None and tracks == ccnl.apprenticeship:

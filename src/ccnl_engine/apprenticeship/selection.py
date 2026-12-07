@@ -82,7 +82,8 @@ def select_track(
     """Return the track the apprentice to ``level`` is paid by.
 
     A named track must cover the level; otherwise the one track of the
-    level, the apprentice's area, contract term and category.
+    level, the apprentice's area, contract term and category, leaving out
+    the tracks paid only when named.
 
     Returns:
         The track.
@@ -109,7 +110,12 @@ def select_track(
                 remediation=remediation,
             )
         return track
-    candidates = of_area(ccnl, ccnl.apprenticeship_tracks_for(level.code), employment)
+    unnamed = [
+        t
+        for t in ccnl.apprenticeship_tracks_for(level.code)
+        if not getattr(t, "named_only", False)
+    ]
+    candidates = of_area(ccnl, unnamed, employment)
     candidates = of_contract(ccnl, candidates, employment, category)
     if len(candidates) == 1:
         return candidates[0]

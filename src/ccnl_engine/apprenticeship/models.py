@@ -112,7 +112,11 @@ class ApprenticeshipPercentage(BaseModel):
     pays every group as a percentage of level 2 or 3).  ``objective_one``
     marks the track of the apprentices working in an Objective 1 area
     (``Apprentice.objective_one_area``): a CCNL with such a track pays its
-    other tracks outside those areas.
+    other tracks outside those areas.  ``named_only`` marks a track paid only
+    when ``Apprentice.track`` names it, kept in every sub-sector when it
+    names none (Tessile-moda artigianato art. 68 p. 6: "Per gli impiegati
+    amministrativi di tutti i settori la durata massima è a fissata in 3
+    anni"); the other tracks are chosen without it.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -124,6 +128,7 @@ class ApprenticeshipPercentage(BaseModel):
     reference_level: str | None = None
     subsectors: tuple[str, ...] = ()
     objective_one: bool = False
+    named_only: bool = False
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")

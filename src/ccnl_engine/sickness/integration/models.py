@@ -69,6 +69,15 @@ class SicknessCumulation(BaseModel):
             CCNL says so.
         hospital_excluded_from_counts: Whether hospital days are excluded
             from both the rolling sick-pay count and the comporto count.
+        convalescence_max_days: Days of the certified continuous
+            convalescence after a hospital stay
+            (``SicknessEpisode.convalescence``) left out of both counts with
+            the stays, from the first day of each convalescence (Assaeroporti
+            G34 point 6: 120); ``None`` leaves none out.
+        disability_increase: Share by which the full-pay and comporto
+            limits grow for an episode of an attested disability
+            (``SeriousIllnessKind.ATTESTED_DISABILITY``; Assaeroporti G34
+            point 10: 0.30), the days rounded up; ``None`` for none.
         excluded_from_counts: The other absences both counts leave out, if
             the CCNL says so (Esercizi cinematografici art. 64).
         fixed_term_comporto_days: Comporto of a fixed-term worker, when the
@@ -110,6 +119,8 @@ class SicknessCumulation(BaseModel):
     serious_illness: SeriousIllnessRule | None = None
     hospital_comporto: HospitalComportoRule | None = None
     hospital_excluded_from_counts: bool = False
+    convalescence_max_days: int | None = Field(default=None, ge=1)
+    disability_increase: Decimal | None = Field(default=None, gt=0, le=1)
     excluded_from_counts: CountExclusions | None = None
     hospital_restart_day: int | None = Field(default=None, ge=1)
     fixed_term_comporto_days: int | None = Field(default=None, ge=1)

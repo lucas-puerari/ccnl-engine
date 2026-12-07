@@ -1,54 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "trasporto-aereo-assaeroporti",
-  "requirements": [
-    {
-      "id": "art_g6_reclassification",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "ART. G6 RECLASSIFICATION. A supplementary agreement of 23 March 2026 reportedly amended Art. G6 (professional classification). The amendment text was not retrieved; its effect on level codes and salary tables for as_of dates from 2026-03-01 onward is unverified. Hourly divisor taken from Art. G28 text; no official hourly-rate column available in the source for back-calculation cross-check.",
-      "calculation": "ccnl/trasporto-aereo-assaeroporti:coverage.notes",
-      "state": "unverified",
-      "remediation": "Retrieve the 23 March 2026 agreement and apply its effect on levels and salary tables.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "trasporto-aereo-assaeroporti/art_g6_reclassification"
-        ]
-      }
-    },
-    {
-      "id": "role_conditional_allowances",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "DAILY PRESENCE ALLOWANCES. Artt. G24-G26 pay the sourced rates per stated presence day in regular runs, selected by shift, airport-distance and company-absorption role facts. Art. G24 also contributes to holiday pay from 1 July 2025, but the engine does not yet calculate its holiday-day portion; the daily rate is not paid for those absent days. The amount of the existing company shift allowance that absorbs G25 at SEA and Aeroporto Friuli Venezia Giulia is not stated by this source and is not paid. The G20 one-off of July 2025 precedes the engine window; G27 cash handling and G37 ter DPI are already role allowances.",
-      "calculation": "ccnl/trasporto-aereo-assaeroporti:coverage.notes",
-      "state": "absent",
-      "remediation": "Compute the G24 holiday-day pay for leave taken from July 2025 and source the existing company shift allowance where G25 is absorbed; the regular-run actual-presence daily rates are modelled.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "trasporto-aereo-assaeroporti/role_conditional_allowances"
-        ]
-      }
-    },
-    {
-      "id": "sickness_hospital_and_serious_illness",
-      "institute": "sickness",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "SICKNESS (G34 points 6 and 9-10): hospital days are excluded from both counts and documented oncological illness, multiple sclerosis and muscular dystrophy have triple the overall limit. Certified continuous convalescence after admission (up to 120 days overall) is still counted because its certification and interval are not modelled. The 30% increase for absences attributable to a previously certified disability is not modelled.",
-      "calculation": "ccnl/trasporto-aereo-assaeroporti:coverage.notes",
-      "state": "absent",
-      "remediation": "Add certified continuous post-admission convalescence dates with the 120-day overall cap and documented disability-attributable absence with prior certification for the 30% increase.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "trasporto-aereo-assaeroporti/sickness_hospital_and_serious_illness"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }
