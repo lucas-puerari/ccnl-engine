@@ -24,19 +24,21 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.leave.accrual.ramp import ramp_factor
 from ccnl_engine.leave.types import LeaveBucket
 
 if TYPE_CHECKING:
     from ccnl_engine.employment.period.inputs import EmploymentPeriod
+    from ccnl_engine.leave.accrual.patron import PatronDay
     from ccnl_engine.leave.balance.models import LeaveAccount
     from ccnl_engine.leave.models import LeaveRules
-    from ccnl_engine.leave.permit.models import NewHireRamp, PermitRules, RampStep
+    from ccnl_engine.leave.permit.models import PermitRules
     from ccnl_engine.leave.types import MonthCredit
 
 __all__ = ["AccrualFacts", "MonthService", "accrue_month", "month_service"]
 
 _ZERO = Decimal(0)
-_ONE = Decimal(1)
+_TWELVE = Decimal(12)
 
 
 @dataclass(frozen=True)
@@ -89,6 +91,8 @@ class AccrualFacts:
             reimpiego).
         seasonal_term: Whether the contract is a seasonal or peak fixed term
             (Pubblici esercizi artt. 89-90), ``None`` when not known.
+        patron: The patron day of an employer that replaced that holiday
+            with permits, ``None`` when it keeps the holiday.
     """
 
     year: int
@@ -105,6 +109,7 @@ class AccrualFacts:
     roles: frozenset[str] | None = None
     entry_pay: bool = False
     seasonal_term: bool | None = False
+    patron: PatronDay | None = None
 
     @property
     def last_day(self) -> date:
@@ -194,8 +199,12 @@ def _permit(permit: PermitRules, facts: AccrualFacts) -> tuple[Decimal, bool]:
 
     Returns:
         The yearly hours of the employer size, times the share of a new
-        hire and the part-time ratio, when the month is credited.
+        hire and the part-time ratio of a bucket counted in hours, when the
+        month is credited; the hours of a year at once on the patron day of
+        a bucket accrued then.
     """
+    if permit.patron_day:
+        return _patron(permit, facts)
     credited, exact = _credit(permit.month_credit, facts.service)
     hours = permit.hours_for(
         facts.headcount,
@@ -220,63 +229,29 @@ def _permit(permit: PermitRules, facts: AccrualFacts) -> tuple[Decimal, bool]:
         if not item.paid_with_thirteenth
     ):
         exact = False
-    ramp = permit.ramp
-    months = facts.months_since_hire()
-    if facts.entry_pay and permit.entry_ramp:
-        hours *= _step_share(permit.entry_ramp, months)
-        exact = exact and months is not None
-    elif ramp is not None and _ramp_applies(ramp, facts):
-        if facts.hired_on is None or months is None:
-            hours *= ramp.steps[0].share
-            exact = False
-        else:
-            share = ramp.share(facts.hired_on, _ramp_months(ramp, facts, months))
-            hours *= share
-            unknown = ramp.seasonal_terms_excluded and facts.seasonal_term is None
-            exact = exact and not (unknown and share < _ONE)
-    if facts.part_time_ratio is not None:
+    share, known = ramp_factor(permit, facts, facts.months_since_hire())
+    hours *= share
+    exact = exact and known
+    if facts.part_time_ratio is not None and permit.bucket.unit == "hours":
         hours *= facts.part_time_ratio
     return (hours if credited else _ZERO), exact
 
 
-def _ramp_applies(ramp: NewHireRamp, facts: AccrualFacts) -> bool:
-    """Return whether the new-hire ramp reaches the worker of ``facts``.
-
-    Pubblici esercizi art. 114 c. 5: the ramp "si applica anche ai contratti
-    a tempo determinato ad esclusione dei contratti [...] di cui
-    all'articolo 89 e [...] all'articolo 90".
+def _patron(permit: PermitRules, facts: AccrualFacts) -> tuple[Decimal, bool]:
+    """Return the twelfths the patron day accrues, and whether exact.
 
     Returns:
-        ``True`` for a ramp that covers the employer and does not spare a
-        seasonal or peak fixed term the worker is known to have.
+        Twelve twelfths of the yearly hours, times the part-time ratio, in
+        the month of the patron day; nothing in another month, inexactly
+        when the patron day is not stated.
     """
-    if not ramp.covers(facts.headcount, facts.subsector):
-        return False
-    return not (ramp.seasonal_terms_excluded and facts.seasonal_term)
-
-
-def _ramp_months(ramp: NewHireRamp, facts: AccrualFacts, months: int) -> int:
-    """Return the months of service the new-hire ramp reads (art. 114 c. 6).
-
-    Returns:
-        The months since the hire, or the recognised seniority
-        (``SeniorityFact``) when the ramp counts it and it is longer.
-    """
-    seniority = facts.seniority_months
-    if not ramp.sector_seniority or seniority is None:
-        return months
-    return max(months, seniority)
-
-
-def _step_share(steps: tuple[RampStep, ...], months: int | None) -> Decimal:
-    """Return the share of the last step ``months`` of service reached.
-
-    Returns:
-        The share of the first step when the months are not known.
-    """
-    if months is None:
-        return steps[0].share
-    return [s for s in steps if s.service_months_min <= months][-1].share
+    patron = facts.patron
+    if patron is None or patron.day is None:
+        return _ZERO, patron is None or patron.stated
+    hours = permit.hours_for(facts.headcount, day=facts.last_day) * _TWELVE
+    if facts.part_time_ratio is not None:
+        hours *= facts.part_time_ratio
+    return hours, True
 
 
 def accrue_month(
@@ -286,13 +261,18 @@ def accrue_month(
 
     Returns:
         The account with every bucket of ``rules`` credited for the month,
-        a bucket left at zero when the month does not accrue.
+        a bucket left at zero when the month does not accrue; the bucket
+        accrued on the patron day only for an employer that replaced it.
     """
     credited: list[tuple[LeaveBucket, tuple[Decimal, bool]]] = []
     ferie = _ferie(rules, facts)
     if ferie is not None:
         credited.append((LeaveBucket.FERIE, ferie))
-    credited.extend((p.bucket, _permit(p, facts)) for p in rules.permits)
+    credited.extend(
+        (p.bucket, _permit(p, facts))
+        for p in rules.permits
+        if not p.patron_day or facts.patron is not None
+    )
     for bucket, (twelfths, exact) in credited:
         account = account.credited(bucket, facts.year, twelfths, exact=exact)
     return account

@@ -67,6 +67,7 @@ def _context(
                             early_hours={},
                             dismissal_pro_rata=False,
                             manual_hours=None,
+                            base_allowances=None,
                             provenance=SimpleNamespace(
                                 location=SimpleNamespace(section="Art. 65")
                             ),
@@ -117,6 +118,7 @@ def test_historical_in_service_gate_and_monthly_manual_award() -> None:
             categories=(WorkerCategory.OPERAIO,),
             subsectors=(),
             manual_hours=None,
+            base_allowances=None,
             manual_monthly_pay=True,
             in_service_on=date(1997, 12, 22),
             levels=(),
@@ -282,6 +284,7 @@ def test_one_time_subsector_award(
         early_hours={},
         dismissal_pro_rata=False,
         manual_hours=Decimal(200),
+        base_allowances=None,
         hourly_divisor=None,
         provenance=SimpleNamespace(location=SimpleNamespace(section="Rule 25")),
     )
@@ -340,6 +343,7 @@ def test_manual_milestone_without_hourly_divisor_pays_nothing(
         early_hours={},
         dismissal_pro_rata=False,
         manual_hours=Decimal(200),
+        base_allowances=None,
         hourly_divisor=None,
     )
     ctx.contract.ccnl.parameters.hourly_divisor = SimpleNamespace(

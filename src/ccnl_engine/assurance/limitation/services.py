@@ -15,7 +15,6 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.assurance.ruleset.services import provisional_paths
 from ccnl_engine.capability.results import CapabilityScope
-from ccnl_engine.compensation.sunday_holiday.issues import patron_permit_paths
 from ccnl_engine.fund.contractual.rules import contractual_paths
 from ccnl_engine.fund.health.rules import partial_year_paths
 from ccnl_engine.limitation.scope.models import LimitationFacts
@@ -78,12 +77,7 @@ def run_limitations(
     Returns:
         The applicable limitations, each once.
     """
-    traversed = (
-        events.limitations
-        | provisional_paths(ctx)
-        | partial_year_paths(ctx)
-        | patron_permit_paths(ctx)
-    )
+    traversed = events.limitations | provisional_paths(ctx) | partial_year_paths(ctx)
     facts = limitation_facts(ctx, report, traversed)
     candidates = (*ctx.repo.load_engine_limitations(), *ctx.contract.ccnl.limitations)
     return tuple(

@@ -14,8 +14,8 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.loyalty.base import award_pay, counted_months
 from ccnl_engine.compensation.loyalty.models import LoyaltyPremium
-from ccnl_engine.compensation.sunday_holiday.rules import monthly_pay
 from ccnl_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
@@ -84,7 +84,7 @@ def _hourly_pay(ctx: RunContext, clause: LoyaltyPremium, day: date) -> Decimal |
         divisor = None if period is None else period.value
     if divisor is None:
         return None
-    return monthly_pay(ctx.regular_chain, frozenset()) / divisor
+    return award_pay(ctx.regular_chain, clause) / divisor
 
 
 def _award_amount(
@@ -99,7 +99,7 @@ def _award_amount(
     if ctx.worker_category is WorkerCategory.OPERAIO and hours is not None:
         hourly = _hourly_pay(ctx, clause, anniversary)
         return None if hourly is None else money(hours * hourly)
-    return money(clause.months * monthly_pay(ctx.regular_chain, frozenset()))
+    return money(clause.months * award_pay(ctx.regular_chain, clause))
 
 
 def _qualified_before(anniversary: date, qualifying_date: date) -> bool:
@@ -140,8 +140,9 @@ def _recognised_milestone(
         return False
     if period.ended_on is not None:
         last_day = min(last_day, period.ended_on)
-    threshold = clause.service_years * 12
-    return seniority.months_at(prior_day) < threshold <= seniority.months_at(last_day)
+    days = (prior_day, last_day)
+    before, after = (counted_months(seniority, clause, d) for d in days)
+    return before < clause.service_years * 12 <= after
 
 
 def _actual_anniversary(
@@ -181,7 +182,7 @@ def _award_anniversary(
     """
     month = ctx.request.period_id.month
     year = ctx.request.period_id.year
-    recognised = clause.service_basis == "recognised"
+    recognised = clause.service_basis != "actual"
     anniversary = period.started_on.replace(
         year=year,
         day=min(period.started_on.day, calendar.monthrange(year, month)[1]),
