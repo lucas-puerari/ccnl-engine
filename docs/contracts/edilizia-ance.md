@@ -34,9 +34,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, bilateral_funds, inps_employer, overtime, territorial_supplement |
+| **Limits of this contract** | base_salary, bilateral_funds, inps_employer, territorial_supplement |
 
-5 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+4 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -44,7 +44,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 47 verified / 7 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 49 verified / 7 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 👁 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -95,6 +95,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-07 | claude-opus-5-5 (ai) | The holidays of the operai falling on a Sunday (Art. 17) against the FILLEA text of 2010 (text layer). | corrected | A holiday on a Sunday had no CCNL clause: Art. 17 pays the 8 holiday hours on a Saturday or Sunday too, which the hours of the holidays the run states already pay. |
 | 2026-12-07 | claude-opus-5-5 (ai) | The trasferta (Art. 21, Art. 56) against the FILLEA text of 2010 (text layer). | corrected | The trasferta was left to the caller: the operai take 10% of the hourly elements for each hour worked away without an overnight stay, the impiegati 15% of the board and lodging. |
 | 2026-12-07 | claude-opus-5-5 (ai) | The conditions of the provincial EVR, mensa and trasporto (Art. 38, Art. 48, Art. 55) against the FILLEA text of 2010 and the Bari agreement of 10 January 2024 (text layer), and the site meal exemption of TUIR art. 51 c. 2 lett. c. | corrected | The EVR, mensa and trasporto were paid in full with no word of their conditions: they now carry a non-blocking notice and take the share the employer states (EmployerProfile.territorial_shares).<br>The mensa of a site worker was taxed in full: up to 5.29 EUR a day at the site now leaves the IRPEF and INPS bases. |
+| 2026-12-07 | claude-opus-5-5 (ai) | The part time of the operai (Art. 78) against the FILLEA text of 2010 (text layer). | corrected | The supplementary compensation of the operai entered neither the riposi, the Cassa Edile accrual nor the TFR: it now does, at 1.20 hours each.<br>The elastic and flexible clauses (20% and 10%) had no band. |
 
 ## Salary table
 
@@ -153,13 +154,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
     **Remediation:** Model the provincial split of the Cassa Edile accrual of Modena.
-
-!!! warning "edilizia-ance/part_time_supplementary_rate · overtime · impact yes · open"
-    PART-TIME SUPPLEMENTARY HOURS: Art. 78 pays horizontal part-time operai 20% on the direct hourly remuneration up to 40 weekly hours. OT_SUPPLEMENTARE applies only to operai; the engine does not apply its incidence to deferred pay, TFR or Cassa Edile accruals. For impiegati Art. 78 also sets 20%, but on different Art. 44 elements, all-inclusive and without TFR incidence; that base is not derived here. The 10% for flexible clauses is separate and not modelled.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Model the operai incidence on deferred pay, TFR and Cassa Edile accruals, and the distinct impiegati hourly base before resolving this note.
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
     The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, point 7.3 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
@@ -373,6 +367,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     SICKNESS (Art. 26, PDF pp. 50-51): the employer pays the hourly minimo, ex contingenza and provincial indennità territoriale di settore (excluding EDR) times one sixth of the contracted weekly hours, six days a week without holidays, at 0.5495 or 1.0495 for waiting days 1-3 of an illness of more than 6 or 12 days, 0.3795 for INPS days 4-20, 0.1565 for days 21-180, 0.5495 for days 181-365 without INPS. The 4.95% riposi on the waiting days of an illness of at most 6 days, the 18.5% Cassa Edile accrual (14.2% net) on every sick day within the comporto, and in a month without work the accrual net of its real withholdings (Allegato D point 4): parameters.hourly_pay absence bands.
     
     FIRST-LEVEL FAILED-TITLE EXTENSION (Art. 92, p. 6): for up to one year after failing the qualification, use the previous year's apprenticeship pay phase. Set Apprentice.failed_title_extension_start_month to the first month of the extension; leave it unset for ordinary or competence-consolidation pay.
+    
+    PART TIME (Art. 78, PDF pp. 105-106): the supplementary hours of a horizontal part-time worker up to 40 a week take 20% on top of the hour (OT_SUPPLEMENTARE, OvertimeKind.SUPPLEMENTARY). For the operai the compensation 'avrà incidenza su tutti gli istituti retributivi legali e contrattuali, indiretti e differiti, compresi le contribuzioni e gli accantonamenti in Cassa Edile': each supplementary hour counts 1.20 hours in the bases of the 4.95% riposi and of the 18.5% Cassa Edile accrual and its compensation enters the TFR (parameters.hourly_pay.supplementary_factor), the text prevailing on the normal hours of Art. 18. For the impiegati (edilizia-ance-impiegati) the 20% is on the Art. 44 elements 1-6, 8 and 9, all-inclusive and out of the TFR. Elastic clauses: 20% on the hours added (OT_ELASTICA_AUMENTO, elastica_aumento), flexible clauses 10% on the hours moved (OT_CLAUSOLA_FLESSIBILE, elastica_collocazione, premium only).
     
     EVR (Art. 12 and 38): paid from the edilizia-industria provincial table of PeriodFacts.work_province, per ordinary hour actually worked, outside every institute of the CCNL and the TFR ('non avrà incidenza sui singoli istituti retributivi previsti dal vigente contratto, ivi compreso il trattamento di fine rapporto'). The table amount is the territorial one, owed in full when both company indicators are equal or positive. Where the agreement pays the EVR once a year on the hours of the year before (Verona, Vicenza, Padova, Treviso, Rovigo: with the August pay; Venezia: April, March in 2025; Brescia: April and September; Parma: the EVR 2025 in four rate, June to September 2026; Udine: January to June summed in the June pay, then month by month), the table carries it as not owed (not_applicable) in the other months and as a missing gap in the payment month, so only that month is named unpriced; an EVR owed only from April to December (Reggio Emilia) is not owed from January to March. Bundled tables (knowledge/territorial/edilizia-industria): Alessandria; Ancona; Bari and Barletta-Andria-Trani (the comuni the Bari agreements name, not Margherita di Savoia, San Ferdinando di Puglia and Trinitapoli); Bergamo; Bologna; Brescia; Cagliari and Sud Sardegna (the tables name Cagliari, Carbonia-Iglesias and Medio Campidano; a comune of Sud Sardegna outside those former provinces is not told apart); Catania; Como (not Lecco, which the same Cassa covers with its own rates and no pay table found); Genova; Lecce; Milano, Lodi and Monza e Brianza; Modena; Napoli; Padova; Palermo; Parma; Perugia; Reggio Emilia; Roma; Rovigo; Salerno; Torino; Treviso; Udine; Varese; Venezia; Verona; Vicenza. A province with no table raises territorial_table_missing, an element of a table with no amount on the day (a missing gap, never zero) territorial_value_missing; an unstated province raises work_province_unknown.
     

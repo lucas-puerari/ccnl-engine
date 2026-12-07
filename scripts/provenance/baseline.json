@@ -185,8 +185,7 @@
     "agreement/edilizia-ance.json": [
       "edilizia-ance/cassa_edile_contribution_partial",
       "edilizia-ance/hardship_allowances",
-      "edilizia-ance/modena_accrual_split",
-      "edilizia-ance/part_time_supplementary_rate"
+      "edilizia-ance/modena_accrual_split"
     ],
     "agreement/marittimi-industria-armatoriale.json": [
       "marittimi-industria-armatoriale/una_tantum_2024_2025"
