@@ -42,7 +42,7 @@ def test_each_tranche_of_the_allegati(level: str, amounts: tuple[str, ...]) -> N
 
 
 def test_monthly_payment_gaps_are_declared() -> None:
-    """The open gaps of the payments by category: premio di fedeltà, Cassa Edile."""
+    """The open gap of the payments by category: the premio di fedeltà."""
     scopes = {
         note.limitation.variant: note.limitation.applies_when.worker_categories
         for note in _CCNL.coverage.notes
@@ -52,4 +52,4 @@ def test_monthly_payment_gaps_are_declared() -> None:
     employees = frozenset({"impiegato", "quadro"})
 
     assert scopes["impiegati_premio_fedelta"] == employees
-    assert scopes["cassa_edile_accruals_missing"] == frozenset({"operaio"})
+    assert "cassa_edile_accruals_missing" not in scopes

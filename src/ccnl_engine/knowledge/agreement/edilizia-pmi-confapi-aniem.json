@@ -65,19 +65,9 @@
         }
       },
       {
-        "kind": "simplification",
-        "text": "CASSA EDILE: the operai are owed the gratifica natalizia and the ferie as a 18.5% of the pay paid to the Edilcassa (Art. 16 and 18), not a tredicesima from the employer; the file pays them a direct 13th month, so the net, the employer cost and the Edilcassa contribution are all off.",
+        "kind": "info",
         "capability": "bilateral_funds",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "cassa_edile_accruals_missing",
-          "applies_when": {
-            "worker_categories": [
-              "operaio"
-            ]
-          },
-          "remediation": "Model the operai in a file of their own with 12 monthly payments and the 18.5% Edilcassa accrual, as edilizia-ance does."
-        }
+        "text": "CASSA EDILE: the operai are paid by the hour (Art. 11 and Art. 24: the monthly elements over 173 times PeriodFacts.ordinary_hours_worked) with the 4.95% riposi annui of Art. 5 in cash and the 18.5% of Art. 18 (8.50% ferie, 10% gratifica natalizia) as a gross earning accrued with the Edilcassa, 14.20% of the base withheld from the net pay (Allegato E); both on the Art. 24 point 4 elements of the hours worked and of the paid holidays (8 hours each, Art. 17), and on the normal hours of the sick and injury days within the comporto at the Allegato E rates (parameters.hourly_pay). A month without any hour worked accrues the gross less its real contributions and taxes (Allegato E point 4). The operai take 12 monthly payments; the provincial Edilcassa contributions are stated by the employer."
       },
       {
         "kind": "simplification",
@@ -190,38 +180,18 @@
         }
       },
       {
-        "kind": "simplification",
-        "text": "Art. 65 does not specify the anniversary of a hire on 29 February in a common year; the engine uses 28 February.",
+        "kind": "info",
         "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "loyalty_service_count",
-          "applies_when": {
-            "trigger": "path"
-          },
-          "remediation": "Source the anniversary rule for a 29 February hire before changing the fallback."
-        }
+        "text": "PREMIO DI FEDELTÀ OF A HIRE ON 29 FEBRUARY: Art. 65 (PDF p. 96) pays the premio 'nella ricorrenza della data di assunzione in servizio dell’impiegato' and does not say when that falls in a common year. The engine pays it on 28 February: art. 2963 c.c. ('Se nel mese di scadenza manca tale giorno, il termine si compie con l'ultimo giorno dello stesso mese', Normattiva page sha256 538cecb65f66f35e66d6f4a6d2db89f6fac0ef0cd96b4be3a3947869fe879da7), to which art. 1187 c.c. sends the terms of the obligations, ends a term in months on the last day of the month that lacks the day; it is also the earlier payment (maintainer decision of 2026-12-07 (general criterion: worker-favourable reading))."
       },
       {
         "kind": "info",
         "text": "COMPORTO OF SEVERAL ILLNESSES, OPERAI (Art. 26 (testo armonizzato 15 aprile 2025), PDF p. 60, https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf, sha256 25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba): 'Nel caso di più malattie o ricadute nella stessa malattia, l'operaio ha diritto alla conservazione del posto per un periodo massimo complessivo di nove mesi nell'arco di 20 mesi consecutivi. L'operaio con un'anzianità superiore a tre anni e mezzo ha diritto alla conservazione del posto per un periodo massimo complessivo di 12 mesi nell'arco di 24 mesi consecutivi.' Modelled for the operai (sickness_rules_by_category.operaio, the base rule with the windows): 274 days within 20 months, 365 within 24 above 42 months of seniority. The impiegati keep the base rule: their 9, 12 and 15 months within 30 months by seniority and their pay steps are not modelled (engine limitation sickness_cumulation_window)."
       },
       {
-        "kind": "simplification",
-        "text": "SICK PAY OF THE IMPIEGATI (Art. 66, PDF pp. 96-97): full pay for 6 months, then 50% for the next 3 (2 to 6 years of seniority) or 75% for 3 and 50% for 3 (above 6 years), and for the 3 additional months of several illnesses the first in full and the others at 50%; the engine pays every day of the comporto in full.",
+        "kind": "info",
         "capability": "sickness",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "sickness_pay_bands",
-          "applies_when": {
-            "trigger": "outside_input",
-            "worker_categories": [
-              "impiegato",
-              "quadro"
-            ]
-          },
-          "remediation": "Pay the 75% and 50% months of art. 66 by seniority after the first 6 months of sickness."
-        }
+        "text": "SICK PAY OF THE IMPIEGATI (Art. 66, PDF pp. 96-97): one illness 6 months in full, 9 months (3 at 50%) or 12 months (3 at 75%, 3 at 50%) by seniority; several illnesses 9, 12 or 15 months in 30, the first extra month in full and the others at 50% (work_rules.sickness_rules_by_category)."
       }
     ]
   },
@@ -269,11 +239,32 @@
         {
           "valid_from": "2025-04-01",
           "valid_until": null,
-          "value": "13",
+          "value": "14",
           "provenance": {
-            "status": "assumed",
-            "location": null,
-            "note": "Number of monthly payments read from the contract file; no clause is cited for it."
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+                "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                "published_on": "2025-04-15",
+                "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+              },
+              "page": "95",
+              "section": "Art. 63 Tredicesima mensilità; Art. 64 Premio annuo",
+              "quote": "Per l'anzianità di servizio maturata dal 1º luglio al 30 giugno dell'anno successivo è dovuto all'impiegato non in prova un premio annuo nella misura di una mensilità da computarsi sugli elementi di cui ai nn. dall'1 al 14 dell'art. 45."
+            },
+            "transformation": "A run that states no category takes the 14 monthly payments of the impiegati (tredicesima Art. 63 and premio annuo Art. 64); the operai take 12 (additional_months_by_category).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-08T07:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-08T07:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-08-ai-edilizia-pmi-premio-annuo"
+            }
           }
         }
       ]
@@ -638,6 +629,313 @@
             }
           }
         ]
+      },
+      "operaio": {
+        "periods": [
+          {
+            "valid_from": "2025-04-01",
+            "valid_until": null,
+            "value": "12",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+                  "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                  "published_on": "2025-04-15",
+                  "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+                },
+                "page": "42",
+                "section": "Art. 18 Accantonamenti presso l’Edilcassa",
+                "quote": "Il trattamento economico spettante agli operai per le ferie (art. 15) e per la gratifica natalizia (art. 16) è assolto dall’impresa con la corresponsione di una percentuale complessiva del 18,5% calcolata sugli elementi della retribuzione di cui al punto 4 dell’art. 24"
+              },
+              "transformation": "The operai take no tredicesima from the employer: the gratifica natalizia is the 10% of the 18.5% accrued with the Edilcassa (parameters.hourly_pay), so twelve monthly payments.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-07T21:00:00Z",
+                "effective_from": "2025-04-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-07T21:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-cassa-edile"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "hourly_pay": {
+      "categories": [
+        "operaio"
+      ],
+      "holiday_hours": "8",
+      "holiday_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "published_on": "2025-04-15",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          },
+          "page": "42",
+          "section": "Art. 17 Festività",
+          "quote": "Per le festività di cui al punto 3 il trattamento economico è corrisposto dall’impresa all’operaio, a norma di legge, nella misura di 8 ore dagli elementi della retribuzione di cui al punto 4 dell’art. 24. Sul trattamento predetto vanno computate tutte le contribuzioni dovute alla Edilcassa."
+        },
+        "transformation": "For each holiday of point 3 stated by the caller, pay eight hourly quotas of the Art. 24 point 4 elements apart from the hours worked; the 4.95% of Art. 5 and the 18.5% of Art. 18 are computed on this treatment too. Under part time the hours are proportioned like the hourly divisor. The 9 hours 30 minutes of the discontinuous workers on a 48-hour week are not modelled.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T21:00:00Z",
+          "effective_from": "2025-04-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T21:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-cassa-edile"
+        }
+      },
+      "percentages": [
+        {
+          "code": "RIPOSI_ANNUI",
+          "description": "Percentuale per i riposi annui (art. 5)",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": null,
+                "value": "0.0495"
+              }
+            ]
+          },
+          "base_allowances": [
+            "CONTINGENZA"
+          ],
+          "include_individual": true,
+          "include_territorial": true,
+          "settlement": "cash",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+                "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                "published_on": "2025-04-15",
+                "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+              },
+              "page": "30",
+              "section": "Art. 5 Orario di lavoro (riposi annui)",
+              "quote": "La percentuale per i riposi annui pari al 4,95% calcolata sugli elementi della retribuzione di cui al punto 4 dell’art. 24 è corrisposta alla scadenza di ciascun periodo di paga direttamente dall’impresa al lavoratore per tutte le ore di lavoro normale contrattuale di cui agli artt. 5 e 6 effettivamente prestate e sul trattamento economico delle festività di cui al punto 3, dell’art. 17."
+            },
+            "transformation": "4.95% in cash with each pay on the Art. 24 point 4 elements (minimo, ex contingenza, indennità territoriale di settore, the caposquadra supplement) of the hours worked and of the paid holidays.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "effective_from": "2025-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-cassa-edile"
+            }
+          },
+          "absence": {
+            "sickness": [
+              {
+                "day_from": 1,
+                "day_until": 4,
+                "rate": "0.0495",
+                "max_episode_days": 6
+              }
+            ],
+            "injury": [
+              {
+                "day_from": 0,
+                "day_until": 1,
+                "rate": "0.0495"
+              },
+              {
+                "day_from": 1,
+                "day_until": 4,
+                "rate": "0.0297"
+              }
+            ],
+            "standard_weekly_hours": "40",
+            "week_days": 5,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+                  "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                  "published_on": "2025-04-15",
+                  "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+                },
+                "page": "61, 63",
+                "section": "Art. 26 Trattamento in caso di malattia; Art. 27 Trattamento in caso di infortunio sul lavoro o di malattia professionale",
+                "quote": "Per i giorni di carenza in caso di assenza per malattia di durata non superiore a 6 giorni la percentuale per i riposi annui del 4,95%, di cui all’art. 5, è erogata per intero direttamente dall’impresa all’operaio. [...] Per il giorno dell’infortunio, la percentuale del 4,95% per i riposi annui di cui all’art. 5, è erogata per intero direttamente dall’impresa all’operaio. Per il 1°, il 2° e il 3° giorno successivi al giorno dell’infortunio o alla data di inizio della malattia professionale, tale percentuale è erogata nella misura del 60% (2,97%)."
+              },
+              "transformation": "The 4.95% of the Art. 5 base on the normal hours of the three carenza days of an illness of at most six days, and of the injury day; 2.97% on the three days after the injury; in cash with the pay.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-07T21:00:00Z",
+                "effective_from": "2025-04-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-07T21:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-cassa-edile"
+              }
+            }
+          }
+        },
+        {
+          "code": "CASSA_EDILE",
+          "description": "Accantonamento per ferie e gratifica natalizia presso la Edilcassa (art. 18, allegato E)",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": null,
+                "value": "0.185"
+              }
+            ]
+          },
+          "base_allowances": [
+            "CONTINGENZA"
+          ],
+          "include_individual": true,
+          "include_territorial": true,
+          "settlement": "cassa_edile",
+          "net_rate": {
+            "periods": [
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": null,
+                "value": "0.142"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+                "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                "published_on": "2025-04-15",
+                "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+              },
+              "page": "42, 193",
+              "section": "Art. 18 Accantonamenti presso l’Edilcassa; Allegato E points 1-2",
+              "quote": "Il trattamento economico spettante agli operai per le ferie (art. 15) e per la gratifica natalizia (art. 16) è assolto dall’impresa con la corresponsione di una percentuale complessiva del 18,5% calcolata sugli elementi della retribuzione di cui al punto 4 dell’art. 24, per tutte le ore di lavoro normale contrattuale di cui agli artt. 5 e 6 effettivamente prestate e sul trattamento economico per le festività di cui al punto 3 dell’art. 17. [...] Tali importi sono accantonati al netto delle ritenute di legge secondo il criterio convenzionale individuato nell’Allegato E al presente contratto. [...] L’importo che deve essere accantonato presso la Edilcassa è pari al 14,20% computato sulla stessa retribuzione lorda su cui si calcola la maggiorazione di cui all’art. 19."
+            },
+            "transformation": "18.5% of the Art. 24 point 4 base of the hours worked and of the paid holidays, a gross earning (8.50% ferie, 10% gratifica natalizia) in the INPS, IRPEF and TFR bases, accrued with the Edilcassa; 14.20% of the base withheld from the net pay (Allegato E point 2). The Allegato E points 1-2 refer to 'art. 19', read as the Art. 18 the incipit names (the only percentage for ferie and gratifica).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "effective_from": "2025-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-cassa-edile"
+            }
+          },
+          "absence": {
+            "sickness": [
+              {
+                "day_from": 1,
+                "rate": "0.185",
+                "net_rate": "0.142"
+              }
+            ],
+            "injury": [
+              {
+                "day_from": 0,
+                "day_until": 4,
+                "rate": "0.185",
+                "net_rate": "0.142"
+              },
+              {
+                "day_from": 4,
+                "day_until": 91,
+                "rate": "0.074",
+                "net_rate": "0.057"
+              },
+              {
+                "day_from": 91,
+                "rate": "0.046",
+                "net_rate": "0.036"
+              }
+            ],
+            "standard_weekly_hours": "40",
+            "week_days": 5,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+                  "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                  "published_on": "2025-04-15",
+                  "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+                },
+                "page": "43, 61, 193",
+                "section": "Art. 18 Accantonamenti presso l’Edilcassa; Art. 26 Trattamento in caso di malattia; Allegato E points 1-2",
+                "quote": "La percentuale spetta all’operaio anche durante l’assenza dal lavoro per malattia anche professionale o per infortunio sul lavoro e per congedo di maternità nei limiti della conservazione del posto con decorrenza dell’anzianità. Durante l’assenza dal lavoro per malattia l’impresa è tenuta, nei limiti di cui all’art. 26, penultimo comma, ad accantonare presso l’Edilcassa la percentuale nella misura del 18,5% lordo (Allegato E). Durante l’assenza dal lavoro per malattia professionale o infortunio sul lavoro l’impresa è tenuta ad accantonare presso l’Edilcassa la differenza, fra l’importo della percentuale e il trattamento economico corrisposto per lo stesso titolo dall’Istituto assicuratore (Allegato E). [...] • giornate di carenza INPS e INAIL: 18,5%; • dal 4º giorno di malattia in poi: 18,5%; • dal 4º al 90º giorno di infortunio o malattia professionale: 7,4%; • dal 91º giorno d’infortunio o malattia professionale in poi: 4,6%. [...] – giornate di carenza INPS e INAIL: 14,2%; – dal 4º giorno di malattia in poi: 14,2%; – dal 4º al 90º giorno di infortunio o malattia professionale: 5,7%; – dal 91º giorno d’infortunio o malattia professionale in poi: 3,6%."
+              },
+              "transformation": "On each sick day within the comporto and each day of the inability after a work injury, Monday to Friday and not a national holiday, the hours of a normal day (the contracted weekly hours, else 40, over 5 days) earn the 18.5% gross and accrue the net with the Edilcassa: sickness 18.5% and 14.2% on every day; injury 18.5% and 14.2% on the injury day and the three INAIL carenza days after it, 7.4% and 5.7% on days 4-90, 4.6% and 3.6% from day 91, counted from the injury. In a pay period without any hour worked the accrual is the gross less its real contributions and taxes (Allegato E point 4).",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-07T21:00:00Z",
+                "effective_from": "2025-04-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-07T21:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-cassa-edile"
+              }
+            }
+          }
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "published_on": "2025-04-15",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          },
+          "page": "35, 59",
+          "section": "Art. 11 Retribuzione oraria; Art. 24 Elementi della retribuzione",
+          "quote": "La retribuzione oraria degli operai di produzione, degli impiegati e quadri, anche ai fini dei vari istituti contrattuali si determina dividendo per 173 i valori minimi mensili. [...] 1) Minimi di paga base oraria: • Si intendono i minimi di paga previsti dalla tabella allegata al presente contratto."
+        },
+        "transformation": "The operai are paid by the hour: the monthly elements (minimo, ex contingenza, EDR) over the hourly divisor 173 times PeriodFacts.ordinary_hours_worked. The ferie and the gratifica natalizia are not paid as days of the month: the 18.5% of Art. 18 and the 4.95% of Art. 5 cover them. The discontinuous workers on 1/208 are not modelled apart.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T21:00:00Z",
+          "effective_from": "2025-04-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T21:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-cassa-edile"
+        }
       }
     }
   },
@@ -1964,7 +2262,7 @@
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
     "verification_status": "verified",
-    "source_hash": "26e239b1a2c65b34f9775828cf00d80177ea4756d1fff6386cc36c297964d174",
+    "source_hash": "2091f3900a2b01b369153aa23970ea37644252a4a0e003444bd701f72fd870d7",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -2232,24 +2530,33 @@
       ]
     },
     "absence_rules": {
-      "daily_divisor_method": "by_26",
-      "daily_hours": null,
+      "daily_divisor_method": "by_hourly",
+      "daily_hours": "8",
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-aniem-armonizzato-15042025",
-            "title": "CCNL Edilizia CONFAPI ANIEM — Testo Armonizzato 15/04/2025",
-            "kind": "tabella_retributiva",
-            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf"
+            "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "published_on": "2025-04-15",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
           },
-          "section": "Divisore giornaliero 26 (edilizia industria standard)"
+          "page": "29, 35",
+          "section": "Art. 5 Orario di lavoro; Art. 11 Retribuzione oraria",
+          "quote": "Ai sensi dell’art. 3 del Decreto legislativo 8 aprile 2003 n. 66, l’orario normale di lavoro è di 40 ore settimanali di media annua [...] La retribuzione oraria degli operai di produzione, degli impiegati e quadri, anche ai fini dei vari istituti contrattuali si determina dividendo per 173 i valori minimi mensili."
         },
+        "transformation": "The hourly quota is 1/173 of the monthly elements for the operai of production, the impiegati and the quadri 'anche ai fini dei vari istituti contrattuali' (Art. 11); a day is 8 hours of the 40-hour week (Art. 5). It replaces a daily divisor of 26 that no clause stated.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-18T00:00:00",
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T21:00:00Z",
+          "effective_from": "2025-04-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T21:00:00Z",
           "verification_status": "verified",
-          "effective_from": "2025-04-15"
+          "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-cassa-edile"
         }
       }
     },
@@ -2281,51 +2588,124 @@
       }
     },
     "sickness_rules": {
-      "carenza_integration_rate": "0",
+      "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
-      "max_duration_days": 180,
+      "cumulation": {
+        "window_years": 2,
+        "reset_after_days": 1,
+        "reduced_integration_rate": "0",
+        "bands": [
+          {
+            "seniority_months_from": 0,
+            "full_pay_days": 183,
+            "comporto_days": 274,
+            "single_comporto_days": 183,
+            "window_months": 30,
+            "extra_steps": [
+              {
+                "day_from": 184,
+                "day_until": 215,
+                "integration_rate": "1"
+              },
+              {
+                "day_from": 215,
+                "day_until": 275,
+                "integration_rate": "0.5"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 25,
+            "full_pay_days": 183,
+            "comporto_days": 365,
+            "single_comporto_days": 274,
+            "window_months": 30,
+            "steps": [
+              {
+                "day_from": 184,
+                "day_until": 275,
+                "integration_rate": "0.5"
+              }
+            ],
+            "extra_steps": [
+              {
+                "day_from": 275,
+                "day_until": 306,
+                "integration_rate": "1"
+              },
+              {
+                "day_from": 306,
+                "day_until": 366,
+                "integration_rate": "0.5"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 73,
+            "full_pay_days": 183,
+            "comporto_days": 456,
+            "single_comporto_days": 365,
+            "window_months": 30,
+            "steps": [
+              {
+                "day_from": 184,
+                "day_until": 275,
+                "integration_rate": "0.75"
+              },
+              {
+                "day_from": 275,
+                "day_until": 366,
+                "integration_rate": "0.5"
+              }
+            ],
+            "extra_steps": [
+              {
+                "day_from": 366,
+                "day_until": 397,
+                "integration_rate": "1"
+              },
+              {
+                "day_from": 397,
+                "day_until": 457,
+                "integration_rate": "0.5"
+              }
+            ]
+          }
+        ]
+      },
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-aniem-armonizzato-15042025",
-            "title": "CCNL Edilizia CONFAPI ANIEM — Testo Armonizzato 15/04/2025",
-            "kind": "tabella_retributiva",
-            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf"
+            "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "published_on": "2025-04-15",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
           },
-          "section": "Art. 26 — malattia operai: integrazione al 100% fino a 180 giorni"
+          "page": "96-97",
+          "section": "Art. 66 Trattamento in caso di malattia (impiegati)",
+          "quote": "1) per anzianità di servizio fino a 2 anni compiuti: conservazione del posto e corresponsione dell’intero trattamento economico per mesi 6; [...] 2) per anzianità di servizio da oltre 2 anni fino a 6 anni compiuti: conservazione del posto per mesi 9 e corresponsione dell’intero trattamento economico per i primi 6 mesi e del 50% per i restanti mesi; 3) per anzianità di servizio superiore a 6 anni compiuti: conservazione del posto per mesi 12 e corresponsione dell’intero trattamento economico per i primi 6 mesi, del 75% per i successivi 3 mesi e del 50% per i restanti mesi. Nel caso di più malattie o di ricadute nella stessa malattia non potranno essere superati i seguenti periodi massimi complessivi di conservazione del posto: a) mesi 9 in un periodo di 30 mesi per gli aventi anzianità di cui al punto 1); b) mesi 12 in un periodo di 30 mesi per gli aventi anzianità di cui al punto 2); c) mesi 15 in un periodo di 30 mesi per gli aventi anzianità di cui al punto 3). Per i 3 mesi aggiuntivi di cui alle lett. a), b), c) del comma precedente l’impiegato ha diritto alla corresponsione dell’intero trattamento economico per il 1° mese e del 50% per i mesi restanti."
         },
+        "transformation": "The employer pays the Art. 45 items 1-9 (the INPS pays no indemnity to the impiegati of the industry). One illness and its relapses (reset_after_days 1): up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9, 12 or 15 months in a window of 30 months (274, 365, 456 days). The three extra months: the first month 31 days of the count past the single comporto (184-214, 275-305, 366-396) in full, the rest to the aggregate at 50%, at the rate of the extra month, not the one of their illness. The first month is 31 days, the longest month: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading). The bands of each illness restart with a new illness within the aggregate (reset_after_days 1), the extra months do not (q4 reading, worker-favourable). The quadri take the rules of the impiegati.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-18T00:00:00",
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T21:00:00Z",
+          "effective_from": "2025-04-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T21:00:00Z",
           "verification_status": "verified",
-          "effective_from": "2025-04-15"
+          "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-impiegati-sickness"
         }
       }
     },
     "sickness_rules_by_category": {
       "operaio": {
         "carenza_integration_rate": "0",
-        "full_pay_integration_rate": "1",
-        "max_duration_days": 180,
-        "provenance": {
-          "status": "derived",
-          "location": {
-            "source_document": {
-              "document_id": "ccnl-aniem-armonizzato-15042025",
-              "title": "CCNL Edilizia CONFAPI ANIEM — Testo Armonizzato 15/04/2025",
-              "kind": "tabella_retributiva",
-              "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf"
-            },
-            "section": "Art. 26 — malattia operai: integrazione al 100% fino a 180 giorni"
-          },
-          "extraction": {
-            "method": "manual",
-            "extraction_timestamp": "2026-09-18T00:00:00",
-            "verification_status": "verified",
-            "effective_from": "2025-04-15"
-          }
-        },
+        "full_pay_integration_rate": "0",
+        "max_duration_days": 365,
         "comporto_windows": [
           {
             "seniority_months_from": 0,
@@ -2337,126 +2717,321 @@
             "window_months": 24,
             "comporto_days": 365
           }
+        ],
+        "carenza_min_days": 6,
+        "hourly_employer_integration": {
+          "base_allowances": [
+            "CONTINGENZA"
+          ],
+          "weekly_days": 6,
+          "standard_weekly_hours": "40",
+          "waiting_days": 3,
+          "waiting_tiers": [
+            {
+              "more_than_days": 6,
+              "coefficient": "0.5495"
+            },
+            {
+              "more_than_days": 12,
+              "coefficient": "1.0495"
+            }
+          ],
+          "day_bands": [
+            {
+              "day_from": 4,
+              "day_until": 21,
+              "coefficient": "0.3795",
+              "requires_inps": true
+            },
+            {
+              "day_from": 21,
+              "day_until": 181,
+              "coefficient": "0.1565",
+              "requires_inps": true
+            },
+            {
+              "day_from": 181,
+              "day_until": 366,
+              "coefficient": "0.5495"
+            }
+          ]
+        },
+        "day_bands": [
+          {
+            "day_from": 4,
+            "day_until": 21,
+            "integration_rate": "0"
+          },
+          {
+            "day_from": 21,
+            "day_until": 181,
+            "integration_rate": "0"
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+              "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+              "published_on": "2025-04-15",
+              "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+            },
+            "page": "60-61",
+            "section": "Art. 26 Trattamento in caso di malattia",
+            "quote": "In caso di malattia, l’operaio non in prova ha diritto alla conservazione del posto per un periodo di 270 giorni consecutivi, senza interruzione dell’anzianità. L’operaio con un’anzianità superiore a tre anni e mezzo ha diritto alla conservazione del posto per un periodo di 365 giorni consecutivi, senza interruzione dell’anzianità. Nel caso di più malattie o ricadute nella stessa malattia, l’operaio ha diritto alla conservazione del posto per un periodo massimo complessivo di nove mesi nell’arco di 20 mesi consecutivi. L’operaio con un’anzianità superiore a tre anni e mezzo ha diritto alla conservazione del posto per un periodo massimo complessivo di 12 mesi nell’arco di 24 mesi consecutivi. [...] a) per il 1°, 2° e 3° giorno nel caso la malattia superi 6 giorni: 0,5495; b) per il 1°, 2° e 3° giorno nel caso la malattia superi 12 giorni: 1,0495; c) dal 4° al 20° giorno, per le giornate indennizzate dall’INPS: 0,3795; d) dal 21° al 180° giorno, per le giornate indennizzate dall’INPS: 0,1565; e) dal 181° giorno al compimento del 365° giorno, per le sole giornate non indennizzate dall’INPS: 0,5495. [...] Il trattamento economico giornaliero, come sopra determinato è corrisposto dall’impresa all’operaio per sei giorni la settimana escluse le festività."
+          },
+          "transformation": "The operai paid by the hour: the employer pays, six days a week without the holidays, the hourly minimo and ex contingenza (the indennità territoriale di settore is provincial, no table of it is bundled) times one sixth of the weekly hours, times 0.5495 or 1.0495 for the first three days of an illness of more than 6 or 12 days, 0.3795 for days 4-20 and 0.1565 for days 21-180 the INPS pays, 0.5495 for days 181-365; the INPS indemnity is apart. Job kept 270 days for one illness, 365 above three and a half years (comporto_bands, from 42 months as the windows); several illnesses 274 days (nine months) in 20 months, 365 in 24 (comporto_windows). The relapse the INPS recognises follows the INPS for the coefficients (the chain of the episode).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-07T21:00:00Z",
+            "effective_from": "2025-04-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-07T21:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-cassa-edile"
+          }
+        },
+        "comporto_bands": [
+          {
+            "seniority_months_from": 0,
+            "comporto_days": 270
+          },
+          {
+            "seniority_months_from": 42,
+            "comporto_days": 365
+          }
         ]
       },
       "impiegato": {
         "carenza_integration_rate": "1",
         "full_pay_integration_rate": "1",
-        "comporto_bands": [
-          {
-            "seniority_months_from": 0,
-            "comporto_days": 183
-          },
-          {
-            "seniority_months_from": 24,
-            "comporto_days": 274
-          },
-          {
-            "seniority_months_from": 72,
-            "comporto_days": 365
-          }
-        ],
-        "comporto_windows": [
-          {
-            "seniority_months_from": 0,
-            "window_months": 30,
-            "comporto_days": 274
-          },
-          {
-            "seniority_months_from": 24,
-            "window_months": 30,
-            "comporto_days": 365
-          },
-          {
-            "seniority_months_from": 72,
-            "window_months": 30,
-            "comporto_days": 456
-          }
-        ],
+        "cumulation": {
+          "window_years": 2,
+          "reset_after_days": 1,
+          "reduced_integration_rate": "0",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "full_pay_days": 183,
+              "comporto_days": 274,
+              "single_comporto_days": 183,
+              "window_months": 30,
+              "extra_steps": [
+                {
+                  "day_from": 184,
+                  "day_until": 215,
+                  "integration_rate": "1"
+                },
+                {
+                  "day_from": 215,
+                  "day_until": 275,
+                  "integration_rate": "0.5"
+                }
+              ]
+            },
+            {
+              "seniority_months_from": 25,
+              "full_pay_days": 183,
+              "comporto_days": 365,
+              "single_comporto_days": 274,
+              "window_months": 30,
+              "steps": [
+                {
+                  "day_from": 184,
+                  "day_until": 275,
+                  "integration_rate": "0.5"
+                }
+              ],
+              "extra_steps": [
+                {
+                  "day_from": 275,
+                  "day_until": 306,
+                  "integration_rate": "1"
+                },
+                {
+                  "day_from": 306,
+                  "day_until": 366,
+                  "integration_rate": "0.5"
+                }
+              ]
+            },
+            {
+              "seniority_months_from": 73,
+              "full_pay_days": 183,
+              "comporto_days": 456,
+              "single_comporto_days": 365,
+              "window_months": 30,
+              "steps": [
+                {
+                  "day_from": 184,
+                  "day_until": 275,
+                  "integration_rate": "0.75"
+                },
+                {
+                  "day_from": 275,
+                  "day_until": 366,
+                  "integration_rate": "0.5"
+                }
+              ],
+              "extra_steps": [
+                {
+                  "day_from": 366,
+                  "day_until": 397,
+                  "integration_rate": "1"
+                },
+                {
+                  "day_from": 397,
+                  "day_until": 457,
+                  "integration_rate": "0.5"
+                }
+              ]
+            }
+          ]
+        },
         "provenance": {
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "ccnl-edilizia-aniem-confapi-armonizzato-2025",
-              "title": "CCNL edilizia ANIEM-CONFAPI, testo armonizzato 15 aprile 2025 (FILLEA-CGIL)",
+              "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+              "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
               "kind": "associazione",
               "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+              "published_on": "2025-04-15",
               "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
             },
             "page": "96-97",
-            "section": "Art. 66 Malattia (impiegati)",
-            "quote": "Nel caso di più malattie o di ricadute nella stessa malattia non potranno essere superati i seguenti periodi massimi complessivi di conservazione del posto: a) mesi 9 in un periodo di 30 mesi per gli aventi anzianità di cui al punto 1); b) mesi 12 in un periodo di 30 mesi per gli aventi anzianità di cui al punto 2); c) mesi 15 in un periodo di 30 mesi per gli aventi anzianità di cui al punto 3)."
+            "section": "Art. 66 Trattamento in caso di malattia (impiegati)",
+            "quote": "1) per anzianità di servizio fino a 2 anni compiuti: conservazione del posto e corresponsione dell’intero trattamento economico per mesi 6; [...] 2) per anzianità di servizio da oltre 2 anni fino a 6 anni compiuti: conservazione del posto per mesi 9 e corresponsione dell’intero trattamento economico per i primi 6 mesi e del 50% per i restanti mesi; 3) per anzianità di servizio superiore a 6 anni compiuti: conservazione del posto per mesi 12 e corresponsione dell’intero trattamento economico per i primi 6 mesi, del 75% per i successivi 3 mesi e del 50% per i restanti mesi. Nel caso di più malattie o di ricadute nella stessa malattia non potranno essere superati i seguenti periodi massimi complessivi di conservazione del posto: a) mesi 9 in un periodo di 30 mesi per gli aventi anzianità di cui al punto 1); b) mesi 12 in un periodo di 30 mesi per gli aventi anzianità di cui al punto 2); c) mesi 15 in un periodo di 30 mesi per gli aventi anzianità di cui al punto 3). Per i 3 mesi aggiuntivi di cui alle lett. a), b), c) del comma precedente l’impiegato ha diritto alla corresponsione dell’intero trattamento economico per il 1° mese e del 50% per i mesi restanti."
           },
+          "transformation": "The employer pays the Art. 45 items 1-9 (the INPS pays no indemnity to the impiegati of the industry). One illness and its relapses (reset_after_days 1): up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9, 12 or 15 months in a window of 30 months (274, 365, 456 days). The three extra months: the first month 31 days of the count past the single comporto (184-214, 275-305, 366-396) in full, the rest to the aggregate at 50%, at the rate of the extra month, not the one of their illness. The first month is 31 days, the longest month: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading). The bands of each illness restart with a new illness within the aggregate (reset_after_days 1), the extra months do not (q4 reading, worker-favourable). The quadri take the rules of the impiegati.",
           "extraction": {
-            "method": "manual",
-            "extraction_timestamp": "2026-11-15T00:00:00",
-            "verification_status": "verified",
-            "effective_from": "2025-04-15",
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-07T21:00:00Z",
+            "effective_from": "2025-04-01",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-15T00:00:00Z",
-            "review_id": "2026-11-15-ai-edilizia-pmi-confapi-aniem-impiegati-comporto"
-          },
-          "transformation": "One illness: 6, 9 or 12 months (183, 274, 365 days) up to 2 years of seniority, to 6, above 6; several illnesses: 9, 12 or 15 months (274, 365, 456 days) within 30 months; full pay from the first day."
+            "verified_at": "2026-12-07T21:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-impiegati-sickness"
+          }
         }
       },
       "quadro": {
         "carenza_integration_rate": "1",
         "full_pay_integration_rate": "1",
-        "comporto_bands": [
-          {
-            "seniority_months_from": 0,
-            "comporto_days": 183
-          },
-          {
-            "seniority_months_from": 24,
-            "comporto_days": 274
-          },
-          {
-            "seniority_months_from": 72,
-            "comporto_days": 365
-          }
-        ],
-        "comporto_windows": [
-          {
-            "seniority_months_from": 0,
-            "window_months": 30,
-            "comporto_days": 274
-          },
-          {
-            "seniority_months_from": 24,
-            "window_months": 30,
-            "comporto_days": 365
-          },
-          {
-            "seniority_months_from": 72,
-            "window_months": 30,
-            "comporto_days": 456
-          }
-        ],
+        "cumulation": {
+          "window_years": 2,
+          "reset_after_days": 1,
+          "reduced_integration_rate": "0",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "full_pay_days": 183,
+              "comporto_days": 274,
+              "single_comporto_days": 183,
+              "window_months": 30,
+              "extra_steps": [
+                {
+                  "day_from": 184,
+                  "day_until": 215,
+                  "integration_rate": "1"
+                },
+                {
+                  "day_from": 215,
+                  "day_until": 275,
+                  "integration_rate": "0.5"
+                }
+              ]
+            },
+            {
+              "seniority_months_from": 25,
+              "full_pay_days": 183,
+              "comporto_days": 365,
+              "single_comporto_days": 274,
+              "window_months": 30,
+              "steps": [
+                {
+                  "day_from": 184,
+                  "day_until": 275,
+                  "integration_rate": "0.5"
+                }
+              ],
+              "extra_steps": [
+                {
+                  "day_from": 275,
+                  "day_until": 306,
+                  "integration_rate": "1"
+                },
+                {
+                  "day_from": 306,
+                  "day_until": 366,
+                  "integration_rate": "0.5"
+                }
+              ]
+            },
+            {
+              "seniority_months_from": 73,
+              "full_pay_days": 183,
+              "comporto_days": 456,
+              "single_comporto_days": 365,
+              "window_months": 30,
+              "steps": [
+                {
+                  "day_from": 184,
+                  "day_until": 275,
+                  "integration_rate": "0.75"
+                },
+                {
+                  "day_from": 275,
+                  "day_until": 366,
+                  "integration_rate": "0.5"
+                }
+              ],
+              "extra_steps": [
+                {
+                  "day_from": 366,
+                  "day_until": 397,
+                  "integration_rate": "1"
+                },
+                {
+                  "day_from": 397,
+                  "day_until": 457,
+                  "integration_rate": "0.5"
+                }
+              ]
+            }
+          ]
+        },
         "provenance": {
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "ccnl-edilizia-aniem-confapi-armonizzato-2025",
-              "title": "CCNL edilizia ANIEM-CONFAPI, testo armonizzato 15 aprile 2025 (FILLEA-CGIL)",
+              "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+              "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
               "kind": "associazione",
               "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+              "published_on": "2025-04-15",
               "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
             },
             "page": "96-97",
-            "section": "Art. 66 Malattia (impiegati)",
-            "quote": "Nel caso di più malattie o di ricadute nella stessa malattia non potranno essere superati i seguenti periodi massimi complessivi di conservazione del posto: a) mesi 9 in un periodo di 30 mesi per gli aventi anzianità di cui al punto 1); b) mesi 12 in un periodo di 30 mesi per gli aventi anzianità di cui al punto 2); c) mesi 15 in un periodo di 30 mesi per gli aventi anzianità di cui al punto 3)."
+            "section": "Art. 66 Trattamento in caso di malattia (impiegati)",
+            "quote": "1) per anzianità di servizio fino a 2 anni compiuti: conservazione del posto e corresponsione dell’intero trattamento economico per mesi 6; [...] 2) per anzianità di servizio da oltre 2 anni fino a 6 anni compiuti: conservazione del posto per mesi 9 e corresponsione dell’intero trattamento economico per i primi 6 mesi e del 50% per i restanti mesi; 3) per anzianità di servizio superiore a 6 anni compiuti: conservazione del posto per mesi 12 e corresponsione dell’intero trattamento economico per i primi 6 mesi, del 75% per i successivi 3 mesi e del 50% per i restanti mesi. Nel caso di più malattie o di ricadute nella stessa malattia non potranno essere superati i seguenti periodi massimi complessivi di conservazione del posto: a) mesi 9 in un periodo di 30 mesi per gli aventi anzianità di cui al punto 1); b) mesi 12 in un periodo di 30 mesi per gli aventi anzianità di cui al punto 2); c) mesi 15 in un periodo di 30 mesi per gli aventi anzianità di cui al punto 3). Per i 3 mesi aggiuntivi di cui alle lett. a), b), c) del comma precedente l’impiegato ha diritto alla corresponsione dell’intero trattamento economico per il 1° mese e del 50% per i mesi restanti."
           },
+          "transformation": "The employer pays the Art. 45 items 1-9 (the INPS pays no indemnity to the impiegati of the industry). One illness and its relapses (reset_after_days 1): up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9, 12 or 15 months in a window of 30 months (274, 365, 456 days). The three extra months: the first month 31 days of the count past the single comporto (184-214, 275-305, 366-396) in full, the rest to the aggregate at 50%, at the rate of the extra month, not the one of their illness. The first month is 31 days, the longest month: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading). The bands of each illness restart with a new illness within the aggregate (reset_after_days 1), the extra months do not (q4 reading, worker-favourable). The quadri take the rules of the impiegati.",
           "extraction": {
-            "method": "manual",
-            "extraction_timestamp": "2026-11-15T00:00:00",
-            "verification_status": "verified",
-            "effective_from": "2025-04-15",
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-07T21:00:00Z",
+            "effective_from": "2025-04-01",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-15T00:00:00Z",
-            "review_id": "2026-11-15-ai-edilizia-pmi-confapi-aniem-impiegati-comporto"
-          },
-          "transformation": "One illness: 6, 9 or 12 months (183, 274, 365 days) up to 2 years of seniority, to 6, above 6; several illnesses: 9, 12 or 15 months (274, 365, 456 days) within 30 months; full pay from the first day. Quadri: art. 76 (PDF p. 102) applies the rules of the impiegati of 7th level."
+            "verified_at": "2026-12-07T21:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-impiegati-sickness"
+          }
         }
       }
     },
@@ -2524,6 +3099,83 @@
             "verification_status": "verified",
             "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-injury"
           }
+        }
+      }
+    },
+    "sunday_holidays": {
+      "holidays": [
+        "01-01",
+        "01-06",
+        "easter_monday",
+        "04-25",
+        "05-01",
+        "06-02",
+        "08-15",
+        "10-04",
+        "11-01",
+        "12-08",
+        "12-25",
+        "12-26",
+        "patron"
+      ],
+      "divisor": "25",
+      "ex_november_fourth": {
+        "month": 11,
+        "hours": "1",
+        "hourly_divisor": "25",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+              "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+              "published_on": "2025-04-15",
+              "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+            },
+            "page": "85",
+            "section": "Art. 44 Orario di lavoro (impiegati)",
+            "quote": "In relazione alla festività nazionale del 4 novembre, soppressa dalla citata legge, agli impiegati per il mese di novembre è dovuto, in aggiunta alla normale retribuzione mensile, 1/25 della retribuzione stessa."
+          },
+          "transformation": "The impiegati are paid 1/25 of the monthly pay with the pay of November for 4 November, whatever day it falls on: one hour of a divisor of 25.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-07T21:00:00Z",
+            "effective_from": "2025-04-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-07T21:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-sunday-holidays"
+          }
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "published_on": "2025-04-15",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          },
+          "page": "93-94, 42",
+          "section": "Art. 61 Giorni festivi e riposo settimanale (impiegati); Art. 17 Festività (operai)",
+          "quote": "b) le festività nazionali del 25 aprile, 1º maggio e 2 giugno; c) le seguenti festività: • 1º gennaio – Capodanno; • 6 gennaio – Epifania; • lunedì successivo alla Pasqua; • 15 agosto – Assunzione; • 4 ottobre – San Francesco • 1º novembre – Ognissanti: [...] In caso di coincidenza con la domenica di una delle festività di cui alle lett. b) e c) si applicano le disposizioni di legge. Peraltro l’importo della quota giornaliera della retribuzione di fatto sarà determinato dividendo la retribuzione mensile per venticinque. [...] Il trattamento economico per le festività di cui al punto 3 è dovuto anche nel caso in cui tali festività coincidano con il sabato o la domenica."
+        },
+        "transformation": "Impiegati and quadri: every holiday of lett. b) and c) of Art. 61 falling on a Sunday, 4 October and the patron saint of the site or of the place of work included, pays a further 1/25 of the monthly retribuzione di fatto. The impiegati whose work is tied to the site follow the calendar of the operai with the same quota of 1/25 (maintainer decision of 2026-12-07, general criterion: worker-favourable reading, no second 8-hour quota of an operaio). The operai are paid by the hour: each holiday of Art. 17 point 3, on a Sunday too, is the 8 hours of the holiday treatment the run states (PeriodFacts.paid_holiday_days), with the 4.95% and the 18.5% on it; the 4 November of the operai (Art. 17: 8 hours) is stated the same way.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T21:00:00Z",
+          "effective_from": "2025-04-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T21:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-sunday-holidays"
         }
       }
     }
@@ -2786,6 +3438,77 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.insured_absence.injury"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-cassa-edile",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The pay by the hour of the operai, the Edilcassa accrual and the riposi annui (Art. 5, 11, 17, 18, 24, 26, 27, Allegato E) and the sick pay of the operai against the text of 15 April 2025 (text layer).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          }
+        ],
+        "findings": [
+          "The operai were paid a monthly salary with a tredicesima: they are now paid by the hour worked with the 4.95% riposi annui in cash and the 18.5% accrued with the Edilcassa net of 14.20%, on the hours worked, the paid holidays and the sick and injury days, and 12 monthly payments.",
+          "The operai sickness was integrated to 100% of the pay for 180 days: the employer now pays the Art. 26 hourly coefficients, the job kept 270 or 365 days.",
+          "The daily quota of an absence was 1/26 of the month with no clause cited: it is now 8 hours at 1/173, the hourly quota of Art. 11 for every category."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.hourly_pay",
+          "parameters.additional_months",
+          "parameters.additional_months_by_category",
+          "work_rules.sickness_rules_by_category.operaio",
+          "coverage.notes",
+          "work_rules.absence_rules"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-sunday-holidays",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The holidays falling on a Sunday and the 4 November (Art. 17, Art. 44, Art. 61) against the text of 15 April 2025 (text layer).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          }
+        ],
+        "findings": [
+          "A holiday on a Sunday was paid by the statute alone: the impiegati now take 1/25 of the monthly pay for each holiday of Art. 61 lett. b) and c) on a Sunday, 4 October included, and 1/25 in November for 4 November; the operai take the 8 holiday hours of Art. 17 on a Sunday too."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sunday_holidays"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-impiegati-sickness",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The sick pay and the comporto of the impiegati (Art. 66) against the text of 15 April 2025 (text layer).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          }
+        ],
+        "findings": [
+          "The impiegati were paid in full for every sick day of the comporto: one illness now takes 6 months in full and 3 at 50%, or 3 at 75% and 3 at 50%, by seniority, and the three extra months of several illnesses in 30 months the first in full and the others at 50%."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_category"
         ]
       }
     ],

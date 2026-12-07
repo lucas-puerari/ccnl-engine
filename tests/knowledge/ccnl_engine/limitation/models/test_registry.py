@@ -109,7 +109,6 @@ def test_engine_limitations_are_raised_by_their_code() -> None:
         for status in LimitationStatus
     }
     assert by_status[LimitationStatus.OPEN] == {
-        CUMULATION_LIMITATION,
         HOURLY_CCNL_LIMITATION,
         SUNDAY_CLAUSE,
     }
@@ -119,6 +118,7 @@ def test_engine_limitations_are_raised_by_their_code() -> None:
         PARENTAL_INCOME_LIMITATION,
     }
     assert by_status[LimitationStatus.RESOLVED] == {
+        CUMULATION_LIMITATION,
         "cassa_edile_net_without_work",
         "apprenticeship_pct_undeclared_components",
         "arrears_unused_deductions",
@@ -274,7 +274,7 @@ def test_unsourced_midpoint_components_are_an_open_limitation(
 def test_the_cumulation_window_covers_the_per_episode_ccnls(
     ccnls: tuple[CCNL, ...],
 ) -> None:
-    """The window limitation scopes the CCNLs that count one episode only.
+    """No bundled CCNL counts one episode only: the window limitation is resolved.
 
     A CCNL with a cumulation, or with a comporto over the calendar year or
     over windows, counts the sickness of several episodes and never takes
@@ -306,5 +306,6 @@ def test_the_cumulation_window_covers_the_per_episode_ccnls(
         and rules.comporto_per_illness
     }
     assert per_illness == {"bancari-abi"}
-    assert set(window.rulesets) == per_episode - by_equity - per_illness
+    assert per_episode - by_equity - per_illness == set()
+    assert window.status is LimitationStatus.RESOLVED
     assert set(equity.rulesets) == by_equity

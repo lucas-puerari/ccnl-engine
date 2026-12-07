@@ -298,7 +298,7 @@
       "variant": "ccnl_tiers_per_relapse_chain",
       "summary": "The CCNL tier and the comporto are counted on the days of one episode and the relapses it continues. A CCNL that sums the sickness of separate episodes over a window (a calendar year, the last three years) can reach a lower tier or the end of the comporto earlier than the engine shows. The run is affected when an earlier episode outside the relapse chain is recorded. A CCNL whose comporto the engine counts over the calendar year (Commercio Art. 186 and the others with comporto_calendar_year) is not affected.",
       "monetary_impact": "unknown",
-      "status": "open",
+      "status": "resolved",
       "rulesets": [
         "edilizia-pmi-confapi-aniem"
       ],
@@ -306,7 +306,7 @@
         "trigger": "path"
       },
       "source": "ccnl_engine.sickness.day.rules (CCNL tier of a sick day)",
-      "remediation": "Add the cumulation window of each CCNL to its sickness rule, with the source, and count the tier and the comporto over it."
+      "remediation": "Resolved: every bundled CCNL counts the sickness of several episodes (a cumulation, a comporto over the calendar year or over windows, by equity or of each illness); the last, edilizia-pmi-confapi-aniem, counts Art. 26 and Art. 66 over 20, 24 and 30 months. The code path stays for a CCNL added without such a count; a knowledge test keeps the bundle free of one."
     },
     {
       "id": "sickness_cumulation_equity",
@@ -3272,8 +3272,7 @@
       "monetary_impact": "yes",
       "status": "open",
       "rulesets": [
-        "edilizia-ance",
-        "edilizia-pmi-confapi-aniem"
+        "edilizia-ance"
       ],
       "applies_when": {
         "trigger": "path"
@@ -3501,12 +3500,13 @@
       "rulesets": [
         "edilizia-ance",
         "edilizia-artigianato-cna",
-        "edilizia-cooperative-ancpl"
+        "edilizia-cooperative-ancpl",
+        "edilizia-pmi-confapi-aniem"
       ],
       "applies_when": {
         "trigger": "path"
       },
-      "source": "ccnl_engine.compensation.hourly.absence.services.attribute_accruals; edilizia-cooperative-ancpl Allegato C point 4 (c_edilicoop2000.pdf p. 104, sha256 99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a); edilizia-artigianato-cna Allegato B point 4 (FENEAL text p. 158, sha256 0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94); edilizia-ance Allegato D point 4 (FILLEA text 2010 PDF pp. 172-173, sha256 ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b)",
+      "source": "ccnl_engine.compensation.hourly.absence.services.attribute_accruals; edilizia-cooperative-ancpl Allegato C point 4 (c_edilicoop2000.pdf p. 104, sha256 99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a); edilizia-artigianato-cna Allegato B point 4 (FENEAL text p. 158, sha256 0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94); edilizia-ance Allegato D point 4 (FILLEA text 2010 PDF pp. 172-173, sha256 ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b); edilizia-pmi-confapi-aniem Allegato E point 4 (FILLEA text of 15 April 2025 PDF pp. 193-194, sha256 25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba)",
       "remediation": "Resolved: ccnl_engine.compensation.hourly.absence.services.attribute_accruals sets the accrual of a run without hours worked net of its real withholdings."
     }
   ]

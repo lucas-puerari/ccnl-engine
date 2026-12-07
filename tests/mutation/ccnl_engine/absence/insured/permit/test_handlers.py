@@ -194,5 +194,5 @@ def test_hours_without_a_verified_hourly_base_post_nothing() -> None:
     assert (decision.status, decision.reason_code, decision.amount) == (
         "incomplete",
         "disability_permit_hours_underived",
-        Decimal("62.00"),  # the day only, at the daily quota of the CCNL
+        Decimal("74.53"),  # the day only: 8 hours at 1,611.78 / 173
     )

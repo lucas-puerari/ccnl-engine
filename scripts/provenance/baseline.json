@@ -1,8 +1,5 @@
 {
   "weak_rules": {
-    "agreement/edilizia-pmi-confapi-aniem.json": {
-      "additional_months[2025-04-01]": "assumed"
-    },
     "agreement/pulizia-artigianato-confartigianato.json": {
       "levels[1].base_salary[2022-11-01]": "assumed",
       "levels[1].base_salary[2023-07-01]": "assumed",
@@ -333,13 +330,10 @@
     ],
     "agreement/edilizia-pmi-confapi-aniem.json": [
       "edilizia-pmi-confapi-aniem/apprentice_its_evr_missing",
-      "edilizia-pmi-confapi-aniem/cassa_edile_accruals_missing",
       "edilizia-pmi-confapi-aniem/impiegati_premio_fedelta",
-      "edilizia-pmi-confapi-aniem/loyalty_service_count",
       "edilizia-pmi-confapi-aniem/operai_gruppo_3_track_merged",
       "edilizia-pmi-confapi-aniem/operai_seniority_ape",
       "edilizia-pmi-confapi-aniem/provincial_evr",
-      "edilizia-pmi-confapi-aniem/sickness_pay_bands",
       "edilizia-pmi-confapi-aniem/territorial_sector_allowance"
     ],
     "agreement/marittimi-industria-armatoriale.json": [
@@ -399,7 +393,6 @@
     ],
     "limitation/engine.json": [
       "parental_hourly_ccnl_rule",
-      "sickness_cumulation_window",
       "sunday_holiday_ccnl_clause"
     ]
   }

@@ -37,7 +37,6 @@ def test_bundled_engine_limitations_are_path_triggered() -> None:
     limitations = load_engine_limitations()
     blocking = {lim.id for lim in limitations if lim.blocks}
     assert blocking == {
-        "sickness_cumulation_window",
         "provisional_ruleset",
         "provisional_inps_ruleset",
         "parental_income_condition",
@@ -45,6 +44,7 @@ def test_bundled_engine_limitations_are_path_triggered() -> None:
         "sunday_holiday_ccnl_clause",
     }
     assert {lim.id for lim in limitations} - blocking == {
+        "sickness_cumulation_window",
         "cassa_edile_net_without_work",
         "sickness_cumulation_equity",
         "dual_apprenticeship_contributions",
