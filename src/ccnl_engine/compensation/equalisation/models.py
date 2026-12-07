@@ -54,6 +54,17 @@ class EqualisationElement(BaseModel):
         in_service_payment_month: Require service in the payment month instead
             of on 1 January; do not settle on termination before payment.
         deduct_individual: Whether individual pay reduces the yearly amount.
+        worked_days: Whether the share of the reference year is its days of
+            employment less the unpaid absence days
+            (``PriorYearTaxFacts.unpaid_absence_days``) over the days of the
+            year, "in proporzione alle giornate di effettiva prestazione"
+            (Turismo art. 13 c. 5), instead of its months over twelve.
+        employer_option: Whether the employer option ``guarantee_element``
+            settles it in cash, as welfare or not at all (Turismo art. 13
+            cc. 10, 11 and 13).
+        welfare_yearly: The welfare amount the option ``welfare`` gives in
+            its place, in proportion to a part time (Turismo art. 13 c. 11:
+            140).
         provenance: The clause.
     """
 
@@ -74,6 +85,9 @@ class EqualisationElement(BaseModel):
     deduct_individual: bool = True
     paid_in_month: int = Field(ge=1, le=12)
     month_min_days: int = Field(default=16, ge=1, le=31)
+    worked_days: bool = False
+    employer_option: bool = False
+    welfare_yearly: Decimal | None = Field(default=None, gt=0)
     provenance: RuleProvenance
 
     @model_validator(mode="after")

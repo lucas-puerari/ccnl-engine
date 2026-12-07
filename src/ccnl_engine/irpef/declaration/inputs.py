@@ -21,6 +21,7 @@ from ccnl_engine.validators import (
     require_bool,
     require_decimal,
     require_instance,
+    require_int,
 )
 from ccnl_engine.withholding.deferral.inputs import (
     ShortfallDeferralRequest,
@@ -83,6 +84,11 @@ class PriorYearTaxFacts:
             perequativo "fino a concorrenza" (Federmeccanica art. 13).
             ``None`` when not stated: the run reads the individual elements
             and names the missing fact.
+        unpaid_absence_days: Calendar days of the year before on which the
+            worker was absent without pay, ``>= 0``: an element paid "in
+            proporzione alle giornate di effettiva prestazione" of that year
+            leaves them out (Turismo art. 13 c. 5).  ``None`` when not
+            stated: such an element names the missing fact.
 
     Raises:
         InvalidInputError: When ``employment_income`` is not a finite,
@@ -90,8 +96,8 @@ class PriorYearTaxFacts:
             ``shortfall_deferral`` is not a request, two foreign taxes
             name the same State, ``net_income_biennio`` is not two
             non-negative amounts, ``special_supplement_requested`` is not
-            a bool, or ``arrears_unused_deductions`` or ``pay_above_ccnl``
-            is negative.
+            a bool, or ``arrears_unused_deductions``, ``pay_above_ccnl`` or
+            ``unpaid_absence_days`` is negative.
     """
 
     employment_income: Decimal | None = None
@@ -102,9 +108,18 @@ class PriorYearTaxFacts:
     special_supplement_requested: bool = False
     arrears_unused_deductions: Decimal | None = None
     pay_above_ccnl: Decimal | None = None
+    unpaid_absence_days: int | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         owner = "PriorYearTaxFacts"
+        require_int(
+            self.unpaid_absence_days,
+            f"{owner}.unpaid_absence_days",
+            feature=_FEATURE,
+            minimum=0,
+            maximum=366,
+            optional=True,
+        )
         for name in ("arrears_unused_deductions", "pay_above_ccnl"):
             require_decimal(
                 getattr(self, name),

@@ -97,22 +97,6 @@
         "kind": "info",
         "capability": "base_salary",
         "text": "PREMIO FEDELTÀ: Art. 98 (CCNL text 2000, p. 97) keeps 'ad personam' an annual month, on the Art. 80 items 1-14 at their values of 30 April 1982, for the impiegati who by then had 20 years of uninterrupted service with the same company or group (hired by 30 April 1962), with twelfths on a non-disciplinary termination. A rare historical cohort: the employer states the award as a BonusEvent in the month of the hiring anniversary, from the frozen 1982 base of its records (maintainer decision of 2026-12-07 (general criterion: closest existing input for a rare case))."
-      },
-      {
-        "kind": "simplification",
-        "capability": "sickness",
-        "text": "CASSA EDILE DURING SICKNESS AND INJURY (Art. 58, p. 63; Allegato C, p. 104): the 18.5% keeps accruing during sickness and injury within the comporto, on the normal hours of the site ('La percentuale spetta all'operaio anche durante l'assenza dal lavoro per malattia anche professionale o per infortunio sul lavoro nei limiti della conservazione del posto'), 18.5% gross and 14.2% net for sickness, 7.4% and 5.7% on injury days 4-90, 4.6% and 3.6% from day 91. The engine computes the percentages on PeriodFacts.ordinary_hours_worked and the holiday hours only: the sick and injury days of an operaio accrue nothing.",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "cassa_edile_sickness_accrual",
-          "applies_when": {
-            "trigger": "run",
-            "worker_categories": [
-              "operaio"
-            ]
-          },
-          "remediation": "Accrue the Art. 58 percentage on the normal hours of the sick and injury days within the comporto, at the Allegato C rates."
-        }
       }
     ]
   },
@@ -420,6 +404,41 @@
           "parameters.fourteenth_payment_day",
           "work_rules.time_supplements",
           "work_rules.absence_rules",
+          "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-edilizia-cooperative-ancpl-sickness-accrual",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The Cassa Edile accrual and the riposi annui on the sick and injury days of the operai (Art. 58, Art. 66, Art. 67, Allegato C) and the sickness of the operai (Art. 66 as amended in 2004 and 2008) and of the impiegati (Art. 99), against the signed 2000 text and the 2004 and 2008 renewals.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+            "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
+          },
+          {
+            "url": "https://www.fenealuil.it/sites/default/files/rinnovo_edilizia_coop_24-06-08.pdf",
+            "sha256": "424ca3ece6a9164c13326da68dea2e3d394e72b2b74095462104ce4e2973f951"
+          },
+          {
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/ccnledili-cooperativen.doc",
+            "sha256": "0ea728c522e229ff7e9544a8755c24f66d5f57769a736b1e14bde63c96338149"
+          }
+        ],
+        "findings": [
+          "The ruleset held no sickness rule: a sickness episode paid nothing to an operaio and deducted nothing from an impiegato. Art. 66 (operai: comporto of the 2004 renewal, coefficients of the 2008 renewal) and Art. 99 (impiegati) are now modelled.",
+          "The 18.5% Cassa Edile accrual and the 4.95% riposi annui were paid on the hours worked alone: the sick days within the comporto and the injury days now earn them at the Allegato C rates on the normal hours of the day.",
+          "A work injury of an operaio paid by the hour deducted the injury days from a pay already limited to the hours worked: the deduction is no longer posted for a worker paid by the hour.",
+          "The injury day is not named by Art. 67 for the 4.95%: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading), paid on it like on the carenza days."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.hourly_pay",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_category",
           "coverage.notes"
         ]
       }
@@ -798,6 +817,53 @@
               "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-operai-impiegati"
             },
             "note": "The 2008 renewal (p. 10) replaced only comma 9 of Art. 46 bis (when the permits are taken); the 2010 renewal (allegato 17) the same comma again."
+          },
+          "absence": {
+            "sickness": [
+              {
+                "day_from": 1,
+                "day_until": 4,
+                "rate": "0.0495",
+                "max_episode_days": 6
+              }
+            ],
+            "injury": [
+              {
+                "day_from": 0,
+                "day_until": 4,
+                "rate": "0.0495"
+              }
+            ],
+            "standard_weekly_hours": "40",
+            "week_days": 5,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "edilizia-cooperative-ancpl-ccnl-testo",
+                  "title": "Contratto Collettivo Nazionale di Lavoro per i lavoratori delle cooperative di produzione e lavoro dell'edilizia e attività affini",
+                  "kind": "associazione",
+                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+                  "published_on": "2000-02-09",
+                  "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
+                },
+                "page": "76, 78",
+                "section": "Art. 66 Trattamento in caso di malattia; Art. 67 Trattamento in caso di infortunio sul lavoro o di malattia professionale",
+                "quote": "Nei casi di malattia di durata inferiore ai 7 giorni, per i quali è previsto il solo accantonamento (18,5%), l'impresa corrisponderà direttamente all'operaio il 4,95% della retribuzione non più accantonato. [...] Nel caso di carenza d'intervento di INAIL, l'accordo in esame prevede che l'impresa corrisponderà direttamente all'operaio il 4,95% della retribuzione non più accantonata."
+              },
+              "transformation": "The 4.95% of the Art. 46 bis base on the normal hours of the three carenza days of an illness of at most six days (the days the hourly integration of Art. 66 does not pay), and of the injury day and the three INAIL carenza days after it, in cash with the pay.",
+              "note": "The injury day itself, paid in full by the employer, is not named by Art. 67: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading), the 4.95% is paid on it as on the days of carenza, as Art. 27 of the industry text and Art. 28 of the artigianato text state expressly.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-07T18:00:00Z",
+                "effective_from": "2025-02-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-07T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-sickness-accrual"
+              }
+            }
           }
         },
         {
@@ -853,7 +919,64 @@
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-operai-impiegati"
             },
-            "note": "The 2008 renewal (p. 13) restates Art. 58 with the same 18.5% and the same split; the 2010-2025 renewals do not amend it. The accrual during sickness and injury (Allegato C point 1) is not modelled apart."
+            "note": "The 2008 renewal (p. 13) restates Art. 58 with the same 18.5% and the same split; the 2010-2025 renewals do not amend it. The accrual during sickness and injury (Allegato C point 1) is the absence rule of the clause."
+          },
+          "absence": {
+            "sickness": [
+              {
+                "day_from": 1,
+                "rate": "0.185",
+                "net_rate": "0.142"
+              }
+            ],
+            "injury": [
+              {
+                "day_from": 0,
+                "day_until": 4,
+                "rate": "0.185",
+                "net_rate": "0.142"
+              },
+              {
+                "day_from": 4,
+                "day_until": 91,
+                "rate": "0.074",
+                "net_rate": "0.057"
+              },
+              {
+                "day_from": 91,
+                "rate": "0.046",
+                "net_rate": "0.036"
+              }
+            ],
+            "standard_weekly_hours": "40",
+            "week_days": 5,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "edilizia-cooperative-ancpl-ccnl-testo",
+                  "title": "Contratto Collettivo Nazionale di Lavoro per i lavoratori delle cooperative di produzione e lavoro dell'edilizia e attività affini",
+                  "kind": "associazione",
+                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+                  "published_on": "2000-02-09",
+                  "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
+                },
+                "page": "54, 63-64, 104",
+                "section": "Art. 46 Orario di lavoro; Art. 58 Accantonamenti presso la Cassa edile; Allegato C points 1-2",
+                "quote": "L'orario normale contrattuale di lavoro è di 40 ore settimanali di media annua [...] La percentuale spetta all'operaio anche durante l'assenza dal lavoro per malattia anche professionale o per infortunio sul lavoro nei limiti della conservazione del posto con decorrenza dell'anzianità. [...] Nei casi di assenza dal lavoro per malattia o infortunio la percentuale va computata sulla base dell'orario normale di lavoro effettuato dal cantiere durante l'assenza dell'operaio ovvero sulla base dell'orario normale di lavoro localmente in vigore qualora i lavori del cantiere siano totalmente sospesi. [...] giornate di carenza INPS e INAIL 18,5% dal 4° giorno di malattia in poi 18,5% dal 4° al 90° giorno d'infortunio o malattia professionale 7,4% dal 91° giorno d'infortunio o malattia professionale in poi 4,6% [...] giornate di carenza INPS e INAIL 14,2% Dal 4° giorno di malattia in poi 14,2% dal 4° al 90° giorno d'infortunio o malattia professionale 5,7% dal 91° giorno d'infortunio o malattia professionale in poi 3,6%"
+              },
+              "transformation": "On each sick day within the comporto and each day of the inability after a work injury, Monday to Friday and not a national holiday, the hours of a normal day (the contracted weekly hours, else 40, over 5 days) earn the 18.5% gross and accrue the net with the Cassa Edile: sickness 18.5% and 14.2% on every day; injury 18.5% and 14.2% on the injury day and the three INAIL carenza days after it, 7.4% and 5.7% on days 4-90, 4.6% and 3.6% from day 91, counted from the injury. The normal hours of the site are those of the worker's contracted week: the engine holds no site schedule, and a site totally suspended takes the local normal hours, which the contracted week states.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-07T18:00:00Z",
+                "effective_from": "2025-02-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-07T18:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-sickness-accrual"
+              }
+            }
           }
         }
       ],
@@ -3121,7 +3244,7 @@
     "effective_until": null,
     "source": "https://www.studiocani.com/ccnl-edilizia-industria-e-cooperative-aumento-dei-minimi-dal-1-marzo/",
     "verification_status": "unverified",
-    "source_hash": "f075d1d2814624b9a93ed96c5777b124c3c4534edd98e02e656d1b6a9bc96676",
+    "source_hash": "8f5350450c9844265c55e1f4af58f2763df9fa63954f6e786591bf3f98a435a2",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -4094,6 +4217,337 @@
           "verified_at": "2026-12-07T09:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-operai-impiegati"
+        }
+      }
+    },
+    "sickness_rules": {
+      "carenza_integration_rate": "1",
+      "full_pay_integration_rate": "1",
+      "cumulation": {
+        "window_years": 2,
+        "reset_after_days": 1,
+        "reduced_integration_rate": "0",
+        "bands": [
+          {
+            "seniority_months_from": 0,
+            "full_pay_days": 183,
+            "comporto_days": 274,
+            "single_comporto_days": 183,
+            "window_months": 15
+          },
+          {
+            "seniority_months_from": 25,
+            "full_pay_days": 183,
+            "comporto_days": 365,
+            "single_comporto_days": 274,
+            "window_months": 18,
+            "steps": [
+              {
+                "day_from": 184,
+                "day_until": 275,
+                "integration_rate": "0.5"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 73,
+            "full_pay_days": 183,
+            "comporto_days": 456,
+            "single_comporto_days": 365,
+            "window_months": 24,
+            "steps": [
+              {
+                "day_from": 184,
+                "day_until": 275,
+                "integration_rate": "0.75"
+              },
+              {
+                "day_from": 275,
+                "day_until": 366,
+                "integration_rate": "0.5"
+              }
+            ]
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "edilizia-cooperative-ancpl-ccnl-testo",
+            "title": "Contratto Collettivo Nazionale di Lavoro per i lavoratori delle cooperative di produzione e lavoro dell'edilizia e attività affini",
+            "kind": "associazione",
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+            "published_on": "2000-02-09",
+            "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
+          },
+          "page": "97-98",
+          "section": "Art. 99 Trattamento in caso di malattia (impiegati)",
+          "quote": "1) per l'anzianità di servizio fino a 2 anni compiuti: conservazione del posto e corresponsione dell'intero trattamento economico per mesi 6; 2) per anzianità di servizio da oltre 2 anni fino a 6 anni compiuti: conservazione del posto per mesi 9 e corresponsione dell'intero trattamento economico per i primi 6 mesi e del 50% per i restanti mesi; 3) per anzianità di servizio superiore a 6 anni compiuti: conservazione del posto per mesi 12 e corresponsione dell'intero trattamento economico per i primi 6 mesi, del 75% per i successivi 3 mesi e del 50% per i restanti mesi. Nel caso di più malattie o di ricadute nella stessa malattia non potranno essere superati i seguenti periodi massimi complessivi di conservazione del posto: a) mesi 9 per un periodo di 15 mesi per gli aventi anzianità di cui al punto 1); b) mesi 12 in un periodo di 18 mesi per gli aventi anzianità di cui al punto 2); c) mesi 15 in un periodo di 24 mesi per gli aventi anzianità di cui al punto 3)."
+        },
+        "transformation": "The employer pays the Art. 80 items 1-9 (the INPS pays no indemnity to the impiegati). One illness: up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9 months in 15, 12 in 18, 15 in 24 (274, 365, 456 days); a day within the aggregate but past the illness's own comporto is not paid, as Art. 99 sets no pay for it. The quadri take the rules of the impiegati.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T18:00:00Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T18:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-sickness-accrual"
+        }
+      }
+    },
+    "sickness_rules_by_category": {
+      "operaio": {
+        "carenza_integration_rate": "0",
+        "full_pay_integration_rate": "0",
+        "max_duration_days": 365,
+        "comporto_windows": [
+          {
+            "seniority_months_from": 0,
+            "window_months": 20,
+            "comporto_days": 274
+          },
+          {
+            "seniority_months_from": 42,
+            "window_months": 24,
+            "comporto_days": 365
+          }
+        ],
+        "carenza_min_days": 6,
+        "hourly_employer_integration": {
+          "base_allowances": [
+            "CONTINGENZA"
+          ],
+          "weekly_days": 6,
+          "standard_weekly_hours": "40",
+          "waiting_days": 3,
+          "waiting_tiers": [
+            {
+              "more_than_days": 6,
+              "coefficient": "0.5495"
+            },
+            {
+              "more_than_days": 12,
+              "coefficient": "1.0495"
+            }
+          ],
+          "day_bands": [
+            {
+              "day_from": 4,
+              "day_until": 21,
+              "coefficient": "0.3795",
+              "requires_inps": true
+            },
+            {
+              "day_from": 21,
+              "day_until": 181,
+              "coefficient": "0.1565",
+              "requires_inps": true
+            },
+            {
+              "day_from": 181,
+              "day_until": 366,
+              "coefficient": "0.5495"
+            }
+          ]
+        },
+        "day_bands": [
+          {
+            "day_from": 4,
+            "day_until": 21,
+            "integration_rate": "0"
+          },
+          {
+            "day_from": 21,
+            "day_until": 181,
+            "integration_rate": "0"
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "edilizia-cooperative-ancpl-rinnovo-2008",
+              "title": "Accordo di rinnovo del CCNL per i lavoratori delle cooperative di produzione e lavoro dell'edilizia e attività affini, 24 giugno 2008",
+              "kind": "associazione",
+              "url": "https://www.fenealuil.it/sites/default/files/rinnovo_edilizia_coop_24-06-08.pdf",
+              "published_on": "2008-06-24",
+              "sha256": "424ca3ece6a9164c13326da68dea2e3d394e72b2b74095462104ce4e2973f951"
+            },
+            "page": "17",
+            "section": "Art. 66 Trattamento in caso di malattia (comma 11 as amended)",
+            "quote": "Per le malattie sorte dal 1° giugno 2008 le quote orarie di cui al comma precedente sono calcolate applicando alla retribuzione oraria come sopra specificata i coefficienti seguenti: a) per il 1°, 2° e 3° giorno nel caso la malattia superi 6 giorni: 0,5495; b) per il 1°, 2° e 3° giorno nel caso la malattia superi 12 giorni: 1,0495; c) dal 4° al 20° giorno, per le giornate indennizzate dall'INPS: 0,3795; d) dal 21° al 180° giorno, per le giornate indennizzate dall'INPS: 0,1565; e) dal 181° giorno al compimento del 365° giorno, per le sole giornate non indennizzate dall'INPS: 0,5495."
+          },
+          "transformation": "The operai paid by the hour: the employer pays, six days a week without the holidays, the hourly minimo, ex contingenza and indennità territoriale di settore times one sixth of the weekly hours (Art. 66 of the 2000 text, p. 75-76: 'per un numero di ore corrispondente alla divisione per 6 dell'orario contrattuale settimanale'; 'per 6 giorni la settimana escluse le festività'), times 0.5495 or 1.0495 for the first three days of an illness of more than 6 or 12 days, 0.3795 for days 4-20 and 0.1565 for days 21-180 the INPS pays, 0.5495 for days 181-365 it does not; the INPS indemnity is apart. Job kept 9 consecutive months (274 days), 12 (365) above three years and six months; several illnesses or relapses 9 months in 20 consecutive months, 12 in 24 above three years and six months (Art. 66 commi 1-2 as replaced by the renewal of 24 May 2004, Allegato 22). The relapse the INPS recognises follows the INPS for the coefficients (the chain of the episode).",
+          "note": "The comporto is that of the renewal of 24 May 2004 (https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/ccnledili-cooperativen.doc, sha256 0ea728c522e229ff7e9544a8755c24f66d5f57769a736b1e14bde63c96338149, Allegato 22, a Word document without pages): 'In caso di malattia, l’operaio non in prova ha diritto alla conservazione del posto per un periodo di nove mesi consecutivi, senza interruzione dell’anzianità. L’operaio con un’anzianità superiore a 3 anni e 6 mesi ha diritto alla conservazione del posto per un periodo di dodici mesi consecutivi, senza interruzione dell’anzianità. Nel caso di più malattie o ricadute nella stessa malattia, l’operaio ha diritto alla conservazione del posto per un periodo massimo complessivo di nove mesi nell’arco di 20 mesi consecutivi. L’operaio con un’anzianità superiore a 3 anni e 6 mesi ha diritto alla conservazione del posto per un periodo massimo complessivo di 12 mesi nell’arco di 24 mesi consecutivi.' The 2008 renewal amends comma 11 of that text; the 2010 renewal does not amend Art. 66.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-07T18:00:00Z",
+            "effective_from": "2025-02-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-07T18:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-sickness-accrual"
+          }
+        }
+      },
+      "impiegato": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "cumulation": {
+          "window_years": 2,
+          "reset_after_days": 1,
+          "reduced_integration_rate": "0",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "full_pay_days": 183,
+              "comporto_days": 274,
+              "single_comporto_days": 183,
+              "window_months": 15
+            },
+            {
+              "seniority_months_from": 25,
+              "full_pay_days": 183,
+              "comporto_days": 365,
+              "single_comporto_days": 274,
+              "window_months": 18,
+              "steps": [
+                {
+                  "day_from": 184,
+                  "day_until": 275,
+                  "integration_rate": "0.5"
+                }
+              ]
+            },
+            {
+              "seniority_months_from": 73,
+              "full_pay_days": 183,
+              "comporto_days": 456,
+              "single_comporto_days": 365,
+              "window_months": 24,
+              "steps": [
+                {
+                  "day_from": 184,
+                  "day_until": 275,
+                  "integration_rate": "0.75"
+                },
+                {
+                  "day_from": 275,
+                  "day_until": 366,
+                  "integration_rate": "0.5"
+                }
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "edilizia-cooperative-ancpl-ccnl-testo",
+              "title": "Contratto Collettivo Nazionale di Lavoro per i lavoratori delle cooperative di produzione e lavoro dell'edilizia e attività affini",
+              "kind": "associazione",
+              "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+              "published_on": "2000-02-09",
+              "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
+            },
+            "page": "97-98",
+            "section": "Art. 99 Trattamento in caso di malattia (impiegati)",
+            "quote": "1) per l'anzianità di servizio fino a 2 anni compiuti: conservazione del posto e corresponsione dell'intero trattamento economico per mesi 6; 2) per anzianità di servizio da oltre 2 anni fino a 6 anni compiuti: conservazione del posto per mesi 9 e corresponsione dell'intero trattamento economico per i primi 6 mesi e del 50% per i restanti mesi; 3) per anzianità di servizio superiore a 6 anni compiuti: conservazione del posto per mesi 12 e corresponsione dell'intero trattamento economico per i primi 6 mesi, del 75% per i successivi 3 mesi e del 50% per i restanti mesi. Nel caso di più malattie o di ricadute nella stessa malattia non potranno essere superati i seguenti periodi massimi complessivi di conservazione del posto: a) mesi 9 per un periodo di 15 mesi per gli aventi anzianità di cui al punto 1); b) mesi 12 in un periodo di 18 mesi per gli aventi anzianità di cui al punto 2); c) mesi 15 in un periodo di 24 mesi per gli aventi anzianità di cui al punto 3)."
+          },
+          "transformation": "The employer pays the Art. 80 items 1-9 (the INPS pays no indemnity to the impiegati). One illness: up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9 months in 15, 12 in 18, 15 in 24 (274, 365, 456 days); a day within the aggregate but past the illness's own comporto is not paid, as Art. 99 sets no pay for it. The quadri take the rules of the impiegati.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-07T18:00:00Z",
+            "effective_from": "2025-02-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-07T18:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-sickness-accrual"
+          }
+        }
+      },
+      "quadro": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "cumulation": {
+          "window_years": 2,
+          "reset_after_days": 1,
+          "reduced_integration_rate": "0",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "full_pay_days": 183,
+              "comporto_days": 274,
+              "single_comporto_days": 183,
+              "window_months": 15
+            },
+            {
+              "seniority_months_from": 25,
+              "full_pay_days": 183,
+              "comporto_days": 365,
+              "single_comporto_days": 274,
+              "window_months": 18,
+              "steps": [
+                {
+                  "day_from": 184,
+                  "day_until": 275,
+                  "integration_rate": "0.5"
+                }
+              ]
+            },
+            {
+              "seniority_months_from": 73,
+              "full_pay_days": 183,
+              "comporto_days": 456,
+              "single_comporto_days": 365,
+              "window_months": 24,
+              "steps": [
+                {
+                  "day_from": 184,
+                  "day_until": 275,
+                  "integration_rate": "0.75"
+                },
+                {
+                  "day_from": 275,
+                  "day_until": 366,
+                  "integration_rate": "0.5"
+                }
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "edilizia-cooperative-ancpl-ccnl-testo",
+              "title": "Contratto Collettivo Nazionale di Lavoro per i lavoratori delle cooperative di produzione e lavoro dell'edilizia e attività affini",
+              "kind": "associazione",
+              "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+              "published_on": "2000-02-09",
+              "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
+            },
+            "page": "97-98",
+            "section": "Art. 99 Trattamento in caso di malattia (impiegati)",
+            "quote": "1) per l'anzianità di servizio fino a 2 anni compiuti: conservazione del posto e corresponsione dell'intero trattamento economico per mesi 6; 2) per anzianità di servizio da oltre 2 anni fino a 6 anni compiuti: conservazione del posto per mesi 9 e corresponsione dell'intero trattamento economico per i primi 6 mesi e del 50% per i restanti mesi; 3) per anzianità di servizio superiore a 6 anni compiuti: conservazione del posto per mesi 12 e corresponsione dell'intero trattamento economico per i primi 6 mesi, del 75% per i successivi 3 mesi e del 50% per i restanti mesi. Nel caso di più malattie o di ricadute nella stessa malattia non potranno essere superati i seguenti periodi massimi complessivi di conservazione del posto: a) mesi 9 per un periodo di 15 mesi per gli aventi anzianità di cui al punto 1); b) mesi 12 in un periodo di 18 mesi per gli aventi anzianità di cui al punto 2); c) mesi 15 in un periodo di 24 mesi per gli aventi anzianità di cui al punto 3)."
+          },
+          "transformation": "The employer pays the Art. 80 items 1-9 (the INPS pays no indemnity to the impiegati). One illness: up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9 months in 15, 12 in 18, 15 in 24 (274, 365, 456 days); a day within the aggregate but past the illness's own comporto is not paid, as Art. 99 sets no pay for it. The quadri take the rules of the impiegati.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-07T18:00:00Z",
+            "effective_from": "2025-02-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-07T18:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-sickness-accrual"
+          }
         }
       }
     }

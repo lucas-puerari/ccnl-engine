@@ -18,11 +18,14 @@ def add_daily_presence(
     roles: frozenset[str],
     work_days: int | None,
     site_days: int | None,
+    ferie_days: Decimal = Decimal(0),
 ) -> MonthlyPayChain:
     """Add actual daily earnings to an already-prorated regular pay chain.
 
     A missing count leaves only the applicable daily earning out; the
     missing-fact issue is reported independently by the employment facts.
+    A rule paid on the ferie from a date on or before ``as_of`` adds the
+    ``ferie_days`` taken in the month to its days.
 
     Returns:
         The chain with each payable daily earning added once.
@@ -41,8 +44,8 @@ def add_daily_presence(
                 msg = f"incompatible daily presence roles in {group}"
                 raise InvalidInputError(msg, feature="presence_allowances")
             groups.add(group)
-        days = work_days if rule.day_kind == "work" else site_days
-        if days is None:
+        paid = _paid_days(rule, as_of, work_days, site_days, ferie_days)
+        if paid is None:
             continue
         allowance = Allowance(
             code=rule.code,
@@ -54,5 +57,53 @@ def add_daily_presence(
             part_time_proportionable=False,
             provenance=rule.provenance,
         )
-        earnings.append((allowance, money(rule.rate.value_at(as_of) * Decimal(days))))
+        earnings.append((allowance, money(rule.rate.value_at(as_of) * paid)))
     return replace(chain, allowances=(*chain.allowances, *earnings))
+
+
+def _paid_days(
+    rule: DailyPresenceAllowance,
+    as_of: date,
+    work_days: int | None,
+    site_days: int | None,
+    ferie_days: Decimal,
+) -> Decimal | None:
+    """Return the days ``rule`` pays in the month.
+
+    Returns:
+        The counted days of its kind, plus the ferie when the rule pays
+        them on ``as_of``; ``None`` when neither is known to be due.
+    """
+    days = work_days if rule.day_kind == "work" else site_days
+    ferie = (
+        ferie_days if rule.ferie_from is not None and rule.ferie_from <= as_of else None
+    )
+    if days is None and not ferie:
+        return None
+    return Decimal(days or 0) + (ferie or Decimal(0))
+
+
+def ferie_day_rate(
+    rules: tuple[DailyPresenceAllowance, ...], as_of: date, roles: frozenset[str]
+) -> Decimal:
+    """Return what the daily allowances add to a day of ferie on ``as_of``.
+
+    Assaeroporti G24 c. 4: the allowance "concorre alla determinazione della
+    retribuzione dei giorni di ferie" from 1 July 2025, so a day of ferie
+    paid at the end of the employment takes it too.
+
+    Returns:
+        The sum of the rates the worker's roles select that are paid on
+        the ferie on ``as_of``; zero for none.
+    """
+    return sum(
+        (
+            rule.rate.value_at(as_of)
+            for rule in rules
+            if rule.ferie_from is not None
+            and rule.ferie_from <= as_of
+            and rule.applies(roles)
+            and rule.rate.applies_on(as_of)
+        ),
+        Decimal(0),
+    )

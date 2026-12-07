@@ -34,9 +34,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, overtime, sickness, territorial_supplement |
+| **Limits of this contract** | base_salary, overtime, territorial_supplement |
 
-8 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+7 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-02-21 |
-| **Last review** | 2026-12-06 |
+| **Last review** | 2026-12-07 |
 | **Latest salary tranche** | 2027-03-01 |
 
 ## Review history
@@ -81,6 +81,7 @@ fessionalizzante è quello di un livello inferiore a quello della categoria per 
 | 2026-12-06 | claude-opus-5-5 (ai) | The provincial elements of the CCNL read from the edilizia-industria tables of twelve more Casse Edili (Bologna, Bari with BAT, Palermo, Genova, Verona, Vicenza, Padova, Venezia, Brescia, Bergamo, Catania; Firenze not added), each value checked on the cited page of the downloaded document (sha256 checked). | corrected | The premio di produzione, EVR, mensa and trasporto of the impiegati are read from the provincial table of the work province.<br>Values the documents do not print, and amounts of provincial agreements expired with no later document, are missing gaps, never zero.<br>The yearly EVR paid on the hours or months of the year before (Verona, Vicenza and Padova in August, Venezia in April, Brescia in April and September) is not owed in the other months and a missing gap in the payment month. |
 | 2026-12-06 | claude-opus-5-5 (ai) | The provincial elements of the CCNL read from the edilizia-industria tables of five more Casse Edili (Ancona, Cagliari with Sud Sardegna, Perugia, Salerno, and the C.E.I.V. for Treviso and Rovigo beside Padova), each value checked on the cited page of the downloaded document (sha256 checked; scanned pages read on the image). | corrected | The premio di produzione, EVR, mensa and trasporto of the impiegati are read from the provincial table of the work province.<br>Values the documents do not print, and amounts of provincial agreements expired with no later document, are missing gaps, never zero; an amount a later Cassa table still prints as in force is paid (Perugia, Salerno).<br>Salerno EVR from the signed verbali of 12 February 2025 and 9 February 2026, not from the Cassa tables, which print 55.240 for impiegati level 4 in 2025 and 85.350 for level 7 in 2026.<br>The C.E.I.V. impiegati tables of Treviso differ from those of Padova, so Treviso and Rovigo have their own tables; Rovigo has no impiegati table and no mensa (premio and mensa missing gaps), and its own rate column. |
 | 2026-12-06 | claude-opus-5-5 (ai) | The provincial elements of the CCNL read from the edilizia-industria tables of six more Casse Edili (Varese, Como, Reggio Emilia, Parma, Lecce, Udine), each value checked on the cited page of the downloaded document (sha256 checked against a fresh download; scanned pages read on the image). | corrected | The premio di produzione, EVR and mensa of the impiegati are read from the provincial table of the work province.<br>Values the documents do not print, and amounts of provincial agreements expired with no later document, are missing gaps, never zero (Udine mensa; Reggio Emilia mensa from June to December 2026); the Varese contratto provinciale keeps its effects until renewed and is paid.<br>Reggio Emilia: the ITS and the premio are the composite column PP-ITS-ex EET; the EVR unitario of the provincial accordi is applied by level number as the worked examples of the circolari do, its eighth impiegati row and fifth operai row not applied; the mensa is 5.50 EUR from 1 June 2024, not the 5.00 EUR of 2023.<br>Lecce: the EVR follows the signed CIPL 6 dicembre 2024 art. 4 and the Confindustria tables (operai 0.17 to 0.24 an hour), not the Cassa table of 1 February 2025 (0.120 to 0.170).<br>Parma: the EVR 2025 paid in four rate from June to September 2026 is a missing gap in those months under the once-a-year rule; Udine: the June EVR (January to June summed) is a gap, July to December are paid. |
+| 2026-12-07 | claude-opus-5-5 (ai) | The pay of the three extra months of several illnesses of the impiegati (Art. 66) against the 2010 text. | corrected | The days of several illnesses past the comporto of one illness were paid by the schedule of their illness: they are now paid in full for the first extra month and at 50% for the others, counted on the comporto of the window. Months of 30 days, as the bands. |
 
 ## Salary table
 
@@ -120,13 +121,6 @@ percentage: 1.00
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! warning "edilizia-ance-impiegati/edilizia_impiegati_sickness · sickness · impact yes · open"
-    SICKNESS (Art. 66, PDF p. 78): the employer pays the elements 1-10 of Art. 44 (INPS pays no indemnity to the impiegati of industry). Modelled per illness: up to two years of seniority six months in full; from two to six years nine months, the last three at 50%; over six years twelve months, three at 75% and three at 50%; several illnesses or relapses keep the job 9, 12 or 15 months in 30. Not modelled: the pay of the three extra months of several illnesses ('intero trattamento economico per il primo mese e del 50% per i mesi restanti'): the text does not say whether they follow the aggregate of the illnesses or each illness's own period, so each illness takes its own schedule.
-
-    **Applies when:** `sickness` applies.
-
-    **Remediation:** Settle how the three extra months of art. 66 are counted across illnesses, then pay them.
 
 !!! warning "edilizia-ance-impiegati/provincial_evr_company_verification · territorial_supplement · impact yes · open"
     EVR company verification (Art. 38): a company whose indicators are negative pays a reduced EVR (e.g. 65% in Roma and Bari, 2.34% instead of 3.6% in Torino, 50% in Bologna and Venezia, 30% plus half the excess in Ancona, 30% plus 65% of the excess in Salerno, 65% in Varese, 50% in Reggio Emilia and Parma, 70% of the 4% in Udine) or none after the procedure of art. 38; the engine pays the territorial amount of the table (Brescia: 75% of the 4% for 2025 and 2026). The yearly EVR paid on the hours or months of the year before (Veneto, Venezia, Brescia, Parma; Udine for January to June) is a missing gap in its payment month. The substitute tax on productivity premiums (L. 208/2015 art. 1 c. 182) is not applied to it.

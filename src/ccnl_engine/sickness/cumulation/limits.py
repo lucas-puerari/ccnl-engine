@@ -7,6 +7,7 @@ artt. 44 and 46) and the fixed-term cap of the cumulation.
 
 from __future__ import annotations
 
+import math
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
@@ -31,6 +32,7 @@ __all__ = [
     "counter",
     "extra_days",
     "hospital_excluded",
+    "increased",
     "paid_before",
     "pays_over_comporto",
     "stay_overlap",
@@ -39,6 +41,7 @@ __all__ = [
 ]
 
 _THERAPY = SeriousIllnessKind.CERTIFIED_RELATED_LIFE_SAVING_THERAPY
+_DISABILITY = SeriousIllnessKind.ATTESTED_DISABILITY
 _SHORT_WEEK = 5
 _WEEK = 7
 
@@ -89,25 +92,6 @@ def counter(cumulation: SicknessCumulation, worker: SicknessWorker) -> DayCount:
         return weeks * week + tail - sum(d.weekday() < week for d in off)
 
     return working
-
-
-def counted_out(
-    cumulation: SicknessCumulation,
-    episodes: Iterable[SicknessEpisode],
-    first: date,
-    day: date,
-    days: DayCount,
-) -> int:
-    """Return the days of the hospital stays both counts leave out.
-
-    Returns:
-        The days of the stays from ``first`` to ``day``, counted by
-        ``days``; zero when the CCNL does not leave them out of the counts.
-    """
-    if not cumulation.hospital_excluded_from_counts:
-        return 0
-    stays = (stay for e in episodes for stay in e.hospital_stays or ())
-    return sum(stay_overlap(stay, first, day, days) for stay in stays)
 
 
 def treatment_days(
@@ -264,3 +248,53 @@ def capped(cumulation: SicknessCumulation, worker: SicknessWorker, limit: int) -
         return limit
     days = limits.apprentice_days(worker.programme_months)
     return limit if days is None else min(limit, days)
+
+
+def counted_out(
+    cumulation: SicknessCumulation,
+    episodes: Iterable[SicknessEpisode],
+    first: date,
+    day: date,
+    days: DayCount = _calendar,
+) -> int:
+    """Return the days both counts leave out from ``first`` to ``day``.
+
+    Assaeroporti G34 point 6: the hospital stays, and the certified
+    continuous convalescence after one up to ``convalescence_max_days``
+    from its first day (maintainer decision of 2026-12-07, worker-favourable
+    reading: the limit is of each convalescence and only the days past it
+    count).
+
+    Returns:
+        The days of the stays and of the convalescences within the window,
+        counted by ``days``; zero when the CCNL does not leave the stays out
+        of the counts.
+    """
+    if not cumulation.hospital_excluded_from_counts:
+        return 0
+    cap = cumulation.convalescence_max_days
+    out = 0
+    for episode in episodes:
+        stays = episode.hospital_stays or ()
+        out += sum(stay_overlap(s, first, day, days) for s in stays)
+        if cap is None:
+            continue
+        for start, last in episode.convalescence or ():
+            end = min(last, start + timedelta(days=cap - 1))
+            out += stay_overlap((start, end), first, day, days)
+    return out
+
+
+def increased(
+    cumulation: SicknessCumulation, episode: SicknessEpisode, limit: int
+) -> int:
+    """Return ``limit`` grown for an episode of an attested disability.
+
+    Returns:
+        ``limit`` times one plus ``disability_increase``, rounded up, for an
+        episode of ``attested_disability``; else ``limit``.
+    """
+    share = cumulation.disability_increase
+    if share is None or episode.serious_illness_kind is not _DISABILITY:
+        return limit
+    return math.ceil(limit * (1 + share))

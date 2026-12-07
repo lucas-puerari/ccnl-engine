@@ -37,6 +37,7 @@ from ccnl_engine.assurance.ruleset.services import (
 from ccnl_engine.capability.loaders import (
     load_capability_catalog,
 )
+from ccnl_engine.compensation.hourly.absence.handlers import NO_WORK_LIMITATION
 from ccnl_engine.compensation.sunday_holiday.services import (
     CLAUSE_LIMITATION as SUNDAY_CLAUSE,
 )
@@ -111,6 +112,7 @@ def test_engine_limitations_are_raised_by_their_code() -> None:
     assert by_status[LimitationStatus.OPEN] == {
         CUMULATION_LIMITATION,
         SUNDAY_CLAUSE,
+        NO_WORK_LIMITATION,
     }
     assert by_status[LimitationStatus.AWAITING_PUBLICATION] == {
         PROVISIONAL_RULESET,

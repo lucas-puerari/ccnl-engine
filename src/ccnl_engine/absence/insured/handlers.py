@@ -25,6 +25,8 @@ from ccnl_engine.absence.insured.inputs import (
 from ccnl_engine.absence.insured.posting.services import post_lines
 from ccnl_engine.absence.insured.rules import InsuredPay, injury_pay, maternity_pay
 from ccnl_engine.calendar.holiday.loaders import load_national_holidays
+from ccnl_engine.compensation.hourly.absence.handlers import post_absence
+from ccnl_engine.compensation.hourly.absence.rules import span_days
 from ccnl_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
@@ -289,4 +291,6 @@ def _handle_work_injury(event: WorkInjuryEvent, ctx: _EventHandlerCtx) -> EventE
     )
     if missing is not None:
         effect.issues.append(missing)
+    days = span_days(span[0], span[1], event.injury_on, 0)
+    post_absence(effect, terms.absence, "injury", days, None, ctx)
     return effect
