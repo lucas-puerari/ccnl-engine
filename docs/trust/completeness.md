@@ -19,7 +19,7 @@ shown for reference only, and
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 
-**Complete: 120/136 CCNLs**; complete except declared residuals: 0. Bundle: 69 weak rules, 87 open limitations (87 with a monetary impact), 6 declared residuals.
+**Complete: 121/136 CCNLs**; complete except declared residuals: 0. Bundle: 69 weak rules, 82 open limitations (82 with a monetary impact), 6 declared residuals.
 
 ## Declared window
 
@@ -168,7 +168,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [noleggio-autobus-conducente-anav](../contracts/noleggio-autobus-conducente-anav.md) | `trasporti-logistica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [occhiali-occhialeria-industria](../contracts/occhiali-occhialeria-industria.md) | `tessile-moda` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [ooss-unsic-confsal](../contracts/ooss-unsic-confsal.md) | `organizzazioni-associative` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
-| [operai-agricoli-florovivaisti](../contracts/operai-agricoli-florovivaisti.md) | `agricoltura` | exploratory | — | 5 rows | tables from 2027-01-01; 5 open requirements; 2 monetary limitations; 3 outside_input limitations; 2 non-native capabilities |
+| [operai-agricoli-florovivaisti](../contracts/operai-agricoli-florovivaisti.md) | `agricoltura` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [orafi-argentieri-industria-federorafi](../contracts/orafi-argentieri-industria-federorafi.md) | `metalmeccanica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [organizzazioni-allevatori-aia](../contracts/organizzazioni-allevatori-aia.md) | `agricoltura` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [ortofrutticoli-agrumari](../contracts/ortofrutticoli-agrumari.md) | `commercio` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |

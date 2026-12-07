@@ -80,14 +80,17 @@ def test_part_time_operaio_takes_the_hourly_8_94() -> None:
 
 
 def test_apprentice_operaio_keeps_the_pay() -> None:
-    """Art. 7 c. 5 excludes apprentices as such, whatever the category."""
+    """Art. 7 c. 5 excludes apprentices as such, whatever the category.
+
+    The Area1 apprentice is paid the 1,458.61 of its area (Allegato 10).
+    """
     result = _run(
         _OPERAI,
         "Area1",
         category=WorkerCategory.OPERAIO,
         contract_type=Apprentice(months_elapsed=6),
     )
-    assert _minimum(result) == (Decimal(992), "apprentice_excluded")
+    assert _minimum(result) == (Decimal(1459), "apprentice_excluded")
 
 
 def test_unknown_category_of_the_operai_is_undetermined() -> None:

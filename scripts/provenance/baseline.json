@@ -376,13 +376,6 @@
       "multiservizi-anip/multiservizi_sickness_by_category_and_basis",
       "multiservizi-anip/multiservizi_variable_time_premiums"
     ],
-    "agreement/operai-agricoli-florovivaisti.json": [
-      "operai-agricoli-florovivaisti/agricoli_apprentice_provincial_levels",
-      "operai-agricoli-florovivaisti/cpl_minimi_timing",
-      "operai-agricoli-florovivaisti/eban_fisa_agrifondo",
-      "operai-agricoli-florovivaisti/provincial_profile_scatti",
-      "operai-agricoli-florovivaisti/regular_night_shift_and_local_tariffs"
-    ],
     "agreement/pulizia-artigianato-confartigianato.json": [
       "pulizia-artigianato-confartigianato/overtime_weekly_threshold",
       "pulizia-artigianato-confartigianato/special_collection_allowance"
