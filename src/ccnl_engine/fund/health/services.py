@@ -222,12 +222,8 @@ def _monthly(
     return money(fixed + rate * rate_base)
 
 
-def _extra(ctx: RunContext) -> bool:
-    return ctx.run_kind in _EXTRA_KINDS
-
-
 def _paid(ctx: RunContext, fund: ContractualFund) -> ExtraMonthSettlement:
-    if _extra(ctx) and not fund.extra_months:
+    if ctx.run_kind in _EXTRA_KINDS and not fund.extra_months:
         return ExtraMonthSettlement()
     share = yearly_share(fund, ctx)
     reduced = _reduced(ctx, fund)
@@ -331,9 +327,11 @@ def _welfare(
 
 
 def _element(ctx: RunContext, fund: ContractualFund) -> ExtraMonthSettlement:
-    if fund.alternative is None or (_extra(ctx) and not fund.alternative_extra_months):
+    share = fund.element_share(extra_run=ctx.run_kind in _EXTRA_KINDS)
+    if fund.alternative is None or not share:
         return ExtraMonthSettlement()
-    amount = _monthly(ctx, fund, fund.alternative, scaled=fund.alternative_scaled)
+    monthly = _monthly(ctx, fund, fund.alternative, scaled=fund.alternative_scaled)
+    amount = money(monthly * share)
     item_id = f"{fund.code}_element_{ctx.run_id}"
     cp, payment = ctx.cp, ctx.contract.tctx.payment
     item = FixedAllowanceEarning(
