@@ -458,11 +458,6 @@
       "operai-agricoli-florovivaisti/provincial_profile_scatti",
       "operai-agricoli-florovivaisti/regular_night_shift_and_local_tariffs"
     ],
-    "agreement/poste-italiane-k700.json": [
-      "poste-italiane-k700/edr_pre_privatization",
-      "poste-italiane-k700/fondo_quiescenza_poste_rates",
-      "poste-italiane-k700/legacy_individual_seniority"
-    ],
     "agreement/pulizia-artigianato-confartigianato.json": [
       "pulizia-artigianato-confartigianato/overtime_weekly_threshold",
       "pulizia-artigianato-confartigianato/special_collection_allowance"

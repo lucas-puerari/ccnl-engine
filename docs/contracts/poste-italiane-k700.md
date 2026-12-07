@@ -30,10 +30,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, inps_employer, seniority |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
-3 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+0 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 16 verified / 54 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 17 verified / 54 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-07-23 |
-| **Last review** | 2026-12-05 |
+| **Last review** | 2026-12-06 |
 | **Latest salary tranche** | 2027-12-01 |
 
 ## Review history
@@ -69,6 +69,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base.<br>Left out: bands[0:holiday]: more holiday bands the engine cannot tell apart; bands[1:holiday]: more holiday bands the engine cannot tell apart; bands[4:holiday]: more holiday bands the engine cannot tell apart; bands[5:holiday]: more holiday bands the engine cannot tell apart; bands[8:holiday]: more holiday bands the engine cannot tell apart; bands[9:holiday]: more holiday bands the engine cannot tell apart; bands[12:holiday]: more holiday bands the engine cannot tell apart; bands[13:holiday]: more holiday bands the engine cannot tell apart; bands[16:holiday]: more holiday bands the engine cannot tell apart; bands[17:holiday]: more holiday bands the engine cannot tell apart; bands[20:holiday]: more holiday bands the engine cannot tell apart; bands[21:holiday]: more holiday bands the engine cannot tell apart; bands[24:holiday]: more holiday bands the engine cannot tell apart; bands[25:holiday]: more holiday bands the engine cannot tell apart; travel: kind bands applied by hand; none.shift_work: skipped. |
 | 2026-12-05 | claude-opus-5-5 (ai) | The trasferta allowance against the signed text. | corrected | The file had no travel allowance. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Whether the hours of the supplements are paid on top of the monthly pay, against the signed text. | corrected | 14 bands had no hours_paid_apart. |
+| 2026-12-06 | claude-opus-5-5 (ai) | The INPS position of the Poste staff: Fondo di quiescenza ex IPOST, its base, credit and assistance, the CUAF and the Fondo di solidarietà of the Gruppo Poste; closes fondo_quiescenza_poste_rates. | corrected | The file read the industria rates: IVS 23.81/9.19 of the FPLD, CUAF 0.68, CIGO and CIGS. The staff is in the Fondo di quiescenza ex IPOST at 23.80/8.85 (circ. 35/2011 p. 3, circ. 72/2012 p. 5), on the State base with the 18% uplift of the fixed pay (p. 2, p. 4), plus credit 0.35% and assistance 0.40% of the worker (p. 3).<br>Poste Italiane S.p.A. is outside the CUAF (msg. 3193/2020 p. 2); the group fund of D.I. 78642/2014 replaces CIGO and CIGS at 0.50%, permanent staff only (circ. 95/2015 p. 10).<br>No INPS table for 2026 restates the rates: statutory derivation, maintainer decision of 2026-12-06 (general criterion); the TFR deduction of L. 297/1982 art. 3 c. 16 is not owed on an exclusive fund whose rate L. 662/1996 c. 240 sets.<br>The 18% uplift leaves out the contingenza, read as the IIS that L. 724/1994 art. 15 c. 1 excludes (maintainer decision of 2026-12-06), until a real payslip or UniEmens sample settles whether Poste declares it as IIS. |
+| 2026-12-06 | claude-opus-5-5 (ai) | EDR, RIA and the differentiated positions of arts. 63, 65, 67, 68, 74 and 78 as individual elements; closes edr_pre_privatization and legacy_individual_seniority. | corrected | No amount or cohort of the EDR and the RIA in the signed text: worker-specific balances, stated as non-absorbable individual elements in the 13th, 14th and TFR (maintainer decision of 2026-12-06, general criterion on rare or historical cases).<br>Art. 74 (p. 145): maggiorazioni on minimo and contingenza only; the overtime hour also on the differentiated positions. Individual elements in the hour only, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading). |
 
 ## Salary table
 
@@ -98,27 +100,6 @@ under-level: `1`
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! warning "poste-italiane-k700/edr_pre_privatization · base_salary · impact yes · open"
-    SIMPLIFICATION: EDR (elemento distintivo della retribuzione) omitted. Art. 65 I qualifies it as 'ove spettante'; amount not stated in Allegato 9 or CCNL body. Legacy entitlement for pre-privatization workers only.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Model the EDR for pre-privatization workers once its amount is sourced.
-
-!!! warning "poste-italiane-k700/fondo_quiescenza_poste_rates · inps_employer · impact unknown · open"
-    SIMPLIFICATION: INPS industria rates applied. Poste Italiane employees are enrolled in the Fondo Quiescenza Poste (INPS special fund, Art. 7 L. 335/1995; merged from IPOST 2012). Correct rates differ from standard industria rates. Verify against INPS Fondo Quiescenza Poste documentation. Verified 2026-09-09: INPS website confirms Fondo Quiescenza Poste exists for Poste Italiane SpA but specific aliquote not publicly listed on INPS portal in machine-readable form.
-
-    **Applies when:** `inps_employer` applies.
-
-    **Remediation:** Source the Fondo Quiescenza Poste rates and apply them in place of the industria rates.
-
-!!! warning "poste-italiane-k700/legacy_individual_seniority · seniority · impact yes · open"
-    Art. 63 legacy individual seniority (RIA) is worker-specific: for a known monthly balance pass IndividualElement(code='legacy_ria', monthly=<worker balance>, absorbable=False, as_of=None, extra_months=True, tfr_relevant=True). Arts. 67–68 include it in both extra months and Art. 78 includes it in TFR. Differentiated economic positions are also worker-specific and belong to both extra months and TFR, but Art. 63 permits absorption only upon promotion to a higher level or pay position, not on every increase of the minimum; generic absorbable=True does not express this condition. No balance can be inferred from the agreement.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Supply the worker's RIA as the non-absorbable individual element described above. For differentiated economic positions, obtain the worker's balance and implement promotion-only absorption; do not use generic minimum-increase absorption.
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
     The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, point 7.3 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
@@ -290,13 +271,17 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     INDENNITA DI FUNZIONE — PRODUZIONE DIFFERENTIAL: Staff rate (A1: 333.33/mo, A2: 187.50/mo) is unconditional. Produzione workers receive an additional delta (A1: +58.34, A2: +45.83) via IND_FUNZIONE_A*_PROD_DELTA with role="produzione". Total produzione: A1=391.67, A2=233.33 (Art. 21 CCNL K700). Callers: pass Employee(roles=frozenset(['produzione'])) for the higher rate.
     
-    SIMPLIFICATION: industria CIGO (1.70-2.00%) included in employer INPS rate. Poste Italiane is not a manufacturing firm and is not CIGO-subject; actual employer cost is lower. Verify against INPS circ. for the correct Poste INPS classification.
-    
     ANTICIPO 2024 (Allegato 10, p. 178): the 'anticipo sui futuri miglioramenti economici' (A1 928.18 to F 571.47) for July 2024 to August 2025 is the una tantum ANTICIPO_2024, paid with the September 2024 pay to the permanent workers in service on 23 July 2024; the paga base keeps the pre-renewal amount for that window. The 'competenze contrattuali arretrate' for the first half of 2024 are separately paid as six twelfths at most under VACANZA_2024.
     
     VACANZA CONTRATTUALE 2024 (Allegato 10, p. 178): the first-semester arrears are paid in September 2024 to eligible permanent employees at one twelfth of the table amount for each qualifying month, at most six twelfths.
     
     Art. 41 II: 730 days of retention and full fixed pay over 48 months when a qualifying condition is documented (listed serious illness with current certification, L. 68/99 certified disability, or certified related life-saving therapy). Ordinary and special episodes both count toward the same window. Without eligibility, ordinary 609/502 applies. The Art. 22 XIII fixed-term contract-length limits remain outside this band.
+    
+    EDR (elemento distintivo della retribuzione): art. 65 I puts it in the monthly base pay 'ove spettante', art. 63 keeps it 'in godimento' and not absorbed on a promotion, arts. 67-68 put it in the 13th and 14th and art. 78 in the TFR; no clause sets an amount or the cohort, which is that of the workers in service before the privatisation. The worker who holds it states it as IndividualElement(code='edr', monthly=<amount in godimento>, absorbable=False, as_of=None, extra_months=True, tfr_relevant=True); a worker without one has none. Maintainer decision of 2026-12-06 (general criterion: a rare or historical case is stated through the closest existing input).
+    
+    INPS: the industria rates (Poste Italiane S.p.A., universal postal service) with the Fondo di quiescenza ex IPOST in place of the FPLD and the Fondo di solidarietà of the Gruppo Poste in place of the CIGO and CIGS. IVS 23.80 employer and 8.85 worker on the pay with the 18% uplift of the fixed pay without the contingenza (read as the IIS L. 724/1994 excludes, maintainer decision of 2026-12-06, open until a real payslip or UniEmens flow settles it), credit 0.35% and assistance 0.40% on 80% of the net fixed pay of the worker, no CUAF for the capogruppo, no TFR deduction of L. 297/1982 (parameters.special_pension_fund, INPS circ. 35/2011, msg. 3193/2020); fund 0.333 employer and 0.167 worker, permanent workers and apprentices only (parameters.solidarity_fund, INPS circ. 95/2015). Maintainer decision of 2026-12-06 (general criterion: statutory derivation of INPS rates without an item-by-item official source).
+    
+    RIA (retribuzione individuale di anzianità, art. 63): the balance in godimento of the workers in service before the privatisation, frozen, no new seniority accruing (no scatti for the others). The worker states it as IndividualElement(code='legacy_ria', monthly=<balance>, absorbable=False, as_of=None, extra_months=True, tfr_relevant=True): arts. 67-68 put it in the 13th and 14th, art. 78 in the TFR, and art. 63 does not absorb it on a promotion. The differentiated economic positions of the ex categorie (CCNL 26/11/1994) are stated the same way, absorbable=False: art. 63 absorbs them only on a promotion to a higher level or pay position, which the caller states by restating the balance with the new level, not on the increases of the minimo. Maintainer decision of 2026-12-06 (general criterion: a rare or historical case is stated through the closest existing input; non-absorbable is the worker-favourable reading of the promotion-only absorption).
     
 
 ## Raw data

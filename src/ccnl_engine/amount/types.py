@@ -16,6 +16,7 @@ from ccnl_engine.tax_credit.recovery.models import InstallmentRun
 
 if TYPE_CHECKING:
     from ccnl_engine.balance.cash.models import TaxCashState
+    from ccnl_engine.contribution.special_fund.models import SpecialPensionFund
     from ccnl_engine.contribution.tfr.services import TfrAccrual
     from ccnl_engine.decision.models import (
         CalculationDecision,
@@ -59,11 +60,17 @@ class PublicTerms:
             ``None`` when neither the employer nor the CCNL states it.
         enam_stipendio: Stipendio of a teacher who owes the ENAM, ``None``
             when none is owed.
+        special_fund: Special pension fund of the CCNL, ``None`` when
+            the worker is in the FPLD.
+        uplift_excluded: Pay of the run in the allowances the fund leaves
+            out of its uplift.
     """
 
     end_of_service: PublicEndOfService | None = None
     life_insurance: bool | None = None
     enam_stipendio: Decimal | None = None
+    special_fund: SpecialPensionFund | None = None
+    uplift_excluded: Decimal = Decimal(0)
 
 
 @dataclass(frozen=True)
