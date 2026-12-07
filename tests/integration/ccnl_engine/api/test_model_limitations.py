@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -23,6 +24,7 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
+from ccnl_engine.agreement.coverage.models import CoverageNote
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.element.rules import _level_chain
 from ccnl_engine.events import OvertimeEvent
@@ -32,12 +34,17 @@ from ccnl_engine.inputs import (
     SeniorityFact,
     SenioritySource,
 )
+from ccnl_engine.period.repositories import BundledKnowledgeRepository
 from ccnl_engine.results import BlockerCode
+
+if TYPE_CHECKING:
+    from ccnl_engine.agreement.facade import CCNL
 
 _ENGINE = PayrollEngine.bundled()
 _MIDPOINT = "legno-arredamento-federlegno/apprenticeship_midpoint_components"
 _APPRENTICE_SENIORITY = "apprentice_seniority"
-_PULIZIA_OVERTIME = "pulizia-artigianato-confartigianato/overtime_weekly_threshold"
+_PULIZIA = "pulizia-artigianato-confartigianato"
+_PULIZIA_OVERTIME = f"{_PULIZIA}/overtime_weekly_threshold"
 
 
 def _run(
@@ -47,8 +54,9 @@ def _run(
     *,
     seniority: int | None = None,
     facts: PeriodFacts | None = None,
+    engine: PayrollEngine | None = None,
 ) -> PeriodResult:
-    return _ENGINE.calculate_period(
+    return (engine or _ENGINE).calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, 6),
             payment_date=date(2026, 6, 27),
@@ -183,11 +191,39 @@ def test_declared_flags_record_no_reduction_limitation(
     assert _PCT_UNDECLARED not in _ids(result)
 
 
+class _OvertimeLimited(BundledKnowledgeRepository):
+    """The bundle with an overtime limitation declared on Pulizia artigianato."""
+
+    def load_ccnl(self, ccnl_id: str) -> CCNL:
+        """Return the CCNL, Pulizia artigianato with the extra note.
+
+        Returns:
+            The CCNL with slug ``ccnl_id``.
+        """
+        ccnl = super().load_ccnl(ccnl_id)
+        if ccnl_id != _PULIZIA:
+            return ccnl
+        note = CoverageNote.model_validate({
+            "kind": "simplification",
+            "text": "An overtime rule the engine leaves out.",
+            "capability": "overtime",
+            "monetary_impact": "unknown",
+            "limitation": {
+                "variant": "overtime_weekly_threshold",
+                "remediation": "Model it.",
+            },
+        })
+        notes = (*ccnl.coverage.notes, note)
+        coverage = ccnl.coverage.model_copy(update={"notes": notes})
+        return ccnl.model_copy(update={"coverage": coverage})
+
+
 def test_overtime_limitation_needs_overtime() -> None:
     """A work-rule limitation concerns only the runs that execute the capability."""
-    ordinary = _run("pulizia-artigianato-confartigianato", "3", Permanent())
+    engine = PayrollEngine(repository=_OvertimeLimited())
+    ordinary = _run(_PULIZIA, "3", Permanent(), engine=engine)
     overtime = _run(
-        "pulizia-artigianato-confartigianato",
+        _PULIZIA,
         "3",
         Permanent(),
         facts=PeriodFacts(
@@ -199,6 +235,7 @@ def test_overtime_limitation_needs_overtime() -> None:
                 ),
             )
         ),
+        engine=engine,
     )
     assert _PULIZIA_OVERTIME not in _ids(ordinary)
     assert _PULIZIA_OVERTIME in _ids(overtime)
