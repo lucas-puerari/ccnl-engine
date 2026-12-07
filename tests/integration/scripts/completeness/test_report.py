@@ -517,7 +517,7 @@ def test_the_provisional_limitations_are_not_gaps() -> None:
     paying, _ = report.ccnl_limitations(
         load_ccnl("legno-arredamento-federlegno"), engine
     )
-    assert "una_tantum_readings" in paying
+    assert "una_tantum_readings" not in paying
 
 
 def test_a_window_gap_makes_a_ccnl_incomplete() -> None:
