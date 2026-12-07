@@ -20,6 +20,15 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "of the building CCNLs are left out, with a missing_fact "
         "ordinary_hours_worked blocker; other CCNLs do not read it",
     ),
+    "ContributableHours.services": requires_fact(
+        "base_salary",
+        "facts.ordinary_hours_worked.services",
+        _PERIOD_REPORTED,
+        "the hours are not split by service: a worker paid by an hourly rate "
+        "with a minimum per service (Turismo extra, art. 155 c. 3) has the "
+        "missing_fact ordinary_hours_worked blocker in a month with hours; "
+        "other workers do not read it",
+    ),
     "PeriodFacts.commission_average": requires_fact(
         "base_salary",
         "facts.commission_average",
@@ -44,7 +53,10 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "elements in the pay of permits expiring at their deadline, the "
         "payout is blocked by missing_fact hourly_pay_elements; state zero "
         "to confirm no additional hourly elements. Monthly remuneration "
-        "already included in monthly pay must not be repeated",
+        "already included in monthly pay must not be repeated. A worker paid "
+        "by a national all-inclusive hourly rate (Turismo extra) is paid that "
+        "rate without it, with a non-blocking hourly_rate_elements_unknown "
+        "notice; the elements of a territorial agreement add to the rate",
     ),
     "PeriodFacts.paid_holiday_days": requires_fact(
         "base_salary",

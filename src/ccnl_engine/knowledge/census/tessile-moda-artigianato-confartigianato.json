@@ -1,38 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "tessile-moda-artigianato-confartigianato",
-  "requirements": [
-    {
-      "id": "chimica_ceramica_level_rules",
-      "institute": "seniority",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "SUB-SECTOR RULES (chimica and ceramica, art. 67-68, stesura 16 July 2024 pp. 89-95): their five biennial increments (seniority_increments_by_subsector) and three apprenticeship groups each (tracks naming the sub-sector) are modelled; apprentices 6 EUR per increment from 2025. Not modelled: the track of the impiegati amministrativi of all sectors (3 years, 70-90%), the fixed allowances of the sub-sector levels (such as the indennità di funzione of 6S), and their category, left to Employment.category.",
-      "calculation": "ccnl/tessile-moda-artigianato-confartigianato:coverage.notes",
-      "state": "absent",
-      "remediation": "Model the impiegati amministrativi track by category and the allowances of the sub-sector levels.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "tessile-moda-artigianato-confartigianato/chimica_ceramica_level_rules"
-        ]
-      }
-    },
-    {
-      "id": "chimica_ceramica_subsectors",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "SUB-SECTORS (verbale integrativo of 22 July 2024, pp. 5-6): the chimica, concia, gomma, plastica and vetro table is modelled as the sub-sector chimica (the base_salary_by_subsector chimica of levels 1-6 and the chimica levels 5s and 7), the ceramica, terracotta, gres and decorazione di piastrelle table as the sub-sector ceramica (levels A-G), both by EmployerProfile.subsector. Not modelled: the calzaturiero, lavorazioni a mano e su misura, pulitintolavanderie and occhialeria tables of the same verbale. Level 6S requested with chimica, and levels 1-6S with ceramica, are paid the tessile table, which those sectors do not print; levels 1-6 of chimica take the tessile seniority amounts and apprenticeship tracks.",
-      "calculation": "ccnl/tessile-moda-artigianato-confartigianato:coverage.notes",
-      "state": "absent",
-      "remediation": "Model the other sector tables, source the seniority and apprenticeship of chimica and ceramica and reject the levels their tables lack, then remove this note.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "tessile-moda-artigianato-confartigianato/chimica_ceramica_subsectors"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }

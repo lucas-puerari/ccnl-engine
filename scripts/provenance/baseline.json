@@ -383,38 +383,18 @@
       "pulizia-artigianato-confartigianato/overtime_weekly_threshold",
       "pulizia-artigianato-confartigianato/special_collection_allowance"
     ],
-    "agreement/sanita-privata-aiop-aris.json": [
-      "sanita-privata-aiop-aris/shift_on_call_allowances",
-      "sanita-privata-aiop-aris/statutory_ipca_adjustment"
-    ],
-    "agreement/tessile-moda-artigianato-confartigianato.json": [
-      "tessile-moda-artigianato-confartigianato/chimica_ceramica_level_rules",
-      "tessile-moda-artigianato-confartigianato/chimica_ceramica_subsectors"
-    ],
     "agreement/tessile-pmi-uniontessile.json": [
       "tessile-pmi-uniontessile/art_12_ter_top_up",
       "tessile-pmi-uniontessile/egr_termination_before_june",
       "tessile-pmi-uniontessile/level_8_function_allowance",
       "tessile-pmi-uniontessile/other_subsectors_tables"
     ],
-    "agreement/trasporto-aereo-assaeroporti.json": [
-      "trasporto-aereo-assaeroporti/art_g6_reclassification",
-      "trasporto-aereo-assaeroporti/role_conditional_allowances",
-      "trasporto-aereo-assaeroporti/sickness_hospital_and_serious_illness"
-    ],
     "agreement/turismo-federalberghi-alberghi-minori.json": [
-      "turismo-federalberghi-alberghi-minori/apprenticeship_durations_unsourced",
       "turismo-federalberghi-alberghi-minori/extra_months_during_leave",
-      "turismo-federalberghi-alberghi-minori/extras_hourly_table",
-      "turismo-federalberghi-alberghi-minori/guarantee_element_2027",
-      "turismo-federalberghi-alberghi-minori/hires_2016_ramp",
-      "turismo-federalberghi-alberghi-minori/quadri_absorption_extra_months"
+      "turismo-federalberghi-alberghi-minori/hires_2016_ramp"
     ],
     "agreement/turismo-federalberghi.json": [
-      "turismo-federalberghi/extra_months_during_leave",
-      "turismo-federalberghi/extras_hourly_table",
-      "turismo-federalberghi/guarantee_element_2027",
-      "turismo-federalberghi/quadri_absorption_extra_months"
+      "turismo-federalberghi/extra_months_during_leave"
     ],
     "agreement/vigilanza-privata-federdat-sf.json": [
       "vigilanza-privata-federdat-sf/federdat_sf_fund_substitutes_fourteen",
