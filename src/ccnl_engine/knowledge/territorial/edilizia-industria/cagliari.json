@@ -4,7 +4,7 @@
     "IT-CA",
     "IT-SU"
   ],
-  "description": "Cassa Edile di Cagliari, tables of Confindustria Sardegna Meridionale ANCE for Cagliari, Carbonia-Iglesias and Medio Campidano (CCNL edilizia industria); no Cassa Edile contribution: the Cassa states no base",
+  "description": "Cassa Edile di Cagliari, tables of Confindustria Sardegna Meridionale ANCE for Cagliari, Carbonia-Iglesias and Medio Campidano (CCNL edilizia industria); no Cassa Edile contribution: the Cassa states no base. No signed provincial document read states evr, trasporto: the employer states the EVR as a company SecondLevelElement (outside every percentage base, extra_months false, tfr_relevant false); the indennità di trasporto as a SecondLevelElement of the levels it is owed to, or a BonusEvent for the days (general criterion of 2026-12-06: provincial data without a signed source through the closest existing input).",
   "checked_on": "2026-12-06",
   "sources": [
     {
@@ -639,136 +639,6 @@
       }
     },
     {
-      "code": "evr",
-      "description": "EVR operai: no territorial amount found in the documents of the Cassa. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
-      "kind": "hourly_allowance",
-      "categories": [
-        "operaio"
-      ],
-      "tfr_relevant": false,
-      "amount_by_level": {
-        "1": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "2": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "3": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "4": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        }
-      },
-      "provenance": {
-        "status": "missing",
-        "note": "No table of the Cassa found states the amount; a gap, not zero."
-      }
-    },
-    {
-      "code": "evr",
-      "description": "EVR impiegati e quadri: no territorial amount found in the documents of the Cassa. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
-      "kind": "monthly_allowance",
-      "categories": [
-        "impiegato",
-        "quadro"
-      ],
-      "tfr_relevant": false,
-      "amount_by_level": {
-        "1": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "2": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "3": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "4": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "5": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "6": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "7": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        }
-      },
-      "provenance": {
-        "status": "missing",
-        "note": "No table of the Cassa found states the amount; a gap, not zero."
-      }
-    },
-    {
       "code": "mensa",
       "description": "Indennità sostitutiva di mensa operai, 3.03 EUR a day (note of the operai tables). Indennità sostitutiva di mensa per day of presence, owed only when the employer runs no canteen or equivalent service; the exemption up to 5.29 EUR a day (TUIR art. 51 c. 2 lett. c) is not applied.",
       "kind": "daily_allowance",
@@ -865,27 +735,6 @@
           "effective_from": "2025-02-01"
         },
         "transformation": "Scanned table; the amount read on the page image."
-      }
-    },
-    {
-      "code": "trasporto",
-      "description": "Indennità trasporto operai, 0.70 EUR a day up to 20 km plus 0.04 EUR a km beyond ('€ 0,70 giornaliere per indennità trasporto per distanze fino a 20 Km - per distanze oltre 20 Km: aumento di € 0,04 a Km'): by distance, a fact the engine does not read.",
-      "kind": "daily_allowance",
-      "categories": [
-        "operaio"
-      ],
-      "value": {
-        "periods": [
-          {
-            "valid_from": "2025-02-01",
-            "valid_until": null,
-            "gap_kind": "missing"
-          }
-        ]
-      },
-      "provenance": {
-        "status": "missing",
-        "note": "No table of the Cassa found states the amount; a gap, not zero."
       }
     }
   ]

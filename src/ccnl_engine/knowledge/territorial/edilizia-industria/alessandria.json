@@ -3,7 +3,7 @@
   "provinces": [
     "IT-AL"
   ],
-  "description": "Cassa Edile di mutualità e assistenza di Alessandria (CCNL edilizia industria)",
+  "description": "Cassa Edile di mutualità e assistenza di Alessandria (CCNL edilizia industria). No signed provincial document read states evr: the employer states the EVR as a company SecondLevelElement (outside every percentage base, extra_months false, tfr_relevant false) (general criterion of 2026-12-06: provincial data without a signed source through the closest existing input).",
   "checked_on": "2026-12-05",
   "sources": [
     {
@@ -452,136 +452,6 @@
           "review_id": "2026-12-05-ai-edilizia-provincial-tables",
           "effective_from": "2025-02-01"
         }
-      }
-    },
-    {
-      "code": "evr",
-      "description": "EVR operai: the 2026 agreement sets 4% of the minimi subject to territorial and company verification and the tables print no amount. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
-      "kind": "hourly_allowance",
-      "categories": [
-        "operaio"
-      ],
-      "tfr_relevant": false,
-      "amount_by_level": {
-        "1": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "2": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "3": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "4": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        }
-      },
-      "provenance": {
-        "status": "missing",
-        "note": "No table of the Cassa found states the amount; a gap, not zero."
-      }
-    },
-    {
-      "code": "evr",
-      "description": "EVR impiegati: no amount printed in the tables. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
-      "kind": "monthly_allowance",
-      "categories": [
-        "impiegato",
-        "quadro"
-      ],
-      "tfr_relevant": false,
-      "amount_by_level": {
-        "1": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "2": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "3": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "4": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "5": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "6": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "7": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        }
-      },
-      "provenance": {
-        "status": "missing",
-        "note": "No table of the Cassa found states the amount; a gap, not zero."
       }
     },
     {

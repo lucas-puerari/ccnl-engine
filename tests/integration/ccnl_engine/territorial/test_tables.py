@@ -155,7 +155,7 @@ def test_alessandria_puts_the_mensa_and_the_edr_in_the_totale_1() -> None:
     assert funds["cassa_edile_contributi_er"] == Decimal("38.96")
     assert funds["cassa_edile_contributi_emp"] == Decimal("7.92")
     assert funds["ape_er"] == Decimal("58.34")
-    assert _territorial_codes(result) == ["territorial_value_missing"]
+    assert _territorial_codes(result) == []
 
 
 def test_milano_impiegato_is_paid_premio_evr_and_monthly_allowances() -> None:
@@ -170,14 +170,15 @@ def test_milano_impiegato_is_paid_premio_evr_and_monthly_allowances() -> None:
     assert _territorial_codes(result) == []
 
 
-def test_roma_names_the_its_it_has_no_amount_for() -> None:
-    """The ITS of Roma is a missing gap: unpriced and named, never a zero."""
+def test_roma_leaves_the_its_without_a_signed_amount_to_the_caller() -> None:
+    """No signed document of Roma states the ITS: the employer states it.
+
+    The table pays no ITS and names no gap; its description tells the caller
+    to state it as a territorial second-level element.
+    """
     result = _run("IT-RM")
     assert "allowance_its" not in _amounts(result)
-    (issue,) = (i for i in result.issues if i.capability == "territorial_supplement")
-    assert issue.code == "territorial_value_missing"
-    assert "its" in issue.message
-    assert not result.is_payable
+    assert _territorial_codes(result) == []
 
 
 def test_bari_pays_its_and_evr_and_charges_the_funds_on_a_base_with_the_edr() -> None:
@@ -335,12 +336,17 @@ def test_reggio_emilia_impiegato_is_paid_premio_and_mensa_and_no_evr_in_march() 
 
 
 def test_udine_impiegato_is_paid_premio_and_names_the_expired_mensa() -> None:
-    """Level 2: premio 213.03, no EVR before June; the 2022 mensa is a gap."""
+    """Level 2: premio 213.03, no EVR before June; the mensa is the caller's."""
     result = _run("IT-UD", "edilizia-ance-impiegati", WorkerCategory.IMPIEGATO)
     amounts = _amounts(result)
     assert amounts["allowance_premio_produzione"] == Decimal("213.03")
     assert "allowance_evr" not in amounts
     assert "allowance_mensa" not in amounts
-    (issue,) = (i for i in result.issues if i.capability == "territorial_supplement")
-    assert issue.code == "territorial_value_missing"
-    assert "mensa" in issue.message
+    assert _territorial_codes(result) == []
+
+
+def test_bari_impiegato_is_paid_the_premio_of_the_2012_table() -> None:
+    """Level 2: the premio di produzione of the verbale of 20 April 2012, 214.43."""
+    result = _run("IT-BA", "edilizia-ance-impiegati", WorkerCategory.IMPIEGATO)
+
+    assert _amounts(result)["allowance_premio_produzione"] == Decimal("214.43")

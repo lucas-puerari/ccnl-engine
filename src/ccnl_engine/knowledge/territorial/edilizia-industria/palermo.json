@@ -3,7 +3,7 @@
   "provinces": [
     "IT-PA"
   ],
-  "description": "Cassa Edile Palermitana Intersindacale di Mutualità ed Assistenza (CEPIMA), tables of ANCE Palermo (CCNL edilizia industria)",
+  "description": "Cassa Edile Palermitana Intersindacale di Mutualità ed Assistenza (CEPIMA), tables of ANCE Palermo (CCNL edilizia industria). No signed provincial document read states trasporto: the employer states the indennità di trasporto as a SecondLevelElement of the levels it is owed to, or a BonusEvent for the days (general criterion of 2026-12-06: provincial data without a signed source through the closest existing input).",
   "checked_on": "2026-12-06",
   "sources": [
     {
@@ -1776,27 +1776,6 @@
           "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
           "effective_from": "2026-04-01"
         }
-      }
-    },
-    {
-      "code": "trasporto",
-      "description": "Indennità di trasporto operai: by distance band (from 2 to 10 km 0.16 EUR an hour, beyond 10 km 0.25; CCPL 29 luglio 2026 art. 11), a fact the engine does not read; the 0.205 of the cost table is their average, so the amount is a gap.",
-      "kind": "hourly_allowance",
-      "categories": [
-        "operaio"
-      ],
-      "value": {
-        "periods": [
-          {
-            "valid_from": "2026-04-01",
-            "valid_until": null,
-            "gap_kind": "missing"
-          }
-        ]
-      },
-      "provenance": {
-        "status": "missing",
-        "note": "No table of the Cassa found states the amount; a gap, not zero."
       }
     },
     {

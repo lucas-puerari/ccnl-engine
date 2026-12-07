@@ -3,7 +3,7 @@
   "provinces": [
     "IT-BG"
   ],
-  "description": "Cassa Edile di Mutualità ed Assistenza di Bergamo (CCNL edilizia industria); no Cassa Edile contribution: the circolari state the base only for the Fondo Sanitario and the FIO",
+  "description": "Cassa Edile di Mutualità ed Assistenza di Bergamo (CCNL edilizia industria); no Cassa Edile contribution: the circolari state the base only for the Fondo Sanitario and the FIO. No signed provincial document read states premio_produzione: the employer states the premio di produzione of the impiegati as a territorial SecondLevelElement (monthly, extra_months true, tfr_relevant true) (general criterion of 2026-12-06: provincial data without a signed source through the closest existing input).",
   "checked_on": "2026-12-06",
   "sources": [
     {
@@ -333,85 +333,6 @@
           "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
           "effective_from": "2025-02-01"
         }
-      }
-    },
-    {
-      "code": "premio_produzione",
-      "description": "Premio di produzione impiegati e quadri: amounts not found in the documents of the Cassa. Premio di produzione (CCNL art. 44 n. 5): monthly, in the tredicesima and the premio annuo (artt. 63-64, elements 1-15 of art. 44) and in the TFR base (art. 72).",
-      "kind": "monthly_allowance",
-      "categories": [
-        "impiegato",
-        "quadro"
-      ],
-      "amount_by_level": {
-        "1": {
-          "periods": [
-            {
-              "valid_from": "2025-01-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "2": {
-          "periods": [
-            {
-              "valid_from": "2025-01-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "3": {
-          "periods": [
-            {
-              "valid_from": "2025-01-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "4": {
-          "periods": [
-            {
-              "valid_from": "2025-01-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "5": {
-          "periods": [
-            {
-              "valid_from": "2025-01-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "6": {
-          "periods": [
-            {
-              "valid_from": "2025-01-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "7": {
-          "periods": [
-            {
-              "valid_from": "2025-01-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        }
-      },
-      "extra_months": true,
-      "provenance": {
-        "status": "missing",
-        "note": "No table of the Cassa found states the amount; a gap, not zero."
       }
     },
     {
