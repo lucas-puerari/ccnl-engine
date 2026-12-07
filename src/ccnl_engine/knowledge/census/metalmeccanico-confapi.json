@@ -35,38 +35,6 @@
       }
     },
     {
-      "id": "holiday_outside_calendar",
-      "institute": "sickness",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "Art. 32(b,c) holiday top-ups are modelled for sickness, compulsory maternity and injury, excluding letter a) and 4 October. A stated patron_saint_day covers the local patron day, its locally agreed substitute, or Rome-only 29 June when applicable. Without the applicable local date from the employer, these holidays cannot be calculated.",
-      "calculation": "ccnl/metalmeccanico-confapi:coverage.notes",
-      "state": "absent",
-      "remediation": "State the applicable local patron holiday date (including a locally agreed substitute or Rome-only 29 June) as employer.patron_saint_day.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "metalmeccanico-confapi/holiday_outside_calendar"
-        ]
-      }
-    },
-    {
-      "id": "ipca_top_up",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "Renewal of 4 June 2026: the IPCA top-up of June 2027 and 2028 above 2.653% and 2.729%.",
-      "calculation": "ccnl/metalmeccanico-confapi:coverage.notes",
-      "state": "absent",
-      "remediation": "Model the IPCA top-up when the index is published.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "metalmeccanico-confapi/ipca_top_up"
-        ]
-      }
-    },
-    {
       "id": "ordinary_hours_premiums",
       "institute": "overtime",
       "variant": "all",
@@ -143,38 +111,6 @@
       "links": {
         "limitations": [
           "metalmeccanico-confapi/sickness_rules"
-        ]
-      }
-    },
-    {
-      "id": "six_day_leave",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "Art. 33: leave on a 6-day week and the transitional extra day.",
-      "calculation": "ccnl/metalmeccanico-confapi:coverage.notes",
-      "state": "absent",
-      "remediation": "Model the leave of a 6-day week.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "metalmeccanico-confapi/six_day_leave"
-        ]
-      }
-    },
-    {
-      "id": "standby_and_travel",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "Art. 28: reperibilità (amounts by group of levels adjusted each June) and trasferta.",
-      "calculation": "ccnl/metalmeccanico-confapi:coverage.notes",
-      "state": "absent",
-      "remediation": "Model standby and travel.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "metalmeccanico-confapi/standby_and_travel"
         ]
       }
     },

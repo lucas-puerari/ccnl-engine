@@ -141,12 +141,12 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved (2026-11-15): PriorYearTaxFacts.pay_above_ccnl states the pay above the CCNL of the year before, which the element is reduced by 'fino a concorrenza'; not stated, the run reads the individual elements and names the missing fact pay_above_ccnl.
 
-!!! warning "metalmeccanico-confapi/standby_and_travel · base_salary · impact yes · open"
-    Art. 28: reperibilità (amounts by group of levels adjusted each June) and trasferta.
+!!! note "metalmeccanico-confapi/standby_and_travel · base_salary · impact yes · resolved"
+    Art. 28 reperibilità: work_rules.standby_rules, bands 1-3, 4-5 and above the 5th, from the verbali of 11 June 2024, 19 June 2025 and 17 June 2026; the trasferta of art. 7 is work_rules.travel_allowance.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Model standby and travel.
+    **Remediation:** Resolved (2026-12-07): standby_rules (StandbyEvent) and travel_allowance.
 
 !!! warning "metalmeccanico-confapi/ordinary_hours_premiums · overtime · impact yes · open"
     Art. 29 row i and the shift-worker column of the overtime rows: night holiday work with compensatory rest (35%, 30%), night overtime 40%/45% and night holiday overtime 65% of shift workers. The ordinary night (25% until 22, 35% after; 25% for shift workers), holiday (55%), compensatory-rest (10%) and night holiday (60%, 55%) premiums are modelled.
@@ -162,12 +162,12 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** State the local patron day and company holiday offset when applicable; supply non-monthly hourly elements when available.
 
-!!! warning "metalmeccanico-confapi/six_day_leave · base_salary · impact yes · open"
-    Art. 33: leave on a 6-day week and the transitional extra day.
+!!! note "metalmeccanico-confapi/six_day_leave · base_salary · impact yes · resolved"
+    Art. 33 (p. 105): a week of ferie is 5 or 6 working days as the normal week is distributed; on six days 24 days, 25 past 10 years and 30 past 18 (leave_rules.week_days_annual_days on Employment.full_time_week_days). The transitional day of the Disciplina speciale Parte prima cohort of 2007 is stated by the caller.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Model the leave of a 6-day week.
+    **Remediation:** Resolved (2026-12-07): week_days_annual_days of six days (24, 25, 30); the 2007 cohort's extra day and seniority from 2008 are caller facts (general criterion 2).
 
 !!! warning "metalmeccanico-confapi/sickness_rules · sickness · impact yes · open"
     Sickness not modelled: the comporto prolungato (9/13.5/18 months) and its treatment, short absences counted double from the eighth in the triennio, hospital stays over 10 days and sickness over 21 days left out of the pay limits (60/75/90 days, at most 120), the 2026 disability extension at 50% (renewal p. 27). The comporto breve and its full and half pay over three years are sickness_rules.cumulation.
@@ -190,12 +190,12 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: apprenticeship_credit_share 0.65 on the stated apprenticeship months, read on 2026-11-09.
 
-!!! warning "metalmeccanico-confapi/ipca_top_up · base_salary · impact yes · open"
-    Renewal of 4 June 2026: the IPCA top-up of June 2027 and 2028 above 2.653% and 2.729%.
+!!! warning "metalmeccanico-confapi/ipca_top_up · base_salary · impact yes · awaiting_publication"
+    Renewal of 4 June 2026, art. 40 (PDF p. 5): 'Per gli anni 2027 e 2028 i minimi contrattuali per livello, di cui alla tabella sopra riportata, saranno adeguati sulla base della dinamica inflativa consuntivata e misurata con l'IPCA al netto degli energetici importati limitatamente alla parte eccedente la percentuale IPCA superiore a 2,653% per l'anno 2027 e a 2,729% per l'anno 2028.' The tabled minimi of June 2027 and June 2028 are modelled; the top-up above those rates waits for the IPCA-NEI of 2026 (ISTAT, June 2027) and the verbale that sets it, as the verbali of 19 June 2025 and 17 June 2026 did.
 
-    **Applies when:** a fact the request cannot express: never recorded on a run.
+    **Applies when:** `base_salary` applies; from 2027-06-01.
 
-    **Remediation:** Model the IPCA top-up when the index is published.
+    **Remediation:** Add to the minimi from 1 June 2027 (and 2028) the share of the IPCA-NEI of 2026 (2027) above 2.653% (2.729%) the parties set in their verbale, with its source.
 
 !!! warning "metalmeccanico-confapi/par_sector_shift_and_renewal_hours · leave · impact yes · open"
     LEAVE, PAR (Artt. 21-22, 24 and renewal of 4 June 2026, p. 18): the engine adds 8 hours for the whole-workforce sectors of Art. 21(b), 8 for qualifying rotating shifts outside steel, and 4 for all workers from 2029. Not modelled: the Art. 21(a) production/maintenance-area restriction (and southern auto shift exception), the steel shift permit paid with the Christmas bonus instead of credited, the 2027–28 four hours restricted to production units of at least 50 workers (employer headcount is not unit headcount), and absorption by company-level reductions. The 104-hour base remains payable for all workers.
@@ -218,12 +218,12 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Model flexible schedule hours and compensation windows separately from overtime, and track elected overtime rest balances and their later liquidation.
 
-!!! warning "metalmeccanico-confapi/holiday_outside_calendar · sickness · impact yes · open"
-    Art. 32(b,c) holiday top-ups are modelled for sickness, compulsory maternity and injury, excluding letter a) and 4 October. A stated patron_saint_day covers the local patron day, its locally agreed substitute, or Rome-only 29 June when applicable. Without the applicable local date from the employer, these holidays cannot be calculated.
+!!! note "metalmeccanico-confapi/holiday_outside_calendar · sickness · impact yes · resolved"
+    Art. 32(b,c) holiday top-ups are modelled for sickness, compulsory maternity and injury, excluding letter a); 4 October is in letter b) from the renewal of 4 June 2026 (PDF p. 20). The local holiday of letter c) is the stated EmployerProfile.patron_saint_day: the patron day, its locally agreed substitute, or 29 June in Rome.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** State the applicable local patron holiday date (including a locally agreed substitute or Rome-only 29 June) as employer.patron_saint_day.
+    **Remediation:** Resolved (2026-12-07): EmployerProfile.patron_saint_day states the letter c) date of the workplace, the agreed substitute or Rome's 29 June included (general criteria 2 and 5); 4 October is topped up as a letter b) holiday from 2026.
 
 !!! warning "metalmeccanico-confapi/par_2027_large_units · leave · impact yes · open"
     PAR 2027-2028 (renewal of 4 June 2026, art. 22, PDF p. 18): 'Per il periodo 1° gennaio 2027 - 31 dicembre 2028 saranno riconosciuti ulteriori 4 ore di permesso annuo retribuito (PAR), nelle aziende che occupano in ciascuna unità produttiva almeno 50 dipendenti.' The engine adds the 4 hours for every employer from 2029 only; the size of the production unit is not a fact of the request.

@@ -143,7 +143,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Art. 28: reperibilità (amounts by group of levels adjusted each June) and trasferta.",
+        "text": "Art. 28 reperibilità: work_rules.standby_rules, bands 1-3, 4-5 and above the 5th, from the verbali of 11 June 2024, 19 June 2025 and 17 June 2026; the trasferta of art. 7 is work_rules.travel_allowance.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -151,7 +151,8 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Model standby and travel."
+          "remediation": "Resolved (2026-12-07): standby_rules (StandbyEvent) and travel_allowance.",
+          "status": "resolved"
         }
       },
       {
@@ -182,7 +183,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Art. 33: leave on a 6-day week and the transitional extra day.",
+        "text": "Art. 33 (p. 105): a week of ferie is 5 or 6 working days as the normal week is distributed; on six days 24 days, 25 past 10 years and 30 past 18 (leave_rules.week_days_annual_days on Employment.full_time_week_days). The transitional day of the Disciplina speciale Parte prima cohort of 2007 is stated by the caller.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -190,7 +191,8 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Model the leave of a 6-day week."
+          "remediation": "Resolved (2026-12-07): week_days_annual_days of six days (24, 25, 30); the 2007 cohort's extra day and seniority from 2008 are caller facts (general criterion 2).",
+          "status": "resolved"
         }
       },
       {
@@ -235,15 +237,21 @@
       },
       {
         "kind": "simplification",
-        "text": "Renewal of 4 June 2026: the IPCA top-up of June 2027 and 2028 above 2.653% and 2.729%.",
+        "text": "Renewal of 4 June 2026, art. 40 (PDF p. 5): 'Per gli anni 2027 e 2028 i minimi contrattuali per livello, di cui alla tabella sopra riportata, saranno adeguati sulla base della dinamica inflativa consuntivata e misurata con l'IPCA al netto degli energetici importati limitatamente alla parte eccedente la percentuale IPCA superiore a 2,653% per l'anno 2027 e a 2,729% per l'anno 2028.' The tabled minimi of June 2027 and June 2028 are modelled; the top-up above those rates waits for the IPCA-NEI of 2026 (ISTAT, June 2027) and the verbale that sets it, as the verbali of 19 June 2025 and 17 June 2026 did.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
           "variant": "ipca_top_up",
           "applies_when": {
-            "trigger": "outside_input"
+            "trigger": "run",
+            "effective_from": "2027-06-01"
           },
-          "remediation": "Model the IPCA top-up when the index is published."
+          "remediation": "Add to the minimi from 1 June 2027 (and 2028) the share of the IPCA-NEI of 2026 (2027) above 2.653% (2.729%) the parties set in their verbale, with its source.",
+          "status": "awaiting_publication",
+          "awaited": {
+            "publication": "The verbale of Unionmeccanica-Confapi and Fim, Fiom, Uilm on the minimi from 1 June 2027, on the IPCA-NEI of 2026 published by ISTAT in June 2027 (renewal of 4 June 2026, art. 40, p. 5)",
+            "expected_by": "2027-07-31"
+          }
         }
       },
       {
@@ -304,7 +312,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Art. 32(b,c) holiday top-ups are modelled for sickness, compulsory maternity and injury, excluding letter a) and 4 October. A stated patron_saint_day covers the local patron day, its locally agreed substitute, or Rome-only 29 June when applicable. Without the applicable local date from the employer, these holidays cannot be calculated.",
+        "text": "Art. 32(b,c) holiday top-ups are modelled for sickness, compulsory maternity and injury, excluding letter a); 4 October is in letter b) from the renewal of 4 June 2026 (PDF p. 20). The local holiday of letter c) is the stated EmployerProfile.patron_saint_day: the patron day, its locally agreed substitute, or 29 June in Rome.",
         "capability": "sickness",
         "monetary_impact": "yes",
         "limitation": {
@@ -312,7 +320,8 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "State the applicable local patron holiday date (including a locally agreed substitute or Rome-only 29 June) as employer.patron_saint_day."
+          "remediation": "Resolved (2026-12-07): EmployerProfile.patron_saint_day states the letter c) date of the workplace, the agreed substitute or Rome's 29 June included (general criteria 2 and 5); 4 October is topped up as a letter b) holiday from 2026.",
+          "status": "resolved"
         }
       },
       {
@@ -3319,7 +3328,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "6cdd199eac6491e4f29779748c368ff4d86506c16150802a4588958f79a09a8e",
+    "source_hash": "ba19da8ae5577e052186c6d0d58da833267bf423bdb373786d7b77e5f60f8306",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4279,7 +4288,56 @@
         },
         "permits_hourly": true,
         "hourly_elements": true
-      }
+      },
+      "week_days_annual_days": [
+        {
+          "days": 6,
+          "annual_days": "24",
+          "entitlement_tiers": [
+            {
+              "service_months_min": 0,
+              "annual_days": "24"
+            },
+            {
+              "service_months_min": 120,
+              "annual_days": "25"
+            },
+            {
+              "service_months_min": 216,
+              "annual_days": "30"
+            }
+          ],
+          "ferie_divisor": "26",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-unionmeccanica-confapi-2017",
+                "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+                "published_on": "2017-07-03",
+                "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+              },
+              "page": "105",
+              "section": "Art. 33 - Ferie",
+              "quote": "Ogni settimana di ferie dovrà essere ragguagliata a 5 ovvero 6 giorni lavorativi, a seconda che la distribuzione del normale orario di lavoro settimanale sia rispettivamente su 5 o 6 giorni."
+            },
+            "transformation": "Four weeks of six working days, 24 days; one day more past 10 years and one week (6 days) more past 18, at the seniority months of the five-day tiers. The daily pay of a day left at the termination is the monthly pay over 26, the daily quota of art. 32 (1/26), in place of the 21.625 of the five-day week.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T12:00:00Z",
+              "effective_from": "2017-07-03",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+            },
+            "note": "Norme transitorie (p. 107): the workers of the Disciplina speciale Parte prima in service on 31 December 2007 count the seniority of the extra days from 1 January 2008 and have one more day with ten years of service and 55 years of age. A historical cohort: the caller states that day in the opening leave account and the seniority from 2008 (general criterion 2, maintainer decision of 2026-12-07); the 18 years from 2008 are reached on 1 January 2026."
+          }
+        }
+      ]
     },
     "sickness_rules": {
       "carenza_integration_rate": "1",
@@ -4290,8 +4348,7 @@
         "excluded_days": [
           "04-25",
           "05-01",
-          "06-02",
-          "10-04"
+          "06-02"
         ],
         "includes_patron_saint": true,
         "provenance": {
@@ -4308,7 +4365,7 @@
             "section": "Art. 32 - Festività, letters b) and c)",
             "quote": "Qualora le festività di cui ai punti b) e c) ricorrano nel periodo di assenza dovuta a malattia, gravidanza e puerperio o ad infortunio, compensati con retribuzione ridotta, l’azienda integrerà tale trattamento fino a raggiungere per la giornata festiva l’intera retribuzione globale."
           },
-          "transformation": "Top up reduced sickness pay to full global daily pay on letter b) national weekday holidays and the stated letter c) local patron day. Exclude letter a) 25 April, 1 May and 2 June, and 4 October, absent from this agreement's list. The agreed patron substitute and Rome-only 29 June are outside the national calendar.",
+          "transformation": "Top up reduced sickness pay to full global daily pay on letter b) national weekday holidays and the stated letter c) local patron day. Exclude letter a) 25 April, 1 May and 2 June. The agreed patron substitute and Rome-only 29 June are outside the national calendar.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -4317,7 +4374,8 @@
             "verified_at": "2026-11-09T19:05:27Z",
             "verification_status": "verified",
             "review_id": "2026-11-09-ai-confapi-absence-holidays"
-          }
+          },
+          "note": "The renewal of 4 June 2026 (PDF p. 20) lists 'San Francesco (4 ottobre)' as point 6 of letter b), after L. 151/2025: the 4 October is topped up like the other letter b) holidays; the national calendar holds it from 2026. A stated EmployerProfile.patron_saint_day is the date of letter c) at the workplace: the patron day, the festività the local organisations agree in its place, or 29 June in Rome (letter b) point 4), maintainer decision of 2026-12-07 (general criteria 2 and 5). Unstated, no local holiday is topped up."
         }
       },
       "cumulation": {
@@ -4666,8 +4724,7 @@
           "excluded_days": [
             "04-25",
             "05-01",
-            "06-02",
-            "10-04"
+            "06-02"
           ],
           "provenance": {
             "status": "verified",
@@ -4683,7 +4740,7 @@
               "section": "Art. 32 - Festività, letters b) and c)",
               "quote": "Qualora le festività di cui ai punti b) e c) ricorrano nel periodo di assenza dovuta a malattia, gravidanza e puerperio o ad infortunio, compensati con retribuzione ridotta, l’azienda integrerà tale trattamento fino a raggiungere per la giornata festiva l’intera retribuzione globale."
             },
-            "transformation": "Top up reduced pregnancy and puerperium pay to full global daily pay on the national weekday holidays of letter b) and the employer-stated local patron day of letter c), its agreed substitute when applicable, or Rome-only 29 June of letter b). Exclude letter a) 25 April, 1 May and 2 June, and 4 October, absent from the list. Without a stated local date no local holiday is inferred.",
+            "transformation": "Top up reduced pregnancy and puerperium pay to full global daily pay on the national weekday holidays of letter b) and the employer-stated local patron day of letter c), its agreed substitute when applicable, or Rome-only 29 June of letter b). Exclude letter a) 25 April, 1 May and 2 June. Without a stated local date no local holiday is inferred.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -4692,7 +4749,8 @@
               "verified_at": "2026-11-09T23:37:08Z",
               "verification_status": "verified",
               "review_id": "2026-11-10-confapi-maternity-local-holiday"
-            }
+            },
+            "note": "The renewal of 4 June 2026 (PDF p. 20) lists 'San Francesco (4 ottobre)' as point 6 of letter b), after L. 151/2025: the 4 October is topped up like the other letter b) holidays; the national calendar holds it from 2026. A stated EmployerProfile.patron_saint_day is the date of letter c) at the workplace: the patron day, the festività the local organisations agree in its place, or 29 June in Rome (letter b) point 4), maintainer decision of 2026-12-07 (general criteria 2 and 5). Unstated, no local holiday is topped up."
           },
           "includes_patron_saint": true
         },
@@ -4730,8 +4788,7 @@
           "excluded_days": [
             "04-25",
             "05-01",
-            "06-02",
-            "10-04"
+            "06-02"
           ],
           "includes_patron_saint": true,
           "provenance": {
@@ -4748,7 +4805,7 @@
               "section": "Art. 32 - Festività, letters b) and c)",
               "quote": "Qualora le festività di cui ai punti b) e c) ricorrano nel periodo di assenza dovuta a malattia, gravidanza e puerperio o ad infortunio, compensati con retribuzione ridotta, l’azienda integrerà tale trattamento fino a raggiungere per la giornata festiva l’intera retribuzione globale."
             },
-            "transformation": "Top up reduced injury pay to full global daily pay, net of INAIL and ordinary integration already due, on letter b) national weekday holidays and the stated letter c) local patron day. Exclude letter a) 25 April, 1 May and 2 June, and 4 October, absent from the list. The agreed patron substitute and Rome-only 29 June are outside the national calendar.",
+            "transformation": "Top up reduced injury pay to full global daily pay, net of INAIL and ordinary integration already due, on letter b) national weekday holidays and the stated letter c) local patron day. Exclude letter a) 25 April, 1 May and 2 June. The agreed patron substitute and Rome-only 29 June are outside the national calendar.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -4757,7 +4814,8 @@
               "verified_at": "2026-11-09T19:05:27Z",
               "verification_status": "verified",
               "review_id": "2026-11-09-ai-confapi-absence-holidays"
-            }
+            },
+            "note": "The renewal of 4 June 2026 (PDF p. 20) lists 'San Francesco (4 ottobre)' as point 6 of letter b), after L. 151/2025: the 4 October is topped up like the other letter b) holidays; the national calendar holds it from 2026. A stated EmployerProfile.patron_saint_day is the date of letter c) at the workplace: the patron day, the festività the local organisations agree in its place, or 29 June in Rome (letter b) point 4), maintainer decision of 2026-12-07 (general criteria 2 and 5). Unstated, no local holiday is topped up."
           }
         },
         "provenance": {
@@ -4893,6 +4951,1876 @@
           "verification_status": "verified",
           "review_id": "2026-12-05-ai-metalmeccanico-confapi-travel"
         }
+      }
+    },
+    "standby_rules": {
+      "bands": [
+        {
+          "levels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "rates": {
+            "worked_day": {
+              "periods": [
+                {
+                  "valid_from": "2024-06-01",
+                  "valid_until": "2025-06-01",
+                  "value": "5.69",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2024-06-11",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2024 (IPCA 2023), Roma 11 giugno 2024 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2024/06/20240611-UNIONMECCANICA-Verbale-accordo-minimi-2024.pdf",
+                        "published_on": "2024-06-11",
+                        "sha256": "fd9c541ab0e2b292c2ed06303b4b26545e37d8cc4ad3944ca8bebb548cc0b794"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2024",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2024:"
+                    },
+                    "transformation": "Row '1°, 2°, 3° livello', column 1 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2024-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                },
+                {
+                  "valid_from": "2025-06-01",
+                  "valid_until": "2026-06-01",
+                  "value": "5.76",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2025-06-19",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2025 (IPCA 2024), Roma 19 giugno 2025 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2025/06/20250619-Unionmeccanica-Confapi-Verbale-di-accordo-adeguamento-IPCA-2024.pdf",
+                        "published_on": "2025-06-19",
+                        "sha256": "83ff956ca1bb1db57329d2611f45337ca3646774bf26c6f96b66af1a98f0215e"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2025",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2025:"
+                    },
+                    "transformation": "Row '1°, 2°, 3° livello', column 1 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2025-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                },
+                {
+                  "valid_from": "2026-06-01",
+                  "valid_until": null,
+                  "value": "5.87",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2026-06-17",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2026 (IPCA 2025), Roma 17 giugno 2026 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260617-Unionmeccanica-Confapi-Verbale-accordo-minimi-1-giugno-2026-IPCA-signed.pdf",
+                        "published_on": "2026-06-17",
+                        "sha256": "61857a25fcb618e5df4353ee564a718c7b549919b37bf60734a722c2a69756f5"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2026",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2026:"
+                    },
+                    "transformation": "Row '1°, 2°, 3° livello', column 1 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2026-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                }
+              ]
+            },
+            "rest_day": {
+              "periods": [
+                {
+                  "valid_from": "2024-06-01",
+                  "valid_until": "2025-06-01",
+                  "value": "8.56",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2024-06-11",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2024 (IPCA 2023), Roma 11 giugno 2024 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2024/06/20240611-UNIONMECCANICA-Verbale-accordo-minimi-2024.pdf",
+                        "published_on": "2024-06-11",
+                        "sha256": "fd9c541ab0e2b292c2ed06303b4b26545e37d8cc4ad3944ca8bebb548cc0b794"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2024",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2024:"
+                    },
+                    "transformation": "Row '1°, 2°, 3° livello', column 2 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2024-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                },
+                {
+                  "valid_from": "2025-06-01",
+                  "valid_until": "2026-06-01",
+                  "value": "8.67",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2025-06-19",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2025 (IPCA 2024), Roma 19 giugno 2025 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2025/06/20250619-Unionmeccanica-Confapi-Verbale-di-accordo-adeguamento-IPCA-2024.pdf",
+                        "published_on": "2025-06-19",
+                        "sha256": "83ff956ca1bb1db57329d2611f45337ca3646774bf26c6f96b66af1a98f0215e"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2025",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2025:"
+                    },
+                    "transformation": "Row '1°, 2°, 3° livello', column 2 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2025-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                },
+                {
+                  "valid_from": "2026-06-01",
+                  "valid_until": null,
+                  "value": "8.83",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2026-06-17",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2026 (IPCA 2025), Roma 17 giugno 2026 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260617-Unionmeccanica-Confapi-Verbale-accordo-minimi-1-giugno-2026-IPCA-signed.pdf",
+                        "published_on": "2026-06-17",
+                        "sha256": "61857a25fcb618e5df4353ee564a718c7b549919b37bf60734a722c2a69756f5"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2026",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2026:"
+                    },
+                    "transformation": "Row '1°, 2°, 3° livello', column 2 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2026-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                }
+              ]
+            },
+            "holiday": {
+              "periods": [
+                {
+                  "valid_from": "2024-06-01",
+                  "valid_until": "2025-06-01",
+                  "value": "9.24",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2024-06-11",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2024 (IPCA 2023), Roma 11 giugno 2024 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2024/06/20240611-UNIONMECCANICA-Verbale-accordo-minimi-2024.pdf",
+                        "published_on": "2024-06-11",
+                        "sha256": "fd9c541ab0e2b292c2ed06303b4b26545e37d8cc4ad3944ca8bebb548cc0b794"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2024",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2024:"
+                    },
+                    "transformation": "Row '1°, 2°, 3° livello', column 3 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2024-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                },
+                {
+                  "valid_from": "2025-06-01",
+                  "valid_until": "2026-06-01",
+                  "value": "9.36",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2025-06-19",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2025 (IPCA 2024), Roma 19 giugno 2025 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2025/06/20250619-Unionmeccanica-Confapi-Verbale-di-accordo-adeguamento-IPCA-2024.pdf",
+                        "published_on": "2025-06-19",
+                        "sha256": "83ff956ca1bb1db57329d2611f45337ca3646774bf26c6f96b66af1a98f0215e"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2025",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2025:"
+                    },
+                    "transformation": "Row '1°, 2°, 3° livello', column 3 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2025-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                },
+                {
+                  "valid_from": "2026-06-01",
+                  "valid_until": null,
+                  "value": "9.54",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2026-06-17",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2026 (IPCA 2025), Roma 17 giugno 2026 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260617-Unionmeccanica-Confapi-Verbale-accordo-minimi-1-giugno-2026-IPCA-signed.pdf",
+                        "published_on": "2026-06-17",
+                        "sha256": "61857a25fcb618e5df4353ee564a718c7b549919b37bf60734a722c2a69756f5"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2026",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2026:"
+                    },
+                    "transformation": "Row '1°, 2°, 3° livello', column 3 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2026-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                }
+              ]
+            },
+            "week": {
+              "periods": [
+                {
+                  "valid_from": "2024-06-01",
+                  "valid_until": "2025-06-01",
+                  "value": "37.00",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2024-06-11",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2024 (IPCA 2023), Roma 11 giugno 2024 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2024/06/20240611-UNIONMECCANICA-Verbale-accordo-minimi-2024.pdf",
+                        "published_on": "2024-06-11",
+                        "sha256": "fd9c541ab0e2b292c2ed06303b4b26545e37d8cc4ad3944ca8bebb548cc0b794"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2024",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2024:"
+                    },
+                    "transformation": "Row '1°, 2°, 3° livello', column 4 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2024-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                },
+                {
+                  "valid_from": "2025-06-01",
+                  "valid_until": "2026-06-01",
+                  "value": "37.48",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2025-06-19",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2025 (IPCA 2024), Roma 19 giugno 2025 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2025/06/20250619-Unionmeccanica-Confapi-Verbale-di-accordo-adeguamento-IPCA-2024.pdf",
+                        "published_on": "2025-06-19",
+                        "sha256": "83ff956ca1bb1db57329d2611f45337ca3646774bf26c6f96b66af1a98f0215e"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2025",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2025:"
+                    },
+                    "transformation": "Row '1°, 2°, 3° livello', column 4 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2025-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                },
+                {
+                  "valid_from": "2026-06-01",
+                  "valid_until": null,
+                  "value": "38.19",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2026-06-17",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2026 (IPCA 2025), Roma 17 giugno 2026 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260617-Unionmeccanica-Confapi-Verbale-accordo-minimi-1-giugno-2026-IPCA-signed.pdf",
+                        "published_on": "2026-06-17",
+                        "sha256": "61857a25fcb618e5df4353ee564a718c7b549919b37bf60734a722c2a69756f5"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2026",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2026:"
+                    },
+                    "transformation": "Row '1°, 2°, 3° livello', column 4 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2026-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                }
+              ]
+            },
+            "week_holiday": {
+              "periods": [
+                {
+                  "valid_from": "2024-06-01",
+                  "valid_until": "2025-06-01",
+                  "value": "37.68",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2024-06-11",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2024 (IPCA 2023), Roma 11 giugno 2024 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2024/06/20240611-UNIONMECCANICA-Verbale-accordo-minimi-2024.pdf",
+                        "published_on": "2024-06-11",
+                        "sha256": "fd9c541ab0e2b292c2ed06303b4b26545e37d8cc4ad3944ca8bebb548cc0b794"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2024",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2024:"
+                    },
+                    "transformation": "Row '1°, 2°, 3° livello', column 5 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2024-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                },
+                {
+                  "valid_from": "2025-06-01",
+                  "valid_until": "2026-06-01",
+                  "value": "38.17",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2025-06-19",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2025 (IPCA 2024), Roma 19 giugno 2025 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2025/06/20250619-Unionmeccanica-Confapi-Verbale-di-accordo-adeguamento-IPCA-2024.pdf",
+                        "published_on": "2025-06-19",
+                        "sha256": "83ff956ca1bb1db57329d2611f45337ca3646774bf26c6f96b66af1a98f0215e"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2025",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2025:"
+                    },
+                    "transformation": "Row '1°, 2°, 3° livello', column 5 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2025-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                },
+                {
+                  "valid_from": "2026-06-01",
+                  "valid_until": null,
+                  "value": "38.90",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2026-06-17",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2026 (IPCA 2025), Roma 17 giugno 2026 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260617-Unionmeccanica-Confapi-Verbale-accordo-minimi-1-giugno-2026-IPCA-signed.pdf",
+                        "published_on": "2026-06-17",
+                        "sha256": "61857a25fcb618e5df4353ee564a718c7b549919b37bf60734a722c2a69756f5"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2026",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2026:"
+                    },
+                    "transformation": "Row '1°, 2°, 3° livello', column 5 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2026-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                }
+              ]
+            },
+            "week_holiday_rest_day": {
+              "periods": [
+                {
+                  "valid_from": "2024-06-01",
+                  "valid_until": "2025-06-01",
+                  "value": "40.56",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2024-06-11",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2024 (IPCA 2023), Roma 11 giugno 2024 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2024/06/20240611-UNIONMECCANICA-Verbale-accordo-minimi-2024.pdf",
+                        "published_on": "2024-06-11",
+                        "sha256": "fd9c541ab0e2b292c2ed06303b4b26545e37d8cc4ad3944ca8bebb548cc0b794"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2024",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2024:"
+                    },
+                    "transformation": "Row '1°, 2°, 3° livello', column 6 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2024-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                },
+                {
+                  "valid_from": "2025-06-01",
+                  "valid_until": "2026-06-01",
+                  "value": "41.09",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2025-06-19",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2025 (IPCA 2024), Roma 19 giugno 2025 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2025/06/20250619-Unionmeccanica-Confapi-Verbale-di-accordo-adeguamento-IPCA-2024.pdf",
+                        "published_on": "2025-06-19",
+                        "sha256": "83ff956ca1bb1db57329d2611f45337ca3646774bf26c6f96b66af1a98f0215e"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2025",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2025:"
+                    },
+                    "transformation": "Row '1°, 2°, 3° livello', column 6 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2025-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                },
+                {
+                  "valid_from": "2026-06-01",
+                  "valid_until": null,
+                  "value": "41.87",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2026-06-17",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2026 (IPCA 2025), Roma 17 giugno 2026 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260617-Unionmeccanica-Confapi-Verbale-accordo-minimi-1-giugno-2026-IPCA-signed.pdf",
+                        "published_on": "2026-06-17",
+                        "sha256": "61857a25fcb618e5df4353ee564a718c7b549919b37bf60734a722c2a69756f5"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2026",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2026:"
+                    },
+                    "transformation": "Row '1°, 2°, 3° livello', column 6 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2026-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "levels": [
+            "4",
+            "5"
+          ],
+          "rates": {
+            "worked_day": {
+              "periods": [
+                {
+                  "valid_from": "2024-06-01",
+                  "valid_until": "2025-06-01",
+                  "value": "6.78",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2024-06-11",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2024 (IPCA 2023), Roma 11 giugno 2024 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2024/06/20240611-UNIONMECCANICA-Verbale-accordo-minimi-2024.pdf",
+                        "published_on": "2024-06-11",
+                        "sha256": "fd9c541ab0e2b292c2ed06303b4b26545e37d8cc4ad3944ca8bebb548cc0b794"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2024",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2024:"
+                    },
+                    "transformation": "Row '4° e 5° livello', column 1 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2024-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                },
+                {
+                  "valid_from": "2025-06-01",
+                  "valid_until": "2026-06-01",
+                  "value": "6.87",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2025-06-19",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2025 (IPCA 2024), Roma 19 giugno 2025 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2025/06/20250619-Unionmeccanica-Confapi-Verbale-di-accordo-adeguamento-IPCA-2024.pdf",
+                        "published_on": "2025-06-19",
+                        "sha256": "83ff956ca1bb1db57329d2611f45337ca3646774bf26c6f96b66af1a98f0215e"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2025",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2025:"
+                    },
+                    "transformation": "Row '4° e 5° livello', column 1 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2025-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                },
+                {
+                  "valid_from": "2026-06-01",
+                  "valid_until": null,
+                  "value": "7.00",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2026-06-17",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2026 (IPCA 2025), Roma 17 giugno 2026 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260617-Unionmeccanica-Confapi-Verbale-accordo-minimi-1-giugno-2026-IPCA-signed.pdf",
+                        "published_on": "2026-06-17",
+                        "sha256": "61857a25fcb618e5df4353ee564a718c7b549919b37bf60734a722c2a69756f5"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2026",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2026:"
+                    },
+                    "transformation": "Row '4° e 5° livello', column 1 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2026-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                }
+              ]
+            },
+            "rest_day": {
+              "periods": [
+                {
+                  "valid_from": "2024-06-01",
+                  "valid_until": "2025-06-01",
+                  "value": "10.63",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2024-06-11",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2024 (IPCA 2023), Roma 11 giugno 2024 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2024/06/20240611-UNIONMECCANICA-Verbale-accordo-minimi-2024.pdf",
+                        "published_on": "2024-06-11",
+                        "sha256": "fd9c541ab0e2b292c2ed06303b4b26545e37d8cc4ad3944ca8bebb548cc0b794"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2024",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2024:"
+                    },
+                    "transformation": "Row '4° e 5° livello', column 2 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2024-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                },
+                {
+                  "valid_from": "2025-06-01",
+                  "valid_until": "2026-06-01",
+                  "value": "10.77",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2025-06-19",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2025 (IPCA 2024), Roma 19 giugno 2025 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2025/06/20250619-Unionmeccanica-Confapi-Verbale-di-accordo-adeguamento-IPCA-2024.pdf",
+                        "published_on": "2025-06-19",
+                        "sha256": "83ff956ca1bb1db57329d2611f45337ca3646774bf26c6f96b66af1a98f0215e"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2025",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2025:"
+                    },
+                    "transformation": "Row '4° e 5° livello', column 2 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2025-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                },
+                {
+                  "valid_from": "2026-06-01",
+                  "valid_until": null,
+                  "value": "10.97",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2026-06-17",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2026 (IPCA 2025), Roma 17 giugno 2026 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260617-Unionmeccanica-Confapi-Verbale-accordo-minimi-1-giugno-2026-IPCA-signed.pdf",
+                        "published_on": "2026-06-17",
+                        "sha256": "61857a25fcb618e5df4353ee564a718c7b549919b37bf60734a722c2a69756f5"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2026",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2026:"
+                    },
+                    "transformation": "Row '4° e 5° livello', column 2 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2026-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                }
+              ]
+            },
+            "holiday": {
+              "periods": [
+                {
+                  "valid_from": "2024-06-01",
+                  "valid_until": "2025-06-01",
+                  "value": "11.41",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2024-06-11",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2024 (IPCA 2023), Roma 11 giugno 2024 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2024/06/20240611-UNIONMECCANICA-Verbale-accordo-minimi-2024.pdf",
+                        "published_on": "2024-06-11",
+                        "sha256": "fd9c541ab0e2b292c2ed06303b4b26545e37d8cc4ad3944ca8bebb548cc0b794"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2024",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2024:"
+                    },
+                    "transformation": "Row '4° e 5° livello', column 3 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2024-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                },
+                {
+                  "valid_from": "2025-06-01",
+                  "valid_until": "2026-06-01",
+                  "value": "11.56",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2025-06-19",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2025 (IPCA 2024), Roma 19 giugno 2025 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2025/06/20250619-Unionmeccanica-Confapi-Verbale-di-accordo-adeguamento-IPCA-2024.pdf",
+                        "published_on": "2025-06-19",
+                        "sha256": "83ff956ca1bb1db57329d2611f45337ca3646774bf26c6f96b66af1a98f0215e"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2025",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2025:"
+                    },
+                    "transformation": "Row '4° e 5° livello', column 3 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2025-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                },
+                {
+                  "valid_from": "2026-06-01",
+                  "valid_until": null,
+                  "value": "11.78",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2026-06-17",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2026 (IPCA 2025), Roma 17 giugno 2026 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260617-Unionmeccanica-Confapi-Verbale-accordo-minimi-1-giugno-2026-IPCA-signed.pdf",
+                        "published_on": "2026-06-17",
+                        "sha256": "61857a25fcb618e5df4353ee564a718c7b549919b37bf60734a722c2a69756f5"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2026",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2026:"
+                    },
+                    "transformation": "Row '4° e 5° livello', column 3 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2026-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                }
+              ]
+            },
+            "week": {
+              "periods": [
+                {
+                  "valid_from": "2024-06-01",
+                  "valid_until": "2025-06-01",
+                  "value": "44.52",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2024-06-11",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2024 (IPCA 2023), Roma 11 giugno 2024 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2024/06/20240611-UNIONMECCANICA-Verbale-accordo-minimi-2024.pdf",
+                        "published_on": "2024-06-11",
+                        "sha256": "fd9c541ab0e2b292c2ed06303b4b26545e37d8cc4ad3944ca8bebb548cc0b794"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2024",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2024:"
+                    },
+                    "transformation": "Row '4° e 5° livello', column 4 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2024-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                },
+                {
+                  "valid_from": "2025-06-01",
+                  "valid_until": "2026-06-01",
+                  "value": "45.10",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2025-06-19",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2025 (IPCA 2024), Roma 19 giugno 2025 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2025/06/20250619-Unionmeccanica-Confapi-Verbale-di-accordo-adeguamento-IPCA-2024.pdf",
+                        "published_on": "2025-06-19",
+                        "sha256": "83ff956ca1bb1db57329d2611f45337ca3646774bf26c6f96b66af1a98f0215e"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2025",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2025:"
+                    },
+                    "transformation": "Row '4° e 5° livello', column 4 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2025-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                },
+                {
+                  "valid_from": "2026-06-01",
+                  "valid_until": null,
+                  "value": "45.96",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2026-06-17",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2026 (IPCA 2025), Roma 17 giugno 2026 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260617-Unionmeccanica-Confapi-Verbale-accordo-minimi-1-giugno-2026-IPCA-signed.pdf",
+                        "published_on": "2026-06-17",
+                        "sha256": "61857a25fcb618e5df4353ee564a718c7b549919b37bf60734a722c2a69756f5"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2026",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2026:"
+                    },
+                    "transformation": "Row '4° e 5° livello', column 4 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2026-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                }
+              ]
+            },
+            "week_holiday": {
+              "periods": [
+                {
+                  "valid_from": "2024-06-01",
+                  "valid_until": "2025-06-01",
+                  "value": "45.29",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2024-06-11",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2024 (IPCA 2023), Roma 11 giugno 2024 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2024/06/20240611-UNIONMECCANICA-Verbale-accordo-minimi-2024.pdf",
+                        "published_on": "2024-06-11",
+                        "sha256": "fd9c541ab0e2b292c2ed06303b4b26545e37d8cc4ad3944ca8bebb548cc0b794"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2024",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2024:"
+                    },
+                    "transformation": "Row '4° e 5° livello', column 5 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2024-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                },
+                {
+                  "valid_from": "2025-06-01",
+                  "valid_until": "2026-06-01",
+                  "value": "45.88",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2025-06-19",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2025 (IPCA 2024), Roma 19 giugno 2025 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2025/06/20250619-Unionmeccanica-Confapi-Verbale-di-accordo-adeguamento-IPCA-2024.pdf",
+                        "published_on": "2025-06-19",
+                        "sha256": "83ff956ca1bb1db57329d2611f45337ca3646774bf26c6f96b66af1a98f0215e"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2025",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2025:"
+                    },
+                    "transformation": "Row '4° e 5° livello', column 5 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2025-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                },
+                {
+                  "valid_from": "2026-06-01",
+                  "valid_until": null,
+                  "value": "46.75",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2026-06-17",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2026 (IPCA 2025), Roma 17 giugno 2026 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260617-Unionmeccanica-Confapi-Verbale-accordo-minimi-1-giugno-2026-IPCA-signed.pdf",
+                        "published_on": "2026-06-17",
+                        "sha256": "61857a25fcb618e5df4353ee564a718c7b549919b37bf60734a722c2a69756f5"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2026",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2026:"
+                    },
+                    "transformation": "Row '4° e 5° livello', column 5 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2026-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                }
+              ]
+            },
+            "week_holiday_rest_day": {
+              "periods": [
+                {
+                  "valid_from": "2024-06-01",
+                  "valid_until": "2025-06-01",
+                  "value": "49.15",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2024-06-11",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2024 (IPCA 2023), Roma 11 giugno 2024 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2024/06/20240611-UNIONMECCANICA-Verbale-accordo-minimi-2024.pdf",
+                        "published_on": "2024-06-11",
+                        "sha256": "fd9c541ab0e2b292c2ed06303b4b26545e37d8cc4ad3944ca8bebb548cc0b794"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2024",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2024:"
+                    },
+                    "transformation": "Row '4° e 5° livello', column 6 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2024-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                },
+                {
+                  "valid_from": "2025-06-01",
+                  "valid_until": "2026-06-01",
+                  "value": "49.79",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2025-06-19",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2025 (IPCA 2024), Roma 19 giugno 2025 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2025/06/20250619-Unionmeccanica-Confapi-Verbale-di-accordo-adeguamento-IPCA-2024.pdf",
+                        "published_on": "2025-06-19",
+                        "sha256": "83ff956ca1bb1db57329d2611f45337ca3646774bf26c6f96b66af1a98f0215e"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2025",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2025:"
+                    },
+                    "transformation": "Row '4° e 5° livello', column 6 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2025-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                },
+                {
+                  "valid_from": "2026-06-01",
+                  "valid_until": null,
+                  "value": "50.74",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2026-06-17",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2026 (IPCA 2025), Roma 17 giugno 2026 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260617-Unionmeccanica-Confapi-Verbale-accordo-minimi-1-giugno-2026-IPCA-signed.pdf",
+                        "published_on": "2026-06-17",
+                        "sha256": "61857a25fcb618e5df4353ee564a718c7b549919b37bf60734a722c2a69756f5"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2026",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2026:"
+                    },
+                    "transformation": "Row '4° e 5° livello', column 6 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2026-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "levels": [
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "rates": {
+            "worked_day": {
+              "periods": [
+                {
+                  "valid_from": "2024-06-01",
+                  "valid_until": "2025-06-01",
+                  "value": "7.79",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2024-06-11",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2024 (IPCA 2023), Roma 11 giugno 2024 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2024/06/20240611-UNIONMECCANICA-Verbale-accordo-minimi-2024.pdf",
+                        "published_on": "2024-06-11",
+                        "sha256": "fd9c541ab0e2b292c2ed06303b4b26545e37d8cc4ad3944ca8bebb548cc0b794"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2024",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2024:"
+                    },
+                    "transformation": "Row 'Superiore al 5° livello', column 1 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2024-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                },
+                {
+                  "valid_from": "2025-06-01",
+                  "valid_until": "2026-06-01",
+                  "value": "7.89",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2025-06-19",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2025 (IPCA 2024), Roma 19 giugno 2025 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2025/06/20250619-Unionmeccanica-Confapi-Verbale-di-accordo-adeguamento-IPCA-2024.pdf",
+                        "published_on": "2025-06-19",
+                        "sha256": "83ff956ca1bb1db57329d2611f45337ca3646774bf26c6f96b66af1a98f0215e"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2025",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2025:"
+                    },
+                    "transformation": "Row 'Superiore al 5° livello', column 1 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2025-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                },
+                {
+                  "valid_from": "2026-06-01",
+                  "valid_until": null,
+                  "value": "8.04",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2026-06-17",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2026 (IPCA 2025), Roma 17 giugno 2026 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260617-Unionmeccanica-Confapi-Verbale-accordo-minimi-1-giugno-2026-IPCA-signed.pdf",
+                        "published_on": "2026-06-17",
+                        "sha256": "61857a25fcb618e5df4353ee564a718c7b549919b37bf60734a722c2a69756f5"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2026",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2026:"
+                    },
+                    "transformation": "Row 'Superiore al 5° livello', column 1 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2026-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                }
+              ]
+            },
+            "rest_day": {
+              "periods": [
+                {
+                  "valid_from": "2024-06-01",
+                  "valid_until": "2025-06-01",
+                  "value": "12.81",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2024-06-11",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2024 (IPCA 2023), Roma 11 giugno 2024 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2024/06/20240611-UNIONMECCANICA-Verbale-accordo-minimi-2024.pdf",
+                        "published_on": "2024-06-11",
+                        "sha256": "fd9c541ab0e2b292c2ed06303b4b26545e37d8cc4ad3944ca8bebb548cc0b794"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2024",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2024:"
+                    },
+                    "transformation": "Row 'Superiore al 5° livello', column 2 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2024-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                },
+                {
+                  "valid_from": "2025-06-01",
+                  "valid_until": "2026-06-01",
+                  "value": "12.98",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2025-06-19",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2025 (IPCA 2024), Roma 19 giugno 2025 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2025/06/20250619-Unionmeccanica-Confapi-Verbale-di-accordo-adeguamento-IPCA-2024.pdf",
+                        "published_on": "2025-06-19",
+                        "sha256": "83ff956ca1bb1db57329d2611f45337ca3646774bf26c6f96b66af1a98f0215e"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2025",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2025:"
+                    },
+                    "transformation": "Row 'Superiore al 5° livello', column 2 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2025-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                },
+                {
+                  "valid_from": "2026-06-01",
+                  "valid_until": null,
+                  "value": "13.23",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2026-06-17",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2026 (IPCA 2025), Roma 17 giugno 2026 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260617-Unionmeccanica-Confapi-Verbale-accordo-minimi-1-giugno-2026-IPCA-signed.pdf",
+                        "published_on": "2026-06-17",
+                        "sha256": "61857a25fcb618e5df4353ee564a718c7b549919b37bf60734a722c2a69756f5"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2026",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2026:"
+                    },
+                    "transformation": "Row 'Superiore al 5° livello', column 2 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2026-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                }
+              ]
+            },
+            "holiday": {
+              "periods": [
+                {
+                  "valid_from": "2024-06-01",
+                  "valid_until": "2025-06-01",
+                  "value": "13.48",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2024-06-11",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2024 (IPCA 2023), Roma 11 giugno 2024 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2024/06/20240611-UNIONMECCANICA-Verbale-accordo-minimi-2024.pdf",
+                        "published_on": "2024-06-11",
+                        "sha256": "fd9c541ab0e2b292c2ed06303b4b26545e37d8cc4ad3944ca8bebb548cc0b794"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2024",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2024:"
+                    },
+                    "transformation": "Row 'Superiore al 5° livello', column 3 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2024-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                },
+                {
+                  "valid_from": "2025-06-01",
+                  "valid_until": "2026-06-01",
+                  "value": "13.66",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2025-06-19",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2025 (IPCA 2024), Roma 19 giugno 2025 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2025/06/20250619-Unionmeccanica-Confapi-Verbale-di-accordo-adeguamento-IPCA-2024.pdf",
+                        "published_on": "2025-06-19",
+                        "sha256": "83ff956ca1bb1db57329d2611f45337ca3646774bf26c6f96b66af1a98f0215e"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2025",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2025:"
+                    },
+                    "transformation": "Row 'Superiore al 5° livello', column 3 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2025-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                },
+                {
+                  "valid_from": "2026-06-01",
+                  "valid_until": null,
+                  "value": "13.92",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2026-06-17",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2026 (IPCA 2025), Roma 17 giugno 2026 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260617-Unionmeccanica-Confapi-Verbale-accordo-minimi-1-giugno-2026-IPCA-signed.pdf",
+                        "published_on": "2026-06-17",
+                        "sha256": "61857a25fcb618e5df4353ee564a718c7b549919b37bf60734a722c2a69756f5"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2026",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2026:"
+                    },
+                    "transformation": "Row 'Superiore al 5° livello', column 3 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2026-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                }
+              ]
+            },
+            "week": {
+              "periods": [
+                {
+                  "valid_from": "2024-06-01",
+                  "valid_until": "2025-06-01",
+                  "value": "51.77",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2024-06-11",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2024 (IPCA 2023), Roma 11 giugno 2024 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2024/06/20240611-UNIONMECCANICA-Verbale-accordo-minimi-2024.pdf",
+                        "published_on": "2024-06-11",
+                        "sha256": "fd9c541ab0e2b292c2ed06303b4b26545e37d8cc4ad3944ca8bebb548cc0b794"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2024",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2024:"
+                    },
+                    "transformation": "Row 'Superiore al 5° livello', column 4 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2024-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                },
+                {
+                  "valid_from": "2025-06-01",
+                  "valid_until": "2026-06-01",
+                  "value": "52.45",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2025-06-19",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2025 (IPCA 2024), Roma 19 giugno 2025 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2025/06/20250619-Unionmeccanica-Confapi-Verbale-di-accordo-adeguamento-IPCA-2024.pdf",
+                        "published_on": "2025-06-19",
+                        "sha256": "83ff956ca1bb1db57329d2611f45337ca3646774bf26c6f96b66af1a98f0215e"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2025",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2025:"
+                    },
+                    "transformation": "Row 'Superiore al 5° livello', column 4 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2025-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                },
+                {
+                  "valid_from": "2026-06-01",
+                  "valid_until": null,
+                  "value": "53.45",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2026-06-17",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2026 (IPCA 2025), Roma 17 giugno 2026 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260617-Unionmeccanica-Confapi-Verbale-accordo-minimi-1-giugno-2026-IPCA-signed.pdf",
+                        "published_on": "2026-06-17",
+                        "sha256": "61857a25fcb618e5df4353ee564a718c7b549919b37bf60734a722c2a69756f5"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2026",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2026:"
+                    },
+                    "transformation": "Row 'Superiore al 5° livello', column 4 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2026-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                }
+              ]
+            },
+            "week_holiday": {
+              "periods": [
+                {
+                  "valid_from": "2024-06-01",
+                  "valid_until": "2025-06-01",
+                  "value": "52.44",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2024-06-11",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2024 (IPCA 2023), Roma 11 giugno 2024 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2024/06/20240611-UNIONMECCANICA-Verbale-accordo-minimi-2024.pdf",
+                        "published_on": "2024-06-11",
+                        "sha256": "fd9c541ab0e2b292c2ed06303b4b26545e37d8cc4ad3944ca8bebb548cc0b794"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2024",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2024:"
+                    },
+                    "transformation": "Row 'Superiore al 5° livello', column 5 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2024-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                },
+                {
+                  "valid_from": "2025-06-01",
+                  "valid_until": "2026-06-01",
+                  "value": "53.12",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2025-06-19",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2025 (IPCA 2024), Roma 19 giugno 2025 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2025/06/20250619-Unionmeccanica-Confapi-Verbale-di-accordo-adeguamento-IPCA-2024.pdf",
+                        "published_on": "2025-06-19",
+                        "sha256": "83ff956ca1bb1db57329d2611f45337ca3646774bf26c6f96b66af1a98f0215e"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2025",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2025:"
+                    },
+                    "transformation": "Row 'Superiore al 5° livello', column 5 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2025-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                },
+                {
+                  "valid_from": "2026-06-01",
+                  "valid_until": null,
+                  "value": "54.13",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2026-06-17",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2026 (IPCA 2025), Roma 17 giugno 2026 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260617-Unionmeccanica-Confapi-Verbale-accordo-minimi-1-giugno-2026-IPCA-signed.pdf",
+                        "published_on": "2026-06-17",
+                        "sha256": "61857a25fcb618e5df4353ee564a718c7b549919b37bf60734a722c2a69756f5"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2026",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2026:"
+                    },
+                    "transformation": "Row 'Superiore al 5° livello', column 5 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2026-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                }
+              ]
+            },
+            "week_holiday_rest_day": {
+              "periods": [
+                {
+                  "valid_from": "2024-06-01",
+                  "valid_until": "2025-06-01",
+                  "value": "57.46",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2024-06-11",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2024 (IPCA 2023), Roma 11 giugno 2024 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2024/06/20240611-UNIONMECCANICA-Verbale-accordo-minimi-2024.pdf",
+                        "published_on": "2024-06-11",
+                        "sha256": "fd9c541ab0e2b292c2ed06303b4b26545e37d8cc4ad3944ca8bebb548cc0b794"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2024",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2024:"
+                    },
+                    "transformation": "Row 'Superiore al 5° livello', column 6 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2024-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                },
+                {
+                  "valid_from": "2025-06-01",
+                  "valid_until": "2026-06-01",
+                  "value": "58.21",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2025-06-19",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2025 (IPCA 2024), Roma 19 giugno 2025 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2025/06/20250619-Unionmeccanica-Confapi-Verbale-di-accordo-adeguamento-IPCA-2024.pdf",
+                        "published_on": "2025-06-19",
+                        "sha256": "83ff956ca1bb1db57329d2611f45337ca3646774bf26c6f96b66af1a98f0215e"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2025",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2025:"
+                    },
+                    "transformation": "Row 'Superiore al 5° livello', column 6 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2025-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                },
+                {
+                  "valid_from": "2026-06-01",
+                  "valid_until": null,
+                  "value": "59.32",
+                  "provenance": {
+                    "status": "verified",
+                    "location": {
+                      "source_document": {
+                        "document_id": "unionmeccanica-verbale-minimi-2026-06-17",
+                        "title": "Verbale di accordo Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil: minimi dal 1 giugno 2026 (IPCA 2025), Roma 17 giugno 2026 (signed)",
+                        "kind": "associazione",
+                        "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260617-Unionmeccanica-Confapi-Verbale-accordo-minimi-1-giugno-2026-IPCA-signed.pdf",
+                        "published_on": "2026-06-17",
+                        "sha256": "61857a25fcb618e5df4353ee564a718c7b549919b37bf60734a722c2a69756f5"
+                      },
+                      "page": "2",
+                      "section": "Indennità di reperibilità dal 1° giugno 2026",
+                      "quote": "Indennità di reperibilità dal 1° giugno 2026:"
+                    },
+                    "transformation": "Row 'Superiore al 5° livello', column 6 of six (16 h giorno lavorato, 24 h giorno libero, 24 h festive, 6 gg, 6 gg con festivo, 6 gg con festivo e giorno libero), read on the page image of the signed verbale.",
+                    "extraction": {
+                      "method": "ai",
+                      "model": "claude-opus-5-5",
+                      "extraction_timestamp": "2026-12-07T12:00:00Z",
+                      "effective_from": "2026-06-01",
+                      "verified_by": "claude-opus-5-5",
+                      "verified_at": "2026-12-07T12:00:00Z",
+                      "verification_status": "verified",
+                      "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "hourly_divisor": "16",
+      "call_fee": {
+        "periods": [
+          {
+            "valid_from": "2017-11-01",
+            "valid_until": null,
+            "value": "5.00"
+          }
+        ]
+      },
+      "in_tfr_base": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-unionmeccanica-confapi-2017",
+            "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+            "kind": "associazione",
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+            "published_on": "2017-07-03",
+            "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+          },
+          "page": "98-99",
+          "section": "Art. 28 - Reperibilità",
+          "quote": "In aggiunta al compenso per reperibilità, al trattamento economico per il tempo di viaggio e della retribuzione dovuta per la prestazione effettuata, per ogni chiamata da parte dell’azienda seguita da intervento effettivo sarà riconosciuto un compenso pari a 5,00 euro."
+        },
+        "transformation": "Bands 1-3, 4-5 and above the 5th level; the hourly rate is the 16-hour column over 16 ('L’importo orario di reperibilità viene determinato dividendo per 16 gli importi espressi nella prima colonna'); 5.00 euro for each call followed by an intervention. The compenso has 'natura retributiva' and the CCNL does not exclude it from the TFR base: it enters it. Amounts from 1 June 2024, 2025 and 2026 from the signed IPCA verbali.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T12:00:00Z",
+          "effective_from": "2017-11-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+        },
+        "note": "The travel time after a call (85% of the normal hourly pay without premiums) and the intervention hours (overtime, night or holiday rates) are their own events; the personale direttivo is excluded (p. 99)."
       }
     }
   },
