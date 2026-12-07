@@ -9,6 +9,9 @@ determinato".  March 2026, hand-computed:
 - OTI Area3: 991.85 x 0.30% = 2.97555, 2.98; solidarity 10%: 0.298, 0.30.
 - OTI Area3 hired in 2023: one increment of 9.89 (art. 54), (991.85 +
   9.89) x 0.30% = 3.00522, 3.01; solidarity 0.301, 0.30.
+- OTI Area3 with a contratto provinciale paying 169.00 above the minimo
+  (territorial element): (991.85 + 169.00) x 0.30% = 3.48255, 3.48;
+  solidarity 0.348, 0.35.
 - Apprentice Area1 (counted as an OTI, Allegato 10): 1458.61 x 0.30% =
   4.37583, 4.38; solidarity 0.438, 0.44.
 - OTD Area3, 100 hours: 991.85 x 100 / 169 = 586.89 and the terzo elemento
@@ -34,6 +37,10 @@ from ccnl_engine import (
     PeriodResult,
 )
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.compensation.second_level.inputs import (
+    SecondLevelAgreement,
+    SecondLevelElement,
+)
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.inputs import (
     Apprentice,
@@ -56,6 +63,7 @@ def _run(
     level: str,
     hours: Decimal | None = None,
     hired: int = 2025,
+    elements: tuple[SecondLevelElement, ...] = (),
 ) -> PeriodResult:
     worked = None if hours is None else ContributableHours(hours)
     return PayrollEngine.bundled().calculate_period(
@@ -73,7 +81,9 @@ def _run(
                 full_time_weekly_hours=WeeklyHours(Decimal(39)),
                 category=WorkerCategory.OPERAIO,
             ),
-            employer=EmployerProfile(headcount=Headcount(20)),
+            employer=EmployerProfile(
+                headcount=Headcount(20), second_level_elements=elements
+            ),
             facts=PeriodFacts(
                 regione="IT-25", comune_belfiore="A005", ordinary_hours_worked=worked
             ),
@@ -117,6 +127,20 @@ def test_eban_on_the_pay_of_the_run(
     """One EBAN rate by contract, the OTD's on its terzo elemento too."""
     assert _eban(_run(contract, level, hours)) == {
         k: Decimal(v) for k, v in expected.items()
+    }
+
+
+def test_the_provincial_wage_is_in_the_base() -> None:
+    """The excess of the contratto provinciale is taxable pay too."""
+    cpl = SecondLevelElement(
+        code="cpl",
+        monthly=Decimal("169.00"),
+        agreement=SecondLevelAgreement.TERRITORIAL,
+        valid_from=date(2025, 1, 1),
+    )
+    assert _eban(_run(Permanent(), "Area3", elements=(cpl,))) == {
+        "eban_er": Decimal("3.48"),
+        "eban_solidarity": Decimal("0.35"),
     }
 
 
