@@ -39,9 +39,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, inps_employer, seniority |
+| **Limits of this contract** | base_salary, seniority |
 
-3 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -58,7 +58,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-07-16 |
-| **Last review** | 2026-12-05 |
+| **Last review** | 2026-12-07 |
 | **Latest salary tranche** | 2026-10-01 |
 
 ## Review history
@@ -75,6 +75,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 13 monthly pays. |
 | 2026-11-28 | claude-opus-5-5 (ai) | The window the comporto is counted over. | corrected | Art. 97 (PDF p. 99): 12 months of comporto, summed over 21 months across illnesses; arts. 109 (pp. 108-109) and 118 (p. 114) set the pay bands without a window across episodes. |
 | 2026-12-05 | claude-opus-5-5 (ai) | The INPS rates of the artigianato employees against the INPS tables of 2007 and 2013 and circ. 70/2023. | corrected | The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json). |
+| 2026-12-07 | claude-opus-5-5 (ai) | The holidays falling on a Sunday, a Saturday or another holiday (Art. 49, 111 and 115). | corrected | The file had no clause for the holidays on a Sunday: Art. 111 pays the operai 8 hours, Art. 115 the impiegati 1/26, also on a Saturday and on another holiday. |
 
 ## Salary table
 
@@ -162,13 +163,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
     **Remediation:** Model the other sector tables, source the seniority and apprenticeship of chimica and ceramica and reject the levels their tables lack, then remove this note.
-
-!!! warning "tessile-moda-artigianato-confartigianato/level_category_unconfirmed · inps_employer · impact unknown · open"
-    LEVEL CATEGORY: all levels left null (no primary-source text confirming operaio/impiegato split). The 2026-artigianato.json tier applies the impiegato rate (0.2471) for category='impiegato'/'quadro' vs. default 0.2693. Employer cost for higher levels (5, 6, 6S) may be slightly overestimated until categories are confirmed from primary CCNL text.
-
-    **Applies when:** `inps_employer` applies; level in 5, 6, 6S.
-
-    **Remediation:** Confirm the operaio/impiegato category of each level from the CCNL text.
 
 !!! warning "tessile-moda-artigianato-confartigianato/chimica_ceramica_level_rules · seniority · impact yes · open"
     SUB-SECTOR RULES (chimica and ceramica, art. 67-68, stesura 16 July 2024 pp. 89-95): their five biennial increments (seniority_increments_by_subsector) and three apprenticeship groups each (tracks naming the sub-sector) are modelled; apprentices 6 EUR per increment from 2025. Not modelled: the track of the impiegati amministrativi of all sectors (3 years, 70-90%), the fixed allowances of the sub-sector levels (such as the indennità di funzione of 6S), and their category, left to Employment.category.
@@ -324,13 +318,6 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: art. 21 c. 4 TUIR (Normattiva, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art21!vig=, sha256 aafc3e5d5cd7254c7eb52e74051e86f1243b3a7b3cbadcd951daf7bc5e113fc6): 'Gli aventi diritto agli arretrati devono dichiarare al soggetto che li corrisponde l'ammontare delle detrazioni fruite per ciascuno degli anni cui si riferiscono'. The deductions are a fact the worker declares: ArrearsEvent.unused_deductions, and PriorYearTaxFacts.arrears_unused_deductions for the una tantum the engine pays as arrears; unstated, the run carries the missing-fact issue arrears_unused_deductions_unknown. Read on 2026-11-14.
 
-!!! warning "sunday_holiday_ccnl_clause · sunday_holiday · impact yes · open"
-    L. 260/1949 art. 5 pays the workers with a fixed salary a further daily quota only for the civil holidays (25 April, 1 May, 2 June) falling on a Sunday; the other holidays of art. 2 (1 January, 6 January, Easter Monday, 15 August, 4 October, 1 November, 8 December, 25 and 26 December) give it only by CCNL clause, and the payment of 4 November is a CCNL institute. A run of a month with such a holiday on a Sunday, in a CCNL whose clause is not sourced (work_rules.sunday_holidays), pays the statutory holidays only; a public employment is paid as a private one (art. 5 names the "Stato, enti pubblici e datori privati").
-
-    **Applies when:** `sunday_holiday` applies; the run takes the engine code path.
-
-    **Remediation:** Source the CCNL clause on the holidays falling on a Sunday and record it as work_rules.sunday_holidays.
-
 !!! note "pension_extra_deduction_first_employed · pension_fund_contribution · impact unknown · resolved"
     A worker first employed after D.Lgs. 252/2005 came into force may deduct, in the twenty years after the fifth year of membership, the contributions above the annual cap within the room the first five years left, up to half the annual cap (art. 8 c. 6). The withholding agent applies it (AdE circ. 70/E/2007: the employer excludes the deductible contributions from the income of the ritenute): the worker states the deduction of the year as PensionFundEnrolment.extra_deduction, and contributions above the cap left with none stated carry the missing fact extra_deduction.
 
@@ -367,6 +354,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     Level 6S indennità di funzione (EUR 20.66) confirmed fixed across all four tranches. Verification 2026-09-09: web sources show L6S minimi (without indennità) as 1922.59/1975.32/2039.91/2112.41 (Jul 2024/Jan 2025/Oct 2025/Oct 2026); file stores 1943.25/1995.98/2060.57/2133.07 — difference exactly 20.66 EUR at every tranche (kitech.it Oct 2025 confirmation plus back-check against all 4 tranches). Indennità conglobata in base_salary (no separate fixed_allowances entry).
     
     APPRENTICE SENIORITY: 5.16 EUR a biennium (Art. 67, p. 78) until 2024, 6.00 from 1 January 2025 (renewal of 16 July 2024, p. 23, 'non rapportato alla percentuale di progressione retributiva'); the apprentices in service on 16 July 2024 keep the 5.16 (apprentice_cohort), read from the hire date of the employment.
+    
+    LEVEL CATEGORY (Art. 29, CCNL text 2017 p. 26; stesura 2024 p. 28): 'Ferma restando la ripartizione del personale nelle qualifiche "operai", "intermedi", "impiegati", "quadri"', levels 2-4 hold impiegati and operai, level 5 impiegati and intermedi, and the Occhialeria and Chimica/Ceramica scales are their own: the category is a fact of the worker the run reads from Employment.category (the INPS rate of the artigianato differs for the impiegati). Level 6S is the quadri (Level.category).
     
     INPS: reuses 2026-artigianato.json (ARTIGIANATO sector).
     

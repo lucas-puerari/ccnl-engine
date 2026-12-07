@@ -16,6 +16,7 @@ from ccnl_engine.tax_credit.recovery.models import InstallmentRun
 
 if TYPE_CHECKING:
     from ccnl_engine.balance.cash.models import TaxCashState
+    from ccnl_engine.contribution.exemption.social import SocialRelief
     from ccnl_engine.contribution.special_fund.models import SpecialPensionFund
     from ccnl_engine.contribution.tfr.services import TfrAccrual
     from ccnl_engine.decision.models import (
@@ -177,7 +178,7 @@ class _AmountsInput:
     solidarity_fixed: Decimal = Decimal(0)
     sick_pay_regime: str | None = None
     mother_cap: Decimal | None = None
-    social_relief: bool = False
+    social_relief: SocialRelief | None = None
 
     @property
     def tfr_pay(self) -> Decimal:

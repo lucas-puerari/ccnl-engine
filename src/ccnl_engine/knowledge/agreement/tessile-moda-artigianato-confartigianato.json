@@ -127,21 +127,9 @@
         "text": "APPRENTICE SENIORITY: 5.16 EUR a biennium (Art. 67, p. 78) until 2024, 6.00 from 1 January 2025 (renewal of 16 July 2024, p. 23, 'non rapportato alla percentuale di progressione retributiva'); the apprentices in service on 16 July 2024 keep the 5.16 (apprentice_cohort), read from the hire date of the employment."
       },
       {
-        "kind": "simplification",
-        "text": "LEVEL CATEGORY: all levels left null (no primary-source text confirming operaio/impiegato split). The 2026-artigianato.json tier applies the impiegato rate (0.2471) for category='impiegato'/'quadro' vs. default 0.2693. Employer cost for higher levels (5, 6, 6S) may be slightly overestimated until categories are confirmed from primary CCNL text.",
+        "kind": "info",
         "capability": "inps_employer",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "level_category_unconfirmed",
-          "applies_when": {
-            "levels": [
-              "5",
-              "6",
-              "6S"
-            ]
-          },
-          "remediation": "Confirm the operaio/impiegato category of each level from the CCNL text."
-        }
+        "text": "LEVEL CATEGORY (Art. 29, CCNL text 2017 p. 26; stesura 2024 p. 28): 'Ferma restando la ripartizione del personale nelle qualifiche \"operai\", \"intermedi\", \"impiegati\", \"quadri\"', levels 2-4 hold impiegati and operai, level 5 impiegati and intermedi, and the Occhialeria and Chimica/Ceramica scales are their own: the category is a fact of the worker the run reads from Employment.category (the INPS rate of the artigianato differs for the impiegati). Level 6S is the quadri (Level.category)."
       },
       {
         "kind": "info",
@@ -415,6 +403,31 @@
         "independence": "separate_model",
         "checked": [
           "coverage.notes.inps_sector_rates_unsourced"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-tessile-moda-artigianato-sunday-holidays",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The holidays falling on a Sunday, a Saturday or another holiday (Art. 49, 111 and 115).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.cna.it/wp-content/uploads/2021/01/CCNL-Area-Tessile-Moda-Chimica-Ceramica.pdf",
+            "sha256": "27240326b23f4e0ca597de9bb3029e83bf057d8ed3ef1183090c76bcbd712800"
+          },
+          {
+            "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+            "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+          }
+        ],
+        "findings": [
+          "The file had no clause for the holidays on a Sunday: Art. 111 pays the operai 8 hours, Art. 115 the impiegati 1/26, also on a Saturday and on another holiday."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sunday_holidays"
         ]
       }
     ]
@@ -2993,7 +3006,7 @@
         ]
       },
       "fixed_allowances": [],
-      "category": null,
+      "category": "quadro",
       "provenance": {
         "status": "derived",
         "location": {
@@ -4914,7 +4927,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
     "verification_status": "unverified",
-    "source_hash": "f7a93c307c74f2627905427c662dbfb73f82720310132103add18f71db23e65a",
+    "source_hash": "69fe9e5147b9cdbb2c8816f0925c0f43460a4fa5dbf7ce9ec75029631db43442",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5747,6 +5760,100 @@
           "quote": "In recepimento del comma 1-ter dell'articolo 32 del D.Lgs. 26 marzo 2001, n. 151, il congedo parentale\npotrà essere fruito da parte di ciascun genitore anche su base oraria in misura pari alla metà dell'orario\nmedio giornaliero del periodo di paga mensile immediatamente precedente a quello nel corso del quale ha\ninizio il congedo parentale."
         },
         "transformation": "La metà dell'orario medio giornaliero del mese precedente determina la misura della fruizione oraria, non il numero di ore che equivale a una giornata. Il minimo di 4 ore indicato nella prosecuzione dell'articolo è una soglia di fruizione, non un'equiparazione: day_hours = null. Nessun riproporzionamento esplicito delle ore per il part-time né decorrenza specifica della clausola."
+      }
+    },
+    "sunday_holidays": {
+      "holidays": [
+        "01-01",
+        "01-06",
+        "easter_monday",
+        "04-25",
+        "05-01",
+        "06-02",
+        "08-15",
+        "11-01",
+        "12-08",
+        "12-25",
+        "12-26",
+        "patron",
+        "11-04"
+      ],
+      "divisor": "26",
+      "on_saturday": true,
+      "on_coincident_holiday": true,
+      "by_category": {
+        "operaio": {
+          "holidays": [
+            "01-01",
+            "01-06",
+            "easter_monday",
+            "04-25",
+            "05-01",
+            "06-02",
+            "08-15",
+            "11-01",
+            "12-08",
+            "12-25",
+            "12-26",
+            "patron",
+            "11-04"
+          ],
+          "hours": "8",
+          "on_saturday": true,
+          "on_coincident_holiday": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "base-2017.pdf",
+                "title": "Art. 116 - Area Tessile-Moda",
+                "kind": "associazione",
+                "url": "https://www.cna.it/wp-content/uploads/2021/01/CCNL-Area-Tessile-Moda-Chimica-Ceramica.pdf",
+                "sha256": "27240326b23f4e0ca597de9bb3029e83bf057d8ed3ef1183090c76bcbd712800"
+              },
+              "page": "110, 72",
+              "section": "Art. 111 Festività - Trattamento economico (operai); Art. 49",
+              "quote": "In caso di festività coincidenti con la domenica o con il sabato verrà corrisposto un trattamento economico pari a 8 ore della retribuzione di fatto ivi compresa, per coloro che nella settimana in cui cadono le suddette festività abbiano prestato lavoro a squadre, la relativa percentuale dell'1,05%. La festività coincidente con altre festività sarà compensata, con ulteriori 8 ore della retribuzione di fatto. [...] Per ciò che riguarda il trattamento economico delle festività si rimanda agli articoli 111 (Parte operai) e 115 (Parte quadri, impiegati e intermedi). [...] Relativamente al trattamento economico della festività civile del 4 novembre, spostata alla domenica (legge n. 54/1977), vale quanto previsto per le festività cadenti in domenica dagli articoli 111 (Parte operai) e 115 (Parte quadri, impiegati e intermedi)."
+            },
+            "transformation": "Operai and apprentices: a holiday of Art. 49 (patron saint and 4 November on its Sunday included) falling on a Sunday, on a Saturday or on another holiday pays 8 hours of the retribuzione di fatto (the monthly pay over the hourly divisor, times 8). Same text in the signed stesura of 16 July 2024 (Confartigianato Vicenza, sha256 a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310, pp. 128 and 131, read on the page images). The Area Chimica/Ceramica lists its holidays (Art. 49, p. 73) and pays 4 November 'come festività coincidente con la domenica' without a clause of its own: the clause applies to its sub-sectors too (maintainer decision of 2026-12-07 (general criterion: worker-favourable reading)).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T19:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T19:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-tessile-moda-artigianato-sunday-holidays"
+            }
+          }
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "base-2017.pdf",
+            "title": "Art. 116 - Area Tessile-Moda",
+            "kind": "associazione",
+            "url": "https://www.cna.it/wp-content/uploads/2021/01/CCNL-Area-Tessile-Moda-Chimica-Ceramica.pdf",
+            "sha256": "27240326b23f4e0ca597de9bb3029e83bf057d8ed3ef1183090c76bcbd712800"
+          },
+          "page": "113, 72",
+          "section": "Art. 115 Trattamento economico per le festività (quadri, impiegati e intermedi); Art. 49",
+          "quote": "Nel caso di coincidenza di uno dei giorni festivi con la domenica o con altro giorno festivo o con il sabato quando l' orario di lavoro è distribuito su 5 giorni settimanali, verrà corrisposto in aggiunta alla retribuzione di fatto, un importo pari ad un ventiseiesimo della retribuzione stessa. [...] Per ciò che riguarda il trattamento economico delle festività si rimanda agli articoli 111 (Parte operai) e 115 (Parte quadri, impiegati e intermedi). [...] Relativamente al trattamento economico della festività civile del 4 novembre, spostata alla domenica (legge n. 54/1977), vale quanto previsto per le festività cadenti in domenica dagli articoli 111 (Parte operai) e 115 (Parte quadri, impiegati e intermedi)."
+        },
+        "transformation": "Impiegati, intermedi and quadri: a holiday of Art. 49 (patron saint and 4 November on its Sunday included) falling on a Sunday, on another holiday or on a Saturday pays a further 1/26 of the retribuzione di fatto. The Saturday holds on a week of 5 days: the engine pays it on every week, the 5-day week being the norm of Art. 38 (maintainer decision of 2026-12-07 (general criterion: worker-favourable reading)). Same text in the signed stesura of 16 July 2024 (Confartigianato Vicenza, sha256 a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310, pp. 128 and 131, read on the page images). The Area Chimica/Ceramica lists its holidays (Art. 49, p. 73) and pays 4 November 'come festività coincidente con la domenica' without a clause of its own: the clause applies to its sub-sectors too (maintainer decision of 2026-12-07 (general criterion: worker-favourable reading)).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T19:00:00Z",
+          "effective_from": "2023-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T19:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-tessile-moda-artigianato-sunday-holidays"
+        }
       }
     }
   }

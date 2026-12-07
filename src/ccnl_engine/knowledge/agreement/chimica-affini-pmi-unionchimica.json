@@ -86,6 +86,11 @@
       {
         "kind": "info",
         "text": "APPRENTICE SENIORITY (Art. 1 Disciplina dell'apprendistato, p. 4 of the renewal of 26 July 2016): the apprenticeship does not count for the institutes tied to seniority; no increment during it (seniority_increments.apprentice_amount 0.00)."
+      },
+      {
+        "kind": "info",
+        "capability": "sickness",
+        "text": "SICKNESS 2026 (ipotesi of 23 February 2026, art. 45 Chimica - Concia, PDF p. 11, https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf, sha256 25943682585c00199c06bfdc8e6310e32d2d2742e5e61aa766176deca9f5a2c1): 'Per i lavoratori con disabilità certificata ai sensi della Legge n. 68/99 [...] il periodo di conservazione del posto di lavoro, è aumentato di 90 giorni, Durante tale ulteriore periodo di conservazione del posto di lavoro non decorrerà la retribuzione': the further 90 days keep the job and pay nothing, as the days past the comporto, which the engine pays with the INPS share alone. The aspettativa for grave cases (6, from 2026 10 months) is unpaid."
       }
     ]
   },
@@ -216,6 +221,45 @@
         "checked": [
           "work_rules.time_supplements"
         ]
+      },
+      {
+        "id": "2026-12-07-ai-unionchimica-completeness",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Artt. 24, 25, 33, 37, 45 of the testo completo 2010 (Chimica - Concia e Settori accorpati), art. 46 of the renewal of 8 March 2019, art. 45 of the renewal of 5 December 2023 and the ipotesi of 23 February 2026, page images.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+            "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/190308_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo%202019-2022.pdf",
+            "sha256": "2d064b0ab92fcd6355d89431edbff4299ddc48bfc383f46bb42dbd9f3d84dc13"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/231206_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2023-2025.pdf",
+            "sha256": "f889d135befa4d3c5e13952cf57f3a77116a4b58e40e608be5a1ae8fb4d84e2c"
+          }
+        ],
+        "findings": [
+          "Art. 45: comporto of 215 or 260 working days over the last 1,095 days, paid 100% / 2/3 / 50% in working days; hospital stays out of the comporto up to 65 working days; the 2023 renewal leaves the life-saving therapies out of it. The file held a per-episode comporto of 365 days at 100%.",
+          "Art. 33: the tredicesima, the only additional month of the chimica-concia pay (art. 25).",
+          "Art. 46 (2019): the leave by the hour at half the average daily hours, the general criterion of art. 32 c. 1-ter.",
+          "Art. 17: overtime 10% from 38.5 to 48 weekly hours (from the average week from 1 May 2026), 30% beyond, holiday 50% and 70% past the 48th hour, night 50%, 60% the 49th hour and 75% the next; art. 24 divides the minimo, the scatti and the merit increases by 175. The file held 25%, 35% and 50% read from a secondary site.",
+          "Art. 37: 50% of the daily pay over 25 past 12 hours away, 35% after a month, 20% after two or for habitual travel, the level table without an overnight stay, travel hours at 50% absorbed by the indennità; coibenti diaria 46.48 / 77.47 from 2024."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules",
+          "parameters.additional_months",
+          "work_rules.parental_hourly",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.hourly_base_provenance",
+          "parameters.hourly_divisor",
+          "work_rules.travel_allowance"
+        ]
       }
     ]
   },
@@ -223,9 +267,35 @@
     "hourly_divisor": {
       "periods": [
         {
-          "valid_from": "2026-01-01",
+          "valid_from": "2009-12-17",
           "valid_until": null,
-          "value": "175"
+          "value": "175",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unionchimica-ccnl-testo-completo-2010",
+                "title": "CCNL Unionchimica Confapi, testo completo 2010 (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+                "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
+              },
+              "page": "160",
+              "section": "Art. 24 - Divisore orario, Chimica - Concia e Settori accorpati",
+              "quote": "La retribuzione oraria si ottiene dividendo la retribuzione mensile per 175."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T12:00:00Z",
+              "effective_from": "2009-12-17",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-unionchimica-completeness"
+            },
+            "transformation": "The hourly divisor of the chimica-concia staff."
+          }
         }
       ]
     },
@@ -236,9 +306,30 @@
           "valid_until": null,
           "value": "13",
           "provenance": {
-            "status": "assumed",
-            "location": null,
-            "note": "Number of monthly payments read from the contract file; no clause is cited for it."
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unionchimica-ccnl-testo-completo-2010",
+                "title": "CCNL Unionchimica Confapi, testo completo 2010 (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+                "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
+              },
+              "page": "186",
+              "section": "Art. 33 - Tredicesima mensilità; Chimica - Concia e Settori accorpati",
+              "quote": "L'azienda è tenuta a corrispondere al lavoratore, considerato in servizio, in occasione della ricorrenza natalizia, una 13ª mensilità di importo ragguagliato alla retribuzione globale di fatto percepita dal lavoratore stesso."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T12:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-unionchimica-completeness"
+            },
+            "transformation": "13 monthly pays: twelve and the tredicesima of art. 33, which the renewals of 2016, 2019, 2023 and the ipotesi of 23 February 2026 leave unchanged. Art. 25 (p. 162) lists the elements of the chimica-concia pay with only the '13 mensilità'; the quattordicesima of the coibentazione sector replaced a premio 'a livello aziendale' (Chiarimento a verbale), a company element the caller states (Employment.individual_elements)."
           }
         }
       ]
@@ -2145,25 +2236,29 @@
     "effective_until": "2028-12-31",
     "source": "https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "03148c905529326d51a22dca40673eb1d652dd41c90773a2f13415bb387a3f2a",
+    "source_hash": "aa8539b3cdcccef3f5718f6280449c95feca12c5eddfb49e5da4491209fb48fc",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "minimo_e_anzianita",
       "overtime_bands": [
         {
-          "code": "OT_DIURNO",
-          "description": "Straordinario diurno feriale",
+          "code": "OT_ECCEDENTE",
+          "description": "Ore oltre l'orario medio settimanale: nessuna maggiorazione fino a 38,5 ore, 10% dal 1° maggio 2026",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2022-01-01",
-                "value": "0.25",
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2009-12-17",
+                "valid_until": "2026-05-01",
+                "value": "0"
+              },
+              {
+                "valid_from": "2026-05-01",
+                "valid_until": null,
+                "value": "0.10"
               }
             ]
           },
@@ -2171,35 +2266,130 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "chimica-affini-pmi-unionchimica",
-                "title": "CCNL Chimica e Affini PMI (Unionchimica-Confapi)",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/chimica-pmi---confapi"
+                "document_id": "unionchimica-ipotesi-2026",
+                "title": "Ipotesi di accordo di rinnovo CCNL Unionchimica Confapi, 23 febbraio 2026 (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/260223_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2026-2028.pdf",
+                "sha256": "eb9c8320d146545d05513d858d6d0afd724e1038aa597e6a6317c313ae313f2b"
               },
-              "section": "Straordinario diurno — allineato a Federchimica PMI"
+              "page": "9",
+              "section": "Art. 17, Chimica - Concia e Settori accorpati (ipotesi di accordo del 23 febbraio 2026)",
+              "quote": "Fino alla data del 30 aprile 2026 - da oltre l'orario medio settimanale a 38,5 ore settimanali: nessuna maggiorazione 1) da oltre 38,5 a 48 settimanali 10% Omissis Dalla data del 1° maggio 2026 1) da oltre l'orario medio settimanale a 37,5 ore settimanali a 48 ore settimanali 10%"
             },
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-01-01"
-            }
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T12:00:00Z",
+              "effective_from": "2009-12-17",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-unionchimica-completeness"
+            },
+            "transformation": "Up to 30 April 2026 the hours past the average week up to 38.5 carry no maggiorazione (art. 17 of 2010, p. 139); from 1 May 2026 they take the 10% up to 48 hours. The ipotesi is applied as the tables of January 2026 are; its Nota a verbale keeps the 10% 'solo dopo il raggiungimento dell'orario medio settimanale'."
           }
         },
         {
-          "code": "OT_NOTTURNO",
-          "description": "Straordinario notturno",
+          "code": "OT_38_5",
+          "description": "Straordinario da oltre 38,5 a 48 ore settimanali",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2022-01-01",
-                "value": "0.35",
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2009-12-17",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "hour_threshold_per_week": "38.5",
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unionchimica-ccnl-testo-completo-2010",
+                "title": "CCNL Unionchimica Confapi, testo completo 2010 (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+                "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
+              },
+              "page": "139",
+              "section": "Art. 17 - Lavoro eccedente, straordinario, notturno festivo ed a turni: maggiorazioni, Chimica - Concia e Settori accorpati",
+              "quote": "Le percentuali di maggiorazione per retribuire le prestazioni anzidette sono le seguenti: - da oltre l'orario medio settimanale a 38,5 ore settimanali: nessuna maggiorazione 1) da oltre 38,5 a 48 settimanali 10% 2) oltre 48 ore settimanali 30% 3) Lavoro compiuto nei giorni considerati festivi 50% 4) Lavoro notturno non compreso in turni avvicendati 50% [...] 7) Lavoro festivo oltre la 48ª ora 70% 8) Lavoro notturno (compreso e non compreso in turni avvicendati): oltre la 48ª ora: - prima ora 60% - ore successive 75%"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T12:00:00Z",
+              "effective_from": "2009-12-17",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-unionchimica-completeness"
+            },
+            "transformation": "The hours of overtime are paid apart at the hourly quota of art. 24 plus the maggiorazione ('competono, per le ore di lavoro prestate e in aggiunta alla retribuzione mensile, le corrispondenti quote della retribuzione oraria debitamente maggiorate', p. 140); 'la maggiore assorbe la minore': one rate an hour, the tier read on the hours already worked in the week (OvertimeEvent.weekly_hours_before)."
+          }
+        },
+        {
+          "code": "OT_48",
+          "description": "Straordinario oltre 48 ore settimanali",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2009-12-17",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "hour_threshold_per_week": "48",
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unionchimica-ccnl-testo-completo-2010",
+                "title": "CCNL Unionchimica Confapi, testo completo 2010 (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+                "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
+              },
+              "page": "139",
+              "section": "Art. 17 - Lavoro eccedente, straordinario, notturno festivo ed a turni: maggiorazioni, Chimica - Concia e Settori accorpati",
+              "quote": "Le percentuali di maggiorazione per retribuire le prestazioni anzidette sono le seguenti: - da oltre l'orario medio settimanale a 38,5 ore settimanali: nessuna maggiorazione 1) da oltre 38,5 a 48 settimanali 10% 2) oltre 48 ore settimanali 30% 3) Lavoro compiuto nei giorni considerati festivi 50% 4) Lavoro notturno non compreso in turni avvicendati 50% [...] 7) Lavoro festivo oltre la 48ª ora 70% 8) Lavoro notturno (compreso e non compreso in turni avvicendati): oltre la 48ª ora: - prima ora 60% - ore successive 75%"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T12:00:00Z",
+              "effective_from": "2009-12-17",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-unionchimica-completeness"
+            },
+            "transformation": "The hours of overtime are paid apart at the hourly quota of art. 24 plus the maggiorazione ('competono, per le ore di lavoro prestate e in aggiunta alla retribuzione mensile, le corrispondenti quote della retribuzione oraria debitamente maggiorate', p. 140); 'la maggiore assorbe la minore': one rate an hour, the tier read on the hours already worked in the week (OvertimeEvent.weekly_hours_before)."
+          }
+        },
+        {
+          "code": "OT_NOTTURNO",
+          "description": "Straordinario notturno fino a 48 ore: lavoro notturno non in turni, la maggiore assorbe la minore",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2009-12-17",
+                "valid_until": null,
+                "value": "0.50"
               }
             ]
           },
@@ -2207,35 +2397,130 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "chimica-affini-pmi-unionchimica",
-                "title": "CCNL Chimica e Affini PMI (Unionchimica-Confapi)",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/chimica-pmi---confapi"
+                "document_id": "unionchimica-ccnl-testo-completo-2010",
+                "title": "CCNL Unionchimica Confapi, testo completo 2010 (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+                "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
               },
-              "section": "Straordinario notturno"
+              "page": "139",
+              "section": "Art. 17 - Lavoro eccedente, straordinario, notturno festivo ed a turni: maggiorazioni, Chimica - Concia e Settori accorpati",
+              "quote": "Le percentuali di maggiorazione per retribuire le prestazioni anzidette sono le seguenti: - da oltre l'orario medio settimanale a 38,5 ore settimanali: nessuna maggiorazione 1) da oltre 38,5 a 48 settimanali 10% 2) oltre 48 ore settimanali 30% 3) Lavoro compiuto nei giorni considerati festivi 50% 4) Lavoro notturno non compreso in turni avvicendati 50% [...] 7) Lavoro festivo oltre la 48ª ora 70% 8) Lavoro notturno (compreso e non compreso in turni avvicendati): oltre la 48ª ora: - prima ora 60% - ore successive 75%"
             },
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-01-01"
-            }
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T12:00:00Z",
+              "effective_from": "2009-12-17",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-unionchimica-completeness"
+            },
+            "transformation": "The hours of overtime are paid apart at the hourly quota of art. 24 plus the maggiorazione ('competono, per le ore di lavoro prestate e in aggiunta alla retribuzione mensile, le corrispondenti quote della retribuzione oraria debitamente maggiorate', p. 140); 'la maggiore assorbe la minore': one rate an hour, the tier read on the hours already worked in the week (OvertimeEvent.weekly_hours_before)."
           }
         },
         {
-          "code": "OT_FESTIVO",
-          "description": "Straordinario festivo",
+          "code": "OT_NOTTURNO_48",
+          "description": "Lavoro notturno oltre la 48ª ora, prima ora",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2022-01-01",
-                "value": "0.50",
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2009-12-17",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "hour_threshold_per_week": "48",
+          "applies_to_kinds": [
+            "night"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unionchimica-ccnl-testo-completo-2010",
+                "title": "CCNL Unionchimica Confapi, testo completo 2010 (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+                "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
+              },
+              "page": "139",
+              "section": "Art. 17 - Lavoro eccedente, straordinario, notturno festivo ed a turni: maggiorazioni, Chimica - Concia e Settori accorpati",
+              "quote": "Le percentuali di maggiorazione per retribuire le prestazioni anzidette sono le seguenti: - da oltre l'orario medio settimanale a 38,5 ore settimanali: nessuna maggiorazione 1) da oltre 38,5 a 48 settimanali 10% 2) oltre 48 ore settimanali 30% 3) Lavoro compiuto nei giorni considerati festivi 50% 4) Lavoro notturno non compreso in turni avvicendati 50% [...] 7) Lavoro festivo oltre la 48ª ora 70% 8) Lavoro notturno (compreso e non compreso in turni avvicendati): oltre la 48ª ora: - prima ora 60% - ore successive 75%"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T12:00:00Z",
+              "effective_from": "2009-12-17",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-unionchimica-completeness"
+            },
+            "transformation": "The hours of overtime are paid apart at the hourly quota of art. 24 plus the maggiorazione ('competono, per le ore di lavoro prestate e in aggiunta alla retribuzione mensile, le corrispondenti quote della retribuzione oraria debitamente maggiorate', p. 140); 'la maggiore assorbe la minore': one rate an hour, the tier read on the hours already worked in the week (OvertimeEvent.weekly_hours_before)."
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_49",
+          "description": "Lavoro notturno oltre la 48ª ora, ore successive",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2009-12-17",
+                "valid_until": null,
+                "value": "0.75"
+              }
+            ]
+          },
+          "hour_threshold_per_week": "49",
+          "applies_to_kinds": [
+            "night"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unionchimica-ccnl-testo-completo-2010",
+                "title": "CCNL Unionchimica Confapi, testo completo 2010 (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+                "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
+              },
+              "page": "139",
+              "section": "Art. 17 - Lavoro eccedente, straordinario, notturno festivo ed a turni: maggiorazioni, Chimica - Concia e Settori accorpati",
+              "quote": "Le percentuali di maggiorazione per retribuire le prestazioni anzidette sono le seguenti: - da oltre l'orario medio settimanale a 38,5 ore settimanali: nessuna maggiorazione 1) da oltre 38,5 a 48 settimanali 10% 2) oltre 48 ore settimanali 30% 3) Lavoro compiuto nei giorni considerati festivi 50% 4) Lavoro notturno non compreso in turni avvicendati 50% [...] 7) Lavoro festivo oltre la 48ª ora 70% 8) Lavoro notturno (compreso e non compreso in turni avvicendati): oltre la 48ª ora: - prima ora 60% - ore successive 75%"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T12:00:00Z",
+              "effective_from": "2009-12-17",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-unionchimica-completeness"
+            },
+            "transformation": "The hours of overtime are paid apart at the hourly quota of art. 24 plus the maggiorazione ('competono, per le ore di lavoro prestate e in aggiunta alla retribuzione mensile, le corrispondenti quote della retribuzione oraria debitamente maggiorate', p. 140); 'la maggiore assorbe la minore': one rate an hour, the tier read on the hours already worked in the week (OvertimeEvent.weekly_hours_before)."
+          }
+        },
+        {
+          "code": "OT_FESTIVO",
+          "description": "Straordinario festivo fino a 48 ore",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2009-12-17",
+                "valid_until": null,
+                "value": "0.50"
               }
             ]
           },
@@ -2243,22 +2528,74 @@
             "holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "chimica-affini-pmi-unionchimica",
-                "title": "CCNL Chimica e Affini PMI (Unionchimica-Confapi)",
-                "kind": "tabella_retributiva",
-                "url": "https://ilccnl.it/contratto/ccnl/chimica-pmi---confapi"
+                "document_id": "unionchimica-ccnl-testo-completo-2010",
+                "title": "CCNL Unionchimica Confapi, testo completo 2010 (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+                "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
               },
-              "section": "Straordinario festivo — 50%"
+              "page": "139",
+              "section": "Art. 17 - Lavoro eccedente, straordinario, notturno festivo ed a turni: maggiorazioni, Chimica - Concia e Settori accorpati",
+              "quote": "Le percentuali di maggiorazione per retribuire le prestazioni anzidette sono le seguenti: - da oltre l'orario medio settimanale a 38,5 ore settimanali: nessuna maggiorazione 1) da oltre 38,5 a 48 settimanali 10% 2) oltre 48 ore settimanali 30% 3) Lavoro compiuto nei giorni considerati festivi 50% 4) Lavoro notturno non compreso in turni avvicendati 50% [...] 7) Lavoro festivo oltre la 48ª ora 70% 8) Lavoro notturno (compreso e non compreso in turni avvicendati): oltre la 48ª ora: - prima ora 60% - ore successive 75%"
             },
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-01-01"
-            }
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T12:00:00Z",
+              "effective_from": "2009-12-17",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-unionchimica-completeness"
+            },
+            "transformation": "The hours of overtime are paid apart at the hourly quota of art. 24 plus the maggiorazione ('competono, per le ore di lavoro prestate e in aggiunta alla retribuzione mensile, le corrispondenti quote della retribuzione oraria debitamente maggiorate', p. 140); 'la maggiore assorbe la minore': one rate an hour, the tier read on the hours already worked in the week (OvertimeEvent.weekly_hours_before)."
+          }
+        },
+        {
+          "code": "OT_FESTIVO_48",
+          "description": "Lavoro festivo oltre la 48ª ora",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2009-12-17",
+                "valid_until": null,
+                "value": "0.70"
+              }
+            ]
+          },
+          "hour_threshold_per_week": "48",
+          "applies_to_kinds": [
+            "holiday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unionchimica-ccnl-testo-completo-2010",
+                "title": "CCNL Unionchimica Confapi, testo completo 2010 (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+                "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
+              },
+              "page": "139",
+              "section": "Art. 17 - Lavoro eccedente, straordinario, notturno festivo ed a turni: maggiorazioni, Chimica - Concia e Settori accorpati",
+              "quote": "Le percentuali di maggiorazione per retribuire le prestazioni anzidette sono le seguenti: - da oltre l'orario medio settimanale a 38,5 ore settimanali: nessuna maggiorazione 1) da oltre 38,5 a 48 settimanali 10% 2) oltre 48 ore settimanali 30% 3) Lavoro compiuto nei giorni considerati festivi 50% 4) Lavoro notturno non compreso in turni avvicendati 50% [...] 7) Lavoro festivo oltre la 48ª ora 70% 8) Lavoro notturno (compreso e non compreso in turni avvicendati): oltre la 48ª ora: - prima ora 60% - ore successive 75%"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T12:00:00Z",
+              "effective_from": "2009-12-17",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-unionchimica-completeness"
+            },
+            "transformation": "The hours of overtime are paid apart at the hourly quota of art. 24 plus the maggiorazione ('competono, per le ore di lavoro prestate e in aggiunta alla retribuzione mensile, le corrispondenti quote della retribuzione oraria debitamente maggiorate', p. 140); 'la maggiore assorbe la minore': one rate an hour, the tier read on the hours already worked in the week (OvertimeEvent.weekly_hours_before)."
           }
         }
       ],
@@ -2596,7 +2933,62 @@
           "per_shift": true,
           "added": true
         }
-      ]
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "unionchimica-ccnl-testo-completo-2010",
+            "title": "CCNL Unionchimica Confapi, testo completo 2010 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+            "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
+          },
+          "page": "160-161",
+          "section": "Art. 24 - Divisore orario; Art. 25 A - Elementi della retribuzione, Chimica - Concia e Settori accorpati",
+          "quote": "La retribuzione oraria si ottiene dividendo la retribuzione mensile per 175. La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 25. Agli effetti di cui sopra si intende per retribuzione mensile quella prevista dai punti 1), 2) e 3) della lettera A dell'art. 25."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T12:00:00Z",
+          "effective_from": "2009-12-17",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-unionchimica-completeness"
+        },
+        "transformation": "Art. 25 A: '1) nuovo minimo tabellare (comprensivo di: ex minimo tabellare, ex indennità di contingenza, EDR, festività cadenti di domenica e Pasqua); 2) scatti di anzianità. 3) eventuali aumenti di merito.' The minimo is the base salary of the level and the scatti its seniority: minimo_e_anzianita over 175. The elemento aggiuntivo ad personam (B c) and the indennità attribuite per specifiche circostanze (B b) are outside it. Art. 17 (p. 140): the maggiorazioni 'vanno applicate sulle quote orarie degli elementi retributivi di cui ai punti 1), 2) e 3) della lettera A) dell'art. 25 calcolate secondo i criteri previsti dall'art. 24'."
+      },
+      "individual_elements": {
+        "in_hourly_base": "included",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "unionchimica-ccnl-testo-completo-2010",
+              "title": "CCNL Unionchimica Confapi, testo completo 2010 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+              "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
+            },
+            "page": "161",
+            "section": "Art. 25 A - Elementi della retribuzione, Chimica - Concia e Settori accorpati",
+            "quote": "3) eventuali aumenti di merito."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-07T12:00:00Z",
+            "effective_from": "2009-12-17",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-07T12:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-07-ai-unionchimica-completeness"
+          },
+          "transformation": "The aumenti di merito are an element of the retribuzione mensile of art. 24, so they enter the hour and its maggiorazioni (art. 17)."
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -2654,24 +3046,69 @@
     "sickness_rules": {
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
-      "max_duration_days": 365,
+      "excluded_treatment_days": true,
+      "cumulation": {
+        "window_years": 3,
+        "reduced_integration_rate": "0.5",
+        "bands": [
+          {
+            "seniority_months_from": 0,
+            "full_pay_days": 65,
+            "comporto_days": 215,
+            "window_days": 1095,
+            "steps": [
+              {
+                "day_from": 66,
+                "day_until": 131,
+                "integration_rate": "0.6667"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 72,
+            "full_pay_days": 85,
+            "comporto_days": 260,
+            "window_days": 1095,
+            "steps": [
+              {
+                "day_from": 86,
+                "day_until": 151,
+                "integration_rate": "0.6667"
+              }
+            ]
+          }
+        ],
+        "hospital_comporto": {
+          "more_than_days": 0,
+          "max_days": 65
+        },
+        "working_days": true
+      },
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "chimica-affini-pmi-unionchimica",
-            "title": "CCNL Chimica e Affini PMI (Unionchimica-Confapi)",
-            "kind": "tabella_retributiva",
-            "url": "https://ilccnl.it/contratto/ccnl/chimica-pmi---confapi"
+            "document_id": "unionchimica-ccnl-testo-completo-2010",
+            "title": "CCNL Unionchimica Confapi, testo completo 2010 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+            "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
           },
-          "section": "Malattia — comporto 12 mesi; integrazione al 100%"
+          "page": "208-209",
+          "section": "Art. 45 - Malattia e infortunio non sul lavoro, Chimica - Concia e Settori accorpati, A) e B)",
+          "quote": "L'obbligo per l'azienda di conservazione del posto cesserà comunque al raggiungimento, nell'arco degli ultimi 1.095 giorni, di un limite massimo complessivo rispettivamente di 215 giorni lavorativi per le anzianità fino a 6 anni e di 260 giorni lavorativi per le anzianità oltre 6 anni."
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-01-01"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T12:00:00Z",
+          "effective_from": "2009-12-17",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-unionchimica-completeness"
+        },
+        "transformation": "Art. 45 A (PDF p. 208): the job is kept up to 215 working days up to 6 years of seniority, 260 above, summed over the last 1,095 days (bands of window_days 1095, counts in working days). B (p. 209): 'all'intera retribuzione per i primi 65 giorni lavorativi, 2/3 di essa per i successivi 65 giorni lavorativi ed alla metà di essa per ulteriori 85 giorni lavorativi per anzianità fino a 6 anni; [...] per i primi 85 giorni lavorativi, 2/3 di essa per i successivi 65 giorni lavorativi ed alla metà di essa per ulteriori 110 giorni lavorativi per anzianità oltre 6 anni', counted over the same window (2/3 as 0.6667, the precision of the other CCNL files, rounded up). 'Non daranno corso al raggiungimento del periodo di comporto [...] le degenze ospedaliere debitamente certificate, per un periodo massimo complessivo di giorni 65 lavorativi', and past the comporto by those stays 'il trattamento economico per il periodo eccedente fino ad un massimo di giorni 65 lavorativi è pari al 50%': the stays leave the comporto count up to 65 working days, the pay count keeps them at the reduced 50%. A working day is a day of the worker's full-time week (Employment.full_time_week_days) that is no national holiday; an unstated week counts Mondays to Fridays (maintainer decision of 2026-12-07, general criterion: worker-favourable reading). 'Oltre 6 anni' from 72 completed months (worker-favourable reading of the same date). Renewal of 5 December 2023 (art. 45, PDF p. 11, https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/231206_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2023-2025.pdf, sha256 f889d135befa4d3c5e13952cf57f3a77116a4b58e40e608be5a1ae8fb4d84e2c): 'vengono escluse dal computo del periodo di comporto le assenze per malattia effettuate per sottoporsi a terapie salvavita' (SicknessEpisode.excluded_comporto_days). The renewals of 2016, 2019, 2023 and the ipotesi of 23 February 2026 keep these limits."
       }
     },
     "sunday_holidays": {
@@ -2712,6 +3149,182 @@
           "effective_from": "2020-01-01",
           "verification_status": "verified"
         }
+      }
+    },
+    "parental_hourly": {
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "unionchimica-accordo-rinnovo-2019",
+            "title": "Accordo di rinnovo del CCNL Unionchimica Confapi, 8 marzo 2019 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/190308_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo%202019-2022.pdf",
+            "sha256": "2d064b0ab92fcd6355d89431edbff4299ddc48bfc383f46bb42dbd9f3d84dc13"
+          },
+          "page": "14",
+          "section": "Art. 46 - Trattamento in caso di gravidanza e puerperio, lett. A",
+          "quote": "Per il solo congedo parentale di cui all'art.32, 1° comma, del D.Lgs. n. 151/2001 e s.m.i., in caso di modalità di fruizione del congedo su base oraria, la fruizione è consentita in misura pari alla metà dell'orario medio giornaliero del periodo di paga mensile precedente a quello nel corso del quale ha avuto inizio il congedo parentale."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T12:00:00Z",
+          "effective_from": "2019-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-unionchimica-completeness"
+        },
+        "transformation": "Art. 46 restates the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001: half of the average daily hours of the pay month before the leave, so two such hours make a day of leave; it sets no hours of its own (day_hours null), no part-time scaling and nothing on the cumulation with the nursing rests, which the criterion it adopts excludes (INPS circ. 152/2015 par. 2.1). 'Sono fatti salvi accordi tra le parti per una diversa fruizione': a company agreement is the fact local_hourly_agreement of the event. The renewals of 2023 and the ipotesi of 2026 do not rewrite it."
+      }
+    },
+    "travel_allowance": {
+      "tfr_base": "none",
+      "habitual_discount": "0.60",
+      "long_mission_discount": "0.30",
+      "two_month_mission_discount": "0.60",
+      "travel_hours_share": "0.5",
+      "travel_hours_absorbed": true,
+      "daily_share": {
+        "rate": "0.5",
+        "base": "pay",
+        "divisor": "25",
+        "partial_from_hours": "12",
+        "partial_rate": "0.5",
+        "excluded": [
+          "AGG_PERSONALE",
+          "IND_FUN"
+        ],
+        "day_trip_levels": {
+          "A": {
+            "whole": "14.98",
+            "after_month": "10.59",
+            "reduced": "6.20"
+          },
+          "B": {
+            "whole": "16.27",
+            "after_month": "11.36",
+            "reduced": "6.71"
+          },
+          "C": {
+            "whole": "17.82",
+            "after_month": "13.17",
+            "reduced": "7.23"
+          },
+          "D": {
+            "whole": "19.63",
+            "after_month": "13.94",
+            "reduced": "8.01"
+          },
+          "E": {
+            "whole": "20.66",
+            "after_month": "14.46",
+            "reduced": "8.52"
+          },
+          "F": {
+            "whole": "23.76",
+            "after_month": "16.53",
+            "reduced": "9.55"
+          },
+          "G": {
+            "whole": "26.34",
+            "after_month": "18.33",
+            "reduced": "10.59"
+          },
+          "H": {
+            "whole": "26.86",
+            "after_month": "18.85",
+            "reduced": "10.85"
+          }
+        }
+      },
+      "by_subsector": {
+        "coibentazione": {
+          "bands": [
+            {
+              "hours_from": "12",
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2019-04-01",
+                    "valid_until": "2024-01-01",
+                    "value": "35.00"
+                  },
+                  {
+                    "valid_from": "2024-01-01",
+                    "valid_until": null,
+                    "value": "46.48"
+                  }
+                ]
+              },
+              "abroad": {
+                "periods": [
+                  {
+                    "valid_from": "2024-01-01",
+                    "valid_until": null,
+                    "value": "77.47"
+                  }
+                ]
+              }
+            }
+          ],
+          "tfr_base": "none",
+          "travel_hours_share": "0.5",
+          "travel_hours_absorbed": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "unionchimica-accordo-rinnovo-2023",
+                "title": "Accordo di rinnovo CCNL Unionchimica Confapi, 5 dicembre 2023 (scansione firmata)",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/231206_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2023-2025.pdf",
+                "sha256": "f889d135befa4d3c5e13952cf57f3a77116a4b58e40e608be5a1ae8fb4d84e2c"
+              },
+              "page": "9",
+              "section": "Art. 37 - Trasferta, Norma particolare per il settore Coibenti, ultimo comma",
+              "quote": "Con decorrenza 1° gennaio 2024 l'importo della diaria di cui alla lettera C) è fissato in € 46,48 giornaliere per trasferte in Italia ed € 77,47 giornaliere per trasferte all'estero"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T12:00:00Z",
+              "effective_from": "2019-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-unionchimica-completeness"
+            },
+            "transformation": "Norma particolare per il settore coibenti (testo 2010, PDF p. 192): B. a mission 'inferiore alle 12 ore' with the return home pays the normal retribuzione and the hours of travel outside the normal hours 'al 50% della normale retribuzione'; C. the diaria, 'non ha carattere retributivo' (no TFR), from 1 April 2019 'fissato in € 35,00 con esclusione del pernottamento che rientra nel rimborso delle spese' (renewal of 8 March 2019, PDF p. 14), from 1 January 2024 46.48 in Italy and 77.47 abroad: a day of 12 hours or more away, which absorbs the travel hours. The travel on a non-working day ('per le ore di viaggio effettive [...] la retribuzione di orario normale di lavoro, sino ad un massimo di 8 ore giornaliere ed al 50% [...] sino ad un massimo di altre 8 ore') is a rare case the caller states as hours paid (maintainer criterion of 2026-12-07 on rare cases). Employer sub-sector 'coibentazione' (EmployerProfile.subsector)."
+          }
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "unionchimica-ccnl-testo-completo-2010",
+            "title": "CCNL Unionchimica Confapi, testo completo 2010 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+            "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
+          },
+          "page": "191",
+          "section": "Art. 37 - Trasferta, Chimica - Concia e Settori accorpati",
+          "quote": "d) una indennità per il rimborso delle spese non documentabili diverse da quelle di cui alla lettera c), pari al 50% della retribuzione giornaliera di cui ai punti 1), 2) e 3) della lettera A) dell'art. 16 se la missione dura oltre le 12 e sino alle 24 ore. Se la missione dura più di 24 ore, l'indennità di cui sopra viene calcolata moltiplicando il 50% della retribuzione giornaliera per il numero dei giorni di missione."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T12:00:00Z",
+          "effective_from": "2009-12-17",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-unionchimica-completeness"
+        },
+        "transformation": "50% of the daily pay of the elements 1)-3) of art. 25 A (minimo, scatti, merit increases; the art. 16 of the text is the former numbering), the monthly pay over 25 (art. 24), for a mission of more than 12 hours, each day of a longer one; 'dopo il primo mese, nella misura del 35% e, dopo il secondo mese, nella misura del 20%' and 20% for habitual travel (discounts 0.30, 0.60, 0.60 of the 50%). Without an overnight stay the table of the level and the case (PDF p. 191) replaces the share. 'L'indennità di cui al punto d) non fa parte della retribuzione a nessun effetto': no TFR. Hours of travel ('Trattamento per il tempo di viaggio'): the hours outside the normal hours at 50% of the normal pay, 'con esclusione di qualsiasi maggiorazione', absorbed on a day paid the indennità ('Il trattamento di cui al punto d) assorbe anche l'eventuale trattamento per il tempo di viaggio'); the hours within the normal hours are the monthly pay. The elemento aggiuntivo ad personam and the indennità di funzione are outside the elements 1)-3)."
       }
     }
   }

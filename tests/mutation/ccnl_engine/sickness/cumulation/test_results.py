@@ -22,11 +22,11 @@ from ccnl_engine.sickness.cumulation.rules import (
     CumulativeTreatment,
     SicknessWorker,
 )
+from ccnl_engine.sickness.integration.band.models import SicknessSeniorityBand
 from ccnl_engine.sickness.integration.condition.models import ShortAbsenceReduction
 from ccnl_engine.sickness.integration.models import (
     SicknessCumulation,
     SicknessRules,
-    SicknessSeniorityBand,
 )
 from ccnl_engine.sickness.models import SicknessEpisode
 

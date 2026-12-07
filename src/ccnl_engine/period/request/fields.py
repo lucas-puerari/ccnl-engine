@@ -80,6 +80,7 @@ def period_field_specs(request: PeriodCalculationRequest) -> tuple[FieldSpec, ..
         ("contribution_exemption", request.contribution_exemption, Exemption, True),
         ("mothers_exemption", request.mothers_exemption, MothersExemption, True),
         ("type_b_disadvantaged", request.type_b_disadvantaged, bool, True),
+        ("type_b_detainee", request.type_b_detainee, bool, True),
         ("service_lodging", request.service_lodging, ServiceLodging, True),
         ("erc_amount", request.erc_amount, Decimal, True),
         ("prior_extra_month_amount", request.prior_extra_month_amount, Decimal, True),
