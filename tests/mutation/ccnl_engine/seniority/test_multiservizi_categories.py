@@ -15,7 +15,7 @@ from ccnl_engine.seniority.rules import (
 
 
 def test_impiegato_two_scatti() -> None:
-    """At level 5, 48 months yield 2 x EUR 80.03 = EUR 160.06 monthly."""
+    """At level 5, 48 months in August 2025: EUR 77.62 (August 2023) + 80.03."""
     rules = load_ccnl("multiservizi-anip").parameters.seniority_increments
     assert rules is not None
     count = _resolve_seniority_count(
@@ -30,7 +30,7 @@ def test_impiegato_two_scatti() -> None:
         worker_category=WorkerCategory.IMPIEGATO,
         is_apprentice=False,
         seniority_months=48,
-    ) == Decimal("160.06")
+    ) == Decimal("157.65")
 
 
 def test_operaio_four_years_and_category_at_mixed_level() -> None:

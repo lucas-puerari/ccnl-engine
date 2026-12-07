@@ -3,36 +3,6 @@
     "agreement/edilizia-pmi-confapi-aniem.json": {
       "additional_months[2025-04-01]": "assumed"
     },
-    "agreement/pulizia-artigianato-confartigianato.json": {
-      "levels[1].base_salary[2022-11-01]": "assumed",
-      "levels[1].base_salary[2023-07-01]": "assumed",
-      "levels[1].base_salary[2024-07-01]": "assumed",
-      "levels[1].fixed_allowances[IND_FUN]": "assumed",
-      "levels[2].base_salary[2022-11-01]": "assumed",
-      "levels[2].base_salary[2023-07-01]": "assumed",
-      "levels[2].base_salary[2024-07-01]": "assumed",
-      "levels[3S].base_salary[2022-11-01]": "assumed",
-      "levels[3S].base_salary[2023-07-01]": "assumed",
-      "levels[3S].base_salary[2024-07-01]": "assumed",
-      "levels[3].base_salary[2022-11-01]": "assumed",
-      "levels[3].base_salary[2023-07-01]": "assumed",
-      "levels[3].base_salary[2024-07-01]": "assumed",
-      "levels[4].base_salary[2022-11-01]": "assumed",
-      "levels[4].base_salary[2023-07-01]": "assumed",
-      "levels[4].base_salary[2024-07-01]": "assumed",
-      "levels[5].base_salary[2022-11-01]": "assumed",
-      "levels[5].base_salary[2023-07-01]": "assumed",
-      "levels[5].base_salary[2024-07-01]": "assumed",
-      "levels[6].base_salary[2022-11-01]": "assumed",
-      "levels[6].base_salary[2023-07-01]": "assumed",
-      "levels[6].base_salary[2024-07-01]": "assumed",
-      "overtime_bands[OT_DIURNO]": "assumed",
-      "overtime_bands[OT_FESTIVO]": "assumed",
-      "overtime_bands[OT_NOTTURNO]": "assumed",
-      "overtime_bands[OT_NOTTURNO_FESTIVO]": "assumed",
-      "seniority_increments": "assumed",
-      "work_rules.absence_rules": "assumed"
-    },
     "agreement/tessile-pmi-uniontessile.json": {
       "additional_months[2024-04-01]": "assumed",
       "employer_funds[FONDAPI].employee_min_rate[2026-01-01]": "assumed",
@@ -360,24 +330,7 @@
       "metalmeccanico-confapi/sunday_holiday_and_ex_operai"
     ],
     "agreement/multiservizi-anip.json": [
-      "multiservizi-anip/multiservizi_apprenticeship_destinations",
-      "multiservizi-anip/multiservizi_duty_allowances_and_edar",
-      "multiservizi-anip/multiservizi_part_time_supplements",
-      "multiservizi-anip/multiservizi_pension_membership_eligibility",
-      "multiservizi-anip/multiservizi_seniority_maturation",
-      "multiservizi-anip/multiservizi_sickness_by_category_and_basis",
-      "multiservizi-anip/multiservizi_variable_time_premiums"
-    ],
-    "agreement/operai-agricoli-florovivaisti.json": [
-      "operai-agricoli-florovivaisti/agricoli_apprentice_provincial_levels",
-      "operai-agricoli-florovivaisti/cpl_minimi_timing",
-      "operai-agricoli-florovivaisti/eban_fisa_agrifondo",
-      "operai-agricoli-florovivaisti/provincial_profile_scatti",
-      "operai-agricoli-florovivaisti/regular_night_shift_and_local_tariffs"
-    ],
-    "agreement/pulizia-artigianato-confartigianato.json": [
-      "pulizia-artigianato-confartigianato/overtime_weekly_threshold",
-      "pulizia-artigianato-confartigianato/special_collection_allowance"
+      "multiservizi-anip/multiservizi_hardship_allowance"
     ],
     "agreement/tessile-pmi-uniontessile.json": [
       "tessile-pmi-uniontessile/art_12_ter_top_up",
@@ -391,11 +344,6 @@
     ],
     "agreement/turismo-federalberghi.json": [
       "turismo-federalberghi/extra_months_during_leave"
-    ],
-    "agreement/vigilanza-privata-federdat-sf.json": [
-      "vigilanza-privata-federdat-sf/federdat_sf_fund_substitutes_fourteen",
-      "vigilanza-privata-federdat-sf/level_f_transition_2026",
-      "vigilanza-privata-federdat-sf/ordinary_hours_premiums"
     ],
     "limitation/engine.json": [
       "parental_hourly_ccnl_rule",

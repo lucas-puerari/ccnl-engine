@@ -17,10 +17,8 @@ from pydantic import ValidationError
 
 from ccnl_engine.errors import InvalidInputError, MissingRuleError
 from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-from ccnl_engine.working_time.travel.models import (
-    CcnlTravelAllowance,
-    TravelAllowanceBand,
-)
+from ccnl_engine.working_time.travel.band.models import TravelAllowanceBand
+from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
 from ccnl_engine.working_time.travel.quotas import short_mission
 from tests.mutation.ccnl_engine.variable_pay.travel.test_handlers import _run
 

@@ -35,9 +35,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, overtime, pension_fund_contribution, seniority, sickness |
+| **Limits of this contract** | base_salary |
 
-10 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+4 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -45,7 +45,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 90 verified / 16 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 142 verified / 16 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -54,7 +54,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2021-06-08 |
-| **Last review** | 2026-11-15 |
+| **Last review** | 2026-12-07 |
 | **Latest salary tranche** | 2025-07-01 |
 
 ## Review history
@@ -80,6 +80,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-10 | claude-opus-5-5 (ai) | CNEL 105782 art. 24, page 43, cash handling on the tabellare; art. 22 EDAR and remaining art. 24 event-dependent duties remain limited. | corrected | The cash-handling duty is normally assigned and carries error liability, so caller-stated role gates its 3% tabellare supplement. Collection thresholds and hardship and hourly duty events cannot be inferred from a monthly role. |
 | 2026-11-15 | claude-opus-5-5 (ai) | Impiegati scatti of levels 2-4 in the appendix of the 2021 text, against the research of a separate model session. | corrected | Added the impiegati scatti of levels 2, 3 and 4 from July 2021 to July 2025 (the last provisional). |
 | 2026-11-15 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: travel. |
+| 2026-12-07 | claude-opus-5-5 (ai) | Arts. 22, 24, 33, 38, 51 and 54 and the apprenticeship annex, read on the cited PDFs by sha256, against the open limitations of the file. | corrected | Impiegati scatti priced at the month they matured and kept on promotion (art. 22 p. 41); the 50% ceiling cannot bind.<br>Apprenticeship tracks scale to a stated shorter term (Allegato 8 p. 120).<br>Added the collection allowance (5% of base pay) and the four hourly duty allowances (art. 24 pp. 43-44); EDAR is an individual element of a closed cohort.<br>Added the elastic-clause placement (10% global) and increase (28% + 1.5% base) bands (art. 33, CNEL 139292 p. 16); the 28% already holds the deferred incidence.<br>Impiegati sickness after the probation; 'intera retribuzione (stipendio e contingenza)' read as the whole pay (worker-favourable).<br>Continuous night premium stated as an individual element entering the institutes of art. 38 p. 57.<br>Hardship allowance (art. 24 p. 43) left open: the base of the day is not settled. |
 
 ## Salary table
 
@@ -144,20 +145,6 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Source an ANIP-signed later minimum or verified IPCA adjustment before adding subsequent tranches.
 
-!!! warning "multiservizi-anip/multiservizi_variable_time_premiums · overtime · impact yes · open"
-    OVERTIME AND NIGHT WORK (CNEL 105782 art. 38, p. 57): ordinary overtime hours use global pay, whereas percentage supplements use base pay (tabellare and contingenza). Holiday work attracts 50%; ordinary night work attracts 20% in rotating shifts or 30% otherwise. The four overtime bands, the ordinary holiday band and the two night bands use the printed rates, with a separate tabellare-plus-contingenza premium base. Night work on a holiday takes the 50% alone (night_holiday bands: the higher absorbs the lower). The engine does not compute the incidence of continuous night supplements on deferred pay (ferie, festività, 13a and 14a, TFR).
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Account for continuous night premiums in deferred pay where applicable.
-
-!!! warning "multiservizi-anip/multiservizi_part_time_supplements · overtime · impact yes · open"
-    PART-TIME SUPPLEMENTS (CNEL 139292 art. 33): supplementary hours and elastic clauses have distinct rates and eligibility. OT_SUPPLEMENTARE covers additional hours at ordinary global hourly pay plus 28% of tabellare and contingenza. The engine does not defer the 28% to the following month or include its incidence in indirect and deferred pay including TFR; it does not route the distinct elastic-clause hours, enforce part-time eligibility or the full-time ceiling.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Route elastic clauses separately (10% on global pay for shifted hours, plus 1.5% for additional hours); enforce part-time eligibility and the full-time ceiling, next-month settlement and incidence on deferred pay including TFR.
-
 !!! warning "multiservizi-anip/renewal_not_signed_by_anip · base_salary · impact yes · unsourced"
     SIGNATORIES: ANIP is not among the original signatories of the 13 June 2025 renewal and the 6 August 2025 tables (CNEL 234754, 234752); a later ANIP accession or a separate ANIP agreement was not found but is not excluded. From July 2025 the file applies the ANIP-signed fifth tranche of the 8 June 2021 renewal (CNEL 139292 p. 34); with an accession the 2025 renewal minima (level 2 819.21 from July 2025) would apply instead.
 
@@ -172,40 +159,12 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Source the IPCA consuntivo of June 2025 and any later IPCA adjustment for ANIP and adjust the July 2025 minima.
 
-!!! warning "multiservizi-anip/multiservizi_seniority_maturation · seniority · impact yes · open"
-    SENIORITY (CNEL 105782 art. 22, pp. 41-42, 90): Category-specific amounts now pay operai at levels 1-6 after four years (including levels 5 and 6), with at most one quota; levels 5-7 and Q pay impiegati up to eight biennial scatti. The impiegati scatti of levels 2-4 come from the appendix of the text signed on 8 June 2021 (PDF p. 85, https://www.filcams.cgil.it/GetMedia.aspx?id=7bef7b20933046cdac04bba6babe5cc5&s=0, sha256 ca01d1213d006e18f2955501a333393f548b4398fac85ff37837510ae664593f); its 1 July 2025 column is marked 'PROVVISORIO AI SENSI DELL'ART.73'. Without an EarnedIncrements worker fact, matured scatti are still repriced at the run date, including after promotion; the 50% ceiling of tabellare plus EUR 279.60 is not enforced. The worker must supply recognised sector service across contract changes and the correct category at mixed levels.
-
-    **Applies when:** `seniority` applies.
-
-    **Remediation:** Supply earned amounts and recognised sector service from worker records, and implement automatic maturation-date pricing and the 50% ceiling; confirm the provisional July 2025 column.
-
-!!! warning "multiservizi-anip/multiservizi_sickness_by_category_and_basis · sickness · impact yes · open"
-    SICKNESS (CNEL 139292 art. 51, pp. 22-24): category routing, the 100% net-global-pay operai band through day 180, the 50% band through day 270, the impiegati 100% first five months and 50% next seven months, and the rolling 36-month comporto are represented. The operai 50% band of days 181-270 is of the gross global pay (gross_basis). Remaining: impiegati pay is stipendio plus contingenza, while the engine uses global pay. The operai first working day and the impiegati non-probation and serious-fault conditions are not represented. The clause does not state a daily gross/net conversion or an amount for the excluded pay components.
-
-    **Applies when:** `sickness` applies.
-
-    **Remediation:** Apply gross rather than net basis to operai days 181-270, restrict impiegati pay to stipendio plus contingenza, and respect the first-working-day and eligibility conditions; use the worker's actual category at mixed-category levels.
-
-!!! warning "multiservizi-anip/multiservizi_apprenticeship_destinations · base_salary · impact yes · open"
-    APPRENTICESHIP (Allegato 8 of the 2021 compiled CCNL, reproducing the 19 July 2012 agreement): the tracks use the printed maximum duration. For destinations V-VII a relevant diploma shortens the term by 6 months and a relevant degree by 12 months; absence over 30 days extends the term by the absence duration. Individual term adjustments are not represented by the maximum-term tracks.
-
-    **Applies when:** `base_salary` applies.
-
-    **Remediation:** Supply the individually agreed term and qualification or absence details before applying a shortened or extended progression; the tracks encode only the printed maximum terms.
-
-!!! warning "multiservizi-anip/multiservizi_pension_membership_eligibility · pension_fund_contribution · impact yes · open"
-    COMPLEMENTARY PENSION (CNEL 105782 art. 54, pp. 69-70): The frozen 1 January 2001 tabellare and contingenza bases, 1% employer and member shares and twelve monthly payments are modelled for enrolled workers. Fund eligibility still depends on the employer association (Previambiente for FISE, Fondapi for CONFAPI, Cooperlavoro for cooperatives, with a choice for non-affiliated employers); fixed-term membership requires six months of work within the calendar year. These eligibility facts are not established by the enrolment alone. ASIM and ONBSI are addressed by the separate health_and_bilateral_funds limitation.
-
-    **Applies when:** `pension_fund_contribution` applies.
-
-    **Remediation:** Verify the employer association and accumulated calendar-year fixed-term work before accepting the caller-selected fund and enrolment. No eligibility is inferred from the level or the fund code.
-
-!!! warning "multiservizi-anip/multiservizi_duty_allowances_and_edar · base_salary · impact yes · open"
-    VARIABLE ALLOWANCES (CNEL 105782 arts. 22 and 24): the 3% tabellare cash-handling allowance is modeled for a caller-stated role normally handling money with liability for errors. Hardship requires qualifying daily cleaning events and the correct daily tabellare base; collection requires qualifying collections above EUR 4.65 and a 5% retribuzione base; the hourly cleaning allowances require actual duty hours and non-cumulation where applicable. Personal EDAR retained under art. 22 requires an individual amount and absorption at the next qualifying seniority increment. No unsupported amounts or event counts are inferred.
+!!! warning "multiservizi-anip/multiservizi_hardship_allowance · base_salary · impact yes · open"
+    HARDSHIP ALLOWANCE (CNEL 105782 art. 24, p. 43): 'Per ogni giornata in cui i lavoratori effettuino le pulizie con l’impiego di bilancino o ponte o di scala aerea o cosiddetta romana, sarà corrisposta una speciale indennità nella misura del 15% della retribuzione tabellare.' The base of a day is not settled: 15% of the daily tabellare (art. 19: monthly over 22 or 26) or 15% of the monthly tabellare for each day. The engine does not pay it.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Route qualifying hardship days, collection events and hourly duty hours to their distinct bases; track individual EDAR and its absorption at the next qualifying increment. The cash-handling role supplement is modeled.
+    **Remediation:** Settle the base of the day (daily tabellare per art. 19 or monthly tabellare) and route the qualifying days to it.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -387,13 +346,21 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     Workers covered: no sourced figure. The earlier note (~403,000, INPS-UNIEMENS 2025) and meta.workers_estimate (~580k) disagree and neither cites a document.
     
+    OVERTIME AND NIGHT WORK (CNEL 105782 art. 38, p. 57): ordinary overtime hours use global pay, whereas percentage supplements use base pay (tabellare and contingenza). Holiday work attracts 50%; ordinary night work attracts 20% in rotating shifts or 30% otherwise. The four overtime bands, the ordinary holiday band and the two night bands use the printed rates, with a separate tabellare-plus-contingenza premium base. Night work on a holiday takes the 50% alone (night_holiday bands: the higher absorbs the lower). Continuous night work ('Nei soli casi di prestazione notturna continuativa, la relativa maggiorazione dovrà essere computata nei seguenti istituti contrattuali: a) ferie; b) festività; c) 13a mensilità; d) 14a mensilità; e) TFR; f) indennità sostitutiva di preavviso; g) malattia e infortunio'): the worker on a recurring night schedule states its monthly premium as IndividualElement(code='notturno_continuativo', monthly=(tabellare + contingenza) / 173 x 20% or 30% x the night hours of the normal monthly schedule, absorbable=False, extra_months=True, tfr_relevant=True) and the run posts no night events for those scheduled hours; the engine then pays it in every month, in ferie and festività, in the sickness and injury top-up of global pay, in the extra months, the notice indemnity and the TFR, as the clause lists. Occasional night hours stay events, out of the deferred pay. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): a recurring rotation including nights counts as continuous.
+    
+    PART-TIME (CNEL 139292 art. 33, pp. 16-17): supplementary hours (OT_SUPPLEMENTARE) are the ordinary global hour plus 28% of the retribuzione base, which is itself the conventional incidence on the indirect and deferred pay and the TFR, so nothing more enters them; the 28% is paid the month after the hours, so the caller posts the event in that month's run. Hours moved under an elastic (ex flexible) clause take 10% of the global hourly pay (OT_CLAUSOLA_FLESSIBILE, OvertimeKind.ELASTIC_PLACEMENT, premium only); hours added under an elastic clause take the supplementary treatment plus 1.5% (OT_CLAUSOLA_ELASTICA, ELASTIC_INCREASE, 29.5% of base pay). In a vertical part time the hours beyond the assigned daily hours are overtime of art. 38 (OvertimeKind by time of day). The written pact, the 48-hour notice and the full-time ceiling are facts of the request: the caller posts only the hours of a valid clause within the full time.
+    
     LEAVE (artt. 19, 41, 42 of the 2011 text): 22 days of ferie on five days, 26 on six (Employment.full_time_week_days), in twelfths with the month over 15 days; 40 hours a year of reduced time (art. 42). At termination a day of ferie is the monthly pay over 22 (26 on six days), an hour of permits over 173. The ex festività are compensatory permits for the abolished holidays worked (art. 41): not a bank, not accrued. The 2025 renewal (72 hours of permits according to the union summary) is not read in a primary text.
     
-    Seniority, impiegati: biennial scatti of 6.25% of the tabellare in force when each scatto matures plus the contingenza at 1/8/1983 (EUR 279.60), at most 8 and up to 50% of tabellare + 279.60 (art. 22, CNEL 105782 p. 41). A matured scatto keeps its amount: it is not recomputed at later tranches. Levels 5, 6, 7 and Q have derived 2021-2025 amounts; levels 2-4 have no current scatto series. For an identified impiegato, declare EarnedIncrements for amounts matured before the run, including before a promotion. Otherwise the engine reprices matured scatti at the run date. Declared in multiservizi_seniority_maturation.
+    SENIORITY (CNEL 105782 art. 22, pp. 41-42, 90): operai at levels 1-6 take one sector quota after four years (by declared category at mixed levels); impiegati up to eight biennial scatti of 6.25% of the tabellare 'in vigore al momento della maturazione dello scatto' plus EUR 279.60, each priced at the amount of the month it started (seniority_increments.priced_at_maturation) and kept at later tranches; on a promotion (SeniorityFact.promotion) the matured scatti keep the amount of the level of origin (on_promotion.kept_fixed), read at the run date: a scatto repriced by a later tranche of the old level is paid the higher amount (worker-favourable), and a worker paid less states EarnedIncrements. A scatto matured before July 2021 takes the July 2021 amount, the first of the series; a worker paid less states it through EarnedIncrements. The 50% ceiling cannot bind: eight scatti of 6.25% are 50%, each priced on a tabellare no higher than the current one. The impiegati scatti of levels 2-4 are those of the appendix signed on 8 June 2021 (PDF p. 85); its July 2025 column is provisional under art. 73 (anip_ipca_consuntivo). Recognised sector service across contract changes is SeniorityFact.
     
-    Seniority, operai: one fixed sector amount after four years (art. 22, CNEL 105782 pp. 41-42; table p. 90), now routed by declared worker category at levels 1-6, including level 5 EUR 66.77 and level 6 EUR 82.99. Sector seniority continuity across employers must be stated as recognised service. Declared in multiservizi_seniority_maturation.
+    SICKNESS (CNEL 139292 art. 51, pp. 22-24): operai 100% of the net global pay from the first day to day 180 and 50% of the gross global pay to day 270 (gross_basis); impiegati non in prova (after_probation) 100% for five months and 50% for seven; rolling comporto of 12 months in 36. The impiegati base 'dell'intera retribuzione (stipendio e contingenza)' is read as the whole pay, the parenthesis naming its main items: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading). The operai 'primo giorno lavorativo di assenza' is the first sick day the engine pays. The impiegati integration is not due for an illness from 'eventi gravemente colposi imputabili all'impiegato': a rare finding of the employer, which the run does not presume (worker-favourable); the INPS indemnity stays due in any case.
     
-    Apprenticeship: the 19 July 2012 agreement reproduced in the FILCAMS 2021 compiled CCNL, Allegato 8 pp. 119-123, applies from 20 July 2012. Its maximum terms are II 24, III-IV 30 and V-VII 36 months; the first half is paid two ordinary levels below the destination, the second half one below, except destination II at level I throughout. Parametric positions are skipped. The track models the maximum term; shorter individual terms, qualification-based reductions and extensions after prolonged absence require individual inputs and are not configured.
+    APPRENTICESHIP (Allegato 8, accordo 19 luglio 2012, pp. 119-123 of the 2021 compiled CCNL): the tracks describe the printed maximum terms (term_months 24, 30, 30, 36, 36, 36). A contract that states a shorter term (Apprentice.programme_months: 6 months less with a relevant diploma, 12 with a relevant degree, destinations V-VII; both titles 18 months less, maintainer decision of 2026-12-07, general criterion: worker-favourable reading) moves the halves with it: months_elapsed scales to the printed term. An absence over 30 days extends the term by its length: Apprentice.months_elapsed counts the months of service, so the absence does not advance the track.
+    
+    COMPLEMENTARY PENSION (CNEL 105782 art. 54, pp. 69-70): the frozen 1 January 2001 tabellare and contingenza bases, 1% employer and member shares and twelve monthly payments for the enrolled workers. The fund follows the employer association (Previambiente for FISE, Fondapi for CONFAPI, Cooperlavoro for cooperatives, the worker's choice otherwise) and a fixed-term worker joins at six months of work cumulated in the calendar year: both are facts of the enrolment, so the PensionFundEnrolment the caller states (fund and start) is the membership the run pays, and NoPensionFund a worker not (yet) a member. ASIM and ONBSI are addressed by the separate health_and_bilateral_funds note.
+    
+    VARIABLE ALLOWANCES (CNEL 105782 arts. 22 and 24, pp. 42-44): cash handling 3% of the tabellare (role maneggio_denaro); collection 5% of the retribuzione base, tabellare plus contingenza (role riscossione, COLLECTION); the hourly duties of a worker assigned to them as monthly amounts on 173 hours: slag removal EUR 0.05 (rimozione_scorie), industrial departments EUR 0.036 (reparti_industriali), controlled radioactive areas EUR 0.12 (zone_radioattive), underground or covered metro EUR 0.03 (sottosuolo, not cumulative). The EDAR of the 2007 CCNL kept ad personam by the workers in service on 31 May 2011 is a historical cohort: the caller states it as IndividualElement(code='edar', absorbable=False, extra_months=True, tfr_relevant=True) and drops it from the month of the first scatto after 31 May 2011 (impiegati) or of the four years of sector seniority (operai). The mezzi di locomozione, alta montagna, lontananza and aeroportuale allowances are set by territorial agreements.
     
 
 ## Raw data
