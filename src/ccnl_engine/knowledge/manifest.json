@@ -1904,7 +1904,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/sanita-privata-aiop-aris",
       "ruleset_version": "2026.2",
-      "source_hash": "93802a79bd1432119f1b70724426e01652c6a28299a9e2029d6ba341a55ec7d6",
+      "source_hash": "0c59e623aa8db916a0abf896b524215488c7d079570d87215f10a81711a4124e",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/sanita-privata-aiop-aris.json.gz"
