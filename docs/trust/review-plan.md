@@ -14,7 +14,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | lavoro-domestico | 3 | 1 800 000 | 0 | 12 | 76 | 0 | `lavoro-domestico-non-convivente` |
 | artigianato | 8 | 1 244 505 | 28 | 142 | 420 | 2 | `metalmeccanico-artigianato` |
 | agricoltura | 9 | 752 860 | 0 | 94 | 344 | 5 | `operai-agricoli-florovivaisti` |
-| edilizia | 4 | 710 000 | 2 | 73 | 160 | 0 | `edilizia-ance` |
+| edilizia | 4 | 710 000 | 1 | 69 | 178 | 0 | `edilizia-ance` |
 | credito | 3 | 348 000 | 0 | 21 | 147 | 0 | `bancari-abi` |
 | spettacolo | 3 | 2 300 | 0 | 8 | 153 | 1 | none |
 
@@ -179,7 +179,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | CCNL | Workers | Readiness | Weak | Derived | Verified | Source | Owner | Next review |
 |---|---:|---|---:|---:|---:|---|---|---|
 | [`edilizia-ance`](../contracts/edilizia-ance.md) (anchor) | 550 000 | reviewed | 0 | 7 | 47 | party or official | maintainer | 2027-02-28 |
-| [`edilizia-cooperative-ancpl`](../contracts/edilizia-cooperative-ancpl.md) | 90 000 | exploratory | 1 | 9 | 54 | party or official | none | none |
+| [`edilizia-cooperative-ancpl`](../contracts/edilizia-cooperative-ancpl.md) | 90 000 | exploratory | 0 | 5 | 72 | party or official | none | none |
 | [`edilizia-pmi-confapi-aniem`](../contracts/edilizia-pmi-confapi-aniem.md) | 70 000 | exploratory | 1 | 34 | 15 | party or official | maintainer | 2027-03-01 |
 | [`edilizia-ance-impiegati`](../contracts/edilizia-ance-impiegati.md) | none | production | 0 | 23 | 44 | party or official | maintainer | 2027-02-28 |
 
