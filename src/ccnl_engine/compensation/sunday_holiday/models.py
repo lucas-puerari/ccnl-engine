@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Collection, Iterable
 from datetime import date
 from decimal import Decimal
 
@@ -81,7 +81,9 @@ class SundayHolidayPay(BaseModel):
         day_excluded: The codes a holiday leaves out in place of
             ``excluded``, by day code (Chimica art. 12: Easter on the
             "retribuzione globale di fatto", the other holidays on the pay
-            of art. 15 punto 1).
+            of art. 15 punto 1); ``11-04`` also sets the pay of
+            ``ex_november_fourth`` (art. 13: "8/173 della retribuzione di
+            fatto").
         ex_november_fourth: The pay of 4 November in another month and
             share, in place of the quota of ``11-04``.
         on_rest_day: The clause pays the holidays falling on the worker's
@@ -159,11 +161,15 @@ class SundayHolidayPay(BaseModel):
         return frozenset((*self.holidays, *added))
 
     def own_exclusions(
-        self, found: Iterable[tuple[str, date]]
+        self, found: Iterable[tuple[str, date]], days: Collection[date]
     ) -> dict[date, frozenset[str]]:
-        """Return the days of ``found`` that leave out codes of their own.
+        """Return the paid ``days`` of ``found`` that leave out codes of their own.
 
         Returns:
-            Each day of a code of :attr:`day_excluded`, with its codes.
+            Each of ``days`` of a code of :attr:`day_excluded`, with its codes.
         """
-        return {d: self.day_excluded[c] for c, d in found if c in self.day_excluded}
+        return {
+            d: self.day_excluded[c]
+            for c, d in found
+            if c in self.day_excluded and d in days
+        }

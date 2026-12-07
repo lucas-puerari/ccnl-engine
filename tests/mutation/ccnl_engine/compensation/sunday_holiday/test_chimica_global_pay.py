@@ -1,4 +1,4 @@
-"""Chimica: Easter on the global pay, the other Sunday holidays on art. 15 p. 1.
+"""Chimica: Easter and 4 November on the pay of fact, the rest on art. 15 p. 1.
 
 Art. 12: Easter pays "una quota giornaliera della retribuzione globale di
 fatto (1/25)"; art. 11 pays the holidays on a Sunday by art. 20 punto 4,
@@ -29,7 +29,7 @@ if TYPE_CHECKING:
     from ccnl_engine.decision.models import CalculationDecision
 
 
-def _decision(month: int) -> CalculationDecision:
+def _decision(month: int, reason: str = "ccnl_clause") -> CalculationDecision:
     result = calculate_period(
         PeriodCalculationRequest(
             employer=EmployerProfile(headcount=Headcount(50)),
@@ -44,7 +44,11 @@ def _decision(month: int) -> CalculationDecision:
         resolver=bundled_policies(),
     )
     assert isinstance(result, PeriodResult)
-    (decision,) = (d for d in result.decisions if d.capability == CAPABILITY)
+    (decision,) = (
+        d
+        for d in result.decisions
+        if d.capability == CAPABILITY and d.reason_code == reason
+    )
     return decision
 
 
@@ -76,6 +80,23 @@ def test_only_the_days_of_a_listed_code_leave_out_their_own() -> None:
     })
     easter, liberation = date(2038, 4, 25), date(2027, 4, 25)
 
-    own = clause.own_exclusions([("easter", easter), ("04-25", liberation)])
+    found = [("easter", easter), ("04-25", liberation)]
 
-    assert own == {easter: frozenset()}
+    assert clause.own_exclusions(found, [easter, liberation]) == {easter: frozenset()}
+    assert clause.own_exclusions(found, [liberation]) == {}
+
+
+def test_the_ex_fourth_november_counts_the_ear() -> None:
+    """Art. 13, August 2027: 8/173 of (3428.48 + 190), the EDR of 39 out."""
+    decision = _decision(8, "ex_november_fourth")
+
+    assert decision.inputs["monthly"] == Decimal("3618.48")
+    assert decision.amount == Decimal("167.33")
+
+
+def test_the_15_august_leaves_out_the_ear() -> None:
+    """Sunday 15 August 2027: 3428.48 / 25 = 137.1392, beside the 4 November."""
+    decision = _decision(8)
+
+    assert decision.inputs["monthly"] == Decimal("3428.48")
+    assert decision.amount == Decimal("137.14")

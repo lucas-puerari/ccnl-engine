@@ -295,6 +295,7 @@
   "open_limitations": {
     "agreement/chimica-farmaceutica-federchimica.json": [
       "chimica-farmaceutica-federchimica/apprenticeship_minimo_without_ipo",
+      "chimica-farmaceutica-federchimica/easter_and_sunday_holiday",
       "chimica-farmaceutica-federchimica/injury_full_pay_periods",
       "chimica-farmaceutica-federchimica/other_sector_tables",
       "chimica-farmaceutica-federchimica/participation_premiums",

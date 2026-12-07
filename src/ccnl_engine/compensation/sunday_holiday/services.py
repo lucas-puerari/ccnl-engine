@@ -80,7 +80,7 @@ def _paid(
         twelfth of the annual pay when it sets one.
     """
     excluded = frozenset() if clause is None else clause.excluded
-    own = {} if clause is None else clause.own_exclusions(found)
+    own = {} if clause is None else clause.own_exclusions(found, days)
     monthly = monthly_pay(ctx.regular_chain, excluded)
     inputs: dict[str, Decimal | str] = {
         "days": ",".join(d.isoformat() for d in days),
@@ -126,7 +126,9 @@ def _ex_november_fourth(
     ex = None if clause is None else clause.ex_november_fourth
     if clause is None or ex is None or ctx.request.period_id.month != ex.month:
         return SundayHoliday()
-    monthly = monthly_pay(ctx.regular_chain, clause.excluded)
+    monthly = monthly_pay(
+        ctx.regular_chain, clause.day_excluded.get("11-04", clause.excluded)
+    )
     amount = money(monthly * ex.hours / ex.hourly_divisor)
     location = ex.provenance.location
     section = None if location is None else location.section

@@ -160,7 +160,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Art. 12: the Easter quota of 1/25 is of the 'retribuzione globale di fatto': the monthly pay with every fixed element (minimo, IPO, scatti, individual elements and the EAR), the EDR out ('non hanno riflessi su altri istituti'); the holidays on a Sunday of art. 11 are paid on the monthly pay of art. 15 punto 1 (art. 20 punto 4), without the EAR and the EDR. Modelled by work_rules.sunday_holidays.excluded and day_excluded.",
+        "text": "Art. 12: the Easter quota of 1/25 is of the 'retribuzione globale di fatto'. The engine pays it on the monthly pay with every fixed element (minimo, IPO, scatti, individual elements and the EAR; the EDR out, 'non hanno riflessi su altri istituti'), and the holidays on a Sunday of art. 11 on the pay of art. 15 punto 1 (art. 20 punto 4), without the EAR and the EDR. Open: the recurring shift and night supplements of a turnista, part of the retribuzione globale di fatto on the worker-favourable reading, are not in the Easter base.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -168,8 +168,7 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Resolved: Easter on the global pay (EAR included), the other holidays on the art. 15 punto 1 pay (review of 2026-12-07).",
-          "status": "resolved"
+          "remediation": "Add the recurring shift and night supplements of the month to the base of the Easter quota."
         }
       },
       {
@@ -205,7 +204,7 @@
       },
       {
         "kind": "simplification",
-        "text": "EDR AND ABSENCES (art. 15 B 2, renewal 19/7/2018 p. 14): 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese' and has 'nessun riflesso' on the other institutes: the EDR allowances are absence_relevant false (never deducted for an absence, out of the daily quota of a sickness) and tfr_relevant false. A hire or termination within the month is not an absence: the EDR follows the month's proration as the rest of the pay. A month without any pay from the employer (an aspettativa senza assegni over the whole month) owes no EDR: the caller leaves that month out of the employment.",
+        "text": "EDR AND ABSENCES (art. 15 B 2, renewal 19/7/2018 p. 14): 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese' and has 'nessun riflesso' on the other institutes: the EDR allowances are absence_relevant false (never deducted for an absence, out of the daily quota of a sickness) and tfr_relevant false. A hire or termination within the month is not an absence: the EDR follows the month's proration as the rest of the pay. Residual: a month in which the employer owes no pay at all (an aspettativa senza assegni over the whole month) owes no EDR, and the engine still pays it there (at most 39 EUR, from July 2027).",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -5050,7 +5049,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "ca0f3af4b1298cd240dcc3fa55ff71975a1fdf35ae62b827ed053e0805d1617f",
+    "source_hash": "0477aa7feb752f279e79c4fe418e9ab1e247f43e873db7856813d006813d684a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6685,7 +6684,7 @@
             "section": "Art. 13 - Riposi aggiuntivi e riduzione dell'orario di lavoro",
             "quote": "Inoltre, in occasione del pagamento della retribuzione del mese di agosto, a fronte della ex festività del 4 novembre e in sostituzione del trattamento per detta festività previsto dal precitato Accordo interconfederale, verrà erogato un trattamento aggiuntivo complessivo pari a 8/173 della retribuzione di fatto. Quanto sopra compete in ragione annua."
           },
-          "transformation": "8/173 of the monthly pay of the clause (minimo, IPO, scatti, individual elements) with the August pay, in place of the treatment of 4 November on the first Sunday of November.",
+          "transformation": "8/173 of the retribuzione di fatto (minimo, IPO, scatti, individual elements and the EAR; the EDR out, art. 15 B 2) with the August pay, in place of the treatment of 4 November on the first Sunday of November.",
           "note": "Paid 'in ragione annua': an employment that does not cover the whole year records the clause limitation (its share is not sourced).",
           "extraction": {
             "method": "ai",
@@ -6711,7 +6710,7 @@
           "quote": "Qualora una delle festività di cui alle lettere b) e c) cadesse di domenica è dovuta al lavoratore giornaliero o all’addetto al turno 2x5 o 2x6 una giornata di retribuzione calcolata secondo le norme di cui all’art. 20."
         },
         "transformation": "Letters b) (25 aprile, 1 maggio, 2 giugno) and c) (Capodanno, Epifania, Assunzione, Ognissanti, Immacolata, Natale, S. Stefano, the patron saint, the day after Easter) of the national calendar; the patron saint is local and not in it. One daily quota a holiday. Art. 20 point 4: 'La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 25. Agli effetti di cui sopra si intende per retribuzione mensile quella prevista dal punto 1) dell’art. 15': the minimo and IPO of the level, the scatti and the individual elements of the pay chain over 25, without the EAR (art. 15 B 3, outside the hourly and daily quotas of art. 20) and the EDR (art. 15 B 2: 'non hanno riflessi su altri istituti contrattuali'): excluded EAR and EDR. Easter (Art. 12: 'Nella ricorrenza pasquale [...] verrà corrisposto a tutti i lavoratori l’importo di una quota giornaliera della retribuzione globale di fatto (1/25)'), always a Sunday, is paid on the retribuzione globale di fatto: the monthly pay with every fixed element of the month, the EAR included, the EDR still out (day_excluded easter: EDR).",
-        "note": "The 3x shift workers take rest days instead (Art. 11 last paragraphs): not told apart. 4 October, a holiday from 2026 (L. 151/2025), is not in the 2006 list: its Sunday stays open. Maintainer decision of 2026-12-07: the global pay of the Easter quota is the monthly pay with its fixed elements; the hourly supplements of the month (shift, night, overtime) pay the hours worked and are not a monthly pay the 1/25 divides.",
+        "note": "The 3x shift workers take rest days instead (Art. 11 last paragraphs): not told apart. 4 October, a holiday from 2026 (L. 151/2025), is not in the 2006 list: its Sunday stays open. The ex 4 November of art. 13 ('8/173 della retribuzione di fatto') is on the same fixed pay as Easter, the EAR included (day_excluded 11-04: EDR). The shift and night supplements of the month are not in the Easter base: limitation easter_and_sunday_holiday.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -6729,6 +6728,9 @@
       ],
       "day_excluded": {
         "easter": [
+          "EDR"
+        ],
+        "11-04": [
           "EDR"
         ]
       }
@@ -7079,11 +7081,11 @@
           "Night shift: the amount in cifra of art. 9 H, 13.50 EUR per 8 hours from 1/4/2019 and 15.50 from 1/7/2027, is the added band CHIM_TURNO_NOTTURNO_CIFRA, per hour.",
           "EDR: never deducted for an absence nor counted in the sickness quota (absence_relevant false), as art. 15 B 2 reads.",
           "Absences: art. 20 punto 3 and art. 8 chiarimento 3 verify the by_hourly rule on the scheduled hours of the day (was derived): the engine derives the deduction.",
-          "Sunday holidays: the holidays of art. 11 on the art. 15 punto 1 pay without EAR and EDR; Easter (art. 12) on the global pay, EAR included.",
           "ROL: 76 hours for the turnisti 3x5 and 3x6 (role turno_semicontinuo) with 2 more rest days, none for the continuous cycle (turno_3x7, turno_2x7).",
           "Overtime: rested hours keep the whole premium (art. 8 E 2, bank share 1); 10% on 37h45-40 for the non-collective hours of a multi-period schedule through the event multiplier; multi-period hours beyond the 8th or on Saturday 10% premium only; premio presenza 30% on the first 120 hours beyond 2,024 (kind presenza_annua).",
           "Una tantum withholding of July 2025: a net deduction for non-members, stated as a PersonalWithholding (general criterion for rare or historical cases).",
-          "Premi: the premio di partecipazione and the premio variabile PMI are company-agreement facts; the elemento perequativo stays open, no signed text with its amounts."
+          "Premi: the premio di partecipazione and the premio variabile PMI are company-agreement facts; the elemento perequativo stays open, no signed text with its amounts.",
+          "Sunday holidays: the holidays of art. 11 on the art. 15 punto 1 pay without EAR and EDR; Easter (art. 12) and the ex 4 November of art. 13 on the fixed retribuzione di fatto, EAR included; the shift supplements of the Easter base stay open."
         ],
         "checked": [
           "work_rules.time_supplements",
