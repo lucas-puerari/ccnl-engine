@@ -112,17 +112,9 @@
         "text": "INPS: reuses 2026-artigianato.json (ARTIGIANATO sector)."
       },
       {
-        "kind": "simplification",
-        "text": "Only aziende artigiane salary tables modelled. PMI non-artigiane tables (Art. 4, with EUR 207 total increase vs EUR 200 for artigiane, difference of EUR 7 in the Nov 2026 tranche) are not modelled. Applies to a small minority of firms covered by this CCNL.",
+        "kind": "info",
         "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "pmi_non_artigiane_tables",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Add the Art. 4 PMI non-artigiane salary tables and a request field to select them."
-        }
+        "text": "PMI NON ARTIGIANE: the verbale integrativo of 25 November 2024 (pp. 2-3) has a table of the 'Imprese artigiane' and one of the 'PMI', 7.00 higher at level 4 from November 2026. An employer that is not artisan states EmployerProfile.subsector 'pmi' and is paid the PMI table (levels base_salary_by_subsector); the micro-imprese non artigiane, which the CCNL puts in the same Parte II ('alle micro-imprese non artigiane così come definite dalle normative vigenti'), take it too, the higher table (maintainer decision of 2026-12-07 (general criterion: worker-favourable reading)). An employer stating no sub-sector is paid the artisan table."
       },
       {
         "kind": "simplification",
@@ -152,14 +144,9 @@
         "monetary_impact": "no"
       },
       {
-        "kind": "simplification",
-        "text": "LEVEL CATEGORY: all levels left null. Multiple levels map to both operai and impiegati roles — a genuine one-to-many mapping the schema cannot represent as a single category value.",
+        "kind": "info",
         "capability": "worker_category",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "level_category_not_declared",
-          "remediation": "Declare the worker category in the request; the levels map to both operai and impiegati."
-        }
+        "text": "LEVEL CATEGORY: Art. 24 puts operai and impiegati on the same levels from level 2 down: the category is a fact of the worker the run reads from Employment.category. Level 1A ('Profili: quadri', p. 19) is the quadri (Level.category)."
       },
       {
         "kind": "info",
@@ -167,21 +154,9 @@
         "capability": "base_salary"
       },
       {
-        "kind": "simplification",
-        "text": "Art. 71: the allowance absorbs the individual superminimo 'fino a concorrenza del 50% di tale importo' (at most 25,83). The engine pays it whole: its absorption (absorbed_by_individual_excess) offsets the whole allowance, not half of it.",
+        "kind": "info",
         "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "function_allowance_half_absorption",
-          "applies_when": {
-            "trigger": "outside_input",
-            "levels": [
-              "1A"
-            ],
-            "effective_from": "2026-08-01"
-          },
-          "remediation": "Absorb the individual superminimo into the art. 71 allowance up to half of its amount."
-        }
+        "text": "Art. 71: the indennità di funzione of the quadri (51.65) absorbs the individual superminimo 'fino a concorrenza del 50% di tale importo': the absorbable individual elements (IndividualElement.absorbable) reduce it by at most 25.82, half rounded down to the cent so the absorption never passes the half (absorbed_share 0.5); an element not stated absorbable absorbs none."
       },
       {
         "kind": "source",
@@ -196,17 +171,9 @@
         "text": "COMPORTO OF SEVERAL ILLNESSES (Art. 43 (parte I, text of 27 February 2018, not changed by the renewal of 18 November 2024), PDF p. 43, https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf, sha256 0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513): 'L'obbligo di conservazione del posto cesserà per l'azienda ove nell'arco di 21 mesi si raggiungerà il limite predetto anche con più malattie.' Modelled as sickness_rules.comporto_windows; 12 months as 365 days, within the 21 months before the day."
       },
       {
-        "kind": "simplification",
-        "text": "TRAVEL CAP (Art. 53, PDF p. 47): the 10.00 a day is due 'per un massimo di 10 giornate lavorative al mese'. The engine prices each trasferta day on its own and does not stop at the tenth day of the month.",
+        "kind": "info",
         "capability": "travel_allowance",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "travel_monthly_day_cap",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Stop the daily amount after the tenth trasferta day of the month."
-        }
+        "text": "TRAVEL CAP (Art. 53, PDF p. 47): the 10.00 a day is due 'per un massimo di 10 giornate lavorative al mese': the run pays the first ten trasferta days of the month, in the order of its events, and none after (max_days_per_month)."
       }
     ]
   },
@@ -579,6 +546,136 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
+      },
+      "base_salary_by_subsector": {
+        "pmi": {
+          "periods": [
+            {
+              "valid_from": "2024-12-01",
+              "valid_until": "2025-07-01",
+              "value": "1425.25",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "6 € 1.367,60 € 1.425,25 € 1.462,31 € 1.499,37 € 1.538,08"
+                },
+                "transformation": "Level 6 of the PMI non artigiane from 2024-12-01: 1425.25 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2024-12-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2026-03-01",
+              "value": "1462.31",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "6 € 1.367,60 € 1.425,25 € 1.462,31 € 1.499,37 € 1.538,08"
+                },
+                "transformation": "Level 6 of the PMI non artigiane from 2025-07-01: 1462.31 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2026-11-01",
+              "value": "1499.37",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "6 € 1.367,60 € 1.425,25 € 1.462,31 € 1.499,37 € 1.538,08"
+                },
+                "transformation": "Level 6 of the PMI non artigiane from 2026-03-01: 1499.37 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-11-01",
+              "valid_until": null,
+              "value": "1538.08",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "6 € 1.367,60 € 1.425,25 € 1.462,31 € 1.499,37 € 1.538,08"
+                },
+                "transformation": "Level 6 of the PMI non artigiane from 2026-11-01: 1538.08 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-11-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -731,6 +828,136 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
+        }
+      },
+      "base_salary_by_subsector": {
+        "pmi": {
+          "periods": [
+            {
+              "valid_from": "2024-12-01",
+              "valid_until": "2025-07-01",
+              "value": "1513.52",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "5 € 1.452,30 € 1.513,52 € 1.552,88 € 1.592,24 € 1.633,35"
+                },
+                "transformation": "Level 5 of the PMI non artigiane from 2024-12-01: 1513.52 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2024-12-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2026-03-01",
+              "value": "1552.88",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "5 € 1.452,30 € 1.513,52 € 1.552,88 € 1.592,24 € 1.633,35"
+                },
+                "transformation": "Level 5 of the PMI non artigiane from 2025-07-01: 1552.88 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2026-11-01",
+              "value": "1592.24",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "5 € 1.452,30 € 1.513,52 € 1.552,88 € 1.592,24 € 1.633,35"
+                },
+                "transformation": "Level 5 of the PMI non artigiane from 2026-03-01: 1592.24 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-11-01",
+              "valid_until": null,
+              "value": "1633.35",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "5 € 1.452,30 € 1.513,52 € 1.552,88 € 1.592,24 € 1.633,35"
+                },
+                "transformation": "Level 5 of the PMI non artigiane from 2026-11-01: 1633.35 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-11-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            }
+          ]
         }
       }
     },
@@ -885,6 +1112,136 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
+      },
+      "base_salary_by_subsector": {
+        "pmi": {
+          "periods": [
+            {
+              "valid_from": "2024-12-01",
+              "valid_until": "2025-07-01",
+              "value": "1583.00",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "5 BIS € 1.518,97 € 1.583,00 € 1.624,16 € 1.665,32 € 1.708,31"
+                },
+                "transformation": "Level 5 BIS of the PMI non artigiane from 2024-12-01: 1583.00 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2024-12-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2026-03-01",
+              "value": "1624.16",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "5 BIS € 1.518,97 € 1.583,00 € 1.624,16 € 1.665,32 € 1.708,31"
+                },
+                "transformation": "Level 5 BIS of the PMI non artigiane from 2025-07-01: 1624.16 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2026-11-01",
+              "value": "1665.32",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "5 BIS € 1.518,97 € 1.583,00 € 1.624,16 € 1.665,32 € 1.708,31"
+                },
+                "transformation": "Level 5 BIS of the PMI non artigiane from 2026-03-01: 1665.32 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-11-01",
+              "valid_until": null,
+              "value": "1708.31",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "5 BIS € 1.518,97 € 1.583,00 € 1.624,16 € 1.665,32 € 1.708,31"
+                },
+                "transformation": "Level 5 BIS of the PMI non artigiane from 2026-11-01: 1708.31 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-11-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -1037,6 +1394,136 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
+        }
+      },
+      "base_salary_by_subsector": {
+        "pmi": {
+          "periods": [
+            {
+              "valid_from": "2024-12-01",
+              "valid_until": "2025-07-01",
+              "value": "1730.56",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "4 € 1.660,56 € 1.730,56 € 1.775,56 € 1.820,56 € 1.867,56"
+                },
+                "transformation": "Level 4 of the PMI non artigiane from 2024-12-01: 1730.56 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2024-12-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2026-03-01",
+              "value": "1775.56",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "4 € 1.660,56 € 1.730,56 € 1.775,56 € 1.820,56 € 1.867,56"
+                },
+                "transformation": "Level 4 of the PMI non artigiane from 2025-07-01: 1775.56 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2026-11-01",
+              "value": "1820.56",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "4 € 1.660,56 € 1.730,56 € 1.775,56 € 1.820,56 € 1.867,56"
+                },
+                "transformation": "Level 4 of the PMI non artigiane from 2026-03-01: 1820.56 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-11-01",
+              "valid_until": null,
+              "value": "1867.56",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "4 € 1.660,56 € 1.730,56 € 1.775,56 € 1.820,56 € 1.867,56"
+                },
+                "transformation": "Level 4 of the PMI non artigiane from 2026-11-01: 1867.56 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-11-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            }
+          ]
         }
       }
     },
@@ -1191,6 +1678,136 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
+      },
+      "base_salary_by_subsector": {
+        "pmi": {
+          "periods": [
+            {
+              "valid_from": "2024-12-01",
+              "valid_until": "2025-07-01",
+              "value": "1865.05",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "3 € 1.789,61 € 1.865,05 € 1.913,55 € 1.962,05 € 2.012,70"
+                },
+                "transformation": "Level 3 of the PMI non artigiane from 2024-12-01: 1865.05 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2024-12-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2026-03-01",
+              "value": "1913.55",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "3 € 1.789,61 € 1.865,05 € 1.913,55 € 1.962,05 € 2.012,70"
+                },
+                "transformation": "Level 3 of the PMI non artigiane from 2025-07-01: 1913.55 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2026-11-01",
+              "value": "1962.05",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "3 € 1.789,61 € 1.865,05 € 1.913,55 € 1.962,05 € 2.012,70"
+                },
+                "transformation": "Level 3 of the PMI non artigiane from 2026-03-01: 1962.05 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-11-01",
+              "valid_until": null,
+              "value": "2012.70",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "3 € 1.789,61 € 1.865,05 € 1.913,55 € 1.962,05 € 2.012,70"
+                },
+                "transformation": "Level 3 of the PMI non artigiane from 2026-11-01: 2012.70 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-11-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -1344,6 +1961,136 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
+      },
+      "base_salary_by_subsector": {
+        "pmi": {
+          "periods": [
+            {
+              "valid_from": "2024-12-01",
+              "valid_until": "2025-07-01",
+              "value": "1988.57",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "2 € 1.908,13 € 1.988,57 € 2.040,28 € 2.091,99 € 2.146,00"
+                },
+                "transformation": "Level 2 of the PMI non artigiane from 2024-12-01: 1988.57 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2024-12-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2026-03-01",
+              "value": "2040.28",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "2 € 1.908,13 € 1.988,57 € 2.040,28 € 2.091,99 € 2.146,00"
+                },
+                "transformation": "Level 2 of the PMI non artigiane from 2025-07-01: 2040.28 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2026-11-01",
+              "value": "2091.99",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "2 € 1.908,13 € 1.988,57 € 2.040,28 € 2.091,99 € 2.146,00"
+                },
+                "transformation": "Level 2 of the PMI non artigiane from 2026-03-01: 2091.99 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-11-01",
+              "valid_until": null,
+              "value": "2146.00",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "2 € 1.908,13 € 1.988,57 € 2.040,28 € 2.091,99 € 2.146,00"
+                },
+                "transformation": "Level 2 of the PMI non artigiane from 2026-11-01: 2146.00 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-11-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -1496,6 +2243,136 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
+        }
+      },
+      "base_salary_by_subsector": {
+        "pmi": {
+          "periods": [
+            {
+              "valid_from": "2024-12-01",
+              "valid_until": "2025-07-01",
+              "value": "2119.73",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "1 B € 2.033,99 € 2.119,73 € 2.174,85 € 2.229,97 € 2.287,54"
+                },
+                "transformation": "Level 1 B of the PMI non artigiane from 2024-12-01: 2119.73 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2024-12-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2026-03-01",
+              "value": "2174.85",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "1 B € 2.033,99 € 2.119,73 € 2.174,85 € 2.229,97 € 2.287,54"
+                },
+                "transformation": "Level 1 B of the PMI non artigiane from 2025-07-01: 2174.85 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2026-11-01",
+              "value": "2229.97",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "1 B € 2.033,99 € 2.119,73 € 2.174,85 € 2.229,97 € 2.287,54"
+                },
+                "transformation": "Level 1 B of the PMI non artigiane from 2026-03-01: 2229.97 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-11-01",
+              "valid_until": null,
+              "value": "2287.54",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "1 B € 2.033,99 € 2.119,73 € 2.174,85 € 2.229,97 € 2.287,54"
+                },
+                "transformation": "Level 1 B of the PMI non artigiane from 2026-11-01: 2287.54 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-11-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            }
+          ]
         }
       }
     },
@@ -1718,10 +2595,13 @@
               "effective_from": "2020-01-01"
             }
           },
-          "apprenticeship_pct_relevant": false
+          "apprenticeship_pct_relevant": false,
+          "absorbed_by_individual_excess": true,
+          "absorbed_by_absorbable_only": true,
+          "absorbed_share": "0.5"
         }
       ],
-      "category": null,
+      "category": "quadro",
       "provenance": {
         "status": "derived",
         "location": {
@@ -1738,6 +2618,136 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
+        }
+      },
+      "base_salary_by_subsector": {
+        "pmi": {
+          "periods": [
+            {
+              "valid_from": "2024-12-01",
+              "valid_until": "2025-07-01",
+              "value": "2432.10",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "1 A € 2.333,72 € 2.432,10 € 2.495,34 € 2.558,58 € 2.624,63"
+                },
+                "transformation": "Level 1 A of the PMI non artigiane from 2024-12-01: 2432.10 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2024-12-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2026-03-01",
+              "value": "2495.34",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "1 A € 2.333,72 € 2.432,10 € 2.495,34 € 2.558,58 € 2.624,63"
+                },
+                "transformation": "Level 1 A of the PMI non artigiane from 2025-07-01: 2495.34 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2026-11-01",
+              "value": "2558.58",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "1 A € 2.333,72 € 2.432,10 € 2.495,34 € 2.558,58 € 2.624,63"
+                },
+                "transformation": "Level 1 A of the PMI non artigiane from 2026-03-01: 2558.58 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-11-01",
+              "valid_until": null,
+              "value": "2624.63",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "doc-d1c98be93c3e",
+                    "title": "Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+                    "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+                  },
+                  "page": "3",
+                  "section": "Tabelle retributive PMI, Nuovi minimi contrattuali (from p. 2)",
+                  "quote": "1 A € 2.333,72 € 2.432,10 € 2.495,34 € 2.558,58 € 2.624,63"
+                },
+                "transformation": "Level 1 A of the PMI non artigiane from 2026-11-01: 2624.63 (read on the signed page image).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "effective_from": "2026-11-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
+                }
+              }
+            }
+          ]
         }
       }
     }
@@ -2536,7 +3546,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/ccnl/comunicazione-artigianato",
     "verification_status": "unverified",
-    "source_hash": "baaeab9fdd7570dc5560ebc082da0b01721739d7314ce0a490389510304e17e9",
+    "source_hash": "ddf84219273848da612cd63123e3cedd4c136947aae2c3dc09de72336b9d8205",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3257,7 +4267,8 @@
           "verification_status": "verified",
           "review_id": "2026-12-04-ai-comunicazione-artigianato-confartigianato-time-supplements"
         }
-      }
+      },
+      "max_days_per_month": 10
     }
   },
   "verification": {
@@ -3595,6 +4606,38 @@
         "independence": "separate_model",
         "checked": [
           "coverage.notes.inps_sector_rates_unsourced"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-comunicazione-artigianato-completeness",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The PMI tables, the category of level 1A, the absorption of the quadri allowance and the monthly cap of the trasferta.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+            "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/97874",
+            "sha256": "440fbbd1d70618844562748f4bdc95f41384214b6dbe2db98a33111d59b0f4b0"
+          }
+        ],
+        "findings": [
+          "The PMI table of the verbale (p. 3, read on the page image) was missing: now the levels' table of sub-sector 'pmi', micro non artigiane included.",
+          "Level 1A is the quadri (Art. 24, p. 19: 'Profili: quadri').",
+          "The quadri allowance of Art. 71 was paid whole whatever the superminimo: it now absorbs the absorbable superminimo up to half its amount.",
+          "The 10.00 a day of Art. 53 was paid past the tenth day of the month: now capped at ten."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "levels.base_salary_by_subsector",
+          "levels[1A].category",
+          "levels[1A].fixed_allowances.IND_FUN",
+          "work_rules.travel_allowance.max_days_per_month",
+          "coverage.notes"
         ]
       }
     ]

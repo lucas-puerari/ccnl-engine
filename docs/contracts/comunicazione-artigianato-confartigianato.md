@@ -33,10 +33,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, travel_allowance, worker_category |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
-6 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-11-18 |
-| **Last review** | 2026-12-05 |
+| **Last review** | 2026-12-07 |
 | **Latest salary tranche** | 2026-11-01 |
 
 ## Review history
@@ -77,6 +77,7 @@ termine del periodo di apprendistato al lordo delle ritenute previdenziali. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:rest_day], bands[3:night_holiday], bands[4:sunday], bands[5:holiday_compensatory_rest], bands[6:day_shift], bands[7:night_shift].<br>hours_paid_apart: festività, night festività and rest day paid apart (art. 64), festivo with compensatory rest only the 10%.<br>Travel: 10.00 a day beyond 50 km and outside the municipality (art. 53), abroad not distinguished by the text; 10-day monthly cap declared as a limitation. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Minimi of the imprese artigiane from December 2024 against the signed tables of the renewal of 18 November 2024, read on the page image. | corrected | 32 minimi cited on the signed table (p. 2).<br>Corrected: 1A 2024-12-01: 2363.59 -> 2415.24; 1A 2025-07-01: 2426.83 -> 2478.48; 1A 2026-03-01: 2490.07 -> 2541.72; 1A 2026-11-01: 2546.29 -> 2597.94; 1B 2024-12-01: 2105.23 -> 2105.03 |
 | 2026-12-05 | claude-opus-5-5 (ai) | The INPS rates of the artigianato employees against the INPS tables of 2007 and 2013 and circ. 70/2023. | corrected | The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json). |
+| 2026-12-07 | claude-opus-5-5 (ai) | The PMI tables, the category of level 1A, the absorption of the quadri allowance and the monthly cap of the trasferta. | corrected | The PMI table of the verbale (p. 3, read on the page image) was missing: now the levels' table of sub-sector 'pmi', micro non artigiane included.<br>Level 1A is the quadri (Art. 24, p. 19: 'Profili: quadri').<br>The quadri allowance of Art. 71 was paid whole whatever the superminimo: it now absorbs the absorbable superminimo up to half its amount.<br>The 10.00 a day of Art. 53 was paid past the tenth day of the month: now capped at ten. |
 
 ## Salary table
 
@@ -171,40 +172,12 @@ percentage: 0.90
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
-!!! warning "comunicazione-artigianato-confartigianato/pmi_non_artigiane_tables · base_salary · impact yes · open"
-    Only aziende artigiane salary tables modelled. PMI non-artigiane tables (Art. 4, with EUR 207 total increase vs EUR 200 for artigiane, difference of EUR 7 in the Nov 2026 tranche) are not modelled. Applies to a small minority of firms covered by this CCNL.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Add the Art. 4 PMI non-artigiane salary tables and a request field to select them.
-
 !!! note "comunicazione-artigianato-confartigianato/previgente_apprenticeship_rules · base_salary · impact unknown · resolved"
     APPRENTICESHIP COHORT: 'Le nuove percentuali retributive previste nell'art. 36 [...] trovano applicazione solo per i lavoratori assunti a far data dalla sottoscrizione dell'Accordo di rinnovo del 16 maggio 2022. Per tutti gli altri lavoratori continuano a trovare applicazione le previgenti percentuali retributive' (dichiarazione a verbale, renewal of 18 November 2024, p. 12). The file models the current percentages only; an apprentice hired before 16 May 2022 is paid on them, not on the previous tables. The tables before 16 May 2022 (art. 36 par. 7 of the CCNL 27 febbraio 2018, PDF p. 35) are the tracks named *_previgente_2018: the caller selects them with Apprentice.track for an apprentice hired before that day.
 
     **Applies when:** `base_salary` applies; contract type in apprentice; before 2027-05-16.
 
     **Remediation:** Resolved: previgente tables added as tracks on 2026-11-15; the caller chooses the track by hire date.
-
-!!! warning "comunicazione-artigianato-confartigianato/level_category_not_declared · worker_category · impact unknown · open"
-    LEVEL CATEGORY: all levels left null. Multiple levels map to both operai and impiegati roles — a genuine one-to-many mapping the schema cannot represent as a single category value.
-
-    **Applies when:** `worker_category` applies.
-
-    **Remediation:** Declare the worker category in the request; the levels map to both operai and impiegati.
-
-!!! warning "comunicazione-artigianato-confartigianato/function_allowance_half_absorption · base_salary · impact yes · open"
-    Art. 71: the allowance absorbs the individual superminimo 'fino a concorrenza del 50% di tale importo' (at most 25,83). The engine pays it whole: its absorption (absorbed_by_individual_excess) offsets the whole allowance, not half of it.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Absorb the individual superminimo into the art. 71 allowance up to half of its amount.
-
-!!! warning "comunicazione-artigianato-confartigianato/travel_monthly_day_cap · travel_allowance · impact yes · open"
-    TRAVEL CAP (Art. 53, PDF p. 47): the 10.00 a day is due 'per un massimo di 10 giornate lavorative al mese'. The engine prices each trasferta day on its own and does not stop at the tenth day of the month.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Stop the daily amount after the tenth trasferta day of the month.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -397,13 +370,21 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     INPS: reuses 2026-artigianato.json (ARTIGIANATO sector).
     
+    PMI NON ARTIGIANE: the verbale integrativo of 25 November 2024 (pp. 2-3) has a table of the 'Imprese artigiane' and one of the 'PMI', 7.00 higher at level 4 from November 2026. An employer that is not artisan states EmployerProfile.subsector 'pmi' and is paid the PMI table (levels base_salary_by_subsector); the micro-imprese non artigiane, which the CCNL puts in the same Parte II ('alle micro-imprese non artigiane così come definite dalle normative vigenti'), take it too, the higher table (maintainer decision of 2026-12-07 (general criterion: worker-favourable reading)). An employer stating no sub-sector is paid the artisan table.
+    
     APPRENTICESHIP (art. 36 Parte I, art. 3 Parte II, renewal 18 November 2024): each row of the table is a track (artigiane groups 1-3 with their 'figure a 2/3 anni', impiegati amministrativi, PMI); the caller picks the track with Apprentice.track where a level has several. The last percentage of each track holds past its semesters on purpose: art. 6-bis prolongs the apprenticeship by every suspension of at least 30 days and counts the suspension towards the pay progression (renewal p. 8), so an apprentice may be past the table; the caller ends the apprenticeship (Apprentice) at its end. Level 6 is not apprenticeable.
     
+    LEVEL CATEGORY: Art. 24 puts operai and impiegati on the same levels from level 2 down: the category is a fact of the worker the run reads from Employment.category. Level 1A ('Profili: quadri', p. 19) is the quadri (Level.category).
+    
     FUNCTION ALLOWANCE (art. 71: 'al personale con qualifica di quadro sarà riconosciuta una indennità di funzione di euro 51,65'): the nota a verbale of 15 July 2026 (CNA, p. 2) reads it as 'distinto dai minimi contrattuali [...] non è pertanto ricompresa nell'importo indicato nelle tabelle retributive per il livello 1A', to be shown 'con voce autonoma e distinta' from 1 August 2026, and 'nulla è dovuto a titolo di arretrati o conguagli' for the earlier periods. The file pays it on level 1A from 1 August 2026, nothing before.
+    
+    Art. 71: the indennità di funzione of the quadri (51.65) absorbs the individual superminimo 'fino a concorrenza del 50% di tale importo': the absorbable individual elements (IndividualElement.absorbable) reduce it by at most 25.82, half rounded down to the cent so the absorption never passes the half (absorbed_share 0.5); an element not stated absorbable absorbs none.
     
     APPRENTICE INPS RATES (artigianato): 10% of L. 296/2006 art. 1 c. 773 plus the 1.61% NASpI and integrativo, 11.61% for the employer (3.11% and 4.61% in the first two years of a firm up to 9 employees) and 5.84% for the worker. The 0.91 reduction of the artisan employers does not apply to apprentices: 'sul contributo per gli apprendisti non trovano applicazione le riduzioni del cuneo contributivo di cui alle leggi n. 388/2000 e n. 266/2005' (INPS circ. 140/2012 par. 3.3, https://servizi2.inps.it/servizi/Bussola/VisualizzaDoc.aspx?sVirtualURL=/Circolari/Circolare%20numero%20140%20del%2014-12-2012.htm, sha256 67d04317e66825fdb2cf6aa0b3106e644d76461e3e6ec17cd456b307948701a7). The wage-integration contribution of the sector is the FSBA, paid outside INPS (F24, code EBNA), not part of the INPS employer rate.
     
     COMPORTO OF SEVERAL ILLNESSES (Art. 43 (parte I, text of 27 February 2018, not changed by the renewal of 18 November 2024), PDF p. 43, https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf, sha256 0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513): 'L'obbligo di conservazione del posto cesserà per l'azienda ove nell'arco di 21 mesi si raggiungerà il limite predetto anche con più malattie.' Modelled as sickness_rules.comporto_windows; 12 months as 365 days, within the 21 months before the day.
+    
+    TRAVEL CAP (Art. 53, PDF p. 47): the 10.00 a day is due 'per un massimo di 10 giornate lavorative al mese': the run pays the first ten trasferta days of the month, in the order of its events, and none after (max_days_per_month).
     
     INPS RATES: the employer and worker INPS rates of the sector (artigianato) are totals no 2026 INPS or association table confirms: the only component split found is the INPS guide of 2012 and the 2026 totals come from a software house page that does not prove its year. The contributions of every run rest on them. The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json).
     
