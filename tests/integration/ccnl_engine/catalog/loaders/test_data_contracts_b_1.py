@@ -291,10 +291,12 @@ class TestLoadCedAssoced:
         assert val == Decimal(173)
 
     def test_ced_assoced_indennita_funzione(self) -> None:
-        """Q and QDIR have INDENNITA_FUNZIONE; L3 has none (conglobated)."""
+        """Q and QDIR have INDENNITA_FUNZIONE; L3 only the fixed-shift role one."""
         ccnl = load_ccnl("ced-assoced")
         lv3 = ccnl.level_by_code("3")
-        assert lv3.fixed_allowances == ()
+        assert [a.code for a in lv3.fixed_allowances] == [
+            "TURNO_FISSO_NOTTURNO_FESTIVO"
+        ]
         q_codes = {a.code for a in ccnl.level_by_code("Q").fixed_allowances}
         qdir_codes = {a.code for a in ccnl.level_by_code("QDIR").fixed_allowances}
         assert "INDENNITA_FUNZIONE" in q_codes

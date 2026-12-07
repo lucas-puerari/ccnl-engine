@@ -301,8 +301,7 @@
       "status": "open",
       "rulesets": [
         "chimica-affini-pmi-unionchimica",
-        "edilizia-pmi-confapi-aniem",
-        "forze-polizia-ordinamento-civile"
+        "edilizia-pmi-confapi-aniem"
       ],
       "applies_when": {
         "trigger": "path"

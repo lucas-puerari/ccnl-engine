@@ -32,7 +32,7 @@ def test_agent_functional_allowance_bands(
         level,
         0,
         frozenset(),
-        date(2026, 1, 1),
+        date(2024, 6, 1),
         is_apprentice=False,
         seniority_months=service_months,
     )
