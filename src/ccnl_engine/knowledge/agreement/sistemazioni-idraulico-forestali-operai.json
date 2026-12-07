@@ -65,12 +65,6 @@
       },
       {
         "kind": "simplification",
-        "text": "Apprendistato: livelli O1 e O2 esclusi da destination_levels (engine requires at least 2 levels below minimum; O2 at order=2 cannot go 2 below). Only O3, O4, O5 supported.",
-        "capability": "base_salary",
-        "monetary_impact": "no"
-      },
-      {
-        "kind": "simplification",
         "text": "Structural rules: arts. 49 and 52 as reproduced by the renewal of 4 December 2025 (OCR read, PDF pp. 20-22: levels 1-5, divisors 26 and 169); art. 7 from the 2021-2024 text, which the renewal does not amend.",
         "capability": "base_salary",
         "monetary_impact": "unknown",
@@ -81,22 +75,9 @@
         }
       },
       {
-        "kind": "simplification",
-        "text": "Apprendistato durate: la tabella Art. 7 elenca livelli 2-6 (scala impiegati). Le durate sono mappate su O3/O4/O5 per corrispondenza di livello; la ripartizione per categoria non e confermata dal testo.",
-        "capability": "base_salary",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "apprenticeship_duration_mapping",
-          "applies_when": {
-            "trigger": "run",
-            "levels": [
-              "O3",
-              "O4",
-              "O5"
-            ]
-          },
-          "remediation": "Confirm the Art. 7 durations for the operai categories and fix the tracks, or record the limitation."
-        }
+        "kind": "source",
+        "text": "APPRENTICESHIP (art. 7, PDF pp. 31-33): one article for operai and impiegati (it sets the sickness of 'OPERAI' and of 'IMPIEGATI' apart and then speaks of 'tutti gli apprendisti operai'), whose table is by final level: 2 = 20 months (10 + 10), 3 = 22 (10 + 6 + 6), 4 = 32 (12 + 12 + 8), 5 = 36 (12 + 12 + 12); the operai are classified in the levels 1 to 5 of art. 49 (pp. 82-84), so O2 to O5 read their own row; level 1 has none. First period two levels below the final level, second one below, third at the final level (p. 32-33). O2 has no level two below: its first period is at O1, the lowest level, as the second: 20 months at O1 (maintainer decision of 2026-12-06, general criterion: the only reading that does not go below the floor of the classification). The renewal of 4 December 2025 does not amend art. 7. The tracks hold the maximum durations; a shorter plan or the seasonal cycles of p. 35 (one level below for half the period) are stated by the caller through Apprentice.levels_below.",
+        "capability": "base_salary"
       },
       {
         "kind": "info",
@@ -346,6 +327,37 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.time_supplements.supplement_bands"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-sistemazioni-idraulico-forestali-operai-completeness",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 7, 14, 41, 50 and 52 of the signed text and the renewal of 4 December 2025: apprenticeship tracks, extra months, seniority, the hourly base and the overtime bands; closes apprenticeship_duration_mapping.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
+            "sha256": "fb09d06825c27a3abb8081bec9e1645f17e51920559a6406323225d26b549461"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/239352",
+            "sha256": "68fe8e63590539e2d29a57a578a3576333fbd15687b8406447e7991259e0b5cc"
+          }
+        ],
+        "findings": [
+          "Art. 7 is common to operai and impiegati and its table is by level: O3, O4 and O5 confirmed; O2 added at O1 for its 20 months (maintainer decision of 2026-12-06, general criterion).",
+          "Art. 14 (p. 43): 13th and 14th, 14 payments. Art. 52 (p. 88): the operai have no scatti, art. 41 gives them to the impiegati.",
+          "Art. 50 (pp. 86-87): the maggiorazioni on the minimo conglobato plus the salario integrativo regionale, divisor 169: the hourly base was the minimo alone and unverified; the overtime bands cited a payroll site instead of the text."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "apprenticeship",
+          "parameters.additional_months",
+          "parameters.seniority_increments",
+          "work_rules.time_supplements.hourly_base_method",
+          "work_rules.time_supplements.overtime_bands"
         ]
       }
     ]
@@ -980,9 +992,31 @@
           "valid_until": null,
           "value": "14",
           "provenance": {
-            "status": "assumed",
-            "location": null,
-            "note": "Number of monthly payments read from the contract file; no clause is cited for it."
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "sistemazioni-idraulico-forestali-operai-ccnl-testo",
+                "title": "Contratto collettivo nazionale di lavoro per gli addetti ai lavori di sistemazione idraulico-forestale e idraulico-agraria, 1 gennaio 2021 - 31 dicembre 2024",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
+                "published_on": "2021-12-09",
+                "sha256": "fb09d06825c27a3abb8081bec9e1645f17e51920559a6406323225d26b549461"
+              },
+              "page": "43",
+              "section": "Art. 14 - Mensilità aggiuntive (13ª e 14ª)",
+              "quote": "I lavoratori con contratto a tempo indeterminato hanno diritto alla corresponsione della 13ª e 14ª mensilità, pari rispettivamente alla retribuzione percepita nel mese di dicembre e giugno."
+            },
+            "transformation": "Twelve monthly payments plus the 13th and the 14th: 14. The renewal of 4 December 2025 does not amend art. 14 (it reproduces arts. 49, 51 and 52, CNEL archive 239352, PDF pp. 19-21).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-sistemazioni-idraulico-forestali-operai-completeness"
+            }
           }
         }
       ]
@@ -1047,23 +1081,31 @@
         }
       },
       "provenance": {
-        "status": "assumed",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-idraulico-forestali-2021",
-            "title": "CCNL Sistemazioni Idraulico-Forestali 2021 — Art. 49 (operai, nessuno scatto CCNL)",
-            "kind": "altro",
-            "url": "file:ccnl-idraulico-forestali-2021.txt"
+            "document_id": "sistemazioni-idraulico-forestali-operai-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro per gli addetti ai lavori di sistemazione idraulico-forestale e idraulico-agraria, 1 gennaio 2021 - 31 dicembre 2024",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
+            "published_on": "2021-12-09",
+            "sha256": "fb09d06825c27a3abb8081bec9e1645f17e51920559a6406323225d26b549461"
           },
-          "section": "Scatti anzianita operai: non disciplinati dal CCNL nazionale; governati dai CIRL regionali"
+          "page": "88",
+          "section": "Art. 52 - Retribuzione, Operai a tempo indeterminato (and art. 41, p. 73)",
+          "quote": "La retribuzione degli operai con rapporto di lavoro a tempo indeterminato è costituita pertanto da: a) minimo contrattuale nazionale conglobato; b) salario integrativo regionale (art. 2)."
         },
+        "transformation": "The pay of the operai is the minimo conglobato and the salario integrativo regionale only, as the renewal of 4 December 2025 restates (art. 52 c. 5, CNEL archive 239352, PDF p. 20); the scatti of art. 41 (p. 73) are 'per ogni livello di impiegati' and belong to the impiegati. No scatti for the operai: maximum_count 0, every amount 0.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-11T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2026-01-01"
-        },
-        "note": "Assumed, not derived: no citation (http(s) url and section or page)."
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-sistemazioni-idraulico-forestali-operai-completeness"
+        }
       },
       "apprentice_amount": {
         "periods": [
@@ -1108,6 +1150,25 @@
     }
   },
   "apprenticeship": [
+    {
+      "type": "under_classification",
+      "name": "apprendistato_O2_20mesi",
+      "destination_levels": [
+        "O2"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 20,
+          "levels_below": 1
+        },
+        {
+          "months_from": 20,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ]
+    },
     {
       "type": "under_classification",
       "name": "apprendistato_O3_22mesi",
@@ -1189,12 +1250,12 @@
     "source": "https://redigo.info/",
     "verification_status": "unverified",
     "published_at": "2026-09-11",
-    "source_hash": "9b6028e02ec05447b1a751dd27ea779e0e2fa342a3d80658eb48d7c6443c2d9e",
+    "source_hash": "55617db1e53e04c71076090bd815cc98ffec1dab9dcb0913eef7e3c18db77736",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
     "time_supplements": {
-      "hourly_base_method": "minimo_tabellare",
+      "hourly_base_method": "minimo_e_secondo_livello",
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -1214,21 +1275,30 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "sistemazioni-idraulico-forestali-operai",
-                "title": "CCNL Sistemazioni Idraulico-Forestali e Idraulico-Agraria (Operai OTI)",
-                "kind": "tabella_retributiva",
-                "url": "https://redigo.info/"
+                "document_id": "sistemazioni-idraulico-forestali-operai-ccnl-testo",
+                "title": "Contratto collettivo nazionale di lavoro per gli addetti ai lavori di sistemazione idraulico-forestale e idraulico-agraria, 1 gennaio 2021 - 31 dicembre 2024",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
+                "published_on": "2021-12-09",
+                "sha256": "fb09d06825c27a3abb8081bec9e1645f17e51920559a6406323225d26b549461"
               },
-              "section": "Art. 50 -- Lavoro straordinario, notturno e festivo (1) lavoro straordinario diurno 24%)"
+              "page": "86",
+              "section": "Art. 50 - Lavoro straordinario, notturno e festivo",
+              "quote": "1) lavoro straordinario diurno 24%"
             },
+            "transformation": "The overtime maggiorazione of art. 50, unchanged by the renewal of 4 December 2025, on the base of the last paragraph (p. 87).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-11T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2021-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-sistemazioni-idraulico-forestali-operai-completeness"
             }
           }
         },
@@ -1250,21 +1320,30 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "sistemazioni-idraulico-forestali-operai",
-                "title": "CCNL Sistemazioni Idraulico-Forestali e Idraulico-Agraria (Operai OTI)",
-                "kind": "tabella_retributiva",
-                "url": "https://redigo.info/"
+                "document_id": "sistemazioni-idraulico-forestali-operai-ccnl-testo",
+                "title": "Contratto collettivo nazionale di lavoro per gli addetti ai lavori di sistemazione idraulico-forestale e idraulico-agraria, 1 gennaio 2021 - 31 dicembre 2024",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
+                "published_on": "2021-12-09",
+                "sha256": "fb09d06825c27a3abb8081bec9e1645f17e51920559a6406323225d26b549461"
               },
-              "section": "Art. 50 -- Lavoro straordinario, notturno e festivo (6) lavoro notturno straordinario 38%)"
+              "page": "86",
+              "section": "Art. 50 - Lavoro straordinario, notturno e festivo",
+              "quote": "6) lavoro notturno straordinario 38%"
             },
+            "transformation": "The overtime maggiorazione of art. 50, unchanged by the renewal of 4 December 2025, on the base of the last paragraph (p. 87).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-11T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2021-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-sistemazioni-idraulico-forestali-operai-completeness"
             }
           }
         },
@@ -1286,21 +1365,30 @@
             "holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "sistemazioni-idraulico-forestali-operai",
-                "title": "CCNL Sistemazioni Idraulico-Forestali e Idraulico-Agraria (Operai OTI)",
-                "kind": "tabella_retributiva",
-                "url": "https://redigo.info/"
+                "document_id": "sistemazioni-idraulico-forestali-operai-ccnl-testo",
+                "title": "Contratto collettivo nazionale di lavoro per gli addetti ai lavori di sistemazione idraulico-forestale e idraulico-agraria, 1 gennaio 2021 - 31 dicembre 2024",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
+                "published_on": "2021-12-09",
+                "sha256": "fb09d06825c27a3abb8081bec9e1645f17e51920559a6406323225d26b549461"
               },
-              "section": "Art. 50 -- Lavoro straordinario, notturno e festivo (3) lavoro festivo straordinario 50%)"
+              "page": "86",
+              "section": "Art. 50 - Lavoro straordinario, notturno e festivo",
+              "quote": "3) lavoro festivo straordinario 50%"
             },
+            "transformation": "The overtime maggiorazione of art. 50, unchanged by the renewal of 4 December 2025, on the base of the last paragraph (p. 87).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-11T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2021-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-sistemazioni-idraulico-forestali-operai-completeness"
             }
           }
         }
@@ -1594,7 +1682,34 @@
             }
           }
         }
-      ]
+      ],
+      "hourly_base_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "sistemazioni-idraulico-forestali-operai-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro per gli addetti ai lavori di sistemazione idraulico-forestale e idraulico-agraria, 1 gennaio 2021 - 31 dicembre 2024",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
+            "published_on": "2021-12-09",
+            "sha256": "fb09d06825c27a3abb8081bec9e1645f17e51920559a6406323225d26b549461"
+          },
+          "page": "87",
+          "section": "Art. 50 - Lavoro straordinario, notturno e festivo (last paragraph); art. 52",
+          "quote": "Dette percentuali vanno calcolate su minimo contrattuale nazionale conglobato e salario integrativo regionale."
+        },
+        "transformation": "The maggiorazioni of art. 50 are a share of the minimo conglobato plus the salario integrativo regionale, the territorial element of the CIRL (art. 2) the employer states as a second-level element; art. 52 (p. 88, and c. 5 lett. b of the renewal of 4 December 2025, CNEL archive 239352, PDF p. 20) divides the monthly pay by 169 for the hour, and c. 8 (p. 89) computes the overtime 'su entrambe le voci salariali'. No other element enters the base.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-sistemazioni-idraulico-forestali-operai-completeness"
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
