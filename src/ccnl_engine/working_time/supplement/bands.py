@@ -50,13 +50,21 @@ def _of_service(
 ) -> list[tuple[SupplementBand, Decimal]] | str | Unstated:
     """Return the bands of the service of the event, when the CCNL names any.
 
+    An event that states no service takes the bands that name none, when
+    the CCNL has some (Esercizi cinematografici art. 60: the hours up to
+    the 8th of the day, the ``beyond_8`` ones apart).
+
     Returns:
         The bands of ``service``, all of them when no band names a service,
-        or the reason none can be chosen.
+        those naming none for an event without one, or the reason none can
+        be chosen.
     """
     services = sorted({b.service for b, _ in found if b.service is not None})
     if not services:
         return found
+    plain = [(b, r) for b, r in found if b.service is None]
+    if service is None and plain:
+        return plain
     if service is None:
         shift = work in {SupplementWork.DAY_SHIFT, SupplementWork.NIGHT_SHIFT}
         night = work in {SupplementWork.NIGHT, SupplementWork.NIGHT_EARLY}

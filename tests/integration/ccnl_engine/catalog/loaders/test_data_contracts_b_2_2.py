@@ -150,9 +150,9 @@ class TestLoadEserciziCinematograficiAnec:
         assert all(lv.fixed_allowances == () for lv in ccnl.levels)
 
     def test_esercizi_cinematografici_anec_tax_sector(self) -> None:
-        """tax_sector TERZIARIO (cinema exhibitions; SIMPLIFICATION: FPLS)."""
+        """tax_sector SPETTACOLO: the exhibition staff is insured with the FPLS."""
         ccnl = load_ccnl("esercizi-cinematografici-anec")
-        assert ccnl.meta.tax_sector == TaxSector.TERZIARIO
+        assert ccnl.meta.tax_sector == TaxSector.SPETTACOLO
 
     def test_esercizi_cinematografici_anec_seniority_cadence(self) -> None:
         """5 scatti biennali (cadence 24 months, max 5) per Art. 22."""

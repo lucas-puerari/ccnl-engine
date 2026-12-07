@@ -29,6 +29,7 @@ from functools import cached_property
 from typing import TYPE_CHECKING
 
 from ccnl_engine.sickness.cumulation import limits as lim
+from ccnl_engine.sickness.cumulation.exclusions import excluded_days
 from ccnl_engine.sickness.cumulation.worker import ShortAbsence, SicknessWorker
 from ccnl_engine.sickness.window.rules import months_after, window_start
 
@@ -219,15 +220,16 @@ class CumulativeTreatment:
         )
         earlier = sum(_overlap(e, first, day) for e in self.earlier if self._counted(e))
         own = _overlap(self.episode, first, day) if self._counted(self.episode) else 0
-        if self.cumulation.hospital_excluded_from_counts:
-            episodes = (e for e in (*self.earlier, self.episode) if self._counted(e))
-            hospital = sum(
-                lim.stay_overlap(stay, first, day)
-                for episode in episodes
-                for stay in episode.hospital_stays or ()
-            )
-            return earlier + own - hospital
-        return earlier + own
+        cumulation = self.cumulation
+        hospital, other = (
+            cumulation.hospital_excluded_from_counts,
+            cumulation.excluded_from_counts,
+        )
+        if not hospital and other is None:
+            return earlier + own
+        episodes = [e for e in (*self.earlier, self.episode) if self._counted(e)]
+        left = excluded_days(episodes, first, day, hospital=hospital, other=other)
+        return earlier + own - left
 
     def comporto_count(self, day: date) -> int:
         """Return the sick days the comporto counts on ``day``.
