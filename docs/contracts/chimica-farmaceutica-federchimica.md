@@ -183,7 +183,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** Add the tables of the other sectors.
 
 !!! note "chimica-farmaceutica-federchimica/rol_shift_workers · leave · impact yes · resolved"
-    LEAVE, ROL OF THE TURNISTI (Art. 13 A of the 2006 text, not reprinted by the later renewals): 68 hours for the giornalieri and the turnisti 2x5 and 2x6; 76 for the turnisti 3x5 and 3x6 (role turno_semicontinuo: 8 extra hours), with 2 more rest days (16 hours in the ex festività bucket) for their night-shift work; none for the turnisti a ciclo continuo 3x7 and 2x7 (roles turno_3x7, turno_2x7), whose rest days realise the 232.5 days of art. 8 B. The shift pattern is Employment.roles, a fact of the worker.
+    LEAVE, ROL OF THE TURNISTI (Art. 13 A of the 2006 text, not reprinted by the later renewals): 68 hours for the giornalieri and the turnisti 2x5 and 2x6; 76 for the turnisti 3x5 and 3x6 (role turno_semicontinuo: 8 extra hours), with 2 more rest days (16 hours in the ex festività bucket) for their night-shift work; neither ROL nor ex festività hours for the turnisti a ciclo continuo 3x7 and 2x7 (roles turno_3x7, turno_2x7), whose 28.5 rest days of art. 8 B 3 hold both and are placed by the company agreement. The shift pattern is Employment.roles, a fact of the worker.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 

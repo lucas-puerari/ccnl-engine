@@ -2,8 +2,9 @@
 
 68 hours for the giornalieri and turnisti 2x5 and 2x6 (40 + 20 + 8), 76
 for the turnisti 3x5 and 3x6 (40 + 24 + 12), none for the continuous cycle
-("turnisti non a ciclo continuo"); 5 days of ex festività for everyone and
-2 more for the semi-continuous turnisti on the night shift.
+("turnisti non a ciclo continuo"), whose 28.5 days of art. 8 B 3 hold the ex
+festività too; 5 days of ex festività for the others and 2 more for the
+semi-continuous turnisti on the night shift.
 """
 
 from __future__ import annotations
@@ -36,8 +37,8 @@ def _permit(bucket: LeaveBucket) -> PermitRules:
     [
         (frozenset(), "68", "40"),
         (frozenset({"turno_semicontinuo"}), "76", "56"),
-        (frozenset({"turno_3x7"}), "0", "40"),
-        (frozenset({"turno_2x7"}), "0", "40"),
+        (frozenset({"turno_3x7"}), "0", "0"),
+        (frozenset({"turno_2x7"}), "0", "0"),
     ],
 )
 def test_the_hours_of_each_pattern(

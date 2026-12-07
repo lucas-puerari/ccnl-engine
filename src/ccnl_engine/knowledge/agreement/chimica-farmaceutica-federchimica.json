@@ -263,7 +263,7 @@
       },
       {
         "kind": "simplification",
-        "text": "LEAVE, ROL OF THE TURNISTI (Art. 13 A of the 2006 text, not reprinted by the later renewals): 68 hours for the giornalieri and the turnisti 2x5 and 2x6; 76 for the turnisti 3x5 and 3x6 (role turno_semicontinuo: 8 extra hours), with 2 more rest days (16 hours in the ex festività bucket) for their night-shift work; none for the turnisti a ciclo continuo 3x7 and 2x7 (roles turno_3x7, turno_2x7), whose rest days realise the 232.5 days of art. 8 B. The shift pattern is Employment.roles, a fact of the worker.",
+        "text": "LEAVE, ROL OF THE TURNISTI (Art. 13 A of the 2006 text, not reprinted by the later renewals): 68 hours for the giornalieri and the turnisti 2x5 and 2x6; 76 for the turnisti 3x5 and 3x6 (role turno_semicontinuo: 8 extra hours), with 2 more rest days (16 hours in the ex festività bucket) for their night-shift work; neither ROL nor ex festività hours for the turnisti a ciclo continuo 3x7 and 2x7 (roles turno_3x7, turno_2x7), whose 28.5 rest days of art. 8 B 3 hold both and are placed by the company agreement. The shift pattern is Employment.roles, a fact of the worker.",
         "capability": "leave",
         "monetary_impact": "yes",
         "limitation": {
@@ -6085,7 +6085,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "9a60d83392cb90e4cc6330b6fd24e3743721a6c80f4e7627e3989bc2f837a54a",
+    "source_hash": "83ae40640d7f0a0b8cd5542757520dbeb0441ebdb2a8172426948cd39353241e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7454,7 +7454,7 @@
                   "section": "Art. 13 A) - Riposi aggiuntivi e riduzione dell’orario di lavoro",
                   "quote": "e comunque 2 ulteriori giornate di riposo annue rapportate al lavoro prestato in turno notturno."
                 },
-                "transformation": "The turnisti on semi-continuous work (3 shifts for 5 or 6 days) working the night shift have 2 more rest days a year beside the 5 of the ex festività: 2 days of 8 hours (art. 8 chiarimento 3), 16 hours, for the workers holding the role turno_semicontinuo.",
+                "transformation": "The turnisti on semi-continuous work (3 shifts for 5 or 6 days) working the night shift have 2 more rest days a year beside the 5 of the ex festività: 2 days of 8 hours (art. 8 chiarimento 3), 16 hours, for the workers holding the role turno_semicontinuo. The turnisti a ciclo continuo (roles turno_3x7, turno_2x7) take none of the 40 hours: art. 8 B 3, 'La collocazione dei 28,5 giorni conseguenti - che comprendono sia i riposi a fronte di festività, sia quelli a fronte delle ex festività, sia le 40 ore di riduzione di orario [...] - sarà contrattata a livello aziendale' (excluded_roles of the bucket).",
                 "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): 'rapportate al lavoro prestato in turno notturno' does not say by what share; a worker of a 3-shift rotation through the night shift takes the 2 days whole, a part-year worker by the twelfths of the bucket.",
                 "extraction": {
                   "method": "ai",
@@ -7468,6 +7468,10 @@
                 }
               }
             }
+          ],
+          "excluded_roles": [
+            "turno_3x7",
+            "turno_2x7"
           ]
         }
       ],
@@ -7654,7 +7658,7 @@
           "section": "Art. 11 - Riposo settimanale - Giorni festivi",
           "quote": "Qualora una delle festività di cui alle lettere b) e c) cadesse di domenica è dovuta al lavoratore giornaliero o all’addetto al turno 2x5 o 2x6 una giornata di retribuzione calcolata secondo le norme di cui all’art. 20."
         },
-        "transformation": "Letters b) (25 aprile, 1 maggio, 2 giugno) and c) (Capodanno, Epifania, Assunzione, Ognissanti, Immacolata, Natale, S. Stefano, the patron saint, the day after Easter) of the national calendar; the patron saint is local and not in it. One daily quota a holiday. Art. 20 point 4: 'La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 25. Agli effetti di cui sopra si intende per retribuzione mensile quella prevista dal punto 1) dell’art. 15': the minimo and IPO of the level, the scatti and the individual elements of the pay chain over 25, without the EAR (art. 15 B 3, outside the hourly and daily quotas of art. 20) and the EDR (art. 15 B 2: 'non hanno riflessi su altri istituti contrattuali'): excluded EAR and EDR. Easter (Art. 12: 'Nella ricorrenza pasquale [...] verrà corrisposto a tutti i lavoratori l’importo di una quota giornaliera della retribuzione globale di fatto (1/25)'), always a Sunday, is paid on the retribuzione globale di fatto: the monthly pay with every fixed element of the month, the EAR included, the EDR still out (day_excluded easter: EDR).",
+        "transformation": "Letters b) (25 aprile, 1 maggio, 2 giugno) and c) (Capodanno, Epifania, Assunzione, Ognissanti, Immacolata, Natale, S. Stefano, the patron saint, the day after Easter) of the national calendar; the patron saint is local and not in it. One daily quota a holiday. Art. 20 point 4: 'La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 25. Agli effetti di cui sopra si intende per retribuzione mensile quella prevista dal punto 1) dell’art. 15': the minimo and IPO of the level, the scatti and the individual elements of the pay chain over 25, without the EAR (art. 15 B 3, outside the hourly and daily quotas of art. 20), the EDR (art. 15 B 2: 'non hanno riflessi su altri istituti contrattuali') and the elemento perequativo (an element of the trattamento economico complessivo beside them, renewal of 2018 p. 14): excluded EAR, EDR and ELEMENTO_PEREQUATIVO. Easter (Art. 12: 'Nella ricorrenza pasquale [...] verrà corrisposto a tutti i lavoratori l’importo di una quota giornaliera della retribuzione globale di fatto (1/25)'), always a Sunday, is paid on the retribuzione globale di fatto: the monthly pay with every fixed element of the month, the EAR included, the EDR still out (day_excluded easter: EDR).",
         "note": "The 3x shift workers take rest days instead (Art. 11 last paragraphs): not told apart. 4 October, a holiday from 2026 (L. 151/2025), is not in the 2006 list: its Sunday stays open. The ex 4 November of art. 13 ('8/173 della retribuzione di fatto') is on the same fixed pay as Easter, the EAR included (day_excluded 11-04: EDR). The shift and night supplements of the month are not in the Easter base: limitation easter_and_sunday_holiday.",
         "extraction": {
           "method": "ai",
@@ -7669,7 +7673,8 @@
       },
       "excluded": [
         "EAR",
-        "EDR"
+        "EDR",
+        "ELEMENTO_PEREQUATIVO"
       ],
       "day_excluded": {
         "easter": [

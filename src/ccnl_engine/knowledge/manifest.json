@@ -456,7 +456,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/chimica-farmaceutica-federchimica",
       "ruleset_version": "2026.2",
-      "source_hash": "9a60d83392cb90e4cc6330b6fd24e3743721a6c80f4e7627e3989bc2f837a54a",
+      "source_hash": "83ae40640d7f0a0b8cd5542757520dbeb0441ebdb2a8172426948cd39353241e",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/chimica-farmaceutica-federchimica.json.gz"
