@@ -11,6 +11,11 @@
       "related": []
     },
     "tax_sector": "industria",
+    "inps_sectors": [
+      "industria",
+      "terziario"
+    ],
+    "inps_sector_default": true,
     "agreement_date": "2025-12-09",
     "validity": {
       "valid_from": "2025-01-01",
@@ -65,24 +70,18 @@
   "coverage": {
     "notes": [
       {
-        "kind": "simplification",
-        "text": "FIRST SALARY PERIOD. The 16-level classification (Q, A1, A2s, A2, B1s, B1, B2s, B2, C1s, C1, C2s, C2, D1s, D1, D2s, D2) took effect on 01/02/2026. The preceding period (01/01/2025-31/01/2026) used a different level structure. Only the post-reclassification system is modelled; queries for as_of dates before 2026-02-01 will return an out-of-range error.",
+        "kind": "source",
         "capability": "base_salary",
-        "monetary_impact": "no"
+        "text": "JANUARY 2026 (testo consolidato, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): the 16-level classification (Q, A1, A2s, A2, B1s, B1, B2s, B2, C1s, C1, C2s, C2, D1s, D1, D2s, D2) takes effect on 1 February 2026; until then the old levels (Q, 8, 7A, 7B ... 1A, 1B, J) are paid the base parametrale 'nei valori vigenti al 1º luglio 2025' (p. 94). The TABELLA NUOVI PARAMETRI E CONFLUENZE (pp. 70-71, 96) maps each old level onto one new level, so January 2026 is modelled under the new codes with the 01-07-2025 value of the old level each one comes from; the seniority increments of art. 30, the conversion amounts of art. 65 lett. A bis, the EDR, the indennità integrativa, the divisor 169 (art. 28) and the fourteenth month (art. 31) are those of the old levels in January too. Both 1B and J flow into D2: D2 takes the 1B value (1.355,01), by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading); a level-J worker of January 2026 is paid the D2 (1B) minimum, 128,47 above the J minimum of 1.226,54, which no code of the file holds."
       },
       {
         "kind": "info",
         "text": "CONGLOBATED SALARY. Salary amounts are modelled as a single conglobated figure (paga base parametrale inclusive of contingenza). No official hourly-rate column is published for K540 by the available sources; lavoro-economia.it returns a single Minimo column (not split Base/Contingenza as it does for contracts with split components). The conglobated model is consistent with the source format."
       },
       {
-        "kind": "simplification",
-        "text": "INPS RATES. INDUSTRIA rates from 2026-industria.json used as proxy (3 size tiers: ≤15, ≤50, >50 employees — selected via Employer.num_employees). For K540 (igiene ambientale), the applicable CIGO regime is standard industria (CIGO ordinaria) under D.Lgs. 148/2015; no sector-specific INPS circular found. The CIGO addizionale (0.60% ≤50 employees, 0.90% >50) is event-driven: charged only when hours are actually in CIG integrazione — correctly excluded from the standing monthly rate. Simplification: industria proxy, not a sector-specific file.",
-        "capability": "inps_employer",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "industria_rates_proxy",
-          "remediation": "Verify the INPS rates of igiene ambientale against a sector-specific circular."
-        }
+        "kind": "source",
+        "text": "INPS: the employers of the CCNL are in the Fondo di solidarietà bilaterale del settore dei servizi ambientali (D.I. 103594/2019; INPS circ. 85/2024, https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2024/07/Circolare_14643/Allegati/15267_Circolare-numero-85-del-26-07-2024.pdf, sha256 7ba80c4b79a5bf2f6b580e04582b09692037e06cd8cbe50728a0eb0ce449f514, p. 3: 'i datori di lavoro del settore dei servizi ambientali individuati in base alle caratteristiche riportate nella tabella di cui all’Allegato n. 2 della citata circolare n. 86/2021', c.a. 1Z). The table of that annex (circ. 86/2021 allegato 2, https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2021/06/Circolare_11767/Allegati/11045_Circolare-numero-86-del-17-06-2021_Allegato-n-2.pdf, sha256 e8792e471bd41cda9cb94a3017e95a26c1f0a0994db9f381be37cc757a88b118, p. 1) classifies the collection of waste (ATECO 38.11.00, 38.12.00) and composting and recovery (38.21.01, 38.32.30) in c.s.c. 1.16.01, industria, and the treatment and disposal of waste (38.21.09, 38.22.00) in c.s.c. 7.07.08, terziario: meta.inps_sectors lists both, EmployerProfile.inps_sector chooses (an employer that states none reads the industria, the collection of waste that is the core activity of the CCNL, with a notice that does not block the run and asks a treatment or disposal employer to state the terziario: maintainer decision of 2026-12-06, general criterion: an option without a contractual default applies a default with a non-blocking notice; meta.inps_sector_default). The run reads the 2026 and 2027 rates of the sector with the fund in place of their wage-integration shares (CIGO, CIGS, FIS): 0.45% up to 15 employees and 0.65% above, two thirds employer and one third worker, on every employee but the dirigenti (circ. 85/2024 p. 7; circ. 86/2021 pp. 12-13), and 10 EUR a month for each permanent worker or apprentice out of the probation (D.I. 103594/2019 art. 9 c. 4; parameters.solidarity_fund). The CA conditions of the 2021 annex ('3X solo tra +5 e ≤15', '5J e 5K solo se +5 e ≤15') sorted the employers between the fund and the FIS while those up to 5 employees stayed in the FIS: since 11 November 2023 every employer with at least one employee is in the fund (circ. 85/2024 p. 3), so they no longer change the rates. The CIGO addizionale and the additional 1.50% of the fund are due only on a benefit paid, not on the pay.",
+        "capability": "inps_employer"
       },
       {
         "kind": "info",
@@ -97,70 +96,38 @@
         "text": "APPRENTICE SENIORITY (art. 14 cc. 1, 6 and art. 30 c. 1, CCNL 18 maggio 2022, PDF pp. 50-51, 97, https://www.fitcisl.org/wp-content/uploads/2022/05/2022.05.18_S.A._CCNL-SERVIZI-AMBIENTALI-2022_2024-1.pdf, sha256 f50a44aeda6969580ac4219f6f0325c56144655e6cf98475d5a529d3ac365e31): the apprenticeship is 'un contratto di lavoro a tempo indeterminato', the apprentice takes 'le norme del presente CCNL che disciplinano il rapporto di lavoro dei dipendenti con contratto a tempo indeterminato comparabili, intendendosi per tali quelli inquadrati nello stesso livello', and art. 30 gives 'Il lavoratore assunto a tempo indeterminato' an increment every three years by level: seniority_increments.apprentice_level_amount."
       },
       {
-        "kind": "simplification",
-        "text": "Previambiente is due on the pay of the month (art. 65 c. 8): none for a month without pay, and 'commisurato alla retribuzione corrisposta' for a month with a paid absence, a rule the engine does not compute. A month paid in part (an unpaid absence, sickness, a partial month) keeps the full contributions of an enrolled worker.",
-        "capability": "pension_fund_contribution",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "fund_paid_month",
-          "applies_when": {
-            "trigger": "path"
-          },
-          "remediation": "Source how the contributions are proportioned to the pay of a month paid in part, model it, then remove this note.",
-          "status": "unsourced",
-          "searched": [
-            {
-              "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
-              "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756",
-              "title": "PDF p. 160 (nessuna pagina stampata rilevabile), art. 65, lett. A, comma 6."
-            },
-            {
-              "url": "https://www.previambiente.it/wp-content/uploads/2026/04/Parte-I-Le-informazioni-chiave-per-laderente-Scheda-i-destinatari-e-i-contributi.pdf",
-              "sha256": "3e52850cf46864dc50f3a4d3e68583b92b3d446342c0af0bdf39729fb0cdcbc8",
-              "title": "scheda ufficiale del Fondo, elenca misure e basi contributive, senza regola per mese parzialmente retribuito."
-            },
-            {
-              "url": "https://www.previambiente.it/wp-content/uploads/2026/07/Statuto-PreviAmbiente.pdf",
-              "sha256": "b81d4df488899a0660bce8b0eb93e0a4e4cf2445501952083c83ac8b6b17b78f",
-              "title": "art. 8 rinvia alle fonti istitutive per le misure; nessuna formula per assenze parziali."
-            },
-            {
-              "url": "https://www.previambiente.it/wp-content/uploads/2026/04/Regolamento-adesioni.pdf",
-              "sha256": "57b3f8ae602eeb018eb05341829851c36404ec5858e1893113a4ca0204fb6bb2",
-              "title": "disciplina adesioni, non il riproporzionamento in mese misto."
-            }
-          ]
-        }
+        "kind": "source",
+        "text": "Previambiente is due on the pay of the month (art. 65 c. 8, testo consolidato, PDF p. 160, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): 'In caso di assenza non retribuita per il mese, non sussiste l'obbligo del versamento dei contributi di cui al comma 5; mentre, in caso di assenza retribuita, il contributo di cui al comma 5 è commisurato alla retribuzione corrisposta'. The text is explicit (maintainer decision of 2026-12-06): a month without pay owes none of the contributions of c. 5, and a month paid in part (an unpaid absence, sickness, a partial month) owes them in the share of the pay the month pays, the gross the run pays over the gross of a fully employed regular month (paid_month_only): the 2.033% and the 1.30% on the conventional base of c. 6 and the 22 EUR (30.50 from 2027) of c. 5 lett. e. A sick day the payslip pays, by the employer or as an advance of the INPS indemnity (art. 43 C: 'l'intera retribuzione globale mensile netta mediante integrazione delle indennità [...] anticipate'), counts as paid, by maintainer decision of 2026-12-06: a month whose sick days are all within the comporto owes the contributions whole; a day past the comporto counts at what the payslip pays for it. The converted seniority of lett. A bis, the 10 EUR of c. 11 and the 5 EUR of c. 13 are not contributions of c. 5 and stay whole; a higher voluntary employee rate (c. 9) is on the TFR base of the month.",
+        "capability": "pension_fund_contribution"
       },
       {
-        "kind": "simplification",
-        "text": "The Previambiente contractual contribution (5 EUR, 15 EUR for a worker not enrolled voluntarily) is owed in full on a partly employed month; the CCNL states no rule for it.",
-        "capability": "pension_fund_contribution",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "contractual_fund_partial",
-          "applies_when": {
-            "trigger": "path"
-          },
-          "remediation": "Source the rule of art. 65 for a partly employed month, model it, then remove this note."
-        }
+        "kind": "source",
+        "text": "The Previambiente contractual amounts of art. 65 (testo consolidato, PDF pp. 160-161, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): the 10 EUR of c. 11 for a worker on a permanent contract or an apprenticeship not enrolled voluntarily and the 5 EUR of c. 13 for every member ('per 12 mensilità'), not reproportioned to part time (Dichiarazione a verbale). C. 8 ('In caso di assenza non retribuita per il mese, non sussiste l'obbligo del versamento dei contributi di cui al comma 5') reaches the contributions of c. 5 only, not these amounts, and no clause states a rule for a partly employed month. By maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): a partly employed month owes the full monthly amount (whole_in_partial_month), the reading that does not cut the contractual adhesion of the worker.",
+        "capability": "pension_fund_contribution"
       },
       {
         "kind": "info",
         "text": "COMPORTO OF SEVERAL ILLNESSES (Art. 43 B cc. 1-2, testo consolidato 24.07.2025, PDF p. 118, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): 'il lavoratore non in prova ha diritto alla conservazione del posto per un periodo complessivo di 365 giorni di calendario. [...] si intende riferito al cumulo delle assenze verificatesi durante l'arco temporale di 1.095 giorni precedenti ogni nuovo ultimo episodio morboso.' Modelled as sickness_rules.comporto_windows (365 days within the 1,095 days before the day)."
       },
       {
-        "kind": "simplification",
-        "text": "COMPORTO EXCLUSIONS (art. 43 B cc. 3-4, art. 14.14): hospital stays are left out up to 120 days in the window (300 for serious illnesses), and apprentices have 240 days with 80/200-day exclusions; the window counts every sick day for every worker.",
+        "kind": "source",
+        "text": "COMPORTO EXCLUSIONS (testo consolidato, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): art. 43 B c. 3 (PDF p. 118) leaves the hospital stays, day hospital and home hospitalisation included, out of the 365 days 'fino ad un massimo complessivo di 120 giorni di calendario nel medesimo arco temporale' of 1,095 days; c. 4 (pp. 118-119) leaves out, for the serious illnesses that need life-saving or invasive and prolonged therapies, the stays 'ed i giorni di assenza direttamente correlati alle citate terapie' up to 300; art. 14 c. 14 (p. 42) gives the apprentice 240 days with exclusions 'pari rispettivamente a 80 e 200 giorni nelle fattispecie di cui all'art. 43, lett B), commi 3 e 4'. Modelled as comporto_windows exclusions (the stays of SicknessEpisode.hospital_stays, the therapy days of excluded_comporto_days on a serious_illness episode) and the apprentice window (contract_type apprentice). The window stays of 1,095 calendar days: the days are left out of the count, not of the window. Each day counts once; the days of a serious illness count against the 300 only, so 120 and 300 are not summed for the same illness, while separate illnesses each use their own maximum, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading). The apprentice clause names 'ricovero ospedaliero e/o day hospital' but refers to the cases of cc. 3 and 4: home hospitalisation and therapy days count for the apprentice too, by the same decision.",
+        "capability": "sickness"
+      },
+      {
+        "kind": "source",
+        "capability": "shift_work",
+        "text": "SHIFT ALLOWANCE (art. 32 lett. g, testo consolidato, PDF pp. 103-104, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): rotating continuous shifts on 24 hours, 3.65% of the monthly base parametrale with the Sunday rest moved, 2.45% with the Sunday rest, paid 1/22 a day on three shifts and 1/26 on four; the companies that apply the CCNL as the renewal of the Assoambiente CCNL of 6 December 2016 keep art. 33 lett. a of that CCNL (Appendix B, p. 195): 3.65% of the daily base parametrale, the monthly over 26 (art. 28 c. 2), for each day of a continuous cycle on three shifts over seven days. Modelled as supplement_bands of day_shift and night_shift paid per turn, each regime a service (ShiftWorkEvent.service) the employer states. Onnicomprensive: no hours paid apart; the Sundays worked take the 7 EUR of lett. c instead."
+      },
+      {
+        "kind": "source",
         "capability": "sickness",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "comporto_exclusion_caps",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Leave hospital stays out of the window up to 120 days (300 for serious illnesses) and give apprentices 240 days with 80/200-day exclusions."
-        }
+        "text": "SHORT SICKNESS (art. 43 G c. 1, testo consolidato, PDF p. 121, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): in the year after one whose company absence rate reached 4.7%, the short events (at most 5 days) cost 35 EUR from the 6th of the year (the 5th past 13 days), 45 EUR from the 9th, and count twice towards the comporto from the 12th, never touching the INPS indemnity, in proportion to part-time hours (work_rules.sickness_rules.short_absence_deductions). The rate is a fact of the employer: the option short_sickness_deductions (EmployerProfile.options) applies them; without a stated choice they are not applied, with a non-blocking notice on a short event (maintainer decision of 2026-12-06)."
+      },
+      {
+        "kind": "source",
+        "capability": "overtime",
+        "text": "OVERTIME (art. 19 c. 3, testo consolidato, PDF pp. 80-81, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): daytime weekday 13% on the first 75 hours of the year, 20% on the next 75, 33% beyond (yearly tiers placed by OvertimeEvent.yearly_overtime_hours_before); daytime festivo 65%, night weekday 50%, night festivo 75%; on the retribuzione individuale oraria (art. 27 c. 3 over 169), individual elements included."
       }
     ]
   },
@@ -168,7 +135,7 @@
     "hourly_divisor": {
       "periods": [
         {
-          "valid_from": "2026-02-01",
+          "valid_from": "2026-01-01",
           "valid_until": null,
           "value": "169"
         }
@@ -177,7 +144,7 @@
     "additional_months": {
       "periods": [
         {
-          "valid_from": "2026-02-01",
+          "valid_from": "2026-01-01",
           "valid_until": null,
           "value": "14",
           "provenance": {
@@ -215,7 +182,7 @@
         "Q": {
           "periods": [
             {
-              "valid_from": "2026-02-01",
+              "valid_from": "2026-01-01",
               "valid_until": null,
               "value": "39.17"
             }
@@ -224,7 +191,7 @@
         "A1": {
           "periods": [
             {
-              "valid_from": "2026-02-01",
+              "valid_from": "2026-01-01",
               "valid_until": null,
               "value": "29.05"
             }
@@ -233,7 +200,7 @@
         "A2s": {
           "periods": [
             {
-              "valid_from": "2026-02-01",
+              "valid_from": "2026-01-01",
               "valid_until": null,
               "value": "26.04"
             }
@@ -242,7 +209,7 @@
         "A2": {
           "periods": [
             {
-              "valid_from": "2026-02-01",
+              "valid_from": "2026-01-01",
               "valid_until": null,
               "value": "26.04"
             }
@@ -251,7 +218,7 @@
         "B1s": {
           "periods": [
             {
-              "valid_from": "2026-02-01",
+              "valid_from": "2026-01-01",
               "valid_until": null,
               "value": "24.65"
             }
@@ -260,7 +227,7 @@
         "B1": {
           "periods": [
             {
-              "valid_from": "2026-02-01",
+              "valid_from": "2026-01-01",
               "valid_until": null,
               "value": "24.65"
             }
@@ -269,7 +236,7 @@
         "B2s": {
           "periods": [
             {
-              "valid_from": "2026-02-01",
+              "valid_from": "2026-01-01",
               "valid_until": null,
               "value": "21.83"
             }
@@ -278,7 +245,7 @@
         "B2": {
           "periods": [
             {
-              "valid_from": "2026-02-01",
+              "valid_from": "2026-01-01",
               "valid_until": null,
               "value": "21.83"
             }
@@ -287,7 +254,7 @@
         "C1s": {
           "periods": [
             {
-              "valid_from": "2026-02-01",
+              "valid_from": "2026-01-01",
               "valid_until": null,
               "value": "20.92"
             }
@@ -296,7 +263,7 @@
         "C1": {
           "periods": [
             {
-              "valid_from": "2026-02-01",
+              "valid_from": "2026-01-01",
               "valid_until": null,
               "value": "20.92"
             }
@@ -305,7 +272,7 @@
         "C2s": {
           "periods": [
             {
-              "valid_from": "2026-02-01",
+              "valid_from": "2026-01-01",
               "valid_until": null,
               "value": "19.11"
             }
@@ -314,7 +281,7 @@
         "C2": {
           "periods": [
             {
-              "valid_from": "2026-02-01",
+              "valid_from": "2026-01-01",
               "valid_until": null,
               "value": "19.11"
             }
@@ -323,7 +290,7 @@
         "D1s": {
           "periods": [
             {
-              "valid_from": "2026-02-01",
+              "valid_from": "2026-01-01",
               "valid_until": null,
               "value": "17.66"
             }
@@ -332,7 +299,7 @@
         "D1": {
           "periods": [
             {
-              "valid_from": "2026-02-01",
+              "valid_from": "2026-01-01",
               "valid_until": null,
               "value": "17.66"
             }
@@ -341,7 +308,7 @@
         "D2s": {
           "periods": [
             {
-              "valid_from": "2026-02-01",
+              "valid_from": "2026-01-01",
               "valid_until": null,
               "value": "15.24"
             }
@@ -350,7 +317,7 @@
         "D2": {
           "periods": [
             {
-              "valid_from": "2026-02-01",
+              "valid_from": "2026-01-01",
               "valid_until": null,
               "value": "15.24"
             }
@@ -497,7 +464,7 @@
             "Q": {
               "periods": [
                 {
-                  "valid_from": "2026-02-01",
+                  "valid_from": "2026-01-01",
                   "valid_until": null,
                   "value": "50.27"
                 }
@@ -506,7 +473,7 @@
             "A1": {
               "periods": [
                 {
-                  "valid_from": "2026-02-01",
+                  "valid_from": "2026-01-01",
                   "valid_until": null,
                   "value": "37.28"
                 }
@@ -515,7 +482,7 @@
             "A2s": {
               "periods": [
                 {
-                  "valid_from": "2026-02-01",
+                  "valid_from": "2026-01-01",
                   "valid_until": null,
                   "value": "33.42"
                 }
@@ -524,7 +491,7 @@
             "A2": {
               "periods": [
                 {
-                  "valid_from": "2026-02-01",
+                  "valid_from": "2026-01-01",
                   "valid_until": null,
                   "value": "33.42"
                 }
@@ -533,7 +500,7 @@
             "B1s": {
               "periods": [
                 {
-                  "valid_from": "2026-02-01",
+                  "valid_from": "2026-01-01",
                   "valid_until": null,
                   "value": "31.63"
                 }
@@ -542,7 +509,7 @@
             "B1": {
               "periods": [
                 {
-                  "valid_from": "2026-02-01",
+                  "valid_from": "2026-01-01",
                   "valid_until": null,
                   "value": "31.63"
                 }
@@ -551,7 +518,7 @@
             "B2s": {
               "periods": [
                 {
-                  "valid_from": "2026-02-01",
+                  "valid_from": "2026-01-01",
                   "valid_until": null,
                   "value": "28.02"
                 }
@@ -560,7 +527,7 @@
             "B2": {
               "periods": [
                 {
-                  "valid_from": "2026-02-01",
+                  "valid_from": "2026-01-01",
                   "valid_until": null,
                   "value": "28.02"
                 }
@@ -569,7 +536,7 @@
             "C1s": {
               "periods": [
                 {
-                  "valid_from": "2026-02-01",
+                  "valid_from": "2026-01-01",
                   "valid_until": null,
                   "value": "26.85"
                 }
@@ -578,7 +545,7 @@
             "C1": {
               "periods": [
                 {
-                  "valid_from": "2026-02-01",
+                  "valid_from": "2026-01-01",
                   "valid_until": null,
                   "value": "26.85"
                 }
@@ -587,7 +554,7 @@
             "C2s": {
               "periods": [
                 {
-                  "valid_from": "2026-02-01",
+                  "valid_from": "2026-01-01",
                   "valid_until": null,
                   "value": "24.52"
                 }
@@ -596,7 +563,7 @@
             "C2": {
               "periods": [
                 {
-                  "valid_from": "2026-02-01",
+                  "valid_from": "2026-01-01",
                   "valid_until": null,
                   "value": "24.52"
                 }
@@ -605,7 +572,7 @@
             "D1s": {
               "periods": [
                 {
-                  "valid_from": "2026-02-01",
+                  "valid_from": "2026-01-01",
                   "valid_until": null,
                   "value": "22.66"
                 }
@@ -614,7 +581,7 @@
             "D1": {
               "periods": [
                 {
-                  "valid_from": "2026-02-01",
+                  "valid_from": "2026-01-01",
                   "valid_until": null,
                   "value": "22.66"
                 }
@@ -623,7 +590,7 @@
             "D2s": {
               "periods": [
                 {
-                  "valid_from": "2026-02-01",
+                  "valid_from": "2026-01-01",
                   "valid_until": null,
                   "value": "19.56"
                 }
@@ -632,7 +599,7 @@
             "D2": {
               "periods": [
                 {
-                  "valid_from": "2026-02-01",
+                  "valid_from": "2026-01-01",
                   "valid_until": null,
                   "value": "19.56"
                 }
@@ -1087,7 +1054,8 @@
         },
         "transformation": "The 5 EUR insurance of c. 13, owed for every member, voluntary or contractual; a worker not enrolled voluntarily adds the 10 EUR of c. 11 (not_enrolled_monthly) on a permanent contract or an apprenticeship (permanent_only). Not reproportioned for part time; on the 12 monthly payments.",
         "note": "Read from the PDF the url serves (sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756), text layer. No human review recorded."
-      }
+      },
+      "whole_in_partial_month": true
     },
     "accrual_rule": {
       "min_days": 15,
@@ -1174,7 +1142,86 @@
         "minimum_weekly_hours": "19",
         "excludes_probation": true
       }
-    ]
+    ],
+    "solidarity_fund": {
+      "code": "FONDO_SOLIDARIETA_SERVIZI_AMBIENTALI",
+      "wage_integration_tiers": [
+        {
+          "max_employees": 15,
+          "employer_rate": "0.0030",
+          "employee_rate": "0.0015"
+        },
+        {
+          "max_employees": null,
+          "employer_rate": "0.0043333",
+          "employee_rate": "0.0021667"
+        }
+      ],
+      "covers_executives": false,
+      "permanent_monthly": "10.00",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "inps-circolare-85-2024",
+            "title": "INPS Circolare n. 85 del 26 luglio 2024, Fondo di solidarietà bilaterale per il sostegno del reddito del personale del settore dei servizi ambientali",
+            "kind": "inps_circolare",
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2024/07/Circolare_14643/Allegati/15267_Circolare-numero-85-del-26-07-2024.pdf",
+            "published_on": "2024-07-26",
+            "sha256": "7ba80c4b79a5bf2f6b580e04582b09692037e06cd8cbe50728a0eb0ce449f514"
+          },
+          "page": "7",
+          "section": "Par. 6, Finanziamento del Fondo",
+          "quote": "L’aliquota contributiva ordinaria di finanziamento al Fondo è pari allo 0,45% per i datori di lavoro che, nel semestre di riferimento, occupano almeno un dipendente e sino a 15 dipendenti, ed è pari allo 0,65% per i datori di lavoro che, nel semestre di riferimento, occupano mediamente più di 15 dipendenti. Detta contribuzione è calcolata sulla retribuzione imponibile ai fini previdenziali di tutti i lavoratori dipendenti, compresi gli apprendisti assunti con qualsiasi tipo di contratto di apprendistato e i lavoratori a domicilio, a esclusione dei dirigenti [...] “un ulteriore contributo in cifra fissa di euro 10 mensili per dodici mensilità per ciascun dipendente a tempo indeterminato non in prova”"
+        },
+        "transformation": "Two thirds employer and one third worker (INPS circ. 86/2021 p. 12 for the 0.65%, p. 13 for the 0.45%: 'di cui due terzi a carico del datore di lavoro e un terzo a carico dei lavoratori', and 'Eventuali incrementi o diminuzioni [...] ripartiti [...] nella medesima ragione'): 0.30 and 0.15 up to 15 employees, 0.43333 and 0.21667 above, on the average headcount of the semester (EmployerProfile.headcount). In place of the wage-integration shares (CIGO, CIGS, FIS) of the sector rates: the fund is 'riservato ai datori di lavoro, esercenti servizi ambientali, che non rientrano nell'ambito di applicazione della normativa in materia di integrazione salariale ordinaria e/o straordinaria' (circ. 86/2021 p. 13), and since 11 November 2023 it also holds the employers up to 5 employees, who left the FIS (circ. 85/2024 p. 3); its assegno covers the ordinary and the extraordinary causes (circ. 85/2024 p. 5). Every employee but the dirigenti, apprentices of any kind included (circ. 85/2024 p. 7 extends the 2021 restriction to the professionalizzante, circ. 86/2021 p. 13). The 10 EUR a month (D.I. 103594/2019 art. 9 c. 4) is an employer amount for each permanent worker or apprentice out of the probation, on the twelve monthly runs (permanent_monthly).",
+        "note": "Only the ordinary contribution and the fixed amount: the additional 1.50% on a benefit paid (circ. 85/2024 p. 5) and the 3% on a NASpI top-up (p. 7) are not rates of the pay. The 50% of the short-sickness deductions was due only until 31 December 2022 (p. 7). The funding contributions follow the compulsory contributions, 'a eccezione di quelle relative agli sgravi contributivi' (p. 7): no relief reduces them.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T00:00:00Z",
+          "verified_at": "2026-12-06T00:00:00Z",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-5",
+          "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-inps-fund"
+        }
+      }
+    },
+    "employer_options": {
+      "short_sickness_deductions": {
+        "choices": [
+          "not_applied",
+          "applied"
+        ],
+        "default": "not_applied",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "servizi-ambientali-testo-consolidato-2026",
+              "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+              "kind": "associazione",
+              "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+              "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+            },
+            "page": "121",
+            "section": "Art. 43 G c. 1 - Malattia di breve durata",
+            "quote": "1. A fronte di un tasso medio annuo di assenza per malattia o infortunio non sul lavoro uguale o superiore al 4,7%, rilevato dall'azienda e comunicato ai soggetti sindacali competenti [...] alla data del 31 dicembre di ciascun anno, l'azienda, nell'anno solare successivo, effettuerà, per ogni episodio di malattia o infortunio non sul lavoro di durata pari o inferiore a 5 giorni di assenza, le seguenti trattenute retributive, fatto comunque salvo quanto indennizzato dall'INPS: a) a partire dal 6º evento morboso (ovvero dal 5º se le assenze complessivamente considerate hanno comunque già superato i 13 giorni di calendario anche non continuativi): trattenuta di 35 euro lordi per ogni singolo evento, da riproporzionare per i lavoratori a tempo parziale in relazione all'orario di lavoro contrattuale individuale; b) dal 9º evento morboso in poi: trattenuta di 45 euro lordi per ogni singolo evento, da riproporzionare per i lavoratori a tempo parziale [...]; c) a partire dal 12º evento morboso, in aggiunta alla misura precedente, le giornate di assenza verranno computate in via definitiva in misura doppia ai fini del raggiungimento dei limiti del periodo di comporto contrattuale."
+          },
+          "transformation": "The deductions hold in the year after one whose company absence rate reached 4.7%, a fact of the employer the CCNL fixes no default for: without a stated choice they are not applied, by maintainer decision of 2026-12-06 (general criterion: an option without a contractual default applies the worker-favourable default with a non-blocking notice); a short event of the run has the notice short_sickness_deductions_unstated.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-06T00:00:00Z",
+            "effective_from": "2025-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-06T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-short-sickness"
+          }
+        }
+      }
+    }
   },
   "apprenticeship": [
     {
@@ -1258,6 +1305,37 @@
       "description": "Livello D2 — operai e impiegati con mansioni di base non qualificate",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": "2026-02-01",
+            "value": "1355.01",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                  "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                  "kind": "associazione",
+                  "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                  "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+                },
+                "page": "96",
+                "section": "Art. 27 / Rinnovi 09/12/2025, TABELLA ECONOMICA NUOVI PARAMETRI E CONFLUENZE, column 01-07-2025 (the old level the new one comes from)",
+                "quote": "1B 88,38 1.355,01 € D2"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T00:00:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-january"
+              },
+              "transformation": "The retribuzione base parametrale of the old level 1B (parametro 88,38), in force from 1 July 2025 ('nei valori vigenti al 1º luglio 2025', p. 94) until the new classification of 1 February 2026, under the code of the level it flows into (TABELLA NUOVI PARAMETRI E CONFLUENZE, pp. 70-71, 96); modelled from 1 January 2026, the first month the engine computes. Both 1B and J flow into D2: D2 takes the 1B value, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading); a level-J worker of January 2026 is paid the D2 (1B) minimum, 128,47 above the J minimum of 1.226,54, which no code of the file holds."
+            }
+          },
           {
             "valid_from": "2026-02-01",
             "valid_until": "2027-01-01",
@@ -1390,7 +1468,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-02-01",
+                "valid_from": "2026-01-01",
                 "valid_until": null,
                 "value": "10.33",
                 "provenance": {
@@ -1411,7 +1489,7 @@
                     "method": "ai",
                     "model": "claude-opus-5-5",
                     "extraction_timestamp": "2026-11-08T05:00:00Z",
-                    "effective_from": "2026-02-01",
+                    "effective_from": "2026-01-01",
                     "verified_by": "claude-opus-5-5",
                     "verified_at": "2026-11-08T05:00:00Z",
                     "verification_status": "verified",
@@ -1448,7 +1526,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-02-01",
+                "valid_from": "2026-01-01",
                 "valid_until": null,
                 "value": "50.00"
               }
@@ -1501,6 +1579,37 @@
       "description": "Livello D2S — operai e impiegati con mansioni di base non qualificate, posizione superiore",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": "2026-02-01",
+            "value": "1533.16",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                  "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                  "kind": "associazione",
+                  "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                  "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+                },
+                "page": "96",
+                "section": "Art. 27 / Rinnovi 09/12/2025, TABELLA ECONOMICA NUOVI PARAMETRI E CONFLUENZE, column 01-07-2025 (the old level the new one comes from)",
+                "quote": "1A 100 1.533,16 € D2s"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T00:00:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-january"
+              },
+              "transformation": "The retribuzione base parametrale of the old level 1A (parametro 100), in force from 1 July 2025 ('nei valori vigenti al 1º luglio 2025', p. 94) until the new classification of 1 February 2026, under the code of the level it flows into (TABELLA NUOVI PARAMETRI E CONFLUENZE, pp. 70-71, 96); modelled from 1 January 2026, the first month the engine computes."
+            }
+          },
           {
             "valid_from": "2026-02-01",
             "valid_until": "2026-10-01",
@@ -1663,7 +1772,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-02-01",
+                "valid_from": "2026-01-01",
                 "valid_until": null,
                 "value": "10.33",
                 "provenance": {
@@ -1684,7 +1793,7 @@
                     "method": "ai",
                     "model": "claude-opus-5-5",
                     "extraction_timestamp": "2026-11-08T05:00:00Z",
-                    "effective_from": "2026-02-01",
+                    "effective_from": "2026-01-01",
                     "verified_by": "claude-opus-5-5",
                     "verified_at": "2026-11-08T05:00:00Z",
                     "verification_status": "verified",
@@ -1721,7 +1830,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-02-01",
+                "valid_from": "2026-01-01",
                 "valid_until": null,
                 "value": "50.00"
               }
@@ -1774,6 +1883,37 @@
       "description": "Livello D1 — operai e impiegati qualificati con mansioni esecutive di primo livello",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": "2026-02-01",
+            "value": "1703.52",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                  "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                  "kind": "associazione",
+                  "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                  "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+                },
+                "page": "96",
+                "section": "Art. 27 / Rinnovi 09/12/2025, TABELLA ECONOMICA NUOVI PARAMETRI E CONFLUENZE, column 01-07-2025 (the old level the new one comes from)",
+                "quote": "2B 111,11 1.703,52 € D1"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T00:00:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-january"
+              },
+              "transformation": "The retribuzione base parametrale of the old level 2B (parametro 111,11), in force from 1 July 2025 ('nei valori vigenti al 1º luglio 2025', p. 94) until the new classification of 1 February 2026, under the code of the level it flows into (TABELLA NUOVI PARAMETRI E CONFLUENZE, pp. 70-71, 96); modelled from 1 January 2026, the first month the engine computes."
+            }
+          },
           {
             "valid_from": "2026-02-01",
             "valid_until": "2026-10-01",
@@ -1936,7 +2076,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-02-01",
+                "valid_from": "2026-01-01",
                 "valid_until": null,
                 "value": "10.33",
                 "provenance": {
@@ -1957,7 +2097,7 @@
                     "method": "ai",
                     "model": "claude-opus-5-5",
                     "extraction_timestamp": "2026-11-08T05:00:00Z",
-                    "effective_from": "2026-02-01",
+                    "effective_from": "2026-01-01",
                     "verified_by": "claude-opus-5-5",
                     "verified_at": "2026-11-08T05:00:00Z",
                     "verification_status": "verified",
@@ -1994,7 +2134,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-02-01",
+                "valid_from": "2026-01-01",
                 "valid_until": null,
                 "value": "50.00"
               }
@@ -2047,6 +2187,37 @@
       "description": "Livello D1S — operai e impiegati qualificati con mansioni esecutive, posizione superiore",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": "2026-02-01",
+            "value": "1893.61",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                  "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                  "kind": "associazione",
+                  "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                  "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+                },
+                "page": "96",
+                "section": "Art. 27 / Rinnovi 09/12/2025, TABELLA ECONOMICA NUOVI PARAMETRI E CONFLUENZE, column 01-07-2025 (the old level the new one comes from)",
+                "quote": "2A 123,51 1.893,61 € D1s"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T00:00:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-january"
+              },
+              "transformation": "The retribuzione base parametrale of the old level 2A (parametro 123,51), in force from 1 July 2025 ('nei valori vigenti al 1º luglio 2025', p. 94) until the new classification of 1 February 2026, under the code of the level it flows into (TABELLA NUOVI PARAMETRI E CONFLUENZE, pp. 70-71, 96); modelled from 1 January 2026, the first month the engine computes."
+            }
+          },
           {
             "valid_from": "2026-02-01",
             "valid_until": "2026-10-01",
@@ -2209,7 +2380,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-02-01",
+                "valid_from": "2026-01-01",
                 "valid_until": null,
                 "value": "10.33",
                 "provenance": {
@@ -2230,7 +2401,7 @@
                     "method": "ai",
                     "model": "claude-opus-5-5",
                     "extraction_timestamp": "2026-11-08T05:00:00Z",
-                    "effective_from": "2026-02-01",
+                    "effective_from": "2026-01-01",
                     "verified_by": "claude-opus-5-5",
                     "verified_at": "2026-11-08T05:00:00Z",
                     "verification_status": "verified",
@@ -2267,7 +2438,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-02-01",
+                "valid_from": "2026-01-01",
                 "valid_until": null,
                 "value": "50.00"
               }
@@ -2320,6 +2491,37 @@
       "description": "Livello C2 — operai e impiegati specializzati con mansioni di secondo livello",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": "2026-02-01",
+            "value": "1901.13",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                  "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                  "kind": "associazione",
+                  "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                  "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+                },
+                "page": "96",
+                "section": "Art. 27 / Rinnovi 09/12/2025, TABELLA ECONOMICA NUOVI PARAMETRI E CONFLUENZE, column 01-07-2025 (the old level the new one comes from)",
+                "quote": "3B 124 1.901,13 € C2"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T00:00:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-january"
+              },
+              "transformation": "The retribuzione base parametrale of the old level 3B (parametro 124), in force from 1 July 2025 ('nei valori vigenti al 1º luglio 2025', p. 94) until the new classification of 1 February 2026, under the code of the level it flows into (TABELLA NUOVI PARAMETRI E CONFLUENZE, pp. 70-71, 96); modelled from 1 January 2026, the first month the engine computes."
+            }
+          },
           {
             "valid_from": "2026-02-01",
             "valid_until": "2026-10-01",
@@ -2482,7 +2684,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-02-01",
+                "valid_from": "2026-01-01",
                 "valid_until": null,
                 "value": "10.33",
                 "provenance": {
@@ -2503,7 +2705,7 @@
                     "method": "ai",
                     "model": "claude-opus-5-5",
                     "extraction_timestamp": "2026-11-08T05:00:00Z",
-                    "effective_from": "2026-02-01",
+                    "effective_from": "2026-01-01",
                     "verified_by": "claude-opus-5-5",
                     "verified_at": "2026-11-08T05:00:00Z",
                     "verification_status": "verified",
@@ -2540,7 +2742,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-02-01",
+                "valid_from": "2026-01-01",
                 "valid_until": null,
                 "value": "50.00"
               }
@@ -2593,6 +2795,37 @@
       "description": "Livello C2S — operai e impiegati specializzati di secondo livello, posizione superiore",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": "2026-02-01",
+            "value": "1994.19",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                  "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                  "kind": "associazione",
+                  "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                  "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+                },
+                "page": "96",
+                "section": "Art. 27 / Rinnovi 09/12/2025, TABELLA ECONOMICA NUOVI PARAMETRI E CONFLUENZE, column 01-07-2025 (the old level the new one comes from)",
+                "quote": "3A 130,07 1.994,19 € C2s"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T00:00:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-january"
+              },
+              "transformation": "The retribuzione base parametrale of the old level 3A (parametro 130,07), in force from 1 July 2025 ('nei valori vigenti al 1º luglio 2025', p. 94) until the new classification of 1 February 2026, under the code of the level it flows into (TABELLA NUOVI PARAMETRI E CONFLUENZE, pp. 70-71, 96); modelled from 1 January 2026, the first month the engine computes."
+            }
+          },
           {
             "valid_from": "2026-02-01",
             "valid_until": "2027-01-01",
@@ -2725,7 +2958,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-02-01",
+                "valid_from": "2026-01-01",
                 "valid_until": null,
                 "value": "10.33",
                 "provenance": {
@@ -2746,7 +2979,7 @@
                     "method": "ai",
                     "model": "claude-opus-5-5",
                     "extraction_timestamp": "2026-11-08T05:00:00Z",
-                    "effective_from": "2026-02-01",
+                    "effective_from": "2026-01-01",
                     "verified_by": "claude-opus-5-5",
                     "verified_at": "2026-11-08T05:00:00Z",
                     "verification_status": "verified",
@@ -2783,7 +3016,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-02-01",
+                "valid_from": "2026-01-01",
                 "valid_until": null,
                 "value": "50.00"
               }
@@ -2836,6 +3069,37 @@
       "description": "Livello C1 — operai e impiegati specializzati con mansioni di primo livello",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": "2026-02-01",
+            "value": "2059.93",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                  "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                  "kind": "associazione",
+                  "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                  "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+                },
+                "page": "96",
+                "section": "Art. 27 / Rinnovi 09/12/2025, TABELLA ECONOMICA NUOVI PARAMETRI E CONFLUENZE, column 01-07-2025 (the old level the new one comes from)",
+                "quote": "4B 134,36 2.059,93 € C1"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T00:00:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-january"
+              },
+              "transformation": "The retribuzione base parametrale of the old level 4B (parametro 134,36), in force from 1 July 2025 ('nei valori vigenti al 1º luglio 2025', p. 94) until the new classification of 1 February 2026, under the code of the level it flows into (TABELLA NUOVI PARAMETRI E CONFLUENZE, pp. 70-71, 96); modelled from 1 January 2026, the first month the engine computes."
+            }
+          },
           {
             "valid_from": "2026-02-01",
             "valid_until": "2027-01-01",
@@ -2968,7 +3232,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-02-01",
+                "valid_from": "2026-01-01",
                 "valid_until": null,
                 "value": "10.33",
                 "provenance": {
@@ -2989,7 +3253,7 @@
                     "method": "ai",
                     "model": "claude-opus-5-5",
                     "extraction_timestamp": "2026-11-08T05:00:00Z",
-                    "effective_from": "2026-02-01",
+                    "effective_from": "2026-01-01",
                     "verified_by": "claude-opus-5-5",
                     "verified_at": "2026-11-08T05:00:00Z",
                     "verification_status": "verified",
@@ -3026,7 +3290,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-02-01",
+                "valid_from": "2026-01-01",
                 "valid_until": null,
                 "value": "50.00"
               }
@@ -3079,6 +3343,37 @@
       "description": "Livello C1S — operai e impiegati specializzati di primo livello, posizione superiore",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": "2026-02-01",
+            "value": "2124.51",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                  "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                  "kind": "associazione",
+                  "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                  "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+                },
+                "page": "96",
+                "section": "Art. 27 / Rinnovi 09/12/2025, TABELLA ECONOMICA NUOVI PARAMETRI E CONFLUENZE, column 01-07-2025 (the old level the new one comes from)",
+                "quote": "4A 138,57 2.124,51 € C1s"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T00:00:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-january"
+              },
+              "transformation": "The retribuzione base parametrale of the old level 4A (parametro 138,57), in force from 1 July 2025 ('nei valori vigenti al 1º luglio 2025', p. 94) until the new classification of 1 February 2026, under the code of the level it flows into (TABELLA NUOVI PARAMETRI E CONFLUENZE, pp. 70-71, 96); modelled from 1 January 2026, the first month the engine computes."
+            }
+          },
           {
             "valid_from": "2026-02-01",
             "valid_until": "2027-01-01",
@@ -3211,7 +3506,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-02-01",
+                "valid_from": "2026-01-01",
                 "valid_until": null,
                 "value": "10.33",
                 "provenance": {
@@ -3232,7 +3527,7 @@
                     "method": "ai",
                     "model": "claude-opus-5-5",
                     "extraction_timestamp": "2026-11-08T05:00:00Z",
-                    "effective_from": "2026-02-01",
+                    "effective_from": "2026-01-01",
                     "verified_by": "claude-opus-5-5",
                     "verified_at": "2026-11-08T05:00:00Z",
                     "verification_status": "verified",
@@ -3269,7 +3564,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-02-01",
+                "valid_from": "2026-01-01",
                 "valid_until": null,
                 "value": "50.00"
               }
@@ -3322,6 +3617,37 @@
       "description": "Livello B2 — operai e impiegati altamente specializzati con mansioni di secondo livello",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": "2026-02-01",
+            "value": "2220.95",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                  "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                  "kind": "associazione",
+                  "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                  "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+                },
+                "page": "96",
+                "section": "Art. 27 / Rinnovi 09/12/2025, TABELLA ECONOMICA NUOVI PARAMETRI E CONFLUENZE, column 01-07-2025 (the old level the new one comes from)",
+                "quote": "5B 144,86 2.220,95 € B2"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T00:00:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-january"
+              },
+              "transformation": "The retribuzione base parametrale of the old level 5B (parametro 144,86), in force from 1 July 2025 ('nei valori vigenti al 1º luglio 2025', p. 94) until the new classification of 1 February 2026, under the code of the level it flows into (TABELLA NUOVI PARAMETRI E CONFLUENZE, pp. 70-71, 96); modelled from 1 January 2026, the first month the engine computes."
+            }
+          },
           {
             "valid_from": "2026-02-01",
             "valid_until": "2027-01-01",
@@ -3454,7 +3780,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-02-01",
+                "valid_from": "2026-01-01",
                 "valid_until": null,
                 "value": "10.33",
                 "provenance": {
@@ -3475,7 +3801,7 @@
                     "method": "ai",
                     "model": "claude-opus-5-5",
                     "extraction_timestamp": "2026-11-08T05:00:00Z",
-                    "effective_from": "2026-02-01",
+                    "effective_from": "2026-01-01",
                     "verified_by": "claude-opus-5-5",
                     "verified_at": "2026-11-08T05:00:00Z",
                     "verification_status": "verified",
@@ -3512,7 +3838,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-02-01",
+                "valid_from": "2026-01-01",
                 "valid_until": null,
                 "value": "50.00"
               }
@@ -3565,6 +3891,37 @@
       "description": "Livello B2S — operai e impiegati altamente specializzati di secondo livello, posizione superiore",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": "2026-02-01",
+            "value": "2319.53",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                  "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                  "kind": "associazione",
+                  "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                  "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+                },
+                "page": "96",
+                "section": "Art. 27 / Rinnovi 09/12/2025, TABELLA ECONOMICA NUOVI PARAMETRI E CONFLUENZE, column 01-07-2025 (the old level the new one comes from)",
+                "quote": "5A 151,29 2.319,53 € B2s"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T00:00:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-january"
+              },
+              "transformation": "The retribuzione base parametrale of the old level 5A (parametro 151,29), in force from 1 July 2025 ('nei valori vigenti al 1º luglio 2025', p. 94) until the new classification of 1 February 2026, under the code of the level it flows into (TABELLA NUOVI PARAMETRI E CONFLUENZE, pp. 70-71, 96); modelled from 1 January 2026, the first month the engine computes."
+            }
+          },
           {
             "valid_from": "2026-02-01",
             "valid_until": "2027-01-01",
@@ -3697,7 +4054,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-02-01",
+                "valid_from": "2026-01-01",
                 "valid_until": null,
                 "value": "10.33",
                 "provenance": {
@@ -3718,7 +4075,7 @@
                     "method": "ai",
                     "model": "claude-opus-5-5",
                     "extraction_timestamp": "2026-11-08T05:00:00Z",
-                    "effective_from": "2026-02-01",
+                    "effective_from": "2026-01-01",
                     "verified_by": "claude-opus-5-5",
                     "verified_at": "2026-11-08T05:00:00Z",
                     "verification_status": "verified",
@@ -3755,7 +4112,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-02-01",
+                "valid_from": "2026-01-01",
                 "valid_until": null,
                 "value": "50.00"
               }
@@ -3808,6 +4165,37 @@
       "description": "Livello B1 — operai e impiegati altamente specializzati con mansioni di primo livello",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": "2026-02-01",
+            "value": "2440.06",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                  "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                  "kind": "associazione",
+                  "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                  "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+                },
+                "page": "96",
+                "section": "Art. 27 / Rinnovi 09/12/2025, TABELLA ECONOMICA NUOVI PARAMETRI E CONFLUENZE, column 01-07-2025 (the old level the new one comes from)",
+                "quote": "6B 159,15 2.440,06 € B1"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T00:00:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-january"
+              },
+              "transformation": "The retribuzione base parametrale of the old level 6B (parametro 159,15), in force from 1 July 2025 ('nei valori vigenti al 1º luglio 2025', p. 94) until the new classification of 1 February 2026, under the code of the level it flows into (TABELLA NUOVI PARAMETRI E CONFLUENZE, pp. 70-71, 96); modelled from 1 January 2026, the first month the engine computes."
+            }
+          },
           {
             "valid_from": "2026-02-01",
             "valid_until": "2027-01-01",
@@ -3940,7 +4328,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-02-01",
+                "valid_from": "2026-01-01",
                 "valid_until": null,
                 "value": "10.33",
                 "provenance": {
@@ -3961,7 +4349,7 @@
                     "method": "ai",
                     "model": "claude-opus-5-5",
                     "extraction_timestamp": "2026-11-08T05:00:00Z",
-                    "effective_from": "2026-02-01",
+                    "effective_from": "2026-01-01",
                     "verified_by": "claude-opus-5-5",
                     "verified_at": "2026-11-08T05:00:00Z",
                     "verification_status": "verified",
@@ -3998,7 +4386,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-02-01",
+                "valid_from": "2026-01-01",
                 "valid_until": null,
                 "value": "50.00"
               }
@@ -4051,6 +4439,37 @@
       "description": "Livello B1S — operai e impiegati altamente specializzati di primo livello, posizione superiore",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": "2026-02-01",
+            "value": "2557.91",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                  "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                  "kind": "associazione",
+                  "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                  "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+                },
+                "page": "96",
+                "section": "Art. 27 / Rinnovi 09/12/2025, TABELLA ECONOMICA NUOVI PARAMETRI E CONFLUENZE, column 01-07-2025 (the old level the new one comes from)",
+                "quote": "6A 166,84 2.557,91 € B1s"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T00:00:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-january"
+              },
+              "transformation": "The retribuzione base parametrale of the old level 6A (parametro 166,84), in force from 1 July 2025 ('nei valori vigenti al 1º luglio 2025', p. 94) until the new classification of 1 February 2026, under the code of the level it flows into (TABELLA NUOVI PARAMETRI E CONFLUENZE, pp. 70-71, 96); modelled from 1 January 2026, the first month the engine computes."
+            }
+          },
           {
             "valid_from": "2026-02-01",
             "valid_until": "2027-01-01",
@@ -4183,7 +4602,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-02-01",
+                "valid_from": "2026-01-01",
                 "valid_until": null,
                 "value": "10.33",
                 "provenance": {
@@ -4204,7 +4623,7 @@
                     "method": "ai",
                     "model": "claude-opus-5-5",
                     "extraction_timestamp": "2026-11-08T05:00:00Z",
-                    "effective_from": "2026-02-01",
+                    "effective_from": "2026-01-01",
                     "verified_by": "claude-opus-5-5",
                     "verified_at": "2026-11-08T05:00:00Z",
                     "verification_status": "verified",
@@ -4241,7 +4660,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-02-01",
+                "valid_from": "2026-01-01",
                 "valid_until": null,
                 "value": "50.00"
               }
@@ -4294,6 +4713,37 @@
       "description": "Livello A2 — tecnici e impiegati con responsabilita autonome di secondo livello",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": "2026-02-01",
+            "value": "2688.56",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                  "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                  "kind": "associazione",
+                  "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                  "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+                },
+                "page": "96",
+                "section": "Art. 27 / Rinnovi 09/12/2025, TABELLA ECONOMICA NUOVI PARAMETRI E CONFLUENZE, column 01-07-2025 (the old level the new one comes from)",
+                "quote": "7B 175,36 2.688,56 € A2"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T00:00:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-january"
+              },
+              "transformation": "The retribuzione base parametrale of the old level 7B (parametro 175,36), in force from 1 July 2025 ('nei valori vigenti al 1º luglio 2025', p. 94) until the new classification of 1 February 2026, under the code of the level it flows into (TABELLA NUOVI PARAMETRI E CONFLUENZE, pp. 70-71, 96); modelled from 1 January 2026, the first month the engine computes."
+            }
+          },
           {
             "valid_from": "2026-02-01",
             "valid_until": "2027-01-01",
@@ -4426,7 +4876,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-02-01",
+                "valid_from": "2026-01-01",
                 "valid_until": null,
                 "value": "10.33",
                 "provenance": {
@@ -4447,7 +4897,7 @@
                     "method": "ai",
                     "model": "claude-opus-5-5",
                     "extraction_timestamp": "2026-11-08T05:00:00Z",
-                    "effective_from": "2026-02-01",
+                    "effective_from": "2026-01-01",
                     "verified_by": "claude-opus-5-5",
                     "verified_at": "2026-11-08T05:00:00Z",
                     "verification_status": "verified",
@@ -4484,7 +4934,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-02-01",
+                "valid_from": "2026-01-01",
                 "valid_until": null,
                 "value": "50.00"
               }
@@ -4537,6 +4987,37 @@
       "description": "Livello A2S — tecnici e impiegati con responsabilita autonome di secondo livello, posizione superiore",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": "2026-02-01",
+            "value": "2827.28",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                  "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                  "kind": "associazione",
+                  "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                  "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+                },
+                "page": "96",
+                "section": "Art. 27 / Rinnovi 09/12/2025, TABELLA ECONOMICA NUOVI PARAMETRI E CONFLUENZE, column 01-07-2025 (the old level the new one comes from)",
+                "quote": "7A 184,41 2.827,28 € A2s"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T00:00:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-january"
+              },
+              "transformation": "The retribuzione base parametrale of the old level 7A (parametro 184,41), in force from 1 July 2025 ('nei valori vigenti al 1º luglio 2025', p. 94) until the new classification of 1 February 2026, under the code of the level it flows into (TABELLA NUOVI PARAMETRI E CONFLUENZE, pp. 70-71, 96); modelled from 1 January 2026, the first month the engine computes."
+            }
+          },
           {
             "valid_from": "2026-02-01",
             "valid_until": "2027-01-01",
@@ -4669,7 +5150,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-02-01",
+                "valid_from": "2026-01-01",
                 "valid_until": null,
                 "value": "10.33",
                 "provenance": {
@@ -4690,7 +5171,7 @@
                     "method": "ai",
                     "model": "claude-opus-5-5",
                     "extraction_timestamp": "2026-11-08T05:00:00Z",
-                    "effective_from": "2026-02-01",
+                    "effective_from": "2026-01-01",
                     "verified_by": "claude-opus-5-5",
                     "verified_at": "2026-11-08T05:00:00Z",
                     "verification_status": "verified",
@@ -4727,7 +5208,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-02-01",
+                "valid_from": "2026-01-01",
                 "valid_until": null,
                 "value": "50.00"
               }
@@ -4780,6 +5261,37 @@
       "description": "Livello A1 — tecnici e impiegati con responsabilita autonome di primo livello",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": "2026-02-01",
+            "value": "3137.93",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                  "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                  "kind": "associazione",
+                  "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                  "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+                },
+                "page": "96",
+                "section": "Art. 27 / Rinnovi 09/12/2025, TABELLA ECONOMICA NUOVI PARAMETRI E CONFLUENZE, column 01-07-2025 (the old level the new one comes from)",
+                "quote": "8 204,67 3.137,93 € A1"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T00:00:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-january"
+              },
+              "transformation": "The retribuzione base parametrale of the old level 8 (parametro 204,67), in force from 1 July 2025 ('nei valori vigenti al 1º luglio 2025', p. 94) until the new classification of 1 February 2026, under the code of the level it flows into (TABELLA NUOVI PARAMETRI E CONFLUENZE, pp. 70-71, 96); modelled from 1 January 2026, the first month the engine computes."
+            }
+          },
           {
             "valid_from": "2026-02-01",
             "valid_until": "2027-01-01",
@@ -4912,7 +5424,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-02-01",
+                "valid_from": "2026-01-01",
                 "valid_until": null,
                 "value": "10.33",
                 "provenance": {
@@ -4933,7 +5445,7 @@
                     "method": "ai",
                     "model": "claude-opus-5-5",
                     "extraction_timestamp": "2026-11-08T05:00:00Z",
-                    "effective_from": "2026-02-01",
+                    "effective_from": "2026-01-01",
                     "verified_by": "claude-opus-5-5",
                     "verified_at": "2026-11-08T05:00:00Z",
                     "verification_status": "verified",
@@ -4970,7 +5482,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-02-01",
+                "valid_from": "2026-01-01",
                 "valid_until": null,
                 "value": "50.00"
               }
@@ -5023,6 +5535,37 @@
       "description": "Livello Q — Quadri (dirigenti di secondo livello)",
       "base_salary": {
         "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": "2026-02-01",
+            "value": "3526.29",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "igiene-ambientale-utilitalia-tables-57764d9d",
+                  "title": "igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)",
+                  "kind": "associazione",
+                  "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                  "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+                },
+                "page": "96",
+                "section": "Art. 27 / Rinnovi 09/12/2025, TABELLA ECONOMICA NUOVI PARAMETRI E CONFLUENZE, column 01-07-2025 (the old level the new one comes from)",
+                "quote": "Q 230 3.526,29 € Q"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-06T00:00:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-06T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-january"
+              },
+              "transformation": "The retribuzione base parametrale of the old level Q (parametro 230), in force from 1 July 2025 ('nei valori vigenti al 1º luglio 2025', p. 94) until the new classification of 1 February 2026, under the code of the level it flows into (TABELLA NUOVI PARAMETRI E CONFLUENZE, pp. 70-71, 96); modelled from 1 January 2026, the first month the engine computes. The parametro of Q falls from 230 to 220 on 1 February 2026 (pp. 69-70: 'I lavoratori inquadrati nei nuovi livelli A1 e Q mantengono la differenza rispetto all'attuale retribuzione base sotto forma di assegni ad personam'): the minimum falls that day (reparametrised_on), the assegno ad personam is an individual element of the worker."
+            }
+          },
           {
             "valid_from": "2026-02-01",
             "valid_until": "2027-01-01",
@@ -5148,6 +5691,7 @@
           }
         ]
       },
+      "reparametrised_on": "2026-02-01",
       "fixed_allowances": [
         {
           "code": "EDR",
@@ -5155,7 +5699,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-02-01",
+                "valid_from": "2026-01-01",
                 "valid_until": null,
                 "value": "10.33",
                 "provenance": {
@@ -5176,7 +5720,7 @@
                     "method": "ai",
                     "model": "claude-opus-5-5",
                     "extraction_timestamp": "2026-11-08T05:00:00Z",
-                    "effective_from": "2026-02-01",
+                    "effective_from": "2026-01-01",
                     "verified_by": "claude-opus-5-5",
                     "verified_at": "2026-11-08T05:00:00Z",
                     "verification_status": "verified",
@@ -5213,7 +5757,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2026-02-01",
+                "valid_from": "2026-01-01",
                 "valid_until": null,
                 "value": "50.00"
               }
@@ -5268,7 +5812,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551",
     "verification_status": "unverified",
-    "source_hash": "3b8402bc63c00dd5b2ef070cd694b8c93597b309a612fdf2902fd5f6f04f386d",
+    "source_hash": "9eae8f9e71e030ead5ed861f70d87a7d527277630d85b67bc335ca233b555276",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -5278,15 +5822,14 @@
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
-          "description": "Straordinario feriale (1-75h/anno)",
+          "description": "Straordinario diurno feriale, prime 75 ore annue: 13%",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2023-03-01",
-                "value": 0.13,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2022-06-01",
+                "valid_until": null,
+                "value": "0.13"
               }
             ]
           },
@@ -5294,109 +5837,130 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-igiene-ambientale-2023",
-                "title": "CCNL Igiene Ambientale (Utilitalia / FISE Assoambiente) 2023-2026",
-                "kind": "tabella_retributiva",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Art. straordinario — 13% prime 75 ore annue"
+              "page": "80-81",
+              "section": "Art. 19 c. 3 - Lavoro straordinario",
+              "quote": "3. Le prestazioni di lavoro straordinario sono compensate con la retribuzione individuale oraria maggiorata delle seguenti percentuali: a) straordinario diurno feriale: 13% sulle prime 75 ore annue; 20% sulle ulteriori 75 ore annue; 33% sulle ore annue eccedenti, b) straordinario diurno festivo: 65%; c) straordinario notturno feriale: 50%; d) straordinario notturno festivo: 75%."
             },
+            "transformation": "13% on the first 75 hours of the year. The tiers count the daytime weekday overtime hours of the calendar year ('ore annue'): OvertimeEvent.yearly_overtime_hours_before places the event, the hours of the weeks with paid absences included in the count by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading; c. 5 keeps them out of the monte of 150 hours, not out of the tiers). Without the yearly hours the first tier applies and the run notices the tiers left out. Overtime is the hours beyond the week of 38 hours (art. 19 c. 1, art. 17 c. 1), paid at the retribuzione individuale oraria, the retribuzione individuale mensile (base parametrale, seniority, merit or superminimo, ad personam: art. 27 c. 3) over 169 (art. 28 c. 2), plus the percentage; the higher maggiorazione absorbs the lower (c. 14). In force from 1 June 2022 (note 16).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-03-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2022-06-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-overtime"
             }
           }
         },
         {
           "code": "OT_DIURNO_EXTRA",
-          "description": "Straordinario feriale (76-150h/anno)",
+          "description": "Straordinario diurno feriale, dalla 76ª alla 150ª ora annua: 20%",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2023-03-01",
-                "value": 0.2,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2022-06-01",
+                "valid_until": null,
+                "value": "0.20"
               }
             ]
           },
           "applies_to_kinds": [
             "weekday"
           ],
+          "hour_threshold_per_year": 75,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-igiene-ambientale-2023",
-                "title": "CCNL Igiene Ambientale (Utilitalia / FISE Assoambiente) 2023-2026",
-                "kind": "tabella_retributiva",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Art. straordinario — 20% ore 76-150 annue"
+              "page": "80-81",
+              "section": "Art. 19 c. 3 - Lavoro straordinario",
+              "quote": "3. Le prestazioni di lavoro straordinario sono compensate con la retribuzione individuale oraria maggiorata delle seguenti percentuali: a) straordinario diurno feriale: 13% sulle prime 75 ore annue; 20% sulle ulteriori 75 ore annue; 33% sulle ore annue eccedenti, b) straordinario diurno festivo: 65%; c) straordinario notturno feriale: 50%; d) straordinario notturno festivo: 75%."
             },
+            "transformation": "20% past 75 hours of the year. The tiers count the daytime weekday overtime hours of the calendar year ('ore annue'): OvertimeEvent.yearly_overtime_hours_before places the event, the hours of the weeks with paid absences included in the count by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading; c. 5 keeps them out of the monte of 150 hours, not out of the tiers). Without the yearly hours the first tier applies and the run notices the tiers left out. Overtime is the hours beyond the week of 38 hours (art. 19 c. 1, art. 17 c. 1), paid at the retribuzione individuale oraria, the retribuzione individuale mensile (base parametrale, seniority, merit or superminimo, ad personam: art. 27 c. 3) over 169 (art. 28 c. 2), plus the percentage; the higher maggiorazione absorbs the lower (c. 14). In force from 1 June 2022 (note 16).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-03-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2022-06-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-overtime"
             }
-          },
-          "hour_threshold_per_week": 8
+          }
         },
         {
           "code": "OT_DIURNO_EXTRA_2",
-          "description": "Straordinario feriale (oltre 150h/anno)",
+          "description": "Straordinario diurno feriale oltre la 150ª ora annua: 33%",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2023-03-01",
-                "value": 0.33,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2022-06-01",
+                "valid_until": null,
+                "value": "0.33"
               }
             ]
           },
           "applies_to_kinds": [
             "weekday"
           ],
+          "hour_threshold_per_year": 150,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-igiene-ambientale-2023",
-                "title": "CCNL Igiene Ambientale (Utilitalia / FISE Assoambiente) 2023-2026",
-                "kind": "tabella_retributiva",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Art. straordinario — 33% oltre 150 ore annue"
+              "page": "80-81",
+              "section": "Art. 19 c. 3 - Lavoro straordinario",
+              "quote": "3. Le prestazioni di lavoro straordinario sono compensate con la retribuzione individuale oraria maggiorata delle seguenti percentuali: a) straordinario diurno feriale: 13% sulle prime 75 ore annue; 20% sulle ulteriori 75 ore annue; 33% sulle ore annue eccedenti, b) straordinario diurno festivo: 65%; c) straordinario notturno feriale: 50%; d) straordinario notturno festivo: 75%."
             },
+            "transformation": "33% past 150 hours of the year. The tiers count the daytime weekday overtime hours of the calendar year ('ore annue'): OvertimeEvent.yearly_overtime_hours_before places the event, the hours of the weeks with paid absences included in the count by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading; c. 5 keeps them out of the monte of 150 hours, not out of the tiers). Without the yearly hours the first tier applies and the run notices the tiers left out. Overtime is the hours beyond the week of 38 hours (art. 19 c. 1, art. 17 c. 1), paid at the retribuzione individuale oraria, the retribuzione individuale mensile (base parametrale, seniority, merit or superminimo, ad personam: art. 27 c. 3) over 169 (art. 28 c. 2), plus the percentage; the higher maggiorazione absorbs the lower (c. 14). In force from 1 June 2022 (note 16).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-03-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2022-06-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-overtime"
             }
-          },
-          "hour_threshold_per_week": 16
+          }
         },
         {
           "code": "OT_NOTTURNO",
-          "description": "Straordinario feriale notturno",
+          "description": "Straordinario notturno feriale (22-6): 50%",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2023-03-01",
-                "value": 0.5,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2022-06-01",
+                "valid_until": null,
+                "value": "0.50"
               }
             ]
           },
@@ -5404,57 +5968,116 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-igiene-ambientale-2023",
-                "title": "CCNL Igiene Ambientale (Utilitalia / FISE Assoambiente) 2023-2026",
-                "kind": "tabella_retributiva",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Art. straordinario — maggiorazione notturno"
+              "page": "80-81",
+              "section": "Art. 19 c. 3 - Lavoro straordinario",
+              "quote": "3. Le prestazioni di lavoro straordinario sono compensate con la retribuzione individuale oraria maggiorata delle seguenti percentuali: a) straordinario diurno feriale: 13% sulle prime 75 ore annue; 20% sulle ulteriori 75 ore annue; 33% sulle ore annue eccedenti, b) straordinario diurno festivo: 65%; c) straordinario notturno feriale: 50%; d) straordinario notturno festivo: 75%."
             },
+            "transformation": "50% at night (22-6, c. 8) on a weekday. Overtime is the hours beyond the week of 38 hours (art. 19 c. 1, art. 17 c. 1), paid at the retribuzione individuale oraria, the retribuzione individuale mensile (base parametrale, seniority, merit or superminimo, ad personam: art. 27 c. 3) over 169 (art. 28 c. 2), plus the percentage; the higher maggiorazione absorbs the lower (c. 14). In force from 1 June 2022 (note 16).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-03-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2022-06-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-overtime"
             }
           }
         },
         {
           "code": "OT_FESTIVO",
-          "description": "Straordinario festivo",
+          "description": "Straordinario diurno festivo: 65%",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
-                "valid_from": "2023-03-01",
-                "value": 0.5,
-                "provenance": null,
-                "valid_until": null
+                "valid_from": "2022-06-01",
+                "valid_until": null,
+                "value": "0.65"
               }
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "holiday",
+            "rest_day"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-igiene-ambientale-2023",
-                "title": "CCNL Igiene Ambientale (Utilitalia / FISE Assoambiente) 2023-2026",
-                "kind": "tabella_retributiva",
-                "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
               },
-              "section": "Art. straordinario — maggiorazione festivo"
+              "page": "80-81",
+              "section": "Art. 19 c. 3 - Lavoro straordinario",
+              "quote": "3. Le prestazioni di lavoro straordinario sono compensate con la retribuzione individuale oraria maggiorata delle seguenti percentuali: a) straordinario diurno feriale: 13% sulle prime 75 ore annue; 20% sulle ulteriori 75 ore annue; 33% sulle ore annue eccedenti, b) straordinario diurno festivo: 65%; c) straordinario notturno feriale: 50%; d) straordinario notturno festivo: 75%."
             },
+            "transformation": "65% by day on a festivo of art. 20 c. 1, the Sunday when it is the weekly rest day included (rest_day). Overtime is the hours beyond the week of 38 hours (art. 19 c. 1, art. 17 c. 1), paid at the retribuzione individuale oraria, the retribuzione individuale mensile (base parametrale, seniority, merit or superminimo, ad personam: art. 27 c. 3) over 169 (art. 28 c. 2), plus the percentage; the higher maggiorazione absorbs the lower (c. 14). In force from 1 June 2022 (note 16).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2023-03-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2022-06-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO",
+          "description": "Straordinario notturno festivo: 75%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-06-01",
+                "valid_until": null,
+                "value": "0.75"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+              },
+              "page": "80-81",
+              "section": "Art. 19 c. 3 - Lavoro straordinario",
+              "quote": "3. Le prestazioni di lavoro straordinario sono compensate con la retribuzione individuale oraria maggiorata delle seguenti percentuali: a) straordinario diurno feriale: 13% sulle prime 75 ore annue; 20% sulle ulteriori 75 ore annue; 33% sulle ore annue eccedenti, b) straordinario diurno festivo: 65%; c) straordinario notturno feriale: 50%; d) straordinario notturno festivo: 75%."
+            },
+            "transformation": "75% at night on a festivo. Overtime is the hours beyond the week of 38 hours (art. 19 c. 1, art. 17 c. 1), paid at the retribuzione individuale oraria, the retribuzione individuale mensile (base parametrale, seniority, merit or superminimo, ad personam: art. 27 c. 3) over 169 (art. 28 c. 2), plus the percentage; the higher maggiorazione absorbs the lower (c. 14). In force from 1 June 2022 (note 16).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2022-06-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-overtime"
             }
           }
         }
@@ -5691,8 +6314,477 @@
               "review_id": "2026-11-15-ai-igiene-ambientale-utilitalia-time-supplements"
             }
           }
+        },
+        {
+          "code": "U_DAY_SHIFT_ROTATING_THREE_SHIFTS",
+          "description": "Tre turni su 24 ore con spostamento del riposo domenicale: 3,65% della retribuzione base parametrale mensile, 1/22 per giornata.",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.0365"
+              }
+            ]
+          },
+          "per_shift": true,
+          "shift_divisor": 22,
+          "hours_paid_apart": false,
+          "service": "rotating_three_shifts",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+              },
+              "page": "103-104",
+              "section": "Art. 32 lett. g - Indennità turni ciclici continui ed avvicendati",
+              "quote": "1. Ai lavoratori che operano in turni ciclici, continui ed avvicendati - tre turni o quattro turni, su 24 ore, con spostamento del riposo domenicale - è riconosciuta un'indennità pari al 3,65 % della sola retribuzione base parametrale mensile del livello di appartenenza. 2. Ai lavoratori che operano in turni ciclici, continui ed avvicendati - tre turni o quattro turni, su 24 ore, con riposo domenicale - è riconosciuta un'indennità pari al 2,45% della sola retribuzione base del livello di appartenenza. 3. Tali indennità vengono corrisposte nella misura di 1/22 del loro valore mensile, in caso di tre turni su 24 ore; qualora i turni ciclici continuati avvicendati si svolgano in quattro turni su 24 ore, le indennità turno verranno corrisposte nella misura di 1/26 per ogni giorno di effettivo svolgimento della mansione."
+            },
+            "transformation": "0.0365 of the monthly base salary of the level over 22 for each day of the shift (rotating_three_shifts); Onnicomprensive (art. 32 lett. g c. 4): they pay every other institute, so the hours stay in the monthly pay (hours_paid_apart false); cumulable with the night and overtime maggiorazioni; on a Sunday worked the 7 EUR of lett. c replaces them, so the event leaves the Sundays out of its turns. The amount of the event is the share of the monthly base salary of the level over the divisor times the turns, rounded to cents once.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-shift"
+            }
+          }
+        },
+        {
+          "code": "U_DAY_SHIFT_ROTATING_FOUR_SHIFTS",
+          "description": "Quattro turni su 24 ore con spostamento del riposo domenicale: 3,65% della retribuzione base parametrale mensile, 1/26 per giornata.",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.0365"
+              }
+            ]
+          },
+          "per_shift": true,
+          "shift_divisor": 26,
+          "hours_paid_apart": false,
+          "service": "rotating_four_shifts",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+              },
+              "page": "103-104",
+              "section": "Art. 32 lett. g - Indennità turni ciclici continui ed avvicendati",
+              "quote": "1. Ai lavoratori che operano in turni ciclici, continui ed avvicendati - tre turni o quattro turni, su 24 ore, con spostamento del riposo domenicale - è riconosciuta un'indennità pari al 3,65 % della sola retribuzione base parametrale mensile del livello di appartenenza. 2. Ai lavoratori che operano in turni ciclici, continui ed avvicendati - tre turni o quattro turni, su 24 ore, con riposo domenicale - è riconosciuta un'indennità pari al 2,45% della sola retribuzione base del livello di appartenenza. 3. Tali indennità vengono corrisposte nella misura di 1/22 del loro valore mensile, in caso di tre turni su 24 ore; qualora i turni ciclici continuati avvicendati si svolgano in quattro turni su 24 ore, le indennità turno verranno corrisposte nella misura di 1/26 per ogni giorno di effettivo svolgimento della mansione."
+            },
+            "transformation": "0.0365 of the monthly base salary of the level over 26 for each day of the shift (rotating_four_shifts); Onnicomprensive (art. 32 lett. g c. 4): they pay every other institute, so the hours stay in the monthly pay (hours_paid_apart false); cumulable with the night and overtime maggiorazioni; on a Sunday worked the 7 EUR of lett. c replaces them, so the event leaves the Sundays out of its turns. The amount of the event is the share of the monthly base salary of the level over the divisor times the turns, rounded to cents once.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-shift"
+            }
+          }
+        },
+        {
+          "code": "U_DAY_SHIFT_ROTATING_THREE_SHIFTS_SUNDAY_REST",
+          "description": "Tre turni su 24 ore con riposo domenicale: 2,45% della retribuzione base mensile, 1/22 per giornata.",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.0245"
+              }
+            ]
+          },
+          "per_shift": true,
+          "shift_divisor": 22,
+          "hours_paid_apart": false,
+          "service": "rotating_three_shifts_sunday_rest",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+              },
+              "page": "103-104",
+              "section": "Art. 32 lett. g - Indennità turni ciclici continui ed avvicendati",
+              "quote": "1. Ai lavoratori che operano in turni ciclici, continui ed avvicendati - tre turni o quattro turni, su 24 ore, con spostamento del riposo domenicale - è riconosciuta un'indennità pari al 3,65 % della sola retribuzione base parametrale mensile del livello di appartenenza. 2. Ai lavoratori che operano in turni ciclici, continui ed avvicendati - tre turni o quattro turni, su 24 ore, con riposo domenicale - è riconosciuta un'indennità pari al 2,45% della sola retribuzione base del livello di appartenenza. 3. Tali indennità vengono corrisposte nella misura di 1/22 del loro valore mensile, in caso di tre turni su 24 ore; qualora i turni ciclici continuati avvicendati si svolgano in quattro turni su 24 ore, le indennità turno verranno corrisposte nella misura di 1/26 per ogni giorno di effettivo svolgimento della mansione."
+            },
+            "transformation": "0.0245 of the monthly base salary of the level over 22 for each day of the shift (rotating_three_shifts_sunday_rest); Onnicomprensive (art. 32 lett. g c. 4): they pay every other institute, so the hours stay in the monthly pay (hours_paid_apart false); cumulable with the night and overtime maggiorazioni; on a Sunday worked the 7 EUR of lett. c replaces them, so the event leaves the Sundays out of its turns. The amount of the event is the share of the monthly base salary of the level over the divisor times the turns, rounded to cents once.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-shift"
+            }
+          }
+        },
+        {
+          "code": "U_DAY_SHIFT_ROTATING_FOUR_SHIFTS_SUNDAY_REST",
+          "description": "Quattro turni su 24 ore con riposo domenicale: 2,45% della retribuzione base mensile, 1/26 per giornata.",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.0245"
+              }
+            ]
+          },
+          "per_shift": true,
+          "shift_divisor": 26,
+          "hours_paid_apart": false,
+          "service": "rotating_four_shifts_sunday_rest",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+              },
+              "page": "103-104",
+              "section": "Art. 32 lett. g - Indennità turni ciclici continui ed avvicendati",
+              "quote": "1. Ai lavoratori che operano in turni ciclici, continui ed avvicendati - tre turni o quattro turni, su 24 ore, con spostamento del riposo domenicale - è riconosciuta un'indennità pari al 3,65 % della sola retribuzione base parametrale mensile del livello di appartenenza. 2. Ai lavoratori che operano in turni ciclici, continui ed avvicendati - tre turni o quattro turni, su 24 ore, con riposo domenicale - è riconosciuta un'indennità pari al 2,45% della sola retribuzione base del livello di appartenenza. 3. Tali indennità vengono corrisposte nella misura di 1/22 del loro valore mensile, in caso di tre turni su 24 ore; qualora i turni ciclici continuati avvicendati si svolgano in quattro turni su 24 ore, le indennità turno verranno corrisposte nella misura di 1/26 per ogni giorno di effettivo svolgimento della mansione."
+            },
+            "transformation": "0.0245 of the monthly base salary of the level over 26 for each day of the shift (rotating_four_shifts_sunday_rest); Onnicomprensive (art. 32 lett. g c. 4): they pay every other institute, so the hours stay in the monthly pay (hours_paid_apart false); cumulable with the night and overtime maggiorazioni; on a Sunday worked the 7 EUR of lett. c replaces them, so the event leaves the Sundays out of its turns. The amount of the event is the share of the monthly base salary of the level over the divisor times the turns, rounded to cents once.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-shift"
+            }
+          }
+        },
+        {
+          "code": "U_DAY_SHIFT_CONTINUOUS_CYCLE_ASSOAMBIENTE",
+          "description": "Aziende che applicano il CCNL come rinnovo del CCNL Assoambiente 6 dicembre 2016 (art. 32 lett. g c. 5, Appendice B, art. 33 lett. a): ciclo continuo su tre turni nei sette giorni, 3,65% della retribuzione base parametrale giornaliera (la mensile per 39/6/169, cioè 1/26).",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.0365"
+              }
+            ]
+          },
+          "per_shift": true,
+          "shift_divisor": 26,
+          "hours_paid_apart": false,
+          "service": "continuous_cycle_assoambiente",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+              },
+              "page": "195",
+              "section": "Appendice B, art. 32 lett. G (rif. art. 33 lett. a CCNL Assoambiente 6-12-2016)",
+              "quote": "a) Indennità giornaliera turni a ciclo continuo e avvicendato pari al 3,65% della retribuzione base parametrale giornaliera riconosciuta ai dipendenti addetti a lavorazioni a ciclo continuo su tre turni avvicendati nell'intero arco continuo di sette giorni per ogni giornata di effettivo svolgimento delle mansioni. Tale indennità è assorbita dall'indennità per lavoro domenicale eventualmente corrisposta."
+            },
+            "transformation": "0.0365 of the monthly base salary of the level over 26 for each day of the shift (continuous_cycle_assoambiente); Appendix B: the daily base parametrale is the monthly over 169 times 39 over 6 (art. 28 c. 2, p. 97), the monthly over 26. Onnicomprensive (art. 32 lett. g c. 4): they pay every other institute, so the hours stay in the monthly pay (hours_paid_apart false); cumulable with the night and overtime maggiorazioni; on a Sunday worked the 7 EUR of lett. c replaces them, so the event leaves the Sundays out of its turns. The amount of the event is the share of the monthly base salary of the level over the divisor times the turns, rounded to cents once.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-shift"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_SHIFT_ROTATING_THREE_SHIFTS",
+          "description": "Tre turni su 24 ore con spostamento del riposo domenicale: 3,65% della retribuzione base parametrale mensile, 1/22 per giornata.",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.0365"
+              }
+            ]
+          },
+          "per_shift": true,
+          "shift_divisor": 22,
+          "hours_paid_apart": false,
+          "service": "rotating_three_shifts",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+              },
+              "page": "103-104",
+              "section": "Art. 32 lett. g - Indennità turni ciclici continui ed avvicendati",
+              "quote": "1. Ai lavoratori che operano in turni ciclici, continui ed avvicendati - tre turni o quattro turni, su 24 ore, con spostamento del riposo domenicale - è riconosciuta un'indennità pari al 3,65 % della sola retribuzione base parametrale mensile del livello di appartenenza. 2. Ai lavoratori che operano in turni ciclici, continui ed avvicendati - tre turni o quattro turni, su 24 ore, con riposo domenicale - è riconosciuta un'indennità pari al 2,45% della sola retribuzione base del livello di appartenenza. 3. Tali indennità vengono corrisposte nella misura di 1/22 del loro valore mensile, in caso di tre turni su 24 ore; qualora i turni ciclici continuati avvicendati si svolgano in quattro turni su 24 ore, le indennità turno verranno corrisposte nella misura di 1/26 per ogni giorno di effettivo svolgimento della mansione."
+            },
+            "transformation": "0.0365 of the monthly base salary of the level over 22 for each day of the shift (rotating_three_shifts); Onnicomprensive (art. 32 lett. g c. 4): they pay every other institute, so the hours stay in the monthly pay (hours_paid_apart false); cumulable with the night and overtime maggiorazioni; on a Sunday worked the 7 EUR of lett. c replaces them, so the event leaves the Sundays out of its turns. The amount of the event is the share of the monthly base salary of the level over the divisor times the turns, rounded to cents once.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-shift"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_SHIFT_ROTATING_FOUR_SHIFTS",
+          "description": "Quattro turni su 24 ore con spostamento del riposo domenicale: 3,65% della retribuzione base parametrale mensile, 1/26 per giornata.",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.0365"
+              }
+            ]
+          },
+          "per_shift": true,
+          "shift_divisor": 26,
+          "hours_paid_apart": false,
+          "service": "rotating_four_shifts",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+              },
+              "page": "103-104",
+              "section": "Art. 32 lett. g - Indennità turni ciclici continui ed avvicendati",
+              "quote": "1. Ai lavoratori che operano in turni ciclici, continui ed avvicendati - tre turni o quattro turni, su 24 ore, con spostamento del riposo domenicale - è riconosciuta un'indennità pari al 3,65 % della sola retribuzione base parametrale mensile del livello di appartenenza. 2. Ai lavoratori che operano in turni ciclici, continui ed avvicendati - tre turni o quattro turni, su 24 ore, con riposo domenicale - è riconosciuta un'indennità pari al 2,45% della sola retribuzione base del livello di appartenenza. 3. Tali indennità vengono corrisposte nella misura di 1/22 del loro valore mensile, in caso di tre turni su 24 ore; qualora i turni ciclici continuati avvicendati si svolgano in quattro turni su 24 ore, le indennità turno verranno corrisposte nella misura di 1/26 per ogni giorno di effettivo svolgimento della mansione."
+            },
+            "transformation": "0.0365 of the monthly base salary of the level over 26 for each day of the shift (rotating_four_shifts); Onnicomprensive (art. 32 lett. g c. 4): they pay every other institute, so the hours stay in the monthly pay (hours_paid_apart false); cumulable with the night and overtime maggiorazioni; on a Sunday worked the 7 EUR of lett. c replaces them, so the event leaves the Sundays out of its turns. The amount of the event is the share of the monthly base salary of the level over the divisor times the turns, rounded to cents once.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-shift"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_SHIFT_ROTATING_THREE_SHIFTS_SUNDAY_REST",
+          "description": "Tre turni su 24 ore con riposo domenicale: 2,45% della retribuzione base mensile, 1/22 per giornata.",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.0245"
+              }
+            ]
+          },
+          "per_shift": true,
+          "shift_divisor": 22,
+          "hours_paid_apart": false,
+          "service": "rotating_three_shifts_sunday_rest",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+              },
+              "page": "103-104",
+              "section": "Art. 32 lett. g - Indennità turni ciclici continui ed avvicendati",
+              "quote": "1. Ai lavoratori che operano in turni ciclici, continui ed avvicendati - tre turni o quattro turni, su 24 ore, con spostamento del riposo domenicale - è riconosciuta un'indennità pari al 3,65 % della sola retribuzione base parametrale mensile del livello di appartenenza. 2. Ai lavoratori che operano in turni ciclici, continui ed avvicendati - tre turni o quattro turni, su 24 ore, con riposo domenicale - è riconosciuta un'indennità pari al 2,45% della sola retribuzione base del livello di appartenenza. 3. Tali indennità vengono corrisposte nella misura di 1/22 del loro valore mensile, in caso di tre turni su 24 ore; qualora i turni ciclici continuati avvicendati si svolgano in quattro turni su 24 ore, le indennità turno verranno corrisposte nella misura di 1/26 per ogni giorno di effettivo svolgimento della mansione."
+            },
+            "transformation": "0.0245 of the monthly base salary of the level over 22 for each day of the shift (rotating_three_shifts_sunday_rest); Onnicomprensive (art. 32 lett. g c. 4): they pay every other institute, so the hours stay in the monthly pay (hours_paid_apart false); cumulable with the night and overtime maggiorazioni; on a Sunday worked the 7 EUR of lett. c replaces them, so the event leaves the Sundays out of its turns. The amount of the event is the share of the monthly base salary of the level over the divisor times the turns, rounded to cents once.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-shift"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_SHIFT_ROTATING_FOUR_SHIFTS_SUNDAY_REST",
+          "description": "Quattro turni su 24 ore con riposo domenicale: 2,45% della retribuzione base mensile, 1/26 per giornata.",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.0245"
+              }
+            ]
+          },
+          "per_shift": true,
+          "shift_divisor": 26,
+          "hours_paid_apart": false,
+          "service": "rotating_four_shifts_sunday_rest",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+              },
+              "page": "103-104",
+              "section": "Art. 32 lett. g - Indennità turni ciclici continui ed avvicendati",
+              "quote": "1. Ai lavoratori che operano in turni ciclici, continui ed avvicendati - tre turni o quattro turni, su 24 ore, con spostamento del riposo domenicale - è riconosciuta un'indennità pari al 3,65 % della sola retribuzione base parametrale mensile del livello di appartenenza. 2. Ai lavoratori che operano in turni ciclici, continui ed avvicendati - tre turni o quattro turni, su 24 ore, con riposo domenicale - è riconosciuta un'indennità pari al 2,45% della sola retribuzione base del livello di appartenenza. 3. Tali indennità vengono corrisposte nella misura di 1/22 del loro valore mensile, in caso di tre turni su 24 ore; qualora i turni ciclici continuati avvicendati si svolgano in quattro turni su 24 ore, le indennità turno verranno corrisposte nella misura di 1/26 per ogni giorno di effettivo svolgimento della mansione."
+            },
+            "transformation": "0.0245 of the monthly base salary of the level over 26 for each day of the shift (rotating_four_shifts_sunday_rest); Onnicomprensive (art. 32 lett. g c. 4): they pay every other institute, so the hours stay in the monthly pay (hours_paid_apart false); cumulable with the night and overtime maggiorazioni; on a Sunday worked the 7 EUR of lett. c replaces them, so the event leaves the Sundays out of its turns. The amount of the event is the share of the monthly base salary of the level over the divisor times the turns, rounded to cents once.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-shift"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_SHIFT_CONTINUOUS_CYCLE_ASSOAMBIENTE",
+          "description": "Aziende che applicano il CCNL come rinnovo del CCNL Assoambiente 6 dicembre 2016 (art. 32 lett. g c. 5, Appendice B, art. 33 lett. a): ciclo continuo su tre turni nei sette giorni, 3,65% della retribuzione base parametrale giornaliera (la mensile per 39/6/169, cioè 1/26).",
+          "work": "night_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.0365"
+              }
+            ]
+          },
+          "per_shift": true,
+          "shift_divisor": 26,
+          "hours_paid_apart": false,
+          "service": "continuous_cycle_assoambiente",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "servizi-ambientali-testo-consolidato-2026",
+                "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+                "kind": "associazione",
+                "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+                "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+              },
+              "page": "195",
+              "section": "Appendice B, art. 32 lett. G (rif. art. 33 lett. a CCNL Assoambiente 6-12-2016)",
+              "quote": "a) Indennità giornaliera turni a ciclo continuo e avvicendato pari al 3,65% della retribuzione base parametrale giornaliera riconosciuta ai dipendenti addetti a lavorazioni a ciclo continuo su tre turni avvicendati nell'intero arco continuo di sette giorni per ogni giornata di effettivo svolgimento delle mansioni. Tale indennità è assorbita dall'indennità per lavoro domenicale eventualmente corrisposta."
+            },
+            "transformation": "0.0365 of the monthly base salary of the level over 26 for each day of the shift (continuous_cycle_assoambiente); Appendix B: the daily base parametrale is the monthly over 169 times 39 over 6 (art. 28 c. 2, p. 97), the monthly over 26. Onnicomprensive (art. 32 lett. g c. 4): they pay every other institute, so the hours stay in the monthly pay (hours_paid_apart false); cumulable with the night and overtime maggiorazioni; on a Sunday worked the 7 EUR of lett. c replaces them, so the event leaves the Sundays out of its turns. The amount of the event is the share of the monthly base salary of the level over the divisor times the turns, rounded to cents once.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-shift"
+            }
+          }
         }
-      ]
+      ],
+      "individual_elements": {
+        "in_hourly_base": "included",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "servizi-ambientali-testo-consolidato-2026",
+              "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+              "kind": "associazione",
+              "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+              "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+            },
+            "page": "91",
+            "section": "Art. 27 c. 3",
+            "quote": "3. La retribuzione individuale mensile è costituita dai seguenti elementi tassativi: a) la retribuzione base parametrale mensile; b) gli aumenti periodici di anzianità di cui all'art. 30; c) l'eventuale aumento di merito o superminimo, a carattere individuale; d) l'eventuale assegno ad personam."
+          },
+          "transformation": "Overtime, night and festivo work are paid on the retribuzione individuale oraria (art. 19 cc. 3, 7, 12): the individual elements of the worker enter the hour and its maggiorazione.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-06T00:00:00Z",
+            "effective_from": "2022-06-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-06T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-overtime"
+          }
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -5744,25 +6836,34 @@
       }
     },
     "sickness_rules": {
-      "carenza_integration_rate": "0.6",
-      "full_pay_integration_rate": "0.7",
-      "max_duration_days": 180,
+      "carenza_integration_rate": "1",
+      "full_pay_integration_rate": "1",
+      "net_basis": true,
+      "max_duration_days": 1095,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-igiene-ambientale-2023",
-            "title": "CCNL Igiene Ambientale (Utilitalia / FISE Assoambiente) 2023-2026",
-            "kind": "tabella_retributiva",
-            "url": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551"
+            "document_id": "servizi-ambientali-testo-consolidato-2026",
+            "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+            "kind": "associazione",
+            "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+            "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
           },
-          "section": "Art. malattia — 60% gg1-3, 65% gg4-20, 70% oltre"
+          "page": "119",
+          "section": "Art. 43 C c. 1 - Trattamento economico",
+          "quote": "1. Durante il periodo di comporto di cui alla lettera B e ricorrendo le condizioni previste dal presente articolo, l'azienda corrisponde al lavoratore assente per infermità dovuta a malattia o infortunio non sul lavoro, debitamente certificata l'intera retribuzione globale mensile netta mediante integrazione delle indennità a carico degli istituti assicuratori"
         },
+        "transformation": "The whole net monthly pay for every sick day within the comporto, the waiting days included: 100% of the net pay (net_basis). The comporto is the cumulated one of art. 43 B (comporto_windows); one illness has no limit of its own, so the per-episode limit is the window of 1,095 days, which no illness reaches before the cumulated count. A worker in probation is paid the same: the treatment runs 'durante il periodo di comporto' and B c. 7 only suspends the probation, read by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading) as paying the probation days too. The hospital days of C c. 2 (120 and 300) are paid in full within the comporto already.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2023-03-01"
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T00:00:00Z",
+          "effective_from": "2025-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-06T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-sickness"
         }
       },
       "comporto_windows": [
@@ -5770,9 +6871,63 @@
           "seniority_months_from": 0,
           "window_months": 36,
           "window_days": 1095,
-          "comporto_days": 365
+          "comporto_days": 365,
+          "exclusions": {
+            "hospital_max_days": 120,
+            "serious_max_days": 300
+          },
+          "apprentice": {
+            "comporto_days": 240,
+            "exclusions": {
+              "hospital_max_days": 80,
+              "serious_max_days": 200
+            }
+          }
         }
-      ]
+      ],
+      "short_absence_deductions": {
+        "max_days": 5,
+        "bands": [
+          {
+            "from_event": 6,
+            "amount": "35.00"
+          },
+          {
+            "from_event": 9,
+            "amount": "45.00"
+          }
+        ],
+        "early_from_event": 5,
+        "early_after_days": 13,
+        "double_from_event": 12,
+        "part_time_proportional": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "servizi-ambientali-testo-consolidato-2026",
+              "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+              "kind": "associazione",
+              "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+              "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+            },
+            "page": "121",
+            "section": "Art. 43 G c. 1 - Malattia di breve durata",
+            "quote": "1. A fronte di un tasso medio annuo di assenza per malattia o infortunio non sul lavoro uguale o superiore al 4,7%, rilevato dall'azienda e comunicato ai soggetti sindacali competenti [...] alla data del 31 dicembre di ciascun anno, l'azienda, nell'anno solare successivo, effettuerà, per ogni episodio di malattia o infortunio non sul lavoro di durata pari o inferiore a 5 giorni di assenza, le seguenti trattenute retributive, fatto comunque salvo quanto indennizzato dall'INPS: a) a partire dal 6º evento morboso (ovvero dal 5º se le assenze complessivamente considerate hanno comunque già superato i 13 giorni di calendario anche non continuativi): trattenuta di 35 euro lordi per ogni singolo evento, da riproporzionare per i lavoratori a tempo parziale in relazione all'orario di lavoro contrattuale individuale; b) dal 9º evento morboso in poi: trattenuta di 45 euro lordi per ogni singolo evento, da riproporzionare per i lavoratori a tempo parziale [...]; c) a partire dal 12º evento morboso, in aggiunta alla misura precedente, le giornate di assenza verranno computate in via definitiva in misura doppia ai fini del raggiungimento dei limiti del periodo di comporto contrattuale."
+          },
+          "transformation": "Short events: the episodes of at most 5 calendar days that start in the calendar year, a relapse continuing its event. Their rank counts the short events alone and the 13 days are the sick days of the earlier short events, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading). 35 EUR from the 6th (the 5th past 13 days), 45 EUR from the 9th, days counted twice towards the comporto from the 12th; taken once, from the employer pay of the event, never from the INPS indemnity; in proportion to the hours of a part-time worker. Applied only when the employer states the option short_sickness_deductions.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-06T00:00:00Z",
+            "effective_from": "2025-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-06T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-06-ai-igiene-ambientale-utilitalia-short-sickness"
+          }
+        }
+      }
     },
     "insured_absence": {
       "maternity": {
@@ -6243,6 +7398,198 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.travel_allowance"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-igiene-ambientale-utilitalia-contractual-fund-partial",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The Previambiente contractual amounts of art. 65 cc. 11 and 13 on a partly employed month; closes contractual_fund_partial.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+            "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+          }
+        ],
+        "findings": [
+          "Art. 65 c. 8 reaches the contributions of c. 5 only; no clause sets the amounts of cc. 11 and 13 for a partly employed month: the full amount, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.contractual_fund_contribution.whole_in_partial_month",
+          "coverage.notes.contractual_fund_partial"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-igiene-ambientale-utilitalia-fund-paid-month",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Previambiente on a month paid in part, art. 65 c. 8; closes fund_paid_month.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+            "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+          }
+        ],
+        "findings": [
+          "The contributions of c. 5 were owed in full on a month paid in part, an open limitation; c. 8 proportions them to the pay the month pays, now computed on the conventional base and the fixed 22 EUR (maintainer decision of 2026-12-06: the text is explicit)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.employer_funds.PREVIAMBIENTE.paid_month_only",
+          "coverage.notes.fund_paid_month"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-igiene-ambientale-utilitalia-inps-fund",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The INPS sector of the employers and the Fondo di solidarietà dei servizi ambientali; closes industria_rates_proxy.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2024/07/Circolare_14643/Allegati/15267_Circolare-numero-85-del-26-07-2024.pdf",
+            "sha256": "7ba80c4b79a5bf2f6b580e04582b09692037e06cd8cbe50728a0eb0ce449f514"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2021/06/Circolare_11767/Allegati/11043_Circolare-numero-86-del-17-06-2021.pdf",
+            "sha256": "6194bcf6332e738ec6430f732cbfa6aacabf31a04134d9792dab5caecf312d16"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2021/06/Circolare_11767/Allegati/11045_Circolare-numero-86-del-17-06-2021_Allegato-n-2.pdf",
+            "sha256": "e8792e471bd41cda9cb94a3017e95a26c1f0a0994db9f381be37cc757a88b118"
+          }
+        ],
+        "findings": [
+          "The file read the industria rates with CIGO and CIGS for every employer. The collection is industria (c.s.c. 1.16.01), the treatment and disposal terziario (c.s.c. 7.07.08): both sectors are listed and the employer states its own.",
+          "The employers are in the Fondo dei servizi ambientali, outside CIGO, CIGS and FIS: 0.45% up to 15 employees, 0.65% above, two thirds employer, plus 10 EUR a month for each permanent worker out of the probation."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "meta.inps_sectors",
+          "parameters.solidarity_fund",
+          "coverage.notes.industria_rates_proxy"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-igiene-ambientale-utilitalia-january",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "January 2026, before the new classification: the 01-07-2025 base parametrale of the old levels under the new codes.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+            "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+          }
+        ],
+        "findings": [
+          "The tables started on 1 February 2026, leaving January 2026 without pay; the signed 01-07-2025 column of p. 96 and the confluence table cover it."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "levels.base_salary",
+          "levels.fixed_allowances",
+          "parameters.hourly_divisor",
+          "parameters.additional_months",
+          "parameters.seniority_increments",
+          "parameters.employer_funds.PREVIAMBIENTE.seniority_conversion"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-igiene-ambientale-utilitalia-shift",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The shift allowance of art. 32 lett. g and of Appendix B.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+            "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+          }
+        ],
+        "findings": [
+          "The file had no shift band: the caller stated every amount. The four regimes of art. 32 lett. g and the Assoambiente one of Appendix B are now bands paid per turn on the monthly base salary."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-igiene-ambientale-utilitalia-sickness",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The sickness treatment and comporto of art. 43 and art. 14 c. 14; closes comporto_exclusion_caps.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+            "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+          }
+        ],
+        "findings": [
+          "The file paid 60% of the gross on the waiting days and 70% after, up to 180 days, from a secondary source; art. 43 C c. 1 pays the whole net monthly pay for the whole comporto of 365 days.",
+          "The window counted every sick day: the hospital stays (120), the stays and therapies of a serious illness (300) and the apprentice comporto (240, 80 and 200) are now left out or applied."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sickness_rules",
+          "coverage.notes.comporto_exclusion_caps"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-igiene-ambientale-utilitalia-short-sickness",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The short-sickness deductions and double counting of art. 43 G.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+            "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+          }
+        ],
+        "findings": [
+          "The file did not model art. 43 G; it is now an employer option, unapplied by default with a notice."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sickness_rules.short_absence_deductions",
+          "parameters.employer_options.short_sickness_deductions"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-igiene-ambientale-utilitalia-overtime",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The overtime bands of art. 19 c. 3 against the signed text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+            "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+          }
+        ],
+        "findings": [
+          "The 20% and 33% tiers had weekly thresholds of 8 and 16 hours, read as 8 and 16 hours already worked in the week; the text sets yearly tiers of 75 and 150 overtime hours.",
+          "Holiday overtime was 50% (the ordinary festivo rate); the text pays 65% by day and 75% at night on a festivo, the latter missing.",
+          "The individual elements were not in the hourly base, though the text pays the retribuzione individuale oraria."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.individual_elements"
         ]
       }
     ]

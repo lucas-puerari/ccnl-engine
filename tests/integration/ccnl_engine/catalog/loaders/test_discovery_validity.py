@@ -64,13 +64,9 @@ _SENIORITY = SeniorityFact(36, date(_YEAR, 1, 1), SenioritySource.PAYSLIP)
 #: CCNLs whose 2026 pay tables start after January: the first tranche the
 #: bundle holds, with no earlier table.  The dates are those of the sources
 #: cited by each file, not checked here against a signed text:
-#: - igiene-ambientale-utilitalia: renewal of 9 December 2025, the new
-#:   16-level classification in force from 1 February 2026
-#:   (https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551);
 #: - universita-tecnologi-aran: the tabellare of the tecnologi in force
 #:   from 25 February 2026.
 _LATE_TABLES = {
-    "igiene-ambientale-utilitalia": date(_YEAR, 2, 1),
     "universita-tecnologi-aran": date(_YEAR, 2, 25),
 }
 

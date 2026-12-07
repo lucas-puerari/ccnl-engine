@@ -9,7 +9,9 @@ from pydantic import BaseModel, ConfigDict, Field
 from ccnl_engine.sickness.window.rules import months_after, window_start
 
 __all__ = [
+    "ApprenticeWindow",
     "ComportoBand",
+    "ComportoExclusions",
     "ComportoWindow",
     "HospitalComportoRule",
     "ProlongedBand",
@@ -37,6 +39,48 @@ class HospitalComportoRule(BaseModel):
 
     more_than_days: int = Field(ge=0)
     max_days: int = Field(ge=1)
+
+
+class ComportoExclusions(BaseModel):
+    """Days a comporto window leaves out of its count, up to a maximum each.
+
+    Igiene ambientale art. 43 B c. 3: the hospital stays, day hospital
+    included, "non si computano [...] fino ad un massimo complessivo di 120
+    giorni di calendario nel medesimo arco temporale"; c. 4: for a serious
+    illness, the stays and the days of its therapies up to 300.
+
+    Attributes:
+        hospital_max_days: Days of the hospital stays of an illness that is
+            not serious left out at most over the window, whatever their
+            length.
+        serious_max_days: Days of the hospital stays and of the therapy days
+            (``SicknessEpisode.excluded_comporto_days``) of a serious illness
+            (``SicknessEpisode.serious_illness``) left out at most; its stays
+            count here, not against ``hospital_max_days``.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    hospital_max_days: int = Field(ge=1)
+    serious_max_days: int = Field(ge=1)
+
+
+class ApprenticeWindow(BaseModel):
+    """The comporto of an apprentice over the window of the other workers.
+
+    Igiene ambientale art. 14 c. 14: 240 days, "i periodi di franchigia per
+    ricovero ospedaliero e/o day hospital sono pari rispettivamente a 80 e
+    200 giorni".
+
+    Attributes:
+        comporto_days: Sick days the job of an apprentice is kept for.
+        exclusions: The capped exclusions of an apprentice, if any.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    comporto_days: int = Field(ge=1)
+    exclusions: ComportoExclusions | None = None
 
 
 class ProlongedBand(BaseModel):
@@ -167,6 +211,11 @@ class ComportoWindow(ComportoBand):
             art. 48 c. 2: "entro l'arco massimo di 48 mesi consecutivi. I
             termini si computano dal primo giorno del primo periodo di
             assenza"), instead of ending on the day.
+        exclusions: Days left out of the sum up to a maximum each
+            (Igiene ambientale art. 43 B cc. 3-4), if any.
+        apprentice: The comporto of an apprentice
+            (``SicknessWorker.apprentice``) over the same window, if the CCNL
+            sets its own.
     """
 
     window_months: int = Field(ge=1)
@@ -174,6 +223,8 @@ class ComportoWindow(ComportoBand):
     window_days: int | None = Field(default=None, ge=1)
     serious_window_months: int | None = Field(default=None, ge=1)
     anchored: bool = False
+    exclusions: ComportoExclusions | None = None
+    apprentice: ApprenticeWindow | None = None
 
     def first_day(self, day: date, starts: Sequence[date] = ()) -> date:
         """Return the first day of the window that holds ``day``.

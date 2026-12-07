@@ -61,8 +61,9 @@ class SicknessEpisode:
             certified L. 68/99 disability, or certified life-saving therapy
             related to either condition); ``None`` applies the ordinary rule.
         excluded_comporto_days: Dates of day hospital or life-saving therapy
-            (Studi) or necessary dialysis (ABI), within this episode. ``None``
-            means no such days have been stated.
+            (Studi), necessary dialysis (ABI) or the therapies of a serious
+            illness (Igiene ambientale art. 43 B c. 4), within this episode.
+            ``None`` means no such days have been stated.
         periodic_check: Whether the absence is a periodic check of a worker
             who had an invalidating illness (Concia art. 60 B), which a CCNL
             may leave out of the comporto; ``None`` when not stated.

@@ -14,6 +14,7 @@ from typing import TYPE_CHECKING, Any, cast
 
 from ccnl_engine.contribution import services
 from ccnl_engine.contribution.results import ContributionBreakdown
+from ccnl_engine.contribution.special_fund.services import FundContributions
 
 if TYPE_CHECKING:
     import pytest
@@ -30,8 +31,16 @@ def _with(rate: str) -> Any:  # noqa: ANN401
 
 
 def test_every_rate_adds_up(monkeypatch: pytest.MonkeyPatch) -> None:
-    """0.0919 + 0.001 + 0.002 + 0.004 + 0.008 + 0.016 = 0.1229."""
+    """0.0919 + 0.001 + 0.002 + 0.004 + 0.008 + 0.016 + 0.032 = 0.1549.
+
+    The credit reads the IVS base plus the uplift of the special fund.
+    """
     seen: list[tuple[object, object]] = []
+    credit_bases: list[object] = []
+
+    def credit(_inp: object, breakdown: object, base: object) -> object:
+        credit_bases.append(base)
+        return breakdown, Decimal("0.002")
 
     def rates(_rules: object, contract: object, category: object) -> Any:  # noqa: ANN401
         seen.append((contract, category))
@@ -41,11 +50,16 @@ def test_every_rate_adds_up(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(services, "_ordinary_breakdown", lambda *_: _BREAKDOWN)
     monkeypatch.setattr(services, "with_end_of_service", lambda _inp, b: b)
     monkeypatch.setattr(services, "with_minor_ceiling", lambda _inp, b, _base: b)
-    monkeypatch.setattr(services, "ivs_employer_base", lambda _b: Decimal(0))
+    monkeypatch.setattr(services, "ivs_employer_base", lambda _b: Decimal(7))
     monkeypatch.setattr(
         services, "end_of_service_employee_rate", lambda _i: Decimal("0.001")
     )
-    monkeypatch.setattr(services, "with_public_credit", _with("0.002"))
+    monkeypatch.setattr(
+        services,
+        "with_fund_contributions",
+        lambda _i, b, base: FundContributions(b, base + 3, Decimal("0.032")),
+    )
+    monkeypatch.setattr(services, "with_public_credit", credit)
     monkeypatch.setattr(services, "with_life_insurance", _with("0.004"))
     monkeypatch.setattr(services, "with_enam", _with("0.008"))
     monkeypatch.setattr(services, "with_solidarity_fund", _with("0.016"))
@@ -59,7 +73,8 @@ def test_every_rate_adds_up(monkeypatch: pytest.MonkeyPatch) -> None:
         category=_CATEGORY,
     )
     _, employee = services.run_contributions(cast("_AmountsInput", inp))
-    assert employee == Decimal("0.1229")
+    assert employee == Decimal("0.1549")
+    assert credit_bases == [Decimal(17)]
     assert seen == [(_CONTRACT, _CATEGORY)]
 
 
@@ -93,6 +108,11 @@ def test_the_ceiling_nets_the_ordinary_breakdown(
         "with_solidarity_fund",
     ):
         monkeypatch.setattr(services, name, _with("0"))
+    monkeypatch.setattr(
+        services,
+        "with_fund_contributions",
+        lambda _i, b, _base: FundContributions(b, Decimal(0), Decimal(0)),
+    )
     monkeypatch.setattr(services, "with_sick_pay_supplement", lambda _i, b, _base: b)
     monkeypatch.setattr(
         services,

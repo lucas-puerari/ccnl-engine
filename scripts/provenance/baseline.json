@@ -55,10 +55,6 @@
       "seniority_increments": "assumed",
       "work_rules.absence_rules": "assumed"
     },
-    "agreement/sistemazioni-idraulico-forestali-operai.json": {
-      "additional_months[2026-01-01]": "assumed",
-      "seniority_increments": "assumed"
-    },
     "agreement/tessile-pmi-uniontessile.json": {
       "additional_months[2024-04-01]": "assumed",
       "employer_funds[FONDAPI].employee_min_rate[2026-01-01]": "assumed",
@@ -408,11 +404,6 @@
       "forze-polizia-ordinamento-civile/assegno_funzionale_conditions_and_special_ranks",
       "forze-polizia-ordinamento-civile/renewal_2025_2027_pending_dpr"
     ],
-    "agreement/igiene-ambientale-utilitalia.json": [
-      "igiene-ambientale-utilitalia/comporto_exclusion_caps",
-      "igiene-ambientale-utilitalia/contractual_fund_partial",
-      "igiene-ambientale-utilitalia/industria_rates_proxy"
-    ],
     "agreement/lapidei-industria.json": [
       "lapidei-industria/apprenticeship_passthrough",
       "lapidei-industria/daily_divisor_25"
@@ -457,11 +448,6 @@
       "operai-agricoli-florovivaisti/provincial_profile_scatti",
       "operai-agricoli-florovivaisti/regular_night_shift_and_local_tariffs"
     ],
-    "agreement/poste-italiane-k700.json": [
-      "poste-italiane-k700/edr_pre_privatization",
-      "poste-italiane-k700/fondo_quiescenza_poste_rates",
-      "poste-italiane-k700/legacy_individual_seniority"
-    ],
     "agreement/pulizia-artigianato-confartigianato.json": [
       "pulizia-artigianato-confartigianato/overtime_weekly_threshold",
       "pulizia-artigianato-confartigianato/special_collection_allowance"
@@ -472,9 +458,6 @@
       "sanita-privata-aiop-aris/frozen_individual_seniority",
       "sanita-privata-aiop-aris/shift_on_call_allowances",
       "sanita-privata-aiop-aris/statutory_ipca_adjustment"
-    ],
-    "agreement/sistemazioni-idraulico-forestali-operai.json": [
-      "sistemazioni-idraulico-forestali-operai/apprenticeship_duration_mapping"
     ],
     "agreement/tessile-moda-artigianato-confartigianato.json": [
       "tessile-moda-artigianato-confartigianato/chimica_ceramica_level_rules",

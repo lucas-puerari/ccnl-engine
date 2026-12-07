@@ -68,48 +68,23 @@
         "text": "Headcount: ~116,801 workers (CNEL/INPS archive, K700)."
       },
       {
-        "kind": "simplification",
-        "text": "SIMPLIFICATION: EDR (elemento distintivo della retribuzione) omitted. Art. 65 I qualifies it as 'ove spettante'; amount not stated in Allegato 9 or CCNL body. Legacy entitlement for pre-privatization workers only.",
-        "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "edr_pre_privatization",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Model the EDR for pre-privatization workers once its amount is sourced."
-        }
+        "kind": "source",
+        "text": "EDR (elemento distintivo della retribuzione): art. 65 I puts it in the monthly base pay 'ove spettante', art. 63 keeps it 'in godimento' and not absorbed on a promotion, arts. 67-68 put it in the 13th and 14th and art. 78 in the TFR; no clause sets an amount or the cohort, which is that of the workers in service before the privatisation. The worker who holds it states it as IndividualElement(code='edr', monthly=<amount in godimento>, absorbable=False, as_of=None, extra_months=True, tfr_relevant=True); a worker without one has none. Maintainer decision of 2026-12-06 (general criterion: a rare or historical case is stated through the closest existing input).",
+        "capability": "base_salary"
       },
       {
         "kind": "info",
         "text": "INDENNITA DI FUNZIONE — PRODUZIONE DIFFERENTIAL: Staff rate (A1: 333.33/mo, A2: 187.50/mo) is unconditional. Produzione workers receive an additional delta (A1: +58.34, A2: +45.83) via IND_FUNZIONE_A*_PROD_DELTA with role=\"produzione\". Total produzione: A1=391.67, A2=233.33 (Art. 21 CCNL K700). Callers: pass Employee(roles=frozenset(['produzione'])) for the higher rate."
       },
       {
-        "kind": "simplification",
-        "text": "SIMPLIFICATION: INPS industria rates applied. Poste Italiane employees are enrolled in the Fondo Quiescenza Poste (INPS special fund, Art. 7 L. 335/1995; merged from IPOST 2012). Correct rates differ from standard industria rates. Verify against INPS Fondo Quiescenza Poste documentation. Verified 2026-09-09: INPS website confirms Fondo Quiescenza Poste exists for Poste Italiane SpA but specific aliquote not publicly listed on INPS portal in machine-readable form.",
-        "capability": "inps_employer",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "fondo_quiescenza_poste_rates",
-          "remediation": "Source the Fondo Quiescenza Poste rates and apply them in place of the industria rates."
-        }
+        "kind": "source",
+        "text": "INPS: the industria rates (Poste Italiane S.p.A., universal postal service) with the Fondo di quiescenza ex IPOST in place of the FPLD and the Fondo di solidarietà of the Gruppo Poste in place of the CIGO and CIGS. IVS 23.80 employer and 8.85 worker on the pay with the 18% uplift of the fixed pay without the contingenza (read as the IIS L. 724/1994 excludes, maintainer decision of 2026-12-06, open until a real payslip or UniEmens flow settles it), credit 0.35% and assistance 0.40% on 80% of the net fixed pay of the worker, no CUAF for the capogruppo, no TFR deduction of L. 297/1982 (parameters.special_pension_fund, INPS circ. 35/2011, msg. 3193/2020); fund 0.333 employer and 0.167 worker, permanent workers and apprentices only (parameters.solidarity_fund, INPS circ. 95/2015). Maintainer decision of 2026-12-06 (general criterion: statutory derivation of INPS rates without an item-by-item official source).",
+        "capability": "inps_employer"
       },
       {
-        "kind": "info",
-        "text": "SIMPLIFICATION: industria CIGO (1.70-2.00%) included in employer INPS rate. Poste Italiane is not a manufacturing firm and is not CIGO-subject; actual employer cost is lower. Verify against INPS circ. for the correct Poste INPS classification."
-      },
-      {
-        "kind": "simplification",
-        "text": "Art. 63 legacy individual seniority (RIA) is worker-specific: for a known monthly balance pass IndividualElement(code='legacy_ria', monthly=<worker balance>, absorbable=False, as_of=None, extra_months=True, tfr_relevant=True). Arts. 67–68 include it in both extra months and Art. 78 includes it in TFR. Differentiated economic positions are also worker-specific and belong to both extra months and TFR, but Art. 63 permits absorption only upon promotion to a higher level or pay position, not on every increase of the minimum; generic absorbable=True does not express this condition. No balance can be inferred from the agreement.",
+        "kind": "source",
+        "text": "RIA (retribuzione individuale di anzianità, art. 63): the balance in godimento of the workers in service before the privatisation, frozen, no new seniority accruing (no scatti for the others). The worker states it as IndividualElement(code='legacy_ria', monthly=<balance>, absorbable=False, as_of=None, extra_months=True, tfr_relevant=True): arts. 67-68 put it in the 13th and 14th, art. 78 in the TFR, and art. 63 does not absorb it on a promotion. The differentiated economic positions of the ex categorie (CCNL 26/11/1994) are stated the same way, absorbable=False: art. 63 absorbs them only on a promotion to a higher level or pay position, which the caller states by restating the balance with the new level, not on the increases of the minimo. Maintainer decision of 2026-12-06 (general criterion: a rare or historical case is stated through the closest existing input; non-absorbable is the worker-favourable reading of the promotion-only absorption).",
         "capability": "seniority",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "legacy_individual_seniority",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Supply the worker's RIA as the non-absorbable individual element described above. For differentiated economic positions, obtain the worker's balance and implement promotion-only absorption; do not use generic minimum-increase absorption."
-        },
         "provenance": {
           "status": "verified",
           "location": {
@@ -404,6 +379,73 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.time_supplements.supplement_bands.hours_paid_apart"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-poste-italiane-k700-ipost-fund",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The INPS position of the Poste staff: Fondo di quiescenza ex IPOST, its base, credit and assistance, the CUAF and the Fondo di solidarietà of the Gruppo Poste; closes fondo_quiescenza_poste_rates.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2011/02/Circolare_5750/Allegati/15426_Circolare-numero-35-del-11-02-2011.pdf",
+            "sha256": "45a17125030468544c724801170d97a0e58f208c3d13838ae4da7341c83ca0e8"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2015/05/Circolare_8251/Allegati/6901_Circolare-numero-95-del-13-05-2015.pdf",
+            "sha256": "b7a303f046f5706470af33229b242c656f4063dd53e137580bac841712763ef2"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2020/09/Circolare_11420/Allegati/5772_Messaggio-numero-3193-del-01-09-2020.pdf",
+            "sha256": "e4a00476bacba462d823063ed54d2ac80f4834084224f02b68dc96b0bb47f6ff"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/02/Circolare_15156/Allegati/16553_Messaggio-numero-409-del-03-02-2026.pdf",
+            "sha256": "6bf49c7ddf1e6eab55944b933839919c2541b6c4f1203df9928773f9ea48d973"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2012/05/Circolare_7312/Allegati/7913_Circolare-numero-72-del-23-05-2012.pdf",
+            "sha256": "06ea3980a9ba19a0d6f7f811478df44c228a9ad59e357ffdc2e0e4bca45fa350"
+          }
+        ],
+        "findings": [
+          "The file read the industria rates: IVS 23.81/9.19 of the FPLD, CUAF 0.68, CIGO and CIGS. The staff is in the Fondo di quiescenza ex IPOST at 23.80/8.85 (circ. 35/2011 p. 3, circ. 72/2012 p. 5), on the State base with the 18% uplift of the fixed pay (p. 2, p. 4), plus credit 0.35% and assistance 0.40% of the worker (p. 3).",
+          "Poste Italiane S.p.A. is outside the CUAF (msg. 3193/2020 p. 2); the group fund of D.I. 78642/2014 replaces CIGO and CIGS at 0.50%, permanent staff only (circ. 95/2015 p. 10).",
+          "No INPS table for 2026 restates the rates: statutory derivation, maintainer decision of 2026-12-06 (general criterion); the TFR deduction of L. 297/1982 art. 3 c. 16 is not owed on an exclusive fund whose rate L. 662/1996 c. 240 sets.",
+          "The 18% uplift leaves out the contingenza, read as the IIS that L. 724/1994 art. 15 c. 1 excludes (maintainer decision of 2026-12-06), until a real payslip or UniEmens sample settles whether Poste declares it as IIS."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "parameters.special_pension_fund",
+          "parameters.solidarity_fund",
+          "coverage.notes.fondo_quiescenza_poste_rates",
+          "parameters.special_pension_fund.uplift_excluded"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-poste-italiane-k700-individual-elements",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "EDR, RIA and the differentiated positions of arts. 63, 65, 67, 68, 74 and 78 as individual elements; closes edr_pre_privatization and legacy_individual_seniority.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+            "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+          }
+        ],
+        "findings": [
+          "No amount or cohort of the EDR and the RIA in the signed text: worker-specific balances, stated as non-absorbable individual elements in the 13th, 14th and TFR (maintainer decision of 2026-12-06, general criterion on rare or historical cases).",
+          "Art. 74 (p. 145): maggiorazioni on minimo and contingenza only; the overtime hour also on the differentiated positions. Individual elements in the hour only, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.individual_elements",
+          "coverage.notes.edr_pre_privatization",
+          "coverage.notes.legacy_individual_seniority"
         ]
       }
     ]
@@ -753,7 +795,89 @@
           }
         }
       }
-    ]
+    ],
+    "special_pension_fund": {
+      "code": "FONDO_QUIESCENZA_EX_IPOST",
+      "employer_ivs_rate": "0.2380",
+      "employee_ivs_rate": "0.0885",
+      "excluded_employer_rate": "0.0068",
+      "tfr_ivs_deduction": false,
+      "credit_employee_rate": "0.0035",
+      "assistance": {
+        "employee_rate": "0.0040",
+        "base_share": "0.80"
+      },
+      "fixed_pay_uplift": "0.18",
+      "uplift_excluded": [
+        "CONTINGENZA"
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "inps-circolare-35-2011",
+            "title": "INPS Circolare n. 35 dell'11 febbraio 2011, Soppressione dell'Istituto Postelegrafonici (IPOST), aspetti contributivi",
+            "kind": "inps_circolare",
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2011/02/Circolare_5750/Allegati/15426_Circolare-numero-35-del-11-02-2011.pdf",
+            "published_on": "2011-02-11",
+            "sha256": "45a17125030468544c724801170d97a0e58f208c3d13838ae4da7341c83ca0e8"
+          },
+          "page": "2-4",
+          "section": "Par. 2.1, 2.2, 3, 4 and 5.3",
+          "quote": "Pertanto dal 1° gennaio 2007 l’aliquota di finanziamento del trattamento di quiescenza è pari a 32,65%, di cui 23,80% a carico del datore di lavoro e 8,85% a carico del lavoratore."
+        },
+        "transformation": "The staff of Poste Italiane S.p.A. is enrolled in the Fondo di quiescenza ex IPOST, run by INPS since 31 May 2010 (D.L. 78/2010 art. 7), not in the FPLD. IVS 23.80 employer and 8.85 worker (L. 662/1996 art. 1 c. 240, plus 0.30 of L. 296/2006 art. 1 c. 769; circ. 35/2011 par. 2.2, p. 3; the same 32.65% 'attualmente' in circ. 72/2012 p. 5) in place of the 23.81 and 9.19 of the industria. Base: the State rules (D.L. 487/1993 art. 6 c. 7), so the fixed pay is raised by 18% and the competenze accessorie count only past that 18% (L. 724/1994 art. 15 c. 1, L. 335/1995 art. 2 cc. 9-10; circ. 35/2011 par. 2.1, p. 2), the difference declared with the IVS alone (par. 5.3, p. 4, <ImponibileFondoIntegr>); the minor contributions stay on the pay without the 18% (<Imponibile>, which msg. 409/2026 p. 2 still defines as the four items Retribuzione ex L. 177/76, tredicesima, competenze accessorie and IIS). The fixed pay is the monthly pay chain (minimo, contingenza, funzione, individual elements); the accessory pay the events of the month; the tredicesima and quattordicesima get no uplift. The 18% is computed on the fixed pay without the contingenza: L. 724/1994 art. 15 c. 1 leaves the indennità integrativa speciale out of the raised pay, and the frozen contingenza of the Poste staff is read as that IIS (UniEmens declares the IIS as an item of its own, msg. 409/2026 p. 2). Maintainer decision of 2026-12-06: the doubt stays open until a real Poste payslip or UniEmens flow shows whether the contingenza is declared as IIS; if it is not, the contingenza is raised too. Gestione fondo credito: 0.35% of the worker on the same base (L. 662/1996 art. 1 cc. 242 and 246; par. 4, p. 3). Gestione assistenza: 0.40% of the worker on 80% of the fixed pay net of the pension withholding (L. 208/1952 art. 3 c. 3; par. 3, p. 3), read as the fixed pay less the worker IVS of 8.85%. CUAF: Poste Italiane S.p.A., the capogruppo, is outside the CUAF (L. 449/1997 art. 53 c. 8, confirmed by D.L. 162/2019 art. 11 c. 5-bis; INPS msg. 3193/2020 p. 2), so the 0.68 of the industria rate is taken off; a group company that applies this CCNL pays the 0.68 of the FPLD (same page), not modelled: the CCNL is that of Poste Italiane S.p.A. The additional IVS of L. 297/1982 art. 3 c. 15 raises the rates of the assicurazione generale obbligatoria for the FPLD: the ex IPOST rate is set by L. 662/1996 c. 240 instead, so c. 16 deducts nothing from the TFR. The minor contributions (NASpI, maternity, sickness of the operai, Fondo di garanzia TFR, continuing training) stay those of the industria: no source read gives the ex IPOST staff rates of its own (circ. 35/2011 par. 5.2 keeps the 'contribuzioni cd. minori' the employers already declared), and the State companies privatised pay maternity and the operai sickness since 2009 (D.L. 112/2008 art. 20 c. 2). Statutory derivation with no INPS rate table for 2026 (maintainer criterion of 2026-12-06 on INPS rates without an item-by-item source).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_at": "2026-12-06T00:00:00Z",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-5",
+          "review_id": "2026-12-06-ai-poste-italiane-k700-ipost-fund"
+        }
+      }
+    },
+    "solidarity_fund": {
+      "code": "FONDO_SOLIDARIETA_GRUPPO_POSTE",
+      "wage_integration_tiers": [
+        {
+          "max_employees": null,
+          "employer_rate": "0.00333",
+          "employee_rate": "0.00167"
+        }
+      ],
+      "covers_executives": false,
+      "wage_integration_permanent_only": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "inps-circolare-95-2015",
+            "title": "INPS Circolare n. 95 del 13 maggio 2015, Fondo di solidarieta del personale del Gruppo Poste Italiane",
+            "kind": "inps_circolare",
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2015/05/Circolare_8251/Allegati/6901_Circolare-numero-95-del-13-05-2015.pdf",
+            "published_on": "2015-05-13",
+            "sha256": "b7a303f046f5706470af33229b242c656f4063dd53e137580bac841712763ef2"
+          },
+          "page": "10",
+          "section": "C. Finanziamento, par. 1 lett. a",
+          "quote": "contributo ordinario dello 0,50% (di cui lo 0,333% a carico del datore di lavoro e lo 0,167% a carico dei lavoratori) calcolato sulla retribuzione imponibile ai fini previdenziali di tutti i lavoratori dipendenti con contratto a tempo indeterminato, esclusi i dirigenti"
+        },
+        "transformation": "The Fondo di solidarietà of the Gruppo Poste (D.I. 78642/2014) is a fund of L. 92/2012 art. 3 for 'settori non coperti dalla normativa in materia d’integrazione salariale' (circ. 95/2015 par. 1, p. 2): it covers the ordinary and the extraordinary causes, so the CIGO and CIGS shares of the industria rates are replaced by 0.333 employer and 0.167 worker at every headcount, charged to the permanent workers and apprentices (contratto a tempo indeterminato); a fixed term owes neither the fund nor the CIGO and CIGS. The additional 1.50% on the pay lost in a benefit (lett. b) is not a rate of the pay.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-06T00:00:00Z",
+          "effective_from": "2026-01-01",
+          "verified_at": "2026-12-06T00:00:00Z",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-5",
+          "review_id": "2026-12-06-ai-poste-italiane-k700-ipost-fund"
+        }
+      }
+    }
   },
   "apprenticeship": [
     {
@@ -2420,7 +2544,7 @@
     "effective_until": null,
     "source": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "41bf3da4cf98b7217485d064cebe9d5f8ce946fe0826cf9b9dfacfcbebebb202",
+    "source_hash": "ee328d766f51aa63aa86ad5ae7ff2923b96502bebaec5e63b13d34d228296054",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3216,7 +3340,36 @@
             "F"
           ]
         }
-      ]
+      ],
+      "individual_elements": {
+        "in_hourly_base": "hour_only",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "poste-italiane-k700-personal-ccnl",
+              "title": "Poste Italiane 2024-2027",
+              "kind": "associazione",
+              "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
+              "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+            },
+            "page": "145",
+            "section": "Art. 74",
+            "quote": "c) ulteriori posizioni economiche oltre i minimi tabellari di ciascun livello, conseguenti al mantenimento, ai sensi del CCNL 26/11/1994, del differente regime retributivo delle ex categorie contrattuali;"
+          },
+          "transformation": "The festivo, the domenicale of the turnisti and the notturno are computed on 1/312 of the minimo tabellare and the contingenza only (art. 74, lavoro festivo cc. I-III, lavoro notturno c. I): no individual element enters a maggiorazione. The overtime hour is 1/156 of minimo, contingenza and the differentiated positions kept from the CCNL of 26/11/1994 (lett. c), with their rateo of the 13th and 14th. The engine places the individual elements of a worker as one class, in the hour only: in the overtime hour, out of every maggiorazione. This departs from art. 74 both ways: a differentiated position enters the overtime hour but not its maggiorazione, which the text bases on it too, and a RIA or EDR enters the overtime hour, which the text does not list. Maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): of the readings one rule for every element can express, 'excluded' drops the differentiated positions from the overtime altogether and 'included' adds every element to the festivo and notturno against the explicit text of cc. I-III; 'hour_only' keeps the festivo and notturno as written and pays the overtime hour on the worker's whole fixed pay.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-06T00:00:00Z",
+            "effective_from": "2026-01-01",
+            "verified_at": "2026-12-06T00:00:00Z",
+            "verification_status": "verified",
+            "verified_by": "claude-opus-5-5",
+            "review_id": "2026-12-06-ai-poste-italiane-k700-individual-elements"
+          }
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",

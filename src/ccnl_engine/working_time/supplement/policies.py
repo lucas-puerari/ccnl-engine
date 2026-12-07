@@ -48,6 +48,7 @@ from ccnl_engine.working_time.hourly.policies import (
 from ccnl_engine.working_time.inputs import ShiftKind
 from ccnl_engine.working_time.supplement.bands import band_for
 from ccnl_engine.working_time.supplement.models import SupplementWork
+from ccnl_engine.working_time.supplement.turn import shift_pay
 
 if TYPE_CHECKING:
     from ccnl_engine.working_time.hourly.policies import HourlyBase, HourlyTerms
@@ -174,7 +175,8 @@ def resolve_supplement(event: SupplementEvent, terms: HourlyTerms) -> Supplement
         if event.in_periodic_shift:
             rate = Decimal(0)
     if band.per_shift:
-        return _per_shift(event, band, rate, field, feature)
+        amount, turns = shift_pay(event, band, rate, terms, (field, feature))
+        return SupplementPay(amount, band, rate, turns, None)
     base = (
         None
         if band.fixed_per_hour
@@ -189,27 +191,6 @@ def resolve_supplement(event: SupplementEvent, terms: HourlyTerms) -> Supplement
         hours,
         base,
     )
-
-
-def _per_shift(
-    event: SupplementEvent,
-    band: SupplementBand,
-    rate: Decimal,
-    field: str,
-    feature: str,
-) -> SupplementPay:
-    """Return the supplement of a band paid per turn: ``rate * shifts``.
-
-    Returns:
-        The supplement, its ``hours`` the turns of the event.
-    """
-    shifts = getattr(event, "shifts", None)
-    if shifts is None:
-        name = f"{type(event).__name__}.shifts"
-        why = f"the CCNL band {band.code} pays the turn and {name} is not stated"
-        reject_underived(field, feature, event.event_date, Unstated(name, why))
-    turns = Decimal(shifts)
-    return SupplementPay(money(rate * turns), band, rate, turns, None)
 
 
 def supplement_decision(
@@ -237,6 +218,11 @@ def supplement_decision(
             "band_supplement": pay.rate,
             "fixed_per_hour": str(band.fixed_per_hour).lower(),
             **({"per_shift": "true"} if band.per_shift else {}),
+            **(
+                {"shift_divisor": Decimal(band.shift_divisor)}
+                if band.shift_divisor
+                else {}
+            ),
             "hours": pay.hours,
             **({} if pay.base is None else pay.base.inputs()),
             **(

@@ -22,6 +22,7 @@ from ccnl_engine.contribution.additional_ivs.services import (
 from ccnl_engine.contribution.domestic.services import _domestic_hourly_rate
 from ccnl_engine.contribution.enam.services import enam_stipendio
 from ccnl_engine.contribution.fpls.services import fpls_days
+from ccnl_engine.contribution.special_fund.services import uplift_excluded
 from ccnl_engine.employment.spell.models import spell_days, unpaid_days_between
 from ccnl_engine.event.allocation.services import _process_events
 from ccnl_engine.event.facade import FringeEvent
@@ -29,7 +30,7 @@ from ccnl_engine.family.child.rules import children_within_income_limit
 from ccnl_engine.family.inputs import DependentRelationship
 from ccnl_engine.fund.assistance.policies import assistance_terms
 from ccnl_engine.fund.contractual.rules import contractual_run
-from ccnl_engine.fund.solidarity.coverage import covered_fund
+from ccnl_engine.fund.solidarity.coverage import covered_fund, permanent_amount
 from ccnl_engine.irpef.prior.rules import conguaglio_intake
 from ccnl_engine.leave.services import leave_terms
 from ccnl_engine.pay_item.services import _hours_value
@@ -138,11 +139,8 @@ def _children_within_limit(ctx: RunContext) -> bool | None:
 def _public_terms(ctx: RunContext) -> PublicTerms:
     """Return what the contributions of a public employee depend on.
 
-    The Assicurazione Sociale Vita is the employer's statement, else the
-    value the CCNL fixes.
-
     Returns:
-        The regime, the ASV and the ENAM stipendio of the run.
+        The regime, the ASV, the ENAM stipendio and the special fund.
     """
     stated = ctx.request.employer.public_life_insurance
     fixed = ctx.contract.ccnl.meta.public_life_insurance
@@ -150,6 +148,8 @@ def _public_terms(ctx: RunContext) -> PublicTerms:
         end_of_service=ctx.request.public_end_of_service,
         life_insurance=fixed if stated is None else stated,
         enam_stipendio=enam_stipendio(ctx),
+        special_fund=ctx.contract.ccnl.parameters.special_pension_fund,
+        uplift_excluded=uplift_excluded(ctx),
     )
 
 
@@ -247,7 +247,7 @@ def amounts_input(
         ulteriore_plan=ulteriore,
         installment_run=ctx.installment_run,
         withholding_agent=ctx.withholding_agent,
-        pension=pension_terms(ctx),
+        pension=pension_terms(ctx, totals.irpef_base + totals.paid_sick_gap),
         contractual_fund=contractual_run(ctx),
         conguaglio=ctx.conguaglio,
         surtax_obligations=ctx.opening.cash.obligations.surtax,
@@ -261,6 +261,7 @@ def amounts_input(
         public=_public_terms(ctx),
         assistance=assistance_terms(contract.ccnl, contract.tctx.competence),
         solidarity_fund=covered_fund(ctx),
+        solidarity_fixed=permanent_amount(ctx),
         sick_pay_regime=_sick_pay_regime(ctx),
     )
 

@@ -8,28 +8,14 @@ treatment of R.D.L. 1825/1924 the last illness keeps past a summed comporto
 
 from __future__ import annotations
 
-from datetime import date
 from typing import TYPE_CHECKING
 
 from ccnl_engine.sickness.cumulation.rules import CcnlDay
 
 if TYPE_CHECKING:
     from ccnl_engine.sickness.integration.models import SicknessRules
-    from ccnl_engine.sickness.models import SicknessEpisode
 
-__all__ = ["hospital_days", "last_period"]
-
-
-def hospital_days(episode: SicknessEpisode, first: date, last: date) -> int:
-    """Return the hospital days of ``episode`` from ``first`` to ``last``.
-
-    Returns:
-        The days of its stated stays within the span, zero without stays.
-    """
-    return sum(
-        max(0, (min(end, last) - max(start, first)).days + 1)
-        for start, end in episode.hospital_stays or ()
-    )
+__all__ = ["last_period"]
 
 
 def last_period(rules: SicknessRules, months: int, index: int, day: CcnlDay) -> CcnlDay:

@@ -124,6 +124,10 @@ class CCNLMeta(BaseModel):
             88/1989), when more than one; ``tax_sector`` is among them and
             ``EmployerProfile.inps_sector`` chooses.  ``None``: every
             employer is in ``tax_sector``.
+        inps_sector_default: Whether an employer that states no sector takes
+            ``tax_sector``, the core activity of the CCNL, with a notice that
+            does not block the run (Igiene ambientale: the collection of
+            waste, industria); ``False`` leaves a ``missing_fact`` blocker.
         territorial_family: Family of the provincial tables of the CCNL
             (``knowledge/territorial/<family>/``), selected by
             ``PeriodFacts.work_province``; ``None`` when the CCNL has none.
@@ -158,6 +162,7 @@ class CCNLMeta(BaseModel):
     public_pension_fund: PublicPensionFund | None = None
     public_life_insurance: bool | None = None
     inps_sectors: frozenset[TaxSector] | None = Field(None, min_length=2)
+    inps_sector_default: bool = False
     territorial_family: str | None = Field(None, pattern=r"^[a-z0-9]+(-[a-z0-9]+)*$")
     territorial_coverage: Literal["every_province", "listed_provinces"] = (
         "every_province"

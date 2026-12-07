@@ -27,6 +27,11 @@ OVERTIME_DEFAULTS: Mapping[str, FieldDefault] = {
         "multi-week premiums rise past a threshold of hours pays the base band "
         "with a missing_fact multiweek_hours_before",
     ),
+    "OvertimeEvent.yearly_overtime_hours_before": absence_is_fact(
+        "unknown overtime hours earlier in the year: a CCNL whose overtime "
+        "rate rises past yearly thresholds pays the first tier, with the "
+        "provisional issue overtime_tier_not_applied"
+    ),
     "OvertimeEvent.in_periodic_shift": requires_fact(
         "overtime",
         "event.in_periodic_shift",

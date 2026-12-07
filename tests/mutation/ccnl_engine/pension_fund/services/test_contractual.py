@@ -165,8 +165,8 @@ def test_extra_month_run_owes_none() -> None:
     assert _entry(december, "pension_fund_employer") == Decimal("6.80")
 
 
-def test_a_partial_month_without_a_rule_stays_open() -> None:
-    """Previambiente rules no partial month: the limitation stays open."""
+def test_a_partial_month_owes_the_whole_previambiente_amount() -> None:
+    """Art. 65 cc. 11 and 13: 10 + 5 in full, by maintainer decision."""
     employment = Employment(
         ccnl_id="igiene-ambientale-utilitalia",
         level_code="D1",
@@ -178,9 +178,10 @@ def test_a_partial_month_without_a_rule_stays_open() -> None:
     result = regular_period(
         employment=employment, month=3, current_year=employment_only()
     )
-    assert "igiene-ambientale-utilitalia/contractual_fund_partial" in {
+    assert "igiene-ambientale-utilitalia/contractual_fund_partial" not in {
         limitation.id for limitation in result.assurance.limitations
     }
+    assert _entry(result, "pension_fund_employer") == Decimal("15.00")
 
 
 def test_part_time_with_a_rule_is_not_open() -> None:

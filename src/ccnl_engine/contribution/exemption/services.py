@@ -39,6 +39,9 @@ from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.fund.solidarity.services import (
     EMPLOYER_COMPONENT as SOLIDARITY_EMPLOYER,
 )
+from ccnl_engine.fund.solidarity.services import (
+    FIXED_COMPONENT as SOLIDARITY_FIXED,
+)
 from ccnl_engine.leave.services import part_time_ratio
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.run.types import RunKind
@@ -201,8 +204,8 @@ def with_exemption(
     amounts = {c.name: c for c in breakdown.components}
     ordinary = amounts.get("non_ivs_employer")
     base = _ZERO if ordinary is None else ordinary.base
-    fund = amounts.get(SOLIDARITY_EMPLOYER)
-    outside = money(base * excluded) + (_ZERO if fund is None else fund.amount)
+    funds = (amounts.get(name) for name in (SOLIDARITY_EMPLOYER, SOLIDARITY_FIXED))
+    outside = money(base * excluded) + sum((f.amount for f in funds if f), _ZERO)
     eligible = max(_ZERO, breakdown.employer - outside)
     amount = min(money(eligible * run.share), run.cap, breakdown.employer)
     if not amount:

@@ -82,19 +82,23 @@ def test_a_year_of_an_earlier_employment_opened_from_nothing_blocks_every_run() 
 
 
 def test_a_month_without_pay_tables_blocks_the_year_once() -> None:
-    """Igiene Ambientale tables start in February 2026: January is left out.
+    """Università tecnologi tables start on 25 February 2026: two months out.
 
-    The year reports January once as not computed; the later runs do not
-    each report it again as missing history.
+    January and February are left out.  The year reports each of them once
+    as not computed; the later runs do not report them again as missing
+    history.
     """
     employment = replace(
         CONCIA_D2,
         category=None,
-        ccnl_id="igiene-ambientale-utilitalia",
-        level_code="D1",
+        ccnl_id="universita-tecnologi-aran",
+        level_code="TECNOLOGO",
     )
     year = _ENGINE.calculate_competence_year(competence_year(employment=employment))
 
-    assert [str(u.payment.run_id) for u in year.uncovered_runs] == ["2026-01-regular"]
+    assert [str(u.payment.run_id) for u in year.uncovered_runs] == [
+        "2026-01-regular",
+        "2026-02-regular",
+    ]
     assert not any(_misses_history(result) for result in year.period_results)
     assert {b.code for b in year.assurance.blockers} >= {BlockerCode.RUN_NOT_COMPUTED}

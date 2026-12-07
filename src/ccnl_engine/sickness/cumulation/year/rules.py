@@ -33,9 +33,11 @@ from functools import cached_property
 from typing import TYPE_CHECKING
 
 from ccnl_engine.sickness.comporto.models import window_of, window_of_illness
+from ccnl_engine.sickness.comporto.rules import excluded_days, for_worker, hospital_days
 from ccnl_engine.sickness.cumulation.rules import CcnlDay
-from ccnl_engine.sickness.cumulation.year.minimum import hospital_days, last_period
+from ccnl_engine.sickness.cumulation.year.minimum import last_period
 from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
+from ccnl_engine.sickness.short.rules import doubled_days
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -106,14 +108,18 @@ class YearTreatment:
 
         Returns:
             The days from the start of the window, less the days of the
-            hospital stays when the window leaves them out.
+            hospital stays when the window leaves them out and the days its
+            capped exclusions leave out.
         """
         episodes = (*self.earlier, self.episode)
         first = window.first_day(day, [e.started_on for e in episodes])
         days = self.days_from(first, day)
         if window.hospital_excluded:
             days -= sum(hospital_days(e, first, day) for e in episodes)
-        return days
+        doubled = doubled_days(
+            self.rules.short_absence_deductions, episodes, first, day
+        )
+        return days - excluded_days(window, episodes, first, day) + doubled
 
     @cached_property
     def _months(self) -> int:
@@ -123,11 +129,12 @@ class YearTreatment:
 
     @cached_property
     def window(self) -> ComportoWindow | None:
-        """Comporto window of the seniority (the first if unknown) and illness."""
+        """Comporto window of the seniority (first if unknown), illness, contract."""
         serious = bool(self.episode.serious_illness)
-        return window_of_illness(
+        window = window_of_illness(
             self.rules.comporto_windows, self._months, serious=serious
         )
+        return for_worker(window, self.worker)
 
     @cached_property
     def band(self) -> ComportoBand | None:

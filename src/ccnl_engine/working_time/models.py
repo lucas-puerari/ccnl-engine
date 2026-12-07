@@ -68,9 +68,8 @@ class OvertimeBand(BaseModel):
     * ``indennita_per_hour``: supplement = rate * hours (fixed EUR/hour).
     * ``indennita_per_shift``: supplement = rate * shift count (fixed EUR/shift).
 
-    ``applies_to_kinds`` lists the :class:`WorkKind` values this band covers.
-    ``hour_threshold_per_day`` / ``hour_threshold_per_week`` restrict the band
-    to the hours beyond them (straordinario, not supplementare).
+    ``applies_to_kinds`` lists its work kinds; ``hour_threshold_per_day`` /
+    ``_week`` / ``_year`` (overtime of the year) keep it to the hours beyond.
     ``required_context_kinds``, when non-empty, makes this a conditional band:
     it is only applied when ALL listed kinds also have non-zero declared hours.
     ``levels``, when non-empty, restricts the band to those level codes (a
@@ -98,6 +97,7 @@ class OvertimeBand(BaseModel):
     rate: TimeSeries
     hour_threshold_per_day: int | None = None
     hour_threshold_per_week: Decimal | None = None
+    hour_threshold_per_year: Decimal | None = None
     applies_to_kinds: tuple[WorkKind, ...]
     required_context_kinds: tuple[WorkKind, ...] = ()
     levels: tuple[str, ...] = ()
@@ -127,7 +127,8 @@ def _unconditional_keys(band: OvertimeBand) -> list[str]:
 
 
 def _has_threshold(band: OvertimeBand) -> bool:
-    return (band.hour_threshold_per_week, band.hour_threshold_per_day) != (None, None)
+    thresholds = (band.hour_threshold_per_week, band.hour_threshold_per_year)
+    return (*thresholds, band.hour_threshold_per_day) != (None, None, None)
 
 
 class WeekDivisor(BaseModel):

@@ -26,6 +26,9 @@ __all__ = [
     "PATRON_HOLIDAY",
     "PATRON_PERMITS",
     "PATRON_REPLACED",
+    "SHORT_APPLIED",
+    "SHORT_NOT_APPLIED",
+    "SHORT_SICKNESS",
     "EmployerOption",
     "check_declared",
 ]
@@ -38,9 +41,19 @@ PATRON_HOLIDAY = "holiday"
 #: Choice of :data:`PATRON_PERMITS`: paid permits replace the patron holiday.
 PATRON_REPLACED = "permits"
 
+#: The deductions on the short sickness events of a company whose yearly
+#: absence rate reached the threshold of the CCNL (Igiene ambientale art.
+#: 43 G: 4.7%).
+SHORT_SICKNESS = "short_sickness_deductions"
+#: Choice of :data:`SHORT_SICKNESS`: the deductions apply.
+SHORT_APPLIED = "applied"
+#: Choice of :data:`SHORT_SICKNESS`: the deductions do not apply.
+SHORT_NOT_APPLIED = "not_applied"
+
 #: The options the engine applies, with the choices it knows for each.
 KNOWN_OPTIONS: Mapping[str, frozenset[str]] = MappingProxyType({
     PATRON_PERMITS: frozenset({PATRON_HOLIDAY, PATRON_REPLACED}),
+    SHORT_SICKNESS: frozenset({SHORT_APPLIED, SHORT_NOT_APPLIED}),
 })
 
 
