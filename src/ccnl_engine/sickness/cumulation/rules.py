@@ -161,9 +161,8 @@ class CumulativeTreatment:
             The chain's earlier days plus the episode's; a window's sick days.
         """
         if self.cumulation.reset_after_days is None:
-            return ext.pay_count(
-                self, day, self.window_days(day, self.band.pay_window_months)
-            )
+            window = self.window_days(day, self.band.pay_window_months)
+            return ext.pay_count(self, day, window)
         if lim.pays_over_comporto(self.cumulation):
             return self.comporto_count(day)
         restart = self._hospital_restart(day)
