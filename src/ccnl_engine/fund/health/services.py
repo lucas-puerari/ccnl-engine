@@ -27,7 +27,12 @@ from ccnl_engine.decision.models import (
     CalculationStatus,
 )
 from ccnl_engine.extra_month.settlement.services import ExtraMonthSettlement
-from ccnl_engine.fund.health.rules import excluded, with_opt_ins, yearly_share
+from ccnl_engine.fund.health.rules import (
+    excluded,
+    fund_rate_base,
+    with_opt_ins,
+    yearly_share,
+)
 from ccnl_engine.ledger.models import AccountKind
 from ccnl_engine.pay_item.models import (
     EmployeeWithholdingItem,
@@ -205,13 +210,8 @@ def _monthly(
     """
     if amount is None:
         return _ZERO
-    day = ctx.contract.tctx.competence
-    paid, chain = ctx.chain.base, ctx.chain
-    named = (v for a, v in chain.allowances if a.code in fund.rate_allowances)
-    whole = fund.rate_base == "monthly_pay"
-    rate_base = paid + (
-        chain.seniority + chain.allowances_total if whole else sum(named, _ZERO)
-    )
+    day, paid = ctx.contract.tctx.competence, ctx.chain.base
+    rate_base = fund_rate_base(ctx, fund)
     full = ctx.contract.level.base_salary.value_at(day)
     fixed = _ZERO if amount.monthly is None else amount.monthly.value_at(day)
     if amount.annual is not None:

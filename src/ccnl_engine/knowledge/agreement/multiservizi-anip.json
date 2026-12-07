@@ -141,30 +141,14 @@
         }
       },
       {
-        "kind": "simplification",
-        "text": "OVERTIME AND NIGHT WORK (CNEL 105782 art. 38, p. 57): ordinary overtime hours use global pay, whereas percentage supplements use base pay (tabellare and contingenza). Holiday work attracts 50%; ordinary night work attracts 20% in rotating shifts or 30% otherwise. The four overtime bands, the ordinary holiday band and the two night bands use the printed rates, with a separate tabellare-plus-contingenza premium base. Night work on a holiday takes the 50% alone (night_holiday bands: the higher absorbs the lower). The engine does not compute the incidence of continuous night supplements on deferred pay (ferie, festività, 13a and 14a, TFR).",
-        "capability": "overtime",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "multiservizi_variable_time_premiums",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Account for continuous night premiums in deferred pay where applicable."
-        }
+        "kind": "info",
+        "text": "OVERTIME AND NIGHT WORK (CNEL 105782 art. 38, p. 57): ordinary overtime hours use global pay, whereas percentage supplements use base pay (tabellare and contingenza). Holiday work attracts 50%; ordinary night work attracts 20% in rotating shifts or 30% otherwise. The four overtime bands, the ordinary holiday band and the two night bands use the printed rates, with a separate tabellare-plus-contingenza premium base. Night work on a holiday takes the 50% alone (night_holiday bands: the higher absorbs the lower). Continuous night work ('Nei soli casi di prestazione notturna continuativa, la relativa maggiorazione dovrà essere computata nei seguenti istituti contrattuali: a) ferie; b) festività; c) 13a mensilità; d) 14a mensilità; e) TFR; f) indennità sostitutiva di preavviso; g) malattia e infortunio'): the worker on a recurring night schedule states its monthly premium as IndividualElement(code='notturno_continuativo', monthly=(tabellare + contingenza) / 173 x 20% or 30% x the night hours of the normal monthly schedule, absorbable=False, extra_months=True, tfr_relevant=True) and the run posts no night events for those scheduled hours; the engine then pays it in every month, in ferie and festività, in the sickness and injury top-up of global pay, in the extra months, the notice indemnity and the TFR, as the clause lists. Occasional night hours stay events, out of the deferred pay. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): a recurring rotation including nights counts as continuous.",
+        "capability": "overtime"
       },
       {
-        "kind": "simplification",
-        "text": "PART-TIME SUPPLEMENTS (CNEL 139292 art. 33): supplementary hours and elastic clauses have distinct rates and eligibility. OT_SUPPLEMENTARE covers additional hours at ordinary global hourly pay plus 28% of tabellare and contingenza. The engine does not defer the 28% to the following month or include its incidence in indirect and deferred pay including TFR; it does not route the distinct elastic-clause hours, enforce part-time eligibility or the full-time ceiling.",
-        "capability": "overtime",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "multiservizi_part_time_supplements",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Route elastic clauses separately (10% on global pay for shifted hours, plus 1.5% for additional hours); enforce part-time eligibility and the full-time ceiling, next-month settlement and incidence on deferred pay including TFR."
-        }
+        "kind": "info",
+        "text": "PART-TIME (CNEL 139292 art. 33, pp. 16-17): supplementary hours (OT_SUPPLEMENTARE) are the ordinary global hour plus 28% of the retribuzione base, which is itself the conventional incidence on the indirect and deferred pay and the TFR, so nothing more enters them; the 28% is paid the month after the hours, so the caller posts the event in that month's run. Hours moved under an elastic (ex flexible) clause take 10% of the global hourly pay (OT_CLAUSOLA_FLESSIBILE, OvertimeKind.ELASTIC_PLACEMENT, premium only); hours added under an elastic clause take the supplementary treatment plus 1.5% (OT_CLAUSOLA_ELASTICA, ELASTIC_INCREASE, 29.5% of base pay). In a vertical part time the hours beyond the assigned daily hours are overtime of art. 38 (OvertimeKind by time of day). The written pact, the 48-hour notice and the full-time ceiling are facts of the request: the caller posts only the hours of a valid clause within the full time.",
+        "capability": "overtime"
       },
       {
         "kind": "info",
@@ -227,79 +211,40 @@
       },
       {
         "kind": "info",
-        "text": "Seniority, impiegati: biennial scatti of 6.25% of the tabellare in force when each scatto matures plus the contingenza at 1/8/1983 (EUR 279.60), at most 8 and up to 50% of tabellare + 279.60 (art. 22, CNEL 105782 p. 41). A matured scatto keeps its amount: it is not recomputed at later tranches. Levels 5, 6, 7 and Q have derived 2021-2025 amounts; levels 2-4 have no current scatto series. For an identified impiegato, declare EarnedIncrements for amounts matured before the run, including before a promotion. Otherwise the engine reprices matured scatti at the run date. Declared in multiservizi_seniority_maturation."
+        "text": "SENIORITY (CNEL 105782 art. 22, pp. 41-42, 90): operai at levels 1-6 take one sector quota after four years (by declared category at mixed levels); impiegati up to eight biennial scatti of 6.25% of the tabellare 'in vigore al momento della maturazione dello scatto' plus EUR 279.60, each priced at the amount of the month it started (seniority_increments.priced_at_maturation) and kept at later tranches; on a promotion (SeniorityFact.promotion) the matured scatti keep the amount of the level of origin (on_promotion.kept_fixed), read at the run date: a scatto repriced by a later tranche of the old level is paid the higher amount (worker-favourable), and a worker paid less states EarnedIncrements. A scatto matured before July 2021 takes the July 2021 amount, the first of the series; a worker paid less states it through EarnedIncrements. The 50% ceiling cannot bind: eight scatti of 6.25% are 50%, each priced on a tabellare no higher than the current one. The impiegati scatti of levels 2-4 are those of the appendix signed on 8 June 2021 (PDF p. 85); its July 2025 column is provisional under art. 73 (anip_ipca_consuntivo). Recognised sector service across contract changes is SeniorityFact.",
+        "capability": "seniority"
       },
       {
         "kind": "info",
-        "text": "Seniority, operai: one fixed sector amount after four years (art. 22, CNEL 105782 pp. 41-42; table p. 90), now routed by declared worker category at levels 1-6, including level 5 EUR 66.77 and level 6 EUR 82.99. Sector seniority continuity across employers must be stated as recognised service. Declared in multiservizi_seniority_maturation."
-      },
-      {
-        "kind": "simplification",
-        "text": "SENIORITY (CNEL 105782 art. 22, pp. 41-42, 90): Category-specific amounts now pay operai at levels 1-6 after four years (including levels 5 and 6), with at most one quota; levels 5-7 and Q pay impiegati up to eight biennial scatti. The impiegati scatti of levels 2-4 come from the appendix of the text signed on 8 June 2021 (PDF p. 85, https://www.filcams.cgil.it/GetMedia.aspx?id=7bef7b20933046cdac04bba6babe5cc5&s=0, sha256 ca01d1213d006e18f2955501a333393f548b4398fac85ff37837510ae664593f); its 1 July 2025 column is marked 'PROVVISORIO AI SENSI DELL'ART.73'. Without an EarnedIncrements worker fact, matured scatti are still repriced at the run date, including after promotion; the 50% ceiling of tabellare plus EUR 279.60 is not enforced. The worker must supply recognised sector service across contract changes and the correct category at mixed levels.",
-        "capability": "seniority",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "multiservizi_seniority_maturation",
-          "applies_when": {
-            "trigger": "run"
-          },
-          "remediation": "Supply earned amounts and recognised sector service from worker records, and implement automatic maturation-date pricing and the 50% ceiling; confirm the provisional July 2025 column."
-        }
-      },
-      {
-        "kind": "simplification",
-        "text": "SICKNESS (CNEL 139292 art. 51, pp. 22-24): category routing, the 100% net-global-pay operai band through day 180, the 50% band through day 270, the impiegati 100% first five months and 50% next seven months, and the rolling 36-month comporto are represented. The operai 50% band of days 181-270 is of the gross global pay (gross_basis). Remaining: impiegati pay is stipendio plus contingenza, while the engine uses global pay. The operai first working day and the impiegati non-probation and serious-fault conditions are not represented. The clause does not state a daily gross/net conversion or an amount for the excluded pay components.",
-        "capability": "sickness",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "multiservizi_sickness_by_category_and_basis",
-          "applies_when": {
-            "trigger": "run"
-          },
-          "remediation": "Apply gross rather than net basis to operai days 181-270, restrict impiegati pay to stipendio plus contingenza, and respect the first-working-day and eligibility conditions; use the worker's actual category at mixed-category levels."
-        }
+        "text": "SICKNESS (CNEL 139292 art. 51, pp. 22-24): operai 100% of the net global pay from the first day to day 180 and 50% of the gross global pay to day 270 (gross_basis); impiegati non in prova (after_probation) 100% for five months and 50% for seven; rolling comporto of 12 months in 36. The impiegati base 'dell'intera retribuzione (stipendio e contingenza)' is read as the whole pay, the parenthesis naming its main items: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading). The operai 'primo giorno lavorativo di assenza' is the first sick day the engine pays. The impiegati integration is not due for an illness from 'eventi gravemente colposi imputabili all'impiegato': a rare finding of the employer, which the run does not presume (worker-favourable); the INPS indemnity stays due in any case.",
+        "capability": "sickness"
       },
       {
         "kind": "info",
-        "text": "Apprenticeship: the 19 July 2012 agreement reproduced in the FILCAMS 2021 compiled CCNL, Allegato 8 pp. 119-123, applies from 20 July 2012. Its maximum terms are II 24, III-IV 30 and V-VII 36 months; the first half is paid two ordinary levels below the destination, the second half one below, except destination II at level I throughout. Parametric positions are skipped. The track models the maximum term; shorter individual terms, qualification-based reductions and extensions after prolonged absence require individual inputs and are not configured."
+        "text": "APPRENTICESHIP (Allegato 8, accordo 19 luglio 2012, pp. 119-123 of the 2021 compiled CCNL): the tracks describe the printed maximum terms (term_months 24, 30, 30, 36, 36, 36). A contract that states a shorter term (Apprentice.programme_months: 6 months less with a relevant diploma, 12 with a relevant degree, destinations V-VII; both titles 18 months less, maintainer decision of 2026-12-07, general criterion: worker-favourable reading) moves the halves with it: months_elapsed scales to the printed term. An absence over 30 days extends the term by its length: Apprentice.months_elapsed counts the months of service, so the absence does not advance the track.",
+        "capability": "base_salary"
+      },
+      {
+        "kind": "info",
+        "text": "COMPLEMENTARY PENSION (CNEL 105782 art. 54, pp. 69-70): the frozen 1 January 2001 tabellare and contingenza bases, 1% employer and member shares and twelve monthly payments for the enrolled workers. The fund follows the employer association (Previambiente for FISE, Fondapi for CONFAPI, Cooperlavoro for cooperatives, the worker's choice otherwise) and a fixed-term worker joins at six months of work cumulated in the calendar year: both are facts of the enrolment, so the PensionFundEnrolment the caller states (fund and start) is the membership the run pays, and NoPensionFund a worker not (yet) a member. ASIM and ONBSI are addressed by the separate health_and_bilateral_funds note.",
+        "capability": "pension_fund_contribution"
+      },
+      {
+        "kind": "info",
+        "text": "VARIABLE ALLOWANCES (CNEL 105782 arts. 22 and 24, pp. 42-44): cash handling 3% of the tabellare (role maneggio_denaro); collection 5% of the retribuzione base, tabellare plus contingenza (role riscossione, COLLECTION); the hourly duties of a worker assigned to them as monthly amounts on 173 hours: slag removal EUR 0.05 (rimozione_scorie), industrial departments EUR 0.036 (reparti_industriali), controlled radioactive areas EUR 0.12 (zone_radioattive), underground or covered metro EUR 0.03 (sottosuolo, not cumulative). The EDAR of the 2007 CCNL kept ad personam by the workers in service on 31 May 2011 is a historical cohort: the caller states it as IndividualElement(code='edar', absorbable=False, extra_months=True, tfr_relevant=True) and drops it from the month of the first scatto after 31 May 2011 (impiegati) or of the four years of sector seniority (operai). The mezzi di locomozione, alta montagna, lontananza and aeroportuale allowances are set by territorial agreements.",
+        "capability": "base_salary"
       },
       {
         "kind": "simplification",
-        "text": "APPRENTICESHIP (Allegato 8 of the 2021 compiled CCNL, reproducing the 19 July 2012 agreement): the tracks use the printed maximum duration. For destinations V-VII a relevant diploma shortens the term by 6 months and a relevant degree by 12 months; absence over 30 days extends the term by the absence duration. Individual term adjustments are not represented by the maximum-term tracks.",
+        "text": "HARDSHIP ALLOWANCE (CNEL 105782 art. 24, p. 43): 'Per ogni giornata in cui i lavoratori effettuino le pulizie con l’impiego di bilancino o ponte o di scala aerea o cosiddetta romana, sarà corrisposta una speciale indennità nella misura del 15% della retribuzione tabellare.' The base of a day is not settled: 15% of the daily tabellare (art. 19: monthly over 22 or 26) or 15% of the monthly tabellare for each day. The engine does not pay it.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
-          "variant": "multiservizi_apprenticeship_destinations",
-          "applies_when": {
-            "trigger": "run"
-          },
-          "remediation": "Supply the individually agreed term and qualification or absence details before applying a shortened or extended progression; the tracks encode only the printed maximum terms."
-        }
-      },
-      {
-        "kind": "simplification",
-        "text": "COMPLEMENTARY PENSION (CNEL 105782 art. 54, pp. 69-70): The frozen 1 January 2001 tabellare and contingenza bases, 1% employer and member shares and twelve monthly payments are modelled for enrolled workers. Fund eligibility still depends on the employer association (Previambiente for FISE, Fondapi for CONFAPI, Cooperlavoro for cooperatives, with a choice for non-affiliated employers); fixed-term membership requires six months of work within the calendar year. These eligibility facts are not established by the enrolment alone. ASIM and ONBSI are addressed by the separate health_and_bilateral_funds limitation.",
-        "capability": "pension_fund_contribution",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "multiservizi_pension_membership_eligibility",
-          "applies_when": {
-            "trigger": "run"
-          },
-          "remediation": "Verify the employer association and accumulated calendar-year fixed-term work before accepting the caller-selected fund and enrolment. No eligibility is inferred from the level or the fund code."
-        }
-      },
-      {
-        "kind": "simplification",
-        "text": "VARIABLE ALLOWANCES (CNEL 105782 arts. 22 and 24): the 3% tabellare cash-handling allowance is modeled for a caller-stated role normally handling money with liability for errors. Hardship requires qualifying daily cleaning events and the correct daily tabellare base; collection requires qualifying collections above EUR 4.65 and a 5% retribuzione base; the hourly cleaning allowances require actual duty hours and non-cumulation where applicable. Personal EDAR retained under art. 22 requires an individual amount and absorption at the next qualifying seniority increment. No unsupported amounts or event counts are inferred.",
-        "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "multiservizi_duty_allowances_and_edar",
+          "variant": "multiservizi_hardship_allowance",
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Route qualifying hardship days, collection events and hourly duty hours to their distinct bases; track individual EDAR and its absorption at the next qualifying increment. The cash-handling role supplement is modeled."
+          "remediation": "Settle the base of the day (daily tabellare per art. 19 or monthly tabellare) and route the qualifying days to it."
         }
       }
     ]
@@ -682,7 +627,7 @@
           "quote": "Gli impiegati per l’anzianità di servizio maturata presso una stessa impresa hanno diritto, per ogni biennio di anzianità di servizio, a una maggiorazione del 6,25% calcolata sulla retribuzione tabellare del livello di appartenenza in vigore al momento della maturazione dello scatto e sull’indennità di contingenza all’1.8.83 (€ 279,60).\nNel caso di passaggio di livello il dipendente mantiene l’importo in cifra degli aumenti maturati nel livello di provenienza.\nL’anzianità forfettaria di settore non sarà corrisposta per i primi quattro anni di anzianità nel settore.\n6°                € 82,99\n5°                € 66,77\n4°                € 63,15\n3°                € 58,18\n2°                € 54,39\n1°                € 51,02\n\nParametro 115 € 55,50\nParametro 125 € 62,59"
         },
         "transformation": "Route the printed fixed sector amounts to operai at levels 1-6 with one quota after four years. Retain the existing derived impiegati scatto series at levels 5-7 and Q: 6.25% x (tabellare of CNEL 139292 pp. 32-34 + EUR 279.60). At mixed levels with no current impiegato series, pay no unverified amount.",
-        "note": "The operaio amounts printed on CNEL 105782 p. 90 are EUR 51.02 (1), 54.39 (2), 55.50 (parameter 115), 58.18 (3), 62.59 (parameter 125), 63.15 (4), 66.77 (5), and 82.99 (6). The impiegato series for levels 5-7 and Q derive from the later renewal tables. EarnedIncrements can preserve a stated accrued balance, but automatic maturation-date pricing and the ceiling remain limited; the impiegato amounts of levels 2-4 are those of the 2021 appendix (PDF p. 85), the July 2025 column provisional.",
+        "note": "The operaio amounts printed on CNEL 105782 p. 90 are EUR 51.02 (1), 54.39 (2), 55.50 (parameter 115), 58.18 (3), 62.59 (parameter 125), 63.15 (4), 66.77 (5), and 82.99 (6). The impiegato series for levels 5-7 and Q derive from the later renewal tables; those of levels 2-4 are the 2021 appendix (PDF p. 85), the July 2025 column provisional (anip_ipca_consuntivo). Each scatto is priced at the amount in force in the month it started (priced_at_maturation: 'in vigore al momento della maturazione dello scatto') and keeps it at later tranches; a scatto matured before July 2021 takes the July 2021 amount. The 50% ceiling of art. 22 cannot bind: eight scatti of 6.25% are 50%, each priced on a tabellare no higher than the current one.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -726,6 +671,37 @@
             }
           }
         ]
+      },
+      "priced_at_maturation": true,
+      "on_promotion": {
+        "at_next_increment": false,
+        "kept_fixed": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-k511-105782",
+              "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+              "kind": "cnel",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+              "published_on": "2011-05-31",
+              "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+            },
+            "page": "41",
+            "section": "Art. 22, scatti biennali per impiegati",
+            "quote": "Nel caso di passaggio di livello il dipendente mantiene l’importo in cifra degli aumenti maturati nel livello di provenienza."
+          },
+          "transformation": "On a promotion (SeniorityFact.promotion) the scatti matured keep the amounts of the level of origin; the later ones take the new level's (kept_fixed).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-07T15:00:00Z",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-07T15:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+          }
+        }
       }
     },
     "accrual_rule": {
@@ -2523,6 +2499,211 @@
               "verified_by": "claude-opus-5-5"
             }
           }
+        },
+        {
+          "code": "COLLECTION",
+          "description": "Collection allowance for staff normally collecting bills and invoices above EUR 4.65 with responsibility",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "riscossione",
+          "percentage_rate": "0.05",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "43",
+              "section": "Art. 24, indennità per maneggio denaro, second paragraph",
+              "quote": "Al personale normalmente incaricato della riscossione con responsabilità di bollette, fatture, note, eccetera, di importo complessivo superiore a € 4.65, sarà corrisposta un’indennità nella misura del 5% sulla retribuzione base."
+            },
+            "transformation": "5% of the retribuzione base, the tabellare plus the contingenza (art. 18: 'Per retribuzione base si intende la somma della retribuzione tabellare e della indennità di contingenza'), when the caller states the role riscossione; with maneggio_denaro too both are paid.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "SLAG_REMOVAL",
+          "description": "Blast-furnace slag and dust removal allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "8.65"
+              }
+            ]
+          },
+          "role": "rimozione_scorie",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "43",
+              "section": "Art. 24, indennità rimozione scorie e polverino altoforni",
+              "quote": "Ai lavoratori addetti alla pulizia per la rimozione delle scorie e del polverino degli alti forni, l’impresa corrisponderà un’indennità di € 0,05 per ogni ora di lavoro. [...] Queste due ultime indennità sono da considerarsi come elemento utile ai fini del calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie nonché della 13° mensilità e della 14° mensilità."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.05 x 173 = EUR 8.65, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "INDUSTRIAL_DEPARTMENTS",
+          "description": "Cleaning of industrial production departments allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "6.23"
+              }
+            ]
+          },
+          "role": "reparti_industriali",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "43",
+              "section": "Art. 24, indennità pulizia reparti lavorazioni industriali",
+              "quote": "Ai lavoratori addetti alla pulizia dei soli reparti industriali destinati alle lavorazioni, l’impresa corrisponderà un’indennità di € 0,036 per ogni ora di lavoro. Queste due ultime indennità sono da considerarsi come elemento utile ai fini del calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie nonché della 13° mensilità e della 14° mensilità."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.036 x 173 = EUR 6.23, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "RADIOACTIVE_AREAS",
+          "description": "Cleaning of controlled radioactive areas allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "20.76"
+              }
+            ]
+          },
+          "role": "zone_radioattive",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "44",
+              "section": "Art. 24, indennità pulizia ambienti radioattivi",
+              "quote": "Al personale professionalmente esposto ai pericoli di radiazioni (Alfa - Beta - Gamma - Raggi X) sarà corrisposta un’indennità di € 0,12 per ogni ora di lavoro prestata in specifiche zone controllate (Reattori nucleari in funzione - trattamento radio - elementi, radioisotopi). Detta indennità è da considerarsi come elemento utile ai fini del calcolo del trattamento di festività, ferie, anzianità, 13° mensilità e 14° mensilità e indennità sostitutiva del preavviso."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.12 x 173 = EUR 20.76, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event. The text does not list the TFR, nor exclude it: art. 2120 c.c. counts it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "UNDERGROUND",
+          "description": "Underground or covered metro work allowance (not cumulative)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "5.19"
+              }
+            ]
+          },
+          "role": "sottosuolo",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "44",
+              "section": "Art. 24, indennità per lavori nel sottosuolo and precisazione a verbale",
+              "quote": "Ai lavoratori che effettuano prestazioni in cunicoli, canali, gallerie, locali sotterranei non ventilati, sarà corrisposta un’indennità di € 0,03 per ogni ora di lavoro, non cumulabile con altre analoghe indennità. [...] per i lavori effettuati nelle metropolitane in locali che si trovano al coperto sotto il livello stradale (stazioni, passaggi, etc.) verrà corrisposta al personale un’indennità oraria di € 0,03 non cumulabile con l’indennità per lavori nel sottosuolo."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.03 x 173 = EUR 5.19, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event. The underground and the covered metro amounts are the same EUR 0.03 and not cumulative: one role covers both.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
         }
       ],
       "category": "operaio",
@@ -2837,6 +3018,211 @@
               "verified_by": "claude-opus-5-5"
             }
           }
+        },
+        {
+          "code": "COLLECTION",
+          "description": "Collection allowance for staff normally collecting bills and invoices above EUR 4.65 with responsibility",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "riscossione",
+          "percentage_rate": "0.05",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "43",
+              "section": "Art. 24, indennità per maneggio denaro, second paragraph",
+              "quote": "Al personale normalmente incaricato della riscossione con responsabilità di bollette, fatture, note, eccetera, di importo complessivo superiore a € 4.65, sarà corrisposta un’indennità nella misura del 5% sulla retribuzione base."
+            },
+            "transformation": "5% of the retribuzione base, the tabellare plus the contingenza (art. 18: 'Per retribuzione base si intende la somma della retribuzione tabellare e della indennità di contingenza'), when the caller states the role riscossione; with maneggio_denaro too both are paid.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "SLAG_REMOVAL",
+          "description": "Blast-furnace slag and dust removal allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "8.65"
+              }
+            ]
+          },
+          "role": "rimozione_scorie",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "43",
+              "section": "Art. 24, indennità rimozione scorie e polverino altoforni",
+              "quote": "Ai lavoratori addetti alla pulizia per la rimozione delle scorie e del polverino degli alti forni, l’impresa corrisponderà un’indennità di € 0,05 per ogni ora di lavoro. [...] Queste due ultime indennità sono da considerarsi come elemento utile ai fini del calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie nonché della 13° mensilità e della 14° mensilità."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.05 x 173 = EUR 8.65, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "INDUSTRIAL_DEPARTMENTS",
+          "description": "Cleaning of industrial production departments allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "6.23"
+              }
+            ]
+          },
+          "role": "reparti_industriali",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "43",
+              "section": "Art. 24, indennità pulizia reparti lavorazioni industriali",
+              "quote": "Ai lavoratori addetti alla pulizia dei soli reparti industriali destinati alle lavorazioni, l’impresa corrisponderà un’indennità di € 0,036 per ogni ora di lavoro. Queste due ultime indennità sono da considerarsi come elemento utile ai fini del calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie nonché della 13° mensilità e della 14° mensilità."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.036 x 173 = EUR 6.23, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "RADIOACTIVE_AREAS",
+          "description": "Cleaning of controlled radioactive areas allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "20.76"
+              }
+            ]
+          },
+          "role": "zone_radioattive",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "44",
+              "section": "Art. 24, indennità pulizia ambienti radioattivi",
+              "quote": "Al personale professionalmente esposto ai pericoli di radiazioni (Alfa - Beta - Gamma - Raggi X) sarà corrisposta un’indennità di € 0,12 per ogni ora di lavoro prestata in specifiche zone controllate (Reattori nucleari in funzione - trattamento radio - elementi, radioisotopi). Detta indennità è da considerarsi come elemento utile ai fini del calcolo del trattamento di festività, ferie, anzianità, 13° mensilità e 14° mensilità e indennità sostitutiva del preavviso."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.12 x 173 = EUR 20.76, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event. The text does not list the TFR, nor exclude it: art. 2120 c.c. counts it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "UNDERGROUND",
+          "description": "Underground or covered metro work allowance (not cumulative)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "5.19"
+              }
+            ]
+          },
+          "role": "sottosuolo",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "44",
+              "section": "Art. 24, indennità per lavori nel sottosuolo and precisazione a verbale",
+              "quote": "Ai lavoratori che effettuano prestazioni in cunicoli, canali, gallerie, locali sotterranei non ventilati, sarà corrisposta un’indennità di € 0,03 per ogni ora di lavoro, non cumulabile con altre analoghe indennità. [...] per i lavori effettuati nelle metropolitane in locali che si trovano al coperto sotto il livello stradale (stazioni, passaggi, etc.) verrà corrisposta al personale un’indennità oraria di € 0,03 non cumulabile con l’indennità per lavori nel sottosuolo."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.03 x 173 = EUR 5.19, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event. The underground and the covered metro amounts are the same EUR 0.03 and not cumulative: one role covers both.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
         }
       ],
       "category": "operaio",
@@ -2855,7 +3241,7 @@
           "section": "Art. 10 Inquadramento, declaratorie",
           "quote": "Qualif.        esecutivi      comuni"
         },
-        "note": "Level 2 holds impiegati esecutivi AND operai comuni (Cat. Impiegati / Operai); JSON category 'operaio' fits only the operai. Matters for seniority (art. 22) and sickness (art. 51). The file keeps one category per level: declared in multiservizi_seniority_maturation and multiservizi_sickness_by_category_and_basis.",
+        "note": "Level 2 holds impiegati esecutivi AND operai comuni (Cat. Impiegati / Operai); JSON category 'operaio' fits only the operai. Matters for seniority (art. 22) and sickness (art. 51). The file keeps one category per level; a worker of the other category states it (Employment.category), which routes the seniority and the sickness.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -3142,6 +3528,211 @@
               "verification_status": "verified",
               "review_id": "2026-11-10-ai-multiservizi-cash",
               "verified_by": "claude-opus-5-5"
+            }
+          }
+        },
+        {
+          "code": "COLLECTION",
+          "description": "Collection allowance for staff normally collecting bills and invoices above EUR 4.65 with responsibility",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "riscossione",
+          "percentage_rate": "0.05",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "43",
+              "section": "Art. 24, indennità per maneggio denaro, second paragraph",
+              "quote": "Al personale normalmente incaricato della riscossione con responsabilità di bollette, fatture, note, eccetera, di importo complessivo superiore a € 4.65, sarà corrisposta un’indennità nella misura del 5% sulla retribuzione base."
+            },
+            "transformation": "5% of the retribuzione base, the tabellare plus the contingenza (art. 18: 'Per retribuzione base si intende la somma della retribuzione tabellare e della indennità di contingenza'), when the caller states the role riscossione; with maneggio_denaro too both are paid.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "SLAG_REMOVAL",
+          "description": "Blast-furnace slag and dust removal allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "8.65"
+              }
+            ]
+          },
+          "role": "rimozione_scorie",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "43",
+              "section": "Art. 24, indennità rimozione scorie e polverino altoforni",
+              "quote": "Ai lavoratori addetti alla pulizia per la rimozione delle scorie e del polverino degli alti forni, l’impresa corrisponderà un’indennità di € 0,05 per ogni ora di lavoro. [...] Queste due ultime indennità sono da considerarsi come elemento utile ai fini del calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie nonché della 13° mensilità e della 14° mensilità."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.05 x 173 = EUR 8.65, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "INDUSTRIAL_DEPARTMENTS",
+          "description": "Cleaning of industrial production departments allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "6.23"
+              }
+            ]
+          },
+          "role": "reparti_industriali",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "43",
+              "section": "Art. 24, indennità pulizia reparti lavorazioni industriali",
+              "quote": "Ai lavoratori addetti alla pulizia dei soli reparti industriali destinati alle lavorazioni, l’impresa corrisponderà un’indennità di € 0,036 per ogni ora di lavoro. Queste due ultime indennità sono da considerarsi come elemento utile ai fini del calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie nonché della 13° mensilità e della 14° mensilità."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.036 x 173 = EUR 6.23, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "RADIOACTIVE_AREAS",
+          "description": "Cleaning of controlled radioactive areas allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "20.76"
+              }
+            ]
+          },
+          "role": "zone_radioattive",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "44",
+              "section": "Art. 24, indennità pulizia ambienti radioattivi",
+              "quote": "Al personale professionalmente esposto ai pericoli di radiazioni (Alfa - Beta - Gamma - Raggi X) sarà corrisposta un’indennità di € 0,12 per ogni ora di lavoro prestata in specifiche zone controllate (Reattori nucleari in funzione - trattamento radio - elementi, radioisotopi). Detta indennità è da considerarsi come elemento utile ai fini del calcolo del trattamento di festività, ferie, anzianità, 13° mensilità e 14° mensilità e indennità sostitutiva del preavviso."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.12 x 173 = EUR 20.76, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event. The text does not list the TFR, nor exclude it: art. 2120 c.c. counts it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "UNDERGROUND",
+          "description": "Underground or covered metro work allowance (not cumulative)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "5.19"
+              }
+            ]
+          },
+          "role": "sottosuolo",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "44",
+              "section": "Art. 24, indennità per lavori nel sottosuolo and precisazione a verbale",
+              "quote": "Ai lavoratori che effettuano prestazioni in cunicoli, canali, gallerie, locali sotterranei non ventilati, sarà corrisposta un’indennità di € 0,03 per ogni ora di lavoro, non cumulabile con altre analoghe indennità. [...] per i lavori effettuati nelle metropolitane in locali che si trovano al coperto sotto il livello stradale (stazioni, passaggi, etc.) verrà corrisposta al personale un’indennità oraria di € 0,03 non cumulabile con l’indennità per lavori nel sottosuolo."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.03 x 173 = EUR 5.19, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event. The underground and the covered metro amounts are the same EUR 0.03 and not cumulative: one role covers both.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
           }
         }
@@ -3458,6 +4049,211 @@
               "verified_by": "claude-opus-5-5"
             }
           }
+        },
+        {
+          "code": "COLLECTION",
+          "description": "Collection allowance for staff normally collecting bills and invoices above EUR 4.65 with responsibility",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "riscossione",
+          "percentage_rate": "0.05",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "43",
+              "section": "Art. 24, indennità per maneggio denaro, second paragraph",
+              "quote": "Al personale normalmente incaricato della riscossione con responsabilità di bollette, fatture, note, eccetera, di importo complessivo superiore a € 4.65, sarà corrisposta un’indennità nella misura del 5% sulla retribuzione base."
+            },
+            "transformation": "5% of the retribuzione base, the tabellare plus the contingenza (art. 18: 'Per retribuzione base si intende la somma della retribuzione tabellare e della indennità di contingenza'), when the caller states the role riscossione; with maneggio_denaro too both are paid.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "SLAG_REMOVAL",
+          "description": "Blast-furnace slag and dust removal allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "8.65"
+              }
+            ]
+          },
+          "role": "rimozione_scorie",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "43",
+              "section": "Art. 24, indennità rimozione scorie e polverino altoforni",
+              "quote": "Ai lavoratori addetti alla pulizia per la rimozione delle scorie e del polverino degli alti forni, l’impresa corrisponderà un’indennità di € 0,05 per ogni ora di lavoro. [...] Queste due ultime indennità sono da considerarsi come elemento utile ai fini del calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie nonché della 13° mensilità e della 14° mensilità."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.05 x 173 = EUR 8.65, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "INDUSTRIAL_DEPARTMENTS",
+          "description": "Cleaning of industrial production departments allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "6.23"
+              }
+            ]
+          },
+          "role": "reparti_industriali",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "43",
+              "section": "Art. 24, indennità pulizia reparti lavorazioni industriali",
+              "quote": "Ai lavoratori addetti alla pulizia dei soli reparti industriali destinati alle lavorazioni, l’impresa corrisponderà un’indennità di € 0,036 per ogni ora di lavoro. Queste due ultime indennità sono da considerarsi come elemento utile ai fini del calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie nonché della 13° mensilità e della 14° mensilità."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.036 x 173 = EUR 6.23, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "RADIOACTIVE_AREAS",
+          "description": "Cleaning of controlled radioactive areas allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "20.76"
+              }
+            ]
+          },
+          "role": "zone_radioattive",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "44",
+              "section": "Art. 24, indennità pulizia ambienti radioattivi",
+              "quote": "Al personale professionalmente esposto ai pericoli di radiazioni (Alfa - Beta - Gamma - Raggi X) sarà corrisposta un’indennità di € 0,12 per ogni ora di lavoro prestata in specifiche zone controllate (Reattori nucleari in funzione - trattamento radio - elementi, radioisotopi). Detta indennità è da considerarsi come elemento utile ai fini del calcolo del trattamento di festività, ferie, anzianità, 13° mensilità e 14° mensilità e indennità sostitutiva del preavviso."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.12 x 173 = EUR 20.76, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event. The text does not list the TFR, nor exclude it: art. 2120 c.c. counts it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "UNDERGROUND",
+          "description": "Underground or covered metro work allowance (not cumulative)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "5.19"
+              }
+            ]
+          },
+          "role": "sottosuolo",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "44",
+              "section": "Art. 24, indennità per lavori nel sottosuolo and precisazione a verbale",
+              "quote": "Ai lavoratori che effettuano prestazioni in cunicoli, canali, gallerie, locali sotterranei non ventilati, sarà corrisposta un’indennità di € 0,03 per ogni ora di lavoro, non cumulabile con altre analoghe indennità. [...] per i lavori effettuati nelle metropolitane in locali che si trovano al coperto sotto il livello stradale (stazioni, passaggi, etc.) verrà corrisposta al personale un’indennità oraria di € 0,03 non cumulabile con l’indennità per lavori nel sottosuolo."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.03 x 173 = EUR 5.19, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event. The underground and the covered metro amounts are the same EUR 0.03 and not cumulative: one role covers both.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
         }
       ],
       "category": "operaio",
@@ -3476,7 +4272,7 @@
           "section": "Art. 10 Inquadramento, declaratorie",
           "quote": "Qualif.          esecutivi       qualificati"
         },
-        "note": "Level 3 holds impiegati esecutivi AND operai qualificati; JSON category 'operaio' covers only the operai. The file keeps one category per level: declared in multiservizi_seniority_maturation and multiservizi_sickness_by_category_and_basis.",
+        "note": "Level 3 holds impiegati esecutivi AND operai qualificati; JSON category 'operaio' covers only the operai. The file keeps one category per level; a worker of the other category states it (Employment.category), which routes the seniority and the sickness.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -3763,6 +4559,211 @@
               "verification_status": "verified",
               "review_id": "2026-11-10-ai-multiservizi-cash",
               "verified_by": "claude-opus-5-5"
+            }
+          }
+        },
+        {
+          "code": "COLLECTION",
+          "description": "Collection allowance for staff normally collecting bills and invoices above EUR 4.65 with responsibility",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "riscossione",
+          "percentage_rate": "0.05",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "43",
+              "section": "Art. 24, indennità per maneggio denaro, second paragraph",
+              "quote": "Al personale normalmente incaricato della riscossione con responsabilità di bollette, fatture, note, eccetera, di importo complessivo superiore a € 4.65, sarà corrisposta un’indennità nella misura del 5% sulla retribuzione base."
+            },
+            "transformation": "5% of the retribuzione base, the tabellare plus the contingenza (art. 18: 'Per retribuzione base si intende la somma della retribuzione tabellare e della indennità di contingenza'), when the caller states the role riscossione; with maneggio_denaro too both are paid.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "SLAG_REMOVAL",
+          "description": "Blast-furnace slag and dust removal allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "8.65"
+              }
+            ]
+          },
+          "role": "rimozione_scorie",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "43",
+              "section": "Art. 24, indennità rimozione scorie e polverino altoforni",
+              "quote": "Ai lavoratori addetti alla pulizia per la rimozione delle scorie e del polverino degli alti forni, l’impresa corrisponderà un’indennità di € 0,05 per ogni ora di lavoro. [...] Queste due ultime indennità sono da considerarsi come elemento utile ai fini del calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie nonché della 13° mensilità e della 14° mensilità."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.05 x 173 = EUR 8.65, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "INDUSTRIAL_DEPARTMENTS",
+          "description": "Cleaning of industrial production departments allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "6.23"
+              }
+            ]
+          },
+          "role": "reparti_industriali",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "43",
+              "section": "Art. 24, indennità pulizia reparti lavorazioni industriali",
+              "quote": "Ai lavoratori addetti alla pulizia dei soli reparti industriali destinati alle lavorazioni, l’impresa corrisponderà un’indennità di € 0,036 per ogni ora di lavoro. Queste due ultime indennità sono da considerarsi come elemento utile ai fini del calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie nonché della 13° mensilità e della 14° mensilità."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.036 x 173 = EUR 6.23, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "RADIOACTIVE_AREAS",
+          "description": "Cleaning of controlled radioactive areas allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "20.76"
+              }
+            ]
+          },
+          "role": "zone_radioattive",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "44",
+              "section": "Art. 24, indennità pulizia ambienti radioattivi",
+              "quote": "Al personale professionalmente esposto ai pericoli di radiazioni (Alfa - Beta - Gamma - Raggi X) sarà corrisposta un’indennità di € 0,12 per ogni ora di lavoro prestata in specifiche zone controllate (Reattori nucleari in funzione - trattamento radio - elementi, radioisotopi). Detta indennità è da considerarsi come elemento utile ai fini del calcolo del trattamento di festività, ferie, anzianità, 13° mensilità e 14° mensilità e indennità sostitutiva del preavviso."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.12 x 173 = EUR 20.76, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event. The text does not list the TFR, nor exclude it: art. 2120 c.c. counts it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "UNDERGROUND",
+          "description": "Underground or covered metro work allowance (not cumulative)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "5.19"
+              }
+            ]
+          },
+          "role": "sottosuolo",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "44",
+              "section": "Art. 24, indennità per lavori nel sottosuolo and precisazione a verbale",
+              "quote": "Ai lavoratori che effettuano prestazioni in cunicoli, canali, gallerie, locali sotterranei non ventilati, sarà corrisposta un’indennità di € 0,03 per ogni ora di lavoro, non cumulabile con altre analoghe indennità. [...] per i lavori effettuati nelle metropolitane in locali che si trovano al coperto sotto il livello stradale (stazioni, passaggi, etc.) verrà corrisposta al personale un’indennità oraria di € 0,03 non cumulabile con l’indennità per lavori nel sottosuolo."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.03 x 173 = EUR 5.19, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event. The underground and the covered metro amounts are the same EUR 0.03 and not cumulative: one role covers both.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
           }
         }
@@ -4079,6 +5080,211 @@
               "verified_by": "claude-opus-5-5"
             }
           }
+        },
+        {
+          "code": "COLLECTION",
+          "description": "Collection allowance for staff normally collecting bills and invoices above EUR 4.65 with responsibility",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "riscossione",
+          "percentage_rate": "0.05",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "43",
+              "section": "Art. 24, indennità per maneggio denaro, second paragraph",
+              "quote": "Al personale normalmente incaricato della riscossione con responsabilità di bollette, fatture, note, eccetera, di importo complessivo superiore a € 4.65, sarà corrisposta un’indennità nella misura del 5% sulla retribuzione base."
+            },
+            "transformation": "5% of the retribuzione base, the tabellare plus the contingenza (art. 18: 'Per retribuzione base si intende la somma della retribuzione tabellare e della indennità di contingenza'), when the caller states the role riscossione; with maneggio_denaro too both are paid.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "SLAG_REMOVAL",
+          "description": "Blast-furnace slag and dust removal allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "8.65"
+              }
+            ]
+          },
+          "role": "rimozione_scorie",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "43",
+              "section": "Art. 24, indennità rimozione scorie e polverino altoforni",
+              "quote": "Ai lavoratori addetti alla pulizia per la rimozione delle scorie e del polverino degli alti forni, l’impresa corrisponderà un’indennità di € 0,05 per ogni ora di lavoro. [...] Queste due ultime indennità sono da considerarsi come elemento utile ai fini del calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie nonché della 13° mensilità e della 14° mensilità."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.05 x 173 = EUR 8.65, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "INDUSTRIAL_DEPARTMENTS",
+          "description": "Cleaning of industrial production departments allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "6.23"
+              }
+            ]
+          },
+          "role": "reparti_industriali",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "43",
+              "section": "Art. 24, indennità pulizia reparti lavorazioni industriali",
+              "quote": "Ai lavoratori addetti alla pulizia dei soli reparti industriali destinati alle lavorazioni, l’impresa corrisponderà un’indennità di € 0,036 per ogni ora di lavoro. Queste due ultime indennità sono da considerarsi come elemento utile ai fini del calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie nonché della 13° mensilità e della 14° mensilità."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.036 x 173 = EUR 6.23, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "RADIOACTIVE_AREAS",
+          "description": "Cleaning of controlled radioactive areas allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "20.76"
+              }
+            ]
+          },
+          "role": "zone_radioattive",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "44",
+              "section": "Art. 24, indennità pulizia ambienti radioattivi",
+              "quote": "Al personale professionalmente esposto ai pericoli di radiazioni (Alfa - Beta - Gamma - Raggi X) sarà corrisposta un’indennità di € 0,12 per ogni ora di lavoro prestata in specifiche zone controllate (Reattori nucleari in funzione - trattamento radio - elementi, radioisotopi). Detta indennità è da considerarsi come elemento utile ai fini del calcolo del trattamento di festività, ferie, anzianità, 13° mensilità e 14° mensilità e indennità sostitutiva del preavviso."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.12 x 173 = EUR 20.76, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event. The text does not list the TFR, nor exclude it: art. 2120 c.c. counts it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "UNDERGROUND",
+          "description": "Underground or covered metro work allowance (not cumulative)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "5.19"
+              }
+            ]
+          },
+          "role": "sottosuolo",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "44",
+              "section": "Art. 24, indennità per lavori nel sottosuolo and precisazione a verbale",
+              "quote": "Ai lavoratori che effettuano prestazioni in cunicoli, canali, gallerie, locali sotterranei non ventilati, sarà corrisposta un’indennità di € 0,03 per ogni ora di lavoro, non cumulabile con altre analoghe indennità. [...] per i lavori effettuati nelle metropolitane in locali che si trovano al coperto sotto il livello stradale (stazioni, passaggi, etc.) verrà corrisposta al personale un’indennità oraria di € 0,03 non cumulabile con l’indennità per lavori nel sottosuolo."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.03 x 173 = EUR 5.19, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event. The underground and the covered metro amounts are the same EUR 0.03 and not cumulative: one role covers both.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
         }
       ],
       "category": "operaio",
@@ -4097,7 +5303,7 @@
           "section": "Art. 10 Inquadramento, declaratorie",
           "quote": "Qualif.          d'ordine        specializzati"
         },
-        "note": "Level 4 holds impiegati d'ordine AND operai specializzati; JSON category 'operaio' covers only the operai. The file keeps one category per level: declared in multiservizi_seniority_maturation and multiservizi_sickness_by_category_and_basis.",
+        "note": "Level 4 holds impiegati d'ordine AND operai specializzati; JSON category 'operaio' covers only the operai. The file keeps one category per level; a worker of the other category states it (Employment.category), which routes the seniority and the sickness.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -4391,6 +5597,211 @@
               "verified_by": "claude-opus-5-5"
             }
           }
+        },
+        {
+          "code": "COLLECTION",
+          "description": "Collection allowance for staff normally collecting bills and invoices above EUR 4.65 with responsibility",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "riscossione",
+          "percentage_rate": "0.05",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "43",
+              "section": "Art. 24, indennità per maneggio denaro, second paragraph",
+              "quote": "Al personale normalmente incaricato della riscossione con responsabilità di bollette, fatture, note, eccetera, di importo complessivo superiore a € 4.65, sarà corrisposta un’indennità nella misura del 5% sulla retribuzione base."
+            },
+            "transformation": "5% of the retribuzione base, the tabellare plus the contingenza (art. 18: 'Per retribuzione base si intende la somma della retribuzione tabellare e della indennità di contingenza'), when the caller states the role riscossione; with maneggio_denaro too both are paid.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "SLAG_REMOVAL",
+          "description": "Blast-furnace slag and dust removal allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "8.65"
+              }
+            ]
+          },
+          "role": "rimozione_scorie",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "43",
+              "section": "Art. 24, indennità rimozione scorie e polverino altoforni",
+              "quote": "Ai lavoratori addetti alla pulizia per la rimozione delle scorie e del polverino degli alti forni, l’impresa corrisponderà un’indennità di € 0,05 per ogni ora di lavoro. [...] Queste due ultime indennità sono da considerarsi come elemento utile ai fini del calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie nonché della 13° mensilità e della 14° mensilità."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.05 x 173 = EUR 8.65, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "INDUSTRIAL_DEPARTMENTS",
+          "description": "Cleaning of industrial production departments allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "6.23"
+              }
+            ]
+          },
+          "role": "reparti_industriali",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "43",
+              "section": "Art. 24, indennità pulizia reparti lavorazioni industriali",
+              "quote": "Ai lavoratori addetti alla pulizia dei soli reparti industriali destinati alle lavorazioni, l’impresa corrisponderà un’indennità di € 0,036 per ogni ora di lavoro. Queste due ultime indennità sono da considerarsi come elemento utile ai fini del calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie nonché della 13° mensilità e della 14° mensilità."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.036 x 173 = EUR 6.23, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "RADIOACTIVE_AREAS",
+          "description": "Cleaning of controlled radioactive areas allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "20.76"
+              }
+            ]
+          },
+          "role": "zone_radioattive",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "44",
+              "section": "Art. 24, indennità pulizia ambienti radioattivi",
+              "quote": "Al personale professionalmente esposto ai pericoli di radiazioni (Alfa - Beta - Gamma - Raggi X) sarà corrisposta un’indennità di € 0,12 per ogni ora di lavoro prestata in specifiche zone controllate (Reattori nucleari in funzione - trattamento radio - elementi, radioisotopi). Detta indennità è da considerarsi come elemento utile ai fini del calcolo del trattamento di festività, ferie, anzianità, 13° mensilità e 14° mensilità e indennità sostitutiva del preavviso."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.12 x 173 = EUR 20.76, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event. The text does not list the TFR, nor exclude it: art. 2120 c.c. counts it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "UNDERGROUND",
+          "description": "Underground or covered metro work allowance (not cumulative)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "5.19"
+              }
+            ]
+          },
+          "role": "sottosuolo",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "44",
+              "section": "Art. 24, indennità per lavori nel sottosuolo and precisazione a verbale",
+              "quote": "Ai lavoratori che effettuano prestazioni in cunicoli, canali, gallerie, locali sotterranei non ventilati, sarà corrisposta un’indennità di € 0,03 per ogni ora di lavoro, non cumulabile con altre analoghe indennità. [...] per i lavori effettuati nelle metropolitane in locali che si trovano al coperto sotto il livello stradale (stazioni, passaggi, etc.) verrà corrisposta al personale un’indennità oraria di € 0,03 non cumulabile con l’indennità per lavori nel sottosuolo."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.03 x 173 = EUR 5.19, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event. The underground and the covered metro amounts are the same EUR 0.03 and not cumulative: one role covers both.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
         }
       ],
       "category": "impiegato",
@@ -4409,7 +5820,7 @@
           "section": "Art. 10 Inquadramento, declaratorie",
           "quote": "Qualif.        di concetto    provetti"
         },
-        "note": "Level 5 holds impiegati di concetto AND operai provetti; JSON category 'impiegato' covers only the impiegati. The file keeps one category per level: declared in multiservizi_seniority_maturation and multiservizi_sickness_by_category_and_basis.",
+        "note": "Level 5 holds impiegati di concetto AND operai provetti; JSON category 'impiegato' covers only the impiegati. The file keeps one category per level; a worker of the other category states it (Employment.category), which routes the seniority and the sickness.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -4703,6 +6114,211 @@
               "verified_by": "claude-opus-5-5"
             }
           }
+        },
+        {
+          "code": "COLLECTION",
+          "description": "Collection allowance for staff normally collecting bills and invoices above EUR 4.65 with responsibility",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "riscossione",
+          "percentage_rate": "0.05",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "43",
+              "section": "Art. 24, indennità per maneggio denaro, second paragraph",
+              "quote": "Al personale normalmente incaricato della riscossione con responsabilità di bollette, fatture, note, eccetera, di importo complessivo superiore a € 4.65, sarà corrisposta un’indennità nella misura del 5% sulla retribuzione base."
+            },
+            "transformation": "5% of the retribuzione base, the tabellare plus the contingenza (art. 18: 'Per retribuzione base si intende la somma della retribuzione tabellare e della indennità di contingenza'), when the caller states the role riscossione; with maneggio_denaro too both are paid.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "SLAG_REMOVAL",
+          "description": "Blast-furnace slag and dust removal allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "8.65"
+              }
+            ]
+          },
+          "role": "rimozione_scorie",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "43",
+              "section": "Art. 24, indennità rimozione scorie e polverino altoforni",
+              "quote": "Ai lavoratori addetti alla pulizia per la rimozione delle scorie e del polverino degli alti forni, l’impresa corrisponderà un’indennità di € 0,05 per ogni ora di lavoro. [...] Queste due ultime indennità sono da considerarsi come elemento utile ai fini del calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie nonché della 13° mensilità e della 14° mensilità."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.05 x 173 = EUR 8.65, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "INDUSTRIAL_DEPARTMENTS",
+          "description": "Cleaning of industrial production departments allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "6.23"
+              }
+            ]
+          },
+          "role": "reparti_industriali",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "43",
+              "section": "Art. 24, indennità pulizia reparti lavorazioni industriali",
+              "quote": "Ai lavoratori addetti alla pulizia dei soli reparti industriali destinati alle lavorazioni, l’impresa corrisponderà un’indennità di € 0,036 per ogni ora di lavoro. Queste due ultime indennità sono da considerarsi come elemento utile ai fini del calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie nonché della 13° mensilità e della 14° mensilità."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.036 x 173 = EUR 6.23, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "RADIOACTIVE_AREAS",
+          "description": "Cleaning of controlled radioactive areas allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "20.76"
+              }
+            ]
+          },
+          "role": "zone_radioattive",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "44",
+              "section": "Art. 24, indennità pulizia ambienti radioattivi",
+              "quote": "Al personale professionalmente esposto ai pericoli di radiazioni (Alfa - Beta - Gamma - Raggi X) sarà corrisposta un’indennità di € 0,12 per ogni ora di lavoro prestata in specifiche zone controllate (Reattori nucleari in funzione - trattamento radio - elementi, radioisotopi). Detta indennità è da considerarsi come elemento utile ai fini del calcolo del trattamento di festività, ferie, anzianità, 13° mensilità e 14° mensilità e indennità sostitutiva del preavviso."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.12 x 173 = EUR 20.76, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event. The text does not list the TFR, nor exclude it: art. 2120 c.c. counts it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "UNDERGROUND",
+          "description": "Underground or covered metro work allowance (not cumulative)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "5.19"
+              }
+            ]
+          },
+          "role": "sottosuolo",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "44",
+              "section": "Art. 24, indennità per lavori nel sottosuolo and precisazione a verbale",
+              "quote": "Ai lavoratori che effettuano prestazioni in cunicoli, canali, gallerie, locali sotterranei non ventilati, sarà corrisposta un’indennità di € 0,03 per ogni ora di lavoro, non cumulabile con altre analoghe indennità. [...] per i lavori effettuati nelle metropolitane in locali che si trovano al coperto sotto il livello stradale (stazioni, passaggi, etc.) verrà corrisposta al personale un’indennità oraria di € 0,03 non cumulabile con l’indennità per lavori nel sottosuolo."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.03 x 173 = EUR 5.19, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event. The underground and the covered metro amounts are the same EUR 0.03 and not cumulative: one role covers both.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
         }
       ],
       "category": "impiegato",
@@ -4721,7 +6337,7 @@
           "section": "Art. 10 Inquadramento, declaratorie",
           "quote": "Cat.    Impiegati/Operai"
         },
-        "note": "Level 6 holds impiegati AND operai; JSON category 'impiegato' covers only the impiegati. The file keeps one category per level: declared in multiservizi_seniority_maturation and multiservizi_sickness_by_category_and_basis.",
+        "note": "Level 6 holds impiegati AND operai; JSON category 'impiegato' covers only the impiegati. The file keeps one category per level; a worker of the other category states it (Employment.category), which routes the seniority and the sickness.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -5013,6 +6629,211 @@
               "verification_status": "verified",
               "review_id": "2026-11-10-ai-multiservizi-cash",
               "verified_by": "claude-opus-5-5"
+            }
+          }
+        },
+        {
+          "code": "COLLECTION",
+          "description": "Collection allowance for staff normally collecting bills and invoices above EUR 4.65 with responsibility",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "riscossione",
+          "percentage_rate": "0.05",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "43",
+              "section": "Art. 24, indennità per maneggio denaro, second paragraph",
+              "quote": "Al personale normalmente incaricato della riscossione con responsabilità di bollette, fatture, note, eccetera, di importo complessivo superiore a € 4.65, sarà corrisposta un’indennità nella misura del 5% sulla retribuzione base."
+            },
+            "transformation": "5% of the retribuzione base, the tabellare plus the contingenza (art. 18: 'Per retribuzione base si intende la somma della retribuzione tabellare e della indennità di contingenza'), when the caller states the role riscossione; with maneggio_denaro too both are paid.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "SLAG_REMOVAL",
+          "description": "Blast-furnace slag and dust removal allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "8.65"
+              }
+            ]
+          },
+          "role": "rimozione_scorie",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "43",
+              "section": "Art. 24, indennità rimozione scorie e polverino altoforni",
+              "quote": "Ai lavoratori addetti alla pulizia per la rimozione delle scorie e del polverino degli alti forni, l’impresa corrisponderà un’indennità di € 0,05 per ogni ora di lavoro. [...] Queste due ultime indennità sono da considerarsi come elemento utile ai fini del calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie nonché della 13° mensilità e della 14° mensilità."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.05 x 173 = EUR 8.65, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "INDUSTRIAL_DEPARTMENTS",
+          "description": "Cleaning of industrial production departments allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "6.23"
+              }
+            ]
+          },
+          "role": "reparti_industriali",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "43",
+              "section": "Art. 24, indennità pulizia reparti lavorazioni industriali",
+              "quote": "Ai lavoratori addetti alla pulizia dei soli reparti industriali destinati alle lavorazioni, l’impresa corrisponderà un’indennità di € 0,036 per ogni ora di lavoro. Queste due ultime indennità sono da considerarsi come elemento utile ai fini del calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie nonché della 13° mensilità e della 14° mensilità."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.036 x 173 = EUR 6.23, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "RADIOACTIVE_AREAS",
+          "description": "Cleaning of controlled radioactive areas allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "20.76"
+              }
+            ]
+          },
+          "role": "zone_radioattive",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "44",
+              "section": "Art. 24, indennità pulizia ambienti radioattivi",
+              "quote": "Al personale professionalmente esposto ai pericoli di radiazioni (Alfa - Beta - Gamma - Raggi X) sarà corrisposta un’indennità di € 0,12 per ogni ora di lavoro prestata in specifiche zone controllate (Reattori nucleari in funzione - trattamento radio - elementi, radioisotopi). Detta indennità è da considerarsi come elemento utile ai fini del calcolo del trattamento di festività, ferie, anzianità, 13° mensilità e 14° mensilità e indennità sostitutiva del preavviso."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.12 x 173 = EUR 20.76, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event. The text does not list the TFR, nor exclude it: art. 2120 c.c. counts it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "UNDERGROUND",
+          "description": "Underground or covered metro work allowance (not cumulative)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "5.19"
+              }
+            ]
+          },
+          "role": "sottosuolo",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "44",
+              "section": "Art. 24, indennità per lavori nel sottosuolo and precisazione a verbale",
+              "quote": "Ai lavoratori che effettuano prestazioni in cunicoli, canali, gallerie, locali sotterranei non ventilati, sarà corrisposta un’indennità di € 0,03 per ogni ora di lavoro, non cumulabile con altre analoghe indennità. [...] per i lavori effettuati nelle metropolitane in locali che si trovano al coperto sotto il livello stradale (stazioni, passaggi, etc.) verrà corrisposta al personale un’indennità oraria di € 0,03 non cumulabile con l’indennità per lavori nel sottosuolo."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.03 x 173 = EUR 5.19, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event. The underground and the covered metro amounts are the same EUR 0.03 and not cumulative: one role covers both.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
           }
         }
@@ -5368,6 +7189,211 @@
               "verified_by": "claude-opus-5-5"
             }
           }
+        },
+        {
+          "code": "COLLECTION",
+          "description": "Collection allowance for staff normally collecting bills and invoices above EUR 4.65 with responsibility",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "riscossione",
+          "percentage_rate": "0.05",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "43",
+              "section": "Art. 24, indennità per maneggio denaro, second paragraph",
+              "quote": "Al personale normalmente incaricato della riscossione con responsabilità di bollette, fatture, note, eccetera, di importo complessivo superiore a € 4.65, sarà corrisposta un’indennità nella misura del 5% sulla retribuzione base."
+            },
+            "transformation": "5% of the retribuzione base, the tabellare plus the contingenza (art. 18: 'Per retribuzione base si intende la somma della retribuzione tabellare e della indennità di contingenza'), when the caller states the role riscossione; with maneggio_denaro too both are paid.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "SLAG_REMOVAL",
+          "description": "Blast-furnace slag and dust removal allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "8.65"
+              }
+            ]
+          },
+          "role": "rimozione_scorie",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "43",
+              "section": "Art. 24, indennità rimozione scorie e polverino altoforni",
+              "quote": "Ai lavoratori addetti alla pulizia per la rimozione delle scorie e del polverino degli alti forni, l’impresa corrisponderà un’indennità di € 0,05 per ogni ora di lavoro. [...] Queste due ultime indennità sono da considerarsi come elemento utile ai fini del calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie nonché della 13° mensilità e della 14° mensilità."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.05 x 173 = EUR 8.65, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "INDUSTRIAL_DEPARTMENTS",
+          "description": "Cleaning of industrial production departments allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "6.23"
+              }
+            ]
+          },
+          "role": "reparti_industriali",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "43",
+              "section": "Art. 24, indennità pulizia reparti lavorazioni industriali",
+              "quote": "Ai lavoratori addetti alla pulizia dei soli reparti industriali destinati alle lavorazioni, l’impresa corrisponderà un’indennità di € 0,036 per ogni ora di lavoro. Queste due ultime indennità sono da considerarsi come elemento utile ai fini del calcolo dell'indennità sostitutiva del preavviso, del trattamento di fine rapporto, del trattamento di festività e di ferie nonché della 13° mensilità e della 14° mensilità."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.036 x 173 = EUR 6.23, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "RADIOACTIVE_AREAS",
+          "description": "Cleaning of controlled radioactive areas allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "20.76"
+              }
+            ]
+          },
+          "role": "zone_radioattive",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "44",
+              "section": "Art. 24, indennità pulizia ambienti radioattivi",
+              "quote": "Al personale professionalmente esposto ai pericoli di radiazioni (Alfa - Beta - Gamma - Raggi X) sarà corrisposta un’indennità di € 0,12 per ogni ora di lavoro prestata in specifiche zone controllate (Reattori nucleari in funzione - trattamento radio - elementi, radioisotopi). Detta indennità è da considerarsi come elemento utile ai fini del calcolo del trattamento di festività, ferie, anzianità, 13° mensilità e 14° mensilità e indennità sostitutiva del preavviso."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.12 x 173 = EUR 20.76, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event. The text does not list the TFR, nor exclude it: art. 2120 c.c. counts it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "UNDERGROUND",
+          "description": "Underground or covered metro work allowance (not cumulative)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2021-07-01",
+                "valid_until": null,
+                "value": "5.19"
+              }
+            ]
+          },
+          "role": "sottosuolo",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-105782",
+                "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+                "published_on": "2011-05-31",
+                "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+              },
+              "page": "44",
+              "section": "Art. 24, indennità per lavori nel sottosuolo and precisazione a verbale",
+              "quote": "Ai lavoratori che effettuano prestazioni in cunicoli, canali, gallerie, locali sotterranei non ventilati, sarà corrisposta un’indennità di € 0,03 per ogni ora di lavoro, non cumulabile con altre analoghe indennità. [...] per i lavori effettuati nelle metropolitane in locali che si trovano al coperto sotto il livello stradale (stazioni, passaggi, etc.) verrà corrisposta al personale un’indennità oraria di € 0,03 non cumulabile con l’indennità per lavori nel sottosuolo."
+            },
+            "transformation": "A worker assigned to the duty holds the role; the hourly amount is paid on the 173 hours of the month (art. 19: 'il divisore mensile è 173'), EUR 0.03 x 173 = EUR 5.19, scaled by part time and partial months like the tabellare, and so on every paid hour, absences included, and in the extra months and the TFR. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an assigned worker's hours count whole rather than event by event. The underground and the covered metro amounts are the same EUR 0.03 and not cumulative: one role covers both.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
         }
       ],
       "category": "quadro",
@@ -5433,7 +7459,7 @@
           "section": "Allegato 8, Durata; Trattamento economico",
           "quote": "II      livello          24 mesi [...] Gli apprendisti con destinazione finale al secondo livello saranno inquadrati al primo livello per tutto il periodo."
         },
-        "transformation": "Maximum term 24 months from 20 July 2012; destination II is paid at I throughout the term, then at II after completion. The compiled annex reproduces the 19 July 2012 agreement.",
+        "transformation": "Maximum term 24 months from 20 July 2012; destination II is paid at I throughout the term, then at II after completion. The compiled annex reproduces the 19 July 2012 agreement. The periods describe the printed maximum term (term_months); a contract that states a shorter one (Apprentice.programme_months: 6 months less with a relevant diploma, 12 with a relevant degree, destinations V-VII) moves the halves with it. An absence over 30 days extends the term: months_elapsed counts the months of service, not the absence.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -5444,7 +7470,8 @@
           "verification_status": "verified",
           "review_id": "2026-11-10-ai-multiservizi-apprenticeship"
         }
-      }
+      },
+      "term_months": 24
     },
     {
       "type": "under_classification",
@@ -5484,7 +7511,7 @@
           "section": "Allegato 8, Durata; Trattamento economico",
           "quote": "III     livello          30 mesi [...] Il lavoratore assunto con contratto di apprendistato professionalizzante è inquadrato due livelli sotto quello di destinazione finale, per la prima metà del periodo e ad un livello inferiore per la seconda metà."
         },
-        "transformation": "Maximum term 30 months from 20 July 2012; ordinary pay levels I for months 0-14 and II for 15-29, skipping parametric grades. The compiled annex reproduces the 19 July 2012 agreement.",
+        "transformation": "Maximum term 30 months from 20 July 2012; ordinary pay levels I for months 0-14 and II for 15-29, skipping parametric grades. The compiled annex reproduces the 19 July 2012 agreement. The periods describe the printed maximum term (term_months); a contract that states a shorter one (Apprentice.programme_months: 6 months less with a relevant diploma, 12 with a relevant degree, destinations V-VII) moves the halves with it. An absence over 30 days extends the term: months_elapsed counts the months of service, not the absence.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -5495,7 +7522,8 @@
           "verification_status": "verified",
           "review_id": "2026-11-10-ai-multiservizi-apprenticeship"
         }
-      }
+      },
+      "term_months": 30
     },
     {
       "type": "under_classification",
@@ -5535,7 +7563,7 @@
           "section": "Allegato 8, Durata; Trattamento economico",
           "quote": "IV      livello          30 mesi [...] Il lavoratore assunto con contratto di apprendistato professionalizzante è inquadrato due livelli sotto quello di destinazione finale, per la prima metà del periodo e ad un livello inferiore per la seconda metà."
         },
-        "transformation": "Maximum term 30 months from 20 July 2012; ordinary pay levels II for months 0-14 and III for 15-29, skipping parametric grades. The compiled annex reproduces the 19 July 2012 agreement.",
+        "transformation": "Maximum term 30 months from 20 July 2012; ordinary pay levels II for months 0-14 and III for 15-29, skipping parametric grades. The compiled annex reproduces the 19 July 2012 agreement. The periods describe the printed maximum term (term_months); a contract that states a shorter one (Apprentice.programme_months: 6 months less with a relevant diploma, 12 with a relevant degree, destinations V-VII) moves the halves with it. An absence over 30 days extends the term: months_elapsed counts the months of service, not the absence.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -5546,7 +7574,8 @@
           "verification_status": "verified",
           "review_id": "2026-11-10-ai-multiservizi-apprenticeship"
         }
-      }
+      },
+      "term_months": 30
     },
     {
       "type": "under_classification",
@@ -5586,7 +7615,7 @@
           "section": "Allegato 8, Durata; Trattamento economico",
           "quote": "V       livello          36 mesi [...] Il lavoratore assunto con contratto di apprendistato professionalizzante è inquadrato due livelli sotto quello di destinazione finale, per la prima metà del periodo e ad un livello inferiore per la seconda metà."
         },
-        "transformation": "Maximum term 36 months from 20 July 2012; ordinary pay levels III for months 0-17 and IV for 18-35, skipping parametric grades. The compiled annex reproduces the 19 July 2012 agreement.",
+        "transformation": "Maximum term 36 months from 20 July 2012; ordinary pay levels III for months 0-17 and IV for 18-35, skipping parametric grades. The compiled annex reproduces the 19 July 2012 agreement. The periods describe the printed maximum term (term_months); a contract that states a shorter one (Apprentice.programme_months: 6 months less with a relevant diploma, 12 with a relevant degree, destinations V-VII) moves the halves with it. An absence over 30 days extends the term: months_elapsed counts the months of service, not the absence.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -5597,7 +7626,8 @@
           "verification_status": "verified",
           "review_id": "2026-11-10-ai-multiservizi-apprenticeship"
         }
-      }
+      },
+      "term_months": 36
     },
     {
       "type": "under_classification",
@@ -5637,7 +7667,7 @@
           "section": "Allegato 8, Durata; Trattamento economico",
           "quote": "VI      livello          36 mesi [...] Il lavoratore assunto con contratto di apprendistato professionalizzante è inquadrato due livelli sotto quello di destinazione finale, per la prima metà del periodo e ad un livello inferiore per la seconda metà."
         },
-        "transformation": "Maximum term 36 months from 20 July 2012; ordinary pay levels IV for months 0-17 and V for 18-35, skipping parametric grades. The compiled annex reproduces the 19 July 2012 agreement.",
+        "transformation": "Maximum term 36 months from 20 July 2012; ordinary pay levels IV for months 0-17 and V for 18-35, skipping parametric grades. The compiled annex reproduces the 19 July 2012 agreement. The periods describe the printed maximum term (term_months); a contract that states a shorter one (Apprentice.programme_months: 6 months less with a relevant diploma, 12 with a relevant degree, destinations V-VII) moves the halves with it. An absence over 30 days extends the term: months_elapsed counts the months of service, not the absence.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -5648,7 +7678,8 @@
           "verification_status": "verified",
           "review_id": "2026-11-10-ai-multiservizi-apprenticeship"
         }
-      }
+      },
+      "term_months": 36
     },
     {
       "type": "under_classification",
@@ -5688,7 +7719,7 @@
           "section": "Allegato 8, Durata; Trattamento economico",
           "quote": "VII     livello          36 mesi [...] Il lavoratore assunto con contratto di apprendistato professionalizzante è inquadrato due livelli sotto quello di destinazione finale, per la prima metà del periodo e ad un livello inferiore per la seconda metà."
         },
-        "transformation": "Maximum term 36 months from 20 July 2012; ordinary pay levels V for months 0-17 and VI for 18-35. The compiled annex reproduces the 19 July 2012 agreement.",
+        "transformation": "Maximum term 36 months from 20 July 2012; ordinary pay levels V for months 0-17 and VI for 18-35. The compiled annex reproduces the 19 July 2012 agreement. The periods describe the printed maximum term (term_months); a contract that states a shorter one (Apprentice.programme_months: 6 months less with a relevant diploma, 12 with a relevant degree, destinations V-VII) moves the halves with it. An absence over 30 days extends the term: months_elapsed counts the months of service, not the absence.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -5699,7 +7730,8 @@
           "verification_status": "verified",
           "review_id": "2026-11-10-ai-multiservizi-apprenticeship"
         }
-      }
+      },
+      "term_months": 36
     }
   ],
   "ruleset": {
@@ -5709,7 +7741,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
     "verification_status": "unverified",
-    "source_hash": "172198d627393af53c205d998d30544c6f5354cade17aca5e4eacef28302221b",
+    "source_hash": "9517c3aaeef46713f4ffcc833efbbc9853a72f5729a2886c6411bf7774c13625",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -5939,7 +7971,97 @@
               "verification_status": "verified",
               "review_id": "2026-11-10-ai-time-supplements"
             },
-            "transformation": "28% applies to the retribuzione base (tabellare plus contingenza), on top of the ordinary hourly global pay; only the immediate hour and premium are posted, not the deferred incidence or next-month timing."
+            "transformation": "28% applies to the retribuzione base (tabellare plus contingenza), on top of the ordinary hourly global pay. The 28% is itself the conventional incidence of the hours on the indirect and deferred pay and the TFR ('determinata convenzionalmente e forfetariamente'): nothing more is added to them. It is paid the month after the hours: the caller posts the event in the run of that month."
+          }
+        },
+        {
+          "code": "OT_CLAUSOLA_FLESSIBILE",
+          "description": "Part-time hours moved outside the agreed schedule under an elastic (ex flexible) clause: 10% of the global hourly pay",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-06-08",
+                "value": 0.1,
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione"
+          ],
+          "premium_base": "gross_incl_allowances",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-139292",
+                "title": "Ipotesi di accordo per il rinnovo del CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, 8 giugno 2021 (CNEL K511, deposito 139292)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
+                "published_on": "2021-06-08",
+                "sha256": "4a87d6d51d2c4ccf7d28a9e2708cd45ee122fdebea7d8f8420cdb38e448f6167"
+              },
+              "page": "16",
+              "section": "Art. 33 Lavoro a tempo parziale",
+              "quote": "Per le sole ore prestate al di fuori degli orari concordati nell'atto di instaurazione del rapporto a tempo parziale, in regime di clausola elastica (ex clausola flessibile), compete al lavoratore la maggiorazione del 10% della retribuzione oraria globale di fatto."
+            },
+            "transformation": "Hours moved under the clause are already in the pay (OvertimeKind.ELASTIC_PLACEMENT, premium only): 10% of the retribuzione oraria globale di fatto (hourly base with every allowance). Hours moved at the worker's request take nothing: the caller does not post them.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
+          }
+        },
+        {
+          "code": "OT_CLAUSOLA_ELASTICA",
+          "description": "Part-time hours added under an elastic clause outside the agreed schedule: ordinary hourly pay plus 28% and a further 1.5% of base pay",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2021-06-08",
+                "value": 0.295,
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento"
+          ],
+          "premium_base": "minimo_e_contingenza",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-k511-139292",
+                "title": "Ipotesi di accordo per il rinnovo del CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, 8 giugno 2021 (CNEL K511, deposito 139292)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
+                "published_on": "2021-06-08",
+                "sha256": "4a87d6d51d2c4ccf7d28a9e2708cd45ee122fdebea7d8f8420cdb38e448f6167"
+              },
+              "page": "16",
+              "section": "Art. 33 Lavoro a tempo parziale",
+              "quote": "Per lo svolgimento delle ore lavorative aggiuntive richieste in regime di clausole elastiche, al di fuori degli orari concordati, compete al lavoratore quanto previsto al comma 14 del presente articolo incrementata di un ulteriore 1,5%."
+            },
+            "transformation": "The 'comma 14' is the supplementary-hours paragraph (the ordinary hour plus 28% of the retribuzione base): an added elastic hour is paid as a supplementary one with 1.5% more on the same base, 29.5% (OvertimeKind.ELASTIC_INCREASE). Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the 1.5% is read on the base of the 28% it increases, not as a share of it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
+            }
           }
         }
       ],
@@ -6507,7 +8629,7 @@
           "section": "Art. 51 as replaced by the 2021 renewal, operai (pp. 22-24)",
           "quote": "a) a partire dal primo giorno lavorativo di assenza e fino al 180° giorno, un’integrazione del trattamento INPS fino a raggiungere il 100% della retribuzione globale (art. 18, ultimo comma) netta; b) dal 181° giorno al 270° corresponsione del 50% della retribuzione globale."
         },
-        "note": "The 50% band is of gross global pay; net_basis currently applies also after day 180. The worker's first day is specified as the first working day, while episode indices count calendar days. See multiservizi_sickness_by_category_and_basis.",
+        "note": "The 50% band of days 181-270 is of the gross global pay (gross_basis); the first working day of absence is the first sick day the engine pays.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -6642,7 +8764,8 @@
             "review_id": "2026-11-10-ai-multiservizi-sickness"
           },
           "note": "The clause restricts this treatment to impiegati not on probation and excludes illness caused by their serious fault; these conditions are not represented. The engine's global daily pay includes components beyond stipendio and contingenza."
-        }
+        },
+        "after_probation": true
       }
     },
     "parental_hourly": {
@@ -7172,6 +9295,46 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-multiservizi-anip-completeness",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 22, 24, 33, 38, 51 and 54 and the apprenticeship annex, read on the cited PDFs by sha256, against the open limitations of the file.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+            "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
+            "sha256": "4a87d6d51d2c4ccf7d28a9e2708cd45ee122fdebea7d8f8420cdb38e448f6167"
+          },
+          {
+            "url": "https://www.filcams.cgil.it/GetMedia.aspx?id=7bef7b20933046cdac04bba6babe5cc5&s=0",
+            "sha256": "ca01d1213d006e18f2955501a333393f548b4398fac85ff37837510ae664593f"
+          }
+        ],
+        "findings": [
+          "Impiegati scatti priced at the month they matured and kept on promotion (art. 22 p. 41); the 50% ceiling cannot bind.",
+          "Apprenticeship tracks scale to a stated shorter term (Allegato 8 p. 120).",
+          "Added the collection allowance (5% of base pay) and the four hourly duty allowances (art. 24 pp. 43-44); EDAR is an individual element of a closed cohort.",
+          "Added the elastic-clause placement (10% global) and increase (28% + 1.5% base) bands (art. 33, CNEL 139292 p. 16); the 28% already holds the deferred incidence.",
+          "Impiegati sickness after the probation; 'intera retribuzione (stipendio e contingenza)' read as the whole pay (worker-favourable).",
+          "Continuous night premium stated as an individual element entering the institutes of art. 38 p. 57.",
+          "Hardship allowance (art. 24 p. 43) left open: the base of the day is not settled."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "parameters.seniority_increments",
+          "apprenticeship",
+          "levels.fixed_allowances",
+          "work_rules.time_supplements",
+          "work_rules.sickness_rules_by_category",
+          "coverage.notes"
         ]
       }
     ]

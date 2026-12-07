@@ -1,0 +1,65 @@
+"""Increments priced at the amount in force when each one matured.
+
+A CCNL may price an increment on the table "in vigore al momento della
+maturazione dello scatto" (Multiservizi art. 22) and keep that amount at
+the later renewals.  The month each increment started to be paid follows
+from the months of service of the run: the run counts the months completed
+by the first day of its month, so the increment due from ``first`` months
+started ``months - first`` months before the competence month.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+from ccnl_engine.pay_item.rounding.policies import money
+
+if TYPE_CHECKING:
+    from ccnl_engine.agreement.validity.rules import TimeSeries
+
+__all__ = ["matured_amount"]
+
+
+def _months_before(day: date, months: int) -> date:
+    """Return the first day of the month ``months`` before the month of ``day``.
+
+    Returns:
+        The first day of that month.
+    """
+    index = day.year * 12 + day.month - 1 - months
+    return date(index // 12, index % 12 + 1, 1)
+
+
+def matured_amount(
+    series: TimeSeries,
+    count: int,
+    as_of: date,
+    *,
+    seniority_months: int,
+    first_cadence: int,
+    cadence: int,
+) -> Decimal:
+    """Return ``count`` increments, each at the amount of its own month.
+
+    Args:
+        series: Amount of one increment over time.
+        count: Increments due on the run.
+        as_of: Competence date of the run.
+        seniority_months: Months of service the run counts.
+        first_cadence: Months of service of the first increment.
+        cadence: Months between two increments.
+
+    Returns:
+        The sum of the amounts in force on the first day of the month each
+        increment started; one matured before the series starts takes the
+        first amount of the series.
+    """
+    start = series.periods[0].valid_from
+    total = Decimal(0)
+    for index in range(count):
+        due_at = first_cadence + index * cadence
+        day = max(_months_before(as_of, seniority_months - due_at), start)
+        total += series.value_at(day)
+    return money(total)
