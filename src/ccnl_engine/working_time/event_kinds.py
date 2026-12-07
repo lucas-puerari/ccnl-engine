@@ -63,6 +63,16 @@ class OvertimeKind(StrEnum):
     EXTRA_NON_TEACHING = "non_insegnamento_aggiuntivo"
 
 
+#: Hours already in the pay, which take the premium of their band only.
+PREMIUM_ONLY = frozenset({
+    OvertimeKind.ELASTIC_PLACEMENT,
+    OvertimeKind.MULTIWEEK,
+    OvertimeKind.MULTIWEEK_SATURDAY,
+    OvertimeKind.MULTIWEEK_SUDDEN,
+    OvertimeKind.MULTIWEEK_SUDDEN_SATURDAY,
+})
+
+
 class HolidayWorkKind(StrEnum):
     """Which holiday or rest-day work a :class:`HolidayWorkEvent` pays.
 

@@ -40,6 +40,7 @@ EVENT_DEFAULTS: Mapping[str, FieldDefault] = {
     **OVERTIME_DEFAULTS,
     "AbsenceEvent.end_date": absence_is_fact("a one-day absence"),
     "AbsenceEvent.hourly_rate": absence_is_fact(_FROM_CCNL),
+    "AbsenceEvent.reason": absence_is_fact("an unpaid absence"),
     "AbsenceEvent.working_days": absence_is_fact(
         "an absence of hours; a CCNL that deducts whole days then needs the "
         "caller's hourly_rate"

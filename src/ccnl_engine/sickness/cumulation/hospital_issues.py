@@ -47,7 +47,10 @@ def hospital_issue(
         return _convalescence_issue(episode, cumulation.convalescence_max_days)
     if not report.reduced:
         return None
-    if cumulation is not None and cumulation.hospital_stay is not None:
+    stays_read = cumulation is not None and (
+        cumulation.hospital_stay is not None or cumulation.pay_count is not None
+    )
+    if stays_read:
         if episode.hospital_stays is not None:
             return None
         return CalculationIssue(

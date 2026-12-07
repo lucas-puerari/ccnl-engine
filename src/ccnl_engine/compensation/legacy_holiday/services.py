@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
@@ -28,6 +29,23 @@ _HOLIDAY_ROLE = "former_legal_operaio"
 _ANNUAL_ROLE = "former_part_one_2008"
 _CUTOFF = date(2008, 12, 31)
 _KIND = "fixed_allowance_earning"
+
+
+#: A company arrangement for the holidays that the caller did not state:
+#: the 80 minutes are paid in full (maintainer decision of 2026-12-07,
+#: general criterion 4: an employer option without a default is paid).
+_OFFSET_UNSTATED = CalculationIssue(
+    code="legacy_holiday_company_offset_unstated",
+    capability="base_salary",
+    message=(
+        "the 80 minutes of each holiday are paid in full: a company arrangement "
+        "for the holidays absorbs them (art. 32); state "
+        "Employment.holiday_company_offset, zero for none"
+    ),
+    status=CalculationStatus.PROVISIONAL,
+    fact="holiday_company_offset",
+    blocks=False,
+)
 
 
 def _issue(fact: str) -> ExtraMonthSettlement:
@@ -140,7 +158,8 @@ def _holiday(
     """Settle the eligible holiday hours, net of company compensation.
 
     Returns:
-        An earning, an issue for the missing role or offset, or nothing.
+        An earning, in full with a notice when the company compensation is
+        not stated; an issue for the missing role, or nothing.
     """
     if (ctx.request.period_id.year, ctx.request.period_id.month) < (2009, 1):
         return ExtraMonthSettlement()
@@ -153,10 +172,13 @@ def _holiday(
     if _HOLIDAY_ROLE not in roles:
         return ExtraMonthSettlement()
     offset = ctx.request.holiday_company_offset
-    if offset is None:
-        return _issue("holiday_company_offset")
-    amount = max(_ZERO, money(hourly * clause.holiday_hours * count) - offset)
-    return _pay(ctx, "former_operaio_holidays", Decimal(count), amount)
+    amount = max(
+        _ZERO, money(hourly * clause.holiday_hours * count) - (offset or _ZERO)
+    )
+    paid = _pay(ctx, "former_operaio_holidays", Decimal(count), amount)
+    if offset is not None:
+        return paid
+    return replace(paid, issues=(*paid.issues, _OFFSET_UNSTATED))
 
 
 def _annual(
@@ -190,9 +212,12 @@ def _annual(
 def legacy_holiday_payment(ctx: RunContext) -> tuple[ExtraMonthSettlement, ...]:
     """Settle separately each eligible holiday and the December annual amount.
 
-    A missing cohort role or company offset blocks only a month in which
-    the relevant clause could pay. The offset absorbs the holiday amount,
-    never the non-absorbable annual payment.
+    A missing cohort role blocks only a month in which the relevant clause
+    could pay; an unstated company offset pays the holiday hours in full
+    with a notice.  The offset absorbs the holiday amount, never the
+    non-absorbable annual payment.  The hourly value is the monthly pay over
+    the divisor plus the hourly elements the run states
+    (``PeriodFacts.hourly_pay_elements``, e.g. a cottimo), none unstated.
 
     Returns:
         The payable settlements and issues for the month.
@@ -204,5 +229,6 @@ def legacy_holiday_payment(ctx: RunContext) -> tuple[ExtraMonthSettlement, ...]:
     divisor = ctx.contract.ccnl.parameters.hourly_divisor.value_at(
         ctx.contract.tctx.competence
     )
-    hourly = monthly_pay(ctx.regular_chain, frozenset()) / divisor
+    elements = ctx.request.hourly_pay_elements or _ZERO
+    hourly = monthly_pay(ctx.regular_chain, frozenset()) / divisor + elements
     return (_holiday(ctx, clause, hourly), _annual(ctx, clause, hourly))

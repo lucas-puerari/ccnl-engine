@@ -724,7 +724,6 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
         _employment_pair(
             _CONFAPI_HOLIDAYS,
             replace(_CONFAPI_HOLIDAYS, holiday_company_offset=None),
-            "holiday_company_offset",
         ),
     ),
     "Employment.qualifying_shifts": (

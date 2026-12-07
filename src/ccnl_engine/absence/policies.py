@@ -23,11 +23,12 @@ either.  Every refusal names its reason.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.models import DailyDivisorMethod
+from ccnl_engine.absence.paid import paid_share
 from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
@@ -44,7 +45,13 @@ if TYPE_CHECKING:
     from ccnl_engine.absence.models import AbsenceRules
     from ccnl_engine.working_time.hourly.policies import HourlyBase, HourlyTerms
 
-__all__ = ["ABSENCE_QUOTA_APPLIED", "RULE_PATH", "AbsenceQuota", "resolve_absence"]
+__all__ = [
+    "ABSENCE_QUOTA_APPLIED",
+    "RULE_PATH",
+    "AbsenceQuota",
+    "resolve_absence",
+    "unpaid_part",
+]
 
 #: Reason of the decision of an absence deducted at the CCNL quota.
 ABSENCE_QUOTA_APPLIED = "ccnl_absence_quota_applied"
@@ -195,3 +202,18 @@ def absence_decision(
         source=None if record is None else record.location,
         amount=gross,
     )
+
+
+def unpaid_part(event: AbsenceEvent, terms: HourlyTerms, rate: Decimal) -> AbsenceEvent:
+    """Return ``event`` deducting ``rate`` less the share the CCNL pays.
+
+    Returns:
+        The event with its hourly deduction at ``rate`` times one less the
+        share of its reason (``AbsenceRules.paid_reasons``), ``rate`` itself
+        for an absence the CCNL does not pay.
+    """
+    work = None if terms.ccnl is None else terms.ccnl.work_rules
+    rules = None if work is None else work.absence_rules
+    paid = () if rules is None else rules.paid_reasons
+    share = paid_share(paid, event.reason, event.event_date)
+    return replace(event, hourly_rate=rate * (1 - share))

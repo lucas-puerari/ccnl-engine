@@ -128,12 +128,14 @@ def _ccnl_terms(
     hospital: bool,
     exclude: bool = False,
     convalescence: int | None = None,
+    pay_count: bool = False,
 ) -> SicknessTerms:
     cumulation = SimpleNamespace(
         serious_illness=object() if serious else None,
         hospital_stay=object() if hospital else None,
         hospital_excluded_from_counts=exclude,
         convalescence_max_days=convalescence,
+        pay_count=object() if pay_count else None,
     )
     rules = SimpleNamespace(ccnl=SimpleNamespace(cumulation=cumulation))
     return SicknessTerms(rules=rules)  # type: ignore[arg-type]
@@ -215,3 +217,10 @@ def test_a_stay_ending_early_asks_for_the_convalescence(
     assert [i.code for i in issues] == codes
     assert all(i.fact == "convalescence" for i in issues)
     assert all(i.status is CalculationStatus.PROVISIONAL for i in issues)
+
+
+def test_a_pay_count_on_hospital_stays_asks_for_them() -> None:
+    """Confapi art. 55 leaves long stays out of the pay count: state them."""
+    terms = _ccnl_terms(serious=False, hospital=False, pay_count=True)
+    (issue,) = cumulation_issues(_EPISODE, _REDUCED, terms)
+    assert (issue.code, issue.fact) == (HOSPITAL_STAY_UNKNOWN, "hospital_stays")

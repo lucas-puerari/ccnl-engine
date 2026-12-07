@@ -30,6 +30,8 @@ class SicknessWorker:
         week_days: Working days of the full-time week, 5 or 6; ``None`` when
             not stated.  Read only by a cumulation in working days.
         holidays: National holidays, not working days; ``None`` for none.
+        disabled: Whether the worker has a certified disability (the role
+            ``certified_disability``); ``None`` when the roles are not stated.
     """
 
     seniority: SeniorityFact | None = None
@@ -41,6 +43,7 @@ class SicknessWorker:
     programme_months: int | None = None
     week_days: int | None = None
     holidays: NationalHolidays | None = None
+    disabled: bool | None = None
 
 
 @dataclass(frozen=True)
@@ -54,3 +57,16 @@ class ShortAbsence:
 
     rate: Decimal = Decimal(1)
     unknown: bool = False
+
+
+#: The role of a worker with a certified disability (Confapi art. 55 point 3).
+DISABLED = "certified_disability"
+
+
+def disabled_of(roles: frozenset[str] | None) -> bool | None:
+    """Return whether the roles state a certified disability.
+
+    Returns:
+        Whether :data:`DISABLED` is among ``roles``; ``None`` without roles.
+    """
+    return None if roles is None else DISABLED in roles

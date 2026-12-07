@@ -31,7 +31,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, leave, overtime, sickness |
+| **Limits of this contract** | base_salary |
 
 14 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 75 verified / 6 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 81 verified / 6 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 👁 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2017-07-03 |
-| **Last review** | 2026-12-05 |
+| **Last review** | 2026-12-07 |
 | **Latest salary tranche** | 2028-06-01 |
 
 ## Review history
@@ -85,6 +85,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Parental leave by the hour (art. 32 c. 1-bis D.Lgs. 151/2001): the clause located in the cited file by sha256. | corrected | Applied: work_rules.parental_hourly. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Minimi from 1 June 2025 against the signed tables of 19 June 2025, 24 July 2025 and the renewal of 4 June 2026 (pi job). | corrected | Corrected by one to five cents: 1: 1587.26 -> 1587.31; 2: 1752.96 -> 1752.97; 4: 2029.28 -> 2029.27; 5: 2173.76 -> 2173.77; 9: 3023.98 -> 3023.99<br>PAR 2027-2028 for units of at least 50 employees declared as a limitation. |
 | 2026-12-05 | claude-opus-5-5 (ai) | The trasferta allowance against the signed text. | corrected | The file had no travel allowance. |
+| 2026-12-07 | claude-opus-5-5 (ai) | The open items of the completeness report: sickness art. 55, child sickness and oncological permits, PAR, conto ore, flexibility and hours bank, art. 29 shift column, holidays, six-day ferie, standby, IPCA top-up. | corrected | The renewal of 4 June 2026 lists 4 October in letter b) of art. 32: the holiday top-ups of sickness, maternity and injury no longer exclude it.<br>Art. 55: comporto prolungato with its full pay when the illness passes the comporto breve, pay count exclusions and doubled short absences, disability extension of a comporto passed from 4 June 2026.<br>Art. 28 reperibilità of 2024-2026 read on the signed verbali; art. 29 shift column and row i; art. 23 flexibility; art. 29 banked hours to the PAR account.<br>Art. 21 a) PAR on the production areas, art. 24 steel shift hours paid with the tredicesima, renewal 2027-2028 unit hours; art. 33 six-day ferie; art. 58 bis child sickness days. |
 
 ## Salary table
 
@@ -141,47 +142,47 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved (2026-11-15): PriorYearTaxFacts.pay_above_ccnl states the pay above the CCNL of the year before, which the element is reduced by 'fino a concorrenza'; not stated, the run reads the individual elements and names the missing fact pay_above_ccnl.
 
-!!! warning "metalmeccanico-confapi/standby_and_travel · base_salary · impact yes · open"
-    Art. 28: reperibilità (amounts by group of levels adjusted each June) and trasferta.
+!!! note "metalmeccanico-confapi/standby_and_travel · base_salary · impact yes · resolved"
+    Art. 28 reperibilità: work_rules.standby_rules, bands 1-3, 4-5 and above the 5th, from the verbali of 11 June 2024, 19 June 2025 and 17 June 2026; the trasferta of art. 7 is work_rules.travel_allowance.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Model standby and travel.
+    **Remediation:** Resolved (2026-12-07): standby_rules (StandbyEvent) and travel_allowance.
 
-!!! warning "metalmeccanico-confapi/ordinary_hours_premiums · overtime · impact yes · open"
-    Art. 29 row i and the shift-worker column of the overtime rows: night holiday work with compensatory rest (35%, 30%), night overtime 40%/45% and night holiday overtime 65% of shift workers. The ordinary night (25% until 22, 35% after; 25% for shift workers), holiday (55%), compensatory-rest (10%) and night holiday (60%, 55%) premiums are modelled.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Model row i and the shift-worker column of the Art. 29 overtime rows.
-
-!!! warning "metalmeccanico-confapi/sunday_holiday_and_ex_operai · base_salary · impact yes · open"
-    The Sunday holiday quota is modelled. Art. 32 former legal operai hours cover national and stated local patron weekday holidays from 2009; Art. 38 December annual payment is separate. Unstated patron days, hourly elements beyond fixed monthly pay and nonstandard company holiday arrangements not specified by the caller remain outside the calculation.
+!!! note "metalmeccanico-confapi/ordinary_hours_premiums · overtime · impact yes · resolved"
+    Art. 29 (p. 101): night overtime of a turnista 40% for the first two hours and 45% after (row g), night holiday overtime 65% (row l), night holiday work with a compensatory rest 35% and 30% (row i); the overtime columns follow OvertimeEvent.in_periodic_shift, the work columns Employment.roles turnista. Rows f) and m), holiday overtime past 8 hours with a compensatory rest (35%; 55% and 50% at night), have no overtime kind of their own: the caller states their multiplier (OvertimeEvent.multiplier 1.35, 1.55 or 1.50), else the hours take the holiday overtime band of 55%.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** State the local patron day and company holiday offset when applicable; supply non-monthly hourly elements when available.
+    **Remediation:** Resolved (2026-12-07): bands OT_NOTTURNO_TURNI(_EXTRA), OT_NOTTURNO_FESTIVO_TURNI and CONFAPI_NOTTURNO_FESTIVO_RIPOSO(_TURNI); rows f) and m) through OvertimeEvent.multiplier.
 
-!!! warning "metalmeccanico-confapi/six_day_leave · base_salary · impact yes · open"
-    Art. 33: leave on a 6-day week and the transitional extra day.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Model the leave of a 6-day week.
-
-!!! warning "metalmeccanico-confapi/sickness_rules · sickness · impact yes · open"
-    Sickness not modelled: the comporto prolungato (9/13.5/18 months) and its treatment, short absences counted double from the eighth in the triennio, hospital stays over 10 days and sickness over 21 days left out of the pay limits (60/75/90 days, at most 120), the 2026 disability extension at 50% (renewal p. 27). The comporto breve and its full and half pay over three years are sickness_rules.cumulation.
+!!! note "metalmeccanico-confapi/sunday_holiday_and_ex_operai · base_salary · impact yes · resolved"
+    The Sunday holiday quota is modelled. Art. 32 former legal operai (renewal of 4 June 2026, p. 20: workers in service on 31 December 2008, or hired later where a company practice grants it, both stated by the role former_legal_operaio): 1 hour 20 minutes for each weekday national and stated patron holiday from 2009, and the weekend Epiphany in January; Art. 38 December annual payment of 11 hours 10 minutes. The hour is the monthly pay over 173 plus the stated PeriodFacts.hourly_pay_elements; an unstated company arrangement for the holidays pays the hours in full with a non-blocking notice (general criterion 4).
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Model the residual sickness rules of Art. 55.
+    **Remediation:** Resolved (2026-12-07): the hourly elements are PeriodFacts.hourly_pay_elements, the local holiday EmployerProfile.patron_saint_day, the company arrangement Employment.holiday_company_offset, paid in full with a notice when unstated.
 
-!!! warning "metalmeccanico-confapi/child_sickness_and_oncological_permits · sickness · impact yes · open"
-    Art. 58 bis and Art. 55 bis: the child sickness indemnity from 2027 and the oncological permits.
+!!! note "metalmeccanico-confapi/six_day_leave · base_salary · impact yes · resolved"
+    Art. 33 (p. 105): a week of ferie is 5 or 6 working days as the normal week is distributed; on six days 24 days, 25 past 10 years and 30 past 18 (leave_rules.week_days_annual_days on Employment.full_time_week_days). The transitional day of the Disciplina speciale Parte prima cohort of 2007 is stated by the caller.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Model the indemnity of Art. 58 bis and the permits of Art. 55 bis.
+    **Remediation:** Resolved (2026-12-07): week_days_annual_days of six days (24, 25, 30); the 2007 cohort's extra day and seniority from 2008 are caller facts (general criterion 2).
+
+!!! note "metalmeccanico-confapi/sickness_rules · sickness · impact yes · resolved"
+    Art. 55: comporto prolungato of 9, 13.5 and 18 months with full pay for 3, 4.5 and 6 months when the illness passes the comporto breve (sickness_rules.cumulation.prolonged); the eighth and later short absences of the window counted twice and the long hospital stays and illnesses left out of the pay count up to 60/75/90 days and 120 in all (cumulation.pay_count); from 4 June 2026 the comporto of a worker with a certified disability extended by 1, 1.5 or 2 months at 50% (cumulation.disability, Employment.roles certified_disability).
+
+    **Applies when:** a fact the request cannot express: never recorded on a run.
+
+    **Remediation:** Resolved (2026-12-07): cumulation.prolonged with its full pay, cumulation.pay_count and cumulation.disability; hospital stays are SicknessEpisode.hospital_stays.
+
+!!! note "metalmeccanico-confapi/child_sickness_and_oncological_permits · sickness · impact yes · resolved"
+    Art. 58 bis: the child sickness leave of up to 3 days a year for a child up to 4 years is paid 50% from 2027 and 80% from 2028 (AbsenceEvent.reason child_sickness, absence_rules.paid_reasons). Art. 55 bis: the ten hours of oncological permits keep the normal pay (no absence is recorded).
+
+    **Applies when:** a fact the request cannot express: never recorded on a run.
+
+    **Remediation:** Resolved (2026-12-07): absence_rules.paid_reasons child_sickness on AbsenceEvent.reason; the oncological permit hours are paid as worked hours.
 
 !!! note "metalmeccanico-confapi/apprentice_seniority_credit · base_salary · impact yes · resolved"
     Art. 10 p. 49: 65% of the apprenticeship counts towards the seniority increments of the worker kept on (from 1 November 2018), modelled by apprenticeship_credit_share with the stated SeniorityFact.apprenticeship_months. The text does not say how a fractional credited month is rounded; the engine compares the exact credit with the increment threshold.
@@ -190,47 +191,47 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: apprenticeship_credit_share 0.65 on the stated apprenticeship months, read on 2026-11-09.
 
-!!! warning "metalmeccanico-confapi/ipca_top_up · base_salary · impact yes · open"
-    Renewal of 4 June 2026: the IPCA top-up of June 2027 and 2028 above 2.653% and 2.729%.
+!!! warning "metalmeccanico-confapi/ipca_top_up · base_salary · impact yes · awaiting_publication"
+    Renewal of 4 June 2026, art. 40 (PDF p. 5): 'Per gli anni 2027 e 2028 i minimi contrattuali per livello, di cui alla tabella sopra riportata, saranno adeguati sulla base della dinamica inflativa consuntivata e misurata con l'IPCA al netto degli energetici importati limitatamente alla parte eccedente la percentuale IPCA superiore a 2,653% per l'anno 2027 e a 2,729% per l'anno 2028.' The tabled minimi of June 2027 and June 2028 are modelled; the top-up above those rates waits for the IPCA-NEI of 2026 (ISTAT, June 2027) and the verbale that sets it, as the verbali of 19 June 2025 and 17 June 2026 did.
+
+    **Applies when:** `base_salary` applies; from 2027-06-01.
+
+    **Remediation:** Add to the minimi from 1 June 2027 (and 2028) the share of the IPCA-NEI of 2026 (2027) above 2.653% (2.729%) the parties set in their verbale, with its source.
+
+!!! note "metalmeccanico-confapi/par_sector_shift_and_renewal_hours · leave · impact yes · resolved"
+    LEAVE, PAR (Artt. 21-22, 24 and renewal of 4 June 2026, p. 18): 104 hours; 8 more for the whole workforce of the sectors of art. 21 b), and for the production and maintenance areas of the sectors of art. 21 a) (Employment.roles production_maintenance_area); 8 for qualifying rotating shifts outside steel, paid with the tredicesima for the steel turnisti (art. 24); 4 in 2027-2028 in production units of at least 50 employees and for all from 2029. The absorption of the shift hours by company reductions ('Tale permesso è assorbito dalle eventuali riduzioni definite negli accordi aziendali') is an employer option without a default: the hours are accrued (general criterion 4); a firm whose agreement absorbs them states the leave taken against them.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Model the IPCA top-up when the index is published.
+    **Remediation:** Resolved (2026-12-07): art. 21 a) hours on the role production_maintenance_area, steel shift hours paid with the tredicesima, the 2027-2028 hours on the role production_unit_50; company absorption left to the employer (general criterion 4).
 
-!!! warning "metalmeccanico-confapi/par_sector_shift_and_renewal_hours · leave · impact yes · open"
-    LEAVE, PAR (Artt. 21-22, 24 and renewal of 4 June 2026, p. 18): the engine adds 8 hours for the whole-workforce sectors of Art. 21(b), 8 for qualifying rotating shifts outside steel, and 4 for all workers from 2029. Not modelled: the Art. 21(a) production/maintenance-area restriction (and southern auto shift exception), the steel shift permit paid with the Christmas bonus instead of credited, the 2027–28 four hours restricted to production units of at least 50 workers (employer headcount is not unit headcount), and absorption by company-level reductions. The 104-hour base remains payable for all workers.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Model worker production area and unit headcount, steel shift monetisation and company-level offsets; the 2027–28 four hours cannot use employer headcount as unit headcount.
-
-!!! warning "metalmeccanico-confapi/par_conto_ore_payout · leave · impact yes · open"
-    LEAVE, CONTO ORE (Art. 22, p. 94): the residual PAR of a year are paid with the December pay two years later (work_rules.leave_rules.permit_deadline). Not modelled: 'L’attivazione del Conto ore individuale avverrà previo accertamento presso gli Enti previdenziali competenti' of the contributions on the hours set aside; the engine treats the conto ore as active.
+!!! note "metalmeccanico-confapi/par_conto_ore_payout · leave · impact yes · resolved"
+    LEAVE, CONTO ORE (Art. 22, pp. 93-94): the residual PAR of a year, and the banked overtime hours of art. 29, are paid with the December pay two years later at the pay in force (work_rules.leave_rules.permit_deadline). 'L’attivazione del Conto ore individuale avverrà previo accertamento presso gli Enti previdenziali competenti': the conto ore is the regime the text sets and the engine applies it; the INPS assessment concerns the contributions on the hours set aside, which the engine charges when they are paid.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** State whether the conto ore of the firm is active (the INPS check of art. 22) and, if not, pay the residual PAR at the end of their year.
+    **Remediation:** Resolved (2026-12-07): maintainer decision (general criterion 4): the conto ore of art. 22 applies as written; contributions are charged on the payout.
 
-!!! warning "metalmeccanico-confapi/flexibility_and_hours_bank · overtime · impact yes · open"
-    Art. 23 flexible hours above 40 per week (15% weekday, 20% Saturday) remain outside the model: they are not overtime. Art. 29 banked overtime pays half the applicable overtime premium now; the elected rest balance and eventual payout at current pay are not tracked. The election covers all overtime in the month and must be declared by the next month; callers must supply a consistent banked choice for each month's events.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Model flexible schedule hours and compensation windows separately from overtime, and track elected overtime rest balances and their later liquidation.
-
-!!! warning "metalmeccanico-confapi/holiday_outside_calendar · sickness · impact yes · open"
-    Art. 32(b,c) holiday top-ups are modelled for sickness, compulsory maternity and injury, excluding letter a) and 4 October. A stated patron_saint_day covers the local patron day, its locally agreed substitute, or Rome-only 29 June when applicable. Without the applicable local date from the employer, these holidays cannot be calculated.
+!!! note "metalmeccanico-confapi/flexibility_and_hours_bank · overtime · impact yes · resolved"
+    Art. 23: hours of a flexible week past 40 take only the all-inclusive premium of 15% (Monday to Friday) or 20% (Saturday) on the minimi conglobati (OvertimeEvent kind plurisettimanale, plurisettimanale_sabato). Art. 29: banked overtime pays half the premium now and its hours accrue to the PAR account of the year (leave_rules.banked_overtime), used and paid at the end of the conto ore like the PAR; the election covers all the overtime of the month and is stated on each event (OvertimeEvent.banked).
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** State the applicable local patron holiday date (including a locally agreed substitute or Rome-only 29 June) as employer.patron_saint_day.
+    **Remediation:** Resolved (2026-12-07): OT_FLESSIBILITA(_SABATO) bands and banked hours in the rol account (LeaveRules.banked_overtime).
 
-!!! warning "metalmeccanico-confapi/par_2027_large_units · leave · impact yes · open"
-    PAR 2027-2028 (renewal of 4 June 2026, art. 22, PDF p. 18): 'Per il periodo 1° gennaio 2027 - 31 dicembre 2028 saranno riconosciuti ulteriori 4 ore di permesso annuo retribuito (PAR), nelle aziende che occupano in ciascuna unità produttiva almeno 50 dipendenti.' The engine adds the 4 hours for every employer from 2029 only; the size of the production unit is not a fact of the request.
+!!! note "metalmeccanico-confapi/holiday_outside_calendar · sickness · impact yes · resolved"
+    Art. 32(b,c) holiday top-ups are modelled for sickness, compulsory maternity and injury, excluding letter a); 4 October is in letter b) from the renewal of 4 June 2026 (PDF p. 20). The local holiday of letter c) is the stated EmployerProfile.patron_saint_day: the patron day, its locally agreed substitute, or 29 June in Rome.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Add the 4 PAR hours of 2027-2028 for production units of at least 50 employees, from a fact on the unit size.
+    **Remediation:** Resolved (2026-12-07): EmployerProfile.patron_saint_day states the letter c) date of the workplace, the agreed substitute or Rome's 29 June included (general criteria 2 and 5); 4 October is topped up as a letter b) holiday from 2026.
+
+!!! note "metalmeccanico-confapi/par_2027_large_units · leave · impact yes · resolved"
+    PAR 2027-2028 (renewal of 4 June 2026, art. 22, PDF p. 18): 4 more hours in the production units of at least 50 employees, stated by Employment.roles production_unit_50; from 2029 for every worker.
+
+    **Applies when:** a fact the request cannot express: never recorded on a run.
+
+    **Remediation:** Resolved (2026-12-07): extra_hours of 4 in 2027-2028 on the role production_unit_50 (general criteria 1 and 2).
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -428,6 +429,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     LEAVE, CONTO ORE: the hourly elements of art. 38 are included in the PAR payout at expiry when the caller states hourly_pay_elements (zero confirms none; missing blocks payment). The PAR and the ferie left when the employment ends before the expiry are paid at the termination (work_rules.leave_rules.termination).
     
     SICKNESS (Art. 55 points 2-3, CCNL 3 luglio 2017, PDF pp. 136-138, https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf, sha256 c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad; the renewal of 4 June 2026, PDF pp. 25-28, https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf, sha256 ae59a64f408072c1438892143e2146eea350d7e2c3e5883fb8538f86ffc47f53, keeps them): comporto breve of 6, 9 or 12 months up to 3 years of seniority, over 3 to 6, over 6, over 'le assenze complessivamente verificatesi nei tre anni precedenti ogni nuovo ultimo episodio morboso'; 'intera retribuzione globale per i primi 2 mesi e metà retribuzione globale per i 4 mesi successivi' (3 and 6, 4 and 8 above). Modelled as sickness_rules.cumulation over three years, months of 30 days, net basis as before.
+    
+    ONCOLOGICAL PERMITS (art. 55 bis, ipotesi of 4 June 2026, PDF p. 29; L. 106/2025 art. 2, from 1 January 2026): ten more hours a year for visits and treatments of a worker, or of the parent of a minor child, with an oncological or invalidating illness (74%): 'Per tali permessi sarà riconosciuta un’integrazione a carico azienda fino al raggiungimento della normale retribuzione che avrebbe percepito se avesse lavorato.' The worker keeps the normal pay of the hours: the run records no absence for them. The indemnity of art. 2 c. 2 the employer advances and recovers from the contributions (c. 3) is part of that pay; the 24-month congedo is unpaid (AbsenceEvent, suspends_accrual).
     
 
 ## Raw data

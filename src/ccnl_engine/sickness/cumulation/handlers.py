@@ -44,6 +44,7 @@ if TYPE_CHECKING:
 
 __all__ = [
     "BAND_CHANGES",
+    "DISABILITY_UNKNOWN",
     "EXEMPTION_UNKNOWN",
     "FIXED_TERM",
     "HISTORY_UNKNOWN",
@@ -66,6 +67,8 @@ EXEMPTION_UNKNOWN = "sickness_short_absence_exemption_unknown"
 BAND_CHANGES = "sickness_seniority_band_changes"
 #: A day is paid at the reduced rate and a serious illness is not stated.
 SERIOUS_ILLNESS_UNKNOWN = "sickness_serious_illness_unknown"
+#: A day past the comporto a certified disability would extend.
+DISABILITY_UNKNOWN = "sickness_disability_unknown"
 #: The full-pay and comporto days of a fixed-term contract are not scaled.
 FIXED_TERM = "sickness_fixed_term_proportion"
 
@@ -112,6 +115,17 @@ def _messages(
                 "paid unreduced"
             ),
             "short_absence_exempt",
+        ),
+        (
+            report.disability_reach,
+            DISABILITY_UNKNOWN,
+            (
+                f"{name}: a day past the comporto is kept within it, at the "
+                "rate of the CCNL, for a worker with a certified disability; "
+                "the roles are not stated, so it is past the comporto: state "
+                "Employment.roles (certified_disability)"
+            ),
+            "roles",
         ),
         (
             report.band_changes,

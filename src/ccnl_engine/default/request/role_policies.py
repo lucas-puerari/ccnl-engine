@@ -25,8 +25,9 @@ ROLE_DEFAULTS: Mapping[str, FieldDefault] = {
         "employment.holiday_company_offset",
         FactEnforcement.REPORTED,
         "unknown company holiday compensation: a Confapi former legal operaio "
-        "with an eligible weekday holiday or weekend Epiphany has a "
-        "missing_fact holiday_company_offset blocker; zero states none",
+        "with an eligible weekday holiday or weekend Epiphany is paid the "
+        "holiday hours in full with a non-blocking holiday_company_offset "
+        "notice; zero states none",
     ),
     "Employment.una_tantum_reduced_months": requires_fact(
         "una_tantum",

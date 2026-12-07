@@ -11,7 +11,8 @@ from pydantic import ValidationError
 
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.inputs import WeeklyHours
-from ccnl_engine.working_time.models import TimeSupplements, WeekDivisor
+from ccnl_engine.working_time.models import TimeSupplements
+from ccnl_engine.working_time.week.divisor import WeekDivisor
 from ccnl_engine.working_time.week.rules import with_week_divisor
 
 if TYPE_CHECKING:

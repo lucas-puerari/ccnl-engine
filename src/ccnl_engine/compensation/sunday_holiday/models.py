@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Collection, Iterable
 from datetime import date
 from decimal import Decimal
 
@@ -77,6 +78,12 @@ class SundayHolidayPay(BaseModel):
             art. 20 point 4: 25); ``None`` for the CCNL absence divisor.
         excluded: The allowance codes the clause leaves out of the monthly
             pay (Concia art. 46 lett. g: the quadri function allowance).
+        day_excluded: The codes a holiday leaves out in place of
+            ``excluded``, by day code (Chimica art. 12: Easter on the
+            "retribuzione globale di fatto", the other holidays on the pay
+            of art. 15 punto 1); ``11-04`` also sets the pay of
+            ``ex_november_fourth`` (art. 13: "8/173 della retribuzione di
+            fatto").
         ex_november_fourth: The pay of 4 November in another month and
             share, in place of the quota of ``11-04``.
         on_rest_day: The clause pays the holidays falling on the worker's
@@ -126,6 +133,7 @@ class SundayHolidayPay(BaseModel):
     added_from: tuple[AddedHolidays, ...] = ()
     divisor: Decimal | None = Field(default=None, gt=0)
     excluded: frozenset[str] = frozenset()
+    day_excluded: dict[str, frozenset[str]] = Field(default_factory=dict)
     ex_november_fourth: ExHolidayPay | None = None
     on_rest_day: bool = False
     on_saturday: bool = False
@@ -151,3 +159,17 @@ class SundayHolidayPay(BaseModel):
             code for a in self.added_from if a.valid_from <= day for code in a.holidays
         )
         return frozenset((*self.holidays, *added))
+
+    def own_exclusions(
+        self, found: Iterable[tuple[str, date]], days: Collection[date]
+    ) -> dict[date, frozenset[str]]:
+        """Return the paid ``days`` of ``found`` that leave out codes of their own.
+
+        Returns:
+            Each of ``days`` of a code of :attr:`day_excluded`, with its codes.
+        """
+        return {
+            d: self.day_excluded[c]
+            for c, d in found
+            if c in self.day_excluded and d in days
+        }

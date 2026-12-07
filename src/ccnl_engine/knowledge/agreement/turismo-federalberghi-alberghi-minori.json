@@ -1624,6 +1624,39 @@
           }
         }
       }
+    },
+    "parental_leave_accrual": {
+      "kinds": [
+        "fourteenth"
+      ],
+      "accrues_from": "2027-12-01",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-turismo-2024-07-05",
+            "title": "Ipotesi di accordo 5 luglio 2024 per il rinnovo del CCNL Turismo (Federalberghi, Faita, Confcommercio, Filcams, Fisascat, UILTuCS), scansione firmata, copia Federalberghi",
+            "kind": "associazione",
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "published_on": "2024-07-05",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          },
+          "page": "46",
+          "section": "Art. 161 cc. 5-6 as replaced by the renewal of 5 July 2024",
+          "quote": "A decorrere dal 1° dicembre 2027, i periodi di congedo parentale saranno computati ai fini dell'integrale maturazione e corresponsione della quattordicesima mensilità."
+        },
+        "note": "Scan without text layer: quote read on the page image. Maintainer decision of 2026-12-07: a parental leave taken before 1 December 2027 is a 'periodo di assenza dal lavoro non retribuito' for the quattordicesima (c. 5, which applies art. 160 c. 3): c. 6 counts maternity and paternity from 1 July 2024 and the parental leave only from 1 December 2027 in the same comma, and the old c. 6, struck through, left the employer no obligation. Its calendar days before that day accrue no quattordicesima, in twenty-sixths of the month like any unpaid absence (art. 161 c. 4); the tredicesima keeps every leave (art. 160 c. 4, with no start date: 'A decorrere dal 1° luglio 2024' is struck through) and so does the quattordicesima for maternity and paternity. An hourly parental leave leaves the day worked, as the ratei count days worked.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T15:00:00Z",
+          "effective_from": "2024-07-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T15:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-turismo-federalberghi-alberghi-minori-parental-fourteenth"
+        }
+      }
     }
   },
   "levels": [
@@ -3781,18 +3814,8 @@
         "text": "SENIORITY FROM AGE 18 (Art. 158 c. 2, p. 140): a worker hired from 1 June 1986 accrues the scatti only from the eighteenth birthday (SeniorityFact.birth_date; without it the service counts from the start). The rules of the workers in service on 1 June 1986 are not modelled."
       },
       {
-        "kind": "simplification",
-        "text": "EXTRA MONTHS DURING LEAVE (artt. 160 and 161 as replaced by the ipotesi of 5 July 2024, https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf, sha256 a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b, PDF pp. 45-46, read on the page images): art. 160 c. 4 'I periodi di congedo di maternità e paternità (\"alternativo\" e \"obbligatorio\") nonché i periodi di congedo parentale saranno computati ai fini dell'integrale maturazione e corresponsione della tredicesima mensilità', with no start date (the words 'A decorrere dal 1° luglio 2024' are struck through on the signed page); art. 161 c. 6 'A decorrere dal 1° luglio 2024, i periodi di congedo di maternità e paternità [...] saranno computati ai fini dell'integrale maturazione e corresponsione della quattordicesima mensilità. A decorrere dal 1° dicembre 2027, i periodi di congedo parentale saranno computati [...]'. The engine accrues every extra month in full during these leaves. Not settled: the quattordicesima during a parental leave before 1 December 2027. Art. 161 c. 5 deducts the ratei of the 'periodi di assenza dal lavoro non retribuiti' of art. 160 c. 3, and c. 6 dates the parental leave from 1 December 2027 in the same sentence that dates maternity and paternity from 1 July 2024 (the old c. 6, struck through, left the employer no obligation): the text points to a deduction before that date, which the engine does not make, so it accrues the quattordicesima in full.",
-        "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "extra_months_during_leave",
-          "applies_when": {
-            "trigger": "outside_input",
-            "effective_until": "2027-12-01"
-          },
-          "remediation": "Settle whether the parental leave before 1 December 2027 is an unpaid absence that reduces the quattordicesima under art. 161 c. 5 and, if it is, take its days out of the accrual."
-        }
+        "kind": "source",
+        "text": "EXTRA MONTHS DURING LEAVE (artt. 160 and 161 as replaced by the ipotesi of 5 July 2024, https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf, sha256 a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b, PDF pp. 45-46, read on the page images): art. 160 c. 4 'I periodi di congedo di maternità e paternità (\"alternativo\" e \"obbligatorio\") nonché i periodi di congedo parentale saranno computati ai fini dell'integrale maturazione e corresponsione della tredicesima mensilità'; art. 161 c. 5 'Per quanto riguarda il computo dei ratei relativi ai periodi di assenza dal lavoro non retribuiti, valgono le disposizioni di cui al terzo comma del precedente articolo.' and c. 6 'A decorrere dal 1° luglio 2024 i periodi di congedo di maternità e paternità [...] saranno computati ai fini dell'integrale maturazione e corresponsione della quattordicesima mensilità. A decorrere dal 1° dicembre 2027, i periodi di congedo parentale saranno computati ai fini dell'integrale maturazione e corresponsione della quattordicesima mensilità.' (parameters.parental_leave_accrual). Maintainer decision of 2026-12-07: a parental leave taken before 1 December 2027 is a 'periodo di assenza dal lavoro non retribuito' for the quattordicesima (c. 5, which applies art. 160 c. 3): c. 6 counts maternity and paternity from 1 July 2024 and the parental leave only from 1 December 2027 in the same comma, and the old c. 6, struck through, left the employer no obligation. Its calendar days before that day accrue no quattordicesima, in twenty-sixths of the month like any unpaid absence (art. 161 c. 4); the tredicesima keeps every leave (art. 160 c. 4, with no start date: 'A decorrere dal 1° luglio 2024' is struck through) and so does the quattordicesima for maternity and paternity. An hourly parental leave leaves the day worked, as the ratei count days worked."
       },
       {
         "kind": "simplification",
@@ -3899,7 +3922,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "c483ca1715a8190555d38ef547f5178d2c73e6f61818a755dd83344c403eccc5",
+    "source_hash": "3dfdc86f4821b2c078e3f2b48da176f9111c69c7c123dc5460bf05669b035c12",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -5533,6 +5556,29 @@
           "parameters.equalisation_element",
           "parameters.employer_options.guarantee_element",
           "coverage.notes.guarantee_element_2027"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-turismo-federalberghi-alberghi-minori-parental-fourteenth",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 160 c. 4 and art. 161 cc. 4-6 of the ipotesi of 5 July 2024 against the page images.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          }
+        ],
+        "findings": [
+          "The quattordicesima accrued in full during a parental leave before 1 December 2027: its days now accrue none of it (parameters.parental_leave_accrual), and the limitation extra_months_during_leave is closed.",
+          "EXTRA MONTHS DURING LEAVE (artt. 160 and 161 as replaced by the ipotesi of 5 July 2024, https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf, sha256 a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b, PDF pp. 45-46, read on the page images): art. 160 c. 4 'I periodi di congedo di maternità e paternità (\"alternativo\" e \"obbligatorio\") nonché i periodi di congedo parentale saranno computati ai fini dell'integrale maturazione e corresponsione della tredicesima mensilità'; art. 161 c. 5 'Per quanto riguarda il computo dei ratei relativi ai periodi di assenza dal lavoro non retribuiti, valgono le disposizioni di cui al terzo comma del precedente articolo.' and c. 6 'A decorrere dal 1° luglio 2024 i periodi di congedo di maternità e paternità [...] saranno computati ai fini dell'integrale maturazione e corresponsione della quattordicesima mensilità. A decorrere dal 1° dicembre 2027, i periodi di congedo parentale saranno computati ai fini dell'integrale maturazione e corresponsione della quattordicesima mensilità.' (parameters.parental_leave_accrual). Maintainer decision of 2026-12-07: a parental leave taken before 1 December 2027 is a 'periodo di assenza dal lavoro non retribuito' for the quattordicesima (c. 5, which applies art. 160 c. 3): c. 6 counts maternity and paternity from 1 July 2024 and the parental leave only from 1 December 2027 in the same comma, and the old c. 6, struck through, left the employer no obligation. Its calendar days before that day accrue no quattordicesima, in twenty-sixths of the month like any unpaid absence (art. 161 c. 4); the tredicesima keeps every leave (art. 160 c. 4, with no start date: 'A decorrere dal 1° luglio 2024' is struck through) and so does the quattordicesima for maternity and paternity. An hourly parental leave leaves the day worked, as the ratei count days worked."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.parental_leave_accrual",
+          "coverage.notes.extra_months_during_leave"
         ]
       }
     ]

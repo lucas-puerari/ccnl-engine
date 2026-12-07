@@ -40,6 +40,7 @@ if TYPE_CHECKING:
     from ccnl_engine.employment.fact.inputs import WorkPattern
     from ccnl_engine.employment.period.inputs import EmploymentPeriod
     from ccnl_engine.event.facade import WorkEvent
+    from ccnl_engine.extra_month.parental.services import KindDays
 
 
 __all__ = [
@@ -104,6 +105,7 @@ def termination_settlements(
     rule: MonthAccrualRule = DEFAULT_MONTH_ACCRUAL_RULE,
     unknown_days: frozenset[date] = frozenset(),
     pattern: WorkPattern | None = None,
+    kind_days: KindDays | None = None,
 ) -> dict[str, tuple[ExtraMonthAccrual, ...]]:
     """Return the ratei the last run of an employment ending this year pays.
 
@@ -113,8 +115,9 @@ def termination_settlements(
     following year when the payment month precedes the termination month),
     clipped to the hire date and counted up to the termination date with
     ``rule``; the days of ``unknown_days`` count as accruing and mark
-    an accrual they change as undetermined, and the months ``pattern``
-    does not work accrue nothing.
+    an accrual they change as undetermined, the months ``pattern``
+    does not work accrue nothing, and the days of ``kind_days`` accrue
+    nothing of their extra month only.
 
     Returns:
         The accruals keyed by the ``run_id`` of the termination month's
@@ -125,12 +128,13 @@ def termination_settlements(
     ended_on = employment_period.ended_on
     if ended_on.year != calendar.year:
         return {}
+    own = {} if kind_days is None else kind_days
     accruals = tuple(
         ExtraMonthAccrual.of(
             extra,
             calendar.year + (1 if extra.payment_month < ended_on.month else 0),
             employment_period,
-            non_accruing_days=non_accruing_days,
+            non_accruing_days=non_accruing_days | own.get(extra.kind, frozenset()),
             rule=rule,
             unknown_days=unknown_days,
             pattern=pattern,

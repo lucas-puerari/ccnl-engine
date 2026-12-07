@@ -152,7 +152,9 @@ def test_a_closed_list_leaves_no_surtax_blocker(
                 tfr_treasury_fund=True,
             ),
             employer=EmployerProfile(
-                headcount=Headcount(60), provincial_pay_element=False
+                headcount=Headcount(60),
+                provincial_pay_element=False,
+                second_level_premium=True,
             ),
             prior_year=PriorYearTaxFacts(employment_income=Decimal(40000)),
             current_year=CurrentYearTaxFacts(

@@ -32,6 +32,7 @@ from ccnl_engine.extra_month.leave_share import (
     maternity_share,
     with_leave_share,
 )
+from ccnl_engine.extra_month.parental.services import kind_non_accruing
 from ccnl_engine.extra_month.qualification.services import (
     non_accruing_days,
     termination_settlements,
@@ -87,17 +88,24 @@ def run_settlements(
         return ()
     calendar = effective_calendar(ccnl, run_id.year, None)
     non_accruing = non_accruing_days(request.events)
+    own = kind_non_accruing(ccnl.parameters.parental_leave_accrual, request.events)
     settled = termination_settlements(
         calendar,
         period,
         non_accruing,
         worker_accrual_rule(ccnl, request.level_code, request.category),
         pattern=request.work_pattern,
+        kind_days=own,
     )
     regular = PayrollRun.regular(run_id.year, ended_on.month).identifier
     share = leave_share(maternity_share(ccnl), request.events)
     accruals = tuple(
-        with_leave_share(a, non_accruing, share, request.work_pattern)
+        with_leave_share(
+            a,
+            non_accruing | own.get(a.kind, frozenset()),
+            share,
+            request.work_pattern,
+        )
         for a in settled[str(regular)]
     )
     if run_id.kind in _EXTRA_MONTHS:

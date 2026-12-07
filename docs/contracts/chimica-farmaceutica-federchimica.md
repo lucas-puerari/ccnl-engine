@@ -33,7 +33,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, leave, overtime, sickness, workplace_injury |
+| **Limits of this contract** | base_salary, sickness, workplace_injury |
 
 13 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
@@ -43,7 +43,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 126 verified / 6 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 145 verified / 5 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 👁 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-04-15 |
-| **Last review** | 2026-11-10 |
+| **Last review** | 2026-12-07 |
 | **Latest salary tranche** | 2028-06-01 |
 
 ## Review history
@@ -72,6 +72,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-08 | claude-opus-5-5 (ai) | Art. 15 punti 1-2, art. 20 punto 4 and art. 9 of the CCNL of 10 May 2006 (CNEL 579), via a research report; the EAR amounts as already read in the base salaries. | corrected | Moved the EAR of categories A (190) and B (100) out of the base salary into the allowance EAR, outside the hourly quota. |
 | 2026-11-08 | claude-opus-5-5 (ai) | Art. 11, 12 and 20 of the CCNL 10 May 2006 (CNEL 579, Word file). | corrected | The holidays on a Sunday at 1/25 (art. 11, 20) were already paid: the limitation was stale for them.<br>Art. 12: Easter pays to every worker a daily quota (1/25) of the retribuzione globale di fatto: added to work_rules.sunday_holidays.holidays; the base stays the art. 15 monthly pay, a residual limitation. |
 | 2026-11-10 | claude-opus-5-5 (ai) | CNEL archive 579 DOC Art. 9(1), Art. 15(1), Art. 20(4) and scanned 2012, 2018, 2022 and 2025 amendments. | corrected | The 5% tier applies after 37h45 through 40 hours; the later amendments do not change point 1. |
+| 2026-12-07 | claude-opus-5-5 (ai) | The open limitations of the completeness report, read on the CNEL text 579 (Word file, artt. 8, 9, 11, 12, 13, 20) and the signed scans of the renewals of 18/12/2009 (pp. 39-45, 64), 15/10/2015 (pp. 9, 22), 19/7/2018 (pp. 14, 16) and 15/4/2025 (pp. 36-37, 45-47), page images and OCR. | corrected | Night shift: the amount in cifra of art. 9 H, 13.50 EUR per 8 hours from 1/4/2019 and 15.50 from 1/7/2027, is the added band CHIM_TURNO_NOTTURNO_CIFRA, per hour.<br>EDR: never deducted for an absence nor counted in the sickness quota (absence_relevant false), as art. 15 B 2 reads.<br>Absences: art. 20 punto 3 and art. 8 chiarimento 3 verify the by_hourly rule on the scheduled hours of the day (was derived): the engine derives the deduction.<br>ROL: 76 hours for the turnisti 3x5 and 3x6 (role turno_semicontinuo) with 2 more rest days, none for the continuous cycle (turno_3x7, turno_2x7).<br>Overtime: rested hours keep the whole premium (art. 8 E 2, bank share 1); 10% on 37h45-40 for the non-collective hours of a multi-period schedule through the event multiplier; multi-period hours beyond the 8th or on Saturday 10% premium only; the premio presenza is abolished from 31/12/2016 (renewal of 2015 p. 9).<br>Una tantum withholding of July 2025: a net deduction for non-members, stated as a PersonalWithholding (general criterion for rare or historical cases).<br>Sunday holidays: the holidays of art. 11 on the art. 15 punto 1 pay without EAR and EDR; Easter (art. 12) and the ex 4 November of art. 13 on the fixed retribuzione di fatto, EAR included; the shift supplements of the Easter base stay open.<br>Premi: the premio di partecipazione and the premio variabile PMI are company-agreement facts; the elemento perequativo of the employers without them (2015 renewal, p. 22: A 41 to F 21 from 1/1/2018) is the allowance ELEMENTO_PEREQUATIVO, replaced by a second-level premium. |
 
 ## Salary table
 
@@ -111,61 +112,61 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Model an under-classification by category paid at the minimo without IPO, with periods of half the contract duration.
 
-!!! warning "chimica-farmaceutica-federchimica/excess_hours · overtime · impact yes · open"
-    Art. 9 point 1: the 5% premium from 37h45 to 40 weekly hours is resolved when OvertimeEvent.weekly_hours_before is supplied. The hourly event base includes the Art. 15(1) elements; the underlying hours may instead receive compensatory rest under Art. 8 E(2). Pluriperiodal calendar hours offset elsewhere are excluded under Art. 8 E(4); noncollective additional hours in that schedule have a separate 10% premium under Art. 9 clarification 3. Without the worker's schedule and compensatory-rest arrangement, those cases are not determined.
+!!! note "chimica-farmaceutica-federchimica/excess_hours · overtime · impact yes · resolved"
+    Art. 9 point 1 and art. 8 E: the 5% premium from 37h45 to 40 weekly hours (OvertimeEvent.weekly_hours_before); the calendared hours of a multi-period schedule compensated within the programme are not excess work (art. 8 E 4). The premium is paid in the month and the hour is paid or rested as the worker states (OvertimeEvent.banked, overtime_bank_share 1; the 50/50 option is two events). The non-collective hours added to a multi-period programme between 37h45 and 40 take 10% in place of 5% (art. 9 chiarimento 3): a rare case the caller states through the closest existing input, OvertimeEvent.multiplier 1.10 (general criterion of 2026-12-06 for rare cases), which matches the 10% band of the weekday and raises no issue.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Supply the weekly position and separately account for pluriperiodal scheduling and the underlying pay/rest arrangement.
+    **Remediation:** Resolved: overtime_bank_share 1; the multi-period 10% through OvertimeEvent.multiplier (review of 2026-12-07).
 
-!!! warning "chimica-farmaceutica-federchimica/ordinary_hours_premiums · overtime · impact yes · open"
-    Art. 9 punti 9 and 11: the premiums of pluriperiodale work (10% beyond the 8th hour and on Saturday) and of the first 120 hours past the 2,024 of a year (30%), which the engine has no work for. The Saturday of a 4- or 6-day week (point 10, 10%) is modelled (CHIM_SABATO, HolidayWorkKind.SATURDAY_SIXTH_DAY); holiday, night, shift and 3x7 Sunday premiums are modelled.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Model the pluriperiodale, Saturday and annual-excess premiums of Art. 9 punti 9-11.
-
-!!! warning "chimica-farmaceutica-federchimica/night_shift_indemnity · base_salary · impact yes · open"
-    Renewal of 2025, p. 47: the night-shift indemnity in cifra, outside the TFR base (EUR 13.50 per 8 hours, EUR 15.50 from 1/7/2027).
+!!! note "chimica-farmaceutica-federchimica/ordinary_hours_premiums · overtime · impact yes · resolved"
+    Art. 9 punti 9-11: the calendared hours of a multi-period schedule beyond the 8th of the day or on Saturday take 10%, premium only (OT_PLURI_OLTRE_8, OT_PLURI_SABATO; one 10% for an hour that is both). The premio presenza of art. 8 G and art. 9 punto 11 is abolished: 'Gli Art.8 lettera G) e 28 comma 9, b1 e b2 (x quadri e direttivi) inerenti il Premio presenza sono aboliti dal 31.12.2016' (renewal of 15/10/2015, p. 9), before every modelled tranche. The Saturday of a 4- or 6-day week (point 10, 10%) is CHIM_SABATO; holiday, night, shift and 3x7 Sunday premiums are modelled.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Model the night-shift indemnity per shift.
+    **Remediation:** Resolved: multi-period bands; the premio presenza abolished from 31/12/2016 (review of 2026-12-07).
+
+!!! note "chimica-farmaceutica-federchimica/night_shift_indemnity · base_salary · impact yes · resolved"
+    Art. 9 H (renewal of 2009 p. 64, of 2018 p. 16, of 2025 p. 47): the night-shift indemnity in cifra for the night-shift hours actually worked, on top of the 34%/46% supplement and outside the TFR base: 13.50 EUR per 8 hours from 1/4/2019, 15.50 from 1/7/2027. Modelled as the added band CHIM_TURNO_NOTTURNO_CIFRA, per hour (the 8-hour amount over 8) (outside the TFR base, as every time supplement of the engine).
+
+    **Applies when:** a fact the request cannot express: never recorded on a run.
+
+    **Remediation:** Resolved: added band CHIM_TURNO_NOTTURNO_CIFRA, per hour of night shift, outside the TFR base (review of 2026-12-07).
 
 !!! warning "chimica-farmaceutica-federchimica/easter_and_sunday_holiday · base_salary · impact yes · open"
-    Art. 12: the Easter quota of 1/25 is of the 'retribuzione globale di fatto'; the engine pays it, as the holidays on a Sunday of art. 20, on the monthly pay of art. 15 point 1 (minimo, IPO, scatti, individual elements), without the other recurring allowances of the global pay (shift and similar).
+    Art. 12: the Easter quota of 1/25 is of the 'retribuzione globale di fatto'. The engine pays it on the monthly pay with every fixed element (minimo, IPO, scatti, individual elements and the EAR; the EDR out, 'non hanno riflessi su altri istituti'), and the holidays on a Sunday of art. 11 on the pay of art. 15 punto 1 (art. 20 punto 4), without the EAR and the EDR. Open: the recurring shift and night supplements of a turnista, part of the retribuzione globale di fatto on the worker-favourable reading, are not in the Easter base.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Compute the Easter quota on the retribuzione globale di fatto (the recurring allowances of the month included).
+    **Remediation:** Add the recurring shift and night supplements of the month to the base of the Easter quota.
 
-!!! warning "chimica-farmaceutica-federchimica/participation_premiums · base_salary · impact yes · open"
-    Artt. 48-50: the premio di partecipazione, the premio variabile and the elemento perequativo.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Model the premi of Artt. 48-50 with the employer facts they need.
-
-!!! warning "chimica-farmaceutica-federchimica/una_tantum_withholding_2025 · base_salary · impact yes · open"
-    Renewal of 2025, p. 45: the una tantum contribution of EUR 25 withheld in July 2025 from non-member workers.
+!!! note "chimica-farmaceutica-federchimica/participation_premiums · base_salary · impact yes · resolved"
+    Artt. 48-50 (numbering of the renewal of 19/7/2018, p. 14). The premio di partecipazione is set by the company agreement and the premio variabile PMI by an agreement with the RSU on company parameters: facts of the employer (EmployerProfile.second_level_premium true, its amounts in second_level_elements). An employer with neither pays the elemento perequativo (renewal of 15/10/2015, p. 9, art. 26; table p. 22 from 1/1/2018: A 41, B 37, C 33, D 31, E 26, F 21 a month), modelled as the allowance ELEMENTO_PEREQUATIVO replaced_by second_level_premium.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Model the withholding of July 2025 for non-member workers.
+    **Remediation:** Resolved: elemento perequativo by category, replaced by a second-level premium (review of 2026-12-07).
 
-!!! warning "chimica-farmaceutica-federchimica/edr_absences · base_salary · impact yes · open"
-    The EDR is paid whatever the absences of the month and has no effect on other institutes, while the engine reduces it with the month and counts it in the sickness quota.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Keep the EDR whole in partial months and out of the sickness quota.
-
-!!! warning "chimica-farmaceutica-federchimica/absence_hours · base_salary · impact yes · open"
-    Absences are deducted at 1/175 an hour, a day taken as 8 hours whatever the company schedule.
+!!! note "chimica-farmaceutica-federchimica/una_tantum_withholding_2025 · base_salary · impact yes · resolved"
+    Renewal of 2025, p. 45: 'Secondo le modalità definite dalle Organizzazioni sindacali stipulanti il CCNL, le imprese effettueranno ai lavoratori non iscritti alle Organizzazioni sindacali medesime una trattenuta a titolo di contributo straordinario per il rinnovo del contratto fissata in Euro 25 da effettuarsi sulla retribuzione del mese di luglio 2025 e che verrà trasferita alle stesse Organizzazioni.' A one-off deduction from the net pay of July 2025, paid over to the unions: it changes no gross, contribution, tax or TFR. Rare and extinct (general criterion of 2026-12-06 for rare or historical cases): the employer states it for a non-member through the closest existing input, a PersonalWithholding of kind payment_delegation (installment and total_due 25, starts_on the July 2025 payment date), which deducts it from the net within the legal limits.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Take the company daily schedule for the hours of an absent day.
+    **Remediation:** Resolved: stated as a PersonalWithholding (payment_delegation, 25 EUR) on the July 2025 run (review of 2026-12-07).
+
+!!! note "chimica-farmaceutica-federchimica/edr_absences · base_salary · impact yes · resolved"
+    EDR AND ABSENCES (art. 15 B 2, renewal 19/7/2018 p. 14): 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese' and has 'nessun riflesso' on the other institutes: the EDR allowances are absence_relevant false (never deducted for an absence, out of the daily quota of a sickness) and tfr_relevant false. A hire or termination within the month is not an absence: the EDR follows the month's proration as the rest of the pay. Residual: a month in which the employer owes no pay at all (an aspettativa senza assegni over the whole month) owes no EDR, and the engine still pays it there (at most 39 EUR, from July 2027).
+
+    **Applies when:** a fact the request cannot express: never recorded on a run.
+
+    **Remediation:** Resolved: EDR absence_relevant false on the 15 levels (review of 2026-12-07).
+
+!!! note "chimica-farmaceutica-federchimica/absence_hours · base_salary · impact yes · resolved"
+    ABSENCE HOURS (art. 20 punti 3-4 and art. 8 chiarimento a verbale 3 of the 2006 text): an unpaid absence deducts the hours of the worker's schedule on the absent day (AbsenceEvent.hours, a fact of the worker's timetable) at 1/175 of the monthly pay of art. 15 punto 1; only the ferie and the causali paying a whole day count a conventional 8-hour day (daily_hours 8). The engine derives the deduction from the stated hours.
+
+    **Applies when:** a fact the request cannot express: never recorded on a run.
+
+    **Remediation:** Resolved: absence_rules verified, by_hourly on the scheduled hours of the event (review of 2026-12-07).
 
 !!! warning "chimica-farmaceutica-federchimica/sickness_scales_and_comporto · sickness · impact yes · open"
     Sickness: the scales of fixed-term contracts and apprentices (75/60/45/30 days in full, as many at half), the comporto 30% longer for disabled workers (L. 68/1999), the therapies of oncological and degenerative illnesses outside the comporto, the restart of an exhausted treatment on a hospital stay of more than 10 days; hospital stays are left out of the comporto over the whole window, the CCNL does it within one continuous event.
@@ -181,12 +182,12 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Add the tables of the other sectors.
 
-!!! warning "chimica-farmaceutica-federchimica/rol_shift_workers · leave · impact yes · open"
-    LEAVE, ROL OF THE TURNISTI (Art. 13 A): the turnisti 3x5 and 3x6 have 76 hours in the 2006 text (a secondary source states 88 under the current text, not verified on a primary text), the turnisti on a continuous cycle have no hour bucket (232.5 days a year) and the semicontinui on night shift 2 more rest days. The shift pattern is not an input: the engine accrues the 68 hours of the giornalieri and the turnisti 2x5 and 2x6.
+!!! note "chimica-farmaceutica-federchimica/rol_shift_workers · leave · impact yes · resolved"
+    LEAVE, ROL OF THE TURNISTI (Art. 13 A of the 2006 text, not reprinted by the later renewals): 68 hours for the giornalieri and the turnisti 2x5 and 2x6; 76 for the turnisti 3x5 and 3x6 (role turno_semicontinuo: 8 extra hours), with 2 more rest days (16 hours in the ex festività bucket) for their night-shift work; neither ROL nor ex festività hours for the turnisti a ciclo continuo 3x7 and 2x7 (roles turno_3x7, turno_2x7), whose 28.5 rest days of art. 8 B 3 hold both and are placed by the company agreement. The shift pattern is Employment.roles, a fact of the worker.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Source the current hours of the turnisti 3x5 and 3x6 and add the shift pattern as an employment fact.
+    **Remediation:** Resolved: extra hours of the role turno_semicontinuo, no ROL for turno_3x7 and turno_2x7 (review of 2026-12-07).
 
 !!! warning "chimica-farmaceutica-federchimica/injury_full_pay_periods · workplace_injury · impact yes · open"
     INSURED ABSENCES: compulsory maternity leave (top-up to 100% of the gross retribuzione globale di fatto for five months, Art. 41) and work injury (full net pay with the INAIL indemnity advanced, Art. 40 C) as work_rules.insured_absence. The full pay of an injury lasts three, four or five months by seniority and halves after: the engine tops up every injury day to 100%.
@@ -372,7 +373,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     The CCNL applies the overtime premiums to the art. 15 punto 1 elements, superminimi included, and categories A and B get none: the overtime bands are limited to levels F to C1 and the individual elements count in the hourly base. The EAR of categories A and B (art. 15 punto 2) is an allowance outside the hourly quota of art. 20. The holiday and shift supplements of art. 9 set no level limit and apply to every level.
     
-    HOURLY RATE AND SUPPLEMENTS (artt. 9, 15 punto 1, 20 of the 2006 text): without a caller value the engine derives the hourly base (minimo + IPO + scatti over 175), the 50% on holiday hours (art. 9 punto 3) and the 4% on rotating day shifts (punto 5 a). Not derived, the caller states the amount: ordinary night work of non-shift workers (50%, punto 4), whose 9-hour window the company fixes between 20 and 8 (art. 8 H); Sunday work (50% with compensatory rest, 33% for 3x7 continuous cycles under punto 6, a fact the request does not carry); night shifts (34%, 46% for 3x7, punto 5 b-c), because the fixed amount per 8 hours of art. 9 H in force after the 2022 renewal is unconfirmed (6.50 EUR from 2007, 13.50 from 1 April 2019, 15.50 from 1 July 2027). Art. 9 does not say whether the holiday hours themselves are paid on top of the monthly pay: a derived holiday supplement is provisional. Not modelled: the 5% on hours 37h45m to 40 and the 30% beyond 2,024 annual hours (punti 1 and 11). Absences: art. 20 punti 2-3 deduct 1/175 of the same elements per hour, but work_rules.absence_rules stays derived (its 8-hour day is not in the text), so the engine derives no absence deduction: the caller states AbsenceEvent.hourly_rate.
+    HOURLY RATE AND SUPPLEMENTS (artt. 9, 15 punto 1, 20 of the 2006 text): without a caller value the engine derives the hourly base (minimo + IPO + scatti over 175) and the supplements of art. 9: holiday 50% (punto 3), ordinary night of non-shift workers 50% (punto 4), rotating day shifts 4% (5 a), night shifts 34% and 46% for 3x7 (5 b-c) with the amount in cifra of art. 9 H per hour, Sunday of the 3x7 cycle 33% (punto 6), Saturday of a 4- or 6-day week 10% (punto 10), the multi-period premiums (punto 9), the premio presenza (punto 11) and the overtime bands from the 5% of punto 1. Art. 9 does not say whether the holiday hours themselves are paid on top of the monthly pay: a derived holiday supplement is provisional. Absences: art. 20 punti 2-3 deduct 1/175 of the same elements for each scheduled hour of the day (art. 8 chiarimento 3), derived from AbsenceEvent.hours.
     
     LEAVE AT TERMINATION (Art. 14 of the testo definitivo of 10 May 2006): the ferie not taken are paid with 'un’indennità sostitutiva corrispondente alla retribuzione dovuta per le giornate di ferie non godute, da calcolare nella misura della retribuzione globale di fatto in atto al momento della liquidazione'. Art. 20 point 4 states a daily pay of 1/25 of the monthly pay, but its chiarimento a verbale limits it: 'Il coefficiente giornaliero (1/25) deve essere adottato esclusivamente per la corresponsione del trattamento economico per festività coincidente con la domenica e per i casi in cui il Contratto fa ad esso espresso riferimento', and Art. 14 makes no such reference; the renewals of 2010, 2019 and 2025 (OCR) do not change either article. The engine pays no residual (termination_residual_leave incomplete, termination_basis_not_sourced). The ferie taken in excess are repaid (not modelled); Art. 13 sets no deadline for the residual ROL and ex festività.
     
