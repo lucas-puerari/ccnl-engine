@@ -8,6 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from ccnl_engine.sickness.comporto.chain import ChainComporto
 from ccnl_engine.sickness.comporto.minimum import LastPeriodMinimum
 from ccnl_engine.sickness.comporto.models import (
     ComportoBand,
@@ -172,6 +173,8 @@ class SicknessCumulation(BaseModel):
             comporto (Concia art. 60 B).
         prolonged: The comporto prolungato some sickness histories reach
             in place of the band's comporto, if the CCNL has one.
+        chain_limits: What a comporto over the chain adds (ANIA artt. 44
+            and 46), if anything.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -192,6 +195,7 @@ class SicknessCumulation(BaseModel):
     qualifying_kinds: frozenset[SeriousIllnessKind] = frozenset()
     comporto_over_chain: bool = False
     prolonged: ProlongedComporto | None = None
+    chain_limits: ChainComporto | None = None
 
     @model_validator(mode="after")
     def _chain_needs_reset(self) -> Self:
