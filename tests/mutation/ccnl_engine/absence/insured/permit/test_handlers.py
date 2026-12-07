@@ -173,11 +173,11 @@ def test_an_hour_holds_the_seniority_and_the_individual_elements() -> None:
 
 
 def test_hours_without_a_verified_hourly_base_post_nothing() -> None:
-    """Chimica PMI has no verified hourly base: the day is paid, not the hours."""
+    """Edilizia PMI has no verified hourly base: the day is paid, not the hours."""
     hours = (LeaveHours(date(2026, 3, 3), Decimal(4)),)
     result = _run(
         DisabilityPermitEvent((date(2026, 3, 2),), hours),
-        ccnl=("chimica-affini-pmi-unionchimica", "D"),
+        ccnl=("edilizia-pmi-confapi-aniem", "1"),
     )
 
     assert set(_amounts(result)) == {"absence_deduction", "maternity_item"}
@@ -194,5 +194,5 @@ def test_hours_without_a_verified_hourly_base_post_nothing() -> None:
     assert (decision.status, decision.reason_code, decision.amount) == (
         "incomplete",
         "disability_permit_hours_underived",
-        Decimal("87.19"),  # the day only: 2267.00 / 26
+        Decimal("62.00"),  # the day only, at the daily quota of the CCNL
     )

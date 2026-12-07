@@ -267,13 +267,17 @@ def band_series(band: TravelAllowanceBand, event: TravelAllowanceEvent) -> TimeS
 
 
 def fixed_amount(
-    event: TravelAllowanceEvent, rules: CcnlTravelAllowance, ruleset: str
+    event: TravelAllowanceEvent,
+    rules: CcnlTravelAllowance,
+    ruleset: str,
+    level: str | None = None,
 ) -> Decimal | None:
     """Return the amount of a day that bands and shares do not price.
 
     Returns:
         The overnight amount, else the share of the documented expenses,
-        else the quotas by meals and lodging; ``None`` when the CCNL has
+        else the quotas by meals and lodging, else the amount of the level
+        for a mission without an overnight stay; ``None`` when the CCNL has
         none of them, and the day is read on its bands or daily share.
     """
     amount = overnight_amount(event, rules, ruleset)
@@ -283,4 +287,6 @@ def fixed_amount(
         amount = share_rules.meal_day_amount(event, rules, ruleset)
     if amount is None and rules.quotas is not None:
         amount = quota_amount(event, rules.quotas, ruleset)
+    if amount is None and rules.daily_share is not None:
+        amount = share_rules.day_trip_amount(event, rules.daily_share, level)
     return amount

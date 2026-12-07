@@ -508,7 +508,7 @@ def _after_january_and_february() -> PeriodState:
 @pytest.mark.parametrize(
     ("slug", "level", "limited"),
     [
-        ("chimica-affini-pmi-unionchimica", "C", True),
+        ("forze-polizia-ordinamento-civile", "AGENTE", True),
         ("energia-petrolio-confindustria", "5-0", False),
         ("commercio-confcommercio", "4", False),
         ("farmacie-private-h121", "2", False),
@@ -521,15 +521,21 @@ def test_earlier_episode_outside_the_chain_is_a_limitation(
 ) -> None:
     """A March relapse chain after an unrelated January episode.
 
-    Tessile SMI counts its comporto on the episode and its relapses;
+    The Polizia di Stato counts its comporto on the episode and its relapses;
     Commercio (Art. 186) and Farmacie private (Art. 43) count it over the
     calendar year, Edilizia ANCE (Art. 26: 9 months in 20) and Marittimi
     (Art. 26: 330 days in three years) over windows of months, with tiers
     of the episode.
     """
     relapse = sickness_episode("m", date(2026, 3, 2), date(2026, 3, 3), "f")
+    category = WorkerCategory.IMPIEGATO if limited else WorkerCategory.OPERAIO
     request = _req(
-        3, relapse, opening=_after_january_and_february(), slug=slug, level=level
+        3,
+        relapse,
+        opening=_after_january_and_february(),
+        slug=slug,
+        level=level,
+        category=category,
     )
     result = calculate_period(
         request, repo=bundled_repository(), resolver=bundled_policies()

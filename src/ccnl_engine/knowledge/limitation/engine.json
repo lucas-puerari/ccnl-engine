@@ -300,7 +300,6 @@
       "monetary_impact": "unknown",
       "status": "open",
       "rulesets": [
-        "chimica-affini-pmi-unionchimica",
         "edilizia-artigianato-cna",
         "edilizia-pmi-confapi-aniem",
         "forze-polizia-ordinamento-civile"
@@ -1708,7 +1707,6 @@
       "monetary_impact": "unknown",
       "status": "open",
       "rulesets": [
-        "chimica-affini-pmi-unionchimica",
         "tessile-pmi-uniontessile"
       ],
       "applies_when": {

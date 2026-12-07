@@ -1,8 +1,5 @@
 {
   "weak_rules": {
-    "agreement/chimica-affini-pmi-unionchimica.json": {
-      "additional_months[2026-01-01]": "assumed"
-    },
     "agreement/edilizia-artigianato-cna.json": {
       "additional_months[2025-05-01]": "assumed"
     },

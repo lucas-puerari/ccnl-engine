@@ -7,7 +7,7 @@ from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-__all__ = ["MissionQuotas", "TravelDailyShare"]
+__all__ = ["DayTripAmounts", "MissionQuotas", "TravelDailyShare"]
 
 
 class MissionQuotas(BaseModel):
@@ -43,6 +43,28 @@ class MissionQuotas(BaseModel):
     long_day_quotas: Decimal = Field(default=Decimal(1), gt=Decimal(0))
     nights_floor: bool = False
     rest_day_quota: bool = False
+
+
+class DayTripAmounts(BaseModel):
+    """The amounts of a level for a mission without an overnight stay.
+
+    Unionchimica art. 37 (chimica-concia): "Qualora, nei casi identificati
+    dalle aliquote di cui sopra (50%, 35%, 20%) la missione non comporti il
+    pernottamento fuori sede, le indennità giornaliere sono così
+    determinate", a table by level and case.
+
+    Attributes:
+        whole: The amount of the case of the whole rate (50%).
+        after_month: The amount past the first month of the mission (35%).
+        reduced: The amount past its second month or for habitual travel
+            (20%).
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    whole: Decimal = Field(gt=Decimal(0))
+    after_month: Decimal = Field(gt=Decimal(0))
+    reduced: Decimal = Field(gt=Decimal(0))
 
 
 class TravelDailyShare(BaseModel):
@@ -93,6 +115,9 @@ class TravelDailyShare(BaseModel):
             "una indennità del 15% per le ore di lavoro effettivamente
             prestate"); ``None`` pays such a day as any other.
         day_trip_hour_divisor: Hourly divisor of that share (174).
+        day_trip_levels: The amounts of a mission without an overnight
+            stay by level code, in place of the share (Unionchimica art.
+            37); empty for none.
         mission_from_hours: Hours the whole mission must exceed for any
             diaria, every day of it then paid (Legno-lapidei artigianato art.
             48 bis: "qualora questa superi le 24 ore [...] per tutto il
@@ -121,6 +146,7 @@ class TravelDailyShare(BaseModel):
     )
     day_trip_hour_divisor: Decimal | None = Field(default=None, gt=Decimal(0))
     mission_from_hours: Decimal | None = Field(default=None, gt=Decimal(0))
+    day_trip_levels: dict[str, DayTripAmounts] = Field(default_factory=dict)
 
     @model_validator(mode="after")
     def _partial_pair(self) -> Self:
