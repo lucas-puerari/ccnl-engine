@@ -173,7 +173,7 @@ def resolve_supplement(event: SupplementEvent, terms: HourlyTerms) -> Supplement
                 ),
             )
         if event.in_periodic_shift:
-            rate = Decimal(0)
+            rate = band.periodic_shift_rate or Decimal(0)
     if band.per_shift:
         amount, turns = shift_pay(event, band, rate, terms, (field, feature))
         return SupplementPay(amount, band, rate, turns, None)

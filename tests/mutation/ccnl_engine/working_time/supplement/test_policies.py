@@ -288,6 +288,24 @@ def test_excluded_sunday_band_with_hours_already_paid_has_no_issue() -> None:
     assert supplement_issue(event, pay) is None
 
 
+def test_excluded_band_pays_the_turnista_its_own_rate() -> None:
+    """A periodic-shift rate of 55% replaces the excluded band's: 8 x 55% x 10."""
+    band = next(b for b in _bands() if b.code == "TDS_DOMENICA").model_copy(
+        update={
+            "excludes_periodic_shift": True,
+            "hours_paid_apart": False,
+            "periodic_shift_rate": Decimal("0.55"),
+        }
+    )
+    event = HolidayWorkEvent(
+        _DAY, hours=_HOURS, kind=HolidayWorkKind.SUNDAY, in_periodic_shift=True
+    )
+
+    assert resolve_supplement(event, _terms(_with_bands((band,)))).amount == Decimal(
+        "44.00"
+    )
+
+
 def test_unrestricted_night_band_does_not_request_shift_status() -> None:
     """A night band without the shift exclusion has no turnista input."""
     event = NightShiftEvent(_DAY, hours=_HOURS)

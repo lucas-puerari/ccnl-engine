@@ -745,7 +745,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/edilizia-ance-impiegati",
       "ruleset_version": "2026.2",
-      "source_hash": "07b3fb8986b333b84d1383463577ebc0bd25e5fe05d44f9f2067012f9d738ab9",
+      "source_hash": "1e69aa25228bdcdddb6f7b0ab0a48287909e76558e6163ef006f314b42e9c699",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/edilizia-ance-impiegati.json.gz"

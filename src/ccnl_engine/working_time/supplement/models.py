@@ -1,5 +1,6 @@
 """The CCNL supplement bands of night, holiday and shift work and the hourly base."""
 
+from decimal import Decimal
 from enum import StrEnum
 from typing import Self
 
@@ -160,6 +161,9 @@ class SupplementBand(BaseModel):
         categories: Worker categories the band is reserved to.
         excludes_periodic_shift: Whether this band excludes rotating-shift
             hours; ``False`` for bands without that restriction.
+        periodic_shift_rate: Rate of the rotating-shift hours the band
+            excludes (Edilizia ANCE art. 54: the holiday and the periodic
+            night shift combined); ``None`` pays them nothing.
         added: Whether the band is paid on top of the band of the same work
             the event takes, chosen apart from it (Gomma Plastica art. 12 c.
             5: a fixed amount by level for each night shift besides the 28%);
@@ -184,6 +188,7 @@ class SupplementBand(BaseModel):
     subsectors: tuple[str, ...] = ()
     categories: tuple[WorkerCategory, ...] = ()
     excludes_periodic_shift: bool = False
+    periodic_shift_rate: Decimal | None = Field(default=None, ge=0, le=1)
     added: bool = False
     provenance: RuleProvenance
 
