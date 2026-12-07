@@ -171,7 +171,7 @@
       },
       {
         "kind": "simplification",
-        "text": "The Sunday holiday quota is modelled. Art. 32 former legal operai hours cover national and stated local patron weekday holidays from 2009; Art. 38 December annual payment is separate. Unstated patron days, hourly elements beyond fixed monthly pay and nonstandard company holiday arrangements not specified by the caller remain outside the calculation.",
+        "text": "The Sunday holiday quota is modelled. Art. 32 former legal operai (renewal of 4 June 2026, p. 20: workers in service on 31 December 2008, or hired later where a company practice grants it, both stated by the role former_legal_operaio): 1 hour 20 minutes for each weekday national and stated patron holiday from 2009, and the weekend Epiphany in January; Art. 38 December annual payment of 11 hours 10 minutes. The hour is the monthly pay over 173 plus the stated PeriodFacts.hourly_pay_elements; an unstated company arrangement for the holidays pays the hours in full with a non-blocking notice (general criterion 4).",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -179,7 +179,8 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "State the local patron day and company holiday offset when applicable; supply non-monthly hourly elements when available."
+          "remediation": "Resolved (2026-12-07): the hourly elements are PeriodFacts.hourly_pay_elements, the local holiday EmployerProfile.patron_saint_day, the company arrangement Employment.holiday_company_offset, paid in full with a notice when unstated.",
+          "status": "resolved"
         }
       },
       {
@@ -261,7 +262,7 @@
       },
       {
         "kind": "simplification",
-        "text": "LEAVE, PAR (Artt. 21-22, 24 and renewal of 4 June 2026, p. 18): the engine adds 8 hours for the whole-workforce sectors of Art. 21(b), 8 for qualifying rotating shifts outside steel, and 4 for all workers from 2029. Not modelled: the Art. 21(a) production/maintenance-area restriction (and southern auto shift exception), the steel shift permit paid with the Christmas bonus instead of credited, the 2027–28 four hours restricted to production units of at least 50 workers (employer headcount is not unit headcount), and absorption by company-level reductions. The 104-hour base remains payable for all workers.",
+        "text": "LEAVE, PAR (Artt. 21-22, 24 and renewal of 4 June 2026, p. 18): 104 hours; 8 more for the whole workforce of the sectors of art. 21 b), and for the production and maintenance areas of the sectors of art. 21 a) (Employment.roles production_maintenance_area); 8 for qualifying rotating shifts outside steel, paid with the tredicesima for the steel turnisti (art. 24); 4 in 2027-2028 in production units of at least 50 employees and for all from 2029. The absorption of the shift hours by company reductions ('Tale permesso è assorbito dalle eventuali riduzioni definite negli accordi aziendali') is an employer option without a default: the hours are accrued (general criterion 4); a firm whose agreement absorbs them states the leave taken against them.",
         "capability": "leave",
         "monetary_impact": "yes",
         "limitation": {
@@ -269,12 +270,13 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Model worker production area and unit headcount, steel shift monetisation and company-level offsets; the 2027–28 four hours cannot use employer headcount as unit headcount."
+          "remediation": "Resolved (2026-12-07): art. 21 a) hours on the role production_maintenance_area, steel shift hours paid with the tredicesima, the 2027-2028 hours on the role production_unit_50; company absorption left to the employer (general criterion 4).",
+          "status": "resolved"
         }
       },
       {
         "kind": "simplification",
-        "text": "LEAVE, CONTO ORE (Art. 22, p. 94): the residual PAR of a year are paid with the December pay two years later (work_rules.leave_rules.permit_deadline). Not modelled: 'L’attivazione del Conto ore individuale avverrà previo accertamento presso gli Enti previdenziali competenti' of the contributions on the hours set aside; the engine treats the conto ore as active.",
+        "text": "LEAVE, CONTO ORE (Art. 22, pp. 93-94): the residual PAR of a year, and the banked overtime hours of art. 29, are paid with the December pay two years later at the pay in force (work_rules.leave_rules.permit_deadline). 'L’attivazione del Conto ore individuale avverrà previo accertamento presso gli Enti previdenziali competenti': the conto ore is the regime the text sets and the engine applies it; the INPS assessment concerns the contributions on the hours set aside, which the engine charges when they are paid.",
         "capability": "leave",
         "monetary_impact": "yes",
         "limitation": {
@@ -282,7 +284,8 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "State whether the conto ore of the firm is active (the INPS check of art. 22) and, if not, pay the residual PAR at the end of their year."
+          "remediation": "Resolved (2026-12-07): maintainer decision (general criterion 4): the conto ore of art. 22 applies as written; contributions are charged on the payout.",
+          "status": "resolved"
         }
       },
       {
@@ -332,7 +335,7 @@
       },
       {
         "kind": "simplification",
-        "text": "PAR 2027-2028 (renewal of 4 June 2026, art. 22, PDF p. 18): 'Per il periodo 1° gennaio 2027 - 31 dicembre 2028 saranno riconosciuti ulteriori 4 ore di permesso annuo retribuito (PAR), nelle aziende che occupano in ciascuna unità produttiva almeno 50 dipendenti.' The engine adds the 4 hours for every employer from 2029 only; the size of the production unit is not a fact of the request.",
+        "text": "PAR 2027-2028 (renewal of 4 June 2026, art. 22, PDF p. 18): 4 more hours in the production units of at least 50 employees, stated by Employment.roles production_unit_50; from 2029 for every worker.",
         "capability": "leave",
         "monetary_impact": "yes",
         "limitation": {
@@ -340,7 +343,8 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Add the 4 PAR hours of 2027-2028 for production units of at least 50 employees, from a fact on the unit size."
+          "remediation": "Resolved (2026-12-07): extra_hours of 4 in 2027-2028 on the role production_unit_50 (general criteria 1 and 2).",
+          "status": "resolved"
         }
       }
     ]
@@ -3330,7 +3334,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "1069a08ce849c4ddb58f7c4c0e82fcebfad2cc649aa2542988c478249ab09c4a",
+    "source_hash": "76bd357883c4780c80f9c1d5ff648769112e0fbfa122d9eb96ee8c6c461bedab",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4517,6 +4521,116 @@
                   "review_id": "2026-11-09-ai-confapi-par-hours"
                 }
               }
+            },
+            {
+              "hours": "8",
+              "valid_from": "1985-01-01",
+              "subsectors": [
+                "second_fusion_foundry",
+                "non_ferrous_metallurgy",
+                "forging_die_casting",
+                "automotive",
+                "self_propelled_agricultural_machinery"
+              ],
+              "role": "production_maintenance_area",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-unionmeccanica-confapi-2017",
+                    "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+                    "kind": "associazione",
+                    "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+                    "published_on": "2017-07-03",
+                    "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+                  },
+                  "page": "91-92",
+                  "section": "Art. 21 - Permessi annui retribuiti, letter a)",
+                  "quote": "a) Limitatamente ai lavoratori addetti agli stabilimenti od aree di produzione e di manutenzione di: – fonderie di seconda fusione; – metallurgia non ferrosa; – lavorazione di forgiatura, fucinatura e pressofusione;"
+                },
+                "transformation": "8 hours a year from 1 January 1985 for the workers of the production or maintenance plants and areas (Employment.roles production_maintenance_area) of the sub-sectors of letter a): foundries of second fusion (second_fusion_foundry), non-ferrous metallurgy (non_ferrous_metallurgy), forging and die casting (forging_die_casting), auto in the bodywork, series machining and pressing areas (automotive) and self-propelled agricultural machines (self_propelled_agricultural_machinery).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T12:00:00Z",
+                  "effective_from": "1985-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                },
+                "note": "P. 92: auto 'nelle aree del sud anche a tutti i lavoratori turnisti': a turnista of a southern auto plant is stated with the same role (general criterion 5: the caller states the worker's area, the engine the hours)."
+              }
+            },
+            {
+              "hours": "8",
+              "valid_from": "2000-01-01",
+              "subsectors": [
+                "steel"
+              ],
+              "qualifying_shifts": true,
+              "paid_with_thirteenth": true,
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-unionmeccanica-confapi-2017",
+                    "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+                    "kind": "associazione",
+                    "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+                    "published_on": "2017-07-03",
+                    "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+                  },
+                  "page": "95",
+                  "section": "Art. 24 - Orario di lavoro nel settore siderurgico",
+                  "quote": "Per i lavoratori che prestano la propria opera in sistemi di turnazioni di 15 o più turni settimanali comprendendo il turno notturno e/o quelli di sabato e domenica addetti al settore siderurgico, il permesso di 8 ore di cui all’articolo 21 viene monetizzato e riconosciuto a decorrere dal 1° gennaio 2000; la monetizzazione è corrisposta insieme alla gratifica natalizia al valore retributivo sul quale la stessa è computata."
+                },
+                "transformation": "The 8 hours of the steel turnisti on 15 or more weekly shifts with the night or the weekend are not leave: the run paying the tredicesima pays them at its hourly value, for the year's fraction of service.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T12:00:00Z",
+                  "effective_from": "2000-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                }
+              }
+            },
+            {
+              "hours": "4",
+              "valid_from": "2027-01-01",
+              "valid_until": "2029-01-01",
+              "role": "production_unit_50",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "unionmeccanica-ipotesi-rinnovo-2026-06-04",
+                    "title": "Ipotesi di accordo per il rinnovo del CCNL Unionmeccanica-Confapi 2025-2028, Roma 4 giugno 2026 (signed; ratified 23 July 2026)",
+                    "kind": "associazione",
+                    "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
+                    "published_on": "2026-06-04",
+                    "sha256": "ae59a64f408072c1438892143e2146eea350d7e2c3e5883fb8538f86ffc47f53"
+                  },
+                  "page": "18",
+                  "section": "Art. 22 - Regime di fruizione dei PAR e Conto ore",
+                  "quote": "Per il periodo 1° gennaio 2027 - 31 dicembre 2028 saranno riconosciuti ulteriori 4 ore di permesso annuo retribuito (PAR), nelle aziende che occupano in ciascuna unità produttiva almeno 50 dipendenti."
+                },
+                "transformation": "4 hours a year in 2027 and 2028 for the workers of a production unit of at least 50 employees (Employment.roles production_unit_50); from 2029 every worker has them (the 2029 entry).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T12:00:00Z",
+                  "effective_from": "2027-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T12:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
+                },
+                "note": "Maintainer decision of 2026-12-07 (general criterion 1, worker-favourable reading): the hours go to every worker of such a unit, not only the turnisti of the sentence before, as the 2029 extension 'anche nelle aziende che occupano meno di 50 lavoratori' names no shift; the threshold is read on the worker's own unit. The size of the unit is a fact of the worker's assignment, stated as a role (general criterion 2)."
+              }
             }
           ],
           "includes_ex_festivita": true,
@@ -4997,7 +5111,7 @@
           "section": "Art. 32 - Festività",
           "quote": "c) il giorno del S. Patrono del luogo ove è ubicata la sede di lavoro o un’altra festività da concordarsi all’inizio di ogni anno tra le organizzazioni locali competenti in sostituzione di quella del S. Patrono, fatto salvo il punto 4 della lett. b). [...] A decorrere dal 1° gennaio 2009, ai soli lavoratori appartenenti alla categoria giuridica operaia [...] in occasione di ciascuna festività infrasettimanale una erogazione pari ad 1 ora e 20’. [...] qualora la predetta festività cada di sabato o di domenica. Tale erogazione avverrà con la retribuzione del mese di gennaio. Eventuali diverse modalità aziendalmente in atto per la determinazione del compenso per festività assorbiranno, in tutto o in parte, tale erogazione."
         },
-        "transformation": "From 1 January 2009, each national weekday holiday and the employer-stated weekday local patron day within service earns 80 minutes for the former legal operaia category; avoid counting a patron date already national. Epiphany on Saturday or Sunday earns 80 minutes with January wages. Company holiday compensation stated by the caller absorbs the sum, no further than the amount due. A termination run pays holiday hours within service.",
+        "transformation": "From 1 January 2009, each national weekday holiday and the employer-stated weekday local patron day within service earns 80 minutes for the former legal operaia category; avoid counting a patron date already national. Epiphany on Saturday or Sunday earns 80 minutes with January wages. Company holiday compensation stated by the caller absorbs the sum, no further than the amount due; unstated, the sum is paid in full with a notice (maintainer decision of 2026-12-07, general criterion 4). The hour adds the stated hourly elements to the monthly pay over 173. A termination run pays holiday hours within service.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -5005,7 +5119,8 @@
           "verified_at": "2026-11-08T15:25:11Z",
           "verification_status": "verified",
           "review_id": "2026-11-08-ai-confapi-legacy-holidays"
-        }
+        },
+        "note": "The renewal of 4 June 2026 (PDF p. 20) adds: 'Tale disciplina si applica ai lavoratori in forza al 31 dicembre 2008. Sono fatti salvi gli effetti derivanti dagli usi e/o prassi aziendali e/o accordi aziendali che hanno riconosciuto tale erogazione anche ai lavoratori e lavoratrici assunti successivamente al 31 dicembre 2008.' The role former_legal_operaio states the eligible worker, of either group."
       },
       "annual_provenance": {
         "status": "derived",

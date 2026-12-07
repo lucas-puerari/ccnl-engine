@@ -31,7 +31,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, leave, sickness |
+| **Limits of this contract** | base_salary, sickness |
 
 14 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
@@ -155,12 +155,12 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved (2026-12-07): bands OT_NOTTURNO_TURNI(_EXTRA), OT_NOTTURNO_FESTIVO_TURNI and CONFAPI_NOTTURNO_FESTIVO_RIPOSO(_TURNI).
 
-!!! warning "metalmeccanico-confapi/sunday_holiday_and_ex_operai · base_salary · impact yes · open"
-    The Sunday holiday quota is modelled. Art. 32 former legal operai hours cover national and stated local patron weekday holidays from 2009; Art. 38 December annual payment is separate. Unstated patron days, hourly elements beyond fixed monthly pay and nonstandard company holiday arrangements not specified by the caller remain outside the calculation.
+!!! note "metalmeccanico-confapi/sunday_holiday_and_ex_operai · base_salary · impact yes · resolved"
+    The Sunday holiday quota is modelled. Art. 32 former legal operai (renewal of 4 June 2026, p. 20: workers in service on 31 December 2008, or hired later where a company practice grants it, both stated by the role former_legal_operaio): 1 hour 20 minutes for each weekday national and stated patron holiday from 2009, and the weekend Epiphany in January; Art. 38 December annual payment of 11 hours 10 minutes. The hour is the monthly pay over 173 plus the stated PeriodFacts.hourly_pay_elements; an unstated company arrangement for the holidays pays the hours in full with a non-blocking notice (general criterion 4).
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** State the local patron day and company holiday offset when applicable; supply non-monthly hourly elements when available.
+    **Remediation:** Resolved (2026-12-07): the hourly elements are PeriodFacts.hourly_pay_elements, the local holiday EmployerProfile.patron_saint_day, the company arrangement Employment.holiday_company_offset, paid in full with a notice when unstated.
 
 !!! note "metalmeccanico-confapi/six_day_leave · base_salary · impact yes · resolved"
     Art. 33 (p. 105): a week of ferie is 5 or 6 working days as the normal week is distributed; on six days 24 days, 25 past 10 years and 30 past 18 (leave_rules.week_days_annual_days on Employment.full_time_week_days). The transitional day of the Disciplina speciale Parte prima cohort of 2007 is stated by the caller.
@@ -197,19 +197,19 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Add to the minimi from 1 June 2027 (and 2028) the share of the IPCA-NEI of 2026 (2027) above 2.653% (2.729%) the parties set in their verbale, with its source.
 
-!!! warning "metalmeccanico-confapi/par_sector_shift_and_renewal_hours · leave · impact yes · open"
-    LEAVE, PAR (Artt. 21-22, 24 and renewal of 4 June 2026, p. 18): the engine adds 8 hours for the whole-workforce sectors of Art. 21(b), 8 for qualifying rotating shifts outside steel, and 4 for all workers from 2029. Not modelled: the Art. 21(a) production/maintenance-area restriction (and southern auto shift exception), the steel shift permit paid with the Christmas bonus instead of credited, the 2027–28 four hours restricted to production units of at least 50 workers (employer headcount is not unit headcount), and absorption by company-level reductions. The 104-hour base remains payable for all workers.
+!!! note "metalmeccanico-confapi/par_sector_shift_and_renewal_hours · leave · impact yes · resolved"
+    LEAVE, PAR (Artt. 21-22, 24 and renewal of 4 June 2026, p. 18): 104 hours; 8 more for the whole workforce of the sectors of art. 21 b), and for the production and maintenance areas of the sectors of art. 21 a) (Employment.roles production_maintenance_area); 8 for qualifying rotating shifts outside steel, paid with the tredicesima for the steel turnisti (art. 24); 4 in 2027-2028 in production units of at least 50 employees and for all from 2029. The absorption of the shift hours by company reductions ('Tale permesso è assorbito dalle eventuali riduzioni definite negli accordi aziendali') is an employer option without a default: the hours are accrued (general criterion 4); a firm whose agreement absorbs them states the leave taken against them.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Model worker production area and unit headcount, steel shift monetisation and company-level offsets; the 2027–28 four hours cannot use employer headcount as unit headcount.
+    **Remediation:** Resolved (2026-12-07): art. 21 a) hours on the role production_maintenance_area, steel shift hours paid with the tredicesima, the 2027-2028 hours on the role production_unit_50; company absorption left to the employer (general criterion 4).
 
-!!! warning "metalmeccanico-confapi/par_conto_ore_payout · leave · impact yes · open"
-    LEAVE, CONTO ORE (Art. 22, p. 94): the residual PAR of a year are paid with the December pay two years later (work_rules.leave_rules.permit_deadline). Not modelled: 'L’attivazione del Conto ore individuale avverrà previo accertamento presso gli Enti previdenziali competenti' of the contributions on the hours set aside; the engine treats the conto ore as active.
+!!! note "metalmeccanico-confapi/par_conto_ore_payout · leave · impact yes · resolved"
+    LEAVE, CONTO ORE (Art. 22, pp. 93-94): the residual PAR of a year, and the banked overtime hours of art. 29, are paid with the December pay two years later at the pay in force (work_rules.leave_rules.permit_deadline). 'L’attivazione del Conto ore individuale avverrà previo accertamento presso gli Enti previdenziali competenti': the conto ore is the regime the text sets and the engine applies it; the INPS assessment concerns the contributions on the hours set aside, which the engine charges when they are paid.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** State whether the conto ore of the firm is active (the INPS check of art. 22) and, if not, pay the residual PAR at the end of their year.
+    **Remediation:** Resolved (2026-12-07): maintainer decision (general criterion 4): the conto ore of art. 22 applies as written; contributions are charged on the payout.
 
 !!! note "metalmeccanico-confapi/flexibility_and_hours_bank · overtime · impact yes · resolved"
     Art. 23: hours of a flexible week past 40 take only the all-inclusive premium of 15% (Monday to Friday) or 20% (Saturday) on the minimi conglobati (OvertimeEvent kind plurisettimanale, plurisettimanale_sabato). Art. 29: banked overtime pays half the premium now and its hours accrue to the PAR account of the year (leave_rules.banked_overtime), used and paid at the end of the conto ore like the PAR; the election covers all the overtime of the month and is stated on each event (OvertimeEvent.banked).
@@ -225,12 +225,12 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved (2026-12-07): EmployerProfile.patron_saint_day states the letter c) date of the workplace, the agreed substitute or Rome's 29 June included (general criteria 2 and 5); 4 October is topped up as a letter b) holiday from 2026.
 
-!!! warning "metalmeccanico-confapi/par_2027_large_units · leave · impact yes · open"
-    PAR 2027-2028 (renewal of 4 June 2026, art. 22, PDF p. 18): 'Per il periodo 1° gennaio 2027 - 31 dicembre 2028 saranno riconosciuti ulteriori 4 ore di permesso annuo retribuito (PAR), nelle aziende che occupano in ciascuna unità produttiva almeno 50 dipendenti.' The engine adds the 4 hours for every employer from 2029 only; the size of the production unit is not a fact of the request.
+!!! note "metalmeccanico-confapi/par_2027_large_units · leave · impact yes · resolved"
+    PAR 2027-2028 (renewal of 4 June 2026, art. 22, PDF p. 18): 4 more hours in the production units of at least 50 employees, stated by Employment.roles production_unit_50; from 2029 for every worker.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Add the 4 PAR hours of 2027-2028 for production units of at least 50 employees, from a fact on the unit size.
+    **Remediation:** Resolved (2026-12-07): extra_hours of 4 in 2027-2028 on the role production_unit_50 (general criteria 1 and 2).
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
