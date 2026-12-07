@@ -307,6 +307,13 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: the extra deduction is an input of the enrolment.
 
+!!! warning "cassa_edile_net_without_work · base_salary · impact yes · open"
+    In a pay period without any hour worked (a month wholly of sickness or injury), the Allegato on the withholdings of the edilizia CCNLs (point 4: 'Il sistema convenzionale previsto dai punti precedenti non si applica per i periodi di paga nei quali non vi sia retribuzione diretta a carico del datore di lavoro per lavoro prestato per l'intero periodo (malattia e infortunio). Pertanto in tali casi le imposte ed i contributi effettivi sugli accantonamenti sono detratti dall'impresa dagli accantonamenti stessi.') accrues with the Cassa Edile the gross percentage less the real contributions and taxes on it, not the conventional net rate. The engine withholds the conventional net rate (14.2%, 5.7%, 3.6%): the worker's total does not change, the split between the net pay of the month and the Cassa does.
+
+    **Applies when:** `base_salary` applies; the run takes the engine code path.
+
+    **Remediation:** Attribute to the accrual its share of the employee contributions and of the IRPEF of the period and withhold the gross percentage less that share, or settle by maintainer decision that the conventional net applies.
+
 ## Sources
 
 | Document | Kind | Date | URL |

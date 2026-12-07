@@ -1,0 +1,67 @@
+"""An insured absence of a worker paid by the hour deducts nothing.
+
+The run pays such a worker the hours worked alone (``hourly_pay``): the
+days of a maternity leave are not among them, so deducting them again
+would take them twice.  An operaio agricolo a tempo determinato of the
+cooperative agricole is paid by the hour; the same worker permanent is
+paid by the month, and the leave deducts its days.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine import Employment
+from ccnl_engine.events import MaternityLeaveEvent
+from ccnl_engine.inputs import (
+    ContributableHours,
+    FixedTerm,
+    NoPensionFund,
+    Permanent,
+    SeniorityFact,
+    SenioritySource,
+    WorkerCategory,
+)
+from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
+    employment_only,
+)
+from tests.knowledge.ccnl_engine.support import regular_period
+
+pytestmark = pytest.mark.legal_scenario
+
+
+@pytest.mark.parametrize(
+    ("contract", "deducted"),
+    [(FixedTerm(), False), (Permanent(), True)],
+    ids=["by_the_hour", "by_the_month"],
+)
+def test_maternity_deducts_only_a_monthly_pay(
+    contract: FixedTerm | Permanent, deducted: bool
+) -> None:
+    """Leave from 16 March 2026; 80 hours worked before it."""
+    employment = Employment(
+        ccnl_id="cooperative-consorzi-agricoli",
+        level_code="5",
+        category=WorkerCategory.OPERAIO,
+        seniority=SeniorityFact.since(
+            date(2020, 1, 1), SenioritySource.EMPLOYER_RECORDS
+        ),
+        pension_fund=NoPensionFund(),
+        contract_type=contract,
+        roles=frozenset(),
+    )
+
+    result = regular_period(
+        employment=employment,
+        month=3,
+        current_year=employment_only(),
+        ordinary_hours_worked=ContributableHours(Decimal(80)),
+        events=(MaternityLeaveEvent(date(2026, 3, 16), date(2026, 7, 31)),),
+    )
+
+    ids = {i.item_id for i in result.pay_items}
+    assert ("2026-03-regular_evt0_abs" in ids) is deducted
+    assert "2026-03-regular_evt0_inps" in ids

@@ -4,7 +4,10 @@ Each amount is an ``hourly_percentage_earning`` in the bases its policy
 names (TFR only for a ``tfr_relevant`` clause); one settled with the Cassa
 Edile also withholds its ``accrual`` from the net pay as an
 ``employee_withholding_item`` (the Allegato on the withholdings).  Each
-amount records a decision of the capability of the event.
+amount records a decision of the capability of the event.  A pay period
+without any hour worked records :data:`NO_WORK_LIMITATION`: the Allegato
+(point 4) takes the real withholdings out of the accrual there, which the
+engine does not attribute.
 """
 
 from __future__ import annotations
@@ -36,8 +39,11 @@ if TYPE_CHECKING:
     from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
     from ccnl_engine.pay_item.facade import PayItem
 
-__all__ = ["ACCRUED_ON_ABSENCE", "post_absence"]
+__all__ = ["ACCRUED_ON_ABSENCE", "NO_WORK_LIMITATION", "post_absence"]
 
+#: Engine limitation of an accrual netted by the convention in a pay period
+#: without any hour worked, which the Allegato excludes from it (point 4).
+NO_WORK_LIMITATION = "cassa_edile_net_without_work"
 #: Reason of the decision of a percentage on the absence days.
 ACCRUED_ON_ABSENCE = "hourly_percentage_on_absence"
 _ZERO = Decimal(0)
@@ -99,6 +105,8 @@ def post_absence(
     amounts = absence_amounts(terms, kind, days, length)
     if terms is None or not amounts:
         return
+    if not terms.worked and any(a.net_rate is not None for a in amounts):
+        effect.limitations = (*effect.limitations, NO_WORK_LIMITATION)
     earning = _require_resolution(ctx.resolver, _EARNING, ctx.context)
     withheld = _require_resolution(ctx.resolver, _WITHHELD, ctx.context)
     treatment = _treatment_from_resolution(earning)

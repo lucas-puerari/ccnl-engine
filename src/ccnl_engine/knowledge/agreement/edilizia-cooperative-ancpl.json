@@ -412,7 +412,7 @@
         "date": "2026-12-07",
         "reviewer": "claude-opus-5-5",
         "reviewer_kind": "ai",
-        "scope": "The Cassa Edile accrual and the riposi annui on the sick and injury days of the operai (Art. 58, Art. 66, Art. 67, Allegato C) and the sickness of the operai (Art. 66 as amended in 2008) and of the impiegati (Art. 99), against the signed 2000 text and the 2008 renewal.",
+        "scope": "The Cassa Edile accrual and the riposi annui on the sick and injury days of the operai (Art. 58, Art. 66, Art. 67, Allegato C) and the sickness of the operai (Art. 66 as amended in 2004 and 2008) and of the impiegati (Art. 99), against the signed 2000 text and the 2004 and 2008 renewals.",
         "outcome": "corrected",
         "sources": [
           {
@@ -422,10 +422,14 @@
           {
             "url": "https://www.fenealuil.it/sites/default/files/rinnovo_edilizia_coop_24-06-08.pdf",
             "sha256": "424ca3ece6a9164c13326da68dea2e3d394e72b2b74095462104ce4e2973f951"
+          },
+          {
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/ccnledili-cooperativen.doc",
+            "sha256": "0ea728c522e229ff7e9544a8755c24f66d5f57769a736b1e14bde63c96338149"
           }
         ],
         "findings": [
-          "The ruleset held no sickness rule: a sickness episode paid nothing to an operaio and deducted nothing from an impiegato. Art. 66 (operai, coefficients of the 2008 renewal) and Art. 99 (impiegati) are now modelled.",
+          "The ruleset held no sickness rule: a sickness episode paid nothing to an operaio and deducted nothing from an impiegato. Art. 66 (operai: comporto of the 2004 renewal, coefficients of the 2008 renewal) and Art. 99 (impiegati) are now modelled.",
           "The 18.5% Cassa Edile accrual and the 4.95% riposi annui were paid on the hours worked alone: the sick days within the comporto and the injury days now earn them at the Allegato C rates on the normal hours of the day.",
           "A work injury of an operaio paid by the hour deducted the injury days from a pay already limited to the hours worked: the deduction is no longer posted for a worker paid by the hour.",
           "The injury day is not named by Art. 67 for the 4.95%: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading), paid on it like on the carenza days."
@@ -3240,7 +3244,7 @@
     "effective_until": null,
     "source": "https://www.studiocani.com/ccnl-edilizia-industria-e-cooperative-aumento-dei-minimi-dal-1-marzo/",
     "verification_status": "unverified",
-    "source_hash": "621a71f1cca30c17bc41a679bb118b1e7a8449d3f91007e6ae5c8d7ff8655fd0",
+    "source_hash": "8f5350450c9844265c55e1f4af58f2763df9fa63954f6e786591bf3f98a435a2",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -4302,8 +4306,13 @@
         "comporto_windows": [
           {
             "seniority_months_from": 0,
-            "window_months": 15,
+            "window_months": 20,
             "comporto_days": 274
+          },
+          {
+            "seniority_months_from": 42,
+            "window_months": 24,
+            "comporto_days": 365
           }
         ],
         "carenza_min_days": 6,
@@ -4371,8 +4380,8 @@
             "section": "Art. 66 Trattamento in caso di malattia (comma 11 as amended)",
             "quote": "Per le malattie sorte dal 1° giugno 2008 le quote orarie di cui al comma precedente sono calcolate applicando alla retribuzione oraria come sopra specificata i coefficienti seguenti: a) per il 1°, 2° e 3° giorno nel caso la malattia superi 6 giorni: 0,5495; b) per il 1°, 2° e 3° giorno nel caso la malattia superi 12 giorni: 1,0495; c) dal 4° al 20° giorno, per le giornate indennizzate dall'INPS: 0,3795; d) dal 21° al 180° giorno, per le giornate indennizzate dall'INPS: 0,1565; e) dal 181° giorno al compimento del 365° giorno, per le sole giornate non indennizzate dall'INPS: 0,5495."
           },
-          "transformation": "The operai paid by the hour: the employer pays, six days a week without the holidays, the hourly minimo, ex contingenza and indennità territoriale di settore times one sixth of the weekly hours (Art. 66 of the 2000 text, p. 75-76: 'per un numero di ore corrispondente alla divisione per 6 dell'orario contrattuale settimanale'; 'per 6 giorni la settimana escluse le festività'), times 0.5495 or 1.0495 for the first three days of an illness of more than 6 or 12 days, 0.3795 for days 4-20 and 0.1565 for days 21-180 the INPS pays, 0.5495 for days 181-365 it does not; the INPS indemnity is apart. Job kept 9 consecutive months (274 days), several illnesses or relapses 9 months in 15 consecutive months (Art. 66 commi 1-2 of the 2000 text, p. 75: 'conservazione del posto per un periodo di 9 mesi consecutivi'; 'un periodo massimo complessivo di 9 mesi nell'arco di 15 mesi consecutivi'). The relapse the INPS recognises follows the INPS for the coefficients (the chain of the episode).",
-          "note": "The 2008 renewal amends comma 11 of Art. 66 'del c.c.n.l. 24 maggio 2004', a text not read; the comporto is the one of the 2000 text, which the 2008 and 2010 renewals do not amend.",
+          "transformation": "The operai paid by the hour: the employer pays, six days a week without the holidays, the hourly minimo, ex contingenza and indennità territoriale di settore times one sixth of the weekly hours (Art. 66 of the 2000 text, p. 75-76: 'per un numero di ore corrispondente alla divisione per 6 dell'orario contrattuale settimanale'; 'per 6 giorni la settimana escluse le festività'), times 0.5495 or 1.0495 for the first three days of an illness of more than 6 or 12 days, 0.3795 for days 4-20 and 0.1565 for days 21-180 the INPS pays, 0.5495 for days 181-365 it does not; the INPS indemnity is apart. Job kept 9 consecutive months (274 days), 12 (365) above three years and six months; several illnesses or relapses 9 months in 20 consecutive months, 12 in 24 above three years and six months (Art. 66 commi 1-2 as replaced by the renewal of 24 May 2004, Allegato 22). The relapse the INPS recognises follows the INPS for the coefficients (the chain of the episode).",
+          "note": "The comporto is that of the renewal of 24 May 2004 (https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/ccnledili-cooperativen.doc, sha256 0ea728c522e229ff7e9544a8755c24f66d5f57769a736b1e14bde63c96338149, Allegato 22, a Word document without pages): 'In caso di malattia, l’operaio non in prova ha diritto alla conservazione del posto per un periodo di nove mesi consecutivi, senza interruzione dell’anzianità. L’operaio con un’anzianità superiore a 3 anni e 6 mesi ha diritto alla conservazione del posto per un periodo di dodici mesi consecutivi, senza interruzione dell’anzianità. Nel caso di più malattie o ricadute nella stessa malattia, l’operaio ha diritto alla conservazione del posto per un periodo massimo complessivo di nove mesi nell’arco di 20 mesi consecutivi. L’operaio con un’anzianità superiore a 3 anni e 6 mesi ha diritto alla conservazione del posto per un periodo massimo complessivo di 12 mesi nell’arco di 24 mesi consecutivi.' The 2008 renewal amends comma 11 of that text; the 2010 renewal does not amend Art. 66.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",

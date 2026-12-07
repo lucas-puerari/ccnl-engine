@@ -55,14 +55,13 @@ def _march(
     category: WorkerCategory = WorkerCategory.OPERAIO,
     hours: Decimal | None = Decimal(120),
     level: str = "3",
+    hired: date = date(2020, 1, 1),
 ) -> PeriodResult:
     employment = Employment(
         ccnl_id=ccnl,
         level_code=level,
         category=category,
-        seniority=SeniorityFact.since(
-            date(2020, 1, 1), SenioritySource.EMPLOYER_RECORDS
-        ),
+        seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
         pension_fund=NoPensionFund(),
         contract_type=Permanent(),
         roles=frozenset(),
@@ -126,6 +125,7 @@ def test_short_illness_pays_the_riposi_of_its_carenza(
     items = _items(_march(ccnl, _sickness(3)))
 
     assert items["riposi_annui_sickness0"] == Decimal(riposi)
+    assert "riposi_annui_sickness0_accrual" not in items
     assert items["cassa_edile_sickness0"] == Decimal(cassa)
     assert items["cassa_edile_sickness0_accrual"] == Decimal(accrual)
 
@@ -137,9 +137,11 @@ def test_cna_injury_bands_and_no_deduction() -> None:
     51.08.  Days 4-11, six working days, 48 hours, 539.53: 7.4% = 39.93,
     net 30.75.  Riposi: the injury day 89.92 x 4.95% = 4.45, days 1-3
     269.77 x 2.97% = 8.01.  The hours not worked are not paid, so the days
-    deduct nothing from the pay.
+    deduct nothing from the pay.  The TFR base takes the 118.93 of the
+    injury percentages beside the 1,672.30 of the hours worked.
     """
-    items = _items(_march(_CNA, WorkInjuryEvent(_MONDAY, date(2026, 3, 20))))
+    result = _march(_CNA, WorkInjuryEvent(_MONDAY, date(2026, 3, 20)))
+    items = _items(result)
 
     assert items["cassa_edile_injury0"] == Decimal("66.54")
     assert items["cassa_edile_injury0_accrual"] == Decimal("51.08")
@@ -148,6 +150,8 @@ def test_cna_injury_bands_and_no_deduction() -> None:
     assert items["riposi_annui_injury0"] == Decimal("4.45")
     assert items["riposi_annui_injury1"] == Decimal("8.01")
     assert "abs" not in items
+    (tfr,) = [d for d in result.decisions if d.capability == "tfr"]
+    assert tfr.inputs["base"] == Decimal("1791.23")
 
 
 def test_ancpl_injury_riposi_from_the_injury_day() -> None:
@@ -161,7 +165,10 @@ def test_ancpl_injury_riposi_from_the_injury_day() -> None:
 
 
 def test_ancpl_accrual_stops_at_the_comporto() -> None:
-    """Art. 66: 274 days.  From 4 June 2025, day 274 is Wednesday 4 March.
+    """Art. 66 (2004): 274 days up to 42 months of seniority.
+
+    Hired in January 2024, 17 months on 4 June 2025, day 274 of an illness
+    from that day is Wednesday 4 March.
 
     Monday 2 to Wednesday 4 March accrue: 24 hours, 272.58, 50.43 and
     38.71; the later days of March, past the comporto, nothing.
@@ -170,10 +177,28 @@ def test_ancpl_accrual_stops_at_the_comporto() -> None:
         episode_id="e1", started_on=date(2025, 6, 4), ended_on=date(2026, 3, 31)
     )
 
-    items = _items(_march(_ANCPL, episode, hours=Decimal(0)))
+    result = _march(_ANCPL, episode, hours=Decimal(8), hired=date(2024, 1, 1))
+    items = _items(result)
 
     assert items["cassa_edile_sickness0"] == Decimal("50.43")
     assert items["cassa_edile_sickness0_accrual"] == Decimal("38.71")
+    assert "cassa_edile_net_without_work" not in {x.id for x in result.limitations}
+
+
+@pytest.mark.parametrize(
+    "event",
+    [_sickness(3), WorkInjuryEvent(_MONDAY, date(2026, 3, 20))],
+    ids=["short_sickness", "injury"],
+)
+def test_a_month_without_work_records_the_net_limitation(event: WorkEvent) -> None:
+    """Allegato B point 4: no conventional net without any hour worked.
+
+    The short illness earns the riposi in cash beside the Cassa accrual.
+    """
+    result = _march(_CNA, event, hours=Decimal(0))
+
+    assert "cassa_edile_net_without_work" in {x.id for x in result.limitations}
+    assert not result.is_payable
 
 
 def test_ancpl_operaio_sickness_is_the_hourly_integration_of_art_66() -> None:
@@ -243,3 +268,24 @@ def test_each_band_records_its_decision() -> None:
     assert cassa[0].rule.endswith(":hourly_pay.percentages[CASSA_EDILE].absence")
     assert cassa[0].source is not None
     assert cassa[0].source.page == "30, 42-43, 157"
+
+
+@pytest.mark.parametrize(
+    ("months", "comporto", "window"),
+    [(41, 274, 20), (42, 365, 24)],
+    ids=["nine_months", "twelve_months"],
+)
+def test_ancpl_operaio_comporto_of_2004(
+    months: int, comporto: int, window: int
+) -> None:
+    """9 months in 20; 12 in 24 above three years and six months."""
+    rules = load_ccnl(_ANCPL).work_rules
+    assert rules is not None
+    operaio = rules.sickness_rules_by_category[WorkerCategory.OPERAIO]
+    (found,) = [
+        w
+        for w in reversed(operaio.comporto_windows)
+        if w.seniority_months_from <= months
+    ][:1]
+
+    assert (found.comporto_days, found.window_months) == (comporto, window)

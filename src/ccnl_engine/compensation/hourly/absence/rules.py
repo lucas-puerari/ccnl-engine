@@ -85,6 +85,9 @@ class AbsenceTerms:
         holidays: National holidays, never a normal working day.
         rule: Identifier of the CCNL hourly pay rule.
         rule_version: Version of the CCNL ruleset.
+        worked: Whether the run pays any hour worked: a pay period with
+            none is one the conventional net of the Cassa Edile does not
+            apply to (Allegato on the withholdings, point 4).
     """
 
     percentages: tuple[tuple[HourlyPercentage, AbsencePercentage], ...]
@@ -95,6 +98,7 @@ class AbsenceTerms:
     holidays: NationalHolidays
     rule: str
     rule_version: str
+    worked: bool = True
 
     def daily_hours(self, clause: AbsencePercentage) -> Decimal:
         """Return the hours of a normal working day under ``clause``.
@@ -125,7 +129,8 @@ def absence_terms(ctx: RunContext) -> AbsenceTerms | None:
     """
     ccnl = ctx.contract.ccnl
     spec = ccnl.parameters.hourly_pay
-    if spec is None or ctx.proration.hourly is None:
+    hourly = ctx.proration.hourly
+    if spec is None or hourly is None:
         return None
     day = ctx.contract.tctx.competence
     percentages = tuple(
@@ -146,6 +151,7 @@ def absence_terms(ctx: RunContext) -> AbsenceTerms | None:
         holidays=ctx.repo.load_national_holidays(),
         rule=f"ccnl/{ccnl.meta.ccnl_id}" if ruleset is None else ruleset.id,
         rule_version=str(day.year) if ruleset is None else ruleset.version,
+        worked=bool(hourly.hours),
     )
 
 
