@@ -21,6 +21,7 @@ import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
+from ccnl_engine.sickness.comporto.disability import DisabilityExtension
 from ccnl_engine.sickness.cumulation.pay_count import (
     PayCountRules,
     doubled_short_days,
@@ -238,3 +239,19 @@ def test_pay_count_bands_must_start_at_zero() -> None:
     data["bands"] = [{"seniority_months_from": 12, "max_days": 60}]
     with pytest.raises(ValueError, match="pay count bands"):
         PayCountRules.model_validate(data)
+
+
+def test_disability_bands_must_start_at_zero_and_increase() -> None:
+    """A first band from 12 months, or two from the same month, are rejected."""
+    disability = _rules()[1].disability
+    assert disability is not None
+    data = disability.model_dump()
+    for bands in (
+        [{"seniority_months_from": 12, "extra_days": 30}],
+        [
+            {"seniority_months_from": 0, "extra_days": 30},
+            {"seniority_months_from": 0, "extra_days": 45},
+        ],
+    ):
+        with pytest.raises(ValueError, match="disability bands"):
+            DisabilityExtension.model_validate({**data, "bands": bands})
