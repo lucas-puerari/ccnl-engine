@@ -371,7 +371,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/ced-assoced",
       "ruleset_version": "2026.2",
-      "source_hash": "67b0c73b283754e7b00b1f6efb2321529de26ce2c09ae021d25e228ffd0cb46d",
+      "source_hash": "d869eb273430a254fa137c447620d5d54f185d6f98770e5349ed5a9ceeab7cc5",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/ced-assoced.json.gz"
@@ -2821,7 +2821,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "ddc822992dc167ae35f1b7b559159455b4d0ae61bcd83193de518a399112c327",
+      "source_hash": "a4df66ff05cb05bd976684d7c095055c57640c21bc44cf1609865ddf08d0394b",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/ced-assoced.json.gz",

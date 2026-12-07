@@ -196,7 +196,7 @@ def _handle_parental_leave(
                 Decimal(
                     len(eligible)
                     + len(sixth_days)
-                    + parental_holiday_units(holiday_days, in_span, days.rates)
+                    + parental_holiday_units(holiday_days, in_span, days.rates, holiday)
                 ),
             ),
         ),
