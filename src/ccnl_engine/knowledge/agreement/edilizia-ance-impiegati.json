@@ -94,19 +94,6 @@
         "text": "APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount)."
       },
       {
-        "kind": "simplification",
-        "text": "SICKNESS (Art. 66, PDF p. 78): the employer pays the elements 1-10 of Art. 44 (INPS pays no indemnity to the impiegati of industry). Modelled per illness: up to two years of seniority six months in full; from two to six years nine months, the last three at 50%; over six years twelve months, three at 75% and three at 50%; several illnesses or relapses keep the job 9, 12 or 15 months in 30. Not modelled: the pay of the three extra months of several illnesses ('intero trattamento economico per il primo mese e del 50% per i mesi restanti'): the text does not say whether they follow the aggregate of the illnesses or each illness's own period, so each illness takes its own schedule.",
-        "capability": "sickness",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "edilizia_impiegati_sickness",
-          "applies_when": {
-            "trigger": "run"
-          },
-          "remediation": "Settle how the three extra months of art. 66 are counted across illnesses, then pay them."
-        }
-      },
-      {
         "kind": "source",
         "text": "EVR (Art. 46 and 38): paid from the edilizia-industria provincial table of PeriodFacts.work_province, monthly, not on the extra months, outside every institute of the CCNL and the TFR ('non avrà incidenza sui singoli istituti retributivi previsti dal vigente contratto, ivi compreso il trattamento di fine rapporto'). The table amount is the territorial one, owed in full when both company indicators are equal or positive. Where the agreement pays the EVR once a year on the hours or months of the year before (Verona, Vicenza, Padova, Treviso, Rovigo: with the August pay; Venezia: April, March in 2025; Brescia: April and September; Parma: the EVR 2025 in four rate, June to September 2026; Udine: January to June summed in the June pay, then month by month), the table carries it as not owed (not_applicable) in the other months and as a missing gap in the payment month, so only that month is named unpriced; an EVR owed only from April to December (Reggio Emilia) is not owed from January to March. Bundled tables (knowledge/territorial/edilizia-industria): Alessandria; Ancona; Bari and Barletta-Andria-Trani (the comuni the Bari agreements name, not Margherita di Savoia, San Ferdinando di Puglia and Trinitapoli); Bergamo; Bologna; Brescia; Cagliari and Sud Sardegna (the tables name Cagliari, Carbonia-Iglesias and Medio Campidano; a comune of Sud Sardegna outside those former provinces is not told apart); Catania; Como (not Lecco, which the same Cassa covers with its own rates and no pay table found); Genova; Lecce; Milano, Lodi and Monza e Brianza; Modena; Napoli; Padova; Palermo; Parma; Perugia; Reggio Emilia; Roma; Rovigo; Salerno; Torino; Treviso; Udine; Varese; Venezia; Verona; Vicenza. A province with no table raises territorial_table_missing, an element of a table with no amount on the day (a missing gap, never zero) territorial_value_missing; an unstated province raises work_province_unknown."
       },
@@ -2766,7 +2753,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "b61110aa7e2b59ddbd8aac108e650a322444b4b63143d9fd50c1b85101205c5e",
+    "source_hash": "68c47f1368a2028e205d2cb2abe6c43cb44340f800d63afa0315a3d9bb1d1e4a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3258,7 +3245,19 @@
             "full_pay_days": 180,
             "comporto_days": 270,
             "single_comporto_days": 180,
-            "window_months": 30
+            "window_months": 30,
+            "extra_steps": [
+              {
+                "day_from": 181,
+                "day_until": 211,
+                "integration_rate": "1"
+              },
+              {
+                "day_from": 211,
+                "day_until": 271,
+                "integration_rate": "0.5"
+              }
+            ]
           },
           {
             "seniority_months_from": 25,
@@ -3270,6 +3269,18 @@
               {
                 "day_from": 181,
                 "day_until": 271,
+                "integration_rate": "0.5"
+              }
+            ],
+            "extra_steps": [
+              {
+                "day_from": 271,
+                "day_until": 301,
+                "integration_rate": "1"
+              },
+              {
+                "day_from": 301,
+                "day_until": 361,
                 "integration_rate": "0.5"
               }
             ]
@@ -3291,6 +3302,18 @@
                 "day_until": 361,
                 "integration_rate": "0.5"
               }
+            ],
+            "extra_steps": [
+              {
+                "day_from": 361,
+                "day_until": 391,
+                "integration_rate": "1"
+              },
+              {
+                "day_from": 391,
+                "day_until": 451,
+                "integration_rate": "0.5"
+              }
             ]
           }
         ]
@@ -3310,15 +3333,15 @@
           "section": "Art. 66 Trattamento in caso di malattia",
           "quote": "1) per anzianità di servizio fino a due anni compiuti: conservazione del posto e corresponsione dell'intero trattamento economico per sei mesi; 2) per anzianità di servizio da oltre due anni e fino a sei anni compiuti: conservazione del posto per nove mesi e corresponsione dell'intero trattamento economico per i primi sei mesi e del 50% per i restanti mesi; 3) per anzianità di servizio superiore a sei anni compiuti: conservazione del posto per dodici mesi e corresponsione dell'intero trattamento economico per i primi sei mesi, del 75% per i successivi tre mesi e del 50% per i restanti mesi. Nel caso di più malattie o di ricadute nella stessa malattia non potranno essere superati i seguenti periodi massimi complessivi di conservazione del posto: a) mesi nove in un periodo di trenta mesi per gli aventi anzianità di cui al punto 1); b) mesi dodici in un periodo di trenta mesi per gli aventi anzianità di cui al punto 2); c) mesi quindici in un periodo di trenta mesi per gli aventi anzianità di cui al punto 3). Per i tre mesi aggiuntivi di cui alle lettere a), b) e c) del comma precedente, l'impiegato ha diritto alla corresponsione dell'intero trattamento economico per il primo mese e del 50% per i mesi restanti."
         },
-        "transformation": "Months of 30 days. Each illness (after at least a day of work) takes its own schedule: up to 24 completed months of seniority, full pay days 1-180, kept 180 days; from 25 to 72 months, full 1-180 and 50% 181-270, kept 270; from 73 months, full 1-180, 75% 181-270, 50% 271-360, kept 360. Several illnesses: the job is kept 270, 360 or 450 days of sickness in the 30 months before. The employer pays the elements 1-10 of art. 44 (INPS pays no indemnity to the impiegati of industry). The 'non in prova' condition is not modelled.",
+        "transformation": "Months of 30 days. Each illness (after at least a day of work) takes its own schedule: up to 24 completed months of seniority, full pay days 1-180, kept 180 days; from 25 to 72 months, full 1-180 and 50% 181-270, kept 270; from 73 months, full 1-180, 75% 181-270, 50% 271-360, kept 360. Several illnesses: the job is kept 270, 360 or 450 days of sickness in the 30 months before. The employer pays the elements 1-10 of art. 44 (INPS pays no indemnity to the impiegati of industry). The 'non in prova' condition is not modelled. The three extra months: the first month 30 days of the count past the single comporto (181-210, 271-300, 361-390) in full, the rest to the aggregate at 50%. The three extra months are the days of the comporto count of the window past the comporto of one illness ('i tre mesi aggiuntivi di cui alle lettere a), b) e c)'): they take the rate of the extra month, not the one of their illness.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-11-08T01:30:00Z",
-          "verified_by": "gpt-6-sol",
-          "verified_at": "2026-11-08T01:30:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T19:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-11-08-gpt-edilizia-ance-impiegati-sickness"
+          "review_id": "2026-12-07-ai-edilizia-ance-impiegati-sickness-extra-months"
         }
       }
     },
@@ -4052,6 +4075,28 @@
         "checked": [
           "coverage.notes.provincial_evr_company_verification",
           "coverage.notes.provincial_travel_and_meal_conditions"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-edilizia-ance-impiegati-sickness-extra-months",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The pay of the three extra months of several illnesses of the impiegati (Art. 66) against the 2010 text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+          }
+        ],
+        "findings": [
+          "The days of several illnesses past the comporto of one illness were paid by the schedule of their illness: they are now paid in full for the first extra month and at 50% for the others, counted on the comporto of the window. Months of 30 days, as the bands."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sickness_rules",
+          "coverage.notes"
         ]
       }
     ],

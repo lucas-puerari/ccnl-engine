@@ -85,6 +85,11 @@ class TravelAllowanceEvent:
         mission_days: Calendar days of the whole mission, read by a CCNL that
             pays only a mission of several days (AGIDAE Scuola art. 36 c. 2),
             which rejects ``None``.
+        mission_day: Day of the mission, counted from 1, the first day of
+            the block is, read by a CCNL whose share of the daily pay steps
+            down with the days of the mission (Tessile moda artigianato art.
+            85, vetro impiegati), which rejects ``None``; the block must not
+            cross a day the share changes on.
         distance_km: Kilometres of the trip, read by a CCNL with bands by
             distance (Contoterzismo art. 25), which rejects ``None``.
         board_in_kind: Whether board and lodging are agreed in kind, at par
@@ -126,6 +131,7 @@ class TravelAllowanceEvent:
     overnight: bool | None = None
     agreed_at_hiring: bool | None = None
     mission_days: int | None = None
+    mission_day: int | None = None
     distance_km: Decimal | None = None
     board_in_kind: bool | None = None
     rest_day_part: bool | None = None
@@ -155,7 +161,11 @@ class TravelAllowanceEvent:
                 maximum=most,
                 optional=True,
             )
-        for count, low, high in (("meals", 0, 2), ("mission_days", 1, None)):
+        for count, low, high in (
+            ("meals", 0, 2),
+            ("mission_days", 1, None),
+            ("mission_day", 1, None),
+        ):
             require_int(
                 getattr(self, count),
                 f"{name}.{count}",

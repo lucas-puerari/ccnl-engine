@@ -31,8 +31,8 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, contractual_funds, overtime |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
 4 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
@@ -42,7 +42,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 29 verified / 0 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 31 verified / 0 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-07-09 |
-| **Last review** | 2026-12-05 |
+| **Last review** | 2026-12-07 |
 | **Latest salary tranche** | 2026-12-01 |
 
 ## Review history
@@ -67,6 +67,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | The clause on the fraction of a month of the extra-month ratei, located in the cited file by sha256. | corrected | Sourced: parameters.accrual_rule. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, none.night_work, none.shift_work.<br>Left out: travel: kind expenses_only applied by hand. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent). | corrected | Applied: work_rules.sunday_holidays. |
+| 2026-12-07 | claude-opus-5-5 (ai) | Art. 156 table from July 2026 and the end of level F, art. 143 ordinary-hour premiums, arts. 21 and 64 fund substitutes, on the page images of the CNEL scan. | corrected | Art. 156 (PDF p. 76): A-E 2003.05 / 1822.65 / 1534.00 / 1281.43 / 1188.57 in force from July 2026, 2032.24 / 1849.18 / 1556.29 / 1300.00 / 1207.14 from December 2026, as encoded; no F row.<br>Level F ends on 30 June 2026: a former F in the first months of D duties is classified E.<br>Art. 143 (PDF p. 72): Sunday night 50% and sixth-day 10% added as bands.<br>Arts. 21 and 64 (PDF pp. 16, 34): the two elements are owed on 14 payments in a 13-payment section. |
 
 ## Salary table
 
@@ -79,7 +80,7 @@ Latest effective values per level (monthly gross, EUR).
 | `C` | Livello C (servizi fiduciari) | € 1,556.29 | 2026-12-01 |
 | `D` | Livello D (servizi fiduciari) | € 1,300.00 | 2026-12-01 |
 | `E` | Livello E (servizi fiduciari) | € 1,207.14 | 2026-12-01 |
-| `F` | Entry level F (fiduciary services, first 12 months on D duties) | — | 2026-07-01 |
+| `F` | Entry level F (fiduciary services, first 12 months on D duties) | € 865.68 | 2023-06-01 |
 
 ## Seniority increments
 
@@ -104,26 +105,26 @@ percentage: 1.00
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
-!!! warning "vigilanza-privata-federdat-sf/level_f_transition_2026 · base_salary · impact yes · open"
-    LEVEL F: the 2023 table pays level F until July 2026; the 2026 renewal prints no transition for F workers. The caller must restate the worker's level from July 2026. The caller must state F for the first 12 months of effective D duties, E for months 13-24 and D thereafter; progression is not automatic.
+!!! note "vigilanza-privata-federdat-sf/level_f_transition_2026 · base_salary · impact yes · resolved"
+    LEVEL F: the 2023 table pays level F until June 2026; the 2026 renewal (from July 2026) drops it from the table (art. 156) and the classification, and gives E to the months 13-24 of D duties. From July 2026 a run at F asks the caller to restate the level: E for the first 24 months of D duties, D after them.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Obtain a source for the classification of existing F workers at renewal; the published table gives no transition.
+    **Remediation:** Resolved (review of 2026-12-07). Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the F of the first 12 months of D duties is classified E from July 2026 (1188.57, 1207.14 from December 2026), the lowest level the 2026 table pays; the text prints no wage below E and keeps E as the step of months 13-24, so D for the first months would undo it. The level is stated by Employment.level_code; the F level ends on 30 June 2026 and a later run at F is rejected with the instruction to restate it.
 
-!!! warning "vigilanza-privata-federdat-sf/ordinary_hours_premiums · overtime · impact yes · open"
-    ORDINARY HOURS (Art. 143): the premiums of 40% on ordinary Sunday and holiday work by day and 50% on holiday work by night are modelled (supplement_bands SF_*); not modelled: the 50% of ordinary Sunday work by night of a worker whose rest day is another day, and the indennità sesto giorno of 10%.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Model the Sunday night premium and the sixth-day allowance of art. 143.
-
-!!! warning "vigilanza-privata-federdat-sf/federdat_sf_fund_substitutes_fourteen · contractual_funds · impact yes · open"
-    Arts. 21 and 64: the elements an employer owes when it does not pay EBILAV (25 EUR) or the health fund (15 EUR) are paid 'per 14 mensilità', while this CCNL has 13 monthly payments: the engine pays them on the 13 the contract has, one month less a year.
+!!! note "vigilanza-privata-federdat-sf/ordinary_hours_premiums · overtime · impact yes · resolved"
+    ORDINARY HOURS (Art. 143): the premiums of 40% on ordinary Sunday and holiday work by day, 50% on Sunday and holiday work by night (SF_DOMENICA_NOTTURNO, SF_FESTIVO_NOTTURNO) and the indennità sesto giorno of 10% (SF_SESTO_GIORNO) are modelled as supplement bands.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Pay the two fund substitutes on a fourteenth payment, or source that they follow the 13 monthly payments of the CCNL.
+    **Remediation:** Resolved (review of 2026-12-07). The 50% of ordinary Sunday work by night is the band SF_DOMENICA_NOTTURNO (HolidayWorkEvent kind night_sunday), the 10% of the sixth day the band SF_SESTO_GIORNO (kind saturday_sixth_day), both on the hourly quota of art. 142 (normale retribuzione over 173). Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the sixth-day 10% is paid on each hour of the sixth day worked in the week and adds to the Sunday or holiday premium of the same hours.
+
+!!! note "vigilanza-privata-federdat-sf/federdat_sf_fund_substitutes_fourteen · contractual_funds · impact yes · resolved"
+    Arts. 21 and 64: the elements an employer owes when it does not pay EBILAV (25 EUR) or the health fund (15 EUR) are paid 'per 14 mensilità', while this section has 13 monthly payments (art. 158): the engine pays the fourteenth in twelfths on the regular runs.
+
+    **Applies when:** a fact the request cannot express: never recorded on a run.
+
+    **Remediation:** Resolved (review of 2026-12-07). Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the clause owes the elements on 14 payments whatever the monthly payments of the section, so each regular run pays a twelfth of the fourteenth on top (alternative_extra_payments 1: 25 x 13/12 = 27.08 and 15 x 13/12 = 16.25 a month, the full element on the tredicesima), which also accrues it in proportion to the months served.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.

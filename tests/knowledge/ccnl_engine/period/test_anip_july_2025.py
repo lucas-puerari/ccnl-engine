@@ -21,13 +21,16 @@ def test_anip_signed_august_month(
     """Level 2: 779.21 + 513.96 + 10.33 = 1303.50.
 
     Level 7: 1436.88 + 532.06 + 10.33 = 1979.27. No 2025 tax
-    tables are bundled, so this checks the contractual ordinary monthly pay.
+    tables are bundled, so this checks the contractual ordinary monthly pay
+    of a worker holding none of the duty roles.
     """
     day = date(2025, 8, 1)
     contract = load_ccnl("multiservizi-anip")
     record = next(item for item in contract.levels if item.code == level)
     allowances = {
-        item.code: item.monthly.value_at(day) for item in record.fixed_allowances
+        item.code: item.monthly.value_at(day)
+        for item in record.fixed_allowances
+        if item.role is None
     }
     assert record.base_salary.value_at(day) == Decimal(minimum)
     assert allowances["CONTINGENZA"] == Decimal(contingenza)

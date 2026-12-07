@@ -48,8 +48,20 @@ def test_paid_funds_charge_their_shares() -> None:
 
 @pytest.mark.parametrize("funds", [frozenset()])
 def test_unpaid_funds_owe_the_elements(funds: frozenset[str]) -> None:
-    """An employer that pays neither owes 25 and 15 EUR to the worker."""
+    """An employer that pays neither owes 25 and 15 EUR on 14 payments.
+
+    The section has 13 (art. 158): each month adds a twelfth of the
+    fourteenth, 25 x 13 / 12 = 27.083, 27.08, and 15 x 13 / 12 = 16.25.
+    """
     assert _items(funds) == {
+        "ebilav_element": Decimal("27.08"),
+        "ebilav_sanitario_element": Decimal("16.25"),
+    }
+
+
+def test_the_guards_owe_the_elements_once_a_month() -> None:
+    """GPG pays 14 monthly payments itself: 25 and 15 EUR a month."""
+    assert _items(frozenset(), "vigilanza-privata-federdat-gpg", "IV") == {
         "ebilav_element": Decimal("25.00"),
         "ebilav_sanitario_element": Decimal("15.00"),
     }
