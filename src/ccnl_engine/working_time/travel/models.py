@@ -148,6 +148,9 @@ class CcnlTravelAllowance(BaseModel):
         bands_divisor: The divisor of the monthly pay whose share the bands
             state, in place of amounts (Fiori recisi art. 39: a percentage of
             the retribuzione globale over 26); ``None`` for bands in EUR.
+        overnight_share: Share of that daily pay added to a band paid on a
+            day with an overnight stay away (Autoferrotranvieri art. 20 c. 4
+            and 11: the pernottazione, 40%); ``None`` without one.
         habitual_discount: Share the diaria drops by for travel habitual to
             the job; ``long_mission_discount`` for a mission over a calendar
             month, ``two_month_mission_discount`` past its second month
@@ -186,6 +189,10 @@ class CcnlTravelAllowance(BaseModel):
             one (Logistica art. 79); ``None`` without one.
         by_category: The allowance of a worker category in place of this
             one (Ceramica art. 42: operai and impiegati apart).
+        by_subsector: The allowance of an employer sub-sector
+            (``EmployerProfile.subsector``) in place of this one
+            (Autoferrotranvieri: the rail and navigation services, the ANAV
+            companies); an employer stating none takes this one.
         outside_municipality_only: Whether only a trasferta outside the
             comune of the place of work is paid the allowance (Quadri e
             impiegati agricoli art. 38: "in caso di trasferta al di fuori
@@ -208,6 +215,7 @@ class CcnlTravelAllowance(BaseModel):
     tfr_base: Literal["none", "whole", "above_exempt"] | None = None
     mission_duration: bool = False
     bands_divisor: Decimal | None = Field(default=None, gt=Decimal(0))
+    overnight_share: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(5))
     bands_by_distance: bool = False
     habitual_discount: Decimal = Field(default=Decimal(0), ge=Decimal(0), le=Decimal(1))
     long_mission_discount: Decimal = Field(
@@ -229,6 +237,7 @@ class CcnlTravelAllowance(BaseModel):
     roles: tuple[str, ...] = ()
     legacy_section: CcnlTravelAllowance | None = None
     by_category: dict[WorkerCategory, CcnlTravelAllowance] = Field(default_factory=dict)
+    by_subsector: dict[str, CcnlTravelAllowance] = Field(default_factory=dict)
     outside_municipality_only: bool = False
     mission_days_from: int | None = Field(default=None, ge=2)
     subsectors: tuple[str, ...] = ()

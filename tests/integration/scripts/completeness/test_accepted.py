@@ -63,8 +63,8 @@ def test_alimentari_holds_its_working_time_rules(feature: str) -> None:
     [("night_work", False), ("shift_work", False), ("holiday_work", False)],
 )
 def test_a_supplement_without_its_band_stays_a_gap(feature: str, holds: bool) -> None:
-    """Autoferrotranvieri holds no supplement band: every such work is a gap."""
-    assert accepted(feature, load_ccnl("autoferrotranvieri-internavigatori")) is holds
+    """Edilizia PMI holds no supplement band: every such work is a gap."""
+    assert accepted(feature, load_ccnl("edilizia-pmi-confapi-aniem")) is holds
 
 
 @pytest.mark.parametrize("feature", ["night_work", "shift_work", "holiday_work"])

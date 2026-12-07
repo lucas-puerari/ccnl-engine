@@ -75,8 +75,9 @@ class TravelTerms:
 
         Returns:
             The legacy-section allowance for an employer of that section,
-            else :attr:`rules`; then the allowance of the worker's category
-            when the CCNL sets one apart.
+            else :attr:`rules`; then the allowance of the employer's
+            sub-sector and of the worker's category when the CCNL sets one
+            apart.
 
         Raises:
             MissingRuleError: When the CCNL has a legacy-section allowance
@@ -92,6 +93,8 @@ class TravelTerms:
                 )
                 raise MissingRuleError(msg, as_of=day, feature="travel_allowance")
             rules = rules.legacy_section if self.legacy else rules
+        if rules is not None and self.subsector is not None:
+            rules = rules.by_subsector.get(self.subsector, rules)
         if rules is None or not rules.by_category:
             return rules
         if self.category is None:

@@ -11,8 +11,9 @@ from ccnl_engine.pay_item.rounding.policies import money
 if TYPE_CHECKING:
     from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
     from ccnl_engine.variable_pay.travel.terms import TravelTerms
+    from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
 
-__all__ = ["travel_hours_pay"]
+__all__ = ["divided_band", "travel_hours_pay"]
 
 _ZERO = Decimal(0)
 _FEATURE = "travel_allowance"
@@ -51,3 +52,35 @@ def travel_hours_pay(event: TravelAllowanceEvent, terms: TravelTerms | None) -> 
         event.event_date, "TravelAllowanceEvent.daily_amount", _FEATURE
     )
     return money(event.travel_hours * share * base.rate)
+
+
+def divided_band(
+    event: TravelAllowanceEvent,
+    rules: CcnlTravelAllowance,
+    share: Decimal,
+    monthly: Decimal,
+) -> Decimal:
+    """Return a band stated as a share of the daily pay.
+
+    Autoferrotranvieri art. 20 c. 11: the diaria (50% or 15%) and the
+    pernottazione (40%) "sulla quota giornaliera della retribuzione
+    normale", the pernottazione due with a diaria and a night away (c. 4).
+
+    Returns:
+        ``share``, plus ``overnight_share`` on a day of a positive share
+        with an overnight stay away, times ``monthly`` over the divisor.
+
+    Raises:
+        MissingRuleError: When the CCNL pays the overnight stay and the
+            event does not say whether the day has one.
+    """
+    overnight = rules.overnight_share
+    if overnight is not None and share > _ZERO:
+        if event.overnight is None:
+            msg = (
+                "the CCNL pays the overnight stay away: state "
+                "TravelAllowanceEvent.overnight"
+            )
+            raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)
+        share += overnight if event.overnight else _ZERO
+    return money(share * monthly / (rules.bands_divisor or Decimal(1)))

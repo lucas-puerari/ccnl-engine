@@ -14,7 +14,7 @@ from ccnl_engine.ledger.models import AccountKind, PostingIntent
 from ccnl_engine.pay_item.facade import TravelAllowanceItem
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.pay_item.services import _ZERO, _require_resolution
-from ccnl_engine.variable_pay.travel.rules import travel_hours_pay
+from ccnl_engine.variable_pay.travel.rules import divided_band, travel_hours_pay
 from ccnl_engine.working_time.travel.night.rules import night_amount
 from ccnl_engine.working_time.travel.quotas import (
     band_hours,
@@ -184,7 +184,7 @@ def _daily_amount(event: TravelAllowanceEvent, terms: TravelTerms | None) -> Dec
     with rule_scope(ruleset=terms.ruleset, feature=_FEATURE):
         daily = series.value_at(event.event_date)
     if rules.bands_divisor is not None:
-        daily = money(daily * terms.monthly("pay") / rules.bands_divisor)
+        daily = divided_band(event, rules, daily, terms.monthly("pay"))
     return _discounted_daily(event, rules, daily)
 
 
