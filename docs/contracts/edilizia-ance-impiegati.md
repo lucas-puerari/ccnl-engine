@@ -33,10 +33,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, territorial_supplement |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | territorial_supplement |
 
-3 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -44,7 +44,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 44 verified / 23 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 86 verified / 23 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🏭 Production | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -84,6 +84,7 @@ fessionalizzante è quello di un livello inferiore a quello della categoria per 
 | 2026-12-07 | claude-opus-5-5 (ai) | The pay of the three extra months of several illnesses of the impiegati (Art. 66) against the 2010 text. | corrected | The days of several illnesses past the comporto of one illness were paid by the schedule of their illness: they are now paid in full for the first extra month and at 50% for the others, counted on the comporto of the window. Months of 30 days, as the bands. |
 | 2026-12-07 | claude-opus-5-5 (ai) | The premio di fedeltà (Art. 65) and the 4 November (Art. 43) against the FILLEA text of 2010 (text layer). | corrected | The premio di fedeltà was not paid pro rata on a non-disciplinary dismissal: the whole months since the last award are now paid in twelfths.<br>The 1/25 of 4 November was paid only to a worker employed on the first Sunday of November: it is now paid with every November pay.<br>The indennità di funzione of the quadri was paid in full beside a superminimo: the individual superminimo now absorbs it up to 50%. |
 | 2026-12-07 | claude-opus-5-5 (ai) | The trasferta (Art. 21, Art. 56) against the FILLEA text of 2010 (text layer). | corrected | The trasferta was left to the caller: the operai take 10% of the hourly elements for each hour worked away without an overnight stay, the impiegati 15% of the board and lodging. |
+| 2026-12-07 | claude-opus-5-5 (ai) | The special allowances of the impiegati (Artt. 47, 50, 52; Art. 20 C) against the FILLEA text of 2010 (text layer). | corrected | The 25% of the directive staff (Art. 47), the tunnel allowance and the compressed-air caisson percentages (Art. 52) were not paid: now role allowances; the optional deduction of Art. 47 and the Art. 52 absorption of the caissons lower the superminimo the employer states, the tunnel allowance is absorbed by the absorbable individual elements. |
 
 ## Salary table
 
@@ -130,13 +131,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
     **Remediation:** Add the outcome of the company verification of art. 38 as an input and the substitute tax of the EVR.
-
-!!! warning "edilizia-ance-impiegati/special_allowances · base_salary · impact yes · open"
-    Artt. 47 and 52: the 25% special allowance for directors with responsibility for a company or department also depends on the provincial production premium (paid from the edilizia-industria table where bundled, not read by this allowance) (and the option to deduct it from a superminimo set for those duties); the mountain and compressed-air caisson treatment depends on the operai's territorial rates; the EUR 25.82 monthly tunnel allowance is absorbed by same-purpose payments and by existing superminimi not granted for merit or another specific reason. Art. 50 cash handling with liability for errors is paid at 8% of minimum plus ex-contingenza when the role is attested.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Source the provincial production premium and the operai's rates, and represent the specified superminimo absorption before paying the remaining allowances of Artt. 47 and 52.
 
 !!! warning "edilizia-ance-impiegati/provincial_travel_and_meal_conditions · territorial_supplement · impact yes · open"
     Provincial trasferta (kilometric diaria and car allowances, e.g. Alessandria accordo 2026 p. 16) is not modelled. The provincial mensa is paid whenever the table states it: the condition that the employer runs no canteen or equivalent service, the ticket the employer may give instead, and the exemption of the indennità sostitutiva di mensa up to 5.29 EUR a day for site workers (TUIR art. 51 c. 2 lett. c) are not applied; the trasporto is paid also to a worker using free company transport. The part-time rules of the monthly amounts (Napoli 2026: proration on 21.625 days for vertical part time) are not applied, nor the reductions for absences (Bologna presence premium 1/26 a day; the Salerno mensa and trasporto prorated on the days worked), the fraction below 4 hours worked (Bologna, Brescia, Ancona), the division by the hour of the Lecce mensa, the exclusion from the Varese mensa of staff working 4 hours a day or less off the site, the buono pasto of Bologna (the 5.50 EUR indennità sostitutiva is paid) and the limit of the Veneto mensa to the impiegati working at the sites. A mensa of an expired provincial agreement with no later amount (Torino from 2026, Venezia, Catania, Udine, Reggio Emilia from June to December 2026) is a missing gap; a mensa or trasporto of an expired provincial agreement that a later Cassa table still prints as in force (Perugia, Salerno from 2026), or of an agreement that keeps its effects until renewed and that a later verbale applies (Varese), is paid at that amount.
@@ -336,6 +330,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     FIRST- AND THIRD-LEVEL APPRENTICES (Art. 92, ANCE text of 4 April 2019): modelled in dual_apprenticeship (first level at the conventional level 2 or 1, 65-90% by semester; third level 70-90% by semester for six semesters; on minimo, ex contingenza and EDR; training at the employer 10% of the work pay, school hours unpaid). The provincial elements of the edilizia-industria table of the work province join the level of the run; whether the dual apprenticeship percentages reduce them is not stated by Art. 92 and not checked. The contributions of these apprentices are the engine limitation dual_apprenticeship_contributions.
     
     PREMIO DI FEDELTÀ (Art. 65, PDF p. 78): one month of the Art. 44 items 1-15 each year after twenty uninterrupted years, on the hire anniversary; on a dismissal not for disciplinary reasons after the first award, the whole months since the last award in twelfths. The monthly pay of the run stands for the Art. 44 items; the service is the uninterrupted actual service the caller states (conventional military and similar seniority excluded).
+    
+    SPECIAL ALLOWANCES (Artt. 47, 50 and 52, PDF pp. 68 and 70). Art. 47: the directive staff without limits of hours (role direttivo_senza_limitazione_orario) take DIRETTIVO, 25% of minimo, ex contingenza and the provincial premio di produzione (premio_produzione of the edilizia-industria table, or the one the employer states). 'È in facoltà dell’impresa di dedurre l’importo dell’indennità suddetta dall’eventuale superminimo': the deduction lowers the superminimo fixed for those duties, so the allowance is paid whole and an employer that deducts states that superminimo net of it as the individual element (general criterion of 2026-12-06: an employer option without a contractual default pays by default). Art. 50: CASH_HANDLING, 8% of minimo and ex contingenza (role cash_handler_with_error_liability). Art. 52, continuous work in the conditions of the operai: tunnel GALLERIA 25.82 a month (role lavori_galleria), absorbed by the absorbable individual elements (the caller states a superminimo given for merit or another specific reason as not absorbable); compressed-air caissons at the national percentages of the operai (Art. 20 C: 54%, 72%, 120%, 180% by depth, roles cassone_fino_10_metri to cassone_oltre_22_metri, the higher excluding the lower) on the Art. 44 elements 1-6 and 8 (minimo, the individual elements, ex contingenza, premio_produzione, scatti); their absorption by a superminimo leaves the worker the higher of the two, so the employer states such a superminimo net of the allowance. The high-mountain treatment is the local one of the operai (Art. 23: 'situazioni in atto, localmente concordate'), which no bundled table states: the employer states it as a territorial SecondLevelElement (general criterion of 2026-12-06: the rare local case through the closest existing input).
     
     4 NOVEMBER (Art. 43, PDF p. 66): 1/25 of the monthly pay with every November pay, whatever day it falls on (work_rules.sunday_holidays.ex_november_fourth).
     

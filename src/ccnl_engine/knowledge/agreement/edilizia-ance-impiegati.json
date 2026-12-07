@@ -116,17 +116,9 @@
         "text": "PREMIO DI FEDELTÀ (Art. 65, PDF p. 78): one month of the Art. 44 items 1-15 each year after twenty uninterrupted years, on the hire anniversary; on a dismissal not for disciplinary reasons after the first award, the whole months since the last award in twelfths. The monthly pay of the run stands for the Art. 44 items; the service is the uninterrupted actual service the caller states (conventional military and similar seniority excluded)."
       },
       {
-        "kind": "simplification",
-        "text": "Artt. 47 and 52: the 25% special allowance for directors with responsibility for a company or department also depends on the provincial production premium (paid from the edilizia-industria table where bundled, not read by this allowance) (and the option to deduct it from a superminimo set for those duties); the mountain and compressed-air caisson treatment depends on the operai's territorial rates; the EUR 25.82 monthly tunnel allowance is absorbed by same-purpose payments and by existing superminimi not granted for merit or another specific reason. Art. 50 cash handling with liability for errors is paid at 8% of minimum plus ex-contingenza when the role is attested.",
+        "kind": "info",
         "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "special_allowances",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Source the provincial production premium and the operai's rates, and represent the specified superminimo absorption before paying the remaining allowances of Artt. 47 and 52."
-        }
+        "text": "SPECIAL ALLOWANCES (Artt. 47, 50 and 52, PDF pp. 68 and 70). Art. 47: the directive staff without limits of hours (role direttivo_senza_limitazione_orario) take DIRETTIVO, 25% of minimo, ex contingenza and the provincial premio di produzione (premio_produzione of the edilizia-industria table, or the one the employer states). 'È in facoltà dell’impresa di dedurre l’importo dell’indennità suddetta dall’eventuale superminimo': the deduction lowers the superminimo fixed for those duties, so the allowance is paid whole and an employer that deducts states that superminimo net of it as the individual element (general criterion of 2026-12-06: an employer option without a contractual default pays by default). Art. 50: CASH_HANDLING, 8% of minimo and ex contingenza (role cash_handler_with_error_liability). Art. 52, continuous work in the conditions of the operai: tunnel GALLERIA 25.82 a month (role lavori_galleria), absorbed by the absorbable individual elements (the caller states a superminimo given for merit or another specific reason as not absorbable); compressed-air caissons at the national percentages of the operai (Art. 20 C: 54%, 72%, 120%, 180% by depth, roles cassone_fino_10_metri to cassone_oltre_22_metri, the higher excluding the lower) on the Art. 44 elements 1-6 and 8 (minimo, the individual elements, ex contingenza, premio_produzione, scatti); their absorption by a superminimo leaves the worker the higher of the two, so the employer states such a superminimo net of the allowance. The high-mountain treatment is the local one of the operai (Art. 23: 'situazioni in atto, localmente concordate'), which no bundled table states: the employer states it as a territorial SecondLevelElement (general criterion of 2026-12-06: the rare local case through the closest existing input)."
       },
       {
         "kind": "source",
@@ -992,6 +984,300 @@
           "apprenticeship_pct_relevant": true
         },
         {
+          "code": "DIRETTIVO",
+          "description": "Indennità speciale del personale direttivo non soggetto a limitazioni di orario (Art. 47)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "direttivo_senza_limitazione_orario",
+          "percentage_rate": "0.25",
+          "percentage_base_allowances": [
+            "CONTINGENZA",
+            "premio_produzione"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "68",
+              "section": "Art. 47 Indennità speciale a favore del personale non soggetto a limitazioni di orario",
+              "quote": "Il personale di cui sopra ha diritto ad una indennità speciale nella misura del venticinque per cento dello stipendio minimo mensile, dell’ex indennità di contingenza, del premio di produzione e dell’elemento economico territoriale (in vigore fino al 31 dicembre 2010). È in facoltà dell’impresa di dedurre l’importo dell’indennità suddetta dall’eventuale superminimo, sempreché questo sia stato fissato in considerazione della particolare natura delle mansioni."
+            },
+            "transformation": "25% of the monthly minimo, the ex contingenza and the provincial premio di produzione (the element premio_produzione of the edilizia-industria table, or the one the employer states where the table leaves it to the employer); the elemento economico territoriale ended on 31 December 2010. For the impiegato preposto alla direzione tecnica o amministrativa with the direct responsibility of the services (role direttivo_senza_limitazione_orario). The faculty of the employer to deduct it from a superminimo fixed for the nature of those duties lowers that superminimo: the allowance is paid whole and an employer that deducts states the superminimo net of it as the individual element. Art. 44 n. 7: in the monthly pay, the extra months (Art. 63-64: nn. 1-15) and the TFR (Art. 72).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true
+        },
+        {
+          "code": "GALLERIA",
+          "description": "Indennità per lavori in galleria (Art. 52 b)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "lavori_galleria",
+          "absorbed_by_individual_excess": true,
+          "absorbed_by_absorbable_only": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "70",
+              "section": "Art. 52 Indennità per lavori in alta montagna, in cassoni ad aria compressa ed in galleria",
+              "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici."
+            },
+            "transformation": "25.82 a month to the impiegato working continuously in a tunnel in the conditions of the operai (role lavori_galleria). Absorbed by the absorbable individual elements (the superminimi not given for merit or another specific reason, which the caller states absorbable; a merit superminimo is stated not absorbable) and by what is paid for the same title. Art. 44 n. 13: in the extra months and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true
+        },
+        {
+          "code": "CASSONE_0_10",
+          "description": "Indennità per lavori in cassoni ad aria compressa, da 0 a 10 metri (Art. 52 a, Art. 20 C)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "cassone_fino_10_metri",
+          "percentage_rate": "0.54",
+          "percentage_base_allowances": [
+            "CONTINGENZA",
+            "premio_produzione"
+          ],
+          "percentage_include_individual": true,
+          "percentage_include_seniority": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "70, 43-45",
+              "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
+              "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
+            },
+            "transformation": "0.54 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da 0 a 10 metri (role cassone_fino_10_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true,
+          "excluded_roles": [
+            "cassone_fino_16_metri",
+            "cassone_fino_22_metri",
+            "cassone_oltre_22_metri"
+          ]
+        },
+        {
+          "code": "CASSONE_10_16",
+          "description": "Indennità per lavori in cassoni ad aria compressa, da oltre 10 a 16 metri (Art. 52 a, Art. 20 C)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "cassone_fino_16_metri",
+          "percentage_rate": "0.72",
+          "percentage_base_allowances": [
+            "CONTINGENZA",
+            "premio_produzione"
+          ],
+          "percentage_include_individual": true,
+          "percentage_include_seniority": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "70, 43-45",
+              "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
+              "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
+            },
+            "transformation": "0.72 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 10 a 16 metri (role cassone_fino_16_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true,
+          "excluded_roles": [
+            "cassone_fino_22_metri",
+            "cassone_oltre_22_metri"
+          ]
+        },
+        {
+          "code": "CASSONE_16_22",
+          "description": "Indennità per lavori in cassoni ad aria compressa, da oltre 16 a 22 metri (Art. 52 a, Art. 20 C)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "cassone_fino_22_metri",
+          "percentage_rate": "1.20",
+          "percentage_base_allowances": [
+            "CONTINGENZA",
+            "premio_produzione"
+          ],
+          "percentage_include_individual": true,
+          "percentage_include_seniority": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "70, 43-45",
+              "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
+              "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
+            },
+            "transformation": "1.20 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 16 a 22 metri (role cassone_fino_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true,
+          "excluded_roles": [
+            "cassone_oltre_22_metri"
+          ]
+        },
+        {
+          "code": "CASSONE_OLTRE_22",
+          "description": "Indennità per lavori in cassoni ad aria compressa, oltre 22 metri (Art. 52 a, Art. 20 C)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "cassone_oltre_22_metri",
+          "percentage_rate": "1.80",
+          "percentage_base_allowances": [
+            "CONTINGENZA",
+            "premio_produzione"
+          ],
+          "percentage_include_individual": true,
+          "percentage_include_seniority": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "70, 43-45",
+              "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
+              "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
+            },
+            "transformation": "1.80 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons oltre 22 metri (role cassone_oltre_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true
+        },
+        {
           "code": "EDR",
           "description": "Elemento distinto della retribuzione (Protocollo 31 luglio 1992)",
           "monthly": {
@@ -1242,6 +1528,300 @@
               "verified_at": "2026-11-09T19:01:26Z",
               "verification_status": "verified",
               "review_id": "2026-11-09-gpt-edilizia-ance-impiegati-cash-handling"
+            }
+          },
+          "apprenticeship_pct_relevant": true
+        },
+        {
+          "code": "DIRETTIVO",
+          "description": "Indennità speciale del personale direttivo non soggetto a limitazioni di orario (Art. 47)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "direttivo_senza_limitazione_orario",
+          "percentage_rate": "0.25",
+          "percentage_base_allowances": [
+            "CONTINGENZA",
+            "premio_produzione"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "68",
+              "section": "Art. 47 Indennità speciale a favore del personale non soggetto a limitazioni di orario",
+              "quote": "Il personale di cui sopra ha diritto ad una indennità speciale nella misura del venticinque per cento dello stipendio minimo mensile, dell’ex indennità di contingenza, del premio di produzione e dell’elemento economico territoriale (in vigore fino al 31 dicembre 2010). È in facoltà dell’impresa di dedurre l’importo dell’indennità suddetta dall’eventuale superminimo, sempreché questo sia stato fissato in considerazione della particolare natura delle mansioni."
+            },
+            "transformation": "25% of the monthly minimo, the ex contingenza and the provincial premio di produzione (the element premio_produzione of the edilizia-industria table, or the one the employer states where the table leaves it to the employer); the elemento economico territoriale ended on 31 December 2010. For the impiegato preposto alla direzione tecnica o amministrativa with the direct responsibility of the services (role direttivo_senza_limitazione_orario). The faculty of the employer to deduct it from a superminimo fixed for the nature of those duties lowers that superminimo: the allowance is paid whole and an employer that deducts states the superminimo net of it as the individual element. Art. 44 n. 7: in the monthly pay, the extra months (Art. 63-64: nn. 1-15) and the TFR (Art. 72).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true
+        },
+        {
+          "code": "GALLERIA",
+          "description": "Indennità per lavori in galleria (Art. 52 b)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "lavori_galleria",
+          "absorbed_by_individual_excess": true,
+          "absorbed_by_absorbable_only": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "70",
+              "section": "Art. 52 Indennità per lavori in alta montagna, in cassoni ad aria compressa ed in galleria",
+              "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici."
+            },
+            "transformation": "25.82 a month to the impiegato working continuously in a tunnel in the conditions of the operai (role lavori_galleria). Absorbed by the absorbable individual elements (the superminimi not given for merit or another specific reason, which the caller states absorbable; a merit superminimo is stated not absorbable) and by what is paid for the same title. Art. 44 n. 13: in the extra months and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true
+        },
+        {
+          "code": "CASSONE_0_10",
+          "description": "Indennità per lavori in cassoni ad aria compressa, da 0 a 10 metri (Art. 52 a, Art. 20 C)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "cassone_fino_10_metri",
+          "percentage_rate": "0.54",
+          "percentage_base_allowances": [
+            "CONTINGENZA",
+            "premio_produzione"
+          ],
+          "percentage_include_individual": true,
+          "percentage_include_seniority": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "70, 43-45",
+              "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
+              "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
+            },
+            "transformation": "0.54 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da 0 a 10 metri (role cassone_fino_10_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true,
+          "excluded_roles": [
+            "cassone_fino_16_metri",
+            "cassone_fino_22_metri",
+            "cassone_oltre_22_metri"
+          ]
+        },
+        {
+          "code": "CASSONE_10_16",
+          "description": "Indennità per lavori in cassoni ad aria compressa, da oltre 10 a 16 metri (Art. 52 a, Art. 20 C)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "cassone_fino_16_metri",
+          "percentage_rate": "0.72",
+          "percentage_base_allowances": [
+            "CONTINGENZA",
+            "premio_produzione"
+          ],
+          "percentage_include_individual": true,
+          "percentage_include_seniority": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "70, 43-45",
+              "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
+              "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
+            },
+            "transformation": "0.72 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 10 a 16 metri (role cassone_fino_16_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true,
+          "excluded_roles": [
+            "cassone_fino_22_metri",
+            "cassone_oltre_22_metri"
+          ]
+        },
+        {
+          "code": "CASSONE_16_22",
+          "description": "Indennità per lavori in cassoni ad aria compressa, da oltre 16 a 22 metri (Art. 52 a, Art. 20 C)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "cassone_fino_22_metri",
+          "percentage_rate": "1.20",
+          "percentage_base_allowances": [
+            "CONTINGENZA",
+            "premio_produzione"
+          ],
+          "percentage_include_individual": true,
+          "percentage_include_seniority": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "70, 43-45",
+              "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
+              "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
+            },
+            "transformation": "1.20 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 16 a 22 metri (role cassone_fino_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true,
+          "excluded_roles": [
+            "cassone_oltre_22_metri"
+          ]
+        },
+        {
+          "code": "CASSONE_OLTRE_22",
+          "description": "Indennità per lavori in cassoni ad aria compressa, oltre 22 metri (Art. 52 a, Art. 20 C)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "cassone_oltre_22_metri",
+          "percentage_rate": "1.80",
+          "percentage_base_allowances": [
+            "CONTINGENZA",
+            "premio_produzione"
+          ],
+          "percentage_include_individual": true,
+          "percentage_include_seniority": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "70, 43-45",
+              "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
+              "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
+            },
+            "transformation": "1.80 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons oltre 22 metri (role cassone_oltre_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
           },
           "apprenticeship_pct_relevant": true
@@ -1502,6 +2082,300 @@
           "apprenticeship_pct_relevant": true
         },
         {
+          "code": "DIRETTIVO",
+          "description": "Indennità speciale del personale direttivo non soggetto a limitazioni di orario (Art. 47)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "direttivo_senza_limitazione_orario",
+          "percentage_rate": "0.25",
+          "percentage_base_allowances": [
+            "CONTINGENZA",
+            "premio_produzione"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "68",
+              "section": "Art. 47 Indennità speciale a favore del personale non soggetto a limitazioni di orario",
+              "quote": "Il personale di cui sopra ha diritto ad una indennità speciale nella misura del venticinque per cento dello stipendio minimo mensile, dell’ex indennità di contingenza, del premio di produzione e dell’elemento economico territoriale (in vigore fino al 31 dicembre 2010). È in facoltà dell’impresa di dedurre l’importo dell’indennità suddetta dall’eventuale superminimo, sempreché questo sia stato fissato in considerazione della particolare natura delle mansioni."
+            },
+            "transformation": "25% of the monthly minimo, the ex contingenza and the provincial premio di produzione (the element premio_produzione of the edilizia-industria table, or the one the employer states where the table leaves it to the employer); the elemento economico territoriale ended on 31 December 2010. For the impiegato preposto alla direzione tecnica o amministrativa with the direct responsibility of the services (role direttivo_senza_limitazione_orario). The faculty of the employer to deduct it from a superminimo fixed for the nature of those duties lowers that superminimo: the allowance is paid whole and an employer that deducts states the superminimo net of it as the individual element. Art. 44 n. 7: in the monthly pay, the extra months (Art. 63-64: nn. 1-15) and the TFR (Art. 72).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true
+        },
+        {
+          "code": "GALLERIA",
+          "description": "Indennità per lavori in galleria (Art. 52 b)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "lavori_galleria",
+          "absorbed_by_individual_excess": true,
+          "absorbed_by_absorbable_only": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "70",
+              "section": "Art. 52 Indennità per lavori in alta montagna, in cassoni ad aria compressa ed in galleria",
+              "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici."
+            },
+            "transformation": "25.82 a month to the impiegato working continuously in a tunnel in the conditions of the operai (role lavori_galleria). Absorbed by the absorbable individual elements (the superminimi not given for merit or another specific reason, which the caller states absorbable; a merit superminimo is stated not absorbable) and by what is paid for the same title. Art. 44 n. 13: in the extra months and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true
+        },
+        {
+          "code": "CASSONE_0_10",
+          "description": "Indennità per lavori in cassoni ad aria compressa, da 0 a 10 metri (Art. 52 a, Art. 20 C)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "cassone_fino_10_metri",
+          "percentage_rate": "0.54",
+          "percentage_base_allowances": [
+            "CONTINGENZA",
+            "premio_produzione"
+          ],
+          "percentage_include_individual": true,
+          "percentage_include_seniority": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "70, 43-45",
+              "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
+              "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
+            },
+            "transformation": "0.54 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da 0 a 10 metri (role cassone_fino_10_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true,
+          "excluded_roles": [
+            "cassone_fino_16_metri",
+            "cassone_fino_22_metri",
+            "cassone_oltre_22_metri"
+          ]
+        },
+        {
+          "code": "CASSONE_10_16",
+          "description": "Indennità per lavori in cassoni ad aria compressa, da oltre 10 a 16 metri (Art. 52 a, Art. 20 C)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "cassone_fino_16_metri",
+          "percentage_rate": "0.72",
+          "percentage_base_allowances": [
+            "CONTINGENZA",
+            "premio_produzione"
+          ],
+          "percentage_include_individual": true,
+          "percentage_include_seniority": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "70, 43-45",
+              "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
+              "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
+            },
+            "transformation": "0.72 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 10 a 16 metri (role cassone_fino_16_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true,
+          "excluded_roles": [
+            "cassone_fino_22_metri",
+            "cassone_oltre_22_metri"
+          ]
+        },
+        {
+          "code": "CASSONE_16_22",
+          "description": "Indennità per lavori in cassoni ad aria compressa, da oltre 16 a 22 metri (Art. 52 a, Art. 20 C)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "cassone_fino_22_metri",
+          "percentage_rate": "1.20",
+          "percentage_base_allowances": [
+            "CONTINGENZA",
+            "premio_produzione"
+          ],
+          "percentage_include_individual": true,
+          "percentage_include_seniority": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "70, 43-45",
+              "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
+              "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
+            },
+            "transformation": "1.20 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 16 a 22 metri (role cassone_fino_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true,
+          "excluded_roles": [
+            "cassone_oltre_22_metri"
+          ]
+        },
+        {
+          "code": "CASSONE_OLTRE_22",
+          "description": "Indennità per lavori in cassoni ad aria compressa, oltre 22 metri (Art. 52 a, Art. 20 C)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "cassone_oltre_22_metri",
+          "percentage_rate": "1.80",
+          "percentage_base_allowances": [
+            "CONTINGENZA",
+            "premio_produzione"
+          ],
+          "percentage_include_individual": true,
+          "percentage_include_seniority": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "70, 43-45",
+              "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
+              "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
+            },
+            "transformation": "1.80 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons oltre 22 metri (role cassone_oltre_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true
+        },
+        {
           "code": "EDR",
           "description": "Elemento distinto della retribuzione (Protocollo 31 luglio 1992)",
           "monthly": {
@@ -1752,6 +2626,300 @@
               "verified_at": "2026-11-09T19:01:26Z",
               "verification_status": "verified",
               "review_id": "2026-11-09-gpt-edilizia-ance-impiegati-cash-handling"
+            }
+          },
+          "apprenticeship_pct_relevant": true
+        },
+        {
+          "code": "DIRETTIVO",
+          "description": "Indennità speciale del personale direttivo non soggetto a limitazioni di orario (Art. 47)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "direttivo_senza_limitazione_orario",
+          "percentage_rate": "0.25",
+          "percentage_base_allowances": [
+            "CONTINGENZA",
+            "premio_produzione"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "68",
+              "section": "Art. 47 Indennità speciale a favore del personale non soggetto a limitazioni di orario",
+              "quote": "Il personale di cui sopra ha diritto ad una indennità speciale nella misura del venticinque per cento dello stipendio minimo mensile, dell’ex indennità di contingenza, del premio di produzione e dell’elemento economico territoriale (in vigore fino al 31 dicembre 2010). È in facoltà dell’impresa di dedurre l’importo dell’indennità suddetta dall’eventuale superminimo, sempreché questo sia stato fissato in considerazione della particolare natura delle mansioni."
+            },
+            "transformation": "25% of the monthly minimo, the ex contingenza and the provincial premio di produzione (the element premio_produzione of the edilizia-industria table, or the one the employer states where the table leaves it to the employer); the elemento economico territoriale ended on 31 December 2010. For the impiegato preposto alla direzione tecnica o amministrativa with the direct responsibility of the services (role direttivo_senza_limitazione_orario). The faculty of the employer to deduct it from a superminimo fixed for the nature of those duties lowers that superminimo: the allowance is paid whole and an employer that deducts states the superminimo net of it as the individual element. Art. 44 n. 7: in the monthly pay, the extra months (Art. 63-64: nn. 1-15) and the TFR (Art. 72).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true
+        },
+        {
+          "code": "GALLERIA",
+          "description": "Indennità per lavori in galleria (Art. 52 b)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "lavori_galleria",
+          "absorbed_by_individual_excess": true,
+          "absorbed_by_absorbable_only": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "70",
+              "section": "Art. 52 Indennità per lavori in alta montagna, in cassoni ad aria compressa ed in galleria",
+              "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici."
+            },
+            "transformation": "25.82 a month to the impiegato working continuously in a tunnel in the conditions of the operai (role lavori_galleria). Absorbed by the absorbable individual elements (the superminimi not given for merit or another specific reason, which the caller states absorbable; a merit superminimo is stated not absorbable) and by what is paid for the same title. Art. 44 n. 13: in the extra months and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true
+        },
+        {
+          "code": "CASSONE_0_10",
+          "description": "Indennità per lavori in cassoni ad aria compressa, da 0 a 10 metri (Art. 52 a, Art. 20 C)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "cassone_fino_10_metri",
+          "percentage_rate": "0.54",
+          "percentage_base_allowances": [
+            "CONTINGENZA",
+            "premio_produzione"
+          ],
+          "percentage_include_individual": true,
+          "percentage_include_seniority": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "70, 43-45",
+              "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
+              "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
+            },
+            "transformation": "0.54 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da 0 a 10 metri (role cassone_fino_10_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true,
+          "excluded_roles": [
+            "cassone_fino_16_metri",
+            "cassone_fino_22_metri",
+            "cassone_oltre_22_metri"
+          ]
+        },
+        {
+          "code": "CASSONE_10_16",
+          "description": "Indennità per lavori in cassoni ad aria compressa, da oltre 10 a 16 metri (Art. 52 a, Art. 20 C)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "cassone_fino_16_metri",
+          "percentage_rate": "0.72",
+          "percentage_base_allowances": [
+            "CONTINGENZA",
+            "premio_produzione"
+          ],
+          "percentage_include_individual": true,
+          "percentage_include_seniority": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "70, 43-45",
+              "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
+              "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
+            },
+            "transformation": "0.72 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 10 a 16 metri (role cassone_fino_16_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true,
+          "excluded_roles": [
+            "cassone_fino_22_metri",
+            "cassone_oltre_22_metri"
+          ]
+        },
+        {
+          "code": "CASSONE_16_22",
+          "description": "Indennità per lavori in cassoni ad aria compressa, da oltre 16 a 22 metri (Art. 52 a, Art. 20 C)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "cassone_fino_22_metri",
+          "percentage_rate": "1.20",
+          "percentage_base_allowances": [
+            "CONTINGENZA",
+            "premio_produzione"
+          ],
+          "percentage_include_individual": true,
+          "percentage_include_seniority": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "70, 43-45",
+              "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
+              "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
+            },
+            "transformation": "1.20 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 16 a 22 metri (role cassone_fino_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true,
+          "excluded_roles": [
+            "cassone_oltre_22_metri"
+          ]
+        },
+        {
+          "code": "CASSONE_OLTRE_22",
+          "description": "Indennità per lavori in cassoni ad aria compressa, oltre 22 metri (Art. 52 a, Art. 20 C)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "cassone_oltre_22_metri",
+          "percentage_rate": "1.80",
+          "percentage_base_allowances": [
+            "CONTINGENZA",
+            "premio_produzione"
+          ],
+          "percentage_include_individual": true,
+          "percentage_include_seniority": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "70, 43-45",
+              "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
+              "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
+            },
+            "transformation": "1.80 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons oltre 22 metri (role cassone_oltre_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
           },
           "apprenticeship_pct_relevant": true
@@ -2012,6 +3180,300 @@
           "apprenticeship_pct_relevant": true
         },
         {
+          "code": "DIRETTIVO",
+          "description": "Indennità speciale del personale direttivo non soggetto a limitazioni di orario (Art. 47)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "direttivo_senza_limitazione_orario",
+          "percentage_rate": "0.25",
+          "percentage_base_allowances": [
+            "CONTINGENZA",
+            "premio_produzione"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "68",
+              "section": "Art. 47 Indennità speciale a favore del personale non soggetto a limitazioni di orario",
+              "quote": "Il personale di cui sopra ha diritto ad una indennità speciale nella misura del venticinque per cento dello stipendio minimo mensile, dell’ex indennità di contingenza, del premio di produzione e dell’elemento economico territoriale (in vigore fino al 31 dicembre 2010). È in facoltà dell’impresa di dedurre l’importo dell’indennità suddetta dall’eventuale superminimo, sempreché questo sia stato fissato in considerazione della particolare natura delle mansioni."
+            },
+            "transformation": "25% of the monthly minimo, the ex contingenza and the provincial premio di produzione (the element premio_produzione of the edilizia-industria table, or the one the employer states where the table leaves it to the employer); the elemento economico territoriale ended on 31 December 2010. For the impiegato preposto alla direzione tecnica o amministrativa with the direct responsibility of the services (role direttivo_senza_limitazione_orario). The faculty of the employer to deduct it from a superminimo fixed for the nature of those duties lowers that superminimo: the allowance is paid whole and an employer that deducts states the superminimo net of it as the individual element. Art. 44 n. 7: in the monthly pay, the extra months (Art. 63-64: nn. 1-15) and the TFR (Art. 72).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true
+        },
+        {
+          "code": "GALLERIA",
+          "description": "Indennità per lavori in galleria (Art. 52 b)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "lavori_galleria",
+          "absorbed_by_individual_excess": true,
+          "absorbed_by_absorbable_only": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "70",
+              "section": "Art. 52 Indennità per lavori in alta montagna, in cassoni ad aria compressa ed in galleria",
+              "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici."
+            },
+            "transformation": "25.82 a month to the impiegato working continuously in a tunnel in the conditions of the operai (role lavori_galleria). Absorbed by the absorbable individual elements (the superminimi not given for merit or another specific reason, which the caller states absorbable; a merit superminimo is stated not absorbable) and by what is paid for the same title. Art. 44 n. 13: in the extra months and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true
+        },
+        {
+          "code": "CASSONE_0_10",
+          "description": "Indennità per lavori in cassoni ad aria compressa, da 0 a 10 metri (Art. 52 a, Art. 20 C)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "cassone_fino_10_metri",
+          "percentage_rate": "0.54",
+          "percentage_base_allowances": [
+            "CONTINGENZA",
+            "premio_produzione"
+          ],
+          "percentage_include_individual": true,
+          "percentage_include_seniority": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "70, 43-45",
+              "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
+              "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
+            },
+            "transformation": "0.54 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da 0 a 10 metri (role cassone_fino_10_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true,
+          "excluded_roles": [
+            "cassone_fino_16_metri",
+            "cassone_fino_22_metri",
+            "cassone_oltre_22_metri"
+          ]
+        },
+        {
+          "code": "CASSONE_10_16",
+          "description": "Indennità per lavori in cassoni ad aria compressa, da oltre 10 a 16 metri (Art. 52 a, Art. 20 C)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "cassone_fino_16_metri",
+          "percentage_rate": "0.72",
+          "percentage_base_allowances": [
+            "CONTINGENZA",
+            "premio_produzione"
+          ],
+          "percentage_include_individual": true,
+          "percentage_include_seniority": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "70, 43-45",
+              "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
+              "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
+            },
+            "transformation": "0.72 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 10 a 16 metri (role cassone_fino_16_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true,
+          "excluded_roles": [
+            "cassone_fino_22_metri",
+            "cassone_oltre_22_metri"
+          ]
+        },
+        {
+          "code": "CASSONE_16_22",
+          "description": "Indennità per lavori in cassoni ad aria compressa, da oltre 16 a 22 metri (Art. 52 a, Art. 20 C)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "cassone_fino_22_metri",
+          "percentage_rate": "1.20",
+          "percentage_base_allowances": [
+            "CONTINGENZA",
+            "premio_produzione"
+          ],
+          "percentage_include_individual": true,
+          "percentage_include_seniority": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "70, 43-45",
+              "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
+              "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
+            },
+            "transformation": "1.20 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 16 a 22 metri (role cassone_fino_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true,
+          "excluded_roles": [
+            "cassone_oltre_22_metri"
+          ]
+        },
+        {
+          "code": "CASSONE_OLTRE_22",
+          "description": "Indennità per lavori in cassoni ad aria compressa, oltre 22 metri (Art. 52 a, Art. 20 C)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "cassone_oltre_22_metri",
+          "percentage_rate": "1.80",
+          "percentage_base_allowances": [
+            "CONTINGENZA",
+            "premio_produzione"
+          ],
+          "percentage_include_individual": true,
+          "percentage_include_seniority": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "70, 43-45",
+              "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
+              "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
+            },
+            "transformation": "1.80 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons oltre 22 metri (role cassone_oltre_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true
+        },
+        {
           "code": "EDR",
           "description": "Elemento distinto della retribuzione (Protocollo 31 luglio 1992)",
           "monthly": {
@@ -2262,6 +3724,300 @@
               "verified_at": "2026-11-09T19:01:26Z",
               "verification_status": "verified",
               "review_id": "2026-11-09-gpt-edilizia-ance-impiegati-cash-handling"
+            }
+          },
+          "apprenticeship_pct_relevant": true
+        },
+        {
+          "code": "DIRETTIVO",
+          "description": "Indennità speciale del personale direttivo non soggetto a limitazioni di orario (Art. 47)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "direttivo_senza_limitazione_orario",
+          "percentage_rate": "0.25",
+          "percentage_base_allowances": [
+            "CONTINGENZA",
+            "premio_produzione"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "68",
+              "section": "Art. 47 Indennità speciale a favore del personale non soggetto a limitazioni di orario",
+              "quote": "Il personale di cui sopra ha diritto ad una indennità speciale nella misura del venticinque per cento dello stipendio minimo mensile, dell’ex indennità di contingenza, del premio di produzione e dell’elemento economico territoriale (in vigore fino al 31 dicembre 2010). È in facoltà dell’impresa di dedurre l’importo dell’indennità suddetta dall’eventuale superminimo, sempreché questo sia stato fissato in considerazione della particolare natura delle mansioni."
+            },
+            "transformation": "25% of the monthly minimo, the ex contingenza and the provincial premio di produzione (the element premio_produzione of the edilizia-industria table, or the one the employer states where the table leaves it to the employer); the elemento economico territoriale ended on 31 December 2010. For the impiegato preposto alla direzione tecnica o amministrativa with the direct responsibility of the services (role direttivo_senza_limitazione_orario). The faculty of the employer to deduct it from a superminimo fixed for the nature of those duties lowers that superminimo: the allowance is paid whole and an employer that deducts states the superminimo net of it as the individual element. Art. 44 n. 7: in the monthly pay, the extra months (Art. 63-64: nn. 1-15) and the TFR (Art. 72).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true
+        },
+        {
+          "code": "GALLERIA",
+          "description": "Indennità per lavori in galleria (Art. 52 b)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "lavori_galleria",
+          "absorbed_by_individual_excess": true,
+          "absorbed_by_absorbable_only": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "70",
+              "section": "Art. 52 Indennità per lavori in alta montagna, in cassoni ad aria compressa ed in galleria",
+              "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici."
+            },
+            "transformation": "25.82 a month to the impiegato working continuously in a tunnel in the conditions of the operai (role lavori_galleria). Absorbed by the absorbable individual elements (the superminimi not given for merit or another specific reason, which the caller states absorbable; a merit superminimo is stated not absorbable) and by what is paid for the same title. Art. 44 n. 13: in the extra months and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true
+        },
+        {
+          "code": "CASSONE_0_10",
+          "description": "Indennità per lavori in cassoni ad aria compressa, da 0 a 10 metri (Art. 52 a, Art. 20 C)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "cassone_fino_10_metri",
+          "percentage_rate": "0.54",
+          "percentage_base_allowances": [
+            "CONTINGENZA",
+            "premio_produzione"
+          ],
+          "percentage_include_individual": true,
+          "percentage_include_seniority": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "70, 43-45",
+              "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
+              "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
+            },
+            "transformation": "0.54 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da 0 a 10 metri (role cassone_fino_10_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true,
+          "excluded_roles": [
+            "cassone_fino_16_metri",
+            "cassone_fino_22_metri",
+            "cassone_oltre_22_metri"
+          ]
+        },
+        {
+          "code": "CASSONE_10_16",
+          "description": "Indennità per lavori in cassoni ad aria compressa, da oltre 10 a 16 metri (Art. 52 a, Art. 20 C)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "cassone_fino_16_metri",
+          "percentage_rate": "0.72",
+          "percentage_base_allowances": [
+            "CONTINGENZA",
+            "premio_produzione"
+          ],
+          "percentage_include_individual": true,
+          "percentage_include_seniority": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "70, 43-45",
+              "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
+              "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
+            },
+            "transformation": "0.72 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 10 a 16 metri (role cassone_fino_16_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true,
+          "excluded_roles": [
+            "cassone_fino_22_metri",
+            "cassone_oltre_22_metri"
+          ]
+        },
+        {
+          "code": "CASSONE_16_22",
+          "description": "Indennità per lavori in cassoni ad aria compressa, da oltre 16 a 22 metri (Art. 52 a, Art. 20 C)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "cassone_fino_22_metri",
+          "percentage_rate": "1.20",
+          "percentage_base_allowances": [
+            "CONTINGENZA",
+            "premio_produzione"
+          ],
+          "percentage_include_individual": true,
+          "percentage_include_seniority": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "70, 43-45",
+              "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
+              "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
+            },
+            "transformation": "1.20 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 16 a 22 metri (role cassone_fino_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true,
+          "excluded_roles": [
+            "cassone_oltre_22_metri"
+          ]
+        },
+        {
+          "code": "CASSONE_OLTRE_22",
+          "description": "Indennità per lavori in cassoni ad aria compressa, oltre 22 metri (Art. 52 a, Art. 20 C)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "cassone_oltre_22_metri",
+          "percentage_rate": "1.80",
+          "percentage_base_allowances": [
+            "CONTINGENZA",
+            "premio_produzione"
+          ],
+          "percentage_include_individual": true,
+          "percentage_include_seniority": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "70, 43-45",
+              "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
+              "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
+            },
+            "transformation": "1.80 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons oltre 22 metri (role cassone_oltre_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
           },
           "apprenticeship_pct_relevant": true
@@ -2522,6 +4278,300 @@
           "apprenticeship_pct_relevant": true
         },
         {
+          "code": "DIRETTIVO",
+          "description": "Indennità speciale del personale direttivo non soggetto a limitazioni di orario (Art. 47)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "direttivo_senza_limitazione_orario",
+          "percentage_rate": "0.25",
+          "percentage_base_allowances": [
+            "CONTINGENZA",
+            "premio_produzione"
+          ],
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "68",
+              "section": "Art. 47 Indennità speciale a favore del personale non soggetto a limitazioni di orario",
+              "quote": "Il personale di cui sopra ha diritto ad una indennità speciale nella misura del venticinque per cento dello stipendio minimo mensile, dell’ex indennità di contingenza, del premio di produzione e dell’elemento economico territoriale (in vigore fino al 31 dicembre 2010). È in facoltà dell’impresa di dedurre l’importo dell’indennità suddetta dall’eventuale superminimo, sempreché questo sia stato fissato in considerazione della particolare natura delle mansioni."
+            },
+            "transformation": "25% of the monthly minimo, the ex contingenza and the provincial premio di produzione (the element premio_produzione of the edilizia-industria table, or the one the employer states where the table leaves it to the employer); the elemento economico territoriale ended on 31 December 2010. For the impiegato preposto alla direzione tecnica o amministrativa with the direct responsibility of the services (role direttivo_senza_limitazione_orario). The faculty of the employer to deduct it from a superminimo fixed for the nature of those duties lowers that superminimo: the allowance is paid whole and an employer that deducts states the superminimo net of it as the individual element. Art. 44 n. 7: in the monthly pay, the extra months (Art. 63-64: nn. 1-15) and the TFR (Art. 72).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true
+        },
+        {
+          "code": "GALLERIA",
+          "description": "Indennità per lavori in galleria (Art. 52 b)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "lavori_galleria",
+          "absorbed_by_individual_excess": true,
+          "absorbed_by_absorbable_only": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "70",
+              "section": "Art. 52 Indennità per lavori in alta montagna, in cassoni ad aria compressa ed in galleria",
+              "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici."
+            },
+            "transformation": "25.82 a month to the impiegato working continuously in a tunnel in the conditions of the operai (role lavori_galleria). Absorbed by the absorbable individual elements (the superminimi not given for merit or another specific reason, which the caller states absorbable; a merit superminimo is stated not absorbable) and by what is paid for the same title. Art. 44 n. 13: in the extra months and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true
+        },
+        {
+          "code": "CASSONE_0_10",
+          "description": "Indennità per lavori in cassoni ad aria compressa, da 0 a 10 metri (Art. 52 a, Art. 20 C)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "cassone_fino_10_metri",
+          "percentage_rate": "0.54",
+          "percentage_base_allowances": [
+            "CONTINGENZA",
+            "premio_produzione"
+          ],
+          "percentage_include_individual": true,
+          "percentage_include_seniority": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "70, 43-45",
+              "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
+              "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
+            },
+            "transformation": "0.54 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da 0 a 10 metri (role cassone_fino_10_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true,
+          "excluded_roles": [
+            "cassone_fino_16_metri",
+            "cassone_fino_22_metri",
+            "cassone_oltre_22_metri"
+          ]
+        },
+        {
+          "code": "CASSONE_10_16",
+          "description": "Indennità per lavori in cassoni ad aria compressa, da oltre 10 a 16 metri (Art. 52 a, Art. 20 C)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "cassone_fino_16_metri",
+          "percentage_rate": "0.72",
+          "percentage_base_allowances": [
+            "CONTINGENZA",
+            "premio_produzione"
+          ],
+          "percentage_include_individual": true,
+          "percentage_include_seniority": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "70, 43-45",
+              "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
+              "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
+            },
+            "transformation": "0.72 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 10 a 16 metri (role cassone_fino_16_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true,
+          "excluded_roles": [
+            "cassone_fino_22_metri",
+            "cassone_oltre_22_metri"
+          ]
+        },
+        {
+          "code": "CASSONE_16_22",
+          "description": "Indennità per lavori in cassoni ad aria compressa, da oltre 16 a 22 metri (Art. 52 a, Art. 20 C)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "cassone_fino_22_metri",
+          "percentage_rate": "1.20",
+          "percentage_base_allowances": [
+            "CONTINGENZA",
+            "premio_produzione"
+          ],
+          "percentage_include_individual": true,
+          "percentage_include_seniority": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "70, 43-45",
+              "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
+              "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
+            },
+            "transformation": "1.20 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons da oltre 16 a 22 metri (role cassone_fino_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true,
+          "excluded_roles": [
+            "cassone_oltre_22_metri"
+          ]
+        },
+        {
+          "code": "CASSONE_OLTRE_22",
+          "description": "Indennità per lavori in cassoni ad aria compressa, oltre 22 metri (Art. 52 a, Art. 20 C)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "cassone_oltre_22_metri",
+          "percentage_rate": "1.80",
+          "percentage_base_allowances": [
+            "CONTINGENZA",
+            "premio_produzione"
+          ],
+          "percentage_include_individual": true,
+          "percentage_include_seniority": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "70, 43-45",
+              "section": "Art. 52 a); Art. 20 Gruppo C) lavori in cassoni ad aria compressa",
+              "quote": "Agli impiegati destinati a prestare la loro opera, continuativamente e nelle stesse condizioni di lavoro degli operai, in alta montagna, nell’interno di cassoni ad aria compressa o in galleria, spetta: a) per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi [...] Le percentuali devono essere computate sugli elementi di cui ai nn. 1, 2, 3, 4, 5, 6 e 8 dell’art. 44; b) per lavori in galleria: una indennità di euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici. [p. 43] Gruppo C) – lavori in cassoni ad aria compressa Le indennità percentuali da corrispondersi, in aggiunta alla retribuzione, al personale addetto ai lavori in cassoni ad aria compressa sono quelle di cui alla seguente tabella: [p. 44] a) da 0 a 10 metri [...] 54 b) da oltre 10 a 16 metri. [...] 72 c) da oltre 16 a 22 metri. [...] 120 d) oltre 22 metri [...] 180 [p. 45] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore"
+            },
+            "transformation": "1.80 of the Art. 44 elements 1, 2, 3, 4, 5, 6 and 8 (minimo, the superminimi the caller states as individual elements, ex contingenza, the provincial premio_produzione and the scatti) a month, to the impiegato working continuously in compressed-air caissons oltre 22 metri (role cassone_oltre_22_metri): the national percentage of the operai (Art. 20 C). The percentages do not add up, the higher absorbs the lower: a higher band excludes the lower. The absorption by the superminimi not given for merit or another specific reason (Art. 52) leaves the worker the higher of the two: the employer states such a superminimo net of the allowance. Art. 44 n. 13: in the extra months and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T21:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": true
+        },
+        {
           "code": "EDR",
           "description": "Elemento distinto della retribuzione (Protocollo 31 luglio 1992)",
           "monthly": {
@@ -2719,7 +4769,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "83e2b47e86c1c8f2bcbeaa132b3423d5e2ba3afa77e65dcd9bf3765bd7164eae",
+    "source_hash": "3334e7023de606990e57a1b8b3a1aced8e8a9acb9f36465d53a922e72fcd174a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4220,6 +6270,28 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.travel_allowance"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The special allowances of the impiegati (Artt. 47, 50, 52; Art. 20 C) against the FILLEA text of 2010 (text layer).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+          }
+        ],
+        "findings": [
+          "The 25% of the directive staff (Art. 47), the tunnel allowance and the compressed-air caisson percentages (Art. 52) were not paid: now role allowances; the optional deduction of Art. 47 and the Art. 52 absorption of the caissons lower the superminimo the employer states, the tunnel allowance is absorbed by the absorbable individual elements."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "levels.fixed_allowances",
+          "coverage.notes"
         ]
       }
     ],

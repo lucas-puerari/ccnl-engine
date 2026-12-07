@@ -19,7 +19,7 @@ shown for reference only, and
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 
-**Complete: 130/136 CCNLs**; complete except declared residuals: 3. Bundle: 0 weak rules, 15 open limitations (15 with a monetary impact), 5 declared residuals.
+**Complete: 130/136 CCNLs**; complete except declared residuals: 3. Bundle: 0 weak rules, 13 open limitations (13 with a monetary impact), 5 declared residuals.
 
 ## Declared window
 
@@ -54,6 +54,7 @@ Future data, registered apart from the gaps: a contract whose validity ends insi
 
 Limitations awaiting a publication due by a known date (`awaiting_publication`): not counted as gaps until that date, open work again past it; the runs they concern stay not payable:
 
+- `edilizia-ance/contribution_reduction`: The decree of the Ministero del Lavoro with the Ministero dell'Economia setting the riduzione contributiva edile for 2026 (D.L. 244/1995 art. 29 c. 2), and the INPS circular that applies it, by 2027-03-31
 - `lavoro-domestico-convivente-orario-ridotto/annual_minimi_not_updated`: The minimi of 2027 set by the Commissione nazionale per l'aggiornamento retributivo (art. 38, convened by the Ministero del Lavoro by 20 December 2026) on the ISTAT change of the consumer prices at 30 November 2026, in force from 1 January 2027, by 2027-01-31
 - `lavoro-domestico-convivente/annual_minimi_not_updated`: The minimi of 2027 set by the Commissione nazionale per l'aggiornamento retributivo (art. 38, convened by the Ministero del Lavoro by 20 December 2026) on the ISTAT change of the consumer prices at 30 November 2026, in force from 1 January 2027, by 2027-01-31
 - `lavoro-domestico-convivente/tranches_from_2027`: The 2027 tables of the Commissione nazionale (art. 38), which add to each level the 2027 increase of art. 55 c. 1 (EUR 30 on level BS convivente, the others in proportion) together with the ISTAT adjustment (Appendice n. 1), by 2027-01-31
@@ -119,8 +120,8 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [dirigenza-sanitaria-medico-veterinaria-aran](../contracts/dirigenza-sanitaria-medico-veterinaria-aran.md) | `dirigenza-pubblica` | exploratory | 2024-12-31 | 0 rows | complete; 3 limitations awaiting publication |
 | [distribuzione-cooperativa-ancc](../contracts/distribuzione-cooperativa-ancc.md) | `commercio` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [dmo-federdistribuzione](../contracts/dmo-federdistribuzione.md) | `commercio` | reviewed | — | 0 rows | complete; 3 limitations awaiting publication |
-| [edilizia-ance](../contracts/edilizia-ance.md) | `edilizia` | reviewed | — | 7 rows | 7 open requirements; 1 monetary limitation; 6 outside_input limitations; 1 non-native capability |
-| [edilizia-ance-impiegati](../contracts/edilizia-ance-impiegati.md) | `edilizia` | production | — | 3 rows | 3 open requirements; 3 outside_input limitations; 1 non-native capability |
+| [edilizia-ance](../contracts/edilizia-ance.md) | `edilizia` | reviewed | — | 6 rows | 6 open requirements; 1 monetary limitation; 5 outside_input limitations; 1 non-native capability |
+| [edilizia-ance-impiegati](../contracts/edilizia-ance-impiegati.md) | `edilizia` | production | — | 2 rows | 2 open requirements; 2 outside_input limitations |
 | [edilizia-artigianato-cna](../contracts/edilizia-artigianato-cna.md) | `edilizia` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [edilizia-cooperative-ancpl](../contracts/edilizia-cooperative-ancpl.md) | `edilizia` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [edilizia-pmi-confapi-aniem](../contracts/edilizia-pmi-confapi-aniem.md) | `edilizia` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |

@@ -34,7 +34,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, bilateral_funds, overtime, territorial_supplement |
+| **Limits of this contract** | base_salary, bilateral_funds, inps_employer, overtime, territorial_supplement |
 
 7 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
@@ -146,12 +146,12 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Add the provincial trasferta, the canteen and transport facts and the mensa exemption.
 
-!!! warning "edilizia-ance/contribution_reduction · base_salary · impact yes · open"
-    Art. 29 L. 341/1995: the riduzione contributiva edile on the employer INPS contributions of full-time operai.
+!!! warning "edilizia-ance/contribution_reduction · inps_employer · impact yes · awaiting_publication"
+    RIDUZIONE CONTRIBUTIVA EDILE (D.L. 244/1995 art. 29 c. 2, L. 341/1995): a yearly interministerial decree sets the cut of the employer INPS contributions other than the pension ones (less the 0.30% for continuing training) for the operai on 40 weekly hours, not part time, of the firms of CSC 1.13.01-1.13.05 that the INPS admits (Rid-Edil, code 7N): 11.50% for 2025 (D.M. 29 September 2025, G.U. n. 263 of 12 November 2025; INPS circ. 145 of 21 November 2025, p. 2: 'Non spetta, quindi, per i lavoratori a tempo parziale'), recovered after the year through the UniEmens. The decree for 2026 was not published when this ruleset was checked (2026-12-07): the engine applies no cut, which changes the employer cost only, never the pay of the worker. The CCNL extends the same 'meccanismo premiale' to the employer contributions paid to the Cassa Edile from 1 October 2005 (FILLEA text 2010, PDF p. 145), which follows the same decree.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Model the riduzione contributiva edile of the year.
+    **Remediation:** When the decree for 2026 is out, model the cut: its rate on the employer contributions other than IVS less the 0.30% for continuing training (not the base the hiring exemptions cut), for full-time operai on 40 hours of a firm the INPS admitted (an employer input), and the same cut on the Cassa Edile contributions.
 
 !!! warning "edilizia-ance/cassa_edile_contribution_partial · bilateral_funds · impact yes · open"
     Cassa Edile contributions not modelled: the quote di adesione contrattuale (national and territorial, employer and worker shares; on the whole gross pay in Alessandria); the RLST contribution owed only by firms without an internal RLS (Roma, Napoli, Modena); Sanedil, the national health fund (0.60% operai, 0.26% impiegati) with its 10% INPS solidarity contribution; the Milano APE (requisiti A or B) and fondo sicurezza (cap of 1,500 EUR a year per firm); the Torino oneri mutualizzati (1.30%, reduced for compliant firms); every contribution of Modena, Verona, Venezia, Bergamo, Catania, Cagliari, Perugia, Varese, Reggio Emilia, Parma and Udine (their documents state no base for the Cassa Edile funds; Perugia only for the fondo sanitario and the FIO, the other four only for the fondo sanitario), of Ancona (rates on a 'massa salariale' the documents do not define) and of Bologna (more than one Cassa Edile in the province); every Salerno fund but the Gestione (the contratto integrativo states the base of the Gestione only); the Assistedil contributions of Rovigo are modelled on the base of the C.E.I.V. table; the Como funds are modelled on the base the Cassa states for the accantonamento and 'gli altri contributi' (paga base, contingenza, ITS, EDR); the Lecce fondo prepensionamenti and FTS (the CIPL states no base for them) and the Lecce APE from October to December 2025 (no rate found: a missing gap); the Palermo rates from April to August 2026 (on an 'imponibile contributivo' the Cassa does not define: a missing gap); the Genova RLS contribution of 0.23% owed by firms of up to 15 employees without an RLS; the fondo incentivo all'occupazione computed on hours worked only (Genova, Brescia, Como, to December 2025); the Vicenza and Padova reductions of the quote for association members; the 15% INPS contribution on the Cassa Edile contributions (D.L. 82/1990 art. 3 c. 7, L. 166/1991); the superminimo of the 'paga base di fatto' in the base; the APE minimum of 160 hours (45 EUR a month in Torino and Brescia, 36 in Bari, 30 in Catania); the base rounded to the euro (Alessandria).

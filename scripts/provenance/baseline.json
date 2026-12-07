@@ -191,12 +191,10 @@
     ],
     "agreement/edilizia-ance-impiegati.json": [
       "edilizia-ance-impiegati/provincial_evr_company_verification",
-      "edilizia-ance-impiegati/provincial_travel_and_meal_conditions",
-      "edilizia-ance-impiegati/special_allowances"
+      "edilizia-ance-impiegati/provincial_travel_and_meal_conditions"
     ],
     "agreement/edilizia-ance.json": [
       "edilizia-ance/cassa_edile_contribution_partial",
-      "edilizia-ance/contribution_reduction",
       "edilizia-ance/hardship_allowances",
       "edilizia-ance/modena_accrual_split",
       "edilizia-ance/part_time_supplementary_rate",

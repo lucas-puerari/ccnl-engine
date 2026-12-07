@@ -47,9 +47,11 @@ class Allowance(BaseModel):
     elements exempts every allowance it does not list.
 
     ``percentage_rate`` calculates a role supplement on the worker's own
-    base pay plus ``percentage_base_allowances``. By default individual
-    elements are included; ``percentage_include_individual=False`` excludes
-    them when the clause enumerates only the contractual elements.
+    base pay plus ``percentage_base_allowances``, up to twice it (Edilizia
+    ANCE Art. 20 C: 180% in compressed-air caissons beyond 22 metres). By
+    default individual elements are included;
+    ``percentage_include_individual=False`` excludes them when the clause
+    enumerates only the contractual elements.
     ``percentage_include_seniority=True`` includes accrued seniority increases
     when the clause uses the worker's monthly remuneration as its base.
     ``floor_level`` identifies
@@ -141,7 +143,7 @@ class Allowance(BaseModel):
     role: str | None = None
     also_roles: tuple[str, ...] = ()
     excluded_roles: tuple[str, ...] = ()
-    percentage_rate: Decimal | None = Field(default=None, ge=0, le=1)
+    percentage_rate: Decimal | None = Field(default=None, ge=0, le=2)
     percentage_base_allowances: tuple[str, ...] = ()
     percentage_include_individual: bool = True
     percentage_include_seniority: bool = False

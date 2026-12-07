@@ -164,15 +164,27 @@
       },
       {
         "kind": "simplification",
-        "text": "Art. 29 L. 341/1995: the riduzione contributiva edile on the employer INPS contributions of full-time operai.",
-        "capability": "base_salary",
+        "text": "RIDUZIONE CONTRIBUTIVA EDILE (D.L. 244/1995 art. 29 c. 2, L. 341/1995): a yearly interministerial decree sets the cut of the employer INPS contributions other than the pension ones (less the 0.30% for continuing training) for the operai on 40 weekly hours, not part time, of the firms of CSC 1.13.01-1.13.05 that the INPS admits (Rid-Edil, code 7N): 11.50% for 2025 (D.M. 29 September 2025, G.U. n. 263 of 12 November 2025; INPS circ. 145 of 21 November 2025, p. 2: 'Non spetta, quindi, per i lavoratori a tempo parziale'), recovered after the year through the UniEmens. The decree for 2026 was not published when this ruleset was checked (2026-12-07): the engine applies no cut, which changes the employer cost only, never the pay of the worker. The CCNL extends the same 'meccanismo premiale' to the employer contributions paid to the Cassa Edile from 1 October 2005 (FILLEA text 2010, PDF p. 145), which follows the same decree.",
+        "capability": "inps_employer",
         "monetary_impact": "yes",
         "limitation": {
           "variant": "contribution_reduction",
           "applies_when": {
-            "trigger": "outside_input"
+            "trigger": "outside_input",
+            "worker_categories": [
+              "operaio"
+            ],
+            "effective_from": "2026-01-01"
           },
-          "remediation": "Model the riduzione contributiva edile of the year."
+          "totals": [
+            "employer_cost"
+          ],
+          "remediation": "When the decree for 2026 is out, model the cut: its rate on the employer contributions other than IVS less the 0.30% for continuing training (not the base the hiring exemptions cut), for full-time operai on 40 hours of a firm the INPS admitted (an employer input), and the same cut on the Cassa Edile contributions.",
+          "status": "awaiting_publication",
+          "awaited": {
+            "publication": "The decree of the Ministero del Lavoro with the Ministero dell'Economia setting the riduzione contributiva edile for 2026 (D.L. 244/1995 art. 29 c. 2), and the INPS circular that applies it",
+            "expected_by": "2027-03-31"
+          }
         }
       },
       {
@@ -2037,7 +2049,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "ff04c646e907c1892ad36efec70e33b15aa5484664762829dae6f75dd4973167",
+    "source_hash": "9678abeb6864d1ef3d33258ba28006afe8d9cb188495379aeff23a22d01be574",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
