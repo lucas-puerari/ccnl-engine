@@ -326,7 +326,51 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_RISCHIO_RADIAZIONI",
+          "description": "Indennità di rischio da radiazioni, Art. 61(a): EUR 1,239.50 a year over twelve months",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "radiation_risk",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "90, 96, 99",
+              "section": "Art. 61(a); Art. 66 (tredicesima); Art. 73 (TFR elements)",
+              "quote": "Al personale classificato di categoria A da parte dell'esperto qualificato, ai sensi del D.Lgs. 17 marzo 1995, n. 230, viene riconosciuta l'indennità di rischio da radiazioni pari a euro 1.239,50 lorde annue frazionabile in rapporto all'effettivo servizio svolto. Detta indennità è comunque riconosciuta al personale tecnico sanitario di radiologia medica. | La predetta indennità ed il permesso aggiuntivo vanno corrisposti nella misura integrale anche nel caso in cui il dipendente a tempo pieno svolga un orario di lavoro ridotto nella specifica attività di tecnico di radiologia. | composta da: tabellare annuo di cui all'art. 51 come da posizione economica diviso tredici e retribuzione individuale di anzianità. | - indennità specifiche;"
+            },
+            "transformation": "EUR 1,239.50 a year over the twelve months, 103.29 a month rounded to the cent as the other annual amounts of the bundle; reserved to the role radiation_risk of Employment.roles (the worker the esperto qualificato classifies in radiation-protection category A, which is not the CCNL level A, or the tecnico sanitario di radiologia medica), on every level. Fractioned by the actual service: an absence deducts its share. Out of the tredicesima (art. 66 lists the tabellare and the RIA only, hence 12 months). In the TFR base as an indennità specifica of art. 73. Paid whole to a full-time worker with reduced radiology activity. The 15 continuous calendar days of paid permit change no pay. The amount (the lire 2,400,000 of the earlier CCNL in euro) is not redetermined by the 2020 renewal, so it runs with the pay table from 1 July 2020. Not reduced by the apprenticeship percentage, which art. 23 applies to the pay of the qualifica: the allowance pays the exposure, not the qualifica (maintainer decision of 2026-12-07, general criterion: worker-favourable reading).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verification_status": "verified",
+              "effective_from": "2020-07-01",
+              "review_id": "2026-12-07-ai-sanita-privata-aiop-aris-shift-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -385,7 +429,51 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_RISCHIO_RADIAZIONI",
+          "description": "Indennità di rischio da radiazioni, Art. 61(a): EUR 1,239.50 a year over twelve months",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "radiation_risk",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "90, 96, 99",
+              "section": "Art. 61(a); Art. 66 (tredicesima); Art. 73 (TFR elements)",
+              "quote": "Al personale classificato di categoria A da parte dell'esperto qualificato, ai sensi del D.Lgs. 17 marzo 1995, n. 230, viene riconosciuta l'indennità di rischio da radiazioni pari a euro 1.239,50 lorde annue frazionabile in rapporto all'effettivo servizio svolto. Detta indennità è comunque riconosciuta al personale tecnico sanitario di radiologia medica. | La predetta indennità ed il permesso aggiuntivo vanno corrisposti nella misura integrale anche nel caso in cui il dipendente a tempo pieno svolga un orario di lavoro ridotto nella specifica attività di tecnico di radiologia. | composta da: tabellare annuo di cui all'art. 51 come da posizione economica diviso tredici e retribuzione individuale di anzianità. | - indennità specifiche;"
+            },
+            "transformation": "EUR 1,239.50 a year over the twelve months, 103.29 a month rounded to the cent as the other annual amounts of the bundle; reserved to the role radiation_risk of Employment.roles (the worker the esperto qualificato classifies in radiation-protection category A, which is not the CCNL level A, or the tecnico sanitario di radiologia medica), on every level. Fractioned by the actual service: an absence deducts its share. Out of the tredicesima (art. 66 lists the tabellare and the RIA only, hence 12 months). In the TFR base as an indennità specifica of art. 73. Paid whole to a full-time worker with reduced radiology activity. The 15 continuous calendar days of paid permit change no pay. The amount (the lire 2,400,000 of the earlier CCNL in euro) is not redetermined by the 2020 renewal, so it runs with the pay table from 1 July 2020. Not reduced by the apprenticeship percentage, which art. 23 applies to the pay of the qualifica: the allowance pays the exposure, not the qualifica (maintainer decision of 2026-12-07, general criterion: worker-favourable reading).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verification_status": "verified",
+              "effective_from": "2020-07-01",
+              "review_id": "2026-12-07-ai-sanita-privata-aiop-aris-shift-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -444,7 +532,51 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_RISCHIO_RADIAZIONI",
+          "description": "Indennità di rischio da radiazioni, Art. 61(a): EUR 1,239.50 a year over twelve months",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "radiation_risk",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "90, 96, 99",
+              "section": "Art. 61(a); Art. 66 (tredicesima); Art. 73 (TFR elements)",
+              "quote": "Al personale classificato di categoria A da parte dell'esperto qualificato, ai sensi del D.Lgs. 17 marzo 1995, n. 230, viene riconosciuta l'indennità di rischio da radiazioni pari a euro 1.239,50 lorde annue frazionabile in rapporto all'effettivo servizio svolto. Detta indennità è comunque riconosciuta al personale tecnico sanitario di radiologia medica. | La predetta indennità ed il permesso aggiuntivo vanno corrisposti nella misura integrale anche nel caso in cui il dipendente a tempo pieno svolga un orario di lavoro ridotto nella specifica attività di tecnico di radiologia. | composta da: tabellare annuo di cui all'art. 51 come da posizione economica diviso tredici e retribuzione individuale di anzianità. | - indennità specifiche;"
+            },
+            "transformation": "EUR 1,239.50 a year over the twelve months, 103.29 a month rounded to the cent as the other annual amounts of the bundle; reserved to the role radiation_risk of Employment.roles (the worker the esperto qualificato classifies in radiation-protection category A, which is not the CCNL level A, or the tecnico sanitario di radiologia medica), on every level. Fractioned by the actual service: an absence deducts its share. Out of the tredicesima (art. 66 lists the tabellare and the RIA only, hence 12 months). In the TFR base as an indennità specifica of art. 73. Paid whole to a full-time worker with reduced radiology activity. The 15 continuous calendar days of paid permit change no pay. The amount (the lire 2,400,000 of the earlier CCNL in euro) is not redetermined by the 2020 renewal, so it runs with the pay table from 1 July 2020. Not reduced by the apprenticeship percentage, which art. 23 applies to the pay of the qualifica: the allowance pays the exposure, not the qualifica (maintainer decision of 2026-12-07, general criterion: worker-favourable reading).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verification_status": "verified",
+              "effective_from": "2020-07-01",
+              "review_id": "2026-12-07-ai-sanita-privata-aiop-aris-shift-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -503,7 +635,51 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_RISCHIO_RADIAZIONI",
+          "description": "Indennità di rischio da radiazioni, Art. 61(a): EUR 1,239.50 a year over twelve months",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "radiation_risk",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "90, 96, 99",
+              "section": "Art. 61(a); Art. 66 (tredicesima); Art. 73 (TFR elements)",
+              "quote": "Al personale classificato di categoria A da parte dell'esperto qualificato, ai sensi del D.Lgs. 17 marzo 1995, n. 230, viene riconosciuta l'indennità di rischio da radiazioni pari a euro 1.239,50 lorde annue frazionabile in rapporto all'effettivo servizio svolto. Detta indennità è comunque riconosciuta al personale tecnico sanitario di radiologia medica. | La predetta indennità ed il permesso aggiuntivo vanno corrisposti nella misura integrale anche nel caso in cui il dipendente a tempo pieno svolga un orario di lavoro ridotto nella specifica attività di tecnico di radiologia. | composta da: tabellare annuo di cui all'art. 51 come da posizione economica diviso tredici e retribuzione individuale di anzianità. | - indennità specifiche;"
+            },
+            "transformation": "EUR 1,239.50 a year over the twelve months, 103.29 a month rounded to the cent as the other annual amounts of the bundle; reserved to the role radiation_risk of Employment.roles (the worker the esperto qualificato classifies in radiation-protection category A, which is not the CCNL level A, or the tecnico sanitario di radiologia medica), on every level. Fractioned by the actual service: an absence deducts its share. Out of the tredicesima (art. 66 lists the tabellare and the RIA only, hence 12 months). In the TFR base as an indennità specifica of art. 73. Paid whole to a full-time worker with reduced radiology activity. The 15 continuous calendar days of paid permit change no pay. The amount (the lire 2,400,000 of the earlier CCNL in euro) is not redetermined by the 2020 renewal, so it runs with the pay table from 1 July 2020. Not reduced by the apprenticeship percentage, which art. 23 applies to the pay of the qualifica: the allowance pays the exposure, not the qualifica (maintainer decision of 2026-12-07, general criterion: worker-favourable reading).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verification_status": "verified",
+              "effective_from": "2020-07-01",
+              "review_id": "2026-12-07-ai-sanita-privata-aiop-aris-shift-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -562,7 +738,51 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_RISCHIO_RADIAZIONI",
+          "description": "Indennità di rischio da radiazioni, Art. 61(a): EUR 1,239.50 a year over twelve months",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "radiation_risk",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "90, 96, 99",
+              "section": "Art. 61(a); Art. 66 (tredicesima); Art. 73 (TFR elements)",
+              "quote": "Al personale classificato di categoria A da parte dell'esperto qualificato, ai sensi del D.Lgs. 17 marzo 1995, n. 230, viene riconosciuta l'indennità di rischio da radiazioni pari a euro 1.239,50 lorde annue frazionabile in rapporto all'effettivo servizio svolto. Detta indennità è comunque riconosciuta al personale tecnico sanitario di radiologia medica. | La predetta indennità ed il permesso aggiuntivo vanno corrisposti nella misura integrale anche nel caso in cui il dipendente a tempo pieno svolga un orario di lavoro ridotto nella specifica attività di tecnico di radiologia. | composta da: tabellare annuo di cui all'art. 51 come da posizione economica diviso tredici e retribuzione individuale di anzianità. | - indennità specifiche;"
+            },
+            "transformation": "EUR 1,239.50 a year over the twelve months, 103.29 a month rounded to the cent as the other annual amounts of the bundle; reserved to the role radiation_risk of Employment.roles (the worker the esperto qualificato classifies in radiation-protection category A, which is not the CCNL level A, or the tecnico sanitario di radiologia medica), on every level. Fractioned by the actual service: an absence deducts its share. Out of the tredicesima (art. 66 lists the tabellare and the RIA only, hence 12 months). In the TFR base as an indennità specifica of art. 73. Paid whole to a full-time worker with reduced radiology activity. The 15 continuous calendar days of paid permit change no pay. The amount (the lire 2,400,000 of the earlier CCNL in euro) is not redetermined by the 2020 renewal, so it runs with the pay table from 1 July 2020. Not reduced by the apprenticeship percentage, which art. 23 applies to the pay of the qualifica: the allowance pays the exposure, not the qualifica (maintainer decision of 2026-12-07, general criterion: worker-favourable reading).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verification_status": "verified",
+              "effective_from": "2020-07-01",
+              "review_id": "2026-12-07-ai-sanita-privata-aiop-aris-shift-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -621,7 +841,51 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_RISCHIO_RADIAZIONI",
+          "description": "Indennità di rischio da radiazioni, Art. 61(a): EUR 1,239.50 a year over twelve months",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "radiation_risk",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "90, 96, 99",
+              "section": "Art. 61(a); Art. 66 (tredicesima); Art. 73 (TFR elements)",
+              "quote": "Al personale classificato di categoria A da parte dell'esperto qualificato, ai sensi del D.Lgs. 17 marzo 1995, n. 230, viene riconosciuta l'indennità di rischio da radiazioni pari a euro 1.239,50 lorde annue frazionabile in rapporto all'effettivo servizio svolto. Detta indennità è comunque riconosciuta al personale tecnico sanitario di radiologia medica. | La predetta indennità ed il permesso aggiuntivo vanno corrisposti nella misura integrale anche nel caso in cui il dipendente a tempo pieno svolga un orario di lavoro ridotto nella specifica attività di tecnico di radiologia. | composta da: tabellare annuo di cui all'art. 51 come da posizione economica diviso tredici e retribuzione individuale di anzianità. | - indennità specifiche;"
+            },
+            "transformation": "EUR 1,239.50 a year over the twelve months, 103.29 a month rounded to the cent as the other annual amounts of the bundle; reserved to the role radiation_risk of Employment.roles (the worker the esperto qualificato classifies in radiation-protection category A, which is not the CCNL level A, or the tecnico sanitario di radiologia medica), on every level. Fractioned by the actual service: an absence deducts its share. Out of the tredicesima (art. 66 lists the tabellare and the RIA only, hence 12 months). In the TFR base as an indennità specifica of art. 73. Paid whole to a full-time worker with reduced radiology activity. The 15 continuous calendar days of paid permit change no pay. The amount (the lire 2,400,000 of the earlier CCNL in euro) is not redetermined by the 2020 renewal, so it runs with the pay table from 1 July 2020. Not reduced by the apprenticeship percentage, which art. 23 applies to the pay of the qualifica: the allowance pays the exposure, not the qualifica (maintainer decision of 2026-12-07, general criterion: worker-favourable reading).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verification_status": "verified",
+              "effective_from": "2020-07-01",
+              "review_id": "2026-12-07-ai-sanita-privata-aiop-aris-shift-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -680,7 +944,51 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_RISCHIO_RADIAZIONI",
+          "description": "Indennità di rischio da radiazioni, Art. 61(a): EUR 1,239.50 a year over twelve months",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "radiation_risk",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "90, 96, 99",
+              "section": "Art. 61(a); Art. 66 (tredicesima); Art. 73 (TFR elements)",
+              "quote": "Al personale classificato di categoria A da parte dell'esperto qualificato, ai sensi del D.Lgs. 17 marzo 1995, n. 230, viene riconosciuta l'indennità di rischio da radiazioni pari a euro 1.239,50 lorde annue frazionabile in rapporto all'effettivo servizio svolto. Detta indennità è comunque riconosciuta al personale tecnico sanitario di radiologia medica. | La predetta indennità ed il permesso aggiuntivo vanno corrisposti nella misura integrale anche nel caso in cui il dipendente a tempo pieno svolga un orario di lavoro ridotto nella specifica attività di tecnico di radiologia. | composta da: tabellare annuo di cui all'art. 51 come da posizione economica diviso tredici e retribuzione individuale di anzianità. | - indennità specifiche;"
+            },
+            "transformation": "EUR 1,239.50 a year over the twelve months, 103.29 a month rounded to the cent as the other annual amounts of the bundle; reserved to the role radiation_risk of Employment.roles (the worker the esperto qualificato classifies in radiation-protection category A, which is not the CCNL level A, or the tecnico sanitario di radiologia medica), on every level. Fractioned by the actual service: an absence deducts its share. Out of the tredicesima (art. 66 lists the tabellare and the RIA only, hence 12 months). In the TFR base as an indennità specifica of art. 73. Paid whole to a full-time worker with reduced radiology activity. The 15 continuous calendar days of paid permit change no pay. The amount (the lire 2,400,000 of the earlier CCNL in euro) is not redetermined by the 2020 renewal, so it runs with the pay table from 1 July 2020. Not reduced by the apprenticeship percentage, which art. 23 applies to the pay of the qualifica: the allowance pays the exposure, not the qualifica (maintainer decision of 2026-12-07, general criterion: worker-favourable reading).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verification_status": "verified",
+              "effective_from": "2020-07-01",
+              "review_id": "2026-12-07-ai-sanita-privata-aiop-aris-shift-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -739,7 +1047,51 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_RISCHIO_RADIAZIONI",
+          "description": "Indennità di rischio da radiazioni, Art. 61(a): EUR 1,239.50 a year over twelve months",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "radiation_risk",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "90, 96, 99",
+              "section": "Art. 61(a); Art. 66 (tredicesima); Art. 73 (TFR elements)",
+              "quote": "Al personale classificato di categoria A da parte dell'esperto qualificato, ai sensi del D.Lgs. 17 marzo 1995, n. 230, viene riconosciuta l'indennità di rischio da radiazioni pari a euro 1.239,50 lorde annue frazionabile in rapporto all'effettivo servizio svolto. Detta indennità è comunque riconosciuta al personale tecnico sanitario di radiologia medica. | La predetta indennità ed il permesso aggiuntivo vanno corrisposti nella misura integrale anche nel caso in cui il dipendente a tempo pieno svolga un orario di lavoro ridotto nella specifica attività di tecnico di radiologia. | composta da: tabellare annuo di cui all'art. 51 come da posizione economica diviso tredici e retribuzione individuale di anzianità. | - indennità specifiche;"
+            },
+            "transformation": "EUR 1,239.50 a year over the twelve months, 103.29 a month rounded to the cent as the other annual amounts of the bundle; reserved to the role radiation_risk of Employment.roles (the worker the esperto qualificato classifies in radiation-protection category A, which is not the CCNL level A, or the tecnico sanitario di radiologia medica), on every level. Fractioned by the actual service: an absence deducts its share. Out of the tredicesima (art. 66 lists the tabellare and the RIA only, hence 12 months). In the TFR base as an indennità specifica of art. 73. Paid whole to a full-time worker with reduced radiology activity. The 15 continuous calendar days of paid permit change no pay. The amount (the lire 2,400,000 of the earlier CCNL in euro) is not redetermined by the 2020 renewal, so it runs with the pay table from 1 July 2020. Not reduced by the apprenticeship percentage, which art. 23 applies to the pay of the qualifica: the allowance pays the exposure, not the qualifica (maintainer decision of 2026-12-07, general criterion: worker-favourable reading).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verification_status": "verified",
+              "effective_from": "2020-07-01",
+              "review_id": "2026-12-07-ai-sanita-privata-aiop-aris-shift-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -798,7 +1150,51 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_RISCHIO_RADIAZIONI",
+          "description": "Indennità di rischio da radiazioni, Art. 61(a): EUR 1,239.50 a year over twelve months",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "radiation_risk",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "90, 96, 99",
+              "section": "Art. 61(a); Art. 66 (tredicesima); Art. 73 (TFR elements)",
+              "quote": "Al personale classificato di categoria A da parte dell'esperto qualificato, ai sensi del D.Lgs. 17 marzo 1995, n. 230, viene riconosciuta l'indennità di rischio da radiazioni pari a euro 1.239,50 lorde annue frazionabile in rapporto all'effettivo servizio svolto. Detta indennità è comunque riconosciuta al personale tecnico sanitario di radiologia medica. | La predetta indennità ed il permesso aggiuntivo vanno corrisposti nella misura integrale anche nel caso in cui il dipendente a tempo pieno svolga un orario di lavoro ridotto nella specifica attività di tecnico di radiologia. | composta da: tabellare annuo di cui all'art. 51 come da posizione economica diviso tredici e retribuzione individuale di anzianità. | - indennità specifiche;"
+            },
+            "transformation": "EUR 1,239.50 a year over the twelve months, 103.29 a month rounded to the cent as the other annual amounts of the bundle; reserved to the role radiation_risk of Employment.roles (the worker the esperto qualificato classifies in radiation-protection category A, which is not the CCNL level A, or the tecnico sanitario di radiologia medica), on every level. Fractioned by the actual service: an absence deducts its share. Out of the tredicesima (art. 66 lists the tabellare and the RIA only, hence 12 months). In the TFR base as an indennità specifica of art. 73. Paid whole to a full-time worker with reduced radiology activity. The 15 continuous calendar days of paid permit change no pay. The amount (the lire 2,400,000 of the earlier CCNL in euro) is not redetermined by the 2020 renewal, so it runs with the pay table from 1 July 2020. Not reduced by the apprenticeship percentage, which art. 23 applies to the pay of the qualifica: the allowance pays the exposure, not the qualifica (maintainer decision of 2026-12-07, general criterion: worker-favourable reading).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verification_status": "verified",
+              "effective_from": "2020-07-01",
+              "review_id": "2026-12-07-ai-sanita-privata-aiop-aris-shift-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -857,7 +1253,51 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_RISCHIO_RADIAZIONI",
+          "description": "Indennità di rischio da radiazioni, Art. 61(a): EUR 1,239.50 a year over twelve months",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "radiation_risk",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "90, 96, 99",
+              "section": "Art. 61(a); Art. 66 (tredicesima); Art. 73 (TFR elements)",
+              "quote": "Al personale classificato di categoria A da parte dell'esperto qualificato, ai sensi del D.Lgs. 17 marzo 1995, n. 230, viene riconosciuta l'indennità di rischio da radiazioni pari a euro 1.239,50 lorde annue frazionabile in rapporto all'effettivo servizio svolto. Detta indennità è comunque riconosciuta al personale tecnico sanitario di radiologia medica. | La predetta indennità ed il permesso aggiuntivo vanno corrisposti nella misura integrale anche nel caso in cui il dipendente a tempo pieno svolga un orario di lavoro ridotto nella specifica attività di tecnico di radiologia. | composta da: tabellare annuo di cui all'art. 51 come da posizione economica diviso tredici e retribuzione individuale di anzianità. | - indennità specifiche;"
+            },
+            "transformation": "EUR 1,239.50 a year over the twelve months, 103.29 a month rounded to the cent as the other annual amounts of the bundle; reserved to the role radiation_risk of Employment.roles (the worker the esperto qualificato classifies in radiation-protection category A, which is not the CCNL level A, or the tecnico sanitario di radiologia medica), on every level. Fractioned by the actual service: an absence deducts its share. Out of the tredicesima (art. 66 lists the tabellare and the RIA only, hence 12 months). In the TFR base as an indennità specifica of art. 73. Paid whole to a full-time worker with reduced radiology activity. The 15 continuous calendar days of paid permit change no pay. The amount (the lire 2,400,000 of the earlier CCNL in euro) is not redetermined by the 2020 renewal, so it runs with the pay table from 1 July 2020. Not reduced by the apprenticeship percentage, which art. 23 applies to the pay of the qualifica: the allowance pays the exposure, not the qualifica (maintainer decision of 2026-12-07, general criterion: worker-favourable reading).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verification_status": "verified",
+              "effective_from": "2020-07-01",
+              "review_id": "2026-12-07-ai-sanita-privata-aiop-aris-shift-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -916,7 +1356,51 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_RISCHIO_RADIAZIONI",
+          "description": "Indennità di rischio da radiazioni, Art. 61(a): EUR 1,239.50 a year over twelve months",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "radiation_risk",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "90, 96, 99",
+              "section": "Art. 61(a); Art. 66 (tredicesima); Art. 73 (TFR elements)",
+              "quote": "Al personale classificato di categoria A da parte dell'esperto qualificato, ai sensi del D.Lgs. 17 marzo 1995, n. 230, viene riconosciuta l'indennità di rischio da radiazioni pari a euro 1.239,50 lorde annue frazionabile in rapporto all'effettivo servizio svolto. Detta indennità è comunque riconosciuta al personale tecnico sanitario di radiologia medica. | La predetta indennità ed il permesso aggiuntivo vanno corrisposti nella misura integrale anche nel caso in cui il dipendente a tempo pieno svolga un orario di lavoro ridotto nella specifica attività di tecnico di radiologia. | composta da: tabellare annuo di cui all'art. 51 come da posizione economica diviso tredici e retribuzione individuale di anzianità. | - indennità specifiche;"
+            },
+            "transformation": "EUR 1,239.50 a year over the twelve months, 103.29 a month rounded to the cent as the other annual amounts of the bundle; reserved to the role radiation_risk of Employment.roles (the worker the esperto qualificato classifies in radiation-protection category A, which is not the CCNL level A, or the tecnico sanitario di radiologia medica), on every level. Fractioned by the actual service: an absence deducts its share. Out of the tredicesima (art. 66 lists the tabellare and the RIA only, hence 12 months). In the TFR base as an indennità specifica of art. 73. Paid whole to a full-time worker with reduced radiology activity. The 15 continuous calendar days of paid permit change no pay. The amount (the lire 2,400,000 of the earlier CCNL in euro) is not redetermined by the 2020 renewal, so it runs with the pay table from 1 July 2020. Not reduced by the apprenticeship percentage, which art. 23 applies to the pay of the qualifica: the allowance pays the exposure, not the qualifica (maintainer decision of 2026-12-07, general criterion: worker-favourable reading).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verification_status": "verified",
+              "effective_from": "2020-07-01",
+              "review_id": "2026-12-07-ai-sanita-privata-aiop-aris-shift-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -975,7 +1459,51 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_RISCHIO_RADIAZIONI",
+          "description": "Indennità di rischio da radiazioni, Art. 61(a): EUR 1,239.50 a year over twelve months",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "radiation_risk",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "90, 96, 99",
+              "section": "Art. 61(a); Art. 66 (tredicesima); Art. 73 (TFR elements)",
+              "quote": "Al personale classificato di categoria A da parte dell'esperto qualificato, ai sensi del D.Lgs. 17 marzo 1995, n. 230, viene riconosciuta l'indennità di rischio da radiazioni pari a euro 1.239,50 lorde annue frazionabile in rapporto all'effettivo servizio svolto. Detta indennità è comunque riconosciuta al personale tecnico sanitario di radiologia medica. | La predetta indennità ed il permesso aggiuntivo vanno corrisposti nella misura integrale anche nel caso in cui il dipendente a tempo pieno svolga un orario di lavoro ridotto nella specifica attività di tecnico di radiologia. | composta da: tabellare annuo di cui all'art. 51 come da posizione economica diviso tredici e retribuzione individuale di anzianità. | - indennità specifiche;"
+            },
+            "transformation": "EUR 1,239.50 a year over the twelve months, 103.29 a month rounded to the cent as the other annual amounts of the bundle; reserved to the role radiation_risk of Employment.roles (the worker the esperto qualificato classifies in radiation-protection category A, which is not the CCNL level A, or the tecnico sanitario di radiologia medica), on every level. Fractioned by the actual service: an absence deducts its share. Out of the tredicesima (art. 66 lists the tabellare and the RIA only, hence 12 months). In the TFR base as an indennità specifica of art. 73. Paid whole to a full-time worker with reduced radiology activity. The 15 continuous calendar days of paid permit change no pay. The amount (the lire 2,400,000 of the earlier CCNL in euro) is not redetermined by the 2020 renewal, so it runs with the pay table from 1 July 2020. Not reduced by the apprenticeship percentage, which art. 23 applies to the pay of the qualifica: the allowance pays the exposure, not the qualifica (maintainer decision of 2026-12-07, general criterion: worker-favourable reading).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verification_status": "verified",
+              "effective_from": "2020-07-01",
+              "review_id": "2026-12-07-ai-sanita-privata-aiop-aris-shift-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1034,7 +1562,51 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_RISCHIO_RADIAZIONI",
+          "description": "Indennità di rischio da radiazioni, Art. 61(a): EUR 1,239.50 a year over twelve months",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "radiation_risk",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "90, 96, 99",
+              "section": "Art. 61(a); Art. 66 (tredicesima); Art. 73 (TFR elements)",
+              "quote": "Al personale classificato di categoria A da parte dell'esperto qualificato, ai sensi del D.Lgs. 17 marzo 1995, n. 230, viene riconosciuta l'indennità di rischio da radiazioni pari a euro 1.239,50 lorde annue frazionabile in rapporto all'effettivo servizio svolto. Detta indennità è comunque riconosciuta al personale tecnico sanitario di radiologia medica. | La predetta indennità ed il permesso aggiuntivo vanno corrisposti nella misura integrale anche nel caso in cui il dipendente a tempo pieno svolga un orario di lavoro ridotto nella specifica attività di tecnico di radiologia. | composta da: tabellare annuo di cui all'art. 51 come da posizione economica diviso tredici e retribuzione individuale di anzianità. | - indennità specifiche;"
+            },
+            "transformation": "EUR 1,239.50 a year over the twelve months, 103.29 a month rounded to the cent as the other annual amounts of the bundle; reserved to the role radiation_risk of Employment.roles (the worker the esperto qualificato classifies in radiation-protection category A, which is not the CCNL level A, or the tecnico sanitario di radiologia medica), on every level. Fractioned by the actual service: an absence deducts its share. Out of the tredicesima (art. 66 lists the tabellare and the RIA only, hence 12 months). In the TFR base as an indennità specifica of art. 73. Paid whole to a full-time worker with reduced radiology activity. The 15 continuous calendar days of paid permit change no pay. The amount (the lire 2,400,000 of the earlier CCNL in euro) is not redetermined by the 2020 renewal, so it runs with the pay table from 1 July 2020. Not reduced by the apprenticeship percentage, which art. 23 applies to the pay of the qualifica: the allowance pays the exposure, not the qualifica (maintainer decision of 2026-12-07, general criterion: worker-favourable reading).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verification_status": "verified",
+              "effective_from": "2020-07-01",
+              "review_id": "2026-12-07-ai-sanita-privata-aiop-aris-shift-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1093,7 +1665,51 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_RISCHIO_RADIAZIONI",
+          "description": "Indennità di rischio da radiazioni, Art. 61(a): EUR 1,239.50 a year over twelve months",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "radiation_risk",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "90, 96, 99",
+              "section": "Art. 61(a); Art. 66 (tredicesima); Art. 73 (TFR elements)",
+              "quote": "Al personale classificato di categoria A da parte dell'esperto qualificato, ai sensi del D.Lgs. 17 marzo 1995, n. 230, viene riconosciuta l'indennità di rischio da radiazioni pari a euro 1.239,50 lorde annue frazionabile in rapporto all'effettivo servizio svolto. Detta indennità è comunque riconosciuta al personale tecnico sanitario di radiologia medica. | La predetta indennità ed il permesso aggiuntivo vanno corrisposti nella misura integrale anche nel caso in cui il dipendente a tempo pieno svolga un orario di lavoro ridotto nella specifica attività di tecnico di radiologia. | composta da: tabellare annuo di cui all'art. 51 come da posizione economica diviso tredici e retribuzione individuale di anzianità. | - indennità specifiche;"
+            },
+            "transformation": "EUR 1,239.50 a year over the twelve months, 103.29 a month rounded to the cent as the other annual amounts of the bundle; reserved to the role radiation_risk of Employment.roles (the worker the esperto qualificato classifies in radiation-protection category A, which is not the CCNL level A, or the tecnico sanitario di radiologia medica), on every level. Fractioned by the actual service: an absence deducts its share. Out of the tredicesima (art. 66 lists the tabellare and the RIA only, hence 12 months). In the TFR base as an indennità specifica of art. 73. Paid whole to a full-time worker with reduced radiology activity. The 15 continuous calendar days of paid permit change no pay. The amount (the lire 2,400,000 of the earlier CCNL in euro) is not redetermined by the 2020 renewal, so it runs with the pay table from 1 July 2020. Not reduced by the apprenticeship percentage, which art. 23 applies to the pay of the qualifica: the allowance pays the exposure, not the qualifica (maintainer decision of 2026-12-07, general criterion: worker-favourable reading).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verification_status": "verified",
+              "effective_from": "2020-07-01",
+              "review_id": "2026-12-07-ai-sanita-privata-aiop-aris-shift-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1152,7 +1768,51 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_RISCHIO_RADIAZIONI",
+          "description": "Indennità di rischio da radiazioni, Art. 61(a): EUR 1,239.50 a year over twelve months",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "radiation_risk",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "90, 96, 99",
+              "section": "Art. 61(a); Art. 66 (tredicesima); Art. 73 (TFR elements)",
+              "quote": "Al personale classificato di categoria A da parte dell'esperto qualificato, ai sensi del D.Lgs. 17 marzo 1995, n. 230, viene riconosciuta l'indennità di rischio da radiazioni pari a euro 1.239,50 lorde annue frazionabile in rapporto all'effettivo servizio svolto. Detta indennità è comunque riconosciuta al personale tecnico sanitario di radiologia medica. | La predetta indennità ed il permesso aggiuntivo vanno corrisposti nella misura integrale anche nel caso in cui il dipendente a tempo pieno svolga un orario di lavoro ridotto nella specifica attività di tecnico di radiologia. | composta da: tabellare annuo di cui all'art. 51 come da posizione economica diviso tredici e retribuzione individuale di anzianità. | - indennità specifiche;"
+            },
+            "transformation": "EUR 1,239.50 a year over the twelve months, 103.29 a month rounded to the cent as the other annual amounts of the bundle; reserved to the role radiation_risk of Employment.roles (the worker the esperto qualificato classifies in radiation-protection category A, which is not the CCNL level A, or the tecnico sanitario di radiologia medica), on every level. Fractioned by the actual service: an absence deducts its share. Out of the tredicesima (art. 66 lists the tabellare and the RIA only, hence 12 months). In the TFR base as an indennità specifica of art. 73. Paid whole to a full-time worker with reduced radiology activity. The 15 continuous calendar days of paid permit change no pay. The amount (the lire 2,400,000 of the earlier CCNL in euro) is not redetermined by the 2020 renewal, so it runs with the pay table from 1 July 2020. Not reduced by the apprenticeship percentage, which art. 23 applies to the pay of the qualifica: the allowance pays the exposure, not the qualifica (maintainer decision of 2026-12-07, general criterion: worker-favourable reading).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verification_status": "verified",
+              "effective_from": "2020-07-01",
+              "review_id": "2026-12-07-ai-sanita-privata-aiop-aris-shift-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1211,7 +1871,51 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_RISCHIO_RADIAZIONI",
+          "description": "Indennità di rischio da radiazioni, Art. 61(a): EUR 1,239.50 a year over twelve months",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "radiation_risk",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "90, 96, 99",
+              "section": "Art. 61(a); Art. 66 (tredicesima); Art. 73 (TFR elements)",
+              "quote": "Al personale classificato di categoria A da parte dell'esperto qualificato, ai sensi del D.Lgs. 17 marzo 1995, n. 230, viene riconosciuta l'indennità di rischio da radiazioni pari a euro 1.239,50 lorde annue frazionabile in rapporto all'effettivo servizio svolto. Detta indennità è comunque riconosciuta al personale tecnico sanitario di radiologia medica. | La predetta indennità ed il permesso aggiuntivo vanno corrisposti nella misura integrale anche nel caso in cui il dipendente a tempo pieno svolga un orario di lavoro ridotto nella specifica attività di tecnico di radiologia. | composta da: tabellare annuo di cui all'art. 51 come da posizione economica diviso tredici e retribuzione individuale di anzianità. | - indennità specifiche;"
+            },
+            "transformation": "EUR 1,239.50 a year over the twelve months, 103.29 a month rounded to the cent as the other annual amounts of the bundle; reserved to the role radiation_risk of Employment.roles (the worker the esperto qualificato classifies in radiation-protection category A, which is not the CCNL level A, or the tecnico sanitario di radiologia medica), on every level. Fractioned by the actual service: an absence deducts its share. Out of the tredicesima (art. 66 lists the tabellare and the RIA only, hence 12 months). In the TFR base as an indennità specifica of art. 73. Paid whole to a full-time worker with reduced radiology activity. The 15 continuous calendar days of paid permit change no pay. The amount (the lire 2,400,000 of the earlier CCNL in euro) is not redetermined by the 2020 renewal, so it runs with the pay table from 1 July 2020. Not reduced by the apprenticeship percentage, which art. 23 applies to the pay of the qualifica: the allowance pays the exposure, not the qualifica (maintainer decision of 2026-12-07, general criterion: worker-favourable reading).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verification_status": "verified",
+              "effective_from": "2020-07-01",
+              "review_id": "2026-12-07-ai-sanita-privata-aiop-aris-shift-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1270,7 +1974,51 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_RISCHIO_RADIAZIONI",
+          "description": "Indennità di rischio da radiazioni, Art. 61(a): EUR 1,239.50 a year over twelve months",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "radiation_risk",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "90, 96, 99",
+              "section": "Art. 61(a); Art. 66 (tredicesima); Art. 73 (TFR elements)",
+              "quote": "Al personale classificato di categoria A da parte dell'esperto qualificato, ai sensi del D.Lgs. 17 marzo 1995, n. 230, viene riconosciuta l'indennità di rischio da radiazioni pari a euro 1.239,50 lorde annue frazionabile in rapporto all'effettivo servizio svolto. Detta indennità è comunque riconosciuta al personale tecnico sanitario di radiologia medica. | La predetta indennità ed il permesso aggiuntivo vanno corrisposti nella misura integrale anche nel caso in cui il dipendente a tempo pieno svolga un orario di lavoro ridotto nella specifica attività di tecnico di radiologia. | composta da: tabellare annuo di cui all'art. 51 come da posizione economica diviso tredici e retribuzione individuale di anzianità. | - indennità specifiche;"
+            },
+            "transformation": "EUR 1,239.50 a year over the twelve months, 103.29 a month rounded to the cent as the other annual amounts of the bundle; reserved to the role radiation_risk of Employment.roles (the worker the esperto qualificato classifies in radiation-protection category A, which is not the CCNL level A, or the tecnico sanitario di radiologia medica), on every level. Fractioned by the actual service: an absence deducts its share. Out of the tredicesima (art. 66 lists the tabellare and the RIA only, hence 12 months). In the TFR base as an indennità specifica of art. 73. Paid whole to a full-time worker with reduced radiology activity. The 15 continuous calendar days of paid permit change no pay. The amount (the lire 2,400,000 of the earlier CCNL in euro) is not redetermined by the 2020 renewal, so it runs with the pay table from 1 July 2020. Not reduced by the apprenticeship percentage, which art. 23 applies to the pay of the qualifica: the allowance pays the exposure, not the qualifica (maintainer decision of 2026-12-07, general criterion: worker-favourable reading).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verification_status": "verified",
+              "effective_from": "2020-07-01",
+              "review_id": "2026-12-07-ai-sanita-privata-aiop-aris-shift-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1329,7 +2077,51 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_RISCHIO_RADIAZIONI",
+          "description": "Indennità di rischio da radiazioni, Art. 61(a): EUR 1,239.50 a year over twelve months",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "radiation_risk",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "90, 96, 99",
+              "section": "Art. 61(a); Art. 66 (tredicesima); Art. 73 (TFR elements)",
+              "quote": "Al personale classificato di categoria A da parte dell'esperto qualificato, ai sensi del D.Lgs. 17 marzo 1995, n. 230, viene riconosciuta l'indennità di rischio da radiazioni pari a euro 1.239,50 lorde annue frazionabile in rapporto all'effettivo servizio svolto. Detta indennità è comunque riconosciuta al personale tecnico sanitario di radiologia medica. | La predetta indennità ed il permesso aggiuntivo vanno corrisposti nella misura integrale anche nel caso in cui il dipendente a tempo pieno svolga un orario di lavoro ridotto nella specifica attività di tecnico di radiologia. | composta da: tabellare annuo di cui all'art. 51 come da posizione economica diviso tredici e retribuzione individuale di anzianità. | - indennità specifiche;"
+            },
+            "transformation": "EUR 1,239.50 a year over the twelve months, 103.29 a month rounded to the cent as the other annual amounts of the bundle; reserved to the role radiation_risk of Employment.roles (the worker the esperto qualificato classifies in radiation-protection category A, which is not the CCNL level A, or the tecnico sanitario di radiologia medica), on every level. Fractioned by the actual service: an absence deducts its share. Out of the tredicesima (art. 66 lists the tabellare and the RIA only, hence 12 months). In the TFR base as an indennità specifica of art. 73. Paid whole to a full-time worker with reduced radiology activity. The 15 continuous calendar days of paid permit change no pay. The amount (the lire 2,400,000 of the earlier CCNL in euro) is not redetermined by the 2020 renewal, so it runs with the pay table from 1 July 2020. Not reduced by the apprenticeship percentage, which art. 23 applies to the pay of the qualifica: the allowance pays the exposure, not the qualifica (maintainer decision of 2026-12-07, general criterion: worker-favourable reading).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verification_status": "verified",
+              "effective_from": "2020-07-01",
+              "review_id": "2026-12-07-ai-sanita-privata-aiop-aris-shift-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1388,7 +2180,51 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_RISCHIO_RADIAZIONI",
+          "description": "Indennità di rischio da radiazioni, Art. 61(a): EUR 1,239.50 a year over twelve months",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "radiation_risk",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "90, 96, 99",
+              "section": "Art. 61(a); Art. 66 (tredicesima); Art. 73 (TFR elements)",
+              "quote": "Al personale classificato di categoria A da parte dell'esperto qualificato, ai sensi del D.Lgs. 17 marzo 1995, n. 230, viene riconosciuta l'indennità di rischio da radiazioni pari a euro 1.239,50 lorde annue frazionabile in rapporto all'effettivo servizio svolto. Detta indennità è comunque riconosciuta al personale tecnico sanitario di radiologia medica. | La predetta indennità ed il permesso aggiuntivo vanno corrisposti nella misura integrale anche nel caso in cui il dipendente a tempo pieno svolga un orario di lavoro ridotto nella specifica attività di tecnico di radiologia. | composta da: tabellare annuo di cui all'art. 51 come da posizione economica diviso tredici e retribuzione individuale di anzianità. | - indennità specifiche;"
+            },
+            "transformation": "EUR 1,239.50 a year over the twelve months, 103.29 a month rounded to the cent as the other annual amounts of the bundle; reserved to the role radiation_risk of Employment.roles (the worker the esperto qualificato classifies in radiation-protection category A, which is not the CCNL level A, or the tecnico sanitario di radiologia medica), on every level. Fractioned by the actual service: an absence deducts its share. Out of the tredicesima (art. 66 lists the tabellare and the RIA only, hence 12 months). In the TFR base as an indennità specifica of art. 73. Paid whole to a full-time worker with reduced radiology activity. The 15 continuous calendar days of paid permit change no pay. The amount (the lire 2,400,000 of the earlier CCNL in euro) is not redetermined by the 2020 renewal, so it runs with the pay table from 1 July 2020. Not reduced by the apprenticeship percentage, which art. 23 applies to the pay of the qualifica: the allowance pays the exposure, not the qualifica (maintainer decision of 2026-12-07, general criterion: worker-favourable reading).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verification_status": "verified",
+              "effective_from": "2020-07-01",
+              "review_id": "2026-12-07-ai-sanita-privata-aiop-aris-shift-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1447,7 +2283,51 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_RISCHIO_RADIAZIONI",
+          "description": "Indennità di rischio da radiazioni, Art. 61(a): EUR 1,239.50 a year over twelve months",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "radiation_risk",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "90, 96, 99",
+              "section": "Art. 61(a); Art. 66 (tredicesima); Art. 73 (TFR elements)",
+              "quote": "Al personale classificato di categoria A da parte dell'esperto qualificato, ai sensi del D.Lgs. 17 marzo 1995, n. 230, viene riconosciuta l'indennità di rischio da radiazioni pari a euro 1.239,50 lorde annue frazionabile in rapporto all'effettivo servizio svolto. Detta indennità è comunque riconosciuta al personale tecnico sanitario di radiologia medica. | La predetta indennità ed il permesso aggiuntivo vanno corrisposti nella misura integrale anche nel caso in cui il dipendente a tempo pieno svolga un orario di lavoro ridotto nella specifica attività di tecnico di radiologia. | composta da: tabellare annuo di cui all'art. 51 come da posizione economica diviso tredici e retribuzione individuale di anzianità. | - indennità specifiche;"
+            },
+            "transformation": "EUR 1,239.50 a year over the twelve months, 103.29 a month rounded to the cent as the other annual amounts of the bundle; reserved to the role radiation_risk of Employment.roles (the worker the esperto qualificato classifies in radiation-protection category A, which is not the CCNL level A, or the tecnico sanitario di radiologia medica), on every level. Fractioned by the actual service: an absence deducts its share. Out of the tredicesima (art. 66 lists the tabellare and the RIA only, hence 12 months). In the TFR base as an indennità specifica of art. 73. Paid whole to a full-time worker with reduced radiology activity. The 15 continuous calendar days of paid permit change no pay. The amount (the lire 2,400,000 of the earlier CCNL in euro) is not redetermined by the 2020 renewal, so it runs with the pay table from 1 July 2020. Not reduced by the apprenticeship percentage, which art. 23 applies to the pay of the qualifica: the allowance pays the exposure, not the qualifica (maintainer decision of 2026-12-07, general criterion: worker-favourable reading).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verification_status": "verified",
+              "effective_from": "2020-07-01",
+              "review_id": "2026-12-07-ai-sanita-privata-aiop-aris-shift-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1506,7 +2386,51 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_RISCHIO_RADIAZIONI",
+          "description": "Indennità di rischio da radiazioni, Art. 61(a): EUR 1,239.50 a year over twelve months",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "radiation_risk",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "90, 96, 99",
+              "section": "Art. 61(a); Art. 66 (tredicesima); Art. 73 (TFR elements)",
+              "quote": "Al personale classificato di categoria A da parte dell'esperto qualificato, ai sensi del D.Lgs. 17 marzo 1995, n. 230, viene riconosciuta l'indennità di rischio da radiazioni pari a euro 1.239,50 lorde annue frazionabile in rapporto all'effettivo servizio svolto. Detta indennità è comunque riconosciuta al personale tecnico sanitario di radiologia medica. | La predetta indennità ed il permesso aggiuntivo vanno corrisposti nella misura integrale anche nel caso in cui il dipendente a tempo pieno svolga un orario di lavoro ridotto nella specifica attività di tecnico di radiologia. | composta da: tabellare annuo di cui all'art. 51 come da posizione economica diviso tredici e retribuzione individuale di anzianità. | - indennità specifiche;"
+            },
+            "transformation": "EUR 1,239.50 a year over the twelve months, 103.29 a month rounded to the cent as the other annual amounts of the bundle; reserved to the role radiation_risk of Employment.roles (the worker the esperto qualificato classifies in radiation-protection category A, which is not the CCNL level A, or the tecnico sanitario di radiologia medica), on every level. Fractioned by the actual service: an absence deducts its share. Out of the tredicesima (art. 66 lists the tabellare and the RIA only, hence 12 months). In the TFR base as an indennità specifica of art. 73. Paid whole to a full-time worker with reduced radiology activity. The 15 continuous calendar days of paid permit change no pay. The amount (the lire 2,400,000 of the earlier CCNL in euro) is not redetermined by the 2020 renewal, so it runs with the pay table from 1 July 2020. Not reduced by the apprenticeship percentage, which art. 23 applies to the pay of the qualifica: the allowance pays the exposure, not the qualifica (maintainer decision of 2026-12-07, general criterion: worker-favourable reading).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verification_status": "verified",
+              "effective_from": "2020-07-01",
+              "review_id": "2026-12-07-ai-sanita-privata-aiop-aris-shift-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1565,7 +2489,51 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_RISCHIO_RADIAZIONI",
+          "description": "Indennità di rischio da radiazioni, Art. 61(a): EUR 1,239.50 a year over twelve months",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "radiation_risk",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "90, 96, 99",
+              "section": "Art. 61(a); Art. 66 (tredicesima); Art. 73 (TFR elements)",
+              "quote": "Al personale classificato di categoria A da parte dell'esperto qualificato, ai sensi del D.Lgs. 17 marzo 1995, n. 230, viene riconosciuta l'indennità di rischio da radiazioni pari a euro 1.239,50 lorde annue frazionabile in rapporto all'effettivo servizio svolto. Detta indennità è comunque riconosciuta al personale tecnico sanitario di radiologia medica. | La predetta indennità ed il permesso aggiuntivo vanno corrisposti nella misura integrale anche nel caso in cui il dipendente a tempo pieno svolga un orario di lavoro ridotto nella specifica attività di tecnico di radiologia. | composta da: tabellare annuo di cui all'art. 51 come da posizione economica diviso tredici e retribuzione individuale di anzianità. | - indennità specifiche;"
+            },
+            "transformation": "EUR 1,239.50 a year over the twelve months, 103.29 a month rounded to the cent as the other annual amounts of the bundle; reserved to the role radiation_risk of Employment.roles (the worker the esperto qualificato classifies in radiation-protection category A, which is not the CCNL level A, or the tecnico sanitario di radiologia medica), on every level. Fractioned by the actual service: an absence deducts its share. Out of the tredicesima (art. 66 lists the tabellare and the RIA only, hence 12 months). In the TFR base as an indennità specifica of art. 73. Paid whole to a full-time worker with reduced radiology activity. The 15 continuous calendar days of paid permit change no pay. The amount (the lire 2,400,000 of the earlier CCNL in euro) is not redetermined by the 2020 renewal, so it runs with the pay table from 1 July 2020. Not reduced by the apprenticeship percentage, which art. 23 applies to the pay of the qualifica: the allowance pays the exposure, not the qualifica (maintainer decision of 2026-12-07, general criterion: worker-favourable reading).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verification_status": "verified",
+              "effective_from": "2020-07-01",
+              "review_id": "2026-12-07-ai-sanita-privata-aiop-aris-shift-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1624,7 +2592,51 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_RISCHIO_RADIAZIONI",
+          "description": "Indennità di rischio da radiazioni, Art. 61(a): EUR 1,239.50 a year over twelve months",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "radiation_risk",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "90, 96, 99",
+              "section": "Art. 61(a); Art. 66 (tredicesima); Art. 73 (TFR elements)",
+              "quote": "Al personale classificato di categoria A da parte dell'esperto qualificato, ai sensi del D.Lgs. 17 marzo 1995, n. 230, viene riconosciuta l'indennità di rischio da radiazioni pari a euro 1.239,50 lorde annue frazionabile in rapporto all'effettivo servizio svolto. Detta indennità è comunque riconosciuta al personale tecnico sanitario di radiologia medica. | La predetta indennità ed il permesso aggiuntivo vanno corrisposti nella misura integrale anche nel caso in cui il dipendente a tempo pieno svolga un orario di lavoro ridotto nella specifica attività di tecnico di radiologia. | composta da: tabellare annuo di cui all'art. 51 come da posizione economica diviso tredici e retribuzione individuale di anzianità. | - indennità specifiche;"
+            },
+            "transformation": "EUR 1,239.50 a year over the twelve months, 103.29 a month rounded to the cent as the other annual amounts of the bundle; reserved to the role radiation_risk of Employment.roles (the worker the esperto qualificato classifies in radiation-protection category A, which is not the CCNL level A, or the tecnico sanitario di radiologia medica), on every level. Fractioned by the actual service: an absence deducts its share. Out of the tredicesima (art. 66 lists the tabellare and the RIA only, hence 12 months). In the TFR base as an indennità specifica of art. 73. Paid whole to a full-time worker with reduced radiology activity. The 15 continuous calendar days of paid permit change no pay. The amount (the lire 2,400,000 of the earlier CCNL in euro) is not redetermined by the 2020 renewal, so it runs with the pay table from 1 July 2020. Not reduced by the apprenticeship percentage, which art. 23 applies to the pay of the qualifica: the allowance pays the exposure, not the qualifica (maintainer decision of 2026-12-07, general criterion: worker-favourable reading).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verification_status": "verified",
+              "effective_from": "2020-07-01",
+              "review_id": "2026-12-07-ai-sanita-privata-aiop-aris-shift-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1683,7 +2695,51 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_RISCHIO_RADIAZIONI",
+          "description": "Indennità di rischio da radiazioni, Art. 61(a): EUR 1,239.50 a year over twelve months",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "radiation_risk",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "90, 96, 99",
+              "section": "Art. 61(a); Art. 66 (tredicesima); Art. 73 (TFR elements)",
+              "quote": "Al personale classificato di categoria A da parte dell'esperto qualificato, ai sensi del D.Lgs. 17 marzo 1995, n. 230, viene riconosciuta l'indennità di rischio da radiazioni pari a euro 1.239,50 lorde annue frazionabile in rapporto all'effettivo servizio svolto. Detta indennità è comunque riconosciuta al personale tecnico sanitario di radiologia medica. | La predetta indennità ed il permesso aggiuntivo vanno corrisposti nella misura integrale anche nel caso in cui il dipendente a tempo pieno svolga un orario di lavoro ridotto nella specifica attività di tecnico di radiologia. | composta da: tabellare annuo di cui all'art. 51 come da posizione economica diviso tredici e retribuzione individuale di anzianità. | - indennità specifiche;"
+            },
+            "transformation": "EUR 1,239.50 a year over the twelve months, 103.29 a month rounded to the cent as the other annual amounts of the bundle; reserved to the role radiation_risk of Employment.roles (the worker the esperto qualificato classifies in radiation-protection category A, which is not the CCNL level A, or the tecnico sanitario di radiologia medica), on every level. Fractioned by the actual service: an absence deducts its share. Out of the tredicesima (art. 66 lists the tabellare and the RIA only, hence 12 months). In the TFR base as an indennità specifica of art. 73. Paid whole to a full-time worker with reduced radiology activity. The 15 continuous calendar days of paid permit change no pay. The amount (the lire 2,400,000 of the earlier CCNL in euro) is not redetermined by the 2020 renewal, so it runs with the pay table from 1 July 2020. Not reduced by the apprenticeship percentage, which art. 23 applies to the pay of the qualifica: the allowance pays the exposure, not the qualifica (maintainer decision of 2026-12-07, general criterion: worker-favourable reading).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verification_status": "verified",
+              "effective_from": "2020-07-01",
+              "review_id": "2026-12-07-ai-sanita-privata-aiop-aris-shift-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1742,7 +2798,51 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_RISCHIO_RADIAZIONI",
+          "description": "Indennità di rischio da radiazioni, Art. 61(a): EUR 1,239.50 a year over twelve months",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "radiation_risk",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "90, 96, 99",
+              "section": "Art. 61(a); Art. 66 (tredicesima); Art. 73 (TFR elements)",
+              "quote": "Al personale classificato di categoria A da parte dell'esperto qualificato, ai sensi del D.Lgs. 17 marzo 1995, n. 230, viene riconosciuta l'indennità di rischio da radiazioni pari a euro 1.239,50 lorde annue frazionabile in rapporto all'effettivo servizio svolto. Detta indennità è comunque riconosciuta al personale tecnico sanitario di radiologia medica. | La predetta indennità ed il permesso aggiuntivo vanno corrisposti nella misura integrale anche nel caso in cui il dipendente a tempo pieno svolga un orario di lavoro ridotto nella specifica attività di tecnico di radiologia. | composta da: tabellare annuo di cui all'art. 51 come da posizione economica diviso tredici e retribuzione individuale di anzianità. | - indennità specifiche;"
+            },
+            "transformation": "EUR 1,239.50 a year over the twelve months, 103.29 a month rounded to the cent as the other annual amounts of the bundle; reserved to the role radiation_risk of Employment.roles (the worker the esperto qualificato classifies in radiation-protection category A, which is not the CCNL level A, or the tecnico sanitario di radiologia medica), on every level. Fractioned by the actual service: an absence deducts its share. Out of the tredicesima (art. 66 lists the tabellare and the RIA only, hence 12 months). In the TFR base as an indennità specifica of art. 73. Paid whole to a full-time worker with reduced radiology activity. The 15 continuous calendar days of paid permit change no pay. The amount (the lire 2,400,000 of the earlier CCNL in euro) is not redetermined by the 2020 renewal, so it runs with the pay table from 1 July 2020. Not reduced by the apprenticeship percentage, which art. 23 applies to the pay of the qualifica: the allowance pays the exposure, not the qualifica (maintainer decision of 2026-12-07, general criterion: worker-favourable reading).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verification_status": "verified",
+              "effective_from": "2020-07-01",
+              "review_id": "2026-12-07-ai-sanita-privata-aiop-aris-shift-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1801,7 +2901,51 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_RISCHIO_RADIAZIONI",
+          "description": "Indennità di rischio da radiazioni, Art. 61(a): EUR 1,239.50 a year over twelve months",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "radiation_risk",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "90, 96, 99",
+              "section": "Art. 61(a); Art. 66 (tredicesima); Art. 73 (TFR elements)",
+              "quote": "Al personale classificato di categoria A da parte dell'esperto qualificato, ai sensi del D.Lgs. 17 marzo 1995, n. 230, viene riconosciuta l'indennità di rischio da radiazioni pari a euro 1.239,50 lorde annue frazionabile in rapporto all'effettivo servizio svolto. Detta indennità è comunque riconosciuta al personale tecnico sanitario di radiologia medica. | La predetta indennità ed il permesso aggiuntivo vanno corrisposti nella misura integrale anche nel caso in cui il dipendente a tempo pieno svolga un orario di lavoro ridotto nella specifica attività di tecnico di radiologia. | composta da: tabellare annuo di cui all'art. 51 come da posizione economica diviso tredici e retribuzione individuale di anzianità. | - indennità specifiche;"
+            },
+            "transformation": "EUR 1,239.50 a year over the twelve months, 103.29 a month rounded to the cent as the other annual amounts of the bundle; reserved to the role radiation_risk of Employment.roles (the worker the esperto qualificato classifies in radiation-protection category A, which is not the CCNL level A, or the tecnico sanitario di radiologia medica), on every level. Fractioned by the actual service: an absence deducts its share. Out of the tredicesima (art. 66 lists the tabellare and the RIA only, hence 12 months). In the TFR base as an indennità specifica of art. 73. Paid whole to a full-time worker with reduced radiology activity. The 15 continuous calendar days of paid permit change no pay. The amount (the lire 2,400,000 of the earlier CCNL in euro) is not redetermined by the 2020 renewal, so it runs with the pay table from 1 July 2020. Not reduced by the apprenticeship percentage, which art. 23 applies to the pay of the qualifica: the allowance pays the exposure, not the qualifica (maintainer decision of 2026-12-07, general criterion: worker-favourable reading).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verification_status": "verified",
+              "effective_from": "2020-07-01",
+              "review_id": "2026-12-07-ai-sanita-privata-aiop-aris-shift-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1860,7 +3004,51 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_RISCHIO_RADIAZIONI",
+          "description": "Indennità di rischio da radiazioni, Art. 61(a): EUR 1,239.50 a year over twelve months",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "radiation_risk",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "90, 96, 99",
+              "section": "Art. 61(a); Art. 66 (tredicesima); Art. 73 (TFR elements)",
+              "quote": "Al personale classificato di categoria A da parte dell'esperto qualificato, ai sensi del D.Lgs. 17 marzo 1995, n. 230, viene riconosciuta l'indennità di rischio da radiazioni pari a euro 1.239,50 lorde annue frazionabile in rapporto all'effettivo servizio svolto. Detta indennità è comunque riconosciuta al personale tecnico sanitario di radiologia medica. | La predetta indennità ed il permesso aggiuntivo vanno corrisposti nella misura integrale anche nel caso in cui il dipendente a tempo pieno svolga un orario di lavoro ridotto nella specifica attività di tecnico di radiologia. | composta da: tabellare annuo di cui all'art. 51 come da posizione economica diviso tredici e retribuzione individuale di anzianità. | - indennità specifiche;"
+            },
+            "transformation": "EUR 1,239.50 a year over the twelve months, 103.29 a month rounded to the cent as the other annual amounts of the bundle; reserved to the role radiation_risk of Employment.roles (the worker the esperto qualificato classifies in radiation-protection category A, which is not the CCNL level A, or the tecnico sanitario di radiologia medica), on every level. Fractioned by the actual service: an absence deducts its share. Out of the tredicesima (art. 66 lists the tabellare and the RIA only, hence 12 months). In the TFR base as an indennità specifica of art. 73. Paid whole to a full-time worker with reduced radiology activity. The 15 continuous calendar days of paid permit change no pay. The amount (the lire 2,400,000 of the earlier CCNL in euro) is not redetermined by the 2020 renewal, so it runs with the pay table from 1 July 2020. Not reduced by the apprenticeship percentage, which art. 23 applies to the pay of the qualifica: the allowance pays the exposure, not the qualifica (maintainer decision of 2026-12-07, general criterion: worker-favourable reading).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verification_status": "verified",
+              "effective_from": "2020-07-01",
+              "review_id": "2026-12-07-ai-sanita-privata-aiop-aris-shift-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1919,7 +3107,51 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_RISCHIO_RADIAZIONI",
+          "description": "Indennità di rischio da radiazioni, Art. 61(a): EUR 1,239.50 a year over twelve months",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "radiation_risk",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "90, 96, 99",
+              "section": "Art. 61(a); Art. 66 (tredicesima); Art. 73 (TFR elements)",
+              "quote": "Al personale classificato di categoria A da parte dell'esperto qualificato, ai sensi del D.Lgs. 17 marzo 1995, n. 230, viene riconosciuta l'indennità di rischio da radiazioni pari a euro 1.239,50 lorde annue frazionabile in rapporto all'effettivo servizio svolto. Detta indennità è comunque riconosciuta al personale tecnico sanitario di radiologia medica. | La predetta indennità ed il permesso aggiuntivo vanno corrisposti nella misura integrale anche nel caso in cui il dipendente a tempo pieno svolga un orario di lavoro ridotto nella specifica attività di tecnico di radiologia. | composta da: tabellare annuo di cui all'art. 51 come da posizione economica diviso tredici e retribuzione individuale di anzianità. | - indennità specifiche;"
+            },
+            "transformation": "EUR 1,239.50 a year over the twelve months, 103.29 a month rounded to the cent as the other annual amounts of the bundle; reserved to the role radiation_risk of Employment.roles (the worker the esperto qualificato classifies in radiation-protection category A, which is not the CCNL level A, or the tecnico sanitario di radiologia medica), on every level. Fractioned by the actual service: an absence deducts its share. Out of the tredicesima (art. 66 lists the tabellare and the RIA only, hence 12 months). In the TFR base as an indennità specifica of art. 73. Paid whole to a full-time worker with reduced radiology activity. The 15 continuous calendar days of paid permit change no pay. The amount (the lire 2,400,000 of the earlier CCNL in euro) is not redetermined by the 2020 renewal, so it runs with the pay table from 1 July 2020. Not reduced by the apprenticeship percentage, which art. 23 applies to the pay of the qualifica: the allowance pays the exposure, not the qualifica (maintainer decision of 2026-12-07, general criterion: worker-favourable reading).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verification_status": "verified",
+              "effective_from": "2020-07-01",
+              "review_id": "2026-12-07-ai-sanita-privata-aiop-aris-shift-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -2078,19 +3310,6 @@
         "text": "INPS: terziario sector, 2026-terziario.json: employee 9.36% (up to 5 employees), 9.46% (6-15), 9.76% (above 15); employer 29.31%, 29.51% and 30.11% on the same tiers. Private healthcare (AIOP/ARIS) is classified under terziario standard rates; no healthcare-specific INPS regime applies. INPS Circolare n. 6/2026 confirms the 9.19% IVS employee rate for private sector workers. (review of 2026-10-30)"
       },
       {
-        "kind": "simplification",
-        "text": "CCNL applied in ultrattività; Decreto Lavoro 2026 introduced a statutory 30% IPCA auto-adjustment if no renewal within 12 months of expiry. If triggered, legally applicable 2026 minimums may exceed the 2020 Tabella 1 values modelled here. Engine models contractual tables only.",
-        "capability": "base_salary",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "statutory_ipca_adjustment",
-          "applies_when": {
-            "trigger": "run"
-          },
-          "remediation": "Verify whether the statutory IPCA adjustment applies to T011 under ultrattività and model it, or record the limitation."
-        }
-      },
-      {
         "kind": "source",
         "text": "CNEL code T011 verified at https://www.contratticcnl.it/ccnl/t011/ (146585 employees, ARIS/AIOP, ATECO 86)."
       },
@@ -2100,7 +3319,7 @@
       },
       {
         "kind": "simplification",
-        "text": "SHIFT AND RISK ALLOWANCES (Arts. 60-61, pp. 90-91): night hours between 22:00 and 06:00 and on-call turns of 4 to 12 hours are paid from event facts. Holiday shifts (€17.82 above half the scheduled shift, €8.91 for at most half with at least two hours) remain unmodelled: scheduled shift length, night-holiday overlap and the one-per-holiday-day cap are not captured. Radiation risk (€1,239.50 annually) requires category A or medical radiology technician status and actual service time. On-call interventions, compensatory rest and the usual eight-day monthly limit are not inferred from standby turns. The source does not settle whether on-call pay enters the TFR base; the current non-TFR treatment needs independent verification.",
+        "text": "SHIFT AND RISK ALLOWANCES (Arts. 30, 31, 60-61, pp. 41-42, 90-91): night hours between 22:00 and 06:00 (EUR 2.74 an hour) and on-call turns of 4 to 12 hours (EUR 21.69 for 12 hours, pro rata plus 10% below) are paid from event facts, the on-call pay in the TFR base as an indennità specifica of art. 73. A holiday or Sunday turn is a HolidayWorkEvent with shifts=1 and the service over_half_shift (EUR 17.82) or half_shift_or_less (EUR 8.91, at least two hours), one per festività; with the compensatory rest of art. 31 or on a Sunday of art. 30 the hours are covered by the monthly pay, without the rest they are due apart and the run reports them. Radiation risk (art. 61 a): EUR 1,239.50 a year, 103.29 a month to the role radiation_risk, out of the tredicesima, in the TFR. Calls are separate work events; the compensatory and eleven-hour rests change no pay and the eight on-call days a month are a norm that caps no payment.",
         "capability": "overtime",
         "monetary_impact": "yes",
         "limitation": {
@@ -2108,7 +3327,8 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Supply scheduled holiday shift duration, eligibility and radiation service facts and apply the holiday cap, night overlap, compensatory rest and on-call intervention rules before paying the remaining allowances."
+          "remediation": "Resolved (review of 2026-12-07). Art. 61(b) holiday turns: per-turn bands of EUR 17.82 and EUR 8.91 for the holiday with and without the compensatory rest of art. 31 and the Sunday of art. 30, the service stating the share of the scheduled turn worked, one per festività (the higher one: maintainer decision of 2026-12-07, general criterion: worker-favourable reading), night hours apart at EUR 2.74. Art. 61(a) radiation risk: EUR 1,239.50 a year as a monthly allowance of 103.29 to the role radiation_risk, in the TFR, out of the tredicesima. Art. 60 on-call: in the TFR base (worker-favourable reading of 'indennità specifiche'); calls are work events; rests and the eight-day norm change no pay.",
+          "status": "resolved"
         }
       },
       {
@@ -2156,13 +3376,16 @@
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
     "verification_status": "unverified",
-    "source_hash": "3a5a3f68f6d3790289ac80bc09a75c2235ca25441ad165754a8e9c25df806c64",
+    "source_hash": "0c59e623aa8db916a0abf896b524215488c7d079570d87215f10a81711a4124e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
   "work_rules": {
     "time_supplements": {
       "hourly_base_method": "gross_incl_allowances",
+      "hourly_base_excluded": [
+        "IND_RISCHIO_RADIAZIONI"
+      ],
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -2469,6 +3692,270 @@
               "review_id": "2026-11-09-ai-sanita-effective-eligibility"
             }
           }
+        },
+        {
+          "code": "HOLIDAY_REST_OVER_HALF_SHIFT",
+          "description": "Holiday turn with the compensatory rest of art. 31, more than half of the scheduled turn",
+          "work": "holiday_compensatory_rest",
+          "per_shift": true,
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "17.82"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "service": "over_half_shift",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "41-42, 90-91",
+              "section": "Art. 4; Art. 31 (festività: corresponding rest within four months); Art. 61(b)",
+              "quote": "Gli effetti decorrono dal giorno successivo alla data di stipula, salvo che nel testo contrattuale non siano previste decorrenza diverse. | avranno comunque diritto ad un corrispondente riposo da fruire, di norma e compatibilmente con le esigenze di servizio, entro quattro mesi dalla data della festività infrasettimanale non fruita | Per il servizio del turno prestato in giorno festivo compete un'indennità rideterminata in euro 17,82 lorde se le prestazioni fornite sono di durata superiore alla metà dell'orario del turno, ridotta a euro 8,91 lorde se le prestazioni sono di durata pari o inferiore alla metà dell'orario anzidetto, con un minimo di due ore. | Per turno notturno - festivo si intende quello che cade nel periodo compreso tra le ore 22 del giorno prefestivo e le ore 6 del giorno festivo e dalle ore 22 del giorno festivo alle ore 6 del giorno successivo. Nell'arco delle 24 ore del giorno festivo non può essere corrisposta più di un'indennità festiva per ogni singolo dipendente."
+            },
+            "transformation": "The ordinary case of art. 31: the worker takes a corresponding rest within four months, so the monthly pay covers the hours and only the indennità festiva is posted (hours_paid_apart false). EUR 17.82 per turn (more than half of the scheduled turn). One event per festività or Sunday with shifts=1: the 24 hours of the day pay one indennità festiva at most, the higher of the turns worked that day (maintainer decision of 2026-12-07, general criterion: worker-favourable reading). The night-holiday turn 22:00-06:00 is a holiday turn of the festività it touches, measured on its whole length. Service over_half_shift (EUR 17.82) when the hours worked exceed half of the scheduled turn, half_shift_or_less (EUR 8.91) for at least two hours and at most half; under two hours no event. The night hours of the turn are a separate NightShiftEvent at EUR 2.74: the two indennità have distinct conditions and add up (worker-favourable reading). Signed 8 October 2020; Art. 4 starts effects on 9 October 2020.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verification_status": "verified",
+              "effective_from": "2020-10-09",
+              "review_id": "2026-12-07-ai-sanita-privata-aiop-aris-shift-allowances"
+            }
+          }
+        },
+        {
+          "code": "HOLIDAY_REST_HALF_SHIFT_OR_LESS",
+          "description": "Holiday turn with the compensatory rest of art. 31, at least two hours and at most half of the scheduled turn",
+          "work": "holiday_compensatory_rest",
+          "per_shift": true,
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "8.91"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "service": "half_shift_or_less",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "41-42, 90-91",
+              "section": "Art. 4; Art. 31 (festività: corresponding rest within four months); Art. 61(b)",
+              "quote": "Gli effetti decorrono dal giorno successivo alla data di stipula, salvo che nel testo contrattuale non siano previste decorrenza diverse. | avranno comunque diritto ad un corrispondente riposo da fruire, di norma e compatibilmente con le esigenze di servizio, entro quattro mesi dalla data della festività infrasettimanale non fruita | Per il servizio del turno prestato in giorno festivo compete un'indennità rideterminata in euro 17,82 lorde se le prestazioni fornite sono di durata superiore alla metà dell'orario del turno, ridotta a euro 8,91 lorde se le prestazioni sono di durata pari o inferiore alla metà dell'orario anzidetto, con un minimo di due ore. | Per turno notturno - festivo si intende quello che cade nel periodo compreso tra le ore 22 del giorno prefestivo e le ore 6 del giorno festivo e dalle ore 22 del giorno festivo alle ore 6 del giorno successivo. Nell'arco delle 24 ore del giorno festivo non può essere corrisposta più di un'indennità festiva per ogni singolo dipendente."
+            },
+            "transformation": "The ordinary case of art. 31: the worker takes a corresponding rest within four months, so the monthly pay covers the hours and only the indennità festiva is posted (hours_paid_apart false). EUR 8.91 per turn (at least two hours and at most half of the scheduled turn). One event per festività or Sunday with shifts=1: the 24 hours of the day pay one indennità festiva at most, the higher of the turns worked that day (maintainer decision of 2026-12-07, general criterion: worker-favourable reading). The night-holiday turn 22:00-06:00 is a holiday turn of the festività it touches, measured on its whole length. Service over_half_shift (EUR 17.82) when the hours worked exceed half of the scheduled turn, half_shift_or_less (EUR 8.91) for at least two hours and at most half; under two hours no event. The night hours of the turn are a separate NightShiftEvent at EUR 2.74: the two indennità have distinct conditions and add up (worker-favourable reading). Signed 8 October 2020; Art. 4 starts effects on 9 October 2020.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verification_status": "verified",
+              "effective_from": "2020-10-09",
+              "review_id": "2026-12-07-ai-sanita-privata-aiop-aris-shift-allowances"
+            }
+          }
+        },
+        {
+          "code": "HOLIDAY_OVER_HALF_SHIFT",
+          "description": "Holiday turn without the compensatory rest of art. 31, more than half of the scheduled turn",
+          "work": "holiday",
+          "per_shift": true,
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "17.82"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "service": "over_half_shift",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "41-42, 90-91",
+              "section": "Art. 4; Art. 31 (rest not enjoyable within four months); Art. 61(b)",
+              "quote": "Gli effetti decorrono dal giorno successivo alla data di stipula, salvo che nel testo contrattuale non siano previste decorrenza diverse. | Qualora l'organizzazione del lavoro non consenta la fruizione del riposo entro l'indicato termine, sarà corrisposta la paga oraria di cui all'art. 58 per le ore effettivamente prestate in occasione delle predette festività, con pagamento dell'indennità per servizio festivo di cui all'art. 61 o della maggiorazione di cui all'art. 59, secondo le rispettive discipline contrattuali. | Per il servizio del turno prestato in giorno festivo compete un'indennità rideterminata in euro 17,82 lorde se le prestazioni fornite sono di durata superiore alla metà dell'orario del turno, ridotta a euro 8,91 lorde se le prestazioni sono di durata pari o inferiore alla metà dell'orario anzidetto, con un minimo di due ore. | Per turno notturno - festivo si intende quello che cade nel periodo compreso tra le ore 22 del giorno prefestivo e le ore 6 del giorno festivo e dalle ore 22 del giorno festivo alle ore 6 del giorno successivo. Nell'arco delle 24 ore del giorno festivo non può essere corrisposta più di un'indennità festiva per ogni singolo dipendente."
+            },
+            "transformation": "When the rest cannot be taken within four months, art. 31 pays the hours worked at the hourly pay of art. 58 on top of the monthly pay and the indennità festiva (hours_paid_apart true: the engine posts the indennità and reports the hours). EUR 17.82 per turn (more than half of the scheduled turn). One event per festività or Sunday with shifts=1: the 24 hours of the day pay one indennità festiva at most, the higher of the turns worked that day (maintainer decision of 2026-12-07, general criterion: worker-favourable reading). The night-holiday turn 22:00-06:00 is a holiday turn of the festività it touches, measured on its whole length. Service over_half_shift (EUR 17.82) when the hours worked exceed half of the scheduled turn, half_shift_or_less (EUR 8.91) for at least two hours and at most half; under two hours no event. The night hours of the turn are a separate NightShiftEvent at EUR 2.74: the two indennità have distinct conditions and add up (worker-favourable reading). Signed 8 October 2020; Art. 4 starts effects on 9 October 2020.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verification_status": "verified",
+              "effective_from": "2020-10-09",
+              "review_id": "2026-12-07-ai-sanita-privata-aiop-aris-shift-allowances"
+            }
+          }
+        },
+        {
+          "code": "HOLIDAY_HALF_SHIFT_OR_LESS",
+          "description": "Holiday turn without the compensatory rest of art. 31, at least two hours and at most half of the scheduled turn",
+          "work": "holiday",
+          "per_shift": true,
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "8.91"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "service": "half_shift_or_less",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "41-42, 90-91",
+              "section": "Art. 4; Art. 31 (rest not enjoyable within four months); Art. 61(b)",
+              "quote": "Gli effetti decorrono dal giorno successivo alla data di stipula, salvo che nel testo contrattuale non siano previste decorrenza diverse. | Qualora l'organizzazione del lavoro non consenta la fruizione del riposo entro l'indicato termine, sarà corrisposta la paga oraria di cui all'art. 58 per le ore effettivamente prestate in occasione delle predette festività, con pagamento dell'indennità per servizio festivo di cui all'art. 61 o della maggiorazione di cui all'art. 59, secondo le rispettive discipline contrattuali. | Per il servizio del turno prestato in giorno festivo compete un'indennità rideterminata in euro 17,82 lorde se le prestazioni fornite sono di durata superiore alla metà dell'orario del turno, ridotta a euro 8,91 lorde se le prestazioni sono di durata pari o inferiore alla metà dell'orario anzidetto, con un minimo di due ore. | Per turno notturno - festivo si intende quello che cade nel periodo compreso tra le ore 22 del giorno prefestivo e le ore 6 del giorno festivo e dalle ore 22 del giorno festivo alle ore 6 del giorno successivo. Nell'arco delle 24 ore del giorno festivo non può essere corrisposta più di un'indennità festiva per ogni singolo dipendente."
+            },
+            "transformation": "When the rest cannot be taken within four months, art. 31 pays the hours worked at the hourly pay of art. 58 on top of the monthly pay and the indennità festiva (hours_paid_apart true: the engine posts the indennità and reports the hours). EUR 8.91 per turn (at least two hours and at most half of the scheduled turn). One event per festività or Sunday with shifts=1: the 24 hours of the day pay one indennità festiva at most, the higher of the turns worked that day (maintainer decision of 2026-12-07, general criterion: worker-favourable reading). The night-holiday turn 22:00-06:00 is a holiday turn of the festività it touches, measured on its whole length. Service over_half_shift (EUR 17.82) when the hours worked exceed half of the scheduled turn, half_shift_or_less (EUR 8.91) for at least two hours and at most half; under two hours no event. The night hours of the turn are a separate NightShiftEvent at EUR 2.74: the two indennità have distinct conditions and add up (worker-favourable reading). Signed 8 October 2020; Art. 4 starts effects on 9 October 2020.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verification_status": "verified",
+              "effective_from": "2020-10-09",
+              "review_id": "2026-12-07-ai-sanita-privata-aiop-aris-shift-allowances"
+            }
+          }
+        },
+        {
+          "code": "SUNDAY_OVER_HALF_SHIFT",
+          "description": "Sunday turn of a worker whose weekly rest falls on another day, more than half of the scheduled turn",
+          "work": "sunday",
+          "per_shift": true,
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "17.82"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "service": "over_half_shift",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "41, 90-91",
+              "section": "Art. 4; Art. 30 (riposo settimanale); Art. 61(b)",
+              "quote": "Gli effetti decorrono dal giorno successivo alla data di stipula, salvo che nel testo contrattuale non siano previste decorrenza diverse. | nel caso di mancata coincidenza del giorno di riposo con la domenica, questa verrà considerata come una normale giornata di lavoro e la relativa retribuzione non subirà alcuna maggiorazione, ad eccezione della corresponsione dell'indennità festiva. | Per il servizio del turno prestato in giorno festivo compete un'indennità rideterminata in euro 17,82 lorde se le prestazioni fornite sono di durata superiore alla metà dell'orario del turno, ridotta a euro 8,91 lorde se le prestazioni sono di durata pari o inferiore alla metà dell'orario anzidetto, con un minimo di due ore. | Per turno notturno - festivo si intende quello che cade nel periodo compreso tra le ore 22 del giorno prefestivo e le ore 6 del giorno festivo e dalle ore 22 del giorno festivo alle ore 6 del giorno successivo. Nell'arco delle 24 ore del giorno festivo non può essere corrisposta più di un'indennità festiva per ogni singolo dipendente."
+            },
+            "transformation": "Art. 30: the Sunday is an ordinary working day with no maggiorazione but the indennità festiva (hours_paid_apart false). EUR 17.82 per turn (more than half of the scheduled turn). One event per festività or Sunday with shifts=1: the 24 hours of the day pay one indennità festiva at most, the higher of the turns worked that day (maintainer decision of 2026-12-07, general criterion: worker-favourable reading). The night-holiday turn 22:00-06:00 is a holiday turn of the festività it touches, measured on its whole length. Service over_half_shift (EUR 17.82) when the hours worked exceed half of the scheduled turn, half_shift_or_less (EUR 8.91) for at least two hours and at most half; under two hours no event. The night hours of the turn are a separate NightShiftEvent at EUR 2.74: the two indennità have distinct conditions and add up (worker-favourable reading). Signed 8 October 2020; Art. 4 starts effects on 9 October 2020.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verification_status": "verified",
+              "effective_from": "2020-10-09",
+              "review_id": "2026-12-07-ai-sanita-privata-aiop-aris-shift-allowances"
+            }
+          }
+        },
+        {
+          "code": "SUNDAY_HALF_SHIFT_OR_LESS",
+          "description": "Sunday turn of a worker whose weekly rest falls on another day, at least two hours and at most half of the scheduled turn",
+          "work": "sunday",
+          "per_shift": true,
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "8.91"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "service": "half_shift_or_less",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "41, 90-91",
+              "section": "Art. 4; Art. 30 (riposo settimanale); Art. 61(b)",
+              "quote": "Gli effetti decorrono dal giorno successivo alla data di stipula, salvo che nel testo contrattuale non siano previste decorrenza diverse. | nel caso di mancata coincidenza del giorno di riposo con la domenica, questa verrà considerata come una normale giornata di lavoro e la relativa retribuzione non subirà alcuna maggiorazione, ad eccezione della corresponsione dell'indennità festiva. | Per il servizio del turno prestato in giorno festivo compete un'indennità rideterminata in euro 17,82 lorde se le prestazioni fornite sono di durata superiore alla metà dell'orario del turno, ridotta a euro 8,91 lorde se le prestazioni sono di durata pari o inferiore alla metà dell'orario anzidetto, con un minimo di due ore. | Per turno notturno - festivo si intende quello che cade nel periodo compreso tra le ore 22 del giorno prefestivo e le ore 6 del giorno festivo e dalle ore 22 del giorno festivo alle ore 6 del giorno successivo. Nell'arco delle 24 ore del giorno festivo non può essere corrisposta più di un'indennità festiva per ogni singolo dipendente."
+            },
+            "transformation": "Art. 30: the Sunday is an ordinary working day with no maggiorazione but the indennità festiva (hours_paid_apart false). EUR 8.91 per turn (at least two hours and at most half of the scheduled turn). One event per festività or Sunday with shifts=1: the 24 hours of the day pay one indennità festiva at most, the higher of the turns worked that day (maintainer decision of 2026-12-07, general criterion: worker-favourable reading). The night-holiday turn 22:00-06:00 is a holiday turn of the festività it touches, measured on its whole length. Service over_half_shift (EUR 17.82) when the hours worked exceed half of the scheduled turn, half_shift_or_less (EUR 8.91) for at least two hours and at most half; under two hours no event. The night hours of the turn are a separate NightShiftEvent at EUR 2.74: the two indennità have distinct conditions and add up (worker-favourable reading). Signed 8 October 2020; Art. 4 starts effects on 9 October 2020.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verification_status": "verified",
+              "effective_from": "2020-10-09",
+              "review_id": "2026-12-07-ai-sanita-privata-aiop-aris-shift-allowances"
+            }
+          }
         }
       ],
       "hourly_base_provenance": {
@@ -2485,7 +3972,7 @@
           "section": "Art. 58, commi 1-2",
           "quote": "La paga di una giornata lavorativa è determinata sulla base di 1/26 delle sotto elencate competenze della retribuzione: - retribuzione come da relativa posizione; - retribuzione individuale di anzianità \"ad personam\"; - assegno \"ad personam\"; - indennità per mansioni superiori. L'importo della paga oraria è determinato dividendo la paga giornaliera, come sopra calcolata, per 6, ovvero per 6,33 per coloro che effettuano l'orario di lavoro di 38 ore."
         },
-        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL. Art. 58 lists the retribuzione di posizione, the RIA, the assegno ad personam and the indennità per mansioni superiori: the radiation risk allowance of art. 61(a) is not among them and stays out (hourly_base_excluded, review of 2026-12-07).",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -2499,7 +3986,7 @@
       }
     },
     "standby_rules": {
-      "in_tfr_base": false,
+      "in_tfr_base": true,
       "turn_hours": "12",
       "minimum_turn_hours": "4",
       "short_turn_premium": "0.10",
@@ -2527,16 +4014,16 @@
           "section": "Art. 4 (effective date); Art. 60 (on-call); Art. 73 (TFR elements)",
           "quote": "Gli effetti decorrono dal giorno successivo alla data di stipula, salvo che nel testo contrattuale non siano previste decorrenza diverse. | Detto servizio ha durata di 12 ore e dà diritto ad un compenso di 21,69 euro lorde per ogni 12 ore; qualora il turno di pronta disponibilità sia articolato in orari di minore durata, la predetta indennità viene corrisposta proporzionalmente alla durata stessa, maggiorata del 10%; l'articolazione del turno di pronta disponibilità non può avere, comunque, durata inferiore alle 4 ore. | Ai sensi dell'art. 2120, comma 2, cod. civ., le voci che rientrano nel t.f.r. sono le seguenti: - retribuzione come da posizione economica; - retribuzione individuale di anzianità ad personam; - elemento aggiuntivo di retribuzione (EADR) fino al 30 giugno 2020; - indennità per mansioni superiori; - indennità di coordinamento non revocabile; - superminimi; - assegni ad personam; - indennità specifiche; - indennità professionali; - premio di incentivazione; - tredicesima mensilità; - indennità sostitutiva del preavviso."
         },
-        "transformation": "One event per turn: 12 hours pays EUR 21.69; 4 to less than 12 hours pays 21.69 * hours / 12 * 1.10. Calls require a separate work event. Signed 8 October 2020; Art. 4 starts effects on 9 October 2020. Art. 73 lists TFR elements under Art. 2120(2) but does not name pronta disponibilità; in_tfr_base=false is a provisional modelling choice, not a verified exclusion (specific or professional indemnities could require interpretation).",
+        "transformation": "One event per turn: 12 hours pays EUR 21.69; 4 to less than 12 hours pays 21.69 * hours / 12 * 1.10. Calls are a separate work event (supplementary or overtime hours, art. 60). Signed 8 October 2020; Art. 4 starts effects on 9 October 2020. Art. 73 lists the TFR elements under Art. 2120(2) and does not name the pronta disponibilità: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): it is an indennità specifica of the list, in the TFR base. The compensatory rest of a turn on a rest day or festività and the eleven-hour rest after a call change no pay; the eight days a month are a limit 'di norma' that caps no payment.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-11-09T18:47:35Z",
-          "verified_at": "2026-11-09T18:47:35Z",
+          "verified_at": "2026-12-07T15:00:00Z",
           "verified_by": "claude-opus-5-5",
           "verification_status": "verified",
           "effective_from": "2020-10-09",
-          "review_id": "2026-11-09-ai-sanita-effective-eligibility"
+          "review_id": "2026-12-07-ai-sanita-privata-aiop-aris-shift-allowances"
         }
       }
     },
@@ -3091,6 +4578,33 @@
         ],
         "independence": "separate_model",
         "checked": [
+          "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-sanita-privata-aiop-aris-shift-allowances",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 30, 31, 60, 61(a)-(b), 66 and 73: holiday and Sunday turns, radiation risk, on-call TFR; the statutory IPCA note.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+            "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+          }
+        ],
+        "findings": [
+          "Art. 61(b) pp. 90-91: the indennità festiva of EUR 17.82 (more than half of the turn) or EUR 8.91 (at least two hours, at most half) per turn, one per festività; art. 30 p. 41 pays it on a Sunday worked by a worker resting on another day; art. 31 p. 42 gives a corresponding rest within four months, or the hours paid apart when it cannot be taken. Modelled as per-turn bands by service.",
+          "Art. 61(a) p. 90: radiation risk EUR 1,239.50 a year, fractioned by actual service, to radiation-protection category A and to the TSRM; art. 66 p. 96 leaves it out of the tredicesima; art. 73 p. 99 'indennità specifiche' puts it in the TFR. Modelled as a role allowance of 103.29 a month on every level.",
+          "Art. 60 p. 90: the pronta disponibilità enters the TFR base as an indennità specifica (maintainer decision of 2026-12-07, general criterion: worker-favourable reading); the previous non-TFR choice was unverified.",
+          "The statutory IPCA adjustment note cited a 'Decreto Lavoro 2026' with no official text: deleted by the maintainer's decision of 2026-12-07, to reopen only if a text appears."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands",
+          "levels.fixed_allowances",
+          "work_rules.standby_rules",
           "coverage.notes"
         ]
       }

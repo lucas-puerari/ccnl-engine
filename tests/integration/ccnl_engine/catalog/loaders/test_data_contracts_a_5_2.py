@@ -240,11 +240,13 @@ class TestLoadSanitaPrivataAiopAris:
         ccnl = load_ccnl("sanita-privata-aiop-aris")
         assert ccnl.parameters.hourly_divisor.value_at(date(2026, 1, 1)) == Decimal(156)
 
-    def test_sanita_privata_aiop_aris_no_fixed_allowances(self) -> None:
-        """Conglobated tabellare (Art. 55): no fixed allowances."""
+    def test_sanita_privata_aiop_aris_only_the_radiation_allowance(self) -> None:
+        """Conglobated tabellare (Art. 55): only the art. 61(a) role allowance."""
         ccnl = load_ccnl("sanita-privata-aiop-aris")
         for lv in ccnl.levels:
-            assert lv.fixed_allowances == ()
+            assert [(a.code, a.role) for a in lv.fixed_allowances] == [
+                ("IND_RISCHIO_RADIAZIONI", "radiation_risk")
+            ]
 
     def test_sanita_privata_aiop_aris_tax_sector(self) -> None:
         """Contract declares TERZIARIO tax sector."""

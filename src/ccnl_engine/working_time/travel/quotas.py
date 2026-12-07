@@ -209,7 +209,7 @@ def band_hours(event: TravelAllowanceEvent, rules: CcnlTravelAllowance) -> Decim
     Returns:
         The mission hours of a CCNL with mission-duration bands, else the
         hours away of the day; zero when unstated for a single band that
-        pays any hours.
+        pays any hours, or for a CCNL without bands.
 
     Raises:
         MissingRuleError: When the event does not state them.
@@ -218,7 +218,7 @@ def band_hours(event: TravelAllowanceEvent, rules: CcnlTravelAllowance) -> Decim
         _require(event, "distance_km", "the kilometres of the trip")
         return event.distance_km or _ZERO
     hours = event.mission_hours if rules.mission_duration else event.hours_away
-    if hours is None and rules.any_hours:
+    if hours is None and (rules.any_hours or not rules.bands):
         return _ZERO
     if hours is None:
         msg = (
