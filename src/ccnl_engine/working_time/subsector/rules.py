@@ -22,6 +22,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.compensation.ladder.rules import levels_for
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.working_time.overlap import rules as overlap
+from ccnl_engine.working_time.subsector.bands import band_applies, stated_subsector
 
 if TYPE_CHECKING:
     from ccnl_engine.absence.models import AbsenceRules
@@ -60,7 +61,8 @@ def _work_subsectors(rules: CCNLWorkRules) -> set[str]:
 
     Returns:
         The codes of the time bands, of the permits, of the sub-sector
-        rules and of the travel allowance.
+        rules and of the travel allowance, its own and those it is
+        replaced for.
     """
     supplements = rules.time_supplements
     bands: tuple[OvertimeBand | SupplementBand, ...] = (
@@ -77,7 +79,7 @@ def _work_subsectors(rules: CCNLWorkRules) -> set[str]:
     named.update(code for p in permits for h in p.annual_hours for code in h.subsectors)
     named.update(rules.subsector_rules)
     travel = rules.travel_allowance
-    named.update(() if travel is None else travel.subsectors)
+    named.update(() if travel is None else (*travel.subsectors, *travel.by_subsector))
     return named
 
 
@@ -132,7 +134,7 @@ def with_subsector(
         or not any(b.subsectors or b.categories for b in bands)
     ):
         return ccnl, False
-    stated, main = _stated(bands, subsector)
+    stated, main = stated_subsector(bands, subsector)
     if category is None and any(b.categories and stated in b.subsectors for b in bands):
         msg = (
             f"the overtime of sub-sector {stated!r} of {ccnl.meta.ccnl_id} "
@@ -147,10 +149,10 @@ def with_subsector(
             "hourly_base_provenance": sector_rule.hourly_minimum_provenance,
         }
     overtime = tuple(
-        b for b in supplements.overtime_bands if _applies(b, stated, category)
+        b for b in supplements.overtime_bands if band_applies(b, stated, category)
     )
     ordinary = tuple(
-        b for b in supplements.supplement_bands if _applies(b, stated, category)
+        b for b in supplements.supplement_bands if band_applies(b, stated, category)
     )
     supplements = supplements.model_copy(
         update={
@@ -162,39 +164,6 @@ def with_subsector(
     work = rules.model_copy(update={"time_supplements": supplements})
     unknown = bool(known) and not subsector and not main
     return ccnl.model_copy(update={"work_rules": work}), unknown
-
-
-def _stated(
-    bands: tuple[OvertimeBand | SupplementBand, ...], subsector: str | None
-) -> tuple[str | None, bool]:
-    """Return the sub-sector the run is priced with, and whether there is a main one.
-
-    A CCNL with rules of its own beside those of its sub-sectors has a main
-    sector: a run that states no sub-sector is of it, not of the first one.
-
-    Returns:
-        ``subsector`` when stated; else ``None`` for the main sector, or the
-        first sub-sector the bands name without one.
-    """
-    main = any(not b.subsectors for b in bands)
-    if subsector is not None or main:
-        return subsector, main
-    return next((b.subsectors[0] for b in bands if b.subsectors), None), main
-
-
-def _applies(
-    band: OvertimeBand | SupplementBand,
-    subsector: str | None,
-    category: WorkerCategory | None,
-) -> bool:
-    """Return whether ``band`` applies to the sub-sector and category.
-
-    Returns:
-        ``True`` when it names neither, or names the stated ones.
-    """
-    return (not band.subsectors or subsector in band.subsectors) and (
-        not band.categories or category in band.categories
-    )
 
 
 def _check_level(ccnl: CCNL, subsector: str | None, level_code: str | None) -> None:
