@@ -125,8 +125,8 @@ class PeriodCalculationRequest:
         meal_benefit_days: Verified eligible days for electronic meal vouchers,
             excluding absences; ``None`` is unknown. Not for paper vouchers.
         individual_elements: Pay agreed above the CCNL minimum.
-        hourly_pay_elements: Additional hourly remuneration elements, excluding
-            monthly elements already counted in monthly pay; ``None`` is unknown.
+        hourly_pay_elements: Additional hourly remuneration elements (permits,
+            a territorial extra rate), not monthly pay; ``None`` is unknown.
         commission_average: Average monthly commissions an extra month pays;
             ``commission_fixed_part`` the agreed fixed part.
         category: Worker category declared on the employment.  ``None``
