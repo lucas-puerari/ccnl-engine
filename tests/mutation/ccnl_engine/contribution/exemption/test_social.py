@@ -22,6 +22,7 @@ from ccnl_engine.contribution.exemption.inputs import MothersExemption
 from ccnl_engine.contribution.exemption.social import (
     SOCIAL_EMPLOYEE,
     SOCIAL_EMPLOYER,
+    ZERO_RELIEF,
     with_social_relief,
 )
 from ccnl_engine.contribution.results import ContributionBreakdown
@@ -114,8 +115,8 @@ def test_the_breakdown_is_unchanged_without_the_relief() -> None:
     breakdown = ContributionBreakdown(
         employee=Decimal("10.00"), employer=Decimal("30.00"), components=()
     )
-    assert with_social_relief(False, breakdown) is breakdown
-    cut = with_social_relief(True, breakdown)
+    assert with_social_relief(None, breakdown) is breakdown
+    cut = with_social_relief(ZERO_RELIEF, breakdown)
     assert (cut.employee, cut.employer) == (Decimal(0), Decimal(0))
     assert [c.amount for c in cut.components] == [Decimal("-10.00"), Decimal("-30.00")]
 
@@ -128,3 +129,48 @@ def test_no_additional_ivs_is_taken_from_the_tfr() -> None:
     assert relief.inputs["additional_ivs_deduction"] == 0
     assert plain.amount is not None
     assert relief.amount == plain.amount + Decimal("7.56")
+
+
+def _detainee(disadvantaged: bool | None = None) -> PeriodResult:
+    employment = Employment(
+        ccnl_id=_SLUG,
+        level_code="B",
+        seniority=new_hire(),
+        employment_period=EmploymentPeriod(date(2025, 1, 1)),
+        contract_type=Permanent(),
+        type_b_disadvantaged=disadvantaged,
+        type_b_detainee=True,
+    )
+    return regular_period(employment=employment, current_year=employment_only())
+
+
+def test_a_detainee_takes_95_percent_less_the_l_845_rate() -> None:
+    """D.M. 148/2014 art. 8, INPS circ. 27/2019: 95%, the 0.30% left out.
+
+    Base 1,511: employee 147.42 * 0.95 = 140.05, 7.37 left; employer
+    455.02 less 1,511 * 0.30% = 4.53 is 450.49, * 0.95 = 427.97, 27.05
+    left.  No 0.50% from the TFR: the cost falls by 427.97 - 7.56.
+    """
+    plain = _run(None)
+    result = _detainee()
+    assert (
+        result.contribution_breakdown.employee,
+        result.contribution_breakdown.employer,
+    ) == (Decimal("7.37"), Decimal("27.05"))
+    assert (_cut(result, SOCIAL_EMPLOYEE), _cut(result, SOCIAL_EMPLOYER)) == (
+        Decimal("140.05"),
+        Decimal("427.97"),
+    )
+    assert result.period_employer_cost == (
+        plain.period_employer_cost - Decimal("427.97") + Decimal("7.56")
+    )
+    (decision,) = [
+        d for d in result.decisions if d.reason_code == "social_coop_relief_applied"
+    ]
+    assert decision.rule == "dm-148-2014-art8"
+
+
+def test_a_detainee_is_not_also_disadvantaged() -> None:
+    """C. 3 zeroes all 'con l'eccezione delle persone di cui al comma 3-bis'."""
+    with pytest.raises(InvalidInputError, match=r"excludes the persons of c\. 3-bis"):
+        _detainee(disadvantaged=True)

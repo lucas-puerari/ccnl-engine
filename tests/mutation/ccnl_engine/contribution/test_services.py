@@ -118,7 +118,7 @@ def _tfr_inp(public: PublicEndOfService | None = None) -> Any:  # noqa: ANN401
         pension=None,
         tfr_treasury_fund=False,
         contract_type=Permanent(),
-        social_relief=False,
+        social_relief=None,
     )
 
 
