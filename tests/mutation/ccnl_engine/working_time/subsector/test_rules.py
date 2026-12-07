@@ -20,7 +20,13 @@ _ART = load_ccnl("tessile-moda-artigianato-confartigianato")
 
 def test_the_subsectors_of_the_levels_are_accepted() -> None:
     """The sub-sectors of the levels join those of the pay tables."""
-    assert subsectors_of(_PMI) == {"calzature", "pelli_cuoio", "occhiali", "giocattoli"}
+    assert subsectors_of(_PMI) == {
+        "calzature",
+        "pelli_cuoio",
+        "occhiali",
+        "giocattoli",
+        "penne",
+    }
     assert subsectors_of(_ART) == {"chimica", "ceramica"}
 
 

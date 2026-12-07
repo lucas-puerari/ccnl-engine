@@ -20,8 +20,13 @@ from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.inputs import SeniorityFact, SeniorityPromotion, SenioritySource
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.run.types import PeriodId
+from tests.integration.ccnl_engine.period.degraded import (
+    DEGRADED,
+    without_daily_quota,
+)
 
 if TYPE_CHECKING:
+    from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.period.requests import PeriodCalculationRequest
 
 _SHARE = Decimal(1) / Decimal(3)
@@ -92,7 +97,7 @@ def test_a_month_without_an_employment_period_is_the_calendar_month() -> None:
     ("ccnl", "reason"),
     [
         (
-            "tessile-pmi-uniontessile",
+            DEGRADED,
             "the CCNL sets no daily quota whose payable days split the month",
         ),
         (
@@ -117,7 +122,7 @@ def test_the_rejection_names_the_promotion(ccnl: str, reason: str) -> None:
         ),
     )
     with pytest.raises(InvalidInputError) as error:
-        month_change(request, load_ccnl(ccnl), RunKind.REGULAR)
+        month_change(request, _loaded(ccnl), RunKind.REGULAR)
     assert str(error.value).endswith(
         f"a change of level inside the month of the run cannot be paid: {reason}"
     )
@@ -125,3 +130,13 @@ def test_the_rejection_names_the_promotion(ccnl: str, reason: str) -> None:
         "SeniorityFact.promotion",
         "employment_change",
     )
+
+
+def _loaded(ccnl_id: str) -> CCNL:
+    """Return the bundled CCNL, without its daily quota when it is degraded.
+
+    Returns:
+        The CCNL with slug ``ccnl_id``.
+    """
+    ccnl = load_ccnl(ccnl_id)
+    return without_daily_quota(ccnl) if ccnl_id == DEGRADED else ccnl

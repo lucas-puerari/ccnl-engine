@@ -1701,9 +1701,9 @@
       "id": "parental_hourly_ccnl_rule",
       "capability": "parental_leave",
       "variant": "parental_hourly_ccnl_rule",
-      "summary": "A parental leave by the hour follows the national CCNL rule on the hours of a day of leave (art. 32 c. 1-bis D.Lgs. 151/2001, work_rules.parental_hourly), or without one the general criterion of art. 32 c. 1-ter: half the average daily hours a day, two such days a day of leave, no cumulation with the nursing rests on the same day (INPS circ. 152/2015 par. 2.1-2.2). The run records this limitation while the bundle does not record the rule of the CCNL; a company or territorial agreement is the fact local_hourly_agreement of the event.",
+      "summary": "A parental leave by the hour follows the national CCNL rule on the hours of a day of leave (art. 32 c. 1-bis D.Lgs. 151/2001, work_rules.parental_hourly), or without one the general criterion of art. 32 c. 1-ter: half the average daily hours a day, two such days a day of leave, no cumulation with the nursing rests on the same day (INPS circ. 152/2015 par. 2.1-2.2). Every bundled CCNL records its rule (the last, Tessile PMI Uniontessile, the accordo of 24 January 2020, PDF p. 13); the run records this limitation only for a CCNL without one. A company or territorial agreement is the fact local_hourly_agreement of the event.",
       "monetary_impact": "unknown",
-      "status": "open",
+      "status": "resolved",
       "rulesets": [
         "tessile-pmi-uniontessile"
       ],

@@ -31,13 +31,16 @@ from ccnl_engine.employment.fact.inputs import (
 )
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.run.models import PayrollRun, RunKind
+from tests.integration.ccnl_engine.period.degraded import (
+    DEGRADED,
+    without_daily_quota,
+)
 
 if TYPE_CHECKING:
     from ccnl_engine.period.requests import PeriodCalculationRequest
     from ccnl_engine.run.models import PayrollRunId
 
 _FEDERMECCANICA = "metalmeccanico-federmeccanica"
-_TESSILE_PMI = "tessile-pmi-uniontessile"
 _SANITA = "dirigenza-sanitaria-area-sanita-aran"
 _EDILIZIA = "edilizia-ance"
 _CHAIN = MonthlyPayChain(
@@ -177,7 +180,9 @@ def test_span_worth_a_month_keeps_the_monthly_pay() -> None:
 def test_ccnl_without_rule_pays_nothing_and_raises_an_issue() -> None:
     """Tessile PMI records no daily divisor: the month is undetermined."""
     proration = run_proration(
-        _request(date(2026, 3, 15)), load_ccnl(_TESSILE_PMI), RunKind.REGULAR
+        _request(date(2026, 3, 15)),
+        without_daily_quota(load_ccnl(DEGRADED)),
+        RunKind.REGULAR,
     )
     issue = proration.issue()
 

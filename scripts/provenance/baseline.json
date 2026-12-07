@@ -33,13 +33,6 @@
       "seniority_increments": "assumed",
       "work_rules.absence_rules": "assumed"
     },
-    "agreement/tessile-pmi-uniontessile.json": {
-      "additional_months[2024-04-01]": "assumed",
-      "employer_funds[FONDAPI].employee_min_rate[2026-01-01]": "assumed",
-      "employer_funds[FONDAPI].rate[2026-01-01]": "assumed",
-      "levels[8].fixed_allowances[IND_FUN]": "assumed",
-      "seniority_increments": "assumed"
-    },
     "contribution/2027/agricoltura.json": {
       "apprentice": "assumed",
       "inps": "assumed",
@@ -395,12 +388,6 @@
       "tessile-moda-artigianato-confartigianato/chimica_ceramica_level_rules",
       "tessile-moda-artigianato-confartigianato/chimica_ceramica_subsectors"
     ],
-    "agreement/tessile-pmi-uniontessile.json": [
-      "tessile-pmi-uniontessile/art_12_ter_top_up",
-      "tessile-pmi-uniontessile/egr_termination_before_june",
-      "tessile-pmi-uniontessile/level_8_function_allowance",
-      "tessile-pmi-uniontessile/other_subsectors_tables"
-    ],
     "agreement/trasporto-aereo-assaeroporti.json": [
       "trasporto-aereo-assaeroporti/art_g6_reclassification",
       "trasporto-aereo-assaeroporti/role_conditional_allowances",
@@ -426,7 +413,6 @@
       "vigilanza-privata-federdat-sf/ordinary_hours_premiums"
     ],
     "limitation/engine.json": [
-      "parental_hourly_ccnl_rule",
       "sickness_cumulation_window",
       "sunday_holiday_ccnl_clause"
     ]
