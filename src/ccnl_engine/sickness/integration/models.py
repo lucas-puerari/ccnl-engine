@@ -17,9 +17,13 @@ from ccnl_engine.sickness.comporto.models import (
     ProlongedComporto,
     check_windows,
 )
+from ccnl_engine.sickness.cumulation.exclusions import CountExclusions
 from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
 from ccnl_engine.sickness.holiday.models import SicknessHoliday
-from ccnl_engine.sickness.integration.band.models import SicknessDayBand
+from ccnl_engine.sickness.integration.band.models import (
+    SicknessDayBand,
+    SicknessSeniorityBand,
+)
 from ccnl_engine.sickness.integration.condition.models import (
     CarenzaByEvent,
     HospitalStayRule,
@@ -28,103 +32,10 @@ from ccnl_engine.sickness.integration.condition.models import (
 )
 from ccnl_engine.sickness.integration.hourly import HourlyEmployerIntegration
 from ccnl_engine.sickness.integration.share import FixedTermDailyShare
+from ccnl_engine.sickness.integration.tier import SicknessTier
 from ccnl_engine.sickness.short.models import ShortSicknessDeductions
 
 _ONE = Decimal(1)
-
-
-class SicknessTier(BaseModel):
-    """One month-gated sick-pay integration tier.
-
-    When the total sick days in the episode fall within
-    ``[month_from, month_until)`` calendar months (30 days each), the
-    ``integration_rate`` applies instead of ``full_pay_integration_rate``.
-    Tiers are evaluated in descending order of ``month_from``; the first
-    matching tier wins.  Use :attr:`SicknessRules.full_pay_integration_rate`
-    as the flat fallback when no tier matches or when cumulative context is
-    not available.
-
-    Attributes:
-        month_from: First month (1-indexed) in which this tier applies.
-        month_until: First month in which this tier no longer applies
-            (exclusive upper bound).  ``None`` means open-ended.
-        integration_rate: Target fraction of gross daily pay for this tier.
-    """
-
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    month_from: int = Field(ge=1)
-    month_until: int | None = Field(default=None, ge=2)
-    integration_rate: Decimal = Field(ge=Decimal(0), le=Decimal(1))
-
-
-class SicknessSeniorityBand(BaseModel):
-    """Sick-pay entitlement of the workers of one seniority band.
-
-    Attributes:
-        seniority_months_from: Completed months of seniority from which the
-            band applies; ``0`` for the first band.
-        full_pay_days: Calendar days of the treatment chain paid at
-            :attr:`SicknessRules.full_pay_integration_rate`; the later days
-            are paid at :attr:`SicknessCumulation.reduced_integration_rate`.
-        comporto_days: Calendar days of sickness within the window the job
-            is kept for (comporto breve); the days past it are outside what
-            the CCNL integrates.
-        window_months: Months of the window of the band, when the CCNL
-            counts each band over its own (Logistica Confetra art. 63 c. 8:
-            24 months up to 5 years of seniority, 30 above); ``None`` takes
-            :attr:`SicknessCumulation.window_years`.
-        window_days: Days of the window of the band, counted back from the
-            day, that day included, in place of months (Autostrade art. 21
-            c. 8: "nei 547 giorni continuativi precedenti").
-        pay_window_months: Months of the window the full and reduced pay
-            are counted over, shorter than the comporto's (Energia art. 47:
-            "5,5 mensilità nell'arco di 9 mesi consecutivi", comporto 9 mesi
-            in un anno); ``None`` counts them over the comporto window.
-        steps: Rates of the days of the count past the full-pay days, by
-            day of the count (PA comparti: 90% for the next 3 months, 50%
-            for the next 6); a day in no step takes
-            :attr:`SicknessCumulation.reduced_integration_rate`.
-        serious_comporto_days: Comporto of a serious illness the CCNL
-            extends (Concia art. 60 B: 2, 3, 4 months more), ``None``
-            when it does not.
-        serious_full_pay_days: Full-pay days within the same window when
-            the serious comporto applies (Poste Art. 41 II: 730).
-        single_comporto_days: Comporto of one illness and the relapses it
-            continues, shorter than the window's (Orafi art. 35: 183 of 274);
-            a serious illness reaches ``serious_comporto_days`` if longer.
-    """
-
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    seniority_months_from: int = Field(ge=0)
-    full_pay_days: int = Field(ge=1)
-    comporto_days: int = Field(ge=1)
-    serious_comporto_days: int | None = Field(default=None, ge=1)
-    serious_full_pay_days: int | None = Field(default=None, ge=1)
-    single_comporto_days: int | None = Field(default=None, ge=1)
-    window_months: int | None = Field(default=None, ge=1)
-    window_days: int | None = Field(default=None, ge=1)
-    pay_window_months: int | None = Field(default=None, ge=1)
-    steps: tuple[SicknessDayBand, ...] = ()
-
-    @model_validator(mode="after")
-    def _steps_after_full_pay(self) -> Self:
-        if any(step.day_from <= self.full_pay_days for step in self.steps):
-            msg = (
-                f"steps must start after the {self.full_pay_days} full-pay days; "
-                f"got {[step.day_from for step in self.steps]}"
-            )
-            raise ValueError(msg)
-        return self
-
-    def step_rate(self, count: int) -> Decimal | None:
-        """Return the rate of day ``count`` of the count, if a step holds it.
-
-        Returns:
-            The rate of the first step holding ``count``, ``None`` otherwise.
-        """
-        return next((s.integration_rate for s in self.steps if s.holds(count)), None)
 
 
 class SicknessCumulation(BaseModel):
@@ -156,6 +67,8 @@ class SicknessCumulation(BaseModel):
             CCNL says so.
         hospital_excluded_from_counts: Whether hospital days are excluded
             from both the rolling sick-pay count and the comporto count.
+        excluded_from_counts: The other absences both counts leave out, if
+            the CCNL says so (Esercizi cinematografici art. 64).
         fixed_term_comporto_days: Comporto of a fixed-term worker, when the
             CCNL caps it below the band's (Alimentari art. 47: 4 months).
         hospital_restart_day: Day of a hospital stay from which the
@@ -176,6 +89,9 @@ class SicknessCumulation(BaseModel):
             in place of the band's comporto, if the CCNL has one.
         chain_limits: What a comporto over the chain adds (ANIA artt. 44
             and 46), if anything.
+        working_days: Whether the counts are of working days, not of
+            calendar days (Unionchimica art. 45: "giorni 215 lavorativi");
+            the window stays of calendar days.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -189,6 +105,7 @@ class SicknessCumulation(BaseModel):
     serious_illness: SeriousIllnessRule | None = None
     hospital_comporto: HospitalComportoRule | None = None
     hospital_excluded_from_counts: bool = False
+    excluded_from_counts: CountExclusions | None = None
     hospital_restart_day: int | None = Field(default=None, ge=1)
     fixed_term_comporto_days: int | None = Field(default=None, ge=1)
     restart_after_full_pay_months: int | None = Field(default=None, ge=1)
@@ -197,6 +114,7 @@ class SicknessCumulation(BaseModel):
     comporto_over_chain: bool = False
     prolonged: ProlongedComporto | None = None
     chain_limits: ChainComporto | None = None
+    working_days: bool = False
 
     @model_validator(mode="after")
     def _chain_needs_reset(self) -> Self:
@@ -326,6 +244,9 @@ class SicknessRules(BaseModel):
             INPS indemnity it pays, in place of a target rate (Pubblici
             esercizi art. 250: 'una integrazione [...] pari al 28 per cento
             della retribuzione'); none when INPS pays nothing.
+        rate_of_integration: Whether a rate below the full pay is a share of
+            the integration up to the full pay, not of the pay (Esercizi
+            cinematografici art. 64: "il 50% della integrazione datoriale").
         annual_daily_share: Additional employer fraction of the contractual
             daily wage, including waiting days, if illness is recognized and
             exceeds ``daily_share_min_days``. The episode states the wage on
@@ -376,6 +297,7 @@ class SicknessRules(BaseModel):
     after_probation: bool = False
     permanent_only: bool = False
     employer_share: Decimal | None = Field(default=None, ge=0, le=1)
+    rate_of_integration: bool = False
     hourly_employer_integration: HourlyEmployerIntegration | None = None
     annual_daily_share: Decimal | None = Field(default=None, ge=0, le=1)
     daily_share_min_days: int | None = Field(default=None, ge=1)

@@ -172,7 +172,7 @@ def test_four_half_days_are_two_days_of_leave_at_80_percent() -> None:
 
 def test_without_an_hourly_base_the_hours_post_nothing() -> None:
     """Chimica PMI: the indemnity is paid, the hours are not deducted."""
-    result = _permit_run(_leave(2, 3), ccnl=("chimica-affini-pmi-unionchimica", "D"))
+    result = _permit_run(_leave(2, 3), ccnl=("edilizia-pmi-confapi-aniem", "1"))
 
     codes = {i.code for i in result.issues if i.capability == "parental_leave"}
     assert "parental_hours_underived" in codes

@@ -2032,7 +2032,8 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Require the worker's actual frozen monthly RIA balance as an individual element; without that fact, no historical amount can be inferred."
+          "remediation": "Resolved (review of 2026-12-07). Maintainer decision of 2026-12-07 (general criterion: rare cases through the closest existing input): the RIA frozen at 31 December 1993 (art. 56, AIOP PDF p. 125) is a historical balance of the worker, not a CCNL amount; the caller states it as IndividualElement(code='frozen_ria', absorbable=False, extra_months=True, tfr_relevant=True), which the engine adds to the daily and hourly base (art. 58), the thirteenth (art. 66) and the TFR base (art. 73). Art. 49 names the superminimi and the mansioni superiori as absorbable, not the RIA: the worker-favourable reading keeps it whole.",
+          "status": "resolved"
         },
         "provenance": {
           "status": "verified",
@@ -2128,7 +2129,8 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Caller must verify qualifying profile, scheduled service and stable monthly rotation before stating a rotation role; no automatic inference from night hours. The engine does not independently verify qualifying roles or stable rotation."
+          "remediation": "Resolved (review of 2026-12-07). Maintainer decision of 2026-12-07 (general criterion: rare cases through the closest existing input): the stable monthly rotation on three shifts (art. 61 c) 1, EUR 4.50 a day) or on morning and afternoon (art. 61 c) 4, EUR 2.06 a day, not cumulable) is a fact of the employer's roster, stated by the role of the worker; the CCNL sets no numeric threshold of rotation (AIOP PDF pp. 128-129).",
+          "status": "resolved"
         }
       },
       {
@@ -2141,7 +2143,8 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Verify the enterprise-level adoption and covered profiles before submitting on-call events; add qualifying facts if automated validation is needed."
+          "remediation": "Resolved (review of 2026-12-07). Maintainer decision of 2026-12-07 (general criterion: rare cases through the closest existing input): the adoption of the pronta disponibilità and the profiles it covers are set by the enterprise after the consultation of art. 8 (a verbale even without agreement, art. 60, AIOP PDF pp. 126-127); the turns the employer states are paid at the art. 60 rates, the reading favourable to the worker who served them.",
+          "status": "resolved"
         }
       }
     ]
@@ -2153,7 +2156,7 @@
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
     "verification_status": "unverified",
-    "source_hash": "bb2a32f7acfe8cbf332b77e3c066c31455c49b95cfdd1b83fd3ec12d2694f86d",
+    "source_hash": "3a5a3f68f6d3790289ac80bc09a75c2235ca25441ad165754a8e9c25df806c64",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3067,6 +3070,28 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.travel_allowance"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-sanita-privata-aiop-aris-completeness",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 56 frozen RIA, art. 61 c) rotating-shift roles and art. 60 adoption of the pronta disponibilità: what the caller states.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL%20AIOP%20PERSONALE%20NON%20MEDICO%20DIPENDENTE%202016-2018.pdf",
+            "sha256": "2c64c9254f52fcc19fe52b5eaf6ffac2aba949fa9434656b2a78bcc3c5aaaa2e"
+          }
+        ],
+        "findings": [
+          "The three amounts are facts of the worker or of the employer's roster the caller states; no CCNL amount is missing.",
+          "The statutory IPCA adjustment of the coverage note has no official text in four searches: left open and escalated."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes"
         ]
       }
     ]

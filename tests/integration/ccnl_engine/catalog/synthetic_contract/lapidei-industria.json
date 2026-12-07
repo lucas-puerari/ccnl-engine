@@ -85,12 +85,30 @@
       "expected_amount": "13.01"
     }
   ],
-  "apprenticeship_pct_checks": [
+  "apprenticeship_uc_checks": [
     {
-      "level_code": "F",
-      "track_name": "professionalizzante",
+      "level_code": "D",
+      "track_name": "professionalizzante_d",
+      "months_elapsed": 10,
+      "expected_levels_below": 1
+    },
+    {
+      "level_code": "C",
+      "track_name": "professionalizzante_c_as",
       "months_elapsed": 1,
-      "expected_pct": "1.00"
+      "expected_levels_below": 2
+    },
+    {
+      "level_code": "C",
+      "track_name": "professionalizzante_c_as",
+      "months_elapsed": 20,
+      "expected_levels_below": 1
+    },
+    {
+      "level_code": "C",
+      "track_name": "professionalizzante_c_as",
+      "months_elapsed": 31,
+      "expected_levels_below": 0
     }
   ]
 }

@@ -32,10 +32,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, bilateral_funds, seniority |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | sickness |
 
-4 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -43,7 +43,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 54 verified / 9 derived / 1 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 72 verified / 5 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-02-21 |
-| **Last review** | 2026-12-05 |
+| **Last review** | 2026-12-07 |
 | **Latest salary tranche** | 2027-03-01 |
 
 ## Review history
@@ -73,6 +73,7 @@ il quale è finalizzato il rela |
 | 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_seniority. | corrected | The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount). |
 | 2026-12-05 | claude-opus-5-5 (ai) | The trasferta basis from a pi proposal with its quote checked on the signed text. | corrected | The file had no travel allowance and no basis for its absence. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Whether the hours of the supplements are paid on top of the monthly pay, against the signed text. | corrected | 5 bands had no hours_paid_apart. |
+| 2026-12-07 | claude-opus-5-5 (ai) | Operai and impiegati of the cooperative text: the hourly pay of the operai with the 4.95% and the 18.5% Cassa Edile accrual, the monthly payments by category, the hourly base, the overtime and supplement bands by category, the absence days, the APE and the premio fedeltà, against the signed 2000 text and the 2008 renewal. | corrected | additional_months was an assumed 13 for every worker: the impiegati are owed 14 (Art. 96 tredicesima, Art. 97 premio annuo), the operai 12 with the ferie and the gratifica natalizia in the 18.5% of Art. 58.<br>The operai were paid by the month without the 4.95% riposi annui (Art. 46 bis) and the 18.5% Cassa Edile accrual (Art. 58, net 14.2% of Allegato C): now paid by the hour like edilizia-ance.<br>The overtime bands rested on a secondary web page and the supplement bands on corrupted OCR quotes scoped to levels 1-4, which pay the operai rates to the impiegati of those levels: the bands are now by category, the operai rates of Art. 59 (2008, read from the page image) and the impiegati rates of Art. 90 (night 34%, night overtime 47%, shift 11%).<br>The APE and the provincial Cassa Edile contributions are territorial funds the employer states; the premio fedeltà of Art. 98 is a 1982 cohort the employer states as a bonus (maintainer decision of 2026-12-07 (general criterion: closest existing input for a rare case)). |
 
 ## Salary table
 
@@ -119,26 +120,12 @@ percentage: 1.00
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
-!!! warning "edilizia-cooperative-ancpl/operai_seniority_ape · seniority · impact yes · open"
-    SENIORITY: Art. 83 (CCNL text 2000, p. 89) gives the scatti to 'l'impiegato' only (levels 2 to 8, 5 biennial scatti); the operai accrue the Anzianità professionale edile of Art. 69 (p. 78) through the Cassa Edile instead, paid out of a contribution 'a carico dei datori di lavoro, la cui misura sarà stabilita [...] con accordo tra le Organizzazioni territoriali'. The engine pays no scatti to a worker stated as operaio (seniority excluded_categories); the territorial APE contribution is not modelled, and a run of levels 1-4 that does not state the category still pays the impiegato scatti.
+!!! warning "edilizia-cooperative-ancpl/cassa_edile_sickness_accrual · sickness · impact yes · open"
+    CASSA EDILE DURING SICKNESS AND INJURY (Art. 58, p. 63; Allegato C, p. 104): the 18.5% keeps accruing during sickness and injury within the comporto, on the normal hours of the site ('La percentuale spetta all'operaio anche durante l'assenza dal lavoro per malattia anche professionale o per infortunio sul lavoro nei limiti della conservazione del posto'), 18.5% gross and 14.2% net for sickness, 7.4% and 5.7% on injury days 4-90, 4.6% and 3.6% from day 91. The engine computes the percentages on PeriodFacts.ordinary_hours_worked and the holiday hours only: the sick and injury days of an operaio accrue nothing.
 
-    **Applies when:** a fact the request cannot express: never recorded on a run.
+    **Applies when:** `sickness` applies; category in operaio.
 
-    **Remediation:** Add the territorial APE contribution of the province (Cassa Edile) as an employer cost.
-
-!!! warning "edilizia-cooperative-ancpl/cassa_edile_accruals_missing · bilateral_funds · impact yes · open"
-    CASSA EDILE: for blue-collar workers, holidays (8.5%) and Christmas bonus (10%) accrue through the Cassa Edile system. The employer_cost_annual underestimates by ~18.5% of gross for blue-collar workers.
-
-    **Applies when:** `bilateral_funds` applies; level in 1, 2, 3, 4.
-
-    **Remediation:** Model the operai with 12 monthly payments and the 18.5% Cassa Edile accrual (plus the provincial Cassa Edile contribution), as edilizia-ance does, then remove this limitation.
-
-!!! warning "edilizia-cooperative-ancpl/cooperative_legacy_loyalty · base_salary · impact yes · open"
-    The 2000 text, Art. 98 (PDF p. 97), preserves an annual one-month award for clerical employees with 20 years of actual uninterrupted service at the same company or group by 30 April 1982 (hired no later than 30 April 1962). A worker still employed in 2026 could belong to this cohort; the rule cannot be dismissed solely for age. The award uses Art. 80 items 1–14 at their 30 April 1982 values and pays whole-month fractions on non-disciplinary departure. Continued force in the current agreement is not established by the cached 2000 text. The missing calculation is cohort eligibility, worker-specific frozen pay and annual/departure payment; current salary cannot replace the frozen base.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Confirm continued force against the current agreement; for qualifying clerical workers supply the 30 April 1982 Art. 80 items 1–14 pay base and implement annual anniversary payment and whole-month pro rata on non-disciplinary departure.
+    **Remediation:** Accrue the Art. 58 percentage on the normal hours of the sick and injury days within the comporto, at the Allegato C rates.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -304,13 +291,19 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     10 LEVELS: 1-8 plus 7Q and 8Q (quadri). Levels 7Q/8Q share paga base with 7/8 but add Indennita' di Funzione = EUR 170.00/month (fixed, not varying by tranche).
     
-    ADDITIONAL_MONTHS: 13 (Christmas bonus). The cooperative sector has a gratifica feriale component administered through the Cassa Edile (~8.5% of gross), not modelled. Engine uses 13 months consistent with the edilizia framework (review of 2026-10-30)
+    SENIORITY: Art. 83 (CCNL text 2000, p. 89) gives the scatti to 'l'impiegato' only (levels 2 to 8, 5 biennial scatti); the operai accrue the Anzianità professionale edile of Art. 69 (p. 78) through the Cassa Edile, paid out of a contribution 'a carico dei datori di lavoro, la cui misura sarà stabilita [...] con accordo tra le Organizzazioni territoriali'. The engine pays no scatti to a worker stated as operaio (seniority excluded_categories). The APE contribution is an employer contribution to the provincial Cassa Edile at the rate of the territorial agreement: a territorial fund the employer states with BilateralFundEvent (bilateral_funds), like the other provincial Cassa Edile contributions; the bundle holds no cooperative territorial agreement. A run of levels 1-4 that does not state the category pays the impiegato scatti.
     
-    INPS: reuses 2026-edilizia.json (proxy rates). Cassa Edile contribution (~18.5%) is separate and not included.
+    ADDITIONAL_MONTHS: the impiegati and quadri are paid 14 months, the tredicesima of Art. 96 (by 20 December) and the premio annuo of Art. 97 (1 July to 30 June, paid on 30 June); the operai 12, their ferie and gratifica natalizia being the 18.5% accrued with the Cassa Edile (Art. 58). A run that states no category is paid as an impiegato.
+    
+    CASSA EDILE: the operai are paid by the hour (Art. 51: the monthly elements over 173 times PeriodFacts.ordinary_hours_worked) with the 4.95% riposi annui of Art. 46 bis in cash and the 18.5% of Art. 58 (8.50% ferie, 10% gratifica natalizia) as a gross earning accrued with the Cassa Edile, 14.2% of the base withheld from the net pay (Allegato C); both on the Art. 64 point 3 elements of the ordinary hours and of the 8 hours of each holiday of Art. 57 point 3. The provincial Cassa Edile contribution (Art. 73) and the APE contribution are set by the territorial agreements: the employer states them with BilateralFundEvent.
+    
+    INPS: reuses 2026-edilizia.json. The 18.5% Cassa Edile accrual of the operai is in the INPS base (parameters.hourly_pay); the provincial Cassa Edile contributions are stated by the employer.
     
     APPRENTICESHIP: single standard percentage track (Art. 92 CCNL), destination levels 2-8 (level 1 and Q levels excluded). Schedule: 72%/72%/78%/78%/85%/90% over 36 months then 100%. Same framework as jointly-renewed ANCE-cooperative CCNL.
     
     T3 INCREASES (01/03/2027) DERIVED: the studiocani.com source confirms T1 and T2 values; T3 amounts are computed from the parametro structure (L1=+50, L2=+57, L3=+63.50, L4=+68.25, L5=+76.50, L6=+90, L7=+105, L8=+125) — same as T2 amounts per the 3-tranche renewal.
+    
+    PREMIO FEDELTÀ: Art. 98 (CCNL text 2000, p. 97) keeps 'ad personam' an annual month, on the Art. 80 items 1-14 at their values of 30 April 1982, for the impiegati who by then had 20 years of uninterrupted service with the same company or group (hired by 30 April 1962), with twelfths on a non-disciplinary termination. A rare historical cohort: the employer states the award as a BonusEvent in the month of the hiring anniversary, from the frozen 1982 base of its records (maintainer decision of 2026-12-07 (general criterion: closest existing input for a rare case)).
     
     APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount).
     

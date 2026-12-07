@@ -184,6 +184,28 @@ def test_a_fixed_term_above_the_daily_ceiling_pays_the_net(
     assert not limitations & _CLOSED
 
 
+def test_cinema_exhibition_fixed_terms_owe_the_regime() -> None:
+    """Esercizi cinematografici: FPLS sector, every fixed term + 1% + 1.10%.
+
+    Level 3, November 2026: the gross 1,405.55 + the Sunday quota of 1
+    November 54.06 is below the FPLS minimum 58.13 x 26 = 1,511.38, whole
+    euro 1,511.  Worker 1,511 x 9.75667% = 147.42; permanent 1,511 x 39.87%
+    = 602.44 - 147.42 = 455.02; fixed term 1,511 x 41.97% = 634.17 - 147.42
+    = 486.75.
+    """
+    case = _Case(
+        ccnl_id="esercizi-cinematografici-anec",
+        level="3",
+        category=None,
+        subsector=None,
+    )
+    permanent = _run(case, Permanent())
+    fixed = _run(case, _fixed())
+    assert permanent[:2] == (Decimal("455.02"), Decimal("147.42"))
+    assert fixed[:2] == (Decimal("486.75"), Decimal("147.42"))
+    assert "fpls_rates_approximated" not in fixed[2]
+
+
 @pytest.mark.parametrize(
     ("ccnl_id", "contract", "employer", "employee"),
     [

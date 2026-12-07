@@ -30,8 +30,8 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, inps_employer, maternity_leave, shift_work, workplace_injury |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
 6 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 54 verified / 5 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 63 verified / 5 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-07-28 |
-| **Last review** | 2026-12-04 |
+| **Last review** | 2026-12-07 |
 | **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
@@ -78,6 +78,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | The clause on the fraction of a month of the extra-month ratei, located in the cited file by sha256. | corrected | Sourced: parameters.accrual_rule. |
 | 2026-11-28 | claude-opus-5-5 (ai) | The holiday clauses of sickness, injury and maternity against L. 260/1949 as amended by L. 151/2025: open or closed list of festività. | corrected | 4 October covered from 2026 by 4 holiday clauses that name the festività without a closed list. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: bands[0:day_shift], none.night_work; night shift band at the same 15% of art. 111 lett. a.<br>Travel: art. 138 diaria at twice the daily pay over 26, a third less without overnight, 10% less for long missions and habitual travel.<br>Art. 111 lett. b (25% for a fixed night or holiday shift) declared as a limitation: no fact for it. |
+| 2026-12-07 | claude-opus-5-5 (ai) | Art. 147 injury integration, art. 157 holidays in maternity and optional leave, art. 111 lett. b fixed-shift allowance, title XXIII conditional allowances and the INPS sector of the employers. | corrected | Art. 147 integration from the fourth day read as 100% (worker-favourable).<br>The art. 111 lett. b 25% allowance was missing.<br>Software production and data processing are INPS industria (CSC 10635): the employer states its sector. |
 
 ## Salary table
 
@@ -126,47 +127,47 @@ under-level: `1`
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
-!!! warning "ced-assoced/conditional_allowances_title_xxiii · base_salary · impact yes · open"
+!!! note "ced-assoced/conditional_allowances_title_xxiii · base_salary · impact yes · resolved"
     Title XXIII: the daily meal benefit (Art. 179) is valued only when the caller supplies verified eligible days; the caller must check the absence of a canteen and a lunch break or split shift. Only caller-confirmed electronic vouchers are posted as exempt welfare; paper vouchers (different tax limits) remain unmodelled. The municipal public-transport subscription cost (Art. 180) and the episodic custody or transport of valuables above EUR 250 (Art. 181) remain unmodelled. Art. 177 was a conditional April 2025 one-off payment, not a Title XXIII allowance; it was repealed from September 2025.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** For paper meal vouchers establish taxable value and treatment. For Art. 180 supply the actual municipal-only monthly public-transport subscription cost and verify the employer's limited-traffic-zone address. For Art. 181 supply each non-continuous custody/transport assignment and delivered value above EUR 250; establish its wage and TFR treatment before posting. Do not recur the repealed Art. 177 April 2025 one-off.
+    **Remediation:** Resolved (review of 2026-12-07). Maintainer decision of 2026-12-07 (general criterion: rare cases through the closest existing input): the amounts are facts of the employer, stated as events: a paper meal voucher as WelfareEvent for the exempt EUR 4 a day and BonusEvent for the rest; the municipal public-transport pass of art. 180 at its actual cost as WelfareEvent when the employer buys it (art. 51 c. 2 lett. d-bis TUIR), as BonusEvent when paid in cash; the art. 181 custody or transport of valuables above EUR 250 as BonusEvent of 0.1% of the delivered value. Art. 177 is not recurring.
 
-!!! warning "ced-assoced/terziario_inps_rates_unverified · inps_employer · impact unknown · open"
-    INPS terziario rates reused from 2026-terziario.json (same sector as H016). Verify against annual INPS circular for exact H601 sub-sector rate.
+!!! note "ced-assoced/terziario_inps_rates_unverified · inps_employer · impact unknown · resolved"
+    INPS SECTOR OF THE EMPLOYER: INPS classifies an employer by the activity it carries out (art. 49 L. 88/1989), not by the CCNL it applies. The Manuale di classificazione dei datori di lavoro of 2021 (annex 1 to INPS message 2185/2021) gives 62.01.00 Produzione di software CSC 10635 (industria) or 40635 (artigianato) and 63.11.11 / 63.11.19 Elaborazione elettronica di dati CSC 10635 (PDF pp. 218-219), 62.02.00 consulenza, 62.03.00 housing, 62.09 and 63.11.20 / 63.11.30 CSC 70708 (terziario, pp. 219-220). meta.inps_sectors lists terziario, industria and artigianato and EmployerProfile.inps_sector chooses; without it the run reads the terziario and has a missing_fact inps_sector blocker.
 
     **Applies when:** `inps_employer` applies.
 
-    **Remediation:** Verify the H601 sub-sector INPS rate against the annual INPS circular.
+    **Remediation:** Resolved (review of 2026-12-07): the H601 code names the contract, not an INPS class; the employer's class comes from its activity (INPS manual of 2021, sha256 ad8704fb..., pp. 218-220), and each sector reads the statutory rates of its contribution file.
 
-!!! warning "ced-assoced/maternity_holiday_scope · maternity_leave · impact yes · open"
-    Art. 157 (p. 102) covers holidays during compulsory and optional absence. A Sunday holiday is paid by its own quota rather than topped up; 4 October is covered from 2026 as a holiday by law (decision of 2026-11-17). Optional leave without an INPS indemnity is not topped up.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Resolve the Sunday holiday's separate quota and whether unindemnified optional leave qualifies.
-
-!!! warning "ced-assoced/injury_rate_text_conflict · workplace_injury · impact yes · open"
-    Art. 147 prints 75% (cento per cento) for ordinary injury integration after the waiting period. The numerical 75% is encoded; the contradictory words could indicate a 100% intended rate. Confirm with the signatories before using this target as definitive.
+!!! note "ced-assoced/maternity_holiday_scope · maternity_leave · impact yes · resolved"
+    Art. 157 (p. 102): every holiday of the compulsory and optional leave, Sundays included, is topped up to one daily quota; the art. 116 further quota of a listed holiday on a Sunday is paid apart; an optional-leave day INPS does not indemnify is topped up from zero; 4 October is covered from 2026 as a holiday by law (decision of 2026-11-17).
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Obtain an authoritative clarification of the conflicting percentage in Art. 147.
+    **Remediation:** Resolved (review of 2026-12-07): Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): includes_sundays on the compulsory and optional leave targets; the optional leave tops up a day with INPS rate zero.
 
-!!! warning "ced-assoced/shift_allowances · shift_work · impact yes · open"
-    SHIFT WORK (Title XI, Art. 111): in the CED with long, very long or h24 hours, 15% of the de facto hourly quota for the hours in shifts outside the normal schedule, and an allowance of 25% of the de facto pay for a fixed night or holiday shift. Not modelled.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Model the Art. 111 shift premiums (15% of the hourly quota, 25% allowance for fixed night or holiday shifts).
-
-!!! warning "ced-assoced/fixed_night_shift_allowance · shift_work · impact yes · open"
-    FIXED NIGHT OR HOLIDAY SHIFT (Art. 111 lett. b, PDF p. 84): 'b) per i soli lavoratori che svolgono la propria prestazione lavorativa a turno fisso notturno e/o festivo (per festivo si intendono le domeniche e le festività di cui all’articolo 116), un’indennità pari al 25% della retribuzione di fatto di cui all’articolo 168.' The engine has no fact for a worker on a fixed night or holiday shift and does not pay the 25%.
+!!! note "ced-assoced/injury_rate_text_conflict · workplace_injury · impact yes · resolved"
+    Art. 147 prints '75% (cento per cento)' for the injury integration from the fourth day; the bundle applies 100% (worker-favourable reading of 2026-12-07).
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Pay 25% of the monthly retribuzione di fatto to a worker on a fixed night or holiday shift, from a fact of the employment.
+    **Remediation:** Resolved (review of 2026-12-07): Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading), the words '(cento per cento)'; no signed rectification was found (art. 147 of 2022, p. 97; art. 87 of 2015, p. 41).
+
+!!! note "ced-assoced/shift_allowances · shift_work · impact yes · resolved"
+    SHIFT WORK (Title XI, art. 111): the 15% of the hourly retribuzione di fatto on the shift hours outside the normal schedule (lett. a) is paid by the day_shift and night_shift bands; the 25% of the monthly retribuzione di fatto to a worker on a fixed night and/or holiday shift (lett. b) by the TURNO_FISSO_NOTTURNO_FESTIVO allowance of the role turno_fisso_notturno_festivo.
+
+    **Applies when:** a fact the request cannot express: never recorded on a run.
+
+    **Remediation:** Resolved (review of 2026-12-07): the 15% bands of lett. a and the 25% role allowance of lett. b are modelled; the employer states the role of a worker assigned to a fixed night or holiday shift.
+
+!!! note "ced-assoced/fixed_night_shift_allowance · shift_work · impact yes · resolved"
+    SHIFT WORK (Title XI, art. 111): the 15% of the hourly retribuzione di fatto on the shift hours outside the normal schedule (lett. a) is paid by the day_shift and night_shift bands; the 25% of the monthly retribuzione di fatto to a worker on a fixed night and/or holiday shift (lett. b) by the TURNO_FISSO_NOTTURNO_FESTIVO allowance of the role turno_fisso_notturno_festivo.
+
+    **Applies when:** a fact the request cannot express: never recorded on a run.
+
+    **Remediation:** Resolved (review of 2026-12-07): the 15% bands of lett. a and the 25% role allowance of lett. b are modelled; the employer states the role of a worker assigned to a fixed night or holiday shift.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.

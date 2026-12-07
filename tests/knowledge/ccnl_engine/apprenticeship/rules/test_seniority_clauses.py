@@ -2,10 +2,11 @@
 
 Portieri artt. 126-128 c. 3 ("L'eventuale periodo di apprendistato non sarà
 considerato utile agli effetti degli scatti"), Servizi postali (apprentice
-pay of tabellare, contingenza and EDR only) and Lapidei (agreement of 15
-March 2006: "esclusi gli scatti di anzianità") pay no increment; Sistemazioni
+pay of tabellare, contingenza and EDR only) pay no increment; Sistemazioni
 idraulico-forestali impiegati art. 7 and Cooperative agricole art. 24 give
-the apprentice the treatment of the permanent staff, increments included.
+the apprentice the treatment of the permanent staff, increments included,
+and Lapidei (renewal of 3 May 2013) the treatment of the entry level, the
+2006 exclusion of the scatti struck.
 """
 
 from __future__ import annotations
@@ -19,9 +20,12 @@ from ccnl_engine.catalog.loaders import load_ccnl
 _NONE = [
     "portieri-fabbricati-confedilizia",
     "servizi-postali-appalto-fise",
+]
+_LEVEL = [
+    "sistemazioni-idraulico-forestali-impiegati",
+    "cooperative-consorzi-agricoli",
     "lapidei-industria",
 ]
-_LEVEL = ["sistemazioni-idraulico-forestali-impiegati", "cooperative-consorzi-agricoli"]
 
 
 @pytest.mark.parametrize("slug", _NONE)

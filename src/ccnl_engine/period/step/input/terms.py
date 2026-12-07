@@ -5,6 +5,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 from ccnl_engine.variable_pay.travel.terms import TravelTerms
 from ccnl_engine.working_time.availability.handlers import AvailabilityTerms
 from ccnl_engine.working_time.hourly.components import cash_pay, components
@@ -41,6 +42,7 @@ def travel_terms(ctx: RunContext) -> TravelTerms:
         parts,
         ctx.request.employer.subsector,
         hourly_terms(ctx),
+        tuple(e for e in ctx.request.events if isinstance(e, TravelAllowanceEvent)),
     )
 
 
