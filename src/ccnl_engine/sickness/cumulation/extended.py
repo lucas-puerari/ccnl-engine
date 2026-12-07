@@ -10,6 +10,7 @@ band and :class:`~ccnl_engine.sickness.comporto.disability.DisabilityExtension`
 from __future__ import annotations
 
 from dataclasses import replace
+from datetime import timedelta
 from typing import TYPE_CHECKING
 
 from ccnl_engine.sickness.cumulation.pay_count import (
@@ -75,11 +76,17 @@ def full_pay_days(treatment: CumulativeTreatment) -> int:
 
     Returns:
         The larger of the band's and, when the history reaches the comporto
-        prolungato, of its band.
+        prolungato and the illness passes the comporto breve by its last
+        day, of its band (art. 55: "Nell'ipotesi in cui il superamento dei
+        suddetti periodi [...] fosse determinato da un evento morboso
+        continuativo", the pay settled "al termine del periodo").
     """
     base = treatment.band.full_pay_days
     rule = treatment.cumulation.prolonged
     if rule is None or not treatment.prolonged_limit():
+        return base
+    ended = treatment.episode.ended_on
+    if treatment.comporto_count(ended) <= treatment.band.comporto_days:
         return base
     full = rule.full_pay_of(_months(treatment, treatment.episode.started_on))
     return base if full is None else max(base, full)
@@ -88,16 +95,22 @@ def full_pay_days(treatment: CumulativeTreatment) -> int:
 def _extension(treatment: CumulativeTreatment, day: date) -> bool:
     """Whether ``day`` is past the comporto and within the disability days.
 
+    The comporto was passed on the first day counted past it, ``day`` less
+    the days counted past it since; the days added are those of that day.
+
     Returns:
         ``True`` when the comporto count passes the comporto by at most the
-        days the disability adds on ``day``.
+        days the disability adds on the day it was passed.
     """
     rule = treatment.cumulation.disability
     if rule is None:
         return False
     count, limit = treatment.comporto_count(day), treatment.comporto_limit()
-    extra = rule.extra_days(_months(treatment, day), day)
-    return limit < count <= limit + extra
+    if count <= limit:
+        return False
+    passed = day - timedelta(days=count - limit - 1)
+    extra = rule.extra_days(_months(treatment, passed), passed)
+    return count <= limit + extra
 
 
 def disability_day(

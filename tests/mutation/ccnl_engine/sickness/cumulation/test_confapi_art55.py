@@ -255,3 +255,52 @@ def test_disability_bands_must_start_at_zero_and_increase() -> None:
     ):
         with pytest.raises(ValueError, match="disability bands"):
             DisabilityExtension.model_validate({**data, "bands": bands})
+
+
+@pytest.mark.parametrize(
+    ("nth", "rate"), [(60, Decimal(1)), (120, Decimal(1)), (121, _HALF)]
+)
+def test_an_illness_within_the_breve_keeps_the_ordinary_pay(
+    nth: int, rate: Decimal
+) -> None:
+    """130 days never pass the breve of 180: 60 full-pay days, not 90.
+
+    The 60 days left out of the pay count make day 120 count 60 (full) and
+    day 121 count 61 (half).
+    """
+    treatment = _treatment(_ep("e", _START, 130), _worker())
+    assert _day(treatment, nth) == (False, rate)
+
+
+def test_the_disability_days_of_a_comporto_passed_before_the_renewal() -> None:
+    """Over 6 years, passed on 20 May 2026 (day 541): no days added in June."""
+    start = date(2024, 11, 26)
+    worker = SicknessWorker(
+        seniority=SeniorityFact(80, start, SenioritySource.PAYSLIP), disabled=True
+    )
+    treatment = _treatment(_ep("e", start, 620), worker)
+    assert start + timedelta(days=540) == date(2026, 5, 20)
+    assert _day(treatment, 560)[0] is True
+
+
+def test_the_carenza_rate_of_a_disability_day_is_its_rate() -> None:
+    """Day 280 of a disabled worker: the carenza rate is the 50% too."""
+    treatment = _treatment(_ep("e", _START, 320), _worker(disabled=True))
+    day = _START + timedelta(days=279)
+    assert treatment.day(280, day).carenza_rate == _HALF
+
+
+def test_an_unstated_seniority_takes_the_first_band() -> None:
+    """Without seniority: prolungato 270, so day 271 is past it."""
+    treatment = _treatment(_ep("e", _START, 300), SicknessWorker())
+    assert _day(treatment, 270)[0] is False
+    assert _day(treatment, 271)[0] is True
+
+
+def test_a_short_absence_outside_the_window_is_not_ranked() -> None:
+    """Nine absences of 3 days, the first outside the window: only 3 doubled."""
+    episodes = [
+        _ep(f"s{i}", date(2025, 1, 1) + timedelta(days=30 * i), 3) for i in range(9)
+    ]
+    window = (date(2025, 1, 10), date(2026, 1, 1))
+    assert doubled_short_days(_pay_count(), episodes, window) == 3
