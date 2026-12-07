@@ -15,7 +15,9 @@ from ccnl_engine.balance.obligation.models import (
 )
 from ccnl_engine.compensation.fixed_term.rules import overtime_tfr
 from ccnl_engine.compensation.hourly.inclusive import inclusive_tfr_excluded
+from ccnl_engine.compensation.hourly.supplementary.rules import supplementary_tfr
 from ccnl_engine.compensation.meal.services import meal_benefit
+from ccnl_engine.compensation.meal.site.rules import site_meal_exempt
 from ccnl_engine.contribution.additional_ivs.services import (
     additional_ivs_position,
 )
@@ -201,6 +203,7 @@ def amounts_input(
     """
     request, contract, fiscal_year = ctx.request, ctx.contract, ctx.fiscal_year
     trattamento, ulteriore = _recovery_plans(ctx, fiscal_year)
+    exempt = site_meal_exempt(ctx)
     intake = conguaglio_intake(
         request.current_year,
         ctx.employment_spells,
@@ -211,9 +214,9 @@ def amounts_input(
         monthly_gross=ctx.monthly_gross,
         in_kind=ctx.chain.in_kind_total,
         tfr_excluded=inclusive_tfr_excluded(ctx.chain, ctx.proration),
-        event_inps_base=totals.inps_base,
+        event_inps_base=totals.inps_base - exempt,
         event_tfr_base=totals.tfr_base,
-        event_irpef_base=totals.irpef_base,
+        event_irpef_base=totals.irpef_base - exempt,
         event_separate_base=totals.separate_irpef_base,
         event_apart_inps_base=totals.apart_inps_base,
         event_substitute_base=totals.substitute_base,
@@ -240,7 +243,8 @@ def amounts_input(
         fixed_term_in_year=any(s.fixed_term for s in ctx.employment_spells),
         extra_tfr_quota=overtime_tfr(
             contract.ccnl, contract.level, request.events, contract.tctx.competence
-        ),
+        )
+        + supplementary_tfr(ctx),
         period_days=_period_days(ctx),
         fpls_days=fpls_days(ctx),
         recovery_plan=trattamento,

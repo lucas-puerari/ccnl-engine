@@ -47,10 +47,13 @@ def test_the_impiegati_and_quadri_have_fourteen_payments() -> None:
     assert _months(WorkerCategory.QUADRO) == 14
 
 
-def test_the_operai_keep_thirteen() -> None:
-    """No category rule for the operai, nor for an unstated category."""
-    assert _months(WorkerCategory.OPERAIO) == 13
-    assert _months(None) == 13
+def test_the_operai_take_twelve() -> None:
+    """The gratifica of the operai is accrued with the Edilcassa (Art. 18).
+
+    A run that states no category takes the 14 of the impiegati.
+    """
+    assert _months(WorkerCategory.OPERAIO) == 12
+    assert _months(None) == 14
 
 
 def test_the_premio_annuo_of_a_full_year_is_a_monthly_pay() -> None:

@@ -19,6 +19,7 @@ from ccnl_engine.agreement.validity.rules import rule_scope
 from ccnl_engine.compensation.fixed_term.rules import overtime_hours
 from ccnl_engine.compensation.hourly.base import percentage_base, percentage_due
 from ccnl_engine.compensation.hourly.models import PercentageSettlement
+from ccnl_engine.compensation.hourly.supplementary.rules import supplementary_hours
 from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
 from ccnl_engine.decision.rules import _ccnl_rule
 from ccnl_engine.extra_month.settlement.services import ExtraMonthSettlement
@@ -101,7 +102,8 @@ def run_percentages(ctx: RunContext) -> tuple[PercentageAmount, ...]:
     if spec is None or hourly is None or hourly.hours is None:
         return ()
     chain, day = ctx.chain, ctx.contract.tctx.competence
-    extra = overtime_hours(ctx.contract.ccnl, ctx.request.events)
+    extra = overtime_hours(ccnl := ctx.contract.ccnl, ctx.request.events)
+    extra += supplementary_hours(ccnl, ctx.request.events)
     paid_hours = hourly.hours + (hourly.holiday_hours or _ZERO)
     scale = (paid_hours + extra) / paid_hours if paid_hours else _ONE
     amounts: list[PercentageAmount] = []

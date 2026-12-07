@@ -4,14 +4,29 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.meal.site.rules import site_meal_issue
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
+from ccnl_engine.territorial.element.rules import element_series, in_force
 
 if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
 
-__all__ = ["CAPABILITY", "WORK_PROVINCE_FACT", "territorial_issue"]
+__all__ = [
+    "CALLER_STATED",
+    "CAPABILITY",
+    "CONDITION_UNSTATED",
+    "WORK_PROVINCE_FACT",
+    "caller_stated_issue",
+    "condition_issue",
+    "province_issues",
+    "territorial_issue",
+]
 
 WORK_PROVINCE_FACT = "work_province"
+#: Notice of the provincial elements the employer states and did not.
+CALLER_STATED = "territorial_value_caller_stated"
+#: Notice of the provincial elements paid in full on a condition not stated.
+CONDITION_UNSTATED = "territorial_condition_unstated"
 #: Capability the provincial elements are reported under.
 CAPABILITY = "territorial_supplement"
 
@@ -92,4 +107,111 @@ def _listed_province_issue(ctx: RunContext, family: str) -> CalculationIssue:
         status=CalculationStatus.PROVISIONAL,
         fact=WORK_PROVINCE_FACT,
         blocks=False,
+    )
+
+
+def caller_stated_issue(ctx: RunContext) -> CalculationIssue | None:
+    """Return the notice of the provincial elements the employer must state.
+
+    Returns:
+        A provisional, non-blocking notice naming the elements of the
+        province of work no signed document gives an amount of, owed to the
+        worker's category (all of them when the category is not known), that
+        the run does not state; ``None`` when there is none.
+    """
+    family = ctx.contract.ccnl.meta.territorial_family
+    province = ctx.request.work_province
+    if family is None or province is None:
+        return None
+    category = ctx.worker_category
+    stated = {e.code for e in ctx.request.employer.second_level_elements}
+    missing = sorted({
+        item.code
+        for table in ctx.repo.load_territorial_tables(family)
+        if province in table.provinces
+        for item in table.caller_stated
+        if item.code not in stated
+        and (category is None or item.categories is None or category in item.categories)
+    })
+    if not missing:
+        return None
+    return CalculationIssue(
+        code=CALLER_STATED,
+        capability=CAPABILITY,
+        message=(
+            f"no signed document of {province} read gives the amount of "
+            f"{', '.join(missing)}: the amounts shown leave them out; state "
+            "them as EmployerProfile.second_level_elements of these codes if "
+            "the worker is owed them"
+        ),
+        status=CalculationStatus.PROVISIONAL,
+        cause=IssueCause.RULE,
+        blocks=False,
+    )
+
+
+def condition_issue(ctx: RunContext) -> CalculationIssue | None:
+    """Return the notice of the conditioned provincial elements paid in full.
+
+    Returns:
+        A provisional, non-blocking notice naming the elements of the table
+        of the province of work the run pays to the worker's category (all
+        of them when the category is not known) with a value on the day,
+        that the CCNL owes on a
+        condition of the employer (``parameters.territorial_conditions``)
+        and whose share the employer does not state, with the condition;
+        ``None`` when there is none.
+    """
+    ccnl = ctx.contract.ccnl
+    conditions = {c.code: c.condition for c in ccnl.parameters.territorial_conditions}
+    family = ccnl.meta.territorial_family
+    province = ctx.request.work_province
+    if not conditions or family is None or province is None:
+        return None
+    category = ctx.worker_category
+    stated = ctx.request.employer.territorial_shares
+    level, day = ctx.request.level_code, ctx.contract.tctx.competence
+    paid = sorted({
+        element.code
+        for table in ctx.repo.load_territorial_tables(family)
+        if province in table.provinces
+        for element in table.elements
+        if element.code in conditions
+        and element.code not in stated
+        and element.kind != "fund_rate"
+        and element.applies_to(category) is not False
+        and in_force((element_series(element, level),), day)
+    })
+    if not paid:
+        return None
+    named = "; ".join(f"{code}: {conditions[code]}" for code in paid)
+    return CalculationIssue(
+        code=CONDITION_UNSTATED,
+        capability=CAPABILITY,
+        message=(
+            f"the provincial elements {', '.join(paid)} of {province} are "
+            f"paid in full, owed only on a condition of the employer ({named}); "
+            "state EmployerProfile.territorial_shares of these codes (0 when "
+            "not owed) if the condition does not hold"
+        ),
+        status=CalculationStatus.PROVISIONAL,
+        cause=IssueCause.RULE,
+        fact="territorial_shares",
+        blocks=False,
+    )
+
+
+def province_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
+    """Return the issue of the provincial table and its non-blocking notices.
+
+    Returns:
+        :func:`territorial_issue`, :func:`caller_stated_issue`,
+        :func:`condition_issue` and the issue of the days of a site meal
+        allowance.
+    """
+    return (
+        territorial_issue(ctx),
+        caller_stated_issue(ctx),
+        condition_issue(ctx),
+        site_meal_issue(ctx),
     )

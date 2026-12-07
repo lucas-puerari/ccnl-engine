@@ -52,6 +52,10 @@ _DAYS = 21
 _RUN = "2026-03-regular"
 
 
+#: The non-blocking notices of the conditions and of the site meal days.
+_NOTICES = frozenset({"territorial_condition_unstated", "site_meal_days_unknown"})
+
+
 def _cent(amount: Decimal) -> Decimal:
     return amount.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
 
@@ -104,7 +108,11 @@ def _amounts_of_funds(result: PeriodResult) -> dict[str, Decimal]:
 
 
 def _territorial_codes(result: PeriodResult) -> list[str]:
-    return [i.code for i in result.issues if i.capability == "territorial_supplement"]
+    return [
+        i.code
+        for i in result.issues
+        if i.capability == "territorial_supplement" and i.code not in _NOTICES
+    ]
 
 
 def test_milano_operaio_is_paid_the_table_of_march_2026() -> None:
@@ -155,7 +163,8 @@ def test_alessandria_puts_the_mensa_and_the_edr_in_the_totale_1() -> None:
     assert funds["cassa_edile_contributi_er"] == Decimal("38.96")
     assert funds["cassa_edile_contributi_emp"] == Decimal("7.92")
     assert funds["ape_er"] == Decimal("58.34")
-    assert _territorial_codes(result) == ["territorial_value_missing"]
+    assert amounts["allowance_evr"] == _cent(Decimal("0.27") * _HOURS)
+    assert _territorial_codes(result) == []
 
 
 def test_milano_impiegato_is_paid_premio_evr_and_monthly_allowances() -> None:
@@ -170,14 +179,25 @@ def test_milano_impiegato_is_paid_premio_evr_and_monthly_allowances() -> None:
     assert _territorial_codes(result) == []
 
 
-def test_roma_names_the_its_it_has_no_amount_for() -> None:
-    """The ITS of Roma is a missing gap: unpriced and named, never a zero."""
+def test_roma_leaves_the_its_without_a_signed_amount_to_the_caller() -> None:
+    """No signed document of Roma states the ITS: the employer states it.
+
+    The table pays no ITS and blocks nothing: a notice asks the employer to
+    state it as a territorial second-level element.
+    """
     result = _run("IT-RM")
     assert "allowance_its" not in _amounts(result)
-    (issue,) = (i for i in result.issues if i.capability == "territorial_supplement")
-    assert issue.code == "territorial_value_missing"
-    assert "its" in issue.message
-    assert not result.is_payable
+    (issue,) = (
+        i
+        for i in result.issues
+        if i.capability == "territorial_supplement" and i.code not in _NOTICES
+    )
+    assert (issue.code, issue.status, issue.blocks) == (
+        "territorial_value_caller_stated",
+        "provisional",
+        False,
+    )
+    assert "of its:" in issue.message
 
 
 def test_bari_pays_its_and_evr_and_charges_the_funds_on_a_base_with_the_edr() -> None:
@@ -203,7 +223,11 @@ def test_bari_pays_its_and_evr_and_charges_the_funds_on_a_base_with_the_edr() ->
     assert funds["cassa_edile_contributi_emp"] == Decimal("7.47")
     assert funds["ape_er"] == Decimal("44.60")
     assert funds["diritto_studio_er"] == Decimal("1.00")
-    (issue,) = (i for i in result.issues if i.capability == "territorial_supplement")
+    (issue,) = (
+        i
+        for i in result.issues
+        if i.capability == "territorial_supplement" and i.code not in _NOTICES
+    )
     assert issue.code == "territorial_value_missing"
     assert "mensa, trasporto" in issue.message
 
@@ -335,12 +359,29 @@ def test_reggio_emilia_impiegato_is_paid_premio_and_mensa_and_no_evr_in_march() 
 
 
 def test_udine_impiegato_is_paid_premio_and_names_the_expired_mensa() -> None:
-    """Level 2: premio 213.03, no EVR before June; the 2022 mensa is a gap."""
+    """Level 2: premio 213.03, no EVR before June; the mensa is the caller's."""
     result = _run("IT-UD", "edilizia-ance-impiegati", WorkerCategory.IMPIEGATO)
     amounts = _amounts(result)
     assert amounts["allowance_premio_produzione"] == Decimal("213.03")
     assert "allowance_evr" not in amounts
     assert "allowance_mensa" not in amounts
-    (issue,) = (i for i in result.issues if i.capability == "territorial_supplement")
-    assert issue.code == "territorial_value_missing"
-    assert "mensa" in issue.message
+    (issue,) = (
+        i
+        for i in result.issues
+        if i.capability == "territorial_supplement" and i.code not in _NOTICES
+    )
+    assert "of mensa:" in issue.message
+
+
+def test_bari_impiegato_is_paid_the_premio_of_the_2012_table() -> None:
+    """Level 2: the premio di produzione of the verbale of 20 April 2012, 214.43."""
+    result = _run("IT-BA", "edilizia-ance-impiegati", WorkerCategory.IMPIEGATO)
+
+    assert _amounts(result)["allowance_premio_produzione"] == Decimal("214.43")
+
+
+def test_alessandria_impiegato_is_paid_the_evr_of_2026() -> None:
+    """Verbale 21 aprile 2026, misura piena: level 2 impiegato 47.06 a month."""
+    result = _run("IT-AL", "edilizia-ance-impiegati", WorkerCategory.IMPIEGATO)
+
+    assert _amounts(result)["allowance_evr"] == Decimal("47.06")

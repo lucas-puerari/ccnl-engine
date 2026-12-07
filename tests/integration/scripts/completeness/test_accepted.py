@@ -36,7 +36,8 @@ def test_every_accepted_capability_is_caller_supplied_with_a_reason() -> None:
         ("commercio-confcommercio", True),
         ("logistica-trasporto-confetra", True),
         ("anas", True),
-        ("edilizia-ance", False),
+        ("edilizia-ance", True),
+        ("chimica-farmaceutica-federchimica", True),
     ],
 )
 def test_the_travel_allowance_is_a_gap_where_the_ccnl_holds_no_amounts(
@@ -48,6 +49,19 @@ def test_the_travel_allowance_is_a_gap_where_the_ccnl_holds_no_amounts(
     assert accepted("travel_allowance", ccnl) is holds
     gaps = report.non_native(ccnl, (2026,))
     assert ("travel_allowance" in gaps) is not holds
+
+
+def test_a_ccnl_without_travel_rules_leaves_the_trasferta_to_the_caller() -> None:
+    """Every bundled CCNL now holds its trasferta: one without it is a gap."""
+    ccnl = load_ccnl("chimica-farmaceutica-federchimica")
+    assert ccnl.work_rules is not None
+    stripped = ccnl.model_copy(
+        update={
+            "work_rules": ccnl.work_rules.model_copy(update={"travel_allowance": None})
+        }
+    )
+
+    assert accepted("travel_allowance", stripped) is False
 
 
 @pytest.mark.parametrize(
@@ -63,8 +77,22 @@ def test_alimentari_holds_its_working_time_rules(feature: str) -> None:
     [("night_work", False), ("shift_work", False), ("holiday_work", False)],
 )
 def test_a_supplement_without_its_band_stays_a_gap(feature: str, holds: bool) -> None:
-    """Edilizia PMI holds no supplement band: every such work is a gap."""
-    assert accepted(feature, load_ccnl("edilizia-pmi-confapi-aniem")) is holds
+    """Edilizia PMI without its supplement bands: every such work is a gap.
+
+    Every bundled CCNL now holds its bands: the test strips those of Art. 19
+    and Art. 54.
+    """
+    ccnl = load_ccnl("edilizia-pmi-confapi-aniem")
+    work = ccnl.work_rules
+    assert work is not None
+    assert work.time_supplements is not None
+    bare = work.time_supplements.model_copy(update={"supplement_bands": ()})
+    stripped = ccnl.model_copy(
+        update={"work_rules": work.model_copy(update={"time_supplements": bare})}
+    )
+
+    assert accepted(feature, load_ccnl("edilizia-pmi-confapi-aniem")) is True
+    assert accepted(feature, stripped) is holds
 
 
 @pytest.mark.parametrize("feature", ["night_work", "shift_work", "holiday_work"])

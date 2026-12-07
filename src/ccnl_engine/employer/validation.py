@@ -80,6 +80,33 @@ def _frozen_options(options: object) -> FrozenDict[str, str]:
     return FrozenDict(options)
 
 
+def _frozen_shares(shares: object) -> FrozenDict[str, Decimal]:
+    """Return the shares of the provincial elements as an immutable mapping.
+
+    Returns:
+        The shares by element code.
+
+    Raises:
+        InvalidInputError: When ``shares`` is not a mapping of lower snake
+            case codes to ``Decimal`` values from 0 to 1.
+    """
+    field = "EmployerProfile.territorial_shares"
+    if not isinstance(shares, Mapping) or not all(
+        isinstance(code, str)
+        and re.fullmatch(r"[a-z][a-z0-9_]*", code) is not None
+        and isinstance(share, Decimal)
+        and share.is_finite()
+        and 0 <= share <= 1
+        for code, share in shares.items()
+    ):
+        msg = (
+            f"{field} must map element codes (lower snake case) to Decimal "
+            f"shares from 0 to 1; got {shares!r}"
+        )
+        raise InvalidInputError(msg, field=field, feature=_FEATURE)
+    return FrozenDict(shares)
+
+
 def normalised_fields(profile: EmployerProfile) -> dict[str, object]:
     """Check the fields of ``profile`` and return the normalised ones.
 
@@ -144,6 +171,7 @@ def normalised_fields(profile: EmployerProfile) -> dict[str, object]:
         fixed[name] = value
     _validate_patron_day(profile.patron_saint_day)
     fixed["options"] = _frozen_options(profile.options)
+    fixed["territorial_shares"] = _frozen_shares(profile.territorial_shares)
     require_decimal(
         profile.inail_rate,
         "EmployerProfile.inail_rate",

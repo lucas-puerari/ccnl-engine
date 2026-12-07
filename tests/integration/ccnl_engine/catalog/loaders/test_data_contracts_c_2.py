@@ -71,10 +71,10 @@ class TestLoadEdiliziaPmiConfapiAniem:
         assert by_order[-1].code == "7"
 
     def test_edilizia_pmi_confapi_aniem_additional_months(self) -> None:
-        """Tredicesima only: 13 additional months."""
+        """Tredicesima and premio annuo: 14, the operai 12 by category."""
         ccnl = load_ccnl("edilizia-pmi-confapi-aniem")
         assert ccnl.parameters.additional_months.value_at(date(2025, 4, 1)) == Decimal(
-            13
+            14
         )
 
     def test_edilizia_pmi_confapi_aniem_hourly_divisor(self) -> None:

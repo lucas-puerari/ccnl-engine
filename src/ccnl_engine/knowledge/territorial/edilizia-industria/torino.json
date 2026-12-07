@@ -3,7 +3,7 @@
   "provinces": [
     "IT-TO"
   ],
-  "description": "Cassa Edile di Torino (CCNL edilizia industria)",
+  "description": "Cassa Edile di Torino (CCNL edilizia industria). No signed provincial document read states its, premio_produzione: the employer states the ITS as a territorial SecondLevelElement coded 'its' (monthly = hourly amount x 173, operai levels): it joins the percentage, sick-pay and injury bases and the TFR; the premio di produzione of the impiegati as a territorial SecondLevelElement coded 'premio_produzione' (monthly, extra_months true, tfr_relevant true) (general criterion of 2026-12-06: provincial data without a signed source through the closest existing input).",
   "checked_on": "2026-12-05",
   "sources": [
     {
@@ -29,136 +29,6 @@
     }
   ],
   "elements": [
-    {
-      "code": "its",
-      "description": "Indennità territoriale di settore: amounts not found in the documents of the Cassa. Indennità territoriale di settore (CCNL art. 12 nota verbale; art. 24 point 3): per hour of ordinary work and of paid festività, in the base of the riposi annui 4.95% and of the Cassa Edile 18.5%, and in the TFR base (art. 33).",
-      "kind": "hourly_allowance",
-      "categories": [
-        "operaio"
-      ],
-      "amount_by_level": {
-        "1": {
-          "periods": [
-            {
-              "valid_from": "2025-01-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "2": {
-          "periods": [
-            {
-              "valid_from": "2025-01-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "3": {
-          "periods": [
-            {
-              "valid_from": "2025-01-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "4": {
-          "periods": [
-            {
-              "valid_from": "2025-01-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        }
-      },
-      "percentage_base": true,
-      "provenance": {
-        "status": "missing",
-        "note": "No table of the Cassa found states the amount; a gap, not zero."
-      }
-    },
-    {
-      "code": "premio_produzione",
-      "description": "Premio di produzione impiegati e quadri: amounts not found in the documents of the Cassa. Premio di produzione (CCNL art. 44 n. 5): monthly, in the tredicesima and the premio annuo (artt. 63-64, elements 1-15 of art. 44) and in the TFR base (art. 72).",
-      "kind": "monthly_allowance",
-      "categories": [
-        "impiegato",
-        "quadro"
-      ],
-      "amount_by_level": {
-        "1": {
-          "periods": [
-            {
-              "valid_from": "2025-01-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "2": {
-          "periods": [
-            {
-              "valid_from": "2025-01-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "3": {
-          "periods": [
-            {
-              "valid_from": "2025-01-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "4": {
-          "periods": [
-            {
-              "valid_from": "2025-01-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "5": {
-          "periods": [
-            {
-              "valid_from": "2025-01-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "6": {
-          "periods": [
-            {
-              "valid_from": "2025-01-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "7": {
-          "periods": [
-            {
-              "valid_from": "2025-01-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        }
-      },
-      "extra_months": true,
-      "provenance": {
-        "status": "missing",
-        "note": "No table of the Cassa found states the amount; a gap, not zero."
-      }
-    },
     {
       "code": "evr",
       "description": "EVR operai 2025 per ordinary hour actually worked in 2025, at most 173 a month (accordo 8 luglio 2025, workers in force on that day); no 2026 amount found. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
@@ -1207,6 +1077,21 @@
         },
         "transformation": "Rate of the line on the base of its note: '3) da calcolarsi sugli elementi di cui agli artt. 24 e 36 CCNL Ind.e art. 25 CCNL Artigiane, senza la mensa' (art. 24 point 3: paga base, ex contingenza, indennità territoriale di settore)."
       }
+    }
+  ],
+  "caller_stated": [
+    {
+      "code": "its",
+      "categories": [
+        "operaio"
+      ]
+    },
+    {
+      "code": "premio_produzione",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ]
     }
   ]
 }

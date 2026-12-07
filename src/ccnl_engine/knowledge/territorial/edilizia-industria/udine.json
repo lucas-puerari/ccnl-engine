@@ -3,7 +3,7 @@
   "provinces": [
     "IT-UD"
   ],
-  "description": "Cassa Edile di Mutualità ed Assistenza di Udine (CCNL edilizia industria); no Cassa Edile contribution: the contribution tables state the base only for the fondo sanitario",
+  "description": "Cassa Edile di Mutualità ed Assistenza di Udine (CCNL edilizia industria); no Cassa Edile contribution: the contribution tables state the base only for the fondo sanitario. No signed provincial document read states mensa: the employer states the indennità sostitutiva di mensa as a SecondLevelElement coded 'mensa' (general criterion of 2026-12-06: provincial data without a signed source through the closest existing input).",
   "checked_on": "2026-12-06",
   "sources": [
     {
@@ -1906,24 +1906,11 @@
         },
         "transformation": "Amount of the months July to December 2025, paid month by month (circolare, p. 2: 'L’erogazione avverrà nella paga di giugno 2025 sommando gli importi dei primi sei mesi e poi mensilmente'); January to May owe none and the June pay (the sum of the first six months) is a gap."
       }
-    },
+    }
+  ],
+  "caller_stated": [
     {
-      "code": "mensa",
-      "description": "Indennità sostitutiva di mensa: 10.00 EUR a day from 1 September 2022 under the conditions of art. 12 of the CCPL 14 dicembre 2006; amount not found for 2025 and 2026 (the contratto integrativo provinciale 5 agosto 2022 that set it ran to 31 August 2024 and no later document with the amount was found).",
-      "kind": "daily_allowance",
-      "value": {
-        "periods": [
-          {
-            "valid_from": "2025-02-01",
-            "valid_until": null,
-            "gap_kind": "missing"
-          }
-        ]
-      },
-      "provenance": {
-        "status": "missing",
-        "note": "No table of the Cassa found states the amount; a gap, not zero."
-      }
+      "code": "mensa"
     }
   ]
 }

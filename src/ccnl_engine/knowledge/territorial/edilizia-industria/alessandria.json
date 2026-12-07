@@ -3,7 +3,7 @@
   "provinces": [
     "IT-AL"
   ],
-  "description": "Cassa Edile di mutualità e assistenza di Alessandria (CCNL edilizia industria)",
+  "description": "Cassa Edile di mutualità e assistenza di Alessandria (CCNL edilizia industria).",
   "checked_on": "2026-12-05",
   "sources": [
     {
@@ -61,6 +61,13 @@
       "kind": "tabella_retributiva",
       "url": "https://www.sistemaedileal.it/wp-content/uploads/2019/07/note_operai_marzo-2026.pdf",
       "sha256": "6f33cd28782367ae76aba7de269a615ee3806c2403962a1a09a2b90c05eb2a4c"
+    },
+    {
+      "document_id": "ance-alessandria-verbale-evr-2026",
+      "title": "ANCE Alessandria, Feneal, Filca, Fillea: verbale di accordo 21 aprile 2026, verifica e determinazione EVR anno 2026",
+      "kind": "associazione",
+      "url": "https://www.sistemaedileal.it/wp-content/uploads/2026/04/Verifica-e-determinazione-EVR_2026.pdf",
+      "sha256": "07204e1b1ea3671b34d64058e7c471b7657f3b0ee289f8a261d6509ca80c05ea"
     }
   ],
   "elements": [
@@ -452,136 +459,6 @@
           "review_id": "2026-12-05-ai-edilizia-provincial-tables",
           "effective_from": "2025-02-01"
         }
-      }
-    },
-    {
-      "code": "evr",
-      "description": "EVR operai: the 2026 agreement sets 4% of the minimi subject to territorial and company verification and the tables print no amount. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
-      "kind": "hourly_allowance",
-      "categories": [
-        "operaio"
-      ],
-      "tfr_relevant": false,
-      "amount_by_level": {
-        "1": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "2": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "3": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "4": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        }
-      },
-      "provenance": {
-        "status": "missing",
-        "note": "No table of the Cassa found states the amount; a gap, not zero."
-      }
-    },
-    {
-      "code": "evr",
-      "description": "EVR impiegati: no amount printed in the tables. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
-      "kind": "monthly_allowance",
-      "categories": [
-        "impiegato",
-        "quadro"
-      ],
-      "tfr_relevant": false,
-      "amount_by_level": {
-        "1": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "2": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "3": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "4": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "5": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "6": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "7": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        }
-      },
-      "provenance": {
-        "status": "missing",
-        "note": "No table of the Cassa found states the amount; a gap, not zero."
       }
     },
     {
@@ -2575,6 +2452,517 @@
           "effective_from": "2025-10-01"
         },
         "transformation": "Rate of the line on the Totale 1 (A), for ordinary hours and festività except 4 November: 'TOTALE 1 (A): ... Esso costituisce la somma delle seguenti voci: retribuzione minima oraria, indennità territoriale, mensa, indennità di contingenza e E.D.R.'. The Totale 1 rounded to the euro is not applied."
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR operai per ordinary hour actually worked, the full measure (3.60%) of 2026 (verbale 21 aprile 2026, Allegato 2). Elemento variabile della retribuzione (CCNL artt. 12 and 38): no incidence on any institute, TFR included; a company with negative indicators pays the reduced measure after the procedure of art. 38, which the engine does not read.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "0.23",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-alessandria-verbale-evr-2026",
+                    "title": "ANCE Alessandria, Feneal, Filca, Fillea: verbale di accordo 21 aprile 2026, verifica e determinazione EVR anno 2026",
+                    "kind": "associazione",
+                    "url": "https://www.sistemaedileal.it/wp-content/uploads/2026/04/Verifica-e-determinazione-EVR_2026.pdf",
+                    "sha256": "07204e1b1ea3671b34d64058e7c471b7657f3b0ee289f8a261d6509ca80c05ea"
+                  },
+                  "page": "4",
+                  "section": "Allegato 2, EVR importi anno 2026, misura piena (3,60%)",
+                  "quote": "Operaio comune – 1° livello € 0,23"
+                },
+                "transformation": "The full measure of 2026; the reduced measure (2.40%) after a negative company verification is not applied (limitation provincial_evr_company_verification).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-08T00:30:00Z",
+                  "effective_from": "2026-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-08T00:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-edilizia-ance-territorial"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "0.27",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-alessandria-verbale-evr-2026",
+                    "title": "ANCE Alessandria, Feneal, Filca, Fillea: verbale di accordo 21 aprile 2026, verifica e determinazione EVR anno 2026",
+                    "kind": "associazione",
+                    "url": "https://www.sistemaedileal.it/wp-content/uploads/2026/04/Verifica-e-determinazione-EVR_2026.pdf",
+                    "sha256": "07204e1b1ea3671b34d64058e7c471b7657f3b0ee289f8a261d6509ca80c05ea"
+                  },
+                  "page": "4",
+                  "section": "Allegato 2, EVR importi anno 2026, misura piena (3,60%)",
+                  "quote": "Operaio qualificato – 2° livello € 0,27"
+                },
+                "transformation": "The full measure of 2026; the reduced measure (2.40%) after a negative company verification is not applied (limitation provincial_evr_company_verification).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-08T00:30:00Z",
+                  "effective_from": "2026-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-08T00:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-edilizia-ance-territorial"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "0.30",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-alessandria-verbale-evr-2026",
+                    "title": "ANCE Alessandria, Feneal, Filca, Fillea: verbale di accordo 21 aprile 2026, verifica e determinazione EVR anno 2026",
+                    "kind": "associazione",
+                    "url": "https://www.sistemaedileal.it/wp-content/uploads/2026/04/Verifica-e-determinazione-EVR_2026.pdf",
+                    "sha256": "07204e1b1ea3671b34d64058e7c471b7657f3b0ee289f8a261d6509ca80c05ea"
+                  },
+                  "page": "4",
+                  "section": "Allegato 2, EVR importi anno 2026, misura piena (3,60%)",
+                  "quote": "Operaio specializzato – 3° livello € 0,30"
+                },
+                "transformation": "The full measure of 2026; the reduced measure (2.40%) after a negative company verification is not applied (limitation provincial_evr_company_verification).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-08T00:30:00Z",
+                  "effective_from": "2026-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-08T00:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-edilizia-ance-territorial"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "0.33",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-alessandria-verbale-evr-2026",
+                    "title": "ANCE Alessandria, Feneal, Filca, Fillea: verbale di accordo 21 aprile 2026, verifica e determinazione EVR anno 2026",
+                    "kind": "associazione",
+                    "url": "https://www.sistemaedileal.it/wp-content/uploads/2026/04/Verifica-e-determinazione-EVR_2026.pdf",
+                    "sha256": "07204e1b1ea3671b34d64058e7c471b7657f3b0ee289f8a261d6509ca80c05ea"
+                  },
+                  "page": "4",
+                  "section": "Allegato 2, EVR importi anno 2026, misura piena (3,60%)",
+                  "quote": "Operaio IV livello € 0,33"
+                },
+                "transformation": "The full measure of 2026; the reduced measure (2.40%) after a negative company verification is not applied (limitation provincial_evr_company_verification).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-08T00:30:00Z",
+                  "effective_from": "2026-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-08T00:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-edilizia-ance-territorial"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ance-alessandria-verbale-evr-2026",
+            "title": "ANCE Alessandria, Feneal, Filca, Fillea: verbale di accordo 21 aprile 2026, verifica e determinazione EVR anno 2026",
+            "kind": "associazione",
+            "url": "https://www.sistemaedileal.it/wp-content/uploads/2026/04/Verifica-e-determinazione-EVR_2026.pdf",
+            "sha256": "07204e1b1ea3671b34d64058e7c471b7657f3b0ee289f8a261d6509ca80c05ea"
+          },
+          "page": "4",
+          "section": "Allegato 2",
+          "quote": "ELEMENTO VARIABILE DELLA RETRIBUZIONE (EVR) IMPORTI ANNO 2026 MISURA PIENA (3,60%)"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-08T00:30:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-08T00:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-edilizia-ance-territorial"
+        }
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR impiegati e quadri, monthly, the full measure (3.60%) of 2026 (verbale 21 aprile 2026, Allegato 2). Elemento variabile della retribuzione (CCNL artt. 12 and 38): no incidence on any institute, TFR included; a company with negative indicators pays the reduced measure after the procedure of art. 38, which the engine does not read.",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "40.22",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-alessandria-verbale-evr-2026",
+                    "title": "ANCE Alessandria, Feneal, Filca, Fillea: verbale di accordo 21 aprile 2026, verifica e determinazione EVR anno 2026",
+                    "kind": "associazione",
+                    "url": "https://www.sistemaedileal.it/wp-content/uploads/2026/04/Verifica-e-determinazione-EVR_2026.pdf",
+                    "sha256": "07204e1b1ea3671b34d64058e7c471b7657f3b0ee289f8a261d6509ca80c05ea"
+                  },
+                  "page": "4",
+                  "section": "Allegato 2, EVR importi anno 2026, misura piena (3,60%)",
+                  "quote": "5^ categoria – Primo impiego – 1° livello € 40,22"
+                },
+                "transformation": "The full measure of 2026; the reduced measure (2.40%) after a negative company verification is not applied (limitation provincial_evr_company_verification).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-08T00:30:00Z",
+                  "effective_from": "2026-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-08T00:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-edilizia-ance-territorial"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "47.06",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-alessandria-verbale-evr-2026",
+                    "title": "ANCE Alessandria, Feneal, Filca, Fillea: verbale di accordo 21 aprile 2026, verifica e determinazione EVR anno 2026",
+                    "kind": "associazione",
+                    "url": "https://www.sistemaedileal.it/wp-content/uploads/2026/04/Verifica-e-determinazione-EVR_2026.pdf",
+                    "sha256": "07204e1b1ea3671b34d64058e7c471b7657f3b0ee289f8a261d6509ca80c05ea"
+                  },
+                  "page": "4",
+                  "section": "Allegato 2, EVR importi anno 2026, misura piena (3,60%)",
+                  "quote": "4^ categoria – 2° livello € 47,06"
+                },
+                "transformation": "The full measure of 2026; the reduced measure (2.40%) after a negative company verification is not applied (limitation provincial_evr_company_verification).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-08T00:30:00Z",
+                  "effective_from": "2026-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-08T00:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-edilizia-ance-territorial"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "52.29",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-alessandria-verbale-evr-2026",
+                    "title": "ANCE Alessandria, Feneal, Filca, Fillea: verbale di accordo 21 aprile 2026, verifica e determinazione EVR anno 2026",
+                    "kind": "associazione",
+                    "url": "https://www.sistemaedileal.it/wp-content/uploads/2026/04/Verifica-e-determinazione-EVR_2026.pdf",
+                    "sha256": "07204e1b1ea3671b34d64058e7c471b7657f3b0ee289f8a261d6509ca80c05ea"
+                  },
+                  "page": "4",
+                  "section": "Allegato 2, EVR importi anno 2026, misura piena (3,60%)",
+                  "quote": "3^ categoria – 3° livello € 52,29"
+                },
+                "transformation": "The full measure of 2026; the reduced measure (2.40%) after a negative company verification is not applied (limitation provincial_evr_company_verification).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-08T00:30:00Z",
+                  "effective_from": "2026-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-08T00:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-edilizia-ance-territorial"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "56.32",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-alessandria-verbale-evr-2026",
+                    "title": "ANCE Alessandria, Feneal, Filca, Fillea: verbale di accordo 21 aprile 2026, verifica e determinazione EVR anno 2026",
+                    "kind": "associazione",
+                    "url": "https://www.sistemaedileal.it/wp-content/uploads/2026/04/Verifica-e-determinazione-EVR_2026.pdf",
+                    "sha256": "07204e1b1ea3671b34d64058e7c471b7657f3b0ee289f8a261d6509ca80c05ea"
+                  },
+                  "page": "4",
+                  "section": "Allegato 2, EVR importi anno 2026, misura piena (3,60%)",
+                  "quote": "Assistente tecnico – 4 ° livello € 56,32"
+                },
+                "transformation": "The full measure of 2026; the reduced measure (2.40%) after a negative company verification is not applied (limitation provincial_evr_company_verification).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-08T00:30:00Z",
+                  "effective_from": "2026-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-08T00:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-edilizia-ance-territorial"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "60.34",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-alessandria-verbale-evr-2026",
+                    "title": "ANCE Alessandria, Feneal, Filca, Fillea: verbale di accordo 21 aprile 2026, verifica e determinazione EVR anno 2026",
+                    "kind": "associazione",
+                    "url": "https://www.sistemaedileal.it/wp-content/uploads/2026/04/Verifica-e-determinazione-EVR_2026.pdf",
+                    "sha256": "07204e1b1ea3671b34d64058e7c471b7657f3b0ee289f8a261d6509ca80c05ea"
+                  },
+                  "page": "4",
+                  "section": "Allegato 2, EVR importi anno 2026, misura piena (3,60%)",
+                  "quote": "2^ categoria – 5° livello € 60,34"
+                },
+                "transformation": "The full measure of 2026; the reduced measure (2.40%) after a negative company verification is not applied (limitation provincial_evr_company_verification).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-08T00:30:00Z",
+                  "effective_from": "2026-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-08T00:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-edilizia-ance-territorial"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "72.40",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-alessandria-verbale-evr-2026",
+                    "title": "ANCE Alessandria, Feneal, Filca, Fillea: verbale di accordo 21 aprile 2026, verifica e determinazione EVR anno 2026",
+                    "kind": "associazione",
+                    "url": "https://www.sistemaedileal.it/wp-content/uploads/2026/04/Verifica-e-determinazione-EVR_2026.pdf",
+                    "sha256": "07204e1b1ea3671b34d64058e7c471b7657f3b0ee289f8a261d6509ca80c05ea"
+                  },
+                  "page": "4",
+                  "section": "Allegato 2, EVR importi anno 2026, misura piena (3,60%)",
+                  "quote": "1^ categoria – 6° livello € 72,40"
+                },
+                "transformation": "The full measure of 2026; the reduced measure (2.40%) after a negative company verification is not applied (limitation provincial_evr_company_verification).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-08T00:30:00Z",
+                  "effective_from": "2026-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-08T00:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-edilizia-ance-territorial"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "80.45",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-alessandria-verbale-evr-2026",
+                    "title": "ANCE Alessandria, Feneal, Filca, Fillea: verbale di accordo 21 aprile 2026, verifica e determinazione EVR anno 2026",
+                    "kind": "associazione",
+                    "url": "https://www.sistemaedileal.it/wp-content/uploads/2026/04/Verifica-e-determinazione-EVR_2026.pdf",
+                    "sha256": "07204e1b1ea3671b34d64058e7c471b7657f3b0ee289f8a261d6509ca80c05ea"
+                  },
+                  "page": "4",
+                  "section": "Allegato 2, EVR importi anno 2026, misura piena (3,60%)",
+                  "quote": "Quadri e impiegati 1^ cat. Super – 7° livello € 80,45"
+                },
+                "transformation": "The full measure of 2026; the reduced measure (2.40%) after a negative company verification is not applied (limitation provincial_evr_company_verification).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-08T00:30:00Z",
+                  "effective_from": "2026-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-08T00:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-edilizia-ance-territorial"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ance-alessandria-verbale-evr-2026",
+            "title": "ANCE Alessandria, Feneal, Filca, Fillea: verbale di accordo 21 aprile 2026, verifica e determinazione EVR anno 2026",
+            "kind": "associazione",
+            "url": "https://www.sistemaedileal.it/wp-content/uploads/2026/04/Verifica-e-determinazione-EVR_2026.pdf",
+            "sha256": "07204e1b1ea3671b34d64058e7c471b7657f3b0ee289f8a261d6509ca80c05ea"
+          },
+          "page": "4",
+          "section": "Allegato 2",
+          "quote": "ELEMENTO VARIABILE DELLA RETRIBUZIONE (EVR) IMPORTI ANNO 2026 MISURA PIENA (3,60%)"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-08T00:30:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-08T00:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-edilizia-ance-territorial"
+        }
       }
     }
   ]

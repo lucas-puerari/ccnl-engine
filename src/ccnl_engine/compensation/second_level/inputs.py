@@ -64,6 +64,10 @@ class SecondLevelElement:
         extra_months: Whether it is paid on the extra months of the CCNL.
         tfr_relevant: Whether it enters the TFR base (art. 2120 c. 2 c.c.,
             unless the agreement excludes it).
+        apprenticeship_pct: Whether an apprentice paid a percentage of the
+            pay takes that percentage of the element (Edilizia PMI Art. 94
+            G: the ITS and the EVR in the apprentice base); ``False`` pays
+            the apprentice the whole element.
 
     Raises:
         InvalidInputError: When a field is not of its type, ``monthly`` is
@@ -78,6 +82,7 @@ class SecondLevelElement:
     levels: tuple[str, ...] = ()
     extra_months: bool = True
     tfr_relevant: bool = True
+    apprenticeship_pct: bool = False
 
     def __post_init__(self) -> None:  # noqa: D105
         owner = "SecondLevelElement"
@@ -110,7 +115,7 @@ class SecondLevelElement:
         for i, level in enumerate(self.levels):
             require_str(level, f"{owner}.levels[{i}]", feature=_FEATURE, non_blank=True)
         object.__setattr__(self, "levels", tuple(self.levels))
-        for name in ("extra_months", "tfr_relevant"):
+        for name in ("extra_months", "tfr_relevant", "apprenticeship_pct"):
             require_bool(getattr(self, name), f"{owner}.{name}", feature=_FEATURE)
 
     def applies_to(self, level_code: str, day: date) -> bool:

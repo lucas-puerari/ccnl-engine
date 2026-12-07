@@ -3,7 +3,7 @@
   "provinces": [
     "IT-PA"
   ],
-  "description": "Cassa Edile Palermitana Intersindacale di Mutualità ed Assistenza (CEPIMA), tables of ANCE Palermo (CCNL edilizia industria)",
+  "description": "Cassa Edile Palermitana Intersindacale di Mutualità ed Assistenza (CEPIMA), tables of ANCE Palermo (CCNL edilizia industria). No signed provincial document read states trasporto: the employer states the indennità di trasporto as a SecondLevelElement coded 'trasporto' (general criterion of 2026-12-06: provincial data without a signed source through the closest existing input).",
   "checked_on": "2026-12-06",
   "sources": [
     {
@@ -1779,27 +1779,6 @@
       }
     },
     {
-      "code": "trasporto",
-      "description": "Indennità di trasporto operai: by distance band (from 2 to 10 km 0.16 EUR an hour, beyond 10 km 0.25; CCPL 29 luglio 2026 art. 11), a fact the engine does not read; the 0.205 of the cost table is their average, so the amount is a gap.",
-      "kind": "hourly_allowance",
-      "categories": [
-        "operaio"
-      ],
-      "value": {
-        "periods": [
-          {
-            "valid_from": "2026-04-01",
-            "valid_until": null,
-            "gap_kind": "missing"
-          }
-        ]
-      },
-      "provenance": {
-        "status": "missing",
-        "note": "No table of the Cassa found states the amount; a gap, not zero."
-      }
-    },
-    {
       "code": "cassa_edile_contributi",
       "description": "Contributo Cassa Edile (2.25%: employer and worker shares) on the Cassa Edile wage base (CEPIMA); the rates of 1 January 2026 are on an 'imponibile contributivo' the Cassa table does not define, so April-August 2026 is a gap",
       "kind": "fund_rate",
@@ -2312,6 +2291,14 @@
         },
         "transformation": "Rate of the line on the base of note 2: 'La base imponibile per il calcolo dei contributi è costituita dall'imponibile GNF, determinato dagli elementi della retribuzione di cui all'art. 24, comma 3, lett. a), del CCNL 21 febbraio 2025': paga base, ex contingenza, ITS and EDR, the Totale Salario nominale (TSN) of the ANCE Palermo tables, on which their 18.50% is computed (2.53 for level IV on a TSN of 13.68 with the EDR of 0.06), and the TOT. A of their note 14 on the Cassa Edile contributions."
       }
+    }
+  ],
+  "caller_stated": [
+    {
+      "code": "trasporto",
+      "categories": [
+        "operaio"
+      ]
     }
   ]
 }

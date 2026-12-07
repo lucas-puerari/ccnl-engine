@@ -26,6 +26,8 @@ _DAY = date(2026, 1, 1)
         ({"levels": "4"}, "SecondLevelElement.levels"),
         ({"levels": ("",)}, "SecondLevelElement.levels[0]"),
         ({"extra_months": "yes"}, "SecondLevelElement.extra_months"),
+        ({"tfr_relevant": "yes"}, "SecondLevelElement.tfr_relevant"),
+        ({"apprenticeship_pct": "yes"}, "SecondLevelElement.apprenticeship_pct"),
     ],
 )
 def test_an_invalid_field_is_named(changes: dict[str, object], field: str) -> None:

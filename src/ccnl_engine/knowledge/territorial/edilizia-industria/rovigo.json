@@ -3,7 +3,7 @@
   "provinces": [
     "IT-RO"
   ],
-  "description": "C.E.I.V. Cassa Edile di mutualità e assistenza Interprovinciale del Veneto, province of Rovigo (CCNL edilizia industria); no impiegati table of Rovigo found",
+  "description": "C.E.I.V. Cassa Edile di mutualità e assistenza Interprovinciale del Veneto, province of Rovigo (CCNL edilizia industria); no impiegati table of Rovigo found. No signed provincial document read states mensa, premio_produzione: the employer states the indennità sostitutiva di mensa as a SecondLevelElement coded 'mensa'; the premio di produzione of the impiegati as a territorial SecondLevelElement coded 'premio_produzione' (monthly, extra_months true, tfr_relevant true) (general criterion of 2026-12-06: provincial data without a signed source through the closest existing input).",
   "checked_on": "2026-12-06",
   "sources": [
     {
@@ -333,85 +333,6 @@
           "review_id": "2026-12-06-ai-edilizia-provincial-tables-3",
           "effective_from": "2025-02-01"
         }
-      }
-    },
-    {
-      "code": "premio_produzione",
-      "description": "Premio di produzione impiegati e quadri: no C.E.I.V. table of the impiegati of the province of Rovigo found (the Cassa publishes those of Padova and Treviso, with different amounts). Premio di produzione (CCNL art. 44 n. 5): monthly, in the tredicesima and the premio annuo (artt. 63-64, elements 1-15 of art. 44) and in the TFR base (art. 72).",
-      "kind": "monthly_allowance",
-      "categories": [
-        "impiegato",
-        "quadro"
-      ],
-      "amount_by_level": {
-        "1": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "2": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "3": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "4": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "5": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "6": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        },
-        "7": {
-          "periods": [
-            {
-              "valid_from": "2025-02-01",
-              "valid_until": null,
-              "gap_kind": "missing"
-            }
-          ]
-        }
-      },
-      "extra_months": true,
-      "provenance": {
-        "status": "missing",
-        "note": "No table of the Cassa found states the amount; a gap, not zero."
       }
     },
     {
@@ -1022,24 +943,6 @@
           "review_id": "2026-12-06-ai-edilizia-provincial-tables-3"
         },
         "transformation": "Not owed outside the payment months (2025-08, 2026-08, 2027-08, 2028-08); the amount of a payment month (the EVR of the competence year per ordinary hour worked in it) is a gap."
-      }
-    },
-    {
-      "code": "mensa",
-      "description": "Indennità sostitutiva di mensa: no amount found for Rovigo (the accordo territoriale 4 marzo 2026 sets 5.29 EUR for Padova, Treviso and Vicenza only; the circolare ANCE Rovigo Treviso n. 47 says Rovigo keeps its own rules).",
-      "kind": "daily_allowance",
-      "value": {
-        "periods": [
-          {
-            "valid_from": "2025-02-01",
-            "valid_until": null,
-            "gap_kind": "missing"
-          }
-        ]
-      },
-      "provenance": {
-        "status": "missing",
-        "note": "No table of the Cassa found states the amount; a gap, not zero."
       }
     },
     {
@@ -2131,6 +2034,18 @@
         },
         "transformation": "Rate of the line in the column of the province, on the base stated: 'Aliquote da applicare sugli elementi della retribuzione di cui al punto 3) art. 24 del CCNL 1° luglio 2014 (paga base di fatto, ex indennità di contingenza, EDR, indennità territoriale di settore )'."
       }
+    }
+  ],
+  "caller_stated": [
+    {
+      "code": "premio_produzione",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ]
+    },
+    {
+      "code": "mensa"
     }
   ]
 }

@@ -30,10 +30,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, bilateral_funds, seniority, sickness, territorial_supplement |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
-10 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🟢 Verified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 15 verified / 34 derived / 1 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 39 verified / 28 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -71,6 +71,11 @@ centuali sottoindicate sul minimo di paga, indennità di contingenza, indennità
 ritoriale di settore. E.V.R. e percentuale per i riposi annui spettante al lavoratore |
 | 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_seniority. | corrected | The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount). |
 | 2026-12-07 | claude-opus-5-5 (ai) | The daily injury treatment of the operai (Art. 27 Trattamento in caso di infortunio sul lavoro o malattia professionale) against the text (text layer). | corrected | An injury of an operaio paid by the hour paid the statutory amounts only: the coefficients 0.2538 (from day 1 to day 90) and 0.0574 (from day 91) of the hourly base, on the weekly hours over seven for every day INAIL indemnifies, are now paid by the employer. |
+| 2026-12-07 | claude-opus-5-5 (ai) | The pay by the hour of the operai, the Edilcassa accrual and the riposi annui (Art. 5, 11, 17, 18, 24, 26, 27, Allegato E) and the sick pay of the operai against the text of 15 April 2025 (text layer). | corrected | The operai were paid a monthly salary with a tredicesima: they are now paid by the hour worked with the 4.95% riposi annui in cash and the 18.5% accrued with the Edilcassa net of 14.20%, on the hours worked, the paid holidays and the sick and injury days, and 12 monthly payments.<br>The operai sickness was integrated to 100% of the pay for 180 days: the employer now pays the Art. 26 hourly coefficients, the job kept 270 or 365 days.<br>The daily quota of an absence was 1/26 of the month with no clause cited: it is now 8 hours at 1/173, the hourly quota of Art. 11 for every category. |
+| 2026-12-07 | claude-opus-5-5 (ai) | The holidays falling on a Sunday and the 4 November (Art. 17, Art. 44, Art. 61) against the text of 15 April 2025 (text layer). | corrected | A holiday on a Sunday was paid by the statute alone: the impiegati now take 1/25 of the monthly pay for each holiday of Art. 61 lett. b) and c) on a Sunday, 4 October included, and 1/25 in November for 4 November; the operai take the 8 holiday hours of Art. 17 on a Sunday too. |
+| 2026-12-07 | claude-opus-5-5 (ai) | The sick pay and the comporto of the impiegati (Art. 66) against the text of 15 April 2025 (text layer). | corrected | The impiegati were paid in full for every sick day of the comporto: one illness now takes 6 months in full and 3 at 50%, or 3 at 75% and 3 at 50%, by seniority, and the three extra months of several illnesses in 30 months the first in full and the others at 50%. |
+| 2026-12-07 | claude-opus-5-5 (ai) | The apprenticeship tracks and the apprentice base (Art. 94 F, G, H) against the text of 15 April 2025 (text layer). | corrected | The operai of the 3rd group, who reach level 2 after 48 months, were paid by the 36-month track of the 4th group: they now have their own track, named by the caller.<br>The ITS and the EVR are in the apprentice base (maintainer decision of 2026-12-07: Art. 94 G prevails over Art. 39): the elements the employer states take the apprentice percentage.<br>The premio di fedeltà was not paid pro rata on a non-disciplinary dismissal: the whole months since the last award are now paid in twelfths (Art. 65). |
+| 2026-12-07 | claude-opus-5-5 (ai) | The overtime, night, holiday and shift percentages (Art. 19, Art. 54) and the trasferta (Art. 21, Art. 56) against the text of 15 April 2025 (text layer). | corrected | The time supplements had no verified source and were left to the caller, with one rate for both categories and the ordinary night and holiday rates as overtime: they are now the Art. 19 percentages of the operai and the Art. 54 percentages of the impiegati, on the hour of Art. 24 point 3 and Art. 45 without the EDR.<br>The trasferta was not modelled: the operai take 10% of the hourly elements for each hour worked away without an overnight stay, the impiegati 15% of the board and lodging. |
 
 ## Salary table
 
@@ -107,6 +112,10 @@ Latest effective values per level (monthly gross, EUR).
 Destination levels: `2`  
 percentage: 1.00
 
+**gruppo_3_operai** (type: `percentage`)  
+Destination levels: `2`  
+percentage: 1.00
+
 **gruppo_3_impiegati_3** (type: `percentage`)  
 Destination levels: `3`  
 percentage: 1.00
@@ -123,75 +132,12 @@ percentage: 1.00
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
-!!! warning "edilizia-pmi-confapi-aniem/territorial_sector_allowance · territorial_supplement · impact yes · open"
-    ITS (Indennita' Territoriale di Settore) not modelled: varies by province/region. National table footnote: 'A questa Tabella occorre aggiungere l'ITS che varia da territorio a territorio'. The national tabular minimum does not include ITS.
-
-    **Applies when:** `territorial_supplement` applies.
-
-    **Remediation:** Model the ITS with a fact naming the province, or take it as a second-level element, then remove this limitation.
-
-!!! warning "edilizia-pmi-confapi-aniem/cassa_edile_accruals_missing · bilateral_funds · impact yes · open"
-    CASSA EDILE: the operai are owed the gratifica natalizia and the ferie as a 18.5% of the pay paid to the Edilcassa (Art. 16 and 18), not a tredicesima from the employer; the file pays them a direct 13th month, so the net, the employer cost and the Edilcassa contribution are all off.
-
-    **Applies when:** `bilateral_funds` applies; category in operaio.
-
-    **Remediation:** Model the operai in a file of their own with 12 monthly payments and the 18.5% Edilcassa accrual, as edilizia-ance does.
-
-!!! warning "edilizia-pmi-confapi-aniem/impiegati_premio_fedelta · base_salary · impact yes · open"
-    The Art. 65 loyalty award is paid on the hire anniversary after twenty years, but non-disciplinary dismissal pro rata (whole-month twelfths since the last award) is not calculated on a termination run.
-
-    **Applies when:** `base_salary` applies; category in impiegato, quadro; run kind in termination; seniority of at least 240 months.
-
-    **Remediation:** Calculate the full-month twelfths due on non-disciplinary dismissal after entitlement.
-
-!!! warning "edilizia-pmi-confapi-aniem/operai_seniority_ape · seniority · impact yes · open"
-    SENIORITY: Art. 49 (testo armonizzato 15/04/2025, p. 87) gives the scatti to 'L'impiegato' only, by category; the operai accrue the Anzianità professionale edile of Art. 29 (p. 64) through the Fondo Unico APE, out of an employer contribution 'nella misura stabilita per ciascuna circoscrizione territoriale'. The engine pays no scatti to a worker stated as operaio (seniority excluded_categories); the territorial APE contribution is not modelled, a run of levels 1-4 that does not state the category still pays the Art. 49 amounts, and level 1 has no Art. 49 amount (8.22 of the Impiegati 4a is used). Level 1 holds the impiegati di 4ª categoria di primo impiego: art. 49 (p. 87) gives 'Impiegati 4ª 8,22', the amount modelled for level 1 (filleacgil copy sha256 25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba).
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Add the territorial APE contribution (Fondo Unico APE) of the worker's circoscrizione as an employer cost.
-
-!!! warning "edilizia-pmi-confapi-aniem/provincial_evr · territorial_supplement · impact unknown · open"
-    EVR (Elemento Variabile della Retribuzione): conditional, company/territory-specific bonus. Not modelled.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Add the provincial EVR as an input.
-
-!!! warning "edilizia-pmi-confapi-aniem/operai_gruppo_3_track_merged · base_salary · impact unknown · open"
-    SIMPLIFICATION: Apprenticeship destination conflicts. Art. G defines 4 operai groups and 3 impiegati bands. Engine tracks use disjoint destination_levels: level '2' -> gruppo_4 (36m); level '3' -> gruppo_3 (48m, ref=L2); levels '4'/'5' -> gruppo_2 (51m, ref=L3); levels '6'/'7' -> gruppo_1 (60m, ref=L3). Level '1' has no apprenticeship track (manual labor). Operai gruppo_3 (also exits at level '2', 48m) not modelled separately.
-
-    **Applies when:** `base_salary` applies; contract type in apprentice; level in 2.
-
-    **Remediation:** Model the operai gruppo 3 track (48 months, exit at level 2) separately and select it by track name.
-
-!!! warning "edilizia-pmi-confapi-aniem/apprentice_its_evr_missing · base_salary · impact yes · open"
-    SIMPLIFICATION: Apprentice base per Art. G includes ITS and EVR alongside paga_base + contingenza. Engine covers only paga_base + contingenza; apprentice gross is understated where ITS applies.
-
-    **Applies when:** `base_salary` applies; contract type in apprentice.
-
-    **Remediation:** Add ITS and EVR to the apprentice base of Art. G.
-
 !!! note "edilizia-pmi-confapi-aniem/contractual_fund_partial · pension_fund_contribution · impact unknown · resolved"
     FONDAPI: Allegato Y (PDF pp. 243-245, https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf, sha256 25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba): the operai pay the level amount / 173 plus 18.5% on 'le sole ore di lavoro ordinarie effettivamente prestate' (0.0685 to 0.0959 an hour, the monthly total rounded to the euro); the impiegati pay the level amount 'per quattordici mensilità', in full with at least 15 calendar days worked in the month and none below, in proportion to a part-time schedule.
 
     **Applies when:** `pension_fund_contribution` applies; the run takes the engine code path.
 
     **Remediation:** Resolved: Allegato Y read on 2026-11-15.
-
-!!! warning "edilizia-pmi-confapi-aniem/loyalty_service_count · base_salary · impact yes · open"
-    Art. 65 does not specify the anniversary of a hire on 29 February in a common year; the engine uses 28 February.
-
-    **Applies when:** `base_salary` applies; the run takes the engine code path.
-
-    **Remediation:** Source the anniversary rule for a 29 February hire before changing the fallback.
-
-!!! warning "edilizia-pmi-confapi-aniem/sickness_pay_bands · sickness · impact yes · open"
-    SICK PAY OF THE IMPIEGATI (Art. 66, PDF pp. 96-97): full pay for 6 months, then 50% for the next 3 (2 to 6 years of seniority) or 75% for 3 and 50% for 3 (above 6 years), and for the 3 additional months of several illnesses the first in full and the others at 50%; the engine pays every day of the comporto in full.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Pay the 75% and 50% months of art. 66 by seniority after the first 6 months of sickness.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -207,12 +153,12 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: the INPS share is computed on the base of every regime of the bundle; an episode that states no base the engine can read has the missing_fact issue sickness_inps_base_unknown (fact inps_base), which blocks the run. Tests: tests/mutation/ccnl_engine/sickness/base/test_rules_wiring.py, tests/mutation/ccnl_engine/sickness/base/test_rules.py.
 
-!!! warning "sickness_cumulation_window · sickness · impact unknown · open"
+!!! note "sickness_cumulation_window · sickness · impact unknown · resolved"
     The CCNL tier and the comporto are counted on the days of one episode and the relapses it continues. A CCNL that sums the sickness of separate episodes over a window (a calendar year, the last three years) can reach a lower tier or the end of the comporto earlier than the engine shows. The run is affected when an earlier episode outside the relapse chain is recorded. A CCNL whose comporto the engine counts over the calendar year (Commercio Art. 186 and the others with comporto_calendar_year) is not affected.
 
     **Applies when:** `sickness` applies; the run takes the engine code path.
 
-    **Remediation:** Add the cumulation window of each CCNL to its sickness rule, with the source, and count the tier and the comporto over it.
+    **Remediation:** Resolved: every bundled CCNL counts the sickness of several episodes (a cumulation, a comporto over the calendar year or over windows, by equity or of each illness); the last, edilizia-pmi-confapi-aniem, counts Art. 26 and Art. 66 over 20, 24 and 30 months. The code path stays for a CCNL added without such a count; a knowledge test keeps the bundle free of one.
 
 !!! warning "provisional_ruleset · irpef · impact unknown · awaiting_publication"
     The run reads a tax ruleset marked provisional: the sources of its year are not published yet (budget law of the year; regional and municipal surtax resolutions), so the values are those of the year before, carried over. Rules in force by statute (the IRPEF brackets of art. 11 and the deductions of art. 13 of the testo unico of D.Lgs. 117/2026) carry over unchanged; any change of the budget law is not applied.
@@ -347,19 +293,19 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: art. 21 c. 4 TUIR (Normattiva, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art21!vig=, sha256 aafc3e5d5cd7254c7eb52e74051e86f1243b3a7b3cbadcd951daf7bc5e113fc6): 'Gli aventi diritto agli arretrati devono dichiarare al soggetto che li corrisponde l'ammontare delle detrazioni fruite per ciascuno degli anni cui si riferiscono'. The deductions are a fact the worker declares: ArrearsEvent.unused_deductions, and PriorYearTaxFacts.arrears_unused_deductions for the una tantum the engine pays as arrears; unstated, the run carries the missing-fact issue arrears_unused_deductions_unknown. Read on 2026-11-14.
 
-!!! warning "sunday_holiday_ccnl_clause · sunday_holiday · impact yes · open"
-    L. 260/1949 art. 5 pays the workers with a fixed salary a further daily quota only for the civil holidays (25 April, 1 May, 2 June) falling on a Sunday; the other holidays of art. 2 (1 January, 6 January, Easter Monday, 15 August, 4 October, 1 November, 8 December, 25 and 26 December) give it only by CCNL clause, and the payment of 4 November is a CCNL institute. A run of a month with such a holiday on a Sunday, in a CCNL whose clause is not sourced (work_rules.sunday_holidays), pays the statutory holidays only; a public employment is paid as a private one (art. 5 names the "Stato, enti pubblici e datori privati").
-
-    **Applies when:** `sunday_holiday` applies; the run takes the engine code path.
-
-    **Remediation:** Source the CCNL clause on the holidays falling on a Sunday and record it as work_rules.sunday_holidays.
-
 !!! note "pension_extra_deduction_first_employed · pension_fund_contribution · impact unknown · resolved"
     A worker first employed after D.Lgs. 252/2005 came into force may deduct, in the twenty years after the fifth year of membership, the contributions above the annual cap within the room the first five years left, up to half the annual cap (art. 8 c. 6). The withholding agent applies it (AdE circ. 70/E/2007: the employer excludes the deductible contributions from the income of the ritenute): the worker states the deduction of the year as PensionFundEnrolment.extra_deduction, and contributions above the cap left with none stated carry the missing fact extra_deduction.
 
     **Applies when:** `pension_fund_contribution` applies; the run takes the engine code path.
 
     **Remediation:** Resolved: the extra deduction is an input of the enrolment.
+
+!!! note "cassa_edile_net_without_work · base_salary · impact yes · resolved"
+    In a pay period without any hour worked (a month wholly of sickness or injury), the Allegato on the withholdings of the edilizia CCNLs (point 4: 'Il sistema convenzionale previsto dai punti precedenti non si applica per i periodi di paga nei quali non vi sia retribuzione diretta a carico del datore di lavoro per lavoro prestato per l'intero periodo (malattia e infortunio). Pertanto in tali casi le imposte ed i contributi effettivi sugli accantonamenti sono detratti dall'impresa dagli accantonamenti stessi.') accrues with the Cassa Edile the gross percentage less the real contributions and taxes on it, not the conventional net rate. The engine sets each accrual of such a run, once its contributions and IRPEF are known, to the gross percentage less its pro rata share of the employee contributions (over their base) and of the IRPEF of the period (over its taxable income), by maintainer decision of 2026-12-07; the worker's net pay keeps the rest.
+
+    **Applies when:** `base_salary` applies; the run takes the engine code path.
+
+    **Remediation:** Resolved: ccnl_engine.compensation.hourly.absence.services.attribute_accruals sets the accrual of a run without hours worked net of its real withholdings.
 
 ## Sources
 
@@ -374,9 +320,27 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     HOURLY DIVISOR: 173, from Art. 25 CCNL: 'dividendo per 173 i valori minimi mensili'. Confirmed by official hourly rate column in FILLEA CGIL salary table.
     
+    INDENNITÀ TERRITORIALE DI SETTORE (Art. 24 point 3, Art. 26, Art. 27): provincial, set by the territorial agreements of the Associazioni ANIEM, of which the bundle holds no table. The employer states it as a territorial SecondLevelElement with code 'its', monthly = the hourly amount x 173 (Art. 11), for the levels of the operai, apprenticeship_pct true: paid on the hours worked, in the base of the 4.95% and of the 18.5% (include_territorial), of the sick pay of Art. 26 and of the injury treatment of Art. 27 (base_allowances 'its'), in the TFR base. Caller input by the general criterion of 2026-12-06 (rare or provincial data through the closest existing input).
+    
+    CASSA EDILE: the operai are paid by the hour (Art. 11 and Art. 24: the monthly elements over 173 times PeriodFacts.ordinary_hours_worked) with the 4.95% riposi annui of Art. 5 in cash and the 18.5% of Art. 18 (8.50% ferie, 10% gratifica natalizia) as a gross earning accrued with the Edilcassa, 14.20% of the base withheld from the net pay (Allegato E); both on the Art. 24 point 4 elements of the hours worked and of the paid holidays (8 hours each, Art. 17), and on the normal hours of the sick and injury days within the comporto at the Allegato E rates (parameters.hourly_pay). A month without any hour worked accrues the gross less its real contributions and taxes (Allegato E point 4). The operai take 12 monthly payments; the provincial Edilcassa contributions are stated by the employer.
+    
+    PREMIO DI FEDELTÀ (Art. 65, PDF p. 96): one month of the Art. 45 items 1-14 each year after twenty uninterrupted years, on the hire anniversary; on a dismissal not for disciplinary reasons after the first award, the whole months since the last award in twelfths (parameters.loyalty_premium.dismissal_pro_rata).
+    
+    SENIORITY: Art. 49 (p. 87) gives the scatti to 'L'impiegato' only; the operai accrue the Anzianità professionale edile of Art. 29 (p. 64) through the Fondo Unico APE, out of an employer contribution 'nella misura stabilita per ciascuna circoscrizione territoriale'. The engine pays no scatti to a worker stated as operaio (seniority excluded_categories). The APE contribution is an employer contribution to the provincial Edilcassa at the territorial rate: a territorial fund the employer states with BilateralFundEvent (bilateral_funds), like the other provincial Edilcassa contributions, as for edilizia-cooperative-ancpl. A run of levels 1-4 that does not state the category pays the impiegato scatti; level 1 takes the 8.22 of the Impiegati 4a (art. 49).
+    
+    EVR (Art. 12 and Art. 39, PDF pp. 35 and 76): provincial, verified on the company indicators, and 'non costituisce base di calcolo per nessun altro istituto contrattuale e retributivo, ivi compreso il trattamento di fine rapporto'. The bundle holds no ANIEM territorial table: the employer states it as a SecondLevelElement of a company agreement (so it joins no percentage base, include_company false) with extra_months false, tfr_relevant false and apprenticeship_pct true (Art. 94 G). Caller input by the general criterion of 2026-12-06.
+    
     INPS: reuses 2026-edilizia.json (the edilizia rates by employer size and worker category). Cassa Edile ~18.5% contribution is separate and not included in INPS rates (review of 2026-10-30)
     
+    APPRENTICESHIP TRACKS (Art. 94 F-H, PDF pp. 163-164): operai 4th group 36 months to level 2 (gruppo_4, the default of level 2); operai 3rd group 48 months to level 2 (gruppo_3_operai, paid when Apprentice.track names it, since both reach level 2); impiegati of level 3 take the 3rd group (gruppo_3_impiegati_3), levels 4-5 the 2nd group and levels 6-7 the 1st group, on the level 3 elements. Level 1 has no apprenticeship.
+    
+    APPRENTICE BASE (Art. 94 G, PDF p. 164): 'La retribuzione dell’apprendista è determinata mediante l’applicazione delle percentuali sottoindicate sul minimo di paga, indennità di contingenza, indennità territoriale di settore. E.V.R. e percentuale per i riposi annui'. The ITS and the EVR are in the apprentice base though Art. 39 keeps the EVR out of every other institute: Art. 94 G prevails (maintainer decision of 2026-12-07). The engine applies the percentage to the minimo and the contingenza; the ITS and the EVR the employer states (SecondLevelElement, apprenticeship_pct true) take the same percentage.
+    
+    PREMIO DI FEDELTÀ OF A HIRE ON 29 FEBRUARY: Art. 65 (PDF p. 96) pays the premio 'nella ricorrenza della data di assunzione in servizio dell’impiegato' and does not say when that falls in a common year. The engine pays it on 28 February: art. 2963 c.c. ('Se nel mese di scadenza manca tale giorno, il termine si compie con l'ultimo giorno dello stesso mese', Normattiva page sha256 538cecb65f66f35e66d6f4a6d2db89f6fac0ef0cd96b4be3a3947869fe879da7), to which art. 1187 c.c. sends the terms of the obligations, ends a term in months on the last day of the month that lacks the day; it is also the earlier payment (maintainer decision of 2026-12-07 (general criterion: worker-favourable reading)).
+    
     COMPORTO OF SEVERAL ILLNESSES, OPERAI (Art. 26 (testo armonizzato 15 aprile 2025), PDF p. 60, https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf, sha256 25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba): 'Nel caso di più malattie o ricadute nella stessa malattia, l'operaio ha diritto alla conservazione del posto per un periodo massimo complessivo di nove mesi nell'arco di 20 mesi consecutivi. L'operaio con un'anzianità superiore a tre anni e mezzo ha diritto alla conservazione del posto per un periodo massimo complessivo di 12 mesi nell'arco di 24 mesi consecutivi.' Modelled for the operai (sickness_rules_by_category.operaio, the base rule with the windows): 274 days within 20 months, 365 within 24 above 42 months of seniority. The impiegati keep the base rule: their 9, 12 and 15 months within 30 months by seniority and their pay steps are not modelled (engine limitation sickness_cumulation_window).
+    
+    SICK PAY OF THE IMPIEGATI (Art. 66, PDF pp. 96-97): one illness 6 months in full, 9 months (3 at 50%) or 12 months (3 at 75%, 3 at 50%) by seniority; several illnesses 9, 12 or 15 months in 30, the first extra month in full and the others at 50% (work_rules.sickness_rules_by_category).
     
     APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount).
     

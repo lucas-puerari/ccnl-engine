@@ -36,6 +36,7 @@ from ccnl_engine.fund.models import (
 from ccnl_engine.fund.solidarity.models import SolidarityFund
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
 from ccnl_engine.seniority.models import SeniorityIncrements
+from ccnl_engine.territorial.condition.models import TerritorialCondition
 from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
 
 
@@ -113,6 +114,11 @@ class CCNLParameters(BaseModel):
     (``EmployerProfile.options``), by option code.
     ``parental_leave_accrual``: the extra months a parental leave accrues
     only from a day (Turismo art. 161 c. 6).
+    ``territorial_conditions``: the conditions of the employer a provincial
+    element is owed on, noticed when the employer states no share of it.
+    ``site_meal_codes``: the allowances that are the indennità sostitutiva
+    di mensa of a site worker, exempt up to a daily cap (TUIR art. 51 c. 2
+    lett. c).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -159,6 +165,8 @@ class CCNLParameters(BaseModel):
     meal_benefit_min_headcount: int | None = Field(default=None, ge=1)
     meal_indennity_daily: TimeSeries | None = None
     employer_options: dict[str, EmployerOption] = Field(default_factory=dict)
+    territorial_conditions: tuple[TerritorialCondition, ...] = ()
+    site_meal_codes: tuple[str, ...] = ()
 
     @model_validator(mode="after")
     def _check_positive_params(self) -> Self:

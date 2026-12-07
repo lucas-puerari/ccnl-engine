@@ -18,23 +18,26 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING, Literal
 
-from ccnl_engine.agreement.validity.rules import (
-    SalaryGapKind,
-    TimeSeries,
-    ValidityPeriod,
-)
-from ccnl_engine.compensation.models import Allowance
-from ccnl_engine.compensation.presence.models import DailyPresenceAllowance
 from ccnl_engine.errors import DataIntegrityError
-from ccnl_engine.fund.health.models import ContractualFund, FundAmount
-from ccnl_engine.territorial.absence import less_absences
+from ccnl_engine.territorial.element.rules import (
+    allowance_of,
+    daily_of,
+    element_series,
+    fund_of,
+    in_force,
+    shared,
+)
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable
+    from collections.abc import Iterable, Mapping
     from datetime import date
 
     from ccnl_engine.agreement.facade import CCNL
+    from ccnl_engine.agreement.validity.rules import TimeSeries
+    from ccnl_engine.compensation.models import Allowance
+    from ccnl_engine.compensation.presence.models import DailyPresenceAllowance
     from ccnl_engine.employment.category.models import WorkerCategory
+    from ccnl_engine.fund.health.models import ContractualFund
     from ccnl_engine.territorial.models import TerritorialElement, TerritorialTable
 
 __all__ = [
@@ -46,7 +49,6 @@ __all__ = [
 
 #: Why the provincial elements of a CCNL with a family are not paid.
 TerritorialGap = Literal["work_province_unknown", "territorial_table_missing"]
-_MONTHS = 12
 
 
 @dataclass(frozen=True)
@@ -80,91 +82,6 @@ def table_for(
     return next((t for t in tables if province in t.provinces), None)
 
 
-def _in_force(series: Iterable[TimeSeries | None], day: date) -> bool | None:
-    """Whether the element of ``series`` has a value on ``day``.
-
-    Returns:
-        ``True`` when every series has a value on the day, ``False`` when
-        one is ``not_applicable`` then, ``None`` when one has no value (it
-        starts later or has a missing or unknown gap).
-    """
-    periods = [s.period_at(day) for s in series if s is not None]
-    if any(
-        p is not None and p.gap_kind is SalaryGapKind.NOT_APPLICABLE for p in periods
-    ):
-        return False
-    if any(p is None or p.value is None for p in periods):
-        return None
-    return True
-
-
-def _series(element: TerritorialElement, level_code: str) -> TimeSeries | None:
-    if element.kind == "fund_rate":
-        return element.employer_rate
-    return element.amount_for(level_code)
-
-
-def _allowance(
-    element: TerritorialElement,
-    series: TimeSeries,
-    table: str,
-    absent_days: Decimal,
-) -> Allowance:
-    series = less_absences(element.absence_day_divisor, series, absent_days)
-    hourly = element.kind == "hourly_allowance"
-    zero = TimeSeries(
-        periods=(
-            ValidityPeriod(
-                valid_from=series.periods[0].valid_from,
-                valid_until=None,
-                value=Decimal(0),
-            ),
-        )
-    )
-    allowance = Allowance(
-        code=element.code,
-        description=f"{element.description} ({table})",
-        monthly=zero if hourly else series,
-        hourly=series if hourly else None,
-        months_per_year=None if element.extra_months else _MONTHS,
-        tfr_relevant=element.tfr_relevant,
-        territorial=element.percentage_base,
-        # Its days of absence are taken off already: no daily quota of an
-        # absence deducts it again.
-        absence_relevant=element.absence_day_divisor is None,
-        provenance=element.provenance,
-    )
-    declared = element.apprenticeship_pct_relevant
-    if declared is None:
-        return allowance
-    return allowance.model_copy(update={"apprenticeship_pct_relevant": declared})
-
-
-def _daily(element: TerritorialElement, series: TimeSeries) -> DailyPresenceAllowance:
-    return DailyPresenceAllowance(
-        code=element.code,
-        description=element.description,
-        rate=series,
-        day_kind=element.day_kind,
-        tfr_relevant=element.tfr_relevant,
-        provenance=element.provenance,
-    )
-
-
-def _fund(element: TerritorialElement, series: TimeSeries) -> ContractualFund:
-    employee = element.employee_rate
-    return ContractualFund(
-        code=element.code,
-        description=element.description,
-        categories=element.categories,
-        rate_allowances=element.rate_allowances,
-        employer=FundAmount(rate=series),
-        employee=None if employee is None else FundAmount(rate=employee),
-        extra_months=element.extra_months,
-        provenance=element.provenance,
-    )
-
-
 def _check_new(codes: Iterable[str], existing: Iterable[str], where: str) -> None:
     clash = sorted(set(codes) & set(existing))
     if clash:
@@ -180,12 +97,17 @@ def with_territorial_elements(
     level_code: str,
     day: date,
     absent_days: Decimal = Decimal(0),
+    shares: Mapping[str, Decimal] | None = None,
 ) -> TerritorialOutcome:
     """Return ``ccnl`` with the elements of the table of ``province``.
 
     ``absent_days`` are the days of absence of the month not counted as
     worked (:func:`~ccnl_engine.territorial.absence.deducted_days`): an
-    element with an ``absence_day_divisor`` loses them.
+    element with an ``absence_day_divisor`` loses them.  ``shares`` are the
+    shares of its allowances the employer states owed, by code
+    (``EmployerProfile.territorial_shares``): an allowance at a share of
+    zero is not owed and left out, whatever its value on the day; a fund
+    rate takes no share.
 
     Returns:
         The outcome: ``ccnl`` unchanged and no gap when the CCNL has no
@@ -209,28 +131,54 @@ def with_territorial_elements(
     funds: list[ContractualFund] = []
     unpriced: list[str] = []
     for element in table.elements:
-        applies = element.applies_to(category)
-        series = _series(element, level_code)
-        if applies is False or series is None:
+        state = _state(element, category, level_code, day, shares or {})
+        if state is None:
             continue
-        in_force = _in_force((series, element.employee_rate), day)
-        if in_force is False:
-            continue
-        if applies is None or in_force is None:
+        series, share, priced = state
+        if not priced:
             unpriced.append(element.code)
         elif element.kind == "fund_rate":
-            funds.append(_fund(element, series))
+            funds.append(fund_of(element, series))
         elif element.kind == "daily_allowance":
-            daily.append(_daily(element, series))
+            daily.append(daily_of(element, shared(series, share)))
         else:
             allowances.append(
-                _allowance(element, series, table.description, absent_days)
+                allowance_of(
+                    element, shared(series, share), table.description, absent_days
+                )
             )
     return TerritorialOutcome(
         _with(ccnl, level_code, allowances, daily, funds),
         table=table.description,
         unpriced=tuple(unpriced),
     )
+
+
+def _state(
+    element: TerritorialElement,
+    category: WorkerCategory | None,
+    level_code: str,
+    day: date,
+    shares: Mapping[str, Decimal],
+) -> tuple[TimeSeries, Decimal | None, bool] | None:
+    """Return how ``element`` is paid to the worker on ``day``.
+
+    Returns:
+        ``None`` when it is not owed (another category, no amount for the
+        level, ``not_applicable`` on the day, a share of zero), else its
+        series, the share the employer states (never of a fund rate) and
+        whether it is priced: ``False`` when the category of the worker or
+        its value on the day is not known.
+    """
+    applies = element.applies_to(category)
+    series = element_series(element, level_code)
+    share = None if element.kind == "fund_rate" else shares.get(element.code)
+    if applies is False or series is None or share == 0:
+        return None
+    valued = in_force((series, element.employee_rate), day)
+    if valued is False:
+        return None
+    return series, share, applies is not None and valued is not None
 
 
 def _without_table(ccnl: CCNL) -> TerritorialOutcome:

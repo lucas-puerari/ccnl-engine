@@ -31,7 +31,7 @@ from ccnl_engine.decision.models import (
 )
 from ccnl_engine.employment.fact.cigo import cigo_activity_issue
 from ccnl_engine.employment.fact.premium import premium_issue
-from ccnl_engine.employment.fact.province import territorial_issue
+from ccnl_engine.employment.fact.province import province_issues
 from ccnl_engine.employment.fact.roles import ROLES_FACT, roles_issue
 from ccnl_engine.employment.fact.subsector import SUBSECTOR_FACT, subsector_issues
 from ccnl_engine.employment.inputs import Apprentice
@@ -269,7 +269,7 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         sector_issue(ctx),
         cigo_activity_issue(ctx),
         *subsector_issues(ctx),
-        territorial_issue(ctx),
+        *province_issues(ctx),
         patron_option_issue(ctx),
         *lodging_issues(ctx),
     )

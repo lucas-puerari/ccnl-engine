@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from ccnl_engine.compensation.hourly.base import hourly_elements
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.sickness.day.rules import SickDayKind
 
@@ -52,9 +53,11 @@ class HourlyEmployerIntegration(BaseModel):
     """Direct employer pay independent of the INPS indemnity and daily quota.
 
     The base comprises contractual minimum and only the named allowances,
-    divided by ``hourly_divisor``. Each payable day takes one ``weekly_days``
-    share of the contracted weekly hours; Sundays and national holidays are
-    excluded. The first matching waiting tier in descending length applies.
+    divided by ``hourly_divisor``, and the named allowances paid by the hour
+    (the provincial indennità territoriale di settore) at their rate.  Each
+    payable day takes one ``weekly_days`` share of the contracted weekly
+    hours; Sundays and national holidays are excluded.  The first matching
+    waiting tier in descending length applies.
 
     Attributes:
         base_allowances: Codes of contractual allowances entering the base.
@@ -127,7 +130,9 @@ def hourly_employer_pay(
         ),
         Decimal(0),
     )
-    hourly = base / divisor
+    hourly = base / divisor + hourly_elements(
+        chain, segment.first, lambda allowance: allowance.code in spec.base_allowances
+    )
     daily_hours = weekly_hours / spec.weekly_days
     length = episode_length
     total = Decimal(0)

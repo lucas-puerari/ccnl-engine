@@ -55,7 +55,7 @@ def test_each_element_of_a_provincial_table_is_a_rule() -> None:
         if rule.file == "territorial/edilizia-industria/roma.json"
     }
 
-    assert rules["elements[0:its]"].status == "missing"
-    assert rules["elements[0:its]"].capabilities == ("territorial_supplement",)
-    fund = rules["elements[8:cassa_edile_contributi]"]
+    assert rules["elements[0:evr]"].status == "verified"
+    assert rules["elements[0:evr]"].capabilities == ("territorial_supplement",)
+    fund = rules["elements[6:cassa_edile_contributi]"]
     assert (fund.status, fund.capabilities) == ("verified", ("contractual_funds",))

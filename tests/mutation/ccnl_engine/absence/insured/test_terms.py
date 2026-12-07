@@ -117,7 +117,7 @@ def test_a_monthly_worker_states_no_hours() -> None:
         ("edilizia-artigianato-cna", 1, False, ("CONTINGENZA",)),
         ("edilizia-cooperative-ancpl", 4, True, ("CONTINGENZA",)),
         ("edilizia-ance", 1, False, ("CONTINGENZA", "its")),
-        ("edilizia-pmi-confapi-aniem", 1, False, ("CONTINGENZA",)),
+        ("edilizia-pmi-confapi-aniem", 1, False, ("CONTINGENZA", "its")),
     ],
     ids=["cna", "ancpl", "ance", "aniem"],
 )
@@ -127,7 +127,8 @@ def test_the_injury_clauses_of_the_edilizia_operai(
     """0.2538 from day 1 (day 4 in ANCPL) to day 90, 0.0574 from day 91, over 7.
 
     The cooperative advances the INAIL indemnity; ANCE takes the provincial
-    ITS paid by the hour into the base.
+    ITS paid by the hour into the base, Edilizia PMI the ITS the employer
+    states as the element 'its'.
     """
     work = load_ccnl(ccnl).work_rules
     assert work is not None

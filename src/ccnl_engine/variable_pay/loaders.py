@@ -15,6 +15,7 @@ from ccnl_engine.sector.raw.loaders import (
 from ccnl_engine.variable_pay.models import (
     FringeBenefitRules,
     PdRRules,
+    SiteMealRules,
     TravelAllowanceRules,
     VariablePayRules,
 )
@@ -82,5 +83,19 @@ def load_variable_pay_rules(year: int) -> VariablePayRules:
             **{k: v for k, v in raw["travel_allowance"].items() if k != "description"},
             "ruleset": _as_ruleset(raw),
         }),
+        site_meal=_site_meal(raw.get("site_meal")),
         ruleset=_as_ruleset(raw),
     )
+
+
+def _site_meal(raw: dict[str, object] | None) -> SiteMealRules | None:
+    """Return the exempt cap of the site meal allowance, when the year has one.
+
+    Returns:
+        The rules without the description, ``None`` without the section.
+    """
+    if raw is None:
+        return None
+    return SiteMealRules.model_validate({
+        k: v for k, v in raw.items() if k != "description"
+    })

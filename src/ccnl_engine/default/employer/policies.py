@@ -139,6 +139,14 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
         "the clause would pay is left out); a CCNL reads only the options it "
         "declares",
     ),
+    "EmployerProfile.territorial_shares": requires_fact(
+        "territorial_supplement",
+        "employer.territorial_shares",
+        _REPORTED,
+        "every element of the provincial table owed in full; an element the "
+        "CCNL owes on a condition of the employer carries a non-blocking "
+        "territorial_condition_unstated notice naming the condition",
+    ),
     "EmployerProfile.second_level_elements": absence_is_fact("none agreed"),
     "EmployerProfile.second_level_rates": absence_is_fact(
         "none agreed: the CCNL bands price the work, or the event states it"
@@ -150,6 +158,9 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
     "SecondLevelElement.levels": absence_is_fact("every level"),
     "SecondLevelElement.extra_months": absence_is_fact("paid on the extra months"),
     "SecondLevelElement.tfr_relevant": absence_is_fact("in the TFR base"),
+    "SecondLevelElement.apprenticeship_pct": absence_is_fact(
+        "paid in full to an apprentice"
+    ),
     "SecondLevelRate.valid_until": absence_is_fact("in force, no end"),
     "SecondLevelRate.levels": absence_is_fact("every level"),
     "SecondLevelRate.hours_paid_apart": absence_is_fact(

@@ -152,6 +152,12 @@ _NOT_EXERCISED: dict[str, str] = {
         "tests/mutation/ccnl_engine/sickness/holiday/test_patron_day.py and "
         "test_rollout.py compare stated and unknown dates directly"
     ),
+    "EmployerProfile.territorial_shares": (
+        "read only on a run of an edilizia-industria province whose CCNL "
+        "declares territorial_conditions, which the cases do not run; "
+        "tests/mutation/ccnl_engine/territorial/test_conditions.py exercises "
+        "the notice of the default and the stated shares"
+    ),
     "EmployerProfile.options": (
         "no bundled CCNL declares an option without a default, and the cases "
         "run the Concia D2, which declares none; tests/mutation/ccnl_engine/"

@@ -13,7 +13,6 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.decision.models import IssueCause
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.event.facade import HolidayWorkEvent, NightShiftEvent
 from ccnl_engine.period.requests import PeriodCalculationRequest
@@ -79,13 +78,13 @@ def test_the_ordinary_hour_premiums(
     assert decision.inputs["hourly_base_monthly"] == Decimal("1982.05")
 
 
-@pytest.mark.parametrize(("in_shift", "expected"), [(False, "45.83"), (True, "0.00")])
+@pytest.mark.parametrize(("in_shift", "expected"), [(False, "45.83"), (True, "50.41")])
 def test_night_holiday_excludes_periodic_shifts(in_shift: bool, expected: str) -> None:
     """8 night-holiday hours: 1982.05 / 173 x 50% = 45.83 non-turnista.
 
-    The turnista's excluded 50% band is 0.00, not total remuneration, and
-    stays provisional.  The 8 hours themselves are paid on top (L. 260/1949
-    art. 5 c. 3).
+    The turnista, whom the 50% band leaves out, takes the holiday 45% and
+    the periodic night 10% together: 1982.05 / 173 x 8 x 55% = 50.41.  The
+    8 hours themselves are paid on top (L. 260/1949 art. 5 c. 3).
     """
     event = HolidayWorkEvent(
         date(2026, 3, 19),
@@ -103,24 +102,14 @@ def test_night_holiday_excludes_periodic_shifts(in_shift: bool, expected: str) -
     assert decision.inputs["work"] == "night_holiday"
     assert decision.inputs["hours"] == _HOURS
     assert decision.inputs["band_supplement"] == (
-        Decimal(0) if in_shift else Decimal("0.50")
+        Decimal("0.55") if in_shift else Decimal("0.50")
     )
     assert decision.inputs["in_periodic_shift"] == ("yes" if in_shift else "no")
     assert decision.inputs["hours_paid_apart"] == "yes"
     assert decision.reason_code == "ccnl_supplement_applied"
     assert decision.amount == Decimal(expected)
-    assert decision.status.value == ("provisional" if in_shift else "final")
-    if in_shift:
-        assert any(
-            issue.code == "supplement_shift_holiday_rate_unresolved"
-            and issue.status.value == "provisional"
-            and issue.capability == "holiday_work"
-            and issue.cause is IssueCause.RULE
-            and "10%" in issue.message
-            for issue in result.issues
-        )
-    else:
-        assert not any(
-            issue.code == "supplement_shift_holiday_rate_unresolved"
-            for issue in result.issues
-        )
+    assert decision.status.value == "final"
+    assert not any(
+        issue.code == "supplement_shift_holiday_rate_unresolved"
+        for issue in result.issues
+    )

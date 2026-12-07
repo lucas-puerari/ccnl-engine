@@ -31,7 +31,6 @@ from ccnl_engine.period.repositories import BundledKnowledgeRepository
 from ccnl_engine.period.requests import PeriodCalculationRequest
 from ccnl_engine.period.services import (
     bundled_policies,
-    bundled_repository,
     calculate_period,
 )
 from ccnl_engine.regime.models import EmploymentSector
@@ -41,25 +40,37 @@ if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.period.results import PeriodResult
 
-#: A CCNL without a Sunday-holiday clause, absences by 26.
-_NO_CLAUSE = ("edilizia-pmi-confapi-aniem", "4")
+#: A CCNL whose Sunday-holiday clause the test removes, absences by 26.
+_NO_CLAUSE = ("agenzie-viaggio-fiavet", "1")
 _CHIMICA = ("chimica-farmaceutica-federchimica", "D1")
 _CONCIA = ("concia-unic", "D2")
 _ALIMENTARI = ("alimentari-federalimentare", "3")
 _EDILIZIA_OPERAI = ("edilizia-ance", "1")
-#: Edilizia PMI level 4 in April 2027: minimo 1628.17, contingenza 522.15, EDR 10.33.
-_NO_CLAUSE_MONTHLY = Decimal("2160.65")
+#: Agenzie di viaggio level 1 in April 2027: the monthly pay the quota divides.
+_NO_CLAUSE_MONTHLY = Decimal("2066.27")
 #: Chimica D1 from 1 July 2026: minimo and IPO.
 _CHIMICA_MONTHLY = Decimal("2420.26")
 _COMMERCIO = ("commercio-confcommercio", "4")
 _DMO = ("dmo-federdistribuzione", "IV")
 
 
-class _NoHolidayHours(BundledKnowledgeRepository):
-    """The bundle with the operai edili paid by the hour without holiday hours."""
+class _NoClause(BundledKnowledgeRepository):
+    """The bundle with Agenzie di viaggio without its Sunday-holiday clause."""
 
     def load_ccnl(self, ccnl_id: str) -> CCNL:
         ccnl = load_ccnl(ccnl_id)
+        work = ccnl.work_rules
+        if ccnl_id != _NO_CLAUSE[0] or work is None:
+            return ccnl
+        work = work.model_copy(update={"sunday_holidays": None})
+        return ccnl.model_copy(update={"work_rules": work})
+
+
+class _NoHolidayHours(_NoClause):
+    """The bundle with the operai edili paid by the hour without holiday hours."""
+
+    def load_ccnl(self, ccnl_id: str) -> CCNL:
+        ccnl = super().load_ccnl(ccnl_id)
         spec = ccnl.parameters.hourly_pay
         if spec is None:
             return ccnl
@@ -95,7 +106,7 @@ def _run(
             employment_period=employment_period,
             seniority=seniority,
         ),
-        repo=repo or bundled_repository(),
+        repo=repo or _NoClause(),
         resolver=bundled_policies(),
     )
 

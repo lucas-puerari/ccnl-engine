@@ -158,6 +158,12 @@ class HourlyPay(BaseModel):
             paid at least, each service apart (Turismo art. 155 c. 3: "rapportato
             ad un servizio minimo di quattro ore"); ``None`` without a minimum.
         minimum_service_provenance: Source of the minimum.
+        supplementary_factor: Weight of a supplementary hour of a part-time
+            worker (``OvertimeKind.SUPPLEMENTARY``) in the bases of the
+            percentages and of the TFR, its hour and premium (Edilizia ANCE
+            Art. 78: 1.20, "che avrà incidenza su tutti gli istituti");
+            ``None`` when its compensation enters neither.
+        supplementary_provenance: Source of the incidence.
         provenance: Source of the clause.
 
     Raises:
@@ -173,6 +179,8 @@ class HourlyPay(BaseModel):
     holiday_provenance: RuleProvenance | None = None
     minimum_service_hours: Decimal | None = Field(default=None, gt=0)
     minimum_service_provenance: RuleProvenance | None = None
+    supplementary_factor: Decimal | None = Field(default=None, gt=1)
+    supplementary_provenance: RuleProvenance | None = None
     provenance: RuleProvenance
 
     @model_validator(mode="after")

@@ -77,6 +77,10 @@ class _Repository(BundledKnowledgeRepository):
         return (self._modena,) if family == FAMILY else ()
 
 
+#: The non-blocking notices of the conditions and of the site meal days.
+_NOTICES = frozenset({"territorial_condition_unstated", "site_meal_days_unknown"})
+
+
 def _run(
     province: str | None = "IT-MO",
     family: str | None = FAMILY,
@@ -114,7 +118,11 @@ def _amounts(result: PeriodResult) -> dict[str, Decimal]:
 
 
 def _territorial(result: PeriodResult) -> list[CalculationIssue]:
-    return [i for i in result.issues if i.capability == "territorial_supplement"]
+    return [
+        i
+        for i in result.issues
+        if i.capability == "territorial_supplement" and i.code not in _NOTICES
+    ]
 
 
 def _blockers(result: PeriodResult) -> set[tuple[str, str]]:

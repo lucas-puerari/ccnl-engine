@@ -62,7 +62,6 @@ def test_artisan_impiegati_by_semester() -> None:
     [
         "logistica-trasporto-confetra",
         "metalmeccanico-federmeccanica",
-        "edilizia-ance",
     ],
 )
 def test_part_time_supplementary_rate_is_declared(slug: str) -> None:

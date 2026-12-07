@@ -93,6 +93,7 @@ def with_pay_elements(
         deducted_days(
             request.events, competence, _daily_hours(ccnl, request, competence)
         ),
+        employer.territorial_shares,
     )
     ccnl = with_individual_elements(
         territorial.ccnl,
