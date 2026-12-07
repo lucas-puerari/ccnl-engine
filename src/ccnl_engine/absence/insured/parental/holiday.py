@@ -6,6 +6,7 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.absence.insured.maternity_holiday import day_quota
 from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
@@ -42,18 +43,28 @@ def covered_parental_holidays(
     )
 
 
+def _covers(target: MaternityHoliday | None, day: date) -> bool:
+    """Whether the clause tops up ``day``.
+
+    Returns:
+        ``True`` for a weekday, and for a Sunday when the clause covers them.
+    """
+    return day.weekday() != 6 or (target is not None and target.includes_sundays)
+
+
 def parental_holiday_units(
     holidays: frozenset[date],
     in_span: list[date],
     rates: dict[date, Decimal | None],
+    target: MaternityHoliday | None = None,
 ) -> int:
-    """Count the indemnified, non-Sunday holidays of the optional leave.
+    """Count the indemnified holidays of the optional leave the clause covers.
 
     Returns:
         The number of holiday days carrying the employer supplement.
     """
     return sum(
-        day in in_span and day.weekday() != 6 and rates.get(day) is not None
+        day in in_span and _covers(target, day) and rates.get(day) is not None
         for day in holidays
     )
 
@@ -86,7 +97,11 @@ def parental_holiday_extra(
     )
     extra = Decimal(0)
     for day in holidays:
-        if not first <= day <= last or day.weekday() == 6 or rates.get(day) is None:
+        if (
+            not first <= day <= last
+            or not _covers(target, day)
+            or rates.get(day) is None
+        ):
             continue
         insurer = (rates[day] or Decimal(0)) * daily
         ordinary = Decimal(0)
@@ -94,8 +109,6 @@ def parental_holiday_extra(
             ordinary = max(top_up_rate * daily - insurer, Decimal(0))
         if day in sixth_days:
             ordinary = max(ordinary, sixth_rate * daily - insurer, Decimal(0))
-        extra += max(
-            target.rate * pay.deducted(day, day)[1] - insurer - ordinary,
-            Decimal(0),
-        )
+        quota = day_quota(pay) if day.weekday() == 6 else pay.deducted(day, day)[1]
+        extra += max(target.rate * quota - insurer - ordinary, Decimal(0))
     return money(extra)
