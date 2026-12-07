@@ -42,13 +42,13 @@ if TYPE_CHECKING:
     from ccnl_engine.period.results import PeriodResult
 
 #: A CCNL without a Sunday-holiday clause, absences by 26.
-_NO_CLAUSE = ("legno-arredamento-federlegno", "AS1")
+_NO_CLAUSE = ("edilizia-pmi-confapi-aniem", "4")
 _CHIMICA = ("chimica-farmaceutica-federchimica", "D1")
 _CONCIA = ("concia-unic", "D2")
 _ALIMENTARI = ("alimentari-federalimentare", "3")
 _EDILIZIA_OPERAI = ("edilizia-ance", "1")
-#: Federlegno level AS1 in April 2027: the monthly pay of the chain.
-_NO_CLAUSE_MONTHLY = Decimal("2257.04")
+#: Edilizia PMI level 4 in April 2027: minimo 1628.17, contingenza 522.15, EDR 10.33.
+_NO_CLAUSE_MONTHLY = Decimal("2160.65")
 #: Chimica D1 from 1 July 2026: minimo and IPO.
 _CHIMICA_MONTHLY = Decimal("2420.26")
 _COMMERCIO = ("commercio-confcommercio", "4")
