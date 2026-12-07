@@ -352,8 +352,9 @@ class CumulativeTreatment:
             illness, and its rates.
         """
         single = self._single_limit()
-        count = self.chain_days(day)
-        rate = self._rate(count, day)
+        rate = self._rate(self.chain_days(day), day)
+        extra = self.band.extra_rate(self.comporto_count(day))
+        rate = rate if extra is None else extra
         short = self.cumulation.short_absences
         first_days = 0 if short is None else short.first_days
         if (day - self.episode.started_on).days < first_days:

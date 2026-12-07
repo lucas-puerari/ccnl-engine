@@ -33,8 +33,8 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, bilateral_funds, overtime, seniority |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
 11 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
@@ -44,7 +44,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 23 verified / 11 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 27 verified / 8 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-05-28 |
-| **Last review** | 2026-12-05 |
+| **Last review** | 2026-12-07 |
 | **Latest salary tranche** | 2026-06-01 |
 
 ## Review history
@@ -85,6 +85,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly payments against artt. 52-53 of the CCNL 2022-2025. | corrected | 14 monthly payments sourced: tredicesima (art. 52) and quattordicesima (art. 53). |
 | 2026-11-16 | claude-opus-5-5 (ai) | Holidays on a Sunday: artt. 41 and 42 of the verbale of 28 May 2026. | corrected | Operai agricoli: the law's national holidays and 4 November up to 2026, the infrasettimanali added from 1 January 2027 (art. 41); florovivaisti: every listed holiday but the Patrono (art. 42). |
 | 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_seniority. | corrected | The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount). |
+| 2026-12-07 | claude-opus-5-5 (ai) | Minimi di area 2025-2026 against the signed accord of 27 October 2023 and the verbale of 28 May 2026; art. 54-bis start; Allegato 10 apprenticeship; art. 7 EBAN; art. 43 shift premiums; CPL timing and provincial seniority profiles. | corrected | The 2025 minimi (1458.61 / 1330.25 / 991.85; florovivaisti 8.83 / 8.09 / 7.60) match the signed table of the accord of 27 October 2023 (PDF p. 6), the 2026 ones the verbale of 28 May 2026 (PDF p. 52).<br>Art. 54-bis is in force from 1 January 2027: rate 0 before, so the tables cover the whole window.<br>The apprentice stays in the destination area: the file paid an Area1 apprentice two areas below.<br>EBAN 0.30% (OTI, apprentices) and 0.60% (OTD) of the INPS taxable pay is computed, with the 10% solidarity contribution on it.<br>Holiday day hours in regular shifts of the agricoli: 10% (art. 43). |
 
 ## Salary table
 
@@ -110,7 +111,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Apprenticeship
 
 **apprendistato_professionalizzante** (type: `under_classification`)  
-Destination levels: `Area1`
+Destination levels: `Area1`, `Area2`, `Area3`
 
 ## Known simplifications
 
@@ -130,12 +131,12 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Model the INAIL agricultural premium.
 
-!!! warning "operai-agricoli-florovivaisti/eban_fisa_agrifondo · bilateral_funds · impact yes · open"
-    BILATERAL FUNDS. Art. 7 (printed pp. 9-10) charges the employer for EBAN, which funds the FISA health fund of art. 66, 0.30% (OTI) and 0.60% (OTD) of the retribuzione imponibile ai fini previdenziali from 1 January 2014; a separate agreement splits it among the activities, so the FISA share the INPS solidarity contribution of 10% falls on is not known, and the OTD base includes the terzo elemento a fund rate does not read. Not computed; pass them as BilateralFundEvent. The casse extra legem / EBAT of art. 8 are provincial. Agrifondo is modelled as the employer fund AGRIFONDO.
+!!! note "operai-agricoli-florovivaisti/eban_fisa_agrifondo · bilateral_funds · impact yes · resolved"
+    BILATERAL FUNDS. Art. 7 (PDF p. 11) charges the employer for EBAN, which funds the FISA health fund, 0.30% (OTI and apprentices) and 0.60% (OTD) of the retribuzione imponibile ai fini previdenziali from 1 January 2014: health_funds eban and eban_otd, on the whole cash pay of the run (the terzo elemento of the OTD included), with the INPS solidarity contribution of 10%. The casse extra legem / EBAT of art. 8 are provincial: the caller states them as BilateralFundEvent. Agrifondo is the employer fund AGRIFONDO.
 
     **Applies when:** `bilateral_funds` applies.
 
-    **Remediation:** Source the FISA share of the EBAN contribution and compute 0.30% / 0.60% of the INPS base, or pass them as bilateral fund events.
+    **Remediation:** Resolved (review of 2026-12-07). EBAN is computed: 0.30% for the operai a tempo indeterminato and the apprentices (Allegato 10: 'della bilateralità nazionale e territoriale con le stesse modalità previste per gli operai a tempo indeterminato'), 0.60% for the OTD, on the cash pay of the run. Maintainer decision of 2026-12-07 (general criterion: statutory derivation): the 10% INPS solidarity contribution falls on the whole contribution, as the split among FISA and the other activities is left to an unpublished separate agreement; the employer cost is the upper bound and the worker's pay is untouched. The provincial EBAT contributions (art. 8: 'I contratti collettivi provinciali di lavoro stabiliscono la misura della contribuzione') stay caller-stated as BilateralFundEvent, and the 13 EUR a month an employer that does not pay EBAN owes the worker (art. 50, verbale 2026) as an individual element.
 
 !!! note "operai-agricoli-florovivaisti/seasonal_apprentice_seniority · seniority · impact unknown · resolved"
     SEASONAL APPRENTICES: Allegato 10 (PDF p. 124, https://www.flai.it/wp-content/uploads/2023/11/CCNL-Operai-Agricoli-e-Florovivaisti-2022-2025.pdf, sha256 49ae5803f2081985a0e1a10f64e9019e1b999e808da9d3681eaab24c3dee674c) lets employers working in seasonal cycles hire apprentices 'anche a tempo determinato', and art. 54 grants the increments only to 'gli operai a tempo indeterminato'. Apprentice.fixed_term states the term of a seasonal apprenticeship: the engine pays it no increment, as art. 54 keeps them to the permanent workers.
@@ -158,33 +159,33 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** State the existing employer sub-sector and the February 1 contractual daily wage by year for permanent workers; source or supply continuous days with the employer and encode the 45-day fixed-term supplement after day 30.
 
-!!! warning "operai-agricoli-florovivaisti/regular_night_shift_and_local_tariffs · overtime · impact yes · open"
-    Agricultural and floriculture premiums are selected by EmployerProfile.subsector; the 10% of night work in regular shifts (Art. 43 p. 48, Art. 44 p. 49) is paid on a ShiftWorkEvent of kind night. Remaining: the 10% of holiday work in regular shifts without night work (Art. 43), the provincial special tariffs of agriturismo, acquacoltura and the other special works, the terzo elemento on the overtime, holiday and night hours of an OTD, and the bank of hours; provincial contractual wages require local inputs.
+!!! note "operai-agricoli-florovivaisti/regular_night_shift_and_local_tariffs · overtime · impact yes · resolved"
+    Agricultural and floriculture premiums are selected by EmployerProfile.subsector. Work in regular periodic shifts (Art. 43 p. 48 for the agricoli, night and holiday; Art. 44 p. 49 for the florovivaisti, night only) is paid 10%: a ShiftWorkEvent of kind night, a HolidayWorkEvent of kind night_holiday_shift, and a holiday day hour of the agricoli as a HolidayWorkEvent with service 'periodic_shift'. The terzo elemento of an OTD is paid on its overtime hours too (fixed_term_pay, art. 44: 'anche per le ore straordinarie, festive e notturne'). The provincial special tariffs and the bank of hours are caller-stated.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Supply the contractual hourly wage and provincial special tariffs; route the 10% of holiday work in regular shifts, the third element on these hours and bank-of-hours elections separately.
+    **Remediation:** Resolved (review of 2026-12-07). The 10% of holiday work in regular shifts of the agricoli (art. 43, PDF p. 48) is the band SHIFT_AGRICOLI_HOLIDAY, chosen by HolidayWorkEvent.service 'periodic_shift'. The terzo elemento on the overtime hours of an OTD was already paid (percentages_on_overtime). Maintainer decision of 2026-12-07 (general criterion: rare cases through the closest existing input): the special tariffs a contratto provinciale sets for agriturismo, acquacoltura and the other special works replace the national premiums and are stated as the supplement_amount of the event; the hours the worker banks instead of being paid (banca delle ore, a choice of the worker) are not stated as overtime of the month, and are paid when stated.
 
-!!! warning "operai-agricoli-florovivaisti/agricoli_apprentice_provincial_levels · base_salary · impact unknown · open"
-    APPRENTICESHIP (Allegato n. 10, CCNL 23 May 2022, pp. 122-123): two levels below the destination in the first 12 months, one level below in the next 12, the destination in the last 12 (Area 1 and 2: 36 months; Area 3: 24 months, from one level below, only for the highest provincial level of the area). The levels are the provincial professional levels inside each area, not the three national areas the file holds: the file places an Area1 apprentice at the Area3 and then the Area2 minimum, a reading the text does not support. A fixed-term apprentice operaio is never paid below the lowest level of the destination area (p. 125).
+!!! note "operai-agricoli-florovivaisti/agricoli_apprentice_provincial_levels · base_salary · impact unknown · resolved"
+    APPRENTICESHIP (Allegato n. 10, CCNL 23 May 2022, PDF pp. 122-125): two levels below the destination in the first 12 months, one level below in the next 12, the destination in the last 12 (Area 1 and 2: 36 months; Area 3: 24 months, only for its highest provincial level). The levels are the provincial levels inside each area, none paid below the minimo of its area (art. 50 of the verbale of 28 May 2026): the apprentice is paid the minimo of the destination area in every period, and the provincial level of the period reaches the run as the territorial element the caller states.
 
     **Applies when:** `base_salary` applies; contract type in apprentice.
 
-    **Remediation:** Model the provincial levels of each area, or pass the apprentice classification of the provincial contract.
+    **Remediation:** Resolved (review of 2026-12-07). The track keeps the destination area (Area1, Area2, Area3) in every period: the under-classification counts provincial levels inside the area and no provincial level is paid below the minimo of its area (art. 50, verbale 2026, PDF p. 30). Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an apprentice whose destination has fewer than two levels below it in the area stays at the lowest level of the area, as the seasonal apprentice must (Allegato 10, PDF p. 125). Until then the file paid an Area1 apprentice the Area3 and the Area2 minimo, 490.57 EUR a month too little in the first year of 2026 (1533.00 against 1042.43). The provincial wage of the level is stated as a territorial element (EmployerProfile.second_level_elements).
 
-!!! warning "operai-agricoli-florovivaisti/cpl_minimi_timing · base_salary · impact yes · open"
-    CPL TIMING: the minimi di area of the renewal of 28/05/2026 (Allegato n. 1, p. 52) apply from 1 June 2026 only in the provinces without a contratto provinciale di lavoro (CPL); where a CPL is in force they apply from its renewal, by 1 January 2029 at the latest (Art. 50, p. 30). The file applies them from 1 June 2026 everywhere: a worker in a province with a CPL not yet renewed is paid above the national floor in force for that province.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Add an employer fact for the CPL status of the province, or pass the minimo in force as an input.
-
-!!! warning "operai-agricoli-florovivaisti/provincial_profile_scatti · seniority · impact yes · open"
-    PROVINCIAL SENIORITY: Art. 54 (pp. 55-56) grants increments only to permanent workers and sets the post-2006 amounts for five profiles, including the two super profiles, selected by Employment.roles. Provincial contracts assign the profiles within the three national areas; the file has no province-specific classification or later provincial scatto schedules. State the provincial worker profile explicitly and verify any provincial override separately.
+!!! note "operai-agricoli-florovivaisti/cpl_minimi_timing · base_salary · impact yes · resolved"
+    CPL TIMING: the minimi di area of the renewal of 28/05/2026 (Allegato n. 1, p. 52) apply from 1 June 2026 in the provinces without a contratto provinciale stipulated under the CCNL of 23 May 2022, and from the date its renewal fixes, by 1 January 2029 at the latest, where one is (Art. 50, p. 30). The file applies them from 1 June 2026 everywhere; the provincial wage reaches the run as a territorial element.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Supply the provincial classification and any province-specific amounts; national profile figures are used until a provincial schedule is sourced.
+    **Remediation:** Resolved (review of 2026-12-07). Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the national floor applies from 1 June 2026 in every province, the earliest date art. 50 gives (PDF p. 30). The pay of a worker under a contratto provinciale is its salario, which the caller states as the territorial element over the minimo of the run (EmployerProfile.second_level_elements), so the total is the provincial wage whatever the floor; only a provincial wage below the new floor, which art. 50 forbids ('I contratti provinciali non possono definire [...] salari contrattuali inferiori ai minimi di area') save for a realignment programme, is raised to it.
+
+!!! note "operai-agricoli-florovivaisti/provincial_profile_scatti · seniority · impact yes · resolved"
+    PROVINCIAL SENIORITY: Art. 54 (PDF pp. 55-56) grants increments only to permanent workers and sets the post-2006 amounts for five profiles, including the two super profiles, selected by Employment.roles (qualified_super, specialized_super). Provincial contracts assign the profiles within the three national areas.
+
+    **Applies when:** a fact the request cannot express: never recorded on a run.
+
+    **Remediation:** Resolved (review of 2026-12-07). Maintainer decision of 2026-12-07 (general criterion: rare cases through the closest existing input): the profile of the worker is the one the contratto provinciale assigns, stated by Employment.roles (qualified_super in Area2, specialized_super in Area1) and the area; the engine pays the national amounts of art. 54, which the provincial contracts raised from 1 July 2006 ('sono incrementati nelle seguenti misure', PDF p. 56). A provincial schedule more favourable than art. 54 is stated as an individual element (IndividualElement, absorbable false); the 2026 renewal does not amend art. 54.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.

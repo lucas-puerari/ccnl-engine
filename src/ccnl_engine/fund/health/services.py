@@ -27,7 +27,12 @@ from ccnl_engine.decision.models import (
     CalculationStatus,
 )
 from ccnl_engine.extra_month.settlement.services import ExtraMonthSettlement
-from ccnl_engine.fund.health.rules import excluded, with_opt_ins, yearly_share
+from ccnl_engine.fund.health.rules import (
+    excluded,
+    fund_rate_base,
+    with_opt_ins,
+    yearly_share,
+)
 from ccnl_engine.ledger.models import AccountKind
 from ccnl_engine.pay_item.models import (
     EmployeeWithholdingItem,
@@ -205,13 +210,8 @@ def _monthly(
     """
     if amount is None:
         return _ZERO
-    day = ctx.contract.tctx.competence
-    paid, chain = ctx.chain.base, ctx.chain
-    named = (v for a, v in chain.allowances if a.code in fund.rate_allowances)
-    whole = fund.rate_base == "monthly_pay"
-    rate_base = paid + (
-        chain.seniority + chain.allowances_total if whole else sum(named, _ZERO)
-    )
+    day, paid = ctx.contract.tctx.competence, ctx.chain.base
+    rate_base = fund_rate_base(ctx, fund)
     full = ctx.contract.level.base_salary.value_at(day)
     fixed = _ZERO if amount.monthly is None else amount.monthly.value_at(day)
     if amount.annual is not None:
@@ -222,12 +222,8 @@ def _monthly(
     return money(fixed + rate * rate_base)
 
 
-def _extra(ctx: RunContext) -> bool:
-    return ctx.run_kind in _EXTRA_KINDS
-
-
 def _paid(ctx: RunContext, fund: ContractualFund) -> ExtraMonthSettlement:
-    if _extra(ctx) and not fund.extra_months:
+    if ctx.run_kind in _EXTRA_KINDS and not fund.extra_months:
         return ExtraMonthSettlement()
     share = yearly_share(fund, ctx)
     reduced = _reduced(ctx, fund)
@@ -331,9 +327,11 @@ def _welfare(
 
 
 def _element(ctx: RunContext, fund: ContractualFund) -> ExtraMonthSettlement:
-    if fund.alternative is None or (_extra(ctx) and not fund.alternative_extra_months):
+    share = fund.element_share(extra_run=ctx.run_kind in _EXTRA_KINDS)
+    if fund.alternative is None or not share:
         return ExtraMonthSettlement()
-    amount = _monthly(ctx, fund, fund.alternative, scaled=fund.alternative_scaled)
+    monthly = _monthly(ctx, fund, fund.alternative, scaled=fund.alternative_scaled)
+    amount = money(monthly * share)
     item_id = f"{fund.code}_element_{ctx.run_id}"
     cp, payment = ctx.cp, ctx.contract.tctx.payment
     item = FixedAllowanceEarning(

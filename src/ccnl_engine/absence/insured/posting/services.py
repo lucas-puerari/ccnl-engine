@@ -71,7 +71,8 @@ def post_lines(
     Each line is ``(suffix, amount, kind, units)``; a negative amount is
     the deduction of the days, treated as ``kind`` says: like the employer
     pay (``absence_integration_item``) or like an unpaid absence
-    (``absence_deduction``).
+    (``absence_deduction``).  A worker paid by the hour is not paid the
+    absent hours, so their deduction is not posted.
 
     Returns:
         The effect with its items, intents and deltas.
@@ -79,8 +80,9 @@ def post_lines(
     effect = EventEffect()
     resolutions: dict[str, PolicyResolution] = {}
     deltas = [_ZERO, _ZERO, _ZERO]
+    hourly = ctx.insured is not None and ctx.insured.paid_by_the_hour
     for suffix, amount, kind, units in lines:
-        if amount == _ZERO:
+        if amount == _ZERO or (hourly and amount < _ZERO):
             continue
         if kind not in resolutions:
             resolutions[kind] = _require_resolution(ctx.resolver, kind, ctx.context)

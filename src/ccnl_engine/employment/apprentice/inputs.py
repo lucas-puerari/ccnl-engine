@@ -99,7 +99,8 @@ class Apprentice:
             ``None`` when not stated.
         programme_months: Length in months of the whole apprenticeship,
             for a CCNL that pays by the half of the programme or by its
-            length; ``None`` when not stated.
+            length, or whose printed term the contract shortens; ``None``
+            when not stated.
         hours: Hours of the month by kind, for a first- or third-level
             apprentice; on an extra-month run, the hours of the period the
             ratei accrue over.  ``None`` when not stated.
