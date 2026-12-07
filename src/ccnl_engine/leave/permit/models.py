@@ -8,11 +8,19 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from ccnl_engine.leave.permit.absorption import WeekAbsorption
 from ccnl_engine.leave.permit.supplements import PermitExtraHours
 from ccnl_engine.leave.types import LeaveBucket, MonthCredit
 from ccnl_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
 
-__all__ = ["NewHireRamp", "PermitExtraHours", "PermitHours", "PermitRules", "RampStep"]
+__all__ = [
+    "NewHireRamp",
+    "PermitExtraHours",
+    "PermitHours",
+    "PermitRules",
+    "RampStep",
+    "WeekAbsorption",
+]
 
 _ZERO = Decimal(0)
 _ONE = Decimal(1)
@@ -22,7 +30,8 @@ class PermitHours(BaseModel):
     """Hours of a permit bucket a year, for the employers above a size.
 
     Attributes:
-        hours: Hours a year of a full-time worker.
+        hours: Hours a year of a full-time worker, days for a bucket
+            counted in days (:attr:`~LeaveBucket.unit`).
         headcount_above: The hours apply to an employer with more than this
             many employees; ``None`` for the hours of any employer.
         subsectors: The hours apply to an employer of these sub-sectors
@@ -129,30 +138,6 @@ class NewHireRamp(BaseModel):
         return reached[-1].share
 
 
-class WeekAbsorption(BaseModel):
-    """Permit hours a shorter full-time week absorbs.
-
-    Terziario Art. 133: "b) 39 ore settimanali. Si realizza attraverso
-    l'assorbimento di 36 ore di permesso retribuito".
-
-    Attributes:
-        weekly_hours: Full-time week of the employment.
-        hours: Yearly hours of the bucket the week absorbs.
-        subsectors: Sub-sectors of the employer (``EmployerProfile.subsector``)
-            whose week absorbs these hours instead of those of the entries
-            without one (Commercio Art. 134: the supermercati on a 38-hour
-            average); empty for every employer.
-        provenance: Source of the absorption.
-    """
-
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    weekly_hours: Decimal = Field(gt=_ZERO)
-    hours: Decimal = Field(ge=_ZERO)
-    subsectors: tuple[str, ...] = ()
-    provenance: RuleProvenance | None = None
-
-
 class PermitRules(BaseModel):
     """Yearly hours of a permit bucket and how they accrue.
 
@@ -183,6 +168,11 @@ class PermitRules(BaseModel):
         week_absorption: Hours a shorter full-time week absorbs, by week.
         extra_hours: Dated, sector- or worker-shift-specific hours added to
             the base entitlement, never replacing it.
+        patron_day: Whether the yearly hours accrue whole on the patron
+            saint day of an employer that replaced that holiday with them
+            (Logistica art. 60 c. 7: "matureranno al momento della
+            festività"), instead of a twelfth a month; the hours of any
+            other employer accrue nothing.
         provenance: Source of the hours.
     """
 
@@ -197,6 +187,7 @@ class PermitRules(BaseModel):
     day_hours: Decimal | None = Field(default=None, gt=_ZERO)
     week_absorption: tuple[WeekAbsorption, ...] = ()
     extra_hours: tuple[PermitExtraHours, ...] = ()
+    patron_day: bool = False
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")

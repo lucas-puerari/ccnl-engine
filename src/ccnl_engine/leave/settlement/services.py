@@ -29,7 +29,6 @@ from ccnl_engine.leave.settlement.models import (
     LeaveSettlement,
     SettlementTerms,
 )
-from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.ledger.models import AccountKind, LedgerEntry
 from ccnl_engine.pay_item.facade import LeaveSettlementItem, PayItem
 from ccnl_engine.pay_item.rounding.policies import money
@@ -42,6 +41,7 @@ from ccnl_engine.pay_item.services import (
 if TYPE_CHECKING:
     from ccnl_engine.leave.balance.models import LeaveAccount
     from ccnl_engine.leave.models import LeaveRules
+    from ccnl_engine.leave.types import LeaveBucket
 
 __all__ = ["LEAVE_HISTORY_UNKNOWN", "settle_leave"]
 
@@ -143,14 +143,12 @@ def _unvalued(
         The reason code, ``None`` when every residual has a basis.
     """
     daily = {p.bucket for p in rules.permits if p.day_hours is not None}
-    by_day = daily | {LeaveBucket.FERIE}
     if basis.ferie_divisor is None and any(
-        v > _ZERO for b, v in residuals.items() if b in by_day
+        v > _ZERO for b, v in residuals.items() if b in daily or b.unit == "days"
     ):
         return "termination_basis_not_sourced"
     hourly = any(
-        b is not LeaveBucket.FERIE and b not in daily and v > _ZERO
-        for b, v in residuals.items()
+        b.unit == "hours" and b not in daily and v > _ZERO for b, v in residuals.items()
     )
     if hourly and (not basis.permits_hourly or terms.hourly_divisor is None):
         return "permit_basis_not_sourced"
@@ -163,15 +161,16 @@ def _quota(
     """Return the divisor of one day or hour of ``bucket``, and the pay divided.
 
     Returns:
-        ``(divisor, pay)``: the ferie divisor of the monthly pay; for a
-        permit, of the full-time monthly pay, the ferie divisor times the
+        ``(divisor, pay)``: the ferie divisor of the monthly pay for the
+        ferie and the other buckets counted in days; for a permit counted
+        in hours, of the full-time monthly pay, the ferie divisor times the
         hours of a day of a bucket paid by the day, else the hourly divisor.
         At an expiry requiring hourly elements, the permit pay also includes
         their hourly value multiplied by the divisor.
     """
     basis = _basis(rules, terms)
     divisor = None if basis is None else basis.ferie_divisor
-    if bucket is LeaveBucket.FERIE:
+    if bucket.unit == "days":
         return divisor, terms.monthly_pay  # type: ignore[return-value]
     ratio = terms.part_time_ratio
     pay = terms.monthly_pay if ratio is None else terms.monthly_pay / ratio
