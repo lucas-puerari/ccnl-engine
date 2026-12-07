@@ -38,3 +38,14 @@ class InjurySeniorityBands(BaseModel):
 
     seniority_months_from: int = Field(ge=0)
     bands: tuple[InjuryIntegrationBand, ...] = Field(min_length=1)
+
+
+def seniority_band(
+    bands: tuple[InjurySeniorityBands, ...], months: int | None
+) -> InjurySeniorityBands:
+    """Return the band of a seniority of ``months``, the first when unknown.
+
+    Returns:
+        The last band whose start is at most ``months``.
+    """
+    return [b for b in bands if b.seniority_months_from <= (months or 0)][-1]

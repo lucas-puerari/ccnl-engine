@@ -17,6 +17,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.base.rules import leave_base
+from ccnl_engine.absence.insured.injury_hourly import with_hourly_injury
 from ccnl_engine.absence.insured.injury_integration import worker_rules
 from ccnl_engine.absence.insured.inputs import (
     MaternityLeaveEvent,
@@ -137,7 +138,7 @@ def _decision(
             "integration": pay.integration,
             "carenza": pay.carenza,
         },
-        source=terms.source,
+        source=terms.injury_source if capability == INJURY else terms.source,
         amount=(pay.indemnity if advanced else _ZERO) + pay.integration + pay.carenza,
     )
 
@@ -258,6 +259,7 @@ def _handle_work_injury(event: WorkInjuryEvent, ctx: _EventHandlerCtx) -> EventE
             terms.employer,
         ),
     )
+    pay, rules = with_hourly_injury(pay, rules, terms, event.injury_on, span)
     advanced = (
         rules is not None
         and rules.advanced

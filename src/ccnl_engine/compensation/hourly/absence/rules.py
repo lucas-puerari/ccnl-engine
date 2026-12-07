@@ -15,7 +15,10 @@ from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING, Literal
 
-from ccnl_engine.compensation.hourly.base import percentage_base, percentage_due
+from ccnl_engine.compensation.hourly.base import (
+    percentage_due,
+    percentage_hourly_base,
+)
 from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
@@ -85,6 +88,7 @@ class AbsenceTerms:
         holidays: National holidays, never a normal working day.
         rule: Identifier of the CCNL hourly pay rule.
         rule_version: Version of the CCNL ruleset.
+        day: Competence day, of the rates of the elements paid by the hour.
         worked: Whether the run pays any hour worked: a pay period with
             none is one the conventional net of the Cassa Edile does not
             apply to (Allegato on the withholdings, point 4).
@@ -98,6 +102,7 @@ class AbsenceTerms:
     holidays: NationalHolidays
     rule: str
     rule_version: str
+    day: date
     worked: bool = True
 
     def daily_hours(self, clause: AbsencePercentage) -> Decimal:
@@ -151,6 +156,7 @@ def absence_terms(ctx: RunContext) -> AbsenceTerms | None:
         holidays=ctx.repo.load_national_holidays(),
         rule=f"ccnl/{ccnl.meta.ccnl_id}" if ruleset is None else ruleset.id,
         rule_version=str(day.year) if ruleset is None else ruleset.version,
+        day=day,
         worked=bool(hourly.hours),
     )
 
@@ -209,7 +215,9 @@ def absence_amounts(
     amounts: list[AbsenceAmount] = []
     for percentage, clause in terms.percentages:
         bands = clause.sickness if kind == "sickness" else clause.injury
-        hourly = percentage_base(terms.chain, percentage) / terms.divisor
+        hourly = percentage_hourly_base(
+            terms.chain, percentage, terms.divisor, terms.day
+        )
         for position, count in enumerate(_counts(terms, clause, bands, listed, length)):
             if count == 0:
                 continue

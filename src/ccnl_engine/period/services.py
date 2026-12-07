@@ -3,10 +3,12 @@
 The run is computed in four stages: the request is normalised into a
 :class:`~ccnl_engine.period.context.services.RunContext`; the
 pipeline of :mod:`~ccnl_engine.period.step.services` posts
-(1) variable events and extra-month settlements, (2) INPS contributions and
-TFR accrual, then the TFR settlement the engine computes, (3) IRPEF via
-conguaglio YTD and surtax, (4) credits and recoveries, (5) pay items and
-ledger entries after the withholding cap; the result is then assembled
+(1) variable events and extra-month settlements, (2) INPS contributions,
+TFR accrual, IRPEF via conguaglio YTD and surtax, (3) the Cassa Edile
+accruals of a run without hours worked net of their real withholdings,
+the TFR settlement the engine computes and the employer charges, (4)
+credits and recoveries, (5) pay items and ledger entries after the
+withholding cap; the result is then assembled
 with its closing YTD state and checked.
 
 The API layer builds its defaults through these factories so that it depends
@@ -25,6 +27,7 @@ from ccnl_engine.period.context.request.services import build_context
 from ccnl_engine.period.posting.services import post_run, run_credits
 from ccnl_engine.period.repositories import BundledKnowledgeRepository
 from ccnl_engine.period.result.services import assemble_result
+from ccnl_engine.period.step.accrual import run_accruals
 from ccnl_engine.period.step.employer import run_employer_charges
 from ccnl_engine.period.step.services import (
     run_amounts,
@@ -82,6 +85,7 @@ def calculate_period(
     ctx = build_context(request, repo, resolver)
     events = run_events(ctx)
     amounts = run_amounts(ctx, events.totals)
+    events = run_accruals(ctx, events, amounts)
     events = run_tfr_settlement(ctx, events, amounts)
     events = run_employer_charges(ctx, events, amounts)
     decisions = run_decisions(ctx, events.totals, amounts)

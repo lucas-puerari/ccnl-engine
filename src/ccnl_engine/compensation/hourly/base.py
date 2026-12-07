@@ -9,11 +9,28 @@ from ccnl_engine.employment.inputs import FixedTerm
 from ccnl_engine.errors import MissingRequiredFactError
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
     from datetime import date
 
     from ccnl_engine.compensation.element.types import MonthlyPayChain
     from ccnl_engine.compensation.hourly.models import HourlyPercentage
+    from ccnl_engine.compensation.models import Allowance
     from ccnl_engine.period.context.services import RunContext
+
+
+def _eligible(percentage: HourlyPercentage, allowance: Allowance) -> bool:
+    """Return whether ``allowance`` enters the base of ``percentage``.
+
+    Returns:
+        ``True`` for a named allowance, or an individual, territorial or
+        company element the clause includes.
+    """
+    return (
+        allowance.code in percentage.base_allowances
+        or (percentage.include_individual and allowance.individual)
+        or (percentage.include_territorial and allowance.territorial)
+        or (percentage.include_company and allowance.company)
+    )
 
 
 def percentage_base(chain: MonthlyPayChain, percentage: HourlyPercentage) -> Decimal:
@@ -27,17 +44,48 @@ def percentage_base(chain: MonthlyPayChain, percentage: HourlyPercentage) -> Dec
     Returns:
         The base of ``percentage`` on the pay of ``chain``.
     """
-    named = percentage.base_allowances
     return chain.base + sum(
         (
             value
             for allowance, value in chain.allowances
-            if allowance.code in named
-            or (percentage.include_individual and allowance.individual)
-            or (percentage.include_territorial and allowance.territorial)
-            or (percentage.include_company and allowance.company)
+            if _eligible(percentage, allowance)
         ),
         Decimal(0),
+    )
+
+
+def hourly_elements(
+    chain: MonthlyPayChain, day: date, eligible: Callable[[Allowance], bool]
+) -> Decimal:
+    """Return the elements of ``chain`` paid by the hour that are eligible.
+
+    An element paid by the hour (a provincial indennità territoriale di
+    settore) is no part of the monthly pay of a full-time chain: its rate on
+    ``day`` is added to the hourly base instead.
+
+    Returns:
+        The sum of the hourly rates of the eligible elements on ``day``.
+    """
+    return sum(
+        (
+            allowance.hourly.value_at(day)
+            for allowance, _ in chain.allowances
+            if allowance.hourly is not None and eligible(allowance)
+        ),
+        Decimal(0),
+    )
+
+
+def percentage_hourly_base(
+    chain: MonthlyPayChain, percentage: HourlyPercentage, divisor: Decimal, day: date
+) -> Decimal:
+    """Return the hourly base of ``percentage`` on a full-time ``chain``.
+
+    Returns:
+        The monthly base over ``divisor`` plus the eligible hourly elements.
+    """
+    return percentage_base(chain, percentage) / divisor + hourly_elements(
+        chain, day, lambda allowance: _eligible(percentage, allowance)
     )
 
 

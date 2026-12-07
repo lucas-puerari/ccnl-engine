@@ -14,6 +14,9 @@ issue instead of a silent amount:
   posts: the worked days are left unpaid (sick 1 to 30 of a 31-day month by
   30, day 31 counting as day 30; 26 sick days of a 27-day month by 26).
 
+A run that pays the worker by the hour worked posts no monthly pay for the
+sick days to deduct from, so it has no such mismatch.
+
 An unpaid :class:`~ccnl_engine.event.facade.AbsenceEvent` on a sick
 day counts the day twice and is rejected.  On other days of the month it is
 deducted at the caller's hourly rate, the sick days at the CCNL daily
@@ -158,7 +161,11 @@ def month_issues(
     if not sick or employed is None or quota is None:
         return ()
     issues: list[CalculationIssue] = []
-    mismatch = _quota_issue(employed, quota, sick, deducted)
+    mismatch = (
+        None
+        if terms.paid_by_the_hour
+        else _quota_issue(employed, quota, sick, deducted)
+    )
     if mismatch is not None:
         issues.append(mismatch)
     if any(isinstance(e, AbsenceEvent) for e in events):

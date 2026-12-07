@@ -23,6 +23,7 @@ if TYPE_CHECKING:
         ParentalHourlyClause,
     )
     from ccnl_engine.agreement.validity.rules import TimeSeries
+    from ccnl_engine.compensation.element.types import MonthlyPayChain
     from ccnl_engine.compensation.hourly.absence.rules import AbsenceTerms
     from ccnl_engine.employer.inputs import EmployerProfile
     from ccnl_engine.employment.category.models import WorkerCategory
@@ -53,7 +54,9 @@ class InsuredTerms:
         apprentice: Whether the contract is an apprenticeship.
         rule: Identifier of the CCNL rule.
         rule_version: Version of the CCNL ruleset.
-        source: Location of the CCNL rule, if recorded.
+        source: Location of the CCNL rule, if recorded: the maternity
+            clause, else the injury clause.
+        injury_source: Location of the CCNL injury clause, if recorded.
         category: Category of the worker, which selects the maternity base.
         monthly_payments: Monthly payments a year of the CCNL, by date.
         vertical: Whether the employment is a vertical or mixed part time
@@ -68,6 +71,8 @@ class InsuredTerms:
             ``None`` when not known.
         absence: The percentages the sick and injury hours of a worker
             paid by the hour earn; ``None`` when none applies.
+        hourly_chain: Full-time pay chain of a month, before the hours.
+        contract_hours: Contracted weekly hours the worker states.
     """
 
     employed: tuple[date, date] | None
@@ -80,6 +85,7 @@ class InsuredTerms:
     rule: str
     rule_version: str
     source: SourceLocation | None = None
+    injury_source: SourceLocation | None = None
     category: WorkerCategory | None = None
     monthly_payments: TimeSeries | None = None
     vertical: bool = False
@@ -90,6 +96,8 @@ class InsuredTerms:
     paid_by_the_hour: bool = False
     absence: AbsenceTerms | None = None
     seniority: SeniorityFact | None = None
+    hourly_chain: MonthlyPayChain | None = None
+    contract_hours: Decimal | None = None
 
 
 def insured_terms(ctx: RunContext) -> InsuredTerms:
@@ -135,6 +143,11 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
             str(competence.year) if ccnl.ruleset is None else ccnl.ruleset.version
         ),
         source=record,
+        injury_source=(
+            None
+            if rules is None or rules.injury is None
+            else rules.injury.provenance.location
+        ),
         category=sick.category,
         monthly_payments=sick.monthly_payments,
         vertical=ctx.request.work_pattern is not None,
@@ -142,4 +155,8 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
         paid_by_the_hour=sick.paid_by_the_hour,
         absence=absence_terms(ctx),
         seniority=ctx.request.seniority,
+        hourly_chain=ctx.full_time_chain,
+        contract_hours=(
+            None if ctx.request.weekly_hours is None else ctx.request.weekly_hours.value
+        ),
     )

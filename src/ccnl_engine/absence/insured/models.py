@@ -19,9 +19,11 @@ from ccnl_engine.absence.insured.extraordinary.models import (
     ExtraordinaryLeaveRates,
     YearCeiling,
 )
+from ccnl_engine.absence.insured.injury_hourly import HourlyInjuryIntegration
 from ccnl_engine.absence.insured.injury_models import (
     InjuryIntegrationBand,
     InjurySeniorityBands,
+    seniority_band,
 )
 from ccnl_engine.absence.insured.maternity_holiday import MaternityHoliday
 from ccnl_engine.absence.insured.maternity_rules import MaternityRules
@@ -209,6 +211,8 @@ class InjuryRules(BaseModel):
         advanced_permanent_only: Whether it advances it to permanent
             workers only.
         holiday: Target of a covered holiday during the injury, if any.
+        hourly_integration: The daily treatment of an operaio paid by the
+            hour, by coefficients of the hourly base, beside the top-up.
         inail_indemnity: Whether INAIL pays the temporary indemnity; ``False``
             for the employees of the State it insures in the gestione per
             conto dello Stato, whom the employer pays in full instead.
@@ -224,6 +228,7 @@ class InjuryRules(BaseModel):
     integration_bands: tuple[InjuryIntegrationBand, ...] = ()
     apprentice_bands: tuple[InjuryIntegrationBand, ...] = ()
     seniority_bands: tuple[InjurySeniorityBands, ...] = ()
+    hourly_integration: HourlyInjuryIntegration | None = None
     net_basis: bool = False
     advanced: bool = False
     advanced_permanent_only: bool = False
@@ -271,13 +276,9 @@ class InjuryRules(BaseModel):
             first when unknown).
         """
         if self.seniority_bands:
-            months = seniority_months or 0
-            held = [
-                b for b in self.seniority_bands if b.seniority_months_from <= months
-            ]
-            return self.model_copy(
-                update={"integration_bands": held[-1].bands, "seniority_bands": ()}
-            )
+            bands = seniority_band(self.seniority_bands, seniority_months).bands
+            update = {"integration_bands": bands, "seniority_bands": ()}
+            return self.model_copy(update=update)
         if not (apprentice and self.apprentice_bands):
             return self
         return self.model_copy(update={"integration_bands": self.apprentice_bands})

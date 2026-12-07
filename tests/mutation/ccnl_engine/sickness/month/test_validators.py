@@ -124,6 +124,23 @@ def test_quota_mismatch(
     assert _codes(employed, quota, sick, deducted) == codes
 
 
+def test_a_run_paid_by_the_hour_has_no_quota_mismatch() -> None:
+    """No monthly pay is posted for the sick days of a worker paid by the hour.
+
+    The whole of February sick, 160 of the 173 hours of the divisor: the
+    same deduction by a monthly pay is a mismatch.
+    """
+    quota = DailyQuota(DailyDivisorMethod.BY_HOURLY, Decimal(173), Decimal(8))
+    sick = _days(*_FEBRUARY)
+    hourly = SicknessTerms(employed=_FEBRUARY, quota=quota, paid_by_the_hour=True)
+    monthly = SicknessTerms(employed=_FEBRUARY, quota=quota)
+
+    assert month_issues((_EPISODE,), hourly, sick, Decimal(160)) == ()
+    assert [i.code for i in month_issues((_EPISODE,), monthly, sick, Decimal(160))] == [
+        QUOTA_MISMATCH
+    ]
+
+
 def test_nothing_to_check_without_sick_days_or_quota() -> None:
     """No sick day, no posted month or no quota: no issue."""
     terms = _terms(_MARCH, _BY_26)
