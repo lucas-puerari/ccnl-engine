@@ -16,10 +16,8 @@ import pytest
 from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-from ccnl_engine.working_time.travel.models import (
-    CcnlTravelAllowance,
-    TravelAllowanceBand,
-)
+from ccnl_engine.working_time.travel.band.models import TravelAllowanceBand
+from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
 from ccnl_engine.working_time.travel.quotas import band_hours
 
 _AMOUNT = TimeSeries.model_validate({

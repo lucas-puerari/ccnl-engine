@@ -10,56 +10,14 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from ccnl_engine.working_time.travel.band.models import TravelAllowanceBand
 from ccnl_engine.working_time.travel.share.models import TravelDailyShare
 
 __all__ = [
     "CcnlTravelAllowance",
-    "TravelAllowanceBand",
     "TravelMealDay",
     "TravelQuotas",
 ]
-
-
-class TravelAllowanceBand(BaseModel):
-    """Daily travel allowance of the CCNL for a span of hours away.
-
-    Attributes:
-        hours_from: First hour of the span (at least this many hours).
-        hours_until: Hours the span stays below; ``None`` for no limit.
-        hours_from_exclusive: Whether the span starts above ``hours_from``
-            (Studi art. 115: a mission "superiore alle 8 ore").
-        hours_until_inclusive: Whether the span includes ``hours_until``.
-        italy: Daily amount of a trasferta in Italy.
-        abroad: Daily amount abroad; ``None`` when the CCNL sets none (Autostrade).
-    """
-
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    hours_from: Decimal = Field(ge=Decimal(0))
-    hours_until: Decimal | None = None
-    hours_from_exclusive: bool = False
-    hours_until_inclusive: bool = False
-    italy: TimeSeries
-    abroad: TimeSeries | None = None
-
-    def holds(self, hours: Decimal) -> bool:
-        """Return whether ``hours`` away fall in the span.
-
-        Returns:
-            Whether ``hours`` is past ``hours_from`` (or at it, unless
-            exclusive) and below ``hours_until`` (or at it, if inclusive).
-        """
-        lower = (
-            hours > self.hours_from
-            if self.hours_from_exclusive
-            else hours >= self.hours_from
-        )
-        upper = self.hours_until is None or (
-            hours <= self.hours_until
-            if self.hours_until_inclusive
-            else hours < self.hours_until
-        )
-        return lower and upper
 
 
 class TravelQuotas(BaseModel):
@@ -216,6 +174,12 @@ class CcnlTravelAllowance(BaseModel):
             allowance is for; the employers of the others refund the costs
             and pay none (Industria turistica art. 196: the imprese di viaggi
             only).  Empty for every employer.
+        others_agreed: Whether the sub-sectors outside :attr:`subsectors`,
+            and an employer stating none, set their diaria by company or
+            territorial agreement (Tessile moda artigianato art. 85: "da
+            determinarsi direttamente o, in difetto, dalle Organizzazioni
+            territoriali"): an event of theirs without ``daily_amount`` is
+            paid none, with a notice that does not block the payment.
         provenance: Source and status of the amounts.
     """
 
@@ -254,6 +218,7 @@ class CcnlTravelAllowance(BaseModel):
     outside_municipality_only: bool = False
     mission_days_from: int | None = Field(default=None, ge=2)
     subsectors: tuple[str, ...] = ()
+    others_agreed: bool = False
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")
