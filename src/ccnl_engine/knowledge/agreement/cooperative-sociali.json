@@ -103,53 +103,20 @@
         "text": "APPRENTICESHIP (professionalizzante, Art. 28 L and N, PDF pp. 59-60): category A (A2) and the OSS of C2 18 months (85% / 90% at month 10); categories B and C (B, C1, C3) 24 months (85% / 90% at month 13); D and E 36 months (85% / 90% at month 19), on the minimo of the target position. A1, F and the health profiles are excluded (Art. 28 B.3)."
       },
       {
-        "kind": "simplification",
-        "text": "INPS: the tax_sector terziario applies the terziario employer rates (29.31% to 30.11%), while the Ministry D.D. 30/2024 cost tables agreed by the signatories (PDF p. 186) apply 'Inps (28,03%)' to every level. Social cooperatives are classified by INPS by their activity; no primary INPS circular for their contribution set was read, so the difference is not reconciled. CLASS CHECKED 2026-10-17: the INPS Manuale di classificazione dei datori di lavoro (May 2021) gives CSC 70704 (terziario) to 87.30.00 strutture di assistenza residenziale per anziani e disabili, 88.10.00 assistenza sociale non residenziale and 88.91.00 asili nido, and 70706 (terziario) to 87.20.00: the class the file applies. RECONCILED 2026-11-09: the 28.03% of the cost tables equals the 2026 terziario rate above 15 employees (30.11333%) for an employer exempt from CUAF: NASpI 0.15 in place of 1.31 (-1.16), CUAF 0 (-0.68), maternity 0 (-0.24), the other items unchanged (28.03333%). The tables state neither the headcount nor the exemption, so the file keeps the ordinary terziario rates; a CUAF-exempt cooperative pays less than the file computes (on 2,000 EUR: 602.27 against 560.67).",
-        "capability": "inps_employer",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "inps_rate_not_reconciled",
-          "remediation": "Model the CUAF exemption of an employer (with its INPS source: activity, CSC and the benefits it implies) as an employer fact, and apply the exempt composition when it is stated."
-        }
+        "kind": "source",
+        "text": "INPS: the tax_sector terziario applies the 2026 terziario employer rates of contribution/2026/terziario.json (29.31% to 30.11% by headcount), derived item by item from the statutes. Social cooperatives are classified by INPS by their activity: the INPS Manuale di classificazione dei datori di lavoro (May 2021) gives CSC 70704 (terziario) to 87.30.00 strutture di assistenza residenziale per anziani e disabili, 88.10.00 assistenza sociale non residenziale and 88.91.00 asili nido, and 70706 (terziario) to 87.20.00. The 'Inps (28,03%)' of the Ministry D.D. 30/2024 cost tables (PDF p. 186) equals the rate above 15 employees of an employer exempt from CUAF (NASpI 0.15 in place of 1.31, CUAF and maternità 0): the tables state neither the headcount nor the exemption, which is a benefit of the single employer, not of the CCNL. The ordinary statutory rates apply item by item, with no CUAF exemption and no employer fact for it: maintainer decision of 2026-12-07 (general criterion: INPS rates by statutory derivation item by item)."
       },
       {
-        "kind": "simplification",
-        "text": "TYPE-B COOPERATIVES: the contributions on the pay of the disadvantaged workers of c. 1 'sono ridotte a zero' (L. 381/1991 art. 4 c. 3, PDF p. 248), both shares (INPS circ. 296/1992): Employment.type_b_disadvantaged zeroes them and takes no 0.50% additional IVS from the TFR. Not modelled: the detainees and internees of c. 3-bis, whose rates are reduced by 95% under DM 24 July 2014 n. 148 (INPS circ. 27/2019) except the 0.30% of L. 845/1978, until a new decree; a run states them as ordinary workers.",
-        "capability": "inps_employer",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "type_b_disadvantaged_exemption",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Model the 95% reduction of c. 3-bis with the 0.30% left out, once the decree in force is confirmed."
-        }
+        "kind": "source",
+        "text": "TYPE-B COOPERATIVES: the contributions on the pay of the disadvantaged workers of c. 1 'sono ridotte a zero' (L. 381/1991 art. 4 c. 3, PDF p. 248), both shares (INPS circ. 296/1992): Employment.type_b_disadvantaged zeroes them and takes no 0.50% additional IVS from the TFR. The detainees and internees of c. 3-bis, the former patients of the ospedali psichiatrici giudiziari and the convicts admitted to external work take 95% of both shares instead: D.M. 24 luglio 2014 n. 148 art. 8 c. 1, 'sono ridotte nella misura del 95 per cento per gli anni a decorrere dal 2013 e fino all'adozione di un nuovo decreto ministeriale', no later decree found as of 2026-12-07 (copy annexed to INPS circ. 27/2019, PDF p. 7, sha256 b941c6632a8d271ee6f565cc4a54390145bbaee97e542cf378ea81b14d2d1ee2); the relief leaves out the 0.30% of L. 845/1978 art. 25 c. 4 and covers the 0.50% additional IVS (INPS circ. 27/2019 par. 6, PDF p. 5, sha256 3607a14037514c0f9512fa47f224927ac584ed4ddf02f372020615b08dd29940). Employment.type_b_detainee states it, during the detention and for the 18 or 24 months after it (art. 8 c. 2); no 0.50% is taken from the TFR, which the circular allows (maintainer decision of 2026-12-07, general criterion: worker-favourable reading)."
       },
       {
-        "kind": "simplification",
-        "text": "NOT MODELLED AMOUNTS: the night allowance of EUR 12.39 / 6.20 per night and the 10% of night-only custody staff (Art. 54); 15% on Sunday and holiday ordinary hours (Art. 55); the 10% shift allowance (Art. 56); the EUR 20 a night of the reperibilità in struttura (Art. 57; the 77.47 a month is a role allowance); pronta disponibilità EUR 1.55 an hour (Art. 58); the extra 1/26 of a holiday on the rest day (Art. 59) and the 4 days of ex festività (Art. 60); the 26 hours of night workers' permessi (Art. 54); the PTR (Art. 10, outside every institute); the salari di primo ingresso of type B (Art. 2 B.4); the territorial gradualità agreements (Art. 77); the EUR 10 quota d'iscrizione of Previdenza Cooperativa (Art. 86). Sickness: no integration during the prova (Art. 71, Art. 28 M) and the comporto of 12 months in three years are not inputs. Apprenticeship: the 24-month track of the educatore professionale with title (Art. 28 N.2) is not expressible by level.",
-        "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "coop_sociali_unmodelled_elements",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Model per-night night work and in-structure availability, hourly rotating-shift, Sunday/holiday and pronta disponibilità events; leave and holiday settlement, probation-sensitive sickness, the qualified educator apprenticeship track, and the remaining named employer-specific or event-based items. Fixed ETDR, professional, in-structure monthly availability, cash-handling and temporary assignment allowances are already role-gated."
-        }
+        "kind": "source",
+        "text": "EVENTS, LEAVE AND SECOND-LEVEL ITEMS (2026-12-07). Art. 54 night work: EUR 12.39 a night beyond four hours up to eight, EUR 6.20 beyond two up to four, nothing up to two (NightShiftEvent with shifts and service 'oltre_4_ore' or 'da_2_a_4_ore'); the night-only custody staff not on shifts take 10% of the gross hourly pay for each hour instead (service 'custodia_notturna'); not due with the Art. 56 shift allowance (ShiftWorkEvent). Art. 55: 15% of the minimi on Sunday and holiday hours (supplement bands). Art. 56: 10% of the quota oraria lorda on every shift hour, on the hourly quota of the whole monthly pay. Art. 57: EUR 77.47 a month by role, EUR 20 a night with 7 hours of standby 00-07 (StandbyEvent kind 'night'). Art. 58: pronta disponibilità EUR 1.55 an hour on turns of 4 to 12 hours (StandbyEvent hours), the calls as overtime of Art. 53. Art. 59: the 1/26 of a holiday on the rest day and the 4 November (sunday_holidays). Art. 60: ferie of 26 days by twelfths (a fraction above 15 days counts whole), paid at 1/26 at the end of the employment, and the 4 days of ex festività (giornate_permesso). Art. 54.2: the 26 hours a year of the night workers (ROL of the role 'lavoratore_notturno'). Art. 71 and Art. 28 M: no integration during the prova (EmploymentPeriod.probation_until), comporto of 12 months in 36 with the life-saving therapy days left out. Art. 28 N.2: the educatore professionale with the specific title on D2 takes the 24-month track (Apprentice.track 'professionalizzante_educatore_titolato_24m'). No national amount, closed by maintainer decision of 2026-12-07 (general criteria): the PTR of Art. 10 is set by the territorial agreement and stated by the caller as a BonusEvent, outside the TFR as the clause wants ('non è utile ai fini del calcolo di alcun istituto di legge o contrattuale'); the salari di primo ingresso of Art. 2 B.4 have no national rate, so the minimum is paid (worker-favourable reading); the territorial gradualità of Art. 77 can only delay a tranche, so the national dates apply (worker-favourable reading; the February 2024 tranche is excluded from any slip); the EUR 10 quota d'iscrizione of Previdenza Cooperativa (Art. 86) is a one-off employer fee to the fund, neither pay nor a contribution on pay, left out (rare case)."
       },
       {
-        "kind": "simplification",
-        "text": "Role allowances of the cooperative sociali: the caller states the role only when its condition holds: 'educatore_etdr' for an educatore of the servizi per l'infanzia (DM 378/2018) or socio-pedagogico (L. 205/2017 c. 597) on D1; 'medico' on F1 with five years in the cooperative sector; 'reperibilita_struttura' for the reperibilità with the duty to stay in a residential structure, as programmed by the cooperative (Art. 57); 'affiancamento_inserimento' for the months of the assignment (Art. 78). The engine does not check these conditions.",
-        "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "role_conditions_caller_stated",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "State the conditions of each role as worker facts the engine can check."
-        }
+        "kind": "source",
+        "text": "Role allowances of the cooperative sociali: the role code is the worker fact (Employment.roles) and the data gates each by level and date: 'educatore_etdr' on D1 only, from 1 January to 31 December 2025, for an educatore of the servizi per l'infanzia (DM 378/2018) or socio-pedagogico (L. 205/2017 c. 597) (Art. 47); 'medico' on E2 and F1 (Art. 78 pays the indennità to the profile medico, which Art. 47 places in E2 and, with five years in the cooperative sector, in F1: the five years decide the level, not the allowance); 'reperibilita_struttura' for the standby with the duty to stay in a residential structure as programmed by the cooperative (Art. 57); 'affiancamento_inserimento' for the months of the assignment (Art. 78: 'riconoscerà' read over 'potrà', the worker-favourable reading). The caller states the role only when its condition holds: maintainer decision of 2026-12-07 (general criterion: ask the caller the least possible, the role is the fact)."
       }
     ]
   },
@@ -6130,6 +6097,57 @@
           "review_id": "2026-10-13-ai-production"
         }
       }
+    },
+    {
+      "type": "percentage",
+      "name": "professionalizzante_educatore_titolato_24m",
+      "destination_levels": [
+        "D2"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "percentage": "0.85"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "percentage": "0.90"
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "percentage": "1.00"
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+            "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+            "kind": "associazione",
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "published_on": "2025-11-20",
+            "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+          },
+          "page": "60",
+          "section": "Art. 28 N) 2 - Durata dell'apprendistato",
+          "quote": "La durata del contratto instaurato nei confronti dei soggetti per il raggiungimento della qualifica di educatore professionale, qualora l’apprendista sia in possesso di specifico titolo di studio, viene ridotta a 24 mesi, con la seguente progressione retributiva: ● dal 1° al 12° mese: 85% ● dal 13° al 24° mese: 90%"
+        },
+        "transformation": "The educatore professionale with the specific title (D2, Art. 47: 'Educatore con titolo [...] Profilo D2') is an apprentice for 24 months: 85% months 1-12, 90% months 13-24, on the minimo of D2. A D2 apprentice states the track (Apprentice.track): this one for the titled educatore, professionalizzante_36m for the other D2 profiles.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T00:00:00Z",
+          "effective_from": "2023-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-cooperative-sociali-completeness"
+        }
+      }
     }
   ],
   "ruleset": {
@@ -6139,7 +6157,7 @@
     "effective_until": null,
     "source": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
     "verification_status": "unverified",
-    "source_hash": "0754933a4c70328e38b6c60d3c1f24e3648ec9815409fa165ad6dd39166c2ec3",
+    "source_hash": "3b50f827763018448cb606d40263a5614a37ab846d46fdde3dd4e75004b4e8ba",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6357,7 +6375,7 @@
       "supplement_bands": [
         {
           "code": "U_DAY_SHIFT_5",
-          "description": "Ogni ora di turno diurno effettivamente svolta in servizio su turni ruotanti con continuità nelle 24 ore e almeno 5 notti al mese per persona; base: quota oraria lorda.",
+          "description": "Ogni ora di turno diurno effettivamente svolta in servizio su turni ruotanti con continuità nelle 24 ore e almeno 5 notti al mese per persona; base: quota oraria lorda, the hourly quota of the whole monthly pay (seniority and fixed allowances included).",
           "work": "day_shift",
           "rate": {
             "periods": [
@@ -6383,7 +6401,7 @@
               "section": "Art. 56 c. 1",
               "quote": "Alle lavoratrici e ai lavoratori, inseriti in servizi funzionanti su turni ruotanti con continuità nell’arco delle 24 ore, comprensivi di almeno 5 notti al mese per la singola lavoratrice o lavoratore, viene corrisposta un’indennità di turno pari al 10% della quota oraria lorda per ogni ora di turno effettivamente svolta dalla singola lavoratrice o lavoratore."
             },
-            "transformation": "Ogni ora di turno diurno effettivamente svolta in servizio su turni ruotanti con continuità nelle 24 ore e almeno 5 notti al mese per persona; base: quota oraria lorda.",
+            "transformation": "Ogni ora di turno diurno effettivamente svolta in servizio su turni ruotanti con continuità nelle 24 ore e almeno 5 notti al mese per persona; base: quota oraria lorda. Base read as the hourly quota of the whole monthly pay, scatti and fixed allowances included: Art. 56 says 'quota oraria lorda' where Artt. 53 and 55 say 'minimi contrattuali conglobati', and Art. 75 divides by 165 'gli elementi del trattamento economico globale'; maintainer decision of 2026-12-07 (general criterion: worker-favourable reading).",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -6394,11 +6412,12 @@
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-cooperative-sociali-time-supplements"
             }
-          }
+          },
+          "base": "gross_incl_allowances"
         },
         {
           "code": "U_NIGHT_SHIFT_6",
-          "description": "Ogni ora di turno notturno effettivamente svolta in servizio su turni ruotanti con continuità nelle 24 ore e almeno 5 notti al mese per persona; sostituisce l'indennità notturna dell'art. 54; base: quota oraria lorda.",
+          "description": "Ogni ora di turno notturno effettivamente svolta in servizio su turni ruotanti con continuità nelle 24 ore e almeno 5 notti al mese per persona; sostituisce l'indennità notturna dell'art. 54; base: quota oraria lorda, the hourly quota of the whole monthly pay (seniority and fixed allowances included).",
           "work": "night_shift",
           "rate": {
             "periods": [
@@ -6424,7 +6443,7 @@
               "section": "Art. 56 c. 1",
               "quote": "Alle lavoratrici e ai lavoratori, inseriti in servizi funzionanti su turni ruotanti con continuità nell’arco delle 24 ore, comprensivi di almeno 5 notti al mese per la singola lavoratrice o lavoratore, viene corrisposta un’indennità di turno pari al 10% della quota oraria lorda per ogni ora di turno effettivamente svolta dalla singola lavoratrice o lavoratore."
             },
-            "transformation": "Ogni ora di turno notturno effettivamente svolta in servizio su turni ruotanti con continuità nelle 24 ore e almeno 5 notti al mese per persona; sostituisce l'indennità notturna dell'art. 54; base: quota oraria lorda.",
+            "transformation": "Ogni ora di turno notturno effettivamente svolta in servizio su turni ruotanti con continuità nelle 24 ore e almeno 5 notti al mese per persona; sostituisce l'indennità notturna dell'art. 54; base: quota oraria lorda. Base read as the hourly quota of the whole monthly pay, scatti and fixed allowances included: Art. 56 says 'quota oraria lorda' where Artt. 53 and 55 say 'minimi contrattuali conglobati', and Art. 75 divides by 165 'gli elementi del trattamento economico globale'; maintainer decision of 2026-12-07 (general criterion: worker-favourable reading).",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -6435,7 +6454,8 @@
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-cooperative-sociali-time-supplements"
             }
-          }
+          },
+          "base": "gross_incl_allowances"
         },
         {
           "code": "U_HOLIDAY_3",
@@ -6518,6 +6538,138 @@
               "review_id": "2026-11-16-ai-cooperative-sociali-time-supplements"
             }
           }
+        },
+        {
+          "code": "U_NIGHT_OVER_4H",
+          "description": "Ogni notte con prestazione ordinaria tra le 22 e le 6 oltre le quattro ore e fino alle otto (art. 54.1); non dovuta con l'indennità di turno dell'art. 56.",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "12.39"
+              }
+            ]
+          },
+          "per_shift": true,
+          "service": "oltre_4_ore",
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+                "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+                "kind": "associazione",
+                "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                "published_on": "2025-11-20",
+                "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+              },
+              "page": "92",
+              "section": "Art. 54.1 - Lavoro notturno ordinario",
+              "quote": "Per tale lavoro è prevista una indennità di € 12,39 per prestazioni oltre le quattro ore e fino alle otto ore per notte, di € 6,20 per prestazioni oltre le due ore e fino alle quattro ore per notte. Fino alle due ore per notte non è dovuta l’indennità di cui al presente articolo. La presente indennità non è dovuta alle lavoratrici e ai lavoratori che usufruiscono della indennità di cui all’art. 56."
+            },
+            "transformation": "EUR 12.39 for each night (NightShiftEvent.shifts) with more than four and up to eight hours between 22:00 and 06:00, service 'oltre_4_ore'. A worker on the rotating shifts of Art. 56 is paid by the ShiftWorkEvent bands instead.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-cooperative-sociali-completeness"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_2_TO_4H",
+          "description": "Ogni notte con prestazione ordinaria tra le 22 e le 6 oltre le due ore e fino alle quattro (art. 54.1); fino alle due ore nulla.",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "6.20"
+              }
+            ]
+          },
+          "per_shift": true,
+          "service": "da_2_a_4_ore",
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+                "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+                "kind": "associazione",
+                "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                "published_on": "2025-11-20",
+                "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+              },
+              "page": "92",
+              "section": "Art. 54.1 - Lavoro notturno ordinario",
+              "quote": "Per tale lavoro è prevista una indennità di € 12,39 per prestazioni oltre le quattro ore e fino alle otto ore per notte, di € 6,20 per prestazioni oltre le due ore e fino alle quattro ore per notte. Fino alle due ore per notte non è dovuta l’indennità di cui al presente articolo. La presente indennità non è dovuta alle lavoratrici e ai lavoratori che usufruiscono della indennità di cui all’art. 56."
+            },
+            "transformation": "EUR 6.20 for each night (NightShiftEvent.shifts) with more than two and up to four hours between 22:00 and 06:00, service 'da_2_a_4_ore'; a night of two hours or less takes no allowance and no event.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-cooperative-sociali-completeness"
+            }
+          }
+        },
+        {
+          "code": "U_NIGHT_CUSTODY",
+          "description": "Addette e addetti a sorveglianza e custodia non turnisti, attività esclusivamente notturna: 10% della paga oraria lorda per ogni ora effettiva (art. 54.1).",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "base": "gross_incl_allowances",
+          "service": "custodia_notturna",
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+                "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+                "kind": "associazione",
+                "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                "published_on": "2025-11-20",
+                "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+              },
+              "page": "92",
+              "section": "Art. 54.1 - Lavoro notturno ordinario",
+              "quote": "Per le addette e gli addetti ai servizi di sorveglianza e custodia, non soggetti a turni e la cui attività si svolge esclusivamente in ore notturne, la suddetta indennità è sostituita da una maggiorazione del 10% su paga oraria lorda per ogni ora effettivamente svolta."
+            },
+            "transformation": "10% of the gross hourly pay for each night hour of the custody staff working only at night and not on shifts, service 'custodia_notturna', in place of the per-night amounts. 'Paga oraria lorda' read as the hourly quota of the whole monthly pay (Art. 75), maintainer decision of 2026-12-07 (general criterion: worker-favourable reading).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-cooperative-sociali-completeness"
+            }
+          }
         }
       ]
     },
@@ -6583,6 +6735,174 @@
           "verification_status": "verified",
           "review_id": "2026-10-13-ai-production"
         }
+      },
+      "ferie_accrual": {
+        "month_credit": "more_than_half",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+              "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+              "kind": "associazione",
+              "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+              "published_on": "2025-11-20",
+              "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+            },
+            "page": "97",
+            "section": "Art. 60 - Ferie",
+            "quote": "La lavoratrice e il lavoratore che all’epoca delle ferie non ha maturato il diritto all’intero periodo di ferie avrà diritto, per ogni mese di servizio prestato a 1/12 dei giorni di ferie annuali previsti. In caso di risoluzione del rapporto di lavoro alla lavoratrice e al lavoratore spetterà il pagamento delle ferie in proporzione ai dodicesimi maturati. La frazione di mese superiore a 15 giorni sarà considerata come mese intero."
+          },
+          "transformation": "A twelfth of the 26 days for each month of service; a fraction of a month above 15 days counts as a whole month.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-07T00:00:00Z",
+            "effective_from": "2023-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-07T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-07-ai-cooperative-sociali-completeness"
+          }
+        }
+      },
+      "permits": [
+        {
+          "bucket": "giornate_permesso",
+          "annual_hours": [
+            {
+              "hours": "4"
+            }
+          ],
+          "month_credit": "more_than_half",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+                "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+                "kind": "associazione",
+                "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                "published_on": "2025-11-20",
+                "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+              },
+              "page": "97",
+              "section": "Art. 60 - Ferie",
+              "quote": "In sostituzione delle 4 festività infrasettimanali abolite dalla legge n. 54/77 (S. Giuseppe, Ascensione, Corpus Domini, SS. Pietro e Paolo) alla lavoratrice e al lavoratore spettano n. 4 giorni annui di permesso retribuito da aggiungersi alle ferie e da fruirsi entro l’anno solare. Tali giorni potranno essere rapportati ad ore in relazione all’orario di lavoro in azienda."
+            },
+            "transformation": "The 4 days of the abolished festivities, counted in days as the clause counts them (the conversion to hours is an option of the employer), accrued by twelfths like the ferie of the same article. Residual days at the end of the employment are paid at the daily quota (1/26): the clause gives no basis of its own, read with the ferie by maintainer decision of 2026-12-07 (general criterion: worker-favourable reading).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-cooperative-sociali-completeness"
+            }
+          }
+        },
+        {
+          "bucket": "rol",
+          "annual_hours": [
+            {
+              "hours": "0"
+            }
+          ],
+          "month_credit": "more_than_half",
+          "extra_hours": [
+            {
+              "hours": "26",
+              "role": "lavoratore_notturno",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+                    "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+                    "kind": "associazione",
+                    "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                    "published_on": "2025-11-20",
+                    "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+                  },
+                  "page": "93",
+                  "section": "Art. 54.2 - Applicazione del decreto legislativo 66/03",
+                  "quote": "Ai lavoratori notturni viene concessa una riduzione di orario di 26 ore su base annua. Tale riduzione viene usufruita tramite permessi retribuiti da godere entro sei mesi dalla loro maturazione. In caso di comprovato impedimento per la fruizione di tale riduzione entro i citati sei mesi gli stessi permessi potranno essere sostituiti da corrispondente retribuzione aggiuntiva."
+                },
+                "transformation": "26 paid hours a year of the night worker (role 'lavoratore_notturno': at least three hours between 24:00 and 05:00, not exceptionally, for at least eight months of the year, Art. 54.2), accrued by twelfths like the ferie; none for the other workers.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
+                  "effective_from": "2023-01-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-cooperative-sociali-completeness"
+                }
+              }
+            }
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+                "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+                "kind": "associazione",
+                "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                "published_on": "2025-11-20",
+                "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+              },
+              "page": "93",
+              "section": "Art. 54.2 - Applicazione del decreto legislativo 66/03",
+              "quote": "Ai lavoratori notturni viene concessa una riduzione di orario di 26 ore su base annua. Tale riduzione viene usufruita tramite permessi retribuiti da godere entro sei mesi dalla loro maturazione. In caso di comprovato impedimento per la fruizione di tale riduzione entro i citati sei mesi gli stessi permessi potranno essere sostituiti da corrispondente retribuzione aggiuntiva."
+            },
+            "transformation": "The reduction of the working time of the night workers as ROL hours, the only ROL of the CCNL: no base hours, 26 hours a year for the role 'lavoratore_notturno'. The hours left at the end of the employment are paid at the hourly quota, as the clause pays the hours that cannot be taken.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
+              "effective_from": "2023-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-cooperative-sociali-completeness"
+            }
+          }
+        }
+      ],
+      "termination": {
+        "ferie_divisor": "26",
+        "permits_hourly": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+              "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+              "kind": "associazione",
+              "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+              "published_on": "2025-11-20",
+              "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+            },
+            "page": "96-97",
+            "section": "Artt. 59 and 60 - Festività e ferie",
+            "quote": "un ulteriore importo pari alla retribuzione normale di fatto giornaliera (1/26) [...] In caso di risoluzione del rapporto di lavoro alla lavoratrice e al lavoratore spetterà il pagamento delle ferie in proporzione ai dodicesimi maturati."
+          },
+          "transformation": "The ferie left at the end of the employment are paid by the twelfths accrued at the daily quota of the normale retribuzione di fatto, 1/26 as Art. 59 and the absence rules of the CCNL divide it; the permit hours left at the hourly quota (monthly pay over 165, Art. 75).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-07T00:00:00Z",
+            "effective_from": "2023-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-07T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-07-ai-cooperative-sociali-completeness"
+          }
+        }
       }
     },
     "sickness_rules": {
@@ -6604,7 +6924,7 @@
           "section": "Art. 71 - Trattamento economico di malattia e infortunio non sul lavoro",
           "quote": "dell’indennità di malattia a carico degli enti competenti fino al raggiungimento [...] del 100% della normale retribuzione fino al 180° giorno."
         },
-        "transformation": "Integration to 100% of the normale retribuzione from the first day to the 180th, carenza included; apprentices past the prova take the same treatment (Art. 28 M). Comporto of several illnesses (2026-11-01): the comporto sums the sick days of the 36 months before the day, up to 360 (12 months, as 30-day months), on top of the 180 days of one illness. Source: https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf, p. 104 (sha256 3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440): 'La conservazione del posto si ha per 12 mesi nell’arco dell’ultimo triennio.'",
+        "transformation": "Integration to 100% of the normale retribuzione from the first day to the 180th, carenza included; apprentices past the prova take the same treatment (Art. 28 M). Comporto of several illnesses (2026-11-01): the comporto sums the sick days of the 36 months before the day, up to 360 (12 months, as 30-day months), on top of the 180 days of one illness. Source: https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf, p. 104 (sha256 3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440): 'La conservazione del posto si ha per 12 mesi nell’arco dell’ultimo triennio.' Probation and life-saving therapy (2026-12-07): the integration is paid only to the worker 'non in prova' (after_probation; Art. 28 M, PDF p. 60, for the apprentice: 'Durante il periodo di prova, qualora previsto, l’apprendista avrà diritto a percepire il solo trattamento INPS.'), and the days of life-saving therapy and hospital stay of a documented serious illness are left out of the comporto (excluded_treatment_days; PDF p. 104: 'le giornate per le terapie salvavita e di ricovero ospedaliero sono escluse da detto calcolo.').",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -6622,7 +6942,9 @@
           "window_months": 36,
           "comporto_days": 360
         }
-      ]
+      ],
+      "after_probation": true,
+      "excluded_treatment_days": true
     },
     "notice": {
       "bands": [
@@ -6928,6 +7250,83 @@
             "verification_status": "verified",
             "review_id": "2026-12-05-ai-cooperative-sociali-travel-basis"
           }
+        }
+      }
+    },
+    "standby_rules": {
+      "in_tfr_base": true,
+      "turn_rate": {
+        "periods": [
+          {
+            "valid_from": "2023-01-01",
+            "valid_until": null,
+            "value": "18.60"
+          }
+        ]
+      },
+      "turn_hours": "12",
+      "minimum_turn_hours": "4",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+            "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+            "kind": "associazione",
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "published_on": "2025-11-20",
+            "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+          },
+          "page": "94",
+          "section": "Art. 58 - Pronta disponibilità - reperibilità",
+          "quote": "Il servizio di pronta disponibilità va di norma limitato ai periodi notturni, festivi e prefestivi; ha durata massima di 12 ore e minima di 4 ore. Per le ore di pronta disponibilità alla lavoratrice e al lavoratore spetta un’indennità oraria lorda di € 1,55. In caso di chiamata al lavoro, l’attività prestata viene computata come lavoro straordinario ai sensi dell’art. 53."
+        },
+        "transformation": "EUR 1.55 an hour on turns of 4 to 12 hours: a complete turn of 12 hours at 12 x 1.55 = 18.60, a shorter turn pro rata at the same hourly rate (no short-turn premium). The hours of a call are overtime of Art. 53, reported apart. In the TFR base: Art. 35 (PDF p. 69) refers the TFR to L. 297/1982 ('Il trattamento di fine rapporto è regolato dalle norme della legge n. 297/82.') with no exclusion, so art. 2120 c. 2 c.c. takes every non-occasional sum.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T00:00:00Z",
+          "effective_from": "2023-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-cooperative-sociali-completeness"
+        }
+      },
+      "night_rate": {
+        "periods": [
+          {
+            "valid_from": "2023-01-01",
+            "valid_until": null,
+            "value": "20.00"
+          }
+        ]
+      },
+      "night_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
+            "title": "CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)",
+            "kind": "associazione",
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "published_on": "2025-11-20",
+            "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+          },
+          "page": "94",
+          "section": "Art. 57 - Reperibilità con vincolo di permanenza nella struttura",
+          "quote": "b) oltre a quanto previsto dal primo comma, è riconosciuta un’indennità di 20€ per ciascuna notte con 7 ore di reperibilità ricomprese dalle ore 24.00 alle ore 07.00. Laddove per esigenze di servizio la reperibilità dovesse convertirsi in servizio effettivo, le ore lavorate verranno computate come ore straordinarie e retribuite come previsto dall’art. 53."
+        },
+        "transformation": "EUR 20 for each night spent in the structure with 7 hours of standby between 24:00 and 07:00 (StandbyEvent kind 'night'), on top of the monthly 77.47 of the role 'reperibilita_struttura' and of the hours 22-24 and 07-09, which are ordinary paid hours. The hours of a call are overtime of Art. 53, reported apart; the 20 EUR are paid whole even on a night with a call (maintainer decision of 2026-12-07, general criterion: worker-favourable reading). In the TFR base like the pronta disponibilità (Art. 35).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T00:00:00Z",
+          "effective_from": "2023-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-cooperative-sociali-completeness"
         }
       }
     }
@@ -7324,6 +7723,43 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.capability_basis.travel_allowance"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-cooperative-sociali-completeness",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Artt. 10, 28, 35, 47, 54-60, 71, 75, 77, 78 and 86 of the CCNL Cooperative sociali, testo completo 2025, against the rule proposals of a separate model; every quote read on the text layer of the downloaded PDF (sha256 checked), physical PDF pages. D.M. 148/2014 art. 8 and INPS circ. 27/2019 par. 6 for the detainees of L. 381/1991 art. 4 c. 3-bis.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2019/02/Circolare_5120/Allegati/1738_Circolare-numero-27-del-15-02-2019_Allegato-n-1.pdf",
+            "sha256": "b941c6632a8d271ee6f565cc4a54390145bbaee97e542cf378ea81b14d2d1ee2"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2019/02/Circolare_5120/Allegati/5193_Circolare-numero-27-del-15-02-2019.pdf",
+            "sha256": "3607a14037514c0f9512fa47f224927ac584ed4ddf02f372020615b08dd29940"
+          }
+        ],
+        "findings": [
+          "Added the per-night allowance and the custody 10% of Art. 54.1, the pronta disponibilità of Art. 58 and the 20 EUR night of Art. 57 as standby, the ferie accrual and termination basis of Art. 60, the 4 days of ex festività, the 26 hours of the night workers, the probation and therapy rules of the sickness and the 24-month track of the titled educatore.",
+          "Corrected: the Art. 56 shift allowance on the hourly quota of the whole monthly pay ('quota oraria lorda'), not on the minimi only.",
+          "Closed by maintainer decision of 2026-12-07: inps_rate_not_reconciled (statutory rates item by item, no CUAF exemption), role_conditions_caller_stated (the role is the fact, gated by level), coop_sociali_unmodelled_elements (PTR, primo ingresso, gradualità and the fund quota have no national amount).",
+          "Added the 95% relief of the detainees of c. 3-bis (D.M. 148/2014 art. 8, still in force pending a new decree), the 0.30% of L. 845/1978 left out: type_b_disadvantaged_exemption closed."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes",
+          "work_rules.time_supplements",
+          "work_rules.standby_rules",
+          "work_rules.leave_rules",
+          "work_rules.sickness_rules",
+          "apprenticeship"
         ]
       }
     ],
