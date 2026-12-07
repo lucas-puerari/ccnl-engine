@@ -3499,13 +3499,14 @@
       "monetary_impact": "yes",
       "status": "resolved",
       "rulesets": [
+        "edilizia-ance",
         "edilizia-artigianato-cna",
         "edilizia-cooperative-ancpl"
       ],
       "applies_when": {
         "trigger": "path"
       },
-      "source": "ccnl_engine.compensation.hourly.absence.services.attribute_accruals; edilizia-cooperative-ancpl Allegato C point 4 (c_edilicoop2000.pdf p. 104, sha256 99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a); edilizia-artigianato-cna Allegato B point 4 (FENEAL text p. 158, sha256 0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94)",
+      "source": "ccnl_engine.compensation.hourly.absence.services.attribute_accruals; edilizia-cooperative-ancpl Allegato C point 4 (c_edilicoop2000.pdf p. 104, sha256 99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a); edilizia-artigianato-cna Allegato B point 4 (FENEAL text p. 158, sha256 0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94); edilizia-ance Allegato D point 4 (FILLEA text 2010 PDF pp. 172-173, sha256 ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b)",
       "remediation": "Resolved: ccnl_engine.compensation.hourly.absence.services.attribute_accruals sets the accrual of a run without hours worked net of its real withholdings."
     }
   ]

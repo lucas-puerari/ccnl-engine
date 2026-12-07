@@ -422,7 +422,6 @@
       "vigilanza-privata-federdat-sf/ordinary_hours_premiums"
     ],
     "limitation/engine.json": [
-      "cassa_edile_net_without_work",
       "parental_hourly_ccnl_rule",
       "sickness_cumulation_window",
       "sunday_holiday_ccnl_clause"
