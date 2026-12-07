@@ -1547,7 +1547,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/multiservizi-anip",
       "ruleset_version": "2026.2",
-      "source_hash": "26d9bf4204bcc0da7e7420121a17ba6aed3e6d2efb447e2fc6285c816a16735e",
+      "source_hash": "9517c3aaeef46713f4ffcc833efbbc9853a72f5729a2886c6411bf7774c13625",
       "source_type": "official_primary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/multiservizi-anip.json.gz"

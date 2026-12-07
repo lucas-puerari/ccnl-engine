@@ -211,12 +211,12 @@
       },
       {
         "kind": "info",
-        "text": "SENIORITY (CNEL 105782 art. 22, pp. 41-42, 90): operai at levels 1-6 take one sector quota after four years (by declared category at mixed levels); impiegati up to eight biennial scatti of 6.25% of the tabellare 'in vigore al momento della maturazione dello scatto' plus EUR 279.60, each priced at the amount of the month it started (seniority_increments.priced_at_maturation) and kept at later tranches; on a promotion (SeniorityFact.promotion) the matured scatti keep the amount of the level of origin (on_promotion.kept_fixed). A scatto matured before July 2021 takes the July 2021 amount, the first of the series; a worker paid less states it through EarnedIncrements. The 50% ceiling cannot bind: eight scatti of 6.25% are 50%, each priced on a tabellare no higher than the current one. The impiegati scatti of levels 2-4 are those of the appendix signed on 8 June 2021 (PDF p. 85); its July 2025 column is provisional under art. 73 (anip_ipca_consuntivo). Recognised sector service across contract changes is SeniorityFact.",
+        "text": "SENIORITY (CNEL 105782 art. 22, pp. 41-42, 90): operai at levels 1-6 take one sector quota after four years (by declared category at mixed levels); impiegati up to eight biennial scatti of 6.25% of the tabellare 'in vigore al momento della maturazione dello scatto' plus EUR 279.60, each priced at the amount of the month it started (seniority_increments.priced_at_maturation) and kept at later tranches; on a promotion (SeniorityFact.promotion) the matured scatti keep the amount of the level of origin (on_promotion.kept_fixed), read at the run date: a scatto repriced by a later tranche of the old level is paid the higher amount (worker-favourable), and a worker paid less states EarnedIncrements. A scatto matured before July 2021 takes the July 2021 amount, the first of the series; a worker paid less states it through EarnedIncrements. The 50% ceiling cannot bind: eight scatti of 6.25% are 50%, each priced on a tabellare no higher than the current one. The impiegati scatti of levels 2-4 are those of the appendix signed on 8 June 2021 (PDF p. 85); its July 2025 column is provisional under art. 73 (anip_ipca_consuntivo). Recognised sector service across contract changes is SeniorityFact.",
         "capability": "seniority"
       },
       {
         "kind": "info",
-        "text": "SICKNESS (CNEL 139292 art. 51, pp. 22-24): operai 100% of the net global pay from the first day to day 180 and 50% of the gross global pay to day 270 (gross_basis); impiegati non in prova (after_probation) 100% for five months and 50% for seven; rolling comporto of 12 months in 36. The impiegati base 'dell'intera retribuzione (stipendio e contingenza)' is read as the whole pay, the parenthesis naming its main items: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading). The operai 'primo giorno lavorativo di assenza' is the first sick day the engine pays. A sickness caused by the worker's gross fault is a rare case: the employer does not post it as sickness (an unpaid AbsenceEvent instead).",
+        "text": "SICKNESS (CNEL 139292 art. 51, pp. 22-24): operai 100% of the net global pay from the first day to day 180 and 50% of the gross global pay to day 270 (gross_basis); impiegati non in prova (after_probation) 100% for five months and 50% for seven; rolling comporto of 12 months in 36. The impiegati base 'dell'intera retribuzione (stipendio e contingenza)' is read as the whole pay, the parenthesis naming its main items: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading). The operai 'primo giorno lavorativo di assenza' is the first sick day the engine pays. The impiegati integration is not due for an illness from 'eventi gravemente colposi imputabili all'impiegato': a rare finding of the employer, which the run does not presume (worker-favourable); the INPS indemnity stays due in any case.",
         "capability": "sickness"
       },
       {
@@ -7741,7 +7741,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
     "verification_status": "unverified",
-    "source_hash": "26d9bf4204bcc0da7e7420121a17ba6aed3e6d2efb447e2fc6285c816a16735e",
+    "source_hash": "9517c3aaeef46713f4ffcc833efbbc9853a72f5729a2886c6411bf7774c13625",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
