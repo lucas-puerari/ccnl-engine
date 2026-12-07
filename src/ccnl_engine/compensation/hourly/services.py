@@ -17,20 +17,20 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.agreement.validity.rules import rule_scope
 from ccnl_engine.compensation.fixed_term.rules import overtime_hours
-from ccnl_engine.compensation.hourly.base import percentage_base, percentage_due
+from ccnl_engine.compensation.hourly.base import (
+    overtime_worked_hours,
+    percentage_base,
+    percentage_due,
+    percentage_hourly_base,
+)
 from ccnl_engine.compensation.hourly.models import PercentageSettlement
+from ccnl_engine.compensation.hourly.postings import percentage_postings
 from ccnl_engine.compensation.hourly.supplementary.rules import supplementary_hours
 from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
 from ccnl_engine.decision.rules import _ccnl_rule
 from ccnl_engine.extra_month.settlement.services import ExtraMonthSettlement
-from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.pay_item.facade import (
-    EmployeeWithholdingItem,
-    HourlyPercentageEarning,
-)
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.pay_item.services import (
-    _make_entry,
     _require_resolution,
     _treatment_from_resolution,
 )
@@ -95,7 +95,9 @@ def run_percentages(ctx: RunContext) -> tuple[PercentageAmount, ...]:
 
     Returns:
         One amount per percentage, on the paid hours and the overtime
-        hours of a fixed-term worker; none unless paid by stated hours.
+        hours of a fixed-term worker, or for one of the hours worked only
+        its full-time hourly base on the hours worked and every overtime
+        hour; none unless paid by stated hours.
     """
     spec = ctx.contract.ccnl.parameters.hourly_pay
     hourly = ctx.proration.hourly
@@ -106,12 +108,22 @@ def run_percentages(ctx: RunContext) -> tuple[PercentageAmount, ...]:
     extra += supplementary_hours(ccnl, ctx.request.events)
     paid_hours = hourly.hours + (hourly.holiday_hours or _ZERO)
     scale = (paid_hours + extra) / paid_hours if paid_hours else _ONE
+    worked = hourly.hours + overtime_worked_hours(ctx.request.events)
+    divisor = ccnl.parameters.hourly_divisor.value_at(day)
+    request = ctx.request
     amounts: list[PercentageAmount] = []
     with rule_scope(ruleset=ctx.contract.ccnl.meta.ccnl_id, feature="base_salary"):
         for percentage in spec.percentages:
-            if not percentage_due(percentage, ctx.request.contract_type, day):
+            if not percentage_due(
+                percentage, request.contract_type, day, request.roles
+            ):
                 continue
-            base = money(percentage_base(chain, percentage) * scale)
+            if percentage.worked_hours_only:
+                full = ctx.full_time_chain
+                rate_of_hour = percentage_hourly_base(full, percentage, divisor, day)
+                base = money(rate_of_hour * worked)
+            else:
+                base = money(percentage_base(chain, percentage) * scale)
             rate = percentage.rate.value_at(day)
             series = percentage.net_rate
             net = None if series is None else series.value_at(day)
@@ -122,67 +134,6 @@ def run_percentages(ctx: RunContext) -> tuple[PercentageAmount, ...]:
                 )
             )
     return tuple(amounts)
-
-
-def _postings(
-    ctx: RunContext, amount: PercentageAmount, policies: tuple[str, str]
-) -> tuple[tuple[PayItem, ...], tuple[LedgerEntry, ...]]:
-    """Return the earning of one percentage and the accrual withheld from it.
-
-    Returns:
-        The earning on ``CASH_EARNINGS``, then the Cassa Edile accrual on
-        ``BILATERAL_FUND_EMPLOYEE`` when it has one.
-    """
-    payment = ctx.contract.tctx.payment
-    clause = amount.percentage
-    item_id = f"{clause.code.lower()}_{ctx.run_id}"
-    items: list[PayItem] = [
-        HourlyPercentageEarning(
-            item_id=item_id,
-            competence_period=ctx.cp,
-            payment_date=payment,
-            quantity=_ONE,
-            amount=amount.amount,
-            source=f"{clause.description}: {amount.rate} of {amount.base}",
-        )
-    ]
-    entries = [
-        _make_entry(
-            item_id,
-            item_id,
-            _KIND,
-            ctx.cp,
-            payment,
-            AccountKind.CASH_EARNINGS,
-            amount.amount,
-            policy_id=policies[0],
-        )
-    ]
-    if amount.accrual > _ZERO:
-        accrual_id = f"{clause.code.lower()}_accrual_{ctx.run_id}"
-        items.append(
-            EmployeeWithholdingItem(
-                item_id=accrual_id,
-                competence_period=ctx.cp,
-                payment_date=payment,
-                quantity=_ONE,
-                amount=amount.accrual,
-                source=f"Cassa Edile accrual: {amount.net_rate} of {amount.base}",
-            )
-        )
-        entries.append(
-            _make_entry(
-                accrual_id,
-                accrual_id,
-                _ACCRUAL_KIND,
-                ctx.cp,
-                payment,
-                AccountKind.BILATERAL_FUND_EMPLOYEE,
-                amount.accrual,
-                policy_id=policies[1],
-            )
-        )
-    return tuple(items), tuple(entries)
 
 
 def percentage_settlement(ctx: RunContext) -> ExtraMonthSettlement:
@@ -201,7 +152,7 @@ def percentage_settlement(ctx: RunContext) -> ExtraMonthSettlement:
     items: tuple[PayItem, ...] = ()
     entries: tuple[LedgerEntry, ...] = ()
     for amount in amounts:
-        posted = _postings(ctx, amount, policies)
+        posted = percentage_postings(ctx, amount, policies)
         items, entries = items + posted[0], entries + posted[1]
     treatment = _treatment_from_resolution(resolution)
     total = sum((a.amount for a in amounts), _ZERO)
@@ -274,6 +225,7 @@ def upcoming_percentages(
     day: date,
     upcoming: tuple[WithholdingSlot, ...],
     contract_type: object,
+    roles: frozenset[str] | None,
 ) -> Decimal:
     """Return the percentages the regular payments still to come will pay.
 
@@ -292,7 +244,7 @@ def upcoming_percentages(
             (
                 money(percentage_base(chain, p) * p.rate.value_at(day))
                 for p in percentages
-                if percentage_due(p, contract_type, day)
+                if percentage_due(p, contract_type, day, roles)
             ),
             _ZERO,
         )

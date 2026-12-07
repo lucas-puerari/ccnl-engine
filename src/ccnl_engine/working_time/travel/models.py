@@ -155,6 +155,10 @@ class CcnlTravelAllowance(BaseModel):
         roles: The role codes (``Employment.roles``) the allowance is for;
             the others are refunded their costs and paid none (Autorimesse
             art. 22: the "personale viaggiante").  Empty for every worker.
+        absorbing_roles: The role codes whose own allowance absorbs the
+            diaria: their holders are paid none (Edilizia Art. 21 B: the
+            indennità di cantiere ferroviario, "sostitutiva ed assorbente
+            della diaria").  Empty for none.
         legacy_section: The allowance of an employer of the legacy section
             (``EmployerProfile.legacy_section_applicable``) in place of this
             one (Logistica art. 79); ``None`` without one.
@@ -216,6 +220,7 @@ class CcnlTravelAllowance(BaseModel):
     daily_share: TravelDailyShare | None = None
     categories: tuple[WorkerCategory, ...] = ()
     roles: tuple[str, ...] = ()
+    absorbing_roles: tuple[str, ...] = ()
     legacy_section: CcnlTravelAllowance | None = None
     by_category: dict[WorkerCategory, CcnlTravelAllowance] = Field(default_factory=dict)
     by_subsector: dict[str, CcnlTravelAllowance] = Field(default_factory=dict)

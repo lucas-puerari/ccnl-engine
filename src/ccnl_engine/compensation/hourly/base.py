@@ -7,9 +7,11 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.employment.inputs import FixedTerm
 from ccnl_engine.errors import MissingRequiredFactError
+from ccnl_engine.working_time.event_kinds import PREMIUM_ONLY
+from ccnl_engine.working_time.inputs import OvertimeEvent
 
 if TYPE_CHECKING:
-    from collections.abc import Callable
+    from collections.abc import Callable, Iterable
     from datetime import date
 
     from ccnl_engine.compensation.element.types import MonthlyPayChain
@@ -90,18 +92,22 @@ def percentage_hourly_base(
 
 
 def percentage_due(
-    percentage: HourlyPercentage, contract_type: object, day: date
+    percentage: HourlyPercentage,
+    contract_type: object,
+    day: date,
+    roles: frozenset[str] | None,
 ) -> bool:
     """Return whether the run pays ``percentage`` on its hours.
 
     A percentage whose first period starts after ``day``, or whose rate on
     ``day`` is zero (a clause the CCNL introduces from a later day, Operai
     agricoli art. 54-bis from 1 January 2027), is not yet in force.  One
-    gated by ``fixed_term_years`` is paid to a fixed-term worker with at
-    least those consecutive qualifying years.
+    of a ``role`` is paid to a worker whose ``roles`` hold it.  One gated
+    by ``fixed_term_years`` is paid to a fixed-term worker with at least
+    those consecutive qualifying years.
 
     Returns:
-        ``True`` when the percentage is in force and its gate is met.
+        ``True`` when the percentage is in force and its gates are met.
 
     Raises:
         MissingRequiredFactError: When a gated percentage is in force and
@@ -109,6 +115,8 @@ def percentage_due(
     """
     period = percentage.rate.period_at(day)
     if period is None or not period.value:
+        return False
+    if percentage.role is not None and percentage.role not in (roles or ()):
         return False
     needed = percentage.fixed_term_years
     if needed is None:
@@ -143,4 +151,21 @@ def holidays_by_the_hour(ctx: RunContext) -> bool:
         ctx.proration.hourly is not None
         and spec is not None
         and spec.holiday_hours is not None
+    )
+
+
+def overtime_worked_hours(events: Iterable[object]) -> Decimal:
+    """Return the overtime hours of ``events`` worked beyond the paid hours.
+
+    Returns:
+        The hours of the overtime events but those of a kind already in the
+        pay of the normal hours (``PREMIUM_ONLY``).
+    """
+    return sum(
+        (
+            e.hours
+            for e in events
+            if isinstance(e, OvertimeEvent) and e.kind not in PREMIUM_ONLY
+        ),
+        Decimal(0),
     )

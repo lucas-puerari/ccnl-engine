@@ -141,7 +141,8 @@ def absence_terms(ctx: RunContext) -> AbsenceTerms | None:
     percentages = tuple(
         (p, p.absence)
         for p in spec.percentages
-        if p.absence is not None and percentage_due(p, ctx.request.contract_type, day)
+        if p.absence is not None
+        and percentage_due(p, ctx.request.contract_type, day, ctx.request.roles)
     )
     if not percentages:
         return None
