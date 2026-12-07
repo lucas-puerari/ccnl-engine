@@ -112,7 +112,11 @@ class ApprenticeshipPercentage(BaseModel):
     pays every group as a percentage of level 2 or 3).  ``objective_one``
     marks the track of the apprentices working in an Objective 1 area
     (``Apprentice.objective_one_area``): a CCNL with such a track pays its
-    other tracks outside those areas.
+    other tracks outside those areas.  ``named_only`` marks a track paid only
+    when ``Apprentice.track`` names it, kept in every sub-sector when it
+    names none (Tessile-moda artigianato art. 68 p. 6: "Per gli impiegati
+    amministrativi di tutti i settori la durata massima è a fissata in 3
+    anni"); the other tracks are chosen without it.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -124,6 +128,7 @@ class ApprenticeshipPercentage(BaseModel):
     reference_level: str | None = None
     subsectors: tuple[str, ...] = ()
     objective_one: bool = False
+    named_only: bool = False
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")
@@ -151,7 +156,10 @@ class ApprenticeshipUnderClassification(BaseModel):
     apprentices hired for seasonal cycles through fixed-term contracts
     (D.Lgs. 81/2015 art. 44 c. 5): a CCNL with such a track pays it to a
     fixed-term apprentice (``Apprentice.fixed_term``) and its other tracks
-    to the permanent ones.
+    to the permanent ones.  ``term_months`` is the printed term the periods
+    describe, for a CCNL whose individual contract may set a shorter one
+    (Multiservizi Allegato 8: "la durata sarà ridotta di 6 mesi"): a stated
+    ``Apprentice.programme_months`` scales the months elapsed to it.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -165,6 +173,7 @@ class ApprenticeshipUnderClassification(BaseModel):
     skipped_levels: dict[WorkerCategory, tuple[str, ...]] = Field(default_factory=dict)
     categories: tuple[WorkerCategory, ...] = ()
     seasonal: bool = False
+    term_months: int | None = Field(default=None, ge=1)
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")

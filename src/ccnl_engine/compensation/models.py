@@ -211,6 +211,9 @@ class Level(BaseModel):
             may fall on that day only (Igiene ambientale, classification of
             1 February 2026: Q from 230 to 220); ``None`` for never.
         base_salary_by_subsector, subsectors: Sub-sector pay and eligibility.
+        absent_subsectors: Sub-sectors whose table does not print the level,
+            a run of theirs rejected (Tessile-moda artigianato verbale of 22
+            July 2024: no 6s for chimica, ceramica and occhialeria).
         base_salary_by_cohort, class_tables: Hired-worker or seniority-class tables.
         transition_to, transition_after_months, transition_hire_bands,
             transition_by, transition_apprentice_months: Entry promotion; an
@@ -238,6 +241,7 @@ class Level(BaseModel):
     base_salary_by_cohort: tuple[CohortSalary, ...] = ()
     class_tables: tuple[ClassTable, ...] = ()
     subsectors: tuple[str, ...] = ()
+    absent_subsectors: tuple[str, ...] = ()
     fixed_allowances: tuple[Allowance, ...] = Field(default=())
     category: WorkerCategory | None = None
     ladder: str | None = None

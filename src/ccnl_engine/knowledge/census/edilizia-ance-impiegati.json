@@ -3,22 +3,6 @@
   "ccnl_id": "edilizia-ance-impiegati",
   "requirements": [
     {
-      "id": "edilizia_impiegati_sickness",
-      "institute": "sickness",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "SICKNESS (Art. 66, PDF p. 78): the employer pays the elements 1-10 of Art. 44 (INPS pays no indemnity to the impiegati of industry). Modelled per illness: up to two years of seniority six months in full; from two to six years nine months, the last three at 50%; over six years twelve months, three at 75% and three at 50%; several illnesses or relapses keep the job 9, 12 or 15 months in 30. Not modelled: the pay of the three extra months of several illnesses ('intero trattamento economico per il primo mese e del 50% per i mesi restanti'): the text does not say whether they follow the aggregate of the illnesses or each illness's own period, so each illness takes its own schedule.",
-      "calculation": "ccnl/edilizia-ance-impiegati:coverage.notes",
-      "state": "absent",
-      "remediation": "Settle how the three extra months of art. 66 are counted across illnesses, then pay them.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "edilizia-ance-impiegati/edilizia_impiegati_sickness"
-        ]
-      }
-    },
-    {
       "id": "loyalty_premium",
       "institute": "base_salary",
       "variant": "impiegato_quadro",

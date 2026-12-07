@@ -21,7 +21,15 @@ _ART = load_ccnl("tessile-moda-artigianato-confartigianato")
 def test_the_subsectors_of_the_levels_are_accepted() -> None:
     """The sub-sectors of the levels join those of the pay tables."""
     assert subsectors_of(_PMI) == {"calzature", "pelli_cuoio", "occhiali", "giocattoli"}
-    assert subsectors_of(_ART) == {"chimica", "ceramica"}
+    assert subsectors_of(_ART) == {
+        "calzaturiero",
+        "ceramica",
+        "chimica",
+        "lavorazioni_a_mano",
+        "occhialeria",
+        "pulitintolavanderie",
+        "vetro",
+    }
 
 
 @pytest.mark.parametrize(
@@ -39,7 +47,8 @@ def test_a_run_keeps_the_levels_of_its_subsector(
     subsector: str | None, codes: list[str]
 ) -> None:
     """The levels of another sub-sector are dropped from the run."""
-    ccnl, unknown = with_subsector(_ART, subsector, None, level_code="4")
+    level = {None: "4", "chimica": "5s", "ceramica": "A"}[subsector]
+    ccnl, unknown = with_subsector(_ART, subsector, None, level_code=level)
     assert [lv.code for lv in ccnl.levels] == codes
     assert not unknown
 
@@ -103,7 +112,8 @@ def test_a_run_of_no_subsector_is_of_the_main_sector() -> None:
 )
 def test_a_run_of_a_subsector_takes_its_bands(subsector: str, night: str) -> None:
     """Art. 43: each sector its own night work."""
-    ccnl, unknown = with_subsector(_ART, subsector, None, level_code="4")
+    level = "5s" if subsector == "chimica" else "A"
+    ccnl, unknown = with_subsector(_ART, subsector, None, level_code=level)
     assert not unknown
     assert _works(ccnl)["night"] == Decimal(night)
 
