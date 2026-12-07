@@ -1,9 +1,11 @@
 """Contractual allowances paid for counted days of actual presence."""
 
+from collections.abc import Mapping
 from datetime import date
-from typing import Literal
+from decimal import Decimal
+from typing import Literal, Self
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
@@ -21,6 +23,12 @@ class DailyPresenceAllowance(BaseModel):
     "concorre alla determinazione della retribuzione dei giorni di ferie").
     Daily earnings have no additional-month payment and are not scaled by
     the worker's part-time fraction: the count already reflects attendance.
+    ``tabellare_divisors`` makes ``rate`` a share of the daily tabellare,
+    the full-time monthly tabellare of the level over the divisor of the
+    worker's full-time week days (Multiservizi art. 24: "15% della
+    retribuzione tabellare" a day; art. 19: the monthly pay "per 22 [...]
+    5 giorni settimanali e per 26 [...] 6"); an unstated week takes the
+    divisor of the fewest days.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -34,7 +42,35 @@ class DailyPresenceAllowance(BaseModel):
     exclusive_group: str | None = None
     tfr_relevant: bool = True
     ferie_from: date | None = None
+    tabellare_divisors: Mapping[int, int] = Field(default_factory=dict)
     provenance: RuleProvenance | None = None
+
+    @model_validator(mode="after")
+    def _check_divisors(self) -> Self:
+        if self.tabellare_divisors and self.ferie_from is not None:
+            msg = f"daily allowance {self.code}: a share of the tabellare has no ferie"
+            raise ValueError(msg)
+        if any(d not in {5, 6} or v < 1 for d, v in self.tabellare_divisors.items()):
+            msg = f"daily allowance {self.code}: divisors of 5 or 6 week days"
+            raise ValueError(msg)
+        return self
+
+    def daily_amount(
+        self, as_of: date, tabellare: Decimal, week_days: int | None
+    ) -> Decimal:
+        """Return the amount of one day on ``as_of``.
+
+        Returns:
+            The rate, or its share of ``tabellare`` over the divisor of
+            ``week_days`` (the fewest days when not stated).
+        """
+        rate = self.rate.value_at(as_of)
+        if not self.tabellare_divisors:
+            return rate
+        divisor = self.tabellare_divisors.get(
+            week_days or 0, self.tabellare_divisors[min(self.tabellare_divisors)]
+        )
+        return Decimal(rate * tabellare / divisor)
 
     def applies(self, roles: frozenset[str]) -> bool:
         """Whether the stated worker facts select this allowance.

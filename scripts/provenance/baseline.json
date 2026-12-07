@@ -329,9 +329,6 @@
       "metalmeccanico-confapi/standby_and_travel",
       "metalmeccanico-confapi/sunday_holiday_and_ex_operai"
     ],
-    "agreement/multiservizi-anip.json": [
-      "multiservizi-anip/multiservizi_hardship_allowance"
-    ],
     "agreement/operai-agricoli-florovivaisti.json": [
       "operai-agricoli-florovivaisti/agricoli_apprentice_provincial_levels",
       "operai-agricoli-florovivaisti/cpl_minimi_timing",

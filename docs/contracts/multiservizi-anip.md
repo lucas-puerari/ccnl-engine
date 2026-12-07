@@ -37,7 +37,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | **Core payroll path** | ⚠️ |
 | **Limits of this contract** | base_salary |
 
-4 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+3 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -81,6 +81,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-15 | claude-opus-5-5 (ai) | Impiegati scatti of levels 2-4 in the appendix of the 2021 text, against the research of a separate model session. | corrected | Added the impiegati scatti of levels 2, 3 and 4 from July 2021 to July 2025 (the last provisional). |
 | 2026-11-15 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: travel. |
 | 2026-12-07 | claude-opus-5-5 (ai) | Arts. 22, 24, 33, 38, 51 and 54 and the apprenticeship annex, read on the cited PDFs by sha256, against the open limitations of the file. | corrected | Impiegati scatti priced at the month they matured and kept on promotion (art. 22 p. 41); the 50% ceiling cannot bind.<br>Apprenticeship tracks scale to a stated shorter term (Allegato 8 p. 120).<br>Added the collection allowance (5% of base pay) and the four hourly duty allowances (art. 24 pp. 43-44); EDAR is an individual element of a closed cohort.<br>Added the elastic-clause placement (10% global) and increase (28% + 1.5% base) bands (art. 33, CNEL 139292 p. 16); the 28% already holds the deferred incidence.<br>Impiegati sickness after the probation; 'intera retribuzione (stipendio e contingenza)' read as the whole pay (worker-favourable).<br>Continuous night premium stated as an individual element entering the institutes of art. 38 p. 57.<br>Hardship allowance (art. 24 p. 43) left open: the base of the day is not settled. |
+| 2026-12-07 | claude-opus-5-5 (ai) | Art. 24 hardship allowance and art. 19 daily divisor, CNEL 105782 pp. 40, 43. | corrected | Hardship allowance modelled as a daily presence allowance at 15% of the daily tabellare, per the maintainer decision on its base. |
 
 ## Salary table
 
@@ -158,13 +159,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `base_salary` applies; from 2025-07-01.
 
     **Remediation:** Source the IPCA consuntivo of June 2025 and any later IPCA adjustment for ANIP and adjust the July 2025 minima.
-
-!!! warning "multiservizi-anip/multiservizi_hardship_allowance · base_salary · impact yes · open"
-    HARDSHIP ALLOWANCE (CNEL 105782 art. 24, p. 43): 'Per ogni giornata in cui i lavoratori effettuino le pulizie con l’impiego di bilancino o ponte o di scala aerea o cosiddetta romana, sarà corrisposta una speciale indennità nella misura del 15% della retribuzione tabellare.' The base of a day is not settled: 15% of the daily tabellare (art. 19: monthly over 22 or 26) or 15% of the monthly tabellare for each day. The engine does not pay it.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Settle the base of the day (daily tabellare per art. 19 or monthly tabellare) and route the qualifying days to it.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -361,6 +355,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     COMPLEMENTARY PENSION (CNEL 105782 art. 54, pp. 69-70): the frozen 1 January 2001 tabellare and contingenza bases, 1% employer and member shares and twelve monthly payments for the enrolled workers. The fund follows the employer association (Previambiente for FISE, Fondapi for CONFAPI, Cooperlavoro for cooperatives, the worker's choice otherwise) and a fixed-term worker joins at six months of work cumulated in the calendar year: both are facts of the enrolment, so the PensionFundEnrolment the caller states (fund and start) is the membership the run pays, and NoPensionFund a worker not (yet) a member. ASIM and ONBSI are addressed by the separate health_and_bilateral_funds note.
     
     VARIABLE ALLOWANCES (CNEL 105782 arts. 22 and 24, pp. 42-44): cash handling 3% of the tabellare (role maneggio_denaro); collection 5% of the retribuzione base, tabellare plus contingenza (role riscossione, COLLECTION); the hourly duties of a worker assigned to them as monthly amounts on 173 hours: slag removal EUR 0.05 (rimozione_scorie), industrial departments EUR 0.036 (reparti_industriali), controlled radioactive areas EUR 0.12 (zone_radioattive), underground or covered metro EUR 0.03 (sottosuolo, not cumulative). The EDAR of the 2007 CCNL kept ad personam by the workers in service on 31 May 2011 is a historical cohort: the caller states it as IndividualElement(code='edar', absorbable=False, extra_months=True, tfr_relevant=True) and drops it from the month of the first scatto after 31 May 2011 (impiegati) or of the four years of sector seniority (operai). The mezzi di locomozione, alta montagna, lontananza and aeroportuale allowances are set by territorial agreements.
+    
+    HARDSHIP ALLOWANCE (CNEL 105782 art. 24, p. 43): 15% of the daily tabellare for each day of cleaning with bilancino, ponte, scala aerea or romana (HARDSHIP, parameters.daily_presence_allowances). Maintainer decision of 2026-12-07: the day is the tabellare over the art. 19 divisor, 22 on five days a week and 26 on six. The worker states the role lavoro_disagiato and PeriodFacts.presence_days counts the qualifying days of the month (zero if none).
     
 
 ## Raw data
