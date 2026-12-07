@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-04-15 |
-| **Last review** | 2026-12-05 |
+| **Last review** | 2026-12-07 |
 | **Latest salary tranche** | 2027-03-01 |
 
 ## Review history
@@ -70,6 +70,7 @@ Derived from the capability registry. The scenario features and the ones outside
 centuali sottoindicate sul minimo di paga, indennità di contingenza, indennità ter-
 ritoriale di settore. E.V.R. e percentuale per i riposi annui spettante al lavoratore |
 | 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_seniority. | corrected | The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount). |
+| 2026-12-07 | claude-opus-5-5 (ai) | The daily injury treatment of the operai (Art. 27 Trattamento in caso di infortunio sul lavoro o malattia professionale) against the text (text layer). | corrected | An injury of an operaio paid by the hour paid the statutory amounts only: the coefficients 0.2538 (from day 1 to day 90) and 0.0574 (from day 91) of the hourly base, on the weekly hours over seven for every day INAIL indemnifies, are now paid by the employer. |
 
 ## Salary table
 

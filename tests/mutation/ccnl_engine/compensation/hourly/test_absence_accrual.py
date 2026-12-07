@@ -185,22 +185,6 @@ def test_ancpl_accrual_stops_at_the_comporto() -> None:
     assert "cassa_edile_net_without_work" not in {x.id for x in result.limitations}
 
 
-@pytest.mark.parametrize(
-    "event",
-    [_sickness(3), WorkInjuryEvent(_MONDAY, date(2026, 3, 20))],
-    ids=["short_sickness", "injury"],
-)
-def test_a_month_without_work_records_the_net_limitation(event: WorkEvent) -> None:
-    """Allegato B point 4: no conventional net without any hour worked.
-
-    The short illness earns the riposi in cash beside the Cassa accrual.
-    """
-    result = _march(_CNA, event, hours=Decimal(0))
-
-    assert "cassa_edile_net_without_work" in {x.id for x in result.limitations}
-    assert not result.is_payable
-
-
 def test_ancpl_operaio_sickness_is_the_hourly_integration_of_art_66() -> None:
     """12 days: days 1-3 at 0.5495, days 4-12 the INPS pays at 0.3795.
 

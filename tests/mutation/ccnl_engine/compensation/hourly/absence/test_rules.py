@@ -58,6 +58,7 @@ def _terms(weekly: Decimal | None = None, week_days: int | None = None) -> Absen
         holidays=load_national_holidays(),
         rule="ccnl/edilizia-artigianato-cna",
         rule_version="2026.1",
+        day=_MONDAY,
     )
 
 

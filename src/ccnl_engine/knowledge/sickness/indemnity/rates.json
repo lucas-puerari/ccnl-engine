@@ -38,7 +38,7 @@
     "published_at": "2026-10-04",
     "source": "D.L. 30 dicembre 1979 n. 663, artt. 1-2 (conv. L. 29 febbraio 1980 n. 33) for the waiting period and the indemnity; rates, 180-day annual maximum and cover as summarised by Assolombarda, Lavoro a tempo indeterminato - Tutele previdenziali (secondary, read 2026-10-04); not checked against an INPS circular",
     "verification_status": "unverified",
-    "source_hash": "b5f18eb2e53c2dd9199aa9bba32ec8b680ecb887330e98ca88d12bc12105dd39",
+    "source_hash": "fdffd16da8105a6521bd149959e3fc9f47bd60874d45c25f3487ed3258fbd24f",
     "source_type": "contracting_party"
   },
   "annual_max_days": 180,
@@ -159,6 +159,16 @@
       ],
       "covered": false,
       "source": "INPS, Indennità di malattia/degenza ospedaliera e visite mediche di controllo (https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.indennit--di-malattia-e-visite-mediche-di-controllo.html, updated 21 September 2026, read 2026-10-12), Indennità di malattia per lavoratori dipendenti: 'Non spetta a (elenco non esaustivo): collaboratori familiari (colf e badanti); impiegati dell'industria; quadri (industria e artigianato); dirigenti; portieri; lavoratori autonomi'"
+    },
+    {
+      "sectors": [
+        "artigianato"
+      ],
+      "categories": [
+        "impiegato"
+      ],
+      "covered": false,
+      "source": "INPS circ. 136/2007 allegato 2 (https://servizi2.inps.it/circolarizip/circolare%20numero%20136%20del%2021-12-2007_allegato%20n%202.pdf, sha256 3067c8b32607eedf89a2d9703c60f797987775d4a0c1e85211522d5f6599f243), PDF p. 14, table ARTIGIANATO: operai 36,12 and impiegati 33,90, 'malattia 2,22' charged on the operai only: the impiegati of the artigianato pay no sickness contribution and INPS pays them no indemnity; the INPS page that lists 'quadri (industria e artigianato)' among the excluded is a non-exhaustive list ('elenco non esaustivo'). AI reading of 2026-12-07 (maintainer delegation of the INPS derivation, general criterion of 2026-12-06)."
     },
     {
       "sectors": [

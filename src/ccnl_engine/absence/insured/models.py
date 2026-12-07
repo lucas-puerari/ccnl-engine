@@ -19,6 +19,7 @@ from ccnl_engine.absence.insured.extraordinary.models import (
     ExtraordinaryLeaveRates,
     YearCeiling,
 )
+from ccnl_engine.absence.insured.injury_hourly import HourlyInjuryIntegration
 from ccnl_engine.absence.insured.injury_models import InjuryIntegrationBand
 from ccnl_engine.absence.insured.maternity_holiday import MaternityHoliday
 from ccnl_engine.absence.insured.maternity_rules import MaternityRules
@@ -203,6 +204,8 @@ class InjuryRules(BaseModel):
         advanced_permanent_only: Whether it advances it to permanent
             workers only.
         holiday: Target of a covered holiday during the injury, if any.
+        hourly_integration: The daily treatment of an operaio paid by the
+            hour, by coefficients of the hourly base, beside the top-up.
         inail_indemnity: Whether INAIL pays the temporary indemnity; ``False``
             for the employees of the State it insures in the gestione per
             conto dello Stato, whom the employer pays in full instead.
@@ -217,6 +220,7 @@ class InjuryRules(BaseModel):
     integration_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
     integration_bands: tuple[InjuryIntegrationBand, ...] = ()
     apprentice_bands: tuple[InjuryIntegrationBand, ...] = ()
+    hourly_integration: HourlyInjuryIntegration | None = None
     net_basis: bool = False
     advanced: bool = False
     advanced_permanent_only: bool = False

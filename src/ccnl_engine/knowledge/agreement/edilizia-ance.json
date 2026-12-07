@@ -620,7 +620,50 @@
             }
           },
           "include_individual": true,
-          "include_territorial": true
+          "include_territorial": true,
+          "absence": {
+            "injury": [
+              {
+                "day_from": 0,
+                "day_until": 1,
+                "rate": "0.0495"
+              },
+              {
+                "day_from": 1,
+                "day_until": 4,
+                "rate": "0.0297"
+              }
+            ],
+            "standard_weekly_hours": "40",
+            "week_days": 5,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-edilizia-industria-2010-fillea",
+                  "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                  "published_on": "2010-04-19",
+                  "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+                },
+                "page": "53",
+                "section": "Art. 27 Trattamento in caso di infortunio sul lavoro o malattia professionale",
+                "quote": "Per il giorno dell’infortunio, la percentuale del 4,95% per i riposi annui di cui all’art. 5 è erogata per intero direttamente dall’impresa all’operaio. Per il 1°, il 2° ed il 3° giorno successivi al giorno dell’infortunio o alla data di inizio della malattia professionale, tale percentuale è erogata nella misura del 60% (2,97%)."
+              },
+              "transformation": "The 4.95% of the Art. 5 base on the normal hours of the injury day, 2.97% on the three days after it, Monday to Friday and not a national holiday, in cash with the pay. The 4.95% on the waiting days of a short illness is not modelled here.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-07T20:00:00Z",
+                "effective_from": null,
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-07T20:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-07-ai-edilizia-ance-injury"
+              }
+            }
+          }
         },
         {
           "code": "CASSA_EDILE",
@@ -677,7 +720,57 @@
             }
           },
           "include_individual": true,
-          "include_territorial": true
+          "include_territorial": true,
+          "absence": {
+            "injury": [
+              {
+                "day_from": 0,
+                "day_until": 4,
+                "rate": "0.185",
+                "net_rate": "0.142"
+              },
+              {
+                "day_from": 4,
+                "day_until": 91,
+                "rate": "0.074",
+                "net_rate": "0.057"
+              },
+              {
+                "day_from": 91,
+                "rate": "0.046",
+                "net_rate": "0.036"
+              }
+            ],
+            "standard_weekly_hours": "40",
+            "week_days": 5,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-edilizia-industria-2010-fillea",
+                  "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                  "published_on": "2010-04-19",
+                  "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+                },
+                "page": "38, 172",
+                "section": "Art. 18 Ferie e gratifica natalizia; Allegato D points 1-2",
+                "quote": "La percentuale spetta all’operaio anche durante l’assenza dal lavoro per malattia anche professionale o per infortunio sul lavoro e per congedo di maternità nei limiti della conservazione del posto con decorrenza dell’anzianità. [...] Durante l’assenza dal lavoro per malattia professionale o infortunio sul lavoro l’impresa è tenuta ad accantonare presso la Cassa Edile la differenza fra l’importo della percentuale e il trattamento economico corrisposto per lo stesso titolo dall’Istituto assicuratore (allegato D). [...] Giornate di carenza INPS e INAIL 18,5% [...] Dal 4° al 90° giorno di infortunio o malattia professionale 7,4% Dal 91° giorno d’infortunio o malattia professionale in poi 4,6% [...] Giornate di carenza INPS e INAIL 14,2% [...] Dal 4° al 90° giorno di infortunio o malattia professionale 5,7% Dal 91° giorno d’infortunio o malattia professionale in poi 3,6%"
+              },
+              "transformation": "On each day of the inability after a work injury, Monday to Friday and not a national holiday, the hours of a normal day (the contracted weekly hours, else 40, over 5 days) earn the gross percentage accrued with the Cassa Edile: 18.5% gross and 14.2% net on the injury day and the three INAIL waiting days, 7.4% and 5.7% on days 4-90, 4.6% and 3.6% from day 91, counted from the injury. The sick days are not modelled here.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-07T20:00:00Z",
+                "effective_from": null,
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-07T20:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-07-ai-edilizia-ance-injury"
+              }
+            }
+          }
         }
       ],
       "provenance": {
@@ -1969,7 +2062,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "bc2b059fce597902a0b16a62656ef9f2f13efcd895ec3c76736d26515c1c7ea5",
+    "source_hash": "67047716bcb2de5704d753d5e71d928e0fc6c8a2d7aa1b0580dc7e502285d88c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2892,6 +2985,54 @@
           },
           "transformation": "integration_days 150: the compulsory leave of art. 16 D.Lgs. 151/2001 (five months) the clause refers to; net_basis false: the clause measures the retribuzione without saying netta"
         }
+      },
+      "injury": {
+        "hourly_integration": {
+          "base_allowances": [
+            "CONTINGENZA",
+            "its"
+          ],
+          "standard_weekly_hours": "40",
+          "week_days": 7,
+          "bands": [
+            {
+              "day_from": 1,
+              "day_until": 91,
+              "coefficient": "0.2538"
+            },
+            {
+              "day_from": 91,
+              "coefficient": "0.0574"
+            }
+          ]
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-edilizia-industria-2010-fillea",
+              "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+              "published_on": "2010-04-19",
+              "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+            },
+            "page": "52-53",
+            "section": "Art. 27 Trattamento in caso di infortunio sul lavoro o malattia professionale",
+            "quote": "Durante l’assenza dal lavoro per infortunio o per malattia professionale, l’impresa, entro i limiti della conservazione del posto di cui al presente articolo, è tenuta ad erogare mensilmente all’operaio non in prova un trattamento economico giornaliero pari all’importo che risulta moltiplicando le quote orarie sottoindicate della retribuzione costituita dal minimo di paga base, dall’elemento economico territoriale (in vigore fino al 31 dicembre 2010), dalla indennità territoriale di settore e dall’ex indennità di contingenza, per il numero di ore corrispondente alla divisione per sette dell’orario contrattuale settimanale, in vigore nella circoscrizione durante l’assenza per infortunio o per malattia professionale. [...] a) dal 1° giorno successivo al giorno dell’infortunio o alla data di inizio della malattia professionale e fino al 90° giorno di assenza: 0,2538; b) dal 91° giorno in poi: 0,0574. [...] Il trattamento economico giornaliero come sopra determinato è corrisposto dall’impresa all’operaio per tutte le giornate indennizzate dall’INAIL comprese le domeniche."
+          },
+          "transformation": "Each calendar day of the inability, Sundays and holidays included, from day 1 after the injury (the injury day is 0) to day 90 at 0.2538 and from day 91 at 0.0574 of the hourly base (minimo, the provincial indennità territoriale di settore (code its) and contingenza over the hourly divisor) times the weekly hours over seven: the contracted weekly hours of a part-time worker, else 40. Paid to the operai paid by the hour, beside the statutory waiting period and the INAIL indemnity, which INAIL pays to the worker.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-07T20:00:00Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-07T20:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-07-ai-edilizia-ance-injury"
+          }
+        }
       }
     },
     "parental_hourly": {
@@ -3772,6 +3913,29 @@
           "coverage.notes.provincial_evr_company_verification",
           "coverage.notes.provincial_travel_and_meal_conditions",
           "coverage.notes.cassa_edile_contribution_partial"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-edilizia-ance-injury",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The daily injury treatment of the operai (Art. 27 Trattamento in caso di infortunio sul lavoro o malattia professionale) against the text (text layer).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+          }
+        ],
+        "findings": [
+          "An injury of an operaio paid by the hour paid the statutory amounts only: the coefficients 0.2538 (from day 1 to day 90) and 0.0574 (from day 91) of the hourly base, on the weekly hours over seven for every day INAIL indemnifies, are now paid by the employer.",
+          "The 18.5% Cassa Edile accrual and the 4.95% riposi annui were paid on the hours worked alone: the injury days now earn them at the Allegato D rates (Art. 18, Art. 27) on the normal hours of the day."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.insured_absence.injury",
+          "parameters.hourly_pay"
         ]
       }
     ],
