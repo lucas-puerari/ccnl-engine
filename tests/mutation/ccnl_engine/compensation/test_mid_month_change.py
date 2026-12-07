@@ -36,9 +36,14 @@ from ccnl_engine.inputs import (
 )
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.run.types import PeriodId
+from tests.integration.ccnl_engine.period.degraded import (
+    DEGRADED,
+    without_daily_quota,
+)
 from tests.unit.ccnl_engine.builders import year_plan
 
 if TYPE_CHECKING:
+    from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.period.requests import PeriodCalculationRequest
     from ccnl_engine.period.results import PeriodResult
 
@@ -140,7 +145,7 @@ def test_the_share_is_the_payable_days_from_the_promotion(
 ) -> None:
     """Both stretches make one month of the employed days."""
     request = _request(day, ccnl, hired=hired)
-    change = month_change(request, load_ccnl(ccnl), RunKind.REGULAR)
+    change = month_change(request, _loaded(ccnl), RunKind.REGULAR)
     numerator, denominator = share.split("/")
 
     assert change is not None
@@ -163,7 +168,7 @@ def test_a_promotion_on_the_first_or_in_another_month_splits_nothing() -> None:
 @pytest.mark.parametrize(
     ("ccnl", "reason"),
     [
-        ("tessile-pmi-uniontessile", "no daily quota"),
+        (DEGRADED, "no daily quota"),
         ("edilizia-ance", "by the hour"),
     ],
 )
@@ -171,7 +176,7 @@ def test_a_month_the_ccnl_cannot_split_is_rejected(ccnl: str, reason: str) -> No
     """No daily quota for the absences, or a category paid by the hour."""
     request = _request(date(2026, 7, 16), ccnl)
     with pytest.raises(InvalidInputError, match=reason):
-        month_change(request, load_ccnl(ccnl), RunKind.REGULAR)
+        month_change(request, _loaded(ccnl), RunKind.REGULAR)
 
 
 def test_a_single_run_pays_what_the_plan_pays() -> None:
@@ -210,3 +215,13 @@ def test_a_month_without_a_payable_day_is_rejected() -> None:
     )
     with pytest.raises(InvalidInputError, match="no payable day"):
         month_change(request, load_ccnl("commercio-confcommercio"), RunKind.REGULAR)
+
+
+def _loaded(ccnl_id: str) -> CCNL:
+    """Return the bundled CCNL, without its daily quota when it is degraded.
+
+    Returns:
+        The CCNL with slug ``ccnl_id``.
+    """
+    ccnl = load_ccnl(ccnl_id)
+    return without_daily_quota(ccnl) if ccnl_id == DEGRADED else ccnl

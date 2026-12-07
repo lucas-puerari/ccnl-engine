@@ -7,7 +7,7 @@ from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-__all__ = ["DayTripAmounts", "MissionQuotas", "TravelDailyShare"]
+__all__ = ["DayTripAmounts", "MissionDayRate", "MissionQuotas", "TravelDailyShare"]
 
 
 class MissionQuotas(BaseModel):
@@ -43,6 +43,24 @@ class MissionQuotas(BaseModel):
     long_day_quotas: Decimal = Field(default=Decimal(1), gt=Decimal(0))
     nights_floor: bool = False
     rest_day_quota: bool = False
+
+
+class MissionDayRate(BaseModel):
+    """The share of the daily pay from a day of the mission on.
+
+    Tessile moda artigianato art. 85, vetro impiegati: 40% "fino a 6
+    giorni", then "al 25% della retribuzione per i periodi di missione da 7
+    a 30 giorni" and "al 20% [...] dall'inizio del secondo mese".
+
+    Attributes:
+        from_day: Day of the mission, counted from 1, the share starts on.
+        rate: Share of the daily pay of that day and the following ones.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    from_day: int = Field(ge=2)
+    rate: Decimal = Field(gt=Decimal(0), le=Decimal(5))
 
 
 class DayTripAmounts(BaseModel):
@@ -115,6 +133,10 @@ class TravelDailyShare(BaseModel):
             "una indennità del 15% per le ore di lavoro effettivamente
             prestate"); ``None`` pays such a day as any other.
         day_trip_hour_divisor: Hourly divisor of that share (174).
+        day_rates: The shares of the later days of a mission, by the day
+            they start on, in place of :attr:`rate` (vetro impiegati: 25%
+            from day 7, 20% from day 31); the event states the day of the
+            mission it starts on.  Empty for one share of every day.
         day_trip_levels: The amounts of a mission without an overnight
             stay by level code, in place of the share (Unionchimica art.
             37); empty for none.
@@ -153,6 +175,7 @@ class TravelDailyShare(BaseModel):
     overnight_pays_none: bool = False
     mission_from_hours: Decimal | None = Field(default=None, gt=Decimal(0))
     day_trip_levels: dict[str, DayTripAmounts] = Field(default_factory=dict)
+    day_rates: tuple[MissionDayRate, ...] = ()
 
     @model_validator(mode="after")
     def _partial_pair(self) -> Self:
@@ -164,5 +187,9 @@ class TravelDailyShare(BaseModel):
             raise ValueError(msg)
         if self.overnight_pays_none and self.day_trip_hour_rate is None:
             msg = "a diaria of the day trips only needs their hourly share"
+            raise ValueError(msg)
+        days = [r.from_day for r in self.day_rates]
+        if days != sorted(set(days)):
+            msg = "the day rates of a mission must start on growing days"
             raise ValueError(msg)
         return self

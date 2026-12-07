@@ -47,6 +47,11 @@ from ccnl_engine.year.competence.services import (
     calculate_competence_year,
 )
 from ccnl_engine.year.payment.sequence import services as sequence_module
+from tests.integration.ccnl_engine.period.degraded import (
+    DEGRADED,
+    DegradedRepository,
+    without_daily_quota,
+)
 from tests.integration.ccnl_engine.surtax.residence.builders import resident
 from tests.knowledge.ccnl_engine.balance.builders import (
     fresh_tax_year,
@@ -296,17 +301,17 @@ class TestEmploymentPeriodRuns:
     def test_year_assurance_combines_the_runs(self) -> None:
         """A CCNL without a partial-month rule blocks March and the year once.
 
-        Tessile PMI records no daily divisor: the hire month is not paid
-        as a full month, its blocker reaches the year exactly once.
+        Without a daily divisor the hire month is not paid as a full
+        month, its blocker reaches the year exactly once.
         """
         result = calculate_competence_year(
             year_plan(
                 _YEAR,
-                "tessile-pmi-uniontessile",
+                DEGRADED,
                 "3",
                 employment_period=EmploymentPeriod(date(_YEAR, 3, 15)),
             ),
-            repo=bundled_repository(),
+            repo=DegradedRepository(without_daily_quota),
             resolver=bundled_policies(),
         )
         march = result.period_results[0]

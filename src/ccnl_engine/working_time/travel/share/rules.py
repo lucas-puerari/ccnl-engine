@@ -7,7 +7,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.agreement.validity.rules import rule_scope
-from ccnl_engine.errors import MissingRuleError
+from ccnl_engine.errors import InvalidInputError, MissingRuleError
 from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     )
 
 __all__ = [
+    "day_rate",
     "day_trip_amount",
     "expense_amount",
     "meal_day_amount",
@@ -168,3 +169,35 @@ def day_trip_amount(
     if event.habitual_travel or event.mission_over_two_months:
         return amounts.reduced
     return amounts.after_month if event.mission_over_month else amounts.whole
+
+
+def day_rate(event: TravelAllowanceEvent, share: TravelDailyShare) -> Decimal | None:
+    """Return the share of the daily pay of the days of the block.
+
+    Returns:
+        ``None`` without :attr:`TravelDailyShare.day_rates`; else the share
+        of the last day rate begun on the first day of the block
+        (``mission_day``), ``rate`` before the first.  An event that does not
+        state ``mission_day`` is rejected by :func:`_require`.
+
+    Raises:
+        InvalidInputError: When the block crosses a day the share changes on.
+    """
+    if not share.day_rates:
+        return None
+    _require(event, "mission_day", "the day of the mission the block starts on")
+    first = event.mission_day or 1
+    last = first + event.days - 1
+    rate = share.rate
+    for band in share.day_rates:
+        if band.from_day <= first:
+            rate = band.rate
+        elif band.from_day <= last:
+            msg = (
+                f"the diaria changes on day {band.from_day} of the mission, "
+                f"inside the block of days {first}-{last}: split the event there"
+            )
+            raise InvalidInputError(
+                msg, field="TravelAllowanceEvent.days", feature="travel_allowance"
+            )
+    return rate
