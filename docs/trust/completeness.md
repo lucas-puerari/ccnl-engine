@@ -19,7 +19,7 @@ shown for reference only, and
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 
-**Complete: 126/136 CCNLs**; complete except declared residuals: 0. Bundle: 36 weak rules, 59 open limitations (59 with a monetary impact), 5 declared residuals.
+**Complete: 126/136 CCNLs**; complete except declared residuals: 2. Bundle: 36 weak rules, 57 open limitations (57 with a monetary impact), 5 declared residuals.
 
 ## Declared window
 
@@ -202,8 +202,8 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [trasporto-aereo-assaeroporti](../contracts/trasporto-aereo-assaeroporti.md) | `trasporti-logistica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [trasporto-ferroviario-agens](../contracts/trasporto-ferroviario-agens.md) | `trasporti-logistica` | exploratory | 2026-12-31 | 0 rows | complete; 3 limitations awaiting publication |
 | [turismo-confesercenti](../contracts/turismo-confesercenti.md) | `turismo` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
-| [turismo-federalberghi](../contracts/turismo-federalberghi.md) | `turismo` | production | — | 1 rows | 1 open requirement; 1 outside_input limitation; 1 non-native capability; 1 declared residual |
-| [turismo-federalberghi-alberghi-minori](../contracts/turismo-federalberghi-alberghi-minori.md) | `turismo` | exploratory | — | 1 rows | 1 open requirement; 1 outside_input limitation; 1 non-native capability; 1 declared residual |
+| [turismo-federalberghi](../contracts/turismo-federalberghi.md) | `turismo` | production | — | 0 rows | complete except 1 declared residual |
+| [turismo-federalberghi-alberghi-minori](../contracts/turismo-federalberghi-alberghi-minori.md) | `turismo` | exploratory | — | 0 rows | complete except 1 declared residual |
 | [uneba-uneba](../contracts/uneba-uneba.md) | `socio-sanitario` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [universita-aran](../contracts/universita-aran.md) | `pubblico-impiego` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [universita-tecnologi-aran](../contracts/universita-tecnologi-aran.md) | `pubblico-impiego` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
