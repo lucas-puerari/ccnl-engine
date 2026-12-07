@@ -24,6 +24,7 @@ from ccnl_engine.sickness.cumulation.handlers import (
     cumulation_issues,
     year_issues,
 )
+from ccnl_engine.sickness.cumulation.hospital_issues import CONVALESCENCE_UNKNOWN
 from ccnl_engine.sickness.cumulation.results import CumulationReport
 from ccnl_engine.sickness.integration.band.models import SicknessSeniorityBand
 from ccnl_engine.sickness.models import SicknessEpisode
@@ -122,12 +123,17 @@ def test_each_doubt_of_a_year_count_is_a_missing_fact(
 
 
 def _ccnl_terms(
-    *, serious: bool, hospital: bool, exclude: bool = False
+    *,
+    serious: bool,
+    hospital: bool,
+    exclude: bool = False,
+    convalescence: int | None = None,
 ) -> SicknessTerms:
     cumulation = SimpleNamespace(
         serious_illness=object() if serious else None,
         hospital_stay=object() if hospital else None,
         hospital_excluded_from_counts=exclude,
+        convalescence_max_days=convalescence,
     )
     rules = SimpleNamespace(ccnl=SimpleNamespace(cumulation=cumulation))
     return SicknessTerms(rules=rules)  # type: ignore[arg-type]
@@ -181,3 +187,31 @@ def test_excluded_hospital_days_require_stays_even_at_full_pay() -> None:
     assert (issue.code, issue.fact) == (HOSPITAL_STAY_UNKNOWN, "hospital_stays")
     stated = replace(_EPISODE, hospital_stays=())
     assert cumulation_issues(stated, _QUIET, terms) == ()
+
+
+@pytest.mark.parametrize(
+    ("stays", "convalescence", "max_days", "codes"),
+    [
+        (((date(2026, 3, 2), date(2026, 3, 5)),), None, 120, [CONVALESCENCE_UNKNOWN]),
+        (((date(2026, 3, 2), date(2026, 3, 5)),), (), 120, []),
+        (((date(2026, 3, 2), date(2026, 3, 13)),), None, 120, []),
+        (((date(2026, 3, 2), date(2026, 3, 5)),), None, None, []),
+        ((), None, 120, []),
+    ],
+    ids=["unstated", "none", "stay-to-the-end", "no-rule", "no-stay"],
+)
+def test_a_stay_ending_early_asks_for_the_convalescence(
+    stays: tuple[tuple[date, date], ...],
+    convalescence: tuple[tuple[date, date], ...] | None,
+    max_days: int | None,
+    codes: list[str],
+) -> None:
+    """Assaeroporti G34 point 6: a stay before the end may be followed by one."""
+    terms = _ccnl_terms(
+        serious=False, hospital=False, exclude=True, convalescence=max_days
+    )
+    episode = replace(_EPISODE, hospital_stays=stays, convalescence=convalescence)
+    issues = cumulation_issues(episode, _QUIET, terms)
+    assert [i.code for i in issues] == codes
+    assert all(i.fact == "convalescence" for i in issues)
+    assert all(i.status is CalculationStatus.PROVISIONAL for i in issues)

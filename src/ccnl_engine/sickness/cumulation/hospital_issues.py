@@ -15,6 +15,8 @@ if TYPE_CHECKING:
 HOSPITAL_STAY = "sickness_hospital_stay_not_modelled"
 #: A day is paid at the reduced rate and the hospital stays are not stated.
 HOSPITAL_STAY_UNKNOWN = "sickness_hospital_stays_unknown"
+#: A stay ends within the episode and its convalescence is not stated.
+CONVALESCENCE_UNKNOWN = "sickness_convalescence_unknown"
 
 
 def hospital_issue(
@@ -42,7 +44,7 @@ def hospital_issue(
                 status=CalculationStatus.PROVISIONAL,
                 fact="hospital_stays",
             )
-        return None
+        return _convalescence_issue(episode, cumulation.convalescence_max_days)
     if not report.reduced:
         return None
     if cumulation is not None and cumulation.hospital_stay is not None:
@@ -68,4 +70,32 @@ def hospital_issue(
         ),
         status=CalculationStatus.PROVISIONAL,
         cause=IssueCause.RULE,
+    )
+
+
+def _convalescence_issue(
+    episode: SicknessEpisode, max_days: int | None
+) -> CalculationIssue | None:
+    """Return the issue of a convalescence the counts could leave out.
+
+    Returns:
+        A missing-fact issue when the CCNL leaves convalescences out, a
+        stay ends before the episode does and none is stated; else ``None``.
+    """
+    stays = episode.hospital_stays or ()
+    if max_days is None or episode.convalescence is not None:
+        return None
+    if not any(last < episode.ended_on for _, last in stays):
+        return None
+    return CalculationIssue(
+        code=CONVALESCENCE_UNKNOWN,
+        capability="sickness",
+        message=(
+            f"sickness episode '{episode.episode_id}': a certified continuous "
+            "convalescence after the hospital stay is left out of the sick-pay "
+            "and comporto counts: state it (SicknessEpisode.convalescence, "
+            "() for none)"
+        ),
+        status=CalculationStatus.PROVISIONAL,
+        fact="convalescence",
     )
