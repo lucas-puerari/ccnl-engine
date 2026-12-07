@@ -55,10 +55,6 @@
       "seniority_increments": "assumed",
       "work_rules.absence_rules": "assumed"
     },
-    "agreement/sistemazioni-idraulico-forestali-operai.json": {
-      "additional_months[2026-01-01]": "assumed",
-      "seniority_increments": "assumed"
-    },
     "agreement/tessile-pmi-uniontessile.json": {
       "additional_months[2024-04-01]": "assumed",
       "employer_funds[FONDAPI].employee_min_rate[2026-01-01]": "assumed",
@@ -319,17 +315,10 @@
     }
   },
   "open_limitations": {
-    "agreement/assicurazioni-ania.json": [
-      "assicurazioni-ania/sickness_serious_extensions"
-    ],
     "agreement/bancari-abi.json": [
       "bancari-abi/abi_remaining_sickness_exceptions",
       "bancari-abi/apprentice_net_equivalent_allowance",
       "bancari-abi/scatti_freeze_2013_2014"
-    ],
-    "agreement/bcc-credito-cooperativo.json": [
-      "bcc-credito-cooperativo/movement_loyalty_award",
-      "bcc-credito-cooperativo/pre_1998_cohort_scatti"
     ],
     "agreement/ced-assoced.json": [
       "ced-assoced/conditional_allowances_title_xxiii",
@@ -432,10 +421,6 @@
     "agreement/legno-arredamento-federlegno.json": [
       "legno-arredamento-federlegno/renewal_2026_ipotesi"
     ],
-    "agreement/logistica-trasporto-confetra-viaggiante.json": [
-      "logistica-trasporto-confetra-viaggiante/patron_permit_accrual",
-      "logistica-trasporto-confetra-viaggiante/travelling_allowances"
-    ],
     "agreement/marittimi-industria-armatoriale.json": [
       "marittimi-industria-armatoriale/una_tantum_2024_2025"
     ],
@@ -488,9 +473,6 @@
       "sanita-privata-aiop-aris/frozen_individual_seniority",
       "sanita-privata-aiop-aris/shift_on_call_allowances",
       "sanita-privata-aiop-aris/statutory_ipca_adjustment"
-    ],
-    "agreement/sistemazioni-idraulico-forestali-operai.json": [
-      "sistemazioni-idraulico-forestali-operai/apprenticeship_duration_mapping"
     ],
     "agreement/tessile-moda-artigianato-confartigianato.json": [
       "tessile-moda-artigianato-confartigianato/chimica_ceramica_level_rules",

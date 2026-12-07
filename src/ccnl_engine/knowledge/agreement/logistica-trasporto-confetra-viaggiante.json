@@ -66,17 +66,8 @@
         }
       },
       {
-        "kind": "simplification",
-        "text": "Art. 60 c. 7: the employer may replace the patron saint holiday of the travelling staff with 10 hours of paid permits a year, accrued on the day of the holiday (EmployerProfile.options patron_permits = permits; the default is the holiday): the run then pays no coincidence quota on the patron day, but does not accrue the 10 hours, take them or pay those left: the file has no permit bucket. The run of the month of the patron day (EmployerProfile.patron_saint_day), within the employment, of an employer that chose the permits reports this limitation. Art. 60 c. 7 pays the hours not taken within the year of accrual as art. 9 c. 14 does: they lapse at 31 December and are paid at the pay then in force by the next April.",
-        "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "patron_permit_accrual",
-          "applies_when": {
-            "trigger": "path"
-          },
-          "remediation": "Accrue the 10 hours of art. 60 c. 7 on the patron day in a permit bucket of the travelling staff, consume them with the permits taken and pay those left under art. 9 c. 14."
-        }
+        "kind": "source",
+        "text": "Art. 60 c. 7: the employer may replace the patron saint holiday of the travelling staff with 10 hours of paid permits a year, accrued on the day of the holiday (EmployerProfile.options patron_permits = permits; the default is the holiday): the run then pays no coincidence quota on the patron day and accrues the 10 hours on it (EmployerProfile.patron_saint_day) in the permit bucket patrono, within the employment and in proportion to a part time; the worker takes them with LeaveTakenEvent. Art. 60 c. 7 pays the hours not taken within the year as art. 9 c. 14 does (p. 28): they lapse at 31 December and are paid at the pay then in force by the next April; the run pays them at the hourly pay (monthly pay over 168) with the December pay, the pay in force at the lapse (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): the earliest payment the text allows). A termination before the year end pays the hours left in the closing run."
       },
       {
         "kind": "info",
@@ -107,17 +98,8 @@
         "text": "TRAVELLING WEEKEND OVERTIME: Saturday and Sunday overtime of the travelling staff is 30% (art. 13 c. 6, p. 39): Saturday as weekday overtime, Sunday as rest_day overtime (OT_RIPOSO). Overtime on the festività of artt. 60 and 71 is holiday overtime at 65%, 75% at night. The rates do not add up and the higher absorbs the lower (c. 7): a weekend overtime hour at night is night overtime (50%), reported as night."
       },
       {
-        "kind": "simplification",
-        "text": "NOT MODELLED: the 4.5 days of paid leave of art. 11 c. 11 of the travelling staff. The trasferta of art. 62 and the night allowance of art. 16 (from 18 hours, or on an absence overlapping the night hours) are paid by TravelAllowanceEvent; the 50% on Sunday and holiday work of art. 12 c. 4 by the supplement bands VIAG_DOMENICA and VIAG_FESTIVO.",
-        "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "travelling_allowances",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Grant the 4.5 days of paid leave a year of art. 11 c. 11 as a permit bucket of the travelling staff."
-        }
+        "kind": "source",
+        "text": "Art. 11 c. 11: the 4.5 days of paid leave a year of the travelling staff accrue a twelfth a month in the permit bucket giornate_permesso, counted in days, reduced by the unpaid absences that suspend the accrual; the worker takes them with LeaveTakenEvent. The text states no lapse: the days not taken lapse at 31 December and are paid with the December pay at the daily pay of art. 61 c. 3 (monthly pay over 22), as the 40 hours of art. 9 c. 14 of which they are the travelling counterpart (art. 24 bis c. 1 c)); a termination pays those left in the closing run (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): paid within the year rather than left open; a part time keeps the 4.5 days valued at its own daily pay). The 32 hours of the four abolished festivities of art. 14 (p. 40), which art. 11 c. 11 grants the travelling staff in addition, accrue a twelfth a month in the bucket ex_festivita, in proportion to a part time, and lapse and are paid the same way at the hourly pay (monthly pay over 168). The ferie accrue a twelfth a month (art. 24 c. 2, more than 15 days a month) and round up to the half day in the year of termination (c. 3). The trasferta of art. 62 and the night allowance of art. 16 (from 18 hours, or on an absence overlapping the night hours) are paid by TravelAllowanceEvent; the 50% on Sunday and holiday work of art. 12 c. 4 by the supplement bands VIAG_DOMENICA and VIAG_FESTIVO."
       },
       {
         "kind": "info",
@@ -3566,7 +3548,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "b4da571df574d3614ffce7997e1d2e4aaa7a60ecee3a8cc1c394dd1b3867215b",
+    "source_hash": "4d3151dea2254670988e5eedfc88e584e4c664535d13868ef1b0cbc1f3d26e21",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3979,6 +3961,209 @@
           "verified_by": "claude-opus-5-5",
           "verified_at": "2026-10-11T19:57:35Z",
           "review_id": "2026-10-11-ai"
+        }
+      },
+      "ferie_accrual": {
+        "month_credit": "more_than_half",
+        "half_day_rounding": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "published_on": "2025-09-25",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "45",
+            "section": "Art. 24 c. 2-3 - Ferie",
+            "quote": "Nell'anno di assunzione ed in quello di cessazione, le frazioni di anno saranno conteggiate per dodicesimi. Le frazioni di mese fino a 15 giorni non saranno conteggiate, mentre saranno considerate mese intero quelle superiori."
+          },
+          "transformation": "The 22 days of c. 1 accrue a twelfth a month; a month served more than 15 days counts whole. C. 3 rounds the count of the year of hire or termination up to the half day: the run that closes the employment rounds the ferie it pays.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-06T00:00:00Z",
+            "verified_at": "2026-12-06T00:00:00Z",
+            "verification_status": "verified",
+            "verified_by": "claude-opus-5-5",
+            "review_id": "2026-12-06-ai-logistica-trasporto-confetra-viaggiante-leave-ledger"
+          }
+        }
+      },
+      "permits": [
+        {
+          "bucket": "ex_festivita",
+          "annual_hours": [
+            {
+              "hours": "32"
+            }
+          ],
+          "month_credit": "more_than_half",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "40",
+              "section": "Art. 14 c. 1 and 3 - Festività abolite",
+              "quote": "Gruppi di quattro o otto ore di permesso individuale retribuito in sostituzione delle 4 festività abolite dalla legge n. 54/1977, verranno fruiti dai lavoratori in ragione d'anno (1 gennaio - 31 dicembre)."
+            },
+            "transformation": "The four abolished festivities in groups of 4 or 8 hours: 32 hours a year, which art. 11 c. 11 grants the travelling staff too ('In aggiunta alle 4 festività abolite spettanti ai sensi dell'art. 14'). They accrue a twelfth a month of more than 15 days (the fraction rule of art. 24 c. 2, as the 4.5 days) and in proportion to a part time (art. 56 c. 20); c. 3 lapses those not taken at 31 December and pays them at the pay then in force by the next April, as art. 9 c. 14: with the December pay. Counted and paid by the hour (monthly pay over 168), the unit of the text: maintainer decision of 2026-12-06 (general criterion: worker-favourable reading), the hourly pay of 8 hours being above the daily pay over 22.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-5",
+              "review_id": "2026-12-06-ai-logistica-trasporto-confetra-viaggiante-leave-ledger"
+            }
+          }
+        },
+        {
+          "bucket": "giornate_permesso",
+          "annual_hours": [
+            {
+              "hours": "4.5"
+            }
+          ],
+          "month_credit": "more_than_half",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "32",
+              "section": "Art. 11 c. 11 - Orario di lavoro del personale viaggiante",
+              "quote": "al personale viaggiante sono riconosciute, a decorrere dall’1 luglio 2000, 4,5 giornate di permesso retribuito in ragione di anno di servizio o frazione di esso. Le suddette giornate vengono riproporzionate su base annua in rapporto alle assenze non retribuite"
+            },
+            "transformation": "4.5 days a year, counted in days and valued at the daily pay of art. 61 c. 3 (monthly pay over 22). They accrue a twelfth a month; the unpaid absences that suspend the accrual (AbsenceEvent.suspends_accrual) reduce them. The month fraction follows the only rule the CCNL states for its yearly institutes (art. 18, 19 and 24 c. 2: more than 15 days counts as a month). A part-time worker keeps the 4.5 days valued at the own daily pay (art. 56 c. 20 applies the clauses in proportion to the pay): maintainer decision of 2026-12-06 (general criterion: worker-favourable reading), the days of a horizontal part time are its own shorter days. The reduced amounts of art. 4 bis apply only to hires under the company or territorial agreements it requires: the run grants the full days.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-5",
+              "review_id": "2026-12-06-ai-logistica-trasporto-confetra-viaggiante-leave-ledger"
+            }
+          }
+        },
+        {
+          "bucket": "patrono",
+          "annual_hours": [
+            {
+              "hours": "10"
+            }
+          ],
+          "patron_day": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "85",
+              "section": "Art. 60 c. 7 - Giorni festivi",
+              "quote": "E’ facoltà dell’azienda sostituire per il personale viaggiante la festività del Santo Patrono del luogo dove si trova la sede, filiale o agenzia presso la quale il lavoratore presta la sua opera con 10 ore di permessi retribuiti in ragione di anno. I permessi matureranno al momento della festività in questione."
+            },
+            "transformation": "Only for an employer that chose patron_permits = permits: the 10 hours accrue whole on the patron day (EmployerProfile.patron_saint_day) of a worker employed that day and not on an absence that suspends the accrual; a worker hired after or gone before the day accrues none that year, as the holiday they replace would not have been paid. A part-time worker accrues them in proportion to the hours (art. 56 c. 20). A patron of 29 February accrues on 28 February in a common year (closest date). An unstated patron day accrues nothing and the balance is not exact.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "verified_at": "2026-12-06T00:00:00Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-5",
+              "review_id": "2026-12-06-ai-logistica-trasporto-confetra-viaggiante-leave-ledger"
+            }
+          }
+        }
+      ],
+      "termination": {
+        "ferie_divisor": "22",
+        "permits_hourly": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "published_on": "2025-09-25",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "86",
+            "section": "Art. 61 c. 3 - Retribuzione; art. 24 c. 4 p. 45",
+            "quote": "La retribuzione giornaliera del personale si ottiene dividendo la retribuzione mensile per 22. Per il personale non viaggiante, in caso di orario di lavoro settimanale distribuito su 6 giorni la retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 26. La retribuzione oraria si ottiene dividendo la retribuzione mensile per 168."
+          },
+          "transformation": "The travelling staff has the daily pay over 22 (the 26 is for the non-travelling staff on six days) and the hourly pay over 168. Art. 24 c. 4 pays the ferie accrued and not taken at the end of the employment. The permit days and hours left at the end of the employment are paid at the same daily and hourly pay, in the run that closes it: maintainer decision of 2026-12-06 (general criterion: worker-favourable reading), the payment is due at once rather than at the next deadline.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-06T00:00:00Z",
+            "verified_at": "2026-12-06T00:00:00Z",
+            "verification_status": "verified",
+            "verified_by": "claude-opus-5-5",
+            "review_id": "2026-12-06-ai-logistica-trasporto-confetra-viaggiante-leave-ledger"
+          }
+        }
+      },
+      "permit_deadline": {
+        "carry_until_month": 12,
+        "carry_years": 0,
+        "carry_fixed": true,
+        "buckets": [
+          "ex_festivita",
+          "giornate_permesso",
+          "patrono"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "published_on": "2025-09-25",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "28",
+            "section": "Art. 9 c. 14 - Orario di lavoro; art. 60 c. 7 p. 85",
+            "quote": "Qualora non fruiti entro l'anno di maturazione (1 gennaio - 31 dicembre) decadranno e saranno pagati con la retribuzione in atto al momento della scadenza entro il mese di aprile successivo."
+          },
+          "transformation": "Art. 60 c. 7 pays the patron hours not taken within the year as art. 9 c. 14 does: they lapse at 31 December and are paid at the pay in force at that date by the next April. The run pays them with the December pay, the pay in force at the lapse and the earliest payment the text allows (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading); no caller input). Art. 11 c. 11 states no lapse of the 4.5 days: they follow the same rule, as the travelling counterpart of the 40 hours of art. 9 c. 14 (art. 24 bis c. 1 c), p. 46, names them together) and as every other permit of the CCNL (art. 9 c. 14, art. 14 c. 3, art. 60 c. 7): maintainer decision of 2026-12-06 (general criterion: worker-favourable reading), the days not taken are paid within the year instead of left open until the end of the employment. The 32 hours of the abolished festivities of art. 14 c. 3 (p. 40) lapse and are paid the same way.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-06T00:00:00Z",
+            "verified_at": "2026-12-06T00:00:00Z",
+            "verification_status": "verified",
+            "verified_by": "claude-opus-5-5",
+            "review_id": "2026-12-06-ai-logistica-trasporto-confetra-viaggiante-leave-ledger"
+          }
         }
       }
     },
@@ -4801,6 +4986,31 @@
         "checked": [
           "parameters.employer_options",
           "work_rules.sunday_holidays"
+        ]
+      },
+      {
+        "id": "2026-12-06-ai-logistica-trasporto-confetra-viaggiante-leave-ledger",
+        "date": "2026-12-06",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The leave ledger of the travelling staff: ferie accrual (art. 24 c. 1-4), the 32 hours of the abolished festivities of art. 14, the 4.5 permit days of art. 11 c. 11, the 10 patron hours of art. 60 c. 7, their lapse and payout (art. 9 c. 14) and the daily and hourly pay of art. 61 c. 3, against the signed testo unico; closes travelling_allowances and patron_permit_accrual.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The file accrued no leave: ferie, the abolished festivities, the 4.5 days and the patron hours were neither accrued nor paid.",
+          "Art. 11 c. 11 (p. 32) states no lapse, payout, month fraction or part-time rule for the 4.5 days: lapse with the December pay as art. 9 c. 14, month fraction of art. 24 c. 2, whole days for a part time, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading).",
+          "Art. 60 c. 7 (p. 85) accrues the 10 hours on the patron day and pays those not taken as art. 9 c. 14 (p. 28): paid with the December pay at the pay in force at the lapse, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.leave_rules",
+          "coverage.notes.travelling_allowances",
+          "coverage.notes.patron_permit_accrual"
         ]
       }
     ],

@@ -1,22 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "assicurazioni-ania",
-  "requirements": [
-    {
-      "id": "sickness_serious_extensions",
-      "institute": "sickness",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "SICKNESS LIMITS NOT MODELLED (art. 44): a chain longer than the 40 months of art. 46 counts all its days; the two more months of the life-saving therapies and the 150-day exclusion of stays over 7 days for the serious illnesses are not applied; the apprentices' 2, 4 or 6 months of the apprenticeship agreement are not applied.",
-      "calculation": "ccnl/assicurazioni-ania:coverage.notes",
-      "state": "absent",
-      "remediation": "Model the life-saving therapy extension, the 150-day stay exclusion of art. 44 c. 2 and the apprentice comporto of the apprenticeship agreement.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "assicurazioni-ania/sickness_serious_extensions"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }
