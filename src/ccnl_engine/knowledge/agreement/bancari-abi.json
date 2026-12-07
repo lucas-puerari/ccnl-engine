@@ -1831,7 +1831,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "9248660ed2e331a1a8f53f62336bfccc2d37b29f52782c80b1c3c1869584442b",
+    "source_hash": "9124ba77f00eff2ecdd8f761eb60325189329185e4196bdbfcef330b607dfbaa",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2038,7 +2038,7 @@
           }
         },
         {
-          "code": "FESTIVO",
+          "code": "OT_FESTIVO",
           "description": "Prestazione in giorni festivi infrasettimanali",
           "kind": "percentage",
           "rate": {
@@ -2075,13 +2075,14 @@
               "verification_status": "verified",
               "effective_from": "2023-07-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-10-15T11:24:45Z",
-              "review_id": "2026-10-15-ai-texts-overtime"
-            }
+              "verified_at": "2026-12-07T18:00:00Z",
+              "review_id": "2026-12-07-ai-bancari-abi-overtime-codes"
+            },
+            "transformation": "Overtime on a weekday holiday is paid as the work of art. 115 on that day: the hour at the art. 114 hourly pay plus 30%. Art. 114 c. 15 prints no daytime overtime rate for those days. The code begins with OT_, the prefix the engine reads overtime bands by; it was ignored before and the event failed."
           }
         },
         {
-          "code": "RIPOSO",
+          "code": "OT_RIPOSO",
           "description": "Lavoro nel giorno di riposo settimanale, con riposo compensativo",
           "kind": "percentage",
           "rate": {
@@ -2118,9 +2119,10 @@
               "verification_status": "verified",
               "effective_from": "2023-07-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-10-15T11:24:45Z",
-              "review_id": "2026-10-15-ai-texts-overtime"
-            }
+              "verified_at": "2026-12-07T18:00:00Z",
+              "review_id": "2026-12-07-ai-bancari-abi-overtime-codes"
+            },
+            "transformation": "Overtime on a weekly rest day is paid as the work of art. 115 on that day: the hour at the art. 114 hourly pay plus 25%, besides the compensatory rest. Art. 114 c. 15 prints no daytime overtime rate for those days. The code begins with OT_, the prefix the engine reads overtime bands by; it was ignored before and the event failed."
           }
         }
       ],
@@ -3193,6 +3195,27 @@
         "checked": [
           "parameters.seniority_increments",
           "coverage.notes.scatti_freeze_2013_2014"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-bancari-abi-overtime-codes",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Overtime bands of arts. 114-115 (FABI coordinated text, PDF pp. 150-151): codes the engine reads.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fabi.it/wp-content/uploads/2025/07/ccnl-23-nov-2023_fabi.pdf",
+            "sha256": "4d92bc5226736682ddb1eedfaf7940df989fdc3cbbd99d0fa6347fd91979a933"
+          }
+        ],
+        "findings": [
+          "The holiday and rest-day bands were coded FESTIVO and RIPOSO: the engine reads only OT_* overtime bands, so daytime overtime on those days was rejected. Renamed OT_FESTIVO and OT_RIPOSO."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
         ]
       }
     ]

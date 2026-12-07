@@ -109,7 +109,6 @@ def test_engine_limitations_are_raised_by_their_code() -> None:
         for status in LimitationStatus
     }
     assert by_status[LimitationStatus.OPEN] == {
-        HOURLY_CCNL_LIMITATION,
         SUNDAY_CLAUSE,
     }
     assert by_status[LimitationStatus.AWAITING_PUBLICATION] == {
@@ -129,6 +128,7 @@ def test_engine_limitations_are_raised_by_their_code() -> None:
         _MIDPOINT,
         _APPRENTICE_SENIORITY,
         "sickness_inps_daily_base",
+        HOURLY_CCNL_LIMITATION,
         "notice_indemnity_tfr",
         "notice_indemnity_extra_months",
         "notice_indemnity_partial",

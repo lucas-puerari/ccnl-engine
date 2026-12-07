@@ -5,12 +5,13 @@
   every 3a area level is a destination, one level below for 18 months.
 - Operai agricoli, CCNL 23 May 2022 (FLAI, sha256
   49ae5803f2081985a0e1a10f64e9019e1b999e808da9d3681eaab24c3dee674c),
-  Allegato n. 10: the under-classification counts provincial levels, so an
-  apprentice run is blocked.
+  Allegato n. 10: the under-classification counts provincial levels inside
+  the area, none paid below its minimo, so the apprentice keeps the area.
 """
 
 from __future__ import annotations
 
+from ccnl_engine.apprenticeship.models import ApprenticeshipUnderClassification
 from ccnl_engine.catalog.loaders import load_ccnl
 
 
@@ -21,15 +22,10 @@ def test_abi_terza_area_destinations() -> None:
     assert set(track.destination_levels) == {"3A1", "3A2", "3A3", "3A4"}
 
 
-def test_agricoli_apprentices_are_blocked() -> None:
-    """The provincial levels are not in the national file."""
-    ccnl = load_ccnl("operai-agricoli-florovivaisti")
-    scopes = {
-        n.limitation.variant: n.limitation.applies_when
-        for n in ccnl.coverage.notes
-        if n.limitation
-    }
+def test_agricoli_apprentices_keep_the_area() -> None:
+    """Every area is a destination, paid its own minimo in every period."""
+    (track,) = load_ccnl("operai-agricoli-florovivaisti").apprenticeship
 
-    assert scopes["agricoli_apprentice_provincial_levels"].contract_types == frozenset({
-        "apprentice"
-    })
+    assert isinstance(track, ApprenticeshipUnderClassification)
+    assert set(track.destination_levels) == {"Area1", "Area2", "Area3"}
+    assert [p.levels_below for p in track.periods] == [0]

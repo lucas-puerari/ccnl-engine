@@ -311,6 +311,7 @@ _COMPLETE_CCNLS = [
     "noleggio-autobus-conducente-anav",
     "occhiali-occhialeria-industria",
     "ooss-unsic-confsal",
+    "operai-agricoli-florovivaisti",
     "orafi-argentieri-industria-federorafi",
     "organizzazioni-allevatori-aia",
     "ortofrutticoli-agrumari",
@@ -321,6 +322,7 @@ _COMPLETE_CCNLS = [
     "poste-italiane-k700",
     "pubblici-esercizi-fipe-angem",
     "pubblici-esercizi-fipe-angem-ristorazione-collettiva",
+    "pulizia-artigianato-confartigianato",
     "radiotelevisive-radiofonico",
     "radiotelevisive-televisivo",
     "recapito-corrispondenza-fise",
@@ -337,6 +339,8 @@ _COMPLETE_CCNLS = [
     "tabacco-apti",
     "telecomunicazioni-asstel",
     "terziario-confesercenti",
+    "tessile-moda-artigianato-confartigianato",
+    "tessile-pmi-uniontessile",
     "tessile-smi",
     "trasporto-aereo-assaeroporti",
     "trasporto-ferroviario-agens",
@@ -348,6 +352,7 @@ _COMPLETE_CCNLS = [
     "vigilanza-privata-assiv",
     "vigilanza-privata-assiv-sf",
     "vigilanza-privata-federdat-gpg",
+    "vigilanza-privata-federdat-sf",
 ]
 
 
@@ -368,7 +373,7 @@ def test_the_page_names_every_ccnl_and_the_totals() -> None:
     built = report.build_report()
     page = report.render(built)
 
-    assert f"**Complete: 123/{len(built.rows)} CCNLs**" in page
+    assert f"**Complete: 128/{len(built.rows)} CCNLs**" in page
     assert "complete except declared residuals: 0." in page
     assert "| [anas](../contracts/anas.md) | `trasporti-logistica` |" in page
 
@@ -386,7 +391,7 @@ def test_check_and_strict_modes(
     assert page.is_file()
     assert report.main(["--check"]) == 0
     assert report.main(["--check", "--strict"]) == 1
-    assert "Complete: 123/136 CCNLs." in capsys.readouterr().out
+    assert "Complete: 128/136 CCNLs." in capsys.readouterr().out
 
 
 def test_a_census_error_fails_every_mode(

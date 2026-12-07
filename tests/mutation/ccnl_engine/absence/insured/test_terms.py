@@ -1,0 +1,147 @@
+"""The terms of the insured absences: clause sources, hourly chain and hours.
+
+Edilizia ANCE has a maternity clause (Art. 81, p. 107) and an injury clause
+(Art. 27, pp. 52-53); Edilizia artigianato only the injury one (Art. 28,
+p. 57); ANASTE only maternity; Acconciatura none.  A worker paid by the hour
+carries the full-time chain and the weekly hours stated.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine.absence.insured.services import InsuredTerms, insured_terms
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.employer.inputs import EmployerProfile, Headcount
+from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.inputs import ContributableHours, NoPensionFund, WeeklyHours
+from ccnl_engine.period.context.request.services import build_context
+from ccnl_engine.period.requests import PeriodCalculationRequest
+from ccnl_engine.period.services import bundled_policies, bundled_repository
+from ccnl_engine.run.models import PayrollRun, RunKind
+from ccnl_engine.run.types import PeriodId
+from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+
+
+def _terms(
+    ccnl: str,
+    level: str,
+    *,
+    category: WorkerCategory | None = None,
+    hours: Decimal | None = None,
+    weekly: Decimal | None = None,
+) -> InsuredTerms:
+    request = PeriodCalculationRequest(
+        period_id=PeriodId(year=2026, month=3),
+        payment_date=date(2026, 3, 27),
+        ccnl_id=ccnl,
+        level_code=level,
+        employer=EmployerProfile(headcount=Headcount(10)),
+        seniority=new_hire(),
+        tfr_treasury_fund=False,
+        pension_fund=NoPensionFund(),
+        run=PayrollRun(run_kind=RunKind.REGULAR, month=3, year=2026),
+        category=category,
+        ordinary_hours_worked=None if hours is None else ContributableHours(hours),
+        weekly_hours=None if weekly is None else WeeklyHours(weekly),
+    )
+    return insured_terms(
+        build_context(request, bundled_repository(), bundled_policies())
+    )
+
+
+def _page(terms: InsuredTerms) -> tuple[str | None, str | None]:
+    return (
+        None if terms.source is None else terms.source.page,
+        None if terms.injury_source is None else terms.injury_source.page,
+    )
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "level", "pages"),
+    [
+        ("edilizia-ance", "1", ("107", "52-53")),
+        ("edilizia-artigianato-cna", "3", ("57", "57")),
+        ("istituzioni-servizi-socio-assistenziali-anaste", "Q", ("43", None)),
+        ("acconciatura-estetica-confartigianato", "3", (None, None)),
+    ],
+    ids=["both", "injury_only", "maternity_only", "none"],
+)
+def test_each_capability_cites_its_own_clause(
+    ccnl: str, level: str, pages: tuple[str | None, str | None]
+) -> None:
+    """The source is the maternity clause, else the injury one; the injury its own."""
+    assert _page(_terms(ccnl, level)) == pages
+
+
+def test_an_operaio_paid_by_the_hour_carries_the_chain_and_his_hours() -> None:
+    """Level 3 operaio, 120 hours, a contracted week of 20 hours.
+
+    The full-time chain: minimo 1,426.72 with the contingenza 517.85 and the
+    EDR 10.33 among its allowances.
+    """
+    terms = _terms(
+        "edilizia-artigianato-cna",
+        "3",
+        category=WorkerCategory.OPERAIO,
+        hours=Decimal(120),
+        weekly=Decimal(20),
+    )
+
+    assert terms.paid_by_the_hour is True
+    assert terms.absence is not None
+    assert terms.contract_hours == Decimal(20)
+    assert terms.hourly_chain is not None
+    assert terms.hourly_chain.base == Decimal("1426.72")
+    assert {a.code: v for a, v in terms.hourly_chain.allowances} == {
+        "CONTINGENZA": Decimal("517.85"),
+        "EDR": Decimal("10.33"),
+    }
+
+
+def test_a_monthly_worker_states_no_hours() -> None:
+    """An impiegato of level 7: paid by the month, no contracted hours stated."""
+    terms = _terms("edilizia-artigianato-cna", "7", category=WorkerCategory.IMPIEGATO)
+
+    assert terms.paid_by_the_hour is False
+    assert terms.absence is None
+    assert terms.contract_hours is None
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "first", "advanced", "allowances"),
+    [
+        ("edilizia-artigianato-cna", 1, False, ("CONTINGENZA",)),
+        ("edilizia-cooperative-ancpl", 4, True, ("CONTINGENZA",)),
+        ("edilizia-ance", 1, False, ("CONTINGENZA", "its")),
+        ("edilizia-pmi-confapi-aniem", 1, False, ("CONTINGENZA", "its")),
+    ],
+    ids=["cna", "ancpl", "ance", "aniem"],
+)
+def test_the_injury_clauses_of_the_edilizia_operai(
+    ccnl: str, first: int, advanced: bool, allowances: tuple[str, ...]
+) -> None:
+    """0.2538 from day 1 (day 4 in ANCPL) to day 90, 0.0574 from day 91, over 7.
+
+    The cooperative advances the INAIL indemnity; ANCE takes the provincial
+    ITS paid by the hour into the base, Edilizia PMI the ITS the employer
+    states as the element 'its'.
+    """
+    work = load_ccnl(ccnl).work_rules
+    assert work is not None
+    assert work.insured_absence is not None
+    injury = work.insured_absence.injury
+    assert injury is not None
+    spec = injury.hourly_integration
+    assert spec is not None
+
+    assert injury.advanced is advanced
+    assert spec.base_allowances == allowances
+    assert (spec.standard_weekly_hours, spec.week_days) == (Decimal(40), 7)
+    assert [(b.day_from, b.day_until, b.coefficient) for b in spec.bands] == [
+        (first, 91, Decimal("0.2538")),
+        (91, None, Decimal("0.0574")),
+    ]

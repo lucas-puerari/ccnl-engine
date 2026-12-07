@@ -235,7 +235,28 @@ def _employer(employment: Employment) -> tuple[Decimal, PeriodResult]:
         The employer contributions and the result.
     """
     result = ENGINE.calculate_period(regular_run(1, employment=employment))
-    return _account(result, "employer_contributions"), result
+    return _inps_employer(result), result
+
+
+def _inps_employer(result: PeriodResult) -> Decimal:
+    """Return the employer contributions without a fund's solidarity share.
+
+    The INPS solidarity contribution on a health or bilateral fund (EBAN of
+    the operai agricoli) is posted on the same account.
+
+    Returns:
+        The employer contributions of the INPS rates.
+    """
+    solidarity = sum(
+        (
+            e.amount
+            for e in result.ledger_entries
+            if e.account == "employer_contributions"
+            and e.pay_item_id.endswith("_solidarity")
+        ),
+        _ZERO,
+    )
+    return _account(result, "employer_contributions") - solidarity
 
 
 def _missing_facts(result: PeriodResult) -> set[str]:
@@ -325,7 +346,7 @@ def test_agricultural_fixed_term_pays_no_naspi_surcharge() -> None:
             1, employment=replace(agricultural, contract_type=renewed), facts=hours
         )
     )
-    fixed_term = _account(result, "employer_contributions")
+    fixed_term = _inps_employer(result)
 
     def _rate(amount: Decimal, run: PeriodResult) -> Decimal:
         base = next(

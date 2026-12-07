@@ -33,10 +33,10 @@ def test_index_rows_are_the_derived_cells() -> None:
 
 
 def test_ccnl_limits_and_sources() -> None:
-    """A missing note shows as a limit; sources count the file's rules."""
+    """A blocking limitation shows as a limit; sources count the file's rules."""
     year = latest_catalog_year()
     rows = {row.ccnl_id: row for row in build_coverage_report(year).ccnl_rows}
-    assert "night_work" in rows["pulizia-artigianato-confartigianato"].cells.limits
+    assert rows["pulizia-artigianato-confartigianato"].cells.limits == "—"
     logistica = rows["logistica-trasporto-confetra"].cells.limits
     assert logistica == "—"
     assert rows["sanita-aran"].cells.limits == "base_salary"
