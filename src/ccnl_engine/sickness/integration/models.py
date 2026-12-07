@@ -25,6 +25,7 @@ from ccnl_engine.sickness.holiday.models import SicknessHoliday
 from ccnl_engine.sickness.integration.band.models import (
     SicknessDayBand,
     SicknessSeniorityBand,
+    SicknessTermBand,
 )
 from ccnl_engine.sickness.integration.condition.models import (
     CarenzaByEvent,
@@ -106,6 +107,23 @@ class SicknessCumulation(BaseModel):
         pay_count: The days a pay count over the window (no
             ``reset_after_days``) leaves out or counts twice, if any.
         disability: The comporto a certified disability extends, if any.
+        term_bands: The bands of a fixed-term or apprenticeship contract by
+            its planned length (Chimica art. 40 B-C), in place of the
+            seniority bands for a contract the shortest of them holds.
+        disabled_comporto_increase: Share by which the comporto grows for a
+            worker with a certified disability (the role
+            ``certified_disability``; Chimica art. 31 B, renewal of 2025:
+            "estesi di un ulteriore 30%"), the days rounded up; the pay is
+            not extended.  ``None`` for none.
+        therapy_cap_share: The therapy days (``excluded_treatment_days``)
+            left out of the comporto at most, as a share of the comporto
+            (Chimica art. 31 B: "fino ad un massimo di un periodo pari al
+            100% del periodo di comporto spettante"); ``None`` for no cap.
+        exhausted_restart_stay_days: A hospital stay longer than these days,
+            in the episode that exhausted the treatment, starts it anew
+            from its first day (Chimica art. 31 C, renewal of 2025:
+            "ricomincia ex novo in caso di ricovero ospedaliero superiore a
+            10 giorni"); ``None`` for no such rule.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -133,6 +151,18 @@ class SicknessCumulation(BaseModel):
     working_days: bool = False
     pay_count: PayCountRules | None = None
     disability: DisabilityExtension | None = None
+    term_bands: tuple[SicknessTermBand, ...] = ()
+    disabled_comporto_increase: Decimal | None = Field(default=None, gt=0, le=1)
+    therapy_cap_share: Decimal | None = Field(default=None, gt=0)
+    exhausted_restart_stay_days: int | None = Field(default=None, ge=1)
+
+    @model_validator(mode="after")
+    def _ordered_term_bands(self) -> Self:
+        months = [b.term_months_until for b in self.term_bands]
+        if months != sorted(set(months)):
+            msg = f"term bands must increase in months; got {months}"
+            raise ValueError(msg)
+        return self
 
     @model_validator(mode="after")
     def _chain_needs_reset(self) -> Self:

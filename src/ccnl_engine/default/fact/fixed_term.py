@@ -47,4 +47,12 @@ FIXED_TERM_DEFAULTS: Mapping[str, FieldDefault] = {
         "that spares the seasonal and peak contracts (Pubblici esercizi art. "
         "114 c. 5), the balance marked inexact where the ramp reduces it",
     ),
+    "FixedTerm.planned_months": requires_fact(
+        "sickness",
+        "employment.contract_type.planned_months",
+        FactEnforcement.REPORTED,
+        "unknown planned length: a sickness episode of a CCNL that scales the "
+        "sick pay and the comporto of a short contract by it (Chimica art. 40 "
+        "B-C) raises MissingRequiredFactError; other runs do not read it",
+    ),
 }

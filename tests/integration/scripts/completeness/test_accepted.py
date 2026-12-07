@@ -37,7 +37,7 @@ def test_every_accepted_capability_is_caller_supplied_with_a_reason() -> None:
         ("logistica-trasporto-confetra", True),
         ("anas", True),
         ("edilizia-ance", True),
-        ("chimica-farmaceutica-federchimica", False),
+        ("chimica-farmaceutica-federchimica", True),
     ],
 )
 def test_the_travel_allowance_is_a_gap_where_the_ccnl_holds_no_amounts(
@@ -49,6 +49,19 @@ def test_the_travel_allowance_is_a_gap_where_the_ccnl_holds_no_amounts(
     assert accepted("travel_allowance", ccnl) is holds
     gaps = report.non_native(ccnl, (2026,))
     assert ("travel_allowance" in gaps) is not holds
+
+
+def test_a_ccnl_without_travel_rules_leaves_the_trasferta_to_the_caller() -> None:
+    """Every bundled CCNL now holds its trasferta: one without it is a gap."""
+    ccnl = load_ccnl("chimica-farmaceutica-federchimica")
+    assert ccnl.work_rules is not None
+    stripped = ccnl.model_copy(
+        update={
+            "work_rules": ccnl.work_rules.model_copy(update={"travel_allowance": None})
+        }
+    )
+
+    assert accepted("travel_allowance", stripped) is False
 
 
 @pytest.mark.parametrize(

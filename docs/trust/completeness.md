@@ -19,7 +19,7 @@ shown for reference only, and
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 
-**Complete: 131/136 CCNLs**; complete except declared residuals: 3. Bundle: 0 weak rules, 9 open limitations (9 with a monetary impact), 5 declared residuals.
+**Complete: 132/136 CCNLs**; complete except declared residuals: 3. Bundle: 0 weak rules, 4 open limitations (4 with a monetary impact), 5 declared residuals.
 
 ## Declared window
 
@@ -54,6 +54,7 @@ Future data, registered apart from the gaps: a contract whose validity ends insi
 
 Limitations awaiting a publication due by a known date (`awaiting_publication`): not counted as gaps until that date, open work again past it; the runs they concern stay not payable:
 
+- `chimica-farmaceutica-federchimica/other_sector_tables`: The TEM tables of the Fibre, Abrasivi and Lubrificanti e GPL sectors from 1 July 2025 that the renewal of 15 April 2025 defers (p. 47: 'saranno diffusi non appena definiti'), by 2027-04-30
 - `edilizia-ance/contribution_reduction`: The decree of the Ministero del Lavoro with the Ministero dell'Economia setting the riduzione contributiva edile for 2026 (D.L. 244/1995 art. 29 c. 2), and the INPS circular that applies it, by 2027-03-31
 - `lavoro-domestico-convivente-orario-ridotto/annual_minimi_not_updated`: The minimi of 2027 set by the Commissione nazionale per l'aggiornamento retributivo (art. 38, convened by the Ministero del Lavoro by 20 December 2026) on the ISTAT change of the consumer prices at 30 November 2026, in force from 1 January 2027, by 2027-01-31
 - `lavoro-domestico-convivente/annual_minimi_not_updated`: The minimi of 2027 set by the Commissione nazionale per l'aggiornamento retributivo (art. 38, convened by the Ministero del Lavoro by 20 December 2026) on the ISTAT change of the consumer prices at 30 November 2026, in force from 1 January 2027, by 2027-01-31
@@ -103,7 +104,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [ceramica-industria-confindustria](../contracts/ceramica-industria-confindustria.md) | `chimica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [ceramica-sanitaria-stoviglieria-confindustria](../contracts/ceramica-sanitaria-stoviglieria-confindustria.md) | `chimica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [chimica-affini-pmi-unionchimica](../contracts/chimica-affini-pmi-unionchimica.md) | `chimica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
-| [chimica-farmaceutica-federchimica](../contracts/chimica-farmaceutica-federchimica.md) | `chimica` | reviewed | — | 5 rows | 5 open requirements; 1 monetary limitation; 4 outside_input limitations; 4 non-native capabilities |
+| [chimica-farmaceutica-federchimica](../contracts/chimica-farmaceutica-federchimica.md) | `chimica` | reviewed | — | 0 rows | complete; 4 limitations awaiting publication |
 | [cinema-audiovisivi-industria](../contracts/cinema-audiovisivi-industria.md) | `spettacolo-media` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [commercio-confcommercio](../contracts/commercio-confcommercio.md) | `commercio` | production | 2027-03-31 | 0 rows | complete; 3 limitations awaiting publication |
 | [comunicazione-artigianato-confartigianato](../contracts/comunicazione-artigianato-confartigianato.md) | `carta-grafica` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |

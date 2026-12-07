@@ -78,7 +78,10 @@ def _run(
                 tfr_treasury_fund=False,
                 full_time_weekly_hours=full_time,
             ),
-            employer=EmployerProfile(headcount=Headcount(20)),
+            # A firm with a second-level premium: no elemento perequativo.
+            employer=EmployerProfile(
+                headcount=Headcount(20), second_level_premium=True
+            ),
             facts=PeriodFacts(events=(event,)),
         )
     )

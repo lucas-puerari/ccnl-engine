@@ -31,12 +31,18 @@ class HospitalComportoRule(BaseModel):
         more_than_days: A stay counts when it lasts more than these
             consecutive days.
         max_days: Days of such stays left out at most, over the window.
+        per_event: Whether ``max_days`` is of each continuous sickness
+            event (the episodes with no day of work between them) instead
+            of the window (Chimica art. 31 B, renewal of 2025: "Nel caso di
+            unico evento morboso continuativo [...] fino a un massimo di 40
+            giorni complessivi").
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     more_than_days: int = Field(ge=0)
     max_days: int = Field(ge=1)
+    per_event: bool = False
 
 
 class ComportoExclusions(BaseModel):

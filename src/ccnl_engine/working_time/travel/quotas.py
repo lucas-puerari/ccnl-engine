@@ -118,7 +118,8 @@ def share_amount(
     Returns:
         ``rate`` (``abroad_rate`` abroad, ``partial_rate`` for a day of
         less than 24 hours past ``partial_from_hours``, nothing below it)
-        times ``monthly`` over the divisor, less the discount of a day
+        times ``monthly`` (less ``no_overnight_deduction`` without an
+        overnight stay) over the divisor, less the discount of a day
         without an overnight stay; zero when the hiring letter provides for
         the travel and the CCNL then pays none; times the quotas of the
         mission when the CCNL counts them; nothing for a day with an
@@ -133,6 +134,9 @@ def share_amount(
     short = share_rules.short_trip(event, share, monthly)
     if short is not None or share.overnight_pays_none:
         return short or _ZERO
+    if share.no_overnight_deduction is not None:
+        _require(event, "overnight", "whether the day has an overnight stay away")
+        monthly -= 0 if event.overnight else share.no_overnight_deduction
     rate = _rate(event, share)
     daily = rate * monthly / share.divisor
     if share.mission_quotas is not None:

@@ -447,12 +447,17 @@ def test_four_november_paid_apart_or_not_adds_nothing_in_november(
 
 
 def test_the_ex_holiday_of_four_november_is_paid_in_august() -> None:
-    """Chimica art. 13: 8/173 of the monthly pay with the August pay."""
+    """Chimica art. 13: 8/173 of the pay of fact with the August pay.
+
+    The pay of fact counts the elemento perequativo, 31.00 for D1, paid by
+    default: 2451.26 * 8 / 173 = 113.3530.
+    """
     result = _run(_CHIMICA, 2026, 8)
-    quota = (_CHIMICA_MONTHLY * 8 / 173).quantize(Decimal("0.01"))
+    monthly = _CHIMICA_MONTHLY + 31
+    quota = (monthly * 8 / 173).quantize(Decimal("0.01"))
 
     assert _decisions(result) == [("ex_november_fourth", quota)]
-    assert quota == Decimal("111.92")
+    assert quota == Decimal("113.35")
     (item,) = (
         i for i in result.pay_items if i.item_id.startswith("ex_november_fourth")
     )
@@ -460,7 +465,7 @@ def test_the_ex_holiday_of_four_november_is_paid_in_august() -> None:
     assert item.source.startswith("Ex festività 4 novembre: Art. 13")
     (decision,) = (d for d in result.decisions if d.capability == CAPABILITY)
     assert dict(decision.inputs) == {
-        "monthly": _CHIMICA_MONTHLY,
+        "monthly": monthly,
         "hours": Decimal(8),
         "hourly_divisor": Decimal(173),
     }
@@ -534,13 +539,16 @@ def test_anec_pays_easter_sunday() -> None:
 
 
 def test_chimica_pays_easter_at_one_twenty_fifth() -> None:
-    """Chimica art. 12: Easter, Sunday 28 March 2027, at the monthly pay / 25."""
+    """Chimica art. 12: Easter, Sunday 28 March 2027, at the global pay / 25.
+
+    D1 in March 2027: 2420.26 of art. 15 punto 1 and the elemento
+    perequativo 31.00 paid by default, 2451.26 / 25 = 98.05.
+    """
     result = _run(_CHIMICA, 2027, 3)
     (decision,) = (d for d in result.decisions if d.capability == CAPABILITY)
 
     assert decision.inputs["days"] == "2027-03-28"
-    monthly = Decimal(str(decision.inputs["monthly"]))
-    assert decision.amount == (monthly / 25).quantize(Decimal("0.01"))
+    assert decision.amount == Decimal("98.05")
 
 
 @pytest.mark.parametrize(

@@ -94,10 +94,15 @@ class FixedTerm:
             business open all year).  ``None`` means not known: a CCNL that
             spares such contracts its new-hire ramp of the permits (art.
             114 c. 5) applies it and marks the balance inexact.
+        planned_months: Length of the contract in months as agreed
+            ("durata prevista"), for a CCNL that scales the sickness of a
+            short contract by it (Chimica art. 40 B-C: up to 9 months, 1,
+            2 and 3 years).  ``None`` means not known: a sickness episode
+            such a CCNL scales raises ``MissingRequiredFactError``.
 
     Raises:
         InvalidInputError: When ``renewals`` or ``qualifying_years`` is not
-            a non-negative int,
+            a non-negative int, ``planned_months`` not a positive int,
             ``naspi_exclusion`` names no exclusion or ``peak_period`` is not
             a bool.
     """
@@ -106,6 +111,7 @@ class FixedTerm:
     naspi_exclusion: NaspiExclusion | None = None
     qualifying_years: int | None = None
     peak_period: bool | None = None
+    planned_months: int | None = None
     type: Literal["fixed_term"] = field(default="fixed_term", init=False)
 
     def __post_init__(self) -> None:  # noqa: D105
@@ -117,6 +123,13 @@ class FixedTerm:
                 minimum=0,
                 optional=True,
             )
+        require_int(
+            self.planned_months,
+            "FixedTerm.planned_months",
+            feature="sickness",
+            minimum=1,
+            optional=True,
+        )
         if self.naspi_exclusion is not None:
             exclusion = parse_enum(
                 self.naspi_exclusion,

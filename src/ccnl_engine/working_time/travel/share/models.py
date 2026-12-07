@@ -145,6 +145,10 @@ class TravelDailyShare(BaseModel):
             24 A: "In caso di pernottamento in luogo, l'operaio non ha diritto
             alla diaria"); needs :attr:`day_trip_hour_rate` for the days
             without one.
+        no_overnight_deduction: Amount the monthly pay of ``base`` drops by
+            on a day without an overnight stay away (Chimica art. 25: "dovrà
+            essere considerata al netto della cifra di 232,41 euro");
+            ``None`` without one.
         mission_from_hours: Hours the whole mission must exceed for any
             diaria, every day of it then paid (Legno-lapidei artigianato art.
             48 bis: "qualora questa superi le 24 ore [...] per tutto il
@@ -174,6 +178,7 @@ class TravelDailyShare(BaseModel):
     day_trip_hour_divisor: Decimal | None = Field(default=None, gt=Decimal(0))
     overnight_pays_none: bool = False
     mission_from_hours: Decimal | None = Field(default=None, gt=Decimal(0))
+    no_overnight_deduction: Decimal | None = Field(default=None, gt=Decimal(0))
     day_trip_levels: dict[str, DayTripAmounts] = Field(default_factory=dict)
     day_rates: tuple[MissionDayRate, ...] = ()
 

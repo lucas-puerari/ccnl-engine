@@ -88,7 +88,9 @@ def _conguaglio(prior: tuple[PriorEmployerIncome, ...]) -> PeriodResult:
                 tfr_treasury_fund=True,
             ),
             employer=EmployerProfile(
-                headcount=Headcount(60), provincial_pay_element=False
+                headcount=Headcount(60),
+                provincial_pay_element=False,
+                second_level_premium=True,
             ),
             prior_year=PriorYearTaxFacts(employment_income=Decimal(30000)),
             current_year=_facts(prior),

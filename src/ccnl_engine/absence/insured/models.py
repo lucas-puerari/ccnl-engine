@@ -20,7 +20,11 @@ from ccnl_engine.absence.insured.extraordinary.models import (
     YearCeiling,
 )
 from ccnl_engine.absence.insured.injury_hourly import HourlyInjuryIntegration
-from ccnl_engine.absence.insured.injury_models import InjuryIntegrationBand
+from ccnl_engine.absence.insured.injury_models import (
+    InjuryIntegrationBand,
+    InjurySeniorityBands,
+    seniority_band,
+)
 from ccnl_engine.absence.insured.maternity_holiday import MaternityHoliday
 from ccnl_engine.absence.insured.maternity_rules import MaternityRules
 from ccnl_engine.absence.insured.parental.models import ParentalRates
@@ -198,6 +202,9 @@ class InjuryRules(BaseModel):
         integration_bands: The top-up by day, in place of one
             ``integration_rate`` (DMO art. 172: 90% to the 20th day, then 100%).
         apprentice_bands: An apprentice's ``integration_bands`` (art. 189: 80%, 90%).
+        seniority_bands: The ``integration_bands`` by the seniority on the
+            injury day, in place of one set (Chimica art. 40 C: 3, 4 or 5
+            months in full, then 5, 6 or 7 at half).
         net_basis: Whether the measures are of the net pay.
         advanced: Whether the employer advances the INAIL indemnity on the
             payslip (and claims it back from INAIL).
@@ -220,6 +227,7 @@ class InjuryRules(BaseModel):
     integration_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
     integration_bands: tuple[InjuryIntegrationBand, ...] = ()
     apprentice_bands: tuple[InjuryIntegrationBand, ...] = ()
+    seniority_bands: tuple[InjurySeniorityBands, ...] = ()
     hourly_integration: HourlyInjuryIntegration | None = None
     net_basis: bool = False
     advanced: bool = False
@@ -234,19 +242,43 @@ class InjuryRules(BaseModel):
         if self.apprentice_bands and not self.integration_bands:
             msg = "apprentice injury bands replace integration bands"
             raise ValueError(msg)
-        for bands in (self.integration_bands, self.apprentice_bands):
+        starts = [b.seniority_months_from for b in self.seniority_bands]
+        if starts and (
+            self.integration_rate is not None
+            or self.integration_bands
+            or starts != sorted(set(starts))
+            or starts[0] != 0
+        ):
+            msg = (
+                "injury seniority bands replace the top-up, from 0 months up; "
+                f"got {starts}"
+            )
+            raise ValueError(msg)
+        for bands in (
+            self.integration_bands,
+            self.apprentice_bands,
+            *(b.bands for b in self.seniority_bands),
+        ):
             days = [b.day_from for b in bands]
             if days != sorted(set(days)):
                 msg = f"injury integration bands must be in day order; got {days}"
                 raise ValueError(msg)
         return self
 
-    def for_worker(self, *, apprentice: bool) -> InjuryRules:
+    def for_worker(
+        self, *, apprentice: bool, seniority_months: int | None = None
+    ) -> InjuryRules:
         """Return the rules of the worker, with the apprentice bands if any.
 
         Returns:
-            These rules, or a copy whose bands are the apprentice bands.
+            These rules, or a copy whose bands are the apprentice bands, or
+            the bands of the seniority band of ``seniority_months`` (the
+            first when unknown).
         """
+        if self.seniority_bands:
+            bands = seniority_band(self.seniority_bands, seniority_months).bands
+            update = {"integration_bands": bands, "seniority_bands": ()}
+            return self.model_copy(update=update)
         if not (apprentice and self.apprentice_bands):
             return self
         return self.model_copy(update={"integration_bands": self.apprentice_bands})

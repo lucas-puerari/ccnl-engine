@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from ccnl_engine.compensation.models import Level
     from ccnl_engine.employment.category.models import WorkerCategory
 
-__all__ = ["category_ladders", "pay_level"]
+__all__ = ["category_ladders", "pay_level", "track_level"]
 
 
 def _without(levels: tuple[Level, ...], skipped: tuple[str, ...]) -> tuple[Level, ...]:
@@ -93,3 +93,62 @@ def pay_level(
             remediation="State the worker category (operaio or impiegato).",
         )
     return level_below(ccnl.levels, destination, below)
+
+
+def _group_level(
+    ccnl: CCNL,
+    track: ApprenticeshipUnderClassification,
+    destination: Level,
+    below: int,
+) -> Level:
+    """Return the highest level of the group ``below`` groups under the destination.
+
+    Chimica, stesura of 22/9/2012 art. 3 A: "Una categoria inferiore a
+    quella di destinazione"; the highest position of that category pays
+    its allowances (maintainer decision of 2026-12-07, worker-favourable
+    reading).
+
+    Returns:
+        The destination itself for ``below`` 0, else that level.
+
+    Raises:
+        OutOfScopeError: When the destination's group has no group so far
+            below it.
+    """
+    if below == 0:
+        return destination
+    groups = track.level_groups
+    ranked = sorted(ccnl.levels, key=lambda lv: lv.order)
+    order = list(dict.fromkeys(groups[lv.code] for lv in ranked))
+    index = order.index(groups[destination.code]) - below
+    if index < 0:
+        msg = (
+            f"level {destination.code!r} of '{ccnl.meta.ccnl_id}' has no group "
+            f"{below} below it for an apprentice"
+        )
+        raise OutOfScopeError(
+            msg,
+            reason="no_track",
+            feature="apprenticeship",
+            ruleset=ccnl.meta.ccnl_id,
+            remediation="Use a destination level above the lowest group.",
+        )
+    return [lv for lv in ranked if groups[lv.code] == order[index]][-1]
+
+
+def track_level(
+    ccnl: CCNL,
+    track: ApprenticeshipUnderClassification,
+    destination: Level,
+    below: int,
+    category: WorkerCategory | None,
+) -> Level:
+    """Return the level a period of ``track`` pays an apprentice at.
+
+    Returns:
+        For a track with ``level_groups``, the highest level of the group
+        ``below`` groups under the destination's; else :func:`pay_level`.
+    """
+    if track.level_groups:
+        return _group_level(ccnl, track, destination, below)
+    return pay_level(ccnl, track, destination, below, category)
