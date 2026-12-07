@@ -151,7 +151,10 @@ class ApprenticeshipUnderClassification(BaseModel):
     apprentices hired for seasonal cycles through fixed-term contracts
     (D.Lgs. 81/2015 art. 44 c. 5): a CCNL with such a track pays it to a
     fixed-term apprentice (``Apprentice.fixed_term``) and its other tracks
-    to the permanent ones.
+    to the permanent ones.  ``term_months`` is the printed term the periods
+    describe, for a CCNL whose individual contract may set a shorter one
+    (Multiservizi Allegato 8: "la durata sarà ridotta di 6 mesi"): a stated
+    ``Apprentice.programme_months`` scales the months elapsed to it.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -165,6 +168,7 @@ class ApprenticeshipUnderClassification(BaseModel):
     skipped_levels: dict[WorkerCategory, tuple[str, ...]] = Field(default_factory=dict)
     categories: tuple[WorkerCategory, ...] = ()
     seasonal: bool = False
+    term_months: int | None = Field(default=None, ge=1)
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")
