@@ -3,22 +3,6 @@
   "ccnl_id": "chimica-farmaceutica-federchimica",
   "requirements": [
     {
-      "id": "absence_hours",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "Absences are deducted at 1/175 an hour, a day taken as 8 hours whatever the company schedule.",
-      "calculation": "ccnl/chimica-farmaceutica-federchimica:coverage.notes",
-      "state": "absent",
-      "remediation": "Take the company daily schedule for the hours of an absent day.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "chimica-farmaceutica-federchimica/absence_hours"
-        ]
-      }
-    },
-    {
       "id": "apprenticeship_minimo_without_ipo",
       "institute": "base_salary",
       "variant": "apprentice",
@@ -35,54 +19,6 @@
       }
     },
     {
-      "id": "easter_and_sunday_holiday",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "Art. 12: the Easter quota of 1/25 is of the 'retribuzione globale di fatto'; the engine pays it, as the holidays on a Sunday of art. 20, on the monthly pay of art. 15 point 1 (minimo, IPO, scatti, individual elements), without the other recurring allowances of the global pay (shift and similar).",
-      "calculation": "ccnl/chimica-farmaceutica-federchimica:coverage.notes",
-      "state": "absent",
-      "remediation": "Compute the Easter quota on the retribuzione globale di fatto (the recurring allowances of the month included).",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "chimica-farmaceutica-federchimica/easter_and_sunday_holiday"
-        ]
-      }
-    },
-    {
-      "id": "edr_absences",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "The EDR is paid whatever the absences of the month and has no effect on other institutes, while the engine reduces it with the month and counts it in the sickness quota.",
-      "calculation": "ccnl/chimica-farmaceutica-federchimica:coverage.notes",
-      "state": "absent",
-      "remediation": "Keep the EDR whole in partial months and out of the sickness quota.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "chimica-farmaceutica-federchimica/edr_absences"
-        ]
-      }
-    },
-    {
-      "id": "excess_hours",
-      "institute": "overtime",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "Art. 9 point 1: the 5% premium from 37h45 to 40 weekly hours is resolved when OvertimeEvent.weekly_hours_before is supplied. The hourly event base includes the Art. 15(1) elements; the underlying hours may instead receive compensatory rest under Art. 8 E(2). Pluriperiodal calendar hours offset elsewhere are excluded under Art. 8 E(4); noncollective additional hours in that schedule have a separate 10% premium under Art. 9 clarification 3. Without the worker's schedule and compensatory-rest arrangement, those cases are not determined.",
-      "calculation": "ccnl/chimica-farmaceutica-federchimica:coverage.notes",
-      "state": "absent",
-      "remediation": "Supply the weekly position and separately account for pluriperiodal scheduling and the underlying pay/rest arrangement.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "chimica-farmaceutica-federchimica/excess_hours"
-        ]
-      }
-    },
-    {
       "id": "injury_full_pay_periods",
       "institute": "workplace_injury",
       "variant": "all",
@@ -95,38 +31,6 @@
       "links": {
         "limitations": [
           "chimica-farmaceutica-federchimica/injury_full_pay_periods"
-        ]
-      }
-    },
-    {
-      "id": "night_shift_indemnity",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "Renewal of 2025, p. 47: the night-shift indemnity in cifra, outside the TFR base (EUR 13.50 per 8 hours, EUR 15.50 from 1/7/2027).",
-      "calculation": "ccnl/chimica-farmaceutica-federchimica:coverage.notes",
-      "state": "absent",
-      "remediation": "Model the night-shift indemnity per shift.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "chimica-farmaceutica-federchimica/night_shift_indemnity"
-        ]
-      }
-    },
-    {
-      "id": "ordinary_hours_premiums",
-      "institute": "overtime",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "Art. 9 punti 9 and 11: the premiums of pluriperiodale work (10% beyond the 8th hour and on Saturday) and of the first 120 hours past the 2,024 of a year (30%), which the engine has no work for. The Saturday of a 4- or 6-day week (point 10, 10%) is modelled (CHIM_SABATO, HolidayWorkKind.SATURDAY_SIXTH_DAY); holiday, night, shift and 3x7 Sunday premiums are modelled.",
-      "calculation": "ccnl/chimica-farmaceutica-federchimica:coverage.notes",
-      "state": "absent",
-      "remediation": "Model the pluriperiodale, Saturday and annual-excess premiums of Art. 9 punti 9-11.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "chimica-farmaceutica-federchimica/ordinary_hours_premiums"
         ]
       }
     },
@@ -151,30 +55,14 @@
       "institute": "base_salary",
       "variant": "all",
       "discriminant": "applies_when.trigger = outside_input",
-      "rule": "Artt. 48-50: the premio di partecipazione, the premio variabile and the elemento perequativo.",
+      "rule": "Artt. 48-50 (numbering of the renewal of 19/7/2018, p. 14: '1)Premio di partecipazione (art.48)', '3)Premio variabile in assenza di PdP (art.49)', '4)Elemento perequativo in assenza di PdP (art.50)'). The premio di partecipazione is set by the company agreement ('La realizzazione dei suddetti obiettivi determinerà a consuntivo l'entità dell'erogazione', renewal of 2009 p. 39) and the premio variabile PMI by an agreement with the RSU on company parameters ('La formula sarà resa operativa tramite accordo da realizzarsi tra Direzione aziendale e Rsu', p. 43): both are facts of the employer (EmployerProfile.second_level_elements). Open: the elemento perequativo due to the workers of a company without PdP, whose amounts no signed text read states (the 2009 text refers to the table of its Appendice 2; the renewals of 2018 and 2025 name the element without amounts).",
       "calculation": "ccnl/chimica-farmaceutica-federchimica:coverage.notes",
       "state": "absent",
-      "remediation": "Model the premi of Artt. 48-50 with the employer facts they need.",
+      "remediation": "Source the amounts of the elemento perequativo of art. 50 (the table of the Appendice 2 and its later updates) and model it for the employers without a premio di partecipazione.",
       "origin": "seeded",
       "links": {
         "limitations": [
           "chimica-farmaceutica-federchimica/participation_premiums"
-        ]
-      }
-    },
-    {
-      "id": "rol_shift_workers",
-      "institute": "leave",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "LEAVE, ROL OF THE TURNISTI (Art. 13 A): the turnisti 3x5 and 3x6 have 76 hours in the 2006 text (a secondary source states 88 under the current text, not verified on a primary text), the turnisti on a continuous cycle have no hour bucket (232.5 days a year) and the semicontinui on night shift 2 more rest days. The shift pattern is not an input: the engine accrues the 68 hours of the giornalieri and the turnisti 2x5 and 2x6.",
-      "calculation": "ccnl/chimica-farmaceutica-federchimica:coverage.notes",
-      "state": "absent",
-      "remediation": "Source the current hours of the turnisti 3x5 and 3x6 and add the shift pattern as an employment fact.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "chimica-farmaceutica-federchimica/rol_shift_workers"
         ]
       }
     },
@@ -191,22 +79,6 @@
       "links": {
         "limitations": [
           "chimica-farmaceutica-federchimica/sickness_scales_and_comporto"
-        ]
-      }
-    },
-    {
-      "id": "una_tantum_withholding_2025",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "Renewal of 2025, p. 45: the una tantum contribution of EUR 25 withheld in July 2025 from non-member workers.",
-      "calculation": "ccnl/chimica-farmaceutica-federchimica:coverage.notes",
-      "state": "absent",
-      "remediation": "Model the withholding of July 2025 for non-member workers.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "chimica-farmaceutica-federchimica/una_tantum_withholding_2025"
         ]
       }
     }

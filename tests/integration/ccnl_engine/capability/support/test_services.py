@@ -88,7 +88,6 @@ def test_bundled_missing_notes_and_limitations() -> None:
     ("ccnl_id", "features"),
     [
         ("trasporto-aereo-assaeroporti", ("sickness",)),
-        ("chimica-farmaceutica-federchimica", ("overtime",)),
         (
             "pulizia-artigianato-confartigianato",
             ("holiday_work", "night_work"),

@@ -36,7 +36,7 @@ from ccnl_engine.decision.models import (
     IssueCause,
 )
 from ccnl_engine.errors import MissingRuleError
-from ccnl_engine.working_time.event_kinds import OvertimeKind
+from ccnl_engine.working_time.event_kinds import PREMIUM_ONLY
 from ccnl_engine.working_time.models import TimeSupplementKind, WorkKind
 from ccnl_engine.working_time.overtime.decisions import CCNL_BAND_APPLIED, band_decision
 from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
@@ -65,15 +65,6 @@ _FALLBACK = {
     WorkKind.SUNDAY: WorkKind.WEEKDAY,
     WorkKind.NIGHT_SUNDAY: WorkKind.NIGHT,
 }
-
-#: Hours already in the pay, which take the premium of their band only.
-_PREMIUM_ONLY = frozenset({
-    OvertimeKind.ELASTIC_PLACEMENT,
-    OvertimeKind.MULTIWEEK,
-    OvertimeKind.MULTIWEEK_SATURDAY,
-    OvertimeKind.MULTIWEEK_SUDDEN,
-    OvertimeKind.MULTIWEEK_SUDDEN_SATURDAY,
-})
 
 
 @dataclass(frozen=True)
@@ -211,9 +202,10 @@ def resolve_overtime_rate(
 
     Returns:
         The caller's multiplier, a weighted weekly-tier multiplier when
-        preceding weekly hours are stated, or ``1 + band`` of the first tier
-        (the band alone for hours already in the pay: moved under an
-        elastic clause, or above the normal week of a multi-week schedule).
+        preceding weekly hours are stated, or ``1 + band`` of the first tier;
+        the bands alone for hours already in the pay (moved under an elastic
+        clause, above the normal week of a multi-week schedule, of presence
+        beyond the annual threshold).
 
     Raises:
         MissingRuleError: When the event has no multiplier and the CCNL
@@ -228,12 +220,13 @@ def resolve_overtime_rate(
     band, supplement = (None, None) if base is None else base
     if event.multiplier is not None:
         return OvertimeRate(event.multiplier, False, band, supplement, tiers)
+    paid = Decimal(event.kind not in PREMIUM_ONLY)
     position = tier_position(event, matching)
     if position is not None:
         multiplier, slices = weekly_rate(event, matching, position)
         daily = tuple((b, r) for b, r in tiers if b.hour_threshold_per_day is not None)
         return OvertimeRate(
-            multiplier,
+            multiplier - 1 + paid,
             True,
             slices[0][0],
             slices[0][1],
@@ -253,7 +246,6 @@ def resolve_overtime_rate(
         raise MissingRuleError(
             msg, as_of=event.event_date, feature=_OT, remediation=_MULTIPLIER
         )
-    paid = Decimal(event.kind not in _PREMIUM_ONLY)
     return OvertimeRate(paid + supplement, True, band, supplement, tiers)
 
 

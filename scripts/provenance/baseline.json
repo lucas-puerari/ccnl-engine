@@ -294,19 +294,11 @@
   },
   "open_limitations": {
     "agreement/chimica-farmaceutica-federchimica.json": [
-      "chimica-farmaceutica-federchimica/absence_hours",
       "chimica-farmaceutica-federchimica/apprenticeship_minimo_without_ipo",
-      "chimica-farmaceutica-federchimica/easter_and_sunday_holiday",
-      "chimica-farmaceutica-federchimica/edr_absences",
-      "chimica-farmaceutica-federchimica/excess_hours",
       "chimica-farmaceutica-federchimica/injury_full_pay_periods",
-      "chimica-farmaceutica-federchimica/night_shift_indemnity",
-      "chimica-farmaceutica-federchimica/ordinary_hours_premiums",
       "chimica-farmaceutica-federchimica/other_sector_tables",
       "chimica-farmaceutica-federchimica/participation_premiums",
-      "chimica-farmaceutica-federchimica/rol_shift_workers",
-      "chimica-farmaceutica-federchimica/sickness_scales_and_comporto",
-      "chimica-farmaceutica-federchimica/una_tantum_withholding_2025"
+      "chimica-farmaceutica-federchimica/sickness_scales_and_comporto"
     ],
     "agreement/edilizia-ance-impiegati.json": [
       "edilizia-ance-impiegati/edilizia_impiegati_sickness",

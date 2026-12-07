@@ -41,6 +41,11 @@ class OvertimeKind(StrEnum):
             orario d'obbligo (scuola, Tabella E1.6), paid at their band.
         EXTRA_TEACHING: Additional teaching hours of a teacher.
         EXTRA_NON_TEACHING: Additional non-teaching hours of a teacher.
+        ANNUAL_PRESENCE: Hours of effective presence of the year beyond a
+            conventional annual threshold (Chimica art. 8 G, premio presenza:
+            "le sole prime 120 ore di effettiva presenza prestate oltre il
+            limite globale annuo convenzionalmente stabilito in 2.024 ore"):
+            already paid, they take the premium of their band only.
     """
 
     WEEKDAY = "weekday"
@@ -61,6 +66,18 @@ class OvertimeKind(StrEnum):
     RECOVERY_COURSE = "corso_recupero"
     EXTRA_TEACHING = "insegnamento_aggiuntivo"
     EXTRA_NON_TEACHING = "non_insegnamento_aggiuntivo"
+    ANNUAL_PRESENCE = "presenza_annua"
+
+
+#: Hours already in the pay, which take the premium of their band only.
+PREMIUM_ONLY = frozenset({
+    OvertimeKind.ELASTIC_PLACEMENT,
+    OvertimeKind.MULTIWEEK,
+    OvertimeKind.MULTIWEEK_SATURDAY,
+    OvertimeKind.MULTIWEEK_SUDDEN,
+    OvertimeKind.MULTIWEEK_SUDDEN_SATURDAY,
+    OvertimeKind.ANNUAL_PRESENCE,
+})
 
 
 class HolidayWorkKind(StrEnum):

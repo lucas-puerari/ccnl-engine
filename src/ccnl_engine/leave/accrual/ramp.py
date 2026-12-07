@@ -7,7 +7,8 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from ccnl_engine.leave.accrual.rules import AccrualFacts
-    from ccnl_engine.leave.permit.models import NewHireRamp, PermitRules, RampStep
+    from ccnl_engine.leave.permit.models import PermitRules
+    from ccnl_engine.leave.permit.ramp import NewHireRamp, RampStep
 
 __all__ = ["ramp_applies", "ramp_factor", "ramp_months", "step_share"]
 
