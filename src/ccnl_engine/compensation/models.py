@@ -26,6 +26,7 @@ from ccnl_engine.contribution.special_fund.models import SpecialPensionFund
 from ccnl_engine.employer.option.models import EmployerOption, check_declared
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.extra_month.offset.models import FourteenthPriorExtraOffset
+from ccnl_engine.extra_month.parental.models import ParentalLeaveAccrual
 from ccnl_engine.fund.assistance.models import AssistanceContribution
 from ccnl_engine.fund.health.models import ContractualFund
 from ccnl_engine.fund.models import (
@@ -110,6 +111,8 @@ class CCNLParameters(BaseModel):
     the qualified worker's on the lower contributions (Turismo art. 58 c. 3).
     ``employer_options``: the alternatives the employer chooses
     (``EmployerProfile.options``), by option code.
+    ``parental_leave_accrual``: the extra months a parental leave accrues
+    only from a day (Turismo art. 161 c. 6).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -118,6 +121,7 @@ class CCNLParameters(BaseModel):
     additional_months: TimeSeries
     apprentice_net_cap: RuleProvenance | None = None
     fourteenth_prior_extra_offset: FourteenthPriorExtraOffset | None = None
+    parental_leave_accrual: ParentalLeaveAccrual | None = None
     additional_months_by_category: dict[WorkerCategory, TimeSeries] = Field(
         default_factory=dict
     )

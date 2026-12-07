@@ -407,11 +407,7 @@
       "trasporto-aereo-assaeroporti/sickness_hospital_and_serious_illness"
     ],
     "agreement/turismo-federalberghi-alberghi-minori.json": [
-      "turismo-federalberghi-alberghi-minori/extra_months_during_leave",
       "turismo-federalberghi-alberghi-minori/hires_2016_ramp"
-    ],
-    "agreement/turismo-federalberghi.json": [
-      "turismo-federalberghi/extra_months_during_leave"
     ],
     "agreement/vigilanza-privata-federdat-sf.json": [
       "vigilanza-privata-federdat-sf/federdat_sf_fund_substitutes_fourteen",
