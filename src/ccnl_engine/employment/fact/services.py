@@ -32,11 +32,7 @@ from ccnl_engine.decision.models import (
 from ccnl_engine.employment.fact.cigo import cigo_activity_issue
 from ccnl_engine.employment.fact.province import territorial_issue
 from ccnl_engine.employment.fact.roles import ROLES_FACT, roles_issue
-from ccnl_engine.employment.fact.subsector import (
-    SUBSECTOR_FACT,
-    subsector_issue,
-    travel_subsector_issue,
-)
+from ccnl_engine.employment.fact.subsector import SUBSECTOR_FACT, subsector_issues
 from ccnl_engine.employment.inputs import Apprentice
 from ccnl_engine.employment.lodging.rules import lodging_issues
 from ccnl_engine.event.facade import AbsenceEvent
@@ -58,7 +54,7 @@ __all__ = [
     "provincial_issue",
     "roles_issue",
     "sector_issue",
-    "subsector_issue",
+    "subsector_issues",
 ]
 
 FULL_TIME_FACT = "full_time_weekly_hours"
@@ -297,8 +293,7 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         pay_above_issue(ctx),
         sector_issue(ctx),
         cigo_activity_issue(ctx),
-        subsector_issue(ctx),
-        travel_subsector_issue(ctx),
+        *subsector_issues(ctx),
         territorial_issue(ctx),
         patron_option_issue(ctx),
         *lodging_issues(ctx),

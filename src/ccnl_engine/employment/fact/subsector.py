@@ -73,3 +73,12 @@ def travel_subsector_issue(ctx: RunContext) -> CalculationIssue | None:
         fact=SUBSECTOR_FACT,
         blocks=False,
     )
+
+
+def subsector_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
+    """Return the sub-sector issues of the run.
+
+    Returns:
+        The premium issue and the trasferta notice, ``None`` where absent.
+    """
+    return subsector_issue(ctx), travel_subsector_issue(ctx)
