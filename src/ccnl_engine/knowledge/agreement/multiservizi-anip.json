@@ -235,17 +235,9 @@
         "capability": "base_salary"
       },
       {
-        "kind": "simplification",
-        "text": "HARDSHIP ALLOWANCE (CNEL 105782 art. 24, p. 43): 'Per ogni giornata in cui i lavoratori effettuino le pulizie con l’impiego di bilancino o ponte o di scala aerea o cosiddetta romana, sarà corrisposta una speciale indennità nella misura del 15% della retribuzione tabellare.' The base of a day is not settled: 15% of the daily tabellare (art. 19: monthly over 22 or 26) or 15% of the monthly tabellare for each day. The engine does not pay it.",
+        "kind": "info",
         "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "multiservizi_hardship_allowance",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Settle the base of the day (daily tabellare per art. 19 or monthly tabellare) and route the qualifying days to it."
-        }
+        "text": "HARDSHIP ALLOWANCE (CNEL 105782 art. 24, p. 43): 15% of the daily tabellare for each day of cleaning with bilancino, ponte, scala aerea or romana (HARDSHIP, parameters.daily_presence_allowances). Maintainer decision of 2026-12-07: the day is the tabellare over the art. 19 divisor, 22 on five days a week and 26 on six. The worker states the role lavoro_disagiato and PeriodFacts.presence_days counts the qualifying days of the month (zero if none)."
       }
     ]
   },
@@ -2211,6 +2203,54 @@
           }
         },
         "extra_months": false
+      }
+    ],
+    "daily_presence_allowances": [
+      {
+        "code": "HARDSHIP",
+        "description": "Indennità lavoro disagiato: 15% of the daily tabellare for each day of cleaning with bilancino, ponte or scala aerea",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2021-07-01",
+              "valid_until": null,
+              "value": "0.15"
+            }
+          ]
+        },
+        "role": "lavoro_disagiato",
+        "day_kind": "work",
+        "tabellare_divisors": {
+          "5": 22,
+          "6": 26
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-k511-105782",
+              "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+              "kind": "cnel",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+              "published_on": "2011-05-31",
+              "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+            },
+            "page": "40, 43",
+            "section": "Art. 24 Indennità varie, indennità lavoro disagiato; art. 19 Determinazione del trattamento economico",
+            "quote": "Per ogni giornata in cui i lavoratori effettuino le pulizie con l’impiego di bilancino o ponte o di scala aerea o cosiddetta romana, sarà corrisposta una speciale indennità nella misura del 15% della retribuzione tabellare. [...] La determinazione della retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 22 nel caso di prestazione su 5 giorni settimanali e per 26 nel caso di prestazione su 6 giorni settimanali."
+          },
+          "transformation": "Maintainer decision of 2026-12-07: the base of each day is the daily tabellare of art. 19, the full-time monthly tabellare of the level over 22 on five days a week, 26 on six (Employment.full_time_week_days; unstated, 22). Level 2, July 2025: 15% x 779.21 / 22 = 5.31 a day. The worker doing the work states the role lavoro_disagiato and the run counts PeriodFacts.presence_days as the qualifying days of the month; paid in the month, not in the extra months, in the TFR (art. 2120 c.c.).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-07T19:00:00Z",
+            "effective_from": "2021-07-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-07T19:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-07-ai-multiservizi-anip-hardship"
+          }
+        }
       }
     ]
   },
@@ -7741,7 +7781,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
     "verification_status": "unverified",
-    "source_hash": "9517c3aaeef46713f4ffcc833efbbc9853a72f5729a2886c6411bf7774c13625",
+    "source_hash": "0ecd4309d9ede6c78329e2443ef1281b8a068c971336f62bf36c546bf90a6f20",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -9334,6 +9374,28 @@
           "levels.fixed_allowances",
           "work_rules.time_supplements",
           "work_rules.sickness_rules_by_category",
+          "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-multiservizi-anip-hardship",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 24 hardship allowance and art. 19 daily divisor, CNEL 105782 pp. 40, 43.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+            "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+          }
+        ],
+        "findings": [
+          "Hardship allowance modelled as a daily presence allowance at 15% of the daily tabellare, per the maintainer decision on its base."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "parameters.daily_presence_allowances",
           "coverage.notes"
         ]
       }

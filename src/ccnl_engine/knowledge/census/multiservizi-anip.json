@@ -1,22 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "multiservizi-anip",
-  "requirements": [
-    {
-      "id": "multiservizi_hardship_allowance",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "HARDSHIP ALLOWANCE (CNEL 105782 art. 24, p. 43): 'Per ogni giornata in cui i lavoratori effettuino le pulizie con l’impiego di bilancino o ponte o di scala aerea o cosiddetta romana, sarà corrisposta una speciale indennità nella misura del 15% della retribuzione tabellare.' The base of a day is not settled: 15% of the daily tabellare (art. 19: monthly over 22 or 26) or 15% of the monthly tabellare for each day. The engine does not pay it.",
-      "calculation": "ccnl/multiservizi-anip:coverage.notes",
-      "state": "absent",
-      "remediation": "Settle the base of the day (daily tabellare per art. 19 or monthly tabellare) and route the qualifying days to it.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "multiservizi-anip/multiservizi_hardship_allowance"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }
