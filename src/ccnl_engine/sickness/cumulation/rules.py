@@ -165,7 +165,8 @@ class CumulativeTreatment:
         restart = self._hospital_restart(day)
         if restart is not None:
             return (day - restart).days + 1
-        return self.chain[0] + (day - self.episode.started_on).days + 1
+        earlier = lim.paid_before(self.cumulation, self.chain[0])
+        return earlier + (day - self.episode.started_on).days + 1
 
     def _hospital_restart(self, day: date) -> date | None:
         """Return the day the treatment started anew in a hospital stay.
@@ -422,5 +423,5 @@ class CumulativeTreatment:
                 (d for d in days if self.chain_days(d) > self.full_pay_limit()),
                 last + timedelta(days=1),
             )
-        offset = self.full_pay_limit() - self.chain[0]
+        offset = self.full_pay_limit() - lim.paid_before(self.cumulation, self.chain[0])
         return self.episode.started_on + timedelta(days=offset)

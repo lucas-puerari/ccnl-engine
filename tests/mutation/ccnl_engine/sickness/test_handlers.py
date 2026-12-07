@@ -16,6 +16,7 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from types import SimpleNamespace
 from typing import TYPE_CHECKING
 
 import pytest
@@ -42,6 +43,11 @@ from ccnl_engine.period.services import (
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
 from ccnl_engine.run.models import PayrollRun, RunKind
 from ccnl_engine.run.types import PeriodId
+from ccnl_engine.sickness.issue.handlers import (
+    CUMULATION_LIMITATION,
+    episode_limitations,
+)
+from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory
 from tests.integration.ccnl_engine.sickness.builders import (
     sickness_episode,
 )
@@ -508,7 +514,6 @@ def _after_january_and_february() -> PeriodState:
 @pytest.mark.parametrize(
     ("slug", "level", "limited"),
     [
-        ("forze-polizia-ordinamento-civile", "AGENTE", True),
         ("energia-petrolio-confindustria", "5-0", False),
         ("commercio-confcommercio", "4", False),
         ("farmacie-private-h121", "2", False),
@@ -521,27 +526,49 @@ def test_earlier_episode_outside_the_chain_is_a_limitation(
 ) -> None:
     """A March relapse chain after an unrelated January episode.
 
-    The Polizia di Stato counts its comporto on the episode and its relapses;
     Commercio (Art. 186) and Farmacie private (Art. 43) count it over the
     calendar year, Edilizia ANCE (Art. 26: 9 months in 20) and Marittimi
     (Art. 26: 330 days in three years) over windows of months, with tiers
     of the episode.
     """
     relapse = sickness_episode("m", date(2026, 3, 2), date(2026, 3, 3), "f")
-    category = WorkerCategory.IMPIEGATO if limited else WorkerCategory.OPERAIO
     request = _req(
-        3,
-        relapse,
-        opening=_after_january_and_february(),
-        slug=slug,
-        level=level,
-        category=category,
+        3, relapse, opening=_after_january_and_february(), slug=slug, level=level
     )
     result = calculate_period(
         request, repo=bundled_repository(), resolver=bundled_policies()
     )
     found = "sickness_cumulation_window" in {lim.id for lim in result.limitations}
     assert found is limited
+
+
+@pytest.mark.parametrize(
+    ("windows", "relapse", "limited"),
+    [((), None, True), ((), "j", False), (("window",), None, False)],
+    ids=["per-episode", "relapse", "windows"],
+)
+def test_a_per_episode_comporto_records_the_window_limitation(
+    windows: tuple[str, ...], relapse: str | None, limited: bool
+) -> None:
+    """A per-episode CCNL with an earlier episode outside the chain is limited.
+
+    No bundled CCNL counts its comporto on the episode alone any more: the
+    rule is checked on terms built for it.
+    """
+    january = SicknessEpisode("j", date(2026, 1, 5), date(2026, 1, 9))
+    march = SicknessEpisode("m", date(2026, 3, 2), date(2026, 3, 3), relapse_of=relapse)
+    ccnl = SimpleNamespace(
+        comporto_calendar_year=False,
+        comporto_windows=windows,
+        comporto_by_equity=False,
+        comporto_per_illness=False,
+    )
+    terms = SimpleNamespace(
+        rules=SimpleNamespace(ccnl=ccnl),
+        history=SicknessHistory((january, march)),
+    )
+    found = episode_limitations(march, None, terms)  # type: ignore[arg-type]
+    assert (CUMULATION_LIMITATION in found) is limited
 
 
 @pytest.mark.parametrize(

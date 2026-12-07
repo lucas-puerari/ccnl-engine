@@ -358,7 +358,7 @@ def test_no_clause_keeps_statutory_injury_unchanged() -> None:
 @pytest.mark.parametrize(
     ("name", "target", "integration"),
     [
-        ("ced-assoced", Decimal("0.75"), Decimal("197.13")),
+        ("ced-assoced", Decimal(1), Decimal("822.13")),
         ("terziario-confesercenti", Decimal("0.90"), Decimal("672.13")),
         ("impianti-sportivi-sport", Decimal("0.90"), Decimal("672.13")),
     ],
@@ -369,10 +369,10 @@ def test_ordinary_injury_month_crosses_waiting_and_integration_bands(
     """January injury: 2-4 waiting = 3*60 = 180; INAIL 5-31 = 27*60 = 1620.
 
     With the BY_30 pay quota (January 31 is excluded), the employer target
-    is 26*75=1950 for CED, or 16*90+10*100=2440 for the other
-    contracts. The net-basis INAIL
+    is 26*100=2600 for CED (art. 147 read as 100%), or 16*90+10*100=2440
+    for the other contracts. The net-basis INAIL
     offset is 1620 / .9081 = 1783.94; the January 6 holiday adds
-    100-(60+75-60/.9081)=31.07 for CED, or
+    100-(60+100-60/.9081)=6.07 for CED, or
     100-(60+90-60/.9081)=16.07 otherwise. January 1 is paid in full.
     Before ordinary integration, the paid replacement was 180+1620+40
     (the holiday only); after it is 180+1620+integration.

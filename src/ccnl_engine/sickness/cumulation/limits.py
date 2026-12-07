@@ -31,6 +31,7 @@ __all__ = [
     "counter",
     "extra_days",
     "hospital_excluded",
+    "paid_before",
     "pays_over_comporto",
     "stay_overlap",
     "therapy",
@@ -156,6 +157,17 @@ def pays_over_comporto(cumulation: SicknessCumulation) -> bool:
     """
     limits = cumulation.chain_limits
     return limits is not None and limits.pay_over_comporto
+
+
+def paid_before(cumulation: SicknessCumulation, chain_days: int) -> int:
+    """Return the full-pay days the earlier episodes of the chain used.
+
+    Returns:
+        ``chain_days``; zero when ``ChainComporto.pay_per_episode`` starts
+        the pay anew with each episode.
+    """
+    limits = cumulation.chain_limits
+    return 0 if limits is not None and limits.pay_per_episode else chain_days
 
 
 def _serious_on(limits: ChainComporto, day: date) -> bool:
