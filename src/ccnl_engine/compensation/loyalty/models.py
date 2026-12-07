@@ -25,7 +25,11 @@ class LoyaltyPremium(BaseModel):
     Other agreements may specify monthly pay for manual workers and restrict
     eligibility to employees already in service on a historical date.
     A recognised-service milestone uses the caller's seniority fact, which
-    must describe the service credited for that award, not merely increments.
+    must describe the service credited for that award, not merely increments;
+    a ``career`` milestone reads its career months when stated (BCC art. 102,
+    service in the movement). ``base_allowances`` lists the only allowance
+    codes an award on enumerated items takes besides the minimo and the
+    seniority (:mod:`~ccnl_engine.compensation.loyalty.base`).
     A clause may value the hours by its own divisor (``hourly_divisor``) and
     settle, when the employment ends before the threshold by death or
     permanent incapacity, ``early_hours`` of normal pay of the category for
@@ -48,7 +52,8 @@ class LoyaltyPremium(BaseModel):
     )
     subsectors: tuple[str, ...] = ()
     levels: tuple[str, ...] = ()
-    service_basis: Literal["actual", "recognised"] = "actual"
+    service_basis: Literal["actual", "recognised", "career"] = "actual"
+    base_allowances: tuple[str, ...] | None = None
     manual_hours: Decimal | None = Field(default=None, gt=0)
     manual_monthly_pay: bool = False
     in_service_on: date | None = None

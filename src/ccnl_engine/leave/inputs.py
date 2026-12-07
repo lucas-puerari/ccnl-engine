@@ -19,7 +19,7 @@ _FEATURE = "leave"
 
 @dataclass(frozen=True)
 class LeaveTakenEvent:
-    """Paid leave taken in the period: ferie in days, permits in hours.
+    """Paid leave taken in the period, in the unit of its bucket.
 
     The time off is paid at the normal rate: the monthly pay of the period
     already holds it, so the event adds no pay and deducts none; it
@@ -32,7 +32,8 @@ class LeaveTakenEvent:
         bucket: Bucket the leave is taken from.
         quantity: Working days of ferie, on the week of the CCNL (six days
             for a CCNL that counts the week on six whatever the schedule),
-            or hours of a permit bucket.  Must be > 0.
+            or the days or hours of a permit bucket, in its unit
+            (:attr:`~ccnl_engine.leave.types.LeaveBucket.unit`).  Must be > 0.
     """
 
     event_date: date

@@ -74,12 +74,15 @@ class FerieAccrual(BaseModel):
         month_credit: Which months accrue a twelfth of the days; ``None``
             when the text does not say how a month fraction counts: a month
             served in part accrues nothing and the accrual is not exact.
+        half_day_rounding: Whether the days a year of hire or termination
+            accrues round up to the half day (Logistica art. 24 c. 3).
         provenance: Source of the twelfths and of the month rule.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     month_credit: MonthCredit | None = None
+    half_day_rounding: bool = False
     provenance: RuleProvenance | None = None
 
 
@@ -189,14 +192,15 @@ class PermitDeadline(BaseModel):
             hourly remuneration elements at the deadline.
         carry_years: Years after the year of the permits whose
             ``carry_until_month`` ends the carry (Federmeccanica Sez. IV Tit.
-            III art. 5: "un ulteriore periodo di 24 mesi", 2).
+            III art. 5: "un ulteriore periodo di 24 mesi", 2); 0 pays them
+            with the pay of that month of their own year (Logistica art. 9).
         provenance: Source of the clause.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     carry_until_month: int = Field(ge=1, le=12)
-    carry_years: int = Field(default=1, ge=1, le=3)
+    carry_years: int = Field(default=1, ge=0, le=3)
     permits_hourly: bool = False
     hourly_elements: bool = False
     buckets: tuple[LeaveBucket, ...] = Field(min_length=1)
