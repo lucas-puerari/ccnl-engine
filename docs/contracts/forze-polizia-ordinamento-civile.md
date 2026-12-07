@@ -39,10 +39,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, seniority |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
-5 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+6 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 3 verified / 113 derived / 1 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 73 verified / 130 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -59,8 +59,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-03-24 |
-| **Last review** | 2026-12-05 |
-| **Latest salary tranche** | 2024-01-01 |
+| **Last review** | 2026-12-07 |
+| **Latest salary tranche** | 2027-01-01 |
 
 ## Review history
 
@@ -70,6 +70,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: bands[0:night], bands[1:holiday], bands[2:rest_day].<br>Left out: hourly_base: no method; bands[3:day_shift]: work/role/rate not applicable (Polizia di Stato: servizi di controllo del territorio indicati nell'articolo 16); bands[4:night_shift]: work/role/rate not applicable (Polizia di Stato: servizi di controllo del territorio indicati nell'articolo 16); travel: kind bands applied by hand. |
 | 2026-12-05 | claude-opus-5-5 (ai) | The indennità di missione against DPR 57/2022 art. 9. | corrected | The file had no travel allowance. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Whether the hours of the supplements are paid on top of the monthly pay, against the signed text. | corrected | 2 bands had no hours_paid_apart. |
+| 2026-12-07 | claude-opus-5-5 (ai) | Renewal 2025-2027 stipends and overtime (D.P.R. 226/2026), the 2024 overtime (D.P.R. 53/2025 art. 6), the thirteenth monthly payment, the functional allowance of the intermediate and coordinator ranks, the art. 16 territory-control shift allowance and the aspettativa per infermità. | corrected | The 2025-2027 stipend periods were missing; the overtime bands were percentages with no source, the decrees fix an hourly amount by qualifica.<br>Seven ranks had no functional allowance; the sickness rule (270 days at full pay) had no source: D.P.R. 3/1957 art. 68 gives 12 months full and 6 at half pay. |
 
 ## Salary table
 
@@ -77,27 +78,27 @@ Latest effective values per level (monthly gross, EUR).
 
 | Level | Description | Base salary (monthly) | Effective from |
 |---|---|---:|:---:|
-| `COMM_CAPO` | Commissario Capo (param 150,50) | € 2,451.90 | 2024-01-01 |
-| `SOST_COMM_COORD` | Sostituto Commissario Coordinatore (param 148,00) | € 2,411.17 | 2024-01-01 |
-| `COMMISSARIO` | Commissario (param 148,00) | € 2,411.17 | 2024-01-01 |
-| `SOST_COMM` | Sostituto Commissario (param 143,50) | € 2,337.85 | 2024-01-01 |
-| `ISP_SUP_8A` | Ispettore Superiore con 8 anni di qualifica (param 140,00) | € 2,280.83 | 2024-01-01 |
-| `ISP_SUPERIORE` | Ispettore Superiore (param 137,50) | € 2,240.10 | 2024-01-01 |
-| `VICE_COMM` | Vice Commissario (param 136,75) | € 2,227.89 | 2024-01-01 |
-| `ISP_CAPO` | Ispettore Capo (param 133,50) | € 2,174.94 | 2024-01-01 |
-| `SOV_CAPO_COORD` | Sovrintendente Capo Coordinatore (param 131,00) | € 2,134.21 | 2024-01-01 |
-| `ISPETTORE` | Ispettore (param 131,00) | € 2,134.21 | 2024-01-01 |
-| `SOV_CAPO_4A` | Sovrintendente Capo con 4 anni di qualifica (param 125,75) | € 2,048.68 | 2024-01-01 |
-| `VICE_ISP` | Vice Ispettore (param 124,75) | € 2,032.39 | 2024-01-01 |
-| `SOV_CAPO` | Sovrintendente Capo (param 124,25) | € 2,024.24 | 2024-01-01 |
-| `ASSISTENTE_CAPO_COORD` | Assistente Capo Coordinatore (param 121,50) | € 1,979.44 | 2024-01-01 |
-| `SOVRINTENDENTE` | Sovrintendente (param 121,50) | € 1,979.44 | 2024-01-01 |
-| `ASSISTENTE_CAPO_5A` | Assistente Capo con 5 anni di qualifica (param 117,00) | € 1,906.13 | 2024-01-01 |
-| `VICE_SOV` | Vice Sovrintendente (param 116,75) | € 1,902.05 | 2024-01-01 |
-| `ASSISTENTE_CAPO` | Assistente Capo (param 116,50) | € 1,897.98 | 2024-01-01 |
-| `ASSISTENTE` | Assistente (param 112,00) | € 1,824.67 | 2024-01-01 |
-| `AGENTE_SCELTO` | Agente Scelto (param 108,50) | € 1,767.65 | 2024-01-01 |
-| `AGENTE` | Agente (param 105,25) | € 1,714.70 | 2024-01-01 |
+| `COMM_CAPO` | Commissario Capo (param 150,50) | € 2,602.52 | 2027-01-01 |
+| `SOST_COMM_COORD` | Sostituto Commissario Coordinatore (param 148,00) | € 2,559.29 | 2027-01-01 |
+| `COMMISSARIO` | Commissario (param 148,00) | € 2,559.29 | 2027-01-01 |
+| `SOST_COMM` | Sostituto Commissario (param 143,50) | € 2,481.47 | 2027-01-01 |
+| `ISP_SUP_8A` | Ispettore Superiore con 8 anni di qualifica (param 140,00) | € 2,420.95 | 2027-01-01 |
+| `ISP_SUPERIORE` | Ispettore Superiore (param 137,50) | € 2,377.72 | 2027-01-01 |
+| `VICE_COMM` | Vice Commissario (param 136,75) | € 2,364.75 | 2027-01-01 |
+| `ISP_CAPO` | Ispettore Capo (param 133,50) | € 2,308.55 | 2027-01-01 |
+| `SOV_CAPO_COORD` | Sovrintendente Capo Coordinatore (param 131,00) | € 2,265.32 | 2027-01-01 |
+| `ISPETTORE` | Ispettore (param 131,00) | € 2,265.32 | 2027-01-01 |
+| `SOV_CAPO_4A` | Sovrintendente Capo con 4 anni di qualifica (param 125,75) | € 2,174.53 | 2027-01-01 |
+| `VICE_ISP` | Vice Ispettore (param 124,75) | € 2,157.24 | 2027-01-01 |
+| `SOV_CAPO` | Sovrintendente Capo (param 124,25) | € 2,148.59 | 2027-01-01 |
+| `ASSISTENTE_CAPO_COORD` | Assistente Capo Coordinatore (param 121,50) | € 2,101.04 | 2027-01-01 |
+| `SOVRINTENDENTE` | Sovrintendente (param 121,50) | € 2,101.04 | 2027-01-01 |
+| `ASSISTENTE_CAPO_5A` | Assistente Capo con 5 anni di qualifica (param 117,00) | € 2,023.22 | 2027-01-01 |
+| `VICE_SOV` | Vice Sovrintendente (param 116,75) | € 2,018.90 | 2027-01-01 |
+| `ASSISTENTE_CAPO` | Assistente Capo (param 116,50) | € 2,014.58 | 2027-01-01 |
+| `ASSISTENTE` | Assistente (param 112,00) | € 1,936.76 | 2027-01-01 |
+| `AGENTE_SCELTO` | Agente Scelto (param 108,50) | € 1,876.24 | 2027-01-01 |
+| `AGENTE` | Agente (param 105,25) | € 1,820.04 | 2027-01-01 |
 
 ## Seniority increments
 
@@ -108,12 +109,12 @@ Latest effective values per level (monthly gross, EUR).
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
-!!! warning "forze-polizia-ordinamento-civile/assegno_funzionale_conditions_and_special_ranks · seniority · impact yes · open"
-    Functional seniority allowance at 17, 27 and 32 years: the tabular annual rate is divided by 12 and also affects the thirteenth monthly payment. The standard rank rows are modelled; commissioners require the promoted_from_lower_rank worker role. Entitlement depends on qualifying service without demerit.
+!!! note "forze-polizia-ordinamento-civile/assegno_funzionale_conditions_and_special_ranks · seniority · impact yes · resolved"
+    Functional seniority allowance at 17, 27 and 32 years (D.P.R. 51/2009 art. 8): the annual measure / 12, also paid in the thirteenth. Every rank holds the row of its ruolo; commissioners only with the promoted_from_lower_rank role (art. 8 c. 3); the 'coordinatore' increment of D.P.R. 57/2022 art. 5 from four years after the denomination (level_started_on).
 
     **Applies when:** `seniority` applies.
 
-    **Remediation:** Validate disciplinary assessments over the two years preceding each threshold (D.P.R. 254/1999 art. 5(3)); distinguish eligible service from raw seniority, model special coordinator and intermediate ranks including D.P.R. 57/2022 art. 5 increments and four-year designation conditions, and determine commissioner origin. The sources do not state the allowance installment divisor; annual/12 plus a thirteenth is an explicitly stated convention inferred from the stipend table and D.L. 387/1987 art. 6(4)-(5).
+    **Remediation:** Resolved (review of 2026-12-07). Maintainer decision of 2026-12-07 (general criterion: rare cases through the closest existing input): the service that counts is the service without demerit (D.P.R. 51/2009 art. 8 c. 4) less the years D.P.R. 254/1999 art. 5 c. 3 excludes (a sanction above the deplorazione, a judgement below buono in the two years before the threshold); the caller states it as the recognised seniority (Employment.seniority). The intermediate ranks take the row of their ruolo (worker-favourable reading); the commissioner origin is the promoted_from_lower_rank role.
 
 !!! note "forze-polizia-ordinamento-civile/ctps_rates_proxy · inps_employer · impact unknown · resolved"
     aliquote INPS/CTPS — dipendente 8,80%, datore 24,20% — proxy dal file 2026-pubblica-amministrazione.json già presente; verificare circolare INPS annuale per valori esatti (regime CTPS ex-INPDAP, identico a PA ordinaria).
@@ -122,12 +123,12 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved (review of 2026-10-30): the CTPS rates of the bundle (employer 24.20%, employee 8.80%) are read from the INPS page 'I contributi dei dipendenti pubblici' (contribution/2026/pubblica-amministrazione.json, inps.provenance, verified, checked on 2026-10-09 and 2026-10-17), as for funzioni-centrali-aran/ctps_rates_proxy.
 
-!!! warning "forze-polizia-ordinamento-civile/renewal_2025_2027_pending_dpr · base_salary · impact yes · open"
-    Accordo triennio 2025-2027 (Comparto Sicurezza-Difesa) firmato 2026-07-15 a Palazzo Vidoni. Tre nuovi valori del punto parametrale: 200,90 EUR/anno (decorrenza 2025-01-01), 205,40 EUR/anno (2026-01-01), 207,51 EUR/anno (2027-01-01), da T3=195,50. Incremento totale +12,01 punti pari al +6,14%. Retroattività 2025 e 2026 in forma di arretrati. DPR di recepimento (art. 2 D.Lgs. 195/1995) non ancora emanato al 2026-09-09; firma definitiva sospesa per il nodo della previdenza dedicata. I nuovi periodi non sono modellati in attesa del DPR. Fonte: UIL Polizia (uilpolizia.com), money.it.
+!!! note "forze-polizia-ordinamento-civile/renewal_2025_2027_pending_dpr · base_salary · impact yes · resolved"
+    Triennio 2025-2027: D.P.R. 13 ottobre 2026 n. 226 (GU 4 dicembre 2026, SO 44/L) fixes the punto parametrale at EUR 200.90 from 2025-01-01, 205.40 from 2026-01-01 and 207.51 from 2027-01-01 (art. 2) and the hourly overtime measures (art. 6). The stipend values include the indennità di vacanza contrattuale already paid (art. 2 c. 5); the arrears are the difference from earlier payslips, a fact of the payroll.
 
     **Applies when:** `base_salary` applies; from 2025-01-01.
 
-    **Remediation:** Add the punto parametrale 200.90 / 205.40 / 207.51 periods when the DPR is issued, then remove this limitation.
+    **Remediation:** Resolved (review of 2026-12-07): the 2025, 2026 and 2027 stipend periods of every level are read from the D.P.R. 226/2026 art. 2 tables (sha256 30b0b583...), each annual value checked against parametro x punto.
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
     The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, point 7.3 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
@@ -135,13 +136,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** `sickness` applies; the run takes the engine code path.
 
     **Remediation:** Resolved: the INPS share is computed on the base of every regime of the bundle; an episode that states no base the engine can read has the missing_fact issue sickness_inps_base_unknown (fact inps_base), which blocks the run. Tests: tests/mutation/ccnl_engine/sickness/base/test_rules_wiring.py, tests/mutation/ccnl_engine/sickness/base/test_rules.py.
-
-!!! warning "sickness_cumulation_window · sickness · impact unknown · open"
-    The CCNL tier and the comporto are counted on the days of one episode and the relapses it continues. A CCNL that sums the sickness of separate episodes over a window (a calendar year, the last three years) can reach a lower tier or the end of the comporto earlier than the engine shows. The run is affected when an earlier episode outside the relapse chain is recorded. A CCNL whose comporto the engine counts over the calendar year (Commercio Art. 186 and the others with comporto_calendar_year) is not affected.
-
-    **Applies when:** `sickness` applies; the run takes the engine code path.
-
-    **Remediation:** Add the cumulation window of each CCNL to its sickness rule, with the source, and count the tier and the comporto over it.
 
 !!! warning "provisional_ruleset · irpef · impact unknown · awaiting_publication"
     The run reads a tax ruleset marked provisional: the sources of its year are not published yet (budget law of the year; regional and municipal surtax resolutions), so the values are those of the year before, carried over. Rules in force by statute (the IRPEF brackets of art. 11 and the deductions of art. 13 of the testo unico of D.Lgs. 117/2026) carry over unchanged; any change of the budget law is not applied.
@@ -284,12 +278,16 @@ Each simplification below is a model limitation of the registry. An open limitat
 !!! note ""
     valori mensili arrotondati col metodo a due passi (annual = round(param × punto, 2); monthly = round(annual / 12, 2)) per allineamento con le tavole dell'ipotesi di accordo 18/12/2024. Differenza massima da calcolo diretto: 1 centesimo.
 
+!!! note ""
+    Sickness (aspettativa per infermità, D.P.R. 395/1995 art. 16 and D.P.R. 3/1957 artt. 68 and 70): the 30 months of aspettativa for health and family reasons in a quinquennio (art. 70 c. 3) and the service-related wounds left out of the maximum (art. 16 cc. 2-3) are not counted by the engine. Maintainer decision of 2026-12-07 (general criterion: rare cases through the closest existing input): the cap binds only after two separate 18-month chains or with family aspettativa, which the administration records by provvedimento; the caller states the episodes the administration counts.
+
 ## Sources
 
 | Document | Kind | Date | URL |
 |---|---|---|---|
 | DPR 24 marzo 2025 n. 53, GU n. 91 del 18/04/2025 SO n. 12. Recepimento accordi sindacali triennio 2022-2024 per personale Forze di polizia ad ordinamento civile e militare. In vigore dal 03/05/2025. Testo normativo di riferimento; tavole retributive Art. 6 non direttamente estratte da questo atto — verificare allegati DPR per conferma. I valori sono stati estratti dall'ipotesi di accordo 18/12/2024 (seconda fonte). | altro | 2025-03-24 | [↗](https://www.normattiva.it/atto/caricaDettaglioAtto?atto.dataPubblicazioneGazzetta=2025-04-18&atto.codiceRedazionale=25G00046&atto.articolo.numero=0&atto.articolo.sottoArticolo=1&atto.articolo.sottoArticolo1=0&qId=1ede7c71-4666-4c74-b496-2391fce88e7f) |
 | Ipotesi di accordo sindacale Forze di Polizia ad ordinamento civile triennio 2022/2024 sottoscritta il 18/12/2024 (fonte Autonomi di Polizia). Tavole retributive Art. 6 usate per estrazione dei parametri e valori mensili. | altro | 2024-12-18 | [↗](https://nazionale.autonomidipolizia.it/wp-content/uploads/2024/12/ipotesi-accordo-18-12-2024.pdf) |
+| D.P.R. 13 ottobre 2026 n. 226, GU n. 283 del 4 dicembre 2026, supplemento ordinario 44/L (recepimento accordi sindacali triennio 2025-2027) | legge | 2026-12-04 | [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) |
 
 ??? note "Coverage notes"
     Primo accordo DPR-based nel repository. Il Comparto Sicurezza-Difesa è disciplinato dal D.Lgs. 195/1995 — non da ARAN né da CCNL. Gli accordi sindacali sono recepiti con DPR (non con CCNL). DPR 53/2025 copre Polizia di Stato (97.931 effettivi, fonte poliziadistato.it 2024) e Corpo di Polizia Penitenziaria (~31.000 effettivi, fonte Rapporto Antigone 2025 / DAP): totale ~129.000 dipendenti.
