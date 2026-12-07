@@ -3,22 +3,6 @@
   "ccnl_id": "chimica-farmaceutica-federchimica",
   "requirements": [
     {
-      "id": "injury_full_pay_periods",
-      "institute": "workplace_injury",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "INSURED ABSENCES: compulsory maternity leave (top-up to 100% of the gross retribuzione globale di fatto for five months, Art. 41) and work injury (full net pay with the INAIL indemnity advanced, Art. 40 C) as work_rules.insured_absence. The full pay of an injury lasts three, four or five months by seniority and halves after: the engine tops up every injury day to 100%.",
-      "calculation": "ccnl/chimica-farmaceutica-federchimica:coverage.notes",
-      "state": "absent",
-      "remediation": "Count the injury days against the full-pay and half-pay periods of Art. 40 C, with the sickness of the same window.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "chimica-farmaceutica-federchimica/injury_full_pay_periods"
-        ]
-      }
-    },
-    {
       "id": "other_sector_tables",
       "institute": "base_salary",
       "variant": "all",

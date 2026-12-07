@@ -140,6 +140,7 @@ def _banded(*bands: tuple[int, str]) -> InjuryRules:
         update={
             "carenza_rate": Decimal(1),
             "integration_rate": None,
+            "seniority_bands": (),
             "integration_bands": tuple(
                 InjuryIntegrationBand(day_from=d, rate=Decimal(r)) for d, r in bands
             ),

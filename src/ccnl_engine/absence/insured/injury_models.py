@@ -18,3 +18,23 @@ class InjuryIntegrationBand(BaseModel):
 
     day_from: int = Field(ge=1)
     rate: Decimal = Field(ge=Decimal(0), le=Decimal(1))
+
+
+class InjurySeniorityBands(BaseModel):
+    """The top-up bands of the workers of one seniority band.
+
+    Chimica art. 40 C: "intera retribuzione netta per tre mesi e alla metà
+    di essa per successivi cinque mesi" up to three years of service, four
+    and six up to six, five and seven over; a work injury is counted apart
+    from the sickness ("non sono cumulabili").
+
+    Attributes:
+        seniority_months_from: Completed months of seniority from which the
+            bands apply; ``0`` for the first.
+        bands: The top-up by day of the injury, the last ``0`` ending it.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    seniority_months_from: int = Field(ge=0)
+    bands: tuple[InjuryIntegrationBand, ...] = Field(min_length=1)

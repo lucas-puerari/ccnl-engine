@@ -28,6 +28,7 @@ if TYPE_CHECKING:
     from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.period.context.services import RunContext
     from ccnl_engine.provenance.source.models import SourceLocation
+    from ccnl_engine.seniority.inputs import SeniorityFact
 
 __all__ = ["InsuredTerms", "insured_terms"]
 
@@ -63,6 +64,8 @@ class InsuredTerms:
         paid_by_the_hour: Whether the run pays the worker by the hour
             worked: the absent hours are not among them, so the days
             deduct nothing from the pay.
+        seniority: Recognised seniority, for a top-up by seniority band;
+            ``None`` when not known.
         absence: The percentages the sick and injury hours of a worker
             paid by the hour earn; ``None`` when none applies.
     """
@@ -86,6 +89,7 @@ class InsuredTerms:
     part_time: Decimal | None = None
     paid_by_the_hour: bool = False
     absence: AbsenceTerms | None = None
+    seniority: SeniorityFact | None = None
 
 
 def insured_terms(ctx: RunContext) -> InsuredTerms:
@@ -137,4 +141,5 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
         employer=ctx.request.employer,
         paid_by_the_hour=sick.paid_by_the_hour,
         absence=absence_terms(ctx),
+        seniority=ctx.request.seniority,
     )

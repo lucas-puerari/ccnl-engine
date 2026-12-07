@@ -17,6 +17,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.base.rules import leave_base
+from ccnl_engine.absence.insured.injury_integration import worker_rules
 from ccnl_engine.absence.insured.inputs import (
     MaternityLeaveEvent,
     PaternityLeaveEvent,
@@ -240,7 +241,7 @@ def _handle_work_injury(event: WorkInjuryEvent, ctx: _EventHandlerCtx) -> EventE
     if terms is None or terms.pay is None:
         return _no_quota(INJURY)
     clause = None if terms.rules is None else terms.rules.injury
-    rules = None if clause is None else clause.for_worker(apprentice=terms.apprentice)
+    rules = None if clause is None else worker_rules(clause, terms, event.injury_on)
     pay = injury_pay(
         span[0],
         span[1],

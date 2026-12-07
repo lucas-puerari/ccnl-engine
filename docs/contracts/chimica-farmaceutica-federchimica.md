@@ -33,7 +33,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, sickness, workplace_injury |
+| **Limits of this contract** | base_salary, sickness |
 
 13 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
@@ -194,12 +194,12 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: extra hours of the role turno_semicontinuo, no ROL for turno_3x7 and turno_2x7 (review of 2026-12-07).
 
-!!! warning "chimica-farmaceutica-federchimica/injury_full_pay_periods · workplace_injury · impact yes · open"
-    INSURED ABSENCES: compulsory maternity leave (top-up to 100% of the gross retribuzione globale di fatto for five months, Art. 41) and work injury (full net pay with the INAIL indemnity advanced, Art. 40 C) as work_rules.insured_absence. The full pay of an injury lasts three, four or five months by seniority and halves after: the engine tops up every injury day to 100%.
+!!! note "chimica-farmaceutica-federchimica/injury_full_pay_periods · workplace_injury · impact yes · resolved"
+    INSURED ABSENCES: compulsory maternity leave (top-up to 100% of the gross retribuzione globale di fatto for five months, Art. 41) and work injury (net pay with the INAIL indemnity advanced, Art. 40 C) as work_rules.insured_absence. The injury is topped up to the full net pay for three, four or five months by seniority (90, 120, 150 days from the injury day) and to half of it for five, six or seven more (to day 240, 300, 360), none after; its days are counted apart from the sickness ('non sono cumulabili': maintainer decision of 2026-12-07, worker-favourable reading). An earlier injury of the same chain is not added (no history of injuries; rare case).
 
     **Applies when:** `workplace_injury` applies.
 
-    **Remediation:** Count the injury days against the full-pay and half-pay periods of Art. 40 C, with the sickness of the same window.
+    **Remediation:** Resolved: injury top-up by seniority band, full then half, apart from the sickness (insured_absence.injury.seniority_bands, review of 2026-12-07).
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
     The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, point 7.3 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).

@@ -11,9 +11,24 @@ from ccnl_engine.pay_item.rounding.policies import money
 if TYPE_CHECKING:
     from ccnl_engine.absence.insured.models import InjuryRates, InjuryRules
     from ccnl_engine.absence.insured.rules import MonthPay
+    from ccnl_engine.absence.insured.services import InsuredTerms
     from ccnl_engine.sickness.holiday.models import SicknessHoliday
 
 _ZERO = Decimal(0)
+
+
+def worker_rules(
+    clause: InjuryRules, terms: InsuredTerms, injury_on: date
+) -> InjuryRules:
+    """Return the injury rules of the worker of ``terms``.
+
+    Returns:
+        :meth:`InjuryRules.for_worker` of the apprenticeship and of the
+        seniority on the injury day, ``None`` when not known.
+    """
+    seniority = terms.seniority
+    months = None if seniority is None else seniority.months_at(injury_on)
+    return clause.for_worker(apprentice=terms.apprentice, seniority_months=months)
 
 
 def integration_target(

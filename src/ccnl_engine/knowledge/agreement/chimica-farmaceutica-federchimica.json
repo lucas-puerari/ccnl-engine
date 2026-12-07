@@ -283,7 +283,7 @@
       },
       {
         "kind": "simplification",
-        "text": "INSURED ABSENCES: compulsory maternity leave (top-up to 100% of the gross retribuzione globale di fatto for five months, Art. 41) and work injury (full net pay with the INAIL indemnity advanced, Art. 40 C) as work_rules.insured_absence. The full pay of an injury lasts three, four or five months by seniority and halves after: the engine tops up every injury day to 100%.",
+        "text": "INSURED ABSENCES: compulsory maternity leave (top-up to 100% of the gross retribuzione globale di fatto for five months, Art. 41) and work injury (net pay with the INAIL indemnity advanced, Art. 40 C) as work_rules.insured_absence. The injury is topped up to the full net pay for three, four or five months by seniority (90, 120, 150 days from the injury day) and to half of it for five, six or seven more (to day 240, 300, 360), none after; its days are counted apart from the sickness ('non sono cumulabili': maintainer decision of 2026-12-07, worker-favourable reading). An earlier injury of the same chain is not added (no history of injuries; rare case).",
         "capability": "workplace_injury",
         "monetary_impact": "yes",
         "limitation": {
@@ -291,7 +291,8 @@
           "applies_when": {
             "trigger": "run"
           },
-          "remediation": "Count the injury days against the full-pay and half-pay periods of Art. 40 C, with the sickness of the same window."
+          "remediation": "Resolved: injury top-up by seniority band, full then half, apart from the sickness (insured_absence.injury.seniority_bands, review of 2026-12-07).",
+          "status": "resolved"
         }
       }
     ]
@@ -7397,7 +7398,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "57b888bd4edd6c1f05ac8ee0d0d877b369b3dde1e8de9a8bb1a6159d6b4a57e4",
+    "source_hash": "fba2b2f2acedeb898e0687a00380beb25a59c7c37ae1d20a8687c8203053df8a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8880,7 +8881,59 @@
       },
       "injury": {
         "carenza_rate": "1",
-        "integration_rate": "1",
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "day_from": 91,
+                "rate": "0.5"
+              },
+              {
+                "day_from": 241,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 36,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "day_from": 121,
+                "rate": "0.5"
+              },
+              {
+                "day_from": 301,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 72,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "day_from": 151,
+                "rate": "0.5"
+              },
+              {
+                "day_from": 361,
+                "rate": "0"
+              }
+            ]
+          }
+        ],
         "net_basis": true,
         "advanced": true,
         "provenance": {
@@ -8894,17 +8947,17 @@
               "sha256": "a9926705b06590a6d8fbe2e6ab683c75d56dfd9e898e7b0f71fb377d7edef3d6"
             },
             "section": "Art. 40 C - Trattamento economico durante l'assenza",
-            "quote": "al lavoratore non in prova e non in Cassa Integrazione Guadagni, assente per malattia o infortunio o malattia professionale, viene assicurato un trattamento economico pari a: intera retribuzione netta per tre mesi e alla metà di essa per successivi cinque mesi"
+            "quote": "al lavoratore non in prova e non in Cassa Integrazione Guadagni, assente per malattia o infortunio o malattia professionale, viene assicurato un trattamento economico pari a: intera retribuzione netta per tre mesi e alla metà di essa per successivi cinque mesi, se ha un’anzianità di servizio tino a tre anni; intera retribuzione netta per quattro mesi e alla metà di essa per successivi sei mesi, se ha un’anzianità di servizio fino a sei anni; intera retribuzione netta per cinque mesi ed alla metà di essa per successivi sette mesi se ha un’anzianità di servizio oltre i sei anni. [...] Chiarimento a verbale Ai fini del trattamento economico previsto al punto C) del presente articolo si precisa che non sono cumulabili tra di loro le assenze per malattia e le assenze per infortunio sul lavoro e malattia professionale."
           },
-          "transformation": "Injury: full net pay, the waiting period included (carenza 100%), reached by topping up the INAIL indemnity on a net basis; the employer advances the indemnities ('quote anticipate sia per conto degli Istituti assicuratori').",
-          "note": "Not modelled: the end of the full pay after three, four or five months by seniority and the half pay after it, nor the cumulation with sickness; every injury day is topped up to 100%.",
+          "transformation": "Injury: full net pay, the waiting period included (carenza 100%), reached by topping up the INAIL indemnity on a net basis; the employer advances the indemnities ('quote anticipate sia per conto degli Istituti assicuratori'). The top-up by the seniority on the injury day (seniority_bands): 100% to day 90, 50% to day 240, none after up to three years of service; 120 and 300 up to six; 150 and 360 over six. The months are counted as 30 days, as the sickness bands of the same article (90, 120, 150 full-pay days). The days of the injury are counted apart from the sickness ('non sono cumulabili'): the injury has its own plafond, the sickness one untouched.",
+          "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): 'non sono cumulabili' keeps a work injury out of the sickness plafond, each with its own. The days are counted from the injury day of each event (day_from): an earlier injury of the same chain of art. 40 C (restart after 4 months without absence) is not added, as the engine has no history of injuries; a second long injury within four months of the first is a rare case (general criterion: rare cases through the closest existing input, the caller states the top-up as an individual adjustment). The fixed-term and apprentice scale of art. 40 C is of 'malattia o infortunio non sul lavoro': a work injury takes the seniority scale.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-10-20T16:00:00Z",
+            "extraction_timestamp": "2026-12-07T17:15:00Z",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-10-20T16:00:00Z",
-            "review_id": "2026-10-20-ai-insured-absence",
+            "verified_at": "2026-12-07T17:15:00Z",
+            "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure",
             "verification_status": "verified",
             "effective_from": "2006-05-10"
           }
