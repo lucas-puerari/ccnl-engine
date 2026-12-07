@@ -77,7 +77,12 @@ class TestLoadPuliziaArtigianatoConfartigianato:
         assert ind.monthly.value_at(date(2026, 7, 1)) == Decimal("25.82")
         for lv in ccnl.levels:
             if lv.code != "1":
-                assert [fa.code for fa in lv.fixed_allowances] == ["EDAR"]
+                assert [fa.code for fa in lv.fixed_allowances] == [
+                    "EDAR",
+                    "IND_SPECIALE",
+                    "CASH_HANDLING",
+                    "COLLECTION",
+                ]
 
     def test_pulizia_artigianato_confartigianato_tax_sector(self) -> None:
         """Artisan cleaning firms take the artigianato table."""
