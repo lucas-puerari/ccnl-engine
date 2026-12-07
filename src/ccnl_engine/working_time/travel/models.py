@@ -10,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
 from ccnl_engine.working_time.travel.share.models import TravelDailyShare
 
 __all__ = [
@@ -171,7 +172,11 @@ class CcnlTravelAllowance(BaseModel):
             il 20% delle spese documentate"); ``None`` without one.
         travel_hours_share: Share of the hourly pay for each hour of travel
             outside the working hours (Laterizi art. 89 lett. a: 35%), on top
-            of the daily amount; ``None`` without one.
+            of the daily amount; ``None`` without one.  Alone, without a
+            daily amount (Assaeroporti G31 c. 4: 10%), the day pays only it.
+        travel_hours_base: The elements of that hourly pay (Assaeroporti G31
+            c. 4: the minimo and the contingenza); ``None`` for the hourly
+            base of the CCNL.
         meal_day: Amounts of a day by the meal taken away, in place of bands
             (:class:`TravelMealDay`); ``None`` without them.
         quotas: Amounts by meals and lodging in place of the bands of hours
@@ -230,6 +235,7 @@ class CcnlTravelAllowance(BaseModel):
     overnight: TimeSeries | None = None
     expense_share: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
     travel_hours_share: Decimal | None = Field(default=None, gt=0, le=Decimal(2))
+    travel_hours_base: HourlyBaseMethod | None = None
     meal_day: TravelMealDay | None = None
     quotas: TravelQuotas | None = None
     daily_share: TravelDailyShare | None = None
@@ -252,7 +258,7 @@ class CcnlTravelAllowance(BaseModel):
             self.expense_share is not None,
             self.meal_day is not None,
         )
-        if sum(kinds) != 1:
+        if sum(kinds) != 1 and (any(kinds) or self.travel_hours_share is None):
             msg = "bands, quotas, meal days, a daily or expense share: exactly one"
             raise ValueError(msg)
         return self

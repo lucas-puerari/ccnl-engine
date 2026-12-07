@@ -7,6 +7,7 @@ artt. 44 and 46) and the fixed-term cap of the cumulation.
 
 from __future__ import annotations
 
+import math
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
@@ -17,23 +18,24 @@ if TYPE_CHECKING:
 
     from ccnl_engine.sickness.comporto.chain import ChainComporto
     from ccnl_engine.sickness.cumulation.worker import SicknessWorker
-    from ccnl_engine.sickness.integration.models import (
-        SicknessCumulation,
-        SicknessSeniorityBand,
-    )
+    from ccnl_engine.sickness.integration.band.models import SicknessSeniorityBand
+    from ccnl_engine.sickness.integration.models import SicknessCumulation
     from ccnl_engine.sickness.models import SicknessEpisode
 
 __all__ = [
     "capped",
     "chain_window_first",
+    "counted_out",
     "extra_days",
     "hospital_excluded",
+    "increased",
     "pays_over_comporto",
     "stay_overlap",
     "therapy",
 ]
 
 _THERAPY = SeriousIllnessKind.CERTIFIED_RELATED_LIFE_SAVING_THERAPY
+_DISABILITY = SeriousIllnessKind.ATTESTED_DISABILITY
 
 
 def stay_overlap(stay: tuple[date, date], first: date, last: date) -> int:
@@ -163,3 +165,50 @@ def capped(cumulation: SicknessCumulation, worker: SicknessWorker, limit: int) -
         return limit
     days = limits.apprentice_days(worker.programme_months)
     return limit if days is None else min(limit, days)
+
+
+def counted_out(
+    cumulation: SicknessCumulation,
+    episodes: Iterable[SicknessEpisode],
+    first: date,
+    day: date,
+) -> int:
+    """Return the days both counts leave out from ``first`` to ``day``.
+
+    Assaeroporti G34 point 6: the hospital stays, and the certified
+    continuous convalescence after one up to ``convalescence_max_days``
+    from its first day (maintainer decision of 2026-12-07, worker-favourable
+    reading: the limit is of each convalescence and only the days past it
+    count).
+
+    Returns:
+        The days of the stays and of the convalescences within the window;
+        zero when the CCNL does not leave the stays out of the counts.
+    """
+    if not cumulation.hospital_excluded_from_counts:
+        return 0
+    cap = cumulation.convalescence_max_days
+    days = 0
+    for episode in episodes:
+        days += sum(stay_overlap(s, first, day) for s in episode.hospital_stays or ())
+        if cap is None:
+            continue
+        for start, last in episode.convalescence or ():
+            end = min(last, start + timedelta(days=cap - 1))
+            days += stay_overlap((start, end), first, day)
+    return days
+
+
+def increased(
+    cumulation: SicknessCumulation, episode: SicknessEpisode, limit: int
+) -> int:
+    """Return ``limit`` grown for an episode of an attested disability.
+
+    Returns:
+        ``limit`` times one plus ``disability_increase``, rounded up, for an
+        episode of ``attested_disability``; else ``limit``.
+    """
+    share = cumulation.disability_increase
+    if share is None or episode.serious_illness_kind is not _DISABILITY:
+        return limit
+    return math.ceil(limit * (1 + share))

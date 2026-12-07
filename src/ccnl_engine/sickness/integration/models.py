@@ -19,7 +19,10 @@ from ccnl_engine.sickness.comporto.models import (
 )
 from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
 from ccnl_engine.sickness.holiday.models import SicknessHoliday
-from ccnl_engine.sickness.integration.band.models import SicknessDayBand
+from ccnl_engine.sickness.integration.band.models import (
+    SicknessDayBand,
+    SicknessSeniorityBand,
+)
 from ccnl_engine.sickness.integration.condition.models import (
     CarenzaByEvent,
     HospitalStayRule,
@@ -58,75 +61,6 @@ class SicknessTier(BaseModel):
     integration_rate: Decimal = Field(ge=Decimal(0), le=Decimal(1))
 
 
-class SicknessSeniorityBand(BaseModel):
-    """Sick-pay entitlement of the workers of one seniority band.
-
-    Attributes:
-        seniority_months_from: Completed months of seniority from which the
-            band applies; ``0`` for the first band.
-        full_pay_days: Calendar days of the treatment chain paid at
-            :attr:`SicknessRules.full_pay_integration_rate`; the later days
-            are paid at :attr:`SicknessCumulation.reduced_integration_rate`.
-        comporto_days: Calendar days of sickness within the window the job
-            is kept for (comporto breve); the days past it are outside what
-            the CCNL integrates.
-        window_months: Months of the window of the band, when the CCNL
-            counts each band over its own (Logistica Confetra art. 63 c. 8:
-            24 months up to 5 years of seniority, 30 above); ``None`` takes
-            :attr:`SicknessCumulation.window_years`.
-        window_days: Days of the window of the band, counted back from the
-            day, that day included, in place of months (Autostrade art. 21
-            c. 8: "nei 547 giorni continuativi precedenti").
-        pay_window_months: Months of the window the full and reduced pay
-            are counted over, shorter than the comporto's (Energia art. 47:
-            "5,5 mensilità nell'arco di 9 mesi consecutivi", comporto 9 mesi
-            in un anno); ``None`` counts them over the comporto window.
-        steps: Rates of the days of the count past the full-pay days, by
-            day of the count (PA comparti: 90% for the next 3 months, 50%
-            for the next 6); a day in no step takes
-            :attr:`SicknessCumulation.reduced_integration_rate`.
-        serious_comporto_days: Comporto of a serious illness the CCNL
-            extends (Concia art. 60 B: 2, 3, 4 months more), ``None``
-            when it does not.
-        serious_full_pay_days: Full-pay days within the same window when
-            the serious comporto applies (Poste Art. 41 II: 730).
-        single_comporto_days: Comporto of one illness and the relapses it
-            continues, shorter than the window's (Orafi art. 35: 183 of 274);
-            a serious illness reaches ``serious_comporto_days`` if longer.
-    """
-
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    seniority_months_from: int = Field(ge=0)
-    full_pay_days: int = Field(ge=1)
-    comporto_days: int = Field(ge=1)
-    serious_comporto_days: int | None = Field(default=None, ge=1)
-    serious_full_pay_days: int | None = Field(default=None, ge=1)
-    single_comporto_days: int | None = Field(default=None, ge=1)
-    window_months: int | None = Field(default=None, ge=1)
-    window_days: int | None = Field(default=None, ge=1)
-    pay_window_months: int | None = Field(default=None, ge=1)
-    steps: tuple[SicknessDayBand, ...] = ()
-
-    @model_validator(mode="after")
-    def _steps_after_full_pay(self) -> Self:
-        if any(step.day_from <= self.full_pay_days for step in self.steps):
-            msg = (
-                f"steps must start after the {self.full_pay_days} full-pay days; "
-                f"got {[step.day_from for step in self.steps]}"
-            )
-            raise ValueError(msg)
-        return self
-
-    def step_rate(self, count: int) -> Decimal | None:
-        """Return the rate of day ``count`` of the count, if a step holds it.
-
-        Returns:
-            The rate of the first step holding ``count``, ``None`` otherwise.
-        """
-        return next((s.integration_rate for s in self.steps if s.holds(count)), None)
-
-
 class SicknessCumulation(BaseModel):
     """Sick pay and comporto counted over the sickness of several episodes.
 
@@ -156,6 +90,15 @@ class SicknessCumulation(BaseModel):
             CCNL says so.
         hospital_excluded_from_counts: Whether hospital days are excluded
             from both the rolling sick-pay count and the comporto count.
+        convalescence_max_days: Days of the certified continuous
+            convalescence after a hospital stay
+            (``SicknessEpisode.convalescence``) left out of both counts with
+            the stays, from the first day of each convalescence (Assaeroporti
+            G34 point 6: 120); ``None`` leaves none out.
+        disability_increase: Share by which the full-pay and comporto
+            limits grow for an episode of an attested disability
+            (``SeriousIllnessKind.ATTESTED_DISABILITY``; Assaeroporti G34
+            point 10: 0.30), the days rounded up; ``None`` for none.
         fixed_term_comporto_days: Comporto of a fixed-term worker, when the
             CCNL caps it below the band's (Alimentari art. 47: 4 months).
         hospital_restart_day: Day of a hospital stay from which the
@@ -189,6 +132,8 @@ class SicknessCumulation(BaseModel):
     serious_illness: SeriousIllnessRule | None = None
     hospital_comporto: HospitalComportoRule | None = None
     hospital_excluded_from_counts: bool = False
+    convalescence_max_days: int | None = Field(default=None, ge=1)
+    disability_increase: Decimal | None = Field(default=None, gt=0, le=1)
     hospital_restart_day: int | None = Field(default=None, ge=1)
     fixed_term_comporto_days: int | None = Field(default=None, ge=1)
     restart_after_full_pay_months: int | None = Field(default=None, ge=1)

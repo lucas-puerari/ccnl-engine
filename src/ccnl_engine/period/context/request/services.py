@@ -7,6 +7,7 @@ are invalid the same error is raised first on every call.
 from __future__ import annotations
 
 from dataclasses import replace
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.apprenticeship.net_cap.rules import capped_on_contributions
@@ -32,6 +33,8 @@ from ccnl_engine.extra_month.services import (
     run_accrual,
     run_fraction,
 )
+from ccnl_engine.leave.inputs import LeaveTakenEvent
+from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.pay_item.facade import CompetencePeriod
 from ccnl_engine.pay_item.policies import PolicyContext
 from ccnl_engine.pay_item.services import (
@@ -174,6 +177,14 @@ def build_context(
             request.roles or frozenset(),
             request.presence_days,
             request.site_presence_days,
+            sum(
+                (
+                    e.quantity
+                    for e in request.events
+                    if isinstance(e, LeaveTakenEvent) and e.bucket is LeaveBucket.FERIE
+                ),
+                Decimal(0),
+            ),
         )
     return RunContext(
         request=request,

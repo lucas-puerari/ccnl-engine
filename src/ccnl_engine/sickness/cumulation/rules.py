@@ -33,10 +33,10 @@ from ccnl_engine.sickness.cumulation.worker import ShortAbsence, SicknessWorker
 from ccnl_engine.sickness.window.rules import months_after, window_start
 
 if TYPE_CHECKING:
+    from ccnl_engine.sickness.integration.band.models import SicknessSeniorityBand
     from ccnl_engine.sickness.integration.models import (
         SicknessCumulation,
         SicknessRules,
-        SicknessSeniorityBand,
     )
     from ccnl_engine.sickness.models import SicknessEpisode
 
@@ -219,15 +219,8 @@ class CumulativeTreatment:
         )
         earlier = sum(_overlap(e, first, day) for e in self.earlier if self._counted(e))
         own = _overlap(self.episode, first, day) if self._counted(self.episode) else 0
-        if self.cumulation.hospital_excluded_from_counts:
-            episodes = (e for e in (*self.earlier, self.episode) if self._counted(e))
-            hospital = sum(
-                lim.stay_overlap(stay, first, day)
-                for episode in episodes
-                for stay in episode.hospital_stays or ()
-            )
-            return earlier + own - hospital
-        return earlier + own
+        episodes = [e for e in (*self.earlier, self.episode) if self._counted(e)]
+        return earlier + own - lim.counted_out(self.cumulation, episodes, first, day)
 
     def comporto_count(self, day: date) -> int:
         """Return the sick days the comporto counts on ``day``.
@@ -256,7 +249,8 @@ class CumulativeTreatment:
         serious = extended is not None and self.special_eligible()
         limit = extended if serious and extended is not None else band.comporto_days
         limit = max(
-            limit + lim.extra_days(self.cumulation, self.episode),
+            lim.increased(self.cumulation, self.episode, limit)
+            + lim.extra_days(self.cumulation, self.episode),
             self.prolonged_limit(),
         )
         return lim.capped(self.cumulation, self.worker, limit)
@@ -296,7 +290,7 @@ class CumulativeTreatment:
         extended = self.band.serious_full_pay_days
         if extended is not None and self.special_eligible():
             return extended + lim.extra_days(self.cumulation, self.episode)
-        return self.band.full_pay_days
+        return lim.increased(self.cumulation, self.episode, self.band.full_pay_days)
 
     def _counted(self, episode: SicknessEpisode) -> bool:
         """Return whether ``episode`` counts toward the comporto.

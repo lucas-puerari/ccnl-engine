@@ -24,9 +24,11 @@ from dataclasses import dataclass
 from datetime import date
 from typing import TYPE_CHECKING
 
+from ccnl_engine.sickness.cumulation import limits as lim
+
 if TYPE_CHECKING:
     from ccnl_engine.sickness.cumulation.rules import CumulativeTreatment
-    from ccnl_engine.sickness.integration.models import SicknessSeniorityBand
+    from ccnl_engine.sickness.integration.band.models import SicknessSeniorityBand
 
 __all__ = ["CumulationReport", "cumulation_report"]
 
@@ -141,6 +143,9 @@ def cumulation_report(
     first_comporto = first_band.comporto_days
     if first_band.serious_comporto_days is not None and treatment.special_eligible():
         first_comporto = first_band.serious_comporto_days
+    episode, cumulation = treatment.episode, treatment.cumulation
+    first_full = lim.increased(cumulation, episode, first_full)
+    first_comporto = lim.increased(cumulation, episode, first_comporto)
     return CumulationReport(
         band=band,
         chain_days=chain,
