@@ -3,9 +3,6 @@
     "agreement/edilizia-pmi-confapi-aniem.json": {
       "additional_months[2025-04-01]": "assumed"
     },
-    "agreement/lapidei-industria.json": {
-      "additional_months[2022-12-31]": "assumed"
-    },
     "agreement/legno-arredamento-federlegno.json": {
       "additional_months[2023-07-01]": "assumed"
     },
@@ -366,10 +363,6 @@
       "esercizi-cinematografici-anec/other_holiday_during_absence",
       "esercizi-cinematografici-anec/sickness_hospital_exclusions"
     ],
-    "agreement/lapidei-industria.json": [
-      "lapidei-industria/apprenticeship_passthrough",
-      "lapidei-industria/daily_divisor_25"
-    ],
     "agreement/legno-arredamento-federlegno.json": [
       "legno-arredamento-federlegno/renewal_2026_ipotesi"
     ],
@@ -453,7 +446,6 @@
       "vigilanza-privata-federdat-sf/ordinary_hours_premiums"
     ],
     "limitation/engine.json": [
-      "apprenticeship_pct_undeclared_components",
       "parental_hourly_ccnl_rule",
       "sickness_cumulation_window",
       "sunday_holiday_ccnl_clause",
