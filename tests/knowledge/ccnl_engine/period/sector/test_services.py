@@ -742,8 +742,16 @@ def _stated_gaps(
     if s.ccnl == _EDIL:
         # The year scenario states worked hours but no eligible holiday count.
         expected.add((BlockerCode.MISSING_FACT, "base_salary", "paid_holiday_days"))
-    rules = load_ccnl(s.ccnl).work_rules
-    unsourced = rules is None or rules.sunday_holidays is None
+    ccnl = load_ccnl(s.ccnl)
+    rules = ccnl.work_rules
+    spec = ccnl.parameters.hourly_pay
+    # A worker paid the holidays as hours takes no Sunday quota at all.
+    by_hour = (
+        spec is not None
+        and spec.holiday_hours is not None
+        and s.category in spec.categories
+    )
+    unsourced = not by_hour and (rules is None or rules.sunday_holidays is None)
     if unsourced and any(r.period_id.month >= _OCTOBER.month for r in results):
         # 4 October and 1 November 2026 fall on a Sunday: a CCNL whose clause
         # is not sourced may pay them; a clause that leaves 4 October out

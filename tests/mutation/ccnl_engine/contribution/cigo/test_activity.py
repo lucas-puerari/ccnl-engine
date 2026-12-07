@@ -13,6 +13,7 @@ from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.contribution.cigo.activity import with_activity_cigo
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.inputs import ContributableHours
 from ccnl_engine.period.requests import PeriodCalculationRequest
 from ccnl_engine.period.services import (
     bundled_policies,
@@ -43,6 +44,7 @@ def _run(
         seniority=new_hire(),
         opening_state=PeriodState.zero(),
         category=category,
+        ordinary_hours_worked=ContributableHours(Decimal(173)),
     )
     return calculate_period(
         request, repo=bundled_repository(), resolver=bundled_policies()
@@ -50,7 +52,7 @@ def _run(
 
 
 @pytest.mark.parametrize(
-    ("slug", "level", "activity", "before", "after", "base", "delta"),
+    ("slug", "level", "activity", "before", "after", "base", "delta", "fund"),
     [
         (
             "lapidei-industria",
@@ -60,6 +62,7 @@ def _run(
             Decimal("547.15"),
             Decimal("1695.00"),
             Decimal("0.016"),
+            (Decimal(0), Decimal(0)),
         ),
         (
             "materiali-costruzione-lapidei-confapi",
@@ -69,24 +72,27 @@ def _run(
             Decimal("526.49"),
             Decimal("1631.00"),
             Decimal("0.016"),
+            (Decimal(0), Decimal(0)),
         ),
         (
             "legno-lapidei-artigianato-confartigianato",
             "AS",
             EmployerActivity.STONE_WORKING,
             Decimal("610.85"),
-            Decimal("684.47"),
+            Decimal("674.43"),
             Decimal("2231.00"),
             Decimal("0.033"),
+            (Decimal("10.04"), Decimal("3.35")),
         ),
         (
             "edilizia-artigianato-cna",
             "1",
             EmployerActivity.CONSTRUCTION,
-            Decimal("443.55"),
-            Decimal("519.69"),
-            Decimal("1620.00"),
+            Decimal("547.05"),
+            Decimal("631.96"),
+            Decimal("1998.00"),
             Decimal("0.047"),
+            (Decimal("8.99"), Decimal("3.00")),
         ),
     ],
 )
@@ -98,12 +104,19 @@ def test_operai_activity_contributions(
     after: Decimal,
     base: Decimal,
     delta: Decimal,
+    fund: tuple[Decimal, Decimal],
 ) -> None:
-    """Hand-computed CIGO: 1695 x 1.60% = 27.12; 1620 x 4.70% = 76.14.
+    """Hand-computed CIGO: 1695 x 1.60% = 27.12; 1998 x 4.70% = 93.91.
 
-    The other bases: 1631 x 1.60% = 26.10 and 2231 x 3.30% = 73.62.
-    Sector-only employer totals are 520.03, 500.39, 610.85, 443.55;
-    the activity totals are 547.15, 526.49, 684.47, 519.69.
+    The other bases: 1631 x 1.60% = 26.10 and 2231 x 3.30% = 73.62.  The
+    edile operaio of 173 hours: 1097.30 + 512.58 + 10.33 + 4.95% and 18.5% of
+    1609.88 (79.69 and 297.83) = 1997.73.  Sector-only employer totals are
+    520.03, 500.39, 610.85, 547.05.  An artisan under the CIGO leaves the
+    FSBA (D.Lgs. 148/2015 art. 10 c. 1 lett. m and o, art. 26-27): 0.45%
+    employer and 0.15% worker of the base, 2231 -> 10.04 and 3.35, 1998 ->
+    8.99 and 3.00.  The activity totals are 547.15, 526.49, 610.85 - 10.04 +
+    73.62 = 674.43, and 475.72 + 1998 x 7.82% (156.24) = 631.96, the rates
+    rounded by component (a cent off the difference).
     """
     generic = _run(slug, level, EmployerActivity.OTHER)
     selected = _run(slug, level, activity)
@@ -111,9 +124,10 @@ def test_operai_activity_contributions(
     assert selected.contribution_breakdown.employer == after
     assert (
         selected.contribution_breakdown.employee
-        == generic.contribution_breakdown.employee
+        == generic.contribution_breakdown.employee - fund[1]
     )
-    assert after - before == (base * delta).quantize(Decimal("0.01"))
+    expected = (base * delta).quantize(Decimal("0.01")) - fund[0]
+    assert abs(after - before - expected) <= Decimal("0.01")
     assert selected.contribution_breakdown.components[0].base == base
 
 
@@ -121,7 +135,8 @@ def test_operai_activity_contributions(
 def test_artisan_separate_workshop_owes_no_cigo(category: WorkerCategory) -> None:
     """On EUR 2231, covered operai add 2231 x 3.30% = EUR 73.62.
 
-    The separate workshop stays at EUR 610.85 instead of EUR 684.47.
+    They leave the FSBA (0.45%, EUR 10.04): the separate workshop stays at
+    EUR 610.85 instead of EUR 674.43.
     Office workers also stay at their sector-only rate, without 1.70% CIGO.
     """
     slug = "legno-lapidei-artigianato-confartigianato"
@@ -145,11 +160,16 @@ def test_artisan_separate_workshop_owes_no_cigo(category: WorkerCategory) -> Non
     assert all(i.code != "cigo_activity_unknown" for i in workshop.issues)
     if category is WorkerCategory.OPERAIO:
         assert workshop.contribution_breakdown.employer == Decimal("610.85")
-        assert covered.contribution_breakdown.employer == Decimal("684.47")
+        assert covered.contribution_breakdown.employer == Decimal("674.43")
 
 
 def test_office_rate_is_smaller_than_construction_operaio_rate() -> None:
-    """On 2764 taxable euros the office CIGO is 1.70%, not 4.70%."""
+    """On 2764 taxable euros the office CIGO is 1.70%, not 4.70%.
+
+    The CIGO replaces the FSBA: 695.43 - 12.44 (0.45%) + 46.99 (1.70%), the
+    contributions rounded by component: 658.11 + 2764 x 2.60% = 729.97; the
+    worker leaves the 0.15% of the FSBA, 4.15.
+    """
     generic = _run(
         "edilizia-artigianato-cna",
         "7",
@@ -163,16 +183,18 @@ def test_office_rate_is_smaller_than_construction_operaio_rate() -> None:
         WorkerCategory.IMPIEGATO,
     )
     assert generic.contribution_breakdown.employer == Decimal("695.43")
-    assert selected.contribution_breakdown.employer == Decimal("742.41")
+    assert selected.contribution_breakdown.employer == Decimal("729.97")
     assert selected.contribution_breakdown.components[2].rate == Decimal("0.0260")
-    assert (
-        selected.contribution_breakdown.employee
-        == generic.contribution_breakdown.employee
+    assert selected.contribution_breakdown.employee == (
+        generic.contribution_breakdown.employee - Decimal("4.15")
     )
 
 
 def test_apprentices_and_headcount_use_activity_cigo_only_in_non_ivs_share() -> None:
-    """At 51 staff stone adds 1.30 points to industry apprentices; office stays 2%."""
+    """At 51 staff stone adds 1.30 points to industry apprentices; office stays 2%.
+
+    The artisan office worker adds the 2% CIGO and the 0.60% CIGS above 15.
+    """
     industry = load_year_rules(2026, TaxSector.INDUSTRIA, 51)
     stone = with_activity_cigo(
         industry, TaxSector.INDUSTRIA, EmployerActivity.STONE_WORKING, 51
@@ -202,7 +224,7 @@ def test_apprentices_and_headcount_use_activity_cigo_only_in_non_ivs_share() -> 
     assert built.inps.employer_rate_by_category[
         WorkerCategory.IMPIEGATO
     ] - artisan.inps.employer_rate_by_category[WorkerCategory.IMPIEGATO] == Decimal(
-        "0.020"
+        "0.026"
     )
 
 
@@ -249,3 +271,38 @@ def test_missing_activity_only_when_cigo_clause_can_apply() -> None:
         i.code != "cigo_activity_unknown"
         for i in _run("edilizia-artigianato-cna", "1", EmployerActivity.OTHER).issues
     )
+
+
+@pytest.mark.parametrize(
+    ("headcount", "employer", "employee"),
+    [(15, Decimal("0.047"), Decimal(0)), (16, Decimal("0.053"), Decimal("0.003"))],
+    ids=["fifteen", "sixteen"],
+)
+def test_artisan_construction_owes_the_cigs_above_fifteen(
+    headcount: int, employer: Decimal, employee: Decimal
+) -> None:
+    """Art. 20 c. 3-bis and 23 c. 1-bis: 0.90%, 0.30% on the worker, past 15."""
+    artisan = load_year_rules(2026, TaxSector.ARTIGIANATO, headcount)
+    built = with_activity_cigo(
+        artisan, TaxSector.ARTIGIANATO, EmployerActivity.CONSTRUCTION, headcount
+    )
+    assert artisan.inps is not None
+    assert built.inps is not None
+    assert built.inps.employer_rate - artisan.inps.employer_rate == employer
+    assert built.inps.employee_rate - artisan.inps.employee_rate == employee
+    assert (
+        built.inps.wage_integration_employee_rate
+        - artisan.inps.wage_integration_employee_rate
+        == employee
+    )
+
+
+def test_artisan_under_the_cigo_pays_no_fsba() -> None:
+    """The FSBA is charged on the other activities only."""
+    other = _run("edilizia-artigianato-cna", "1", EmployerActivity.OTHER)
+    built = _run("edilizia-artigianato-cna", "1", EmployerActivity.CONSTRUCTION)
+    names = {c.name for c in built.contribution_breakdown.components}
+    assert "solidarity_fund_employer" in {
+        c.name for c in other.contribution_breakdown.components
+    }
+    assert "solidarity_fund_employer" not in names

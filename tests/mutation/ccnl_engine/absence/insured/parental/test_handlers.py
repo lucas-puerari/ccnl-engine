@@ -187,16 +187,18 @@ def test_optional_holiday_offsets_other_pay_and_skips_non_indemnified_days() -> 
     """May 1: 100 quota - 30 INPS - 20 ordinary top-up = 50.
 
     With a sixth-month top-up of 80%, the shortfall is 20 instead.
-    Sunday May 3, a holiday outside the span and an unindemnified May 2
-    add nothing; with no other share the May 1 shortfall is 70.
+    Without Sundays, Sunday May 3, a holiday outside the span and an
+    unindemnified May 2 add nothing; with no other share the May 1
+    shortfall is 70.
     """
     rules = load_ccnl("ced-assoced").work_rules
     assert rules is not None
     assert rules.insured_absence is not None
     maternity = rules.insured_absence.maternity
     assert maternity is not None
-    target = maternity.parental_holiday
-    assert target is not None
+    with_sundays = maternity.parental_holiday
+    assert with_sundays is not None
+    target = with_sundays.model_copy(update={"includes_sundays": False})
     may_day = date(2026, 5, 1)
     pay = MonthPay(
         MonthlyPayChain(Decimal(3000), Decimal(0), ()),
@@ -241,6 +243,22 @@ def test_optional_holiday_offsets_other_pay_and_skips_non_indemnified_days() -> 
             == expected
         )
     assert parental_holiday_units(holidays, list(rates), rates) == 1
+    assert parental_holiday_units(holidays, list(rates), rates, target) == 1
+    # CED art. 157 covers the Sundays: May 3 adds 3000/30 - 30 = 70.
+    assert parental_holiday_units(holidays, list(rates), rates, with_sundays) == 2
+    assert parental_holiday_extra(
+        with_sundays,
+        may_day,
+        date(2026, 5, 3),
+        pay,
+        Decimal(100),
+        rates,
+        [],
+        None,
+        [],
+        None,
+        holidays,
+    ) == Decimal("140.00")
 
 
 def test_ced_optional_may_holiday_is_posted_in_the_run() -> None:

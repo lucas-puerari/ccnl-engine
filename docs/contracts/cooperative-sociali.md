@@ -32,10 +32,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, inps_employer |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
-4 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+0 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -43,7 +43,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 67 verified / 47 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 73 verified / 48 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 👁 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-11-20 |
-| **Last review** | 2026-12-05 |
+| **Last review** | 2026-12-07 |
 | **Latest salary tranche** | 2025-10-01 |
 
 ## Review history
@@ -80,6 +80,7 @@ prendistato, con le seguenti progressioni: |
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base.<br>Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[1:night]: more night bands the engine cannot tell apart; bands[2:night]: work/role/rate not applicable (addette e addetti ai servizi di sorveglianza e custodia non soggetti a turni, attività esclusivamente notturna); bands[3:holiday]: the bundle already has a holiday band; bands[4:sunday]: the bundle already has a sunday band; bands[5:day_shift]: the bundle already has a day_shift band; bands[6:night_shift]: the bundle already has a night_shift band; travel: kind expenses_only applied by hand. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base.<br>Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[1:night]: more night bands the engine cannot tell apart; bands[2:night]: work/role/rate not applicable (addette e addetti ai servizi di sorveglianza e custodia non soggetti a turni, attività esclusivamente notturna); bands[3:holiday]: the bundle already has a holiday band; bands[4:sunday]: the bundle already has a sunday band; bands[5:day_shift]: the bundle already has a day_shift band; bands[6:night_shift]: the bundle already has a night_shift band; travel: kind expenses_only applied by hand. |
 | 2026-12-05 | claude-opus-5-5 (ai) | The trasferta basis from a pi proposal with its quote checked on the signed text. | corrected | The file had no travel allowance and no basis for its absence. |
+| 2026-12-07 | claude-opus-5-5 (ai) | Artt. 10, 28, 35, 47, 54-60, 71, 75, 77, 78 and 86 of the CCNL Cooperative sociali, testo completo 2025, against the rule proposals of a separate model; every quote read on the text layer of the downloaded PDF (sha256 checked), physical PDF pages. D.M. 148/2014 art. 8 and INPS circ. 27/2019 par. 6 for the detainees of L. 381/1991 art. 4 c. 3-bis. | corrected | Added the per-night allowance and the custody 10% of Art. 54.1, the pronta disponibilità of Art. 58 and the 20 EUR night of Art. 57 as standby, the ferie accrual and termination basis of Art. 60, the 4 days of ex festività, the 26 hours of the night workers, the probation and therapy rules of the sickness and the 24-month track of the titled educatore.<br>Corrected: the Art. 56 shift allowance on the hourly quota of the whole monthly pay ('quota oraria lorda'), not on the minimi only.<br>Closed by maintainer decision of 2026-12-07: inps_rate_not_reconciled (statutory rates item by item, no CUAF exemption), role_conditions_caller_stated (the role is the fact, gated by level), coop_sociali_unmodelled_elements (PTR, primo ingresso, gradualità and the fund quota have no national amount).<br>Added the 95% relief of the detainees of c. 3-bis (D.M. 148/2014 art. 8, still in force pending a new decree), the 0.30% of L. 845/1978 left out: type_b_disadvantaged_exemption closed. |
 
 ## Salary table
 
@@ -142,37 +143,13 @@ percentage: 1.00
 Destination levels: `D1`, `D2`, `D3`, `E1`, `E2`  
 percentage: 1.00
 
+**professionalizzante_educatore_titolato_24m** (type: `percentage`)  
+Destination levels: `D2`  
+percentage: 1.00
+
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! warning "cooperative-sociali/inps_rate_not_reconciled · inps_employer · impact yes · open"
-    INPS: the tax_sector terziario applies the terziario employer rates (29.31% to 30.11%), while the Ministry D.D. 30/2024 cost tables agreed by the signatories (PDF p. 186) apply 'Inps (28,03%)' to every level. Social cooperatives are classified by INPS by their activity; no primary INPS circular for their contribution set was read, so the difference is not reconciled. CLASS CHECKED 2026-10-17: the INPS Manuale di classificazione dei datori di lavoro (May 2021) gives CSC 70704 (terziario) to 87.30.00 strutture di assistenza residenziale per anziani e disabili, 88.10.00 assistenza sociale non residenziale and 88.91.00 asili nido, and 70706 (terziario) to 87.20.00: the class the file applies. RECONCILED 2026-11-09: the 28.03% of the cost tables equals the 2026 terziario rate above 15 employees (30.11333%) for an employer exempt from CUAF: NASpI 0.15 in place of 1.31 (-1.16), CUAF 0 (-0.68), maternity 0 (-0.24), the other items unchanged (28.03333%). The tables state neither the headcount nor the exemption, so the file keeps the ordinary terziario rates; a CUAF-exempt cooperative pays less than the file computes (on 2,000 EUR: 602.27 against 560.67).
-
-    **Applies when:** `inps_employer` applies.
-
-    **Remediation:** Model the CUAF exemption of an employer (with its INPS source: activity, CSC and the benefits it implies) as an employer fact, and apply the exempt composition when it is stated.
-
-!!! warning "cooperative-sociali/type_b_disadvantaged_exemption · inps_employer · impact yes · open"
-    TYPE-B COOPERATIVES: the contributions on the pay of the disadvantaged workers of c. 1 'sono ridotte a zero' (L. 381/1991 art. 4 c. 3, PDF p. 248), both shares (INPS circ. 296/1992): Employment.type_b_disadvantaged zeroes them and takes no 0.50% additional IVS from the TFR. Not modelled: the detainees and internees of c. 3-bis, whose rates are reduced by 95% under DM 24 July 2014 n. 148 (INPS circ. 27/2019) except the 0.30% of L. 845/1978, until a new decree; a run states them as ordinary workers.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Model the 95% reduction of c. 3-bis with the 0.30% left out, once the decree in force is confirmed.
-
-!!! warning "cooperative-sociali/coop_sociali_unmodelled_elements · base_salary · impact yes · open"
-    NOT MODELLED AMOUNTS: the night allowance of EUR 12.39 / 6.20 per night and the 10% of night-only custody staff (Art. 54); 15% on Sunday and holiday ordinary hours (Art. 55); the 10% shift allowance (Art. 56); the EUR 20 a night of the reperibilità in struttura (Art. 57; the 77.47 a month is a role allowance); pronta disponibilità EUR 1.55 an hour (Art. 58); the extra 1/26 of a holiday on the rest day (Art. 59) and the 4 days of ex festività (Art. 60); the 26 hours of night workers' permessi (Art. 54); the PTR (Art. 10, outside every institute); the salari di primo ingresso of type B (Art. 2 B.4); the territorial gradualità agreements (Art. 77); the EUR 10 quota d'iscrizione of Previdenza Cooperativa (Art. 86). Sickness: no integration during the prova (Art. 71, Art. 28 M) and the comporto of 12 months in three years are not inputs. Apprenticeship: the 24-month track of the educatore professionale with title (Art. 28 N.2) is not expressible by level.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Model per-night night work and in-structure availability, hourly rotating-shift, Sunday/holiday and pronta disponibilità events; leave and holiday settlement, probation-sensitive sickness, the qualified educator apprenticeship track, and the remaining named employer-specific or event-based items. Fixed ETDR, professional, in-structure monthly availability, cash-handling and temporary assignment allowances are already role-gated.
-
-!!! warning "cooperative-sociali/role_conditions_caller_stated · base_salary · impact yes · open"
-    Role allowances of the cooperative sociali: the caller states the role only when its condition holds: 'educatore_etdr' for an educatore of the servizi per l'infanzia (DM 378/2018) or socio-pedagogico (L. 205/2017 c. 597) on D1; 'medico' on F1 with five years in the cooperative sector; 'reperibilita_struttura' for the reperibilità with the duty to stay in a residential structure, as programmed by the cooperative (Art. 57); 'affiancamento_inserimento' for the months of the assignment (Art. 78). The engine does not check these conditions.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** State the conditions of each role as worker facts the engine can check.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -351,6 +328,14 @@ Each simplification below is a model limitation of the registry. An open limitat
     SENIORITY INCREMENTS: one scatto per biennio, at most 5 (Art. 80, pp. 110-111). C3 is printed 20,63 in Art. 80 but 20.66 in the D.D. 30/2024 and CNEL cost tables and in the D1 row: 20.66 kept as derived. Apprentices accrue none (Art. 28 I.5, apprentice_amount 0); the recognised seniority of a qualified ex-apprentice starts at the end of the apprenticeship (caller's SeniorityFact).
     
     APPRENTICESHIP (professionalizzante, Art. 28 L and N, PDF pp. 59-60): category A (A2) and the OSS of C2 18 months (85% / 90% at month 10); categories B and C (B, C1, C3) 24 months (85% / 90% at month 13); D and E 36 months (85% / 90% at month 19), on the minimo of the target position. A1, F and the health profiles are excluded (Art. 28 B.3).
+    
+    INPS: the tax_sector terziario applies the 2026 terziario employer rates of contribution/2026/terziario.json (29.31% to 30.11% by headcount), derived item by item from the statutes. Social cooperatives are classified by INPS by their activity: the INPS Manuale di classificazione dei datori di lavoro (May 2021) gives CSC 70704 (terziario) to 87.30.00 strutture di assistenza residenziale per anziani e disabili, 88.10.00 assistenza sociale non residenziale and 88.91.00 asili nido, and 70706 (terziario) to 87.20.00. The 'Inps (28,03%)' of the Ministry D.D. 30/2024 cost tables (PDF p. 186) equals the rate above 15 employees of an employer exempt from CUAF (NASpI 0.15 in place of 1.31, CUAF and maternità 0): the tables state neither the headcount nor the exemption, which is a benefit of the single employer, not of the CCNL. The ordinary statutory rates apply item by item, with no CUAF exemption and no employer fact for it: maintainer decision of 2026-12-07 (general criterion: INPS rates by statutory derivation item by item).
+    
+    TYPE-B COOPERATIVES: the contributions on the pay of the disadvantaged workers of c. 1 'sono ridotte a zero' (L. 381/1991 art. 4 c. 3, PDF p. 248), both shares (INPS circ. 296/1992): Employment.type_b_disadvantaged zeroes them and takes no 0.50% additional IVS from the TFR. The detainees and internees of c. 3-bis, the former patients of the ospedali psichiatrici giudiziari and the convicts admitted to external work take 95% of both shares instead: D.M. 24 luglio 2014 n. 148 art. 8 c. 1, 'sono ridotte nella misura del 95 per cento per gli anni a decorrere dal 2013 e fino all'adozione di un nuovo decreto ministeriale', no later decree found as of 2026-12-07 (copy annexed to INPS circ. 27/2019, PDF p. 7, sha256 b941c6632a8d271ee6f565cc4a54390145bbaee97e542cf378ea81b14d2d1ee2); the relief leaves out the 0.30% of L. 845/1978 art. 25 c. 4 and covers the 0.50% additional IVS (INPS circ. 27/2019 par. 6, PDF p. 5, sha256 3607a14037514c0f9512fa47f224927ac584ed4ddf02f372020615b08dd29940). Employment.type_b_detainee states it, during the detention and for the 18 or 24 months after it (art. 8 c. 2); no 0.50% is taken from the TFR, which the circular allows (maintainer decision of 2026-12-07, general criterion: worker-favourable reading).
+    
+    EVENTS, LEAVE AND SECOND-LEVEL ITEMS (2026-12-07). Art. 54 night work: EUR 12.39 a night beyond four hours up to eight, EUR 6.20 beyond two up to four, nothing up to two (NightShiftEvent with shifts and service 'oltre_4_ore' or 'da_2_a_4_ore'); the night-only custody staff not on shifts take 10% of the gross hourly pay for each hour instead (service 'custodia_notturna'); not due with the Art. 56 shift allowance (ShiftWorkEvent). Art. 55: 15% of the minimi on Sunday and holiday hours (supplement bands). Art. 56: 10% of the quota oraria lorda on every shift hour, on the hourly quota of the whole monthly pay. Art. 57: EUR 77.47 a month by role, EUR 20 a night with 7 hours of standby 00-07 (StandbyEvent kind 'night'). Art. 58: pronta disponibilità EUR 1.55 an hour on turns of 4 to 12 hours (StandbyEvent hours), the calls as overtime of Art. 53. Art. 59: the 1/26 of a holiday on the rest day and the 4 November (sunday_holidays). Art. 60: ferie of 26 days by twelfths (a fraction above 15 days counts whole), paid at 1/26 at the end of the employment, and the 4 days of ex festività (giornate_permesso). Art. 54.2: the 26 hours a year of the night workers (ROL of the role 'lavoratore_notturno'). Art. 71 and Art. 28 M: no integration during the prova (EmploymentPeriod.probation_until), comporto of 12 months in 36 with the life-saving therapy days left out. Art. 28 N.2: the educatore professionale with the specific title on D2 takes the 24-month track (Apprentice.track 'professionalizzante_educatore_titolato_24m'). No national amount, closed by maintainer decision of 2026-12-07 (general criteria): the PTR of Art. 10 is set by the territorial agreement and stated by the caller as a BonusEvent, outside the TFR as the clause wants ('non è utile ai fini del calcolo di alcun istituto di legge o contrattuale'); the salari di primo ingresso of Art. 2 B.4 have no national rate, so the minimum is paid (worker-favourable reading); the territorial gradualità of Art. 77 can only delay a tranche, so the national dates apply (worker-favourable reading; the February 2024 tranche is excluded from any slip); the EUR 10 quota d'iscrizione of Previdenza Cooperativa (Art. 86) is a one-off employer fee to the fund, neither pay nor a contribution on pay, left out (rare case).
+    
+    Role allowances of the cooperative sociali: the role code is the worker fact (Employment.roles) and the data gates each by level and date: 'educatore_etdr' on D1 only, from 1 January to 31 December 2025, for an educatore of the servizi per l'infanzia (DM 378/2018) or socio-pedagogico (L. 205/2017 c. 597) (Art. 47); 'medico' on E2 and F1 (Art. 78 pays the indennità to the profile medico, which Art. 47 places in E2 and, with five years in the cooperative sector, in F1: the five years decide the level, not the allowance); 'reperibilita_struttura' for the standby with the duty to stay in a residential structure as programmed by the cooperative (Art. 57); 'affiancamento_inserimento' for the months of the assignment (Art. 78: 'riconoscerà' read over 'potrà', the worker-favourable reading). The caller states the role only when its condition holds: maintainer decision of 2026-12-07 (general criterion: ask the caller the least possible, the role is the fact).
     
 
 ## Raw data

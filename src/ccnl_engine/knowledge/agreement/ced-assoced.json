@@ -53,7 +53,12 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~22k"
+    "workers_estimate": "~22k",
+    "inps_sectors": [
+      "terziario",
+      "industria",
+      "artigianato"
+    ]
   },
   "coverage": {
     "notes": [
@@ -100,17 +105,19 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "For paper meal vouchers establish taxable value and treatment. For Art. 180 supply the actual municipal-only monthly public-transport subscription cost and verify the employer's limited-traffic-zone address. For Art. 181 supply each non-continuous custody/transport assignment and delivered value above EUR 250; establish its wage and TFR treatment before posting. Do not recur the repealed Art. 177 April 2025 one-off."
+          "remediation": "Resolved (review of 2026-12-07). Maintainer decision of 2026-12-07 (general criterion: rare cases through the closest existing input): the amounts are facts of the employer, stated as events: a paper meal voucher as WelfareEvent for the exempt EUR 4 a day and BonusEvent for the rest; the municipal public-transport pass of art. 180 at its actual cost as WelfareEvent when the employer buys it (art. 51 c. 2 lett. d-bis TUIR), as BonusEvent when paid in cash; the art. 181 custody or transport of valuables above EUR 250 as BonusEvent of 0.1% of the delivered value. Art. 177 is not recurring.",
+          "status": "resolved"
         }
       },
       {
         "kind": "simplification",
-        "text": "INPS terziario rates reused from 2026-terziario.json (same sector as H016). Verify against annual INPS circular for exact H601 sub-sector rate.",
+        "text": "INPS SECTOR OF THE EMPLOYER: INPS classifies an employer by the activity it carries out (art. 49 L. 88/1989), not by the CCNL it applies. The Manuale di classificazione dei datori di lavoro of 2021 (annex 1 to INPS message 2185/2021) gives 62.01.00 Produzione di software CSC 10635 (industria) or 40635 (artigianato) and 63.11.11 / 63.11.19 Elaborazione elettronica di dati CSC 10635 (PDF pp. 218-219), 62.02.00 consulenza, 62.03.00 housing, 62.09 and 63.11.20 / 63.11.30 CSC 70708 (terziario, pp. 219-220). meta.inps_sectors lists terziario, industria and artigianato and EmployerProfile.inps_sector chooses; without it the run reads the terziario and has a missing_fact inps_sector blocker.",
         "capability": "inps_employer",
         "monetary_impact": "unknown",
         "limitation": {
           "variant": "terziario_inps_rates_unverified",
-          "remediation": "Verify the H601 sub-sector INPS rate against the annual INPS circular."
+          "remediation": "Resolved (review of 2026-12-07): the H601 code names the contract, not an INPS class; the employer's class comes from its activity (INPS manual of 2021, sha256 ad8704fb..., pp. 218-220), and each sector reads the statutory rates of its contribution file.",
+          "status": "resolved"
         }
       },
       {
@@ -119,7 +126,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Art. 157 (p. 102) covers holidays during compulsory and optional absence. A Sunday holiday is paid by its own quota rather than topped up; 4 October is covered from 2026 as a holiday by law (decision of 2026-11-17). Optional leave without an INPS indemnity is not topped up.",
+        "text": "Art. 157 (p. 102): every holiday of the compulsory and optional leave, Sundays included, is topped up to one daily quota; the art. 116 further quota of a listed holiday on a Sunday is paid apart; an optional-leave day INPS does not indemnify is topped up from zero; 4 October is covered from 2026 as a holiday by law (decision of 2026-11-17).",
         "capability": "maternity_leave",
         "monetary_impact": "yes",
         "limitation": {
@@ -127,12 +134,13 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Resolve the Sunday holiday's separate quota and whether unindemnified optional leave qualifies."
+          "remediation": "Resolved (review of 2026-12-07): Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): includes_sundays on the compulsory and optional leave targets; the optional leave tops up a day with INPS rate zero.",
+          "status": "resolved"
         }
       },
       {
         "kind": "simplification",
-        "text": "Art. 147 prints 75% (cento per cento) for ordinary injury integration after the waiting period. The numerical 75% is encoded; the contradictory words could indicate a 100% intended rate. Confirm with the signatories before using this target as definitive.",
+        "text": "Art. 147 prints '75% (cento per cento)' for the injury integration from the fourth day; the bundle applies 100% (worker-favourable reading of 2026-12-07).",
         "capability": "workplace_injury",
         "monetary_impact": "yes",
         "limitation": {
@@ -140,7 +148,8 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Obtain an authoritative clarification of the conflicting percentage in Art. 147."
+          "remediation": "Resolved (review of 2026-12-07): Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading), the words '(cento per cento)'; no signed rectification was found (art. 147 of 2022, p. 97; art. 87 of 2015, p. 41).",
+          "status": "resolved"
         }
       },
       {
@@ -165,7 +174,7 @@
       },
       {
         "kind": "simplification",
-        "text": "SHIFT WORK (Title XI, Art. 111): in the CED with long, very long or h24 hours, 15% of the de facto hourly quota for the hours in shifts outside the normal schedule, and an allowance of 25% of the de facto pay for a fixed night or holiday shift. Not modelled.",
+        "text": "SHIFT WORK (Title XI, art. 111): the 15% of the hourly retribuzione di fatto on the shift hours outside the normal schedule (lett. a) is paid by the day_shift and night_shift bands; the 25% of the monthly retribuzione di fatto to a worker on a fixed night and/or holiday shift (lett. b) by the TURNO_FISSO_NOTTURNO_FESTIVO allowance of the role turno_fisso_notturno_festivo.",
         "capability": "shift_work",
         "monetary_impact": "yes",
         "limitation": {
@@ -173,7 +182,8 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Model the Art. 111 shift premiums (15% of the hourly quota, 25% allowance for fixed night or holiday shifts)."
+          "remediation": "Resolved (review of 2026-12-07): the 15% bands of lett. a and the 25% role allowance of lett. b are modelled; the employer states the role of a worker assigned to a fixed night or holiday shift.",
+          "status": "resolved"
         }
       },
       {
@@ -183,7 +193,7 @@
       },
       {
         "kind": "simplification",
-        "text": "FIXED NIGHT OR HOLIDAY SHIFT (Art. 111 lett. b, PDF p. 84): 'b) per i soli lavoratori che svolgono la propria prestazione lavorativa a turno fisso notturno e/o festivo (per festivo si intendono le domeniche e le festività di cui all’articolo 116), un’indennità pari al 25% della retribuzione di fatto di cui all’articolo 168.' The engine has no fact for a worker on a fixed night or holiday shift and does not pay the 25%.",
+        "text": "SHIFT WORK (Title XI, art. 111): the 15% of the hourly retribuzione di fatto on the shift hours outside the normal schedule (lett. a) is paid by the day_shift and night_shift bands; the 25% of the monthly retribuzione di fatto to a worker on a fixed night and/or holiday shift (lett. b) by the TURNO_FISSO_NOTTURNO_FESTIVO allowance of the role turno_fisso_notturno_festivo.",
         "capability": "shift_work",
         "monetary_impact": "yes",
         "limitation": {
@@ -191,7 +201,8 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Pay 25% of the monthly retribuzione di fatto to a worker on a fixed night or holiday shift, from a fact of the employment."
+          "remediation": "Resolved (review of 2026-12-07): the 15% bands of lett. a and the 25% role allowance of lett. b are modelled; the employer states the role of a worker assigned to a fixed night or holiday shift.",
+          "status": "resolved"
         }
       }
     ]
@@ -802,7 +813,52 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "TURNO_FISSO_NOTTURNO_FESTIVO",
+          "description": "Indennità per turno fisso notturno e/o festivo: 25% della retribuzione di fatto (art. 111 lett. b)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-04-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "turno_fisso_notturno_festivo",
+          "percentage_rate": "0.25",
+          "percentage_base_allowances": [],
+          "percentage_include_seniority": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+                "title": "CCNL CED, ICT, Professioni Digitali e STP, 9 March 2022",
+                "kind": "associazione",
+                "url": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
+                "published_on": "2022-03-09",
+                "sha256": "1ee460e786c76ced31b09153adf30a99ccb59c8587b4080b5cfb7045d150661e"
+              },
+              "page": "84",
+              "section": "Art. 111 lett. b",
+              "quote": "b) per i soli lavoratori che svolgono la propria prestazione lavorativa a turno fisso notturno e/o festivo (per festivo si intendono le domeniche e le festività di cui all’articolo 116), un’indennità pari al 25% della retribuzione di fatto di cui all’articolo 168."
+            },
+            "transformation": "25% of the monthly retribuzione di fatto (art. 168: the elements of art. 167 and every other continuous element): base salary, seniority, the continuous allowances of the level and the individual elements. The worker assigned to a fixed night and/or Sunday-holiday shift in a CED of art. 107 holds the role turno_fisso_notturno_festivo; paid on top of the 15% of lett. a on the shift hours, once a month.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
+              "effective_from": "2022-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-ced-assoced-completeness"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -951,7 +1007,52 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "TURNO_FISSO_NOTTURNO_FESTIVO",
+          "description": "Indennità per turno fisso notturno e/o festivo: 25% della retribuzione di fatto (art. 111 lett. b)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-04-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "turno_fisso_notturno_festivo",
+          "percentage_rate": "0.25",
+          "percentage_base_allowances": [],
+          "percentage_include_seniority": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+                "title": "CCNL CED, ICT, Professioni Digitali e STP, 9 March 2022",
+                "kind": "associazione",
+                "url": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
+                "published_on": "2022-03-09",
+                "sha256": "1ee460e786c76ced31b09153adf30a99ccb59c8587b4080b5cfb7045d150661e"
+              },
+              "page": "84",
+              "section": "Art. 111 lett. b",
+              "quote": "b) per i soli lavoratori che svolgono la propria prestazione lavorativa a turno fisso notturno e/o festivo (per festivo si intendono le domeniche e le festività di cui all’articolo 116), un’indennità pari al 25% della retribuzione di fatto di cui all’articolo 168."
+            },
+            "transformation": "25% of the monthly retribuzione di fatto (art. 168: the elements of art. 167 and every other continuous element): base salary, seniority, the continuous allowances of the level and the individual elements. The worker assigned to a fixed night and/or Sunday-holiday shift in a CED of art. 107 holds the role turno_fisso_notturno_festivo; paid on top of the 15% of lett. a on the shift hours, once a month.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
+              "effective_from": "2022-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-ced-assoced-completeness"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1100,7 +1201,52 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "TURNO_FISSO_NOTTURNO_FESTIVO",
+          "description": "Indennità per turno fisso notturno e/o festivo: 25% della retribuzione di fatto (art. 111 lett. b)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-04-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "turno_fisso_notturno_festivo",
+          "percentage_rate": "0.25",
+          "percentage_base_allowances": [],
+          "percentage_include_seniority": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+                "title": "CCNL CED, ICT, Professioni Digitali e STP, 9 March 2022",
+                "kind": "associazione",
+                "url": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
+                "published_on": "2022-03-09",
+                "sha256": "1ee460e786c76ced31b09153adf30a99ccb59c8587b4080b5cfb7045d150661e"
+              },
+              "page": "84",
+              "section": "Art. 111 lett. b",
+              "quote": "b) per i soli lavoratori che svolgono la propria prestazione lavorativa a turno fisso notturno e/o festivo (per festivo si intendono le domeniche e le festività di cui all’articolo 116), un’indennità pari al 25% della retribuzione di fatto di cui all’articolo 168."
+            },
+            "transformation": "25% of the monthly retribuzione di fatto (art. 168: the elements of art. 167 and every other continuous element): base salary, seniority, the continuous allowances of the level and the individual elements. The worker assigned to a fixed night and/or Sunday-holiday shift in a CED of art. 107 holds the role turno_fisso_notturno_festivo; paid on top of the 15% of lett. a on the shift hours, once a month.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
+              "effective_from": "2022-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-ced-assoced-completeness"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1249,7 +1395,52 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "TURNO_FISSO_NOTTURNO_FESTIVO",
+          "description": "Indennità per turno fisso notturno e/o festivo: 25% della retribuzione di fatto (art. 111 lett. b)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-04-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "turno_fisso_notturno_festivo",
+          "percentage_rate": "0.25",
+          "percentage_base_allowances": [],
+          "percentage_include_seniority": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+                "title": "CCNL CED, ICT, Professioni Digitali e STP, 9 March 2022",
+                "kind": "associazione",
+                "url": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
+                "published_on": "2022-03-09",
+                "sha256": "1ee460e786c76ced31b09153adf30a99ccb59c8587b4080b5cfb7045d150661e"
+              },
+              "page": "84",
+              "section": "Art. 111 lett. b",
+              "quote": "b) per i soli lavoratori che svolgono la propria prestazione lavorativa a turno fisso notturno e/o festivo (per festivo si intendono le domeniche e le festività di cui all’articolo 116), un’indennità pari al 25% della retribuzione di fatto di cui all’articolo 168."
+            },
+            "transformation": "25% of the monthly retribuzione di fatto (art. 168: the elements of art. 167 and every other continuous element): base salary, seniority, the continuous allowances of the level and the individual elements. The worker assigned to a fixed night and/or Sunday-holiday shift in a CED of art. 107 holds the role turno_fisso_notturno_festivo; paid on top of the 15% of lett. a on the shift hours, once a month.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
+              "effective_from": "2022-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-ced-assoced-completeness"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1398,7 +1589,52 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "TURNO_FISSO_NOTTURNO_FESTIVO",
+          "description": "Indennità per turno fisso notturno e/o festivo: 25% della retribuzione di fatto (art. 111 lett. b)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-04-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "turno_fisso_notturno_festivo",
+          "percentage_rate": "0.25",
+          "percentage_base_allowances": [],
+          "percentage_include_seniority": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+                "title": "CCNL CED, ICT, Professioni Digitali e STP, 9 March 2022",
+                "kind": "associazione",
+                "url": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
+                "published_on": "2022-03-09",
+                "sha256": "1ee460e786c76ced31b09153adf30a99ccb59c8587b4080b5cfb7045d150661e"
+              },
+              "page": "84",
+              "section": "Art. 111 lett. b",
+              "quote": "b) per i soli lavoratori che svolgono la propria prestazione lavorativa a turno fisso notturno e/o festivo (per festivo si intendono le domeniche e le festività di cui all’articolo 116), un’indennità pari al 25% della retribuzione di fatto di cui all’articolo 168."
+            },
+            "transformation": "25% of the monthly retribuzione di fatto (art. 168: the elements of art. 167 and every other continuous element): base salary, seniority, the continuous allowances of the level and the individual elements. The worker assigned to a fixed night and/or Sunday-holiday shift in a CED of art. 107 holds the role turno_fisso_notturno_festivo; paid on top of the 15% of lett. a on the shift hours, once a month.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
+              "effective_from": "2022-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-ced-assoced-completeness"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1547,7 +1783,52 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "TURNO_FISSO_NOTTURNO_FESTIVO",
+          "description": "Indennità per turno fisso notturno e/o festivo: 25% della retribuzione di fatto (art. 111 lett. b)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-04-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "turno_fisso_notturno_festivo",
+          "percentage_rate": "0.25",
+          "percentage_base_allowances": [],
+          "percentage_include_seniority": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+                "title": "CCNL CED, ICT, Professioni Digitali e STP, 9 March 2022",
+                "kind": "associazione",
+                "url": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
+                "published_on": "2022-03-09",
+                "sha256": "1ee460e786c76ced31b09153adf30a99ccb59c8587b4080b5cfb7045d150661e"
+              },
+              "page": "84",
+              "section": "Art. 111 lett. b",
+              "quote": "b) per i soli lavoratori che svolgono la propria prestazione lavorativa a turno fisso notturno e/o festivo (per festivo si intendono le domeniche e le festività di cui all’articolo 116), un’indennità pari al 25% della retribuzione di fatto di cui all’articolo 168."
+            },
+            "transformation": "25% of the monthly retribuzione di fatto (art. 168: the elements of art. 167 and every other continuous element): base salary, seniority, the continuous allowances of the level and the individual elements. The worker assigned to a fixed night and/or Sunday-holiday shift in a CED of art. 107 holds the role turno_fisso_notturno_festivo; paid on top of the 15% of lett. a on the shift hours, once a month.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
+              "effective_from": "2022-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-ced-assoced-completeness"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1696,7 +1977,52 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "TURNO_FISSO_NOTTURNO_FESTIVO",
+          "description": "Indennità per turno fisso notturno e/o festivo: 25% della retribuzione di fatto (art. 111 lett. b)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-04-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "turno_fisso_notturno_festivo",
+          "percentage_rate": "0.25",
+          "percentage_base_allowances": [],
+          "percentage_include_seniority": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+                "title": "CCNL CED, ICT, Professioni Digitali e STP, 9 March 2022",
+                "kind": "associazione",
+                "url": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
+                "published_on": "2022-03-09",
+                "sha256": "1ee460e786c76ced31b09153adf30a99ccb59c8587b4080b5cfb7045d150661e"
+              },
+              "page": "84",
+              "section": "Art. 111 lett. b",
+              "quote": "b) per i soli lavoratori che svolgono la propria prestazione lavorativa a turno fisso notturno e/o festivo (per festivo si intendono le domeniche e le festività di cui all’articolo 116), un’indennità pari al 25% della retribuzione di fatto di cui all’articolo 168."
+            },
+            "transformation": "25% of the monthly retribuzione di fatto (art. 168: the elements of art. 167 and every other continuous element): base salary, seniority, the continuous allowances of the level and the individual elements. The worker assigned to a fixed night and/or Sunday-holiday shift in a CED of art. 107 holds the role turno_fisso_notturno_festivo; paid on top of the 15% of lett. a on the shift hours, once a month.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
+              "effective_from": "2022-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-ced-assoced-completeness"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1959,6 +2285,52 @@
               "extraction_timestamp": "2026-09-07T15:03:36",
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
+            }
+          }
+        },
+        {
+          "code": "TURNO_FISSO_NOTTURNO_FESTIVO",
+          "description": "Indennità per turno fisso notturno e/o festivo: 25% della retribuzione di fatto (art. 111 lett. b)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-04-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "turno_fisso_notturno_festivo",
+          "percentage_rate": "0.25",
+          "percentage_base_allowances": [
+            "INDENNITA_FUNZIONE"
+          ],
+          "percentage_include_seniority": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+                "title": "CCNL CED, ICT, Professioni Digitali e STP, 9 March 2022",
+                "kind": "associazione",
+                "url": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
+                "published_on": "2022-03-09",
+                "sha256": "1ee460e786c76ced31b09153adf30a99ccb59c8587b4080b5cfb7045d150661e"
+              },
+              "page": "84",
+              "section": "Art. 111 lett. b",
+              "quote": "b) per i soli lavoratori che svolgono la propria prestazione lavorativa a turno fisso notturno e/o festivo (per festivo si intendono le domeniche e le festività di cui all’articolo 116), un’indennità pari al 25% della retribuzione di fatto di cui all’articolo 168."
+            },
+            "transformation": "25% of the monthly retribuzione di fatto (art. 168: the elements of art. 167 and every other continuous element): base salary, seniority, the continuous allowances of the level and the individual elements. The worker assigned to a fixed night and/or Sunday-holiday shift in a CED of art. 107 holds the role turno_fisso_notturno_festivo; paid on top of the 15% of lett. a on the shift hours, once a month.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
+              "effective_from": "2022-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-ced-assoced-completeness"
             }
           }
         }
@@ -2227,6 +2599,52 @@
               "effective_from": "2020-01-01"
             }
           }
+        },
+        {
+          "code": "TURNO_FISSO_NOTTURNO_FESTIVO",
+          "description": "Indennità per turno fisso notturno e/o festivo: 25% della retribuzione di fatto (art. 111 lett. b)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-04-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "turno_fisso_notturno_festivo",
+          "percentage_rate": "0.25",
+          "percentage_base_allowances": [
+            "INDENNITA_FUNZIONE"
+          ],
+          "percentage_include_seniority": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "stesura-ccnl-ced-09-marzo-2022-pdf",
+                "title": "CCNL CED, ICT, Professioni Digitali e STP, 9 March 2022",
+                "kind": "associazione",
+                "url": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
+                "published_on": "2022-03-09",
+                "sha256": "1ee460e786c76ced31b09153adf30a99ccb59c8587b4080b5cfb7045d150661e"
+              },
+              "page": "84",
+              "section": "Art. 111 lett. b",
+              "quote": "b) per i soli lavoratori che svolgono la propria prestazione lavorativa a turno fisso notturno e/o festivo (per festivo si intendono le domeniche e le festività di cui all’articolo 116), un’indennità pari al 25% della retribuzione di fatto di cui all’articolo 168."
+            },
+            "transformation": "25% of the monthly retribuzione di fatto (art. 168: the elements of art. 167 and every other continuous element): base salary, seniority, the continuous allowances of the level and the individual elements. The worker assigned to a fixed night and/or Sunday-holiday shift in a CED of art. 107 holds the role turno_fisso_notturno_festivo; paid on top of the 15% of lett. a on the shift hours, once a month.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
+              "effective_from": "2022-04-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-ced-assoced-completeness"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2256,7 +2674,7 @@
     "effective_until": null,
     "source": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
     "verification_status": "unverified",
-    "source_hash": "67b0c73b283754e7b00b1f6efb2321529de26ce2c09ae021d25e228ffd0cb46d",
+    "source_hash": "d869eb273430a254fa137c447620d5d54f185d6f98770e5349ed5a9ceeab7cc5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3036,7 +3454,7 @@
               "section": "Art. 157",
               "quote": "Ai sensi della L. 1° marzo 1954, n. 90, per le festività cadenti nel periodo di assenza obbligatoria e facoltativa, la lavoratrice ha diritto ad un'indennità integrativa di quella a carico dell'INPS, da corrispondersi a carico del datore di lavoro in modo da raggiungere complessivamente il 100% (cento per cento) della quota giornaliera della retribuzione di fatto di cui all'art. 170."
             },
-            "transformation": "Top up weekday national holidays and the stated weekday patron saint day during compulsory maternity leave to 100% of daily pay, net of INPS and ordinary CCNL integration; no ordinary maternity integration is inferred. Paternity has no holiday target; optional leave has a separate holiday target. From 2026 4 October is a national holiday (L. 151/2025): the clause names the festività without a closed list, so it covers it (decision of 2026-11-17).",
+            "transformation": "Top up weekday national holidays and the stated weekday patron saint day during compulsory maternity leave to 100% of daily pay, net of INPS and ordinary CCNL integration; no ordinary maternity integration is inferred. Paternity has no holiday target; optional leave has a separate holiday target. From 2026 4 October is a national holiday (L. 151/2025): the clause names the festività without a closed list, so it covers it (decision of 2026-11-17). Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): art. 157 covers 'le festività cadenti nel periodo di assenza obbligatoria e facoltativa' without leaving out the Sundays, so a holiday on a Sunday is topped up to one daily quota (monthly pay / 26, art. 170); the further quota of art. 116 for a listed holiday on a Sunday is paid apart. An optional-leave day INPS does not indemnify (income above the limit) is topped up from zero.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -3047,7 +3465,8 @@
               "verified_by": "claude-opus-5-5"
             }
           },
-          "includes_patron_saint": true
+          "includes_patron_saint": true,
+          "includes_sundays": true
         },
         "parental_holiday": {
           "rate": "1",
@@ -3068,7 +3487,7 @@
               "section": "Art. 157",
               "quote": "Ai sensi della L. 1° marzo 1954, n. 90, per le festività cadenti nel periodo di assenza obbligatoria e facoltativa, la lavoratrice ha diritto ad un'indennità integrativa di quella a carico dell'INPS, da corrispondersi a carico del datore di lavoro in modo da raggiungere complessivamente il 100% (cento per cento) della quota giornaliera della retribuzione di fatto di cui all'art. 170."
             },
-            "transformation": "Top up an indemnified optional-leave weekday holiday to the full daily CCNL pay after the INPS benefit and any ordinary CCNL top-up; include a stated local patron day. From 2026 4 October is a national holiday (L. 151/2025): the clause names the festività without a closed list, so it covers it (decision of 2026-11-17).",
+            "transformation": "Top up an indemnified optional-leave weekday holiday to the full daily CCNL pay after the INPS benefit and any ordinary CCNL top-up; include a stated local patron day. From 2026 4 October is a national holiday (L. 151/2025): the clause names the festività without a closed list, so it covers it (decision of 2026-11-17). Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): art. 157 covers 'le festività cadenti nel periodo di assenza obbligatoria e facoltativa' without leaving out the Sundays, so a holiday on a Sunday is topped up to one daily quota (monthly pay / 26, art. 170); the further quota of art. 116 for a listed holiday on a Sunday is paid apart. An optional-leave day INPS does not indemnify (income above the limit) is topped up from zero.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -3078,7 +3497,8 @@
               "review_id": "2026-11-09-ai-ced-optional-holiday",
               "verified_by": "claude-opus-5-5"
             }
-          }
+          },
+          "includes_sundays": true
         }
       },
       "injury": {
@@ -3096,15 +3516,16 @@
             "section": "Art. 147 - Injury pay",
             "quote": "1) 60% (sessanta per cento) per i primi tre giorni (periodo di carenza);\n2) 75% (cento per cento) per i giorni dal 4° in poi della retribuzione giornaliera netta cui il lavoratore\n     avrebbe avuto diritto in caso di normale svolgimento del rapporto. Per retribuzione giornaliera si intende\n     la quota giornaliera della retribuzione di fatto di cui all'art. 168."
           },
-          "transformation": "The explicit numerical 75% is used rather than the contradictory parenthetical words (100%). The three days after the injury are paid at 60%; from offset 4 the INAIL benefit is topped up to 75% of net daily pay. The conflicting wording requires a clarification before a 100% target can be asserted.",
+          "transformation": "Art. 147 prints '75% (cento per cento)': the figure and the words disagree, and the same clause was printed so in art. 87 of the CCNL of 2015. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the words, 100%, the reading more favourable to the worker; no signed rectification was found. The three days after the injury are topped up to 60%; from offset 4 the INAIL benefit is topped up to 100% of the net daily pay.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-08T12:41:14Z",
-            "verified_at": "2026-11-08T12:41:14Z",
+            "extraction_timestamp": "2026-12-07T00:00:00Z",
+            "effective_from": "2022-04-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-07T00:00:00Z",
             "verification_status": "verified",
-            "review_id": "2026-11-08-ai-ced-assoced-injury-integration",
-            "verified_by": "claude-opus-5-5"
+            "review_id": "2026-12-07-ai-ced-assoced-completeness"
           }
         },
         "holiday": {
@@ -3140,7 +3561,7 @@
         "integration_bands": [
           {
             "day_from": 4,
-            "rate": "0.75"
+            "rate": "1"
           }
         ],
         "net_basis": true
@@ -3737,6 +4158,36 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-ced-assoced-completeness",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 147 injury integration, art. 157 holidays in maternity and optional leave, art. 111 lett. b fixed-shift allowance, title XXIII conditional allowances and the INPS sector of the employers.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
+            "sha256": "1ee460e786c76ced31b09153adf30a99ccb59c8587b4080b5cfb7045d150661e"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2021/06/Circolare_11756/Allegati/11027_Messaggio-numero-2185-del-07-06-2021_Allegato-n-1.pdf",
+            "sha256": "ad8704fbb47ccf22b7f3728a2537351294a12b2aa031a7bb2cce88121d884678"
+          }
+        ],
+        "findings": [
+          "Art. 147 integration from the fourth day read as 100% (worker-favourable).",
+          "The art. 111 lett. b 25% allowance was missing.",
+          "Software production and data processing are INPS industria (CSC 10635): the employer states its sector."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.insured_absence",
+          "levels.fixed_allowances",
+          "meta.inps_sectors",
+          "coverage.notes"
         ]
       }
     ]

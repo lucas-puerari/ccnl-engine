@@ -24,7 +24,7 @@ from ccnl_engine.contribution.zone.models import with_zone_reduction
 from ccnl_engine.employer.option.rules import check_options
 from ccnl_engine.employment.context.models import EffectiveDateContext, TemporalContext
 from ccnl_engine.errors import InvalidInputError, UnknownLevelError
-from ccnl_engine.fund.solidarity.coverage import fund_covers
+from ccnl_engine.fund.solidarity.coverage import fund_covers, outside_cigo
 from ccnl_engine.fund.solidarity.models import (
     select_solidarity_fund,
     with_solidarity_headcount,
@@ -184,6 +184,7 @@ def load_contract(
     )
     ccnl = elements.ccnl
     ccnl = select_solidarity_fund(ccnl, tctx.competence)
+    ccnl = outside_cigo(ccnl, request.employer.activity)
     ccnl = with_solidarity_headcount(ccnl, request.employer.headcount.value)
     level = ccnl.level_by_code(request.level_code)
     level = require_effective_salary(
