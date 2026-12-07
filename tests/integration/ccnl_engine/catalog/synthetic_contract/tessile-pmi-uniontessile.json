@@ -37,17 +37,17 @@
     {
       "level_code": "8",
       "as_of": "2026-01-01",
-      "expected_amount": "12.91"
+      "expected_amount": "12.9114"
     },
     {
       "level_code": "4",
       "as_of": "2026-01-01",
-      "expected_amount": "8.26"
+      "expected_amount": "8.2633"
     },
     {
       "level_code": "1",
       "as_of": "2026-01-01",
-      "expected_amount": "6.71"
+      "expected_amount": "6.7139"
     }
   ]
 }

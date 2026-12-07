@@ -41,11 +41,11 @@ def test_bundled_engine_limitations_are_path_triggered() -> None:
         "provisional_ruleset",
         "provisional_inps_ruleset",
         "parental_income_condition",
-        "parental_hourly_ccnl_rule",
         "sunday_holiday_ccnl_clause",
     }
     assert {lim.id for lim in limitations} - blocking == {
         "cassa_edile_net_without_work",
+        "parental_hourly_ccnl_rule",
         "sickness_cumulation_equity",
         "dual_apprenticeship_contributions",
         "dual_final_settlement_hours",

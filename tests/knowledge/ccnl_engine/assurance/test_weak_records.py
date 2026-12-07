@@ -46,6 +46,11 @@ from ccnl_engine.inputs import (
     WorkerCategory,
 )
 from ccnl_engine.results import BlockerCode
+from tests.integration.ccnl_engine.period.degraded import (
+    DEGRADED,
+    DegradedRepository,
+    with_assumed_seniority,
+)
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 from tests.knowledge.ccnl_engine.support import regular_period
 
@@ -65,8 +70,12 @@ def _weak(result: PeriodResult) -> set[tuple[str | None, str]]:
 
 
 def test_an_assumed_ccnl_rule_blocks_the_capability_that_reads_it() -> None:
-    """Tessile PMI Uniontessile, level 3: its seniority rule is recorded assumed."""
-    result = regular_period(ccnl_id="tessile-pmi-uniontessile", level_code="3")
+    """Level 3 of a CCNL whose seniority rule is recorded assumed."""
+    result = regular_period(
+        ccnl_id=DEGRADED,
+        level_code="3",
+        engine=PayrollEngine(repository=DegradedRepository(with_assumed_seniority)),
+    )
 
     assert ("seniority", "assumed") in _weak(result)
     assert not result.is_payable
