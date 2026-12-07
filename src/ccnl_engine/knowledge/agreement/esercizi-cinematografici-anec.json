@@ -10,7 +10,7 @@
       "reason": "Cinemas (ANEC): exhibition of films to the public.",
       "related": []
     },
-    "tax_sector": "terziario",
+    "tax_sector": "spettacolo",
     "signatories": [
       "ANEC",
       "FISTel CISL",
@@ -75,14 +75,8 @@
         "text": "Level code aliases in the PDF: monosala Q is also written 'VI Qua' in the paga table header and '6' in Tabella B. Code 'Q' (Tabella A label) is used consistently here."
       },
       {
-        "kind": "simplification",
-        "text": "SIMPLIFICATION: tax_sector=TERZIARIO. Cinema exhibition employees (esercizio cinematografico) were historically under ENPALS (now FPLS — Fondo Pensione Lavoratori dello Spettacolo dell'INPS, Art. 12 comma 6 of this CCNL). The FPLS contribution regime differs from ordinary terziario. terziario rates are used as an approximation pending a dedicated cinema-FPLS tax file. For the workers enrolled after 31 December 1995 the IVS of the FPLS is the ordinary 33% (23.81 + 9.19) up to the annual massimale (INPS, Calcolo dei contributi IVS dei lavoratori dello spettacolo, updated 5 October 2026), as charged here; approximated are the daily bands of the workers enrolled before 1996 (massimale 892 a day in 2026, solidarity 5% above it) and the non-IVS contributions. Also approximated for the fixed terms: the IDIS of 1% and the additional NASpI at 1.10% in place of 1.40% (D.Lgs. 175/2023 art. 7; INPS circ. 56/2024 pp. 3-8: every FPLS qualification of cinema exhibition staff, codes 155, 157, 202 and 205, owes it by maintainer decision of 2026-12-06), and the 120 euro daily ceiling of their sickness and maternity contributions (INPS circ. 6/2026 p. 11); the run charges a fixed term the terziario rates plus the ordinary 1.40%.",
-        "capability": "inps_employer",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "fpls_rates_approximated",
-          "remediation": "Move the CCNL to the spettacolo sector, with parameters.fpls_discontinuity admitting all fixed terms."
-        }
+        "kind": "source",
+        "text": "INPS (Art. 12 c. 6 of this CCNL, https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf, sha256 3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382, PDF p. 21: 'vengono calcolati anche i contributi e versati dal datore di lavoro al Fondo Pensione Lavoratori dello spettacolo dell'INPS'): the cinema exhibition employees are insured with the FPLS, so the CCNL reads the spettacolo sector (contribution/<year>/spettacolo.json), whose rates are derived item by item from the statutes and the INPS circulars (maintainer criterion of 2026-12-07 on INPS rates): IVS 33% (23.81 employer, 9.19 worker) up to the annual massimale for the workers enrolled after 31 December 1995, the daily massimale of 892 euro in 2026 with the 5% solidarity above it for those enrolled before 1996 (INPS circ. 6/2026 p. 10), sickness 2.22% (circ. 124/2017 p. 6) and the FIS of the employers outside the CIGO (D.Lgs. 148/2015 art. 10 lett. e names only the noleggio, distribution, development and printing of films). FPLS FIXED TERM (D.Lgs. 175/2023 art. 7; INPS circ. 56/2024 pp. 3-8): every fixed term owes the IDIS of 1% and the additional NASpI at 1.10% in place of 1.40% (parameters.fpls_discontinuity: the qualification codes of cinema exhibition staff, 155, 157, 202 and 205, are none of the excluded ones, maintainer decision of 2026-12-06), and its sickness and maternity contributions fall on the daily pay up to 120 euro in 2026 (INPS circ. 6/2026 p. 11)."
       },
       {
         "kind": "info",
@@ -101,43 +95,16 @@
         "text": "APPRENTICE SENIORITY (Art. 16, p. 25 of the CCNL 2023-2026): the seniority for the aumenti periodici runs from the conversion of the apprenticeship; no increment during it (seniority_increments.apprentice_amount 0.00)."
       },
       {
-        "kind": "simplification",
-        "text": "Art. 61: national weekday holidays and the stated weekday patron saint day during sickness, injury and compulsory maternity have a full daily-pay target. Easter Sunday and other Sunday holidays are not calculated by the weekday-only absence holiday mechanisms; optional leave and other absence treatments are not modelled.",
-        "capability": "sickness",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "other_holiday_during_absence",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Support Sunday holidays including Easter Sunday during insured absences and the remaining absence treatments. A local patron saint date must be supplied by the employer."
-        }
+        "kind": "source",
+        "text": "HOLIDAYS IN AN ABSENCE (art. 61, https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf, sha256 3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382, PDF pp. 46-47, read on the page image): the listed holidays, Easter Sunday and the local patron included, are paid 'per intero' also in ferie, permessi, parental leave, congedo matrimoniale, justified absences, reduced hours, suspensions and on a Sunday (lett. a-e); in a sickness, injury or maternity the employer tops the insurer up 'fino a raggiungere l'intera retribuzione giornaliera'. The engine pays: a weekday holiday in a sickness, injury or maternity up to the full daily pay (sickness_rules.holiday, insured_absence.injury.holiday and maternity.holiday), and in a parental leave the same (maternity.parental_holiday); a holiday on a Sunday, Easter Sunday included, by one further daily quota whatever the absence of the day (work_rules.sunday_holidays, maintainer decision of 2026-12-07, general criterion: worker-favourable reading); in an unpaid absence the deduction counts only the working days the caller states (AbsenceEvent.working_days), which a holiday is not, so the holiday stays paid in the monthly pay. Ferie, permessi and the congedo matrimoniale are paid days already."
       },
       {
-        "kind": "simplification",
-        "text": "SICKNESS (Art. 64): stated hospital stays, including day hospital, are excluded from the comporto and pay counts. Life-saving therapies, recurring certified treatments and continuous absences exceeding a month due to serious illness (up to 90 days) are not excluded. From day 181 the CCNL pays 50% of its own integration, but the engine reads this as 50% of pay: a day INPS still indemnifies in a new year is paid only the INPS share.",
-        "capability": "sickness",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "sickness_hospital_exclusions",
-          "applies_when": {
-            "trigger": "run"
-          },
-          "remediation": "Exclude documented life-saving therapies, certified recurring treatments and qualifying continuous serious-illness absences from both counts; obtain hospital-stay facts when unstated, and pay half of the employer integration after day 180."
-        }
+        "kind": "source",
+        "text": "SICKNESS (art. 64, https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf, sha256 3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382, PDF p. 50, read on the page image): the employer tops the INPS indemnity up to 100% of the normal net pay for 180 days 'ed il 50% della integrazione datoriale per la seconda metà del periodo stesso (da 181 gg. a 360 gg.)', over the absences of the 36 months before each new episode: from day 181 the employer pays half of the gap between the INPS indemnity and the full pay (sickness_rules.rate_of_integration), so a day INPS no longer indemnifies is paid at half the pay. Both counts leave out the hospital stays and day hospital, the life-saving therapies, the recurring treatments in a hospital and the grave illnesses certified by a hospital (SicknessEpisode.excluded_comporto_days), and up to 90 days the continuous absences of more than a month for a grave pathology (SicknessEpisode.serious_illness), cumulation.excluded_from_counts; maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): a long episode is left out from its first day, and the certified grave illness of the second paragraph without the cap."
       },
       {
-        "kind": "simplification",
-        "text": "ORDINARY HOURS OVER 8 A DAY (Art. 60 c. 7, PDF p. 46): night work over 8 hours a day is paid 40%, work on the rest day 100% and on the festività of art. 61 65%, when the hours are not overtime. The request does not state the ordinary hours of a day beyond 8: the engine prices them at the rates up to 8 hours (20%, 80%, 55%).",
-        "capability": "night_work",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "ordinary_hours_over_eight",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Price the ordinary hours past the 8th of a day at 40% (night), 100% (rest day) and 65% (festività of art. 61), from a fact on the daily hours of the event."
-        }
+        "kind": "source",
+        "text": "ORDINARY HOURS OVER 8 A DAY (art. 60, https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf, sha256 3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382, PDF p. 46, read on the page image): night work 20% up to 8 hours a day and 40% beyond, festivo (the weekly rest day) 80% and 100%, the festività of art. 61 55% and 65%, 'non cumulabili, intendendosi che la maggiore assorbe la minore'. The hours up to the 8th of the day are an event without a service, those beyond it an event of service beyond_8 (NightShiftEvent.service, HolidayWorkEvent.service), which takes the bands U_NIGHT_BEYOND_8, U_REST_DAY_BEYOND_8 and U_HOLIDAY_BEYOND_8."
       }
     ]
   },
@@ -454,6 +421,105 @@
         "checked": [
           "coverage.notes.fpls_rates_approximated"
         ]
+      },
+      {
+        "id": "2026-12-07-ai-esercizi-cinematografici-anec-fpls",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "outcome": "corrected",
+        "independence": "separate_model",
+        "scope": "Art. 12 c. 6 (FPLS) against the signed text, and the spettacolo sector rates and the fixed-term regime of INPS circ. 56/2024.",
+        "sources": [
+          {
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
+            "sha256": "3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2024/04/Circolare_14543/Allegati/14889_Circolare-numero-56-del-08-04-2024.pdf",
+            "sha256": "05736c2520ed94195c8b3b9061112e0ffa7a8e1f1c43db2d58939a9e13622f2d"
+          }
+        ],
+        "findings": [
+          "The CCNL read the terziario rates: it now reads the spettacolo sector, with the IDIS and the 1.10% NASpI of every fixed term.",
+          "INPS (Art. 12 c. 6 of this CCNL, https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf, sha256 3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382, PDF p. 21: 'vengono calcolati anche i contributi e versati dal datore di lavoro al Fondo Pensione Lavoratori dello spettacolo dell'INPS'): the cinema exhibition employees are insured with the FPLS, so the CCNL reads the spettacolo sector (contribution/<year>/spettacolo.json), whose rates are derived item by item from the statutes and the INPS circulars (maintainer criterion of 2026-12-07 on INPS rates): IVS 33% (23.81 employer, 9.19 worker) up to the annual massimale for the workers enrolled after 31 December 1995, the daily massimale of 892 euro in 2026 with the 5% solidarity above it for those enrolled before 1996 (INPS circ. 6/2026 p. 10), sickness 2.22% (circ. 124/2017 p. 6) and the FIS of the employers outside the CIGO (D.Lgs. 148/2015 art. 10 lett. e names only the noleggio, distribution, development and printing of films). FPLS FIXED TERM (D.Lgs. 175/2023 art. 7; INPS circ. 56/2024 pp. 3-8): every fixed term owes the IDIS of 1% and the additional NASpI at 1.10% in place of 1.40% (parameters.fpls_discontinuity: the qualification codes of cinema exhibition staff, 155, 157, 202 and 205, are none of the excluded ones, maintainer decision of 2026-12-06), and its sickness and maternity contributions fall on the daily pay up to 120 euro in 2026 (INPS circ. 6/2026 p. 11)."
+        ],
+        "checked": [
+          "meta.tax_sector",
+          "parameters.fpls_discontinuity",
+          "coverage.notes.fpls_rates_approximated"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-esercizi-cinematografici-anec-holidays-in-absence",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "outcome": "corrected",
+        "independence": "separate_model",
+        "scope": "Art. 61 (festività in an absence) against the page image.",
+        "sources": [
+          {
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
+            "sha256": "3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382"
+          }
+        ],
+        "findings": [
+          "Easter Sunday was not paid and the holidays of a parental leave were not topped up.",
+          "HOLIDAYS IN AN ABSENCE (art. 61, https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf, sha256 3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382, PDF pp. 46-47, read on the page image): the listed holidays, Easter Sunday and the local patron included, are paid 'per intero' also in ferie, permessi, parental leave, congedo matrimoniale, justified absences, reduced hours, suspensions and on a Sunday (lett. a-e); in a sickness, injury or maternity the employer tops the insurer up 'fino a raggiungere l'intera retribuzione giornaliera'. The engine pays: a weekday holiday in a sickness, injury or maternity up to the full daily pay (sickness_rules.holiday, insured_absence.injury.holiday and maternity.holiday), and in a parental leave the same (maternity.parental_holiday); a holiday on a Sunday, Easter Sunday included, by one further daily quota whatever the absence of the day (work_rules.sunday_holidays, maintainer decision of 2026-12-07, general criterion: worker-favourable reading); in an unpaid absence the deduction counts only the working days the caller states (AbsenceEvent.working_days), which a holiday is not, so the holiday stays paid in the monthly pay. Ferie, permessi and the congedo matrimoniale are paid days already."
+        ],
+        "checked": [
+          "work_rules.sunday_holidays",
+          "work_rules.insured_absence.maternity.parental_holiday",
+          "coverage.notes.other_holiday_during_absence"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-esercizi-cinematografici-anec-sickness-counts",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "outcome": "corrected",
+        "independence": "separate_model",
+        "scope": "Art. 64 (sickness) against the page image.",
+        "sources": [
+          {
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
+            "sha256": "3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382"
+          }
+        ],
+        "findings": [
+          "From day 181 the engine paid 50% of the pay, not of the integration, and counted the therapy days and the long grave illnesses.",
+          "SICKNESS (art. 64, https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf, sha256 3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382, PDF p. 50, read on the page image): the employer tops the INPS indemnity up to 100% of the normal net pay for 180 days 'ed il 50% della integrazione datoriale per la seconda metà del periodo stesso (da 181 gg. a 360 gg.)', over the absences of the 36 months before each new episode: from day 181 the employer pays half of the gap between the INPS indemnity and the full pay (sickness_rules.rate_of_integration), so a day INPS no longer indemnifies is paid at half the pay. Both counts leave out the hospital stays and day hospital, the life-saving therapies, the recurring treatments in a hospital and the grave illnesses certified by a hospital (SicknessEpisode.excluded_comporto_days), and up to 90 days the continuous absences of more than a month for a grave pathology (SicknessEpisode.serious_illness), cumulation.excluded_from_counts; maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): a long episode is left out from its first day, and the certified grave illness of the second paragraph without the cap."
+        ],
+        "checked": [
+          "work_rules.sickness_rules.rate_of_integration",
+          "work_rules.sickness_rules.cumulation.excluded_from_counts",
+          "coverage.notes.sickness_hospital_exclusions"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-esercizi-cinematografici-anec-beyond-eight",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "outcome": "corrected",
+        "independence": "separate_model",
+        "scope": "Art. 60 (supplements beyond 8 hours a day) against the page image.",
+        "sources": [
+          {
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
+            "sha256": "3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382"
+          }
+        ],
+        "findings": [
+          "The ordinary hours past the 8th of a day were priced at the rates up to the 8th.",
+          "ORDINARY HOURS OVER 8 A DAY (art. 60, https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf, sha256 3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382, PDF p. 46, read on the page image): night work 20% up to 8 hours a day and 40% beyond, festivo (the weekly rest day) 80% and 100%, the festività of art. 61 55% and 65%, 'non cumulabili, intendendosi che la maggiore assorbe la minore'. The hours up to the 8th of the day are an event without a service, those beyond it an event of service beyond_8 (NightShiftEvent.service, HolidayWorkEvent.service), which takes the bands U_NIGHT_BEYOND_8, U_REST_DAY_BEYOND_8 and U_HOLIDAY_BEYOND_8."
+        ],
+        "checked": [
+          "work_rules.time_supplements.supplement_bands",
+          "coverage.notes.ordinary_hours_over_eight"
+        ]
       }
     ]
   },
@@ -755,7 +821,38 @@
           "note": "Read from the PDF the url serves (sha256 3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382, the ruleset records an earlier hash of the same url), text layer. The Byblos Scheda 'I destinatari e i contributi' in force from 25/09/2026 (https://www.fondobyblos.it/cms/resource/open/1234/202609-sezione-i-scheda-i-destinatari-e-contributi-def.pdf, sha256 4d60e5c0111f822c7ce37dd24fa2032fbfb4b64289f227df34dd38e04a0db58a) lists Esercizi cinematografici at 1% worker and 1% employer. No human review recorded."
         }
       }
-    ]
+    ],
+    "fpls_discontinuity": {
+      "all_fixed_terms": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "inps-circolare-56-2024",
+            "title": "INPS Circolare n. 56 dell'8 aprile 2024",
+            "kind": "inps_circolare",
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2024/04/Circolare_14543/Allegati/14889_Circolare-numero-56-del-08-04-2024.pdf",
+            "published_on": "2024-04-08",
+            "sha256": "05736c2520ed94195c8b3b9061112e0ffa7a8e1f1c43db2d58939a9e13622f2d"
+          },
+          "page": "8",
+          "section": "par. 3, Istruzioni operative, lett. A",
+          "quote": "lavoratori con contratto di lavoro subordinato a tempo determinato ad eccezione dei casi in cui vengono valorizzati i seguenti codici qualifica: “154”, “211”, “212”, “215”, “216”, “217”, “218”, “219”, “235”, “236”, “237”, “238”, “791”, “772”, “773”, “774”, “795”, “762”, “797”"
+        },
+        "transformation": "Maintainer decision of 2026-12-06 (reading of the circular's code list): every fixed term of the cinema exhibition staff owes the IDIS 1% and the 1.10% additional NASpI. The excluded codes are those of racecourses, gaming and betting halls, sport facilities and clubs and the sportsmen (INPS circ. 83/2016 all. 1, pp. 5-6); the FPLS qualifications of the cinema exhibition staff (155, 157, 202 and 205) are none of them.",
+        "note": "Codes from INPS circ. 83/2016 all. 1 (https://servizi2.inps.it/CircolariZIP/Circolare%20numero%2083%20del%2020-05-2016_Allegato%20n%201.pdf, sha256 00027cbd1aeead783c5b81bfbdec4e7ca9da4552d9dc46f9a9684f897769cfcf, pp. 3-6). The D.M. 25 July 2023 (GU 234/2023, PDF p. 20) does not name the generic operai of code 205; the maintainer follows the circular's operational list, which does not exclude them.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T10:00:00Z",
+          "effective_from": "2025-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T10:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-esercizi-cinematografici-anec-fpls"
+        }
+      }
+    }
   },
   "apprenticeship": [
     {
@@ -3050,7 +3147,7 @@
     "effective_until": null,
     "source": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "dfc76b4acfd2d2419a205ac66e4055f3c9c3814a5aefe803a1fcee6c79fa83ec",
+    "source_hash": "2aa79447b7c78fb00361b52653c30e0e21609223c62ad16e45050f81f647a457",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3272,6 +3369,47 @@
           }
         },
         {
+          "code": "U_NIGHT_BEYOND_8",
+          "description": "Lavoro notturno ordinario oltre le 8 ore giornaliere.",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "service": "beyond_8",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-esercizi-cinematografici-2023-2026",
+                "title": "CCNL Esercizi Cinematografici (ANEC) 2023-2026",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
+                "sha256": "3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382"
+              },
+              "page": "46",
+              "section": "Art. 60 - Lavoro straordinario, notturno e festivo",
+              "quote": "d) lavoro notturno oltre le 8 ore giornaliere 40%"
+            },
+            "transformation": "The ordinary hours past the 8th of the day are stated as an event of service beyond_8; the hours up to the 8th as an event without a service. 'Le maggiorazioni suddette non sono cumulabili, intendendosi che la maggiore assorbe la minore': each hour takes one band.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T10:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T10:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-esercizi-cinematografici-anec-beyond-eight"
+            }
+          }
+        },
+        {
           "code": "U_HOLIDAY_1",
           "description": "Festività elencate nell'art. 61, fino a 8 ore giornaliere, anche se coincidenti con il riposo settimanale.",
           "work": "holiday",
@@ -3313,6 +3451,47 @@
           }
         },
         {
+          "code": "U_HOLIDAY_BEYOND_8",
+          "description": "Festività elencate nell'art. 61, oltre le 8 ore giornaliere.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "0.65"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "service": "beyond_8",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-esercizi-cinematografici-2023-2026",
+                "title": "CCNL Esercizi Cinematografici (ANEC) 2023-2026",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
+                "sha256": "3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382"
+              },
+              "page": "46",
+              "section": "Art. 60 - Lavoro straordinario, notturno e festivo",
+              "quote": "h) lavoro festivo compiuto nelle giornate di cui all'art. 61 oltre le 8 ore giornaliere 65%"
+            },
+            "transformation": "The ordinary hours past the 8th of the day are stated as an event of service beyond_8; the hours up to the 8th as an event without a service. 'Le maggiorazioni suddette non sono cumulabili, intendendosi che la maggiore assorbe la minore': each hour takes one band.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T10:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T10:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-esercizi-cinematografici-anec-beyond-eight"
+            }
+          }
+        },
+        {
           "code": "U_REST_DAY_2",
           "description": "Lavoro nel giorno di riposo settimanale, fino a 8 ore giornaliere, se non coincide con una festività dell'art. 61.",
           "work": "rest_day",
@@ -3350,6 +3529,47 @@
               "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-04-ai-esercizi-cinematografici-anec-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_REST_DAY_BEYOND_8",
+          "description": "Lavoro nel giorno di riposo settimanale, oltre le 8 ore giornaliere.",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "1.00"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "service": "beyond_8",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-esercizi-cinematografici-2023-2026",
+                "title": "CCNL Esercizi Cinematografici (ANEC) 2023-2026",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
+                "sha256": "3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382"
+              },
+              "page": "46",
+              "section": "Art. 60 - Lavoro straordinario, notturno e festivo",
+              "quote": "f) lavoro festivo oltre le 8 ore giornaliere 100%"
+            },
+            "transformation": "The ordinary hours past the 8th of the day are stated as an event of service beyond_8; the hours up to the 8th as an event without a service. 'Le maggiorazioni suddette non sono cumulabili, intendendosi che la maggiore assorbe la minore': each hour takes one band.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T10:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T10:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-esercizi-cinematografici-anec-beyond-eight"
             }
           }
         },
@@ -3481,11 +3701,42 @@
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
       "net_basis": true,
+      "rate_of_integration": true,
       "cumulation": {
         "window_years": 3,
         "reset_after_days": null,
         "reduced_integration_rate": "0.50",
         "hospital_excluded_from_counts": true,
+        "excluded_from_counts": {
+          "therapy_days": true,
+          "serious_after_days": 30,
+          "serious_max_days": 90,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-esercizi-cinematografici-2023-2026",
+                "title": "CCNL Esercizi Cinematografici (ANEC) 2023-2026",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
+                "sha256": "3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382"
+              },
+              "page": "50",
+              "section": "Art. 64 - Trattamento di malattia ed infortunio non sul lavoro",
+              "quote": "Nel computo del limite della conservazione del posto e del trattamento economico come sopra definiti non saranno conteggiate: - le assenze dovute a ricovero ospedaliero, compreso il day hospital; - le terapie salvavita; - i periodi di assenza continuativa superiori ad un mese dovuti a gravi patologie, entro il limite complessivo di 90 giorni. Agli effetti di cui ai precedenti due commi, non verranno considerate le assenze dovute a ricovero ospedaliero ed a trattamenti terapeutici ricorrenti connessi alle fattispecie di cui al precedente 10° comma, fruiti presso enti ospedalieri e risultanti da apposita certificazione e a gravi e documentate malattie certificate dagli enti ospedalieri."
+            },
+            "transformation": "Both counts leave out the hospital stays (hospital_excluded_from_counts), the stated therapy days (SicknessEpisode.excluded_comporto_days: the life-saving therapies, the recurring treatments in a hospital and the absences for a grave illness certified by a hospital, which the second paragraph leaves out without a cap) and, up to 90 days over the 36 months, the days of an episode of a grave pathology (SicknessEpisode.serious_illness) longer than a month (30 days), the earliest first. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the whole long episode from its first day, and the certified grave illness apart from the cap.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T10:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T10:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-esercizi-cinematografici-anec-sickness-counts"
+            }
+          }
+        },
         "bands": [
           {
             "seniority_months_from": 0,
@@ -3824,6 +4075,38 @@
               "verified_by": "claude-opus-5-5"
             }
           }
+        },
+        "parental_holiday": {
+          "rate": "1",
+          "excluded_days": [
+            "10-04"
+          ],
+          "includes_patron_saint": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "anec-holiday-2025",
+                "title": "CCNL Esercizi Cinematografici 2023-2026",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
+                "sha256": "3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382"
+              },
+              "page": "47",
+              "section": "Art. 61 - Festività, lett. a",
+              "quote": "Il trattamento economico innanzi precisato sarà corrisposto per intero al lavoratore, anche se risulti assente dal lavoro per i seguenti motivi: a) ferie, permessi, periodo di assenza facoltativa seguente al puerperio, congedo matrimoniale e assenze per giustificati motivi;"
+            },
+            "transformation": "A weekday holiday of art. 61 in a parental leave is paid in full: the employer tops the INPS indemnity of the day up to the whole daily pay, the measure the same article sets for the holidays of the insured absences ('fino a raggiungere l'intera retribuzione giornaliera'). 4 October is not in the list; a Sunday holiday is paid by the Sunday quota.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T10:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T10:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-esercizi-cinematografici-anec-holidays-in-absence"
+            }
+          }
         }
       },
       "injury": {
@@ -3969,6 +4252,7 @@
       "holidays": [
         "01-01",
         "01-06",
+        "easter",
         "easter_monday",
         "04-25",
         "05-01",
@@ -3981,26 +4265,28 @@
         "patron"
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "esercizi-cinematografici-anec-g211-2016",
-            "title": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/97749",
+            "document_id": "anec-holiday-2025",
+            "title": "CCNL Esercizi Cinematografici 2023-2026",
             "kind": "associazione",
-            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/97749",
-            "sha256": "cb48b8e8f9e6aac03f14b6abfba1068757a6f916a47ebfa9f05b49b9c6eb7ddd"
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
+            "sha256": "3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382"
           },
-          "page": "41",
-          "section": "Art. 58 - Festività, lett. e)",
-          "quote": "Sono giorni festivi: il primo giorno dell'anno [...] Il trattamento economico innanzi precisato sarà corrisposto per intero al lavoratore, anche se risulti assente dal lavoro per i seguenti motivi: [...] e) sospensione dal lavoro dovuta a coincidenza della festività con la domenica o altro giorno festivo considerato tale dal contratto collettivo."
+          "page": "46-47",
+          "section": "Art. 61 - Festività",
+          "quote": "il giorno di Pasqua [...] Il trattamento economico innanzi precisato sarà corrisposto per intero al lavoratore, anche se risulti assente dal lavoro per i seguenti motivi: [...] e) sospensione dal lavoro dovuta a coincidenza della festività con la domenica o altro giorno festivo considerato tale dal contratto collettivo."
         },
-        "transformation": "Every holiday of the closed list of art. 58 falling on a Sunday is paid 'per intero': one further daily quota (maintainer decision of 2026-12-05). 29 June counts only in the Comune di Roma and is left out; 4 October is not in the closed list.",
+        "transformation": "Every holiday of the closed list of art. 61 falling on a Sunday is paid 'per intero': one further daily quota (maintainer decision of 2026-12-05), Easter Sunday included since 'il giorno di Pasqua' is in the list (maintainer decision of 2026-12-07, general criterion: worker-favourable reading). The quota is due whatever the absence of the day, so a Sunday holiday in a sickness, an injury or a maternity reaches the full daily pay. 29 June counts only in the Comune di Roma and is left out; 4 October is not in the closed list.",
         "extraction": {
           "method": "ai",
-          "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-12-05T00:00:00Z",
-          "effective_from": "2016-06-15",
-          "verification_status": "verified"
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T10:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T10:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-esercizi-cinematografici-anec-holidays-in-absence"
         }
       }
     }

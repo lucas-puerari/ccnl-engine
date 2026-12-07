@@ -29,6 +29,7 @@ from functools import cached_property
 from typing import TYPE_CHECKING
 
 from ccnl_engine.sickness.cumulation import limits as lim
+from ccnl_engine.sickness.cumulation.exclusions import excluded_days
 from ccnl_engine.sickness.cumulation.worker import ShortAbsence, SicknessWorker
 from ccnl_engine.sickness.window.rules import months_after, window_start
 
@@ -216,6 +217,12 @@ class CumulativeTreatment:
         days = lim.counter(self.cumulation, self.worker)
         episodes = [e for e in (*self.earlier, self.episode) if self._counted(e)]
         sick = sum(days(*s) for e in episodes if (s := e.within(first, day)))
+        other = self.cumulation.excluded_from_counts
+        if other is not None:
+            hospital = self.cumulation.hospital_excluded_from_counts
+            return sick - excluded_days(
+                episodes, first, day, hospital=hospital, other=other
+            )
         return sick - lim.counted_out(self.cumulation, episodes, first, day, days)
 
     def comporto_count(self, day: date) -> int:

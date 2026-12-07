@@ -354,12 +354,6 @@
       "edilizia-pmi-confapi-aniem/sickness_pay_bands",
       "edilizia-pmi-confapi-aniem/territorial_sector_allowance"
     ],
-    "agreement/esercizi-cinematografici-anec.json": [
-      "esercizi-cinematografici-anec/fpls_rates_approximated",
-      "esercizi-cinematografici-anec/ordinary_hours_over_eight",
-      "esercizi-cinematografici-anec/other_holiday_during_absence",
-      "esercizi-cinematografici-anec/sickness_hospital_exclusions"
-    ],
     "agreement/marittimi-industria-armatoriale.json": [
       "marittimi-industria-armatoriale/una_tantum_2024_2025"
     ],

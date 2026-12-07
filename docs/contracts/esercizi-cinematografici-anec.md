@@ -5,7 +5,7 @@
 | **CNEL code** | `G211` |
 | **Sector** | cinema |
 | **Family** | `spettacolo-media` |
-| **Tax sector** | `terziario` |
+| **Tax sector** | `spettacolo` |
 | **Last renewal** | 2025-10-16 |
 | **Workers (est.)** | ~6k |
 | **Ruleset version** | `2026.2` |
@@ -29,10 +29,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | inps_employer, night_work, sickness |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
-4 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+0 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -40,7 +40,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 66 verified / 10 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 69 verified / 10 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -49,7 +49,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-10-16 |
-| **Last review** | 2026-12-06 |
+| **Last review** | 2026-12-07 |
 | **Latest salary tranche** | 2026-01-01 |
 
 ## Review history
@@ -70,6 +70,10 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: sickness_net_basis. | corrected | The net pay the sickness integration refers to is read as the gross daily quota with the INPS indemnity grossed up by the worker's INPS rate, IRPEF left out (maintainer decision of 2026-12-05). |
 | 2026-12-05 | claude-opus-5-5 (ai) | Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent). | corrected | Applied: work_rules.sunday_holidays. |
 | 2026-12-06 | claude-opus-5-5 (ai) | FPLS fixed terms of cinema exhibition: IDIS, additional NASpI and the sickness and maternity ceiling. | corrected | The CCNL stays on the terziario approximation: the fixed-term IDIS 1%, the 1.10% additional NASpI and the 120 euro daily ceiling are named in the open limitation fpls_rates_approximated. |
+| 2026-12-07 | claude-opus-5-5 (ai) | Art. 12 c. 6 (FPLS) against the signed text, and the spettacolo sector rates and the fixed-term regime of INPS circ. 56/2024. | corrected | The CCNL read the terziario rates: it now reads the spettacolo sector, with the IDIS and the 1.10% NASpI of every fixed term.<br>INPS (Art. 12 c. 6 of this CCNL, https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf, sha256 3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382, PDF p. 21: 'vengono calcolati anche i contributi e versati dal datore di lavoro al Fondo Pensione Lavoratori dello spettacolo dell'INPS'): the cinema exhibition employees are insured with the FPLS, so the CCNL reads the spettacolo sector (contribution/<year>/spettacolo.json), whose rates are derived item by item from the statutes and the INPS circulars (maintainer criterion of 2026-12-07 on INPS rates): IVS 33% (23.81 employer, 9.19 worker) up to the annual massimale for the workers enrolled after 31 December 1995, the daily massimale of 892 euro in 2026 with the 5% solidarity above it for those enrolled before 1996 (INPS circ. 6/2026 p. 10), sickness 2.22% (circ. 124/2017 p. 6) and the FIS of the employers outside the CIGO (D.Lgs. 148/2015 art. 10 lett. e names only the noleggio, distribution, development and printing of films). FPLS FIXED TERM (D.Lgs. 175/2023 art. 7; INPS circ. 56/2024 pp. 3-8): every fixed term owes the IDIS of 1% and the additional NASpI at 1.10% in place of 1.40% (parameters.fpls_discontinuity: the qualification codes of cinema exhibition staff, 155, 157, 202 and 205, are none of the excluded ones, maintainer decision of 2026-12-06), and its sickness and maternity contributions fall on the daily pay up to 120 euro in 2026 (INPS circ. 6/2026 p. 11). |
+| 2026-12-07 | claude-opus-5-5 (ai) | Art. 61 (festività in an absence) against the page image. | corrected | Easter Sunday was not paid and the holidays of a parental leave were not topped up.<br>HOLIDAYS IN AN ABSENCE (art. 61, https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf, sha256 3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382, PDF pp. 46-47, read on the page image): the listed holidays, Easter Sunday and the local patron included, are paid 'per intero' also in ferie, permessi, parental leave, congedo matrimoniale, justified absences, reduced hours, suspensions and on a Sunday (lett. a-e); in a sickness, injury or maternity the employer tops the insurer up 'fino a raggiungere l'intera retribuzione giornaliera'. The engine pays: a weekday holiday in a sickness, injury or maternity up to the full daily pay (sickness_rules.holiday, insured_absence.injury.holiday and maternity.holiday), and in a parental leave the same (maternity.parental_holiday); a holiday on a Sunday, Easter Sunday included, by one further daily quota whatever the absence of the day (work_rules.sunday_holidays, maintainer decision of 2026-12-07, general criterion: worker-favourable reading); in an unpaid absence the deduction counts only the working days the caller states (AbsenceEvent.working_days), which a holiday is not, so the holiday stays paid in the monthly pay. Ferie, permessi and the congedo matrimoniale are paid days already. |
+| 2026-12-07 | claude-opus-5-5 (ai) | Art. 64 (sickness) against the page image. | corrected | From day 181 the engine paid 50% of the pay, not of the integration, and counted the therapy days and the long grave illnesses.<br>SICKNESS (art. 64, https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf, sha256 3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382, PDF p. 50, read on the page image): the employer tops the INPS indemnity up to 100% of the normal net pay for 180 days 'ed il 50% della integrazione datoriale per la seconda metà del periodo stesso (da 181 gg. a 360 gg.)', over the absences of the 36 months before each new episode: from day 181 the employer pays half of the gap between the INPS indemnity and the full pay (sickness_rules.rate_of_integration), so a day INPS no longer indemnifies is paid at half the pay. Both counts leave out the hospital stays and day hospital, the life-saving therapies, the recurring treatments in a hospital and the grave illnesses certified by a hospital (SicknessEpisode.excluded_comporto_days), and up to 90 days the continuous absences of more than a month for a grave pathology (SicknessEpisode.serious_illness), cumulation.excluded_from_counts; maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): a long episode is left out from its first day, and the certified grave illness of the second paragraph without the cap. |
+| 2026-12-07 | claude-opus-5-5 (ai) | Art. 60 (supplements beyond 8 hours a day) against the page image. | corrected | The ordinary hours past the 8th of a day were priced at the rates up to the 8th.<br>ORDINARY HOURS OVER 8 A DAY (art. 60, https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf, sha256 3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382, PDF p. 46, read on the page image): night work 20% up to 8 hours a day and 40% beyond, festivo (the weekly rest day) 80% and 100%, the festività of art. 61 55% and 65%, 'non cumulabili, intendendosi che la maggiore assorbe la minore'. The hours up to the 8th of the day are an event without a service, those beyond it an event of service beyond_8 (NightShiftEvent.service, HolidayWorkEvent.service), which takes the bands U_NIGHT_BEYOND_8, U_REST_DAY_BEYOND_8 and U_HOLIDAY_BEYOND_8. |
 
 ## Salary table
 
@@ -125,34 +129,6 @@ percentage: 0.90
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! warning "esercizi-cinematografici-anec/fpls_rates_approximated · inps_employer · impact unknown · open"
-    SIMPLIFICATION: tax_sector=TERZIARIO. Cinema exhibition employees (esercizio cinematografico) were historically under ENPALS (now FPLS — Fondo Pensione Lavoratori dello Spettacolo dell'INPS, Art. 12 comma 6 of this CCNL). The FPLS contribution regime differs from ordinary terziario. terziario rates are used as an approximation pending a dedicated cinema-FPLS tax file. For the workers enrolled after 31 December 1995 the IVS of the FPLS is the ordinary 33% (23.81 + 9.19) up to the annual massimale (INPS, Calcolo dei contributi IVS dei lavoratori dello spettacolo, updated 5 October 2026), as charged here; approximated are the daily bands of the workers enrolled before 1996 (massimale 892 a day in 2026, solidarity 5% above it) and the non-IVS contributions. Also approximated for the fixed terms: the IDIS of 1% and the additional NASpI at 1.10% in place of 1.40% (D.Lgs. 175/2023 art. 7; INPS circ. 56/2024 pp. 3-8: every FPLS qualification of cinema exhibition staff, codes 155, 157, 202 and 205, owes it by maintainer decision of 2026-12-06), and the 120 euro daily ceiling of their sickness and maternity contributions (INPS circ. 6/2026 p. 11); the run charges a fixed term the terziario rates plus the ordinary 1.40%.
-
-    **Applies when:** `inps_employer` applies.
-
-    **Remediation:** Move the CCNL to the spettacolo sector, with parameters.fpls_discontinuity admitting all fixed terms.
-
-!!! warning "esercizi-cinematografici-anec/other_holiday_during_absence · sickness · impact yes · open"
-    Art. 61: national weekday holidays and the stated weekday patron saint day during sickness, injury and compulsory maternity have a full daily-pay target. Easter Sunday and other Sunday holidays are not calculated by the weekday-only absence holiday mechanisms; optional leave and other absence treatments are not modelled.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Support Sunday holidays including Easter Sunday during insured absences and the remaining absence treatments. A local patron saint date must be supplied by the employer.
-
-!!! warning "esercizi-cinematografici-anec/sickness_hospital_exclusions · sickness · impact yes · open"
-    SICKNESS (Art. 64): stated hospital stays, including day hospital, are excluded from the comporto and pay counts. Life-saving therapies, recurring certified treatments and continuous absences exceeding a month due to serious illness (up to 90 days) are not excluded. From day 181 the CCNL pays 50% of its own integration, but the engine reads this as 50% of pay: a day INPS still indemnifies in a new year is paid only the INPS share.
-
-    **Applies when:** `sickness` applies.
-
-    **Remediation:** Exclude documented life-saving therapies, certified recurring treatments and qualifying continuous serious-illness absences from both counts; obtain hospital-stay facts when unstated, and pay half of the employer integration after day 180.
-
-!!! warning "esercizi-cinematografici-anec/ordinary_hours_over_eight · night_work · impact yes · open"
-    ORDINARY HOURS OVER 8 A DAY (Art. 60 c. 7, PDF p. 46): night work over 8 hours a day is paid 40%, work on the rest day 100% and on the festività of art. 61 65%, when the hours are not overtime. The request does not state the ordinary hours of a day beyond 8: the engine prices them at the rates up to 8 hours (20%, 80%, 55%).
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Price the ordinary hours past the 8th of a day at 40% (night), 100% (rest day) and 65% (festività of art. 61), from a fact on the daily hours of the event.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -336,7 +312,15 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     Apprenticeship (Art. 16): percentage type, 70%/80%/90% for years 1/2/3 of the apprenticeship, calculated on the minimo salariale of the classification level. In vigore dal 01/01/2018. Applicable to all 15 levels (Art. 16 states no level exclusion).
     
+    INPS (Art. 12 c. 6 of this CCNL, https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf, sha256 3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382, PDF p. 21: 'vengono calcolati anche i contributi e versati dal datore di lavoro al Fondo Pensione Lavoratori dello spettacolo dell'INPS'): the cinema exhibition employees are insured with the FPLS, so the CCNL reads the spettacolo sector (contribution/<year>/spettacolo.json), whose rates are derived item by item from the statutes and the INPS circulars (maintainer criterion of 2026-12-07 on INPS rates): IVS 33% (23.81 employer, 9.19 worker) up to the annual massimale for the workers enrolled after 31 December 1995, the daily massimale of 892 euro in 2026 with the 5% solidarity above it for those enrolled before 1996 (INPS circ. 6/2026 p. 10), sickness 2.22% (circ. 124/2017 p. 6) and the FIS of the employers outside the CIGO (D.Lgs. 148/2015 art. 10 lett. e names only the noleggio, distribution, development and printing of films). FPLS FIXED TERM (D.Lgs. 175/2023 art. 7; INPS circ. 56/2024 pp. 3-8): every fixed term owes the IDIS of 1% and the additional NASpI at 1.10% in place of 1.40% (parameters.fpls_discontinuity: the qualification codes of cinema exhibition staff, 155, 157, 202 and 205, are none of the excluded ones, maintainer decision of 2026-12-06), and its sickness and maternity contributions fall on the daily pay up to 120 euro in 2026 (INPS circ. 6/2026 p. 11).
+    
     SICKNESS (Art. 64): the CCNL integrates up to 100% of the normal net pay ('normale retribuzione netta') without saying how the net pay is computed. The engine grosses up the INPS indemnity by the worker's INPS rate (the 'lordizzazione' of payroll practice, Ordine dei Consulenti del Lavoro di Salerno) and tops it up to the measure of the gross daily quota; IRPEF is left out, as it falls on both. Day bands, carenza by event, the yearly comporto and the exclusion of apprentices are modelled. The net pay the sickness integration refers to is read as the gross daily quota with the INPS indemnity grossed up by the worker's INPS rate, IRPEF left out (maintainer decision of 2026-12-05).
+    
+    HOLIDAYS IN AN ABSENCE (art. 61, https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf, sha256 3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382, PDF pp. 46-47, read on the page image): the listed holidays, Easter Sunday and the local patron included, are paid 'per intero' also in ferie, permessi, parental leave, congedo matrimoniale, justified absences, reduced hours, suspensions and on a Sunday (lett. a-e); in a sickness, injury or maternity the employer tops the insurer up 'fino a raggiungere l'intera retribuzione giornaliera'. The engine pays: a weekday holiday in a sickness, injury or maternity up to the full daily pay (sickness_rules.holiday, insured_absence.injury.holiday and maternity.holiday), and in a parental leave the same (maternity.parental_holiday); a holiday on a Sunday, Easter Sunday included, by one further daily quota whatever the absence of the day (work_rules.sunday_holidays, maintainer decision of 2026-12-07, general criterion: worker-favourable reading); in an unpaid absence the deduction counts only the working days the caller states (AbsenceEvent.working_days), which a holiday is not, so the holiday stays paid in the monthly pay. Ferie, permessi and the congedo matrimoniale are paid days already.
+    
+    SICKNESS (art. 64, https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf, sha256 3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382, PDF p. 50, read on the page image): the employer tops the INPS indemnity up to 100% of the normal net pay for 180 days 'ed il 50% della integrazione datoriale per la seconda metà del periodo stesso (da 181 gg. a 360 gg.)', over the absences of the 36 months before each new episode: from day 181 the employer pays half of the gap between the INPS indemnity and the full pay (sickness_rules.rate_of_integration), so a day INPS no longer indemnifies is paid at half the pay. Both counts leave out the hospital stays and day hospital, the life-saving therapies, the recurring treatments in a hospital and the grave illnesses certified by a hospital (SicknessEpisode.excluded_comporto_days), and up to 90 days the continuous absences of more than a month for a grave pathology (SicknessEpisode.serious_illness), cumulation.excluded_from_counts; maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): a long episode is left out from its first day, and the certified grave illness of the second paragraph without the cap.
+    
+    ORDINARY HOURS OVER 8 A DAY (art. 60, https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf, sha256 3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382, PDF p. 46, read on the page image): night work 20% up to 8 hours a day and 40% beyond, festivo (the weekly rest day) 80% and 100%, the festività of art. 61 55% and 65%, 'non cumulabili, intendendosi che la maggiore assorbe la minore'. The hours up to the 8th of the day are an event without a service, those beyond it an event of service beyond_8 (NightShiftEvent.service, HolidayWorkEvent.service), which takes the bands U_NIGHT_BEYOND_8, U_REST_DAY_BEYOND_8 and U_HOLIDAY_BEYOND_8.
     
 
 ## Raw data
