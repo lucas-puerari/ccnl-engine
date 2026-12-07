@@ -253,18 +253,8 @@ def supplement_issue(
         or does not settle it, else ``None``.
     """
     paid_apart = pay.band.paid_apart
-    if pay.band.excludes_periodic_shift and pay.rate == 0:
-        if paid_apart is False:
-            return None
-        return CalculationIssue(
-            "supplement_shift_holiday_rate_unresolved",
-            f"{pay.band.code} excludes shifts: zero is only the excluded band; "
-            "Art. 54 states a 10% periodic night-shift rate, but no combined "
-            "night-holiday periodic-shift rate or stacking rule is established",
-            CalculationStatus.PROVISIONAL,
-            capability=_FEATURES[type(event)],
-            cause=IssueCause.RULE,
-        )
+    if pay.band.excludes_periodic_shift and pay.rate == 0 and paid_apart is False:
+        return None
     if pay.posted:
         return None
     day = event.event_date.isoformat()
