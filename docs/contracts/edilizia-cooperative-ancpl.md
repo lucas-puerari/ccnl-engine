@@ -33,9 +33,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | — |
+| **Limits of this contract** | sickness |
 
-1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -119,6 +119,13 @@ percentage: 1.00
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
+
+!!! warning "edilizia-cooperative-ancpl/cassa_edile_sickness_accrual · sickness · impact yes · open"
+    CASSA EDILE DURING SICKNESS AND INJURY (Art. 58, p. 63; Allegato C, p. 104): the 18.5% keeps accruing during sickness and injury within the comporto, on the normal hours of the site ('La percentuale spetta all'operaio anche durante l'assenza dal lavoro per malattia anche professionale o per infortunio sul lavoro nei limiti della conservazione del posto'), 18.5% gross and 14.2% net for sickness, 7.4% and 5.7% on injury days 4-90, 4.6% and 3.6% from day 91. The engine computes the percentages on PeriodFacts.ordinary_hours_worked and the holiday hours only: the sick and injury days of an operaio accrue nothing.
+
+    **Applies when:** `sickness` applies; category in operaio.
+
+    **Remediation:** Accrue the Art. 58 percentage on the normal hours of the sick and injury days within the comporto, at the Allegato C rates.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.

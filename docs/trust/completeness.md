@@ -19,7 +19,7 @@ shown for reference only, and
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 
-**Complete: 111/136 CCNLs**; complete except declared residuals: 0. Bundle: 76 weak rules, 127 open limitations (127 with a monetary impact), 8 declared residuals.
+**Complete: 110/136 CCNLs**; complete except declared residuals: 0. Bundle: 76 weak rules, 128 open limitations (128 with a monetary impact), 8 declared residuals.
 
 ## Declared window
 
@@ -120,7 +120,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [edilizia-ance](../contracts/edilizia-ance.md) | `edilizia` | reviewed | — | 48 rows | 48 open requirements; 35 shared weak rules; 3 monetary limitations; 10 outside_input limitations; 3 non-native capabilities |
 | [edilizia-ance-impiegati](../contracts/edilizia-ance-impiegati.md) | `edilizia` | production | — | 43 rows | 43 open requirements; 35 shared weak rules; 2 monetary limitations; 6 outside_input limitations; 3 non-native capabilities |
 | [edilizia-artigianato-cna](../contracts/edilizia-artigianato-cna.md) | `edilizia` | exploratory | — | 5 rows | 5 open requirements; 1 weak rule; 3 monetary limitations; 1 outside_input limitation; 2 non-native capabilities; 1 declared residual |
-| [edilizia-cooperative-ancpl](../contracts/edilizia-cooperative-ancpl.md) | `edilizia` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
+| [edilizia-cooperative-ancpl](../contracts/edilizia-cooperative-ancpl.md) | `edilizia` | exploratory | — | 1 rows | 1 open requirement; 1 monetary limitation; 1 non-native capability |
 | [edilizia-pmi-confapi-aniem](../contracts/edilizia-pmi-confapi-aniem.md) | `edilizia` | exploratory | — | 12 rows | 12 open requirements; 1 weak rule; 8 monetary limitations; 3 outside_input limitations; 8 non-native capabilities |
 | [elettrico-elettricita-futura](../contracts/elettrico-elettricita-futura.md) | `energia-utilities` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [energia-petrolio-confindustria](../contracts/energia-petrolio-confindustria.md) | `energia-utilities` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |

@@ -375,6 +375,9 @@
       "edilizia-artigianato-cna/cassa_edile_accruals_missing",
       "edilizia-artigianato-cna/sickness_pay_bands"
     ],
+    "agreement/edilizia-cooperative-ancpl.json": [
+      "edilizia-cooperative-ancpl/cassa_edile_sickness_accrual"
+    ],
     "agreement/edilizia-pmi-confapi-aniem.json": [
       "edilizia-pmi-confapi-aniem/apprentice_its_evr_missing",
       "edilizia-pmi-confapi-aniem/cassa_edile_accruals_missing",
