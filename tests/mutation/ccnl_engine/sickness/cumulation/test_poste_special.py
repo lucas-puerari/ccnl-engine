@@ -16,10 +16,10 @@ from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.sickness.cumulation.results import cumulation_report
 from ccnl_engine.sickness.cumulation.rules import CumulativeTreatment
+from ccnl_engine.sickness.integration.band.models import SicknessSeniorityBand
 from ccnl_engine.sickness.integration.models import (
     SicknessCumulation,
     SicknessRules,
-    SicknessSeniorityBand,
 )
 from ccnl_engine.sickness.models import SeriousIllnessKind, SicknessEpisode
 

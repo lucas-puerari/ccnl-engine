@@ -72,6 +72,9 @@ class SeniorityIncrements(BaseModel):
     apprenticeship to the increments after the worker is kept on; it does
     not award increments during the apprenticeship. The caller supplies the
     past duration separately from subsequent recognised service.
+    ``mid_month_days`` pays an increment from the first day of the month its
+    period completes in when more than these days of the month remain
+    (Noleggio autobus art. 47 c. 3: "superiori a 15").
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -109,6 +112,7 @@ class SeniorityIncrements(BaseModel):
     apprentice_level_amount: bool = False
     apprentice_pct_scaled: bool = False
     apprenticeship_credit_share: Decimal | None = Field(default=None, ge=0, le=1)
+    mid_month_days: int | None = Field(default=None, ge=1, le=27)
     provenance: RuleProvenance | None = None
 
     def requires_category(self, level_code: str) -> bool:

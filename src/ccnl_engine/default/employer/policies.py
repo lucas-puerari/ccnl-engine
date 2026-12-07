@@ -187,6 +187,9 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
     "Employment.type_b_disadvantaged": absence_is_fact(
         "not a disadvantaged worker of a type-B social cooperative"
     ),
+    "Employment.type_b_detainee": absence_is_fact(
+        "not a detainee or internee of a type-B social cooperative"
+    ),
     "Employment.service_lodging": requires_fact(
         "fringe_benefit",
         "employment.service_lodging",

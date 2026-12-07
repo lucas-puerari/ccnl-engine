@@ -26,7 +26,7 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from ccnl_engine.sickness.cumulation.rules import CumulativeTreatment
-    from ccnl_engine.sickness.integration.models import SicknessSeniorityBand
+    from ccnl_engine.sickness.integration.band.models import SicknessSeniorityBand
 
 __all__ = ["CumulationReport", "cumulation_report"]
 

@@ -30,10 +30,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | overtime, seniority |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
-3 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 47 verified / 34 derived / 2 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 49 verified / 34 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-05-23 |
-| **Last review** | 2026-12-05 |
+| **Last review** | 2026-12-07 |
 | **Latest salary tranche** | 2026-08-01 |
 
 ## Review history
@@ -71,6 +71,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | The pay of the apprentices: percentage or level. | corrected | Art. 21 (CCNL 6 October 2022, scanned, PDF p. 32): the apprentice is hired at the access level of the profile with the full retribuzione tabellare, contingenza and EDR; the percentage periods 85/90/95% in the data had no source and are replaced by 100% for the whole apprenticeship. The renewal of 23 May 2025 does not touch art. 21.<br>The fixed allowances (contingenza, EDR, EDR of the renewal, function allowance) state apprenticeship_pct_relevant true: with the 100% track the flag changes no amount; art. 21 lists the contingenza and the EDR in the apprentice pay. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base.<br>Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[1:night]: work/role/rate not applicable (guardiano notturno); bands[2:holiday]: the bundle already has a holiday band; bands[3:rest_day]: the bundle already has a rest_day band; bands[4:sunday]: the bundle already has a sunday band; bands[5:night_shift]: the bundle already has a night_shift band; travel: kind bands applied by hand. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent). | corrected | Applied: work_rules.sunday_holidays. |
+| 2026-12-07 | claude-opus-5-5 (ai) | The indennità di funzione of the quadri against the signed text, page image. | corrected | The Q1 and Q2 amounts (67, 51) were read from an aggregator: now from the signed text.<br>A decorrere dalla data di attribuzione della qualifica di quadro Q1 e Q2, ai lavoratori interessati viene corrisposta una indennità di funzione rispettivamente nella misura di € 67,00 e € 51 lorde mensili. Tale indennità è utile ai soli fini del computo del trattamento di fine rapporto, della 13° mensilità e della 14° mensilità. |
+| 2026-12-07 | claude-opus-5-5 (ai) | Art. 46 c. 2 and art. 26 against the page images. | corrected | Every worker was divided by 173: custodians and car drivers take 191 and 182.<br>HOURLY DIVISOR (art. 46 c. 2, https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf, sha256 d42285732f2b7918d8672b53ac57a50f46887c14c586b44d0f7fbcb97ba2bfa9, PDF p. 62, read on the page image): 'La retribuzione oraria si ottiene dividendo gli elementi mensili della retribuzione per: 191 per il personale di custodia - guardiani notturni; 182 per il personale conducente di auto; 173 per il personale a 40 ore settimanali.' The divisor follows the full-time week of art. 26 (PDF p. 42: 44 hours for custodians and night guards, 40 with promiscuous duties, 42 for car drivers), read from Employment.full_time_weekly_hours (time_supplements.week_divisors): 191 at 44 hours, 182 at 42, 173 otherwise. Maintainer decision of 2026-12-07 (general criteria: worker-favourable reading, ask the caller the least): a custodian with promiscuous duties works 40 hours and takes 173, and an employment that does not state its week takes 173, the divisor that pays more. |
+| 2026-12-07 | claude-opus-5-5 (ai) | Art. 47 against the page image. | corrected | The increment ran from the month after the biennium and a promotion repriced the matured increments.<br>SENIORITY (art. 47, https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf, sha256 d42285732f2b7918d8672b53ac57a50f46887c14c586b44d0f7fbcb97ba2bfa9, PDF p. 63, read on the page image): nine biennial increments (c. 1, 4), from the first day of the month after the biennium (c. 2), or of its own month when 'i giorni nel mese in cui si compie il biennio di servizio - oltre il termine di compimento del biennio stesso - siano superiori a 15' (c. 3, seniority_increments.mid_month_days); on a promotion 'il dipendente mantiene l'importo in cifra fissa degli aumenti maturati nel livello di provenienza' and the fraction of biennium in progress counts (c. 5): the engine keeps the matured increments at the amounts of the level of origin (SeniorityFact.promotion) and prices the later ones at the new level (on_promotion.kept_fixed). |
 
 ## Salary table
 
@@ -125,20 +128,6 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
     **Remediation:** Resolved: UnaTantum.period_reductions with Employment.una_tantum_reduced_months (review of 2026-11-28).
-
-!!! warning "noleggio-autobus-conducente-anav/seniority_month_and_promotion · seniority · impact yes · open"
-    Art. 47 c. 3 and 5: an increment is paid from the first day of the month in which the biennium is completed when more than 15 days of that month remain, and on a promotion 'il dipendente mantiene l'importo in cifra fissa degli aumenti maturati nel livello di provenienza'. The engine pays from the month after the biennium and prices all the increments at the current level.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Bring the increment forward when more than 15 days of the month remain, and keep the matured increments at the amounts of the level they matured in.
-
-!!! warning "noleggio-autobus-conducente-anav/hourly_divisor_by_role · overtime · impact yes · open"
-    HOURLY DIVISOR BY ROLE (Art. 46, PDF p. 62): 'La retribuzione oraria si ottiene dividendo gli elementi mensili della retribuzione per: 191 per il personale di custodia - guardiani notturni; 182 per il personale conducente di auto; 173 per il personale a 40 ore settimanali.' The engine divides by 173 for every worker: the hourly rate, overtime and supplements of custodians and car drivers are overstated (by 173/191 and 173/182).
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Divide by 191 for custodians and night guards and by 182 for car drivers (a divisor by Employment.roles).
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -314,6 +303,10 @@ Each simplification below is a model limitation of the registry. An open limitat
     SALARY TABLES: the minimums of October 2023 are those of the signed CCNL of 6 October 2022 (allegato 5, PDF p. 83; the same column of ANAV's Allegato n. 2 of 7 October 2022); the renewal of 23 May 2025 (ANAV, signed, pp. 1-2) adds 60 EUR at C2 from July 2025 and 100 EUR from August 2026, re-proportioned by the parameters (100/134 for C4 and so on). The agreement does not state the rounding of the re-proportioned amounts: the file rounds the whole increase once, as the 2022 Allegato n. 2 adds the aumento a regime to the old tabellare (a cent may differ from rounding each tranche, e.g. C4 915,65 against 915,66).
     
     APPRENTICE SENIORITY (Art. 21 c. 9-10, p. 37): the apprentice pay lists 'la retribuzione tabellare, l'ex indennità di contingenza + e.d.r.' and named allowances, no increment; on continuation 'l'intero periodo di apprendistato professionalizzante è utile [...] ai fini degli aumenti periodici di anzianità'. apprentice_amount 0 during the apprenticeship and apprenticeship_credit_share 1 after it.
+    
+    SENIORITY (art. 47, https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf, sha256 d42285732f2b7918d8672b53ac57a50f46887c14c586b44d0f7fbcb97ba2bfa9, PDF p. 63, read on the page image): nine biennial increments (c. 1, 4), from the first day of the month after the biennium (c. 2), or of its own month when 'i giorni nel mese in cui si compie il biennio di servizio - oltre il termine di compimento del biennio stesso - siano superiori a 15' (c. 3, seniority_increments.mid_month_days); on a promotion 'il dipendente mantiene l'importo in cifra fissa degli aumenti maturati nel livello di provenienza' and the fraction of biennium in progress counts (c. 5): the engine keeps the matured increments at the amounts of the level of origin (SeniorityFact.promotion) and prices the later ones at the new level (on_promotion.kept_fixed).
+    
+    HOURLY DIVISOR (art. 46 c. 2, https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf, sha256 d42285732f2b7918d8672b53ac57a50f46887c14c586b44d0f7fbcb97ba2bfa9, PDF p. 62, read on the page image): 'La retribuzione oraria si ottiene dividendo gli elementi mensili della retribuzione per: 191 per il personale di custodia - guardiani notturni; 182 per il personale conducente di auto; 173 per il personale a 40 ore settimanali.' The divisor follows the full-time week of art. 26 (PDF p. 42: 44 hours for custodians and night guards, 40 with promiscuous duties, 42 for car drivers), read from Employment.full_time_weekly_hours (time_supplements.week_divisors): 191 at 44 hours, 182 at 42, 173 otherwise. Maintainer decision of 2026-12-07 (general criteria: worker-favourable reading, ask the caller the least): a custodian with promiscuous duties works 40 hours and takes 173, and an employment that does not state its week takes 173, the divisor that pays more.
     
 
 ## Raw data

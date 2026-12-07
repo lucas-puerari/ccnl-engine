@@ -87,7 +87,11 @@ def _rules(*, net_basis: bool) -> SickPayRules:
         "SickPayRules",
         SimpleNamespace(
             ccnl=SimpleNamespace(
-                net_basis=net_basis, holiday=None, day_bands=(), employer_share=None
+                net_basis=net_basis,
+                holiday=None,
+                day_bands=(),
+                employer_share=None,
+                rate_of_integration=False,
             ),
             holidays=frozenset(),
         ),

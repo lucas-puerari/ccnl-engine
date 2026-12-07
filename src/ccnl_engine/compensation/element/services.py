@@ -12,7 +12,7 @@ from ccnl_engine.apprenticeship.rules import _apprentice_chain
 from ccnl_engine.compensation.element.rules import _level_chain
 from ccnl_engine.compensation.element.seniority_helpers import (
     _cohort_rules,
-    _reprices_at_next,
+    _reprices_on_promotion,
     _seniority_count,
 )
 from ccnl_engine.compensation.element.types import ApprenticeshipScaling
@@ -183,7 +183,7 @@ def _resolve_chain(
             seniority is not None
             and seniority.promotion is not None
             and seniority_months is not None
-            and _reprices_at_next(ccnl)
+            and _reprices_on_promotion(ccnl)
             and eligible_for_seniority
         ):
             promotion = seniority.promotion

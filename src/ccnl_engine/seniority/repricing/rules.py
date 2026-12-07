@@ -127,7 +127,9 @@ def promoted_seniority(
     Returns:
         The increments matured on the promotion at the amounts of
         ``from_level`` while no increment matured since, else every
-        increment at the amounts of ``level_code``.
+        increment at the amounts of ``level_code`` or, when the CCNL keeps
+        them fixed, the matured ones at ``from_level`` and the later ones
+        at ``level_code``.
     """
     then = _resolve_seniority_count(
         increments,
@@ -145,14 +147,23 @@ def promoted_seniority(
         worker_category=worker_category,
         months_at_change=months_at_change,
     )
-    level, count = (from_level, then) if now <= then else (level_code, now)
-    return _seniority_amount(
-        increments,
-        level,
-        count,
-        as_of,
-        worker_category=worker_category,
-        is_apprentice=False,
-        seniority_months=None,
-        roles=roles,
-    )
+
+    def priced(level: str, count: int) -> Decimal:
+        return _seniority_amount(
+            increments,
+            level,
+            count,
+            as_of,
+            worker_category=worker_category,
+            is_apprentice=False,
+            seniority_months=None,
+            roles=roles,
+        )
+
+    rule = increments.on_promotion
+    if now <= then:
+        return priced(from_level, then)
+    if rule is not None and rule.kept_fixed:
+        kept = priced(from_level, then)
+        return money(kept + priced(level_code, now) - priced(level_code, then))
+    return priced(level_code, now)

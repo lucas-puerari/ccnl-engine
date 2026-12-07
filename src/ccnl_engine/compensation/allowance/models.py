@@ -66,6 +66,9 @@ class Allowance(BaseModel):
     ``absorbed_by_individual_excess`` reduces the allowance by the worker's paid
     individual elements, down to zero, leaving those elements whole (ANASTE
     art. 70 c. 2: the nurse allowance absorbed "fino a concorrenza").
+    ``absorbed_share`` caps that reduction at a share of the allowance
+    (Comunicazione artigianato art. 71: "con assorbimento del superminimo
+    individuale fino a concorrenza del 50% di tale importo").
     ``absorbing_codes`` restricts that reduction to the individual elements
     of these codes (Area Sanità art. 17 c. 4: the guarantee tops up the
     retribuzione di posizione, so only its parte variabile absorbs it).
@@ -167,12 +170,17 @@ class Allowance(BaseModel):
     company: bool = False
     absorbed_by_individual_excess: bool = False
     absorbed_by_absorbable_only: bool = False
+    absorbed_share: Decimal | None = Field(default=None, gt=0, lt=1)
     absorbing_codes: tuple[str, ...] = ()
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")
     def _check_contribution_relevant(self) -> Self:
-        narrowed = self.absorbed_by_absorbable_only or self.absorbing_codes
+        narrowed = (
+            self.absorbed_by_absorbable_only
+            or self.absorbing_codes
+            or self.absorbed_share is not None
+        )
         if narrowed and not self.absorbed_by_individual_excess:
             msg = f"allowance {self.code}: a narrowed absorption needs absorption"
             raise ValueError(msg)

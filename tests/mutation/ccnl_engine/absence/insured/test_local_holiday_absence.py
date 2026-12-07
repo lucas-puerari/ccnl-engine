@@ -94,7 +94,7 @@ def test_paternity_march_patron_top_up() -> None:
 @pytest.mark.parametrize(
     ("name", "ordinary"),
     [
-        ("ced-assoced", Decimal("8.93")),
+        ("ced-assoced", Decimal("33.93")),
         ("impianti-sportivi-sport", Decimal("23.93")),
         ("studi-professionali-confprofessioni", Decimal("15.00")),
         ("terziario-confesercenti", Decimal("23.93")),
@@ -105,7 +105,7 @@ def test_injury_march_patron_reaches_full_daily_pay(
 ) -> None:
     """19 March: INAIL 60% x (3000/200 x 40/6) = 60.
 
-    Before the local day, the ordinary top-up is 8.93, 23.93 or 15.00;
+    Before the local day, the ordinary top-up is 33.93, 23.93 or 15.00;
     on the patron day total employer top-up reaches 100 - 60 = 40.
     """
     rules = load_ccnl(name).work_rules
@@ -157,7 +157,11 @@ def test_leap_day_only_occurs_inside_the_leave_interval() -> None:
 
 
 def test_local_holiday_is_not_added_twice_or_on_sunday() -> None:
-    """1 May 2026 is already national: one 20 top-up; 22 March is Sunday: zero."""
+    """1 May 2026 is already national: one 20 top-up.
+
+    22 March is Sunday: CED art. 157 tops up the Sundays too, one daily
+    quota 3000/30 = 100 less the INPS 80 = 20; without Sundays, zero.
+    """
     rules = load_ccnl("ced-assoced").work_rules
     assert rules is not None
     assert rules.insured_absence is not None
@@ -177,6 +181,20 @@ def test_local_holiday_is_not_added_twice_or_on_sunday() -> None:
         _PAY,
         load_insured_absence_rates().maternity,
         maternity,
+        Decimal(100),
+        sunday,
+    )
+    assert result.integration == Decimal(20)
+    weekdays = maternity.model_copy(
+        update={"holiday": holiday.model_copy(update={"includes_sundays": False})}
+    )
+    result = maternity_pay(
+        _FIRST,
+        _LAST,
+        _FIRST,
+        _PAY,
+        load_insured_absence_rates().maternity,
+        weekdays,
         Decimal(100),
         sunday,
     )

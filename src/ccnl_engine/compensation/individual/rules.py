@@ -17,7 +17,7 @@ cut of the minimo does not raise it.
 from __future__ import annotations
 
 from datetime import date
-from decimal import Decimal
+from decimal import ROUND_DOWN, Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
@@ -39,6 +39,7 @@ __all__ = [
 ]
 
 _ZERO = Decimal(0)
+_CENT = Decimal("0.01")
 _MONTHS = 12
 
 
@@ -194,6 +195,9 @@ def _absorbing(
 def _offset_allowance(allowance: Allowance, excess: Decimal, day: date) -> Allowance:
     """Keep individual pay whole and pay only the unabsorbed allowance.
 
+    The absorption stops at ``absorbed_share`` of the allowance, rounded
+    down to the cent so it never passes the share.
+
     Returns:
         A copy with the remaining amount for this month, or the original
         allowance outside its validity period.
@@ -201,6 +205,9 @@ def _offset_allowance(allowance: Allowance, excess: Decimal, day: date) -> Allow
     period = allowance.monthly.period_at(day)
     if period is None or period.value is None:
         return allowance
+    if allowance.absorbed_share is not None:
+        cap = period.value * allowance.absorbed_share
+        excess = min(excess, cap.quantize(_CENT, rounding=ROUND_DOWN))
     monthly = TimeSeries(
         periods=(
             ValidityPeriod(

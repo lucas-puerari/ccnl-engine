@@ -245,16 +245,20 @@ _COMPLETE_CCNLS = [
     "bcc-credito-cooperativo",
     "calzaturiero-assocalzaturifici",
     "carta-cartone-assocarta",
+    "ced-assoced",
     "cemento-calce-gesso-industria",
     "ceramica-industria-confindustria",
     "ceramica-sanitaria-stoviglieria-confindustria",
+    "chimica-affini-pmi-unionchimica",
     "cinema-audiovisivi-industria",
     "commercio-confcommercio",
+    "comunicazione-artigianato-confartigianato",
     "concia-unic",
     "consorzi-agrari-assocap",
     "consorzi-di-bonifica-snebi",
     "contoterzismo-caiagromec",
     "cooperative-consorzi-agricoli",
+    "cooperative-sociali",
     "dirigenza-funzioni-centrali-aran",
     "dirigenza-funzioni-locali-aran",
     "dirigenza-istruzione-ricerca-aran",
@@ -265,12 +269,14 @@ _COMPLETE_CCNLS = [
     "elettrico-elettricita-futura",
     "energia-petrolio-confindustria",
     "enti-ricerca-aran",
+    "esercizi-cinematografici-anec",
     "farmacie-municipalizzate-assofarm",
     "farmacie-private-h121",
     "farmacie-rurali-sussidiate-h121",
     "federcasa",
     "fiori-recisi-ancef",
     "formazione-professionale",
+    "forze-polizia-ordinamento-civile",
     "funivie-anef",
     "funzioni-centrali-aran",
     "funzioni-locali-aran",
@@ -284,11 +290,13 @@ _COMPLETE_CCNLS = [
     "informatica-pmi-unimatica",
     "istituzioni-servizi-socio-assistenziali-anaste",
     "istruzione-ricerca-aran",
+    "lapidei-industria",
     "laterizi-industria-f021",
     "lavanderie-industriali-assosistema",
     "lavoro-domestico-convivente",
     "lavoro-domestico-convivente-orario-ridotto",
     "lavoro-domestico-non-convivente",
+    "legno-arredamento-federlegno",
     "legno-lapidei-artigianato-confartigianato",
     "logistica-trasporto-confetra",
     "logistica-trasporto-confetra-viaggiante",
@@ -298,6 +306,7 @@ _COMPLETE_CCNLS = [
     "metalmeccanico-artigianato",
     "metalmeccanico-confimi-pmi",
     "metalmeccanico-federmeccanica",
+    "noleggio-autobus-conducente-anav",
     "occhiali-occhialeria-industria",
     "ooss-unsic-confsal",
     "orafi-argentieri-industria-federorafi",
@@ -355,7 +364,7 @@ def test_the_page_names_every_ccnl_and_the_totals() -> None:
     built = report.build_report()
     page = report.render(built)
 
-    assert f"**Complete: 110/{len(built.rows)} CCNLs**" in page
+    assert f"**Complete: 119/{len(built.rows)} CCNLs**" in page
     assert "complete except declared residuals: 0." in page
     assert "| [anas](../contracts/anas.md) | `trasporti-logistica` |" in page
 
@@ -373,7 +382,7 @@ def test_check_and_strict_modes(
     assert page.is_file()
     assert report.main(["--check"]) == 0
     assert report.main(["--check", "--strict"]) == 1
-    assert "Complete: 110/136 CCNLs." in capsys.readouterr().out
+    assert "Complete: 119/136 CCNLs." in capsys.readouterr().out
 
 
 def test_a_census_error_fails_every_mode(
@@ -510,7 +519,7 @@ def test_the_provisional_limitations_are_not_gaps() -> None:
     paying, _ = report.ccnl_limitations(
         load_ccnl("legno-arredamento-federlegno"), engine
     )
-    assert "una_tantum_readings" in paying
+    assert "una_tantum_readings" not in paying
 
 
 def test_a_window_gap_makes_a_ccnl_incomplete() -> None:

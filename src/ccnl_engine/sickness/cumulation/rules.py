@@ -29,14 +29,15 @@ from functools import cached_property
 from typing import TYPE_CHECKING
 
 from ccnl_engine.sickness.cumulation import limits as lim
+from ccnl_engine.sickness.cumulation.exclusions import excluded_days
 from ccnl_engine.sickness.cumulation.worker import ShortAbsence, SicknessWorker
 from ccnl_engine.sickness.window.rules import months_after, window_start
 
 if TYPE_CHECKING:
+    from ccnl_engine.sickness.integration.band.models import SicknessSeniorityBand
     from ccnl_engine.sickness.integration.models import (
         SicknessCumulation,
         SicknessRules,
-        SicknessSeniorityBand,
     )
     from ccnl_engine.sickness.models import SicknessEpisode
 
@@ -74,11 +75,6 @@ def _restarts(episode: SicknessEpisode, ended: date | None, months: int | None) 
     if months is None or ended is None:
         return False
     return episode.started_on >= months_after(ended, months)
-
-
-def _overlap(episode: SicknessEpisode, first: date, last: date) -> int:
-    span = episode.within(first, last)
-    return 0 if span is None else (span[1] - span[0]).days + 1
 
 
 @dataclass(frozen=True)
@@ -170,7 +166,8 @@ class CumulativeTreatment:
         restart = self._hospital_restart(day)
         if restart is not None:
             return (day - restart).days + 1
-        return self.chain[0] + (day - self.episode.started_on).days + 1
+        earlier = lim.paid_before(self.cumulation, self.chain[0])
+        return earlier + (day - self.episode.started_on).days + 1
 
     def _hospital_restart(self, day: date) -> date | None:
         """Return the day the treatment started anew in a hospital stay.
@@ -217,31 +214,32 @@ class CumulativeTreatment:
         first = (
             self.window_first(day) if months is None else window_start(day, 0, months)
         )
-        earlier = sum(_overlap(e, first, day) for e in self.earlier if self._counted(e))
-        own = _overlap(self.episode, first, day) if self._counted(self.episode) else 0
-        if self.cumulation.hospital_excluded_from_counts:
-            episodes = (e for e in (*self.earlier, self.episode) if self._counted(e))
-            hospital = sum(
-                lim.stay_overlap(stay, first, day)
-                for episode in episodes
-                for stay in episode.hospital_stays or ()
+        days = lim.counter(self.cumulation, self.worker)
+        episodes = [e for e in (*self.earlier, self.episode) if self._counted(e)]
+        sick = sum(days(*s) for e in episodes if (s := e.within(first, day)))
+        other = self.cumulation.excluded_from_counts
+        if other is not None:
+            hospital = self.cumulation.hospital_excluded_from_counts
+            return sick - excluded_days(
+                episodes, first, day, hospital=hospital, other=other
             )
-            return earlier + own - hospital
-        return earlier + own
+        return sick - lim.counted_out(self.cumulation, episodes, first, day, days)
 
     def comporto_count(self, day: date) -> int:
         """Return the sick days the comporto counts on ``day``.
 
         Returns:
             :meth:`window_days` less the days of long hospital stays the
-            CCNL leaves out, up to their maximum.
+            CCNL leaves out, up to their maximum, and the treatment days.
         """
         first, serious = self.window_first(day), self.special_eligible()
         episodes = [e for e in (*self.earlier, self.episode) if self._counted(e)]
+        days = lim.counter(self.cumulation, self.worker)
         excluded = lim.hospital_excluded(
-            self.cumulation, episodes, first, day, serious=serious
+            self.cumulation, episodes, first, day, serious=serious, days=days
         )
-        return self.window_days(day) - excluded
+        therapy = lim.treatment_days(self.rules, episodes, first, day, days)
+        return self.window_days(day) - excluded - therapy
 
     def comporto_limit(self) -> int:
         """Return the comporto of the band, extended for a serious illness.
@@ -432,5 +430,5 @@ class CumulativeTreatment:
                 (d for d in days if self.chain_days(d) > self.full_pay_limit()),
                 last + timedelta(days=1),
             )
-        offset = self.full_pay_limit() - self.chain[0]
+        offset = self.full_pay_limit() - lim.paid_before(self.cumulation, self.chain[0])
         return self.episode.started_on + timedelta(days=offset)

@@ -27,7 +27,8 @@ from ccnl_engine.sickness.indemnity.models import (
     SickPayBand,
     SickPayCoverage,
 )
-from ccnl_engine.sickness.integration.models import SicknessRules, SicknessTier
+from ccnl_engine.sickness.integration.models import SicknessRules
+from ccnl_engine.sickness.integration.tier import SicknessTier
 from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory
 
 _HALF = Decimal("0.50")
@@ -424,3 +425,33 @@ def test_no_carenza_and_no_stay_share_past_the_comporto() -> None:
         (SickDayKind.CARENZA, _ZERO),
         (SickDayKind.BEYOND_COMPORTO, _HALF),
     ]
+
+
+def test_a_reduced_rate_of_the_integration_adds_to_the_inps_share() -> None:
+    """Esercizi cinematografici art. 64: '50% della integrazione datoriale'.
+
+    From 1 February (day 32) the tier rate is 0.5 of the gap between INPS
+    and the full pay: 0.6666 + 0.5 x (1 - 0.6666) = 0.8333; as a share of
+    the pay it would be the INPS 0.6666 alone.
+    """
+    half = SicknessRules(
+        carenza_integration_rate=_ONE,
+        full_pay_integration_rate=_ONE,
+        tiers=(
+            SicknessTier(month_from=1, month_until=2, integration_rate=_ONE),
+            SicknessTier(month_from=2, integration_rate=_HALF),
+        ),
+        max_duration_days=360,
+        rate_of_integration=True,
+    )
+    episode = _episode("a", date(2026, 1, 1), date(2026, 2, 28))
+    span = (date(2026, 2, 2), date(2026, 2, 6))
+    of_integration = classify_days(episode, span, SicknessHistory(), _rules(half))
+    of_pay = classify_days(
+        episode,
+        span,
+        SicknessHistory(),
+        _rules(half.model_copy(update={"rate_of_integration": False})),
+    )
+    assert [s.worker_rate for s in of_integration] == [Decimal("0.8333")]
+    assert [s.worker_rate for s in of_pay] == [_TWO_THIRDS]

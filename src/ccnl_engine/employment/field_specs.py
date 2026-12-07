@@ -52,5 +52,6 @@ def employment_fields(
         ("contribution_exemption", e.contribution_exemption, Exemption, True),
         ("mothers_exemption", e.mothers_exemption, MothersExemption, True),
         ("type_b_disadvantaged", e.type_b_disadvantaged, bool, True),
+        ("type_b_detainee", e.type_b_detainee, bool, True),
         ("service_lodging", e.service_lodging, ServiceLodging, True),
     )
