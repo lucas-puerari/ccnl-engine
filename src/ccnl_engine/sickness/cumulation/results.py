@@ -25,6 +25,7 @@ from datetime import date
 from typing import TYPE_CHECKING
 
 from ccnl_engine.sickness.cumulation import limits as lim
+from ccnl_engine.sickness.cumulation.extended import disability_unknown
 
 if TYPE_CHECKING:
     from ccnl_engine.sickness.cumulation.rules import CumulativeTreatment
@@ -50,6 +51,8 @@ class CumulationReport:
             change the treatment.
         exemption_reach: Whether an unstated short-absence exemption could
             change the treatment.
+        disability_reach: Whether an unstated disability could keep a day
+            paid within the comporto.
     """
 
     band: SicknessSeniorityBand
@@ -60,6 +63,7 @@ class CumulationReport:
     band_changes: bool
     history_reach: bool
     exemption_reach: bool
+    disability_reach: bool = False
 
 
 def _unknown_days(treatment: CumulativeTreatment, day: date) -> int:
@@ -156,4 +160,5 @@ def cumulation_report(
         band_changes=treatment.band_on(last) != band,
         history_reach=_history_reach(treatment, last),
         exemption_reach=treatment.short.unknown,
+        disability_reach=disability_unknown(treatment, last),
     )

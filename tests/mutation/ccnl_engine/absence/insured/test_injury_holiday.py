@@ -215,7 +215,7 @@ def test_confapi_april_injury_month_excludes_liberation_day() -> None:
     days = covered_target_holidays(injury.holiday, load_national_holidays(), 2028)
     assert date(2028, 4, 25) not in days
     assert date(2028, 1, 6) in days
-    assert date(2028, 10, 4) not in days
+    assert date(2028, 10, 4) in days  # letter b) point 6 from the 2026 renewal
 
 
 @pytest.mark.parametrize(

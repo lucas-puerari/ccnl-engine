@@ -56,7 +56,9 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "already included in monthly pay must not be repeated. A worker paid "
         "by a national all-inclusive hourly rate (Turismo extra) is paid that "
         "rate without it, with a non-blocking hourly_rate_elements_unknown "
-        "notice; the elements of a territorial agreement add to the rate",
+        "notice; the elements of a territorial agreement add to the rate. "
+        "The Confapi former-operai holiday hours and annual payment add the "
+        "stated elements to the hourly value, none when unstated",
     ),
     "PeriodFacts.paid_holiday_days": requires_fact(
         "base_salary",

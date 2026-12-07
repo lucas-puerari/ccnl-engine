@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.validators import (
     require_bool,
+    require_code,
     require_date,
     require_decimal,
     require_int,
@@ -61,6 +62,10 @@ class AbsenceEvent:
             most its calendar days; a CCNL with a daily divisor (``by_26``)
             deducts each at its daily quota.  ``None`` for an absence of
             hours.
+        reason: Why the worker is absent, when the CCNL pays absences of
+            that reason in part (``AbsenceRules.paid_reasons``, e.g.
+            ``child_sickness``): the deduction is the pay less that share.
+            ``None`` for an unpaid absence.
     """
 
     event_date: date
@@ -70,9 +75,11 @@ class AbsenceEvent:
     suspends_accrual: bool | None = None
     no_pay_due: bool | None = None
     working_days: int | None = None
+    reason: str | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "absence"
+        require_code(self.reason, "AbsenceEvent.reason", feature=feature, optional=True)
         require_date(self.event_date, "AbsenceEvent.event_date", feature=feature)
         require_decimal(
             self.hours, "AbsenceEvent.hours", feature=feature, positive=True

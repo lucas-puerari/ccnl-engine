@@ -308,20 +308,6 @@
     "agreement/marittimi-industria-armatoriale.json": [
       "marittimi-industria-armatoriale/una_tantum_2024_2025"
     ],
-    "agreement/metalmeccanico-confapi.json": [
-      "metalmeccanico-confapi/child_sickness_and_oncological_permits",
-      "metalmeccanico-confapi/flexibility_and_hours_bank",
-      "metalmeccanico-confapi/holiday_outside_calendar",
-      "metalmeccanico-confapi/ipca_top_up",
-      "metalmeccanico-confapi/ordinary_hours_premiums",
-      "metalmeccanico-confapi/par_2027_large_units",
-      "metalmeccanico-confapi/par_conto_ore_payout",
-      "metalmeccanico-confapi/par_sector_shift_and_renewal_hours",
-      "metalmeccanico-confapi/sickness_rules",
-      "metalmeccanico-confapi/six_day_leave",
-      "metalmeccanico-confapi/standby_and_travel",
-      "metalmeccanico-confapi/sunday_holiday_and_ex_operai"
-    ],
     "agreement/turismo-federalberghi-alberghi-minori.json": [
       "turismo-federalberghi-alberghi-minori/hires_2016_ramp"
     ],
