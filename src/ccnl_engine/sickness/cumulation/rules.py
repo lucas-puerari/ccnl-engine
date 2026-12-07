@@ -28,6 +28,7 @@ from decimal import Decimal
 from functools import cached_property
 from typing import TYPE_CHECKING
 
+from ccnl_engine.sickness.cumulation import extended as ext
 from ccnl_engine.sickness.cumulation import limits as lim
 from ccnl_engine.sickness.cumulation.exclusions import excluded_days
 from ccnl_engine.sickness.cumulation.worker import ShortAbsence, SicknessWorker
@@ -160,7 +161,9 @@ class CumulativeTreatment:
             The chain's earlier days plus the episode's; a window's sick days.
         """
         if self.cumulation.reset_after_days is None:
-            return self.window_days(day, self.band.pay_window_months)
+            return ext.pay_count(
+                self, day, self.window_days(day, self.band.pay_window_months)
+            )
         if lim.pays_over_comporto(self.cumulation):
             return self.comporto_count(day)
         restart = self._hospital_restart(day)
@@ -294,7 +297,7 @@ class CumulativeTreatment:
         extended = self.band.serious_full_pay_days
         if extended is not None and self.special_eligible():
             return extended + lim.extra_days(self.cumulation, self.episode)
-        return self.band.full_pay_days
+        return ext.full_pay_days(self)
 
     def _counted(self, episode: SicknessEpisode) -> bool:
         """Return whether ``episode`` counts toward the comporto.
@@ -357,12 +360,13 @@ class CumulativeTreatment:
         first_days = 0 if short is None else short.first_days
         if (day - self.episode.started_on).days < first_days:
             rate = min(rate, self.short.rate)
-        return CcnlDay(
+        treated = CcnlDay(
             beyond_comporto=self.comporto_count(day) > self.comporto_limit()
             or (single is not None and index > single),
             rate=rate,
             carenza_rate=min(self.rules.carenza_integration_rate, rate),
         )
+        return ext.disability_day(self, day, treated)
 
     def _single_limit(self) -> int | None:
         band = self.band
@@ -391,7 +395,7 @@ class CumulativeTreatment:
                 return self.rules.full_pay_integration_rate
             return self.cumulation.reduced_integration_rate
         band = self.band
-        if count <= self.full_pay_limit():
+        if count <= self.full_pay_limit() or ext.pay_excluded(self, day):
             return self.rules.full_pay_integration_rate
         step = band.step_rate(count)
         rate = self.cumulation.reduced_integration_rate if step is None else step

@@ -66,11 +66,17 @@ def test_cinema_sickness_only_holiday_top_up() -> None:
     ) == {"abs": Decimal("341.57"), "intg": Decimal("195.19")}
 
 
-def test_confapi_excluded_national_holiday_is_not_topped_up() -> None:
-    """May 1 is art. 32(a): eight days at 528.97, INPS 352.61; no top-up."""
+def test_confapi_long_illness_is_paid_in_full_in_may() -> None:
+    """Days 121-128 of one illness: art. 55 leaves 60 days out of the pay count.
+
+    The illness, over 21 days, has 60 days out of the count, so day 128
+    counts 68, within the 90 full-pay days of the prolungato: the eight days
+    at 528.97 are integrated (139.39 on the INPS 352.61) to the net pay.
+    """
     assert _may("metalmeccanico-confapi", "3", WorkerCategory.OPERAIO) == {
         "abs": Decimal("528.97"),
         "inps": Decimal("352.61"),
+        "intg": Decimal("139.39"),
     }
 
 

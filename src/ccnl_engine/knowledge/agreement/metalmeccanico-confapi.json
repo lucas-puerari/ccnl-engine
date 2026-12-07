@@ -199,7 +199,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Sickness not modelled: the comporto prolungato (9/13.5/18 months) and its treatment, short absences counted double from the eighth in the triennio, hospital stays over 10 days and sickness over 21 days left out of the pay limits (60/75/90 days, at most 120), the 2026 disability extension at 50% (renewal p. 27). The comporto breve and its full and half pay over three years are sickness_rules.cumulation.",
+        "text": "Art. 55: comporto prolungato of 9, 13.5 and 18 months with full pay for 3, 4.5 and 6 months (sickness_rules.cumulation.prolonged); the eighth and later short absences of the window counted twice and the long hospital stays and illnesses left out of the pay count up to 60/75/90 days and 120 in all (cumulation.pay_count); from 4 June 2026 the comporto of a worker with a certified disability extended by 1, 1.5 or 2 months at 50% (cumulation.disability, Employment.roles certified_disability).",
         "capability": "sickness",
         "monetary_impact": "yes",
         "limitation": {
@@ -207,7 +207,8 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Model the residual sickness rules of Art. 55."
+          "remediation": "Resolved (2026-12-07): cumulation.prolonged with its full pay, cumulation.pay_count and cumulation.disability; hospital stays are SicknessEpisode.hospital_stays.",
+          "status": "resolved"
         }
       },
       {
@@ -3334,7 +3335,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "76bd357883c4780c80f9c1d5ff648769112e0fbfa122d9eb96ee8c6c461bedab",
+    "source_hash": "948f1f97020d4c46a523eeb888e865591057adc2f97a260909b40d222c0d2342",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4830,7 +4831,67 @@
             "full_pay_days": 120,
             "comporto_days": 360
           }
-        ]
+        ],
+        "prolonged": {
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "comporto_days": 270,
+              "full_pay_days": 90
+            },
+            {
+              "seniority_months_from": 36,
+              "comporto_days": 405,
+              "full_pay_days": 135
+            },
+            {
+              "seniority_months_from": 72,
+              "comporto_days": 540,
+              "full_pay_days": 180
+            }
+          ],
+          "long_illness_days": 90,
+          "single_return_days": 60
+        },
+        "pay_count": {
+          "hospital_more_than_days": 10,
+          "illness_more_than_days": 21,
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "max_days": 60
+            },
+            {
+              "seniority_months_from": 36,
+              "max_days": 75
+            },
+            {
+              "seniority_months_from": 72,
+              "max_days": 90
+            }
+          ],
+          "total_max_days": 120,
+          "short_max_days": 5,
+          "short_double_from": 8
+        },
+        "disability": {
+          "valid_from": "2026-06-04",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "extra_days": 30
+            },
+            {
+              "seniority_months_from": 36,
+              "extra_days": 45
+            },
+            {
+              "seniority_months_from": 72,
+              "extra_days": 60
+            }
+          ],
+          "rate": "0.5"
+        }
       },
       "provenance": {
         "status": "verified",
@@ -4848,16 +4909,16 @@
           "quote": "a) 6 mesi, per anzianità di servizio fino a 3 anni compiuti; [...] per anzianità di servizio fino a 3 anni compiuti, intera retribuzione globale per i primi [...] 2 mesi e metà retribuzione globale per i 4 mesi successivi; [...] economico, si deve tenere conto dei periodi di assenza complessivamente verificatisi nei tre [...] gimento del normale trattamento economico complessivo netto che il lavoratore avrebbe"
         },
         "transformation": "Full pay for 2, 3, 4 months and half pay for the next 4, 6, 8 months by seniority up to 3 years, 3 to 6, over 6 (bands from 0, 36 and 72 completed months, read at the start of the sickness); comporto breve 6, 9, 12 months; both counted over the sickness of the three years before each new episode (window_years 3, no reset). Months to days as months x 365/12 rounded half up: 61, 91, 122 full-pay days, 183, 274, 365 comporto days. The integration reaches the normal net pay (net_basis); no carenza reduction (carenza 1). 'Fino a 3 anni compiuti' and 'oltre i 3 e sino ai 6' are read as 36 and 72 completed months: the exact third and sixth anniversary days fall in the higher band.",
-        "note": "Not amended by the ipotesi of 26 May 2021 (p. 13: '3) TRATTAMENTO ECONOMICO OMISSIS'); the renewal of 4 June 2026 (pp. 25-28) adds the disability extension only. Not modelled (limitation confapi_unmodelled_pay_elements): comporto prolungato and its treatment, short absences counted double from the eighth, hospital stays over 10 days and sickness over 21 days left out of the limits, the 2026 disability extension. The integration is due only when INPS recognises the sickness.",
+        "note": "Not amended by the ipotesi of 26 May 2021 (p. 13: '3) TRATTAMENTO ECONOMICO OMISSIS'); the renewal of 4 June 2026 (pp. 25-28) adds the disability extension only. Not modelled (limitation confapi_unmodelled_pay_elements): comporto prolungato and its treatment, short absences counted double from the eighth, hospital stays over 10 days and sickness over 21 days left out of the limits, the 2026 disability extension. The integration is due only when INPS recognises the sickness. Comporto prolungato (renewal of 4 June 2026, art. 55 point 2, PDF pp. 25-26; CCNL 2017 pp. 136 and 138): 9, 13.5 and 18 months (270, 405, 540 days, months of 30 days as the bands) when the comporto breve is passed by one continuous illness, interrupted at most by one return of no more than two months (60 days), when two illnesses of the window lasted three months (90 days) or more, or when an illness of three months or more is running ('prognosi pari o superiore a tre mesi', read on the days of the running illness); its pay is in full for 3, 4.5 and 6 months (90, 135, 180 days) and half after, from the first day of an illness whose history qualifies (maintainer decision of 2026-12-07, general criterion 1: the treatment is settled 'operando a tal fine i relativi conguagli al termine del periodo di trattamento contrattuale', and the engine cannot wait for the end of the illness). Pay count (p. 138-139): the eighth and later absences of at most 5 days of the window count twice, an absence with a hospital stay apart (the absences before 13 September 1994 are outside every supported window); the days of hospital stays over 10 consecutive days and of illnesses over 21 days are left out of the pay count and paid in full, up to 60, 75 or 90 days of each kind and 120 in all, and still count for the comporto. Disability (renewal of 4 June 2026, art. 55 point 3, PDF pp. 27-28): from 4 June 2026 the comporto breve or prolungato of a worker with a certified disability (Employment.roles certified_disability) is extended by 1, 1.5 or 2 months (30, 45, 60 days) of the seniority on the day, with an integration up to 50% of the normal pay; the text says 'verrà prolungato' after 'l'azienda può riconoscere': the extension is applied (general criterion 1).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-10-13T07:18:29Z",
           "effective_from": "2021-06-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-13T07:18:29Z",
+          "verified_at": "2026-12-07T12:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-10-13-ai-production"
+          "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
         }
       }
     },

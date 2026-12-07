@@ -122,12 +122,13 @@ def test_each_doubt_of_a_year_count_is_a_missing_fact(
 
 
 def _ccnl_terms(
-    *, serious: bool, hospital: bool, exclude: bool = False
+    *, serious: bool, hospital: bool, exclude: bool = False, pay_count: bool = False
 ) -> SicknessTerms:
     cumulation = SimpleNamespace(
         serious_illness=object() if serious else None,
         hospital_stay=object() if hospital else None,
         hospital_excluded_from_counts=exclude,
+        pay_count=object() if pay_count else None,
     )
     rules = SimpleNamespace(ccnl=SimpleNamespace(cumulation=cumulation))
     return SicknessTerms(rules=rules)  # type: ignore[arg-type]
@@ -181,3 +182,10 @@ def test_excluded_hospital_days_require_stays_even_at_full_pay() -> None:
     assert (issue.code, issue.fact) == (HOSPITAL_STAY_UNKNOWN, "hospital_stays")
     stated = replace(_EPISODE, hospital_stays=())
     assert cumulation_issues(stated, _QUIET, terms) == ()
+
+
+def test_a_pay_count_on_hospital_stays_asks_for_them() -> None:
+    """Confapi art. 55 leaves long stays out of the pay count: state them."""
+    terms = _ccnl_terms(serious=False, hospital=False, pay_count=True)
+    (issue,) = cumulation_issues(_EPISODE, _REDUCED, terms)
+    assert (issue.code, issue.fact) == (HOSPITAL_STAY_UNKNOWN, "hospital_stays")

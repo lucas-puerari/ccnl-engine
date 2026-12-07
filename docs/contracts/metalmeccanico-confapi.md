@@ -169,12 +169,12 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved (2026-12-07): week_days_annual_days of six days (24, 25, 30); the 2007 cohort's extra day and seniority from 2008 are caller facts (general criterion 2).
 
-!!! warning "metalmeccanico-confapi/sickness_rules · sickness · impact yes · open"
-    Sickness not modelled: the comporto prolungato (9/13.5/18 months) and its treatment, short absences counted double from the eighth in the triennio, hospital stays over 10 days and sickness over 21 days left out of the pay limits (60/75/90 days, at most 120), the 2026 disability extension at 50% (renewal p. 27). The comporto breve and its full and half pay over three years are sickness_rules.cumulation.
+!!! note "metalmeccanico-confapi/sickness_rules · sickness · impact yes · resolved"
+    Art. 55: comporto prolungato of 9, 13.5 and 18 months with full pay for 3, 4.5 and 6 months (sickness_rules.cumulation.prolonged); the eighth and later short absences of the window counted twice and the long hospital stays and illnesses left out of the pay count up to 60/75/90 days and 120 in all (cumulation.pay_count); from 4 June 2026 the comporto of a worker with a certified disability extended by 1, 1.5 or 2 months at 50% (cumulation.disability, Employment.roles certified_disability).
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Model the residual sickness rules of Art. 55.
+    **Remediation:** Resolved (2026-12-07): cumulation.prolonged with its full pay, cumulation.pay_count and cumulation.disability; hospital stays are SicknessEpisode.hospital_stays.
 
 !!! warning "metalmeccanico-confapi/child_sickness_and_oncological_permits · sickness · impact yes · open"
     Art. 58 bis and Art. 55 bis: the child sickness indemnity from 2027 and the oncological permits.

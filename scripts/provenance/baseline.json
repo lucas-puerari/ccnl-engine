@@ -354,8 +354,7 @@
       "marittimi-industria-armatoriale/una_tantum_2024_2025"
     ],
     "agreement/metalmeccanico-confapi.json": [
-      "metalmeccanico-confapi/child_sickness_and_oncological_permits",
-      "metalmeccanico-confapi/sickness_rules"
+      "metalmeccanico-confapi/child_sickness_and_oncological_permits"
     ],
     "agreement/multiservizi-anip.json": [
       "multiservizi-anip/multiservizi_apprenticeship_destinations",

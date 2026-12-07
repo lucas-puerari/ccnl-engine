@@ -261,6 +261,10 @@ _NAMES_NOT_SHOWN: dict[str, str] = {
         "honoured by the non-blocking service_lodging notice, not a blocker; "
         "test_lodging_rules shows the notice",
     ),
+    "Employment.holiday_company_offset": (
+        "honoured by the non-blocking legacy_holiday_company_offset_unstated "
+        "notice, not a blocker; the legacy holiday tests show the notice"
+    ),
     "InpsBaseYtd.other_employers_additional_ivs": (
         "read by the December run settling the additional 1% IVS with a base "
         "of other employers; test_opening_balances_import shows its blocker"
