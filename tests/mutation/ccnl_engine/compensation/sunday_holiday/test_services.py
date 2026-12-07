@@ -523,13 +523,16 @@ def test_anec_pays_easter_sunday() -> None:
 
 
 def test_chimica_pays_easter_at_one_twenty_fifth() -> None:
-    """Chimica art. 12: Easter, Sunday 28 March 2027, at the monthly pay / 25."""
+    """Chimica art. 12: Easter, Sunday 28 March 2027, at the global pay / 25.
+
+    D1 in March 2027: 2420.26 of art. 15 punto 1 and the elemento
+    perequativo 31.00 paid by default, 2451.26 / 25 = 98.05.
+    """
     result = _run(_CHIMICA, 2027, 3)
     (decision,) = (d for d in result.decisions if d.capability == CAPABILITY)
 
     assert decision.inputs["days"] == "2027-03-28"
-    monthly = Decimal(str(decision.inputs["monthly"]))
-    assert decision.amount == (monthly / 25).quantize(Decimal("0.01"))
+    assert decision.amount == Decimal("98.05")
 
 
 @pytest.mark.parametrize(

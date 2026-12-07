@@ -96,7 +96,12 @@ def _run(
                 pension_fund=NoPensionFund(),
                 tfr_treasury_fund=False,
             ),
-            employer=EmployerProfile(headcount=Headcount(20)),
+            # The chimica firm has a second-level premium: no elemento
+            # perequativo, so the oracles read the monthly pay alone.
+            employer=EmployerProfile(
+                headcount=Headcount(20),
+                second_level_premium=True if ccnl == _CHIMICA else None,
+            ),
             facts=PeriodFacts(events=(event,)),
         )
     )

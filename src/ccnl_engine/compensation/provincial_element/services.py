@@ -9,7 +9,8 @@ An allowance whose ``replaced_by`` names the kind is paid only when the
 employer fact of the kind (``EmployerProfile.provincial_pay_element``,
 ``EmployerProfile.second_level_premium``) is false; when it is true it is
 not due, and when it is not known it is left out and the run names the
-missing fact.
+missing fact, unless the allowance is ``paid_when_unstated``: then it is
+paid and the run gives a notice.
 """
 
 from __future__ import annotations
@@ -41,7 +42,8 @@ def without_replaced_elements(
     Returns:
         The CCNL, unchanged when ``in_force`` is false or no level has such
         an element, and the codes of the elements of the level left out
-        because ``in_force`` is not known.
+        because ``in_force`` is not known; an element ``paid_when_unstated``
+        stays when ``in_force`` is not known.
     """
     if in_force is False or not any(
         a.replaced_by == kind for lv in ccnl.levels for a in lv.fixed_allowances
@@ -55,13 +57,20 @@ def without_replaced_elements(
                 for lv in ccnl.levels
                 if lv.code == level_code
                 for a in lv.fixed_allowances
-                if a.replaced_by == kind and a.monthly.applies_on(day)
+                if a.replaced_by == kind
+                and not a.paid_when_unstated
+                and a.monthly.applies_on(day)
             )
         )
-    levels = tuple(_without(level, kind) for level in ccnl.levels)
+    keep_unstated = in_force is None
+    levels = tuple(_without(level, kind, keep_unstated) for level in ccnl.levels)
     return ccnl.model_copy(update={"levels": levels}), unknown
 
 
-def _without(level: Level, kind: str) -> Level:
-    kept = tuple(a for a in level.fixed_allowances if a.replaced_by != kind)
+def _without(level: Level, kind: str, keep_unstated: bool) -> Level:
+    kept = tuple(
+        a
+        for a in level.fixed_allowances
+        if a.replaced_by != kind or (keep_unstated and a.paid_when_unstated)
+    )
     return level.model_copy(update={"fixed_allowances": kept})

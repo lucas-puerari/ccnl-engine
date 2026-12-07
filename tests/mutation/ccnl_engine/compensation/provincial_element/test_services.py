@@ -95,3 +95,31 @@ def test_the_elements_of_each_kind_apart(
     assert unknown == expected
     assert ("EGR" in codes) is (kind == "provincial_element")
     assert (kept is ccnl) is (kind == "provincial_element")
+
+
+_CHIMICA = "chimica-farmaceutica-federchimica"
+
+
+@pytest.mark.parametrize(
+    ("in_force", "kept_codes"),
+    [(None, {"ELEMENTO_PEREQUATIVO"}), (True, set())],
+    ids=["unknown", "replaced"],
+)
+def test_an_element_paid_when_unstated_stays_unknown(
+    in_force: bool | None,
+    kept_codes: set[str],
+) -> None:
+    """Chimica: the elemento perequativo stays while the premium is unknown.
+
+    It is not reported as left out, and stated true it goes on every level.
+    """
+    ccnl = load_ccnl(_CHIMICA)
+    kept, unknown = without_replaced_elements(
+        ccnl, "D1", "second_level_premium", in_force, date(2026, 3, 1)
+    )
+
+    assert unknown == ()
+    for level in kept.levels:
+        codes = {a.code for a in level.fixed_allowances}
+        assert codes & {"ELEMENTO_PEREQUATIVO"} == kept_codes
+        assert "EDR" in codes

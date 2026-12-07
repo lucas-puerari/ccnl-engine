@@ -110,6 +110,10 @@ class Allowance(BaseModel):
     decided by ``EmployerProfile.provincial_pay_element``;
     ``second_level_premium`` (Unionalimentari, elemento di garanzia
     retributiva), decided by ``EmployerProfile.second_level_premium``.
+    ``paid_when_unstated`` pays it when the employer does not state the
+    fact, with a notice (Chimica elemento perequativo: an employer option
+    without a contractual default, paid by default under the maintainer's
+    general criterion of 2026-12-06); without it the run leaves it out.
 
     ``absence_relevant=False`` leaves the allowance out of the daily quota of
     an absence or a sickness (Logistica EDR 2021: 'non avrà incidenza su alcun
@@ -158,6 +162,7 @@ class Allowance(BaseModel):
     in_global_pay: bool = False
     lodging: LodgingElement | None = None
     replaced_by: Literal["provincial_element", "second_level_premium"] | None = None
+    paid_when_unstated: bool = False
     service_months_threshold: int | None = Field(default=None, ge=0)
     service_months_until: int | None = Field(default=None, ge=1)
     career_service: bool = False
@@ -196,6 +201,9 @@ class Allowance(BaseModel):
                 f"allowance {self.code}: hourly rate requires "
                 "a zero monthly placeholder"
             )
+            raise ValueError(msg)
+        if self.paid_when_unstated and self.replaced_by is None:
+            msg = f"allowance {self.code}: paid_when_unstated needs replaced_by"
             raise ValueError(msg)
         if self.in_global_pay and not self.in_kind:
             msg = f"allowance {self.code}: in_global_pay is for a benefit in kind"

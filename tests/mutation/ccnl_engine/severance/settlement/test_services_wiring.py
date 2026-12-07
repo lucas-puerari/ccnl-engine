@@ -155,7 +155,8 @@ def test_chimica_d1_terminated_in_october_2026_against_a_hand_oracle() -> None:
       Fondo Tesoreria), hired 2024-01-01, last day 2026-10-31;
     - D1 minimo + IPO from the bundled tables: EUR 2,360.26 from
       2025-12-01, EUR 2,420.26 from 2026-07-01; no seniority increment (the
-      CCNL pays none to D1), no allowance;
+      CCNL pays none to D1), no allowance: the firm has a second-level
+      premium, so no elemento perequativo;
     - TFR fund at 31-12-2025, a fact of the request the engine does not
       compute, with illustrative values (the bundle has no D1 table for
       January-June 2024 nor the December 2024 index to derive it): EUR
@@ -183,6 +184,11 @@ def test_chimica_d1_terminated_in_october_2026_against_a_hand_oracle() -> None:
         2026,
         "chimica-farmaceutica-federchimica",
         "D1",
+        employer=EmployerProfile(
+            provincial_pay_element=False,
+            headcount=Headcount(50),
+            second_level_premium=True,
+        ),
         employment_period=EmploymentPeriod(date(2024, 1, 1), date(2026, 10, 31)),
         seniority=SeniorityFact.since(
             date(2024, 1, 1), SenioritySource.EMPLOYER_RECORDS
