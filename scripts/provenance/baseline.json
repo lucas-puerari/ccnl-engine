@@ -344,12 +344,6 @@
       "comunicazione-artigianato-confartigianato/pmi_non_artigiane_tables",
       "comunicazione-artigianato-confartigianato/travel_monthly_day_cap"
     ],
-    "agreement/cooperative-sociali.json": [
-      "cooperative-sociali/coop_sociali_unmodelled_elements",
-      "cooperative-sociali/inps_rate_not_reconciled",
-      "cooperative-sociali/role_conditions_caller_stated",
-      "cooperative-sociali/type_b_disadvantaged_exemption"
-    ],
     "agreement/edilizia-ance-impiegati.json": [
       "edilizia-ance-impiegati/edilizia_impiegati_sickness",
       "edilizia-ance-impiegati/loyalty_premium",
