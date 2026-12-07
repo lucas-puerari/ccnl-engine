@@ -3,7 +3,7 @@
   "provinces": [
     "IT-PR"
   ],
-  "description": "Cassa Edile delle Maestranze Edili e Affini della Provincia di Parma (CCNL edilizia industria); no Cassa Edile contribution: the contribution table states the base only for the fondo sanitario. No signed provincial document read states premio_produzione: the employer states the premio di produzione of the impiegati as a territorial SecondLevelElement (monthly, extra_months true, tfr_relevant true) (general criterion of 2026-12-06: provincial data without a signed source through the closest existing input).",
+  "description": "Cassa Edile delle Maestranze Edili e Affini della Provincia di Parma (CCNL edilizia industria); no Cassa Edile contribution: the contribution table states the base only for the fondo sanitario. No signed provincial document read states premio_produzione: the employer states the premio di produzione of the impiegati as a territorial SecondLevelElement coded 'premio_produzione' (monthly, extra_months true, tfr_relevant true) (general criterion of 2026-12-06: provincial data without a signed source through the closest existing input).",
   "checked_on": "2026-12-06",
   "sources": [
     {
@@ -657,6 +657,15 @@
         },
         "transformation": "Not owed from January to May 2026; the four rate of June to September 2026 are gaps (an EVR of the year before, paid once a year in instalments, prorated on the months of 2025 worked); no EVR found for 2025 (the payment of the EVR 2024 is not documented) and from October 2026. Scanned page; the amount read on the page image."
       }
+    }
+  ],
+  "caller_stated": [
+    {
+      "code": "premio_produzione",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ]
     }
   ]
 }

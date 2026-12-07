@@ -3,7 +3,7 @@
   "provinces": [
     "IT-RO"
   ],
-  "description": "C.E.I.V. Cassa Edile di mutualità e assistenza Interprovinciale del Veneto, province of Rovigo (CCNL edilizia industria); no impiegati table of Rovigo found. No signed provincial document read states mensa, premio_produzione: the employer states the indennità sostitutiva di mensa with MealIndennityEvent; the premio di produzione of the impiegati as a territorial SecondLevelElement (monthly, extra_months true, tfr_relevant true) (general criterion of 2026-12-06: provincial data without a signed source through the closest existing input).",
+  "description": "C.E.I.V. Cassa Edile di mutualità e assistenza Interprovinciale del Veneto, province of Rovigo (CCNL edilizia industria); no impiegati table of Rovigo found. No signed provincial document read states mensa, premio_produzione: the employer states the indennità sostitutiva di mensa as a SecondLevelElement coded 'mensa'; the premio di produzione of the impiegati as a territorial SecondLevelElement coded 'premio_produzione' (monthly, extra_months true, tfr_relevant true) (general criterion of 2026-12-06: provincial data without a signed source through the closest existing input).",
   "checked_on": "2026-12-06",
   "sources": [
     {
@@ -2034,6 +2034,18 @@
         },
         "transformation": "Rate of the line in the column of the province, on the base stated: 'Aliquote da applicare sugli elementi della retribuzione di cui al punto 3) art. 24 del CCNL 1° luglio 2014 (paga base di fatto, ex indennità di contingenza, EDR, indennità territoriale di settore )'."
       }
+    }
+  ],
+  "caller_stated": [
+    {
+      "code": "premio_produzione",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ]
+    },
+    {
+      "code": "mensa"
     }
   ]
 }

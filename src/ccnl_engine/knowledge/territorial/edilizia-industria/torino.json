@@ -3,7 +3,7 @@
   "provinces": [
     "IT-TO"
   ],
-  "description": "Cassa Edile di Torino (CCNL edilizia industria). No signed provincial document read states its, premio_produzione: the employer states the ITS as a territorial SecondLevelElement coded 'its' (monthly = hourly amount x 173, operai levels): it joins the percentage, sick-pay and injury bases and the TFR; the premio di produzione of the impiegati as a territorial SecondLevelElement (monthly, extra_months true, tfr_relevant true) (general criterion of 2026-12-06: provincial data without a signed source through the closest existing input).",
+  "description": "Cassa Edile di Torino (CCNL edilizia industria). No signed provincial document read states its, premio_produzione: the employer states the ITS as a territorial SecondLevelElement coded 'its' (monthly = hourly amount x 173, operai levels): it joins the percentage, sick-pay and injury bases and the TFR; the premio di produzione of the impiegati as a territorial SecondLevelElement coded 'premio_produzione' (monthly, extra_months true, tfr_relevant true) (general criterion of 2026-12-06: provincial data without a signed source through the closest existing input).",
   "checked_on": "2026-12-05",
   "sources": [
     {
@@ -1077,6 +1077,21 @@
         },
         "transformation": "Rate of the line on the base of its note: '3) da calcolarsi sugli elementi di cui agli artt. 24 e 36 CCNL Ind.e art. 25 CCNL Artigiane, senza la mensa' (art. 24 point 3: paga base, ex contingenza, indennità territoriale di settore)."
       }
+    }
+  ],
+  "caller_stated": [
+    {
+      "code": "its",
+      "categories": [
+        "operaio"
+      ]
+    },
+    {
+      "code": "premio_produzione",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ]
     }
   ]
 }

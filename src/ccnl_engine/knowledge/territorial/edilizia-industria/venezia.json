@@ -3,7 +3,7 @@
   "provinces": [
     "IT-VE"
   ],
-  "description": "Cassa Edile di Mutualità ed Assistenza di Venezia e provincia (CCNL edilizia industria); no Cassa Edile contribution: the contribution circolari state no base. No signed provincial document read states mensa, premio_produzione: the employer states the indennità sostitutiva di mensa with MealIndennityEvent; the premio di produzione of the impiegati as a territorial SecondLevelElement (monthly, extra_months true, tfr_relevant true) (general criterion of 2026-12-06: provincial data without a signed source through the closest existing input).",
+  "description": "Cassa Edile di Mutualità ed Assistenza di Venezia e provincia (CCNL edilizia industria); no Cassa Edile contribution: the contribution circolari state no base. No signed provincial document read states mensa, premio_produzione: the employer states the indennità sostitutiva di mensa as a SecondLevelElement coded 'mensa'; the premio di produzione of the impiegati as a territorial SecondLevelElement coded 'premio_produzione' (monthly, extra_months true, tfr_relevant true) (general criterion of 2026-12-06: provincial data without a signed source through the closest existing input).",
   "checked_on": "2026-12-06",
   "sources": [
     {
@@ -946,6 +946,18 @@
         },
         "transformation": "Not owed outside the payment months (2025-03, 2026-04, 2027-04, 2028-04); the amount of a payment month (the EVR of the competence year per ordinary hour worked in it) is a gap."
       }
+    }
+  ],
+  "caller_stated": [
+    {
+      "code": "premio_produzione",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ]
+    },
+    {
+      "code": "mensa"
     }
   ]
 }

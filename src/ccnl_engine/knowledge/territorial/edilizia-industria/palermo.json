@@ -3,7 +3,7 @@
   "provinces": [
     "IT-PA"
   ],
-  "description": "Cassa Edile Palermitana Intersindacale di Mutualità ed Assistenza (CEPIMA), tables of ANCE Palermo (CCNL edilizia industria). No signed provincial document read states trasporto: the employer states the indennità di trasporto as a SecondLevelElement of the levels it is owed to, or a BonusEvent for the days (general criterion of 2026-12-06: provincial data without a signed source through the closest existing input).",
+  "description": "Cassa Edile Palermitana Intersindacale di Mutualità ed Assistenza (CEPIMA), tables of ANCE Palermo (CCNL edilizia industria). No signed provincial document read states trasporto: the employer states the indennità di trasporto as a SecondLevelElement coded 'trasporto' (general criterion of 2026-12-06: provincial data without a signed source through the closest existing input).",
   "checked_on": "2026-12-06",
   "sources": [
     {
@@ -2291,6 +2291,14 @@
         },
         "transformation": "Rate of the line on the base of note 2: 'La base imponibile per il calcolo dei contributi è costituita dall'imponibile GNF, determinato dagli elementi della retribuzione di cui all'art. 24, comma 3, lett. a), del CCNL 21 febbraio 2025': paga base, ex contingenza, ITS and EDR, the Totale Salario nominale (TSN) of the ANCE Palermo tables, on which their 18.50% is computed (2.53 for level IV on a TSN of 13.68 with the EDR of 0.06), and the TOT. A of their note 14 on the Cassa Edile contributions."
       }
+    }
+  ],
+  "caller_stated": [
+    {
+      "code": "trasporto",
+      "categories": [
+        "operaio"
+      ]
     }
   ]
 }

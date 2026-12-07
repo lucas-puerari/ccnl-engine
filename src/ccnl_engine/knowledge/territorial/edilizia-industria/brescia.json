@@ -3,7 +3,7 @@
   "provinces": [
     "IT-BS"
   ],
-  "description": "CAPE Cassa Edile Brescia (CCNL edilizia industria). No signed provincial document read states trasporto: the employer states the indennità di trasporto as a SecondLevelElement of the levels it is owed to, or a BonusEvent for the days (general criterion of 2026-12-06: provincial data without a signed source through the closest existing input).",
+  "description": "CAPE Cassa Edile Brescia (CCNL edilizia industria). No signed provincial document read states trasporto: the employer states the indennità di trasporto as a SecondLevelElement coded 'trasporto' (general criterion of 2026-12-06: provincial data without a signed source through the closest existing input).",
   "checked_on": "2026-12-06",
   "sources": [
     {
@@ -2790,6 +2790,14 @@
         },
         "transformation": "Rate of the line on the base stated, 'imponibile = Paga Oraria Lorda (comprensiva di superminimi) x (Ore lavorate + Ore festività)', read as the TOTALE of the CAPE pay table (paga base, contingenza, indennità territoriale, E.D.R.); the superminimi are not applied."
       }
+    }
+  ],
+  "caller_stated": [
+    {
+      "code": "trasporto",
+      "categories": [
+        "operaio"
+      ]
     }
   ]
 }

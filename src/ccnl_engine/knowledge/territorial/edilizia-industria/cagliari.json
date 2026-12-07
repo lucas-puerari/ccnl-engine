@@ -4,7 +4,7 @@
     "IT-CA",
     "IT-SU"
   ],
-  "description": "Cassa Edile di Cagliari, tables of Confindustria Sardegna Meridionale ANCE for Cagliari, Carbonia-Iglesias and Medio Campidano (CCNL edilizia industria); no Cassa Edile contribution: the Cassa states no base. No signed provincial document read states evr, trasporto: the employer states the EVR as a company SecondLevelElement (outside every percentage base, extra_months false, tfr_relevant false); the indennità di trasporto as a SecondLevelElement of the levels it is owed to, or a BonusEvent for the days (general criterion of 2026-12-06: provincial data without a signed source through the closest existing input).",
+  "description": "Cassa Edile di Cagliari, tables of Confindustria Sardegna Meridionale ANCE for Cagliari, Carbonia-Iglesias and Medio Campidano (CCNL edilizia industria); no Cassa Edile contribution: the Cassa states no base. No signed provincial document read states evr, trasporto: the employer states the EVR as a company SecondLevelElement coded 'evr' (outside every percentage base, extra_months false, tfr_relevant false); the indennità di trasporto as a SecondLevelElement coded 'trasporto' (general criterion of 2026-12-06: provincial data without a signed source through the closest existing input).",
   "checked_on": "2026-12-06",
   "sources": [
     {
@@ -736,6 +736,17 @@
         },
         "transformation": "Scanned table; the amount read on the page image."
       }
+    }
+  ],
+  "caller_stated": [
+    {
+      "code": "evr"
+    },
+    {
+      "code": "trasporto",
+      "categories": [
+        "operaio"
+      ]
     }
   ]
 }

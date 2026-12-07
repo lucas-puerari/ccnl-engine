@@ -3,7 +3,7 @@
   "provinces": [
     "IT-CT"
   ],
-  "description": "Cassa Edile della Provincia di Catania (CCNL edilizia industria); no Cassa Edile contribution: the contribution tables state no base. No signed provincial document read states evr, mensa, trasporto: the employer states the EVR as a company SecondLevelElement (outside every percentage base, extra_months false, tfr_relevant false); the indennità sostitutiva di mensa with MealIndennityEvent; the indennità di trasporto as a SecondLevelElement of the levels it is owed to, or a BonusEvent for the days (general criterion of 2026-12-06: provincial data without a signed source through the closest existing input).",
+  "description": "Cassa Edile della Provincia di Catania (CCNL edilizia industria); no Cassa Edile contribution: the contribution tables state no base. No signed provincial document read states evr, mensa, trasporto: the employer states the EVR as a company SecondLevelElement coded 'evr' (outside every percentage base, extra_months false, tfr_relevant false); the indennità sostitutiva di mensa as a SecondLevelElement coded 'mensa'; the indennità di trasporto as a SecondLevelElement coded 'trasporto' (general criterion of 2026-12-06: provincial data without a signed source through the closest existing input).",
   "checked_on": "2026-12-06",
   "sources": [
     {
@@ -805,6 +805,20 @@
           "effective_from": "2025-02-01"
         }
       }
+    }
+  ],
+  "caller_stated": [
+    {
+      "code": "evr"
+    },
+    {
+      "code": "mensa"
+    },
+    {
+      "code": "trasporto",
+      "categories": [
+        "operaio"
+      ]
     }
   ]
 }

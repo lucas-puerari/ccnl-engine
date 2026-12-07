@@ -3,7 +3,7 @@
   "provinces": [
     "IT-AN"
   ],
-  "description": "Assistedil Cassa Edile della Provincia di Ancona (CCNL edilizia industria); no Cassa Edile contribution: the documents state the rates on a 'massa salariale' they do not define. No signed provincial document read states its, premio_produzione: the employer states the ITS as a territorial SecondLevelElement coded 'its' (monthly = hourly amount x 173, operai levels): it joins the percentage, sick-pay and injury bases and the TFR; the premio di produzione of the impiegati as a territorial SecondLevelElement (monthly, extra_months true, tfr_relevant true) (general criterion of 2026-12-06: provincial data without a signed source through the closest existing input).",
+  "description": "Assistedil Cassa Edile della Provincia di Ancona (CCNL edilizia industria); no Cassa Edile contribution: the documents state the rates on a 'massa salariale' they do not define. No signed provincial document read states its, premio_produzione: the employer states the ITS as a territorial SecondLevelElement coded 'its' (monthly = hourly amount x 173, operai levels): it joins the percentage, sick-pay and injury bases and the TFR; the premio di produzione of the impiegati as a territorial SecondLevelElement coded 'premio_produzione' (monthly, extra_months true, tfr_relevant true) (general criterion of 2026-12-06: provincial data without a signed source through the closest existing input).",
   "checked_on": "2026-12-06",
   "sources": [
     {
@@ -1020,6 +1020,21 @@
         },
         "transformation": "Il CCPL sottoscritto il 17/06/2021 si intende prorogato dal 01/01/2026 fino al 30/06/2026 in tutte le sue clausole (verbale 26 gennaio 2026, point 1, p. 1); scanned document, the amount read on the page image."
       }
+    }
+  ],
+  "caller_stated": [
+    {
+      "code": "its",
+      "categories": [
+        "operaio"
+      ]
+    },
+    {
+      "code": "premio_produzione",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ]
     }
   ]
 }

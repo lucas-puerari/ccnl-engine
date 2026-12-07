@@ -19,7 +19,7 @@ from ccnl_engine.employment.category.models import WorkerCategory  # noqa: TC001
 from ccnl_engine.provenance.source.models import SourceDocument  # noqa: TC001
 from ccnl_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
 
-__all__ = ["ElementKind", "TerritorialElement", "TerritorialTable"]
+__all__ = ["CallerStated", "ElementKind", "TerritorialElement", "TerritorialTable"]
 
 #: What an element is: an allowance per hour paid, per month, per day of
 #: presence, or a contribution rate of a provincial fund (Cassa Edile, APE).
@@ -146,6 +146,21 @@ class TerritorialElement(BaseModel):
         return category in self.categories
 
 
+class CallerStated(BaseModel):
+    """A provincial element no signed document states, stated by the employer.
+
+    Attributes:
+        code: Code the employer states the element with
+            (``SecondLevelElement.code``).
+        categories: Worker categories it is owed to; ``None`` for all.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    code: str = Field(pattern=r"^[a-z][a-z0-9_]*$")
+    categories: frozenset[WorkerCategory] | None = Field(None, min_length=1)
+
+
 class TerritorialTable(BaseModel):
     """The provincial table of a family for the provinces it covers.
 
@@ -157,6 +172,9 @@ class TerritorialTable(BaseModel):
         checked_on: Day the values were last checked against the sources.
         sources: Documents the values come from.
         elements: Elements the table sets.
+        caller_stated: Elements of the province no signed document read
+            states an amount of: the employer states them, and a run that
+            does not is noticed.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -167,6 +185,7 @@ class TerritorialTable(BaseModel):
     checked_on: date
     sources: tuple[SourceDocument, ...] = Field(min_length=1)
     elements: tuple[TerritorialElement, ...] = Field(min_length=1)
+    caller_stated: tuple[CallerStated, ...] = ()
 
     @model_validator(mode="after")
     def _check_table(self) -> Self:

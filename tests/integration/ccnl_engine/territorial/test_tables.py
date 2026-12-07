@@ -155,7 +155,7 @@ def test_alessandria_puts_the_mensa_and_the_edr_in_the_totale_1() -> None:
     assert funds["cassa_edile_contributi_er"] == Decimal("38.96")
     assert funds["cassa_edile_contributi_emp"] == Decimal("7.92")
     assert funds["ape_er"] == Decimal("58.34")
-    assert _territorial_codes(result) == []
+    assert _territorial_codes(result) == ["territorial_value_caller_stated"]
 
 
 def test_milano_impiegato_is_paid_premio_evr_and_monthly_allowances() -> None:
@@ -173,12 +173,18 @@ def test_milano_impiegato_is_paid_premio_evr_and_monthly_allowances() -> None:
 def test_roma_leaves_the_its_without_a_signed_amount_to_the_caller() -> None:
     """No signed document of Roma states the ITS: the employer states it.
 
-    The table pays no ITS and names no gap; its description tells the caller
-    to state it as a territorial second-level element.
+    The table pays no ITS and blocks nothing: a notice asks the employer to
+    state it as a territorial second-level element.
     """
     result = _run("IT-RM")
     assert "allowance_its" not in _amounts(result)
-    assert _territorial_codes(result) == []
+    (issue,) = (i for i in result.issues if i.capability == "territorial_supplement")
+    assert (issue.code, issue.status, issue.blocks) == (
+        "territorial_value_caller_stated",
+        "provisional",
+        False,
+    )
+    assert "of its:" in issue.message
 
 
 def test_bari_pays_its_and_evr_and_charges_the_funds_on_a_base_with_the_edr() -> None:
@@ -342,7 +348,8 @@ def test_udine_impiegato_is_paid_premio_and_names_the_expired_mensa() -> None:
     assert amounts["allowance_premio_produzione"] == Decimal("213.03")
     assert "allowance_evr" not in amounts
     assert "allowance_mensa" not in amounts
-    assert _territorial_codes(result) == []
+    (issue,) = (i for i in result.issues if i.capability == "territorial_supplement")
+    assert "of mensa:" in issue.message
 
 
 def test_bari_impiegato_is_paid_the_premio_of_the_2012_table() -> None:

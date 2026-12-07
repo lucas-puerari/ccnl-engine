@@ -3,7 +3,7 @@
   "provinces": [
     "IT-VA"
   ],
-  "description": "Cassa Edile di Mutualità ed Assistenza della Provincia di Varese (CCNL edilizia industria); no Cassa Edile contribution: the contribution tables state the base only for the fondo sanitario. No signed provincial document read states premio_produzione: the employer states the premio di produzione of the impiegati as a territorial SecondLevelElement (monthly, extra_months true, tfr_relevant true) (general criterion of 2026-12-06: provincial data without a signed source through the closest existing input).",
+  "description": "Cassa Edile di Mutualità ed Assistenza della Provincia di Varese (CCNL edilizia industria); no Cassa Edile contribution: the contribution tables state the base only for the fondo sanitario. No signed provincial document read states premio_produzione: the employer states the premio di produzione of the impiegati as a territorial SecondLevelElement coded 'premio_produzione' (monthly, extra_months true, tfr_relevant true) (general criterion of 2026-12-06: provincial data without a signed source through the closest existing input).",
   "checked_on": "2026-12-06",
   "sources": [
     {
@@ -963,6 +963,15 @@
         },
         "transformation": "The contratto provinciale 13 luglio 2023 runs to 31 May 2024 and 'dispiega i suoi effetti fino al suo rinnovo' (Allegato 6, p. 10: 'avrà validità fino al 31 maggio 2024 e dispiega i suoi effetti fino al suo rinnovo.'); the verbale EVR of 16 March 2026 applies its art. 10, so it is read as in force."
       }
+    }
+  ],
+  "caller_stated": [
+    {
+      "code": "premio_produzione",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ]
     }
   ]
 }

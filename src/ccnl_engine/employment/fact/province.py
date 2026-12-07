@@ -9,9 +9,18 @@ from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, Iss
 if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
 
-__all__ = ["CAPABILITY", "WORK_PROVINCE_FACT", "territorial_issue"]
+__all__ = [
+    "CALLER_STATED",
+    "CAPABILITY",
+    "WORK_PROVINCE_FACT",
+    "caller_stated_issue",
+    "province_issues",
+    "territorial_issue",
+]
 
 WORK_PROVINCE_FACT = "work_province"
+#: Notice of the provincial elements the employer states and did not.
+CALLER_STATED = "territorial_value_caller_stated"
 #: Capability the provincial elements are reported under.
 CAPABILITY = "territorial_supplement"
 
@@ -93,3 +102,52 @@ def _listed_province_issue(ctx: RunContext, family: str) -> CalculationIssue:
         fact=WORK_PROVINCE_FACT,
         blocks=False,
     )
+
+
+def caller_stated_issue(ctx: RunContext) -> CalculationIssue | None:
+    """Return the notice of the provincial elements the employer must state.
+
+    Returns:
+        A provisional, non-blocking notice naming the elements of the
+        province of work no signed document gives an amount of, owed to the
+        worker's category (all of them when the category is not known), that
+        the run does not state; ``None`` when there is none.
+    """
+    family = ctx.contract.ccnl.meta.territorial_family
+    province = ctx.request.work_province
+    if family is None or province is None:
+        return None
+    category = ctx.worker_category
+    stated = {e.code for e in ctx.request.employer.second_level_elements}
+    missing = sorted({
+        item.code
+        for table in ctx.repo.load_territorial_tables(family)
+        if province in table.provinces
+        for item in table.caller_stated
+        if item.code not in stated
+        and (category is None or item.categories is None or category in item.categories)
+    })
+    if not missing:
+        return None
+    return CalculationIssue(
+        code=CALLER_STATED,
+        capability=CAPABILITY,
+        message=(
+            f"no signed document of {province} read gives the amount of "
+            f"{', '.join(missing)}: the amounts shown leave them out; state "
+            "them as EmployerProfile.second_level_elements of these codes if "
+            "the worker is owed them"
+        ),
+        status=CalculationStatus.PROVISIONAL,
+        cause=IssueCause.RULE,
+        blocks=False,
+    )
+
+
+def province_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
+    """Return the issue of the provincial table and the caller-stated notice.
+
+    Returns:
+        :func:`territorial_issue` and :func:`caller_stated_issue`.
+    """
+    return territorial_issue(ctx), caller_stated_issue(ctx)

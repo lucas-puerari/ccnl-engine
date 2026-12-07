@@ -3,7 +3,7 @@
   "provinces": [
     "IT-AL"
   ],
-  "description": "Cassa Edile di mutualità e assistenza di Alessandria (CCNL edilizia industria). No signed provincial document read states evr: the employer states the EVR as a company SecondLevelElement (outside every percentage base, extra_months false, tfr_relevant false) (general criterion of 2026-12-06: provincial data without a signed source through the closest existing input).",
+  "description": "Cassa Edile di mutualità e assistenza di Alessandria (CCNL edilizia industria). No signed provincial document read states evr: the employer states the EVR as a company SecondLevelElement coded 'evr' (outside every percentage base, extra_months false, tfr_relevant false) (general criterion of 2026-12-06: provincial data without a signed source through the closest existing input).",
   "checked_on": "2026-12-05",
   "sources": [
     {
@@ -2446,6 +2446,11 @@
         },
         "transformation": "Rate of the line on the Totale 1 (A), for ordinary hours and festività except 4 November: 'TOTALE 1 (A): ... Esso costituisce la somma delle seguenti voci: retribuzione minima oraria, indennità territoriale, mensa, indennità di contingenza e E.D.R.'. The Totale 1 rounded to the euro is not applied."
       }
+    }
+  ],
+  "caller_stated": [
+    {
+      "code": "evr"
     }
   ]
 }

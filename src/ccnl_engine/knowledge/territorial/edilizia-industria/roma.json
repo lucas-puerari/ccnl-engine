@@ -3,7 +3,7 @@
   "provinces": [
     "IT-RM"
   ],
-  "description": "Cassa Edile di Mutualità ed Assistenza di Roma e Provincia (CCNL edilizia industria). No signed provincial document read states its, premio_produzione: the employer states the ITS as a territorial SecondLevelElement coded 'its' (monthly = hourly amount x 173, operai levels): it joins the percentage, sick-pay and injury bases and the TFR; the premio di produzione of the impiegati as a territorial SecondLevelElement (monthly, extra_months true, tfr_relevant true) (general criterion of 2026-12-06: provincial data without a signed source through the closest existing input).",
+  "description": "Cassa Edile di Mutualità ed Assistenza di Roma e Provincia (CCNL edilizia industria). No signed provincial document read states its, premio_produzione: the employer states the ITS as a territorial SecondLevelElement coded 'its' (monthly = hourly amount x 173, operai levels): it joins the percentage, sick-pay and injury bases and the TFR; the premio di produzione of the impiegati as a territorial SecondLevelElement coded 'premio_produzione' (monthly, extra_months true, tfr_relevant true) (general criterion of 2026-12-06: provincial data without a signed source through the closest existing input).",
   "checked_on": "2026-12-05",
   "sources": [
     {
@@ -1596,6 +1596,21 @@
         },
         "transformation": "Rate of the line, the same in both tables, on the base stated: 'per le voci del Totale 1 la base imponibile è composta da: paga base di fatto (minimo paga base + eventuale superminimo), contingenza, indennità territoriale di settore, EDR'."
       }
+    }
+  ],
+  "caller_stated": [
+    {
+      "code": "its",
+      "categories": [
+        "operaio"
+      ]
+    },
+    {
+      "code": "premio_produzione",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ]
     }
   ]
 }
