@@ -166,15 +166,14 @@ class PeriodCalculationRequest:
         holiday_company_offset: Former-worker holiday pay already paid; zero none.
         una_tantum_reduced_months: Full-time months of an una tantum period
             lost to absences, part time and reduced hours; ``None`` unknown.
-        prior_extra_month_amount: Full extra monthly remuneration already
-            received beyond the thirteenth at contract entry, excluding merit
-            bonuses; zero states none, ``None`` is unknown.
+        prior_extra_month_amount: Extra monthly pay already received beyond
+            the thirteenth at entry, merit bonuses out; zero none, ``None`` unknown.
         erc_amount: Annual ERC of the CCNL grafici editoriali, if known;
             ``public_end_of_service`` the regime of a public employee.
         tax_returns: The 730-4 statements the payslips settle.
         contribution_exemption: The exemption of the employer contributions;
             ``mothers_exemption`` that of the worker's IVS share;
-            ``type_b_disadvantaged`` the zero contributions of L. 381/1991.
+            ``type_b_disadvantaged`` and ``type_b_detainee`` L. 381/1991 art. 4.
         personal_withholdings: Garnishments and assignments withheld from net;
             ``service_lodging`` the lodging the worker is bound to live in.
     """
@@ -238,6 +237,7 @@ class PeriodCalculationRequest:
     contribution_exemption: ContributionExemption | None = None
     mothers_exemption: MothersExemption | None = None
     type_b_disadvantaged: bool | None = None
+    type_b_detainee: bool | None = None
     service_lodging: ServiceLodging | None = None
 
     def __post_init__(self) -> None:

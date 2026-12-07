@@ -31,7 +31,9 @@ class PermitHours(BaseModel):
 
     Attributes:
         hours: Hours a year of a full-time worker, days for a bucket
-            counted in days (:attr:`~LeaveBucket.unit`).
+            counted in days (:attr:`~LeaveBucket.unit`); 0 for a bucket only
+            some workers accrue, through its ``extra_hours`` (Cooperative
+            sociali art. 54: the 26 hours of the night workers).
         headcount_above: The hours apply to an employer with more than this
             many employees; ``None`` for the hours of any employer.
         subsectors: The hours apply to an employer of these sub-sectors
@@ -42,7 +44,7 @@ class PermitHours(BaseModel):
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
-    hours: Decimal = Field(gt=_ZERO)
+    hours: Decimal = Field(ge=_ZERO)
     headcount_above: int | None = Field(default=None, ge=1)
     subsectors: tuple[str, ...] = ()
 

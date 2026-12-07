@@ -221,7 +221,8 @@ def tfr_accrual(inp: _AmountsInput, breakdown: ContributionBreakdown) -> TfrAccr
         public=public,
     )
     extra = tfr.additional_ivs
-    if extra is None or isinstance(inp.contract_type, Apprentice) or inp.social_relief:
+    relief = inp.social_relief is not None
+    if extra is None or isinstance(inp.contract_type, Apprentice) or relief:
         return accrual
     ivs_base = ivs_employer_base(breakdown)
     deduction = min(quota, money(ivs_base * extra.rate))

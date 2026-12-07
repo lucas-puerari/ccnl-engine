@@ -3,12 +3,6 @@
     "agreement/chimica-affini-pmi-unionchimica.json": {
       "additional_months[2026-01-01]": "assumed"
     },
-    "agreement/edilizia-artigianato-cna.json": {
-      "additional_months[2025-05-01]": "assumed"
-    },
-    "agreement/edilizia-cooperative-ancpl.json": {
-      "additional_months[2025-02-01]": "assumed"
-    },
     "agreement/edilizia-pmi-confapi-aniem.json": {
       "additional_months[2025-04-01]": "assumed"
     },
@@ -312,14 +306,6 @@
     }
   },
   "open_limitations": {
-    "agreement/ced-assoced.json": [
-      "ced-assoced/conditional_allowances_title_xxiii",
-      "ced-assoced/fixed_night_shift_allowance",
-      "ced-assoced/injury_rate_text_conflict",
-      "ced-assoced/maternity_holiday_scope",
-      "ced-assoced/shift_allowances",
-      "ced-assoced/terziario_inps_rates_unverified"
-    ],
     "agreement/chimica-farmaceutica-federchimica.json": [
       "chimica-farmaceutica-federchimica/absence_hours",
       "chimica-farmaceutica-federchimica/apprenticeship_minimo_without_ipo",
@@ -334,18 +320,6 @@
       "chimica-farmaceutica-federchimica/rol_shift_workers",
       "chimica-farmaceutica-federchimica/sickness_scales_and_comporto",
       "chimica-farmaceutica-federchimica/una_tantum_withholding_2025"
-    ],
-    "agreement/comunicazione-artigianato-confartigianato.json": [
-      "comunicazione-artigianato-confartigianato/function_allowance_half_absorption",
-      "comunicazione-artigianato-confartigianato/level_category_not_declared",
-      "comunicazione-artigianato-confartigianato/pmi_non_artigiane_tables",
-      "comunicazione-artigianato-confartigianato/travel_monthly_day_cap"
-    ],
-    "agreement/cooperative-sociali.json": [
-      "cooperative-sociali/coop_sociali_unmodelled_elements",
-      "cooperative-sociali/inps_rate_not_reconciled",
-      "cooperative-sociali/role_conditions_caller_stated",
-      "cooperative-sociali/type_b_disadvantaged_exemption"
     ],
     "agreement/edilizia-ance-impiegati.json": [
       "edilizia-ance-impiegati/edilizia_impiegati_sickness",
@@ -372,13 +346,11 @@
       "edilizia-ance/provincial_travel_and_meal_conditions"
     ],
     "agreement/edilizia-artigianato-cna.json": [
-      "edilizia-artigianato-cna/cassa_edile_accruals_missing",
-      "edilizia-artigianato-cna/sickness_pay_bands"
+      "edilizia-artigianato-cna/cassa_edile_sickness_accrual",
+      "edilizia-artigianato-cna/impiegati_sickness_extra_months"
     ],
     "agreement/edilizia-cooperative-ancpl.json": [
-      "edilizia-cooperative-ancpl/cassa_edile_accruals_missing",
-      "edilizia-cooperative-ancpl/cooperative_legacy_loyalty",
-      "edilizia-cooperative-ancpl/operai_seniority_ape"
+      "edilizia-cooperative-ancpl/cassa_edile_sickness_accrual"
     ],
     "agreement/edilizia-pmi-confapi-aniem.json": [
       "edilizia-pmi-confapi-aniem/apprentice_its_evr_missing",
@@ -446,9 +418,6 @@
       "pulizia-artigianato-confartigianato/special_collection_allowance"
     ],
     "agreement/sanita-privata-aiop-aris.json": [
-      "sanita-privata-aiop-aris/daily_rotating_shift_allowances",
-      "sanita-privata-aiop-aris/enterprise_on_call_adoption_profiles",
-      "sanita-privata-aiop-aris/frozen_individual_seniority",
       "sanita-privata-aiop-aris/shift_on_call_allowances",
       "sanita-privata-aiop-aris/statutory_ipca_adjustment"
     ],

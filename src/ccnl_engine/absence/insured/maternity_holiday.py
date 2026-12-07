@@ -26,7 +26,9 @@ class MaternityHoliday(BaseModel):
         includes_patron_saint: Whether the employer's local patron saint day
             belongs to the holiday target when the employer states its date.
         includes_sundays: Whether a holiday on a Sunday is topped up too, to
-            one daily quota (Studi art. 110 c. 8: "le festività").
+            one daily quota (Studi art. 110 c. 8: "le festività"); in the
+            optional leave too (CED art. 157: "le festività cadenti nel
+            periodo di assenza obbligatoria e facoltativa").
         provenance: The clause.
     """
 
@@ -88,12 +90,12 @@ def holiday_top_up(
         sunday = day.weekday() == 6
         if first <= day <= last and (sundays or not sunday):
             paid = covered_pay if day <= covered_end else Decimal(0)
-            daily_pay = _day_quota(pay) if sunday else pay.deducted(day, day)[1]
+            daily_pay = day_quota(pay) if sunday else pay.deducted(day, day)[1]
             extra += money(max(rate * daily_pay - inps_daily - paid, Decimal(0)))
     return extra
 
 
-def _day_quota(pay: MonthPay) -> Decimal:
+def day_quota(pay: MonthPay) -> Decimal:
     """Return one daily quota of the monthly pay: the pay over its divisor.
 
     Returns:

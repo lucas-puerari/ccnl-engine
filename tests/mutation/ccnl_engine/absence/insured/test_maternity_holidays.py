@@ -58,9 +58,9 @@ def test_may_day_reaches_daily_pay(ccnl_id: str) -> None:
     assert result.integration == Decimal("20.00")
 
 
-def test_sunday_is_not_paid_twice() -> None:
-    """1 May 2022 was Sunday: 31 x 80 = 2480, no extra 20."""
-    assert _pay("ced-assoced", 2022).integration == Decimal(0)
+def test_a_sunday_may_day_is_topped_up_once() -> None:
+    """1 May 2022 was Sunday: CED tops it up once, 100 - 80 = 20."""
+    assert _pay("ced-assoced", 2022).integration == Decimal(20)
 
 
 def test_existing_integration_is_credited_before_holiday_top_up() -> None:
@@ -197,7 +197,11 @@ def _october(ccnl_id: str) -> InsuredPay:
 
 @pytest.mark.parametrize(
     ("ccnl_id", "extra"),
-    [("studi-professionali-confprofessioni", "35.38"), ("ced-assoced", "0")],
+    [
+        ("studi-professionali-confprofessioni", "35.38"),
+        ("ced-assoced", "35.38"),
+        ("istituzioni-servizi-socio-assistenziali-anaste", "0"),
+    ],
 )
 def test_a_sunday_holiday_is_topped_up_only_where_the_clause_says_so(
     ccnl_id: str, extra: str
@@ -205,7 +209,7 @@ def test_a_sunday_holiday_is_topped_up_only_where_the_clause_says_so(
     """4 October 2026, a holiday by law, falls on a Sunday.
 
     Studi art. 110 c. 8 tops up "le festività", Sundays too: one daily quota
-    3000/26 = 115.38, less the INPS 80 = 35.38.  CED pays the Sunday by its
-    own quota: nothing.
+    3000/26 = 115.38, less the INPS 80 = 35.38.  CED art. 157 covers "le
+    festività" of the leave as well.  A clause without Sundays: nothing.
     """
     assert _october(ccnl_id).integration == Decimal(extra)

@@ -246,10 +246,10 @@ class TestLoadCooperativeSociali:
         assert si.cadence_months == 24
         assert si.maximum_count == 5
 
-    def test_cooperative_sociali_apprenticeship_three_tracks(self) -> None:
-        """Three tracks by duration: 18m (A2, C2 OSS), 24m (B/C), 36m (D/E)."""
+    def test_cooperative_sociali_apprenticeship_four_tracks(self) -> None:
+        """18m (A2, C2 OSS), 24m (B/C), 36m (D/E) and the titled educatore (D2)."""
         ccnl = load_ccnl("cooperative-sociali")
-        assert len(ccnl.apprenticeship) == 3
+        assert len(ccnl.apprenticeship) == 4
         by_name = {t.name: t for t in ccnl.apprenticeship}
         # 18m track: A2 and the OSS position C2 (Art. 28 N.3), split at 9m
         t18 = by_name["professionalizzante_18m"]
@@ -265,3 +265,7 @@ class TestLoadCooperativeSociali:
         assert set(t36.destination_levels) == {"D1", "D2", "D3", "E1", "E2"}
         assert t36.periods[0].months_until == 18
         assert t36.periods[-1].months_until is None
+        # 24m track of the educatore professionale with the title (Art. 28 N.2)
+        edu = by_name["professionalizzante_educatore_titolato_24m"]
+        assert edu.destination_levels == ("D2",)
+        assert [p.months_until for p in edu.periods] == [12, 24, None]

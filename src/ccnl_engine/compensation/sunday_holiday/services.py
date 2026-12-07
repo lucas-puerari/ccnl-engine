@@ -23,6 +23,7 @@ from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.hourly.base import holidays_by_the_hour
 from ccnl_engine.compensation.sunday_holiday.ccnl_days import clause_days
 from ccnl_engine.compensation.sunday_holiday.rules import (
     STATUTORY,
@@ -255,14 +256,17 @@ def sunday_holiday(ctx: RunContext) -> SundayHoliday:
     """Return the further quota of the holidays of the month on a Sunday.
 
     Returns:
-        Nothing without such a holiday, or when the CCNL pays none of them
-        in the month; the limitation of a holiday the CCNL clause is not
-        sourced for (and of a CCNL without a daily divisor the engine
+        Nothing without such a holiday, when the CCNL pays none of them in
+        the month, or for a worker whose holidays are paid as hours
+        (``holidays_by_the_hour``); the limitation of a holiday the CCNL
+        clause is not sourced for (and of a CCNL without a daily divisor the engine
         applies), with a nil decision when nothing is paid; the
         earning, entry and decision of the paid holidays at the CCNL daily
         quota; with the pay of 4 November of a CCNL that carries it in a
         month of its own.
     """
+    if holidays_by_the_hour(ctx):
+        return SundayHoliday()
     rules = ctx.contract.ccnl.work_rules
     clause = clause_of(ctx)
     ex = _ex_november_fourth(ctx, clause)

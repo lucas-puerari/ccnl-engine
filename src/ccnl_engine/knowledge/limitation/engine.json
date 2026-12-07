@@ -301,7 +301,6 @@
       "status": "open",
       "rulesets": [
         "chimica-affini-pmi-unionchimica",
-        "edilizia-artigianato-cna",
         "edilizia-pmi-confapi-aniem"
       ],
       "applies_when": {
@@ -3276,7 +3275,6 @@
       "status": "open",
       "rulesets": [
         "edilizia-ance",
-        "edilizia-artigianato-cna",
         "edilizia-pmi-confapi-aniem",
         "legno-arredamento-federlegno"
       ],

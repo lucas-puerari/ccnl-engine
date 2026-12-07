@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     from datetime import date
 
     from ccnl_engine.employment.category.models import WorkerCategory
+    from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
     from ccnl_engine.working_time.hourly.policies import HourlyTerms
     from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
 
@@ -42,6 +43,8 @@ class TravelTerms:
         subsector: Sub-sector of the employer, for an allowance of some
             sub-sectors only; ``None`` when not stated.
         hourly: The hourly base of the worker, for the hours of travel.
+        events: The trasferta events of the run, in order, for a CCNL that
+            pays a number of days a month.
     """
 
     rules: CcnlTravelAllowance | None
@@ -55,6 +58,7 @@ class TravelTerms:
     pay_parts: tuple[tuple[str, Decimal], ...] = ()
     subsector: str | None = None
     hourly: HourlyTerms | None = None
+    events: tuple[TravelAllowanceEvent, ...] = ()
 
     def monthly(self, base: str, excluded: tuple[str, ...] = ()) -> Decimal:
         """Return the monthly pay a share of the daily pay is taken of.
