@@ -64,8 +64,11 @@ def test_one_illness(seniority: int, nth: int, beyond: bool, rate: str) -> None:
 
 
 def test_several_illnesses_keep_the_job_nine_months_in_thirty() -> None:
-    """150 days in 2025 and a new illness: 270 in 30 months at day 120."""
+    """150 days in 2025 and a new illness: 270 in 30 months at day 120.
+
+    Day 120 is day 270 of the comporto, in the second extra month: 50%.
+    """
     earlier = SicknessEpisode("a", date(2025, 3, 1), date(2025, 7, 28))
     treatment = _treatment(12, earlier)
-    assert _day(treatment, 120) == (False, Decimal(1))
+    assert _day(treatment, 120) == (False, Decimal("0.5"))
     assert _day(treatment, 121)[0]
