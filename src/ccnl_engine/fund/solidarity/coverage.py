@@ -13,13 +13,16 @@ from ccnl_engine.employment.inputs import FixedTerm
 from ccnl_engine.run.models import RunKind
 
 if TYPE_CHECKING:
+    from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.fund.solidarity.models import SolidarityFund
     from ccnl_engine.period.context.services import RunContext
     from ccnl_engine.period.requests import PeriodCalculationRequest
+    from ccnl_engine.regime.models import EmployerActivity
 
 __all__ = [
     "covered_fund",
     "fund_covers",
+    "outside_cigo",
     "permanent_amount",
     "solidarity_coverage_issue",
 ]
@@ -40,6 +43,26 @@ def fund_covers(fund: SolidarityFund | None, request: PeriodCalculationRequest) 
     if isinstance(request.contract_type, FixedTerm):
         return False
     return request.category != WorkerCategory.DIRIGENTE
+
+
+def outside_cigo(ccnl: CCNL, activity: EmployerActivity | None) -> CCNL:
+    """Return ``ccnl`` without its fund when the employer's activity is under the CIGO.
+
+    D.Lgs. 148/2015 art. 10 c. 1 puts "m) imprese industriali e artigiane
+    dell'edilizia e affini" and "o) imprese artigiane che svolgono attività
+    di escavazione e di lavorazione di materiali lapidei" under the CIGO;
+    the funds of art. 26 c. 1 are "per i settori che non rientrano
+    nell'ambito di applicazione del Titolo I", those of art. 27 their
+    alternative (the FSBA of the artigianato).
+
+    Returns:
+        ``ccnl`` unchanged unless ``activity`` is one of
+        ``meta.cigo_activities``; else a copy with no ``solidarity_fund``.
+    """
+    if activity not in ccnl.meta.cigo_activities:
+        return ccnl
+    params = ccnl.parameters.model_copy(update={"solidarity_fund": None})
+    return ccnl.model_copy(update={"parameters": params})
 
 
 def covered_fund(ctx: RunContext) -> SolidarityFund | None:

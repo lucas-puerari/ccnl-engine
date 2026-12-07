@@ -121,7 +121,8 @@ def share_amount(
         times ``monthly`` over the divisor, less the discount of a day
         without an overnight stay; zero when the hiring letter provides for
         the travel and the CCNL then pays none; times the quotas of the
-        mission when the CCNL counts them.  An event that does not
+        mission when the CCNL counts them; nothing for a day with an
+        overnight stay of a CCNL that pays the day trips only.  An event that does not
         state a fact the diaria depends on (``agreed_at_hiring``,
         ``overnight``, ``hours_away``) is rejected by :func:`_require`.
     """
@@ -130,8 +131,8 @@ def share_amount(
         if event.agreed_at_hiring:
             return _ZERO
     short = share_rules.short_trip(event, share, monthly)
-    if short is not None:
-        return short
+    if short is not None or share.overnight_pays_none:
+        return short or _ZERO
     rate = _rate(event, share)
     daily = rate * monthly / share.divisor
     if share.mission_quotas is not None:

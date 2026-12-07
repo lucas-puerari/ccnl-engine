@@ -74,17 +74,19 @@ def expense_amount(
 
     Returns:
         ``expense_share`` of ``documented_expenses`` for a day with an
-        overnight stay, zero without one (Tabacco art. 36: "Qualora il
+        overnight stay, ``day_expense_share`` of them (the meals of a whole
+        day away) or zero without one (Tabacco art. 36: "Qualora il
         servizio richieda il pernottamento fuori sede [...] più il 20% delle
         spese documentate"); ``None`` when the CCNL pays no such share.
     """
     if rules.expense_share is None:
         return None
     _require(event, "overnight", "whether the day has an overnight stay away")
-    if not event.overnight:
+    share = rules.expense_share if event.overnight else rules.day_expense_share
+    if share is None:
         return _ZERO
     _require(event, "documented_expenses", "the documented board and lodging")
-    return money((event.documented_expenses or _ZERO) * rules.expense_share)
+    return money((event.documented_expenses or _ZERO) * share)
 
 
 def meal_day_amount(

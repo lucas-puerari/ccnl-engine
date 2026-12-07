@@ -3,9 +3,6 @@
     "agreement/chimica-affini-pmi-unionchimica.json": {
       "additional_months[2026-01-01]": "assumed"
     },
-    "agreement/edilizia-artigianato-cna.json": {
-      "additional_months[2025-05-01]": "assumed"
-    },
     "agreement/edilizia-cooperative-ancpl.json": {
       "additional_months[2025-02-01]": "assumed"
     },
@@ -358,8 +355,8 @@
       "edilizia-ance/provincial_travel_and_meal_conditions"
     ],
     "agreement/edilizia-artigianato-cna.json": [
-      "edilizia-artigianato-cna/cassa_edile_accruals_missing",
-      "edilizia-artigianato-cna/sickness_pay_bands"
+      "edilizia-artigianato-cna/cassa_edile_sickness_accrual",
+      "edilizia-artigianato-cna/impiegati_sickness_extra_months"
     ],
     "agreement/edilizia-cooperative-ancpl.json": [
       "edilizia-cooperative-ancpl/cassa_edile_accruals_missing",

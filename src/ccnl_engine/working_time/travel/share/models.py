@@ -93,6 +93,11 @@ class TravelDailyShare(BaseModel):
             "una indennità del 15% per le ore di lavoro effettivamente
             prestate"); ``None`` pays such a day as any other.
         day_trip_hour_divisor: Hourly divisor of that share (174).
+        overnight_pays_none: Whether a day with an overnight stay away pays
+            no diaria, the costs refunded instead (Edilizia artigianato art.
+            24 A: "In caso di pernottamento in luogo, l'operaio non ha diritto
+            alla diaria"); needs :attr:`day_trip_hour_rate` for the days
+            without one.
         mission_from_hours: Hours the whole mission must exceed for any
             diaria, every day of it then paid (Legno-lapidei artigianato art.
             48 bis: "qualora questa superi le 24 ore [...] per tutto il
@@ -120,6 +125,7 @@ class TravelDailyShare(BaseModel):
         default=None, gt=Decimal(0), le=Decimal(1)
     )
     day_trip_hour_divisor: Decimal | None = Field(default=None, gt=Decimal(0))
+    overnight_pays_none: bool = False
     mission_from_hours: Decimal | None = Field(default=None, gt=Decimal(0))
 
     @model_validator(mode="after")
@@ -129,5 +135,8 @@ class TravelDailyShare(BaseModel):
             raise ValueError(msg)
         if (self.day_trip_hour_rate is None) != (self.day_trip_hour_divisor is None):
             msg = "the hourly share of a day trip needs its rate and its divisor"
+            raise ValueError(msg)
+        if self.overnight_pays_none and self.day_trip_hour_rate is None:
+            msg = "a diaria of the day trips only needs their hourly share"
             raise ValueError(msg)
         return self
