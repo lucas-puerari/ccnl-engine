@@ -46,9 +46,11 @@ def percentage_due(
 ) -> bool:
     """Return whether the run pays ``percentage`` on its hours.
 
-    A percentage whose first period starts after ``day`` is not yet in
-    force.  One gated by ``fixed_term_years`` is paid to a fixed-term
-    worker with at least those consecutive qualifying years.
+    A percentage whose first period starts after ``day``, or whose rate on
+    ``day`` is zero (a clause the CCNL introduces from a later day, Operai
+    agricoli art. 54-bis from 1 January 2027), is not yet in force.  One
+    gated by ``fixed_term_years`` is paid to a fixed-term worker with at
+    least those consecutive qualifying years.
 
     Returns:
         ``True`` when the percentage is in force and its gate is met.
@@ -57,7 +59,8 @@ def percentage_due(
         MissingRequiredFactError: When a gated percentage is in force and
             the fixed-term worker states no ``qualifying_years``.
     """
-    if percentage.rate.periods[0].valid_from > day:
+    period = percentage.rate.period_at(day)
+    if period is None or not period.value:
         return False
     needed = percentage.fixed_term_years
     if needed is None:

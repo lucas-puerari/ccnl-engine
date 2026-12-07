@@ -332,13 +332,6 @@
     "agreement/multiservizi-anip.json": [
       "multiservizi-anip/multiservizi_hardship_allowance"
     ],
-    "agreement/operai-agricoli-florovivaisti.json": [
-      "operai-agricoli-florovivaisti/agricoli_apprentice_provincial_levels",
-      "operai-agricoli-florovivaisti/cpl_minimi_timing",
-      "operai-agricoli-florovivaisti/eban_fisa_agrifondo",
-      "operai-agricoli-florovivaisti/provincial_profile_scatti",
-      "operai-agricoli-florovivaisti/regular_night_shift_and_local_tariffs"
-    ],
     "agreement/tessile-pmi-uniontessile.json": [
       "tessile-pmi-uniontessile/art_12_ter_top_up",
       "tessile-pmi-uniontessile/egr_termination_before_june",

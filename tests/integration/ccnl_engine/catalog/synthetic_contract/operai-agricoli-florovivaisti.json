@@ -40,18 +40,24 @@
       "level_code": "Area1",
       "track_name": "apprendistato_professionalizzante",
       "months_elapsed": 1,
-      "expected_levels_below": 2
+      "expected_levels_below": 0
     },
     {
       "level_code": "Area1",
       "track_name": "apprendistato_professionalizzante",
       "months_elapsed": 13,
-      "expected_levels_below": 1
+      "expected_levels_below": 0
     },
     {
       "level_code": "Area1",
       "track_name": "apprendistato_professionalizzante",
       "months_elapsed": 25,
+      "expected_levels_below": 0
+    },
+    {
+      "level_code": "Area3",
+      "track_name": "apprendistato_professionalizzante",
+      "months_elapsed": 1,
       "expected_levels_below": 0
     }
   ]

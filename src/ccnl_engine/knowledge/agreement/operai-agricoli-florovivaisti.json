@@ -150,7 +150,7 @@
       },
       {
         "kind": "simplification",
-        "text": "BILATERAL FUNDS. Art. 7 (printed pp. 9-10) charges the employer for EBAN, which funds the FISA health fund of art. 66, 0.30% (OTI) and 0.60% (OTD) of the retribuzione imponibile ai fini previdenziali from 1 January 2014; a separate agreement splits it among the activities, so the FISA share the INPS solidarity contribution of 10% falls on is not known, and the OTD base includes the terzo elemento a fund rate does not read. Not computed; pass them as BilateralFundEvent. The casse extra legem / EBAT of art. 8 are provincial. Agrifondo is modelled as the employer fund AGRIFONDO.",
+        "text": "BILATERAL FUNDS. Art. 7 (PDF p. 11) charges the employer for EBAN, which funds the FISA health fund, 0.30% (OTI and apprentices) and 0.60% (OTD) of the retribuzione imponibile ai fini previdenziali from 1 January 2014: health_funds eban and eban_otd, on the whole cash pay of the run (the terzo elemento of the OTD included), with the INPS solidarity contribution of 10%. The casse extra legem / EBAT of art. 8 are provincial: the caller states them as BilateralFundEvent. Agrifondo is the employer fund AGRIFONDO.",
         "capability": "bilateral_funds",
         "monetary_impact": "yes",
         "limitation": {
@@ -158,7 +158,8 @@
           "applies_when": {
             "trigger": "owed"
           },
-          "remediation": "Source the FISA share of the EBAN contribution and compute 0.30% / 0.60% of the INPS base, or pass them as bilateral fund events."
+          "remediation": "Resolved (review of 2026-12-07). EBAN is computed: 0.30% for the operai a tempo indeterminato and the apprentices (Allegato 10: 'della bilateralità nazionale e territoriale con le stesse modalità previste per gli operai a tempo indeterminato'), 0.60% for the OTD, on the cash pay of the run. Maintainer decision of 2026-12-07 (general criterion: statutory derivation): the 10% INPS solidarity contribution falls on the whole contribution, as the split among FISA and the other activities is left to an unpublished separate agreement; the employer cost is the upper bound and the worker's pay is untouched. The provincial EBAT contributions (art. 8: 'I contratti collettivi provinciali di lavoro stabiliscono la misura della contribuzione') stay caller-stated as BilateralFundEvent, and the 13 EUR a month an employer that does not pay EBAN owes the worker (art. 50, verbale 2026) as an individual element.",
+          "status": "resolved"
         }
       },
       {
@@ -220,7 +221,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Agricultural and floriculture premiums are selected by EmployerProfile.subsector; the 10% of night work in regular shifts (Art. 43 p. 48, Art. 44 p. 49) is paid on a ShiftWorkEvent of kind night. Remaining: the 10% of holiday work in regular shifts without night work (Art. 43), the provincial special tariffs of agriturismo, acquacoltura and the other special works, the terzo elemento on the overtime, holiday and night hours of an OTD, and the bank of hours; provincial contractual wages require local inputs.",
+        "text": "Agricultural and floriculture premiums are selected by EmployerProfile.subsector. Work in regular periodic shifts (Art. 43 p. 48 for the agricoli, night and holiday; Art. 44 p. 49 for the florovivaisti, night only) is paid 10%: a ShiftWorkEvent of kind night, a HolidayWorkEvent of kind night_holiday_shift, and a holiday day hour of the agricoli as a HolidayWorkEvent with service 'periodic_shift'. The terzo elemento of an OTD is paid on its overtime hours too (fixed_term_pay, art. 44: 'anche per le ore straordinarie, festive e notturne'). The provincial special tariffs and the bank of hours are caller-stated.",
         "capability": "overtime",
         "monetary_impact": "yes",
         "limitation": {
@@ -228,12 +229,13 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Supply the contractual hourly wage and provincial special tariffs; route the 10% of holiday work in regular shifts, the third element on these hours and bank-of-hours elections separately."
+          "remediation": "Resolved (review of 2026-12-07). The 10% of holiday work in regular shifts of the agricoli (art. 43, PDF p. 48) is the band SHIFT_AGRICOLI_HOLIDAY, chosen by HolidayWorkEvent.service 'periodic_shift'. The terzo elemento on the overtime hours of an OTD was already paid (percentages_on_overtime). Maintainer decision of 2026-12-07 (general criterion: rare cases through the closest existing input): the special tariffs a contratto provinciale sets for agriturismo, acquacoltura and the other special works replace the national premiums and are stated as the supplement_amount of the event; the hours the worker banks instead of being paid (banca delle ore, a choice of the worker) are not stated as overtime of the month, and are paid when stated.",
+          "status": "resolved"
         }
       },
       {
         "kind": "simplification",
-        "text": "APPRENTICESHIP (Allegato n. 10, CCNL 23 May 2022, pp. 122-123): two levels below the destination in the first 12 months, one level below in the next 12, the destination in the last 12 (Area 1 and 2: 36 months; Area 3: 24 months, from one level below, only for the highest provincial level of the area). The levels are the provincial professional levels inside each area, not the three national areas the file holds: the file places an Area1 apprentice at the Area3 and then the Area2 minimum, a reading the text does not support. A fixed-term apprentice operaio is never paid below the lowest level of the destination area (p. 125).",
+        "text": "APPRENTICESHIP (Allegato n. 10, CCNL 23 May 2022, PDF pp. 122-125): two levels below the destination in the first 12 months, one level below in the next 12, the destination in the last 12 (Area 1 and 2: 36 months; Area 3: 24 months, only for its highest provincial level). The levels are the provincial levels inside each area, none paid below the minimo of its area (art. 50 of the verbale of 28 May 2026): the apprentice is paid the minimo of the destination area in every period, and the provincial level of the period reaches the run as the territorial element the caller states.",
         "capability": "base_salary",
         "monetary_impact": "unknown",
         "limitation": {
@@ -243,12 +245,13 @@
               "apprentice"
             ]
           },
-          "remediation": "Model the provincial levels of each area, or pass the apprentice classification of the provincial contract."
+          "remediation": "Resolved (review of 2026-12-07). The track keeps the destination area (Area1, Area2, Area3) in every period: the under-classification counts provincial levels inside the area and no provincial level is paid below the minimo of its area (art. 50, verbale 2026, PDF p. 30). Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): an apprentice whose destination has fewer than two levels below it in the area stays at the lowest level of the area, as the seasonal apprentice must (Allegato 10, PDF p. 125). Until then the file paid an Area1 apprentice the Area3 and the Area2 minimo, 490.57 EUR a month too little in the first year of 2026 (1533.00 against 1042.43). The provincial wage of the level is stated as a territorial element (EmployerProfile.second_level_elements).",
+          "status": "resolved"
         }
       },
       {
         "kind": "simplification",
-        "text": "CPL TIMING: the minimi di area of the renewal of 28/05/2026 (Allegato n. 1, p. 52) apply from 1 June 2026 only in the provinces without a contratto provinciale di lavoro (CPL); where a CPL is in force they apply from its renewal, by 1 January 2029 at the latest (Art. 50, p. 30). The file applies them from 1 June 2026 everywhere: a worker in a province with a CPL not yet renewed is paid above the national floor in force for that province.",
+        "text": "CPL TIMING: the minimi di area of the renewal of 28/05/2026 (Allegato n. 1, p. 52) apply from 1 June 2026 in the provinces without a contratto provinciale stipulated under the CCNL of 23 May 2022, and from the date its renewal fixes, by 1 January 2029 at the latest, where one is (Art. 50, p. 30). The file applies them from 1 June 2026 everywhere; the provincial wage reaches the run as a territorial element.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -256,7 +259,8 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Add an employer fact for the CPL status of the province, or pass the minimo in force as an input."
+          "remediation": "Resolved (review of 2026-12-07). Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the national floor applies from 1 June 2026 in every province, the earliest date art. 50 gives (PDF p. 30). The pay of a worker under a contratto provinciale is its salario, which the caller states as the territorial element over the minimo of the run (EmployerProfile.second_level_elements), so the total is the provincial wage whatever the floor; only a provincial wage below the new floor, which art. 50 forbids ('I contratti provinciali non possono definire [...] salari contrattuali inferiori ai minimi di area') save for a realignment programme, is raised to it.",
+          "status": "resolved"
         }
       },
       {
@@ -265,7 +269,7 @@
       },
       {
         "kind": "simplification",
-        "text": "PROVINCIAL SENIORITY: Art. 54 (pp. 55-56) grants increments only to permanent workers and sets the post-2006 amounts for five profiles, including the two super profiles, selected by Employment.roles. Provincial contracts assign the profiles within the three national areas; the file has no province-specific classification or later provincial scatto schedules. State the provincial worker profile explicitly and verify any provincial override separately.",
+        "text": "PROVINCIAL SENIORITY: Art. 54 (PDF pp. 55-56) grants increments only to permanent workers and sets the post-2006 amounts for five profiles, including the two super profiles, selected by Employment.roles (qualified_super, specialized_super). Provincial contracts assign the profiles within the three national areas.",
         "capability": "seniority",
         "monetary_impact": "yes",
         "limitation": {
@@ -273,7 +277,8 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Supply the provincial classification and any province-specific amounts; national profile figures are used until a provincial schedule is sourced."
+          "remediation": "Resolved (review of 2026-12-07). Maintainer decision of 2026-12-07 (general criterion: rare cases through the closest existing input): the profile of the worker is the one the contratto provinciale assigns, stated by Employment.roles (qualified_super in Area2, specialized_super in Area1) and the area; the engine pays the national amounts of art. 54, which the provincial contracts raised from 1 July 2006 ('sono incrementati nelle seguenti misure', PDF p. 56). A provincial schedule more favourable than art. 54 is stated as an individual element (IndividualElement, absorbable false); the 2026 renewal does not amend art. 54.",
+          "status": "resolved"
         }
       }
     ]
@@ -497,6 +502,11 @@
             "rate": {
               "periods": [
                 {
+                  "valid_from": "2022-06-01",
+                  "valid_until": "2027-01-01",
+                  "value": "0"
+                },
+                {
                   "valid_from": "2027-01-01",
                   "valid_until": null,
                   "value": "0.004"
@@ -522,7 +532,7 @@
                 "section": "Art. 54 bis (nuovo articolo) - Elemento aggiuntivo della retribuzione",
                 "quote": "A decorrere dal 1 ° gennaio 2027 agli operai a tempo determinato che hanno svolto presso la stessa azienda per almeno tre anni consecutivi un numero di giornate non inferiore a 150, è riconosciuto, a partire dal quarto anno, un elemento aggiuntivo della retribuzione pari a 0,4 per cento del salario contrattuale di cui all'art. 50 del presente CCNL."
               },
-              "transformation": "0.4% of the salario contrattuale of art. 50 (the provincial wage, so territorial elements join the base, as for the terzo elemento, not compounded on it) on the hours of an OTD with at least three consecutive years of 150 days with the employer (FixedTerm.qualifying_years >= 3), from 1 January 2027. Readings: the years before 2027 count, as 'hanno svolto' looks back; the element is pay, so it enters the TFR of 8.63% (art. 58 excludes only the terzo elemento); percentages_on_overtime applies it to the overtime hours too. The second paragraph keeps it in the following years while the worker goes on with 150 days a year, which the stated years carry.",
+              "transformation": "0.4% of the salario contrattuale of art. 50 (the provincial wage, so territorial elements join the base, as for the terzo elemento, not compounded on it) on the hours of an OTD with at least three consecutive years of 150 days with the employer (FixedTerm.qualifying_years >= 3), from 1 January 2027. Readings: the years before 2027 count, as 'hanno svolto' looks back; the element is pay, so it enters the TFR of 8.63% (art. 58 excludes only the terzo elemento); percentages_on_overtime applies it to the overtime hours too. The second paragraph keeps it in the following years while the worker goes on with 150 days a year, which the stated years carry. Before 1 January 2027 the rate is 0: art. 54-bis is a new article of the verbale ('A decorrere dal 1° gennaio 2027'), so no element is paid and no qualifying years are asked.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -687,6 +697,101 @@
           }
         }
       }
+    ],
+    "health_funds": [
+      {
+        "code": "eban",
+        "description": "EBAN, Ente Bilaterale Agricolo Nazionale, art. 7: operai a tempo indeterminato and apprentices",
+        "permanent_only": true,
+        "apprentices_permanent": true,
+        "rate_base": "monthly_pay",
+        "employer": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-01-01",
+                "valid_until": null,
+                "value": "0.003"
+              }
+            ]
+          }
+        },
+        "extra_months": true,
+        "solidarity_rate": "0.10",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-operai-agricoli-2022-2025-flai",
+              "title": "CCNL operai agricoli e florovivaisti 23 maggio 2022 (FLAI CGIL)",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2023/11/CCNL-Operai-Agricoli-e-Florovivaisti-2022-2025.pdf",
+              "published_on": "2022-05-23",
+              "sha256": "49ae5803f2081985a0e1a10f64e9019e1b999e808da9d3681eaab24c3dee674c"
+            },
+            "page": "11",
+            "section": "Art. 7, Ente Bilaterale Agricolo Nazionale",
+            "quote": "A decorrere dal 1.1.2014 la predetta contribuzione sarà pari a: • 0,30 per cento della retribuzione imponibile ai fini previdenziali per gli operai a tempo indeterminato; • 0,60 per cento della retribuzione imponibile ai fini previdenziali per gli operai a tempo determinato. Con separato accordo le Parti stabiliscono le quote della predetta contribuzione da destinare al finanziamento delle singole sopra elencate attività."
+          },
+          "transformation": "Art. 7 charges the employer with the contribution to the Ente Bilaterale Agricolo Nazionale, which funds the FISA health fund (lett. a) and the national welfare of art. 67: '0,30 per cento [...] per gli operai a tempo indeterminato' of the INPS taxable pay ('retribuzione imponibile ai fini previdenziali'), read on the monthly cash pay of the run: minimo, seniority, allowances and hourly percentages, without the pay of the month's events (overtime, supplements), a few cents of employer cost (rate_base monthly_pay, the extra months included). The verbale of 28 May 2026 leaves art. 7 unchanged and lists EBAN with FISA in the TEC (art. 50 bis). INPS solidarity contribution of 10% (L. 166/1991 art. 9-bis) on the whole contribution: maintainer decision of 2026-12-07 (general criterion: statutory derivation), as the separate agreement that splits it among FISA and the other activities is not published; the reading charges the employer the upper bound and leaves the worker's pay untouched. An employer that does not pay EBAN owes the worker 13.00 EUR a month (0.50 a day), outside the TFR (art. 50, verbale 2026, PDF p. 30): a breach, stated by the caller as an individual element (general criterion: rare case through the closest existing input).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-07T15:00:00Z",
+            "effective_from": "2014-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-07T15:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-07-ai-operai-agricoli-florovivaisti-completeness"
+          }
+        }
+      },
+      {
+        "code": "eban_otd",
+        "description": "EBAN, Ente Bilaterale Agricolo Nazionale, art. 7: operai a tempo determinato",
+        "fixed_term_only": true,
+        "rate_base": "monthly_pay",
+        "employer": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-01-01",
+                "valid_until": null,
+                "value": "0.006"
+              }
+            ]
+          }
+        },
+        "extra_months": false,
+        "solidarity_rate": "0.10",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-operai-agricoli-2022-2025-flai",
+              "title": "CCNL operai agricoli e florovivaisti 23 maggio 2022 (FLAI CGIL)",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2023/11/CCNL-Operai-Agricoli-e-Florovivaisti-2022-2025.pdf",
+              "published_on": "2022-05-23",
+              "sha256": "49ae5803f2081985a0e1a10f64e9019e1b999e808da9d3681eaab24c3dee674c"
+            },
+            "page": "11",
+            "section": "Art. 7, Ente Bilaterale Agricolo Nazionale",
+            "quote": "A decorrere dal 1.1.2014 la predetta contribuzione sarà pari a: • 0,30 per cento della retribuzione imponibile ai fini previdenziali per gli operai a tempo indeterminato; • 0,60 per cento della retribuzione imponibile ai fini previdenziali per gli operai a tempo determinato. Con separato accordo le Parti stabiliscono le quote della predetta contribuzione da destinare al finanziamento delle singole sopra elencate attività."
+          },
+          "transformation": "Art. 7 charges the employer with the contribution to the Ente Bilaterale Agricolo Nazionale, which funds the FISA health fund (lett. a) and the national welfare of art. 67: '0,60 per cento [...] per gli operai a tempo determinato' of the INPS taxable pay ('retribuzione imponibile ai fini previdenziali'), read on the monthly cash pay of the run: minimo, seniority, allowances and hourly percentages, without the pay of the month's events (overtime, supplements), a few cents of employer cost (rate_base monthly_pay, with the terzo elemento of the hours worked). The verbale of 28 May 2026 leaves art. 7 unchanged and lists EBAN with FISA in the TEC (art. 50 bis). INPS solidarity contribution of 10% (L. 166/1991 art. 9-bis) on the whole contribution: maintainer decision of 2026-12-07 (general criterion: statutory derivation), as the separate agreement that splits it among FISA and the other activities is not published; the reading charges the employer the upper bound and leaves the worker's pay untouched. An employer that does not pay EBAN owes the worker 13.00 EUR a month (0.50 a day), outside the TFR (art. 50, verbale 2026, PDF p. 30): a breach, stated by the caller as an individual element (general criterion: rare case through the closest existing input).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-07T15:00:00Z",
+            "effective_from": "2014-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-07T15:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-07-ai-operai-agricoli-florovivaisti-completeness"
+          }
+        }
+      }
     ]
   },
   "levels": [
@@ -733,27 +838,30 @@
             "valid_until": "2026-06-01",
             "value": "991.85",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "verbale-ccnl-operai-agricoli-2026",
-                  "title": "Verbale di accordo di rinnovo del CCNL per gli operai agricoli e florovivaisti, 28 maggio 2026 (testo firmato)",
+                  "document_id": "accordo-operai-agricoli-2023-10-27-uila",
+                  "title": "Verbale di accordo del 27 ottobre 2023 sul recupero del differenziale inflattivo, operai agricoli e florovivaisti (UILA-UIL, testo firmato)",
                   "kind": "associazione",
-                  "url": "https://www.confagricolturaragusa.it/rinnovo-del-ccnl-per-gli-operai-agricoli-e-florovivaisti-2026-2029/verbale-di-accordo-ccnl-operai-agricoli-e-florovivaisti-28-maggio-2026/",
-                  "published_on": "2026-05-28",
-                  "sha256": "487f3412d7fdb68c80b4d7e5cff223888c34ce51fc109b6a9ebdecda689dd6fa"
+                  "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-OPERAI-AGRICOLI-E-FLOROVIVAISTI-31-10-23.pdf",
+                  "published_on": "2023-10-27",
+                  "sha256": "64e7b93cae86cb9a6cdf9c2af05eb36ed4760a77a0a9d64f0c4bc68c918fb6b1"
                 },
-                "page": "30",
-                "section": "Art. 50, Aumenti salariali, Minimi salariali di area",
-                "quote": "I minimi salariali di area stabiliti a livello nazionale comprensivi degli aumenti di cui al precedente capoverso sono quelli di cui alle tabelle 1 e 2 (Allegato n. 1)."
+                "page": "6",
+                "section": "Allegato n. 1, Minimi salariali di area mensili (a decorrere dal 1° gennaio 2025), Tabella n. 1, Operai agricoli",
+                "quote": "Area 3 991,85"
               },
-              "transformation": "The 2022 minimo 944.62 (verbale 23 May 2022, Allegato n. 1, p. 33) raised by 5% from 1 January 2025 under the accord of 27 October 2023 (rule reported by Confagricoltura: 'un incremento del 5% a decorrere dal 1° gennaio 2025'): 944.62 x 1.05 = 991.851, half-up to the cent 991.85. Cross-check: the 2026 minimi 'comprensivi degli aumenti' of 3.4% + 1.7% (p. 52, 1042,434) equal 991.85 x 1.051 to three decimals, so 991.85 is the minimo in force on 28 May 2026.",
+              "transformation": "Printed amount of the signed table, in force from 1 January 2025 (point 3, PDF p. 4: 'i predetti importi dei minimi salariali di area sono incrementati del 5 per cento a decorrere dal 1° gennaio 2025, e sono dunque rideterminati nelle nuove misure indicate nelle tabelle 1 e 2 allegate al presente accordo, che sostituiscono quelle precedenti'), until the minimi of the verbale of 28 May 2026 (Allegato n. 1, PDF p. 52).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-10-18T13:57:59Z",
+                "extraction_timestamp": "2026-12-07T15:00:00Z",
                 "effective_from": "2025-01-01",
-                "verification_status": "unverified"
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-07T15:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-07-ai-operai-agricoli-florovivaisti-completeness"
               }
             }
           },
@@ -942,27 +1050,30 @@
             "valid_until": "2026-06-01",
             "value": "1330.25",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "verbale-ccnl-operai-agricoli-2026",
-                  "title": "Verbale di accordo di rinnovo del CCNL per gli operai agricoli e florovivaisti, 28 maggio 2026 (testo firmato)",
+                  "document_id": "accordo-operai-agricoli-2023-10-27-uila",
+                  "title": "Verbale di accordo del 27 ottobre 2023 sul recupero del differenziale inflattivo, operai agricoli e florovivaisti (UILA-UIL, testo firmato)",
                   "kind": "associazione",
-                  "url": "https://www.confagricolturaragusa.it/rinnovo-del-ccnl-per-gli-operai-agricoli-e-florovivaisti-2026-2029/verbale-di-accordo-ccnl-operai-agricoli-e-florovivaisti-28-maggio-2026/",
-                  "published_on": "2026-05-28",
-                  "sha256": "487f3412d7fdb68c80b4d7e5cff223888c34ce51fc109b6a9ebdecda689dd6fa"
+                  "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-OPERAI-AGRICOLI-E-FLOROVIVAISTI-31-10-23.pdf",
+                  "published_on": "2023-10-27",
+                  "sha256": "64e7b93cae86cb9a6cdf9c2af05eb36ed4760a77a0a9d64f0c4bc68c918fb6b1"
                 },
-                "page": "30",
-                "section": "Art. 50, Aumenti salariali, Minimi salariali di area",
-                "quote": "I minimi salariali di area stabiliti a livello nazionale comprensivi degli aumenti di cui al precedente capoverso sono quelli di cui alle tabelle 1 e 2 (Allegato n. 1)."
+                "page": "6",
+                "section": "Allegato n. 1, Minimi salariali di area mensili (a decorrere dal 1° gennaio 2025), Tabella n. 1, Operai agricoli",
+                "quote": "Area 2 1.330,25"
               },
-              "transformation": "The 2022 minimo 1266.90 (verbale 23 May 2022, Allegato n. 1, p. 33) raised by 5% from 1 January 2025 under the accord of 27 October 2023 (rule reported by Confagricoltura: 'un incremento del 5% a decorrere dal 1° gennaio 2025'): 1266.90 x 1.05 = 1330.245, half-up to the cent 1330.25. Cross-check: the 2026 minimi 'comprensivi degli aumenti' of 3.4% + 1.7% (p. 52, 1398,093) equal 1330.25 x 1.051 to three decimals, so 1330.25 is the minimo in force on 28 May 2026.",
+              "transformation": "Printed amount of the signed table, in force from 1 January 2025 (point 3, PDF p. 4: 'i predetti importi dei minimi salariali di area sono incrementati del 5 per cento a decorrere dal 1° gennaio 2025, e sono dunque rideterminati nelle nuove misure indicate nelle tabelle 1 e 2 allegate al presente accordo, che sostituiscono quelle precedenti'), until the minimi of the verbale of 28 May 2026 (Allegato n. 1, PDF p. 52).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-10-18T13:57:59Z",
+                "extraction_timestamp": "2026-12-07T15:00:00Z",
                 "effective_from": "2025-01-01",
-                "verification_status": "unverified"
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-07T15:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-07-ai-operai-agricoli-florovivaisti-completeness"
               }
             }
           },
@@ -1151,27 +1262,30 @@
             "valid_until": "2026-06-01",
             "value": "1458.61",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "verbale-ccnl-operai-agricoli-2026",
-                  "title": "Verbale di accordo di rinnovo del CCNL per gli operai agricoli e florovivaisti, 28 maggio 2026 (testo firmato)",
+                  "document_id": "accordo-operai-agricoli-2023-10-27-uila",
+                  "title": "Verbale di accordo del 27 ottobre 2023 sul recupero del differenziale inflattivo, operai agricoli e florovivaisti (UILA-UIL, testo firmato)",
                   "kind": "associazione",
-                  "url": "https://www.confagricolturaragusa.it/rinnovo-del-ccnl-per-gli-operai-agricoli-e-florovivaisti-2026-2029/verbale-di-accordo-ccnl-operai-agricoli-e-florovivaisti-28-maggio-2026/",
-                  "published_on": "2026-05-28",
-                  "sha256": "487f3412d7fdb68c80b4d7e5cff223888c34ce51fc109b6a9ebdecda689dd6fa"
+                  "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-OPERAI-AGRICOLI-E-FLOROVIVAISTI-31-10-23.pdf",
+                  "published_on": "2023-10-27",
+                  "sha256": "64e7b93cae86cb9a6cdf9c2af05eb36ed4760a77a0a9d64f0c4bc68c918fb6b1"
                 },
-                "page": "30",
-                "section": "Art. 50, Aumenti salariali, Minimi salariali di area",
-                "quote": "I minimi salariali di area stabiliti a livello nazionale comprensivi degli aumenti di cui al precedente capoverso sono quelli di cui alle tabelle 1 e 2 (Allegato n. 1)."
+                "page": "6",
+                "section": "Allegato n. 1, Minimi salariali di area mensili (a decorrere dal 1° gennaio 2025), Tabella n. 1, Operai agricoli",
+                "quote": "Area 1 1.458,61"
               },
-              "transformation": "The 2022 minimo 1389.15 (verbale 23 May 2022, Allegato n. 1, p. 33) raised by 5% from 1 January 2025 under the accord of 27 October 2023 (rule reported by Confagricoltura: 'un incremento del 5% a decorrere dal 1° gennaio 2025'): 1389.15 x 1.05 = 1458.6075, half-up to the cent 1458.61. Cross-check: the 2026 minimi 'comprensivi degli aumenti' of 3.4% + 1.7% (p. 52, 1532,999) equal 1458.61 x 1.051 to three decimals, so 1458.61 is the minimo in force on 28 May 2026.",
+              "transformation": "Printed amount of the signed table, in force from 1 January 2025 (point 3, PDF p. 4: 'i predetti importi dei minimi salariali di area sono incrementati del 5 per cento a decorrere dal 1° gennaio 2025, e sono dunque rideterminati nelle nuove misure indicate nelle tabelle 1 e 2 allegate al presente accordo, che sostituiscono quelle precedenti'), until the minimi of the verbale of 28 May 2026 (Allegato n. 1, PDF p. 52).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-10-18T13:57:59Z",
+                "extraction_timestamp": "2026-12-07T15:00:00Z",
                 "effective_from": "2025-01-01",
-                "verification_status": "unverified"
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-07T15:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-07-ai-operai-agricoli-florovivaisti-completeness"
               }
             }
           },
@@ -1323,25 +1437,44 @@
       "type": "under_classification",
       "name": "apprendistato_professionalizzante",
       "destination_levels": [
-        "Area1"
+        "Area1",
+        "Area2",
+        "Area3"
       ],
       "periods": [
         {
           "months_from": 0,
-          "months_until": 12,
-          "levels_below": 2
-        },
-        {
-          "months_from": 12,
-          "months_until": 24,
-          "levels_below": 1
-        },
-        {
-          "months_from": 24,
           "months_until": null,
           "levels_below": 0
         }
-      ]
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-operai-agricoli-2022-2025-flai",
+            "title": "CCNL operai agricoli e florovivaisti 23 maggio 2022 (FLAI CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2023/11/CCNL-Operai-Agricoli-e-Florovivaisti-2022-2025.pdf",
+            "published_on": "2022-05-23",
+            "sha256": "49ae5803f2081985a0e1a10f64e9019e1b999e808da9d3681eaab24c3dee674c"
+          },
+          "page": "123",
+          "section": "Allegato n. 10, Inquadramento e retribuzione",
+          "quote": "L’inquadramento e il relativo trattamento economico del lavoratore assunto con contratto di apprendistato è così determinato: • nel primo periodo: due livelli sotto quello di destinazione finale; • nel secondo periodo: un livello sotto quello di destinazione finale; • nel terzo periodo: a livello di destinazione finale."
+        },
+        "transformation": "The levels below are the provincial levels inside the area (art. 31, PDF p. 33: 'L’individuazione delle mansioni e dei relativi profili professionali, il loro inquadramento all’interno di ciascuna area e l’attribuzione dei relativi parametri sono invece affidati alla contrattazione provinciale'), and no provincial level is paid below the minimo of its area (verbale of 28 May 2026, art. 50, PDF p. 30: 'I contratti provinciali non possono definire, per i livelli di ciascuna area professionale, salari contrattuali inferiori ai minimi di area'). The national file holds one minimo per area, so the apprentice of each area is paid the minimo of the destination area in every period; the provincial level of each period reaches the run as the territorial element the caller states for it. Where the destination is too close to the bottom of the area for two levels below, the apprentice stays at the lowest level of the area, as the seasonal apprentice must (p. 125: 'per gli operai: a quello previsto per il livello professionale minimo dell’Area di destinazione'): maintainer decision of 2026-12-07 (general criterion: worker-favourable reading), the text never moves the apprentice to a lower area. Area 1 and 2: 36 months; Area 3: 24 months, only for its highest provincial level (p. 122).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T15:00:00Z",
+          "effective_from": "2022-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T15:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-operai-agricoli-florovivaisti-completeness"
+        }
+      }
     }
   ],
   "ruleset": {
@@ -1351,7 +1484,7 @@
     "effective_until": null,
     "source": "https://ebta.it/documenti/CCNL_operai_agricoli_e_florovivaisti_2022-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "decbd433e2bbc459a732809294a8df475269ff8803c34d005033ba0e1a708478",
+    "source_hash": "b2428ce1f7864445d776eaa346ac7bab2632bcd00eff56cbd4bc99fa7c1658c1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2084,6 +2217,52 @@
               "extraction_timestamp": "2026-11-16T00:00:00Z",
               "effective_from": "2022-01-01",
               "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "SHIFT_AGRICOLI_HOLIDAY",
+          "description": "Agricultural holiday work in regular periodic shifts (art. 43)",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "service": "periodic_shift",
+          "subsectors": [
+            "agricoli"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-operai-agricoli-2022-2025-flai",
+                "title": "CCNL operai agricoli e florovivaisti 23 maggio 2022 (FLAI CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2023/11/CCNL-Operai-Agricoli-e-Florovivaisti-2022-2025.pdf",
+                "published_on": "2022-05-23",
+                "sha256": "49ae5803f2081985a0e1a10f64e9019e1b999e808da9d3681eaab24c3dee674c"
+              },
+              "page": "48",
+              "section": "Art. 43 (Lavoro straordinario, festivo, notturno operai agricoli)",
+              "quote": "Per il lavoro notturno e/o festivo che cada in regolari turni periodici e riguardante mansioni specifiche rientranti nelle normali attribuzioni del lavoratore, si farà luogo soltanto ad una maggiorazione del 10 per cento."
+            },
+            "transformation": "In place of the 35% of the holiday work when the day hours on a holiday fall in regular periodic shifts and concern specific duties of the worker's normal attribution: the caller states both conditions with HolidayWorkEvent.service 'periodic_shift'; an event without it takes the 35%. Only the premium is posted; the hours of a public holiday are paid on top by law (L. 260/1949 art. 5), as for ORD_AGRICOLI_HOLIDAY. Art. 44 of the florovivaisti grants the 10% to night work only, so their holiday work keeps its 40%.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-operai-agricoli-florovivaisti-completeness"
             }
           }
         },
@@ -3103,6 +3282,44 @@
         "independence": "separate_model",
         "checked": [
           "coverage.notes.apprentice_seniority"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-operai-agricoli-florovivaisti-completeness",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Minimi di area 2025-2026 against the signed accord of 27 October 2023 and the verbale of 28 May 2026; art. 54-bis start; Allegato 10 apprenticeship; art. 7 EBAN; art. 43 shift premiums; CPL timing and provincial seniority profiles.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-OPERAI-AGRICOLI-E-FLOROVIVAISTI-31-10-23.pdf",
+            "sha256": "64e7b93cae86cb9a6cdf9c2af05eb36ed4760a77a0a9d64f0c4bc68c918fb6b1"
+          },
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/Verbale-di-accordo-CCNL-operai-agricoli-e-florovivaisti-maggio-2026.pdf",
+            "sha256": "487f3412d7fdb68c80b4d7e5cff223888c34ce51fc109b6a9ebdecda689dd6fa"
+          },
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2023/11/CCNL-Operai-Agricoli-e-Florovivaisti-2022-2025.pdf",
+            "sha256": "49ae5803f2081985a0e1a10f64e9019e1b999e808da9d3681eaab24c3dee674c"
+          }
+        ],
+        "findings": [
+          "The 2025 minimi (1458.61 / 1330.25 / 991.85; florovivaisti 8.83 / 8.09 / 7.60) match the signed table of the accord of 27 October 2023 (PDF p. 6), the 2026 ones the verbale of 28 May 2026 (PDF p. 52).",
+          "Art. 54-bis is in force from 1 January 2027: rate 0 before, so the tables cover the whole window.",
+          "The apprentice stays in the destination area: the file paid an Area1 apprentice two areas below.",
+          "EBAN 0.30% (OTI, apprentices) and 0.60% (OTD) of the INPS taxable pay is computed, with the 10% solidarity contribution on it.",
+          "Holiday day hours in regular shifts of the agricoli: 10% (art. 43)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "levels.base_salary",
+          "parameters.fixed_term_pay",
+          "apprenticeship",
+          "parameters.health_funds",
+          "work_rules.time_supplements.supplement_bands",
+          "coverage.notes"
         ]
       }
     ],
