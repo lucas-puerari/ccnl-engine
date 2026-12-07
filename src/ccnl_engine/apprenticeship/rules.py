@@ -7,7 +7,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.agreement.validity.rules import rule_scope
-from ccnl_engine.apprenticeship.ladder import pay_level
+from ccnl_engine.apprenticeship.ladder import track_level
 from ccnl_engine.apprenticeship.models import (
     ApprenticeshipPercentage,
 )
@@ -90,14 +90,17 @@ def _underclass_track_chain(
 ) -> tuple[MonthlyPayChain, Decimal | None, str]:
     """Build the pay chain for an under-classification apprenticeship track.
 
-    The level is counted on the ladder of the worker's category
-    (:func:`pay_level`).
+    The level is counted on the ladder of the worker's category, or by
+    groups of levels (:func:`track_level`); a track with
+    ``minimum_by_group`` pays the minimo of the level's group as its base
+    (Chimica: "Minimo contrattuale senza I.P.O."), the allowances of the
+    level kept.
 
     Returns:
         A tuple of (chain, the period's percentage, pay_level_code).
     """
     period = track.periods[period_index]
-    paid = pay_level(ccnl, track, level, below, worker_category)
+    paid = track_level(ccnl, track, level, below, worker_category)
     chain = _level_chain(
         ccnl,
         paid,
@@ -108,6 +111,10 @@ def _underclass_track_chain(
         is_apprentice=True,
         seniority_months=seniority_months,
     )
+    if track.minimum_by_group:
+        with rule_scope(feature="base_salary"):
+            minimum = track.minimum_by_group[track.level_groups[paid.code]]
+            chain = replace(chain, base=minimum.value_at(as_of))
     if period.midpoint_to_destination:
         chain = _midpoint_chain(chain, ccnl, level, roles, as_of, seniority_months)
     return chain, period.percentage, paid.code
@@ -229,4 +236,4 @@ def apprentice_pay_level(
     if isinstance(track, ApprenticeshipPercentage):
         return level_code
     below = levels_below(track, period_index(ccnl, track, employment), employment)
-    return pay_level(ccnl, track, level, below, category).code
+    return track_level(ccnl, track, level, below, category).code

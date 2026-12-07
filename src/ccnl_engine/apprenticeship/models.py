@@ -13,6 +13,7 @@ from typing import Annotated, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.types import validate_open_sequence
@@ -160,6 +161,17 @@ class ApprenticeshipUnderClassification(BaseModel):
     describe, for a CCNL whose individual contract may set a shorter one
     (Multiservizi Allegato 8: "la durata sarà ridotta di 6 mesi"): a stated
     ``Apprentice.programme_months`` scales the months elapsed to it.
+
+    ``level_groups`` puts the levels in groups (Chimica categories A-F):
+    the ``levels_below`` of a period then count groups, the period paying
+    the highest level of the group.  ``minimum_by_group`` pays, in place of
+    the base salary of that level, the minimo of its group:
+    Chimica, stesura of 22/9/2012 art. 3 A, "Minimo contrattuale senza
+    I.P.O." of the category, the IPO of the position left out; empty pays
+    the base salary.  ``midpoint_month_second`` pays the month that holds
+    the midpoint of an odd programme by halves as the second half, the
+    better paid (Chimica "due periodi di uguale durata": maintainer decision
+    of 2026-12-07, worker-favourable reading); else the first.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -174,11 +186,15 @@ class ApprenticeshipUnderClassification(BaseModel):
     categories: tuple[WorkerCategory, ...] = ()
     seasonal: bool = False
     term_months: int | None = Field(default=None, ge=1)
+    minimum_by_group: dict[str, TimeSeries] = Field(default_factory=dict)
+    level_groups: dict[str, str] = Field(default_factory=dict)
+    midpoint_month_second: bool = False
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")
     def _check(self) -> Self:
         _validate_destination_levels(self.destination_levels)
+        _validate_groups(self)
         halves = [p.half for p in self.periods]
         if any(h is not None for h in halves):
             if halves != [1, 2]:
@@ -187,6 +203,19 @@ class ApprenticeshipUnderClassification(BaseModel):
             return self
         _validate_period_sequence(self.periods)
         return self
+
+
+def _validate_groups(track: ApprenticeshipUnderClassification) -> None:
+    groups = set(track.level_groups.values())
+    if bool(groups) != bool(track.minimum_by_group) or not groups <= set(
+        track.minimum_by_group
+    ):
+        msg = "level_groups must name the groups of minimum_by_group, and only them"
+        raise ValueError(msg)
+    missing = set(track.destination_levels) - set(track.level_groups)
+    if groups and missing:
+        msg = f"level_groups lacks the destination levels {sorted(missing)}"
+        raise ValueError(msg)
 
 
 #: Discriminated union of all supported apprenticeship track types.

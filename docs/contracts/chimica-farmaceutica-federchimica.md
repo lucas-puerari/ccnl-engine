@@ -101,16 +101,21 @@ Latest effective values per level (monthly gross, EUR).
 **Cadence:** every 24 months  
 **Maximum:** 0 increments
 
+## Apprenticeship
+
+**professionalizzante** (type: `under_classification`)  
+Destination levels: `E4`, `E3`, `E2`, `E1`, `D3`, `D2`, `D1`, `C2`, `C1`, `B2`, `B1`, `A3`, `A2`, `A1`
+
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
-!!! warning "chimica-farmaceutica-federchimica/apprenticeship_minimo_without_ipo · base_salary · impact yes · open"
-    APPRENTICESHIP (stesura 22/9/2012, art. 3 A, CNEL n. 468 pp. 16 and 22, unchanged by the later renewals): the contract of 6 months to 3 years is split in two halves; in the first the apprentice is one category below the destination, in the second at the destination, both paid the minimo contrattuale without IPO (nor EAR or EDR). The engine counts levels, not categories, pays the whole base_salary of a level and splits at fixed months, so no track is modelled and an apprentice run fails closed (no track).
+!!! note "chimica-farmaceutica-federchimica/apprenticeship_minimo_without_ipo · base_salary · impact yes · resolved"
+    APPRENTICESHIP (stesura 22/9/2012, art. 3 A, CNEL n. 468 pp. 16 and 22, signed by Federchimica, Farmindustria and UGL-Chimici, FAILC-CONFAIL, FIALC-CISAL): the contract of 6 months to 3 years is split in two halves; in the first the apprentice is one category below the destination, in the second at the destination, both paid the minimo contrattuale without IPO. Maintainer decision of 2026-12-07: this rule applies to every apprentice of the CCNL, no later text reprinting another. Modelled as an under-classification track by halves (Apprentice.programme_months), the first half at the highest position of the category below (levels_below counted by categories, level_groups), each paying the minimo of the category (minimum_by_group) with the fixed allowances of the position paid (EAR, EDR, elemento perequativo: worker-favourable reading, the table excluding only the IPO), the midpoint month of an odd programme in the second half. Level F has no category below and no track; the apprentice Informatore scientifico del farmaco is stated in category C.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Model an under-classification by category paid at the minimo without IPO, with periods of half the contract duration.
+    **Remediation:** Resolved: a track by halves at the minimo of the category without IPO (stesura CNEL 468, review of 2026-12-07).
 
 !!! note "chimica-farmaceutica-federchimica/excess_hours · overtime · impact yes · resolved"
     Art. 9 point 1 and art. 8 E: the 5% premium from 37h45 to 40 weekly hours (OvertimeEvent.weekly_hours_before); the calendared hours of a multi-period schedule compensated within the programme are not excess work (art. 8 E 4). The premium is paid in the month and the hour is paid or rested as the worker states (OvertimeEvent.banked, overtime_bank_share 1; the 50/50 option is two events). The non-collective hours added to a multi-period programme between 37h45 and 40 take 10% in place of 5% (art. 9 chiarimento 3): a rare case the caller states through the closest existing input, OvertimeEvent.multiplier 1.10 (general criterion of 2026-12-06 for rare cases), which matches the 10% band of the weekday and raises no issue.
