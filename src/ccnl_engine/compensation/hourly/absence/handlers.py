@@ -4,10 +4,12 @@ Each amount is an ``hourly_percentage_earning`` in the bases its policy
 names (TFR only for a ``tfr_relevant`` clause); one settled with the Cassa
 Edile also withholds its ``accrual`` from the net pay as an
 ``employee_withholding_item`` (the Allegato on the withholdings).  Each
-amount records a decision of the capability of the event.  A pay period
-without any hour worked records :data:`NO_WORK_LIMITATION`: the Allegato
-(point 4) takes the real withholdings out of the accrual there, which the
-engine does not attribute.
+amount records a decision of the capability of the event.  In a pay
+period without any hour worked the conventional net does not apply
+(Allegato, point 4): the accrual posted here is replaced, once the
+contributions and the IRPEF of the run are known, by the gross percentage
+less its real share of them
+(:mod:`~ccnl_engine.compensation.hourly.absence.services`).
 """
 
 from __future__ import annotations
@@ -39,11 +41,12 @@ if TYPE_CHECKING:
     from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
     from ccnl_engine.pay_item.facade import PayItem
 
-__all__ = ["ACCRUED_ON_ABSENCE", "NO_WORK_LIMITATION", "post_absence"]
+__all__ = ["ACCRUAL_ITEM", "ACCRUED_ON_ABSENCE", "post_absence"]
 
-#: Engine limitation of an accrual netted by the convention in a pay period
-#: without any hour worked, which the Allegato excludes from it (point 4).
-NO_WORK_LIMITATION = "cassa_edile_net_without_work"
+#: Suffix of the id of the accrual withheld for the earning it follows.
+ACCRUAL_SUFFIX = "_accrual"
+#: Input of a decision naming the accrual of a run without hours worked.
+ACCRUAL_ITEM = "accrual_item"
 #: Reason of the decision of a percentage on the absence days.
 ACCRUED_ON_ABSENCE = "hourly_percentage_on_absence"
 _ZERO = Decimal(0)
@@ -54,13 +57,16 @@ _CAPABILITY = {"sickness": "sickness", "injury": "workplace_injury"}
 
 
 def _decision(
-    amount: AbsenceAmount, terms: AbsenceTerms, kind: Kind
+    amount: AbsenceAmount, terms: AbsenceTerms, kind: Kind, item_id: str
 ) -> CalculationDecision:
-    """Return the decision of one amount.
+    """Return the decision of one amount, the earning ``item_id``.
 
     Returns:
         A final decision of the event's capability with the band, hours,
-        base, rates and accrual.
+        base and rate.  An accrual adds its conventional net rate and
+        amount in a run with hours worked; in a run without, the id of the
+        accrual item (:data:`ACCRUAL_ITEM`), whose real amount the run
+        sets once its withholdings are known.
     """
     clause = amount.percentage
     inputs: dict[str, Decimal | str] = {
@@ -69,8 +75,10 @@ def _decision(
         "base": amount.base,
         "rate": amount.rate,
     }
-    if amount.net_rate is not None:
+    if amount.net_rate is not None and terms.worked:
         inputs |= {"net_rate": amount.net_rate, "accrual": amount.accrual}
+    elif amount.accrual > _ZERO:
+        inputs[ACCRUAL_ITEM] = f"{item_id}{ACCRUAL_SUFFIX}"
     return CalculationDecision(
         capability=_CAPABILITY[kind],
         status=CalculationStatus.FINAL,
@@ -105,8 +113,6 @@ def post_absence(
     amounts = absence_amounts(terms, kind, days, length)
     if terms is None or not amounts:
         return
-    if not terms.worked and any(a.net_rate is not None for a in amounts):
-        effect.limitations = (*effect.limitations, NO_WORK_LIMITATION)
     earning = _require_resolution(ctx.resolver, _EARNING, ctx.context)
     withheld = _require_resolution(ctx.resolver, _WITHHELD, ctx.context)
     treatment = _treatment_from_resolution(earning)
@@ -136,7 +142,7 @@ def post_absence(
             )
         ]
         if amount.accrual > _ZERO:
-            accrual_id = f"{item_id}_accrual"
+            accrual_id = f"{item_id}{ACCRUAL_SUFFIX}"
             items.append(
                 EmployeeWithholdingItem(
                     item_id=accrual_id,
@@ -166,4 +172,4 @@ def post_absence(
         effect.inps_delta += inps
         effect.tfr_delta += tfr if clause.tfr_relevant else _ZERO
         effect.irpef_delta += irpef
-        effect.decisions.append(_decision(amount, terms, kind))
+        effect.decisions.append(_decision(amount, terms, kind, item_id))
