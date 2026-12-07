@@ -443,10 +443,10 @@ def test_any_individual_treatment_closes_the_egr() -> None:
     assert _egr(_request(individual=(element,))) == []
 
 
-def test_a_termination_before_june_does_not_settle_the_egr() -> None:
-    """The text is silent: only the regular June run pays it."""
+def test_a_termination_before_june_settles_the_egr() -> None:
+    """Worker-favourable reading: the final settlement pays the 240."""
     request = _request(month=3, ended=date(2026, 3, 10))
-    assert _egr(request, RunKind.TERMINATION) == []
+    assert _egr(request, RunKind.TERMINATION) == [Decimal("240.00")]
 
 
 @pytest.mark.parametrize(

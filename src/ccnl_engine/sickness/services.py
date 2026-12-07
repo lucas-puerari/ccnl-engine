@@ -9,8 +9,7 @@ to it is rejected and no day is counted twice.
 The sick days are deducted and paid with the daily quota of the CCNL
 absence rule, the one a partial month is prorated with, on the pay chain of
 a fully employed month.  INPS cover follows the INPS rules of the bundle
-for the tax sector of the CCNL, the category of the worker and the
-contract type.
+for the CCNL's tax sector, the worker's category and the contract type.
 """
 
 from __future__ import annotations
@@ -26,7 +25,7 @@ from ccnl_engine.contribution.rate.rules import resolve_rates
 from ccnl_engine.employment.inputs import Apprentice
 from ccnl_engine.errors import DataIntegrityError
 from ccnl_engine.run.models import RunKind
-from ccnl_engine.sickness.cumulation.rules import SicknessWorker
+from ccnl_engine.sickness.cumulation.worker import SicknessWorker, disabled_of
 from ccnl_engine.sickness.day.models import SickPayRules
 from ccnl_engine.sickness.holiday.rules import covered_holidays
 from ccnl_engine.sickness.models import SicknessHistory
@@ -130,6 +129,7 @@ def _worker(ctx: RunContext) -> SicknessWorker:
         programme_months=getattr(request.contract_type, "programme_months", None),
         week_days=request.full_time_week_days,
         holidays=ctx.repo.load_national_holidays(),
+        disabled=disabled_of(request.roles),
     )
 
 

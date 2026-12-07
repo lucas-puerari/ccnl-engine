@@ -66,8 +66,14 @@ def test_cinema_sickness_only_holiday_top_up() -> None:
     ) == {"abs": Decimal("341.57"), "intg": Decimal("195.19")}
 
 
-def test_confapi_excluded_national_holiday_is_not_topped_up() -> None:
-    """May 1 is art. 32(a): eight days at 528.97, INPS 352.61; no top-up."""
+def test_confapi_illness_within_the_breve_is_half_paid_in_may() -> None:
+    """Days 121-128 of one illness of 128 days, which never passes the breve.
+
+    Art. 55 leaves 60 days of the illness over 21 days out of the pay count,
+    so day 121 counts 61, past the 60 full-pay days: May 1 is art. 32(a),
+    not topped up; eight days at 528.97, INPS 352.61, no integration (the
+    INPS share is above the 50%).
+    """
     assert _may("metalmeccanico-confapi", "3", WorkerCategory.OPERAIO) == {
         "abs": Decimal("528.97"),
         "inps": Decimal("352.61"),

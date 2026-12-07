@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from typing import TYPE_CHECKING
 
 from ccnl_engine.calendar.schedule.models import PayrollSchedule
@@ -18,6 +18,7 @@ from ccnl_engine.extra_month.models import (
     ExtraMonthAccrual,
     MonthAccrualRule,
 )
+from ccnl_engine.extra_month.parental.services import kind_non_accruing
 from ccnl_engine.extra_month.qualification.services import (
     non_accruing_days,
     termination_settlements,
@@ -33,7 +34,10 @@ if TYPE_CHECKING:
     from ccnl_engine.calendar.models import WorkCalendar
     from ccnl_engine.calendar.payment.models import PaymentId
     from ccnl_engine.employment.period.inputs import EmploymentPeriod
+    from ccnl_engine.extra_month.parental.models import ParentalLeaveAccrual
+    from ccnl_engine.extra_month.parental.services import KindDays
     from ccnl_engine.extra_month.schedule.models import (
+        ExtraMonthKind,
         ExtraMonthSchedule,
     )
     from ccnl_engine.period.requests import PeriodCalculationRequest
@@ -77,6 +81,7 @@ class YearPlan:
         accrual_rule: Month-qualification rule of the CCNL ratei.
         leave_share: Days of the compulsory maternity leave the CCNL pays
             the ratei of at a share, with the share; ``None`` otherwise.
+        kind_days: Days that accrue no rateo of one extra month only.
     """
 
     schedule: PayrollSchedule
@@ -86,6 +91,15 @@ class YearPlan:
     accrual_rule: MonthAccrualRule = DEFAULT_MONTH_ACCRUAL_RULE
     unknown_accrual: frozenset[date] = frozenset()
     leave_share: LeaveShare | None = None
+    kind_days: KindDays = field(default_factory=dict)
+
+    def without(self, kind: ExtraMonthKind) -> frozenset[date]:
+        """Return the days that accrue no rateo of the extra month ``kind``.
+
+        Returns:
+            ``non_accruing`` with the days of ``kind_days`` for ``kind``.
+        """
+        return self.non_accruing | self.kind_days.get(kind, frozenset())
 
 
 def plan_year(
@@ -93,10 +107,13 @@ def plan_year(
     year_calendar: WorkCalendar,
     accrual_rule: MonthAccrualRule = DEFAULT_MONTH_ACCRUAL_RULE,
     extra_month_share: Decimal | None = None,
+    parental: ParentalLeaveAccrual | None = None,
 ) -> YearPlan:
     """Select the runs of the year and the ratei their requests carry.
 
-    The ratei are counted with ``accrual_rule``, the CCNL rule of the year.
+    The ratei are counted with ``accrual_rule``, the CCNL rule of the year;
+    the parental leave days ``parental`` names accrue none of its extra
+    months.
 
     Returns:
         The plan of the year.
@@ -121,6 +138,7 @@ def plan_year(
     )
     non_accruing = non_accruing_days(events)
     unknown_days = unknown_accrual_days(events)
+    kind_days = kind_non_accruing(parental, events)
     return YearPlan(
         schedule=schedule,
         non_accruing=non_accruing,
@@ -134,10 +152,12 @@ def plan_year(
             accrual_rule,
             unknown_days,
             pattern=plan.employment.work_pattern,
+            kind_days=kind_days,
         ),
         accrual_rule=accrual_rule,
         unknown_accrual=unknown_days,
         leave_share=leave_share(extra_month_share, events),
+        kind_days=kind_days,
     )
 
 
@@ -181,7 +201,7 @@ def run_request(
             schedule,
             year,
             period,
-            non_accruing_days=year_plan.non_accruing | outside,
+            non_accruing_days=year_plan.without(schedule.kind) | outside,
             rule=year_plan.accrual_rule,
             unknown_days=year_plan.unknown_accrual,
             pattern=plan.employment.work_pattern,
@@ -194,14 +214,14 @@ def run_request(
         scaled_accrual = replace(accrual(schedule, year, frozenset()), scale=scale)
         return with_leave_share(
             scaled_accrual,
-            year_plan.non_accruing,
+            year_plan.without(schedule.kind),
             year_plan.leave_share,
             plan.employment.work_pattern,
         )
 
     def settled(s: ExtraMonthAccrual) -> ExtraMonthAccrual:
         def counted(outside: frozenset[date]) -> ExtraMonthAccrual:
-            days = year_plan.non_accruing | outside
+            days = year_plan.without(s.kind) | outside
             return replace(
                 s,
                 months=s.rule.qualifying_months(
@@ -215,7 +235,7 @@ def run_request(
         rescaled = replace(s, scale=rateo_scale(counted, plan.timeline, employment))
         return with_leave_share(
             rescaled,
-            year_plan.non_accruing,
+            year_plan.without(s.kind),
             year_plan.leave_share,
             plan.employment.work_pattern,
         )

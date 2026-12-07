@@ -17,6 +17,7 @@ from typing import Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.employment.rota.inputs import Rota  # noqa: TC001
+from ccnl_engine.leave.deadline.models import PermitDeadline  # noqa: TC001
 from ccnl_engine.leave.flexibility.models import FlexibilityPermits  # noqa: TC001
 from ccnl_engine.leave.permit.models import PermitRules  # noqa: TC001
 from ccnl_engine.leave.types import LeaveBucket, MonthCredit
@@ -27,7 +28,6 @@ __all__ = [
     "LeaveEntitlementTier",
     "LeaveRules",
     "LeaveTermination",
-    "PermitDeadline",
     "RotaLeave",
     "WeekDaysLeave",
     "WeekDaysPermit",
@@ -163,51 +163,6 @@ class RotaLeave(BaseModel):
     provenance: RuleProvenance
 
 
-class PermitDeadline(BaseModel):
-    """When the permits not taken within their year are paid.
-
-    Commercio Art. 158: "I permessi non fruiti entro l'anno di maturazione
-    decadranno e verranno pagati con la retribuzione di fatto [...] oppure
-    potranno essere fruiti entro e non oltre il 30 giugno dell'anno
-    successivo".  The employer chooses (``EmployerProfile.permit_carryover``):
-    the residual of a year is paid with the December pay, or with the pay of
-    :attr:`carry_until_month` of the next year.
-
-    Attributes:
-        carry_until_month: Month of the next year by whose end the permits of
-            a year may still be taken (Commercio 6, 30 June; Studi 7).
-        buckets: Permit buckets the deadline covers.
-        carry_fixed: Whether the CCNL itself carries the permits to the
-            deadline, with no choice of the employer (Pulizia artigianato
-            Art. 23: "potranno essere utilizzati entro il 30 settembre
-            dell'anno successivo; qualora ciò non avvenga decadranno e
-            saranno pagati"); ``EmployerProfile.permit_carryover`` is then
-            not read.
-        permits_hourly: Whether the hours left at the deadline are paid at
-            the hourly quota of the monthly pay whatever the basis of the
-            termination (Federmeccanica: "liquidate con la retribuzione in
-            atto", the hourly pay of Tit. IV art. 3 "ai fini dei vari
-            istituti contrattuali").
-        hourly_elements: Whether the hourly quota also includes caller-stated
-            hourly remuneration elements at the deadline.
-        carry_years: Years after the year of the permits whose
-            ``carry_until_month`` ends the carry (Federmeccanica Sez. IV Tit.
-            III art. 5: "un ulteriore periodo di 24 mesi", 2); 0 pays them
-            with the pay of that month of their own year (Logistica art. 9).
-        provenance: Source of the clause.
-    """
-
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    carry_until_month: int = Field(ge=1, le=12)
-    carry_years: int = Field(default=1, ge=0, le=3)
-    permits_hourly: bool = False
-    hourly_elements: bool = False
-    buckets: tuple[LeaveBucket, ...] = Field(min_length=1)
-    carry_fixed: bool = False
-    provenance: RuleProvenance | None = None
-
-
 class LeaveRules(BaseModel):
     """Layer 3 rules for paid leave (ferie and permessi).
 
@@ -224,6 +179,13 @@ class LeaveRules(BaseModel):
     of a year not taken by its deadline.  ``rota_annual_days`` replace
     ``default_annual_days`` for the rota of a guard (``Employment.rota``).
     ``flexibility`` sets the permits a flexible week earns.
+    ``banked_overtime`` is the permit bucket the banked overtime hours
+    (``OvertimeEvent.banked``) accrue to in the year they are worked, used
+    and paid at the deadline as its permits (Unionmeccanica-Confapi art. 29:
+    "I riposi accantonati dovranno essere fruiti [...] alle condizioni già
+    previste per l'utilizzo dei permessi annui retribuiti di cui all'art. 22.
+    Al termine del periodo, le eventuali ore ancora accantonate sono liquidate
+    con la retribuzione in atto"); ``None`` keeps them out of the account.
 
     ``provenance`` links this rule to its CCNL article.
     """
@@ -240,6 +202,7 @@ class LeaveRules(BaseModel):
     permit_deadline: PermitDeadline | None = None
     rota_annual_days: tuple[RotaLeave, ...] = ()
     flexibility: FlexibilityPermits | None = None
+    banked_overtime: LeaveBucket | None = None
 
     @model_validator(mode="after")
     def _distinct_buckets(self) -> Self:
@@ -256,6 +219,9 @@ class LeaveRules(BaseModel):
         deadline = self.permit_deadline
         if deadline is not None and not set(deadline.buckets) <= set(buckets):
             msg = f"permit_deadline names buckets without permits: {deadline.buckets}"
+            raise ValueError(msg)
+        if self.banked_overtime is not None and self.banked_overtime not in buckets:
+            msg = f"banked_overtime has no permits: {self.banked_overtime}"
             raise ValueError(msg)
         if self.rota_annual_days and self.entitlement_tiers:
             msg = "rota_annual_days exclude seniority entitlement_tiers"

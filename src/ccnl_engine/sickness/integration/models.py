@@ -9,15 +9,17 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.sickness.comporto.chain import ChainComporto
+from ccnl_engine.sickness.comporto.disability import DisabilityExtension
 from ccnl_engine.sickness.comporto.minimum import LastPeriodMinimum
 from ccnl_engine.sickness.comporto.models import (
     ComportoBand,
     ComportoWindow,
     HospitalComportoRule,
-    ProlongedComporto,
     check_windows,
 )
+from ccnl_engine.sickness.comporto.prolonged import ProlongedComporto
 from ccnl_engine.sickness.cumulation.exclusions import CountExclusions
+from ccnl_engine.sickness.cumulation.pay_count import PayCountRules
 from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
 from ccnl_engine.sickness.holiday.models import SicknessHoliday
 from ccnl_engine.sickness.integration.band.models import (
@@ -101,6 +103,9 @@ class SicknessCumulation(BaseModel):
         working_days: Whether the counts are of working days, not of
             calendar days (Unionchimica art. 45: "giorni 215 lavorativi");
             the window stays of calendar days.
+        pay_count: The days a pay count over the window (no
+            ``reset_after_days``) leaves out or counts twice, if any.
+        disability: The comporto a certified disability extends, if any.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -126,6 +131,8 @@ class SicknessCumulation(BaseModel):
     prolonged: ProlongedComporto | None = None
     chain_limits: ChainComporto | None = None
     working_days: bool = False
+    pay_count: PayCountRules | None = None
+    disability: DisabilityExtension | None = None
 
     @model_validator(mode="after")
     def _chain_needs_reset(self) -> Self:

@@ -14,8 +14,8 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.leave.balance.models import LeaveAccount
+from ccnl_engine.leave.deadline.models import PermitDeadline
 from ccnl_engine.leave.flexibility.inputs import FlexibilityWeekEvent
-from ccnl_engine.leave.models import PermitDeadline
 from ccnl_engine.leave.settlement.services import settle_leave
 from ccnl_engine.leave.types import LeaveBucket
 

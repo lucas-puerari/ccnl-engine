@@ -54,6 +54,7 @@ def _result(
     ended: date | None = None,
     patron: str | None = None,
     termination: bool = False,
+    elements: Decimal | None = None,
 ) -> PeriodResult:
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
@@ -74,7 +75,7 @@ def _result(
                 tfr_treasury_fund=False,
             ),
             employer=EmployerProfile(headcount=Headcount(20), patron_saint_day=patron),
-            facts=PeriodFacts(),
+            facts=PeriodFacts(hourly_pay_elements=elements),
         )
     )
 
@@ -287,3 +288,20 @@ def test_standalone_termination_holiday_and_december_payment() -> None:
         termination=True,
     )
     assert _payment(before, "former_part_one_annual") == 0
+
+
+def test_unstated_offset_pays_in_full_with_a_notice() -> None:
+    """May 2026, one Friday: EUR 16.92 paid, the offset a non-blocking notice."""
+    result = _result(2026, 5, frozenset({"former_legal_operaio"}), None)
+    assert _payment(result, "former_operaio_holidays") == Decimal("16.92")
+    (notice,) = (i for i in result.issues if i.fact == "holiday_company_offset")
+    assert notice.code == "legacy_holiday_company_offset_unstated"
+    assert notice.blocks is False
+
+
+def test_stated_hourly_elements_raise_the_hour() -> None:
+    """May 2026: (2195.87 / 173 + 1.50) x 4 / 3 = 18.92 in place of 16.92."""
+    result = _result(
+        2026, 5, frozenset({"former_legal_operaio"}), elements=Decimal("1.50")
+    )
+    assert _payment(result, "former_operaio_holidays") == Decimal("18.92")
