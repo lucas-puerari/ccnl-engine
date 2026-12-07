@@ -155,7 +155,8 @@ def test_alessandria_puts_the_mensa_and_the_edr_in_the_totale_1() -> None:
     assert funds["cassa_edile_contributi_er"] == Decimal("38.96")
     assert funds["cassa_edile_contributi_emp"] == Decimal("7.92")
     assert funds["ape_er"] == Decimal("58.34")
-    assert _territorial_codes(result) == ["territorial_value_caller_stated"]
+    assert amounts["allowance_evr"] == _cent(Decimal("0.27") * _HOURS)
+    assert _territorial_codes(result) == []
 
 
 def test_milano_impiegato_is_paid_premio_evr_and_monthly_allowances() -> None:
@@ -357,3 +358,10 @@ def test_bari_impiegato_is_paid_the_premio_of_the_2012_table() -> None:
     result = _run("IT-BA", "edilizia-ance-impiegati", WorkerCategory.IMPIEGATO)
 
     assert _amounts(result)["allowance_premio_produzione"] == Decimal("214.43")
+
+
+def test_alessandria_impiegato_is_paid_the_evr_of_2026() -> None:
+    """Verbale 21 aprile 2026, misura piena: level 2 impiegato 47.06 a month."""
+    result = _run("IT-AL", "edilizia-ance-impiegati", WorkerCategory.IMPIEGATO)
+
+    assert _amounts(result)["allowance_evr"] == Decimal("47.06")
