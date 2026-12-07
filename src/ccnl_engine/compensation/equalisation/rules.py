@@ -30,23 +30,34 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.equalisation.share import served
 from ccnl_engine.compensation.individual.rules import monthly_on
-from ccnl_engine.compensation.una_tantum.rules import _months
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
+from ccnl_engine.employer.option.models import (
+    GUARANTEE,
+    GUARANTEE_CASH,
+    GUARANTEE_NOT_DUE,
+    GUARANTEE_WELFARE,
+)
+from ccnl_engine.employer.option.rules import option_choice
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.run.models import RunKind
-from ccnl_engine.variable_pay.inputs import BonusEvent
+from ccnl_engine.variable_pay.inputs import BonusEvent, WelfareEvent
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.compensation.equalisation.models import EqualisationElement
-    from ccnl_engine.employment.period.inputs import EmploymentPeriod
-    from ccnl_engine.period.context.services import RunContext
     from ccnl_engine.period.requests import PeriodCalculationRequest
 
-__all__ = ["EqualisationOutcome", "equalisation_outcome", "pay_above_issue"]
+__all__ = [
+    "EqualisationOutcome",
+    "elements_of",
+    "equalisation_outcome",
+    "owed_elements",
+    "settlement",
+]
 
 _MONTHS = Decimal(12)
+_ZERO = Decimal(0)
 
 
 @dataclass(frozen=True, slots=True)
@@ -60,7 +71,7 @@ class EqualisationOutcome:
         unknown_codes: All such codes when more than one element is due.
     """
 
-    events: tuple[BonusEvent, ...] = ()
+    events: tuple[BonusEvent | WelfareEvent, ...] = ()
     unknown: str | None = None
     unknown_codes: tuple[str, ...] = ()
 
@@ -90,61 +101,6 @@ def _pays(
     )
 
 
-def _served(element: EqualisationElement, request: PeriodCalculationRequest) -> int:
-    """Return the months of the year before served, nought when not owed.
-
-    Returns:
-        The months with more than 15 days of service in the year before,
-        ``0`` when the worker was not in service on 1 January of the year
-        or the employment period is not stated. Elements referring to the
-        payment year count that year's months instead of the preceding year's.
-    """
-    period, year = request.employment_period, request.period_id.year
-    january = date(year, 1, 1)
-    if period is None or not _eligible(element, period, request, january):
-        return 0
-    if period.ended_on is not None and period.ended_on < january:
-        return 0
-    reference = year - element.reference_year_before
-    first = max(period.started_on, date(reference, 1, 1))
-    last = date(reference, 12, 31)
-    if not element.reference_year_before and period.ended_on is not None:
-        last = min(last, period.ended_on)
-    if last < first:
-        return 0
-    return len(_months(first, last, element.month_min_days))
-
-
-def _eligible(
-    element: EqualisationElement,
-    period: EmploymentPeriod,
-    request: PeriodCalculationRequest,
-    january: date,
-) -> bool:
-    """Return whether the worker of ``period`` is owed the element.
-
-    Returns:
-        In service on 1 January; or, for ``in_service_month_before``, in
-        service with six months of service by the first day of the month
-        before the month that pays it. An element requiring service in the
-        month of payment instead checks that the period overlaps that month.
-    """
-    if element.in_service_payment_month:
-        year, month = request.period_id.year, request.period_id.month
-        first = date(year, month, 1)
-        next_month = date(year + (month == 12), month % 12 + 1, 1)
-        return period.started_on < next_month and (
-            period.ended_on is None or period.ended_on >= first
-        )
-    if not element.in_service_month_before:
-        return period.started_on <= january
-    year, month = request.period_id.year, request.period_id.month
-    before = date(year - (month == 1), (month - 2) % 12 + 1, 1)
-    six = date(before.year - (before.month <= 6), (before.month - 7) % 12 + 1, 1)
-    ended = period.ended_on
-    return period.started_on <= six and (ended is None or ended >= before)
-
-
 def _ratio(request: PeriodCalculationRequest) -> Decimal:
     weekly, full = request.weekly_hours, request.full_time_weekly_hours
     if weekly is None or full is None or weekly.value >= full.value:
@@ -171,19 +127,19 @@ def _amount(
     element: EqualisationElement,
     request: PeriodCalculationRequest,
     ccnl: CCNL,
-    months: int,
+    share: Decimal,
 ) -> Decimal:
-    """Return the element owed for ``months`` net of the pay above the CCNL.
+    """Return the element owed for ``share`` net of the pay above the CCNL.
 
     Returns:
-        The yearly amount over twelve for each month, less the individual
-        elements of the run, at their amount on 31 December of the year
-        before, paid over the same months, not below zero.
+        The yearly amount times the share of the year served, less the
+        individual elements of the run, at their amount on 31 December of
+        the year before, paid over the same share, not below zero.
     """
     yearly = element.yearly or element.yearly_by_level.get(request.level_code)
     if yearly is None:
         return Decimal(0)
-    owed = yearly * months / _MONTHS
+    owed = yearly * share
     if element.part_time_proportional:
         owed *= _ratio(request)
     if not element.deduct_individual:
@@ -198,7 +154,7 @@ def _amount(
             (monthly_on(e, level, day) for e in request.individual_elements),
             Decimal(0),
         )
-        above = monthly * months * _ratio(request)
+        above = monthly * _MONTHS * share * _ratio(request)
     if element.individual_excludes:
         return Decimal(0) if above else money(owed)
     return money(max(owed - above, Decimal(0)))
@@ -215,71 +171,77 @@ def equalisation_outcome(
         an amount would be owed. Both the legacy element and any additional
         elements are evaluated independently.
     """
-    legacy = ccnl.parameters.equalisation_element
-    elements = (
-        *((legacy,) if legacy is not None else ()),
-        *ccnl.parameters.equalisation_elements,
-    )
-    events: list[BonusEvent] = []
+    events: list[BonusEvent | WelfareEvent] = []
     unknowns: list[str] = []
     premium = request.employer.second_level_premium
-    for element in elements:
-        if not _pays(element, request, kind):
+    paid = date(request.period_id.year, request.period_id.month, 1)
+    for element in owed_elements(request, ccnl, kind):
+        choice = settlement(element, request, ccnl)
+        share = served(element, request)
+        if choice == GUARANTEE_NOT_DUE or not share:
             continue
-        if premium or _company(request, before=element.bargaining_year_before):
-            continue
-        months = _served(element, request)
-        amount = _amount(element, request, ccnl, months) if months else Decimal(0)
+        welfare = choice == GUARANTEE_WELFARE and element.welfare_yearly is not None
+        amount = (
+            money(element.welfare_yearly * _ratio(request))
+            if welfare and element.welfare_yearly is not None
+            else _amount(element, request, ccnl, share)
+        )
         if not amount:
             continue
         if premium is None:
             unknowns.append(element.code)
             continue
-        paid = date(request.period_id.year, request.period_id.month, 1)
-        events.append(BonusEvent(paid, amount))
+        events.append(
+            WelfareEvent(paid, amount) if welfare else BonusEvent(paid, amount)
+        )
     return EqualisationOutcome(
         tuple(events), unknowns[0] if unknowns else None, tuple(unknowns)
     )
 
 
-def pay_above_issue(ctx: RunContext) -> CalculationIssue | None:
-    """Return the missing fact of the pay above the CCNL of the year before.
+def elements_of(ccnl: CCNL) -> tuple[EqualisationElement, ...]:
+    """Return the equalisation elements of ``ccnl``, the legacy one first.
 
     Returns:
-        An incomplete issue naming ``pay_above_ccnl`` when the run owes an
-        element that deducts it, the employer states no second-level
-        bargaining and the request does not state the pay; else ``None``.
+        Every element the CCNL declares.
     """
-    request, ccnl = ctx.request, ctx.contract.ccnl
-    if (
-        request.prior_year.pay_above_ccnl is not None
-        or request.employer.second_level_premium is not False
-    ):
-        return None
     legacy = ccnl.parameters.equalisation_element
-    elements = (
+    return (
         *((legacy,) if legacy is not None else ()),
         *ccnl.parameters.equalisation_elements,
     )
-    owed = [
-        e.code
-        for e in elements
-        if e.deduct_individual
-        and _pays(e, request, ctx.run_kind)
-        and not _company(request, before=e.bargaining_year_before)
-        and _served(e, request)
-    ]
-    if not owed:
-        return None
-    return CalculationIssue(
-        code="pay_above_ccnl_unknown",
-        capability="base_salary",
-        message=(
-            f"the elemento perequativo ({', '.join(owed)}) is reduced by the pay "
-            "above the CCNL of the year before, which the request does not state: "
-            "the amount shown reads the individual elements; state "
-            "PriorYearTaxFacts.pay_above_ccnl"
-        ),
-        status=CalculationStatus.INCOMPLETE,
-        fact="pay_above_ccnl",
+
+
+def owed_elements(
+    request: PeriodCalculationRequest, ccnl: CCNL, kind: RunKind
+) -> tuple[EqualisationElement, ...]:
+    """Return the elements the run pays unless second-level pay excludes them.
+
+    Returns:
+        The elements of the run's month, the employer stating no
+        second-level bargaining in their year.
+    """
+    if request.employer.second_level_premium:
+        return ()
+    return tuple(
+        element
+        for element in elements_of(ccnl)
+        if _pays(element, request, kind)
+        and not _company(request, before=element.bargaining_year_before)
     )
+
+
+def settlement(
+    element: EqualisationElement, request: PeriodCalculationRequest, ccnl: CCNL
+) -> str:
+    """Return how the employer settles ``element``: cash, welfare or not due.
+
+    Returns:
+        The choice of the option ``guarantee_element`` for an element it
+        governs, the default of the CCNL when not stated; cash otherwise.
+    """
+    if not element.employer_option:
+        return GUARANTEE_CASH
+    declared = ccnl.parameters.employer_options
+    stated = request.employer.options
+    return option_choice(declared, stated, GUARANTEE) or GUARANTEE_CASH

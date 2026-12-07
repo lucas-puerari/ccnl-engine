@@ -330,6 +330,31 @@ def _operaio(
     )
 
 
+def _extra(
+    january: Callable[[Employment], PeriodInput], services: tuple[Decimal, ...]
+) -> PeriodInput:
+    """Build a Turismo extra paid by the national hourly rate.
+
+    Returns:
+        A January request of five hours, split by service or not.
+    """
+    employment = replace(
+        CONCIA_D2,
+        ccnl_id="turismo-federalberghi",
+        level_code="5",
+        roles=frozenset({"extra"}),
+        pension_fund=NoPensionFund(),
+    )
+    request = january(employment)
+    worked = ContributableHours(Decimal(5), services=services)
+    return replace(
+        request,
+        facts=replace(
+            request.facts, ordinary_hours_worked=worked, hourly_pay_elements=Decimal(0)
+        ),
+    )
+
+
 def _airport_presence(
     january: Callable[[Employment], PeriodInput],
     roles: frozenset[str],
@@ -396,6 +421,13 @@ def pension_cases[C](
             case(
                 _operaio(january, Decimal(160)),
                 _operaio(january, None),
+                "ordinary_hours_worked",
+            ),
+        ),
+        "ContributableHours.services": (
+            case(
+                _extra(january, (Decimal(5),)),
+                _extra(january, ()),
                 "ordinary_hours_worked",
             ),
         ),

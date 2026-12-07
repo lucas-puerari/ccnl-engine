@@ -1,4 +1,4 @@
-"""Hourly divisor rule and absent-hours guard for hour-based workers."""
+"""Hourly divisor, hours and absent-hours guard for hour-based workers."""
 
 from __future__ import annotations
 
@@ -77,3 +77,46 @@ def reject_hourly_absences(request: PeriodCalculationRequest) -> None:
             raise InvalidInputError(
                 msg, field=f"PeriodFacts.events[{i}]", feature="base_salary"
             )
+
+
+def paid_holiday_hours(
+    request: PeriodCalculationRequest, spec: HourlyPay, ratio: Decimal, name: str
+) -> tuple[Decimal | None, tuple[Rule, ...]]:
+    """Return the paid hours of the stated holidays and their rule.
+
+    Returns:
+        The hours, ``None`` without stated holidays or a CCNL rule, and the
+        rule of the holiday hours when both are known.
+    """
+    holidays = getattr(request, "paid_holiday_days", None)
+    if holidays is None or spec.holiday_hours is None:
+        return None, ()
+    assert spec.holiday_provenance is not None
+    hours = Decimal(holidays.value) * spec.holiday_hours * ratio
+    return hours, ((f"{name}:hourly_pay.holiday_hours", spec.holiday_provenance),)
+
+
+def service_hours(
+    request: PeriodCalculationRequest, spec: HourlyPay | None, name: str
+) -> tuple[Decimal | None, tuple[Rule, ...]]:
+    """Return the hours a run paid by the hour pays, and the minimum's rule.
+
+    A selected rate with a minimum per service pays each service of
+    ``ContributableHours.services`` at least that minimum; without the
+    services of a month with hours, the hours are unknown.
+
+    Returns:
+        The hours, ``None`` when unknown, and the rule of the minimum.
+    """
+    stated = request.ordinary_hours_worked
+    minimum = None if spec is None else spec.minimum_service_hours
+    if stated is None or minimum is None:
+        return (None if stated is None else stated.value), ()
+    assert spec is not None
+    rule: Rule = (
+        f"{name}:hourly_pay.minimum_service_hours",
+        spec.minimum_service_provenance,
+    )
+    if not stated.services:
+        return (None if stated.value else stated.value), (rule,)
+    return sum((max(h, minimum) for h in stated.services), Decimal(0)), (rule,)

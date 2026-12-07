@@ -22,13 +22,18 @@ class HourlyBasis:
         holiday_hours: Paid holiday hours, counted separately from work.
             They do not enter the contribution based on hours actually worked.
             ``None`` when the caller has not stated eligible holidays.
-        rate: All-inclusive hourly amount selected by role and level, if any.
+        rate: All-inclusive hourly amount selected by role and level, if
+            any, with the hourly elements the caller states on top.
+        elements_unknown: Whether the run pays a selected rate without the
+            caller stating the hourly elements of a territorial agreement or
+            a better condition.
     """
 
     hours: Decimal | None
     divisor: Decimal
     holiday_hours: Decimal | None = None
     rate: Decimal | None = None
+    elements_unknown: bool = False
 
     def apply(self, chain: MonthlyPayChain) -> MonthlyPayChain:
         """Return the chain paid on the hours worked.

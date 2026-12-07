@@ -31,6 +31,7 @@ def test_the_engine_knows_the_patron_permits_option() -> None:
     assert dict(KNOWN_OPTIONS) == {
         PATRON_PERMITS: frozenset({"holiday", "permits"}),
         "short_sickness_deductions": frozenset({"applied", "not_applied"}),
+        "guarantee_element": frozenset({"cash", "welfare", "not_due"}),
     }
     assert (PATRON_PERMITS, PATRON_HOLIDAY, PATRON_REPLACED) == (
         "patron_permits",
