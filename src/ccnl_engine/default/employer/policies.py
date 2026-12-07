@@ -69,7 +69,8 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
         "the element a company premium replaces is left out; a level that "
         "pays one (Unionalimentari elemento di garanzia retributiva, the "
         "June elemento perequativo of the metalmeccanici) has a missing_fact "
-        "second_level_premium blocker",
+        "second_level_premium blocker; an element the CCNL data pays by "
+        "default (Chimica elemento perequativo) is paid with a notice",
     ),
     "EmployerProfile.subsector": requires_fact(
         "overtime",

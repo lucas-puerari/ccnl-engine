@@ -30,6 +30,7 @@ from ccnl_engine.decision.models import (
     CalculationStatus,
 )
 from ccnl_engine.employment.fact.cigo import cigo_activity_issue
+from ccnl_engine.employment.fact.premium import premium_issue
 from ccnl_engine.employment.fact.province import territorial_issue
 from ccnl_engine.employment.fact.roles import ROLES_FACT, roles_issue
 from ccnl_engine.employment.fact.subsector import SUBSECTOR_FACT, subsector_issues
@@ -60,7 +61,6 @@ __all__ = [
 FULL_TIME_FACT = "full_time_weekly_hours"
 NO_PAY_FACT = "no_pay_due"
 PROVINCIAL_FACT = "provincial_pay_element"
-PREMIUM_FACT = "second_level_premium"
 SECTOR_FACT = "inps_sector"
 LEVEL_START_FACT = "level_started_on"
 
@@ -214,31 +214,6 @@ def provincial_issue(ctx: RunContext) -> CalculationIssue | None:
         ),
         status=CalculationStatus.INCOMPLETE,
         fact=PROVINCIAL_FACT,
-    )
-
-
-def premium_issue(ctx: RunContext) -> CalculationIssue | None:
-    """Return the missing-fact issue of an element of guarantee left out.
-
-    Returns:
-        An incomplete issue naming ``second_level_premium`` when the level
-        has an element a company premium replaces and the employer does not
-        say whether it pays one, else ``None``.
-    """
-    unknown = ctx.contract.premium_unknown
-    if not unknown:
-        return None
-    return CalculationIssue(
-        code="second_level_premium_unknown",
-        capability="base_salary",
-        message=(
-            f"the level pays {', '.join(unknown)} only to the workers of a firm "
-            "that pays no premium of company or territorial bargaining, and "
-            "the employer does not say whether it pays one: the amounts shown "
-            "leave it out; state EmployerProfile.second_level_premium"
-        ),
-        status=CalculationStatus.INCOMPLETE,
-        fact=PREMIUM_FACT,
     )
 
 

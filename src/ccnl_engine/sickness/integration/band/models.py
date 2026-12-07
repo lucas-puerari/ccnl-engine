@@ -7,7 +7,7 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-__all__ = ["SicknessDayBand", "SicknessSeniorityBand"]
+__all__ = ["SicknessDayBand", "SicknessSeniorityBand", "SicknessTermBand"]
 
 
 class SicknessDayBand(BaseModel):
@@ -136,3 +136,19 @@ class SicknessSeniorityBand(BaseModel):
             The rate of the first step holding ``count``, ``None`` otherwise.
         """
         return next((s.integration_rate for s in self.steps if s.holds(count)), None)
+
+
+class SicknessTermBand(SicknessSeniorityBand):
+    """Sick pay and comporto of a short contract, by its planned length.
+
+    Chimica art. 40 B-C: "Nel caso di contratti di lavoro di durata
+    prevista fino a tre anni e di apprendistato", 60, 90, 120, 150 days of
+    comporto for contracts up to 9 months, 1, 2 and 3 years, and 30, 45,
+    60, 75 days of full pay with as many at half.
+
+    Attributes:
+        term_months_until: The band holds a contract of at most these
+            months (``SicknessWorker.contract_months``).
+    """
+
+    term_months_until: int = Field(ge=1)

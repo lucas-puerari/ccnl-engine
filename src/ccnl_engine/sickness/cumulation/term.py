@@ -1,0 +1,91 @@
+"""The short-contract bands, the disability and the therapy cap of a comporto.
+
+Chimica art. 40 B-C (text of 2006) and art. 31 B (renewal of 2025):
+
+- "Nel caso di contratti di lavoro di durata prevista fino a tre anni e di
+  apprendistato" the comporto is 60, 90, 120 or 150 days and the pay 30,
+  45, 60 or 75 days in full and as many at half
+  (:attr:`~ccnl_engine.sickness.integration.models.SicknessCumulation.term_bands`);
+- "Per i lavoratori con disabilità certificata ai sensi della Legge n.
+  68/1999, i termini di conservazione del posto [...] sono estesi di un
+  ulteriore 30%" (``disabled_comporto_increase``);
+- the therapy days of oncological and degenerative illnesses are left out
+  of the comporto "fino ad un massimo di un periodo pari al 100% del
+  periodo di comporto spettante" (``therapy_cap_share``).
+"""
+
+from __future__ import annotations
+
+import math
+from typing import TYPE_CHECKING
+
+from ccnl_engine.errors import MissingRequiredFactError
+
+if TYPE_CHECKING:
+    from ccnl_engine.sickness.cumulation.worker import SicknessWorker
+    from ccnl_engine.sickness.integration.band.models import SicknessSeniorityBand
+    from ccnl_engine.sickness.integration.models import SicknessCumulation
+
+__all__ = ["band_of", "disabled_limit", "therapy_left_out"]
+
+
+def band_of(
+    cumulation: SicknessCumulation, worker: SicknessWorker, months: int
+) -> SicknessSeniorityBand:
+    """Return the band of the worker: by the contract's length, else seniority.
+
+    Returns:
+        The shortest term band holding the planned length of a fixed-term
+        or apprenticeship contract; else the band of ``months`` of
+        seniority (a contract longer than every term band, or a permanent
+        one).
+
+    Raises:
+        MissingRequiredFactError: When the CCNL has term bands and the
+            length of such a contract is not stated.
+    """
+    bands = cumulation.term_bands
+    if not bands or not (worker.fixed_term or worker.apprentice):
+        return cumulation.band_of(months)
+    length = worker.contract_months
+    if length is None:
+        msg = (
+            "the CCNL scales the sick pay and the comporto of a fixed-term or "
+            "apprenticeship contract by its planned length: state "
+            "FixedTerm.planned_months or Apprentice.programme_months"
+        )
+        raise MissingRequiredFactError(
+            msg,
+            feature="sickness",
+            remediation="State the planned length of the contract in months.",
+        )
+    held = [b for b in bands if length <= b.term_months_until]
+    return held[0] if held else cumulation.band_of(months)
+
+
+def disabled_limit(
+    cumulation: SicknessCumulation, disabled: bool | None, limit: int
+) -> int:
+    """Return the comporto ``limit`` of a worker with a certified disability.
+
+    Returns:
+        ``limit`` times one plus ``disabled_comporto_increase``, rounded up,
+        when ``disabled`` is true; else ``limit``.
+    """
+    share = cumulation.disabled_comporto_increase
+    if share is None or disabled is not True:
+        return limit
+    return math.ceil(limit * (1 + share))
+
+
+def therapy_left_out(cumulation: SicknessCumulation, days: int, limit: int) -> int:
+    """Return the therapy ``days`` the comporto leaves out, within the cap.
+
+    Returns:
+        ``days``, at most ``therapy_cap_share`` of the comporto ``limit``
+        rounded down, when the CCNL caps them.
+    """
+    share = cumulation.therapy_cap_share
+    if share is None:
+        return days
+    return min(days, int(limit * share))

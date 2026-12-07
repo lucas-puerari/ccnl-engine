@@ -274,10 +274,14 @@ class TestLoadChimicaFederchimica:
         assert si.maximum_count == 0
         assert si.amount_by_level == {}
 
-    def test_chimica_no_apprenticeship_track(self) -> None:
-        """The apprenticeship of the CCNL is declared, not modelled."""
+    def test_chimica_apprenticeship_by_category(self) -> None:
+        """One track by halves for every level but F, by categories."""
         ccnl = load_ccnl("chimica-farmaceutica-federchimica")
-        assert ccnl.apprenticeship == ()
+        (track,) = ccnl.apprenticeship
+        assert isinstance(track, ApprenticeshipUnderClassification)
+        assert "F" not in track.destination_levels
+        assert len(track.destination_levels) == 14
+        assert set(track.minimum_by_group) == set("ABCDEF")
 
     def test_chimica_thirteen_months(self) -> None:
         """Contract has 13 monthly salaries per year (tredicesima only)."""

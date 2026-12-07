@@ -102,7 +102,7 @@
       },
       {
         "kind": "simplification",
-        "text": "APPRENTICESHIP (stesura 22/9/2012, art. 3 A, CNEL n. 468 pp. 16 and 22, unchanged by the later renewals): the contract of 6 months to 3 years is split in two halves; in the first the apprentice is one category below the destination, in the second at the destination, both paid the minimo contrattuale without IPO (nor EAR or EDR). The engine counts levels, not categories, pays the whole base_salary of a level and splits at fixed months, so no track is modelled and an apprentice run fails closed (no track).",
+        "text": "APPRENTICESHIP (stesura 22/9/2012, art. 3 A, CNEL n. 468 pp. 16 and 22, signed by Federchimica, Farmindustria and UGL-Chimici, FAILC-CONFAIL, FIALC-CISAL): the contract of 6 months to 3 years is split in two halves; in the first the apprentice is one category below the destination, in the second at the destination, both paid the minimo contrattuale without IPO. Maintainer decision of 2026-12-07: this rule applies to every apprentice of the CCNL, no later text reprinting another. Modelled as an under-classification track by halves (Apprentice.programme_months), the first half at the highest position of the category below (levels_below counted by categories, level_groups), each paying the minimo of the category (minimum_by_group) with the fixed allowances of the position paid (EAR, EDR, elemento perequativo: worker-favourable reading, the table excluding only the IPO), the midpoint month of an odd programme in the second half. Level F has no category below and no track; the apprentice Informatore scientifico del farmaco is stated in category C.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -113,7 +113,8 @@
               "apprentice"
             ]
           },
-          "remediation": "Model an under-classification by category paid at the minimo without IPO, with periods of half the contract duration."
+          "remediation": "Resolved: a track by halves at the minimo of the category without IPO (stesura CNEL 468, review of 2026-12-07).",
+          "status": "resolved"
         }
       },
       {
@@ -160,7 +161,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Art. 12: the Easter quota of 1/25 is of the 'retribuzione globale di fatto'. The engine pays it on the monthly pay with every fixed element (minimo, IPO, scatti, individual elements and the EAR; the EDR out, 'non hanno riflessi su altri istituti'), and the holidays on a Sunday of art. 11 on the pay of art. 15 punto 1 (art. 20 punto 4), without the EAR and the EDR. Open: the recurring shift and night supplements of a turnista, part of the retribuzione globale di fatto on the worker-favourable reading, are not in the Easter base.",
+        "text": "Art. 12: the Easter quota of 1/25 is of the 'retribuzione globale di fatto'. The engine pays it on the monthly pay with every fixed element (minimo, IPO, scatti, individual elements and the EAR; the EDR out, 'non hanno riflessi su altri istituti'), and the holidays on a Sunday of art. 11 on the pay of art. 15 punto 1 (art. 20 punto 4), without the EAR and the EDR. The Easter quota also counts the night and shift supplements the month pays (every NightShiftEvent and ShiftWorkEvent of the month, the band CHIM_TURNO_NOTTURNO_CIFRA included; an occasional night of a non-turnista counts too): maintainer decision of 2026-12-07 (general criterion: worker-favourable reading), the recurring supplements of a turnista being part of the retribuzione globale di fatto.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -168,12 +169,13 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Add the recurring shift and night supplements of the month to the base of the Easter quota."
+          "remediation": "Resolved: the Easter quota counts the night and shift supplements of the month (sunday_holidays.global_pay_days, review of 2026-12-07).",
+          "status": "resolved"
         }
       },
       {
         "kind": "simplification",
-        "text": "Artt. 48-50 (numbering of the renewal of 19/7/2018, p. 14). The premio di partecipazione is set by the company agreement and the premio variabile PMI by an agreement with the RSU on company parameters: facts of the employer (EmployerProfile.second_level_premium true, its amounts in second_level_elements). An employer with neither pays the elemento perequativo (renewal of 15/10/2015, p. 9, art. 26; table p. 22 from 1/1/2018: A 41, B 37, C 33, D 31, E 26, F 21 a month), modelled as the allowance ELEMENTO_PEREQUATIVO replaced_by second_level_premium.",
+        "text": "Artt. 48-50 (numbering of the renewal of 19/7/2018, p. 14). The premio di partecipazione is set by the company agreement and the premio variabile PMI by an agreement with the RSU on company parameters: facts of the employer (EmployerProfile.second_level_premium true, its amounts in second_level_elements). An employer with neither pays the elemento perequativo (renewal of 15/10/2015, p. 9, art. 26; table p. 22 from 1/1/2018: A 41, B 37, C 33, D 31, E 26, F 21 a month), modelled as the allowance ELEMENTO_PEREQUATIVO replaced_by second_level_premium. An employer that does not state second_level_premium pays it, with a non-blocking notice (paid_when_unstated; maintainer decision of 2026-12-07, general criterion 4: an employer option without a contractual default is paid by default).",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -233,7 +235,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Sickness: the scales of fixed-term contracts and apprentices (75/60/45/30 days in full, as many at half), the comporto 30% longer for disabled workers (L. 68/1999), the therapies of oncological and degenerative illnesses outside the comporto, the restart of an exhausted treatment on a hospital stay of more than 10 days; hospital stays are left out of the comporto over the whole window, the CCNL does it within one continuous event.",
+        "text": "Sickness (art. 40 B-C of 2006, art. 31 B-C of the 2025 renewal): seniority scale 3+5, 4+6, 5+7 months (90/240, 120/300, 150/360 days of full pay and comporto, the pay ending with the half days); contracts of a planned length up to 3 years and apprenticeships by the length (30/60, 45/90, 60/120, 75/150, FixedTerm.planned_months or Apprentice.programme_months); the comporto 30% longer, rounded up, for a worker with a certified disability (role certified_disability; the pay not extended); the therapy days of oncological and degenerative illnesses out of the comporto up to 100% of it (SicknessEpisode.excluded_comporto_days); hospital stays over 7 days out of the comporto up to 40 days of each continuous event; the treatment restarts from the 15th day of a stay and, once exhausted in an episode, from the first day of a stay of more than 10 days. Maintainer decisions of 2026-12-07 (general criterion: worker-favourable reading) for the 40 days per event, the restart from the first day of the stay and the rounding up.",
         "capability": "sickness",
         "monetary_impact": "yes",
         "limitation": {
@@ -241,20 +243,27 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Model the fixed-term and apprentice scales and the comporto rules of the sickness article."
+          "remediation": "Resolved: term bands, disability increase, therapy cap, hospital stays per event and the restart of an exhausted treatment (review of 2026-12-07).",
+          "status": "resolved"
         }
       },
       {
         "kind": "simplification",
-        "text": "Scope: the tables of the Fibre, Abrasivi, Lubrificanti e GPL and Ceramica sectors differ and are not modelled.",
+        "text": "OTHER SECTORS (Intesa 8/1/2024, CNEL n. 178786 pp. 3-5; 2025 renewal p. 47: the tables of the other sectors 'saranno diffusi non appena definiti'). Fibre: the July 2024 rows are the last published and stay in force, modelled as the sub-sector fibre (EmployerProfile.subsector, base_salary_by_subsector; minimo + IPO, D1 2185.26); an employer that states no sub-sector is of the general chemical table. Not modelled until the new tables: the Abrasivi rows of p. 4 (own positions, C3 and no A2, A3, E4, and the 173 divisor), the Lubrificanti e GPL rows of p. 5 (own levels Q1-I and a quattordicesima), and Ceramica, in the 2006 text but in neither the 2024 nor the 2025 lists. A Fibre worker takes the chimica EDR from July 2027, the chimica apprenticeship minimo and the elemento perequativo of the table of the 'Settore Chimico, Chimico-farmaceutico e delle Fibre Chimiche' (2015 renewal p. 22). Maintainer decision of 2026-12-07: a limitation awaiting the publication of the sector tables, not blocking, expected by the next review of this file (2027-04-30), the text setting no date.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
           "variant": "other_sector_tables",
           "applies_when": {
-            "trigger": "outside_input"
+            "trigger": "outside_input",
+            "effective_from": "2025-07-01"
           },
-          "remediation": "Add the tables of the other sectors."
+          "remediation": "Add the sector tables from 1 July 2025 once published, and the Abrasivi and Lubrificanti e GPL classifications.",
+          "status": "awaiting_publication",
+          "awaited": {
+            "publication": "The TEM tables of the Fibre, Abrasivi and Lubrificanti e GPL sectors from 1 July 2025 that the renewal of 15 April 2025 defers (p. 47: 'saranno diffusi non appena definiti')",
+            "expected_by": "2027-04-30"
+          }
         }
       },
       {
@@ -281,7 +290,7 @@
       },
       {
         "kind": "simplification",
-        "text": "INSURED ABSENCES: compulsory maternity leave (top-up to 100% of the gross retribuzione globale di fatto for five months, Art. 41) and work injury (full net pay with the INAIL indemnity advanced, Art. 40 C) as work_rules.insured_absence. The full pay of an injury lasts three, four or five months by seniority and halves after: the engine tops up every injury day to 100%.",
+        "text": "INSURED ABSENCES: compulsory maternity leave (top-up to 100% of the gross retribuzione globale di fatto for five months, Art. 41) and work injury (net pay with the INAIL indemnity advanced, Art. 40 C) as work_rules.insured_absence. The injury is topped up to the full net pay for three, four or five months by seniority (90, 120, 150 days from the injury day) and to half of it for five, six or seven more (to day 240, 300, 360), none after; its days are counted apart from the sickness ('non sono cumulabili': maintainer decision of 2026-12-07, worker-favourable reading). An earlier injury of the same chain is not added and a hospital stay does not restart the injury treatment from its 15th day (no history of injuries nor stays of an injury: rare cases the caller states as an adjustment).",
         "capability": "workplace_injury",
         "monetary_impact": "yes",
         "limitation": {
@@ -289,8 +298,13 @@
           "applies_when": {
             "trigger": "run"
           },
-          "remediation": "Count the injury days against the full-pay and half-pay periods of Art. 40 C, with the sickness of the same window."
+          "remediation": "Resolved: injury top-up by seniority band, full then half, apart from the sickness (insured_absence.injury.seniority_bands, review of 2026-12-07).",
+          "status": "resolved"
         }
+      },
+      {
+        "kind": "info",
+        "text": "TRAVEL (art. 25 of the 2006 text): 50% of the daily pay of art. 15 punto 1 (1/25) for each day of a trasferta of more than 12 hours, 35% after the first month and 20% after the second, 20% for a frequent trasferta; without an overnight stay the monthly pay counts net of 232.41 EUR; no TFR; costs refunded apart. The Operatori di Vendita state their diaria."
       }
     ]
   },
@@ -774,6 +788,45 @@
           }
         ]
       },
+      "base_salary_by_subsector": {
+        "fibre": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": null,
+              "value": "1673.46",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-178786-intesa-2024-01-08",
+                    "title": "Intesa 8 gennaio 2024, CCNL industria chimica e chimico-farmaceutica: anticipazione del TEM, tabelle dal 1 gennaio e dal 1 luglio 2024 (CNEL n. 178786)",
+                    "kind": "cnel",
+                    "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/178786",
+                    "published_on": "2024-01-08",
+                    "sha256": "88d0b9af3d0bdb975a5c3316dafeacba36523d5444cb98726f3518905db63383"
+                  },
+                  "page": "3",
+                  "section": "Settore Fibre, 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze e EDR', column 'Dal 1° luglio 2024', row F",
+                  "quote": "F 1.615,46 0,00 14,00 1.659,46 0,00 0,00 1.673,46 0,00 0,00"
+                },
+                "transformation": "Fibre: minimo 1673.46 + IPO 0.00 = 1673.46, column 'Dal 1° luglio 2024' (EDR 0.00).",
+                "note": "The last table of the Fibre sector: the 2025 renewal (p. 47) defers the tables of the other sectors, 'saranno diffusi non appena definiti'; the row stays in force from 1 July 2024 until they are published (limitation other_sector_tables, awaiting publication).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                }
+              }
+            }
+          ]
+        }
+      },
       "fixed_allowances": [
         {
           "code": "EDR",
@@ -863,6 +916,7 @@
             ]
           },
           "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -879,7 +933,7 @@
               "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
             },
             "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
-            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true.",
+            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -1127,6 +1181,45 @@
           }
         ]
       },
+      "base_salary_by_subsector": {
+        "fibre": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": null,
+              "value": "1736.04",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-178786-intesa-2024-01-08",
+                    "title": "Intesa 8 gennaio 2024, CCNL industria chimica e chimico-farmaceutica: anticipazione del TEM, tabelle dal 1 gennaio e dal 1 luglio 2024 (CNEL n. 178786)",
+                    "kind": "cnel",
+                    "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/178786",
+                    "published_on": "2024-01-08",
+                    "sha256": "88d0b9af3d0bdb975a5c3316dafeacba36523d5444cb98726f3518905db63383"
+                  },
+                  "page": "3",
+                  "section": "Settore Fibre, 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze e EDR', column 'Dal 1° luglio 2024', row E4",
+                  "quote": "E4 1.651,87 25,17 14,00 1.695,87 26,17 0,00 1.709,87 26,17 0,00"
+                },
+                "transformation": "Fibre: minimo 1709.87 + IPO 26.17 = 1736.04, column 'Dal 1° luglio 2024' (EDR 0.00).",
+                "note": "The last table of the Fibre sector: the 2025 renewal (p. 47) defers the tables of the other sectors, 'saranno diffusi non appena definiti'; the row stays in force from 1 July 2024 until they are published (limitation other_sector_tables, awaiting publication).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                }
+              }
+            }
+          ]
+        }
+      },
       "fixed_allowances": [
         {
           "code": "EDR",
@@ -1216,6 +1309,7 @@
             ]
           },
           "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -1232,7 +1326,7 @@
               "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
             },
             "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
-            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true.",
+            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -1480,6 +1574,45 @@
           }
         ]
       },
+      "base_salary_by_subsector": {
+        "fibre": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": null,
+              "value": "1770.29",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-178786-intesa-2024-01-08",
+                    "title": "Intesa 8 gennaio 2024, CCNL industria chimica e chimico-farmaceutica: anticipazione del TEM, tabelle dal 1 gennaio e dal 1 luglio 2024 (CNEL n. 178786)",
+                    "kind": "cnel",
+                    "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/178786",
+                    "published_on": "2024-01-08",
+                    "sha256": "88d0b9af3d0bdb975a5c3316dafeacba36523d5444cb98726f3518905db63383"
+                  },
+                  "page": "3",
+                  "section": "Settore Fibre, 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze e EDR', column 'Dal 1° luglio 2024', row E3",
+                  "quote": "E3 1.651,87 58,42 14,00 1.695,87 59,42 0,00 1.709,87 60,42 0,00"
+                },
+                "transformation": "Fibre: minimo 1709.87 + IPO 60.42 = 1770.29, column 'Dal 1° luglio 2024' (EDR 0.00).",
+                "note": "The last table of the Fibre sector: the 2025 renewal (p. 47) defers the tables of the other sectors, 'saranno diffusi non appena definiti'; the row stays in force from 1 July 2024 until they are published (limitation other_sector_tables, awaiting publication).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                }
+              }
+            }
+          ]
+        }
+      },
       "fixed_allowances": [
         {
           "code": "EDR",
@@ -1569,6 +1702,7 @@
             ]
           },
           "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -1585,7 +1719,7 @@
               "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
             },
             "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
-            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true.",
+            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -1833,6 +1967,45 @@
           }
         ]
       },
+      "base_salary_by_subsector": {
+        "fibre": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": null,
+              "value": "1814.14",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-178786-intesa-2024-01-08",
+                    "title": "Intesa 8 gennaio 2024, CCNL industria chimica e chimico-farmaceutica: anticipazione del TEM, tabelle dal 1 gennaio e dal 1 luglio 2024 (CNEL n. 178786)",
+                    "kind": "cnel",
+                    "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/178786",
+                    "published_on": "2024-01-08",
+                    "sha256": "88d0b9af3d0bdb975a5c3316dafeacba36523d5444cb98726f3518905db63383"
+                  },
+                  "page": "3",
+                  "section": "Settore Fibre, 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze e EDR', column 'Dal 1° luglio 2024', row E2",
+                  "quote": "E2 1.651,87 99,27 16,00 1.695,87 102,27 0,00 1.709,87 104,27 0,00"
+                },
+                "transformation": "Fibre: minimo 1709.87 + IPO 104.27 = 1814.14, column 'Dal 1° luglio 2024' (EDR 0.00).",
+                "note": "The last table of the Fibre sector: the 2025 renewal (p. 47) defers the tables of the other sectors, 'saranno diffusi non appena definiti'; the row stays in force from 1 July 2024 until they are published (limitation other_sector_tables, awaiting publication).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                }
+              }
+            }
+          ]
+        }
+      },
       "fixed_allowances": [
         {
           "code": "EDR",
@@ -1922,6 +2095,7 @@
             ]
           },
           "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -1938,7 +2112,7 @@
               "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
             },
             "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
-            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true.",
+            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -2186,6 +2360,45 @@
           }
         ]
       },
+      "base_salary_by_subsector": {
+        "fibre": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": null,
+              "value": "1941.28",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-178786-intesa-2024-01-08",
+                    "title": "Intesa 8 gennaio 2024, CCNL industria chimica e chimico-farmaceutica: anticipazione del TEM, tabelle dal 1 gennaio e dal 1 luglio 2024 (CNEL n. 178786)",
+                    "kind": "cnel",
+                    "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/178786",
+                    "published_on": "2024-01-08",
+                    "sha256": "88d0b9af3d0bdb975a5c3316dafeacba36523d5444cb98726f3518905db63383"
+                  },
+                  "page": "3",
+                  "section": "Settore Fibre, 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze e EDR', column 'Dal 1° luglio 2024', row E1",
+                  "quote": "E1 1.651,87 215,41 19,00 1.695,87 226,41 0,00 1.709,87 231,41 0,00"
+                },
+                "transformation": "Fibre: minimo 1709.87 + IPO 231.41 = 1941.28, column 'Dal 1° luglio 2024' (EDR 0.00).",
+                "note": "The last table of the Fibre sector: the 2025 renewal (p. 47) defers the tables of the other sectors, 'saranno diffusi non appena definiti'; the row stays in force from 1 July 2024 until they are published (limitation other_sector_tables, awaiting publication).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                }
+              }
+            }
+          ]
+        }
+      },
       "fixed_allowances": [
         {
           "code": "EDR",
@@ -2275,6 +2488,7 @@
             ]
           },
           "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2291,7 +2505,7 @@
               "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
             },
             "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
-            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true.",
+            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -2539,6 +2753,45 @@
           }
         ]
       },
+      "base_salary_by_subsector": {
+        "fibre": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": null,
+              "value": "2000.76",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-178786-intesa-2024-01-08",
+                    "title": "Intesa 8 gennaio 2024, CCNL industria chimica e chimico-farmaceutica: anticipazione del TEM, tabelle dal 1 gennaio e dal 1 luglio 2024 (CNEL n. 178786)",
+                    "kind": "cnel",
+                    "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/178786",
+                    "published_on": "2024-01-08",
+                    "sha256": "88d0b9af3d0bdb975a5c3316dafeacba36523d5444cb98726f3518905db63383"
+                  },
+                  "page": "3",
+                  "section": "Settore Fibre, 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze e EDR', column 'Dal 1° luglio 2024', row D3",
+                  "quote": "D3 1.809,03 117,73 19,00 1.856,03 125,73 0,00 1.871,03 129,73 0,00"
+                },
+                "transformation": "Fibre: minimo 1871.03 + IPO 129.73 = 2000.76, column 'Dal 1° luglio 2024' (EDR 0.00).",
+                "note": "The last table of the Fibre sector: the 2025 renewal (p. 47) defers the tables of the other sectors, 'saranno diffusi non appena definiti'; the row stays in force from 1 July 2024 until they are published (limitation other_sector_tables, awaiting publication).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                }
+              }
+            }
+          ]
+        }
+      },
       "fixed_allowances": [
         {
           "code": "EDR",
@@ -2628,6 +2881,7 @@
             ]
           },
           "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2644,7 +2898,7 @@
               "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
             },
             "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
-            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true.",
+            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -2892,6 +3146,45 @@
           }
         ]
       },
+      "base_salary_by_subsector": {
+        "fibre": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": null,
+              "value": "2041.77",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-178786-intesa-2024-01-08",
+                    "title": "Intesa 8 gennaio 2024, CCNL industria chimica e chimico-farmaceutica: anticipazione del TEM, tabelle dal 1 gennaio e dal 1 luglio 2024 (CNEL n. 178786)",
+                    "kind": "cnel",
+                    "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/178786",
+                    "published_on": "2024-01-08",
+                    "sha256": "88d0b9af3d0bdb975a5c3316dafeacba36523d5444cb98726f3518905db63383"
+                  },
+                  "page": "3",
+                  "section": "Settore Fibre, 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze e EDR', column 'Dal 1° luglio 2024', row D2",
+                  "quote": "D2 1.809,03 158,74 19,00 1.856,03 167,74 0,00 1.871,03 170,74 0,00"
+                },
+                "transformation": "Fibre: minimo 1871.03 + IPO 170.74 = 2041.77, column 'Dal 1° luglio 2024' (EDR 0.00).",
+                "note": "The last table of the Fibre sector: the 2025 renewal (p. 47) defers the tables of the other sectors, 'saranno diffusi non appena definiti'; the row stays in force from 1 July 2024 until they are published (limitation other_sector_tables, awaiting publication).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                }
+              }
+            }
+          ]
+        }
+      },
       "fixed_allowances": [
         {
           "code": "EDR",
@@ -2981,6 +3274,7 @@
             ]
           },
           "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2997,7 +3291,7 @@
               "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
             },
             "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
-            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true.",
+            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -3245,6 +3539,45 @@
           }
         ]
       },
+      "base_salary_by_subsector": {
+        "fibre": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": null,
+              "value": "2185.26",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-178786-intesa-2024-01-08",
+                    "title": "Intesa 8 gennaio 2024, CCNL industria chimica e chimico-farmaceutica: anticipazione del TEM, tabelle dal 1 gennaio e dal 1 luglio 2024 (CNEL n. 178786)",
+                    "kind": "cnel",
+                    "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/178786",
+                    "published_on": "2024-01-08",
+                    "sha256": "88d0b9af3d0bdb975a5c3316dafeacba36523d5444cb98726f3518905db63383"
+                  },
+                  "page": "3",
+                  "section": "Settore Fibre, 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze e EDR', column 'Dal 1° luglio 2024', row D1",
+                  "quote": "D1 1.809,03 293,23 21,00 1.856,03 309,23 0,00 1.871,03 314,23 0,00"
+                },
+                "transformation": "Fibre: minimo 1871.03 + IPO 314.23 = 2185.26, column 'Dal 1° luglio 2024' (EDR 0.00).",
+                "note": "The last table of the Fibre sector: the 2025 renewal (p. 47) defers the tables of the other sectors, 'saranno diffusi non appena definiti'; the row stays in force from 1 July 2024 until they are published (limitation other_sector_tables, awaiting publication).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                }
+              }
+            }
+          ]
+        }
+      },
       "fixed_allowances": [
         {
           "code": "EDR",
@@ -3334,6 +3667,7 @@
             ]
           },
           "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -3350,7 +3684,7 @@
               "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
             },
             "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
-            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true.",
+            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -3598,6 +3932,45 @@
           }
         ]
       },
+      "base_salary_by_subsector": {
+        "fibre": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": null,
+              "value": "2252.86",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-178786-intesa-2024-01-08",
+                    "title": "Intesa 8 gennaio 2024, CCNL industria chimica e chimico-farmaceutica: anticipazione del TEM, tabelle dal 1 gennaio e dal 1 luglio 2024 (CNEL n. 178786)",
+                    "kind": "cnel",
+                    "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/178786",
+                    "published_on": "2024-01-08",
+                    "sha256": "88d0b9af3d0bdb975a5c3316dafeacba36523d5444cb98726f3518905db63383"
+                  },
+                  "page": "3",
+                  "section": "Settore Fibre, 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze e EDR', column 'Dal 1° luglio 2024', row C2",
+                  "quote": "C2 1.992,25 176,61 21,00 2.045,25 187,61 0,00 2.062,25 190,61 0,00"
+                },
+                "transformation": "Fibre: minimo 2062.25 + IPO 190.61 = 2252.86, column 'Dal 1° luglio 2024' (EDR 0.00).",
+                "note": "The last table of the Fibre sector: the 2025 renewal (p. 47) defers the tables of the other sectors, 'saranno diffusi non appena definiti'; the row stays in force from 1 July 2024 until they are published (limitation other_sector_tables, awaiting publication).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                }
+              }
+            }
+          ]
+        }
+      },
       "fixed_allowances": [
         {
           "code": "EDR",
@@ -3687,6 +4060,7 @@
             ]
           },
           "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -3703,7 +4077,7 @@
               "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
             },
             "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
-            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true.",
+            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -3951,6 +4325,45 @@
           }
         ]
       },
+      "base_salary_by_subsector": {
+        "fibre": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": null,
+              "value": "2322.65",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-178786-intesa-2024-01-08",
+                    "title": "Intesa 8 gennaio 2024, CCNL industria chimica e chimico-farmaceutica: anticipazione del TEM, tabelle dal 1 gennaio e dal 1 luglio 2024 (CNEL n. 178786)",
+                    "kind": "cnel",
+                    "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/178786",
+                    "published_on": "2024-01-08",
+                    "sha256": "88d0b9af3d0bdb975a5c3316dafeacba36523d5444cb98726f3518905db63383"
+                  },
+                  "page": "3",
+                  "section": "Settore Fibre, 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze e EDR', column 'Dal 1° luglio 2024', row C1",
+                  "quote": "C1 1.992,25 242,40 22,00 2.045,25 255,40 0,00 2.062,25 260,40 0,00"
+                },
+                "transformation": "Fibre: minimo 2062.25 + IPO 260.40 = 2322.65, column 'Dal 1° luglio 2024' (EDR 0.00).",
+                "note": "The last table of the Fibre sector: the 2025 renewal (p. 47) defers the tables of the other sectors, 'saranno diffusi non appena definiti'; the row stays in force from 1 July 2024 until they are published (limitation other_sector_tables, awaiting publication).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                }
+              }
+            }
+          ]
+        }
+      },
       "fixed_allowances": [
         {
           "code": "EDR",
@@ -4040,6 +4453,7 @@
             ]
           },
           "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -4056,7 +4470,7 @@
               "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
             },
             "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
-            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true.",
+            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -4304,6 +4718,45 @@
           }
         ]
       },
+      "base_salary_by_subsector": {
+        "fibre": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": null,
+              "value": "2423.61",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-178786-intesa-2024-01-08",
+                    "title": "Intesa 8 gennaio 2024, CCNL industria chimica e chimico-farmaceutica: anticipazione del TEM, tabelle dal 1 gennaio e dal 1 luglio 2024 (CNEL n. 178786)",
+                    "kind": "cnel",
+                    "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/178786",
+                    "published_on": "2024-01-08",
+                    "sha256": "88d0b9af3d0bdb975a5c3316dafeacba36523d5444cb98726f3518905db63383"
+                  },
+                  "page": "3",
+                  "section": "Settore Fibre, 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze e EDR', column 'Dal 1° luglio 2024', row B2",
+                  "quote": "B2 2.192,22 142,39 22,00 2.254,22 147,39 0,00 2.274,22 149,39 0,00"
+                },
+                "transformation": "Fibre: minimo 2274.22 + IPO 149.39 = 2423.61, column 'Dal 1° luglio 2024' (EDR 0.00).",
+                "note": "The last table of the Fibre sector: the 2025 renewal (p. 47) defers the tables of the other sectors, 'saranno diffusi non appena definiti'; the row stays in force from 1 July 2024 until they are published (limitation other_sector_tables, awaiting publication).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                }
+              }
+            }
+          ]
+        }
+      },
       "fixed_allowances": [
         {
           "code": "EDR",
@@ -4435,6 +4888,7 @@
             ]
           },
           "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -4451,7 +4905,7 @@
               "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
             },
             "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
-            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true.",
+            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -4699,6 +5153,45 @@
           }
         ]
       },
+      "base_salary_by_subsector": {
+        "fibre": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": null,
+              "value": "2575.98",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-178786-intesa-2024-01-08",
+                    "title": "Intesa 8 gennaio 2024, CCNL industria chimica e chimico-farmaceutica: anticipazione del TEM, tabelle dal 1 gennaio e dal 1 luglio 2024 (CNEL n. 178786)",
+                    "kind": "cnel",
+                    "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/178786",
+                    "published_on": "2024-01-08",
+                    "sha256": "88d0b9af3d0bdb975a5c3316dafeacba36523d5444cb98726f3518905db63383"
+                  },
+                  "page": "3",
+                  "section": "Settore Fibre, 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze e EDR', column 'Dal 1° luglio 2024', row B1",
+                  "quote": "B1 2.192,22 280,76 26,00 2.254,22 296,76 0,00 2.274,22 301,76 0,00"
+                },
+                "transformation": "Fibre: minimo 2274.22 + IPO 301.76 = 2575.98, column 'Dal 1° luglio 2024' (EDR 0.00).",
+                "note": "The last table of the Fibre sector: the 2025 renewal (p. 47) defers the tables of the other sectors, 'saranno diffusi non appena definiti'; the row stays in force from 1 July 2024 until they are published (limitation other_sector_tables, awaiting publication).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                }
+              }
+            }
+          ]
+        }
+      },
       "fixed_allowances": [
         {
           "code": "EDR",
@@ -4830,6 +5323,7 @@
             ]
           },
           "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -4846,7 +5340,7 @@
               "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
             },
             "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
-            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true.",
+            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -5094,6 +5588,45 @@
           }
         ]
       },
+      "base_salary_by_subsector": {
+        "fibre": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": null,
+              "value": "2672.22",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-178786-intesa-2024-01-08",
+                    "title": "Intesa 8 gennaio 2024, CCNL industria chimica e chimico-farmaceutica: anticipazione del TEM, tabelle dal 1 gennaio e dal 1 luglio 2024 (CNEL n. 178786)",
+                    "kind": "cnel",
+                    "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/178786",
+                    "published_on": "2024-01-08",
+                    "sha256": "88d0b9af3d0bdb975a5c3316dafeacba36523d5444cb98726f3518905db63383"
+                  },
+                  "page": "3",
+                  "section": "Settore Fibre, 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze e EDR', column 'Dal 1° luglio 2024', row A3",
+                  "quote": "A3 2.415,52 152,70 26,00 2.486,52 159,70 0,00 2.510,52 161,70 0,00"
+                },
+                "transformation": "Fibre: minimo 2510.52 + IPO 161.70 = 2672.22, column 'Dal 1° luglio 2024' (EDR 0.00).",
+                "note": "The last table of the Fibre sector: the 2025 renewal (p. 47) defers the tables of the other sectors, 'saranno diffusi non appena definiti'; the row stays in force from 1 July 2024 until they are published (limitation other_sector_tables, awaiting publication).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                }
+              }
+            }
+          ]
+        }
+      },
       "fixed_allowances": [
         {
           "code": "EDR",
@@ -5225,6 +5758,7 @@
             ]
           },
           "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -5241,7 +5775,7 @@
               "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
             },
             "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
-            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true.",
+            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -5490,6 +6024,45 @@
           }
         ]
       },
+      "base_salary_by_subsector": {
+        "fibre": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": null,
+              "value": "2749.59",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-178786-intesa-2024-01-08",
+                    "title": "Intesa 8 gennaio 2024, CCNL industria chimica e chimico-farmaceutica: anticipazione del TEM, tabelle dal 1 gennaio e dal 1 luglio 2024 (CNEL n. 178786)",
+                    "kind": "cnel",
+                    "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/178786",
+                    "published_on": "2024-01-08",
+                    "sha256": "88d0b9af3d0bdb975a5c3316dafeacba36523d5444cb98726f3518905db63383"
+                  },
+                  "page": "3",
+                  "section": "Settore Fibre, 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze e EDR', column 'Dal 1° luglio 2024', row A2",
+                  "quote": "A2 2.415,52 226,07 26,00 2.486,52 236,07 0,00 2.510,52 239,07 0,00"
+                },
+                "transformation": "Fibre: minimo 2510.52 + IPO 239.07 = 2749.59, column 'Dal 1° luglio 2024' (EDR 0.00).",
+                "note": "The last table of the Fibre sector: the 2025 renewal (p. 47) defers the tables of the other sectors, 'saranno diffusi non appena definiti'; the row stays in force from 1 July 2024 until they are published (limitation other_sector_tables, awaiting publication).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                }
+              }
+            }
+          ]
+        }
+      },
       "fixed_allowances": [
         {
           "code": "EDR",
@@ -5621,6 +6194,7 @@
             ]
           },
           "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -5637,7 +6211,7 @@
               "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
             },
             "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
-            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true.",
+            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -5886,6 +6460,45 @@
           }
         ]
       },
+      "base_salary_by_subsector": {
+        "fibre": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": null,
+              "value": "3022.48",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-178786-intesa-2024-01-08",
+                    "title": "Intesa 8 gennaio 2024, CCNL industria chimica e chimico-farmaceutica: anticipazione del TEM, tabelle dal 1 gennaio e dal 1 luglio 2024 (CNEL n. 178786)",
+                    "kind": "cnel",
+                    "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/178786",
+                    "published_on": "2024-01-08",
+                    "sha256": "88d0b9af3d0bdb975a5c3316dafeacba36523d5444cb98726f3518905db63383"
+                  },
+                  "page": "3",
+                  "section": "Settore Fibre, 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze e EDR', column 'Dal 1° luglio 2024', row A1",
+                  "quote": "A1 2.415,52 475,96 33,00 2.486,52 502,96 0,00 2.510,52 511,96 0,00"
+                },
+                "transformation": "Fibre: minimo 2510.52 + IPO 511.96 = 3022.48, column 'Dal 1° luglio 2024' (EDR 0.00).",
+                "note": "The last table of the Fibre sector: the 2025 renewal (p. 47) defers the tables of the other sectors, 'saranno diffusi non appena definiti'; the row stays in force from 1 July 2024 until they are published (limitation other_sector_tables, awaiting publication).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                }
+              }
+            }
+          ]
+        }
+      },
       "fixed_allowances": [
         {
           "code": "EDR",
@@ -6017,6 +6630,7 @@
             ]
           },
           "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -6033,7 +6647,7 @@
               "quote": "le imprese nelle quali non è contrattato il premio di partecipazione, dovranno optare, per una delle due seguenti opzioni: o applicare il Premio variabile PMI con le modalità previste dall’art.27, del ccnl 2012 o applicare, in qualità di elemento perequativo, il premio previsto alla tabella di cui all’appendice 2 del ccnl 2012 come rivalutato dal presente accordo (cfr tabella allegata)"
             },
             "transformation": "Paid by an employer with no premio di partecipazione nor premio variabile PMI (EmployerProfile.second_level_premium false): replaced_by second_level_premium. The renewals of 2018 (p. 14, '4)Elemento perequativo in assenza di PdP (art.50)') and 2025 keep it without new amounts: the 2018 table stands. The table of the Appendice 2 is a 'premio di produzione mensile': paid each month of the CCNL, the tredicesima included, and in the TFR base.",
-            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true.",
+            "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the text does not say how many payments a year the monthly premium takes; it follows the monthly pay (13) and the TFR. The option of welfare or training in its place is an employer choice the caller states as second_level_premium true. Maintainer decision of 2026-12-07 (general criterion 4: an employer option without a contractual default is paid by default): an employer that does not state EmployerProfile.second_level_premium pays the element, and the run gives a non-blocking notice asking it to state the premium if the firm has one (paid_when_unstated).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -6077,7 +6691,1302 @@
       }
     }
   ],
-  "apprenticeship": [],
+  "apprenticeship": [
+    {
+      "type": "under_classification",
+      "name": "professionalizzante",
+      "destination_levels": [
+        "E4",
+        "E3",
+        "E2",
+        "E1",
+        "D3",
+        "D2",
+        "D1",
+        "C2",
+        "C1",
+        "B2",
+        "B1",
+        "A3",
+        "A2",
+        "A1"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": null,
+          "levels_below": 1,
+          "half": 1
+        },
+        {
+          "months_from": 0,
+          "months_until": null,
+          "levels_below": 0,
+          "half": 2
+        }
+      ],
+      "minimum_by_group": {
+        "F": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": "2025-07-01",
+              "value": "1698.46",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-178786-intesa-2024-01-08",
+                    "title": "Intesa 8 gennaio 2024, CCNL industria chimica e chimico-farmaceutica: anticipazione del TEM, tabelle dal 1 gennaio e dal 1 luglio 2024 (CNEL n. 178786)",
+                    "kind": "cnel",
+                    "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/178786",
+                    "published_on": "2024-01-08",
+                    "sha256": "88d0b9af3d0bdb975a5c3316dafeacba36523d5444cb98726f3518905db63383"
+                  },
+                  "page": "2",
+                  "section": "Trattamento Economico Minimo (TEM) mensile alle diverse scadenze e EDR, column 'Dal 1° luglio 2024', row F",
+                  "quote": "F 1.638,46 0,00 15,00 1.684,46 0,00 0,00 1.698,46 0,00 0,00"
+                },
+                "transformation": "Minimo contrattuale of category F, the first figure of the row of position F (the same for every position of the category), without the IPO of the position: 1698.46. Stesura 22/9/2012 art. 3 A: the apprentice is paid the 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                },
+                "note": "Every position of the category prints the same minimo in the column; the base_salary of each level less this minimo equals the IPO the row prints."
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2025-12-01",
+              "value": "1767.46",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-chimica-ipotesi-2025-04-15",
+                    "title": "Ipotesi di accordo di rinnovo CCNL addetti industria chimica, chimico-farmaceutica, fibre chimiche, abrasivi, lubrificanti e GPL, 15 aprile 2025 (scansione firmata, FILCTEM-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+                    "published_on": "2025-04-15",
+                    "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+                  },
+                  "page": "48",
+                  "section": "Allegato 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze', column 01/07/2025, row F",
+                  "quote": "1.767,46 0,00"
+                },
+                "transformation": "Minimo contrattuale of category F, the first figure of the row of position F (the same for every position of the category), without the IPO of the position: 1767.46. Stesura 22/9/2012 art. 3 A: the apprentice is paid the 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                },
+                "note": "Every position of the category prints the same minimo in the column; the base_salary of each level less this minimo equals the IPO the row prints."
+              }
+            },
+            {
+              "valid_from": "2025-12-01",
+              "valid_until": "2026-07-01",
+              "value": "1781.46",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-chimica-ipotesi-2025-04-15",
+                    "title": "Ipotesi di accordo di rinnovo CCNL addetti industria chimica, chimico-farmaceutica, fibre chimiche, abrasivi, lubrificanti e GPL, 15 aprile 2025 (scansione firmata, FILCTEM-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+                    "published_on": "2025-04-15",
+                    "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+                  },
+                  "page": "48",
+                  "section": "Allegato 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze', column 01/12/2025, row F",
+                  "quote": "1.781,46 0,00"
+                },
+                "transformation": "Minimo contrattuale of category F, the first figure of the row of position F (the same for every position of the category), without the IPO of the position: 1781.46. Stesura 22/9/2012 art. 3 A: the apprentice is paid the 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2025-12-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                },
+                "note": "Every position of the category prints the same minimo in the column; the base_salary of each level less this minimo equals the IPO the row prints."
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-07-01",
+              "value": "1821.46",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-chimica-ipotesi-2025-04-15",
+                    "title": "Ipotesi di accordo di rinnovo CCNL addetti industria chimica, chimico-farmaceutica, fibre chimiche, abrasivi, lubrificanti e GPL, 15 aprile 2025 (scansione firmata, FILCTEM-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+                    "published_on": "2025-04-15",
+                    "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+                  },
+                  "page": "48",
+                  "section": "Allegato 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze', column 01/07/2026, row F",
+                  "quote": "1.821,46 0,00"
+                },
+                "transformation": "Minimo contrattuale of category F, the first figure of the row of position F (the same for every position of the category), without the IPO of the position: 1821.46. Stesura 22/9/2012 art. 3 A: the apprentice is paid the 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2026-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                },
+                "note": "Every position of the category prints the same minimo in the column; the base_salary of each level less this minimo equals the IPO the row prints."
+              }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": "2028-06-01",
+              "value": "1861.46",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-chimica-ipotesi-2025-04-15",
+                    "title": "Ipotesi di accordo di rinnovo CCNL addetti industria chimica, chimico-farmaceutica, fibre chimiche, abrasivi, lubrificanti e GPL, 15 aprile 2025 (scansione firmata, FILCTEM-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+                    "published_on": "2025-04-15",
+                    "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+                  },
+                  "page": "48",
+                  "section": "Allegato 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze', column 01/07/2027, row F",
+                  "quote": "1.861,46 0,00"
+                },
+                "transformation": "Minimo contrattuale of category F, the first figure of the row of position F (the same for every position of the category), without the IPO of the position: 1861.46. Stesura 22/9/2012 art. 3 A: the apprentice is paid the 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2027-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                },
+                "note": "Every position of the category prints the same minimo in the column; the base_salary of each level less this minimo equals the IPO the row prints."
+              }
+            },
+            {
+              "valid_from": "2028-06-01",
+              "valid_until": null,
+              "value": "1873.46",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-chimica-ipotesi-2025-04-15",
+                    "title": "Ipotesi di accordo di rinnovo CCNL addetti industria chimica, chimico-farmaceutica, fibre chimiche, abrasivi, lubrificanti e GPL, 15 aprile 2025 (scansione firmata, FILCTEM-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+                    "published_on": "2025-04-15",
+                    "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+                  },
+                  "page": "48",
+                  "section": "Allegato 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze', column 01/06/2028, row F",
+                  "quote": "1.873,46 0,00"
+                },
+                "transformation": "Minimo contrattuale of category F, the first figure of the row of position F (the same for every position of the category), without the IPO of the position: 1873.46. Stesura 22/9/2012 art. 3 A: the apprentice is paid the 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2028-06-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                },
+                "note": "Every position of the category prints the same minimo in the column; the base_salary of each level less this minimo equals the IPO the row prints."
+              }
+            }
+          ]
+        },
+        "E": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": "2025-07-01",
+              "value": "1732.87",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-178786-intesa-2024-01-08",
+                    "title": "Intesa 8 gennaio 2024, CCNL industria chimica e chimico-farmaceutica: anticipazione del TEM, tabelle dal 1 gennaio e dal 1 luglio 2024 (CNEL n. 178786)",
+                    "kind": "cnel",
+                    "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/178786",
+                    "published_on": "2024-01-08",
+                    "sha256": "88d0b9af3d0bdb975a5c3316dafeacba36523d5444cb98726f3518905db63383"
+                  },
+                  "page": "2",
+                  "section": "Trattamento Economico Minimo (TEM) mensile alle diverse scadenze e EDR, column 'Dal 1° luglio 2024', row E1",
+                  "quote": "E1 1.671,87 237,41 19,00 1.717,87 249,41 0,00 1.732,87 252,41 0,00"
+                },
+                "transformation": "Minimo contrattuale of category E, the first figure of the row of position E1 (the same for every position of the category), without the IPO of the position: 1732.87. Stesura 22/9/2012 art. 3 A: the apprentice is paid the 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                },
+                "note": "Every position of the category prints the same minimo in the column; the base_salary of each level less this minimo equals the IPO the row prints."
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2025-12-01",
+              "value": "1801.87",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-chimica-ipotesi-2025-04-15",
+                    "title": "Ipotesi di accordo di rinnovo CCNL addetti industria chimica, chimico-farmaceutica, fibre chimiche, abrasivi, lubrificanti e GPL, 15 aprile 2025 (scansione firmata, FILCTEM-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+                    "published_on": "2025-04-15",
+                    "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+                  },
+                  "page": "48",
+                  "section": "Allegato 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze', column 01/07/2025, row E1",
+                  "quote": "1.801,87 269,41"
+                },
+                "transformation": "Minimo contrattuale of category E, the first figure of the row of position E1 (the same for every position of the category), without the IPO of the position: 1801.87. Stesura 22/9/2012 art. 3 A: the apprentice is paid the 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                },
+                "note": "Every position of the category prints the same minimo in the column; the base_salary of each level less this minimo equals the IPO the row prints."
+              }
+            },
+            {
+              "valid_from": "2025-12-01",
+              "valid_until": "2026-07-01",
+              "value": "1815.87",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-chimica-ipotesi-2025-04-15",
+                    "title": "Ipotesi di accordo di rinnovo CCNL addetti industria chimica, chimico-farmaceutica, fibre chimiche, abrasivi, lubrificanti e GPL, 15 aprile 2025 (scansione firmata, FILCTEM-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+                    "published_on": "2025-04-15",
+                    "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+                  },
+                  "page": "48",
+                  "section": "Allegato 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze', column 01/12/2025, row E1",
+                  "quote": "1.815,87 272,41"
+                },
+                "transformation": "Minimo contrattuale of category E, the first figure of the row of position E1 (the same for every position of the category), without the IPO of the position: 1815.87. Stesura 22/9/2012 art. 3 A: the apprentice is paid the 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2025-12-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                },
+                "note": "Every position of the category prints the same minimo in the column; the base_salary of each level less this minimo equals the IPO the row prints."
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-07-01",
+              "value": "1856.87",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-chimica-ipotesi-2025-04-15",
+                    "title": "Ipotesi di accordo di rinnovo CCNL addetti industria chimica, chimico-farmaceutica, fibre chimiche, abrasivi, lubrificanti e GPL, 15 aprile 2025 (scansione firmata, FILCTEM-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+                    "published_on": "2025-04-15",
+                    "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+                  },
+                  "page": "48",
+                  "section": "Allegato 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze', column 01/07/2026, row E1",
+                  "quote": "1.856,87 282,41"
+                },
+                "transformation": "Minimo contrattuale of category E, the first figure of the row of position E1 (the same for every position of the category), without the IPO of the position: 1856.87. Stesura 22/9/2012 art. 3 A: the apprentice is paid the 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2026-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                },
+                "note": "Every position of the category prints the same minimo in the column; the base_salary of each level less this minimo equals the IPO the row prints."
+              }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": "2028-06-01",
+              "value": "1897.87",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-chimica-ipotesi-2025-04-15",
+                    "title": "Ipotesi di accordo di rinnovo CCNL addetti industria chimica, chimico-farmaceutica, fibre chimiche, abrasivi, lubrificanti e GPL, 15 aprile 2025 (scansione firmata, FILCTEM-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+                    "published_on": "2025-04-15",
+                    "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+                  },
+                  "page": "48",
+                  "section": "Allegato 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze', column 01/07/2027, row E1",
+                  "quote": "1.897,87 292,41"
+                },
+                "transformation": "Minimo contrattuale of category E, the first figure of the row of position E1 (the same for every position of the category), without the IPO of the position: 1897.87. Stesura 22/9/2012 art. 3 A: the apprentice is paid the 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2027-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                },
+                "note": "Every position of the category prints the same minimo in the column; the base_salary of each level less this minimo equals the IPO the row prints."
+              }
+            },
+            {
+              "valid_from": "2028-06-01",
+              "valid_until": null,
+              "value": "1909.87",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-chimica-ipotesi-2025-04-15",
+                    "title": "Ipotesi di accordo di rinnovo CCNL addetti industria chimica, chimico-farmaceutica, fibre chimiche, abrasivi, lubrificanti e GPL, 15 aprile 2025 (scansione firmata, FILCTEM-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+                    "published_on": "2025-04-15",
+                    "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+                  },
+                  "page": "48",
+                  "section": "Allegato 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze', column 01/06/2028, row E1",
+                  "quote": "1.909,87 294,41"
+                },
+                "transformation": "Minimo contrattuale of category E, the first figure of the row of position E1 (the same for every position of the category), without the IPO of the position: 1909.87. Stesura 22/9/2012 art. 3 A: the apprentice is paid the 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2028-06-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                },
+                "note": "Every position of the category prints the same minimo in the column; the base_salary of each level less this minimo equals the IPO the row prints."
+              }
+            }
+          ]
+        },
+        "D": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": "2025-07-01",
+              "value": "1917.03",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-178786-intesa-2024-01-08",
+                    "title": "Intesa 8 gennaio 2024, CCNL industria chimica e chimico-farmaceutica: anticipazione del TEM, tabelle dal 1 gennaio e dal 1 luglio 2024 (CNEL n. 178786)",
+                    "kind": "cnel",
+                    "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/178786",
+                    "published_on": "2024-01-08",
+                    "sha256": "88d0b9af3d0bdb975a5c3316dafeacba36523d5444cb98726f3518905db63383"
+                  },
+                  "page": "2",
+                  "section": "Trattamento Economico Minimo (TEM) mensile alle diverse scadenze e EDR, column 'Dal 1° luglio 2024', row D2",
+                  "quote": "D2 1.849,03 207,74 20,00 1.900,03 219,74 0,00 1.917,03 223,74 0,00"
+                },
+                "transformation": "Minimo contrattuale of category D, the first figure of the row of position D2 (the same for every position of the category), without the IPO of the position: 1917.03. Stesura 22/9/2012 art. 3 A: the apprentice is paid the 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                },
+                "note": "Every position of the category prints the same minimo in the column; the base_salary of each level less this minimo equals the IPO the row prints."
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2025-12-01",
+              "value": "1993.03",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-chimica-ipotesi-2025-04-15",
+                    "title": "Ipotesi di accordo di rinnovo CCNL addetti industria chimica, chimico-farmaceutica, fibre chimiche, abrasivi, lubrificanti e GPL, 15 aprile 2025 (scansione firmata, FILCTEM-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+                    "published_on": "2025-04-15",
+                    "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+                  },
+                  "page": "48",
+                  "section": "Allegato 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze', column 01/07/2025, row D2",
+                  "quote": "1.993,03 242,74"
+                },
+                "transformation": "Minimo contrattuale of category D, the first figure of the row of position D2 (the same for every position of the category), without the IPO of the position: 1993.03. Stesura 22/9/2012 art. 3 A: the apprentice is paid the 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                },
+                "note": "Every position of the category prints the same minimo in the column; the base_salary of each level less this minimo equals the IPO the row prints."
+              }
+            },
+            {
+              "valid_from": "2025-12-01",
+              "valid_until": "2026-07-01",
+              "value": "2008.03",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-chimica-ipotesi-2025-04-15",
+                    "title": "Ipotesi di accordo di rinnovo CCNL addetti industria chimica, chimico-farmaceutica, fibre chimiche, abrasivi, lubrificanti e GPL, 15 aprile 2025 (scansione firmata, FILCTEM-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+                    "published_on": "2025-04-15",
+                    "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+                  },
+                  "page": "48",
+                  "section": "Allegato 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze', column 01/12/2025, row D2",
+                  "quote": "2.008,03 246,74"
+                },
+                "transformation": "Minimo contrattuale of category D, the first figure of the row of position D2 (the same for every position of the category), without the IPO of the position: 2008.03. Stesura 22/9/2012 art. 3 A: the apprentice is paid the 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2025-12-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                },
+                "note": "Every position of the category prints the same minimo in the column; the base_salary of each level less this minimo equals the IPO the row prints."
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-07-01",
+              "value": "2053.03",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-chimica-ipotesi-2025-04-15",
+                    "title": "Ipotesi di accordo di rinnovo CCNL addetti industria chimica, chimico-farmaceutica, fibre chimiche, abrasivi, lubrificanti e GPL, 15 aprile 2025 (scansione firmata, FILCTEM-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+                    "published_on": "2025-04-15",
+                    "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+                  },
+                  "page": "48",
+                  "section": "Allegato 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze', column 01/07/2026, row D2",
+                  "quote": "2.053,03 258,74"
+                },
+                "transformation": "Minimo contrattuale of category D, the first figure of the row of position D2 (the same for every position of the category), without the IPO of the position: 2053.03. Stesura 22/9/2012 art. 3 A: the apprentice is paid the 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2026-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                },
+                "note": "Every position of the category prints the same minimo in the column; the base_salary of each level less this minimo equals the IPO the row prints."
+              }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": "2028-06-01",
+              "value": "2098.03",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-chimica-ipotesi-2025-04-15",
+                    "title": "Ipotesi di accordo di rinnovo CCNL addetti industria chimica, chimico-farmaceutica, fibre chimiche, abrasivi, lubrificanti e GPL, 15 aprile 2025 (scansione firmata, FILCTEM-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+                    "published_on": "2025-04-15",
+                    "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+                  },
+                  "page": "48",
+                  "section": "Allegato 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze', column 01/07/2027, row D2",
+                  "quote": "2.098,03 270,74"
+                },
+                "transformation": "Minimo contrattuale of category D, the first figure of the row of position D2 (the same for every position of the category), without the IPO of the position: 2098.03. Stesura 22/9/2012 art. 3 A: the apprentice is paid the 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2027-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                },
+                "note": "Every position of the category prints the same minimo in the column; the base_salary of each level less this minimo equals the IPO the row prints."
+              }
+            },
+            {
+              "valid_from": "2028-06-01",
+              "valid_until": null,
+              "value": "2111.03",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-chimica-ipotesi-2025-04-15",
+                    "title": "Ipotesi di accordo di rinnovo CCNL addetti industria chimica, chimico-farmaceutica, fibre chimiche, abrasivi, lubrificanti e GPL, 15 aprile 2025 (scansione firmata, FILCTEM-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+                    "published_on": "2025-04-15",
+                    "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+                  },
+                  "page": "48",
+                  "section": "Allegato 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze', column 01/06/2028, row D2",
+                  "quote": "2.111,03 273,74"
+                },
+                "transformation": "Minimo contrattuale of category D, the first figure of the row of position D2 (the same for every position of the category), without the IPO of the position: 2111.03. Stesura 22/9/2012 art. 3 A: the apprentice is paid the 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2028-06-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                },
+                "note": "Every position of the category prints the same minimo in the column; the base_salary of each level less this minimo equals the IPO the row prints."
+              }
+            }
+          ]
+        },
+        "C": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": "2025-07-01",
+              "value": "2072.25",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-178786-intesa-2024-01-08",
+                    "title": "Intesa 8 gennaio 2024, CCNL industria chimica e chimico-farmaceutica: anticipazione del TEM, tabelle dal 1 gennaio e dal 1 luglio 2024 (CNEL n. 178786)",
+                    "kind": "cnel",
+                    "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/178786",
+                    "published_on": "2024-01-08",
+                    "sha256": "88d0b9af3d0bdb975a5c3316dafeacba36523d5444cb98726f3518905db63383"
+                  },
+                  "page": "2",
+                  "section": "Trattamento Economico Minimo (TEM) mensile alle diverse scadenze e EDR, column 'Dal 1° luglio 2024', row C2",
+                  "quote": "C2 2.000,25 221,61 23,00 2.054,25 236,61 0,00 2.072,25 241,61 0,00"
+                },
+                "transformation": "Minimo contrattuale of category C, the first figure of the row of position C2 (the same for every position of the category), without the IPO of the position: 2072.25. Stesura 22/9/2012 art. 3 A: the apprentice is paid the 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                },
+                "note": "Every position of the category prints the same minimo in the column; the base_salary of each level less this minimo equals the IPO the row prints."
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2025-12-01",
+              "value": "2153.25",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-chimica-ipotesi-2025-04-15",
+                    "title": "Ipotesi di accordo di rinnovo CCNL addetti industria chimica, chimico-farmaceutica, fibre chimiche, abrasivi, lubrificanti e GPL, 15 aprile 2025 (scansione firmata, FILCTEM-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+                    "published_on": "2025-04-15",
+                    "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+                  },
+                  "page": "48",
+                  "section": "Allegato 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze', column 01/07/2025, row C2",
+                  "quote": "2.153,25 263,61"
+                },
+                "transformation": "Minimo contrattuale of category C, the first figure of the row of position C2 (the same for every position of the category), without the IPO of the position: 2153.25. Stesura 22/9/2012 art. 3 A: the apprentice is paid the 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                },
+                "note": "Every position of the category prints the same minimo in the column; the base_salary of each level less this minimo equals the IPO the row prints."
+              }
+            },
+            {
+              "valid_from": "2025-12-01",
+              "valid_until": "2026-07-01",
+              "value": "2169.25",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-chimica-ipotesi-2025-04-15",
+                    "title": "Ipotesi di accordo di rinnovo CCNL addetti industria chimica, chimico-farmaceutica, fibre chimiche, abrasivi, lubrificanti e GPL, 15 aprile 2025 (scansione firmata, FILCTEM-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+                    "published_on": "2025-04-15",
+                    "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+                  },
+                  "page": "48",
+                  "section": "Allegato 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze', column 01/12/2025, row C2",
+                  "quote": "2.169,25 268,61"
+                },
+                "transformation": "Minimo contrattuale of category C, the first figure of the row of position C2 (the same for every position of the category), without the IPO of the position: 2169.25. Stesura 22/9/2012 art. 3 A: the apprentice is paid the 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2025-12-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                },
+                "note": "Every position of the category prints the same minimo in the column; the base_salary of each level less this minimo equals the IPO the row prints."
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-07-01",
+              "value": "2217.25",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-chimica-ipotesi-2025-04-15",
+                    "title": "Ipotesi di accordo di rinnovo CCNL addetti industria chimica, chimico-farmaceutica, fibre chimiche, abrasivi, lubrificanti e GPL, 15 aprile 2025 (scansione firmata, FILCTEM-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+                    "published_on": "2025-04-15",
+                    "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+                  },
+                  "page": "48",
+                  "section": "Allegato 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze', column 01/07/2026, row C2",
+                  "quote": "2.217,25 281,61"
+                },
+                "transformation": "Minimo contrattuale of category C, the first figure of the row of position C2 (the same for every position of the category), without the IPO of the position: 2217.25. Stesura 22/9/2012 art. 3 A: the apprentice is paid the 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2026-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                },
+                "note": "Every position of the category prints the same minimo in the column; the base_salary of each level less this minimo equals the IPO the row prints."
+              }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": "2028-06-01",
+              "value": "2265.25",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-chimica-ipotesi-2025-04-15",
+                    "title": "Ipotesi di accordo di rinnovo CCNL addetti industria chimica, chimico-farmaceutica, fibre chimiche, abrasivi, lubrificanti e GPL, 15 aprile 2025 (scansione firmata, FILCTEM-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+                    "published_on": "2025-04-15",
+                    "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+                  },
+                  "page": "48",
+                  "section": "Allegato 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze', column 01/07/2027, row C2",
+                  "quote": "2.265,25 294,61"
+                },
+                "transformation": "Minimo contrattuale of category C, the first figure of the row of position C2 (the same for every position of the category), without the IPO of the position: 2265.25. Stesura 22/9/2012 art. 3 A: the apprentice is paid the 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2027-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                },
+                "note": "Every position of the category prints the same minimo in the column; the base_salary of each level less this minimo equals the IPO the row prints."
+              }
+            },
+            {
+              "valid_from": "2028-06-01",
+              "valid_until": null,
+              "value": "2278.25",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-chimica-ipotesi-2025-04-15",
+                    "title": "Ipotesi di accordo di rinnovo CCNL addetti industria chimica, chimico-farmaceutica, fibre chimiche, abrasivi, lubrificanti e GPL, 15 aprile 2025 (scansione firmata, FILCTEM-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+                    "published_on": "2025-04-15",
+                    "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+                  },
+                  "page": "48",
+                  "section": "Allegato 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze', column 01/06/2028, row C2",
+                  "quote": "2.278,25 298,61"
+                },
+                "transformation": "Minimo contrattuale of category C, the first figure of the row of position C2 (the same for every position of the category), without the IPO of the position: 2278.25. Stesura 22/9/2012 art. 3 A: the apprentice is paid the 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2028-06-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                },
+                "note": "Every position of the category prints the same minimo in the column; the base_salary of each level less this minimo equals the IPO the row prints."
+              }
+            }
+          ]
+        },
+        "B": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": "2025-07-01",
+              "value": "2325.22",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-178786-intesa-2024-01-08",
+                    "title": "Intesa 8 gennaio 2024, CCNL industria chimica e chimico-farmaceutica: anticipazione del TEM, tabelle dal 1 gennaio e dal 1 luglio 2024 (CNEL n. 178786)",
+                    "kind": "cnel",
+                    "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/178786",
+                    "published_on": "2024-01-08",
+                    "sha256": "88d0b9af3d0bdb975a5c3316dafeacba36523d5444cb98726f3518905db63383"
+                  },
+                  "page": "2",
+                  "section": "Trattamento Economico Minimo (TEM) mensile alle diverse scadenze e EDR, column 'Dal 1° luglio 2024', row B2",
+                  "quote": "B2 2.238,22 199,39 26,00 2.304,22 211,39 0,00 2.325,22 215,39 0,00"
+                },
+                "transformation": "Minimo contrattuale of category B, the first figure of the row of position B2 (the same for every position of the category), without the IPO of the position: 2325.22. Stesura 22/9/2012 art. 3 A: the apprentice is paid the 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                },
+                "note": "Every position of the category prints the same minimo in the column; the base_salary of each level less this minimo equals the IPO the row prints."
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2025-12-01",
+              "value": "2425.22",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-chimica-ipotesi-2025-04-15",
+                    "title": "Ipotesi di accordo di rinnovo CCNL addetti industria chimica, chimico-farmaceutica, fibre chimiche, abrasivi, lubrificanti e GPL, 15 aprile 2025 (scansione firmata, FILCTEM-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+                    "published_on": "2025-04-15",
+                    "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+                  },
+                  "page": "48",
+                  "section": "Allegato 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze', column 01/07/2025, row B2",
+                  "quote": "2.425,22 232,39"
+                },
+                "transformation": "Minimo contrattuale of category B, the first figure of the row of position B2 (the same for every position of the category), without the IPO of the position: 2425.22. Stesura 22/9/2012 art. 3 A: the apprentice is paid the 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                },
+                "note": "Every position of the category prints the same minimo in the column; the base_salary of each level less this minimo equals the IPO the row prints."
+              }
+            },
+            {
+              "valid_from": "2025-12-01",
+              "valid_until": "2026-07-01",
+              "value": "2444.22",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-chimica-ipotesi-2025-04-15",
+                    "title": "Ipotesi di accordo di rinnovo CCNL addetti industria chimica, chimico-farmaceutica, fibre chimiche, abrasivi, lubrificanti e GPL, 15 aprile 2025 (scansione firmata, FILCTEM-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+                    "published_on": "2025-04-15",
+                    "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+                  },
+                  "page": "48",
+                  "section": "Allegato 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze', column 01/12/2025, row B2",
+                  "quote": "2.444,22, 236,39"
+                },
+                "transformation": "Minimo contrattuale of category B, the first figure of the row of position B2 (the same for every position of the category), without the IPO of the position: 2444.22. Stesura 22/9/2012 art. 3 A: the apprentice is paid the 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2025-12-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                },
+                "note": "Every position of the category prints the same minimo in the column; the base_salary of each level less this minimo equals the IPO the row prints."
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-07-01",
+              "value": "2504.22",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-chimica-ipotesi-2025-04-15",
+                    "title": "Ipotesi di accordo di rinnovo CCNL addetti industria chimica, chimico-farmaceutica, fibre chimiche, abrasivi, lubrificanti e GPL, 15 aprile 2025 (scansione firmata, FILCTEM-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+                    "published_on": "2025-04-15",
+                    "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+                  },
+                  "page": "48",
+                  "section": "Allegato 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze', column 01/07/2026, row B2",
+                  "quote": "2.504,22 | 245,39"
+                },
+                "transformation": "Minimo contrattuale of category B, the first figure of the row of position B2 (the same for every position of the category), without the IPO of the position: 2504.22. Stesura 22/9/2012 art. 3 A: the apprentice is paid the 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2026-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                },
+                "note": "Every position of the category prints the same minimo in the column; the base_salary of each level less this minimo equals the IPO the row prints."
+              }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": "2028-06-01",
+              "value": "2564.22",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-chimica-ipotesi-2025-04-15",
+                    "title": "Ipotesi di accordo di rinnovo CCNL addetti industria chimica, chimico-farmaceutica, fibre chimiche, abrasivi, lubrificanti e GPL, 15 aprile 2025 (scansione firmata, FILCTEM-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+                    "published_on": "2025-04-15",
+                    "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+                  },
+                  "page": "48",
+                  "section": "Allegato 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze', column 01/07/2027, row B2",
+                  "quote": "2.564,22, 254,39"
+                },
+                "transformation": "Minimo contrattuale of category B, the first figure of the row of position B2 (the same for every position of the category), without the IPO of the position: 2564.22. Stesura 22/9/2012 art. 3 A: the apprentice is paid the 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2027-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                },
+                "note": "Every position of the category prints the same minimo in the column; the base_salary of each level less this minimo equals the IPO the row prints."
+              }
+            },
+            {
+              "valid_from": "2028-06-01",
+              "valid_until": null,
+              "value": "2581.22",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-chimica-ipotesi-2025-04-15",
+                    "title": "Ipotesi di accordo di rinnovo CCNL addetti industria chimica, chimico-farmaceutica, fibre chimiche, abrasivi, lubrificanti e GPL, 15 aprile 2025 (scansione firmata, FILCTEM-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+                    "published_on": "2025-04-15",
+                    "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+                  },
+                  "page": "48",
+                  "section": "Allegato 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze', column 01/06/2028, row B2",
+                  "quote": "2.581,22. 257,39"
+                },
+                "transformation": "Minimo contrattuale of category B, the first figure of the row of position B2 (the same for every position of the category), without the IPO of the position: 2581.22. Stesura 22/9/2012 art. 3 A: the apprentice is paid the 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2028-06-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                },
+                "note": "Every position of the category prints the same minimo in the column; the base_salary of each level less this minimo equals the IPO the row prints."
+              }
+            }
+          ]
+        },
+        "A": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": "2025-07-01",
+              "value": "2520.52",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-178786-intesa-2024-01-08",
+                    "title": "Intesa 8 gennaio 2024, CCNL industria chimica e chimico-farmaceutica: anticipazione del TEM, tabelle dal 1 gennaio e dal 1 luglio 2024 (CNEL n. 178786)",
+                    "kind": "cnel",
+                    "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/178786",
+                    "published_on": "2024-01-08",
+                    "sha256": "88d0b9af3d0bdb975a5c3316dafeacba36523d5444cb98726f3518905db63383"
+                  },
+                  "page": "2",
+                  "section": "Trattamento Economico Minimo (TEM) mensile alle diverse scadenze e EDR, column 'Dal 1° luglio 2024', row A1",
+                  "quote": "A1 2.425,52 507,96 34,00 2.496,52 537,96 0,00 2.520,52 547,96 0,00"
+                },
+                "transformation": "Minimo contrattuale of category A, the first figure of the row of position A1 (the same for every position of the category), without the IPO of the position: 2520.52. Stesura 22/9/2012 art. 3 A: the apprentice is paid the 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2024-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                },
+                "note": "Every position of the category prints the same minimo in the column; the base_salary of each level less this minimo equals the IPO the row prints."
+              }
+            },
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": "2025-12-01",
+              "value": "2627.52",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-chimica-ipotesi-2025-04-15",
+                    "title": "Ipotesi di accordo di rinnovo CCNL addetti industria chimica, chimico-farmaceutica, fibre chimiche, abrasivi, lubrificanti e GPL, 15 aprile 2025 (scansione firmata, FILCTEM-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+                    "published_on": "2025-04-15",
+                    "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+                  },
+                  "page": "48",
+                  "section": "Allegato 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze', column 01/07/2025, row A1",
+                  "quote": "2.627,52 590,96"
+                },
+                "transformation": "Minimo contrattuale of category A, the first figure of the row of position A1 (the same for every position of the category), without the IPO of the position: 2627.52. Stesura 22/9/2012 art. 3 A: the apprentice is paid the 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                },
+                "note": "Every position of the category prints the same minimo in the column; the base_salary of each level less this minimo equals the IPO the row prints."
+              }
+            },
+            {
+              "valid_from": "2025-12-01",
+              "valid_until": "2026-07-01",
+              "value": "2648.52",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-chimica-ipotesi-2025-04-15",
+                    "title": "Ipotesi di accordo di rinnovo CCNL addetti industria chimica, chimico-farmaceutica, fibre chimiche, abrasivi, lubrificanti e GPL, 15 aprile 2025 (scansione firmata, FILCTEM-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+                    "published_on": "2025-04-15",
+                    "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+                  },
+                  "page": "48",
+                  "section": "Allegato 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze', column 01/12/2025, row A1",
+                  "quote": "2.648,52 599,96"
+                },
+                "transformation": "Minimo contrattuale of category A, the first figure of the row of position A1 (the same for every position of the category), without the IPO of the position: 2648.52. Stesura 22/9/2012 art. 3 A: the apprentice is paid the 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2025-12-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                },
+                "note": "Every position of the category prints the same minimo in the column; the base_salary of each level less this minimo equals the IPO the row prints."
+              }
+            },
+            {
+              "valid_from": "2026-07-01",
+              "valid_until": "2027-07-01",
+              "value": "2711.52",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-chimica-ipotesi-2025-04-15",
+                    "title": "Ipotesi di accordo di rinnovo CCNL addetti industria chimica, chimico-farmaceutica, fibre chimiche, abrasivi, lubrificanti e GPL, 15 aprile 2025 (scansione firmata, FILCTEM-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+                    "published_on": "2025-04-15",
+                    "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+                  },
+                  "page": "48",
+                  "section": "Allegato 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze', column 01/07/2026, row A1",
+                  "quote": "2.711,52 626,96"
+                },
+                "transformation": "Minimo contrattuale of category A, the first figure of the row of position A1 (the same for every position of the category), without the IPO of the position: 2711.52. Stesura 22/9/2012 art. 3 A: the apprentice is paid the 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2026-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                },
+                "note": "Every position of the category prints the same minimo in the column; the base_salary of each level less this minimo equals the IPO the row prints."
+              }
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": "2028-06-01",
+              "value": "2774.52",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-chimica-ipotesi-2025-04-15",
+                    "title": "Ipotesi di accordo di rinnovo CCNL addetti industria chimica, chimico-farmaceutica, fibre chimiche, abrasivi, lubrificanti e GPL, 15 aprile 2025 (scansione firmata, FILCTEM-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+                    "published_on": "2025-04-15",
+                    "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+                  },
+                  "page": "48",
+                  "section": "Allegato 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze', column 01/07/2027, row A1",
+                  "quote": "2.774,52 653,96"
+                },
+                "transformation": "Minimo contrattuale of category A, the first figure of the row of position A1 (the same for every position of the category), without the IPO of the position: 2774.52. Stesura 22/9/2012 art. 3 A: the apprentice is paid the 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2027-07-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                },
+                "note": "Every position of the category prints the same minimo in the column; the base_salary of each level less this minimo equals the IPO the row prints."
+              }
+            },
+            {
+              "valid_from": "2028-06-01",
+              "valid_until": null,
+              "value": "2793.52",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-chimica-ipotesi-2025-04-15",
+                    "title": "Ipotesi di accordo di rinnovo CCNL addetti industria chimica, chimico-farmaceutica, fibre chimiche, abrasivi, lubrificanti e GPL, 15 aprile 2025 (scansione firmata, FILCTEM-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+                    "published_on": "2025-04-15",
+                    "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+                  },
+                  "page": "48",
+                  "section": "Allegato 'Trattamento Economico Minimo (TEM) mensile alle diverse scadenze', column 01/06/2028, row A1",
+                  "quote": "2.793,52 659,96"
+                },
+                "transformation": "Minimo contrattuale of category A, the first figure of the row of position A1 (the same for every position of the category), without the IPO of the position: 2793.52. Stesura 22/9/2012 art. 3 A: the apprentice is paid the 'Minimo contrattuale senza I.P.O.'.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-07T17:15:00Z",
+                  "effective_from": "2028-06-01",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-07T17:15:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+                },
+                "note": "Every position of the category prints the same minimo in the column; the base_salary of each level less this minimo equals the IPO the row prints."
+              }
+            }
+          ]
+        }
+      },
+      "level_groups": {
+        "F": "F",
+        "E4": "E",
+        "E3": "E",
+        "E2": "E",
+        "E1": "E",
+        "D3": "D",
+        "D2": "D",
+        "D1": "D",
+        "C2": "C",
+        "C1": "C",
+        "B2": "B",
+        "B1": "B",
+        "A3": "A",
+        "A2": "A",
+        "A1": "A"
+      },
+      "midpoint_month_second": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-468-stesura-ccnl-chimica-2012-09-22",
+            "title": "Stesura CCNL 22.09.2012 per gli addetti all'industria chimica, chimico-farmaceutica, delle fibre chimiche e dei settori abrasivi, lubrificanti e GPL, sottoscritta tra Federchimica, Farmindustria e UGL-Chimici, FAILC-CONFAIL, FIALC-CISAL (CNEL n. 468)",
+            "kind": "cnel",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/468",
+            "published_on": "2012-09-22",
+            "sha256": "8b39b932916762ab7a1b65bc40784bf30b530cf43096003aec3f566912e80f99"
+          },
+          "page": "22",
+          "section": "Art. 3 A) Apprendistato professionalizzante - Inquadramento e trattamento retributivo",
+          "quote": "il contratto è suddiviso in due periodi di uguale durata per i quali si applicherà quanto segue: Periodo Inquadramento Retribuzione Primo periodo Una categoria inferiore a quella di destinazione Minimo contrattuale senza I.P.O. Secondo periodo Categoria di destinazione Minimo contrattuale senza I.P.O."
+        },
+        "transformation": "The levels in their categories (level_groups F, E, D, C, B, A): the first half is paid at the highest position of the category below the destination (levels_below 1 counts categories), the second at the destination; both at the minimo of the category (minimum_by_group), the IPO of the position out. The fixed allowances of the position paid (EAR, EDR, elemento perequativo) stay. Programme of 6 months to 3 years (p. 16: 'Da un minimo di 6 mesi fino a 3 anni'), split by Apprentice.programme_months.",
+        "note": "Maintainer decision of 2026-12-07: the rule of this stesura, signed by UGL-Chimici, FAILC-CONFAIL and FIALC-CISAL, applies to every apprentice of the CCNL (the renewal of 22/9/2012 signed by FILCTEM, FEMCA and UILCEM, p. 13, only announces an 'Adeguamento, prima della stesura del ccnl, della disciplina del Contratto di Apprendistato' and no later text reprints it). Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the table excludes only the IPO, so the EAR, the EDR and the elemento perequativo of the position paid are kept; the position paid in the category below is its highest; the month that holds the midpoint of an odd programme is paid as the second half (midpoint_month_second). Level F has no category below: an apprentice to F has no track. The apprentice to the Informatore scientifico del farmaco, 'inquadrato in categoria C', is stated with a destination of category C (general criterion: rare cases through the closest existing input). The Lubrificanti e GPL table of p. 23 belongs to those sectors, outside this file.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T17:15:00Z",
+          "effective_from": "2012-09-22",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T17:15:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+        }
+      }
+    }
+  ],
   "ruleset": {
     "id": "ccnl/chimica-farmaceutica-federchimica",
     "version": "2026.2",
@@ -6085,7 +7994,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "83ae40640d7f0a0b8cd5542757520dbeb0441ebdb2a8172426948cd39353241e",
+    "source_hash": "4572a6add9856245f2cc5f08c6fbe0f3458a88d8b252f73776ea16ce5a723000",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7481,6 +9390,7 @@
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
       "net_basis": true,
+      "excluded_treatment_days": true,
       "cumulation": {
         "window_years": 3,
         "reset_after_days": 120,
@@ -7489,25 +9399,97 @@
           {
             "seniority_months_from": 0,
             "full_pay_days": 90,
-            "comporto_days": 240
+            "comporto_days": 240,
+            "steps": [
+              {
+                "day_from": 241,
+                "integration_rate": "0"
+              }
+            ]
           },
           {
             "seniority_months_from": 36,
             "full_pay_days": 120,
-            "comporto_days": 300
+            "comporto_days": 300,
+            "steps": [
+              {
+                "day_from": 301,
+                "integration_rate": "0"
+              }
+            ]
           },
           {
             "seniority_months_from": 72,
             "full_pay_days": 150,
-            "comporto_days": 360
+            "comporto_days": 360,
+            "steps": [
+              {
+                "day_from": 361,
+                "integration_rate": "0"
+              }
+            ]
           }
         ],
         "hospital_comporto": {
           "more_than_days": 7,
-          "max_days": 40
+          "max_days": 40,
+          "per_event": true
         },
         "hospital_restart_day": 15,
-        "restart_after_full_pay_months": 12
+        "restart_after_full_pay_months": 12,
+        "term_bands": [
+          {
+            "seniority_months_from": 0,
+            "term_months_until": 9,
+            "full_pay_days": 30,
+            "comporto_days": 60,
+            "steps": [
+              {
+                "day_from": 61,
+                "integration_rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 0,
+            "term_months_until": 12,
+            "full_pay_days": 45,
+            "comporto_days": 90,
+            "steps": [
+              {
+                "day_from": 91,
+                "integration_rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 0,
+            "term_months_until": 24,
+            "full_pay_days": 60,
+            "comporto_days": 120,
+            "steps": [
+              {
+                "day_from": 121,
+                "integration_rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 0,
+            "term_months_until": 36,
+            "full_pay_days": 75,
+            "comporto_days": 150,
+            "steps": [
+              {
+                "day_from": 151,
+                "integration_rate": "0"
+              }
+            ]
+          }
+        ],
+        "disabled_comporto_increase": "0.30",
+        "therapy_cap_share": "1",
+        "exhausted_restart_stay_days": 10
       },
       "provenance": {
         "status": "derived",
@@ -7523,8 +9505,8 @@
           "section": "Art. 40 C - Trattamento economico durante l'assenza (now art. 31); Art. 40 B",
           "quote": "intera retribuzione netta per tre mesi e alla metà di essa per"
         },
-        "transformation": "Net pay in full for 3, 4 or 5 months and half of it for the next 5, 6 or 7 months, by seniority up to 3 years, up to 6 years and over 6 years (art. 40 C), a month taken as 30 days: full_pay_days 90/120/150, comporto 8/10/12 months = 240/300/360 days over 36 months (art. 40 B, confirmed by the 2025 renewal p. 36). The treatment restarts after 4 months without sickness (reset_after_days 120), 12 months after the end of the 100% (restart_after_full_pay_months 12) and from the 15th day of a hospital stay; hospital stays of more than 7 days, up to 40, are left out of the comporto (2025 renewal p. 36: 'superiore a 7 20 giorni [...] 40 60', 20 and 60 struck).",
-        "note": "CNEL n. 579 is a Word file (the archive API returns it in base64; the sha256 is of the decoded file): no page, the section locates the clause. 2025 renewal pp. 36-37 (scan; OCR text ocr/250415_p36.txt and ocr/250415_p37.txt; struck and new figures read on the page images). Derived: two signed texts differ on the hospital day the treatment restarts from: the 2022 renewal (p. 8) reads the 14th day, the 2025 renewal (p. 37) prints '15 esimo' with no change mark; the 2006 text read the 21st. 15 is kept as the latest signed text.",
+        "transformation": "Net pay in full for 3, 4 or 5 months and half of it for the next 5, 6 or 7 months, by seniority up to 3 years, up to 6 years and over 6 years (art. 40 C), a month taken as 30 days: full_pay_days 90/120/150, comporto 8/10/12 months = 240/300/360 days over 36 months (art. 40 B, confirmed by the 2025 renewal p. 36). The treatment restarts after 4 months without sickness (reset_after_days 120), 12 months after the end of the 100% (restart_after_full_pay_months 12) and from the 15th day of a hospital stay; hospital stays of more than 7 days, up to 40, are left out of the comporto (2025 renewal p. 36: 'superiore a 7 20 giorni [...] 40 60', 20 and 60 struck). The half pay ends with the months of the scale: past the full and half days of the chain (240, 300, 360) the rate is 0 (steps), so the comporto extended for a disability does not extend the pay. Contracts of a planned length up to three years and apprenticeships (art. 40 B-C: 'Nel caso di contratti di lavoro di durata prevista fino a tre anni e di apprendistato'): comporto 60, 90, 120, 150 days and pay 30, 45, 60, 75 days in full and as many at half, for contracts up to 9 months, 1, 2 and 3 years (term_bands, by FixedTerm.planned_months or Apprentice.programme_months). 2025 renewal p. 36: 'Per i lavoratori con disabilità certificata ai sensi della Legge n. 68/1999, i termini di conservazione del posto di cui sopra, sono estesi di un ulteriore 30% rispetto alle durate già indicate' (disabled_comporto_increase 0.30, the role certified_disability, days rounded up); 'In caso di patologie oncologiche e degenerative, ai fini dei suddetti termini di comporto, non saranno tenuti in considerazione i giorni di assenza per malattia, anche non continuativi, necessari per le connesse terapie, certificati dalla struttura sanitaria pubblica o convenzionata, fino ad un massimo di un periodo pari al 100% del periodo di comporto spettante' (excluded_treatment_days, the days stated in SicknessEpisode.excluded_comporto_days, therapy_cap_share 1 of the comporto with the disability increase). The hospital stays of more than 7 days are left out up to 40 days of each continuous event (per_event). p. 37: 'Qualora un unico evento morboso continuativo abbia comportato l’esaurimento del trattamento economico spettante, il trattamento stesso ricomincia ex novo in caso di ricovero ospedaliero superiore a 14 10 giorni' (14 struck; exhausted_restart_stay_days 10).",
+        "note": "CNEL n. 579 is a Word file (the archive API returns it in base64; the sha256 is of the decoded file): no page, the section locates the clause. 2025 renewal pp. 36-37 (scan; OCR text ocr/250415_p36.txt and ocr/250415_p37.txt; struck and new figures read on the page images). Derived: two signed texts differ on the hospital day the treatment restarts from: the 2022 renewal (p. 8) reads the 14th day, the 2025 renewal (p. 37) prints '15 esimo' with no change mark; the 2006 text read the 21st. 15 is kept as the latest signed text. Maintainer decisions of 2026-12-07 (general criterion: worker-favourable reading): the 40 days are of each continuous event ('Nel caso di unico evento morboso continuativo'), the episodes with no day of work between them; the treatment restarted by a stay of more than 10 days restarts from the first day of the stay; the 30% is rounded up. The scale of the short contracts is not reprinted by the 2025 renewal ('...Omissis...'): the 2006 text stands, its parenthesis '(4 anni per apprendistato)' moot as the apprenticeship lasts at most 3 years (stesura 2012, p. 16). These rules of the 2025 renewal apply from 1/7/2025, before the first supported tax year.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -7568,7 +9550,59 @@
       },
       "injury": {
         "carenza_rate": "1",
-        "integration_rate": "1",
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "day_from": 91,
+                "rate": "0.5"
+              },
+              {
+                "day_from": 241,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 36,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "day_from": 121,
+                "rate": "0.5"
+              },
+              {
+                "day_from": 301,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 72,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "day_from": 151,
+                "rate": "0.5"
+              },
+              {
+                "day_from": 361,
+                "rate": "0"
+              }
+            ]
+          }
+        ],
         "net_basis": true,
         "advanced": true,
         "provenance": {
@@ -7582,17 +9616,17 @@
               "sha256": "a9926705b06590a6d8fbe2e6ab683c75d56dfd9e898e7b0f71fb377d7edef3d6"
             },
             "section": "Art. 40 C - Trattamento economico durante l'assenza",
-            "quote": "al lavoratore non in prova e non in Cassa Integrazione Guadagni, assente per malattia o infortunio o malattia professionale, viene assicurato un trattamento economico pari a: intera retribuzione netta per tre mesi e alla metà di essa per successivi cinque mesi"
+            "quote": "al lavoratore non in prova e non in Cassa Integrazione Guadagni, assente per malattia o infortunio o malattia professionale, viene assicurato un trattamento economico pari a: intera retribuzione netta per tre mesi e alla metà di essa per successivi cinque mesi, se ha un’anzianità di servizio tino a tre anni; intera retribuzione netta per quattro mesi e alla metà di essa per successivi sei mesi, se ha un’anzianità di servizio fino a sei anni; intera retribuzione netta per cinque mesi ed alla metà di essa per successivi sette mesi se ha un’anzianità di servizio oltre i sei anni. [...] Chiarimento a verbale Ai fini del trattamento economico previsto al punto C) del presente articolo si precisa che non sono cumulabili tra di loro le assenze per malattia e le assenze per infortunio sul lavoro e malattia professionale."
           },
-          "transformation": "Injury: full net pay, the waiting period included (carenza 100%), reached by topping up the INAIL indemnity on a net basis; the employer advances the indemnities ('quote anticipate sia per conto degli Istituti assicuratori').",
-          "note": "Not modelled: the end of the full pay after three, four or five months by seniority and the half pay after it, nor the cumulation with sickness; every injury day is topped up to 100%.",
+          "transformation": "Injury: full net pay, the waiting period included (carenza 100%), reached by topping up the INAIL indemnity on a net basis; the employer advances the indemnities ('quote anticipate sia per conto degli Istituti assicuratori'). The top-up by the seniority on the injury day (seniority_bands): 100% to day 90, 50% to day 240, none after up to three years of service; 120 and 300 up to six; 150 and 360 over six. The months are counted as 30 days, as the sickness bands of the same article (90, 120, 150 full-pay days). The days of the injury are counted apart from the sickness ('non sono cumulabili'): the injury has its own plafond, the sickness one untouched.",
+          "note": "Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): 'non sono cumulabili' keeps a work injury out of the sickness plafond, each with its own. The days are counted from the injury day of each event (day_from): an earlier injury of the same chain of art. 40 C (restart after 4 months without absence) is not added, as the engine has no history of injuries, nor does a hospital stay restart the injury treatment from its 15th day (art. 31 C), as the injury event states no stays; a second long injury within four months of the first is a rare case (general criterion: rare cases through the closest existing input, the caller states the top-up as an individual adjustment). The fixed-term and apprentice scale of art. 40 C is of 'malattia o infortunio non sul lavoro': a work injury takes the seniority scale.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-10-20T16:00:00Z",
+            "extraction_timestamp": "2026-12-07T17:15:00Z",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-10-20T16:00:00Z",
-            "review_id": "2026-10-20-ai-insured-absence",
+            "verified_at": "2026-12-07T17:15:00Z",
+            "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure",
             "verification_status": "verified",
             "effective_from": "2006-05-10"
           }
@@ -7659,7 +9693,7 @@
           "quote": "Qualora una delle festività di cui alle lettere b) e c) cadesse di domenica è dovuta al lavoratore giornaliero o all’addetto al turno 2x5 o 2x6 una giornata di retribuzione calcolata secondo le norme di cui all’art. 20."
         },
         "transformation": "Letters b) (25 aprile, 1 maggio, 2 giugno) and c) (Capodanno, Epifania, Assunzione, Ognissanti, Immacolata, Natale, S. Stefano, the patron saint, the day after Easter) of the national calendar; the patron saint is local and not in it. One daily quota a holiday. Art. 20 point 4: 'La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 25. Agli effetti di cui sopra si intende per retribuzione mensile quella prevista dal punto 1) dell’art. 15': the minimo and IPO of the level, the scatti and the individual elements of the pay chain over 25, without the EAR (art. 15 B 3, outside the hourly and daily quotas of art. 20), the EDR (art. 15 B 2: 'non hanno riflessi su altri istituti contrattuali') and the elemento perequativo (an element of the trattamento economico complessivo beside them, renewal of 2018 p. 14): excluded EAR, EDR and ELEMENTO_PEREQUATIVO. Easter (Art. 12: 'Nella ricorrenza pasquale [...] verrà corrisposto a tutti i lavoratori l’importo di una quota giornaliera della retribuzione globale di fatto (1/25)'), always a Sunday, is paid on the retribuzione globale di fatto: the monthly pay with every fixed element of the month, the EAR included, the EDR still out (day_excluded easter: EDR).",
-        "note": "The 3x shift workers take rest days instead (Art. 11 last paragraphs): not told apart. 4 October, a holiday from 2026 (L. 151/2025), is not in the 2006 list: its Sunday stays open. The ex 4 November of art. 13 ('8/173 della retribuzione di fatto') is on the same fixed pay as Easter, the EAR included (day_excluded 11-04: EDR). The shift and night supplements of the month are not in the Easter base: limitation easter_and_sunday_holiday.",
+        "note": "The 3x shift workers take rest days instead (Art. 11 last paragraphs): not told apart. 4 October, a holiday from 2026 (L. 151/2025), is not in the 2006 list: its Sunday stays open. The ex 4 November of art. 13 ('8/173 della retribuzione di fatto') is on the same fixed pay as Easter, the EAR included (day_excluded 11-04: EDR). The shift and night supplements of the month are not in the Easter base: limitation easter_and_sunday_holiday. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the 'retribuzione globale di fatto' of the Easter quota counts the night and shift supplements the month pays to a turnista (global_pay_days easter), the CHIM_TURNO_NOTTURNO_CIFRA indemnity included, since art. 12 names the global pay of fact and leaves out no element.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -7683,6 +9717,55 @@
         "11-04": [
           "EDR"
         ]
+      },
+      "global_pay_days": [
+        "easter"
+      ]
+    },
+    "travel_allowance": {
+      "tfr_base": "none",
+      "habitual_discount": "0.60",
+      "long_mission_discount": "0.30",
+      "two_month_mission_discount": "0.60",
+      "daily_share": {
+        "rate": "0.5",
+        "base": "pay",
+        "divisor": "25",
+        "partial_from_hours": "12",
+        "partial_rate": "0.5",
+        "excluded": [
+          "EAR",
+          "EDR",
+          "ELEMENTO_PEREQUATIVO"
+        ],
+        "no_overnight_deduction": "232.41"
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-579-ccnl-chimica-2006",
+            "title": "CCNL industria chimica, chimico-farmaceutica, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo definitivo 10 maggio 2006 (CNEL n. 579, file Word)",
+            "kind": "cnel",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/579",
+            "published_on": "2006-05-10",
+            "sha256": "a9926705b06590a6d8fbe2e6ab683c75d56dfd9e898e7b0f71fb377d7edef3d6"
+          },
+          "section": "Art. 25 - Trasferta, punto 1",
+          "quote": "d) un’indennità di trasferta pari al 50% della retribuzione giornaliera (1/25) di cui al punto 1) dell’articolo 15, se la trasferta dura oltre le 12 e sino alle 24 ore. Tale indennità viene ridotta al 20% quando l’invio in trasferta del lavoratore sia particolarmente frequente. Se la trasferta dura più di 24 ore, l’indennità di cui sopra viene calcolata moltiplicando la percentuale dovuta della retribuzione giornaliera per il numero dei giorni di trasferta, a tal fine si considera giorno di trasferta anche la frazione ultima di tempo superiore o pari a 12 ore. [...] l’indennità di cui al punto d) viene corrisposta, dopo il primo mese, nella misura del 35% e, dopo il secondo mese, nella misura del 20%. Qualora la trasferta non abbia comportato il pernottamento fuori sede, la retribuzione mensile di cui al punto 1) dell’art. 15, utile per calcolare le percentuali del 50% e del 20% di cui al punto d), dovrà essere considerata al netto della cifra di 232,41 euro. L’indennità di cui al punto d) non fa parte della retribuzione a nessun effetto del presente Contratto"
+        },
+        "transformation": "50% of the daily pay, the art. 15 punto 1 pay (minimo, IPO, scatti, individual elements; the EAR, the EDR and the elemento perequativo out, as for the daily quota of art. 20) over 25, for each day of a trasferta of more than 12 hours, nothing at or below 12; after the first month 35% and after the second 20% (discounts 0.30 and 0.60 of the 50%), 20% for a frequent trasferta (habitual_discount 0.60). Without an overnight stay away the monthly pay drops by 232.41 EUR before the share (no_overnight_deduction). 'non fa parte della retribuzione a nessun effetto': no TFR. Travel, board and lodging and the other costs are refunded at cost (letters a-c), outside the allowance.",
+        "note": "CNEL n. 579 is a Word file: no page, the section locates the clause. No later renewal reprints art. 25 (renumbered art. 22 in the stesura of 2012, p. 35, which only cites it): the 2006 text and its 232,41 euro stand. The last fraction of a longer trasferta counts as a day from 12 hours ('superiore o pari'): the engine pays a day past 12 hours, so the caller states such a fraction of exactly 12 hours as more (rare case, general criterion of 2026-12-06). The fixed diaria of the Operatori di Vendita (art. 25 punto 2) is agreed individually: the caller states it on the event (daily_amount). The Lubrificanti e GPL rates (25%, 15%, 10%) belong to those sectors, outside this file.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-07T17:15:00Z",
+          "effective_from": "2006-05-10",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-07T17:15:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure"
+        }
       }
     },
     "parental_hourly": {
@@ -8049,6 +10132,52 @@
           "levels.fixed_allowances",
           "coverage.notes",
           "levels.fixed_allowances"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-chimica-farmaceutica-federchimica-closure",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "The last open limitations of the completeness report and the trasferta, read on the stesura CNEL n. 468 (pp. 1, 16, 22, page images), the CNEL text 579 (Word file, artt. 25, 40), the Intesa of 8/1/2024 (CNEL n. 178786, p. 3, text layer) and the signed scan of the renewal of 15/4/2025 (pp. 36-37, 47-48, page images).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/468",
+            "sha256": "8b39b932916762ab7a1b65bc40784bf30b530cf43096003aec3f566912e80f99"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/579",
+            "sha256": "a9926705b06590a6d8fbe2e6ab683c75d56dfd9e898e7b0f71fb377d7edef3d6"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/178786",
+            "sha256": "88d0b9af3d0bdb975a5c3316dafeacba36523d5444cb98726f3518905db63383"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+            "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+          }
+        ],
+        "findings": [
+          "Elemento perequativo: paid by default with a non-blocking notice when the employer does not state second_level_premium (general criterion 4).",
+          "Easter: the quota of the retribuzione globale di fatto counts the night and shift supplements of the month (worker-favourable reading).",
+          "Apprenticeship: stesura CNEL 468 art. 3 A for every apprentice, one category below then the destination, at the minimo of the category without IPO; the minimo of each category and tranche checked against every level's IPO.",
+          "Injury: top-up in full for 90, 120 or 150 days and at half to day 240, 300 or 360 by seniority, apart from the sickness.",
+          "Sickness: short-contract scales by planned length, comporto +30% for a certified disability, therapy days out up to 100% of the comporto, stays out up to 40 days per continuous event, restart of an exhausted treatment on a stay over 10 days; the half pay ends with the scale.",
+          "Other sectors: Fibre on its July 2024 rows (sub-sector fibre); the post-July-2025 sector tables awaited, Abrasivi and Lubrificanti e GPL not modelled.",
+          "Trasferta (art. 25): 50% of 1/25 of the art. 15 punto 1 pay past 12 hours, 35% and 20% after the first and second month, 20% if frequent, the pay net of 232.41 without an overnight stay, no TFR."
+        ],
+        "checked": [
+          "apprenticeship",
+          "work_rules.sickness_rules",
+          "work_rules.insured_absence.injury",
+          "work_rules.sunday_holidays",
+          "work_rules.travel_allowance",
+          "levels.base_salary_by_subsector",
+          "levels.fixed_allowances",
+          "coverage.notes"
         ]
       }
     ],

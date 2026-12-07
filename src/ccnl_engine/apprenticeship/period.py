@@ -38,7 +38,8 @@ def period_index(ccnl: CCNL, track: ApprenticeshipTrack, apprentice: Apprentice)
 
     A track whose periods name the half of the programme (Ortofrutticoli
     art. 42: "per la prima metà del periodo e [...] per la seconda metà")
-    reads the half from ``Apprentice.programme_months``; any other track
+    reads the half from ``Apprentice.programme_months``, the month of the
+    midpoint of an odd programme in the half the track says; any other track
     reads the months elapsed, scaled to its printed ``term_months`` when
     the contract states a programme of another length.
 
@@ -71,4 +72,10 @@ def period_index(ccnl: CCNL, track: ApprenticeshipTrack, apprentice: Apprentice)
             ruleset=ccnl.meta.ccnl_id,
             remediation="State Apprentice.programme_months.",
         )
-    return halves.index(1 if 2 * apprentice.months_elapsed < length else 2)
+    elapsed = apprentice.months_elapsed
+    if getattr(track, "midpoint_month_second", False):
+        # The month that holds the midpoint goes to the second half.
+        first = 2 * (elapsed + 1) <= length
+    else:
+        first = 2 * elapsed < length
+    return halves.index(1 if first else 2)
