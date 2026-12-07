@@ -119,6 +119,9 @@ class SicknessCumulation(BaseModel):
             in place of the band's comporto, if the CCNL has one.
         chain_limits: What a comporto over the chain adds (ANIA artt. 44
             and 46), if anything.
+        working_days: Whether the counts are of working days, not of
+            calendar days (Unionchimica art. 45: "giorni 215 lavorativi");
+            the window stays of calendar days.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -142,6 +145,7 @@ class SicknessCumulation(BaseModel):
     comporto_over_chain: bool = False
     prolonged: ProlongedComporto | None = None
     chain_limits: ChainComporto | None = None
+    working_days: bool = False
 
     @model_validator(mode="after")
     def _chain_needs_reset(self) -> Self:

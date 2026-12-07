@@ -8,6 +8,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from ccnl_engine.calendar.holiday.models import NationalHolidays
     from ccnl_engine.seniority.inputs import SeniorityFact
 
 
@@ -26,6 +27,9 @@ class SicknessWorker:
         apprentice: Whether the contract is an apprenticeship.
         programme_months: Length in months of the whole apprenticeship,
             ``None`` when not stated.
+        week_days: Working days of the full-time week, 5 or 6; ``None`` when
+            not stated.  Read only by a cumulation in working days.
+        holidays: National holidays, not working days; ``None`` for none.
     """
 
     seniority: SeniorityFact | None = None
@@ -35,6 +39,8 @@ class SicknessWorker:
     probation_until: date | None = None
     apprentice: bool = False
     programme_months: int | None = None
+    week_days: int | None = None
+    holidays: NationalHolidays | None = None
 
 
 @dataclass(frozen=True)

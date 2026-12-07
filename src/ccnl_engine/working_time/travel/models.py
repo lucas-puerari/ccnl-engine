@@ -167,16 +167,24 @@ class CcnlTravelAllowance(BaseModel):
             16: "anche in parte, con l'orario notturno").
         overnight: Amount of a day with an overnight stay away, which absorbs
             the bands (Autostrade art. 80 c. 1 lett. c: 30 euro); ``None``.
+        max_days_per_month: Trasferta days of a month the allowance pays,
+            the later ones paid none (Comunicazione artigianato art. 53: "per
+            un massimo di 10 giornate lavorative al mese"); ``None``.
         expense_share: Share of the documented board and lodging of a day
             with an overnight stay, in place of bands (Tabacco art. 36: "più
             il 20% delle spese documentate"); ``None`` without one.
+        day_expense_share: Share of the documented meals of a whole day away
+            without an overnight stay (Edilizia artigianato art. 58: "una
+            indennità del 15% sull'ammontare delle spese di vitto"); ``None``
+            pays such a day none.
         travel_hours_share: Share of the hourly pay for each hour of travel
             outside the working hours (Laterizi art. 89 lett. a: 35%), on top
             of the daily amount; ``None`` without one.  Alone, without a
             daily amount (Assaeroporti G31 c. 4: 10%), the day pays only it.
         travel_hours_base: The elements of that hourly pay (Assaeroporti G31
-            c. 4: the minimo and the contingenza); ``None`` for the hourly
-            base of the CCNL.
+            c. 4: minimo and contingenza); ``None`` for the CCNL hourly base.
+        travel_hours_absorbed: Whether a paid daily amount absorbs the hours
+            of travel (Unionchimica art. 37: "assorbe [...] il tempo di viaggio").
         meal_day: Amounts of a day by the meal taken away, in place of bands
             (:class:`TravelMealDay`); ``None`` without them.
         quotas: Amounts by meals and lodging in place of the bands of hours
@@ -234,8 +242,11 @@ class CcnlTravelAllowance(BaseModel):
     night_on_overlap: bool = False
     overnight: TimeSeries | None = None
     expense_share: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
+    max_days_per_month: int | None = Field(default=None, ge=1)
+    day_expense_share: Decimal | None = Field(default=None, gt=0, le=Decimal(1))
     travel_hours_share: Decimal | None = Field(default=None, gt=0, le=Decimal(2))
     travel_hours_base: HourlyBaseMethod | None = None
+    travel_hours_absorbed: bool = False
     meal_day: TravelMealDay | None = None
     quotas: TravelQuotas | None = None
     daily_share: TravelDailyShare | None = None

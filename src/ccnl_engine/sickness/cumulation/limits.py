@@ -14,18 +14,22 @@ from typing import TYPE_CHECKING
 from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable
+    from collections.abc import Callable, Iterable
 
     from ccnl_engine.sickness.comporto.chain import ChainComporto
     from ccnl_engine.sickness.cumulation.worker import SicknessWorker
     from ccnl_engine.sickness.integration.band.models import SicknessSeniorityBand
-    from ccnl_engine.sickness.integration.models import SicknessCumulation
+    from ccnl_engine.sickness.integration.models import (
+        SicknessCumulation,
+        SicknessRules,
+    )
     from ccnl_engine.sickness.models import SicknessEpisode
 
 __all__ = [
     "capped",
     "chain_window_first",
     "counted_out",
+    "counter",
     "extra_days",
     "hospital_excluded",
     "increased",
@@ -33,20 +37,84 @@ __all__ = [
     "pays_over_comporto",
     "stay_overlap",
     "therapy",
+    "treatment_days",
 ]
 
 _THERAPY = SeriousIllnessKind.CERTIFIED_RELATED_LIFE_SAVING_THERAPY
 _DISABILITY = SeriousIllnessKind.ATTESTED_DISABILITY
+_SHORT_WEEK = 5
+_WEEK = 7
+
+#: Days of an interval, its first and last day included.
+type DayCount = Callable[[date, date], int]
 
 
-def stay_overlap(stay: tuple[date, date], first: date, last: date) -> int:
+def _calendar(first: date, last: date) -> int:
+    return max((last - first).days + 1, 0)
+
+
+def stay_overlap(
+    stay: tuple[date, date], first: date, last: date, days: DayCount = _calendar
+) -> int:
     """Return the days of ``stay`` from ``first`` to ``last``.
 
     Returns:
-        The common days, zero when they do not meet.
+        The common days, counted by ``days``, zero when they do not meet.
     """
-    start, end = max(stay[0], first), min(stay[1], last)
-    return max((end - start).days + 1, 0)
+    return days(max(stay[0], first), min(stay[1], last))
+
+
+def counter(cumulation: SicknessCumulation, worker: SicknessWorker) -> DayCount:
+    """Return how the counts of the cumulation measure an interval.
+
+    Unionchimica art. 45 (chimica-concia): "giorni 215 lavorativi [...]
+    nell'arco degli ultimi 1.095 giorni".  A working day is a day of the
+    worker's full-time week (Mondays to Fridays, to Saturdays on six days)
+    that is no national holiday; an unstated week counts Mondays to Fridays
+    (maintainer decision of 2026-12-07, general criterion: worker-favourable
+    reading, the fewer days counted).
+
+    Returns:
+        The calendar days of an interval, or its working days for a
+        cumulation counted in working days.
+    """
+    if not cumulation.working_days:
+        return _calendar
+    week = worker.week_days or _SHORT_WEEK
+    holidays = worker.holidays
+
+    def working(first: date, last: date) -> int:
+        if last < first:
+            return 0
+        weeks, rest = divmod((last - first).days + 1, _WEEK)
+        tail = sum((first + timedelta(days=n)).weekday() < week for n in range(rest))
+        off = () if holidays is None else holidays.between(first, last)
+        return weeks * week + tail - sum(d.weekday() < week for d in off)
+
+    return working
+
+
+def treatment_days(
+    rules: SicknessRules,
+    episodes: Iterable[SicknessEpisode],
+    first: date,
+    day: date,
+    days: DayCount,
+) -> int:
+    """Return the treatment days the comporto leaves out on ``day``.
+
+    Unionchimica art. 45 (renewal of 5 December 2023): "vengono escluse dal
+    computo del periodo di comporto le assenze per malattia effettuate per
+    sottoporsi a terapie salvavita" (``SicknessEpisode.excluded_comporto_days``).
+
+    Returns:
+        The stated days from ``first`` to ``day`` that ``days`` counts, when
+        the rules leave them out; else zero.
+    """
+    if not rules.excluded_treatment_days:
+        return 0
+    stated = {d for e in episodes for d in e.excluded_comporto_days or ()}
+    return sum(days(d, d) for d in stated if first <= d <= day)
 
 
 def chain_window_first(start: date, band: SicknessSeniorityBand, day: date) -> date:
@@ -134,6 +202,7 @@ def hospital_excluded(
     day: date,
     *,
     serious: bool,
+    days: DayCount = _calendar,
 ) -> int:
     """Return the days of hospital stays the comporto leaves out on ``day``.
 
@@ -151,15 +220,17 @@ def hospital_excluded(
     stays = [stay for e in episodes for stay in e.hospital_stays or ()]
     general = 0
     if rule is not None:
-        days = sum(
-            stay_overlap(s, first, day) for s in _long(stays, rule.more_than_days)
+        found = sum(
+            stay_overlap(s, first, day, days) for s in _long(stays, rule.more_than_days)
         )
-        general = min(days, rule.max_days)
+        general = min(found, rule.max_days)
     extra = None if limits is None else limits.serious_hospital
     if not serious or extra is None or limits is None or not _serious_on(limits, day):
         return general
-    days = sum(stay_overlap(s, first, day) for s in _long(stays, extra.more_than_days))
-    return min(days, general + extra.max_days)
+    found = sum(
+        stay_overlap(s, first, day, days) for s in _long(stays, extra.more_than_days)
+    )
+    return min(found, general + extra.max_days)
 
 
 def capped(cumulation: SicknessCumulation, worker: SicknessWorker, limit: int) -> int:
@@ -184,6 +255,7 @@ def counted_out(
     episodes: Iterable[SicknessEpisode],
     first: date,
     day: date,
+    days: DayCount = _calendar,
 ) -> int:
     """Return the days both counts leave out from ``first`` to ``day``.
 
@@ -194,21 +266,23 @@ def counted_out(
     count).
 
     Returns:
-        The days of the stays and of the convalescences within the window;
-        zero when the CCNL does not leave the stays out of the counts.
+        The days of the stays and of the convalescences within the window,
+        counted by ``days``; zero when the CCNL does not leave the stays out
+        of the counts.
     """
     if not cumulation.hospital_excluded_from_counts:
         return 0
     cap = cumulation.convalescence_max_days
-    days = 0
+    out = 0
     for episode in episodes:
-        days += sum(stay_overlap(s, first, day) for s in episode.hospital_stays or ())
+        stays = episode.hospital_stays or ()
+        out += sum(stay_overlap(s, first, day, days) for s in stays)
         if cap is None:
             continue
         for start, last in episode.convalescence or ():
             end = min(last, start + timedelta(days=cap - 1))
-            days += stay_overlap((start, end), first, day)
-    return days
+            out += stay_overlap((start, end), first, day, days)
+    return out
 
 
 def increased(

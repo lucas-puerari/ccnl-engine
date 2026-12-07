@@ -300,8 +300,6 @@
       "monetary_impact": "unknown",
       "status": "open",
       "rulesets": [
-        "chimica-affini-pmi-unionchimica",
-        "edilizia-artigianato-cna",
         "edilizia-pmi-confapi-aniem"
       ],
       "applies_when": {
@@ -1707,7 +1705,6 @@
       "monetary_impact": "unknown",
       "status": "open",
       "rulesets": [
-        "chimica-affini-pmi-unionchimica",
         "tessile-pmi-uniontessile"
       ],
       "applies_when": {
@@ -3276,10 +3273,8 @@
       "status": "open",
       "rulesets": [
         "edilizia-ance",
-        "edilizia-artigianato-cna",
         "edilizia-pmi-confapi-aniem",
-        "legno-arredamento-federlegno",
-        "tessile-moda-artigianato-confartigianato"
+        "legno-arredamento-federlegno"
       ],
       "applies_when": {
         "trigger": "path"

@@ -13,6 +13,7 @@ if TYPE_CHECKING:
 
     from ccnl_engine.compensation.element.types import MonthlyPayChain
     from ccnl_engine.compensation.hourly.models import HourlyPercentage
+    from ccnl_engine.period.context.services import RunContext
 
 
 def percentage_base(chain: MonthlyPayChain, percentage: HourlyPercentage) -> Decimal:
@@ -71,3 +72,24 @@ def percentage_due(
         )
         raise MissingRequiredFactError(msg, feature="base_salary")
     return years >= needed
+
+
+def holidays_by_the_hour(ctx: RunContext) -> bool:
+    """Return whether the run pays the worker's holidays as hours.
+
+    A worker paid by the hour is paid each holiday, on a Sunday too, as the
+    hours of the holiday treatment the run states
+    (``PeriodFacts.paid_holiday_days``; Edilizia art. 17: "è dovuto anche nel
+    caso in cui tali festività coincidano con il sabato o la domenica"):
+    no further quota is due on top.
+
+    Returns:
+        Whether the run is paid by the hour and the CCNL sets the hours of a
+        holiday (``hourly_pay.holiday_hours``).
+    """
+    spec = ctx.contract.ccnl.parameters.hourly_pay
+    return (
+        ctx.proration.hourly is not None
+        and spec is not None
+        and spec.holiday_hours is not None
+    )
