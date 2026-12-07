@@ -33,9 +33,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | sickness |
+| **Limits of this contract** | — |
 
-1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+0 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -88,6 +88,7 @@ territoriale di settore, E.v.r. e percentuale per i riposi annui spettante al la
 | 2026-12-07 | claude-opus-5-5 (ai) | The sickness of the operai (Art. 27) and of the impiegati (Art. 66) against the signed text. | corrected | The operai took a full employer integration for 180 days from a web page: Art. 27 pays the hourly coefficients of the edili on top of the INPS indemnity, as edilizia-ance.<br>The impiegati kept 180 days in full for every seniority: Art. 66 keeps 6, 9 or 12 months with 50% and 75% steps; point 2) is 9 months, the single comporto under the 12 months of several illnesses less the three extra months.<br>The pay of the three extra months of several illnesses is not modelled (limitation impiegati_sickness_extra_months).<br>The absences were counted by 26 days from a web page: Art. 48 and Art. 14 set the hourly quota at 1/173, the day at 8 hours. |
 | 2026-12-07 | claude-opus-5-5 (ai) | The trasferta of the operai (Art. 24 A) and of the impiegati (Art. 58). | corrected | The file had no travel allowance: Art. 24 A pays the operai 10% of the hourly elements, none with an overnight stay; Art. 58 pays the impiegati 15% of the documented board and lodging, or of the meals of a whole day away.<br>The 10% of the operai is read per hour worked (maintainer decision of 2026-12-07 (general criterion: worker-favourable reading)). |
 | 2026-12-07 | claude-opus-5-5 (ai) | The Cassa Edile accrual and the riposi annui on the sick and injury days of the operai (Art. 21, Art. 27, Art. 28, Allegato B) against the FENEAL text of 22 December 2025. | corrected | The 18.5% Cassa Edile accrual and the 4.95% riposi annui were paid on the hours worked alone: the sick days within the comporto and the injury days now earn them at the Allegato B rates on the normal hours of the day.<br>A work injury of an operaio paid by the hour deducted the injury days from a pay already limited to the hours worked: the deduction is no longer posted for a worker paid by the hour. |
+| 2026-12-07 | claude-opus-5-5 (ai) | The pay of the three extra months of several illnesses of the impiegati (Art. 66) against the FENEAL text of 22 December 2025. | corrected | The days of several illnesses past the comporto of one illness were paid by the schedule of their illness: they are now paid in full for the first extra month and at 50% for the others, counted on the comporto of the window. The first month is 31 days (maintainer decision of 2026-12-07 (general criterion: worker-favourable reading)).<br>The single comporto from two to six years of seniority is 9 months, as the text reads (maintainer decision of 2026-12-07). |
 
 ## Salary table
 
@@ -145,13 +146,6 @@ percentage: 1.00
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! warning "edilizia-artigianato-cna/impiegati_sickness_extra_months · sickness · impact yes · open"
-    SICKNESS OF THE IMPIEGATI (Art. 66, PDF pp. 93-94): modelled per illness and its relapses by seniority (6 months in full; 9 months, the last 3 at 50%; 12 months, 3 at 75% and 3 at 50%) with the comporto of several illnesses over 12, 18 or 24 months. Not modelled: the pay of the three extra months of several illnesses ('intero trattamento economico per il primo mese e del 50% per i mesi restanti'): each illness takes its own schedule, so the days past the single comporto within the window are paid as the schedule of their illness says.
-
-    **Applies when:** `sickness` applies; category in impiegato, quadro.
-
-    **Remediation:** Pay the three extra months of several illnesses of Art. 66 at 100% for the first and 50% for the others, counted across the illnesses of the window.
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
