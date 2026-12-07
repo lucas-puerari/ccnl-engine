@@ -17,22 +17,6 @@
           "edilizia-artigianato-cna/cassa_edile_sickness_accrual"
         ]
       }
-    },
-    {
-      "id": "impiegati_sickness_extra_months",
-      "institute": "sickness",
-      "variant": "impiegato_quadro",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "SICKNESS OF THE IMPIEGATI (Art. 66, PDF pp. 93-94): modelled per illness and its relapses by seniority (6 months in full; 9 months, the last 3 at 50%; 12 months, 3 at 75% and 3 at 50%) with the comporto of several illnesses over 12, 18 or 24 months. Not modelled: the pay of the three extra months of several illnesses ('intero trattamento economico per il primo mese e del 50% per i mesi restanti'): each illness takes its own schedule, so the days past the single comporto within the window are paid as the schedule of their illness says.",
-      "calculation": "ccnl/edilizia-artigianato-cna:coverage.notes",
-      "state": "absent",
-      "remediation": "Pay the three extra months of several illnesses of Art. 66 at 100% for the first and 50% for the others, counted across the illnesses of the window.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "edilizia-artigianato-cna/impiegati_sickness_extra_months"
-        ]
-      }
     }
   ]
 }

@@ -309,7 +309,6 @@
       "chimica-farmaceutica-federchimica/una_tantum_withholding_2025"
     ],
     "agreement/edilizia-ance-impiegati.json": [
-      "edilizia-ance-impiegati/edilizia_impiegati_sickness",
       "edilizia-ance-impiegati/loyalty_premium",
       "edilizia-ance-impiegati/november_4_holiday",
       "edilizia-ance-impiegati/ordinary_hours_premiums",
@@ -333,8 +332,7 @@
       "edilizia-ance/provincial_travel_and_meal_conditions"
     ],
     "agreement/edilizia-artigianato-cna.json": [
-      "edilizia-artigianato-cna/cassa_edile_sickness_accrual",
-      "edilizia-artigianato-cna/impiegati_sickness_extra_months"
+      "edilizia-artigianato-cna/cassa_edile_sickness_accrual"
     ],
     "agreement/edilizia-cooperative-ancpl.json": [
       "edilizia-cooperative-ancpl/cassa_edile_sickness_accrual"
