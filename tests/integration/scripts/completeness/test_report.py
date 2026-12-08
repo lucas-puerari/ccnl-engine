@@ -383,10 +383,25 @@ def test_the_page_names_every_ccnl_and_the_totals() -> None:
     assert "| [anas](../contracts/anas.md) | `trasporti-logistica` |" in page
 
 
+def test_strict_fails_on_open_work(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """One open requirement fails ``--strict``; residuals alone do not."""
+    built = report.build_report()
+    first = replace(built.rows[0], open_rows=("open",), residuals=())
+    monkeypatch.setattr(
+        report, "build_report", lambda: replace(built, rows=(first, *built.rows[1:]))
+    )
+    monkeypatch.setattr(report, "OUTPUT", tmp_path / "completeness.md")
+
+    assert report.main(["--strict"]) == 1
+    assert "open: 1." in capsys.readouterr().out
+
+
 def test_check_and_strict_modes(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    """``--check`` fails on drift, ``--strict`` while a CCNL is incomplete."""
+    """``--check`` fails on drift, ``--strict`` only while a CCNL has open work."""
     page = tmp_path / "completeness.md"
     monkeypatch.setattr(report, "OUTPUT", page)
     monkeypatch.setattr(report, "ROOT", tmp_path)
@@ -395,8 +410,11 @@ def test_check_and_strict_modes(
     assert report.main([]) == 0
     assert page.is_file()
     assert report.main(["--check"]) == 0
-    assert report.main(["--check", "--strict"]) == 1
-    assert "Complete: 133/136 CCNLs." in capsys.readouterr().out
+    assert report.main(["--check", "--strict"]) == 0
+    assert (
+        "Complete: 133/136 CCNLs; complete except declared residuals: 3; open: 0."
+        in capsys.readouterr().out
+    )
 
 
 def test_a_census_error_fails_every_mode(
