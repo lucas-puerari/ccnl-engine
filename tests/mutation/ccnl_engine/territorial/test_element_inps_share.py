@@ -1,15 +1,17 @@
-"""A fund rate whose Cassa states its own INPS treatment (Como Fondo Prevedi).
+"""A fund rate whose Cassa states its own INPS treatment (Como).
 
-The Cassa Edile delle Province di Como e Lecco leaves the 'Contribuzione
-Fondo Prevedi' 0.12% out of its 15% formula: the element takes no share of
-the INPS base and the 10% solidarity of L. 166/1991 art. 9-bis c. 2.
+The Cassa Edile delle Province di Como e Lecco leaves the 'Contributo
+Indumenti da Lavoro' 0.55% and the 'Contribuzione Fondo Prevedi' 0.12% out
+of its 15% formula: both take no share of the INPS base, and the Fondo
+Prevedi, a mutualisation fund, owes no 10% solidarity (L. 166/1991 art. 9-bis
+c. 4).
 
-Level 2 operaio, Como, March 2026, 160 hours.  The Cassa sums of the table
-(Cassa Edile 35.88 + 7.18, APE 54.16, addestramento 14.93, CPT 4.21, RLST
-4.67, vestiario 10.53, prepensionamento 3.83, qualificazione 3.83) are
-139.22; 15% is 20.88 in the INPS base, and the Fondo Prevedi 2.30 adds
-nothing.  Its solidarity is 2.30 x 10% = 0.23.  The INPS base without any
-share is 2,360 to the euro; with it 2,381.
+Level 2 operaio, Como, March 2026, 160 hours.  The Cassa sums that take the
+15% (Cassa Edile 35.88 + 7.18, APE 54.16, addestramento 14.93, CPT 4.21,
+RLST 4.67, prepensionamento 3.83, qualificazione 3.83) are 128.69; 15% is
+19.3035, 19.30 in the INPS base; the vestiario 10.53 and the Fondo Prevedi
+2.30 add nothing.  The INPS base without any share is 2,360.39, 2,360 to the
+euro; with it 2,379.69, 2,380, and the worker IVS 9.19% of it 218.72.
 """
 
 from __future__ import annotations
@@ -184,21 +186,21 @@ def _amount(result: PeriodResult, item_id: str) -> Decimal:
     return amount
 
 
-def test_como_fondo_prevedi_takes_no_share_and_the_solidarity() -> None:
-    """2.30 of Fondo Prevedi: 0.23 of solidarity, 20.88 in the base."""
+def test_como_vestiario_and_fondo_prevedi_take_no_share() -> None:
+    """19.30 of the 128.69 in the base; no solidarity on the Fondo Prevedi."""
     with_share = _run()
     without = _run(PayrollEngine(repository=_WithoutShare()))
+    items = {i.item_id for i in with_share.pay_items}
 
     assert _amount(with_share, "fondo_prevedi_2026-03-regular_er") == Decimal("2.30")
-    assert _amount(with_share, "fondo_prevedi_2026-03-regular_solidarity") == (
-        Decimal("0.23")
-    )
+    assert _amount(with_share, "vestiario_2026-03-regular_er") == Decimal("10.53")
+    assert "fondo_prevedi_2026-03-regular_solidarity" not in items
     assert _ivs_employee(without) == (Decimal("2360.00"), Decimal("216.88"))
-    assert _ivs_employee(with_share) == (Decimal("2381.00"), Decimal("218.81"))
+    assert _ivs_employee(with_share) == (Decimal("2380.00"), Decimal("218.72"))
 
 
 def test_the_bundled_como_element() -> None:
-    """The Como table states no share and the 10% solidarity of the line."""
+    """The Como table states no share for vestiario and Fondo Prevedi."""
     (como,) = [
         t
         for t in load_territorial_tables("edilizia-industria")
@@ -207,6 +209,7 @@ def test_the_bundled_como_element() -> None:
     elements = {e.code: e for e in como.elements}
 
     assert elements["fondo_prevedi"].inps_base_share == 0
-    assert elements["fondo_prevedi"].solidarity_rate == Decimal("0.10")
-    assert elements["vestiario"].inps_base_share is None
+    assert elements["fondo_prevedi"].solidarity_rate == 0
+    assert elements["vestiario"].inps_base_share == 0
+    assert elements["ape"].inps_base_share is None
     assert elements["fondo_prepensionamenti"].solidarity_rate == 0

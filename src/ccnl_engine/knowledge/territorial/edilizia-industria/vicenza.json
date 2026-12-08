@@ -4,7 +4,7 @@
     "IT-VI"
   ],
   "description": "Cassa Edile di Vicenza e Provincia (CCNL edilizia industria)",
-  "checked_on": "2026-12-06",
+  "checked_on": "2026-12-08",
   "sources": [
     {
       "document_id": "cassa-edile-vicenza-operai-2026-03",
@@ -1826,12 +1826,12 @@
                 "model": "claude-opus-5-5",
                 "extraction_timestamp": "2026-12-06T12:00:00Z",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-06T12:00:00Z",
+                "verified_at": "2026-12-08T15:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "review_id": "2026-12-08-ai-edilizia-cassa-exclusions",
                 "effective_from": "2025-10-01"
               },
-              "transformation": "Rate of the line on the base stated: 'CONTRIBUTI - da calcolarsi sulla paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. 31.7.92, per le ore di lavoro ordinario prestato e il trattamento economico per le festività (escluso 4 novembre)'."
+              "transformation": "Rate of the line on the base stated: 'CONTRIBUTI - da calcolarsi sulla paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. 31.7.92, per le ore di lavoro ordinario prestato e il trattamento economico per le festività (escluso 4 novembre)'. Outside the 15% of the Cassa Edile sums in the INPS base: the Cassa's list ('Per la provincia di Vicenza tale obbligo contributivo concerne in particolare le somme versate a titolo di:' the Cassa Edile 2,250%, the APE 3,040%, the Scuola Costruzioni A. Palladio 0,500%, the fondo integrativo vestiario 0,095%, the Fondo Prepensionamenti 0,200%, the Fondo Formazione per la qualificazione del settore 0,200% and, to December 2025, the Incentivo all’Occupazione 0,100%; circolare 01/2026 and disposizioni of October 2025, p. 4) does not name it, and its coefficients prove the list closed: 0,56775% from January 2026 and 0,58275% for October 2025 are 15% of those lines less the 0,375% of the worker already in the pay: inps_base_share 0 for this 0.5% (user decision of 2026-12-08: each Cassa Edile's own document governs its 15%)."
             }
           },
           {
@@ -1857,12 +1857,12 @@
                 "model": "claude-opus-5-5",
                 "extraction_timestamp": "2026-12-06T12:00:00Z",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-06T12:00:00Z",
+                "verified_at": "2026-12-08T15:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "review_id": "2026-12-08-ai-edilizia-cassa-exclusions",
                 "effective_from": "2026-01-01"
               },
-              "transformation": "Rate of the line on the base stated: 'CONTRIBUTI - da calcolarsi sulla paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. 31.7.92, per le ore di lavoro ordinario prestato e il trattamento economico per le festività (escluso 4 novembre)'."
+              "transformation": "Rate of the line on the base stated: 'CONTRIBUTI - da calcolarsi sulla paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. 31.7.92, per le ore di lavoro ordinario prestato e il trattamento economico per le festività (escluso 4 novembre)'. Outside the 15% of the Cassa Edile sums in the INPS base: the Cassa's list ('Per la provincia di Vicenza tale obbligo contributivo concerne in particolare le somme versate a titolo di:' the Cassa Edile 2,250%, the APE 3,040%, the Scuola Costruzioni A. Palladio 0,500%, the fondo integrativo vestiario 0,095%, the Fondo Prepensionamenti 0,200%, the Fondo Formazione per la qualificazione del settore 0,200% and, to December 2025, the Incentivo all’Occupazione 0,100%; circolare 01/2026 and disposizioni of October 2025, p. 4) does not name it, and its coefficients prove the list closed: 0,56775% from January 2026 and 0,58275% for October 2025 are 15% of those lines less the 0,375% of the worker already in the pay: inps_base_share 0 for this 0.5% (user decision of 2026-12-08: each Cassa Edile's own document governs its 15%)."
             }
           }
         ]
@@ -1872,6 +1872,7 @@
         "EDR",
         "its"
       ],
+      "inps_base_share": "0",
       "provenance": {
         "status": "verified",
         "location": {
@@ -1891,12 +1892,12 @@
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-12-06T12:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-06T12:00:00Z",
+          "verified_at": "2026-12-08T15:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "review_id": "2026-12-08-ai-edilizia-cassa-exclusions",
           "effective_from": "2025-10-01"
         },
-        "transformation": "Rate of the line on the base stated: 'CONTRIBUTI - da calcolarsi sulla paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. 31.7.92, per le ore di lavoro ordinario prestato e il trattamento economico per le festività (escluso 4 novembre)'."
+        "transformation": "Rate of the line on the base stated: 'CONTRIBUTI - da calcolarsi sulla paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. 31.7.92, per le ore di lavoro ordinario prestato e il trattamento economico per le festività (escluso 4 novembre)'. Outside the 15% of the Cassa Edile sums in the INPS base: the Cassa's list ('Per la provincia di Vicenza tale obbligo contributivo concerne in particolare le somme versate a titolo di:' the Cassa Edile 2,250%, the APE 3,040%, the Scuola Costruzioni A. Palladio 0,500%, the fondo integrativo vestiario 0,095%, the Fondo Prepensionamenti 0,200%, the Fondo Formazione per la qualificazione del settore 0,200% and, to December 2025, the Incentivo all’Occupazione 0,100%; circolare 01/2026 and disposizioni of October 2025, p. 4) does not name it, and its coefficients prove the list closed: 0,56775% from January 2026 and 0,58275% for October 2025 are 15% of those lines less the 0,375% of the worker already in the pay: inps_base_share 0 for this 0.5% (user decision of 2026-12-08: each Cassa Edile's own document governs its 15%)."
       }
     },
     {
@@ -2141,12 +2142,12 @@
                 "model": "claude-opus-5-5",
                 "extraction_timestamp": "2026-12-06T12:00:00Z",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-06T12:00:00Z",
+                "verified_at": "2026-12-08T15:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "review_id": "2026-12-08-ai-edilizia-cassa-exclusions",
                 "effective_from": "2025-10-01"
               },
-              "transformation": "Rate of the line on the base stated: 'CONTRIBUTI - da calcolarsi sulla paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. 31.7.92, per le ore di lavoro ordinario prestato e il trattamento economico per le festività (escluso 4 novembre)'."
+              "transformation": "Rate of the line on the base stated: 'CONTRIBUTI - da calcolarsi sulla paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. 31.7.92, per le ore di lavoro ordinario prestato e il trattamento economico per le festività (escluso 4 novembre)'. Outside the 15% of the Cassa Edile sums in the INPS base: the Cassa's list ('Per la provincia di Vicenza tale obbligo contributivo concerne in particolare le somme versate a titolo di:' the Cassa Edile 2,250%, the APE 3,040%, the Scuola Costruzioni A. Palladio 0,500%, the fondo integrativo vestiario 0,095%, the Fondo Prepensionamenti 0,200%, the Fondo Formazione per la qualificazione del settore 0,200% and, to December 2025, the Incentivo all’Occupazione 0,100%; circolare 01/2026 and disposizioni of October 2025, p. 4) does not name it, and its coefficients prove the list closed: 0,56775% from January 2026 and 0,58275% for October 2025 are 15% of those lines less the 0,375% of the worker already in the pay: inps_base_share 0 for this 0.055% (user decision of 2026-12-08: each Cassa Edile's own document governs its 15%)."
             }
           },
           {
@@ -2172,12 +2173,12 @@
                 "model": "claude-opus-5-5",
                 "extraction_timestamp": "2026-12-06T12:00:00Z",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-06T12:00:00Z",
+                "verified_at": "2026-12-08T15:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "review_id": "2026-12-08-ai-edilizia-cassa-exclusions",
                 "effective_from": "2026-01-01"
               },
-              "transformation": "Rate of the line on the base stated: 'CONTRIBUTI - da calcolarsi sulla paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. 31.7.92, per le ore di lavoro ordinario prestato e il trattamento economico per le festività (escluso 4 novembre)'."
+              "transformation": "Rate of the line on the base stated: 'CONTRIBUTI - da calcolarsi sulla paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. 31.7.92, per le ore di lavoro ordinario prestato e il trattamento economico per le festività (escluso 4 novembre)'. Outside the 15% of the Cassa Edile sums in the INPS base: the Cassa's list ('Per la provincia di Vicenza tale obbligo contributivo concerne in particolare le somme versate a titolo di:' the Cassa Edile 2,250%, the APE 3,040%, the Scuola Costruzioni A. Palladio 0,500%, the fondo integrativo vestiario 0,095%, the Fondo Prepensionamenti 0,200%, the Fondo Formazione per la qualificazione del settore 0,200% and, to December 2025, the Incentivo all’Occupazione 0,100%; circolare 01/2026 and disposizioni of October 2025, p. 4) does not name it, and its coefficients prove the list closed: 0,56775% from January 2026 and 0,58275% for October 2025 are 15% of those lines less the 0,375% of the worker already in the pay: inps_base_share 0 for this 0.055% (user decision of 2026-12-08: each Cassa Edile's own document governs its 15%)."
             }
           }
         ]
@@ -2187,6 +2188,7 @@
         "EDR",
         "its"
       ],
+      "inps_base_share": "0",
       "provenance": {
         "status": "verified",
         "location": {
@@ -2206,12 +2208,12 @@
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-12-06T12:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-06T12:00:00Z",
+          "verified_at": "2026-12-08T15:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "review_id": "2026-12-08-ai-edilizia-cassa-exclusions",
           "effective_from": "2025-10-01"
         },
-        "transformation": "Rate of the line on the base stated: 'CONTRIBUTI - da calcolarsi sulla paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. 31.7.92, per le ore di lavoro ordinario prestato e il trattamento economico per le festività (escluso 4 novembre)'."
+        "transformation": "Rate of the line on the base stated: 'CONTRIBUTI - da calcolarsi sulla paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. 31.7.92, per le ore di lavoro ordinario prestato e il trattamento economico per le festività (escluso 4 novembre)'. Outside the 15% of the Cassa Edile sums in the INPS base: the Cassa's list ('Per la provincia di Vicenza tale obbligo contributivo concerne in particolare le somme versate a titolo di:' the Cassa Edile 2,250%, the APE 3,040%, the Scuola Costruzioni A. Palladio 0,500%, the fondo integrativo vestiario 0,095%, the Fondo Prepensionamenti 0,200%, the Fondo Formazione per la qualificazione del settore 0,200% and, to December 2025, the Incentivo all’Occupazione 0,100%; circolare 01/2026 and disposizioni of October 2025, p. 4) does not name it, and its coefficients prove the list closed: 0,56775% from January 2026 and 0,58275% for October 2025 are 15% of those lines less the 0,375% of the worker already in the pay: inps_base_share 0 for this 0.055% (user decision of 2026-12-08: each Cassa Edile's own document governs its 15%)."
       }
     },
     {

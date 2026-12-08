@@ -4,7 +4,7 @@
     "IT-TO"
   ],
   "description": "Cassa Edile di Torino (CCNL edilizia industria). No signed provincial document read states its, premio_produzione: the employer states the ITS as a territorial SecondLevelElement coded 'its' (monthly = hourly amount x 173, operai levels): it joins the percentage, sick-pay and injury bases and the TFR; the premio di produzione of the impiegati as a territorial SecondLevelElement coded 'premio_produzione' (monthly, extra_months true, tfr_relevant true) (general criterion of 2026-12-06: provincial data without a signed source through the closest existing input).",
-  "checked_on": "2026-12-05",
+  "checked_on": "2026-12-08",
   "sources": [
     {
       "document_id": "cassa-edile-torino-contributi-2026",
@@ -964,12 +964,12 @@
                 "model": "claude-opus-5-5",
                 "extraction_timestamp": "2026-12-05T12:00:00Z",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-05T12:00:00Z",
+                "verified_at": "2026-12-08T15:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                "review_id": "2026-12-08-ai-edilizia-cassa-exclusions",
                 "effective_from": "2026-01-01"
               },
-              "transformation": "Rate of the line on the base of its note: '3) da calcolarsi sugli elementi di cui agli artt. 24 e 36 CCNL Ind.e art. 25 CCNL Artigiane, senza la mensa' (art. 24 point 3: paga base, ex contingenza, indennità territoriale di settore)."
+              "transformation": "Rate of the line on the base of its note: '3) da calcolarsi sugli elementi di cui agli artt. 24 e 36 CCNL Ind.e art. 25 CCNL Artigiane, senza la mensa' (art. 24 point 3: paga base, ex contingenza, indennità territoriale di settore). Outside the 15% of the Cassa Edile sums in the INPS base: the Cassa's 'Prospetto determinazione del contributo 15% a favore INPS sui contributi versati in Cassa Edile' (p. 2) sums 'O.M. (quota parte RLST 0,25%/Permessi sind.li 0,20%) 0,45%', 'A.P.E. 2,80%', 'Cassa Edile 2,25%', 'F.S.C. 1,00%' and 'Fondo prepensionamento 0,20%' to 'Il 15% sul totale carico ditta + operaio 1,01%' and leaves this 0.20% out: inps_base_share 0 (user decision of 2026-12-08: each Cassa Edile's own document governs its 15%)."
             }
           }
         ]
@@ -978,6 +978,7 @@
         "CONTINGENZA",
         "its"
       ],
+      "inps_base_share": "0",
       "provenance": {
         "status": "verified",
         "location": {
@@ -997,12 +998,12 @@
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-12-05T12:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-05T12:00:00Z",
+          "verified_at": "2026-12-08T15:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+          "review_id": "2026-12-08-ai-edilizia-cassa-exclusions",
           "effective_from": "2026-01-01"
         },
-        "transformation": "Rate of the line on the base of its note: '3) da calcolarsi sugli elementi di cui agli artt. 24 e 36 CCNL Ind.e art. 25 CCNL Artigiane, senza la mensa' (art. 24 point 3: paga base, ex contingenza, indennità territoriale di settore)."
+        "transformation": "Rate of the line on the base of its note: '3) da calcolarsi sugli elementi di cui agli artt. 24 e 36 CCNL Ind.e art. 25 CCNL Artigiane, senza la mensa' (art. 24 point 3: paga base, ex contingenza, indennità territoriale di settore). Outside the 15% of the Cassa Edile sums in the INPS base: the Cassa's 'Prospetto determinazione del contributo 15% a favore INPS sui contributi versati in Cassa Edile' (p. 2) sums 'O.M. (quota parte RLST 0,25%/Permessi sind.li 0,20%) 0,45%', 'A.P.E. 2,80%', 'Cassa Edile 2,25%', 'F.S.C. 1,00%' and 'Fondo prepensionamento 0,20%' to 'Il 15% sul totale carico ditta + operaio 1,01%' and leaves this 0.20% out: inps_base_share 0 (user decision of 2026-12-08: each Cassa Edile's own document governs its 15%)."
       }
     },
     {

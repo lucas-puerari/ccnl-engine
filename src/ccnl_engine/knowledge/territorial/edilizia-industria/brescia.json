@@ -4,7 +4,7 @@
     "IT-BS"
   ],
   "description": "CAPE Cassa Edile Brescia (CCNL edilizia industria). No signed provincial document read states trasporto: the employer states the indennità di trasporto as a SecondLevelElement coded 'trasporto' (general criterion of 2026-12-06: provincial data without a signed source through the closest existing input).",
-  "checked_on": "2026-12-06",
+  "checked_on": "2026-12-08",
   "sources": [
     {
       "document_id": "cape-brescia-retribuzioni-2026-03",
@@ -2088,12 +2088,12 @@
                 "model": "claude-opus-5-5",
                 "extraction_timestamp": "2026-12-06T12:00:00Z",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-06T12:00:00Z",
+                "verified_at": "2026-12-08T15:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "review_id": "2026-12-08-ai-edilizia-cassa-exclusions",
                 "effective_from": "2025-10-01"
               },
-              "transformation": "Rate of the line on the base stated, 'imponibile = Paga Oraria Lorda (comprensiva di superminimi) x (Ore lavorate + Ore festività)', read as the TOTALE of the CAPE pay table (paga base, contingenza, indennità territoriale, E.D.R.); the superminimi are not applied."
+              "transformation": "Rate of the line on the base stated, 'imponibile = Paga Oraria Lorda (comprensiva di superminimi) x (Ore lavorate + Ore festività)', read as the TOTALE of the CAPE pay table (paga base, contingenza, indennità territoriale, E.D.R.); the superminimi are not applied. Outside the 15% of the Cassa Edile sums in the INPS base: the Cassa excludes it (p. 2: '15% contributo figurativo che aumenta l’imponibile previdenziale della busta paga'; 'Va calcolato sugli importi dei contributi a carico impresa e a carico operaio, con esclusione di: - quote di adesione contrattuale (a carico impresa e a carico operaio): 2,196% - fondo mutualizzazione Prevedi 0,050% - fondo Sanedil'): inps_base_share 0 (user decision of 2026-12-08: each Cassa Edile's own document governs its 15%). No 10% solidarity: a mutualisation fund, excluded by L. 166/1991 art. 9-bis c. 4 (user decision of 2026-12-08); the Cassa's 'I contributi PREVEDI e SANEDIL a carico dell'impresa vanno assoggettati al contributo di solidarietà INPS del 10%' (p. 2) is read as the contractual and voluntary Prevedi contributions it lists on p. 3, not this fund."
             }
           },
           {
@@ -2119,12 +2119,12 @@
                 "model": "claude-opus-5-5",
                 "extraction_timestamp": "2026-12-06T12:00:00Z",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-06T12:00:00Z",
+                "verified_at": "2026-12-08T15:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+                "review_id": "2026-12-08-ai-edilizia-cassa-exclusions",
                 "effective_from": "2026-01-01"
               },
-              "transformation": "Rate of the line on the base stated, 'imponibile = Paga Oraria Lorda (comprensiva di superminimi) x (Ore lavorate + Ore festività)', read as the TOTALE of the CAPE pay table (paga base, contingenza, indennità territoriale, E.D.R.); the superminimi are not applied."
+              "transformation": "Rate of the line on the base stated, 'imponibile = Paga Oraria Lorda (comprensiva di superminimi) x (Ore lavorate + Ore festività)', read as the TOTALE of the CAPE pay table (paga base, contingenza, indennità territoriale, E.D.R.); the superminimi are not applied. Outside the 15% of the Cassa Edile sums in the INPS base: the Cassa excludes it (p. 2: '15% contributo figurativo che aumenta l’imponibile previdenziale della busta paga'; 'Va calcolato sugli importi dei contributi a carico impresa e a carico operaio, con esclusione di: - quote di adesione contrattuale (a carico impresa e a carico operaio): 2,196% - fondo mutualizzazione Prevedi 0,050% - fondo Sanedil'): inps_base_share 0 (user decision of 2026-12-08: each Cassa Edile's own document governs its 15%). No 10% solidarity: a mutualisation fund, excluded by L. 166/1991 art. 9-bis c. 4 (user decision of 2026-12-08); the Cassa's 'I contributi PREVEDI e SANEDIL a carico dell'impresa vanno assoggettati al contributo di solidarietà INPS del 10%' (p. 2) is read as the contractual and voluntary Prevedi contributions it lists on p. 3, not this fund."
             }
           }
         ]
@@ -2134,6 +2134,7 @@
         "EDR",
         "its"
       ],
+      "inps_base_share": "0",
       "provenance": {
         "status": "verified",
         "location": {
@@ -2153,12 +2154,12 @@
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-12-06T12:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-06T12:00:00Z",
+          "verified_at": "2026-12-08T15:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-12-06-ai-edilizia-provincial-tables-2",
+          "review_id": "2026-12-08-ai-edilizia-cassa-exclusions",
           "effective_from": "2025-10-01"
         },
-        "transformation": "Rate of the line on the base stated, 'imponibile = Paga Oraria Lorda (comprensiva di superminimi) x (Ore lavorate + Ore festività)', read as the TOTALE of the CAPE pay table (paga base, contingenza, indennità territoriale, E.D.R.); the superminimi are not applied."
+        "transformation": "Rate of the line on the base stated, 'imponibile = Paga Oraria Lorda (comprensiva di superminimi) x (Ore lavorate + Ore festività)', read as the TOTALE of the CAPE pay table (paga base, contingenza, indennità territoriale, E.D.R.); the superminimi are not applied. Outside the 15% of the Cassa Edile sums in the INPS base: the Cassa excludes it (p. 2: '15% contributo figurativo che aumenta l’imponibile previdenziale della busta paga'; 'Va calcolato sugli importi dei contributi a carico impresa e a carico operaio, con esclusione di: - quote di adesione contrattuale (a carico impresa e a carico operaio): 2,196% - fondo mutualizzazione Prevedi 0,050% - fondo Sanedil'): inps_base_share 0 (user decision of 2026-12-08: each Cassa Edile's own document governs its 15%). No 10% solidarity: a mutualisation fund, excluded by L. 166/1991 art. 9-bis c. 4 (user decision of 2026-12-08); the Cassa's 'I contributi PREVEDI e SANEDIL a carico dell'impresa vanno assoggettati al contributo di solidarietà INPS del 10%' (p. 2) is read as the contractual and voluntary Prevedi contributions it lists on p. 3, not this fund."
       }
     },
     {
