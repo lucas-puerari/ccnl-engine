@@ -158,6 +158,11 @@
         "kind": "info",
         "capability": "sickness",
         "text": "SICKNESS OF THE OPERAI (Art. 27, PDF pp. 55-56): the employer integration by the hour of edilizia-ance (coefficients 0.5495, 1.0495, 0.3795, 0.1565, 0.5495 on one sixth of the weekly hours, six days a week), the job kept 274 days within 20 months, 365 within 24 above 42 months of seniority (sickness_rules_by_category.operaio). Not modelled: the 4.95% on the waiting days of an illness of less than 7 days and the Cassa Edile accrual on the sick days (limitation cassa_edile_sickness_accrual)."
+      },
+      {
+        "kind": "info",
+        "capability": "bilateral_funds",
+        "text": "CASSA EDILE ARTIGIANA SUMS IN THE INPS BASE (L. 153/1969 art. 12 c. 6, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1969-04-30;153, Normattiva HTML, sha256 d740720b62ce6a0dffe40f59b044a13a6f3516040cfe532e81436200cad84ca2: 'Le somme a carico del datore di lavoro e del lavoratore versate alle predette casse ad altro titolo sono soggette a contribuzione di previdenza e assistenza nella misura pari al 15 per cento del loro ammontare'): 15% of the employer and worker shares of every BilateralFundEvent of an operaio (the Cassa Edile Artigiana contributions the employer states) joins the INPS base, rounded to the cent on each event (parameters.cassa_edile_inps_base_share); it enters neither the IRPEF nor the TFR base, and the IRPEF base falls by the worker INPS on it. Only the operai are enrolled with the Cassa Edile Artigiana (Art. 43 (PDF p. 76: 'La quota di contribuzione a carico dell’operaio deve essere trattenuta dal datore di lavoro sulla retribuzione di ogni singolo periodo di paga per il successivo versamento alla Cassa Edile Artigiana'), in the Parte Prima for the operai): an impiegato's BilateralFundEvent, or one of a run that states no category, takes no share. Maintainer decision of 2026-12-08 (general criterion: statutory INPS derivation), the literal reading of edilizia-ance; some Casse Edili leave the quote di adesione contrattuale and the Prevedi lines out of the 15% in their own instructions (Como, Bolzano, Napoli), so an employer whose Cassa does so states those quotas apart from the event."
       }
     ]
   },
@@ -998,6 +1003,40 @@
           "review_id": "2026-12-07-ai-edilizia-artigianato-cna-operai-impiegati"
         }
       }
+    },
+    "cassa_edile_inps_base_share": {
+      "periods": [
+        {
+          "valid_from": "1998-01-01",
+          "valid_until": null,
+          "value": "0.15",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "l-153-1969-art12",
+                "title": "L. 30 aprile 1969 n. 153, art. 12 (testo in vigore dal 1 gennaio 1998)",
+                "kind": "legge",
+                "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1969-04-30;153",
+                "sha256": "d740720b62ce6a0dffe40f59b044a13a6f3516040cfe532e81436200cad84ca2"
+              },
+              "section": "Art. 12 c. 6",
+              "quote": "Le somme versate alle casse edili per ferie, gratifica natalizia e riposi annui sono soggette a contribuzione di previdenza e assistenza per il loro intero ammontare. Le somme a carico del datore di lavoro e del lavoratore versate alle predette casse ad altro titolo sono soggette a contribuzione di previdenza e assistenza nella misura pari al 15 per cento del loro ammontare."
+            },
+            "transformation": "15% of the sums the employer and the operaio pay to the Cassa Edile Artigiana 'ad altro titolo' (the Cassa Edile and APE contributions and the other territorial funds the employer states with a BilateralFundEvent) enters the INPS base of the operaio, on which the ordinary INPS rates of both apply: not a contribution of 15%. The 18.5% accrual for ferie and gratifica natalizia is already a gross earning in the INPS base in full. Only the operai are enrolled with the Cassa Edile Artigiana (Art. 43 (PDF p. 76: 'La quota di contribuzione a carico dell’operaio deve essere trattenuta dal datore di lavoro sulla retribuzione di ogni singolo periodo di paga per il successivo versamento alla Cassa Edile Artigiana'), in the Parte Prima for the operai): a BilateralFundEvent of an impiegato, or of a worker of no stated category, adds nothing. Maintainer decision of 2026-12-08 (general criterion: statutory INPS derivation), on the literal reading of the statute as for edilizia-ance. Text in force from 1 January 1998 (Normattiva).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-08T12:00:00Z",
+              "effective_from": "1998-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-08T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-08-ai-edilizia-artigianato-cna-cassa-inps-base"
+            }
+          }
+        }
+      ]
     }
   },
   "levels": [
@@ -2945,7 +2984,7 @@
     "effective_until": "2028-09-30",
     "source": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/",
     "verification_status": "unverified",
-    "source_hash": "dc083eade29d88bc0acb4bef7df52236b5c3985586b6a93edb99050817932e6e",
+    "source_hash": "34fd7f47053031bd3c8b8db7eb9f25d9bd0d96772b5352eeb0539956b42efc99",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -5147,6 +5186,33 @@
         "checked": [
           "work_rules.sickness_rules",
           "work_rules.sickness_rules_by_category",
+          "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-08-ai-edilizia-artigianato-cna-cassa-inps-base",
+        "date": "2026-12-08",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The INPS treatment of the sums paid to the Cassa Edile Artigiana (L. 153/1969 art. 12 c. 6, Normattiva HTML of the article in force from 1 January 1998, sha256 checked) and the enrolment of the operai only (FENEAL text of 22 December 2025, Art. 43 (PDF p. 76), text layer).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1969-04-30;153",
+            "sha256": "d740720b62ce6a0dffe40f59b044a13a6f3516040cfe532e81436200cad84ca2"
+          },
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          }
+        ],
+        "findings": [
+          "The INPS base of an operaio was missing 15% of the Cassa Edile Artigiana contributions the employer states with a BilateralFundEvent; now added (parameters.cassa_edile_inps_base_share).",
+          "An impiegato is not enrolled with the Cassa: a BilateralFundEvent of an impiegato or of a run of no stated category adds nothing to the INPS base."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.cassa_edile_inps_base_share",
           "coverage.notes"
         ]
       }

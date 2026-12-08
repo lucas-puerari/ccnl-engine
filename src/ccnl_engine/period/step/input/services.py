@@ -32,7 +32,7 @@ from ccnl_engine.family.child.rules import children_within_income_limit
 from ccnl_engine.family.inputs import DependentRelationship
 from ccnl_engine.fund.assistance.policies import assistance_terms
 from ccnl_engine.fund.contractual.rules import contractual_run
-from ccnl_engine.fund.health.models import cassa_edile_share
+from ccnl_engine.fund.health.rules import event_cassa_share
 from ccnl_engine.fund.solidarity.coverage import covered_fund, permanent_amount
 from ccnl_engine.irpef.prior.rules import conguaglio_intake
 from ccnl_engine.leave.services import leave_terms
@@ -111,10 +111,7 @@ def variable_events(
         ccnl_travel=travel_terms(ctx),
         leave=leave_terms(ctx),
         notice=notice_terms(ctx),
-        cassa_edile_share=cassa_edile_share(
-            ctx.contract.ccnl.parameters.cassa_edile_inps_base_share,
-            ctx.contract.tctx.competence,
-        ),
+        cassa_edile_share=event_cassa_share(ctx),
     )
 
 

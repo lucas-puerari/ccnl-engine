@@ -10,9 +10,11 @@ from typing import TYPE_CHECKING
 from ccnl_engine.compensation.hourly.base import hourly_elements
 from ccnl_engine.compensation.hourly.services import run_percentages
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.fixed_term.inputs import FixedTerm
 from ccnl_engine.employment.period.causes import TerminationCause
 from ccnl_engine.fund.contractual.policies import ends_within
+from ccnl_engine.fund.health.models import cassa_edile_share
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -23,6 +25,7 @@ if TYPE_CHECKING:
 
 __all__ = [
     "PARTIAL_YEAR_VARIANT",
+    "event_cassa_share",
     "excluded",
     "fund_rate_base",
     "partial_year_paths",
@@ -36,6 +39,25 @@ _ENROLMENT_DAY = 10
 #: Variant of the CCNL limitation on a yearly fund in a year served in part.
 PARTIAL_YEAR_VARIANT = "health_fund_partial_year"
 _Funds = tuple["ContractualFund", ...]
+
+
+def event_cassa_share(ctx: RunContext) -> Decimal:
+    """Return the share of a stated bilateral fund contribution in the INPS base.
+
+    Only the operai are enrolled with the Cassa Edile: an impiegato's, or a
+    worker's of no stated category, ``BilateralFundEvent`` is no sum paid
+    to the Cassa (L. 153/1969 art. 12 c. 6).
+
+    Returns:
+        The CCNL ``cassa_edile_inps_base_share`` on the competence day for
+        an operaio, else zero.
+    """
+    if ctx.worker_category is not WorkerCategory.OPERAIO:
+        return Decimal(0)
+    return cassa_edile_share(
+        ctx.contract.ccnl.parameters.cassa_edile_inps_base_share,
+        ctx.contract.tctx.competence,
+    )
 
 
 def excluded(fund: ContractualFund, ctx: RunContext) -> bool:

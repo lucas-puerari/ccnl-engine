@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-02-21 |
-| **Last review** | 2026-12-07 |
+| **Last review** | 2026-12-08 |
 | **Latest salary tranche** | 2027-03-01 |
 
 ## Review history
@@ -89,6 +89,7 @@ fessionalizzante è quello di un livello inferiore a quello della categoria per 
 | 2026-12-07 | claude-opus-5-5 (ai) | The part time of the impiegati (Art. 78) against the FILLEA text of 2010 (text layer). | corrected | The supplementary hours of the impiegati and the elastic and flexible clauses had no band: 20% on the Art. 44 elements, 20% and 10%. |
 | 2026-12-07 | claude-opus-5-5 (ai) | The hourly base of the overtime and part-time premiums of the impiegati (Art. 54, Art. 78, Art. 44) against the FILLEA text of 2010 (text layer). | corrected | The hourly base took every allowance of the level: the Art. 47, 50 and 52 allowances, the quadri indennità di funzione and the provincial mensa, trasporto and EVR, which are not among the Art. 44 elements 1-6, 8 and 9, now stay out of it. |
 | 2026-12-07 | claude-opus-5-5 (ai) | Sanedil of the impiegati (verbale 18 luglio 2018, scanned, p. 11 read on the image) and the INPS solidarity on it (Assimpredil ANCE minimali INPS 2026, p. 2, text layer). | corrected | Sanedil was not posted: 0.26% of minimo, contingenza, EDR and premio di produzione, on the extra months too, with the 10% INPS solidarity, paid by default with a notice. |
+| 2026-12-08 | claude-opus-5-5 (ai) | The Contribuzione Fondo Prevedi 0.12% of the Como table of the Cassa Edile delle Province di Como e Lecco (tabelle dei contributi of 1 October 2025 and 1 January 2026, p. 1; adempimenti contributivi of the same dates, pp. 1-2, text layer, sha256 checked) against the 15% of L. 153/1969 art. 12 c. 6 and the solidarity of L. 166/1991 art. 9-bis. | corrected | The Cassa lists the funds that take the 15% and its formula leaves the 0.12% out (no asterisk on the line in either table): the element took 15% of the CCNL share; now territorial inps_base_share 0.<br>Read as an employer contribution to the Prevedi pension fund, the 10% solidarity of L. 166/1991 art. 9-bis c. 2 applies to it (solidarity_rate 0.10), maintainer decision of 2026-12-08; the Cassa does not name the purpose of the line.<br>The line is not the national contributo contrattuale Prevedi, which the adempimenti list apart: both stay, no double count. |
 
 ## Salary table
 
@@ -334,6 +335,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     FIRST-LEVEL FAILED-TITLE EXTENSION (Art. 92, p. 6): for up to one year after failing the qualification, use the previous year's apprenticeship pay phase. Set Apprentice.failed_title_extension_start_month to the first month of the extension; leave it unset for ordinary or competence-consolidation pay.
     
     NIGHT HOLIDAY WORK IN PERIODIC SHIFTS (Art. 54): lett. g) pays 50% to the night holiday hours outside periodic shifts; a turnista takes the holiday 45% of lett. b) and the periodic night 10% of lett. e) together, 55% (periodic_shift_rate), by the worker-favourable reading of 2026-12-07.
+    
+    CASSA EDILE SUMS IN THE INPS BASE: no share (parameters.cassa_edile_inps_base_share unset). L. 153/1969 art. 12 c. 6 puts 15% of the sums paid to the Casse Edili in the INPS base; the impiegati are not enrolled with the Cassa Edile, which the CCNL ties to the operai (Art. 36, PDF p. 58: 'Con l’iscrizione alla Cassa Edile i datori di lavoro e gli operai sono vincolati al rispetto del presente contratto'; 'La quota di contribuzione a carico dell’operaio deve essere trattenuta dal datore di lavoro'), and every fund rate of the edilizia-industria tables applies to the operai only. Sanedil of the impiegati is a health fund with its 10% solidarity (parameters.health_funds), not a Cassa sum. Maintainer decision of 2026-12-08 (general criterion: statutory INPS derivation).
     
     APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount).
     

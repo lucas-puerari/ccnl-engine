@@ -179,7 +179,7 @@
       {
         "kind": "info",
         "capability": "bilateral_funds",
-        "text": "CASSA EDILE SUMS IN THE INPS BASE (L. 153/1969 art. 12 c. 6, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1969-04-30;153, Normattiva HTML, sha256 d740720b62ce6a0dffe40f59b044a13a6f3516040cfe532e81436200cad84ca2: 'Le somme a carico del datore di lavoro e del lavoratore versate alle predette casse ad altro titolo sono soggette a contribuzione di previdenza e assistenza nella misura pari al 15 per cento del loro ammontare'): the 15% is the share of the sums that enters the INPS base (imponibile previdenziale) of the operaio, on which the ordinary employer and worker INPS rates apply, not a contribution rate (parameters.cassa_edile_inps_base_share). The accrual for ferie, gratifica natalizia and riposi annui (18.5%, Art. 18 and Allegato D), which the same comma puts in the base 'per il loro intero ammontare', is a gross earning already in the INPS base in full, on worked hours and on absence days alike. Maintainer decision of 2026-12-08 (general criterion: statutory INPS derivation), on the literal reading of the statute: 15% of the employer and worker shares of every fund rate of the provincial table (the Cassa Edile contribution, APE, scuola and formazione, CPT and sicurezza, prepensionamenti, mutualizzazione Prevedi, RLST, vestiario, giovani imprenditori, qualificazione del settore and the other funds the Cassa collects) and of every BilateralFundEvent of the run (the Cassa Edile contributions the caller states, quote di adesione contrattuale among them) joins the INPS base, rounded to the cent on the total of the table funds and on each event; the classification of scuola/Formedil, CPT, prepensionamenti, mutualizzazione and quote associative as sums paid to the Cassa is not confirmed by a primary source, and the CNCE letter of January 2019 the trade press summarises was unreachable (the CNCE archive domino.cnce.it did not answer). Sanedil is a fund outside the Cassa Edile: no 15%, only its 10% solidarity of L. 166/1991 art. 9-bis c. 2 (parameters.health_funds). The 15% enters neither the IRPEF nor the TFR base; the IRPEF base falls by the worker INPS on it."
+        "text": "CASSA EDILE SUMS IN THE INPS BASE (L. 153/1969 art. 12 c. 6, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1969-04-30;153, Normattiva HTML, sha256 d740720b62ce6a0dffe40f59b044a13a6f3516040cfe532e81436200cad84ca2: 'Le somme a carico del datore di lavoro e del lavoratore versate alle predette casse ad altro titolo sono soggette a contribuzione di previdenza e assistenza nella misura pari al 15 per cento del loro ammontare'): the 15% is the share of the sums that enters the INPS base (imponibile previdenziale) of the operaio, on which the ordinary employer and worker INPS rates apply, not a contribution rate (parameters.cassa_edile_inps_base_share). The accrual for ferie, gratifica natalizia and riposi annui (18.5%, Art. 18 and Allegato D), which the same comma puts in the base 'per il loro intero ammontare', is a gross earning already in the INPS base in full, on worked hours and on absence days alike. Maintainer decision of 2026-12-08 (general criterion: statutory INPS derivation), on the literal reading of the statute: 15% of the employer and worker shares of every fund rate of the provincial table (the Cassa Edile contribution, APE, scuola and formazione, CPT and sicurezza, prepensionamenti, mutualizzazione Prevedi, RLST, vestiario, giovani imprenditori, qualificazione del settore and the other funds the Cassa collects) and of every BilateralFundEvent of the run (the Cassa Edile contributions the caller states, quote di adesione contrattuale among them) joins the INPS base, rounded to the cent on the total of the table funds and on each event; the classification of scuola/Formedil, CPT, prepensionamenti, mutualizzazione and quote associative as sums paid to the Cassa is not confirmed by a primary source, and the CNCE letter of January 2019 the trade press summarises was unreachable (the CNCE archive domino.cnce.it did not answer). Sanedil is a fund outside the Cassa Edile: no 15%, only its 10% solidarity of L. 166/1991 art. 9-bis c. 2 (parameters.health_funds). The 15% enters neither the IRPEF nor the TFR base; the IRPEF base falls by the worker INPS on it. A BilateralFundEvent takes the share for an operaio only, the category the Cassa Edile enrols (Art. 36, PDF p. 58: 'Con l’iscrizione alla Cassa Edile i datori di lavoro e gli operai sono vincolati al rispetto del presente contratto'). A table element whose Cassa states another treatment carries its own: the Como 'Contribuzione Fondo Prevedi' 0.12%, which the Cassa leaves out of its 15% formula '(2,83% + 0,78% + 0,22% + 0,2440% + 0,2% + 2,25% + 0,2% = 6,724% x 15%)' (adempimenti contributivi of 1 January 2026, p. 1), takes no share and the 10% solidarity of L. 166/1991 art. 9-bis c. 2 as an employer contribution to the Prevedi pension fund (maintainer decision of 2026-12-08, general criterion: statutory INPS derivation); it is not the national contributo contrattuale Prevedi (parameters.contractual_fund_contribution), which the same Cassa lists apart, so both are owed. The fondi di mutualizzazione Prevedi of Alessandria, Brescia, Genova, Lecce, Milano, Napoli and Roma keep the 15% and owe no 10% (L. 166/1991 art. 9-bis c. 4 on funds 'per la mutualizzazione di oneri derivanti da istituti contrattuali'; the Napoli Cassa counts its Fo.M.O.I.P. 0.10 in the 15%)."
       },
       {
         "kind": "info",
@@ -2549,7 +2549,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "fff9795beb76486935110e8c1d685b1550c596830548425d901c3d3d24f0b43b",
+    "source_hash": "22f94c8eea18c053bbcaf774e940195cc71f352e5e50056568f328cc366950ee",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4849,6 +4849,49 @@
         "checked": [
           "parameters.cassa_edile_inps_base_share",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-08-ai-edilizia-como-prevedi",
+        "date": "2026-12-08",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The Contribuzione Fondo Prevedi 0.12% of the Como table of the Cassa Edile delle Province di Como e Lecco (tabelle dei contributi of 1 October 2025 and 1 January 2026, p. 1; adempimenti contributivi of the same dates, pp. 1-2, text layer, sha256 checked) against the 15% of L. 153/1969 art. 12 c. 6 and the solidarity of L. 166/1991 art. 9-bis.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10179",
+            "sha256": "7a1b6f3a3eefb50124b56078e31be53276c0d28290bcc9b07d331235492c2baa"
+          },
+          {
+            "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10171",
+            "sha256": "f8f8cc546894a1425dcf423206e0757afa9335e3a0199550bd8c11390c31928b"
+          },
+          {
+            "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10180",
+            "sha256": "997d6fac996327d640b8373af3e6ffa49fa905fb2949a1d9a101a44edfa43610"
+          },
+          {
+            "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10172",
+            "sha256": "028bf3290e67ff00e0f7eff5e4893c165af29deeb541cef5ab0e20cffc5025fd"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1969-04-30;153",
+            "sha256": "d740720b62ce6a0dffe40f59b044a13a6f3516040cfe532e81436200cad84ca2"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:1991-03-29;103",
+            "sha256": "9b97d81013797d628c31cd12debe70c7e39462f07c63717b6a85b26d0c026882"
+          }
+        ],
+        "findings": [
+          "The Cassa lists the funds that take the 15% and its formula leaves the 0.12% out (no asterisk on the line in either table): the element took 15% of the CCNL share; now territorial inps_base_share 0.",
+          "Read as an employer contribution to the Prevedi pension fund, the 10% solidarity of L. 166/1991 art. 9-bis c. 2 applies to it (solidarity_rate 0.10), maintainer decision of 2026-12-08; the Cassa does not name the purpose of the line.",
+          "The line is not the national contributo contrattuale Prevedi, which the adempimenti list apart: both stay, no double count."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "territorial/edilizia-industria/como.json fondo_prevedi"
         ]
       }
     ],

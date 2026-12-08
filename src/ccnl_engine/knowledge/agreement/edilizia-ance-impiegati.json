@@ -143,6 +143,11 @@
         "kind": "info",
         "capability": "holiday_work",
         "text": "NIGHT HOLIDAY WORK IN PERIODIC SHIFTS (Art. 54): lett. g) pays 50% to the night holiday hours outside periodic shifts; a turnista takes the holiday 45% of lett. b) and the periodic night 10% of lett. e) together, 55% (periodic_shift_rate), by the worker-favourable reading of 2026-12-07."
+      },
+      {
+        "kind": "info",
+        "capability": "bilateral_funds",
+        "text": "CASSA EDILE SUMS IN THE INPS BASE: no share (parameters.cassa_edile_inps_base_share unset). L. 153/1969 art. 12 c. 6 puts 15% of the sums paid to the Casse Edili in the INPS base; the impiegati are not enrolled with the Cassa Edile, which the CCNL ties to the operai (Art. 36, PDF p. 58: 'Con l’iscrizione alla Cassa Edile i datori di lavoro e gli operai sono vincolati al rispetto del presente contratto'; 'La quota di contribuzione a carico dell’operaio deve essere trattenuta dal datore di lavoro'), and every fund rate of the edilizia-industria tables applies to the operai only. Sanedil of the impiegati is a health fund with its 10% solidarity (parameters.health_funds), not a Cassa sum. Maintainer decision of 2026-12-08 (general criterion: statutory INPS derivation)."
       }
     ]
   },
@@ -4901,7 +4906,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "f562239ebdba9e048b6b6305ef167b4e1b3991e0bd8fc825124d7e2b8f0b8d7f",
+    "source_hash": "9eef2074e6edc5b47c18764a75d32c0af7776c4fbb8848eedda5b92f21a2c2d0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6660,6 +6665,49 @@
         "independence": "separate_model",
         "checked": [
           "parameters.health_funds"
+        ]
+      },
+      {
+        "id": "2026-12-08-ai-edilizia-como-prevedi",
+        "date": "2026-12-08",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The Contribuzione Fondo Prevedi 0.12% of the Como table of the Cassa Edile delle Province di Como e Lecco (tabelle dei contributi of 1 October 2025 and 1 January 2026, p. 1; adempimenti contributivi of the same dates, pp. 1-2, text layer, sha256 checked) against the 15% of L. 153/1969 art. 12 c. 6 and the solidarity of L. 166/1991 art. 9-bis.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10179",
+            "sha256": "7a1b6f3a3eefb50124b56078e31be53276c0d28290bcc9b07d331235492c2baa"
+          },
+          {
+            "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10171",
+            "sha256": "f8f8cc546894a1425dcf423206e0757afa9335e3a0199550bd8c11390c31928b"
+          },
+          {
+            "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10180",
+            "sha256": "997d6fac996327d640b8373af3e6ffa49fa905fb2949a1d9a101a44edfa43610"
+          },
+          {
+            "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10172",
+            "sha256": "028bf3290e67ff00e0f7eff5e4893c165af29deeb541cef5ab0e20cffc5025fd"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1969-04-30;153",
+            "sha256": "d740720b62ce6a0dffe40f59b044a13a6f3516040cfe532e81436200cad84ca2"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:1991-03-29;103",
+            "sha256": "9b97d81013797d628c31cd12debe70c7e39462f07c63717b6a85b26d0c026882"
+          }
+        ],
+        "findings": [
+          "The Cassa lists the funds that take the 15% and its formula leaves the 0.12% out (no asterisk on the line in either table): the element took 15% of the CCNL share; now territorial inps_base_share 0.",
+          "Read as an employer contribution to the Prevedi pension fund, the 10% solidarity of L. 166/1991 art. 9-bis c. 2 applies to it (solidarity_rate 0.10), maintainer decision of 2026-12-08; the Cassa does not name the purpose of the line.",
+          "The line is not the national contributo contrattuale Prevedi, which the adempimenti list apart: both stay, no double count."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "territorial/edilizia-industria/como.json fondo_prevedi"
         ]
       }
     ],

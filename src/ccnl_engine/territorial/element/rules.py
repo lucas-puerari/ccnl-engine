@@ -153,7 +153,8 @@ def fund_of(
     """Return the contractual fund a fund-rate element owes.
 
     ``inps_base_share`` is the share of its shares the INPS base takes
-    (``CCNLParameters.cassa_edile_inps_base_share``).
+    (``CCNLParameters.cassa_edile_inps_base_share``), unless the element
+    states its own.
 
     Returns:
         The fund at the employer rate and, when stated, the worker rate.
@@ -167,6 +168,11 @@ def fund_of(
         employer=FundAmount(rate=series),
         employee=None if employee is None else FundAmount(rate=employee),
         extra_months=element.extra_months,
-        inps_base_share=inps_base_share,
+        inps_base_share=(
+            inps_base_share
+            if element.inps_base_share is None
+            else element.inps_base_share
+        ),
+        solidarity_rate=element.solidarity_rate,
         provenance=element.provenance,
     )
