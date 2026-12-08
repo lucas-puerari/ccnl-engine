@@ -121,6 +121,11 @@
         "kind": "info",
         "capability": "sickness",
         "text": "SICK PAY OF THE IMPIEGATI (Art. 66, PDF pp. 96-97): one illness 6 months in full, 9 months (3 at 50%) or 12 months (3 at 75%, 3 at 50%) by seniority; several illnesses 9, 12 or 15 months in 30, the first extra month in full and the others at 50% (work_rules.sickness_rules_by_category)."
+      },
+      {
+        "kind": "info",
+        "capability": "bilateral_funds",
+        "text": "EDILCASSA SUMS IN THE INPS BASE (L. 153/1969 art. 12 c. 6, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1969-04-30;153, Normattiva HTML, sha256 d740720b62ce6a0dffe40f59b044a13a6f3516040cfe532e81436200cad84ca2: 'Le somme a carico del datore di lavoro e del lavoratore versate alle predette casse ad altro titolo sono soggette a contribuzione di previdenza e assistenza nella misura pari al 15 per cento del loro ammontare'): 15% of the employer and worker shares of every BilateralFundEvent of an operaio (the Edilcassa contributions the employer states) joins the INPS base, rounded to the cent on each event (parameters.cassa_edile_inps_base_share); it enters neither the IRPEF nor the TFR base, and the IRPEF base falls by the worker INPS on it. Only the operai are enrolled with the Edilcassa (Art. 36 (PDF pp. 69-70: 'In ciascuna circoscrizione territoriale è istituita la Edilcassa'; 'La quota di contribuzione a carico dell’operaio deve essere trattenuta dal datore di lavoro sulla retribuzione di ogni singolo periodo di paga per il successivo versamento della Edilcassa'), in the Parte I for the operai; Art. 18 (PDF p. 42) accrues the ferie and gratifica natalizia of the operai 'presso l’Edilcassa', which makes it a cassa edile of the statute): an impiegato's BilateralFundEvent, or one of a run that states no category, takes no share. Maintainer decision of 2026-12-08 (general criterion: statutory INPS derivation), the literal reading of edilizia-ance; the run applies the 15% to every event an operaio states, quote di adesione contrattuale included, while some Casse Edili leave those quotas (and their Prevedi lines) out of the 15% in their own instructions (Como, Bolzano, Napoli): a known difference of reading, shared with edilizia-ance."
       }
     ]
   },
@@ -867,6 +872,40 @@
           "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-cassa-edile"
         }
       }
+    },
+    "cassa_edile_inps_base_share": {
+      "periods": [
+        {
+          "valid_from": "1998-01-01",
+          "valid_until": null,
+          "value": "0.15",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "l-153-1969-art12",
+                "title": "L. 30 aprile 1969 n. 153, art. 12 (testo in vigore dal 1 gennaio 1998)",
+                "kind": "legge",
+                "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1969-04-30;153",
+                "sha256": "d740720b62ce6a0dffe40f59b044a13a6f3516040cfe532e81436200cad84ca2"
+              },
+              "section": "Art. 12 c. 6",
+              "quote": "Le somme versate alle casse edili per ferie, gratifica natalizia e riposi annui sono soggette a contribuzione di previdenza e assistenza per il loro intero ammontare. Le somme a carico del datore di lavoro e del lavoratore versate alle predette casse ad altro titolo sono soggette a contribuzione di previdenza e assistenza nella misura pari al 15 per cento del loro ammontare."
+            },
+            "transformation": "15% of the sums the employer and the operaio pay to the Edilcassa 'ad altro titolo' (the Cassa Edile and APE contributions and the other territorial funds the employer states with a BilateralFundEvent) enters the INPS base of the operaio, on which the ordinary INPS rates of both apply: not a contribution of 15%. The 18.5% accrual for ferie and gratifica natalizia is already a gross earning in the INPS base in full. Only the operai are enrolled with the Edilcassa (Art. 36 (PDF pp. 69-70: 'In ciascuna circoscrizione territoriale è istituita la Edilcassa'; 'La quota di contribuzione a carico dell’operaio deve essere trattenuta dal datore di lavoro sulla retribuzione di ogni singolo periodo di paga per il successivo versamento della Edilcassa'), in the Parte I for the operai; Art. 18 (PDF p. 42) accrues the ferie and gratifica natalizia of the operai 'presso l’Edilcassa', which makes it a cassa edile of the statute): a BilateralFundEvent of an impiegato, or of a worker of no stated category, adds nothing. Maintainer decision of 2026-12-08 (general criterion: statutory INPS derivation), on the literal reading of the statute as for edilizia-ance. Text in force from 1 January 1998 (Normattiva).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-08T12:00:00Z",
+              "effective_from": "1998-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-08T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-08-ai-edilizia-pmi-confapi-aniem-cassa-inps-base"
+            }
+          }
+        }
+      ]
     }
   },
   "apprenticeship": [
@@ -2275,7 +2314,7 @@
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
     "verification_status": "verified",
-    "source_hash": "19d81c3d553907780942cb3822b6d82a5446aa2848a3b9426f1d4b7c65b26577",
+    "source_hash": "d6fdf87486c7371deec1e63ea169f1c728a01e88636b17488c5ef69881aefadd",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -4225,6 +4264,33 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.travel_allowance"
+        ]
+      },
+      {
+        "id": "2026-12-08-ai-edilizia-pmi-confapi-aniem-cassa-inps-base",
+        "date": "2026-12-08",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The INPS treatment of the sums paid to the Edilcassa (L. 153/1969 art. 12 c. 6, Normattiva HTML of the article in force from 1 January 1998, sha256 checked) and the enrolment of the operai only (CCNL Confapi Aniem text of 15 April 2025, Art. 18 (PDF p. 42) and Art. 36 (PDF pp. 69-70), text layer).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1969-04-30;153",
+            "sha256": "d740720b62ce6a0dffe40f59b044a13a6f3516040cfe532e81436200cad84ca2"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          }
+        ],
+        "findings": [
+          "The INPS base of an operaio was missing 15% of the Edilcassa contributions the employer states with a BilateralFundEvent; now added (parameters.cassa_edile_inps_base_share).",
+          "An impiegato is not enrolled with the Cassa: a BilateralFundEvent of an impiegato or of a run of no stated category adds nothing to the INPS base."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.cassa_edile_inps_base_share",
+          "coverage.notes"
         ]
       }
     ],

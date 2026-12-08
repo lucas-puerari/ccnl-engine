@@ -1,0 +1,212 @@
+"""A fund rate whose Cassa states its own INPS treatment (Como Fondo Prevedi).
+
+The Cassa Edile delle Province di Como e Lecco leaves the 'Contribuzione
+Fondo Prevedi' 0.12% out of its 15% formula: the element takes no share of
+the INPS base and the 10% solidarity of L. 166/1991 art. 9-bis c. 2.
+
+Level 2 operaio, Como, March 2026, 160 hours.  The Cassa sums of the table
+(Cassa Edile 35.88 + 7.18, APE 54.16, addestramento 14.93, CPT 4.21, RLST
+4.67, vestiario 10.53, prepensionamento 3.83, qualificazione 3.83) are
+139.22; 15% is 20.88 in the INPS base, and the Fondo Prevedi 2.30 adds
+nothing.  Its solidarity is 2.30 x 10% = 0.23.  The INPS base without any
+share is 2,360 to the euro; with it 2,381.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+import pytest
+from pydantic import ValidationError
+
+from ccnl_engine import (
+    EmployerProfile,
+    Employment,
+    Headcount,
+    PayrollEngine,
+    PayrollRun,
+    PeriodFacts,
+    PeriodInput,
+)
+from ccnl_engine.balance.models import PeriodState
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.employment.period.inputs import EmploymentPeriod
+from ccnl_engine.inputs import (
+    ContributableHours,
+    NoPensionFund,
+    Permanent,
+    SeniorityFact,
+    SenioritySource,
+)
+from ccnl_engine.period.repositories import BundledKnowledgeRepository
+from ccnl_engine.territorial.loaders import load_territorial_tables
+from ccnl_engine.territorial.models import TerritorialElement
+from ccnl_engine.territorial.rules import with_territorial_elements
+from tests.integration.ccnl_engine.irpef.declaration.builders import RENEWAL_WAIVED
+from tests.knowledge.ccnl_engine.support import ENGINE
+from tests.mutation.ccnl_engine.territorial.builders import (
+    FAMILY,
+    element,
+    series,
+    table,
+)
+
+if TYPE_CHECKING:
+    from ccnl_engine import PeriodResult
+    from ccnl_engine.agreement.models import CCNL
+    from ccnl_engine.fund.health.models import ContractualFund
+
+_DAY = date(2026, 3, 1)
+
+
+def _fund(**fields: object) -> ContractualFund:
+    ccnl = load_ccnl("edilizia-ance")
+    ccnl = ccnl.model_copy(
+        update={"meta": ccnl.meta.model_copy(update={"territorial_family": FAMILY})}
+    )
+    rate = element("fondo_prevedi", "fund_rate", employer_rate=series("0.0012"))
+    outcome = with_territorial_elements(
+        ccnl,
+        (table(rate | fields),),
+        "IT-MO",
+        WorkerCategory.OPERAIO,
+        "1",
+        _DAY,
+    )
+    *_, fund = outcome.ccnl.parameters.health_funds
+    return fund
+
+
+def test_an_element_share_overrides_the_ccnl() -> None:
+    """A share of 0 is kept, not read as unstated: no 15% of the CCNL."""
+    fund = _fund(inps_base_share="0", solidarity_rate="0.10")
+
+    assert fund.inps_base_share == 0
+    assert fund.solidarity_rate == Decimal("0.10")
+
+
+def test_an_element_without_a_share_takes_the_ccnl() -> None:
+    """No share of its own: the CCNL 15%, and no solidarity."""
+    fund = _fund()
+
+    assert fund.inps_base_share == Decimal("0.15")
+    assert fund.solidarity_rate == 0
+
+
+def test_an_element_share_of_one_is_kept() -> None:
+    """Any stated share replaces the CCNL's."""
+    assert _fund(inps_base_share="1").inps_base_share == 1
+
+
+@pytest.mark.parametrize(
+    "fields",
+    [{"inps_base_share": "0"}, {"solidarity_rate": "0.10"}],
+    ids=["share", "solidarity"],
+)
+def test_an_allowance_states_no_fund_treatment(fields: dict[str, str]) -> None:
+    """Only a fund rate carries an INPS share or a solidarity."""
+    data = element("its", "monthly_allowance", value=series("10.00")) | fields
+    with pytest.raises(ValidationError, match="an allowance states no fund rate"):
+        TerritorialElement.model_validate(data)
+
+
+@pytest.mark.parametrize(
+    "fields",
+    [
+        {"inps_base_share": "-0.01"},
+        {"inps_base_share": "1.01"},
+        {"solidarity_rate": "-0.01"},
+        {"solidarity_rate": "1"},
+    ],
+)
+def test_the_fund_treatment_bounds(fields: dict[str, str]) -> None:
+    """A share from 0 to 1, a solidarity from 0 below 1."""
+    data = element("fondo", "fund_rate", employer_rate=series("0.01")) | fields
+    with pytest.raises(ValidationError):
+        TerritorialElement.model_validate(data)
+
+
+class _WithoutShare(BundledKnowledgeRepository):
+    """The bundle, with Edilizia ANCE stating no Cassa Edile share."""
+
+    def load_ccnl(self, ccnl_id: str) -> CCNL:
+        ccnl = super().load_ccnl(ccnl_id)
+        parameters = ccnl.parameters.model_copy(
+            update={"cassa_edile_inps_base_share": None}
+        )
+        return ccnl.model_copy(update={"parameters": parameters})
+
+
+def _run(engine: PayrollEngine = ENGINE) -> PeriodResult:
+    return engine.calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 3),
+            payment_date=date(2026, 3, 27),
+            employment=Employment(
+                ccnl_id="edilizia-ance",
+                level_code="2",
+                category=WorkerCategory.OPERAIO,
+                seniority=SeniorityFact.since(
+                    date(2020, 1, 1), SenioritySource.EMPLOYER_RECORDS
+                ),
+                roles=frozenset(),
+                tfr_treasury_fund=False,
+                contract_type=Permanent(),
+                pension_fund=NoPensionFund(),
+                employment_period=EmploymentPeriod(date(2020, 1, 1), None),
+            ),
+            employer=EmployerProfile(
+                provincial_pay_element=False, headcount=Headcount(10)
+            ),
+            facts=PeriodFacts(
+                ordinary_hours_worked=ContributableHours(Decimal(160)),
+                work_province="IT-CO",
+                presence_days=20,
+            ),
+            prior_year=RENEWAL_WAIVED,
+            opening_state=PeriodState.zero(),
+        )
+    )
+
+
+def _ivs_employee(result: PeriodResult) -> tuple[Decimal, Decimal]:
+    (component,) = [
+        c for c in result.contribution_breakdown.components if c.name == "ivs_employee"
+    ]
+    return component.base, component.amount
+
+
+def _amount(result: PeriodResult, item_id: str) -> Decimal:
+    (amount,) = [i.amount for i in result.pay_items if i.item_id == item_id]
+    return amount
+
+
+def test_como_fondo_prevedi_takes_no_share_and_the_solidarity() -> None:
+    """2.30 of Fondo Prevedi: 0.23 of solidarity, 20.88 in the base."""
+    with_share = _run()
+    without = _run(PayrollEngine(repository=_WithoutShare()))
+
+    assert _amount(with_share, "fondo_prevedi_2026-03-regular_er") == Decimal("2.30")
+    assert _amount(with_share, "fondo_prevedi_2026-03-regular_solidarity") == (
+        Decimal("0.23")
+    )
+    assert _ivs_employee(without) == (Decimal("2360.00"), Decimal("216.88"))
+    assert _ivs_employee(with_share) == (Decimal("2381.00"), Decimal("218.81"))
+
+
+def test_the_bundled_como_element() -> None:
+    """The Como table states no share and the 10% solidarity of the line."""
+    (como,) = [
+        t
+        for t in load_territorial_tables("edilizia-industria")
+        if "IT-CO" in t.provinces
+    ]
+    elements = {e.code: e for e in como.elements}
+
+    assert elements["fondo_prevedi"].inps_base_share == 0
+    assert elements["fondo_prevedi"].solidarity_rate == Decimal("0.10")
+    assert elements["vestiario"].inps_base_share is None
+    assert elements["fondo_prepensionamenti"].solidarity_rate == 0

@@ -4,7 +4,7 @@
     "IT-CO"
   ],
   "description": "Cassa Edile di Mutualità ed Assistenza delle Province di Como e Lecco, tables of the province of Como (CCNL edilizia industria); Lecco has its own rates and no pay table was found, so it is not covered. No signed provincial document read states evr, premio_produzione: the employer states the EVR as a company SecondLevelElement coded 'evr' (outside every percentage base, extra_months false, tfr_relevant false); the premio di produzione of the impiegati as a territorial SecondLevelElement coded 'premio_produzione' (monthly, extra_months true, tfr_relevant true) (general criterion of 2026-12-06: provincial data without a signed source through the closest existing input).",
-  "checked_on": "2026-12-06",
+  "checked_on": "2026-12-08",
   "sources": [
     {
       "document_id": "cassa-edile-como-paghe-industria-2025-02",
@@ -1110,12 +1110,12 @@
                 "model": "claude-opus-5-5",
                 "extraction_timestamp": "2026-12-06T22:00:00Z",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-06T22:00:00Z",
+                "verified_at": "2026-12-08T12:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                "review_id": "2026-12-08-ai-edilizia-como-prevedi",
                 "effective_from": "2025-10-01"
               },
-              "transformation": "Rate of the line on the base the Cassa states in its adempimenti contributivi (cassa-edile-como-adempimenti-2025-10, p. 1: 'Il trattamento economico spettante agli operai per ferie e gratifica natalizia e gli altri contributi previsti dalla normativa contrattuale sono assolti dall’impresa mediante l’accantonamento presso la Cassa Edile delle aliquote sotto indicate, calcolate sulla retribuzione complessiva di fatto (paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. e, se dovuta, I.V.C.)'), read as the base of the contributions; the superminimi and the I.V.C. are not applied."
+              "transformation": "Rate of the line on the base the Cassa states in its adempimenti contributivi (cassa-edile-como-adempimenti-2025-10, p. 1: 'Il trattamento economico spettante agli operai per ferie e gratifica natalizia e gli altri contributi previsti dalla normativa contrattuale sono assolti dall’impresa mediante l’accantonamento presso la Cassa Edile delle aliquote sotto indicate, calcolate sulla retribuzione complessiva di fatto (paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. e, se dovuta, I.V.C.)'), read as the base of the contributions; the superminimi and the I.V.C. are not applied. Outside the 15% of the Cassa Edile sums in the INPS base: the Cassa lists the funds that take it, 'Fondo Anzianità Professionale Edile Ordinaria, Addestramento Professionale, Comitato Paritetico Antinfortunistico, Fondo Rappresentanti dei Lavoratori per la Sicurezza Territoriale, Fondo Rimborsi ai Rappresentanti dei Lavoratori per la Sicurezza, Fondo Assistenza Contrattuale Lombardo, Fondo Lavori usuranti e Prestazioni e Assistenze Diverse della Cassa Edile' (adempimenti, p. 1), and its formula '(2,83% + 0,78% + 0,22% + 0,2440% + 0,2% + 0,1% + 2,25% + 0,2% = 6,824% x 15%)' leaves out the 0.12% (the line carries no asterisk in either table): inps_base_share 0. Read as an employer contribution to the sector pension fund Prevedi, out of the INPS base (D.Lgs. 252/2005 art. 16) with the 10% solidarity contribution on it (L. 166/1991 art. 9-bis c. 2): solidarity_rate 0.10 (maintainer decision of 2026-12-08, general criterion: statutory INPS derivation; the Cassa does not name the purpose of the line, and a fund for the mutualisation of contractual charges would owe no 10% under art. 9-bis c. 4). Not the national contributo contrattuale Prevedi (parameters.contractual_fund_contribution), which the same adempimenti list apart, 'Contributo contrattuale, a carico dell’Impresa secondo le modalità di calcolo definite dagli accordi nazionali, per operai e impiegati anche se non aderenti al fondo' (p. 3): both are owed, no double count."
             }
           },
           {
@@ -1141,12 +1141,12 @@
                 "model": "claude-opus-5-5",
                 "extraction_timestamp": "2026-12-06T22:00:00Z",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-06T22:00:00Z",
+                "verified_at": "2026-12-08T12:00:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+                "review_id": "2026-12-08-ai-edilizia-como-prevedi",
                 "effective_from": "2026-01-01"
               },
-              "transformation": "Rate of the line on the base the Cassa states in its adempimenti contributivi (cassa-edile-como-adempimenti-2026-01, p. 1: 'Il trattamento economico spettante agli operai per ferie e gratifica natalizia e gli altri contributi previsti dalla normativa contrattuale sono assolti dall’impresa mediante l’accantonamento presso la Cassa Edile delle aliquote sotto indicate, calcolate sulla retribuzione complessiva di fatto (paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. e, se dovuta, I.V.C.)'), read as the base of the contributions; the superminimi and the I.V.C. are not applied."
+              "transformation": "Rate of the line on the base the Cassa states in its adempimenti contributivi (cassa-edile-como-adempimenti-2026-01, p. 1: 'Il trattamento economico spettante agli operai per ferie e gratifica natalizia e gli altri contributi previsti dalla normativa contrattuale sono assolti dall’impresa mediante l’accantonamento presso la Cassa Edile delle aliquote sotto indicate, calcolate sulla retribuzione complessiva di fatto (paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. e, se dovuta, I.V.C.)'), read as the base of the contributions; the superminimi and the I.V.C. are not applied. Outside the 15% of the Cassa Edile sums in the INPS base: the Cassa lists the funds that take it, 'Fondo Anzianità Professionale Edile Ordinaria, Addestramento Professionale, Comitato Paritetico Antinfortunistico, Fondo Rappresentanti dei Lavoratori per la Sicurezza Territoriale, Fondo Rimborsi ai Rappresentanti dei Lavoratori per la Sicurezza, Fondo Assistenza Contrattuale Lombardo, Fondo Lavori usuranti e Prestazioni e Assistenze Diverse della Cassa Edile' (adempimenti, p. 1), and its formula '(2,83% + 0,78% + 0,22% + 0,2440% + 0,2% + 2,25% + 0,2% = 6,724% x 15%)' leaves out the 0.12% (the line carries no asterisk in either table): inps_base_share 0. Read as an employer contribution to the sector pension fund Prevedi, out of the INPS base (D.Lgs. 252/2005 art. 16) with the 10% solidarity contribution on it (L. 166/1991 art. 9-bis c. 2): solidarity_rate 0.10 (maintainer decision of 2026-12-08, general criterion: statutory INPS derivation; the Cassa does not name the purpose of the line, and a fund for the mutualisation of contractual charges would owe no 10% under art. 9-bis c. 4). Not the national contributo contrattuale Prevedi (parameters.contractual_fund_contribution), which the same adempimenti list apart, 'Contributo contrattuale, a carico dell’Impresa secondo le modalità di calcolo definite dagli accordi nazionali, per operai e impiegati anche se non aderenti al fondo' (p. 3): both are owed, no double count."
             }
           }
         ]
@@ -1156,6 +1156,8 @@
         "EDR",
         "its"
       ],
+      "inps_base_share": "0",
+      "solidarity_rate": "0.10",
       "provenance": {
         "status": "verified",
         "location": {
@@ -1175,12 +1177,12 @@
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-12-06T22:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-06T22:00:00Z",
+          "verified_at": "2026-12-08T12:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-12-06-ai-edilizia-provincial-tables-4",
+          "review_id": "2026-12-08-ai-edilizia-como-prevedi",
           "effective_from": "2025-10-01"
         },
-        "transformation": "Rate of the line on the base the Cassa states in its adempimenti contributivi (cassa-edile-como-adempimenti-2025-10, p. 1: 'Il trattamento economico spettante agli operai per ferie e gratifica natalizia e gli altri contributi previsti dalla normativa contrattuale sono assolti dall’impresa mediante l’accantonamento presso la Cassa Edile delle aliquote sotto indicate, calcolate sulla retribuzione complessiva di fatto (paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. e, se dovuta, I.V.C.)'), read as the base of the contributions; the superminimi and the I.V.C. are not applied."
+        "transformation": "Rate of the line on the base the Cassa states in its adempimenti contributivi (cassa-edile-como-adempimenti-2025-10, p. 1: 'Il trattamento economico spettante agli operai per ferie e gratifica natalizia e gli altri contributi previsti dalla normativa contrattuale sono assolti dall’impresa mediante l’accantonamento presso la Cassa Edile delle aliquote sotto indicate, calcolate sulla retribuzione complessiva di fatto (paga base, indennità di contingenza, indennità territoriale di settore, E.D.R. e, se dovuta, I.V.C.)'), read as the base of the contributions; the superminimi and the I.V.C. are not applied. Outside the 15% of the Cassa Edile sums in the INPS base: the Cassa lists the funds that take it, 'Fondo Anzianità Professionale Edile Ordinaria, Addestramento Professionale, Comitato Paritetico Antinfortunistico, Fondo Rappresentanti dei Lavoratori per la Sicurezza Territoriale, Fondo Rimborsi ai Rappresentanti dei Lavoratori per la Sicurezza, Fondo Assistenza Contrattuale Lombardo, Fondo Lavori usuranti e Prestazioni e Assistenze Diverse della Cassa Edile' (adempimenti, p. 1), and its formula '(2,83% + 0,78% + 0,22% + 0,2440% + 0,2% + 0,1% + 2,25% + 0,2% = 6,824% x 15%)' leaves out the 0.12% (the line carries no asterisk in either table): inps_base_share 0. Read as an employer contribution to the sector pension fund Prevedi, out of the INPS base (D.Lgs. 252/2005 art. 16) with the 10% solidarity contribution on it (L. 166/1991 art. 9-bis c. 2): solidarity_rate 0.10 (maintainer decision of 2026-12-08, general criterion: statutory INPS derivation; the Cassa does not name the purpose of the line, and a fund for the mutualisation of contractual charges would owe no 10% under art. 9-bis c. 4). Not the national contributo contrattuale Prevedi (parameters.contractual_fund_contribution), which the same adempimenti list apart, 'Contributo contrattuale, a carico dell’Impresa secondo le modalità di calcolo definite dagli accordi nazionali, per operai e impiegati anche se non aderenti al fondo' (p. 3): both are owed, no double count."
       }
     },
     {

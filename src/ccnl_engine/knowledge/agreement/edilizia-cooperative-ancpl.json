@@ -97,6 +97,11 @@
         "kind": "info",
         "capability": "base_salary",
         "text": "PREMIO FEDELTÀ: Art. 98 (CCNL text 2000, p. 97) keeps 'ad personam' an annual month, on the Art. 80 items 1-14 at their values of 30 April 1982, for the impiegati who by then had 20 years of uninterrupted service with the same company or group (hired by 30 April 1962), with twelfths on a non-disciplinary termination. A rare historical cohort: the employer states the award as a BonusEvent in the month of the hiring anniversary, from the frozen 1982 base of its records (maintainer decision of 2026-12-07 (general criterion: closest existing input for a rare case))."
+      },
+      {
+        "kind": "info",
+        "capability": "bilateral_funds",
+        "text": "CASSA EDILE SUMS IN THE INPS BASE (L. 153/1969 art. 12 c. 6, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1969-04-30;153, Normattiva HTML, sha256 d740720b62ce6a0dffe40f59b044a13a6f3516040cfe532e81436200cad84ca2: 'Le somme a carico del datore di lavoro e del lavoratore versate alle predette casse ad altro titolo sono soggette a contribuzione di previdenza e assistenza nella misura pari al 15 per cento del loro ammontare'): 15% of the employer and worker shares of every BilateralFundEvent of an operaio (the Cassa edile contributions the employer states) joins the INPS base, rounded to the cent on each event (parameters.cassa_edile_inps_base_share); it enters neither the IRPEF nor the TFR base, and the IRPEF base falls by the worker INPS on it. Only the operai are enrolled with the Cassa edile (Art. 73 (CCNL text 2000, PDF p. 80: 'La quota di contribuzione a carico dell'operaio deve essere trattenuta dall'impresa cooperativa sulla retribuzione di ogni singolo periodo di paga per il successivo versamento alla Cassa edile'), in the rules for the operai): an impiegato's BilateralFundEvent, or one of a run that states no category, takes no share. Maintainer decision of 2026-12-08 (general criterion: statutory INPS derivation), the literal reading of edilizia-ance; the run applies the 15% to every event an operaio states, quote di adesione contrattuale included, while some Casse Edili leave those quotas (and their Prevedi lines) out of the 15% in their own instructions (Como, Bolzano, Napoli): a known difference of reading, shared with edilizia-ance."
       }
     ]
   },
@@ -461,6 +466,33 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.insured_absence.injury"
+        ]
+      },
+      {
+        "id": "2026-12-08-ai-edilizia-cooperative-ancpl-cassa-inps-base",
+        "date": "2026-12-08",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The INPS treatment of the sums paid to the Cassa edile (L. 153/1969 art. 12 c. 6, Normattiva HTML of the article in force from 1 January 1998, sha256 checked) and the enrolment of the operai only (CCNL cooperative text of 2000, Art. 73 (PDF p. 80), text layer).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1969-04-30;153",
+            "sha256": "d740720b62ce6a0dffe40f59b044a13a6f3516040cfe532e81436200cad84ca2"
+          },
+          {
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+            "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
+          }
+        ],
+        "findings": [
+          "The INPS base of an operaio was missing 15% of the Cassa edile contributions the employer states with a BilateralFundEvent; now added (parameters.cassa_edile_inps_base_share).",
+          "An impiegato is not enrolled with the Cassa: a BilateralFundEvent of an impiegato or of a run of no stated category adds nothing to the INPS base."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.cassa_edile_inps_base_share",
+          "coverage.notes"
         ]
       }
     ]
@@ -1028,6 +1060,40 @@
           "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-operai-impiegati"
         }
       }
+    },
+    "cassa_edile_inps_base_share": {
+      "periods": [
+        {
+          "valid_from": "1998-01-01",
+          "valid_until": null,
+          "value": "0.15",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "l-153-1969-art12",
+                "title": "L. 30 aprile 1969 n. 153, art. 12 (testo in vigore dal 1 gennaio 1998)",
+                "kind": "legge",
+                "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1969-04-30;153",
+                "sha256": "d740720b62ce6a0dffe40f59b044a13a6f3516040cfe532e81436200cad84ca2"
+              },
+              "section": "Art. 12 c. 6",
+              "quote": "Le somme versate alle casse edili per ferie, gratifica natalizia e riposi annui sono soggette a contribuzione di previdenza e assistenza per il loro intero ammontare. Le somme a carico del datore di lavoro e del lavoratore versate alle predette casse ad altro titolo sono soggette a contribuzione di previdenza e assistenza nella misura pari al 15 per cento del loro ammontare."
+            },
+            "transformation": "15% of the sums the employer and the operaio pay to the Cassa edile 'ad altro titolo' (the Cassa Edile and APE contributions and the other territorial funds the employer states with a BilateralFundEvent) enters the INPS base of the operaio, on which the ordinary INPS rates of both apply: not a contribution of 15%. The 18.5% accrual for ferie and gratifica natalizia is already a gross earning in the INPS base in full. Only the operai are enrolled with the Cassa edile (Art. 73 (CCNL text 2000, PDF p. 80: 'La quota di contribuzione a carico dell'operaio deve essere trattenuta dall'impresa cooperativa sulla retribuzione di ogni singolo periodo di paga per il successivo versamento alla Cassa edile'), in the rules for the operai): a BilateralFundEvent of an impiegato, or of a worker of no stated category, adds nothing. Maintainer decision of 2026-12-08 (general criterion: statutory INPS derivation), on the literal reading of the statute as for edilizia-ance. Text in force from 1 January 1998 (Normattiva).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-08T12:00:00Z",
+              "effective_from": "1998-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-08T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-08-ai-edilizia-cooperative-ancpl-cassa-inps-base"
+            }
+          }
+        }
+      ]
     }
   },
   "apprenticeship": [
@@ -3265,7 +3331,7 @@
     "effective_until": null,
     "source": "https://www.studiocani.com/ccnl-edilizia-industria-e-cooperative-aumento-dei-minimi-dal-1-marzo/",
     "verification_status": "unverified",
-    "source_hash": "1c3004b49f548063dba47174367a2c38a7b421a10a84c0cb76c26dd1a80e1546",
+    "source_hash": "c97ec1a41b3317a27af489c1a0bb44cdd330f5b50ea563c67488ac81b2697921",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },

@@ -10,6 +10,7 @@ a yearly renewal is a period appended to the series of each element.
 from __future__ import annotations
 
 from datetime import date  # noqa: TC003
+from decimal import Decimal
 from typing import Annotated, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
@@ -74,6 +75,12 @@ class TerritorialElement(BaseModel):
             CCRL Veneto panificazione, maintainer decision of 2026-12-06);
             ``None`` pays it whole.  An allowance with a divisor is left out
             of the daily quota of an absence, which would deduct it again.
+        inps_base_share: Share of a fund rate in the INPS base when its Cassa
+            states one other than the CCNL's
+            (``CCNLParameters.cassa_edile_inps_base_share``); ``None`` takes
+            the CCNL's.
+        solidarity_rate: INPS solidarity contribution the employer owes on
+            the employer share of a fund rate (L. 166/1991 art. 9-bis).
         provenance: Source of the element; a period may carry its own.
     """
 
@@ -94,6 +101,8 @@ class TerritorialElement(BaseModel):
     apprenticeship_pct_relevant: bool | None = None
     day_kind: Literal["work", "site"] = "work"
     absence_day_divisor: int | None = Field(None, ge=1)
+    inps_base_share: Decimal | None = Field(None, ge=0, le=1)
+    solidarity_rate: Decimal = Field(Decimal(0), ge=0, lt=1)
     provenance: RuleProvenance
 
     @model_validator(mode="after")
@@ -104,7 +113,7 @@ class TerritorialElement(BaseModel):
             if amounts != 1:
                 msg = f"{self.code}: an allowance states amount_by_level or value"
                 raise ValueError(msg)
-            if any(rates):
+            if any(rates) or self.inps_base_share is not None or self.solidarity_rate:
                 msg = f"{self.code}: an allowance states no fund rate"
                 raise ValueError(msg)
         elif amounts or self.employer_rate is None:
