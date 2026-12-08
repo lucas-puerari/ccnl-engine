@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ccnl_engine.default.event.fund import FUND_DEFAULTS
 from ccnl_engine.default.event.hardship import HARDSHIP_DEFAULTS
 from ccnl_engine.default.event.overtime import OVERTIME_DEFAULTS
 from ccnl_engine.default.event.parental import PARENTAL_DEFAULTS
@@ -179,6 +180,7 @@ EVENT_DEFAULTS: Mapping[str, FieldDefault] = {
         "c. 1 TUIR)"
     ),
     **TRAVEL_DEFAULTS,
+    **FUND_DEFAULTS,
     **HARDSHIP_DEFAULTS,
     "SicknessEpisode.hospital_stays": requires_fact(
         "sickness",

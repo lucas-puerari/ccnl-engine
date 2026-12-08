@@ -547,7 +547,11 @@ the employer amount as a non-cash benefit, an employer cost outside the pay,
 its bases and the TFR. A CCNL whose funds are not modelled
 yet keeps its open limitation; for those, pass the amounts due in the period
 as a `BilateralFundEvent`. The employee portion
-reduces net pay; the employer portion increases employer cost. For the
+reduces net pay; the employer portion increases employer cost. Under a CCNL
+with a Cassa Edile, 15% of both portions of an operaio's event joins the INPS
+base (L. 153/1969 art. 12 c. 6); state the quote di adesione contrattuale, and
+any line the provincial Cassa leaves out of its 15%, in an event of their own
+with `in_cassa_edile_share=False`. For the
 pension fund of the CCNL use the enrolment described in
 [Pension funds](#pension-funds-previdenza-complementare) instead.  A CCNL that
 fixes its contribution per paid hour in the bundle (the Cas.Sa.Colf of the

@@ -1,17 +1,21 @@
 """A bilateral fund event in the INPS base: the Cassa Edile share of the CCNL.
 
 10.00 of the worker and 30.33 of the employer: at 15% (L. 153/1969 art. 12
-c. 6) 6.0495, 6.05 to the cent; without a share, nothing.
+c. 6) 6.0495, 6.05 to the cent; without a share, nothing.  An event stated
+out of the share (the quote di adesione contrattuale) adds nothing at any
+share, its amounts still posted.
 """
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
 import pytest
 
 from ccnl_engine.employment.context.models import EffectiveDateContext
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.event.allocation.services import _process_events
 from ccnl_engine.event.facade import BilateralFundEvent
 from ccnl_engine.pay_item.facade import CompetencePeriod
@@ -28,7 +32,9 @@ _EVENT = BilateralFundEvent(
 )
 
 
-def _inps_base(share: Decimal | None = None) -> Decimal:
+def _inps_base(
+    share: Decimal | None = None, event: BilateralFundEvent = _EVENT
+) -> Decimal:
     period = CompetencePeriod(year=2026, month=3)
     dates = EffectiveDateContext.from_period(2026, 3, _PAYMENT)
     context = PolicyContext(year=2026, as_of=date(2026, 3, 1))
@@ -37,9 +43,9 @@ def _inps_base(share: Decimal | None = None) -> Decimal:
     )
     args = (period, _PAYMENT, "t", dates, load_policy_resolver(), context, threshold)
     if share is None:
-        totals, items, _ = _process_events((_EVENT,), *args)
+        totals, items, _ = _process_events((event,), *args)
     else:
-        totals, items, _ = _process_events((_EVENT,), *args, cassa_edile_share=share)
+        totals, items, _ = _process_events((event,), *args, cassa_edile_share=share)
     assert sorted(i.amount for i in items) == [Decimal("10.00"), Decimal("30.33")]
     return totals.inps_base
 
@@ -56,3 +62,21 @@ def test_no_share_puts_nothing_in_the_base() -> None:
 def test_the_share_of_both_amounts_joins_the_base(share: str, base: str) -> None:
     """The share of the worker and employer amounts, to the cent."""
     assert _inps_base(Decimal(share)) == Decimal(base)
+
+
+def test_the_event_is_in_the_share_by_default() -> None:
+    """Unless stated otherwise, the sums are paid to the Cassa."""
+    assert _EVENT.in_cassa_edile_share is True
+
+
+@pytest.mark.parametrize("share", ["0.15", "1"])
+def test_an_event_out_of_the_share_adds_nothing(share: str) -> None:
+    """The quote di adesione: posted, but nothing in the INPS base."""
+    event = replace(_EVENT, in_cassa_edile_share=False)
+    assert _inps_base(Decimal(share), event) == 0
+
+
+def test_the_flag_is_a_bool() -> None:
+    """A truthy non-bool is rejected, not read as in the share."""
+    with pytest.raises(InvalidInputError, match="in_cassa_edile_share"):
+        replace(_EVENT, in_cassa_edile_share=1)  # type: ignore[arg-type]

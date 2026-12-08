@@ -4906,7 +4906,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "9eef2074e6edc5b47c18764a75d32c0af7776c4fbb8848eedda5b92f21a2c2d0",
+    "source_hash": "1af02b7c786591b4cad4c08f4b61b958864d52b67f784f46bec605b0705feff5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6708,6 +6708,68 @@
         "independence": "separate_model",
         "checked": [
           "territorial/edilizia-industria/como.json fondo_prevedi"
+        ]
+      },
+      {
+        "id": "2026-12-08-ai-edilizia-cassa-exclusions",
+        "date": "2026-12-08",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The fund rates of every edilizia-industria provincial table against the 15% list or coefficient of its own Cassa Edile document already sourced (text layer, sha256 checked; the Bari, Milano and Roma web pages and the Vicenza archives read from the saved copies): Alessandria, Bari, Bergamo, Brescia, Como, Genova, Lecce, Milano, Napoli, Padova, Palermo, Roma, Rovigo, Salerno, Torino, Treviso, Vicenza; the other tables state no fund rate.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10179",
+            "sha256": "7a1b6f3a3eefb50124b56078e31be53276c0d28290bcc9b07d331235492c2baa"
+          },
+          {
+            "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10171",
+            "sha256": "f8f8cc546894a1425dcf423206e0757afa9335e3a0199550bd8c11390c31928b"
+          },
+          {
+            "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2026/02/2026-01-GENNAIO-2026-1.pdf",
+            "sha256": "38227b0ff5367bb37afc12c5b019444c0eec20aef6ff5af77e4811c96a6d3cee"
+          },
+          {
+            "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2025/11/2025-10-OTTOBRE-2025-2.pdf",
+            "sha256": "02bed5cb573c2e45ca9de1b8edc01cf2c80718aece1f377c2f8e4997f1eeb874"
+          },
+          {
+            "url": "https://www.cassaedile.torino.it/media/cabinet/2026/02/202601_contrib_no_interinali.pdf",
+            "sha256": "a8a77a8dce404ba2106c6e33f2d83e2d557ceb143ae9cffc4d654ef88dadfae7"
+          },
+          {
+            "url": "https://cevi.it/wp-content/uploads/2026/01/Disposizioni-Gennaio-2026.pdf",
+            "sha256": "9e29904b6fd31af87fc8a43e35e07fa9350a55a5a6914565894dcbc6ac2113cc"
+          },
+          {
+            "url": "https://cevi.it/wp-content/uploads/2026/01/Disposizioni-precedenti.zip",
+            "sha256": "6a5bdf8e921f35e8dbf8e99ba52a369f22ef1bfa6f9b6893d5914487d3199e4b"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1969-04-30;153",
+            "sha256": "d740720b62ce6a0dffe40f59b044a13a6f3516040cfe532e81436200cad84ca2"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:1991-03-29;103",
+            "sha256": "9b97d81013797d628c31cd12debe70c7e39462f07c63717b6a85b26d0c026882"
+          }
+        ],
+        "findings": [
+          "User decision of 2026-12-08: each Cassa Edile's own document governs its 15%; a line the Cassa leaves out takes territorial inps_base_share 0, and a table without a list keeps the literal 15%.",
+          "Como: the 'Contributo Indumenti da Lavoro' 0.55% carries no asterisk and stays out of the Cassa's formula (adempimenti, pp. 1-2): it took 15%, now 0.",
+          "Como: the 'Contribuzione Fondo Prevedi' 0.12% is a Cassa mutualisation fund, like the Lecce 'Fondo Prevedi' of the CIPL 2024 Art. 12 bis (user decision of 2026-12-08): the 10% solidarity of the earlier reading is removed (L. 166/1991 art. 9-bis c. 4); its share stays 0.",
+          "Brescia: the Cassa excludes the fondo mutualizzazione Prevedi 0.05% from its 15% (p. 2): it took 15%, now 0; vestiario 0.2% is inside its 6,770%.",
+          "Torino: the Cassa's 15% prospetto (p. 2) leaves out the fondo territoriale per la qualificazione del settore 0.20%: it took 15%, now 0; the prospetto may predate that fund (contribution from 1 October 2023).",
+          "Vicenza: the Cassa's list, closed by its coefficients 0,56775% and 0,58275% (p. 4), leaves out the CPT 0.5% and the RLST 0.055%: they took 15%, now 0.",
+          "Alessandria (forfait 1,08%), Napoli (5,87 with the Fo.M.O.I.P.) and the C.E.I.V. (coefficients 0,64% and 0,72%) count every modelled line; Bergamo's list meets no modelled line; Bari, Genova, Lecce, Milano, Palermo, Roma and Salerno state no list: no change."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "territorial/edilizia-industria/como.json vestiario, fondo_prevedi",
+          "territorial/edilizia-industria/brescia.json fondo_mutualizzazione_prevedi",
+          "territorial/edilizia-industria/torino.json fondo_qualificazione_settore",
+          "territorial/edilizia-industria/vicenza.json cpt, rlst"
         ]
       }
     ],

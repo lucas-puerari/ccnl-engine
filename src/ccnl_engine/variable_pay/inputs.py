@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING, Literal
 
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.validators import (
+    require_bool,
     require_choice,
     require_date,
     require_decimal,
@@ -134,17 +135,23 @@ class BilateralFundEvent:
     employer cost.  Under a CCNL with a Cassa Edile
     (``CCNLParameters.cassa_edile_inps_base_share``) the contribution is a
     sum paid to the Cassa: that share of both portions joins the INPS base
-    (L. 153/1969 art. 12 c. 6: 15%).
+    (L. 153/1969 art. 12 c. 6: 15%).  A line the provincial Cassa leaves
+    out of its 15% goes in an event of its own with ``in_cassa_edile_share``
+    false: the quote di adesione contrattuale, which every Cassa document
+    read leaves out, and any line the Cassa's own list omits.
 
     Attributes:
         event_date: Date the contribution is attributed to.
         employee_amount: Employee-side contribution in EUR.  Must be >= 0.
         employer_amount: EmployerProfile-side contribution in EUR.  Must be >= 0.
+        in_cassa_edile_share: Whether the Cassa Edile share of the CCNL
+            applies to the amounts; false keeps them out of the INPS base.
     """
 
     event_date: date
     employee_amount: Decimal
     employer_amount: Decimal
+    in_cassa_edile_share: bool = True
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "bilateral_fund"
@@ -156,3 +163,8 @@ class BilateralFundEvent:
                 feature=feature,
                 minimum=_ZERO,
             )
+        require_bool(
+            self.in_cassa_edile_share,
+            "BilateralFundEvent.in_cassa_edile_share",
+            feature=feature,
+        )

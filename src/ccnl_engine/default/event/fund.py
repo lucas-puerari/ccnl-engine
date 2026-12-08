@@ -1,0 +1,23 @@
+"""Defaults of the fields of :class:`~ccnl_engine.events.BilateralFundEvent`."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from ccnl_engine.default.models import absence_is_fact
+
+if TYPE_CHECKING:
+    from collections.abc import Mapping
+
+    from ccnl_engine.default.models import FieldDefault
+
+__all__ = ["FUND_DEFAULTS"]
+
+#: Classification of each defaulted field of a bilateral fund event.
+FUND_DEFAULTS: Mapping[str, FieldDefault] = {
+    "BilateralFundEvent.in_cassa_edile_share": absence_is_fact(
+        "a sum paid to the Cassa Edile, in its 15% of the INPS base; the quote "
+        "di adesione contrattuale and a line the Cassa leaves out of its list "
+        "are stated apart"
+    ),
+}

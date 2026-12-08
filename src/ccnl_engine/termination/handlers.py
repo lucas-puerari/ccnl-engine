@@ -29,7 +29,8 @@ def _handle_bilateral_fund(
         Handler result with employee and employer items posted to
         BILATERAL_FUND_EMPLOYEE and BILATERAL_FUND_EMPLOYER accounts, and
         the ``cassa_edile_share`` of both in the INPS base (L. 153/1969
-        art. 12 c. 6 on the sums paid to a Cassa Edile).
+        art. 12 c. 6 on the sums paid to a Cassa Edile), unless the event
+        is out of the share.
     """
     emp_id = f"{ctx.evt_id}_emp"
     er_id = f"{ctx.evt_id}_er"
@@ -54,9 +55,10 @@ def _handle_bilateral_fund(
         amount=event.employer_amount,
     )
     paid = event.employee_amount + event.employer_amount
+    share = ctx.cassa_edile_share if event.in_cassa_edile_share else Decimal(0)
     return EventEffect(
         items=[emp_item, er_item],
-        inps_delta=money(paid * ctx.cassa_edile_share),
+        inps_delta=money(paid * share),
         intents=[
             PostingIntent(
                 entry_id=f"bilat_emp_{ctx.evt_id}",
