@@ -27,6 +27,7 @@ from ccnl_engine import (
     PeriodInput,
 )
 from ccnl_engine.balance.models import PeriodState
+from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.fund.health.default import BY_DEFAULT, by_default, default_notice
 from ccnl_engine.fund.health.models import ContractualFund, FundAmount
 from ccnl_engine.inputs import (
@@ -53,6 +54,7 @@ def _run(
     funds: frozenset[str] | None = None,
     run: PayrollRun | None = None,
     holidays: PaidHolidayDays | None = None,
+    ended_on: date | None = None,
 ) -> PeriodResult:
     return ENGINE.calculate_period(
         PeriodInput(
@@ -71,6 +73,7 @@ def _run(
                 tfr_treasury_fund=False,
                 contract_type=Permanent(),
                 pension_fund=NoPensionFund(),
+                employment_period=EmploymentPeriod(date(2020, 1, 1), ended_on),
             ),
             employer=EmployerProfile(
                 provincial_pay_element=False,
@@ -146,6 +149,24 @@ def test_the_impiegato_share_on_the_extra_months() -> None:
     result = _run(impiegato=True, run=PayrollRun.thirteenth(2026, 12))
 
     assert set(_sanedil(result)) == {"er", "solidarity"}
+
+
+def test_the_impiegato_share_on_the_termination_ratei() -> None:
+    """Ended on 31 March: the ratei of both extra months bear the rate.
+
+    Three of the tredicesima and nine of the quattordicesima (July to
+    March): 2,050.01 x (1 + 12 / 12) = 4,100.02 x 0.26% = 10.66 and 10%.
+    """
+    result = _run(impiegato=True, ended_on=date(2026, 3, 31))
+
+    assert _sanedil(result) == {"er": Decimal("10.66"), "solidarity": Decimal("1.07")}
+
+
+def test_the_operaio_share_ignores_the_termination_ratei() -> None:
+    """Sanedil of the operai is not due on the extra months: 11.47 still."""
+    result = _run(ended_on=date(2026, 3, 31))
+
+    assert _sanedil(result) == {"er": Decimal("11.47"), "solidarity": Decimal("1.15")}
 
 
 def test_an_employer_stating_its_funds_without_sanedil_pays_none() -> None:
