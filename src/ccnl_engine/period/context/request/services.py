@@ -147,6 +147,7 @@ def build_context(
             competence,
             withholding.upcoming,
             request.contract_type,
+            request.roles,
         )
     chain = proration.apply(
         _apply_extra_month_policy(chain, payment.run_id.kind, run_fraction(accrual))

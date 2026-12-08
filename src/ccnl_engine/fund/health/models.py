@@ -101,6 +101,15 @@ class ContractualFund(BaseModel):
             (a health fund of TUIR art. 51 c. 2 lett. a).
         solidarity_rate: INPS solidarity contribution the employer owes on
             its share (10% for a health fund, L. 166/1991 art. 9-bis).
+        default_paid: Whether the fund is paid when the employer states no
+            funds, with a notice that does not block the run, and only when
+            named once the employer states them (Sanedil: posted at its
+            national rate unless the employer's Cassa Edile collects it).
+        minimum_hours: Hours a month a rate is read on at least, for a
+            worker paid by the hour: the base is the full-time hourly base
+            of the named elements times the paid hours or this floor
+            (Sanedil: "da versare su un minimo di 120 ore"); ``None`` for
+            no floor.
         alternative: Elemento distinto the worker is owed when the employer
             does not pay the fund, ``None`` when the CCNL grants none.
         alternative_in: Code of the fund whose element also stands for this
@@ -166,6 +175,8 @@ class ContractualFund(BaseModel):
     extra_months: bool = False
     employee_deductible: bool = False
     solidarity_rate: Decimal = Field(default=Decimal(0), ge=0, lt=1)
+    default_paid: bool = False
+    minimum_hours: Decimal | None = Field(default=None, gt=0)
     alternative: FundAmount | None = None
     alternative_in: str | None = None
     alternative_extra_months: bool = False
@@ -181,6 +192,11 @@ class ContractualFund(BaseModel):
 
     @model_validator(mode="after")
     def _check_instalments(self) -> Self:
+        if self.default_paid and (
+            self.alternative or self.alternative_in or self.group
+        ):
+            msg = f"{self.code}: a fund paid by default has no alternative or group"
+            raise ValueError(msg)
         if self.charged_in_months and self.charged_in_month is not None:
             msg = f"{self.code}: state charged_in_month or charged_in_months"
             raise ValueError(msg)

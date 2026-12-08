@@ -105,12 +105,12 @@ def test_the_element_needs_three_years(
     either, nothing is due.
     """
     element = _element()
-    assert percentage_due(element, contract, date(2027, 3, 1)) is due
-    assert not percentage_due(element, contract, date(2026, 12, 31))
-    assert not percentage_due(element, contract, date(2021, 1, 1))
+    assert percentage_due(element, contract, date(2027, 3, 1), None) is due
+    assert not percentage_due(element, contract, date(2026, 12, 31), None)
+    assert not percentage_due(element, contract, date(2021, 1, 1), None)
 
 
 def test_unknown_years_are_a_missing_fact() -> None:
     """In force and not stated: the run cannot tell whether it is due."""
     with pytest.raises(MissingRequiredFactError, match="qualifying_years"):
-        percentage_due(_element(), FixedTerm(), date(2027, 3, 1))
+        percentage_due(_element(), FixedTerm(), date(2027, 3, 1), None)

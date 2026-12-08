@@ -136,7 +136,8 @@ class TravelTerms:
         Returns:
             ``True`` without sub-sectors, categories and roles, else whether
             the employer's sub-sector and the worker's category are among
-            them and the worker holds one of the roles.
+            them and the worker holds one of the roles; ``False`` for a
+            worker holding a role whose allowance absorbs the diaria.
 
         Raises:
             MissingRuleError: When the allowance is of some sub-sectors,
@@ -153,4 +154,5 @@ class TravelTerms:
         by_category = not rules.categories or self.category in rules.categories
         held = self.roles or frozenset()
         by_role = not rules.roles or any(role in held for role in rules.roles)
-        return by_category and by_role
+        absorbed = any(role in held for role in rules.absorbing_roles)
+        return by_category and by_role and not absorbed

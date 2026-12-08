@@ -1,5 +1,5 @@
 <!-- auto-generated -- run: uv run python scripts/documentation/coverage_matrix/generate.py -->
-<!-- generated: 2026-12-07 -->
+<!-- generated: 2026-12-08 -->
 
 # CCNL Coverage
 
@@ -65,7 +65,7 @@ on unverified sources, or be well sourced and not cleared for production.
 - ✅ `pension_fund_contribution` (native)
 - ✅ `assistance_contribution` (native)
 
-**Scenario features: computed when the request declares the event, the fact or the termination** (28):
+**Scenario features: computed when the request declares the event, the fact or the termination** (29):
 
 - ✅ `maternity_leave` (native)
 - ✅ `paternity_leave` (native)
@@ -74,6 +74,7 @@ on unverified sources, or be well sourced and not cleared for production.
 - ✅ `nursing_rests` (native)
 - ✅ `board_lodging` (native)
 - ✅ `meal_indennity` (native)
+- ✅ `hardship_allowance` (native)
 - ✅ `termination_notice` (native)
 - ✅ `extraordinary_leave` (native)
 - ✅ `workplace_injury` (native)
@@ -168,7 +169,7 @@ on unverified sources, or be well sourced and not cleared for production.
 | 48 | F015 | [CCNL Edilizia e Affini Artigianato](edilizia-artigianato-cna.md) | edilizia | ~350k | — | ✅ | — | 53 / 40 / 0 / 0 | 🧪 | 🤖 |
 | 49 | F016 | [CCNL Edilizia — Cooperative (ANCPL/Legacoop/Confcooperative/AGCI)](edilizia-cooperative-ancpl.md) | Edilizia | ~90000 | 2025 | ✅ | — | 73 / 5 / 0 / 0 | 🧪 | 🤖 |
 | 50 | F012 | [CCNL Edilizia — Industria (ANCE), impiegati e quadri](edilizia-ance-impiegati.md) | edilizia | — | — | ✅ | — | 89 / 23 / 0 / 0 | 🏭 | 🤖✓ |
-| 51 | F012 | [CCNL Edilizia — Industria (ANCE), operai](edilizia-ance.md) | edilizia | ~550k | 2025 | ⚠️ | base_salary, bilateral_funds, inps_employer, territorial_supplement | 49 / 7 / 0 / 0 | 👁 | 🤖✓ |
+| 51 | F012 | [CCNL Edilizia — Industria (ANCE), operai](edilizia-ance.md) | edilizia | ~550k | 2025 | ⚠️ | bilateral_funds, inps_employer | 50 / 7 / 0 / 0 | 👁 | 🤖✓ |
 | 52 | B254 | [CCNL Energia e Petrolio (Confindustria Energia)](energia-petrolio-confindustria.md) | energia | ~38k | — | ✅ | — | 154 / 31 / 0 / 0 | 🧪 | 🤖 |
 | 53 | G211 | [CCNL Esercizi Cinematografici e Cinema-Teatrali (ANEC)](esercizi-cinematografici-anec.md) | cinema | ~6k | — | ✅ | — | 69 / 10 / 0 / 0 | 🧪 | 🤖 |
 | 54 | H201 | [CCNL Fiori Freschi Recisi, Verde e Piante Ornamentali (ANCEF)](fiori-recisi-ancef.md) | Fiori recisi, verde e piante ornamentali (import-export) | ~1.3k | 2023 | ✅ | — | 42 / 6 / 0 / 0 | 🧪 | 🤖 |

@@ -23,8 +23,8 @@ def hourly_terms(ctx: RunContext) -> HourlyTerms:
 
     Returns:
         The CCNL with its ruleset identity, the full-time chain, the level,
-        the roles, the full-time week and whether the employment is part
-        time.
+        the roles, the full-time week, whether the employment is part time
+        and the province of work.
     """
     ccnl, request = ctx.contract.ccnl, ctx.request
     weekly = _hours(request.weekly_hours)
@@ -37,6 +37,7 @@ def hourly_terms(ctx: RunContext) -> HourlyTerms:
         roles=request.roles,
         full_time_weekly_hours=full_time,
         part_time=weekly is not None and full_time is not None and weekly < full_time,
+        work_province=request.work_province,
         ruleset=f"ccnl/{ccnl.meta.ccnl_id}" if ruleset is None else ruleset.id,
         version=(
             str(ctx.contract.tctx.competence.year)

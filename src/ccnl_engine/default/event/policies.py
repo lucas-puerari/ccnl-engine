@@ -4,15 +4,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ccnl_engine.default.event.hardship import HARDSHIP_DEFAULTS
 from ccnl_engine.default.event.overtime import OVERTIME_DEFAULTS
 from ccnl_engine.default.event.parental import PARENTAL_DEFAULTS
 from ccnl_engine.default.event.sickness import SICKNESS_DEFAULTS
 from ccnl_engine.default.event.travel import TRAVEL_DEFAULTS
-from ccnl_engine.default.models import (
-    FactEnforcement,
-    absence_is_fact,
-    requires_fact,
-)
+from ccnl_engine.default.models import FactEnforcement, absence_is_fact, requires_fact
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -182,6 +179,7 @@ EVENT_DEFAULTS: Mapping[str, FieldDefault] = {
         "c. 1 TUIR)"
     ),
     **TRAVEL_DEFAULTS,
+    **HARDSHIP_DEFAULTS,
     "SicknessEpisode.hospital_stays": requires_fact(
         "sickness",
         "event.hospital_stays",

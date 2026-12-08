@@ -17,7 +17,7 @@ the others are not, and the run is not payable.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -27,6 +27,13 @@ from ccnl_engine.decision.models import (
     CalculationStatus,
 )
 from ccnl_engine.extra_month.settlement.services import ExtraMonthSettlement
+from ccnl_engine.fund.health.default import (
+    CAPABILITY,
+    FACT,
+    by_default,
+    default_notice,
+    unknown_issue,
+)
 from ccnl_engine.fund.health.rules import (
     excluded,
     fund_rate_base,
@@ -50,10 +57,6 @@ if TYPE_CHECKING:
 
 __all__ = ["CAPABILITY", "FACT", "FundOutcome", "contractual_funds"]
 
-#: Capability the funds are decided and reported under.
-CAPABILITY = "contractual_funds"
-#: Public fact the employer states the funds it pays with.
-FACT = "contractual_funds"
 _ZERO = Decimal(0)
 _ONE_TWELFTH = Decimal(1) / 12
 _EXTRA_KINDS = frozenset({RunKind.THIRTEENTH, RunKind.FOURTEENTH})
@@ -87,21 +90,24 @@ def contractual_funds(ctx: RunContext) -> FundOutcome:
     if not covered:
         return FundOutcome()
     stated = ctx.request.employer.contractual_funds
-    funds = _one_per_group(covered, stated)
+    funds = by_default(_one_per_group(covered, stated), stated)
     chosen = tuple(f for f in funds if _a_choice(f))
     if stated is None and chosen:
         owed = tuple(f for f in funds if not _a_choice(f))
-        outcome = _post(ctx, owed, frozenset(f.code for f in owed))
-        return FundOutcome(
-            settlement=outcome.settlement,
-            decisions=outcome.decisions
+        posted = _post(ctx, owed, frozenset(f.code for f in owed))
+        outcome = FundOutcome(
+            settlement=posted.settlement,
+            decisions=posted.decisions
             + tuple(_decision(ctx, f, "required_fact_missing", None) for f in chosen),
-            issues=(_unknown_issue(chosen),),
+            issues=(unknown_issue(chosen),),
         )
-    paid = frozenset(stated or ()) | frozenset(
-        f.code for f in funds if not _a_choice(f)
-    )
-    return with_opt_ins(ctx, funds, paid, _post)
+    else:
+        paid = frozenset(stated or ()) | frozenset(
+            f.code for f in funds if not _a_choice(f)
+        )
+        outcome = with_opt_ins(ctx, funds, paid, _post)
+    notice = default_notice(funds, stated)
+    return replace(outcome, issues=(*outcome.issues, *notice))
 
 
 def _a_choice(fund: ContractualFund) -> bool:
@@ -211,7 +217,7 @@ def _monthly(
     if amount is None:
         return _ZERO
     day, paid = ctx.contract.tctx.competence, ctx.chain.base
-    rate_base = fund_rate_base(ctx, fund)
+    rate_base = fund_rate_base(ctx, fund, ratei=amount is not fund.alternative)
     full = ctx.contract.level.base_salary.value_at(day)
     fixed = _ZERO if amount.monthly is None else amount.monthly.value_at(day)
     if amount.annual is not None:
@@ -384,20 +390,4 @@ def _decision(
         inputs={"fund": fund.code},
         source=location,
         amount=amount,
-    )
-
-
-def _unknown_issue(funds: tuple[ContractualFund, ...]) -> CalculationIssue:
-    names = ", ".join(f.code for f in funds)
-    return CalculationIssue(
-        code="contractual_funds_unknown",
-        message=(
-            f"the CCNL owes the funds {names} for this worker, or an elemento "
-            "distinto when the employer does not pay them, and the employer "
-            "does not state which it pays: nothing is posted; state "
-            "EmployerProfile.contractual_funds (an empty set for none)"
-        ),
-        status=CalculationStatus.INCOMPLETE,
-        fact=FACT,
-        capability=CAPABILITY,
     )

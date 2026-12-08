@@ -16,6 +16,7 @@ from typing import Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.agreement.validity.rules import TimeSeries
+from ccnl_engine.compensation.hardship.models import HardshipAllowances
 from ccnl_engine.compensation.hourly.absence.models import AbsencePercentage
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
@@ -68,6 +69,12 @@ class HourlyPercentage(BaseModel):
             fixed-term worker needs to be paid it
             (``FixedTerm.qualifying_years``; operai agricoli art. 54-bis);
             ``None`` pays it to every worker of the rule.
+        role: Role code (``Employment.roles``) a worker must hold to be
+            paid it (Edilizia Art. 21 B: the operaio "addetto ai lavori di
+            armamento ferroviario"); ``None`` pays every worker of the rule.
+        worked_hours_only: Whether it is paid on the hours actually worked,
+            the overtime hours included and the paid holidays left out
+            (Art. 21 B: "per ogni ora di effettivo lavoro").
         absence: Its rates on the normal hours of the sick and injury
             days (:mod:`~ccnl_engine.compensation.hourly.absence.models`);
             ``None`` when it is paid on the hours worked alone.
@@ -92,6 +99,8 @@ class HourlyPercentage(BaseModel):
     net_rate: TimeSeries | None = None
     tfr_relevant: bool = True
     fixed_term_years: int | None = Field(default=None, ge=1)
+    role: str | None = None
+    worked_hours_only: bool = False
     absence: AbsencePercentage | None = None
     provenance: RuleProvenance
 
@@ -164,6 +173,9 @@ class HourlyPay(BaseModel):
             Art. 78: 1.20, "che avrà incidenza su tutti gli istituti");
             ``None`` when its compensation enters neither.
         supplementary_provenance: Source of the incidence.
+        hardship: Percentages of the hours worked in conditions of hardship
+            the caller states (``HardshipWorkEvent``; Edilizia Art. 20);
+            ``None`` without them.
         provenance: Source of the clause.
 
     Raises:
@@ -181,6 +193,7 @@ class HourlyPay(BaseModel):
     minimum_service_provenance: RuleProvenance | None = None
     supplementary_factor: Decimal | None = Field(default=None, gt=1)
     supplementary_provenance: RuleProvenance | None = None
+    hardship: HardshipAllowances | None = None
     provenance: RuleProvenance
 
     @model_validator(mode="after")

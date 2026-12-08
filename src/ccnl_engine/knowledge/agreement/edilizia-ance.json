@@ -125,17 +125,9 @@
         "text": "APE (Art. 29): the Anzianità professionale edile is paid to the operaio by the Cassa Edile out of the provincial APE contribution of the employer, not by the employer on the payslip: the contribution is the fund_rate 'ape' of the edilizia-industria table of the province, or a BilateralFundEvent where no table is bundled."
       },
       {
-        "kind": "simplification",
-        "text": "Art. 20-21: the indennità for lavori speciali disagiati, alta montagna and cantiere ferroviario.",
+        "kind": "info",
         "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "hardship_allowances",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Model the allowances of Artt. 20-21."
-        }
+        "text": "HARDSHIP (Art. 20, PDF pp. 40-44; Art. 21 B, p. 47; Art. 23, p. 48): the caller states each block of hours worked under the same conditions (HardshipWorkEvent: the hours and the codes of parameters.hourly_pay.hardship); the run pays the hours times the Art. 24 point 3 hour (minimo and superminimo, ex contingenza, indennità territoriale di settore, over 173) times the highest share of the block, the national column or the extra one in Bologna, Ferrara, Genova, La Spezia, Lecce, Modena, Parma, Piacenza, Ravenna and Savona (PeriodFacts.work_province), plus the rain or snow on top. Group C by depth, the palombari on a whole or half day by their dives. The rates the territorial organisations set (gallerie, the further gallery indennità, natanti fuori porto, the local disagio, alta montagna and zona malarica) are stated with the event (local_rates) and checked against the CCNL maximum. Groups B, C and D, the local disagio and the alta montagna enter the TFR base (Art. 33); none enters the 4.95%, the 18.5% or the festività (Art. 18). The indennità di cantiere ferroviario (Art. 21 B: 15% of the same elements on every hour worked) is paid to an operaio holding the role 'armamento_ferroviario' (parameters.hourly_pay.percentages CANTIERE_FERROVIARIO), in the TFR base, and absorbs the Art. 21 A diaria."
       },
       {
         "kind": "source",
@@ -180,30 +172,30 @@
         "text": "CASSA EDILE CONTRIBUTIONS: the provincial contributions the tables state with their rate and base are contractual funds of the operai owed by the employer: the Cassa Edile contribution (2.25%, 1.875%, 1.88% or 1.87% employer and 0.375%, 0.37% or 0.38% worker, withheld), APE, formazione e sicurezza, prepensionamenti, qualificazione del settore, mutualizzazione Prevedi and the other provincial funds of the table, each on the minimo of the run (hours worked and paid festività) and the allowances its base names (CONTINGENZA, EDR where stated, its, mensa where stated). Bundled tables (knowledge/territorial/edilizia-industria): Alessandria; Ancona; Bari and Barletta-Andria-Trani (the comuni the Bari agreements name, not Margherita di Savoia, San Ferdinando di Puglia and Trinitapoli); Bergamo; Bologna; Brescia; Cagliari and Sud Sardegna (the tables name Cagliari, Carbonia-Iglesias and Medio Campidano; a comune of Sud Sardegna outside those former provinces is not told apart); Catania; Como (not Lecco, which the same Cassa covers with its own rates and no pay table found); Genova; Lecce; Milano, Lodi and Monza e Brianza; Modena; Napoli; Padova; Palermo; Parma; Perugia; Reggio Emilia; Roma; Rovigo; Salerno; Torino; Treviso; Udine; Varese; Venezia; Verona; Vicenza. A province with no table raises territorial_table_missing, an element of a table with no amount on the day (a missing gap, never zero) territorial_value_missing; an unstated province raises work_province_unknown."
       },
       {
+        "kind": "info",
+        "capability": "bilateral_funds",
+        "text": "CASSA EDILE CONTRIBUTIONS BEYOND THE TABLES (maintainer decision of 2026-12-07). Modelled: Sanedil, the national health fund (verbale 18 luglio 2018, Allegato 1, PDF p. 10; rate confirmed by the verbale of 21 February 2025, p. 23), 0.60% of the minimo, ex contingenza, EDR and indennità territoriale on at least 120 hours, all employer, with the INPS solidarity contribution of 10% on it (L. 166/1991 art. 9-bis; Assimpredil ANCE, minimali INPS 2026, p. 2, names Sanedil), paid by default with a non-blocking notice (parameters.health_funds). Stated by the caller through a BilateralFundEvent of the month, because no signed document read states their base or their condition is a fact of the firm: the quote di adesione contrattuale, national and territorial (on the whole gross in Alessandria); the RLST contributions owed only by a firm without an internal RLS (Roma, Napoli, Modena; Genova 0.23% for up to 15 employees), since a share of the employer cannot zero a fund rate; the Milano APE by requisiti A or B and the fondo sicurezza capped at 1,500 EUR a year; the reduced Torino oneri mutualizzati of a compliant firm; every contribution of Modena, Verona, Venezia, Bergamo, Catania, Cagliari, Perugia, Varese, Reggio Emilia, Parma and Udine (no base for the Cassa Edile funds), of Ancona (a 'massa salariale' not defined) and of Bologna (more than one Cassa Edile); the Salerno funds but the Gestione; the Lecce fondo prepensionamenti and FTS; the reductions of the quota for association members of Vicenza and Padova (the table posts the full quota, the member states the difference). Missing gaps the run names unpriced: the Lecce APE of October to December 2025 and the Palermo rates of April to August 2026. Read through the closest input (general criterion of 2026-12-06 on rare cases): the contribution on the superminimo of the 'paga base di fatto' (left out of the table bases, stated with a BilateralFundEvent), the APE minimum of 160 hours (Torino and Brescia 45, Bari 36, Catania 30 EUR a month: the employer states the difference with a BilateralFundEvent in a short month), the rounding of the base to the euro of Alessandria, and the fondo incentivo all'occupazione of Genova, Brescia and Como to December 2025 on the hours worked only (the table reads the base of the run; the employer states the difference of the festività hours with a BilateralFundEvent). The Rovigo Assistedil contributions use the base of the C.E.I.V. table and the Como funds the base the Cassa states for the accantonamento and 'gli altri contributi' (paga base, contingenza, ITS, EDR)."
+      },
+      {
         "kind": "simplification",
-        "text": "Cassa Edile contributions not modelled: the quote di adesione contrattuale (national and territorial, employer and worker shares; on the whole gross pay in Alessandria); the RLST contribution owed only by firms without an internal RLS (Roma, Napoli, Modena); Sanedil, the national health fund (0.60% operai, 0.26% impiegati) with its 10% INPS solidarity contribution; the Milano APE (requisiti A or B) and fondo sicurezza (cap of 1,500 EUR a year per firm); the Torino oneri mutualizzati (1.30%, reduced for compliant firms); every contribution of Modena, Verona, Venezia, Bergamo, Catania, Cagliari, Perugia, Varese, Reggio Emilia, Parma and Udine (their documents state no base for the Cassa Edile funds; Perugia only for the fondo sanitario and the FIO, the other four only for the fondo sanitario), of Ancona (rates on a 'massa salariale' the documents do not define) and of Bologna (more than one Cassa Edile in the province); every Salerno fund but the Gestione (the contratto integrativo states the base of the Gestione only); the Assistedil contributions of Rovigo are modelled on the base of the C.E.I.V. table; the Como funds are modelled on the base the Cassa states for the accantonamento and 'gli altri contributi' (paga base, contingenza, ITS, EDR); the Lecce fondo prepensionamenti and FTS (the CIPL states no base for them) and the Lecce APE from October to December 2025 (no rate found: a missing gap); the Palermo rates from April to August 2026 (on an 'imponibile contributivo' the Cassa does not define: a missing gap); the Genova RLS contribution of 0.23% owed by firms of up to 15 employees without an RLS; the fondo incentivo all'occupazione computed on hours worked only (Genova, Brescia, Como, to December 2025); the Vicenza and Padova reductions of the quote for association members; the 15% INPS contribution on the Cassa Edile contributions (D.L. 82/1990 art. 3 c. 7, L. 166/1991); the superminimo of the 'paga base di fatto' in the base; the APE minimum of 160 hours (45 EUR a month in Torino and Brescia, 36 in Bari, 30 in Catania); the base rounded to the euro (Alessandria).",
         "capability": "bilateral_funds",
         "monetary_impact": "yes",
+        "text": "The INPS treatment of the Cassa Edile contributions of the provincial tables is not modelled. The trade press (fiscoetasse, 25 January 2019, summarising a CNCE letter) reports an 'assoggettamento a contribuzione nella misura del 15% delle somme versate alla Cassa edile dal datore di lavoro e dal lavoratore'; L. 166/1991 art. 9-bis c. 2, as summarised by INPS, sets a 10% solidarity contribution of the employer on the sums paid to funds for the workers' benefit other than pension ones, and Assimpredil ANCE names only Sanedil among them. No INPS circular or primary text read states whether the 15% is a contribution on the sums or their share of the INPS base, nor which provincial funds it or the 10% covers. Employer cost (and, as a base, the INPS of the worker): about 0.1 to 0.6% of the pay by the reading.",
         "limitation": {
           "variant": "cassa_edile_contribution_partial",
           "applies_when": {
             "trigger": "owed"
           },
-          "remediation": "Model the conditional and shared contributions and the 15% INPS contribution of the Cassa Edile."
+          "totals": [
+            "employer_cost"
+          ],
+          "remediation": "Read the INPS circular or the statute on the 15% of the Cassa Edile sums; model it as a contribution on the fund rates of the tables (or their share in the INPS base) once its base and the funds it covers are sourced."
         }
       },
       {
-        "kind": "simplification",
-        "text": "MODENA: the Casse Edili of Modena accrue the gratifica natalizia (10% gross, 7.83% net) and the riposi annui and 2 giugno (6.075% gross, 4.75% net), 16.075% gross and 12.58% net, while the engine pays the national 18.5% accrual (14.2% net) and the 4.95% riposi in cash (Casse Edili di Modena, contribuzione dal 01/02/2026, p. 1).",
+        "kind": "info",
         "capability": "territorial_supplement",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "modena_accrual_split",
-          "applies_when": {
-            "trigger": "outside_input"
-          },
-          "remediation": "Model the provincial split of the Cassa Edile accrual of Modena."
-        }
+        "text": "MODENA ACCRUAL (Art. 18, PDF p. 37: the percentage is accrued with the Cassa Edile 'secondo quanto stabilito localmente dalle Organizzazioni territoriali'): the Casse Edili di Modena table (contribuzione dal 01/10/2025, 01/01/2026 and 01/02/2026, p. 1) accrues the gratifica natalizia (10% gross, 7.83% net) and the riposi annui and 2 giugno (6.075% gross, 4.75% net), 16.075% gross and 12.58% net, with the ferie paid in the pay. No signed provincial agreement with that split was found, only the table of the Cassa: the run keeps the national split in Modena too, the 18.5% accrued with the Cassa Edile (14.2% net) and the 4.95% riposi paid with the pay (maintainer decision of 2026-12-07)."
       },
       {
         "kind": "info",
@@ -490,6 +482,59 @@
         ]
       }
     },
+    "health_funds": [
+      {
+        "code": "sanedil",
+        "description": "Sanedil, fondo nazionale di assistenza sanitaria integrativa del settore edile: operai (verbale 18 luglio 2018)",
+        "rate_allowances": [
+          "CONTINGENZA",
+          "EDR",
+          "its"
+        ],
+        "employer": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-01-01",
+                "valid_until": null,
+                "value": "0.0060"
+              }
+            ]
+          }
+        },
+        "solidarity_rate": "0.10",
+        "default_paid": true,
+        "minimum_hours": "120",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "verbale-accordo-edilizia-2018-07-18-fillea",
+              "title": "Verbale di accordo del 18 luglio 2018 di rinnovo del CCNL edilizia industria e cooperative, Allegato 1 Protocollo per il rilancio del settore (FILLEA CGIL)",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/GIORGI/Dipartimento_Edilizia/Verbale_Accordo_18.07.2018.pdf",
+              "published_on": "2018-07-18",
+              "sha256": "ca9d30d725ee684ee35c906a5fb6a00b8a9daed618a431f16b6aeea3c93645df"
+            },
+            "page": "10",
+            "section": "Allegato 1, Fondo Sanitario",
+            "quote": "Le parti concordano che il Fondo sarà alimentato da un contributo a carico del datore di lavoro e a favore degli operai iscritti alle Casse Edili pari allo 0,60%, da versare su un minimo di 120 ore, sulle seguenti voci retributive: minimo; contingenza; edr; its; da versarsi in Cassa Edile, con le seguenti decorrenze: 0,35% dal 1° ottobre 2018; 0,60% complessivo (0,25% più 0,35%) dal 1° gennaio 2019."
+          },
+          "transformation": "Employer share 0.60% of the minimo, the ex contingenza, the EDR and the provincial indennità territoriale di settore of the hours paid, on at least 120 hours a month (below them, 120 hours of the full-time hourly elements: the accord states the floor without exceptions, so it holds in a month of absences and for a part-timer too; the rules of a Cassa Edile on justified absences are not read). No worker share. INPS solidarity 10% on the employer share (L. 166/1991 art. 9-bis, Sanedil named by Assimpredil ANCE). The accord makes it 'obbligatorio per tutte le imprese iscritte alle Casse Edili': paid by default with a non-blocking notice, and left out when the employer states EmployerProfile.contractual_funds without it (a Cassa Edile that collects it in its own rate), by the general criterion of 2026-12-06.",
+          "note": "Scanned document, quotes read on the page image (PDF pp. 10-11). Current rate: verbale of 21 February 2025, PDF p. 23, 'Sanedil (0,60%) (aliquota fissata da CCNL)' (https://ance.it/wp-content/uploads/allegati/20250221_Verbale_accordo_rinnovo_CCNL_firmato.pdf, sha256 0b7cb19806ab34c07589282ce8b01a41905d2a79b885203ebf3dc04a47228554, scanned). Solidarity: Assimpredil ANCE, minimali di retribuzione INPS 2026, allegato 1, PDF p. 2: 'Le imprese sono altresì tenute a versare all'INPS un contributo di solidarietà del 10% sui contributi e sulle somme a carico del datore di lavoro [...] a Casse, Gestioni, Fondi previsti da contratti collettivi [...] quali, ad esempio, il SANEDIL (articolo 9-bis, commi 1 e 2, L. n. 166/1991)' (https://portale.assimpredilance.it/uploads/allegati/misug20260219_106_019_minimali_di_retribuzione_inps_2026_allegato_1_6997426c09ebe.pdf, sha256 83508e4e61d305be578ecb224a00bdf4f7628214578999a02d4763d93f58756f).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-07T23:30:00Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-07T23:30:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-07-ai-edilizia-ance-sanedil"
+          }
+        }
+      }
+    ],
     "hourly_pay": {
       "categories": [
         "operaio"
@@ -734,6 +779,54 @@
               }
             ]
           }
+        },
+        {
+          "code": "CANTIERE_FERROVIARIO",
+          "description": "Indennità di cantiere ferroviario degli addetti all'armamento (art. 21 B)",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "base_allowances": [
+            "CONTINGENZA"
+          ],
+          "settlement": "cash",
+          "include_individual": true,
+          "include_territorial": true,
+          "role": "armamento_ferroviario",
+          "worked_hours_only": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-edilizia-industria-2010-fillea",
+                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                "published_on": "2010-04-19",
+                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+              },
+              "page": "47, 55",
+              "section": "Art. 21 B Norme per gli addetti ai lavori dell'armamento ferroviario; Art. 33",
+              "quote": "Resta stabilito che all’operaio addetto ai lavori di armamento ferroviario – qualunque sia la natura del committente, pubblica o privata, e qualunque sia l’estensione del cantiere e/o l’ubicazione del posto di lavoro rispetto al Comune nel quale è stato assunto – è corrisposta una indennità di cantiere ferroviario del 15% da calcolarsi sugli elementi della retribuzione di cui al punto 3) dell’art. 24 per ogni ora di effettivo lavoro. La predetta indennità si intende comprensiva, in via convenzionale, delle spese di trasporto sostenute dall’operaio, del trattamento per il trasporto degli attrezzi qualora non siano consegnati sul posto di lavoro, nonché sostitutiva ed assorbente della diaria prevista dalle norme generali del presente articolo e dagli accordi integrativi territoriali [...] –– indennità di cantiere ferroviario di cui all’art. 21, lettera B)."
+            },
+            "transformation": "Operai holding the role 'armamento_ferroviario' (Employment.roles, stated for the months of the assignment): 15% of the Art. 24 point 3 elements (minimo with the superminimo, ex contingenza, indennità territoriale di settore; not the EDR nor the caposquadra maggiorazione) on the hours actually worked, the ordinary hours of PeriodFacts.ordinary_hours_worked and the overtime hours, not the paid festività. Paid wherever the site is, so not a trasferta amount: ordinary pay in the INPS and IRPEF bases and in the TFR base (Art. 33 names it), outside the 4.95% and the 18.5% (Art. 18: not on 'la diaria e le indennità di cui all’articolo 21'). It absorbs the Art. 21 A diaria (work_rules.travel_allowance absorbing_roles) and adds to the Art. 20 percentages, whose non-cumulation clause is of 'le percentuali di cui al presente articolo' only (maintainer decision of 2026-12-07, general criterion: worker-favourable reading). The verbale of 21 February 2025 (Allegato 5, PDF p. 21) keeps the 'Norme per gli addetti ai lavori dell’armamento ferroviario di cui alla lett. B) dell’art. 21' with the new national trasferta.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T23:00:00Z",
+              "effective_from": null,
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-07T23:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-07-ai-edilizia-ance-hardship"
+            }
+          }
         }
       ],
       "provenance": {
@@ -790,6 +883,291 @@
           "verified_by": "claude-opus-5-5",
           "verified_at": "2026-12-07T23:00:00Z",
           "review_id": "2026-12-07-ai-edilizia-ance-part-time"
+        }
+      },
+      "hardship": {
+        "items": [
+          {
+            "code": "pioggia_neve",
+            "description": "Lavori sotto la pioggia o neve oltre la prima mezz'ora, compresa (art. 20 A 1)",
+            "rate": "0.04",
+            "extra_rate": "0.05",
+            "cumulative": true
+          },
+          {
+            "code": "martelli_pneumatici",
+            "description": "Martelli pneumatici demolitori non montati su supporti (art. 20 A 2)",
+            "rate": "0.05"
+          },
+          {
+            "code": "palificazione_getti",
+            "description": "Palificazione o trivellazione sotto getti d'acqua o fango (art. 20 A 3)",
+            "rate": "0.05",
+            "extra_rate": "0.12"
+          },
+          {
+            "code": "sgombero_neve_ferrovia",
+            "description": "Sgombero della neve o del ghiaccio nell'armamento ferroviario (art. 20 A 4)",
+            "rate": "0.08",
+            "extra_rate": "0.15"
+          },
+          {
+            "code": "ponti_natanti",
+            "description": "Ponti a castello su natanti in mare, lago o fiume (art. 20 A 5)",
+            "rate": "0.08",
+            "extra_rate": "0.15"
+          },
+          {
+            "code": "scavo_cimiteri",
+            "description": "Scavo in cimiteri in contatto di tombe (art. 20 A 6)",
+            "rate": "0.08",
+            "extra_rate": "0.17"
+          },
+          {
+            "code": "pulizia_stampi",
+            "description": "Pulizia degli stampi metallici ad elevata temperatura nella prefabbricazione (art. 20 A 7)",
+            "rate": "0.10"
+          },
+          {
+            "code": "prefabbricazione_nebulizzazione",
+            "description": "Prefabbricazione con aria compressa o sostanze nocive nebulizzate (art. 20 A 8)",
+            "rate": "0.10"
+          },
+          {
+            "code": "stabilimenti_nocivi",
+            "description": "Stabilimenti con sostanze nocive, elevata temperatura o altri disagi (art. 20 A 9)",
+            "rate": "0.11",
+            "extra_rate": "0.17"
+          },
+          {
+            "code": "ponti_sospesi",
+            "description": "Ponti mobili a sospensione (art. 20 A 10)",
+            "rate": "0.12",
+            "extra_rate": "0.20"
+          },
+          {
+            "code": "scavo_oltre_3_50",
+            "description": "Scavo a sezione obbligata e ristretta oltre 3,50 m in effettivo disagio (art. 20 A 11)",
+            "rate": "0.13",
+            "extra_rate": "0.20"
+          },
+          {
+            "code": "piani_inclinati",
+            "description": "Piani inclinati con pendenza del 60% ed oltre (art. 20 A 12)",
+            "rate": "0.13",
+            "extra_rate": "0.22"
+          },
+          {
+            "code": "demolizione_pericolanti",
+            "description": "Demolizione di strutture pericolanti (art. 20 A 13)",
+            "rate": "0.16",
+            "extra_rate": "0.23"
+          },
+          {
+            "code": "lavori_in_acqua",
+            "description": "Lavori in acqua o melma oltre 12 cm (art. 20 A 14)",
+            "rate": "0.16",
+            "extra_rate": "0.28"
+          },
+          {
+            "code": "scale_aeree",
+            "description": "Scale aeree tipo Porta (art. 20 A 15)",
+            "rate": "0.17",
+            "extra_rate": "0.35"
+          },
+          {
+            "code": "camini_muratura",
+            "description": "Camini in muratura senza ponteggi esterni da 6 m (art. 20 A 16)",
+            "rate": "0.17",
+            "extra_rate": "0.35"
+          },
+          {
+            "code": "pozzi_3_50_10",
+            "description": "Pozzi a profondità da 3,50 a 10 m (art. 20 A 17)",
+            "rate": "0.19",
+            "extra_rate": "0.35"
+          },
+          {
+            "code": "fognature_galleria",
+            "description": "Fognature nuove in galleria (art. 20 A 18)",
+            "rate": "0.19",
+            "extra_rate": "0.35"
+          },
+          {
+            "code": "spurgo_pozzi_bianchi",
+            "description": "Spurgo di pozzi bianchi preesistenti oltre 3 m (art. 20 A 19)",
+            "rate": "0.20",
+            "extra_rate": "0.35"
+          },
+          {
+            "code": "fognature_preesistenti",
+            "description": "Riparazione e spurgo di fognature preesistenti (art. 20 A 20)",
+            "rate": "0.21",
+            "extra_rate": "0.40"
+          },
+          {
+            "code": "pozzi_oltre_10",
+            "description": "Pozzi a profondità oltre i 10 m (art. 20 A 21)",
+            "rate": "0.22",
+            "extra_rate": "0.40"
+          },
+          {
+            "code": "pozzi_neri",
+            "description": "Lavori in pozzi neri preesistenti (art. 20 A 22)",
+            "rate": "0.27",
+            "extra_rate": "0.55"
+          },
+          {
+            "code": "galleria_fronte",
+            "description": "Galleria: fronte di perforazione, avanzamento o allargamento, carico, riparazione straordinaria (art. 20 B a)",
+            "local_cap": "0.46",
+            "tfr_relevant": true
+          },
+          {
+            "code": "galleria_rivestimento",
+            "description": "Galleria: rivestimento, intonaco, rifinitura, opere sussidiarie, trasporti interni, consolidamento (art. 20 B b)",
+            "local_cap": "0.26",
+            "tfr_relevant": true
+          },
+          {
+            "code": "galleria_manutenzione",
+            "description": "Galleria: riparazione o manutenzione ordinaria, armamento, ristrutturazione di gallerie preesistenti (art. 20 B c)",
+            "local_cap": "0.18",
+            "tfr_relevant": true
+          },
+          {
+            "code": "galleria_eccezionale",
+            "description": "Galleria: ulteriore indennità di eccezionale disagio, fino al 20% o al 30% (art. 20 B)",
+            "local_cap": "0.30",
+            "cumulative": true,
+            "tfr_relevant": true
+          },
+          {
+            "code": "cassoni_fino_10",
+            "description": "Cassoni ad aria compressa da 0 a 10 m (art. 20 C a)",
+            "rate": "0.54",
+            "tfr_relevant": true
+          },
+          {
+            "code": "cassoni_10_16",
+            "description": "Cassoni ad aria compressa da oltre 10 a 16 m (art. 20 C b)",
+            "rate": "0.72",
+            "tfr_relevant": true
+          },
+          {
+            "code": "cassoni_16_22",
+            "description": "Cassoni ad aria compressa da oltre 16 a 22 m (art. 20 C c)",
+            "rate": "1.20",
+            "tfr_relevant": true
+          },
+          {
+            "code": "cassoni_oltre_22",
+            "description": "Cassoni ad aria compressa oltre 22 m (art. 20 C d)",
+            "rate": "1.80",
+            "tfr_relevant": true
+          },
+          {
+            "code": "natanti_fuori_porto",
+            "description": "Personale imbarcato su natanti che escono dal porto, indennità dei contratti regionali o provinciali (art. 20 D)",
+            "tfr_relevant": true
+          },
+          {
+            "code": "palombaro",
+            "description": "Palombari, lavori sotto acqua (art. 20 D)",
+            "rate": "1.00",
+            "tfr_relevant": true,
+            "dive_day": true
+          },
+          {
+            "code": "disagio_locale",
+            "description": "Disagio riconosciuto dalle Associazioni nazionali per situazioni locali, fino al 20% (art. 20, ultimo comma)",
+            "local_cap": "0.20",
+            "tfr_relevant": true
+          },
+          {
+            "code": "alta_montagna",
+            "description": "Lavori in alta montagna, indennità concordate localmente (art. 23)",
+            "cumulative": true,
+            "tfr_relevant": true
+          },
+          {
+            "code": "zona_malarica",
+            "description": "Lavori in zona malarica, indennità confermate (art. 23)",
+            "cumulative": true
+          }
+        ],
+        "base_allowances": [
+          "CONTINGENZA",
+          "its"
+        ],
+        "include_individual": true,
+        "extra_provinces": [
+          "IT-BO",
+          "IT-FE",
+          "IT-GE",
+          "IT-SP",
+          "IT-LE",
+          "IT-MO",
+          "IT-PR",
+          "IT-PC",
+          "IT-RA",
+          "IT-SV"
+        ],
+        "day_hours": "8",
+        "dive_hours": "1.5",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-edilizia-industria-2010-fillea",
+              "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+              "published_on": "2010-04-19",
+              "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+            },
+            "page": "40-44",
+            "section": "Art. 20 Indennità per lavori speciali disagiati; Art. 23",
+            "quote": "Agli operai che lavorano nelle condizioni di disagio in appresso elencate vanno corrisposte, in aggiunta alla retribuzione, le indennità percentuali sottoindicate da computarsi sugli elementi della retribuzione di cui al punto 3) dell’art. 24 [...] In situazione extra si trovano le seguenti province: Bologna, Ferrara, Genova, La Spezia, Lecce, Modena, Parma, Piacenza, Ravenna e Savona. [...] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili e, cioè, la maggiore assorbe la minore e vanno corrisposte, nonostante i mezzi protettivi forniti dall’impresa, ove necessario, soltanto per il tempo di effettiva prestazione d’opera [...] Nel caso di una sola immersione di durata inferiore ad un’ora e mezza, il trattamento di cui sopra sarà corrisposto nella misura di mezza giornata, pari a quattro ore."
+          },
+          "transformation": "Operai: for each block of hours the caller states (HardshipWorkEvent: hours and the conditions that held together), the hours times the Art. 24 point 3 hourly elements (minimo with the superminimo of the paga base di fatto, ex contingenza and the provincial indennità territoriale di settore over 173; not the EDR nor the caposquadra maggiorazione, which point 4 adds for Art. 17 and 18 only) times the highest share of the conditions, plus the rain or snow on top. The national column (Group A), or the extra one in the ten provinces in situazione extra, kept 'fino a nuove determinazioni delle Organizzazioni territoriali provinciali'. Group C by depth: 54, 72, 120, 180%. Palombari: 100% on the whole day (8 hours) when the dives last at least 1.5 hours in all or are spread over the day, on half a day (4 hours) for a single shorter dive. The gallerie (Group B, the maxima 46, 26 and 18% and the c.c.n.l. 3 dicembre 1969 rates of each circoscrizione until a new territorial determination), the further gallery indennità of up to 20 or 30%, the natanti fuori porto, the local disagio up to 20% and the Art. 23 alta montagna and zona malarica are set locally: the event states their share (local_rates), checked against the maximum the CCNL gives; an amount set in EUR is a BonusEvent. The further gallery indennità ('un’ulteriore indennità') and the Art. 23 indennità, outside the non-cumulation clause of Art. 20, add on top (maintainer decision of 2026-12-07, general criterion: worker-favourable reading). Not in the base of the 4.95%, the 18.5% or the festività (Art. 18: 'non va inoltre computata su: le indennità per lavori speciali disagiati, per lavori in alta montagna e in zona malarica').",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-07T23:00:00Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-07T23:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-07-ai-edilizia-ance-hardship"
+          }
+        },
+        "tfr_provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-edilizia-industria-2010-fillea",
+              "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+              "published_on": "2010-04-19",
+              "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+            },
+            "page": "55",
+            "section": "Art. 33 Trattamento di fine rapporto",
+            "quote": "–– indennità per lavori speciali disagiati di cui all’art. 20, lettere B), C), D) e dichiarazione a verbale; –– indennità per lavori in alta montagna; –– indennità di cantiere ferroviario di cui all’art. 21, lettera B)."
+          },
+          "transformation": "In the TFR base: Groups B, C and D, the local disagio of the last comma of Art. 20 (read as the 'dichiarazione a verbale', the reading favourable to the worker, maintainer decision of 2026-12-07) and the alta montagna; not Group A, rain or snow included, nor the zona malarica. The share that absorbs the others carries the TFR rule of its own condition.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-07T23:00:00Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-07T23:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-07-ai-edilizia-ance-hardship"
+          }
         }
       }
     },
@@ -2148,7 +2526,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "3ef5e5369c6d94ff2d2c0fe1bfa149211fd2088ac5c1e2cf657698ced5677172",
+    "source_hash": "345769dc76844bd8939561c6b9924dd10afdd42916e6f1718bad5932b12497e8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3314,7 +3692,7 @@
               "section": "Art. 21 Trasferta (operai); Art. 33",
               "quote": "L’operaio in servizio, comandato a prestare la propria opera in un cantiere diverso da quello per il quale è stato assunto e situato oltre i limiti territoriali stabiliti dall’accordo locale di cui all’art. 38 ha diritto a percepire una diaria del 10% da calcolarsi sugli elementi della retribuzione di cui al punto 3) dell’art. 24, oltre al rimborso delle spese di viaggio. [...] In caso di pernottamento in luogo, l’operaio non ha diritto alla diaria [...] esclusivamente dai seguenti elementi"
             },
-            "transformation": "Operai: 10% of the Art. 24 point 3 elements (minimo, ex contingenza, indennità territoriale; not the EDR) over 173 for each hour worked on a day of trasferta without an overnight stay (TravelAllowanceEvent.worked_hours), nothing on a day with one, the board and lodging refunded; the greater local percentages and the provincial kilometric rules are stated by the caller. The text says 'diaria del 10%' of hourly elements without the unit: each hour worked, as for the other edilizia CCNLs (maintainer decision of 2026-12-07, general criterion: worker-favourable reading). Not in the TFR base, which Art. 33 lists 'esclusivamente'.",
+            "transformation": "Operai: 10% of the Art. 24 point 3 elements (minimo, ex contingenza, indennità territoriale; not the EDR) over 173 for each hour worked on a day of trasferta without an overnight stay (TravelAllowanceEvent.worked_hours), nothing on a day with one, the board and lodging refunded; the greater local percentages and the provincial kilometric rules are stated by the caller. The text says 'diaria del 10%' of hourly elements without the unit: each hour worked, as for the other edilizia CCNLs (maintainer decision of 2026-12-07, general criterion: worker-favourable reading). Not in the TFR base, which Art. 33 lists 'esclusivamente'. An operaio holding the role 'armamento_ferroviario' is paid no diaria: the Art. 21 B indennità di cantiere ferroviario (parameters.hourly_pay.percentages CANTIERE_FERROVIARIO) is 'sostitutiva ed assorbente della diaria'; the board and lodging of a requested overnight stay stay a refund.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -3325,7 +3703,10 @@
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-travel"
             }
-          }
+          },
+          "absorbing_roles": [
+            "armamento_ferroviario"
+          ]
         }
       },
       "provenance": {
@@ -4350,6 +4731,67 @@
         "checked": [
           "parameters.hourly_pay",
           "work_rules.time_supplements.overtime_bands",
+          "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-edilizia-ance-hardship",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The hardship percentages (Art. 20, Art. 23), the indennità di cantiere ferroviario (Art. 21 B) and their TFR incidence (Art. 33) against the FILLEA text of 2010 (text layer) and the verbale of 21 February 2025 (scanned, p. 21 read on the image); the Modena accrual split.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/20250221_Verbale_accordo_rinnovo_CCNL_firmato.pdf",
+            "sha256": "0b7cb19806ab34c07589282ce8b01a41905d2a79b885203ebf3dc04a47228554"
+          }
+        ],
+        "findings": [
+          "The Art. 20 percentages were not paid: each block of hours the caller states is paid the highest share of its conditions, national or extra column by province, plus the rain or snow, in the TFR base for Groups B, C and D.",
+          "The 15% of the railway track workers was not paid and their diaria was due: the role pays it on the hours worked and absorbs the diaria.",
+          "Modena keeps the national 18.5% and 4.95%: no signed provincial agreement splits them."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.hourly_pay.hardship",
+          "parameters.hourly_pay.percentages",
+          "work_rules.travel_allowance",
+          "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-edilizia-ance-sanedil",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Sanedil (verbale 18 luglio 2018, scanned, pp. 10-11 read on the image; verbale 21 February 2025, p. 23) and the INPS solidarity on it (Assimpredil ANCE minimali INPS 2026, p. 2, text layer); the Cassa Edile contributions left to the caller.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/GIORGI/Dipartimento_Edilizia/Verbale_Accordo_18.07.2018.pdf",
+            "sha256": "ca9d30d725ee684ee35c906a5fb6a00b8a9daed618a431f16b6aeea3c93645df"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/20250221_Verbale_accordo_rinnovo_CCNL_firmato.pdf",
+            "sha256": "0b7cb19806ab34c07589282ce8b01a41905d2a79b885203ebf3dc04a47228554"
+          },
+          {
+            "url": "https://portale.assimpredilance.it/uploads/allegati/misug20260219_106_019_minimali_di_retribuzione_inps_2026_allegato_1_6997426c09ebe.pdf",
+            "sha256": "83508e4e61d305be578ecb224a00bdf4f7628214578999a02d4763d93f58756f"
+          }
+        ],
+        "findings": [
+          "Sanedil was not posted: 0.60% on at least 120 hours, with the 10% INPS solidarity, paid by default with a notice.",
+          "The Cassa Edile contributions with no stated base are stated through a BilateralFundEvent; the 15% INPS treatment of the Cassa Edile sums stays a limitation, its base unsourced."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds",
           "coverage.notes"
         ]
       }

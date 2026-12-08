@@ -7,6 +7,7 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.hourly.base import hourly_elements
 from ccnl_engine.compensation.hourly.services import run_percentages
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
 from ccnl_engine.employment.fixed_term.inputs import FixedTerm
@@ -79,11 +80,14 @@ def excluded(fund: ContractualFund, ctx: RunContext) -> bool:
     return ends_within(start, end, months)
 
 
-def fund_rate_base(ctx: RunContext, fund: ContractualFund) -> Decimal:
+def fund_rate_base(ctx: RunContext, fund: ContractualFund, *, ratei: bool) -> Decimal:
     """Return the pay a rate of ``fund`` is read on.
 
     ``minimum``: the paid minimo and the allowances the fund names in
-    ``rate_allowances``.  ``monthly_pay``: the whole cash pay of the run,
+    ``rate_allowances``, with the ratei of the extra months a termination
+    settles for the shares (``ratei``) of a fund due on them, on at least
+    ``minimum_hours`` of a worker paid by the hour.  ``monthly_pay``: the
+    whole cash pay of the run,
     seniority, every cash allowance and the percentages a worker paid by
     the hour earns on the hours (Operai agricoli art. 7: EBAN on the
     "retribuzione imponibile ai fini previdenziali", which holds the terzo
@@ -97,7 +101,35 @@ def fund_rate_base(ctx: RunContext, fund: ContractualFund) -> Decimal:
         hourly = sum((p.amount for p in run_percentages(ctx)), Decimal(0))
         return chain.base + chain.seniority + chain.allowances_total + hourly
     named = (v for a, v in chain.allowances if a.code in fund.rate_allowances)
-    return chain.base + sum(named, Decimal(0))
+    base = chain.base + sum(named, Decimal(0))
+    if ratei and fund.extra_months and ctx.settlements:
+        # The ratei of the extra months settled at termination bear the rate
+        # as the extra-month runs of the same ratei would.
+        shares = (s.max_fraction * s.months * s.scale for s in ctx.settlements)
+        base += base * sum(shares, Decimal(0)) / 12
+    floor, basis = fund.minimum_hours, ctx.proration.hourly
+    if floor is None or basis is None or basis.hours is None:
+        return base
+    if basis.hours + (basis.holiday_hours or Decimal(0)) >= floor:
+        return base
+    return _hourly_base(ctx, fund) * floor
+
+
+def _hourly_base(ctx: RunContext, fund: ContractualFund) -> Decimal:
+    """Return the full-time hourly base of the elements a rate is read on.
+
+    Returns:
+        The minimo and the ``rate_allowances`` of the full-time chain over
+        the hourly divisor, plus the hourly rate of a named allowance paid
+        by the hour (the provincial indennità territoriale di settore).
+    """
+    day = ctx.contract.tctx.competence
+    full, codes = ctx.full_time_chain, fund.rate_allowances
+    monthly = full.base + sum(
+        (v for a, v in full.allowances if a.code in codes), Decimal(0)
+    )
+    divisor = ctx.contract.ccnl.parameters.hourly_divisor.value_at(day)
+    return monthly / divisor + hourly_elements(full, day, lambda a: a.code in codes)
 
 
 def _opted_in(fund: ContractualFund, ctx: RunContext) -> bool | None:

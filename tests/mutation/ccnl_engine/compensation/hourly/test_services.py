@@ -125,16 +125,19 @@ def test_cassa_edile_is_withheld_net_of_contributions_and_taxes() -> None:
 def test_employer_cost_keeps_the_accrual() -> None:
     """The employer pays the 18.5% to the worker's account at the Cassa.
 
-    Beside the gross: INPS, TFR and the Prevedi 0.0685 x 173 -> 12.
+    Beside the gross: INPS, TFR, the Prevedi 0.0685 x 173 -> 12 and
+    Sanedil, 0.60% of (1,067.36 + 512.87 + 10.33) = 9.54.
     """
     result = _january(Decimal(173))
 
     assert _account(result, "pension_fund_employer") == Decimal(12)
+    assert _account(result, "bilateral_fund_employer") == Decimal("9.54")
     assert result.period_employer_cost == (
         result.period_gross
         + _account(result, "employer_contributions")
         + _account(result, "tfr_accrual")
         + _account(result, "pension_fund_employer")
+        + _account(result, "bilateral_fund_employer")
     )
 
 

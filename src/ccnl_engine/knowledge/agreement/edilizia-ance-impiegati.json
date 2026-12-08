@@ -778,6 +778,59 @@
         }
       }
     },
+    "health_funds": [
+      {
+        "code": "sanedil",
+        "description": "Sanedil, fondo nazionale di assistenza sanitaria integrativa del settore edile: impiegati (verbale 18 luglio 2018)",
+        "rate_allowances": [
+          "CONTINGENZA",
+          "EDR",
+          "premio_produzione"
+        ],
+        "employer": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-10-01",
+                "valid_until": null,
+                "value": "0.0026"
+              }
+            ]
+          }
+        },
+        "extra_months": true,
+        "solidarity_rate": "0.10",
+        "default_paid": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "verbale-accordo-edilizia-2018-07-18-fillea",
+              "title": "Verbale di accordo del 18 luglio 2018 di rinnovo del CCNL edilizia industria e cooperative, Allegato 1 Protocollo per il rilancio del settore (FILLEA CGIL)",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/GIORGI/Dipartimento_Edilizia/Verbale_Accordo_18.07.2018.pdf",
+              "published_on": "2018-07-18",
+              "sha256": "ca9d30d725ee684ee35c906a5fb6a00b8a9daed618a431f16b6aeea3c93645df"
+            },
+            "page": "11",
+            "section": "Allegato 1, Fondo Sanitario",
+            "quote": "Per gli impiegati, la contribuzione è fissata nello 0,26% sulle seguenti voci retributive: minimo; contingenza; edr; premio di produzione; da versarsi dal 1° ottobre 2018. Le imprese potranno, a loro discrezione, versare detta contribuzione afferente gli impiegati o tramite Casse Edili o direttamente al Fondo sanitario."
+          },
+          "transformation": "Employer share 0.26% of the minimo, the ex contingenza, the EDR and the provincial premio di produzione of the run, on the tredicesima and the quattordicesima too, which pay the same elements (maintainer decision of 2026-12-07, general criterion: worker-favourable reading, the accord names the elements and no number of payments). No worker share. INPS solidarity 10% on the employer share (L. 166/1991 art. 9-bis, Sanedil named by Assimpredil ANCE). Paid by default with a non-blocking notice, and left out when the employer states EmployerProfile.contractual_funds without it, by the general criterion of 2026-12-06.",
+          "note": "Scanned document, quotes read on the page image (PDF pp. 10-11). Current rate: verbale of 21 February 2025, PDF p. 23, 'Sanedil (0,60%) (aliquota fissata da CCNL)' (https://ance.it/wp-content/uploads/allegati/20250221_Verbale_accordo_rinnovo_CCNL_firmato.pdf, sha256 0b7cb19806ab34c07589282ce8b01a41905d2a79b885203ebf3dc04a47228554, scanned). Solidarity: Assimpredil ANCE, minimali di retribuzione INPS 2026, allegato 1, PDF p. 2: 'Le imprese sono altresì tenute a versare all'INPS un contributo di solidarietà del 10% sui contributi e sulle somme a carico del datore di lavoro [...] a Casse, Gestioni, Fondi previsti da contratti collettivi [...] quali, ad esempio, il SANEDIL (articolo 9-bis, commi 1 e 2, L. n. 166/1991)' (https://portale.assimpredilance.it/uploads/allegati/misug20260219_106_019_minimali_di_retribuzione_inps_2026_allegato_1_6997426c09ebe.pdf, sha256 83508e4e61d305be578ecb224a00bdf4f7628214578999a02d4763d93f58756f).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-07T23:30:00Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-07T23:30:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-07-ai-edilizia-ance-sanedil"
+          }
+        }
+      }
+    ],
     "territorial_conditions": [
       {
         "code": "evr",
@@ -4848,7 +4901,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "0311f72c9c029d72fc05c1dd04011cc99caeb3ed4ad4146fab9d6622fa1aa5e0",
+    "source_hash": "f562239ebdba9e048b6b6305ef167b4e1b3991e0bd8fc825124d7e2b8f0b8d7f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6582,6 +6635,31 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.time_supplements.hourly_base_excluded"
+        ]
+      },
+      {
+        "id": "2026-12-07-ai-edilizia-ance-impiegati-sanedil",
+        "date": "2026-12-07",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Sanedil of the impiegati (verbale 18 luglio 2018, scanned, p. 11 read on the image) and the INPS solidarity on it (Assimpredil ANCE minimali INPS 2026, p. 2, text layer).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/GIORGI/Dipartimento_Edilizia/Verbale_Accordo_18.07.2018.pdf",
+            "sha256": "ca9d30d725ee684ee35c906a5fb6a00b8a9daed618a431f16b6aeea3c93645df"
+          },
+          {
+            "url": "https://portale.assimpredilance.it/uploads/allegati/misug20260219_106_019_minimali_di_retribuzione_inps_2026_allegato_1_6997426c09ebe.pdf",
+            "sha256": "83508e4e61d305be578ecb224a00bdf4f7628214578999a02d4763d93f58756f"
+          }
+        ],
+        "findings": [
+          "Sanedil was not posted: 0.26% of minimo, contingenza, EDR and premio di produzione, on the extra months too, with the 10% INPS solidarity, paid by default with a notice."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds"
         ]
       }
     ],

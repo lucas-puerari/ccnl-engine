@@ -87,6 +87,7 @@ class HourlyTerms:
         full_time_weekly_hours: Full-time week of the employment, when
             stated.
         part_time: Whether the employment is part time.
+        work_province: ISO 3166-2:IT province of work, when stated.
         ruleset: Ruleset identifier of the CCNL.
         version: Ruleset version.
     """
@@ -97,6 +98,7 @@ class HourlyTerms:
     roles: frozenset[str] | None = None
     full_time_weekly_hours: Decimal | None = None
     part_time: bool = False
+    work_province: str | None = None
     ruleset: str = "ccnl"
     version: str = "none"
 
