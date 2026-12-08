@@ -1274,7 +1274,7 @@
               "section": "Art. 12 c. 6",
               "quote": "Le somme versate alle casse edili per ferie, gratifica natalizia e riposi annui sono soggette a contribuzione di previdenza e assistenza per il loro intero ammontare. Le somme a carico del datore di lavoro e del lavoratore versate alle predette casse ad altro titolo sono soggette a contribuzione di previdenza e assistenza nella misura pari al 15 per cento del loro ammontare."
             },
-            "transformation": "15% of the sums the employer and the worker pay to the Cassa Edile 'ad altro titolo' enters the INPS base of the operaio, on which the ordinary INPS rates of both apply: not a contribution of 15%. The accrual for ferie, gratifica natalizia and riposi annui (the 18.5% of Art. 18 and Allegato D) is already a gross earning in the INPS base in full. Read literally (maintainer decision of 2026-12-08, general criterion: statutory INPS derivation): every fund rate of the provincial edilizia-industria table (the Cassa Edile contribution, APE, scuola and formazione, CPT and sicurezza, prepensionamenti, mutualizzazione Prevedi, RLST, vestiario and the other provincial funds) and every BilateralFundEvent of the run (the Cassa Edile contributions the caller states) is a sum paid to the Cassa Edile; Sanedil (parameters.health_funds) is not, and keeps its 10% solidarity of L. 166/1991 art. 9-bis. Text in force from 1 January 1998 (Normattiva).",
+            "transformation": "15% of the sums the employer and the worker pay to the Cassa Edile 'ad altro titolo' enters the INPS base of the operaio, on which the ordinary INPS rates of both apply: not a contribution of 15%. The accrual for ferie, gratifica natalizia and riposi annui (the 18.5% of Art. 18 and Allegato D) is already a gross earning in the INPS base in full. Read literally (maintainer decision of 2026-12-08, general criterion: statutory INPS derivation): every fund rate of the provincial edilizia-industria table (the Cassa Edile contribution, APE, scuola and formazione, CPT and sicurezza, prepensionamenti, mutualizzazione Prevedi, RLST, vestiario and the other provincial funds) and every BilateralFundEvent of the run (the Cassa Edile contributions the caller states) is a sum paid to the Cassa Edile, unless the provincial element states its own share or the event is stated with in_cassa_edile_share false (user decision of 2026-12-08: each Cassa Edile's own document governs its 15%); Sanedil (parameters.health_funds) is not, and keeps its 10% solidarity of L. 166/1991 art. 9-bis. Text in force from 1 January 1998 (Normattiva).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -2549,7 +2549,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "b2758cf6a4a0b2db3085a5dfd7195a25a05b0b4e1166e75161c9992115ef4e18",
+    "source_hash": "0a1c5243171aa1cda3a5b5cfe5b979eb816f95b9734d4476c29a71e308bc4a4c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
