@@ -167,10 +167,7 @@ _CONFAPI_OWED = frozenset({"contractual_funds"})
 #: scenarios state no work province, so the run leaves them out too and
 #: names the missing fact, owed like an open limitation.
 _EDILIZIA_IMPIEGATI_OWED = frozenset({"work_province"})
-_EDIL_OWED = frozenset({
-    f"{_EDIL}/cassa_edile_contribution_partial",
-    "work_province",
-})
+_EDIL_OWED = frozenset({"work_province"})
 
 SCENARIOS = {
     "industria-year": Scenario(

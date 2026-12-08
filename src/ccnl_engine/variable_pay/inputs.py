@@ -131,7 +131,10 @@ class BilateralFundEvent:
 
     Both employee and employer portions are expressed as gross amounts.
     The employee portion reduces net pay; the employer portion increases
-    employer cost.
+    employer cost.  Under a CCNL with a Cassa Edile
+    (``CCNLParameters.cassa_edile_inps_base_share``) the contribution is a
+    sum paid to the Cassa: that share of both portions joins the INPS base
+    (L. 153/1969 art. 12 c. 6: 15%).
 
     Attributes:
         event_date: Date the contribution is attributed to.

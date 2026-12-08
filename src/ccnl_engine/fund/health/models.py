@@ -21,7 +21,35 @@ from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.inputs import FixedTerm, Permanent
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
-__all__ = ["ContractualFund", "FundAmount"]
+__all__ = [
+    "ContractualFund",
+    "FundAmount",
+    "cassa_edile_share",
+    "check_share",
+]
+
+
+def check_share(series: TimeSeries | None) -> None:
+    """Reject a share of the INPS base outside 0 and 1.
+
+    Raises:
+        ValueError: When a period of ``series`` has a value below 0 or above 1.
+    """
+    if series is None:
+        return
+    for period in series.periods:
+        if period.value is not None and not 0 <= period.value <= 1:
+            msg = f"an INPS base share is within 0 and 1, not {period.value}"
+            raise ValueError(msg)
+
+
+def cassa_edile_share(series: TimeSeries | None, day: date) -> Decimal:
+    """Return the share of the Cassa Edile sums in the INPS base on ``day``.
+
+    Returns:
+        Zero without a series (no Cassa Edile), else its value on ``day``.
+    """
+    return Decimal(0) if series is None else series.value_at(day)
 
 
 class FundAmount(BaseModel):
@@ -99,6 +127,9 @@ class ContractualFund(BaseModel):
         extra_months: Whether the shares are due on the extra months too.
         employee_deductible: Whether the worker share leaves the IRPEF base
             (a health fund of TUIR art. 51 c. 2 lett. a).
+        inps_base_share: Share of the employer and worker shares that enters
+            the INPS base of the worker (a Cassa Edile fund, L. 153/1969
+            art. 12 c. 6: 15%); zero for none.
         solidarity_rate: INPS solidarity contribution the employer owes on
             its share (10% for a health fund, L. 166/1991 art. 9-bis).
         default_paid: Whether the fund is paid when the employer states no
@@ -174,6 +205,7 @@ class ContractualFund(BaseModel):
     reduced_employee: FundAmount | None = None
     extra_months: bool = False
     employee_deductible: bool = False
+    inps_base_share: Decimal = Field(default=Decimal(0), ge=0, le=1)
     solidarity_rate: Decimal = Field(default=Decimal(0), ge=0, lt=1)
     default_paid: bool = False
     minimum_hours: Decimal | None = Field(default=None, gt=0)

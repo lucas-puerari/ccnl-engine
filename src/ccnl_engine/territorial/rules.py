@@ -19,6 +19,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING, Literal
 
 from ccnl_engine.errors import DataIntegrityError
+from ccnl_engine.fund.health.models import cassa_edile_share
 from ccnl_engine.territorial.element.rules import (
     allowance_of,
     daily_of,
@@ -107,7 +108,8 @@ def with_territorial_elements(
     shares of its allowances the employer states owed, by code
     (``EmployerProfile.territorial_shares``): an allowance at a share of
     zero is not owed and left out, whatever its value on the day; a fund
-    rate takes no share.
+    rate takes no share, and the share of the Cassa Edile sums in the INPS
+    base of the CCNL (``cassa_edile_inps_base_share``).
 
     Returns:
         The outcome: ``ccnl`` unchanged and no gap when the CCNL has no
@@ -126,6 +128,7 @@ def with_territorial_elements(
     table = table_for(tables, province)
     if table is None:
         return _without_table(ccnl)
+    inps_share = cassa_edile_share(ccnl.parameters.cassa_edile_inps_base_share, day)
     allowances: list[Allowance] = []
     daily: list[DailyPresenceAllowance] = []
     funds: list[ContractualFund] = []
@@ -138,7 +141,7 @@ def with_territorial_elements(
         if not priced:
             unpriced.append(element.code)
         elif element.kind == "fund_rate":
-            funds.append(fund_of(element, series))
+            funds.append(fund_of(element, series, inps_share))
         elif element.kind == "daily_allowance":
             daily.append(daily_of(element, shared(series, share)))
         else:

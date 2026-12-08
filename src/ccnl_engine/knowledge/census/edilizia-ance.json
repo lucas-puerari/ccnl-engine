@@ -1,22 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "edilizia-ance",
-  "requirements": [
-    {
-      "id": "cassa_edile_contribution_partial",
-      "institute": "bilateral_funds",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = owed",
-      "rule": "The INPS treatment of the Cassa Edile contributions of the provincial tables is not modelled. The trade press (fiscoetasse, 25 January 2019, summarising a CNCE letter) reports an 'assoggettamento a contribuzione nella misura del 15% delle somme versate alla Cassa edile dal datore di lavoro e dal lavoratore'; L. 166/1991 art. 9-bis c. 2, as summarised by INPS, sets a 10% solidarity contribution of the employer on the sums paid to funds for the workers' benefit other than pension ones, and Assimpredil ANCE names only Sanedil among them. No INPS circular or primary text read states whether the 15% is a contribution on the sums or their share of the INPS base, nor which provincial funds it or the 10% covers. Employer cost (and, as a base, the INPS of the worker): about 0.1 to 0.6% of the pay by the reading.",
-      "calculation": "ccnl/edilizia-ance:coverage.notes",
-      "state": "absent",
-      "remediation": "Read the INPS circular or the statute on the 15% of the Cassa Edile sums; model it as a contribution on the fund rates of the tables (or their share in the INPS base) once its base and the funds it covers are sourced.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "edilizia-ance/cassa_edile_contribution_partial"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }

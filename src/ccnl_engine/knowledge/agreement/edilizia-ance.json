@@ -177,20 +177,9 @@
         "text": "CASSA EDILE CONTRIBUTIONS BEYOND THE TABLES (maintainer decision of 2026-12-07). Modelled: Sanedil, the national health fund (verbale 18 luglio 2018, Allegato 1, PDF p. 10; rate confirmed by the verbale of 21 February 2025, p. 23), 0.60% of the minimo, ex contingenza, EDR and indennità territoriale on at least 120 hours, all employer, with the INPS solidarity contribution of 10% on it (L. 166/1991 art. 9-bis; Assimpredil ANCE, minimali INPS 2026, p. 2, names Sanedil), paid by default with a non-blocking notice (parameters.health_funds). Stated by the caller through a BilateralFundEvent of the month, because no signed document read states their base or their condition is a fact of the firm: the quote di adesione contrattuale, national and territorial (on the whole gross in Alessandria); the RLST contributions owed only by a firm without an internal RLS (Roma, Napoli, Modena; Genova 0.23% for up to 15 employees), since a share of the employer cannot zero a fund rate; the Milano APE by requisiti A or B and the fondo sicurezza capped at 1,500 EUR a year; the reduced Torino oneri mutualizzati of a compliant firm; every contribution of Modena, Verona, Venezia, Bergamo, Catania, Cagliari, Perugia, Varese, Reggio Emilia, Parma and Udine (no base for the Cassa Edile funds), of Ancona (a 'massa salariale' not defined) and of Bologna (more than one Cassa Edile); the Salerno funds but the Gestione; the Lecce fondo prepensionamenti and FTS; the reductions of the quota for association members of Vicenza and Padova (the table posts the full quota, the member states the difference). Missing gaps the run names unpriced: the Lecce APE of October to December 2025 and the Palermo rates of April to August 2026. Read through the closest input (general criterion of 2026-12-06 on rare cases): the contribution on the superminimo of the 'paga base di fatto' (left out of the table bases, stated with a BilateralFundEvent), the APE minimum of 160 hours (Torino and Brescia 45, Bari 36, Catania 30 EUR a month: the employer states the difference with a BilateralFundEvent in a short month), the rounding of the base to the euro of Alessandria, and the fondo incentivo all'occupazione of Genova, Brescia and Como to December 2025 on the hours worked only (the table reads the base of the run; the employer states the difference of the festività hours with a BilateralFundEvent). The Rovigo Assistedil contributions use the base of the C.E.I.V. table and the Como funds the base the Cassa states for the accantonamento and 'gli altri contributi' (paga base, contingenza, ITS, EDR)."
       },
       {
-        "kind": "simplification",
+        "kind": "info",
         "capability": "bilateral_funds",
-        "monetary_impact": "yes",
-        "text": "The INPS treatment of the Cassa Edile contributions of the provincial tables is not modelled. The trade press (fiscoetasse, 25 January 2019, summarising a CNCE letter) reports an 'assoggettamento a contribuzione nella misura del 15% delle somme versate alla Cassa edile dal datore di lavoro e dal lavoratore'; L. 166/1991 art. 9-bis c. 2, as summarised by INPS, sets a 10% solidarity contribution of the employer on the sums paid to funds for the workers' benefit other than pension ones, and Assimpredil ANCE names only Sanedil among them. No INPS circular or primary text read states whether the 15% is a contribution on the sums or their share of the INPS base, nor which provincial funds it or the 10% covers. Employer cost (and, as a base, the INPS of the worker): about 0.1 to 0.6% of the pay by the reading.",
-        "limitation": {
-          "variant": "cassa_edile_contribution_partial",
-          "applies_when": {
-            "trigger": "owed"
-          },
-          "totals": [
-            "employer_cost"
-          ],
-          "remediation": "Read the INPS circular or the statute on the 15% of the Cassa Edile sums; model it as a contribution on the fund rates of the tables (or their share in the INPS base) once its base and the funds it covers are sourced."
-        }
+        "text": "CASSA EDILE SUMS IN THE INPS BASE (L. 153/1969 art. 12 c. 6, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1969-04-30;153, Normattiva HTML, sha256 d740720b62ce6a0dffe40f59b044a13a6f3516040cfe532e81436200cad84ca2: 'Le somme a carico del datore di lavoro e del lavoratore versate alle predette casse ad altro titolo sono soggette a contribuzione di previdenza e assistenza nella misura pari al 15 per cento del loro ammontare'): the 15% is the share of the sums that enters the INPS base (imponibile previdenziale) of the operaio, on which the ordinary employer and worker INPS rates apply, not a contribution rate (parameters.cassa_edile_inps_base_share). The accrual for ferie, gratifica natalizia and riposi annui (18.5%, Art. 18 and Allegato D), which the same comma puts in the base 'per il loro intero ammontare', is a gross earning already in the INPS base in full, on worked hours and on absence days alike. Maintainer decision of 2026-12-08 (general criterion: statutory INPS derivation), on the literal reading of the statute: 15% of the employer and worker shares of every fund rate of the provincial table (the Cassa Edile contribution, APE, scuola and formazione, CPT and sicurezza, prepensionamenti, mutualizzazione Prevedi, RLST, vestiario, giovani imprenditori, qualificazione del settore and the other funds the Cassa collects) and of every BilateralFundEvent of the run (the Cassa Edile contributions the caller states, quote di adesione contrattuale among them) joins the INPS base, rounded to the cent on the total of the table funds and on each event; the classification of scuola/Formedil, CPT, prepensionamenti, mutualizzazione and quote associative as sums paid to the Cassa is not confirmed by a primary source, and the CNCE letter of January 2019 the trade press summarises was unreachable (the CNCE archive domino.cnce.it did not answer). Sanedil is a fund outside the Cassa Edile: no 15%, only its 10% solidarity of L. 166/1991 art. 9-bis c. 2 (parameters.health_funds). The 15% enters neither the IRPEF nor the TFR base; the IRPEF base falls by the worker INPS on it."
       },
       {
         "kind": "info",
@@ -1265,7 +1254,41 @@
     ],
     "site_meal_codes": [
       "mensa"
-    ]
+    ],
+    "cassa_edile_inps_base_share": {
+      "periods": [
+        {
+          "valid_from": "1998-01-01",
+          "valid_until": null,
+          "value": "0.15",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "l-153-1969-art12",
+                "title": "L. 30 aprile 1969 n. 153, art. 12 (testo in vigore dal 1 gennaio 1998)",
+                "kind": "legge",
+                "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1969-04-30;153",
+                "sha256": "d740720b62ce6a0dffe40f59b044a13a6f3516040cfe532e81436200cad84ca2"
+              },
+              "section": "Art. 12 c. 6",
+              "quote": "Le somme versate alle casse edili per ferie, gratifica natalizia e riposi annui sono soggette a contribuzione di previdenza e assistenza per il loro intero ammontare. Le somme a carico del datore di lavoro e del lavoratore versate alle predette casse ad altro titolo sono soggette a contribuzione di previdenza e assistenza nella misura pari al 15 per cento del loro ammontare."
+            },
+            "transformation": "15% of the sums the employer and the worker pay to the Cassa Edile 'ad altro titolo' enters the INPS base of the operaio, on which the ordinary INPS rates of both apply: not a contribution of 15%. The accrual for ferie, gratifica natalizia and riposi annui (the 18.5% of Art. 18 and Allegato D) is already a gross earning in the INPS base in full. Read literally (maintainer decision of 2026-12-08, general criterion: statutory INPS derivation): every fund rate of the provincial edilizia-industria table (the Cassa Edile contribution, APE, scuola and formazione, CPT and sicurezza, prepensionamenti, mutualizzazione Prevedi, RLST, vestiario and the other provincial funds) and every BilateralFundEvent of the run (the Cassa Edile contributions the caller states) is a sum paid to the Cassa Edile; Sanedil (parameters.health_funds) is not, and keeps its 10% solidarity of L. 166/1991 art. 9-bis. Text in force from 1 January 1998 (Normattiva).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-08T12:00:00Z",
+              "effective_from": "1998-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-08T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-08-ai-edilizia-ance-cassa-inps-base"
+            }
+          }
+        }
+      ]
+    }
   },
   "levels": [
     {
@@ -2526,7 +2549,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "345769dc76844bd8939561c6b9924dd10afdd42916e6f1718bad5932b12497e8",
+    "source_hash": "fff9795beb76486935110e8c1d685b1550c596830548425d901c3d3d24f0b43b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4792,6 +4815,39 @@
         "independence": "separate_model",
         "checked": [
           "parameters.health_funds",
+          "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-08-ai-edilizia-ance-cassa-inps-base",
+        "date": "2026-12-08",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The INPS treatment of the sums paid to the Cassa Edile (L. 153/1969 art. 12 c. 6, Normattiva HTML of the article in force from 1 January 1998, sha256 checked; the sentence located verbatim in the text of the page) and the separate 10% solidarity on Sanedil (L. 166/1991 art. 9-bis c. 2).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1969-04-30;153",
+            "sha256": "d740720b62ce6a0dffe40f59b044a13a6f3516040cfe532e81436200cad84ca2"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:1991-03-29;103",
+            "sha256": "9b97d81013797d628c31cd12debe70c7e39462f07c63717b6a85b26d0c026882"
+          },
+          {
+            "url": "https://portale.assimpredilance.it/uploads/allegati/misug20260219_106_019_minimali_di_retribuzione_inps_2026_allegato_1_6997426c09ebe.pdf",
+            "sha256": "83508e4e61d305be578ecb224a00bdf4f7628214578999a02d4763d93f58756f"
+          }
+        ],
+        "findings": [
+          "The 15% of the trade press is the share of the Cassa Edile sums other than the accrual that enters the INPS base, not a contribution of 15%: the INPS base of the operaio was missing 15% of the employer and worker shares of the provincial funds and of the caller's BilateralFundEvent; now added (parameters.cassa_edile_inps_base_share).",
+          "The 18.5% accrual for ferie and gratifica is in the INPS base in full, as the statute requires.",
+          "Sanedil stays outside the 15%, with its 10% solidarity only; the classification of the single provincial funds rests on the literal reading (maintainer decision of 2026-12-08); the CNCE letter of January 2019 was unreachable.",
+          "cassa_edile_contribution_partial closed."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.cassa_edile_inps_base_share",
           "coverage.notes"
         ]
       }

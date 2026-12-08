@@ -19,7 +19,7 @@ shown for reference only, and
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 
-**Complete: 132/136 CCNLs**; complete except declared residuals: 3. Bundle: 0 weak rules, 1 open limitations (1 with a monetary impact), 5 declared residuals.
+**Complete: 133/136 CCNLs**; complete except declared residuals: 3. Bundle: 0 weak rules, 0 open limitations (0 with a monetary impact), 5 declared residuals.
 
 ## Declared window
 
@@ -121,7 +121,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [dirigenza-sanitaria-medico-veterinaria-aran](../contracts/dirigenza-sanitaria-medico-veterinaria-aran.md) | `dirigenza-pubblica` | exploratory | 2024-12-31 | 0 rows | complete; 3 limitations awaiting publication |
 | [distribuzione-cooperativa-ancc](../contracts/distribuzione-cooperativa-ancc.md) | `commercio` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [dmo-federdistribuzione](../contracts/dmo-federdistribuzione.md) | `commercio` | reviewed | — | 0 rows | complete; 3 limitations awaiting publication |
-| [edilizia-ance](../contracts/edilizia-ance.md) | `edilizia` | reviewed | — | 1 rows | 1 open requirement; 1 monetary limitation |
+| [edilizia-ance](../contracts/edilizia-ance.md) | `edilizia` | reviewed | — | 0 rows | complete; 4 limitations awaiting publication |
 | [edilizia-ance-impiegati](../contracts/edilizia-ance-impiegati.md) | `edilizia` | production | — | 0 rows | complete; 3 limitations awaiting publication |
 | [edilizia-artigianato-cna](../contracts/edilizia-artigianato-cna.md) | `edilizia` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |
 | [edilizia-cooperative-ancpl](../contracts/edilizia-cooperative-ancpl.md) | `edilizia` | exploratory | — | 0 rows | complete; 3 limitations awaiting publication |

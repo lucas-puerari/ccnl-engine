@@ -222,6 +222,7 @@ def _process_events(
     ccnl_travel: TravelTerms | None = None,
     leave: LeaveTerms | None = None,
     notice: NoticeTerms | None = None,
+    cassa_edile_share: Decimal = _ZERO,
 ) -> tuple[_EventTotals, tuple[PayItem, ...], tuple[LedgerEntry, ...]]:
     """Translate variable work events into accounting entries and aggregated totals.
 
@@ -234,7 +235,8 @@ def _process_events(
     without it such an event is rejected.  ``sickness`` holds the rules
     and recorded episodes a sickness episode is paid with; each episode and
     its deducted units are recorded before the next event.  ``leave`` holds
-    the leave rules a leave taken is decided with.
+    the leave rules a leave taken is decided with.  ``cassa_edile_share``
+    is the share of a bilateral fund contribution the INPS base takes.
 
     Returns:
         Tuple of ``(_EventTotals, pay_items, ledger_entries)``.
@@ -270,6 +272,7 @@ def _process_events(
         ccnl_travel=ccnl_travel,
         leave=leave,
         notice=notice,
+        cassa_edile_share=cassa_edile_share,
     )
     _run_handlers(events, base_ctx, (tag, date_ctx), acc)
     return (

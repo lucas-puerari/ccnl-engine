@@ -217,10 +217,10 @@ def test_a_fund_rate_is_never_noticed() -> None:
 @pytest.mark.parametrize(
     ("shares", "site", "base"),
     [
-        (None, None, "2595.00"),
-        (None, 10, "2648.00"),
-        ({"mensa": Decimal("0.5")}, None, "2501.00"),
-        ({"mensa": Decimal(0)}, None, "2501.00"),
+        (None, None, "2607.00"),
+        (None, 10, "2659.00"),
+        ({"mensa": Decimal("0.5")}, None, "2512.00"),
+        ({"mensa": Decimal(0)}, None, "2512.00"),
     ],
     ids=["presence_days", "site_days", "below_cap", "no_mensa"],
 )
@@ -230,7 +230,9 @@ def test_the_site_mensa_leaves_the_bases_up_to_the_cap(
     """2,701.22 less 5.29 x 20; with 10 site days less 52.90; 100 under the cap.
 
     At half the mensa (5.00 a day) the whole 100.00 is exempt: 2,601.22 less
-    100.00 is the 2,501.22 of a run without mensa.
+    100.00 is the 2,501.22 of a run without mensa.  Each base also takes 15%
+    of the 74.22 of the Cassa Edile funds, 11.13 (L. 153/1969 art. 12 c. 6):
+    2,606.55, 2,659.45 and 2,512.35, to the euro.
     """
     result = _run(shares=shares, site=site)
 
