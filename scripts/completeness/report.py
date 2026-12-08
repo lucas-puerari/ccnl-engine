@@ -24,8 +24,10 @@ Usage::
     uv run python scripts/completeness/report.py --check   # fail on drift
     uv run python scripts/completeness/report.py --strict  # fail if incomplete
 
-``--strict`` fails while any CCNL is incomplete: it is the gate of model
-completeness, not of every pull request.
+``--strict`` fails while any CCNL has open work: it is the gate of model
+completeness, not of every pull request.  A CCNL left only with declared
+residuals (texts not published or not signed) has no open work and does
+not fail it.
 """
 
 from __future__ import annotations
@@ -812,7 +814,7 @@ def main(argv: list[str] | None = None) -> int:
 
     Returns:
         ``0`` on success; ``1`` on drift, on a census error, or with
-        ``--strict`` while a CCNL is incomplete.
+        ``--strict`` while a CCNL has open work (declared residuals aside).
     """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="fail on drift")
@@ -830,8 +832,13 @@ def main(argv: list[str] | None = None) -> int:
     else:
         OUTPUT.write_text(text, encoding="utf-8")
     complete = len(report.complete)
-    print(f"Complete: {complete}/{len(report.rows)} CCNLs.")
-    if args.strict and complete < len(report.rows):
+    residual = len(report.complete_except_residuals)
+    print(
+        f"Complete: {complete}/{len(report.rows)} CCNLs; "
+        f"complete except declared residuals: {residual}; "
+        f"open: {len(report.rows) - complete - residual}."
+    )
+    if args.strict and complete + residual < len(report.rows):
         status = 1
     return status
 
