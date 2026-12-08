@@ -28,7 +28,7 @@ from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.extra_month.offset.models import FourteenthPriorExtraOffset
 from ccnl_engine.extra_month.parental.models import ParentalLeaveAccrual
 from ccnl_engine.fund.assistance.models import AssistanceContribution
-from ccnl_engine.fund.health.models import ContractualFund
+from ccnl_engine.fund.health.models import ContractualFund, check_share
 from ccnl_engine.fund.models import (
     ContractualFundContribution,
     EmployerFund,
@@ -119,6 +119,10 @@ class CCNLParameters(BaseModel):
     ``site_meal_codes``: the allowances that are the indennità sostitutiva
     di mensa of a site worker, exempt up to a daily cap (TUIR art. 51 c. 2
     lett. c).
+    ``cassa_edile_inps_base_share``: the share of the sums paid to the Cassa
+    Edile other than the accrual that enters the INPS base (L. 153/1969
+    art. 12 c. 6: 15%), on the provincial fund rates and the caller's
+    ``BilateralFundEvent``; ``None`` for a CCNL without a Cassa Edile.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -167,6 +171,7 @@ class CCNLParameters(BaseModel):
     employer_options: dict[str, EmployerOption] = Field(default_factory=dict)
     territorial_conditions: tuple[TerritorialCondition, ...] = ()
     site_meal_codes: tuple[str, ...] = ()
+    cassa_edile_inps_base_share: TimeSeries | None = None
 
     @model_validator(mode="after")
     def _check_positive_params(self) -> Self:
@@ -180,6 +185,7 @@ class CCNLParameters(BaseModel):
                 or an employer option is not one the engine applies.
         """
         check_declared(self.employer_options)
+        check_share(self.cassa_edile_inps_base_share)
         missing = set(self.enam_levels) - set(self.enam_iis_monthly)
         if missing:
             msg = f"enam_levels {sorted(missing)} need their enam_iis_monthly"

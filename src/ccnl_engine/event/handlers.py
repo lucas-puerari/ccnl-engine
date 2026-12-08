@@ -87,7 +87,9 @@ class _EventHandlerCtx:
     ``standby`` the CCNL standby rates and the worker's level;
     ``availability`` the intermittent availability rule and pay; ``leave``
     the CCNL leave rules a leave taken is decided with; ``notice`` the
-    CCNL notice the indemnity of a termination is computed with.
+    CCNL notice the indemnity of a termination is computed with;
+    ``cassa_edile_share`` the share of a bilateral fund contribution the
+    INPS base takes (``CCNLParameters.cassa_edile_inps_base_share``).
     """
 
     evt_id: str
@@ -113,6 +115,7 @@ class _EventHandlerCtx:
     ccnl_travel: TravelTerms | None = None
     leave: LeaveTerms | None = None
     notice: NoticeTerms | None = None
+    cassa_edile_share: Decimal = _ZERO
 
     @property
     def tax_year(self) -> int:
