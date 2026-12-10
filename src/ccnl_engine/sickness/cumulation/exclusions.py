@@ -6,7 +6,7 @@ conteggiate: - le assenze dovute a ricovero ospedaliero, compreso il day
 hospital; - le terapie salvavita; - i periodi di assenza continuativa
 superiori ad un mese dovuti a gravi patologie, entro il limite complessivo
 di 90 giorni".  The hospital stays are
-:attr:`~ccnl_engine.sickness.integration.models.SicknessCumulation.hospital_excluded_from_counts`;
+:attr:`~ccnl_engine.sickness.integration.cumulation.SicknessCumulation.hospital_excluded_from_counts`;
 the therapy days are the stated ``SicknessEpisode.excluded_comporto_days``;
 a continuous absence is an episode of a serious illness
 (``SicknessEpisode.serious_illness``) longer than ``serious_after_days``,

@@ -1,10 +1,6 @@
 """Amounts of a sickness episode in a run: deduction, indemnity, top-up.
 
-The payable units of each class of sick days are counted with the CCNL
-daily quota.  The sick days of a month, earlier episodes of the run
-included, never count more than one monthly pay, and their pay is rounded
-once on the units counted so far, so the deductions of the month add up to
-at most its pay.
+Sick-day units use the CCNL quota; rounded monthly deductions are capped.
 """
 
 from __future__ import annotations
@@ -25,6 +21,7 @@ from ccnl_engine.sickness.cumulation.results import (
     CumulationReport,
     cumulation_report,
 )
+from ccnl_engine.sickness.day.episode_extension import short_band_gross
 from ccnl_engine.sickness.day.rules import (
     SickDayKind,
     SickDaySegment,
@@ -195,10 +192,8 @@ def _segment_pay(
 ) -> tuple[Decimal, Decimal, Decimal]:
     """Return the INPS advance, integration and carenza pay of one segment.
 
-    A day past the fixed-term limit (D.L. 463/1983 art. 5) is unpaid; a day
-    past the comporto has the INPS share alone (art. 2110 c.c.); an INPS
-    share paid by INPS directly is not advanced.  An ``employer_share`` is
-    paid on the pay, whatever INPS pays.
+    Past the fixed-term limit nothing is paid; past the comporto only INPS
+    pays. Direct INPS payments are not advanced. Employer shares add to INPS.
 
     Returns:
         ``(inps, integration, carenza)`` of the segment.
@@ -222,7 +217,12 @@ def _segment_pay(
         and holiday.gross_basis
         and segment.first in rules[0].holidays
     ) or any(
-        band.gross_basis and band.holds(segment.first_index)
+        short_band_gross(
+            band.gross_basis,
+            band.holds(segment.first_index),
+            rules[0].ccnl.full_from_first_day_over is not None,
+            segment.worker_rate,
+        )
         for band in rules[0].ccnl.day_bands
     )
     if rules[0].ccnl.employer_share is not None:

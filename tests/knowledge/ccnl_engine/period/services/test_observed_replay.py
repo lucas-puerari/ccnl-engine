@@ -41,6 +41,7 @@ from ccnl_engine.inputs import (
     EmploymentSector,
     FamilyComposition,
     FixedTerm,
+    InailCoverage,
     NoPensionFund,
     PensionFundEnrolment,
     Permanent,
@@ -310,6 +311,13 @@ def _request(inputs: dict[str, Any]) -> PeriodInput:
         employment=_employment(inputs),
         employer=EmployerProfile(
             headcount=Headcount(int(inputs["headcount"])),
+            inail_rate=(
+                None
+                if "inail_rate" not in inputs
+                else InailCoverage.NOT_APPLICABLE
+                if inputs["inail_rate"] == "not_applicable"
+                else Decimal(inputs["inail_rate"])
+            ),
             public_life_insurance=inputs.get("public_life_insurance"),
             provincial_pay_element=inputs.get("provincial_pay_element"),
             contractual_funds=None
@@ -343,6 +351,7 @@ _EVERY_INPUT: dict[str, Any] = {
     "year": 2026,
     "month": 12,
     "headcount": 20,
+    "inail_rate": "12.50",
     "contract_type": "fixed_term",
     "category": "impiegato",
     "public_life_insurance": False,

@@ -38,7 +38,7 @@
     "published_at": "2026-10-04",
     "source": "D.L. 30 dicembre 1979 n. 663, artt. 1-2 (conv. L. 29 febbraio 1980 n. 33) for the waiting period and the indemnity; rates, 180-day annual maximum and cover as summarised by Assolombarda, Lavoro a tempo indeterminato - Tutele previdenziali (secondary, read 2026-10-04); not checked against an INPS circular",
     "verification_status": "unverified",
-    "source_hash": "fdffd16da8105a6521bd149959e3fc9f47bd60874d45c25f3487ed3258fbd24f",
+    "source_hash": "87ff95e3767ec5c768587d39c2c09126fd0d9882de6f3477acfa64161cffd491",
     "source_type": "contracting_party"
   },
   "annual_max_days": 180,
@@ -85,6 +85,27 @@
       ],
       "covered": true,
       "source": "L. 27 dicembre 2006 n. 296, art. 1 c. 773 (apprentices insured for sickness from 2007); unverified, text not fetched"
+    },
+    {
+      "sectors": [
+        "enti-pubblici-economici"
+      ],
+      "categories": [
+        "operaio"
+      ],
+      "covered": true,
+      "source": "INPS circular 104/2023, p. 5 and p. 7: \"Dette disposizioni valgono anche per gli enti pubblici economici e per i Consorzi di bonifica limitatamente alle categorie di lavoratori per i quali l’indennità è dovuta per legge\"; \"Malattia 2,22% (solo operai)\". FPLD staff only."
+    },
+    {
+      "sectors": [
+        "enti-pubblici-economici"
+      ],
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "covered": false,
+      "source": "INPS circular 104/2023, p. 5 and p. 7: \"limitatamente alle categorie di lavoratori per i quali l’indennità è dovuta per legge\"; \"Malattia 2,22% (solo operai)\". No sickness contribution or statutory INPS sickness indemnity for impiegati."
     },
     {
       "sectors": [

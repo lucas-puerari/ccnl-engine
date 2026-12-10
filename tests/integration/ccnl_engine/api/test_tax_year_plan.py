@@ -188,17 +188,17 @@ class TestDecemberPaidInJanuary:
 def test_conguaglio_falls_on_the_last_payment_with_a_late_payment(
     paid_on: date, position: int
 ) -> None:
-    """December 2026 paid before, among or after the 2027 runs.
-
-    Every case has fifteen payments in date order; the conguaglio is the
-    last of them, the late December itself when it comes after the December
-    run of 28 December 2027 (the tredicesima is paid on Christmas Eve).
-    """
+    """Only a prior-year payment before the 2027 runs preserves competence order."""
     plan = TaxYearPlan(
         tax_year=2027,
         competence_years=(_plan(2026, december=paid_on), _plan(2027)),
         opening_state=_tax_year_2026(paid_on).next_opening_state,
     )
+
+    if position:
+        with pytest.raises(InvalidInputError, match="competence order"):
+            _ENGINE.calculate_tax_year(plan)
+        return
 
     year = _ENGINE.calculate_tax_year(plan)
 

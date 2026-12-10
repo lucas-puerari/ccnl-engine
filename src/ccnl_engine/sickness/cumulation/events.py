@@ -22,7 +22,7 @@ if TYPE_CHECKING:
     from datetime import date
 
     from ccnl_engine.sickness.cumulation.limits import DayCount
-    from ccnl_engine.sickness.integration.models import SicknessCumulation
+    from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
     from ccnl_engine.sickness.models import SicknessEpisode
 
 __all__ = ["continuous_events", "hospital_left_out"]

@@ -19,10 +19,8 @@ if TYPE_CHECKING:
     from ccnl_engine.sickness.comporto.chain import ChainComporto
     from ccnl_engine.sickness.cumulation.worker import SicknessWorker
     from ccnl_engine.sickness.integration.band.models import SicknessSeniorityBand
-    from ccnl_engine.sickness.integration.models import (
-        SicknessCumulation,
-        SicknessRules,
-    )
+    from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
+    from ccnl_engine.sickness.integration.models import SicknessRules
     from ccnl_engine.sickness.models import SicknessEpisode
 
 __all__ = [

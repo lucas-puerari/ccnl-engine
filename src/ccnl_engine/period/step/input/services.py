@@ -257,7 +257,7 @@ def amounts_input(
         contractual_fund=contractual_run(ctx),
         conguaglio=ctx.conguaglio,
         surtax_obligations=ctx.opening.cash.obligations.surtax,
-        run_month=request.period_id.month,
+        run_month=contract.tctx.payment.month,
         run_kind=ctx.run_kind,
         foreign_taxes=request.prior_year.foreign_taxes,
         deferred_irpef=ctx.opening.cash.obligations.deferred_irpef(ctx.fiscal_year),

@@ -455,7 +455,7 @@
       },
       {
         "kind": "info",
-        "text": "Straordinario (Art. 71 CCNL FC) applicabile solo ai dirigenti privi di incarico di struttura complessa. I dirigenti con incarico complesso non percepiscono OT (assorbito da retribuzione di risultato). Questo è un limite strutturale: il motore non distingue dirigenti con/senza incarico complesso; si assume il caso base (privi di incarico)."
+        "text": "OVERTIME SCOPE. Art. 71 c. 1 of the CCNL of 9 March 2020 reserves overtime to 'i soli dirigenti di cui all'art. 56', the dirigenti sanitari of the Ministero della Salute and AIFA without an incarico di struttura complessa (Titolo V Capo I, art. 55). The bands OT_DIURNO, OT_NOTTURNO_O_FESTIVO and OT_NOTTURNO_FESTIVO hold its rates (15%, 30%, 50%); art. 71 c. 4 values the hour at the stipendio tabellare plus the rateo of the tredicesima divided by 156, not by the hourly divisor 165 of this bundle. The levels of this bundle are the dirigenti of prima and seconda fascia, who are owed no overtime (D.Lgs. 165/2001 art. 24 c. 3, capability_basis); the dirigenti sanitari and their stipendio tabellare (art. 66: 45.260,77 euro a year for 13 months from the month after the signing) are not stored, so the bands derive no hourly rate: for a dirigente sanitario the caller states the hourly rate of art. 71 c. 4."
       },
       {
         "kind": "info",
@@ -474,7 +474,7 @@
     "effective_until": "2024-12-31",
     "source": "https://trasparenza.lavoro.gov.it/archiviofile/minlavoro/2025_10_28_CCNL_A_FC_2022-2024_Pubblicazione-1%20vigente.pdf",
     "verification_status": "unverified",
-    "source_hash": "7e80d3b863e6ecc715f578a3dbf9b0c0a26a46ed5d6fe783c034a2fee6cb3ba3",
+    "source_hash": "f6f4de43a444a62de59524b48b40322c8faa458e6a008f37b955527617e9c334",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -513,7 +513,7 @@
               "section": "Art. 71 c. 3 - Lavoro straordinario",
               "quote": "La misura oraria dei compensi per lavoro straordinario è determinata maggiorando la misura oraria di cui al comma 4 delle percentuali di seguito indicate: - 15% per lavoro straordinario diurno; - 30% per lavoro straordinario prestato nei giorni festivi o in orario notturno, ossia dalle ore 22 alle 6 del giorno successivo; - 50% per quello prestato in orario notturno festivo."
             },
-            "transformation": "Weekday daytime overtime: 15%. The CCNL 2019-2021 and 2022-2024 do not replace art. 71.",
+            "transformation": "Weekday daytime overtime: 15%. The CCNL 2019-2021 and 2022-2024 do not replace art. 71. Art. 71 c. 1 reserves these rates to the dirigenti of art. 56 (dirigenti sanitari of the Ministero della Salute and AIFA without an incarico di struttura complessa); the dirigenti of prima and seconda fascia stored here are owed no overtime (capability_basis.overtime).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -522,7 +522,7 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-12-10T17:55:21Z",
               "verification_status": "verified",
-              "review_id": "2026-12-10-ai-dirigenza-funzioni-centrali-aran-overtime-weekly-thresholds"
+              "review_id": "2026-12-10-ai-dirigenza-funzioni-centrali-aran-overtime-scope"
             }
           }
         },
@@ -558,7 +558,7 @@
               "section": "Art. 71 c. 3 - Lavoro straordinario",
               "quote": "La misura oraria dei compensi per lavoro straordinario è determinata maggiorando la misura oraria di cui al comma 4 delle percentuali di seguito indicate: - 15% per lavoro straordinario diurno; - 30% per lavoro straordinario prestato nei giorni festivi o in orario notturno, ossia dalle ore 22 alle 6 del giorno successivo; - 50% per quello prestato in orario notturno festivo."
             },
-            "transformation": "Overtime on a holiday or at night (22-6): 30%.",
+            "transformation": "Overtime on a holiday or at night (22-6): 30%. Art. 71 c. 1 reserves these rates to the dirigenti of art. 56 (dirigenti sanitari of the Ministero della Salute and AIFA without an incarico di struttura complessa); the dirigenti of prima and seconda fascia stored here are owed no overtime (capability_basis.overtime).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -567,7 +567,7 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-12-10T17:55:21Z",
               "verification_status": "verified",
-              "review_id": "2026-12-10-ai-dirigenza-funzioni-centrali-aran-overtime-weekly-thresholds"
+              "review_id": "2026-12-10-ai-dirigenza-funzioni-centrali-aran-overtime-scope"
             }
           }
         },
@@ -602,7 +602,7 @@
               "section": "Art. 71 c. 3 - Lavoro straordinario",
               "quote": "La misura oraria dei compensi per lavoro straordinario è determinata maggiorando la misura oraria di cui al comma 4 delle percentuali di seguito indicate: - 15% per lavoro straordinario diurno; - 30% per lavoro straordinario prestato nei giorni festivi o in orario notturno, ossia dalle ore 22 alle 6 del giorno successivo; - 50% per quello prestato in orario notturno festivo."
             },
-            "transformation": "Overtime at night on a holiday: 50%, in force from the signing of the CCNL of 9 March 2020 like the other two rates of the same comma. The CCNL 2019-2021 and 2022-2024 do not replace art. 71.",
+            "transformation": "Overtime at night on a holiday: 50%, in force from the signing of the CCNL of 9 March 2020 like the other two rates of the same comma. The CCNL 2019-2021 and 2022-2024 do not replace art. 71. Art. 71 c. 1 reserves these rates to the dirigenti of art. 56 (dirigenti sanitari of the Ministero della Salute and AIFA without an incarico di struttura complessa); the dirigenti of prima and seconda fascia stored here are owed no overtime (capability_basis.overtime).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -611,7 +611,7 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-12-10T18:49:33Z",
               "verification_status": "verified",
-              "review_id": "2026-12-10-ai-dirigenza-funzioni-centrali-aran-overtime-rates"
+              "review_id": "2026-12-10-ai-dirigenza-funzioni-centrali-aran-overtime-scope"
             }
           }
         }
@@ -775,13 +775,14 @@
             "section": "Art. 24, c. 3",
             "quote": "Il trattamento economico determinato ai sensi dei commi 1 e 2 remunera tutte le funzioni ed i compiti attribuiti ai dirigenti in base a quanto previsto dal presente decreto, nonché qualsiasi incarico ad essi conferito in ragione del loro ufficio"
           },
-          "transformation": "The pay of a public manager is all-inclusive: no overtime, night, holiday or shift premium is owed on top of the stipendio, the retribuzione di posizione and the retribuzione di risultato, and the CCNL of the area sets none.",
+          "transformation": "The pay of a public manager is all-inclusive: no overtime, night, holiday or shift premium is owed to the dirigenti of prima and seconda fascia (the levels of this bundle, stipendio tabellare of arts. 23 and 26) on top of the stipendio, the retribuzione di posizione and the retribuzione di risultato. The CCNL of 9 March 2020 sets such premiums only in Titolo V Capo I, for the dirigenti sanitari of the Ministero della Salute and AIFA without an incarico di struttura complessa (arts. 55-56; overtime art. 71, shifts art. 72, weekly rest day and weekday holiday art. 73, paid from their own Fondo of art. 68): a population with its own stipendio tabellare (art. 66) that this bundle does not model.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
             "extraction_timestamp": "2026-11-16T00:00:00Z",
             "effective_from": "2001-05-24",
-            "verification_status": "unverified"
+            "verification_status": "unverified",
+            "review_id": "2026-12-10-ai-dirigenza-funzioni-centrali-aran-overtime-scope"
           }
         }
       },
@@ -800,13 +801,14 @@
             "section": "Art. 24, c. 3",
             "quote": "Il trattamento economico determinato ai sensi dei commi 1 e 2 remunera tutte le funzioni ed i compiti attribuiti ai dirigenti in base a quanto previsto dal presente decreto, nonché qualsiasi incarico ad essi conferito in ragione del loro ufficio"
           },
-          "transformation": "The pay of a public manager is all-inclusive: no overtime, night, holiday or shift premium is owed on top of the stipendio, the retribuzione di posizione and the retribuzione di risultato, and the CCNL of the area sets none.",
+          "transformation": "The pay of a public manager is all-inclusive: no overtime, night, holiday or shift premium is owed to the dirigenti of prima and seconda fascia (the levels of this bundle, stipendio tabellare of arts. 23 and 26) on top of the stipendio, the retribuzione di posizione and the retribuzione di risultato. The CCNL of 9 March 2020 sets such premiums only in Titolo V Capo I, for the dirigenti sanitari of the Ministero della Salute and AIFA without an incarico di struttura complessa (arts. 55-56; overtime art. 71, shifts art. 72, weekly rest day and weekday holiday art. 73, paid from their own Fondo of art. 68): a population with its own stipendio tabellare (art. 66) that this bundle does not model.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
             "extraction_timestamp": "2026-11-16T00:00:00Z",
             "effective_from": "2001-05-24",
-            "verification_status": "unverified"
+            "verification_status": "unverified",
+            "review_id": "2026-12-10-ai-dirigenza-funzioni-centrali-aran-overtime-scope"
           }
         }
       },
@@ -825,13 +827,14 @@
             "section": "Art. 24, c. 3",
             "quote": "Il trattamento economico determinato ai sensi dei commi 1 e 2 remunera tutte le funzioni ed i compiti attribuiti ai dirigenti in base a quanto previsto dal presente decreto, nonché qualsiasi incarico ad essi conferito in ragione del loro ufficio"
           },
-          "transformation": "The pay of a public manager is all-inclusive: no overtime, night, holiday or shift premium is owed on top of the stipendio, the retribuzione di posizione and the retribuzione di risultato, and the CCNL of the area sets none.",
+          "transformation": "The pay of a public manager is all-inclusive: no overtime, night, holiday or shift premium is owed to the dirigenti of prima and seconda fascia (the levels of this bundle, stipendio tabellare of arts. 23 and 26) on top of the stipendio, the retribuzione di posizione and the retribuzione di risultato. The CCNL of 9 March 2020 sets such premiums only in Titolo V Capo I, for the dirigenti sanitari of the Ministero della Salute and AIFA without an incarico di struttura complessa (arts. 55-56; overtime art. 71, shifts art. 72, weekly rest day and weekday holiday art. 73, paid from their own Fondo of art. 68): a population with its own stipendio tabellare (art. 66) that this bundle does not model.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
             "extraction_timestamp": "2026-11-16T00:00:00Z",
             "effective_from": "2001-05-24",
-            "verification_status": "unverified"
+            "verification_status": "unverified",
+            "review_id": "2026-12-10-ai-dirigenza-funzioni-centrali-aran-overtime-scope"
           }
         }
       },
@@ -850,13 +853,14 @@
             "section": "Art. 24, c. 3",
             "quote": "Il trattamento economico determinato ai sensi dei commi 1 e 2 remunera tutte le funzioni ed i compiti attribuiti ai dirigenti in base a quanto previsto dal presente decreto, nonché qualsiasi incarico ad essi conferito in ragione del loro ufficio"
           },
-          "transformation": "The pay of a public manager is all-inclusive: no overtime, night, holiday or shift premium is owed on top of the stipendio, the retribuzione di posizione and the retribuzione di risultato, and the CCNL of the area sets none.",
+          "transformation": "The pay of a public manager is all-inclusive: no overtime, night, holiday or shift premium is owed to the dirigenti of prima and seconda fascia (the levels of this bundle, stipendio tabellare of arts. 23 and 26) on top of the stipendio, the retribuzione di posizione and the retribuzione di risultato. The CCNL of 9 March 2020 sets such premiums only in Titolo V Capo I, for the dirigenti sanitari of the Ministero della Salute and AIFA without an incarico di struttura complessa (arts. 55-56; overtime art. 71, shifts art. 72, weekly rest day and weekday holiday art. 73, paid from their own Fondo of art. 68): a population with its own stipendio tabellare (art. 66) that this bundle does not model.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
             "extraction_timestamp": "2026-11-16T00:00:00Z",
             "effective_from": "2001-05-24",
-            "verification_status": "unverified"
+            "verification_status": "unverified",
+            "review_id": "2026-12-10-ai-dirigenza-funzioni-centrali-aran-overtime-scope"
           }
         }
       },
@@ -948,6 +952,32 @@
         ],
         "checked": [
           "work_rules.time_supplements.overtime_bands"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-dirigenza-funzioni-centrali-aran-overtime-scope",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Who art. 71 covers, against capability_basis, the coverage notes and the hourly base of the overtime bands.",
+        "independence": "same_process",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/09/CCNL-Area-Funzioni-Centrali-triennio-2016-2018.pdf",
+            "sha256": "928617eae62d0ee94750de302940a6e7759c34401f5f6989cbe4ed1db52378ef"
+          }
+        ],
+        "findings": [
+          "Art. 71 (PDF pp. 70-71) sits in Titolo V Capo I, 'Disposizioni per i dirigenti sanitari del Ministero della Salute e dell'Agenzia Italiana del Farmaco' (art. 55, PDF p. 61), and c. 1 reserves overtime to 'i soli dirigenti di cui all'art. 56' (without an incarico di struttura complessa); arts. 72 and 73 (shifts, rest day, weekday holiday) and the Fondo of art. 68 that pays them are of the same Capo. The levels of this bundle are the dirigenti of prima and seconda fascia (arts. 23 and 26 of the CCNL 2022-2024), to whom the Capo does not apply.",
+          "capability_basis overtime, night_work, holiday_work and shift_work: none_by_law (D.Lgs. 165/2001 art. 24 c. 3) holds for the stored levels and is kept; the transformation said 'the CCNL of the area sets none', which art. 71-73 contradict: reworded to name the Capo and the population it covers.",
+          "The coverage note said the engine assumes every dirigente is without a struttura complessa and owed overtime: wrong for prima and seconda fascia. Rewritten in English with the scope of art. 71.",
+          "Art. 71 c. 4 divides the stipendio tabellare plus the rateo of the tredicesima by 156; the bundle divisor 165 (38 hours) belongs to the stored levels and is not changed. The stipendio tabellare of the dirigenti sanitari (art. 66 c. 3, PDF p. 67: 45.260,77 euro a year) and its later increments are not stored, so the hourly base stays unverified and the caller states the hourly rate of a dirigente sanitario. Storing that level (with hourly_base_yearly_payments 13 and divisor 156, as Sanita art. 47 c. 7) is left to a later change."
+        ],
+        "checked": [
+          "work_rules.capability_basis",
+          "work_rules.time_supplements.overtime_bands",
+          "coverage.notes"
         ]
       }
     ]
