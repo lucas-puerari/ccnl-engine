@@ -2,10 +2,10 @@
 
 - Tessile-moda artigianato art. 43 (PDF pp. 77-78): the Settore Chimica,
   Gomma-Plastica, Vetro pays 25% day, 65% night, 60% holiday or Sunday and
-  70% night holiday overtime; the Settore Ceramica 24% day, 45% night and
-  45% holiday overtime, no night holiday row (45%, the higher absorbs the
-  lower). Both pay one day rate past 40 hours; a run stating no sub-sector
-  keeps the Tessile/Moda rates.
+  70% night holiday and Sunday night overtime; the Settore Ceramica 24%
+  day, 45% night and 45% holiday overtime, no night holiday row (45%, the
+  higher absorbs the lower). Both pay one day rate past 40 hours; a run
+  stating no sub-sector keeps the Tessile/Moda rates.
 - Dirigenza funzioni centrali art. 71 c. 1: overtime only for the dirigenti
   sanitari of art. 56; the stored prima and seconda fascia are owed none.
 - Orafi argentieri art. 6: no night holiday overtime row; the caller states
@@ -71,6 +71,7 @@ _CHIMICA = [
     (OvertimeKind.SUNDAY, "1.60", "OT_FESTIVO_CHIMICA_VETRO"),
     (OvertimeKind.REST_DAY, "1.60", "OT_FESTIVO_CHIMICA_VETRO"),
     (OvertimeKind.NIGHT_HOLIDAY, "1.70", "OT_NOTTURNO_FESTIVO_CHIMICA_VETRO"),
+    (OvertimeKind.NIGHT_SUNDAY, "1.70", "OT_NOTTURNO_DOMENICALE_CHIMICA_VETRO"),
 ]
 _CERAMICA = [
     (OvertimeKind.WEEKDAY, "1.24", "OT_DIURNO_CERAMICA"),
@@ -79,12 +80,14 @@ _CERAMICA = [
     (OvertimeKind.SUNDAY, "1.45", "OT_FESTIVO_CERAMICA"),
     (OvertimeKind.REST_DAY, "1.45", "OT_FESTIVO_CERAMICA"),
     (OvertimeKind.NIGHT_HOLIDAY, "1.45", "OT_NOTTURNO_FESTIVO_CERAMICA"),
+    (OvertimeKind.NIGHT_SUNDAY, "1.45", "OT_NOTTURNO_CERAMICA"),
 ]
 _MAIN = [
     (OvertimeKind.WEEKDAY, "1.30", "OT_DIURNO"),
     (OvertimeKind.NIGHT, "1.50", "OT_NOTTURNO"),
     (OvertimeKind.SUNDAY, "1.50", "OT_FESTIVO"),
     (OvertimeKind.NIGHT_HOLIDAY, "1.50", "OT_NOTTURNO_FESTIVO"),
+    (OvertimeKind.NIGHT_SUNDAY, "1.50", "OT_NOTTURNO"),
 ]
 
 
