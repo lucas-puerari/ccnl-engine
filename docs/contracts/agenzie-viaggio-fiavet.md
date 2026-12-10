@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-07-26 |
-| **Last review** | 2026-12-04 |
+| **Last review** | 2026-12-10 |
 | **Latest salary tranche** | 2027-12-01 |
 
 ## Review history
@@ -66,6 +66,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:holiday], bands[1:sunday], none.shift_work, none.night_work.<br>Left out: travel: kind share applied by hand; none.rest_day_premium: skipped. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Travel allowance, art. 184 cc. 2-6 (PDF p. 72), read in the cited file by sha256. | corrected | Applied: the diaria as a share of the daily pay, with the partial day, habitual travel and abroad rates. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Minimi from July 2024 to December 2027 against the signed ipotesi of 26 July 2024 (CNEL 194646), art. 147, read on the page image. | confirmed | 50 minimi equal to the table of art. 147 (p. 29).<br>The signatories read on p. 1 and p. 42 are FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs: Federviaggio does not sign this CCNL.<br>The 11 rules citing the 2019 CNEL PDF (now 404) are not rewritten by the 2024 text and stay as they were. |
+| 2026-12-10 | claude-opus-5-5 (ai) | Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed. | corrected | The note said the supplements on ordinary night and holiday hours were left to the caller; U_HOLIDAY_0 and U_SUNDAY_1 now pay holiday and Sunday work, only ordinary night hours stay with the caller. |
 
 ## Salary table
 
@@ -272,7 +273,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     Levels QA and QB (Quadri) excluded from the apprenticeship track (apprenticeship not applicable to Quadri by law).
 
 !!! note ""
-    Layer 3 (overtime, night shifts, public holidays) out of scope. Partly superseded: work_rules now holds overtime bands (OT_DIURNO, OT_NOTTURNO, OT_FESTIVO), leave and sickness rules; only the supplements on ordinary night and holiday hours are left to the caller, who states them (review of 2026-10-30).
+    Layer 3 (overtime, night shifts, public holidays) out of scope. Partly superseded: work_rules now holds overtime bands (OT_DIURNO, OT_NOTTURNO, OT_FESTIVO), the supplements on ordinary holiday and Sunday work (U_HOLIDAY_0, U_SUNDAY_1), leave and sickness rules; only a supplement on ordinary night hours is left to the caller, who states it.
 
 ## Sources
 

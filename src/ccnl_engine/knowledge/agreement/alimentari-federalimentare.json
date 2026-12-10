@@ -72,7 +72,7 @@
       },
       {
         "kind": "info",
-        "text": "FIRST- AND THIRD-LEVEL APPRENTICES (Art. 21 B-C, PDF pp. 56-58): modelled in dual_apprenticeship (school hours unpaid, 20% of T.E.M. and I.A.R. for the training at the employer, the table percentages at the conventional level 3A for the first level, one or two levels below the destination for the third). The contributions of these apprentices are the engine limitation dual_apprenticeship_contributions. The first school year of qualifica and diploma, which the table leaves out, is refused."
+        "text": "FIRST- AND THIRD-LEVEL APPRENTICES (Art. 21 B-C, PDF pp. 56-58): modelled in dual_apprenticeship (school hours unpaid, 20% of T.E.M. and I.A.R. for the training at the employer, the table percentages at the conventional level 3A for the first level, one or two levels below the destination for the third). The INPS contributions of these apprentices are those of D.Lgs. 81/2015 artt. 43 and 45: a third-level apprentice pays those of the professionalising one, a first-level one the employer 5% of INPS circ. 108/2018 par. 3.4, without the NASpI contribution and the dismissal contribution. The first school year of qualifica and diploma, which the table leaves out, is refused."
       },
       {
         "kind": "info",
@@ -84,7 +84,7 @@
       },
       {
         "kind": "info",
-        "text": "OVERTIME (Art. 31): the overtime rates above 40 hours (day, weekday night, holiday) of each sub-sector table, by EmployerProfile.subsector (carni, dolciari, alimenti_zootecnici, lattiero_caseari, vini_liquori, bevande_gassate, acque_minerali, distillatori, birra_malto, conserve_vegetali, alimentari_varie, risiera, molitoria_pastificazione, conserve_ittiche, avicoli) and category (the operai column, the impiegati column for impiegati and quadri). The intermedi, the involucri of p. 287 and the non-overtime rows (night not in shifts, shifts, Sunday with compensatory rest) are not modelled: the caller states those rates."
+        "text": "OVERTIME (Art. 31): the overtime rates above 40 hours (day, weekday night, holiday) of each sub-sector table, by EmployerProfile.subsector (carni, dolciari, alimenti_zootecnici, lattiero_caseari, vini_liquori, bevande_gassate, acque_minerali, distillatori, birra_malto, conserve_vegetali, alimentari_varie, risiera, molitoria_pastificazione, conserve_ittiche, avicoli) and category (the operai column, the impiegati column for impiegati and quadri). The non-overtime rows (night not in shifts, shifts, Sunday with compensatory rest) are the supplement_bands of the same tables; the intermedi and the involucri of p. 287 are not modelled: the caller states those rates."
       },
       {
         "kind": "info",
@@ -4226,7 +4226,7 @@
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "35b8444b64f8b24faa450e9d7a57471c64daad5907799c6d5b4e828b1d840138",
+    "source_hash": "ad5c7829feb0c681569d8f6c953760303b322a8226547e8cb2524fc9de5e775c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -14450,6 +14450,23 @@
         "independence": "separate_model",
         "checked": [
           "parameters.health_funds"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-alimentari-federalimentare-stale-notes",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed.",
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes.11.text",
+          "coverage.notes.8.text"
+        ],
+        "outcome": "corrected",
+        "findings": [
+          "The note named the engine limitation dual_apprenticeship_contributions, resolved: it now states the INPS contributions the engine applies to first- and third-level apprentices (INPS circ. 108/2018 par. 3.4).",
+          "The overtime note said the night, shift and Sunday rows were not modelled; they are supplement_bands of the same sub-sector tables."
         ]
       }
     ],

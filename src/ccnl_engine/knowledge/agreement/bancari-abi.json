@@ -1831,7 +1831,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "9124ba77f00eff2ecdd8f761eb60325189329185e4196bdbfcef330b607dfbaa",
+    "source_hash": "2479e045f53f6d5cdb54d9ecc324b7556cb21b7f3d10804ed7bb2048017702a3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2505,7 +2505,7 @@
           "quote": "In caso di malattia di carattere oncologico i periodi di conservazione del posto e dell’intero trattamento economico sono raddoppiati con un massimo di 36 mesi complessivi."
         },
         "transformation": "Art. 66: retain ordinary seniority bands 180/240/360/450/540/660 days and the optional 48-month alternative 240/300/420/540/660/720 days. When the episode states tuberculosis requiring sanatorium admission or verified care, AIDS, or disability recognized under L. 104/1992 art. 3 c. 3, apply min(900, max(360, ordinary days x 1.5)) to the selected band. For an oncological illness apply min(1080, ordinary days x 2). The selected period is also paid in full. Months are converted to 30 days, including the 22.5 months (675 days) at 15 years' band. Stated dates strictly necessary for dialysis do not count toward either limit; other absent days do. A missing diagnosis selects ordinary limits. Verified against the signed PDF p. 101 on 2026-11-08.With the 48-month counting, a day of the last illness past the comporto keeps the pay of R.D.L. 1825/1924 art. 6 (art. 66 c. 3 and Chiarimento a verbale): 30 days in full and 60 at half up to 10 years, 60 and 120 above (review of 2026-12-06).",
-        "note": "Art. 66 c. 2: 'I periodi di assenza per malattia e infortunio possono essere calcolati dall'impresa con riferimento ai 48 mesi precedenti l'ultimo giorno di assenza considerato. In tal caso i periodi [...] sono i seguenti: 8, 10, 14, 18, 22, 24' months. The choice is the employer's and no fact of the run states it: a bank that counts over the 48 months is not modelled (limitation sickness_cumulation_window). The diagnosis-specific periods of cc. 4-5 and dialysis exclusion of c. 6 require episode facts; not modelled: the end of the treatment for a worker over sixty with the old-age pension requirements (c. 8); the unpaid aspettativa (c. 12) and the minimum of R.D.L. 1825/1924 for its last period (c. 3).",
+        "note": "Art. 66 c. 2: 'I periodi di assenza per malattia e infortunio possono essere calcolati dall'impresa con riferimento ai 48 mesi precedenti l'ultimo giorno di assenza considerato. In tal caso i periodi [...] sono i seguenti: 8, 10, 14, 18, 22, 24' months. The choice is the employer's: a bank that counts over the 48 months states it (EmployerProfile.sickness_window_counting) and the run applies these periods (sickness_rules.window_alternative). The diagnosis-specific periods of cc. 4-5 and dialysis exclusion of c. 6 require episode facts; not modelled: the end of the treatment for a worker over sixty with the old-age pension requirements (c. 8); the unpaid aspettativa (c. 12) and the minimum of R.D.L. 1825/1924 for its last period (c. 3).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -3216,6 +3216,21 @@
         "independence": "same_process",
         "checked": [
           "work_rules.time_supplements.overtime_bands"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-bancari-abi-stale-notes",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules.provenance.note"
+        ],
+        "outcome": "corrected",
+        "findings": [
+          "The sickness note called the 48-month counting of art. 66 c. 2 unmodelled (limitation sickness_cumulation_window, resolved); it is sickness_rules.window_alternative, chosen by EmployerProfile.sickness_window_counting."
         ]
       }
     ]

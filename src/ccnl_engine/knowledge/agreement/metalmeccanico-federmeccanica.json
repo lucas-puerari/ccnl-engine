@@ -3383,7 +3383,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
     "verification_status": "unverified",
-    "source_hash": "fe484a5e1f55dfcaad68d1383a9d2f607df95a2f5467a94a5d6c0044e384e3fb",
+    "source_hash": "e93eb3dba0f594621e315692a54d1fead087e405d450979ed70dbad26c305243",
     "published_at": "2026-09-08",
     "source_type": "contracting_party"
   },
@@ -5007,7 +5007,7 @@
           "review_id": "2026-10-11-ai"
         },
         "transformation": "Bands from 0, 36 and 72 completed months of recognised seniority (the exact third and sixth anniversary days fall in the higher band), read on the first day of the episode. Treatment chain: the sick days of consecutive episodes, restarted when at least 61 calendar days separate the return to work (the day after the last sick day) from the next episode. Comporto: sick days within the three years that end on the day assessed (FIOM leaflet: sickness on 10 March 2022 counts from 11 March 2019). Short absence: an episode of at most 5 calendar days, counted in the calendar year of its first day; an absence the CCNL exempts is neither reduced nor counted. 66% and 50% stored as 0.66 and 0.50.",
-        "note": "The ipotesi di accordo of 22 November 2025 (FIOM scan, Sez. Quarta Titolo VI Art. 2, sha256 b0be0185c1186a4dd9b56483172fdfd3e160ad92a8c0d3a068b097dc816cdee8) keeps the paragraphs quoted ('omissis') and adds, from 1 January 2026, 30/45/60 more days of comporto for a certified disability; Sez. Quarta Titolo I Art. 4 lowers from 36 to 24 months the fixed-term contracts whose periods are scaled. Not modelled, each with a blocker: the disability days (days past the comporto reached are left out), the full pay of hospital stays over 10 days (a day at 80% raises an issue), fixed-term scaling. Not modelled and not blocked: the probation period, during which the CCNL treatment is not due ('lavoratore non in prova'). PDF printed pages 196-199 are file pages 200-203. Hospital stays: 'I periodi di ricovero ospedaliero di durata superiore a 10 giorni continuativi sono retribuiti con l'intera retribuzione globale in aggiunta al trattamento economico di cui sopra fino ad un massimo di 61 giorni di calendario' (Sez. Quarta Titolo VI art. 2, p. 198): the reduced days of such a stay are paid in full, at most 61 days, counted from the first day of the stay, days in full pay included (the text does not say whether the 61 days count only the reduced days; this reading pays fewer days in full)."
+        "note": "The ipotesi di accordo of 22 November 2025 (FIOM scan, Sez. Quarta Titolo VI Art. 2, sha256 b0be0185c1186a4dd9b56483172fdfd3e160ad92a8c0d3a068b097dc816cdee8) keeps the paragraphs quoted ('omissis') and adds, from 1 January 2026, 30/45/60 more days of comporto for a certified disability; Sez. Quarta Titolo I Art. 4 lowers from 36 to 24 months the fixed-term contracts whose periods are scaled. Not modelled, each with a blocker: the disability days (days past the comporto reached are left out), fixed-term scaling. Not modelled and not blocked: the probation period, during which the CCNL treatment is not due ('lavoratore non in prova'). PDF printed pages 196-199 are file pages 200-203. Hospital stays: (cumulation.hospital_stay) 'I periodi di ricovero ospedaliero di durata superiore a 10 giorni continuativi sono retribuiti con l'intera retribuzione globale in aggiunta al trattamento economico di cui sopra fino ad un massimo di 61 giorni di calendario' (Sez. Quarta Titolo VI art. 2, p. 198): the reduced days of such a stay are paid in full, at most 61 days, counted from the first day of the stay, days in full pay included (the text does not say whether the 61 days count only the reduced days; this reading pays fewer days in full)."
       },
       "holiday": {
         "rate": "1",
@@ -7692,6 +7692,21 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.sickness_rules"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-metalmeccanico-federmeccanica-stale-notes",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules.provenance.note"
+        ],
+        "outcome": "corrected",
+        "findings": [
+          "The sickness note listed the full pay of hospital stays over 10 days as unmodelled; cumulation.hospital_stay holds it. The disability days and the fixed-term scaling stay unmodelled."
         ]
       }
     ],

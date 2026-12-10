@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-06-26 |
-| **Last review** | 2026-12-06 |
+| **Last review** | 2026-12-10 |
 | **Latest salary tranche** | 2027-12-01 |
 
 ## Review history
@@ -81,6 +81,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-04 | claude-opus-5-5 (ai) | Shift supplement and the contingenza of the aziende minori: quotes located in the cited files by sha256. | corrected | No shift supplement: arts. 124, 130 and 132 price night, Sunday and holiday hours only.<br>The 2024 table of the aziende minori keeps the general contingenza; the reduced contingenza of art. 163 c. 2 (2018) is not applied. |
 | 2026-12-05 | claude-opus-5-5 (ai) | A reading the texts leave open, settled by the maintainer decision of 2026-12-05: guarantee_premium_2027. | corrected | The four readings of art. 13 (trigger, eligibility, proportion, absorption) are the rule; the welfare alternative, the Fon.Te. choice and the crisis exemption are facts of the employer and the worker the caller states (maintainer decision of 2026-12-05). |
 | 2026-12-06 | claude-opus-5-5 (ai) | Art. 114 cc. 1-6 (balneari reduction, new-hire ramp, seasonal and peak contracts) read on the signed scan p. 94 by OCR and on the FIPE text pp. 85-86 and 96; artt. 250 c. 3 and 266 c. 3 on the FIPE text pp. 167 and 175. | corrected | The stabilimenti balneari accrue 76 ROL hours beside the 32 of ex festività (108 in all), 38 after two years; the seasonal (art. 89) and peak (art. 90) fixed terms are spared the ramp.<br>The 28% of the balneari and alberghi diurni is paid only for an illness INPS recognizes; the fixed share never makes up a reduced indemnity.<br>Settled by the maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): the 28% is due on every day of a recognised illness; a reduced INPS indemnity is stated through SicknessEpisode.inps_base.<br>Settled by the maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): overtime on a festività takes the 30%/60% of art. 126 and the 20% of art. 132 (50% and 80%). |
+| 2026-12-10 | claude-opus-5-5 (ai) | Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed. | corrected | The guarantee element named the limitation guarantee_premium_2027, removed by the decision of 2026-12-05. |
 
 ## Salary table
 

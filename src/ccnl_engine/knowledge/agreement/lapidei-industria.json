@@ -126,7 +126,7 @@
       },
       {
         "kind": "info",
-        "text": "COMPORTO OF SEVERAL ILLNESSES (Artt. 72, 84, 95 - Malattia, PDF p. 10-12, https://www.filleacgil.net/images/cannata/LAPIDEI/CcnlLapideiIndustria_novembre2022.pdf, sha256 424d40daa56eb0a83a2fccac72d31a82afa3bf5bc2285d8edc57ccf3e0b9716f): 'In caso di più eventi morbosi, il periodo massimo di conservazione del posto viene fissato in complessivi 14 mesi e si intende riferito a un arco temporale pari a 30 mesi immediatamente precedenti l'evento.' Modelled as sickness_rules.comporto_windows: 426 days within 30 months before the day. The pay bands count by episode within a cap across episodes (180 + 180 days in 18 months, reset after five months of work), not modelled: limitation sickness_pay_cap_across_episodes."
+        "text": "COMPORTO OF SEVERAL ILLNESSES (Artt. 72, 84, 95 - Malattia, PDF p. 10-12, https://www.filleacgil.net/images/cannata/LAPIDEI/CcnlLapideiIndustria_novembre2022.pdf, sha256 424d40daa56eb0a83a2fccac72d31a82afa3bf5bc2285d8edc57ccf3e0b9716f): 'In caso di più eventi morbosi, il periodo massimo di conservazione del posto viene fissato in complessivi 14 mesi e si intende riferito a un arco temporale pari a 30 mesi immediatamente precedenti l'evento.' Modelled as sickness_rules.comporto_windows: 426 days within 30 months before the day. The pay bands count within a cap across episodes (180 + 180 days in 18 months, reset after five months of work), modelled with SicknessCumulation (note SICKNESS PAY ACROSS EPISODES)."
       },
       {
         "kind": "simplification",
@@ -3259,7 +3259,7 @@
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/Scadenziario/Scadenza/19851/lapidei-industria",
     "verification_status": "verified",
-    "source_hash": "ef350b7502fcffe6c37a3882532c686d2b708ed934fd3dc11872f5b81270d0e2",
+    "source_hash": "b3e36f94a703d8aa3595b2eac6732f7f6847bdb4e7f6fa77e47cfd68f544eed3",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -4235,6 +4235,21 @@
           "parameters.additional_months",
           "parameters.seniority_increments",
           "parameters.apprentice_net_cap"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-lapidei-industria-stale-notes",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed.",
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes.11.text"
+        ],
+        "outcome": "corrected",
+        "findings": [
+          "Coverage note 11 called the cap across episodes unmodelled (limitation sickness_pay_cap_across_episodes), resolved on 2026-12-04 with SicknessCumulation."
         ]
       }
     ]

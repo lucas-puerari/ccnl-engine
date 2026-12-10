@@ -157,7 +157,7 @@
       {
         "kind": "info",
         "capability": "sickness",
-        "text": "SICKNESS OF THE OPERAI (Art. 27, PDF pp. 55-56): the employer integration by the hour of edilizia-ance (coefficients 0.5495, 1.0495, 0.3795, 0.1565, 0.5495 on one sixth of the weekly hours, six days a week), the job kept 274 days within 20 months, 365 within 24 above 42 months of seniority (sickness_rules_by_category.operaio). Not modelled: the 4.95% on the waiting days of an illness of less than 7 days and the Cassa Edile accrual on the sick days (limitation cassa_edile_sickness_accrual)."
+        "text": "SICKNESS OF THE OPERAI (Art. 27, PDF pp. 55-56): the employer integration by the hour of edilizia-ance (coefficients 0.5495, 1.0495, 0.3795, 0.1565, 0.5495 on one sixth of the weekly hours, six days a week), the job kept 274 days within 20 months, 365 within 24 above 42 months of seniority (sickness_rules_by_category.operaio). The 4.95% on the waiting days of an illness of at most 6 days and the Cassa Edile accrual on the sick days are the absence rules of RIPOSI_ANNUI and CASSA_EDILE (parameters.hourly_pay.percentages)."
       },
       {
         "kind": "info",
@@ -917,7 +917,7 @@
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-artigianato-cna-operai-impiegati"
             },
-            "note": "The accrual during sickness and injury (Art. 21; Allegato B point 1) is not modelled: limitation cassa_edile_sickness_accrual."
+            "note": "The accrual during sickness and injury (Art. 21; Allegato B point 1) is the absence rule of this percentage."
           },
           "absence": {
             "sickness": [
@@ -2984,7 +2984,7 @@
     "effective_until": "2028-09-30",
     "source": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/",
     "verification_status": "unverified",
-    "source_hash": "51d82ca15923b8797231fa27f57b97b9fd84da30d520e239944144cf6908970a",
+    "source_hash": "3d237a7887a2a29c131122a596c0a2eab805c920a1c10f43fcbd6b6dc1fc5e41",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -5240,6 +5240,22 @@
         "checked": [
           "coverage.notes",
           "BilateralFundEvent.in_cassa_edile_share"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-edilizia-artigianato-cna-stale-notes",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed.",
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes.14.text",
+          "parameters.hourly_pay.percentages.1.provenance.note"
+        ],
+        "outcome": "corrected",
+        "findings": [
+          "Two texts called the 4.95% on short-illness waiting days and the Cassa Edile accrual on sick days unmodelled (limitation cassa_edile_sickness_accrual, removed); they are the absence rules of RIPOSI_ANNUI and CASSA_EDILE."
         ]
       }
     ]

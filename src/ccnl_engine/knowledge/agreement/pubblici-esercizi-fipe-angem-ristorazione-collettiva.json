@@ -510,7 +510,7 @@
           "section": "Art. 13 commi 5-10 - Premio di risultato, elemento di garanzia",
           "quote": "(10) Qualora, nonostante la presentazione di una piattaforma integrativa ai sensi delle disposizioni dei precedenti articoli, non venga definito un accordo sul premio di risultato entro il 31 ottobre 2026, il datore di lavoro erogherà, con la retribuzione del mese di novembre 2027, i seguenti importi:"
         },
-        "transformation": "The table of comma 10 (livello / Euro: A, B 186,00; 1, 2, 3 158,00; 4, 5 140,00; 6S, 6, 7 112,00) by level code (Qa and Qb for A and B, 6s for 6S), paid with the November 2027 pay; commi 5-8 apply ('Si applicano a tali importi le disposizioni di cui ai commi 5, 6, 7 e 8'): in proportion to a part-time (comma 6), outside every legal and contractual institute, the TFR included (comma 7). Approximations, kept under the limitation guarantee_premium_2027: the condition of comma 10 (a platform presented and no agreement on the premio di risultato by 31 October 2026) is read from the employer's second-level facts of 2026 (EmployerProfile.second_level_premium, second_level_elements); the eligibility of comma 5 ('in forza nel mese precedente la scadenza', six months in the LUL) is read as in service in October 2027 with six months of service by 1 October; the proportion 'alle giornate di effettiva prestazione' of 2026 is counted in months with more than 15 days of service; the absorption of comma 8 (treatments granted after 1 June 2024) deducts only the individual elements of the run.",
+        "transformation": "The table of comma 10 (livello / Euro: A, B 186,00; 1, 2, 3 158,00; 4, 5 140,00; 6S, 6, 7 112,00) by level code (Qa and Qb for A and B, 6s for 6S), paid with the November 2027 pay; commi 5-8 apply ('Si applicano a tali importi le disposizioni di cui ai commi 5, 6, 7 e 8'): in proportion to a part-time (comma 6), outside every legal and contractual institute, the TFR included (comma 7). Readings settled by the maintainer decision of 2026-12-05 (note on art. 13 c. 10): the condition of comma 10 (a platform presented and no agreement on the premio di risultato by 31 October 2026) is read from the employer's second-level facts of 2026 (EmployerProfile.second_level_premium, second_level_elements); the eligibility of comma 5 ('in forza nel mese precedente la scadenza', six months in the LUL) is read as in service in October 2027 with six months of service by 1 October; the proportion 'alle giornate di effettiva prestazione' of 2026 is counted in months with more than 15 days of service; the absorption of comma 8 (treatments granted after 1 June 2024) deducts only the individual elements of the run.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -2677,7 +2677,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "60a2b32df2411c51476b371f168f02bb6f4b65e0ff04b8db74b8f3036efd5bf9",
+    "source_hash": "c623ac4a7539b1876faebc3aedc7220ea77234bf63ef28ad0f5ffa1db8f52bb0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2810,7 +2810,7 @@
               "verification_status": "unverified",
               "effective_from": "2018-02-08"
             },
-            "note": "Art. 126 sets the overtime rate by time of day only (night: from midnight to 6, c. 2), so it covers overtime on a holiday: 30% by day, 60% by night. Whether the 20% of art. 132 (work on a festività, p. 103) is added is not stated (note holiday_overtime_cumulation)."
+            "note": "Art. 126 sets the overtime rate by time of day only (night: from midnight to 6, c. 2), so it covers overtime on a holiday: 30% by day, 60% by night. Whether the 20% of art. 132 (work on a festività, p. 103) is added is not stated: the overtime rate absorbs it (maintainer decision of 2026-12-05, note HOLIDAY OVERTIME)."
           }
         },
         {
@@ -2852,7 +2852,7 @@
               "verification_status": "unverified",
               "effective_from": "2018-02-08"
             },
-            "note": "Art. 126 sets the overtime rate by time of day only (night: from midnight to 6, c. 2), so it covers overtime on a holiday: 30% by day, 60% by night. Whether the 20% of art. 132 (work on a festività, p. 103) is added is not stated (note holiday_overtime_cumulation)."
+            "note": "Art. 126 sets the overtime rate by time of day only (night: from midnight to 6, c. 2), so it covers overtime on a holiday: 30% by day, 60% by night. Whether the 20% of art. 132 (work on a festività, p. 103) is added is not stated: the overtime rate absorbs it (maintainer decision of 2026-12-05, note HOLIDAY OVERTIME)."
           }
         }
       ],
@@ -3985,6 +3985,24 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.leave_rules.permits"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-pubblici-esercizi-fipe-angem-ristorazione-collettiva-stale-notes",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.equalisation_element.provenance.transformation",
+          "work_rules.time_supplements.overtime_bands.2.provenance.note",
+          "work_rules.time_supplements.overtime_bands.3.provenance.note"
+        ],
+        "outcome": "corrected",
+        "findings": [
+          "The guarantee element named the limitation guarantee_premium_2027, removed by the decision of 2026-12-05.",
+          "The holiday overtime bands left the 20% of art. 132 open; the decision of 2026-12-05 settled it (note HOLIDAY OVERTIME)."
         ]
       }
     ],

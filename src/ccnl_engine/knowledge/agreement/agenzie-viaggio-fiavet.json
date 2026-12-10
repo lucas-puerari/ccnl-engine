@@ -2478,7 +2478,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Layer 3 (overtime, night shifts, public holidays) out of scope. Partly superseded: work_rules now holds overtime bands (OT_DIURNO, OT_NOTTURNO, OT_FESTIVO), leave and sickness rules; only the supplements on ordinary night and holiday hours are left to the caller, who states them (review of 2026-10-30).",
+        "text": "Layer 3 (overtime, night shifts, public holidays) out of scope. Partly superseded: work_rules now holds overtime bands (OT_DIURNO, OT_NOTTURNO, OT_FESTIVO), the supplements on ordinary holiday and Sunday work (U_HOLIDAY_0, U_SUNDAY_1), leave and sickness rules; only a supplement on ordinary night hours is left to the caller, who states it.",
         "capability": "overtime",
         "monetary_impact": "no"
       },
@@ -2495,7 +2495,7 @@
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
     "verification_status": "unverified",
-    "source_hash": "ada742aac13920b175646f5ce685404ebd1bdd243f3e5e44616a92274af3a900",
+    "source_hash": "9775e0818be17a5fe302213400d4e6d0be2973f42a28ef72e6f32be276850e35",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -3122,6 +3122,21 @@
         "independence": "separate_model",
         "checked": [
           "levels.base_salary"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-agenzie-viaggio-fiavet-stale-notes",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed.",
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes.7.text"
+        ],
+        "outcome": "corrected",
+        "findings": [
+          "The note said the supplements on ordinary night and holiday hours were left to the caller; U_HOLIDAY_0 and U_SUNDAY_1 now pay holiday and Sunday work, only ordinary night hours stay with the caller."
         ]
       }
     ]

@@ -118,7 +118,7 @@
       },
       {
         "kind": "info",
-        "text": "FIRST- AND THIRD-LEVEL APPRENTICES (Allegato F): modelled in dual_apprenticeship (first level 45/55/60/70% by year at the conventional level, third level 70% or 80% by length; training at the employer 10% of the work pay, school hours unpaid). The contributions of these apprentices are the engine limitation dual_apprenticeship_contributions."
+        "text": "FIRST- AND THIRD-LEVEL APPRENTICES (Allegato F): modelled in dual_apprenticeship (first level 45/55/60/70% by year at the conventional level, third level 70% or 80% by length; training at the employer 10% of the work pay, school hours unpaid). The INPS contributions of these apprentices are those of D.Lgs. 81/2015 artt. 43 and 45: a third-level apprentice pays those of the professionalising one, a first-level one the employer 5% of INPS circ. 108/2018 par. 3.4, without the NASpI contribution and the dismissal contribution."
       },
       {
         "kind": "simplification",
@@ -498,6 +498,21 @@
         "checked": [
           "coverage.notes.contractual_fund_partial",
           "coverage.notes.health_fund_partial_year"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-impiegati-tecnici-agricoli-stale-notes",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed.",
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes.13.text"
+        ],
+        "outcome": "corrected",
+        "findings": [
+          "The note named the engine limitation dual_apprenticeship_contributions, resolved: it now states the INPS contributions the engine applies to first- and third-level apprentices (INPS circ. 108/2018 par. 3.4)."
         ]
       }
     ]
@@ -1423,7 +1438,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "e9c142828785cb5c2795036bc2be9632ca54ed4ba867f0f1abb0aa966db5efd1",
+    "source_hash": "27246ac945cc4fb2e7b83e736fffb4a3f089d4c8ee114c4d12e7ddd777f83e8e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
