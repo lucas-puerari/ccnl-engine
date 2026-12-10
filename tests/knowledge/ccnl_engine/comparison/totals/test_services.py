@@ -2,7 +2,8 @@
 
 Commercio level 4, January 2026, the regular run of the knowledge support:
 the totals the engine computes compared with themselves match, a provider
-value one cent off matches at the default tolerance, two cents do not.
+value one cent off matches at the default tolerance, two cents do not; a
+comparison with no total is rejected, and the totals left out are listed.
 """
 
 from __future__ import annotations
@@ -30,7 +31,35 @@ def test_the_totals_of_a_run_match_themselves() -> None:
 
     assert comparison.matches
     assert [d.total for d in comparison.differences] == list(TOTALS)
+    assert comparison.not_compared == ()
+    assert comparison.tolerance == _CENT
     assert comparison.payable is _RUN.is_payable
+
+
+def test_an_empty_comparison_is_rejected() -> None:
+    """No total supplied is invalid input, never a vacuous match."""
+    with pytest.raises(InvalidInputError, match="no total to compare") as raised:
+        compare_totals(_RUN, {})
+    assert raised.value.field == "expected"
+    assert raised.value.feature == "compare_totals"
+
+
+def test_the_totals_left_out_are_listed_in_the_order_of_totals() -> None:
+    """``not_compared`` follows ``TOTALS``, not the order the caller gave."""
+    comparison = compare_totals(
+        _RUN, {"net": _ENGINE["net"], "base_salary": _ENGINE["base_salary"]}
+    )
+
+    assert [d.total for d in comparison.differences] == ["net", "base_salary"]
+    assert comparison.not_compared == (
+        "gross",
+        "employee_contributions",
+        "employer_contributions",
+        "tax",
+        "tfr",
+        "employer_cost",
+    )
+    assert comparison.matches
 
 
 def test_the_tolerance_decides_a_match() -> None:
