@@ -100,6 +100,7 @@ EXPECTED_PUBLIC: dict[str, frozenset[str]] = {
         "FamilyComposition",
         "FixedTerm",
         "ForeignTaxPaid",
+        "InailCoverage",
         "IncomeEstimateQuality",
         "IndividualElement",
         "InpsBaseYtd",

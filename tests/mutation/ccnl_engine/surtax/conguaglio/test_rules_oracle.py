@@ -36,6 +36,7 @@ from ccnl_engine import (
 from ccnl_engine.events import OvertimeEvent
 from ccnl_engine.inputs import (
     EmploymentPeriod,
+    InailCoverage,
     NoPensionFund,
     PeriodState,
     Permanent,
@@ -71,6 +72,7 @@ pytestmark = pytest.mark.legal_scenario
 _ENGINE = PayrollEngine(repository=NextYearRepository())
 _FACTS = PeriodFacts(regione="IT-88", comune_belfiore="I452")
 _EMPLOYER = EmployerProfile(
+    inail_rate=InailCoverage.NOT_APPLICABLE,
     provincial_pay_element=False,
     headcount=Headcount(50),
     contractual_funds=frozenset(),

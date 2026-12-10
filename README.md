@@ -134,7 +134,10 @@ agrees with the amounts.
 - It files nothing: no F24, UniEmens or Certificazione Unica.
 - Second-level (company or territorial) agreements are not bundled: their
   monthly elements are a caller input (`SecondLevelElement`), not data.
-- Not computed: the INAIL premium, contribution exemptions and hiring
+- The INAIL premium is computed on the rate the employer states
+  (`EmployerProfile.inail_rate`); without it the employer cost is
+  incomplete and blocked, the net pay is not.
+- Not computed: contribution exemptions and hiring
   incentives, contractual una tantum, personal
   withholdings (garnishments, salary-backed loans), the conguaglio of a
   730 or of other withholding agents, and Art. 15 TUIR deductions.
