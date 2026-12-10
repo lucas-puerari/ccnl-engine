@@ -14,11 +14,14 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.compensation.element.types import MonthlyPayChain
+from ccnl_engine.compensation.models import Allowance
 from ccnl_engine.leave.handlers import LeaveTerms
 from ccnl_engine.leave.services import _settlement_terms
 from ccnl_engine.pay_item.facade import CompetencePeriod
 from ccnl_engine.pay_item.loaders import load_policy_resolver
 from ccnl_engine.pay_item.policies import PolicyContext
+from tests.unit.ccnl_engine.builders import _series
 
 if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
@@ -26,6 +29,12 @@ if TYPE_CHECKING:
 _CCNL = load_ccnl("trasporto-aereo-assaeroporti")
 _RESOLVER = load_policy_resolver()
 _SHIFT = "rotating_shift_h16_h24"
+_PAID = Allowance.model_validate({
+    "code": "A",
+    "description": "A",
+    "monthly": _series("40.00"),
+})
+_EDR = _PAID.model_copy(update={"code": "EDR", "indemnity_relevant": False})
 
 
 def _ctx(competence: date, roles: frozenset[str] | None) -> RunContext:
@@ -44,7 +53,11 @@ def _ctx(competence: date, roles: frozenset[str] | None) -> RunContext:
         SimpleNamespace(
             contract=contract,
             request=request,
-            regular_gross=Decimal("2100.00"),
+            regular_chain=MonthlyPayChain(
+                base=Decimal("2000.00"),
+                seniority=Decimal("60.00"),
+                allowances=((_PAID, Decimal("40.00")), (_EDR, Decimal("22.86"))),
+            ),
             cp=CompetencePeriod(year=competence.year, month=competence.month),
             run_id="run-x",
             resolver=_RESOLVER,
@@ -76,7 +89,11 @@ def test_the_ferie_day_extra_follows_role_and_date(
 
 
 def test_the_other_terms_come_from_the_context() -> None:
-    """Pay, divisor (G-part 173), period, payment, tag and policy are the run's."""
+    """Pay, divisor (G-part 173), period, payment, tag and policy are the run's.
+
+    The pay is 2000 + 60 + 40: the allowance not indemnity_relevant (22.86)
+    stays out.
+    """
     ctx = _ctx(date(2026, 3, 1), None)
     terms = LeaveTerms(None, "ccnl/x", "1")
 

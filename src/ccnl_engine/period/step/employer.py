@@ -21,16 +21,19 @@ def run_employer_charges(
     """Add the INAIL premium of the run to its events.
 
     Returns:
-        ``events`` with the item, entry and decision of the premium, as
-        they are without the employer's INAIL rate.
+        ``events`` with the item, entry, decision and issue of the premium:
+        the premium accrued on a known rate, the decision that rules it out,
+        or the issue of a rate nobody states.
     """
     base = run.inps_base(ctx.monthly_gross + events.totals.inps_base)
     premium = inail_premium(ctx, base)
-    if not premium.decisions:
-        return events
     totals = events.totals
     return RunEvents(
-        replace(totals, decisions=totals.decisions + premium.decisions),
+        replace(
+            totals,
+            decisions=totals.decisions + premium.decisions,
+            issues=totals.issues + premium.issues,
+        ),
         events.items + premium.items,
         events.entries + premium.entries,
     )

@@ -8,6 +8,7 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.amount.policies import in_engine_context
 from ccnl_engine.assurance.policies import EngineMode
 from ccnl_engine.assurance.rules import assess
 from ccnl_engine.balance.models import PeriodState
@@ -51,12 +52,12 @@ class PeriodResult:
             ``period_gross - unpaid_absence_deduction + employer_contributions
             + bilateral_fund_employer + tfr_accrual + non_cash_benefits
             + pension_fund_employer + pension_fund_tfr
-            + tfr_treasury_fund``.  It leaves out the INAIL premium, which
-            rests on the tariff rate of the employer, and IRAP.  It is
-            complete within that perimeter only when
+            + tfr_treasury_fund``.  The employer contributions hold the
+            INAIL premium on the rate of the position; IRAP is left out.
+            It is complete within that perimeter only when
             :attr:`is_employer_cost_complete`: an amount the CCNL owes for
-            every worker that the engine does not compute (a health fund)
-            leaves it short.
+            every worker that the engine does not compute (a health fund),
+            or an INAIL rate nobody states, leaves it short.
         unpaid_absence_deduction: Sum of EMPLOYEE_DEDUCTIONS ledger entries.
             Represents wages not paid due to unpaid absences or sickness.
             Zero when no absences are present.
@@ -151,6 +152,7 @@ class PeriodResult:
         return self.closing_state.accrual.leave.balances
 
     @property
+    @in_engine_context
     def paid_gross(self) -> Decimal:
         """Gross actually paid: ``period_gross`` less the unpaid absences.
 
@@ -160,6 +162,7 @@ class PeriodResult:
         """
         return self.period_gross - self.unpaid_absence_deduction
 
+    @in_engine_context
     def payslip_lines(
         self, voci: Mapping[str, str] | None = None
     ) -> tuple[PayslipLine, ...]:
@@ -175,6 +178,7 @@ class PeriodResult:
         return payslip_lines(self, voci)
 
     @property
+    @in_engine_context
     def progressives(self) -> Progressives:
         """The progressivi of the tax year, the INPS base, TFR and ratei."""
         return progressives(self.closing_state, self.period_id.year, self.extra_months)
@@ -204,6 +208,7 @@ class PeriodResult:
         """Every reason the amounts of this result cannot be paid."""
         return self.assurance.blockers
 
+    @in_engine_context
     def remittance_summary(self) -> tuple[RemittanceLine, ...]:
         """Return the tax and credit amounts of the run by F24 codice tributo.
 

@@ -33,7 +33,7 @@ function you can set a breakpoint on; the decisions of the result
 | IRPEF | `irpef/services.py` `withhold_irpef`, then `irpef/computation/services.py` `compute_tax` | Brackets (`irpef/rules.py`), art. 13 deduction (`irpef/deduction/rules.py`), net IRPEF (`irpef/net/rules.py`), credits (`tax_credit/`) |
 | Surtaxes | `surtax/rules.py` `run_surtax` | Tables of `surtax/stage/rules.py`, conguaglio and acconto in `surtax/conguaglio/rules.py` |
 | Net | `withholding/cap/services.py` `run_net` | The ledger entries the posting of `period/posting/services.py` wrote |
-| Employer cost | `period/result/services.py` `assemble_result` | Employer contributions, TFR, funds and INAIL-free employer items of the ledger |
+| Employer cost | `period/result/services.py` `assemble_result` | Employer contributions (the INAIL premium among them), TFR, funds and the other employer items of the ledger |
 
 ## Reading a decision
 

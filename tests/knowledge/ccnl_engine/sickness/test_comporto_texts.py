@@ -1,8 +1,10 @@
 """The comporto of several illnesses, read off the clause of each CCNL.
 
-- CED Assoced (p. 96), Ortofrutticoli (p. 17) and Scuole private laiche
-  Aninsei (p. 71): 180 days "in un anno solare", counted over the calendar
-  year.
+- CED Assoced (p. 96) and Scuole private laiche Aninsei (p. 71): 180 days
+  "in un anno solare", counted over the calendar year.
+- Ortofrutticoli (p. 17): 180 days "in un anno solare", which it defines as
+  "365 giorni computati o dalla data del primo episodio morboso": a window
+  of 12 months anchored on the first episode.
 - Studi professionali (pp. 65-66): 180 days in the "anno solare" the CCNL
   defines as "un periodo di 365 giorni partendo a ritroso dell'ultimo
   evento morboso", the 12 months before the day.
@@ -57,7 +59,6 @@ def _sickness(ccnl_id: str) -> SicknessRules:
     "ccnl_id",
     [
         "ced-assoced",
-        "ortofrutticoli-agrumari",
         "scuole-private-laiche-aninsei",
         "agenzie-viaggio-fiavet",
         "industria-turistica-federturismo",
@@ -173,3 +174,14 @@ def test_alimentari_caps_a_fixed_term_comporto_at_four_months() -> None:
     assert cumulation is not None
 
     assert cumulation.fixed_term_comporto_days == 120
+
+
+def test_ortofrutticoli_counts_the_year_from_the_first_episode() -> None:
+    """180 days over 12 months anchored on the first episode, no calendar year."""
+    rules = _sickness("ortofrutticoli-agrumari")
+
+    assert not rules.comporto_calendar_year
+    assert rules.max_duration_days == 180
+    assert [
+        (w.window_months, w.comporto_days, w.anchored) for w in rules.comporto_windows
+    ] == [(12, 180, True)]

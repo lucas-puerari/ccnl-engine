@@ -158,9 +158,9 @@ class PeriodCalculationRequest:
             for that year, in place of the one the state carries.
         pension_fund: Enrolment in a CCNL pension fund (``NoPensionFund``: none).
         uncovered_runs: Runs of the competence year the year calculation left out
-            because the bundle holds no pay rules on their date. They are reported once,
-            as ``run_not_computed`` blockers of the year, so the opening state is not
-            judged to miss them.
+            because the bundle holds no pay rules on their date: a run after one, or
+            the conguaglio of the year, misses them (``missing_fact opening_state``),
+            and the closing state keeps them in ``PeriodState.uncomputed_runs``.
         tfr_fund: TFR fund at 31 December of the year before, if known;
             ``tfr_treasury_fund`` whether the TFR goes to the Fondo Tesoreria.
         holiday_company_offset: Former-worker holiday pay already paid; zero none.

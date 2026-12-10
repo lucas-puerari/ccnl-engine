@@ -1,0 +1,181 @@
+"""The worker's Cassa Edile contribution in the INPS base, Torino.
+
+L. 153/1969 art. 12 c. 6 (Normattiva, sha256 d740720b...): "Le somme a
+carico del datore di lavoro e del lavoratore versate alle predette casse
+ad altro titolo sono soggette a contribuzione di previdenza e assistenza
+nella misura pari al 15 per cento del loro ammontare."  The worker's share,
+withheld from a pay already in the base, enters it at 15% only, as the
+Cassa Edile di Vicenza example deducts it ("2.598,58 - 7,89 + 19,84").
+
+Level 2 operaio of Edilizia ANCE, Torino, March 2026, 176 hours: gross
+2,300.96.  Cassa sums in the 15%: Cassa Edile 34.70 of the employer and
+7.05 of the worker, formazione e sicurezza 18.55, prepensionamenti 3.71,
+APE 51.95, 115.96 in all, 17.394 at 15%; the fondo qualificazione 3.71 is
+out of the Torino Cassa's 15%.  The base is 2,300.96 - 7.05 + 17.39 =
+2,311.30, 2,311 to the euro; it was 2,318 with the worker's 7.05 in full.
+Without a Cassa share every sum stays out and the worker's 7.05 in: 2,301.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import ROUND_HALF_UP, Decimal
+from typing import TYPE_CHECKING
+
+import pytest
+
+from ccnl_engine import (
+    EmployerProfile,
+    Employment,
+    Headcount,
+    PayrollEngine,
+    PayrollRun,
+    PeriodFacts,
+    PeriodInput,
+    PeriodResult,
+)
+from ccnl_engine.inputs import ContributableHours, Permanent, WorkerCategory
+from ccnl_engine.period.repositories import BundledKnowledgeRepository
+
+if TYPE_CHECKING:
+    from ccnl_engine.agreement.models import CCNL
+
+_D = Decimal
+_CENT = _D("0.01")
+_RUN = "2026-03-regular"
+_EMPLOYER_FUNDS = (
+    "cassa_edile_contributi",
+    "formazione_sicurezza",
+    "fondo_prepensionamenti",
+    "ape",
+)
+_WORKER = f"cassa_edile_contributi_{_RUN}_emp"
+
+
+class _WithoutShare(BundledKnowledgeRepository):
+    """The bundle, with Edilizia ANCE stating no Cassa Edile share."""
+
+    def load_ccnl(self, ccnl_id: str) -> CCNL:
+        ccnl = super().load_ccnl(ccnl_id)
+        parameters = ccnl.parameters.model_copy(
+            update={"cassa_edile_inps_base_share": None}
+        )
+        return ccnl.model_copy(update={"parameters": parameters})
+
+
+def _run(engine: PayrollEngine) -> PeriodResult:
+    return engine.calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(year=2026, month=3),
+            payment_date=date(2026, 3, 27),
+            employment=Employment(
+                ccnl_id="edilizia-ance",
+                level_code="2",
+                contract_type=Permanent(),
+                category=WorkerCategory("operaio"),
+            ),
+            employer=EmployerProfile(headcount=Headcount(50)),
+            facts=PeriodFacts(
+                ordinary_hours_worked=ContributableHours(_D(176)),
+                work_province="IT-TO",
+            ),
+        )
+    )
+
+
+@pytest.fixture(scope="module")
+def with_share() -> PeriodResult:
+    """Run March 2026 in Torino with the bundled 15%.
+
+    Returns:
+        The result of the run.
+    """
+    return _run(PayrollEngine.bundled())
+
+
+@pytest.fixture(scope="module")
+def without_share() -> PeriodResult:
+    """Run March 2026 in Torino with no Cassa Edile share.
+
+    Returns:
+        The result of the run.
+    """
+    return _run(PayrollEngine(repository=_WithoutShare()))
+
+
+def _item(result: PeriodResult, item_id: str) -> Decimal:
+    (amount,) = (i.amount for i in result.pay_items if i.item_id == item_id)
+    return amount
+
+
+def _ivs_base(result: PeriodResult) -> Decimal:
+    (base,) = {
+        c.base
+        for c in result.contribution_breakdown.components
+        if c.name == "ivs_employee"
+    }
+    return base
+
+
+def test_the_worker_share_leaves_the_base_and_comes_back_at_15(
+    with_share: PeriodResult,
+) -> None:
+    """2,300.96 - 7.05 + 15% of 115.96: 2,311."""
+    employer = sum(
+        (_item(with_share, f"{code}_{_RUN}_er") for code in _EMPLOYER_FUNDS), _D(0)
+    )
+    worker = _item(with_share, _WORKER)
+    fifteen = ((employer + worker) * _D("0.15")).quantize(_CENT, ROUND_HALF_UP)
+    expected = (with_share.period_gross - worker + fifteen).quantize(
+        _D(1), ROUND_HALF_UP
+    )
+
+    assert (with_share.period_gross, worker, employer) == (
+        _D("2300.96"),
+        _D("7.05"),
+        _D("108.91"),
+    )
+    assert _ivs_base(with_share) == expected == _D("2311.00")
+
+
+def test_without_a_share_the_worker_share_stays_in_full(
+    without_share: PeriodResult,
+) -> None:
+    """No Cassa share: the gross, the worker's 7.05 in it, 2,301."""
+    assert _ivs_base(without_share) == _D("2301.00")
+    assert _item(without_share, _WORKER) == _D("7.05")
+
+
+@pytest.mark.parametrize(
+    "suffix",
+    [
+        *(f"{code}_{_RUN}_er" for code in _EMPLOYER_FUNDS),
+        f"fondo_qualificazione_settore_{_RUN}_er",
+        f"sanedil_{_RUN}_er",
+        f"sanedil_{_RUN}_solidarity",
+    ],
+)
+def test_the_employer_shares_do_not_move(
+    with_share: PeriodResult, without_share: PeriodResult, suffix: str
+) -> None:
+    """The employer items and the Sanedil solidarity are the same either way."""
+    assert _item(with_share, suffix) == _item(without_share, suffix)
+
+
+def test_the_employer_share_still_enters_at_15(
+    with_share: PeriodResult, without_share: PeriodResult
+) -> None:
+    """The base moves by 15% of the employer's 108.91 less 85% of the 7.05.
+
+    16.3365 - 5.9925 = 10.344, 10 to the euro on the 2,301 without a
+    share: the employer's 15% is what it was before the worker's share
+    left the base.
+    """
+    employer = sum(
+        (_item(with_share, f"{code}_{_RUN}_er") for code in _EMPLOYER_FUNDS), _D(0)
+    )
+    worker = _item(with_share, _WORKER)
+    delta = employer * _D("0.15") - worker * _D("0.85")
+
+    assert delta.quantize(_CENT, ROUND_HALF_UP) == _D("10.34")
+    assert _ivs_base(with_share) - _ivs_base(without_share) == _D(10)

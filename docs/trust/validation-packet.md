@@ -28,7 +28,10 @@ The inputs also state the facts a payable case needs beyond the payslip:
 (`zero_balances_at_january`: the tax year opens with imported balances that
 carry nothing from the year before, and the months before the run are
 computed on the same facts). A packet then blocks only on what the engine
-does not compute yet: 14 of the 42 pilot packets are payable.
+does not compute yet and on the INAIL rate of the employer's position, which
+the packet inputs have no key for yet: none of the 42 pilot packets is
+payable, and 14 block on that rate alone (`missing_fact` `inail_rate`, on the
+employer cost only).
 
 ## Each output on its own
 

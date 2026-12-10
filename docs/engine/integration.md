@@ -18,7 +18,9 @@ The engine holds no state between calls: the state of a worker travels in
 the request (`opening_state`) and in the result (`closing_state`). Every
 calculation runs in its own decimal context (28 digits, the context is
 local to the call and to the thread), so calls from several threads do not
-interfere. The knowledge bundle is read lazily, parsed and checked against
+interfere. The totals a result derives when read (`annual_net`, `paid_gross`,
+`remittance_summary()` and the others) and `result_to_json()` run in the same
+context, so the caller's `decimal.getcontext()` changes no cent. The knowledge bundle is read lazily, parsed and checked against
 its manifest hash once per process, and kept in process-wide caches of
 frozen models that no call mutates.
 
@@ -48,25 +50,66 @@ For each payslip keep:
 - the request JSON (`request_to_json`) and the result JSON
   (`result_to_json`), which carries the payslip lines, the progressivi and
   the remittance lines;
-- the closing state JSON (`period_state_to_json`), which opens the next
-  run;
+- the closing state JSON
+  (`stored_state_to_json(stored_closing_state(result))`), which opens the
+  next run and names its producer: the engine version and the
+  `bundle_version` of the repository the run read, the injected one when
+  you inject one;
 - `engine_version`, `bundle_version` and, from `result.rulesets`, the id,
   version and source hash of each ruleset the run read.
 
-A stored state of an earlier schema is migrated when read. A stored
-request is read only by a release of the same request schema: to replay an
-archived request, install the release that wrote it. A result is never
-read back; recompute it from its request.
+Balances imported from another provider are stored the same way, with
+`stored_imported_state(engine.import_opening_balances(...))`: their
+producer is the import, with no `bundle_version`. Reading a stored state
+(`stored_state_from_json`) and writing it again keeps its producer; a
+later engine never stamps its own versions on it. A stored state of an
+earlier schema is migrated when read, and the migration is recorded in
+`StoredState.migrations` with the version of the engine that applied it. A
+stored request is not migrated: `ccnl_engine.inputs.request_from_json`
+accepts only the current request schema (`REQUEST_SCHEMA_VERSION`) and
+raises `InvalidInputError` on any other. A result is never read back;
+recompute it from its request.
 
 ## Upgrades
 
 The package is in alpha (see
 [Versioning and support](../trust/data-operations.md#versioning-and-support)):
-pin an exact version, read the [release notes](https://github.com/lucas-puerari/ccnl-engine/releases), and before you switch replay a
-sample of your archived requests with the new version and compare the
-totals with your own payslips (`ccnl_engine.results.compare_totals`). A
-difference is a change of the engine or of the bundle; the
-`bundle_version` tells the two apart.
+pin an exact version and read the
+[release notes](https://github.com/lucas-puerari/ccnl-engine/releases).
+Two operations replay a stored payslip, and they answer different
+questions.
+
+**Historical replay: what did we compute then?** Install the release that
+wrote the artifact (its `engine_version`) and run its stored request JSON
+again. The request, the code and the bundle are those of the original run,
+so the result is the same; that release also reads the request whatever
+the current schema is.
+
+**Cross-release comparison: what does the new release compute?** Rebuild
+the request for the new release with its input types, from your own
+normalised facts (employment, employer, events, opening state), not from
+the stored JSON: a request of an earlier schema does not read, and a
+release can add or change the facts a request carries. Run the same
+facts on both releases and compare the totals of the two results with
+`ccnl_engine.results.compare_totals`, and with your own payslips.
+
+For every execution record both versions:
+
+- `ccnl_engine.engine_version`: the version of the installed package, the
+  code (also in the result JSON as `engine_version`);
+- `result.bundle_version` (and `ccnl_engine.bundle_version`): the series of
+  the bundled data and the first 12 hex digits of the digest of its
+  manifest, which lists the content hash of every data file.
+
+The bundle digest changes when any data file changes, and only then. Two
+executions with the same `bundle_version` and different results differ by
+code. Two with the same `engine_version` and different `bundle_version`
+differ by data. A release usually changes both: then the digest says only
+that the data changed, not which part of the difference the data caused.
+`result.rulesets` narrows it: the source hash of each ruleset the run read
+(the CCNL, the INPS, tax and surtax files) says which of them changed.
+Tracing the rest needs the decisions of the two results
+(`result.decisions`) side by side.
 
 ## Personal data
 
