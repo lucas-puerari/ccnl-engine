@@ -46,7 +46,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 50 verified / 5 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 52 verified / 3 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -55,7 +55,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2023-05-30 |
-| **Last review** | 2026-12-05 |
+| **Last review** | 2026-12-10 |
 | **Latest salary tranche** | 2026-12-01 |
 
 ## Review history
@@ -72,6 +72,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 14 monthly pays. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Arts. 100, 105, 108, 115 and 116 of the CCNL 2013-2015 (UNIV PDF, OCR) by sha256; the parental leave by the hour of the shared texts of 30 May 2023 (OCR); the renewal of 30 May 2023 and the agreement of 16 February 2024 do not amend the GPG articles. | corrected | Overtime re-sourced from art. 116: rest day 35% and holidays 40% (the old bands cited another CCNL and mapped them to holiday and night holiday).<br>Hourly base: the normale retribuzione of art. 105 over 173.<br>Night: the daily allowance by service of art. 108; trasferta: 30% of the daily normale retribuzione over 26.<br>Parental leave by the hour regulated by the CCNL, no hours to a day of leave. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_seniority. | corrected | The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount). |
+| 2026-12-10 | claude-opus-5-5 (ai) | Leave, absences, sickness and apprenticeship of the GPG section against the CCNL of 8 April 2013 (ADAPT searchable copy, quotes checked with pdftotext), the renewal of 30 May 2023 and the agreement of 16 February 2024. | corrected | Leave: art. 85, 25/23/22 days by rota (5+1, 6+1+1, 5+2); the file had 26 days cited to a page of another CCNL.<br>Absences: art. 115, the daily quota over 26 (unchanged value, re-sourced).<br>Sickness: art. 124, 100% of the net pay from day 1 for 180 days; the file had 75% cited to a page of another CCNL.<br>Apprenticeship: the art. 86 quoted was of another CCNL; the HV17 annex was not found; the 100% is kept as a declared residual (assumed).<br>The official UNIV text that includes the agreement of 28 February 2014 (OCR of PDF pp. 60, 80) has the same wording of the ferie by rota and of arts. 124-125. |
 
 ## Salary table
 
@@ -302,11 +303,11 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     ADDITIONAL MONTHS: 14 (tredicesima + quattordicesima). Source: Art. 117 base CCNL 2013. Confirmed applicable to part-time workers too (Art. 64, base CCNL 2013).
     
-    APPRENTICESHIP professionalizzante, 100% of the destination level for the whole period (CCNL 21/11/2024 Art. 86, olympus.uniurb.it: 'L'Apprendista ha diritto per tutta la durata del periodo di apprendistato all'inquadramento e alla corrispondente retribuzione del livello finale di collocazione'), max 36 months (Art. 82). The track covers GPG levels 6 to 1; Quadri are not a destination.
-    
     COMPORTO AND PAID DAYS (Artt. 124-125, CCNL 2013 (unchanged by the renewal of 30 May 2023), PDF p. 83-84, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf, sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79): 'ha diritto alla normale retribuzione netta mensile [...] per un periodo massimo di 180 giorni'; 'ha diritto alla conservazione del posto di lavoro per i seguenti periodi: - fino a 240 (duecentoquaranta) giorni di malattia riferibile a più episodi morbosi, nell'arco di un anno solare'. Modelled as sickness_rules.comporto_calendar_year with max_duration_days 240; a tier at 0 from the seventh month of 30 days ends the pay on day 180 of the relapse chain.
     
     SENIORITY triennale (36 months), max 6 scatti; per-level amounts from Art. 111 base CCNL 2013 (Q=31.30, 1°=26.12, 2°=23.83, 3°=22.46, 4°=21.13, 5°=20.52, 6°=19.66), effective 01/02/2013 and assumed current: the 2023 accord (30/05/2023) covers salary tranches and una tantum only, the 2024 integrative accord salary tables only. The 2023 clause on 'permanenza nei Livelli VI e V ... da 24 a 18 mesi' concerns classificatory progression, not seniority.
+    
+    APPRENTICESHIP professionalizzante, 100% of the destination level for the whole period, GPG levels 6 to 1 (Quadri are not a destination). Texts not found: the CCNL of 8 April 2013 (PDF p. 46, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf, sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79) leaves arts. 35-51 to an annex 'Riordino della disciplina del rapporto di apprendistato' that no copy read holds (CNEL HV17 archive, ASSIV, ANIVP, UNIV, UILTUCS, the agreements of 2023 and 2024). The 'CCNL 21/11/2024 Art. 86' quoted before is another CCNL. Without a signed clause that under-grades the apprentice or pays a percentage, the apprentice is paid the level of the job: 100% is also the ceiling D.Lgs. 81/2015 art. 42 c. 5 b allows. The track length is not modelled; the law caps it at three years (art. 44 c. 2, https://www.gazzettaufficiale.it/eli/gu/2015/06/24/144/so/34/sg/pdf, sha256 3a019a68a39ea23241f145e96ea144fecd2d1dd4aae290921c3d62100c8901db, PDF p. 30).
     
     APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount).
     
