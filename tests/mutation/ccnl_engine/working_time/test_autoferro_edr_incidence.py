@@ -31,6 +31,7 @@ from tests.integration.ccnl_engine.sickness.builders import sickness_episode
 
 _SLUG = "autoferrotranvieri-internavigatori"
 _CNEL_735 = "cnel-735"
+_EXCLUDED = ("EDR_2024", "TRATT_INTEGRATIVO", "TRATT_INTEGRATIVO_50")
 
 
 def _run(year: int, month: int, *events: object) -> PeriodResult:
@@ -99,22 +100,26 @@ def test_the_edr_stays_in_the_extra_months_and_out_of_the_tfr() -> None:
     assert {a.months_per_year for a in edr} == {None}
     assert {a.tfr_relevant for a in edr} == {False}
     assert {a.absence_relevant for a in edr} == {False}
+    assert {a.indemnity_relevant for a in edr} == {False}
 
 
 def test_the_edr_is_out_of_every_quota_of_the_retribuzione_normale() -> None:
-    """Hourly base, travel bands of each sub-sector and Sunday holiday."""
+    """Hourly base, travel bands of each sub-sector and Sunday holiday.
+
+    The trattamento integrativo repeats the clause and is out of them too.
+    """
     work = load_ccnl(_SLUG).work_rules
     assert work is not None
     travel = work.travel_allowance
     assert travel is not None
     assert work.time_supplements is not None
 
-    assert work.time_supplements.hourly_base_excluded == ("EDR_2024",)
-    assert travel.bands_excluded == ("EDR_2024",)
-    assert travel.by_subsector["ferrovie"].bands_excluded == ("EDR_2024",)
-    assert travel.by_subsector["navigazione"].bands_excluded == ("EDR_2024",)
+    assert work.time_supplements.hourly_base_excluded == _EXCLUDED
+    assert travel.bands_excluded == _EXCLUDED
+    assert travel.by_subsector["ferrovie"].bands_excluded == _EXCLUDED
+    assert travel.by_subsector["navigazione"].bands_excluded == _EXCLUDED
     assert work.sunday_holidays is not None
-    assert work.sunday_holidays.excluded == frozenset({"EDR_2024"})
+    assert work.sunday_holidays.excluded == frozenset(_EXCLUDED)
 
 
 def test_bands_of_art_11_are_verified_on_the_cnel_deposit() -> None:
