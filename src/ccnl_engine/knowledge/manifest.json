@@ -5233,7 +5233,7 @@
       "valid_to": "2026-12-31",
       "ruleset_id": "inps/2026/industria",
       "ruleset_version": "2026.1",
-      "source_hash": "3bf69161004280ac5aae8f6197f7d24fa83c019f07732049c33d55838d568693",
+      "source_hash": "1530b640080c96fd28a09cfc7de58246fab376577d917e2ed64af47effb167da",
       "source_type": "official_primary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "contribution/2026/industria.json.gz",
