@@ -7,10 +7,12 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.sickness.day.rules import SickDayKind
+from ccnl_engine.sickness.pay.reference import with_reference_wage
 
 if TYPE_CHECKING:
     from ccnl_engine.sickness.day.rules import SickDaySegment
     from ccnl_engine.sickness.models import SicknessEpisode
+    from ccnl_engine.sickness.term.rules import SicknessTerms
 
 __all__ = ["with_daily_share"]
 
@@ -21,10 +23,14 @@ def with_daily_share(
     paid: tuple[Decimal, Decimal, Decimal],
     segment: SickDaySegment,
     episode: SicknessEpisode,
+    terms: SicknessTerms,
     *,
     excluded: bool,
 ) -> tuple[Decimal, Decimal, Decimal]:
     """Add the CCNL daily share of the reference wage to a segment's pay.
+
+    A CCNL whose target is a share of that wage has its employer pay
+    computed on it first (:func:`with_reference_wage`).
 
     The share (``segment.daily_share``) of the contractual daily wage of the
     segment's year is paid for each of its days, on the carenza line for
@@ -34,6 +40,7 @@ def with_daily_share(
         ``paid`` (INPS, integration, carenza) with the share added; unchanged
         for a worker the CCNL excludes.
     """
+    paid = with_reference_wage(paid, segment, episode, terms, excluded=excluded)
     if excluded:
         return paid
     reference_wage = (episode.contractual_daily_wage_by_year or {}).get(

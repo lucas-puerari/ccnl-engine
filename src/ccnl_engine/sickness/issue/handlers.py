@@ -109,6 +109,7 @@ def episode_issues(
     issues: list[CalculationIssue] = [
         *share.daily_share_issues(episode, pay, terms),
         *share.share_recognition_issues(episode, pay, terms),
+        *share.reference_issues(episode, pay, terms),
     ]
     rules = terms.rules
     kinds = {segment.kind for segment in pay.segments}
