@@ -50,7 +50,7 @@
     "hourly_divisor": {
       "periods": [
         {
-          "valid_from": "2023-11-16",
+          "valid_from": "2020-03-09",
           "valid_until": null,
           "value": "165"
         }
@@ -59,7 +59,7 @@
     "additional_months": {
       "periods": [
         {
-          "valid_from": "2023-11-16",
+          "valid_from": "2020-03-09",
           "valid_until": null,
           "value": "13",
           "provenance": {
@@ -181,6 +181,104 @@
     }
   },
   "levels": [
+    {
+      "code": "DIRIGENTE_SANITARIO",
+      "order": 0,
+      "description": "Healthcare managers of the Ministry of Health and AIFA without a complex-structure appointment (arts. 55-56)",
+      "category": "dirigente",
+      "base_salary": {
+        "periods": [
+          {
+            "valid_from": "2020-03-09",
+            "valid_until": "2023-11-16",
+            "value": "3481.60",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-area-fc-2016-2018",
+                  "title": "CCNL Area Funzioni Centrali 2016-2018",
+                  "kind": "associazione",
+                  "url": "https://www.aranagenzia.it/wp-content/uploads/2024/09/CCNL-Area-Funzioni-Centrali-triennio-2016-2018.pdf",
+                  "sha256": "928617eae62d0ee94750de302940a6e7759c34401f5f6989cbe4ed1db52378ef"
+                },
+                "page": "67",
+                "section": "Art. 66 c. 3",
+                "quote": "il nuovo valore a regime annuo lordo per 13 mensilità dello stipendio tabellare dei dirigenti di cui al comma 1 è rideterminato in € 45.260,77."
+              },
+              "transformation": "45,260.77 / 13 = 3,481.60 per monthly payment, rounded to cents."
+            }
+          },
+          {
+            "valid_from": "2023-11-16",
+            "valid_until": "2024-01-01",
+            "value": "3616.60",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-area-fc-2019-2021",
+                  "title": "CCNL Area Funzioni Centrali 2019-2021",
+                  "kind": "associazione",
+                  "url": "https://www.aranagenzia.it/wp-content/uploads/2023/11/2023_11_16_AREA-FC_2019-2021.pdf",
+                  "sha256": "d54282a02985eb805ba24ea566ae2d49815aedfd0c5b35baf096221cbf366a57"
+                },
+                "page": "45",
+                "section": "Art. 39 cc. 1, 3",
+                "quote": "il nuovo valore a regime annuo lordo per 13 mensilità dello stipendio tabellare dei dirigenti di seconda fascia è rideterminato in € 47.015,77."
+              },
+              "transformation": "45,260.77 + 135.00 × 13 = 47,015.77; / 13 = 3,616.60 rounded to cents."
+            }
+          },
+          {
+            "valid_from": "2024-01-01",
+            "valid_until": null,
+            "value": "3846.60",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-area-fc-2022-2024",
+                  "title": "CCNL Area Funzioni Centrali 2022-2024",
+                  "kind": "associazione",
+                  "url": "https://trasparenza.lavoro.gov.it/archiviofile/minlavoro/2025_10_28_CCNL_A_FC_2022-2024_Pubblicazione-1%20vigente.pdf",
+                  "sha256": "174396efca00e37411fc07385de883dc47c1a6d713be8bd8f45fefc746b8585f"
+                },
+                "page": "44",
+                "section": "Art. 34 cc. 1, 3",
+                "quote": "il nuovo valore a regime annuo lordo per 13 mensilità dello stipendio tabellare dei dirigenti di seconda fascia è rideterminato in € 50.005,77."
+              },
+              "transformation": "47,015.77 + 230.00 × 13 = 50,005.77; / 13 = 3,846.60 rounded to cents. Art. 34 applies to healthcare managers under art. 19 c. 2."
+            }
+          }
+        ]
+      },
+      "hourly_divisor": {
+        "periods": [
+          {
+            "valid_from": "2020-03-09",
+            "valid_until": null,
+            "value": "156"
+          }
+        ]
+      },
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-area-fc-2016-2018",
+            "title": "CCNL Area Funzioni Centrali 2016-2018",
+            "kind": "associazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/09/CCNL-Area-Funzioni-Centrali-triennio-2016-2018.pdf",
+            "sha256": "928617eae62d0ee94750de302940a6e7759c34401f5f6989cbe4ed1db52378ef"
+          },
+          "page": "71",
+          "section": "Art. 71 cc. 1, 4",
+          "quote": "determinata dividendo, per il divisore convenzionale 156, l’importo mensile delle seguenti voci retributive:"
+        },
+        "transformation": "Art. 71 c. 1 applies only to art. 56 healthcare managers without a complex-structure appointment. Art. 71 c. 4 includes the monthly tabellare and its thirteenth-month accrual; callers supplying an hourly rate must include that accrual."
+      }
+    },
     {
       "code": "SECONDA_FASCIA",
       "order": 1,
@@ -474,7 +572,7 @@
     "effective_until": "2024-12-31",
     "source": "https://trasparenza.lavoro.gov.it/archiviofile/minlavoro/2025_10_28_CCNL_A_FC_2022-2024_Pubblicazione-1%20vigente.pdf",
     "verification_status": "unverified",
-    "source_hash": "f6f4de43a444a62de59524b48b40322c8faa458e6a008f37b955527617e9c334",
+    "source_hash": "8d78cb09efc356d9141a6b5d5e363c20a105ccac6a4017ef116780cdabde136a",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -524,7 +622,10 @@
               "verification_status": "verified",
               "review_id": "2026-12-10-ai-dirigenza-funzioni-centrali-aran-overtime-scope"
             }
-          }
+          },
+          "levels": [
+            "DIRIGENTE_SANITARIO"
+          ]
         },
         {
           "code": "OT_NOTTURNO_O_FESTIVO",
@@ -569,7 +670,10 @@
               "verification_status": "verified",
               "review_id": "2026-12-10-ai-dirigenza-funzioni-centrali-aran-overtime-scope"
             }
-          }
+          },
+          "levels": [
+            "DIRIGENTE_SANITARIO"
+          ]
         },
         {
           "code": "OT_NOTTURNO_FESTIVO",
@@ -613,7 +717,10 @@
               "verification_status": "verified",
               "review_id": "2026-12-10-ai-dirigenza-funzioni-centrali-aran-overtime-scope"
             }
-          }
+          },
+          "levels": [
+            "DIRIGENTE_SANITARIO"
+          ]
         }
       ]
     },
@@ -978,6 +1085,36 @@
           "work_rules.capability_basis",
           "work_rules.time_supplements.overtime_bands",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-dirigenza-fc-healthcare-scope",
+        "date": "2026-12-10",
+        "reviewer": "ai",
+        "reviewer_kind": "ai",
+        "scope": "Art. 55-56, 66, 71 and subsequent signed Area FC pay increases: healthcare-only overtime bands and base salary.",
+        "independence": "same_process",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/09/CCNL-Area-Funzioni-Centrali-triennio-2016-2018.pdf",
+            "sha256": "928617eae62d0ee94750de302940a6e7759c34401f5f6989cbe4ed1db52378ef"
+          },
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2023/11/2023_11_16_AREA-FC_2019-2021.pdf",
+            "sha256": "d54282a02985eb805ba24ea566ae2d49815aedfd0c5b35baf096221cbf366a57"
+          },
+          {
+            "url": "https://trasparenza.lavoro.gov.it/archiviofile/minlavoro/2025_10_28_CCNL_A_FC_2022-2024_Pubblicazione-1%20vigente.pdf",
+            "sha256": "174396efca00e37411fc07385de883dc47c1a6d713be8bd8f45fefc746b8585f"
+          }
+        ],
+        "findings": [
+          "Art. 71 c. 1 restricts paid overtime to healthcare managers without a complex-structure appointment under art. 56, not the general first and second managerial fasce. Its c. 4 divides monthly tabellare plus the thirteenth accrual by 156. Art. 66 c. 3 sets 45,260.77 yearly for 13 months; art. 39 of 2019-21 and art. 34 of 2022-24 increase the same base to 47,015.77 and 50,005.77."
+        ],
+        "checked": [
+          "levels.DIRIGENTE_SANITARIO",
+          "work_rules.time_supplements.overtime_bands"
         ]
       }
     ]

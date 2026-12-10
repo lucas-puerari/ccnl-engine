@@ -626,7 +626,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/dirigenza-funzioni-centrali-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "f6f4de43a444a62de59524b48b40322c8faa458e6a008f37b955527617e9c334",
+      "source_hash": "8d78cb09efc356d9141a6b5d5e363c20a105ccac6a4017ef116780cdabde136a",
       "source_type": "official_primary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/dirigenza-funzioni-centrali-aran.json.gz"
