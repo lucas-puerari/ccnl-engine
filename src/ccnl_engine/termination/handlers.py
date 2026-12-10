@@ -9,6 +9,7 @@ from ccnl_engine.event.handlers import (
     EventEffect,
     _EventHandlerCtx,
 )
+from ccnl_engine.fund.health.rules import cassa_edile_inps_delta
 from ccnl_engine.ledger.models import AccountKind, PostingIntent
 from ccnl_engine.ledger.remittance.models import SEVERANCE_WITHHOLDING
 from ccnl_engine.pay_item.facade import (
@@ -28,9 +29,9 @@ def _handle_bilateral_fund(
     Returns:
         Handler result with employee and employer items posted to
         BILATERAL_FUND_EMPLOYEE and BILATERAL_FUND_EMPLOYER accounts, and
-        the ``cassa_edile_share`` of both in the INPS base (L. 153/1969
-        art. 12 c. 6 on the sums paid to a Cassa Edile), unless the event
-        is out of the share.
+        the ``cassa_edile_share`` of both in the INPS base and the employee
+        portion out of it in full (L. 153/1969 art. 12 c. 6 on the sums
+        paid to a Cassa Edile), unless the event is out of the share.
     """
     emp_id = f"{ctx.evt_id}_emp"
     er_id = f"{ctx.evt_id}_er"
@@ -54,11 +55,11 @@ def _handle_bilateral_fund(
         quantity=Decimal(1),
         amount=event.employer_amount,
     )
-    paid = event.employee_amount + event.employer_amount
     share = ctx.cassa_edile_share if event.in_cassa_edile_share else Decimal(0)
+    inps = cassa_edile_inps_delta(event.employer_amount, event.employee_amount, share)
     return EventEffect(
         items=[emp_item, er_item],
-        inps_delta=money(paid * share),
+        inps_delta=money(inps),
         intents=[
             PostingIntent(
                 entry_id=f"bilat_emp_{ctx.evt_id}",

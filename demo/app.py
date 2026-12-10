@@ -550,7 +550,7 @@ def scenario_snippet(params_json: str) -> str:
         ")",
         f"from ccnl_engine.inputs import {', '.join(sorted(inputs))}",
         "",
-        "engine = PayrollEngine.bundled()",
+        "engine = PayrollEngine.bundled()  # simulation: readiness reported, not enforced",
         "year = engine.calculate_competence_year(",
         "    CompetenceYearPlan(",
         f"        year={_DEFAULT_YEAR},",

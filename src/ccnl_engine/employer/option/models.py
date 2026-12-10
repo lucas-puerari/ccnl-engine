@@ -26,6 +26,10 @@ __all__ = [
     "GUARANTEE_CASH",
     "GUARANTEE_NOT_DUE",
     "GUARANTEE_WELFARE",
+    "INTEGRATIVE",
+    "INTEGRATIVE_AGREEMENT",
+    "INTEGRATIVE_LEAVE",
+    "INTEGRATIVE_NO_AGREEMENT",
     "KNOWN_OPTIONS",
     "PATRON_HOLIDAY",
     "PATRON_PERMITS",
@@ -66,11 +70,29 @@ GUARANTEE_WELFARE = "welfare"
 #: crisis exemption the signatories assessed, c. 13).
 GUARANTEE_NOT_DUE = "not_due"
 
+#: The trattamento integrativo tied to a company agreement on the working
+#: time (Autoferrotranvieri, intesa 11 dicembre 2024 p. 2 punto 3).
+INTEGRATIVE = "integrative_treatment"
+#: Choice of :data:`INTEGRATIVE`: the company agreement is in force, the
+#: whole amount is paid.
+INTEGRATIVE_AGREEMENT = "company_agreement"
+#: Choice of :data:`INTEGRATIVE`: no company agreement, the share the CCNL
+#: owes without it is paid.
+INTEGRATIVE_NO_AGREEMENT = "no_agreement"
+#: Choice of :data:`INTEGRATIVE`: the company parties turned that share into
+#: paid days off, no cash is paid.
+INTEGRATIVE_LEAVE = "paid_leave"
+
 #: The options the engine applies, with the choices it knows for each.
 KNOWN_OPTIONS: Mapping[str, frozenset[str]] = MappingProxyType({
     PATRON_PERMITS: frozenset({PATRON_HOLIDAY, PATRON_REPLACED}),
     SHORT_SICKNESS: frozenset({SHORT_APPLIED, SHORT_NOT_APPLIED}),
     GUARANTEE: frozenset({GUARANTEE_CASH, GUARANTEE_WELFARE, GUARANTEE_NOT_DUE}),
+    INTEGRATIVE: frozenset({
+        INTEGRATIVE_AGREEMENT,
+        INTEGRATIVE_NO_AGREEMENT,
+        INTEGRATIVE_LEAVE,
+    }),
 })
 
 

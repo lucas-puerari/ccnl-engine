@@ -24,7 +24,7 @@ from ccnl_engine.family.inputs import (
     DependentRelationship,
     FamilyComposition,
 )
-from ccnl_engine.inputs import NoPensionFund, WorkerCategory
+from ccnl_engine.inputs import InailCoverage, NoPensionFund, WorkerCategory
 from ccnl_engine.period.repositories import (
     BundledKnowledgeRepository,
 )
@@ -103,7 +103,9 @@ def _run(
         "level_code": "C3",
         "category": WorkerCategory.IMPIEGATO,
         "current_year": employment_only(),
-        "employer": EmployerProfile(headcount=Headcount(50)),
+        "employer": EmployerProfile(
+            inail_rate=InailCoverage.NOT_APPLICABLE, headcount=Headcount(50)
+        ),
     } | kwargs
     request = PeriodCalculationRequest(
         period_id=PeriodId(year=2026, month=3),
@@ -152,6 +154,7 @@ class TestBundledRun:
             ccnl_id=_AGENTI,
             level_code="IV",
             employer=EmployerProfile(
+                inail_rate=InailCoverage.NOT_APPLICABLE,
                 headcount=Headcount(50),
                 contractual_funds=frozenset({"ebnaip_qsc", "ebnaip_quota_forfetaria"}),
             ),

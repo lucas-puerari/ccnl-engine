@@ -121,6 +121,7 @@ def _closing(
             history_known=_chainable(ctx),
             employment_spells=ctx.employment_spells,
             entry_absences=entry_absences(ctx),
+            uncomputed=ctx.request.uncovered_runs,
         ),
     )
 

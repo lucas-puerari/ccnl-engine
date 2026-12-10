@@ -22,7 +22,7 @@ provider's figures, or adds them to the engine's, before comparing:
 
 | Item | Effect on the totals |
 |---|---|
-| INAIL premium | Employer cost |
+| INAIL premium of a run whose employer states no rate (`EmployerProfile.inail_rate`; the run has a `missing_fact` blocker on the employer cost) | Employer cost |
 | Contribution exemptions and hiring incentives | Employer contributions, employer cost |
 | Supplementary health and bilateral funds of a CCNL whose data do not model them (`parameters.health_funds`; the others are computed, `contractual_funds`) | Gross or net (employee share), employer cost |
 | Contractual una tantum | Gross, contributions, tax, net |

@@ -117,7 +117,10 @@ class ApprenticeshipPercentage(BaseModel):
     when ``Apprentice.track`` names it, kept in every sub-sector when it
     names none (Tessile-moda artigianato art. 68 p. 6: "Per gli impiegati
     amministrativi di tutti i settori la durata massima è a fissata in 3
-    anni"); the other tracks are chosen without it.
+    anni"); the other tracks are chosen without it.  ``whole_elements``
+    lists the allowances the percentage does not reduce whatever their
+    ``apprenticeship_pct_relevant`` (Edilizia art. 92: the provincial mensa
+    and trasporto, outside the retribuzione the percentages apply to).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -130,6 +133,7 @@ class ApprenticeshipPercentage(BaseModel):
     subsectors: tuple[str, ...] = ()
     objective_one: bool = False
     named_only: bool = False
+    whole_elements: tuple[str, ...] = ()
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")

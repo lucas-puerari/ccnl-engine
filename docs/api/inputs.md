@@ -78,6 +78,8 @@ state types.
 
 ::: ccnl_engine.inputs.AgriculturalZone
 
+::: ccnl_engine.inputs.InailCoverage
+
 ::: ccnl_engine.inputs.TaxSector
 
 ::: ccnl_engine.inputs.TerminationCause
@@ -137,9 +139,21 @@ assignments](../engine/payroll-state.md#garnishments-and-salary-assignments).
 
 ::: ccnl_engine.inputs.PeriodState
 
-::: ccnl_engine.inputs.period_state_from_json
+::: ccnl_engine.inputs.StoredState
 
-::: ccnl_engine.inputs.period_state_to_json
+::: ccnl_engine.inputs.StateProducer
+
+::: ccnl_engine.inputs.StateOrigin
+
+::: ccnl_engine.inputs.SchemaMigration
+
+::: ccnl_engine.inputs.stored_closing_state
+
+::: ccnl_engine.inputs.stored_imported_state
+
+::: ccnl_engine.inputs.stored_state_to_json
+
+::: ccnl_engine.inputs.stored_state_from_json
 
 ::: ccnl_engine.inputs.OpeningBalances
 
