@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+from ccnl_engine.catalog.level.rules import level_in_force
 from ccnl_engine.catalog.services import resolve_ccnl
 from ccnl_engine.compensation.category_months.rules import with_category_months
 from ccnl_engine.compensation.cohort.rules import with_hire_cohort
@@ -165,10 +166,7 @@ def load_contract(
         selected_level = ccnl.level_by_code(request.level_code)
     except ValueError:
         raise UnknownLevelError(request.level_code, ccnl.meta.ccnl_id) from None
-    if (
-        selected_level.valid_until is not None
-        and tctx.competence >= selected_level.valid_until
-    ):
+    if not level_in_force(selected_level, tctx.competence):
         msg = (
             f"level {selected_level.code!r} is no longer valid on {tctx.competence}; "
             "the worker's level must be restated"

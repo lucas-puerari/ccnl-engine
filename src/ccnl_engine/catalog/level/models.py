@@ -6,6 +6,8 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from datetime import date
+
     from ccnl_engine.employment.category.models import WorkerCategory
 
 __all__ = ["LevelSummary"]
@@ -20,6 +22,10 @@ class LevelSummary:
         description: Label of the level in the CCNL data.
         category: Worker category the level is restricted to, ``None``
             when the level admits any.
+        valid_until: First day the level no longer exists, exclusive: a run
+            whose competence month starts on or after it rejects the level
+            and the worker's level must be restated.  ``None`` for a level
+            still in force.
         apprenticeship_tracks: Names of the apprenticeship tracks that lead
             to the level, the ``Apprentice.track`` a run may state.
         ladder: Career ladder of its own the level sits on (the operatori
@@ -29,5 +35,6 @@ class LevelSummary:
     code: str
     description: str
     category: WorkerCategory | None
+    valid_until: date | None
     apprenticeship_tracks: tuple[str, ...] = ()
     ladder: str | None = None
