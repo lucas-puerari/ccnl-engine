@@ -41,7 +41,12 @@ and list its levels:
 `engine.list_contracts()` returns every contract of the engine's repository;
 `search_ccnls()` matches name and slug of a bundled one; `get_ccnl()` and
 `engine.list_levels()` take a slug or a CNEL code. A CNEL code shared by several bundled contracts raises
-`UnknownCcnlError` with their slugs as `suggestions`.
+`UnknownCcnlError` with their slugs as `suggestions`. `engine.list_levels()`
+returns every level of the data, the ceased ones too, each with `valid_until`:
+the first day a run no longer accepts it. `engine.list_levels(ccnl_id,
+period=PeriodId(year, month))` keeps only the levels a run of that competence
+month accepts, by the same rule the run applies: a level ceases from the
+first competence month that starts on or after its `valid_until`.
 
 ## Quickstart
 

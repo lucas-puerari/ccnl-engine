@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-07-19 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-12-10 |
 | **Latest salary tranche** | 2027-08-01 |
 
 ## Review history
@@ -73,6 +73,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: bands[0:night_shift].<br>Left out: travel: kind share applied by hand. |
 | 2026-11-28 | claude-opus-5-5 (ai) | The trasferta clause of the research proposal, its quote found in the cited file by sha256. | corrected | Applied the trasferta rule. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Arts. 42 and 70 of the CCNL 2024-2027 (CNEL 210360) by sha256: the halves of the apprenticeship of levels 5 and 4, and the daily quota. | corrected | Replaced the fixed 24 and 36 month tracks with one track by the half of the programme. |
+| 2026-12-10 | claude-opus-5-5 (ai) | Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed. | corrected | The sickness note said the engine does not sum episodes (sickness_cumulation_window, resolved); the bundle counts the 180 days over the calendar year (comporto_calendar_year). The CCNL's 'anno solare' of 365 days from the first episode is not the model: recorded as the approximation, no value changed. |
 
 ## Salary table
 

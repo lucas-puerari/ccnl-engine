@@ -39,6 +39,14 @@ def compare_totals(
     it, and pass the provider's totals.  Only the totals named in
     ``expected`` are compared; see the perimeter of each in the trust pages.
 
+    A total is within tolerance when its absolute difference from the
+    supplied value is at most ``tolerance``.  ``matches`` is therefore a
+    statement about the supplied values only: the totals left out are
+    listed in ``not_compared``, and a run that matches every supplied total
+    can still carry blockers (``payable`` false; read ``result.blockers``).
+    An empty ``expected`` is rejected, so that a provider row whose columns
+    were all dropped never reads as a successful comparison.
+
     Args:
         result: A run of the engine.
         expected: The other output's value of each total to compare, keyed
@@ -46,13 +54,17 @@ def compare_totals(
         tolerance: The largest absolute difference that counts as a match.
 
     Returns:
-        One difference per total, in the order of ``expected``, and whether
-        the engine's result is payable.
+        One difference per total, in the order of ``expected``, the totals
+        not compared, and whether the engine's result is payable.
 
     Raises:
-        InvalidInputError: When a name is not a total, a value is not a
-            ``Decimal``, or the tolerance is negative.
+        InvalidInputError: When ``expected`` is empty, a name is not a
+            total, a value is not a ``Decimal``, or the tolerance is
+            negative.
     """
+    if not expected:
+        msg = f"no total to compare; totals: {', '.join(TOTALS)}"
+        raise InvalidInputError(msg, field="expected", feature=_FEATURE)
     unknown = sorted(set(expected) - set(TOTALS))
     if unknown:
         msg = f"not a total: {', '.join(unknown)}; totals: {', '.join(TOTALS)}"
@@ -66,4 +78,7 @@ def compare_totals(
         differences.append(
             TotalDifference(total, engine, value, gap, abs(gap) <= tolerance)
         )
-    return TotalsComparison(tuple(differences), tolerance, result.is_payable)
+    not_compared = tuple(total for total in TOTALS if total not in expected)
+    return TotalsComparison(
+        tuple(differences), not_compared, tolerance, result.is_payable
+    )
