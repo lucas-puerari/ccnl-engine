@@ -131,11 +131,48 @@ def test_a_state_that_misses_the_history_has_a_gap(
     assert found in issue.message
 
 
-def test_a_month_the_year_left_out_is_not_missing_history() -> None:
-    """A run without pay rules is reported once on the year, not on each run."""
+def test_a_run_after_a_run_left_out_misses_its_balances() -> None:
+    """January without pay rules: February misses it, even closed around it."""
     february = PayrollRunId(2026, 2, RunKind.REGULAR)
     left_out = (_JANUARY, PayrollRunId(2025, 12, RunKind.REGULAR))
+    carried = PeriodState(uncomputed_runs=(_JANUARY,))
 
-    assert opening_gap(_ZERO, february, date(2026, 1, 1), left_out) is None
-    assert opening_gap(_ZERO, february, date(2026, 1, 1)) is not None
-    assert opening_state_issue(_ZERO, february, date(2026, 1, 1), left_out) is None
+    gap = opening_gap(_ZERO, february, date(2026, 1, 1), left_out)
+
+    assert gap == (
+        "the runs ['2025-12-regular', '2026-01-regular'] were due before it "
+        "and were not computed"
+    )
+    assert opening_gap(carried, february, date(2026, 1, 1)) == (
+        "the runs ['2026-01-regular'] were due before it and were not computed"
+    )
+    issue = opening_state_issue(_ZERO, february, date(2026, 1, 1), left_out)
+    assert issue is not None
+    assert gap in issue.message
+
+
+def test_a_run_left_out_later_blocks_only_the_conguaglio() -> None:
+    """December left out: November is complete, unless it settles the year."""
+    november = PayrollRunId(2026, 11, RunKind.REGULAR)
+    later = (
+        PayrollRunId(2026, 12, RunKind.THIRTEENTH),
+        PayrollRunId(2026, 12, RunKind.REGULAR),
+    )
+    state = _closed(*range(1, 11))
+
+    assert opening_gap(state, november, date(2026, 1, 1), later) is None
+    assert opening_gap(state, november, date(2026, 1, 1), later, settles=True) == (
+        "it settles the conguaglio, and the runs ['2026-12-regular', "
+        "'2026-12-thirteenth'] of the year were not computed"
+    )
+    assert opening_gap(state, november, date(2026, 1, 1), settles=True) is None
+    issue = opening_state_issue(state, november, date(2026, 1, 1), later, settles=True)
+    assert issue is not None
+    assert "it settles the conguaglio" in issue.message
+
+
+def test_the_same_run_left_out_is_not_missing_before_itself() -> None:
+    """A run is compared with the runs strictly before it."""
+    state = PeriodState(uncomputed_runs=(_JUNE,))
+
+    assert opening_gap(state, _JUNE, date(2026, 6, 1)) is None

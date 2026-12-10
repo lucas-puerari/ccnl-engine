@@ -94,9 +94,18 @@ no base salary of the CCNL level in the bundle. The run is listed in
 `uncovered_runs` as an `UncoveredRun` (its `payment`, the fields of the
 `MissingRuleError` it would raise, and that error as `error`) and adds a `run_not_computed` blocker
 whose `detail` is the run id; the other runs are computed on a withholding
-schedule without it, so the year is partial and not payable. A year in
+schedule without it, so the year is partial and not payable. The runs after
+it and the conguaglio of the year have a `missing_fact opening_state`
+blocker, and their closing states keep it in `PeriodState.uncomputed_runs`
+(see [Opening state](../engine/opening-state.md)). A year in
 which no run has a base salary raises the `MissingRuleError` of its first
 run.
+
+A key of `CompetenceYearPlan.periods` or `payment_dates` that names a run
+the year does not compute (an adjustment or an extra month its calendar
+lacks, a month outside the employment) raises `InvalidInputError` with
+the field before any run is computed: its facts would count toward the
+ratei of the year without any payslip applying their pay items.
 
 ## Errors
 

@@ -119,20 +119,28 @@ def plan_year(
         The plan of the year.
 
     Raises:
-        InvalidInputError: When ``plan.payment_dates`` names a run the year
-            does not compute.
+        InvalidInputError: When ``plan.periods`` or ``plan.payment_dates``
+            names a run the year does not compute: an adjustment or an extra
+            month the calendar lacks, or a month outside the employment.
+            Facts of such a run would count toward the ratei of the year
+            without any payslip applying their pay items.
     """
     period = plan.employment.employment_period
     schedule = select_runs(year_calendar, period)
-    unknown = plan.dated_runs - {run.run_id for run in schedule.runs}
-    if unknown:
-        msg = (
-            f"payment_dates names {sorted(unknown)}, not a run of "
-            f"{plan.year} for this calendar and employment"
-        )
-        raise InvalidInputError(
-            msg, field="CompetenceYearPlan.payment_dates", feature="tax_year"
-        )
+    runs = {run.run_id for run in schedule.runs}
+    for name, named in (
+        ("periods", plan.facts_by_run.keys()),
+        ("payment_dates", plan.dated_runs),
+    ):
+        unknown = sorted(set(named) - runs)
+        if unknown:
+            msg = (
+                f"{name} names {unknown}, not a run of {plan.year} for this "
+                f"calendar and employment (runs: {sorted(runs)})"
+            )
+            raise InvalidInputError(
+                msg, field=f"CompetenceYearPlan.{name}", feature="tax_year"
+            )
     events = tuple(
         event for facts in plan.facts_by_run.values() for event in facts.events
     )

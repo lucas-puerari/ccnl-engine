@@ -9,6 +9,7 @@ from ccnl_engine.balance.cash.models import TaxCashState
 from ccnl_engine.balance.competence.models import EmploymentAccrualState
 from ccnl_engine.calendar.payment.models import PaymentId
 from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.run.models import PayrollRunId
 from ccnl_engine.validators import require_bool, require_instances
 
 __all__ = ["PeriodState"]
@@ -38,6 +39,12 @@ class PeriodState:
     the previous provider, or recompute the chain with the missing facts,
     to restart from a known history.
 
+    A run a year calculation could not compute (the bundle holds no pay
+    rules on its date) was due but left no balances: :attr:`uncomputed_runs`
+    keeps it, so every later run and the conguaglio that would settle it
+    block even when their request no longer names it, and the closing
+    state of that conguaglio has :attr:`history_known` ``False``.
+
     A run closes once (its competence run in :attr:`accrual`) and is paid
     once (its payment in :attr:`cash`).  The same request on the same
     opening state yields the same closing state; a state that already closed
@@ -51,19 +58,26 @@ class PeriodState:
         history_known: Whether the state accounts for every run of the
             employment before it.  The engine sets it ``False`` on the
             closing state of a run that opened without that history, or of
-            a conguaglio without the residence; a state the caller builds
-            states it.
+            a conguaglio without the residence, or of a run that depends on
+            :attr:`uncomputed_runs`; a state the caller builds states it.
+        uncomputed_runs: Runs of the employment that were due but not
+            computed, so their amounts are in no account of the state, in
+            run order.  The engine adds the runs a year calculation left out
+            (``uncovered_runs``); imported balances and a chain recomputed
+            from its start carry none.
 
     Raises:
-        InvalidInputError: When a field is not of its type, or a payment of
-            :attr:`cash` settles a run :attr:`accrual` has not closed.
+        InvalidInputError: When a field is not of its type, a payment of
+            :attr:`cash` settles a run :attr:`accrual` has not closed, or a
+            run of :attr:`uncomputed_runs` is closed in :attr:`accrual`.
     """
 
-    SCHEMA_VERSION: ClassVar[int] = 19
+    SCHEMA_VERSION: ClassVar[int] = 20
 
     accrual: EmploymentAccrualState = field(default_factory=EmploymentAccrualState)
     cash: TaxCashState = field(default_factory=TaxCashState)
     history_known: bool = True
+    uncomputed_runs: tuple[PayrollRunId, ...] = ()
 
     def __post_init__(self) -> None:  # noqa: D105
         require_instances(
@@ -85,6 +99,34 @@ class PeriodState:
             raise InvalidInputError(
                 msg, field="PeriodState.cash.payments", feature=_FEATURE
             )
+        object.__setattr__(self, "uncomputed_runs", self._uncomputed(closed))
+
+    def _uncomputed(self, closed: set[PayrollRunId]) -> tuple[PayrollRunId, ...]:
+        """Return :attr:`uncomputed_runs` as unique runs in run order.
+
+        Returns:
+            The runs, each once, in run order.
+
+        Raises:
+            InvalidInputError: When it is not a collection of run ids, or
+                names a run :attr:`accrual` has closed.
+        """
+        path = "PeriodState.uncomputed_runs"
+        runs: object = self.uncomputed_runs
+        if not isinstance(runs, (tuple, list)):
+            msg = f"{path} must be a tuple of PayrollRunId, got {runs!r}"
+            raise InvalidInputError(msg, field=path, feature=_FEATURE)
+        if not all(isinstance(r, PayrollRunId) for r in runs):
+            msg = f"{path} must hold PayrollRunId only, got {runs!r}"
+            raise InvalidInputError(msg, field=path, feature=_FEATURE)
+        both = sorted({r for r in runs if r in closed}, key=_run_order)
+        if both:
+            msg = (
+                f"run '{both[0]}' is both closed and uncomputed: a run left "
+                "out of a year has no balances to close"
+            )
+            raise InvalidInputError(msg, field=path, feature=_FEATURE)
+        return tuple(sorted(set(runs), key=_run_order))
 
     @property
     def tax_year(self) -> int | None:
@@ -109,3 +151,7 @@ class PeriodState:
             A :class:`PeriodState` with all counters and accumulators at zero.
         """
         return cls()
+
+
+def _run_order(run_id: PayrollRunId) -> tuple[int, int, int, int]:
+    return run_id.order_key
