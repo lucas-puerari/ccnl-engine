@@ -21,6 +21,7 @@ import json
 from types import MappingProxyType
 from typing import TYPE_CHECKING
 
+from ccnl_engine.amount.policies import in_engine_context
 from ccnl_engine.codec.serializers import encode
 from ccnl_engine.period.results import PeriodResult
 from ccnl_engine.version import __version__ as engine_version
@@ -68,6 +69,7 @@ def _value(result: object, name: str) -> object:
     return value() if callable(value) else value
 
 
+@in_engine_context
 def result_to_json(
     result: PeriodResult | CompetenceYearResult | TaxYearResult,
 ) -> str:
@@ -81,7 +83,8 @@ def result_to_json(
     ``remittance_summary`` for a period,
     ``annual_gross``, ``annual_net`` and ``annual_employer_cost`` for a
     year.  It is output only: a stored result is read as JSON, and the
-    engine recomputes a result from its stored request.
+    engine recomputes a result from its stored request.  The totals are
+    derived in the engine's decimal context, whatever the caller's.
 
     Returns:
         The JSON text of the result.

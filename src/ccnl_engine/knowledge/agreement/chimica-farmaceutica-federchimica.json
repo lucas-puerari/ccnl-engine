@@ -7994,7 +7994,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "4572a6add9856245f2cc5f08c6fbe0f3458a88d8b252f73776ea16ce5a723000",
+    "source_hash": "7616553f3c98e0b3c245fed1d8646c653b07f8a9a52df2a9b5ca115c64119b60",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9693,7 +9693,7 @@
           "quote": "Qualora una delle festività di cui alle lettere b) e c) cadesse di domenica è dovuta al lavoratore giornaliero o all’addetto al turno 2x5 o 2x6 una giornata di retribuzione calcolata secondo le norme di cui all’art. 20."
         },
         "transformation": "Letters b) (25 aprile, 1 maggio, 2 giugno) and c) (Capodanno, Epifania, Assunzione, Ognissanti, Immacolata, Natale, S. Stefano, the patron saint, the day after Easter) of the national calendar; the patron saint is local and not in it. One daily quota a holiday. Art. 20 point 4: 'La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 25. Agli effetti di cui sopra si intende per retribuzione mensile quella prevista dal punto 1) dell’art. 15': the minimo and IPO of the level, the scatti and the individual elements of the pay chain over 25, without the EAR (art. 15 B 3, outside the hourly and daily quotas of art. 20), the EDR (art. 15 B 2: 'non hanno riflessi su altri istituti contrattuali') and the elemento perequativo (an element of the trattamento economico complessivo beside them, renewal of 2018 p. 14): excluded EAR, EDR and ELEMENTO_PEREQUATIVO. Easter (Art. 12: 'Nella ricorrenza pasquale [...] verrà corrisposto a tutti i lavoratori l’importo di una quota giornaliera della retribuzione globale di fatto (1/25)'), always a Sunday, is paid on the retribuzione globale di fatto: the monthly pay with every fixed element of the month, the EAR included, the EDR still out (day_excluded easter: EDR).",
-        "note": "The 3x shift workers take rest days instead (Art. 11 last paragraphs): not told apart. 4 October, a holiday from 2026 (L. 151/2025), is not in the 2006 list: its Sunday stays open. The ex 4 November of art. 13 ('8/173 della retribuzione di fatto') is on the same fixed pay as Easter, the EAR included (day_excluded 11-04: EDR). The shift and night supplements of the month are not in the Easter base: limitation easter_and_sunday_holiday. Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the 'retribuzione globale di fatto' of the Easter quota counts the night and shift supplements the month pays to a turnista (global_pay_days easter), the CHIM_TURNO_NOTTURNO_CIFRA indemnity included, since art. 12 names the global pay of fact and leaves out no element.",
+        "note": "The 3x shift workers take rest days instead (Art. 11 last paragraphs): not told apart. 4 October, a holiday from 2026 (L. 151/2025), is not in the 2006 list: its Sunday stays open. The ex 4 November of art. 13 ('8/173 della retribuzione di fatto') is on the same fixed pay as Easter, the EAR included (day_excluded 11-04: EDR). Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the 'retribuzione globale di fatto' of the Easter quota counts the night and shift supplements the month pays to a turnista (global_pay_days easter), the CHIM_TURNO_NOTTURNO_CIFRA indemnity included, since art. 12 names the global pay of fact and leaves out no element.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -10178,6 +10178,27 @@
           "levels.base_salary_by_subsector",
           "levels.fixed_allowances",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-chimica-farmaceutica-federchimica-stale-notes",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays.provenance.note"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/579",
+            "sha256": "a9926705b06590a6d8fbe2e6ab683c75d56dfd9e898e7b0f71fb377d7edef3d6"
+          }
+        ],
+        "findings": [
+          "The Sunday-holiday note kept a sentence naming the resolved limitation easter_and_sunday_holiday, contradicted by the decision of 2026-12-07 that follows it; removed."
         ]
       }
     ],
