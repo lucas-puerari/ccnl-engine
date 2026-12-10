@@ -19,8 +19,9 @@ import pytest
 from ccnl_engine import PayrollEngine, PayrollRun, PeriodInput, TaxYearPlan
 from ccnl_engine.inputs import (
     PeriodState,
-    period_state_from_json,
-    period_state_to_json,
+    stored_imported_state,
+    stored_state_from_json,
+    stored_state_to_json,
 )
 from ccnl_engine.period.repositories import BundledKnowledgeRepository
 from ccnl_engine.period.services import (
@@ -82,7 +83,9 @@ _APIS: dict[str, _Api] = {"competence_year": _competence, "tax_year": _tax_year}
 
 
 def _reread(state: PeriodState) -> PeriodState:
-    return period_state_from_json(period_state_to_json(state))
+    # Only the state's content matters here, not its producer.
+    stored = stored_imported_state(state)
+    return stored_state_from_json(stored_state_to_json(stored)).state
 
 
 @pytest.mark.parametrize("api", _APIS.values(), ids=_APIS.keys())
