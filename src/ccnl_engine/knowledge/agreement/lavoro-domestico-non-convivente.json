@@ -1549,7 +1549,7 @@
     "effective_until": null,
     "source": "https://associazionedomina.it/wp-content/uploads/2026/02/TABELLA-minimi-retributivi-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "f1fb269302272dec1e3041c45c52580e067c0053bf47420db769b98f5c08f69e",
+    "source_hash": "be658395b90585773b3ef8a59664248f259494c347627b871a6795960e34162a",
     "published_at": "2026-10-07",
     "source_type": "commercial_secondary"
   },
@@ -1637,12 +1637,13 @@
               "effective_from": "2025-11-01",
               "model": "claude-opus-5-5",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-10-12T07:00:31Z",
+              "verified_at": "2026-12-10T17:55:21Z",
               "verification_status": "verified",
-              "review_id": "2026-10-12-ai"
-            }
+              "review_id": "2026-12-10-ai-lavoro-domestico-non-convivente-overtime-weekly-thresholds"
+            },
+            "transformation": "Daytime overtime of the non-cohabiting worker past the 44th weekly hour: 25%. Art. 15 c. 4 pays the hours from the 41st to the 44th at 10% (OT_DIURNO), so the 25% band starts after 44 hours already worked."
           },
-          "hour_threshold_per_week": 4
+          "hour_threshold_per_week": 44
         },
         {
           "code": "OT_NOTTURNO",
@@ -2342,6 +2343,27 @@
           "work_rules.travel_allowance",
           "work_rules.capability_basis",
           "levels[].fixed_allowances"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-lavoro-domestico-non-convivente-overtime-weekly-thresholds",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The weekly hour thresholds of the overtime bands (total hours already worked in the week, OvertimeEvent.weekly_hours_before) against the signed text.",
+        "independence": "same_process",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          }
+        ],
+        "findings": [
+          "Art. 15 c. 4 (pp. 26-27): 'Le ore di lavoro prestate dai lavoratori non conviventi, eccedenti le ore 40 e fino alle ore 44 settimanali, purché eseguite nella fascia oraria compresa tra le ore 6.00 e le ore 22.00, sono compensate con la retribuzione globale di fatto oraria maggiorate del 10%.' OT_DIURNO_EXTRA (25%, c. 3) had threshold 4 where the engine reads total weekly hours: now 44."
+        ],
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
         ]
       }
     ],

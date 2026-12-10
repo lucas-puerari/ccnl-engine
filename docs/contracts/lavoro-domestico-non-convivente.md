@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-10-28 |
-| **Last review** | 2026-11-15 |
+| **Last review** | 2026-12-10 |
 | **Latest salary tranche** | 2026-01-01 |
 
 ## Review history
@@ -72,6 +72,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-15 | claude-opus-5-5 (ai) | Valore convenzionale of the meal owed and not given, read on the CCNL text and Tabella F 2026. | corrected | Added parameters.meal_indennity_daily (2.33 from 2026) and closed the meal_indennity limitation, now paid by MealIndennityEvent. |
 | 2026-11-15 | gpt-6-sol (ai) | Meal indennity clause and Tabella F value, read by a separate model session. | confirmed | Confirmed: Art. 14 c. 8 (PDF p. 26) owes the meal or its valore convenzionale on 6 or more daily hours with continuous presence, not limited to conviventi; Tabella F 2026 (PDF p. 59) values pranzo e/o colazione at 2,33. |
 | 2026-11-15 | claude-opus-5-5 (ai) | Night, holiday, Sunday-holiday, travel and shift rules of the CCNL of 28 October 2025 (artt. 14 c. 6, 16, 33, 34 c. 2; chiarimenti a verbale 1 and 5) against the Cas.Sa.Colf text; text layer. | corrected | The hourly base of the supplements is the retribuzione globale di fatto, with the board and lodging value (chiarimento 5): verified, with the existing divisor of art. 14 and chiarimento 1.<br>Art. 14 c. 6 pays 20% on ordinary night hours; art. 16 c. 3 pays the holiday hours on top of the day's pay at +60%; art. 16 c. 4 pays 1/26 of the monthly global pay for a holiday on a Sunday, the ex holidays of L. 54/1977 being compensated (c. 5).<br>Art. 33 binds the live-in worker of art. 14 c. 1 only: a diaria of 20% of the daily minimum, none when the hiring letter provides for the travel. No article organises shift work. |
+| 2026-12-10 | claude-opus-5-5 (ai) | The weekly hour thresholds of the overtime bands (total hours already worked in the week, OvertimeEvent.weekly_hours_before) against the signed text. | corrected | Art. 15 c. 4 (pp. 26-27): 'Le ore di lavoro prestate dai lavoratori non conviventi, eccedenti le ore 40 e fino alle ore 44 settimanali, purché eseguite nella fascia oraria compresa tra le ore 6.00 e le ore 22.00, sono compensate con la retribuzione globale di fatto oraria maggiorate del 10%.' OT_DIURNO_EXTRA (25%, c. 3) had threshold 4 where the engine reads total weekly hours: now 44. |
 
 ## Salary table
 

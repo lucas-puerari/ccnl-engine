@@ -6411,7 +6411,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/2025/08/06/tabelle-retributive-ccnl-energia-e-petrolio/",
     "verification_status": "unverified",
-    "source_hash": "2072d922e547dec407b105c1a0116fa20a42578058a0ec12d4a759e7db6802c9",
+    "source_hash": "c439e51f93b64befcd463f6757fe8647303efcb2875572307afd5b7e7facdc0c",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -6492,19 +6492,19 @@
               "section": "Art. 28 c. 2",
               "quote": "Ciascuna ora di lavoro straordinario viene compensata con una quota oraria determinata dividendo la retribuzione globale mensile per 174,5, moltiplicata per i seguenti coefficienti: Diurno feriale (dalla 37h 40’ alla 39h settimanali) 1,10 Diurno feriale (dalla 39h settimanali) 1,25 Notturno feriale 1,65 Diurno domenicale 1,55 Notturno domenicale 1,75 Diurno festivo 1,60 Notturno festivo 1,85"
             },
-            "transformation": "Weekday overtime from 39h a week: coefficient 1.25.",
+            "transformation": "Weekday overtime from 39h a week: coefficient 1.25. The threshold is the total weekly hours already worked (39); the hours from 37h40' to 39h take OT_DIURNO.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-04T00:00:00Z",
               "effective_from": "2025-07-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-04T00:00:00Z",
+              "verified_at": "2026-12-10T17:55:21Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-energia-petrolio-overtime"
+              "review_id": "2026-12-10-ai-energia-petrolio-confindustria-overtime-weekly-thresholds"
             }
           },
-          "hour_threshold_per_week": 8
+          "hour_threshold_per_week": 39
         },
         {
           "code": "OT_NOTTURNO",
@@ -7595,6 +7595,27 @@
           "Sunday night overtime 75% on the night_sunday work kind (the limitation of #2046 removed)."
         ],
         "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-energia-petrolio-confindustria-overtime-weekly-thresholds",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The weekly hour thresholds of the overtime bands (total hours already worked in the week, OvertimeEvent.weekly_hours_before) against the signed text.",
+        "independence": "same_process",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/239758",
+            "sha256": "129ad0c91a836a05cdcdbcb8a8f1d4a7a920521459adc98f6995bab0c4af12de"
+          }
+        ],
+        "findings": [
+          "Art. 28 c. 2 (p. 89): 'Diurno feriale (dalla 37h 40’ alla 39h settimanali) 1,10 Diurno feriale (dalla 39h settimanali) 1,25'. OT_DIURNO_EXTRA had threshold 8 where the engine reads total weekly hours: now 39."
+        ],
         "checked": [
           "work_rules.time_supplements.overtime_bands"
         ]

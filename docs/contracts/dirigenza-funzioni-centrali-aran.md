@@ -45,7 +45,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 0 verified / 15 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 3 verified / 13 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -54,7 +54,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-10-28 |
-| **Last review** | 2026-11-08 |
+| **Last review** | 2026-12-10 |
 | **Latest salary tranche** | 2024-01-01 |
 
 ## Review history
@@ -62,6 +62,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | Date | Reviewer | Scope | Outcome | Findings |
 |---|---|---|---|---|
 | 2026-11-08 | gpt-6-sol (ai) | Open limitations claimed to be no longer gaps: one session read the clauses and the data, a second independent session checked the claim. | confirmed | position_variable_and_result_pay: The existing POSIZIONE_FISSA allowances pay both fasce from 2024-01-01 (first €3276.78/month, second €1116.55/month, with 13 months). Employment.individual_elements plus compensation/individual/rules.py pays a caller-stated recurring variable-position amount; BonusEvent(kind="bon |
+| 2026-12-10 | claude-opus-5-5 (ai) | The weekly hour thresholds of the overtime bands (total hours already worked in the week, OvertimeEvent.weekly_hours_before) against the signed text. | corrected | Art. 71 c. 3 (PDF p. 71): 15% day, 30% 'nei giorni festivi o in orario notturno', 50% 'in orario notturno festivo'. The 30% band applied only to night_holiday and the 50% band to night_holiday past a weekly threshold of 8, so plain night and holiday overtime had no band and night holiday overtime with weekly_hours_before took 50% or 30% by the hours of the week. Now OT_NOTTURNO_O_FESTIVO (night, holiday) 30% and OT_NOTTURNO_FESTIVO (night_holiday) 50% with no threshold, as dirigenza-sanitaria-area-sanita-aran. |
 
 ## Salary table
 
