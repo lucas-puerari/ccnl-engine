@@ -47,10 +47,12 @@ if TYPE_CHECKING:
 
 __all__ = [
     "ABSENCE_QUOTA_APPLIED",
+    "DAILY_DIVISORS",
     "RULE_PATH",
     "AbsenceQuota",
     "resolve_absence",
     "unpaid_part",
+    "verified_rules",
 ]
 
 #: Reason of the decision of an absence deducted at the CCNL quota.
@@ -59,7 +61,8 @@ ABSENCE_QUOTA_APPLIED = "ccnl_absence_quota_applied"
 RULE_PATH = "work_rules.absence_rules"
 _FEATURE = "absence"
 _FIELD = "AbsenceEvent.hourly_rate"
-_DAILY = {
+#: Days of one monthly pay of each daily method.
+DAILY_DIVISORS = {
     DailyDivisorMethod.BY_22: Decimal(22),
     DailyDivisorMethod.BY_25: Decimal(25),
     DailyDivisorMethod.BY_26: Decimal(26),
@@ -88,7 +91,7 @@ class AbsenceQuota:
     base: HourlyBase
 
 
-def _rules(terms: HourlyTerms, day: date) -> AbsenceRules | str:
+def verified_rules(terms: HourlyTerms, day: date) -> AbsenceRules | str:
     """Return the verified absence rule of the CCNL, or why not.
 
     Returns:
@@ -122,7 +125,7 @@ def _units(
     method = rules.daily_divisor_method
     if method is DailyDivisorMethod.BY_HOURLY:
         return event.hours, None
-    days = _DAILY.get(method)
+    days = DAILY_DIVISORS.get(method)
     name = f"the CCNL ({terms.ruleset}) deducts an absence by {method.value}"
     if days is None:
         return f"{name}, whose quota of a day the engine does not derive"
@@ -147,7 +150,7 @@ def resolve_absence(event: AbsenceEvent, terms: HourlyTerms) -> AbsenceQuota:
         The deduction and what it is computed from.
     """
     day = event.event_date
-    rules = _rules(terms, day)
+    rules = verified_rules(terms, day)
     if isinstance(rules, str):
         reject_underived(_FIELD, _FEATURE, day, rules)
     units = _units(event, terms, rules)

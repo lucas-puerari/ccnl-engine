@@ -1,6 +1,7 @@
 """The pay elements a run adds to or removes from the CCNL of its level.
 
-Provincial and second-level elements the employer replaces, the provincial
+Provincial and second-level elements the employer replaces, the elements of
+an employer option the choice excludes, the provincial
 table of the work province, the worker's individual elements, the
 employer's second-level elements and rates and the commission pay, applied
 in this order at the competence date.
@@ -12,6 +13,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.individual.rules import with_individual_elements
+from ccnl_engine.compensation.option_element.rules import with_option_elements
 from ccnl_engine.compensation.provincial_element.services import (
     without_replaced_elements,
 )
@@ -44,6 +46,8 @@ class PayElements:
             element may replace, left out.
         premium_unknown: Codes of the elements a second-level premium may
             replace, left out.
+        option_unstated: Option and element codes of the elements of the
+            level left to an employer choice not stated.
         territorial_gap: Why the provincial table is not applied.
         territorial_unpriced: Codes of the provincial elements left out.
     """
@@ -51,6 +55,7 @@ class PayElements:
     ccnl: CCNL
     provincial_unknown: tuple[str, ...] = ()
     premium_unknown: tuple[str, ...] = ()
+    option_unstated: tuple[tuple[str, str], ...] = ()
     territorial_gap: TerritorialGap | None = None
     territorial_unpriced: tuple[str, ...] = ()
 
@@ -83,6 +88,9 @@ def with_pay_elements(
         employer.second_level_premium,
         competence,
     )
+    ccnl, option_unstated = with_option_elements(
+        ccnl, level_code, employer.options, competence
+    )
     territorial = with_territorial_elements(
         ccnl,
         tables,
@@ -112,6 +120,7 @@ def with_pay_elements(
         ccnl,
         provincial_unknown,
         premium_unknown,
+        option_unstated,
         territorial.gap,
         territorial.unpriced,
     )
