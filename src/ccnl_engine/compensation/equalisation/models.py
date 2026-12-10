@@ -65,6 +65,10 @@ class EqualisationElement(BaseModel):
         welfare_yearly: The welfare amount the option ``welfare`` gives in
             its place, in proportion to a part time (Turismo art. 13 c. 11:
             140).
+        termination_ratei: Whether a termination run also pays the months
+            of its own year up to the last day, when that year is the
+            element's competence year (Igiene ambientale art. 2 lett. C
+            c. 13: "per l'anno solare in corso, i ratei mensili").
         provenance: The clause.
     """
 
@@ -88,6 +92,7 @@ class EqualisationElement(BaseModel):
     worked_days: bool = False
     employer_option: bool = False
     welfare_yearly: Decimal | None = Field(default=None, gt=0)
+    termination_ratei: bool = False
     provenance: RuleProvenance
 
     @model_validator(mode="after")

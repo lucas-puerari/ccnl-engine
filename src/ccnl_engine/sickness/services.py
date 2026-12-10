@@ -27,10 +27,12 @@ from ccnl_engine.errors import DataIntegrityError
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.sickness.cumulation.worker import worker_of
 from ccnl_engine.sickness.day.models import SickPayRules
+from ccnl_engine.sickness.fund.rules import fund_rules
 from ccnl_engine.sickness.holiday.rules import covered_holidays
 from ccnl_engine.sickness.models import SicknessHistory
 from ccnl_engine.sickness.short.rules import applied_rules
 from ccnl_engine.sickness.term.rules import DailyQuota, SicknessTerms
+from ccnl_engine.sickness.wage.rules import derived_wages
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
@@ -121,6 +123,9 @@ def sickness_terms(ctx: RunContext) -> SicknessTerms:
     competence = ctx.contract.tctx.competence
     ccnl_rules = None if ccnl.work_rules is None else ccnl.work_rules.sickness_rules
     ccnl_rules, unstated = applied_rules(ccnl_rules, ctx)
+    ccnl_rules, fund_unstated = fund_rules(
+        ccnl_rules, ctx.request.employer.extra_legem_fund_member
+    )
     rules = None
     cover_fact = None
     if ccnl_rules is not None:
@@ -173,6 +178,12 @@ def sickness_terms(ctx: RunContext) -> SicknessTerms:
         daily_base=_daily_base(ctx, regime),
         holidays=ctx.repo.load_national_holidays(),
         short_unstated=unstated,
+        fund_unstated=fund_unstated,
+        reference_wages=derived_wages(
+            ctx,
+            ccnl_rules,
+            fixed_term=ctx.request.contract_type.type == "fixed_term",
+        ),
     )
 
 

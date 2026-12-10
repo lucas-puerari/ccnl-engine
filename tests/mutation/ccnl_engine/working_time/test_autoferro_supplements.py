@@ -5,7 +5,7 @@ tabellare (CCNL 27 novembre 2000 art. 3); the EDR 2024 "non rientra nella
 retribuzione normale" (intesa 11 dicembre 2024, p. 2) and stays out of the
 base.  Hourly quota: monthly over 30 x 39 / 6 = 195 (CCNL 23 luglio 1976
 art. 15).  Art. 11 of the CCNL 12 marzo 1980 as raised from 1 January 1984 by
-the CCNL 17 giugno 1982 (testo coordinato 2018 art. 81): overtime 10%,
+the CCNL 17 giugno 1982 (Testo unico art. 17, CNEL deposit 735): overtime 10%,
 festivo 20%, night 20% in rotating shifts and 30% outside, cumulable, on the
 hourly quota increased by the ratei of the 13th and 14th months (x 14/12).
 """

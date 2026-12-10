@@ -97,7 +97,7 @@
       },
       {
         "kind": "info",
-        "text": "HOURLY DIVISOR: 195. Derived from CCNL Art. 15 (primary source, italpaghe.ilccnl.it): 'Gli importi orari si determinano dividendo la retribuzione giornaliera per l'orario medio giornaliero.' Daily = monthly/30; for 39h/week the CCNL Thaler 2022 summary specifies dividing by 6 to get daily hours: 39/6 = 6.5h/day; divisor = 30 * 6.5 = 195. Three independent sources (CCNL Art. 15, lexplain.it, Thaler 2022) confirm the formula. Note: lavoro-economia.it states 'divisore convenzionale 169' but this contradicts the CCNL primary text and two corroborating sources; not adopted."
+        "text": "HOURLY DIVISOR: 195 = 30 x 39 / 6. Art. 15 of the CCNL 23 luglio 1976 (CNEL deposit 735 of the Testo unico 1976-1989): the monthly amount over 30 for the day, the day over the weekly hours / 6 for the hour; the 39 hours are the signed week of the ipotesi 28 November 2015 (art. 27 c. 1, p. 31). Sources still missing: a signed scan of art. 15 of 1976 and of art. 3 of the accordo 27 November 2000 (the hourly base); the CNEL deposits 735 and 728 are typed texts, the 2013 compilation, the COTRAL copy of 2000 and the AMTS copy of the 2004 accordo agree with them."
       },
       {
         "kind": "info",
@@ -109,7 +109,7 @@
       },
       {
         "kind": "info",
-        "text": "EDR 2024: fixed_allowances per level, code 'edr_2024', 40 EUR at par.175 proportional to the parametro, paid from March 2025 on 14 monthly payments a year ('verrà erogato per 14 mensilità', renewal of 2024), with no end date. Per AGENS circular 20/03/2025 it is 'non computabile ai fini del TFR e della contribuzione al FONDO PRIAMO: 2% + 2% minimum on tabellare, contingenza, scatti and TDR for members (employer_funds PRIAMO), and 6.80 a month contractual contribution for every permanent worker (contractual_fund_contribution), per the fund's scheda of 29/10/2026."
+        "text": "EDR 2024: fixed_allowances per level, code 'EDR_2024', 40 EUR at par.175 riparametrato, from March 2025 with no end date. Intesa 11 dicembre 2024, p. 2 (signed, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4): 'Tale EDR viene erogato per 14 mensilità, non rientra nella retribuzione normale, è comprensivo dell'incidenza su tutti gli istituti diretti, indiretti e differiti di legge e di contratto e non è utile ai fini del trattamento di fine rapporto e della contribuzione del Fondo Priamo.' Modelled: paid in the 13th and 14th months (14 mensilità); out of the TFR and the Priamo base (tfr_relevant false); out of the hourly base of overtime and supplements (hourly_base_excluded), the travel quota (bands_excluded) and the quota of a holiday on Sunday (excluded); out of the daily quota of sickness, injury and other insured absences (absence_relevant false): neither deducted nor topped up, paid whole like Logistica's EDR 2021, also through maternity, parental leave and sickness past 180 days (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): 'comprensivo dell'incidenza su tutti gli istituti' could also mean the absent days lose their EDR share without top-up; paying it whole is the more favourable reading). Residuals of the engine, which measures these on the whole monthly pay: the indemnity of unused leave and of monetised permits and the notice indemnity still count it (22.86 to 57.14 EUR a month at par.100-250, 0.88 to 2.20 EUR a day on a 26th); an unpaid absence, deducted on the hourly base, does not deduct it (same amounts a day, to the worker's favour)."
       },
       {
         "kind": "info",
@@ -129,7 +129,7 @@
       },
       {
         "kind": "source",
-        "text": "TIME SUPPLEMENTS: art. 11 of the CCNL 12 marzo 1980 (p. 29): overtime 10%, lavoro festivo (holidays and the missed rest day) 20%, night (22 to 5) 10% in rotating shifts and 15% outside them, cumulable, on the hourly quota of the retribuzione normale (art. 3 of 2000: every element of the level, the seniority and the fixed allowances) increased by the ratei of the 13th and 14th months; hourly quota the monthly pay over 30 x the weekly hours / 6 (art. 15 of 1976): 195 for 39 hours, the divisor of a company week in week_divisors. The guardiani di notte take no night maggiorazione (state no night hours for them). The 50% of the hours not worked on a rest day worked short of the normal day and the indemnity for a rest day lost for good are stated by the caller."
+        "text": "TIME SUPPLEMENTS: art. 11 of the CCNL 12 marzo 1980 (art. 17 of the Testo unico, CNEL deposit 735): overtime 10%, lavoro festivo (holidays and the missed rest day) 20%, night (22 to 5) 20% in rotating shifts and 30% outside them since 1 January 1984 (10% and 15% before), cumulable, on the hourly quota of the retribuzione normale (art. 3 of 2000, CNEL deposit 728: every element of the level, the seniority and the fixed allowances but the EDR 2024) increased by the ratei of the 13th and 14th months; hourly quota the monthly pay over 30 x the weekly hours / 6 (art. 15 of 1976): 195 for 39 hours, the divisor of a company week in week_divisors. The guardiani di notte take no night maggiorazione (state no night hours for them). The 50% of the hours not worked on a rest day worked short of the normal day and the indemnity for a rest day lost for good are stated by the caller."
       },
       {
         "kind": "source",
@@ -141,7 +141,7 @@
       },
       {
         "kind": "source",
-        "text": "TIME SUPPLEMENTS: the night, holiday, holiday-night and rest-day bands stay derived. Their rates (festivo 20%, night 20% in rotating shifts and 30% outside since 1 January 1984, cumulable, on the hourly quota of the retribuzione normale with the ratei of the 13th and 14th months) come from union compilations (Testo unico 1976 aggiornato 1976-1989, p. 12; testo coordinato 2018, art. 81, p. 100). The signed texts at hand (ipotesi 28 November 2015, accordo 10 May 2022, intesa 11 December 2024 and verbale 20 March 2025) confirm the base and the revaluation of 'lavoro straordinario, festivo e notturno' but do not restate the percentages. Missing: a signed copy of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982 (anno 1984, p. 1 lett. B)."
+        "text": "TIME SUPPLEMENTS: the overtime bands and the night, holiday and holiday-night bands are verified on the CNEL deposit 735 (Testo unico 1976-1989, art. 17 with the 1984 raise of the night rates), a typed consolidated text; the signed texts at hand (ipotesi 28 November 2015, accordo 10 May 2022, intesa 11 December 2024 and verbale 20 March 2025) confirm the base and the revaluation of 'lavoro straordinario, festivo e notturno' but do not restate the percentages. RIPOSO stays derived: its rate is the festivo of art. 11, but paying the rest-day hours apart comes from the Accordo nazionale 25 luglio 1997 art. 14, read only in the 2013 compilation. Missing: a signed scan of the CCNL 12 marzo 1980 art. 11, of the CCNL 17 giugno 1982 and of the AN 25 luglio 1997."
       }
     ]
   },
@@ -151,7 +151,34 @@
         {
           "valid_from": "2024-12-11",
           "valid_until": null,
-          "value": "195"
+          "value": "195",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-735",
+                "title": "Contratto nazionale Autoferrotranvieri-Internavigatori e Autolinee in concessione, Testo unico 23 luglio 1976 modificato integrato e aggiornato 1976-1989 (deposito CNEL I022, 'Testo definitivo', no signatories listed; plain Latin-1 text served as I022760.rtf)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735",
+                "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae"
+              },
+              "page": null,
+              "section": "Art. 15 - Retribuzione giornaliera ed oraria",
+              "quote": "Gli importi giornalieri della retribuzione nelle distinte nozioni previste dall'art. 6, dell'indennità di contingenza di cui all'art. 9 e 10 dei compensi di cui all'art. 12, si determinano dividendo per 30 i rispettivi importi mensili. Gli importi orari della retribuzione di cui all'art. 6, dell'indennità di contingenza di cui all'art. 9 e 10 dei compensi di cui all'art. 12, si determinano dividendo la retribuzione giornaliera per l'orario medio giornaliero stabilito dalle norme di legge o di contratto nazionale o aziendale. Se l'orario contrattuale è individuato per settimana lavorativa, l'orario medio giornaliero si ottiene dividendo per 6 quello settimanale."
+            },
+            "transformation": "The monthly amount over 30 gives the day, the day over the weekly hours / 6 the hour: 30 x 39 / 6 = 195 for the national week of 39 hours (ipotesi 28 novembre 2015, signed, https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Definitivo_CCNL_28_-11-_15.pdf, sha256 94fa810f40fa5a4d2932dd3cd2f0138a6dcee7fa9e009cc6d6a5e5bcb2b04dc1, art. 27 c. 1, p. 31: 'la durata dell'orario di lavoro settimanale è fissata in 39 ore'). A company week of other hours takes the divisor of week_divisors.",
+            "note": "CNEL 735 is the archive deposit of the consolidated Testo unico 1976-1989, not a signed scan of the CCNL 23 luglio 1976; the accordo of 14 December 2004 (art. 2 lett. B d, p. 6, AMTS copy sha256 57a12786...) still sends the hourly and daily pay to 'articolo 15 del c.c.n.l. 23 luglio 1976'. Missing: a signed scan of art. 15 of 1976.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-10T18:19:34Z",
+              "verification_status": "verified",
+              "effective_from": "2024-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-10T18:19:34Z",
+              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-edr-incidence-cnel"
+            }
+          }
         }
       ]
     },
@@ -1040,7 +1067,7 @@
       "fixed_allowances": [
         {
           "code": "EDR_2024",
-          "description": "Elemento Distinto della Retribuzione 2024 — 40 EUR at par.175, pro-rated; paid for 14 months (March 2025 to April 2026 inclusive); not included in TFR or Fondo Priamo contributions per AGENS circular 20/03/2025",
+          "description": "Elemento Distinto della Retribuzione 2024: 40 EUR at par.175, riparametrato, paid from March 2025 for 14 mensilità a year with no end date; outside the retribuzione normale, its incidence on every institute included, out of the TFR and the Fondo Priamo contribution (intesa 11 dicembre 2024, p. 2)",
           "monthly": {
             "periods": [
               {
@@ -1081,6 +1108,7 @@
             ]
           },
           "tfr_relevant": false,
+          "absence_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1201,7 +1229,7 @@
       "fixed_allowances": [
         {
           "code": "EDR_2024",
-          "description": "Elemento Distinto della Retribuzione 2024 — 40 EUR at par.175, pro-rated; paid for 14 months (March 2025 to April 2026 inclusive); not included in TFR or Fondo Priamo contributions per AGENS circular 20/03/2025",
+          "description": "Elemento Distinto della Retribuzione 2024: 40 EUR at par.175, riparametrato, paid from March 2025 for 14 mensilità a year with no end date; outside the retribuzione normale, its incidence on every institute included, out of the TFR and the Fondo Priamo contribution (intesa 11 dicembre 2024, p. 2)",
           "monthly": {
             "periods": [
               {
@@ -1242,6 +1270,7 @@
             ]
           },
           "tfr_relevant": false,
+          "absence_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1362,7 +1391,7 @@
       "fixed_allowances": [
         {
           "code": "EDR_2024",
-          "description": "Elemento Distinto della Retribuzione 2024 — 40 EUR at par.175, pro-rated; paid for 14 months (March 2025 to April 2026 inclusive); not included in TFR or Fondo Priamo contributions per AGENS circular 20/03/2025",
+          "description": "Elemento Distinto della Retribuzione 2024: 40 EUR at par.175, riparametrato, paid from March 2025 for 14 mensilità a year with no end date; outside the retribuzione normale, its incidence on every institute included, out of the TFR and the Fondo Priamo contribution (intesa 11 dicembre 2024, p. 2)",
           "monthly": {
             "periods": [
               {
@@ -1403,6 +1432,7 @@
             ]
           },
           "tfr_relevant": false,
+          "absence_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1523,7 +1553,7 @@
       "fixed_allowances": [
         {
           "code": "EDR_2024",
-          "description": "Elemento Distinto della Retribuzione 2024 — 40 EUR at par.175, pro-rated; paid for 14 months (March 2025 to April 2026 inclusive); not included in TFR or Fondo Priamo contributions per AGENS circular 20/03/2025",
+          "description": "Elemento Distinto della Retribuzione 2024: 40 EUR at par.175, riparametrato, paid from March 2025 for 14 mensilità a year with no end date; outside the retribuzione normale, its incidence on every institute included, out of the TFR and the Fondo Priamo contribution (intesa 11 dicembre 2024, p. 2)",
           "monthly": {
             "periods": [
               {
@@ -1564,6 +1594,7 @@
             ]
           },
           "tfr_relevant": false,
+          "absence_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1684,7 +1715,7 @@
       "fixed_allowances": [
         {
           "code": "EDR_2024",
-          "description": "Elemento Distinto della Retribuzione 2024 — 40 EUR at par.175, pro-rated; paid for 14 months (March 2025 to April 2026 inclusive); not included in TFR or Fondo Priamo contributions per AGENS circular 20/03/2025",
+          "description": "Elemento Distinto della Retribuzione 2024: 40 EUR at par.175, riparametrato, paid from March 2025 for 14 mensilità a year with no end date; outside the retribuzione normale, its incidence on every institute included, out of the TFR and the Fondo Priamo contribution (intesa 11 dicembre 2024, p. 2)",
           "monthly": {
             "periods": [
               {
@@ -1725,6 +1756,7 @@
             ]
           },
           "tfr_relevant": false,
+          "absence_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -1845,7 +1877,7 @@
       "fixed_allowances": [
         {
           "code": "EDR_2024",
-          "description": "Elemento Distinto della Retribuzione 2024 — 40 EUR at par.175, pro-rated; paid for 14 months (March 2025 to April 2026 inclusive); not included in TFR or Fondo Priamo contributions per AGENS circular 20/03/2025",
+          "description": "Elemento Distinto della Retribuzione 2024: 40 EUR at par.175, riparametrato, paid from March 2025 for 14 mensilità a year with no end date; outside the retribuzione normale, its incidence on every institute included, out of the TFR and the Fondo Priamo contribution (intesa 11 dicembre 2024, p. 2)",
           "monthly": {
             "periods": [
               {
@@ -1886,6 +1918,7 @@
             ]
           },
           "tfr_relevant": false,
+          "absence_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2006,7 +2039,7 @@
       "fixed_allowances": [
         {
           "code": "EDR_2024",
-          "description": "Elemento Distinto della Retribuzione 2024 — 40 EUR at par.175, pro-rated; paid for 14 months (March 2025 to April 2026 inclusive); not included in TFR or Fondo Priamo contributions per AGENS circular 20/03/2025",
+          "description": "Elemento Distinto della Retribuzione 2024: 40 EUR at par.175, riparametrato, paid from March 2025 for 14 mensilità a year with no end date; outside the retribuzione normale, its incidence on every institute included, out of the TFR and the Fondo Priamo contribution (intesa 11 dicembre 2024, p. 2)",
           "monthly": {
             "periods": [
               {
@@ -2047,6 +2080,7 @@
             ]
           },
           "tfr_relevant": false,
+          "absence_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2167,7 +2201,7 @@
       "fixed_allowances": [
         {
           "code": "EDR_2024",
-          "description": "Elemento Distinto della Retribuzione 2024 — 40 EUR at par.175, pro-rated; paid for 14 months (March 2025 to April 2026 inclusive); not included in TFR or Fondo Priamo contributions per AGENS circular 20/03/2025",
+          "description": "Elemento Distinto della Retribuzione 2024: 40 EUR at par.175, riparametrato, paid from March 2025 for 14 mensilità a year with no end date; outside the retribuzione normale, its incidence on every institute included, out of the TFR and the Fondo Priamo contribution (intesa 11 dicembre 2024, p. 2)",
           "monthly": {
             "periods": [
               {
@@ -2208,6 +2242,7 @@
             ]
           },
           "tfr_relevant": false,
+          "absence_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2328,7 +2363,7 @@
       "fixed_allowances": [
         {
           "code": "EDR_2024",
-          "description": "Elemento Distinto della Retribuzione 2024 — 40 EUR at par.175, pro-rated; paid for 14 months (March 2025 to April 2026 inclusive); not included in TFR or Fondo Priamo contributions per AGENS circular 20/03/2025",
+          "description": "Elemento Distinto della Retribuzione 2024: 40 EUR at par.175, riparametrato, paid from March 2025 for 14 mensilità a year with no end date; outside the retribuzione normale, its incidence on every institute included, out of the TFR and the Fondo Priamo contribution (intesa 11 dicembre 2024, p. 2)",
           "monthly": {
             "periods": [
               {
@@ -2369,6 +2404,7 @@
             ]
           },
           "tfr_relevant": false,
+          "absence_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2489,7 +2525,7 @@
       "fixed_allowances": [
         {
           "code": "EDR_2024",
-          "description": "Elemento Distinto della Retribuzione 2024 — 40 EUR at par.175, pro-rated; paid for 14 months (March 2025 to April 2026 inclusive); not included in TFR or Fondo Priamo contributions per AGENS circular 20/03/2025",
+          "description": "Elemento Distinto della Retribuzione 2024: 40 EUR at par.175, riparametrato, paid from March 2025 for 14 mensilità a year with no end date; outside the retribuzione normale, its incidence on every institute included, out of the TFR and the Fondo Priamo contribution (intesa 11 dicembre 2024, p. 2)",
           "monthly": {
             "periods": [
               {
@@ -2530,6 +2566,7 @@
             ]
           },
           "tfr_relevant": false,
+          "absence_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2650,7 +2687,7 @@
       "fixed_allowances": [
         {
           "code": "EDR_2024",
-          "description": "Elemento Distinto della Retribuzione 2024 — 40 EUR at par.175, pro-rated; paid for 14 months (March 2025 to April 2026 inclusive); not included in TFR or Fondo Priamo contributions per AGENS circular 20/03/2025",
+          "description": "Elemento Distinto della Retribuzione 2024: 40 EUR at par.175, riparametrato, paid from March 2025 for 14 mensilità a year with no end date; outside the retribuzione normale, its incidence on every institute included, out of the TFR and the Fondo Priamo contribution (intesa 11 dicembre 2024, p. 2)",
           "monthly": {
             "periods": [
               {
@@ -2691,6 +2728,7 @@
             ]
           },
           "tfr_relevant": false,
+          "absence_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2811,7 +2849,7 @@
       "fixed_allowances": [
         {
           "code": "EDR_2024",
-          "description": "Elemento Distinto della Retribuzione 2024 — 40 EUR at par.175, pro-rated; paid for 14 months (March 2025 to April 2026 inclusive); not included in TFR or Fondo Priamo contributions per AGENS circular 20/03/2025",
+          "description": "Elemento Distinto della Retribuzione 2024: 40 EUR at par.175, riparametrato, paid from March 2025 for 14 mensilità a year with no end date; outside the retribuzione normale, its incidence on every institute included, out of the TFR and the Fondo Priamo contribution (intesa 11 dicembre 2024, p. 2)",
           "monthly": {
             "periods": [
               {
@@ -2852,6 +2890,7 @@
             ]
           },
           "tfr_relevant": false,
+          "absence_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -2972,7 +3011,7 @@
       "fixed_allowances": [
         {
           "code": "EDR_2024",
-          "description": "Elemento Distinto della Retribuzione 2024 — 40 EUR at par.175, pro-rated; paid for 14 months (March 2025 to April 2026 inclusive); not included in TFR or Fondo Priamo contributions per AGENS circular 20/03/2025",
+          "description": "Elemento Distinto della Retribuzione 2024: 40 EUR at par.175, riparametrato, paid from March 2025 for 14 mensilità a year with no end date; outside the retribuzione normale, its incidence on every institute included, out of the TFR and the Fondo Priamo contribution (intesa 11 dicembre 2024, p. 2)",
           "monthly": {
             "periods": [
               {
@@ -3013,6 +3052,7 @@
             ]
           },
           "tfr_relevant": false,
+          "absence_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3133,7 +3173,7 @@
       "fixed_allowances": [
         {
           "code": "EDR_2024",
-          "description": "Elemento Distinto della Retribuzione 2024 — 40 EUR at par.175, pro-rated; paid for 14 months (March 2025 to April 2026 inclusive); not included in TFR or Fondo Priamo contributions per AGENS circular 20/03/2025",
+          "description": "Elemento Distinto della Retribuzione 2024: 40 EUR at par.175, riparametrato, paid from March 2025 for 14 mensilità a year with no end date; outside the retribuzione normale, its incidence on every institute included, out of the TFR and the Fondo Priamo contribution (intesa 11 dicembre 2024, p. 2)",
           "monthly": {
             "periods": [
               {
@@ -3174,6 +3214,7 @@
             ]
           },
           "tfr_relevant": false,
+          "absence_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3294,7 +3335,7 @@
       "fixed_allowances": [
         {
           "code": "EDR_2024",
-          "description": "Elemento Distinto della Retribuzione 2024 — 40 EUR at par.175, pro-rated; paid for 14 months (March 2025 to April 2026 inclusive); not included in TFR or Fondo Priamo contributions per AGENS circular 20/03/2025",
+          "description": "Elemento Distinto della Retribuzione 2024: 40 EUR at par.175, riparametrato, paid from March 2025 for 14 mensilità a year with no end date; outside the retribuzione normale, its incidence on every institute included, out of the TFR and the Fondo Priamo contribution (intesa 11 dicembre 2024, p. 2)",
           "monthly": {
             "periods": [
               {
@@ -3335,6 +3376,7 @@
             ]
           },
           "tfr_relevant": false,
+          "absence_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3455,7 +3497,7 @@
       "fixed_allowances": [
         {
           "code": "EDR_2024",
-          "description": "Elemento Distinto della Retribuzione 2024 — 40 EUR at par.175, pro-rated; paid for 14 months (March 2025 to April 2026 inclusive); not included in TFR or Fondo Priamo contributions per AGENS circular 20/03/2025",
+          "description": "Elemento Distinto della Retribuzione 2024: 40 EUR at par.175, riparametrato, paid from March 2025 for 14 mensilità a year with no end date; outside the retribuzione normale, its incidence on every institute included, out of the TFR and the Fondo Priamo contribution (intesa 11 dicembre 2024, p. 2)",
           "monthly": {
             "periods": [
               {
@@ -3496,6 +3538,7 @@
             ]
           },
           "tfr_relevant": false,
+          "absence_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3616,7 +3659,7 @@
       "fixed_allowances": [
         {
           "code": "EDR_2024",
-          "description": "Elemento Distinto della Retribuzione 2024 — 40 EUR at par.175, pro-rated; paid for 14 months (March 2025 to April 2026 inclusive); not included in TFR or Fondo Priamo contributions per AGENS circular 20/03/2025",
+          "description": "Elemento Distinto della Retribuzione 2024: 40 EUR at par.175, riparametrato, paid from March 2025 for 14 mensilità a year with no end date; outside the retribuzione normale, its incidence on every institute included, out of the TFR and the Fondo Priamo contribution (intesa 11 dicembre 2024, p. 2)",
           "monthly": {
             "periods": [
               {
@@ -3657,6 +3700,7 @@
             ]
           },
           "tfr_relevant": false,
+          "absence_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3778,7 +3822,7 @@
       "fixed_allowances": [
         {
           "code": "EDR_2024",
-          "description": "Elemento Distinto della Retribuzione 2024 — 40 EUR at par.175, pro-rated; paid for 14 months (March 2025 to April 2026 inclusive); not included in TFR or Fondo Priamo contributions per AGENS circular 20/03/2025",
+          "description": "Elemento Distinto della Retribuzione 2024: 40 EUR at par.175, riparametrato, paid from March 2025 for 14 mensilità a year with no end date; outside the retribuzione normale, its incidence on every institute included, out of the TFR and the Fondo Priamo contribution (intesa 11 dicembre 2024, p. 2)",
           "monthly": {
             "periods": [
               {
@@ -3819,6 +3863,7 @@
             ]
           },
           "tfr_relevant": false,
+          "absence_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -3939,7 +3984,7 @@
       "fixed_allowances": [
         {
           "code": "EDR_2024",
-          "description": "Elemento Distinto della Retribuzione 2024 — 40 EUR at par.175, pro-rated; paid for 14 months (March 2025 to April 2026 inclusive); not included in TFR or Fondo Priamo contributions per AGENS circular 20/03/2025",
+          "description": "Elemento Distinto della Retribuzione 2024: 40 EUR at par.175, riparametrato, paid from March 2025 for 14 mensilità a year with no end date; outside the retribuzione normale, its incidence on every institute included, out of the TFR and the Fondo Priamo contribution (intesa 11 dicembre 2024, p. 2)",
           "monthly": {
             "periods": [
               {
@@ -3980,6 +4025,7 @@
             ]
           },
           "tfr_relevant": false,
+          "absence_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4101,7 +4147,7 @@
       "fixed_allowances": [
         {
           "code": "EDR_2024",
-          "description": "Elemento Distinto della Retribuzione 2024 — 40 EUR at par.175, pro-rated; paid for 14 months (March 2025 to April 2026 inclusive); not included in TFR or Fondo Priamo contributions per AGENS circular 20/03/2025",
+          "description": "Elemento Distinto della Retribuzione 2024: 40 EUR at par.175, riparametrato, paid from March 2025 for 14 mensilità a year with no end date; outside the retribuzione normale, its incidence on every institute included, out of the TFR and the Fondo Priamo contribution (intesa 11 dicembre 2024, p. 2)",
           "monthly": {
             "periods": [
               {
@@ -4142,6 +4188,7 @@
             ]
           },
           "tfr_relevant": false,
+          "absence_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4262,7 +4309,7 @@
       "fixed_allowances": [
         {
           "code": "EDR_2024",
-          "description": "Elemento Distinto della Retribuzione 2024 — 40 EUR at par.175, pro-rated; paid for 14 months (March 2025 to April 2026 inclusive); not included in TFR or Fondo Priamo contributions per AGENS circular 20/03/2025",
+          "description": "Elemento Distinto della Retribuzione 2024: 40 EUR at par.175, riparametrato, paid from March 2025 for 14 mensilità a year with no end date; outside the retribuzione normale, its incidence on every institute included, out of the TFR and the Fondo Priamo contribution (intesa 11 dicembre 2024, p. 2)",
           "monthly": {
             "periods": [
               {
@@ -4303,6 +4350,7 @@
             ]
           },
           "tfr_relevant": false,
+          "absence_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4423,7 +4471,7 @@
       "fixed_allowances": [
         {
           "code": "EDR_2024",
-          "description": "Elemento Distinto della Retribuzione 2024 — 40 EUR at par.175, pro-rated; paid for 14 months (March 2025 to April 2026 inclusive); not included in TFR or Fondo Priamo contributions per AGENS circular 20/03/2025",
+          "description": "Elemento Distinto della Retribuzione 2024: 40 EUR at par.175, riparametrato, paid from March 2025 for 14 mensilità a year with no end date; outside the retribuzione normale, its incidence on every institute included, out of the TFR and the Fondo Priamo contribution (intesa 11 dicembre 2024, p. 2)",
           "monthly": {
             "periods": [
               {
@@ -4464,6 +4512,7 @@
             ]
           },
           "tfr_relevant": false,
+          "absence_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4584,7 +4633,7 @@
       "fixed_allowances": [
         {
           "code": "EDR_2024",
-          "description": "Elemento Distinto della Retribuzione 2024 — 40 EUR at par.175, pro-rated; paid for 14 months (March 2025 to April 2026 inclusive); not included in TFR or Fondo Priamo contributions per AGENS circular 20/03/2025",
+          "description": "Elemento Distinto della Retribuzione 2024: 40 EUR at par.175, riparametrato, paid from March 2025 for 14 mensilità a year with no end date; outside the retribuzione normale, its incidence on every institute included, out of the TFR and the Fondo Priamo contribution (intesa 11 dicembre 2024, p. 2)",
           "monthly": {
             "periods": [
               {
@@ -4625,6 +4674,7 @@
             ]
           },
           "tfr_relevant": false,
+          "absence_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4745,7 +4795,7 @@
       "fixed_allowances": [
         {
           "code": "EDR_2024",
-          "description": "Elemento Distinto della Retribuzione 2024 — 40 EUR at par.175, pro-rated; paid for 14 months (March 2025 to April 2026 inclusive); not included in TFR or Fondo Priamo contributions per AGENS circular 20/03/2025",
+          "description": "Elemento Distinto della Retribuzione 2024: 40 EUR at par.175, riparametrato, paid from March 2025 for 14 mensilità a year with no end date; outside the retribuzione normale, its incidence on every institute included, out of the TFR and the Fondo Priamo contribution (intesa 11 dicembre 2024, p. 2)",
           "monthly": {
             "periods": [
               {
@@ -4786,6 +4836,7 @@
             ]
           },
           "tfr_relevant": false,
+          "absence_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -4906,7 +4957,7 @@
       "fixed_allowances": [
         {
           "code": "EDR_2024",
-          "description": "Elemento Distinto della Retribuzione 2024 — 40 EUR at par.175, pro-rated; paid for 14 months (March 2025 to April 2026 inclusive); not included in TFR or Fondo Priamo contributions per AGENS circular 20/03/2025",
+          "description": "Elemento Distinto della Retribuzione 2024: 40 EUR at par.175, riparametrato, paid from March 2025 for 14 mensilità a year with no end date; outside the retribuzione normale, its incidence on every institute included, out of the TFR and the Fondo Priamo contribution (intesa 11 dicembre 2024, p. 2)",
           "monthly": {
             "periods": [
               {
@@ -4947,6 +4998,7 @@
             ]
           },
           "tfr_relevant": false,
+          "absence_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5067,7 +5119,7 @@
       "fixed_allowances": [
         {
           "code": "EDR_2024",
-          "description": "Elemento Distinto della Retribuzione 2024 — 40 EUR at par.175, pro-rated; paid for 14 months (March 2025 to April 2026 inclusive); not included in TFR or Fondo Priamo contributions per AGENS circular 20/03/2025",
+          "description": "Elemento Distinto della Retribuzione 2024: 40 EUR at par.175, riparametrato, paid from March 2025 for 14 mensilità a year with no end date; outside the retribuzione normale, its incidence on every institute included, out of the TFR and the Fondo Priamo contribution (intesa 11 dicembre 2024, p. 2)",
           "monthly": {
             "periods": [
               {
@@ -5108,6 +5160,7 @@
             ]
           },
           "tfr_relevant": false,
+          "absence_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5228,7 +5281,7 @@
       "fixed_allowances": [
         {
           "code": "EDR_2024",
-          "description": "Elemento Distinto della Retribuzione 2024 — 40 EUR at par.175, pro-rated; paid for 14 months (March 2025 to April 2026 inclusive); not included in TFR or Fondo Priamo contributions per AGENS circular 20/03/2025",
+          "description": "Elemento Distinto della Retribuzione 2024: 40 EUR at par.175, riparametrato, paid from March 2025 for 14 mensilità a year with no end date; outside the retribuzione normale, its incidence on every institute included, out of the TFR and the Fondo Priamo contribution (intesa 11 dicembre 2024, p. 2)",
           "monthly": {
             "periods": [
               {
@@ -5269,6 +5322,7 @@
             ]
           },
           "tfr_relevant": false,
+          "absence_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5389,7 +5443,7 @@
       "fixed_allowances": [
         {
           "code": "EDR_2024",
-          "description": "Elemento Distinto della Retribuzione 2024 — 40 EUR at par.175, pro-rated; paid for 14 months (March 2025 to April 2026 inclusive); not included in TFR or Fondo Priamo contributions per AGENS circular 20/03/2025",
+          "description": "Elemento Distinto della Retribuzione 2024: 40 EUR at par.175, riparametrato, paid from March 2025 for 14 mensilità a year with no end date; outside the retribuzione normale, its incidence on every institute included, out of the TFR and the Fondo Priamo contribution (intesa 11 dicembre 2024, p. 2)",
           "monthly": {
             "periods": [
               {
@@ -5430,6 +5484,7 @@
             ]
           },
           "tfr_relevant": false,
+          "absence_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5550,7 +5605,7 @@
       "fixed_allowances": [
         {
           "code": "EDR_2024",
-          "description": "Elemento Distinto della Retribuzione 2024 — 40 EUR at par.175, pro-rated; paid for 14 months (March 2025 to April 2026 inclusive); not included in TFR or Fondo Priamo contributions per AGENS circular 20/03/2025",
+          "description": "Elemento Distinto della Retribuzione 2024: 40 EUR at par.175, riparametrato, paid from March 2025 for 14 mensilità a year with no end date; outside the retribuzione normale, its incidence on every institute included, out of the TFR and the Fondo Priamo contribution (intesa 11 dicembre 2024, p. 2)",
           "monthly": {
             "periods": [
               {
@@ -5591,6 +5646,7 @@
             ]
           },
           "tfr_relevant": false,
+          "absence_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5711,7 +5767,7 @@
       "fixed_allowances": [
         {
           "code": "EDR_2024",
-          "description": "Elemento Distinto della Retribuzione 2024 — 40 EUR at par.175, pro-rated; paid for 14 months (March 2025 to April 2026 inclusive); not included in TFR or Fondo Priamo contributions per AGENS circular 20/03/2025",
+          "description": "Elemento Distinto della Retribuzione 2024: 40 EUR at par.175, riparametrato, paid from March 2025 for 14 mensilità a year with no end date; outside the retribuzione normale, its incidence on every institute included, out of the TFR and the Fondo Priamo contribution (intesa 11 dicembre 2024, p. 2)",
           "monthly": {
             "periods": [
               {
@@ -5752,6 +5808,7 @@
             ]
           },
           "tfr_relevant": false,
+          "absence_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -5872,7 +5929,7 @@
       "fixed_allowances": [
         {
           "code": "EDR_2024",
-          "description": "Elemento Distinto della Retribuzione 2024 — 40 EUR at par.175, pro-rated; paid for 14 months (March 2025 to April 2026 inclusive); not included in TFR or Fondo Priamo contributions per AGENS circular 20/03/2025",
+          "description": "Elemento Distinto della Retribuzione 2024: 40 EUR at par.175, riparametrato, paid from March 2025 for 14 mensilità a year with no end date; outside the retribuzione normale, its incidence on every institute included, out of the TFR and the Fondo Priamo contribution (intesa 11 dicembre 2024, p. 2)",
           "monthly": {
             "periods": [
               {
@@ -5913,6 +5970,7 @@
             ]
           },
           "tfr_relevant": false,
+          "absence_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -6033,7 +6091,7 @@
       "fixed_allowances": [
         {
           "code": "EDR_2024",
-          "description": "Elemento Distinto della Retribuzione 2024 — 40 EUR at par.175, pro-rated; paid for 14 months (March 2025 to April 2026 inclusive); not included in TFR or Fondo Priamo contributions per AGENS circular 20/03/2025",
+          "description": "Elemento Distinto della Retribuzione 2024: 40 EUR at par.175, riparametrato, paid from March 2025 for 14 mensilità a year with no end date; outside the retribuzione normale, its incidence on every institute included, out of the TFR and the Fondo Priamo contribution (intesa 11 dicembre 2024, p. 2)",
           "monthly": {
             "periods": [
               {
@@ -6074,6 +6132,7 @@
             ]
           },
           "tfr_relevant": false,
+          "absence_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -6194,7 +6253,7 @@
       "fixed_allowances": [
         {
           "code": "EDR_2024",
-          "description": "Elemento Distinto della Retribuzione 2024 — 40 EUR at par.175, pro-rated; paid for 14 months (March 2025 to April 2026 inclusive); not included in TFR or Fondo Priamo contributions per AGENS circular 20/03/2025",
+          "description": "Elemento Distinto della Retribuzione 2024: 40 EUR at par.175, riparametrato, paid from March 2025 for 14 mensilità a year with no end date; outside the retribuzione normale, its incidence on every institute included, out of the TFR and the Fondo Priamo contribution (intesa 11 dicembre 2024, p. 2)",
           "monthly": {
             "periods": [
               {
@@ -6235,6 +6294,7 @@
             ]
           },
           "tfr_relevant": false,
+          "absence_relevant": false,
           "provenance": {
             "status": "derived",
             "location": {
@@ -6331,7 +6391,7 @@
     "effective_until": null,
     "source": "https://www.uiltrasporti.it/wp-content/uploads/2025/03/TABELLA-AUTOFERRO.pdf",
     "verification_status": "unverified",
-    "source_hash": "edcbb61e13645abd93544c0935dab3d04d683b67610020757f8502b5a349325c",
+    "source_hash": "761afb5b6e982c4d83714fc8513ae1c7a9087b2f2224b1159cfa1f2a938e0962",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6360,29 +6420,28 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
-                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
-                "kind": "associazione",
-                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
-                "published_on": "2013-02-01",
-                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+                "document_id": "cnel-735",
+                "title": "Contratto nazionale Autoferrotranvieri-Internavigatori e Autolinee in concessione, Testo unico 23 luglio 1976 modificato integrato e aggiornato 1976-1989 (deposito CNEL I022, 'Testo definitivo', no signatories listed; plain Latin-1 text served as I022760.rtf)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735",
+                "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae"
               },
-              "page": "29",
-              "section": "CCNL 12 marzo 1980, art. 11 - Lavoro straordinario, festivo e notturno",
-              "quote": "La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui all’art. 6, ultimo comma, del presente accordo aumentata dei ratei di 13° e 14° mensilità e viene fissata per tutte le aziende nella misura del 10%. La percentuale di maggiorazione per lavoro festivo deve essere per tutte le aziende il doppio di quella adottata per il lavoro straordinario (20%) [...] Le percentuali di maggiorazione per il lavoro notturno [...] sono rispettivamente fissate per tutte le aziende nel 10% per lavoro notturno compreso in turni avvicendati e nel 15% per lavoro notturno non compreso in turni avvicendati. Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili."
+              "page": null,
+              "section": "Art. 17 - Lavoro straordinario, festivo e notturno (C.C.N.L. 12-3-1980), and the note on 1 January 1984 that closes it",
+              "quote": "Si considera lavoro festivo quello effettuato in giorno di mancato riposo (domenicale o periodico) e quello effettuato nelle festività richiamate nel 1° comma dell'articolo 16 del C.C.N.L. 23 luglio 1976. Si considera lavoro notturno quello eseguito tra le ore 22 e le ore 5 antimeridiane. [...] La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui all'art. 6, ultimo comma, del presente accordo aumentata dei ratei di 13° e 14° mensilità e viene fissata per tutte le aziende nella misura del 10%. La percentuale di maggiorazione per lavoro festivo deve essere per tutte le aziende il doppio di quella adottata per il lavoro straordinario (20%) [...] Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili. [...] A decorrere dall'1 gennaio 1984; elevazione delle percentuali di maggiorazione per il lavoro notturno: - dal 10% al 20% per lavoro notturno compreso in turni avvicendati - dal 15% al 30% per lavoro notturno non compreso in turni avvicendati."
             },
             "transformation": "10% on the hourly quota with the ratei of the 13th and 14th months (hourly_base_yearly_payments 14).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "extraction_timestamp": "2026-12-10T18:19:34Z",
               "verification_status": "verified",
               "effective_from": "2024-12-11",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-06T00:00:00Z",
-              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+              "verified_at": "2026-12-10T18:19:34Z",
+              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-edr-incidence-cnel"
             },
-            "note": "Night rates since 1 January 1984: 20% in rotating shifts, 30% outside (CCNL 17 giugno 1982, anno 1984 p. 1 lett. B). Two union compilations carry the raise: the Testo unico 23 luglio 1976 aggiornato 1976-1989 (FIT-CISL, https://www.fitcisl.org/wp-content/uploads/2021/10/ACC_NAZ_19760723_Testo_unico_aggiornato.pdf, sha256 b29182e657ce08be7746ac65e33e388801725388e9c01c188b5a797fcac84b8d, p. 12, art. 17: 'A decorrere dall'1 gennaio 1984; elevazione delle percentuali di maggiorazione per il lavoro notturno: - dal 10% al 20% per lavoro notturno compreso in turni avvicendati - dal 15% al 30% per lavoro notturno non compreso in turni avvicendati.') and the testo coordinato of 2018 (art. 81 c. 7, p. 100). The compilation of 2013 (CCNL_TPL_integrato.pdf, sha256 288cec08...) reproduces art. 11 of 1980 at 10/15% on p. 29 and cuts point 1 of the CCNL 17 giugno 1982 ('(…) 2) a decorrere dal 1° aprile 1984', p. 30): the 10/15% held before were the rates of 1980-1983. Signed texts in force: the ipotesi of 28 November 2015 (https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Definitivo_CCNL_28_-11-_15.pdf, sha256 94fa810f40fa5a4d2932dd3cd2f0138a6dcee7fa9e009cc6d6a5e5bcb2b04dc1) keeps the retribuzione normale of art. 3 AN 27 novembre 2000 as the base of the 'quota oraria ai fini del lavoro straordinario, festivo e notturno' (Allegato 4, AN 15 novembre 2005 art. 5, p. 56); the accordo of 10 May 2022 (https://www.fitcisl.org/wp-content/uploads/2022/11/20220511_Tpl_-Ipotesi-Accordo-Nazionale-di-rinnovo-CCNL.pdf, sha256 62e7dfd38039bf23ac36de0e55b0d0f14791ab8676773bbeaaea03fa170ec0a9, art. 3, p. 2) and the intesa of 11 December 2024 (https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4, p. 2) revalue 'lavoro straordinario, festivo e notturno' on the new tabellari and leave every other national element in fixed amount; none restates the percentages. Missing for a verified status: a signed copy of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982 (anno 1984, p. 1 lett. B)."
+            "note": "CNEL 735 is the archive deposit of the consolidated Testo unico 1976-1989, not a signed scan; it states the art. 11 rates of 1980 and the 1984 raise of the night rates. The same text is in the FIT-CISL Testo unico aggiornato (sha256 b29182e657ce08be7746ac65e33e388801725388e9c01c188b5a797fcac84b8d, p. 12) and the testo coordinato 2018 (sha256 c1f4f396524d41f872d08b03cf63dcaf3e0bedca1747890a7b9309dcffc31cff, art. 81 c. 5-8, p. 100); the 2013 compilation (sha256 288cec08..., p. 29-30) prints the 1980-1983 night rates and cuts the 1984 point. The signed ipotesi of 28 November 2015 (sha256 94fa810f..., Allegato 4, AN 15 novembre 2005 art. 5, p. 56), accordo of 10 May 2022 (sha256 62e7dfd3..., art. 3, p. 2) and intesa of 11 December 2024 (sha256 82c85994..., p. 2) keep the base and revalue 'lavoro straordinario, festivo e notturno' without restating the percentages. Missing: a signed scan of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982."
           }
         },
         {
@@ -6403,32 +6462,31 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "autoferrotranvieri-testo-coordinato-2018",
-                "title": "Testo coordinato CCNL Autoferrotranvieri-Internavigatori al 23 ottobre 2018 (FIT-CISL, Dipartimento Mobilità TPL; union compilation, not a signed text)",
-                "kind": "associazione",
-                "url": "https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Coordinato_23_ottobre_2018.pdf",
-                "published_on": "2018-10-23",
-                "sha256": "c1f4f396524d41f872d08b03cf63dcaf3e0bedca1747890a7b9309dcffc31cff"
+                "document_id": "cnel-735",
+                "title": "Contratto nazionale Autoferrotranvieri-Internavigatori e Autolinee in concessione, Testo unico 23 luglio 1976 modificato integrato e aggiornato 1976-1989 (deposito CNEL I022, 'Testo definitivo', no signatories listed; plain Latin-1 text served as I022760.rtf)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735",
+                "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae"
               },
-              "page": "100",
-              "section": "Art. 81 - Lavoro straordinario, festivo e notturno (art. 11, CCNL 12.3.1980: anno 1984 p. 1, lett. B), CCNL 17.6.1982)",
-              "quote": "5. La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui al precedente articolo 67, comma1, aumentata dei ratei di 13° e 14° mensilità, e viene fissata per tutte le aziende nella misura del 10%. [...] 7. Le percentuali di maggiorazione per il lavoro notturno [...] sono rispettivamente fissate per tutte le aziende nel 20% per lavoro notturno compreso in turni avvicendati e nel 30% per lavoro notturno non compreso in turni avvicendati. 8. Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili."
+              "page": null,
+              "section": "Art. 17 - Lavoro straordinario, festivo e notturno (C.C.N.L. 12-3-1980), and the note on 1 January 1984 that closes it",
+              "quote": "Si considera lavoro festivo quello effettuato in giorno di mancato riposo (domenicale o periodico) e quello effettuato nelle festività richiamate nel 1° comma dell'articolo 16 del C.C.N.L. 23 luglio 1976. Si considera lavoro notturno quello eseguito tra le ore 22 e le ore 5 antimeridiane. [...] La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui all'art. 6, ultimo comma, del presente accordo aumentata dei ratei di 13° e 14° mensilità e viene fissata per tutte le aziende nella misura del 10%. La percentuale di maggiorazione per lavoro festivo deve essere per tutte le aziende il doppio di quella adottata per il lavoro straordinario (20%) [...] Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili. [...] A decorrere dall'1 gennaio 1984; elevazione delle percentuali di maggiorazione per il lavoro notturno: - dal 10% al 20% per lavoro notturno compreso in turni avvicendati - dal 15% al 30% per lavoro notturno non compreso in turni avvicendati."
             },
             "transformation": "Cumulated: 10% overtime and 20% night in rotating shifts. The text computes it on the hourly quota increased by the ratei of the 13th and 14th months (hourly_base_yearly_payments 14).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-10T17:52:06Z",
+              "extraction_timestamp": "2026-12-10T18:19:34Z",
               "verification_status": "verified",
               "effective_from": "2024-12-11",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-10T17:52:06Z",
-              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-night-rates"
+              "verified_at": "2026-12-10T18:19:34Z",
+              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-edr-incidence-cnel"
             },
-            "note": "Night rates since 1 January 1984: 20% in rotating shifts, 30% outside (CCNL 17 giugno 1982, anno 1984 p. 1 lett. B). Two union compilations carry the raise: the Testo unico 23 luglio 1976 aggiornato 1976-1989 (FIT-CISL, https://www.fitcisl.org/wp-content/uploads/2021/10/ACC_NAZ_19760723_Testo_unico_aggiornato.pdf, sha256 b29182e657ce08be7746ac65e33e388801725388e9c01c188b5a797fcac84b8d, p. 12, art. 17: 'A decorrere dall'1 gennaio 1984; elevazione delle percentuali di maggiorazione per il lavoro notturno: - dal 10% al 20% per lavoro notturno compreso in turni avvicendati - dal 15% al 30% per lavoro notturno non compreso in turni avvicendati.') and the testo coordinato of 2018 (art. 81 c. 7, p. 100). The compilation of 2013 (CCNL_TPL_integrato.pdf, sha256 288cec08...) reproduces art. 11 of 1980 at 10/15% on p. 29 and cuts point 1 of the CCNL 17 giugno 1982 ('(…) 2) a decorrere dal 1° aprile 1984', p. 30): the 10/15% held before were the rates of 1980-1983. Signed texts in force: the ipotesi of 28 November 2015 (https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Definitivo_CCNL_28_-11-_15.pdf, sha256 94fa810f40fa5a4d2932dd3cd2f0138a6dcee7fa9e009cc6d6a5e5bcb2b04dc1) keeps the retribuzione normale of art. 3 AN 27 novembre 2000 as the base of the 'quota oraria ai fini del lavoro straordinario, festivo e notturno' (Allegato 4, AN 15 novembre 2005 art. 5, p. 56); the accordo of 10 May 2022 (https://www.fitcisl.org/wp-content/uploads/2022/11/20220511_Tpl_-Ipotesi-Accordo-Nazionale-di-rinnovo-CCNL.pdf, sha256 62e7dfd38039bf23ac36de0e55b0d0f14791ab8676773bbeaaea03fa170ec0a9, art. 3, p. 2) and the intesa of 11 December 2024 (https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4, p. 2) revalue 'lavoro straordinario, festivo e notturno' on the new tabellari and leave every other national element in fixed amount; none restates the percentages. Missing for a verified status: a signed copy of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982 (anno 1984, p. 1 lett. B)."
+            "note": "CNEL 735 is the archive deposit of the consolidated Testo unico 1976-1989, not a signed scan; it states the art. 11 rates of 1980 and the 1984 raise of the night rates. The same text is in the FIT-CISL Testo unico aggiornato (sha256 b29182e657ce08be7746ac65e33e388801725388e9c01c188b5a797fcac84b8d, p. 12) and the testo coordinato 2018 (sha256 c1f4f396524d41f872d08b03cf63dcaf3e0bedca1747890a7b9309dcffc31cff, art. 81 c. 5-8, p. 100); the 2013 compilation (sha256 288cec08..., p. 29-30) prints the 1980-1983 night rates and cuts the 1984 point. The signed ipotesi of 28 November 2015 (sha256 94fa810f..., Allegato 4, AN 15 novembre 2005 art. 5, p. 56), accordo of 10 May 2022 (sha256 62e7dfd3..., art. 3, p. 2) and intesa of 11 December 2024 (sha256 82c85994..., p. 2) keep the base and revalue 'lavoro straordinario, festivo e notturno' without restating the percentages. Missing: a signed scan of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982."
           },
           "shift_workers": true
         },
@@ -6450,32 +6508,31 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "autoferrotranvieri-testo-coordinato-2018",
-                "title": "Testo coordinato CCNL Autoferrotranvieri-Internavigatori al 23 ottobre 2018 (FIT-CISL, Dipartimento Mobilità TPL; union compilation, not a signed text)",
-                "kind": "associazione",
-                "url": "https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Coordinato_23_ottobre_2018.pdf",
-                "published_on": "2018-10-23",
-                "sha256": "c1f4f396524d41f872d08b03cf63dcaf3e0bedca1747890a7b9309dcffc31cff"
+                "document_id": "cnel-735",
+                "title": "Contratto nazionale Autoferrotranvieri-Internavigatori e Autolinee in concessione, Testo unico 23 luglio 1976 modificato integrato e aggiornato 1976-1989 (deposito CNEL I022, 'Testo definitivo', no signatories listed; plain Latin-1 text served as I022760.rtf)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735",
+                "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae"
               },
-              "page": "100",
-              "section": "Art. 81 - Lavoro straordinario, festivo e notturno (art. 11, CCNL 12.3.1980: anno 1984 p. 1, lett. B), CCNL 17.6.1982)",
-              "quote": "5. La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui al precedente articolo 67, comma1, aumentata dei ratei di 13° e 14° mensilità, e viene fissata per tutte le aziende nella misura del 10%. [...] 7. Le percentuali di maggiorazione per il lavoro notturno [...] sono rispettivamente fissate per tutte le aziende nel 20% per lavoro notturno compreso in turni avvicendati e nel 30% per lavoro notturno non compreso in turni avvicendati. 8. Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili."
+              "page": null,
+              "section": "Art. 17 - Lavoro straordinario, festivo e notturno (C.C.N.L. 12-3-1980), and the note on 1 January 1984 that closes it",
+              "quote": "Si considera lavoro festivo quello effettuato in giorno di mancato riposo (domenicale o periodico) e quello effettuato nelle festività richiamate nel 1° comma dell'articolo 16 del C.C.N.L. 23 luglio 1976. Si considera lavoro notturno quello eseguito tra le ore 22 e le ore 5 antimeridiane. [...] La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui all'art. 6, ultimo comma, del presente accordo aumentata dei ratei di 13° e 14° mensilità e viene fissata per tutte le aziende nella misura del 10%. La percentuale di maggiorazione per lavoro festivo deve essere per tutte le aziende il doppio di quella adottata per il lavoro straordinario (20%) [...] Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili. [...] A decorrere dall'1 gennaio 1984; elevazione delle percentuali di maggiorazione per il lavoro notturno: - dal 10% al 20% per lavoro notturno compreso in turni avvicendati - dal 15% al 30% per lavoro notturno non compreso in turni avvicendati."
             },
             "transformation": "Cumulated: 10% overtime and 30% night outside rotating shifts. The text computes it on the hourly quota increased by the ratei of the 13th and 14th months (hourly_base_yearly_payments 14).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-10T17:52:06Z",
+              "extraction_timestamp": "2026-12-10T18:19:34Z",
               "verification_status": "verified",
               "effective_from": "2024-12-11",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-10T17:52:06Z",
-              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-night-rates"
+              "verified_at": "2026-12-10T18:19:34Z",
+              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-edr-incidence-cnel"
             },
-            "note": "Night rates since 1 January 1984: 20% in rotating shifts, 30% outside (CCNL 17 giugno 1982, anno 1984 p. 1 lett. B). Two union compilations carry the raise: the Testo unico 23 luglio 1976 aggiornato 1976-1989 (FIT-CISL, https://www.fitcisl.org/wp-content/uploads/2021/10/ACC_NAZ_19760723_Testo_unico_aggiornato.pdf, sha256 b29182e657ce08be7746ac65e33e388801725388e9c01c188b5a797fcac84b8d, p. 12, art. 17: 'A decorrere dall'1 gennaio 1984; elevazione delle percentuali di maggiorazione per il lavoro notturno: - dal 10% al 20% per lavoro notturno compreso in turni avvicendati - dal 15% al 30% per lavoro notturno non compreso in turni avvicendati.') and the testo coordinato of 2018 (art. 81 c. 7, p. 100). The compilation of 2013 (CCNL_TPL_integrato.pdf, sha256 288cec08...) reproduces art. 11 of 1980 at 10/15% on p. 29 and cuts point 1 of the CCNL 17 giugno 1982 ('(…) 2) a decorrere dal 1° aprile 1984', p. 30): the 10/15% held before were the rates of 1980-1983. Signed texts in force: the ipotesi of 28 November 2015 (https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Definitivo_CCNL_28_-11-_15.pdf, sha256 94fa810f40fa5a4d2932dd3cd2f0138a6dcee7fa9e009cc6d6a5e5bcb2b04dc1) keeps the retribuzione normale of art. 3 AN 27 novembre 2000 as the base of the 'quota oraria ai fini del lavoro straordinario, festivo e notturno' (Allegato 4, AN 15 novembre 2005 art. 5, p. 56); the accordo of 10 May 2022 (https://www.fitcisl.org/wp-content/uploads/2022/11/20220511_Tpl_-Ipotesi-Accordo-Nazionale-di-rinnovo-CCNL.pdf, sha256 62e7dfd38039bf23ac36de0e55b0d0f14791ab8676773bbeaaea03fa170ec0a9, art. 3, p. 2) and the intesa of 11 December 2024 (https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4, p. 2) revalue 'lavoro straordinario, festivo e notturno' on the new tabellari and leave every other national element in fixed amount; none restates the percentages. Missing for a verified status: a signed copy of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982 (anno 1984, p. 1 lett. B)."
+            "note": "CNEL 735 is the archive deposit of the consolidated Testo unico 1976-1989, not a signed scan; it states the art. 11 rates of 1980 and the 1984 raise of the night rates. The same text is in the FIT-CISL Testo unico aggiornato (sha256 b29182e657ce08be7746ac65e33e388801725388e9c01c188b5a797fcac84b8d, p. 12) and the testo coordinato 2018 (sha256 c1f4f396524d41f872d08b03cf63dcaf3e0bedca1747890a7b9309dcffc31cff, art. 81 c. 5-8, p. 100); the 2013 compilation (sha256 288cec08..., p. 29-30) prints the 1980-1983 night rates and cuts the 1984 point. The signed ipotesi of 28 November 2015 (sha256 94fa810f..., Allegato 4, AN 15 novembre 2005 art. 5, p. 56), accordo of 10 May 2022 (sha256 62e7dfd3..., art. 3, p. 2) and intesa of 11 December 2024 (sha256 82c85994..., p. 2) keep the base and revalue 'lavoro straordinario, festivo e notturno' without restating the percentages. Missing: a signed scan of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982."
           },
           "shift_workers": false
         },
@@ -6501,29 +6558,28 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
-                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
-                "kind": "associazione",
-                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
-                "published_on": "2013-02-01",
-                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+                "document_id": "cnel-735",
+                "title": "Contratto nazionale Autoferrotranvieri-Internavigatori e Autolinee in concessione, Testo unico 23 luglio 1976 modificato integrato e aggiornato 1976-1989 (deposito CNEL I022, 'Testo definitivo', no signatories listed; plain Latin-1 text served as I022760.rtf)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735",
+                "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae"
               },
-              "page": "29",
-              "section": "CCNL 12 marzo 1980, art. 11 - Lavoro straordinario, festivo e notturno",
-              "quote": "La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui all’art. 6, ultimo comma, del presente accordo aumentata dei ratei di 13° e 14° mensilità e viene fissata per tutte le aziende nella misura del 10%. La percentuale di maggiorazione per lavoro festivo deve essere per tutte le aziende il doppio di quella adottata per il lavoro straordinario (20%) [...] Le percentuali di maggiorazione per il lavoro notturno [...] sono rispettivamente fissate per tutte le aziende nel 10% per lavoro notturno compreso in turni avvicendati e nel 15% per lavoro notturno non compreso in turni avvicendati. Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili."
+              "page": null,
+              "section": "Art. 17 - Lavoro straordinario, festivo e notturno (C.C.N.L. 12-3-1980), and the note on 1 January 1984 that closes it",
+              "quote": "Si considera lavoro festivo quello effettuato in giorno di mancato riposo (domenicale o periodico) e quello effettuato nelle festività richiamate nel 1° comma dell'articolo 16 del C.C.N.L. 23 luglio 1976. Si considera lavoro notturno quello eseguito tra le ore 22 e le ore 5 antimeridiane. [...] La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui all'art. 6, ultimo comma, del presente accordo aumentata dei ratei di 13° e 14° mensilità e viene fissata per tutte le aziende nella misura del 10%. La percentuale di maggiorazione per lavoro festivo deve essere per tutte le aziende il doppio di quella adottata per il lavoro straordinario (20%) [...] Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili. [...] A decorrere dall'1 gennaio 1984; elevazione delle percentuali di maggiorazione per il lavoro notturno: - dal 10% al 20% per lavoro notturno compreso in turni avvicendati - dal 15% al 30% per lavoro notturno non compreso in turni avvicendati."
             },
             "transformation": "Cumulated: 10% overtime and 20% festivo; lavoro festivo is the work on the missed rest day (Sunday or periodic) and on the holidays of art. 16 of 1976.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "extraction_timestamp": "2026-12-10T18:19:34Z",
               "verification_status": "verified",
               "effective_from": "2024-12-11",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-06T00:00:00Z",
-              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+              "verified_at": "2026-12-10T18:19:34Z",
+              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-edr-incidence-cnel"
             },
-            "note": "Night rates since 1 January 1984: 20% in rotating shifts, 30% outside (CCNL 17 giugno 1982, anno 1984 p. 1 lett. B). Two union compilations carry the raise: the Testo unico 23 luglio 1976 aggiornato 1976-1989 (FIT-CISL, https://www.fitcisl.org/wp-content/uploads/2021/10/ACC_NAZ_19760723_Testo_unico_aggiornato.pdf, sha256 b29182e657ce08be7746ac65e33e388801725388e9c01c188b5a797fcac84b8d, p. 12, art. 17: 'A decorrere dall'1 gennaio 1984; elevazione delle percentuali di maggiorazione per il lavoro notturno: - dal 10% al 20% per lavoro notturno compreso in turni avvicendati - dal 15% al 30% per lavoro notturno non compreso in turni avvicendati.') and the testo coordinato of 2018 (art. 81 c. 7, p. 100). The compilation of 2013 (CCNL_TPL_integrato.pdf, sha256 288cec08...) reproduces art. 11 of 1980 at 10/15% on p. 29 and cuts point 1 of the CCNL 17 giugno 1982 ('(…) 2) a decorrere dal 1° aprile 1984', p. 30): the 10/15% held before were the rates of 1980-1983. Signed texts in force: the ipotesi of 28 November 2015 (https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Definitivo_CCNL_28_-11-_15.pdf, sha256 94fa810f40fa5a4d2932dd3cd2f0138a6dcee7fa9e009cc6d6a5e5bcb2b04dc1) keeps the retribuzione normale of art. 3 AN 27 novembre 2000 as the base of the 'quota oraria ai fini del lavoro straordinario, festivo e notturno' (Allegato 4, AN 15 novembre 2005 art. 5, p. 56); the accordo of 10 May 2022 (https://www.fitcisl.org/wp-content/uploads/2022/11/20220511_Tpl_-Ipotesi-Accordo-Nazionale-di-rinnovo-CCNL.pdf, sha256 62e7dfd38039bf23ac36de0e55b0d0f14791ab8676773bbeaaea03fa170ec0a9, art. 3, p. 2) and the intesa of 11 December 2024 (https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4, p. 2) revalue 'lavoro straordinario, festivo e notturno' on the new tabellari and leave every other national element in fixed amount; none restates the percentages. Missing for a verified status: a signed copy of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982 (anno 1984, p. 1 lett. B)."
+            "note": "CNEL 735 is the archive deposit of the consolidated Testo unico 1976-1989, not a signed scan; it states the art. 11 rates of 1980 and the 1984 raise of the night rates. The same text is in the FIT-CISL Testo unico aggiornato (sha256 b29182e657ce08be7746ac65e33e388801725388e9c01c188b5a797fcac84b8d, p. 12) and the testo coordinato 2018 (sha256 c1f4f396524d41f872d08b03cf63dcaf3e0bedca1747890a7b9309dcffc31cff, art. 81 c. 5-8, p. 100); the 2013 compilation (sha256 288cec08..., p. 29-30) prints the 1980-1983 night rates and cuts the 1984 point. The signed ipotesi of 28 November 2015 (sha256 94fa810f..., Allegato 4, AN 15 novembre 2005 art. 5, p. 56), accordo of 10 May 2022 (sha256 62e7dfd3..., art. 3, p. 2) and intesa of 11 December 2024 (sha256 82c85994..., p. 2) keep the base and revalue 'lavoro straordinario, festivo e notturno' without restating the percentages. Missing: a signed scan of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982."
           }
         },
         {
@@ -6544,32 +6600,31 @@
             "night_holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "autoferrotranvieri-testo-coordinato-2018",
-                "title": "Testo coordinato CCNL Autoferrotranvieri-Internavigatori al 23 ottobre 2018 (FIT-CISL, Dipartimento Mobilità TPL; union compilation, not a signed text)",
-                "kind": "associazione",
-                "url": "https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Coordinato_23_ottobre_2018.pdf",
-                "published_on": "2018-10-23",
-                "sha256": "c1f4f396524d41f872d08b03cf63dcaf3e0bedca1747890a7b9309dcffc31cff"
+                "document_id": "cnel-735",
+                "title": "Contratto nazionale Autoferrotranvieri-Internavigatori e Autolinee in concessione, Testo unico 23 luglio 1976 modificato integrato e aggiornato 1976-1989 (deposito CNEL I022, 'Testo definitivo', no signatories listed; plain Latin-1 text served as I022760.rtf)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735",
+                "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae"
               },
-              "page": "100",
-              "section": "Art. 81 - Lavoro straordinario, festivo e notturno (art. 11, CCNL 12.3.1980: anno 1984 p. 1, lett. B), CCNL 17.6.1982)",
-              "quote": "5. La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui al precedente articolo 67, comma1, aumentata dei ratei di 13° e 14° mensilità, e viene fissata per tutte le aziende nella misura del 10%. [...] 7. Le percentuali di maggiorazione per il lavoro notturno [...] sono rispettivamente fissate per tutte le aziende nel 20% per lavoro notturno compreso in turni avvicendati e nel 30% per lavoro notturno non compreso in turni avvicendati. 8. Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili."
+              "page": null,
+              "section": "Art. 17 - Lavoro straordinario, festivo e notturno (C.C.N.L. 12-3-1980), and the note on 1 January 1984 that closes it",
+              "quote": "Si considera lavoro festivo quello effettuato in giorno di mancato riposo (domenicale o periodico) e quello effettuato nelle festività richiamate nel 1° comma dell'articolo 16 del C.C.N.L. 23 luglio 1976. Si considera lavoro notturno quello eseguito tra le ore 22 e le ore 5 antimeridiane. [...] La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui all'art. 6, ultimo comma, del presente accordo aumentata dei ratei di 13° e 14° mensilità e viene fissata per tutte le aziende nella misura del 10%. La percentuale di maggiorazione per lavoro festivo deve essere per tutte le aziende il doppio di quella adottata per il lavoro straordinario (20%) [...] Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili. [...] A decorrere dall'1 gennaio 1984; elevazione delle percentuali di maggiorazione per il lavoro notturno: - dal 10% al 20% per lavoro notturno compreso in turni avvicendati - dal 15% al 30% per lavoro notturno non compreso in turni avvicendati."
             },
             "transformation": "Cumulated: 10% overtime, 20% festivo and 20% night in rotating shifts. The text computes it on the hourly quota increased by the ratei of the 13th and 14th months (hourly_base_yearly_payments 14).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-10T17:52:06Z",
+              "extraction_timestamp": "2026-12-10T18:19:34Z",
               "verification_status": "verified",
               "effective_from": "2024-12-11",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-10T17:52:06Z",
-              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-night-rates"
+              "verified_at": "2026-12-10T18:19:34Z",
+              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-edr-incidence-cnel"
             },
-            "note": "Night rates since 1 January 1984: 20% in rotating shifts, 30% outside (CCNL 17 giugno 1982, anno 1984 p. 1 lett. B). Two union compilations carry the raise: the Testo unico 23 luglio 1976 aggiornato 1976-1989 (FIT-CISL, https://www.fitcisl.org/wp-content/uploads/2021/10/ACC_NAZ_19760723_Testo_unico_aggiornato.pdf, sha256 b29182e657ce08be7746ac65e33e388801725388e9c01c188b5a797fcac84b8d, p. 12, art. 17: 'A decorrere dall'1 gennaio 1984; elevazione delle percentuali di maggiorazione per il lavoro notturno: - dal 10% al 20% per lavoro notturno compreso in turni avvicendati - dal 15% al 30% per lavoro notturno non compreso in turni avvicendati.') and the testo coordinato of 2018 (art. 81 c. 7, p. 100). The compilation of 2013 (CCNL_TPL_integrato.pdf, sha256 288cec08...) reproduces art. 11 of 1980 at 10/15% on p. 29 and cuts point 1 of the CCNL 17 giugno 1982 ('(…) 2) a decorrere dal 1° aprile 1984', p. 30): the 10/15% held before were the rates of 1980-1983. Signed texts in force: the ipotesi of 28 November 2015 (https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Definitivo_CCNL_28_-11-_15.pdf, sha256 94fa810f40fa5a4d2932dd3cd2f0138a6dcee7fa9e009cc6d6a5e5bcb2b04dc1) keeps the retribuzione normale of art. 3 AN 27 novembre 2000 as the base of the 'quota oraria ai fini del lavoro straordinario, festivo e notturno' (Allegato 4, AN 15 novembre 2005 art. 5, p. 56); the accordo of 10 May 2022 (https://www.fitcisl.org/wp-content/uploads/2022/11/20220511_Tpl_-Ipotesi-Accordo-Nazionale-di-rinnovo-CCNL.pdf, sha256 62e7dfd38039bf23ac36de0e55b0d0f14791ab8676773bbeaaea03fa170ec0a9, art. 3, p. 2) and the intesa of 11 December 2024 (https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4, p. 2) revalue 'lavoro straordinario, festivo e notturno' on the new tabellari and leave every other national element in fixed amount; none restates the percentages. Missing for a verified status: a signed copy of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982 (anno 1984, p. 1 lett. B)."
+            "note": "CNEL 735 is the archive deposit of the consolidated Testo unico 1976-1989, not a signed scan; it states the art. 11 rates of 1980 and the 1984 raise of the night rates. The same text is in the FIT-CISL Testo unico aggiornato (sha256 b29182e657ce08be7746ac65e33e388801725388e9c01c188b5a797fcac84b8d, p. 12) and the testo coordinato 2018 (sha256 c1f4f396524d41f872d08b03cf63dcaf3e0bedca1747890a7b9309dcffc31cff, art. 81 c. 5-8, p. 100); the 2013 compilation (sha256 288cec08..., p. 29-30) prints the 1980-1983 night rates and cuts the 1984 point. The signed ipotesi of 28 November 2015 (sha256 94fa810f..., Allegato 4, AN 15 novembre 2005 art. 5, p. 56), accordo of 10 May 2022 (sha256 62e7dfd3..., art. 3, p. 2) and intesa of 11 December 2024 (sha256 82c85994..., p. 2) keep the base and revalue 'lavoro straordinario, festivo e notturno' without restating the percentages. Missing: a signed scan of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982."
           },
           "shift_workers": true
         },
@@ -6591,32 +6646,31 @@
             "night_holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "autoferrotranvieri-testo-coordinato-2018",
-                "title": "Testo coordinato CCNL Autoferrotranvieri-Internavigatori al 23 ottobre 2018 (FIT-CISL, Dipartimento Mobilità TPL; union compilation, not a signed text)",
-                "kind": "associazione",
-                "url": "https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Coordinato_23_ottobre_2018.pdf",
-                "published_on": "2018-10-23",
-                "sha256": "c1f4f396524d41f872d08b03cf63dcaf3e0bedca1747890a7b9309dcffc31cff"
+                "document_id": "cnel-735",
+                "title": "Contratto nazionale Autoferrotranvieri-Internavigatori e Autolinee in concessione, Testo unico 23 luglio 1976 modificato integrato e aggiornato 1976-1989 (deposito CNEL I022, 'Testo definitivo', no signatories listed; plain Latin-1 text served as I022760.rtf)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735",
+                "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae"
               },
-              "page": "100",
-              "section": "Art. 81 - Lavoro straordinario, festivo e notturno (art. 11, CCNL 12.3.1980: anno 1984 p. 1, lett. B), CCNL 17.6.1982)",
-              "quote": "5. La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui al precedente articolo 67, comma1, aumentata dei ratei di 13° e 14° mensilità, e viene fissata per tutte le aziende nella misura del 10%. [...] 7. Le percentuali di maggiorazione per il lavoro notturno [...] sono rispettivamente fissate per tutte le aziende nel 20% per lavoro notturno compreso in turni avvicendati e nel 30% per lavoro notturno non compreso in turni avvicendati. 8. Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili."
+              "page": null,
+              "section": "Art. 17 - Lavoro straordinario, festivo e notturno (C.C.N.L. 12-3-1980), and the note on 1 January 1984 that closes it",
+              "quote": "Si considera lavoro festivo quello effettuato in giorno di mancato riposo (domenicale o periodico) e quello effettuato nelle festività richiamate nel 1° comma dell'articolo 16 del C.C.N.L. 23 luglio 1976. Si considera lavoro notturno quello eseguito tra le ore 22 e le ore 5 antimeridiane. [...] La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui all'art. 6, ultimo comma, del presente accordo aumentata dei ratei di 13° e 14° mensilità e viene fissata per tutte le aziende nella misura del 10%. La percentuale di maggiorazione per lavoro festivo deve essere per tutte le aziende il doppio di quella adottata per il lavoro straordinario (20%) [...] Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili. [...] A decorrere dall'1 gennaio 1984; elevazione delle percentuali di maggiorazione per il lavoro notturno: - dal 10% al 20% per lavoro notturno compreso in turni avvicendati - dal 15% al 30% per lavoro notturno non compreso in turni avvicendati."
             },
             "transformation": "Cumulated: 10% overtime, 20% festivo and 30% night outside rotating shifts. The text computes it on the hourly quota increased by the ratei of the 13th and 14th months (hourly_base_yearly_payments 14).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-10T17:52:06Z",
+              "extraction_timestamp": "2026-12-10T18:19:34Z",
               "verification_status": "verified",
               "effective_from": "2024-12-11",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-10T17:52:06Z",
-              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-night-rates"
+              "verified_at": "2026-12-10T18:19:34Z",
+              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-edr-incidence-cnel"
             },
-            "note": "Night rates since 1 January 1984: 20% in rotating shifts, 30% outside (CCNL 17 giugno 1982, anno 1984 p. 1 lett. B). Two union compilations carry the raise: the Testo unico 23 luglio 1976 aggiornato 1976-1989 (FIT-CISL, https://www.fitcisl.org/wp-content/uploads/2021/10/ACC_NAZ_19760723_Testo_unico_aggiornato.pdf, sha256 b29182e657ce08be7746ac65e33e388801725388e9c01c188b5a797fcac84b8d, p. 12, art. 17: 'A decorrere dall'1 gennaio 1984; elevazione delle percentuali di maggiorazione per il lavoro notturno: - dal 10% al 20% per lavoro notturno compreso in turni avvicendati - dal 15% al 30% per lavoro notturno non compreso in turni avvicendati.') and the testo coordinato of 2018 (art. 81 c. 7, p. 100). The compilation of 2013 (CCNL_TPL_integrato.pdf, sha256 288cec08...) reproduces art. 11 of 1980 at 10/15% on p. 29 and cuts point 1 of the CCNL 17 giugno 1982 ('(…) 2) a decorrere dal 1° aprile 1984', p. 30): the 10/15% held before were the rates of 1980-1983. Signed texts in force: the ipotesi of 28 November 2015 (https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Definitivo_CCNL_28_-11-_15.pdf, sha256 94fa810f40fa5a4d2932dd3cd2f0138a6dcee7fa9e009cc6d6a5e5bcb2b04dc1) keeps the retribuzione normale of art. 3 AN 27 novembre 2000 as the base of the 'quota oraria ai fini del lavoro straordinario, festivo e notturno' (Allegato 4, AN 15 novembre 2005 art. 5, p. 56); the accordo of 10 May 2022 (https://www.fitcisl.org/wp-content/uploads/2022/11/20220511_Tpl_-Ipotesi-Accordo-Nazionale-di-rinnovo-CCNL.pdf, sha256 62e7dfd38039bf23ac36de0e55b0d0f14791ab8676773bbeaaea03fa170ec0a9, art. 3, p. 2) and the intesa of 11 December 2024 (https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4, p. 2) revalue 'lavoro straordinario, festivo e notturno' on the new tabellari and leave every other national element in fixed amount; none restates the percentages. Missing for a verified status: a signed copy of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982 (anno 1984, p. 1 lett. B)."
+            "note": "CNEL 735 is the archive deposit of the consolidated Testo unico 1976-1989, not a signed scan; it states the art. 11 rates of 1980 and the 1984 raise of the night rates. The same text is in the FIT-CISL Testo unico aggiornato (sha256 b29182e657ce08be7746ac65e33e388801725388e9c01c188b5a797fcac84b8d, p. 12) and the testo coordinato 2018 (sha256 c1f4f396524d41f872d08b03cf63dcaf3e0bedca1747890a7b9309dcffc31cff, art. 81 c. 5-8, p. 100); the 2013 compilation (sha256 288cec08..., p. 29-30) prints the 1980-1983 night rates and cuts the 1984 point. The signed ipotesi of 28 November 2015 (sha256 94fa810f..., Allegato 4, AN 15 novembre 2005 art. 5, p. 56), accordo of 10 May 2022 (sha256 62e7dfd3..., art. 3, p. 2) and intesa of 11 December 2024 (sha256 82c85994..., p. 2) keep the base and revalue 'lavoro straordinario, festivo e notturno' without restating the percentages. Missing: a signed scan of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982."
           },
           "shift_workers": false
         }
@@ -6625,29 +6679,29 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
-            "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
-            "kind": "associazione",
-            "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
-            "published_on": "2013-02-01",
-            "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+            "document_id": "cnel-728",
+            "title": "Ipotesi di accordo 27 novembre 2000 di rinnovo del CCNL Autoferrotranvieri-Internavigatori, Federtrasporti, Fenit, ANAV, FILT-CGIL, FIT-CISL, Uiltrasporti (deposito CNEL I022, typed text, plain Latin-1 served as I022000.rtf)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/728",
+            "published_on": "2000-11-27",
+            "sha256": "c836884cef2dcca81dcc04a6ceb527047a368b0f5ab750d2e88f18199f2da129"
           },
-          "page": "86",
-          "section": "CCNL 27 novembre 2000, art. 3 c. 1 (retribuzione normale); CCNL 23 luglio 1976 art. 15 p. 9 (retribuzione oraria)",
-          "quote": "Gli elementi retributivi di cui alle precedenti lettere costituiscono la retribuzione “normale” e sono corrisposti per 14 mensilità."
+          "page": null,
+          "section": "Art. 3 c. 1 - Disciplina della retribuzione a seguito dell'applicazione della nuova classificazione (lett. a-i and last sentence)",
+          "quote": "Gli elementi retributivi di cui alle precedenti lettere costituiscono la retribuzione \"normale\" e sono corrisposti per 14 mensilità."
         },
-        "transformation": "The hourly quota of the maggiorazioni of art. 11 of 1980 is that of the retribuzione normale: retribuzione tabellare, ex contingenza with the EDR, aumenti periodici di anzianità, TDR, indennità di mensa, indennità di funzione, competenze accessorie unificate, trattamenti sostitutivi and assegni ad personam (art. 3 lett. a-i of 2000): every element of the level, the seniority and the fixed allowances. Art. 15 of 1976 divides the monthly amount by 30 for the day and the day by the average daily hours, the weekly hours over 6: 39 hours give 30 x 6.5 = 195. The EDR 2024 stays out: the intesa of 11 December 2024, p. 2 (signed, https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4): 'Tale EDR viene erogato per 14 mensilità, non rientra nella retribuzione normale, è comprensivo dell'incidenza su tutti gli istituti diretti, indiretti e differiti di legge e di contratto' (hourly_base_excluded EDR_2024). The ipotesi of 28 November 2015 (signed, sha256 94fa810f40fa5a4d2932dd3cd2f0138a6dcee7fa9e009cc6d6a5e5bcb2b04dc1, Allegato 4, AN 15 novembre 2005 art. 5, p. 56) keeps the 'retribuzione normale di cui all'articolo 3 dell'accordo nazionale 27 novembre 2000 e successive modificazioni, che continua a costituire base di calcolo [...] (quota oraria ai fini del lavoro straordinario, festivo e notturno, ratei d 13^ e 14^ mensilità [...])'; its art. 27 c. 1, p. 31, keeps 'la durata dell'orario di lavoro settimanale è fissata in 39 ore'.",
+        "transformation": "The hourly quota of the maggiorazioni of art. 11 of 1980 is that of the retribuzione normale: retribuzione tabellare, ex contingenza with the EDR of the Accordo interconfederale 31.7.92, aumenti periodici di anzianità, TDR, indennità di mensa, indennità di funzione, competenze accessorie unificate, trattamenti sostitutivi and assegni ad personam (art. 3 c. 1 lett. a-i of 2000): every element of the level, the seniority and the fixed allowances; the accordo of 14 December 2004 art. 5 adds the assegno perequativo of 18 EUR 'che rientra nella retribuzione normale' (a caller-stated individual element). Art. 15 of 1976 divides the monthly amount by 30 for the day and the day by the average daily hours, the weekly hours over 6 (CNEL 735, hourly_divisor): 39 hours give 30 x 6.5 = 195. The EDR 2024 stays out: the intesa of 11 December 2024, p. 2 (signed, https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4): 'Tale EDR viene erogato per 14 mensilità, non rientra nella retribuzione normale, è comprensivo dell'incidenza su tutti gli istituti diretti, indiretti e differiti di legge e di contratto e non è utile ai fini del trattamento di fine rapporto e della contribuzione del Fondo Priamo.' (hourly_base_excluded EDR_2024). The ipotesi of 28 November 2015 (signed, sha256 94fa810f40fa5a4d2932dd3cd2f0138a6dcee7fa9e009cc6d6a5e5bcb2b04dc1, Allegato 4, AN 15 novembre 2005 art. 5, p. 56) keeps the 'retribuzione normale di cui all'articolo 3 dell'accordo nazionale 27 novembre 2000 e successive modificazioni, che continua a costituire base di calcolo [...] (quota oraria ai fini del lavoro straordinario, festivo e notturno, ratei d 13^ e 14^ mensilità [...])'; its art. 27 c. 1, p. 31, keeps 'la durata dell'orario di lavoro settimanale è fissata in 39 ore'.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-10T17:52:06Z",
+          "extraction_timestamp": "2026-12-10T18:19:34Z",
           "verification_status": "verified",
           "effective_from": "2024-12-11",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-10T17:52:06Z",
-          "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-night-rates"
+          "verified_at": "2026-12-10T18:19:34Z",
+          "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-edr-incidence-cnel"
         },
-        "note": "Night rates since 1 January 1984: 20% in rotating shifts, 30% outside (CCNL 17 giugno 1982, anno 1984 p. 1 lett. B). Two union compilations carry the raise: the Testo unico 23 luglio 1976 aggiornato 1976-1989 (FIT-CISL, https://www.fitcisl.org/wp-content/uploads/2021/10/ACC_NAZ_19760723_Testo_unico_aggiornato.pdf, sha256 b29182e657ce08be7746ac65e33e388801725388e9c01c188b5a797fcac84b8d, p. 12, art. 17: 'A decorrere dall'1 gennaio 1984; elevazione delle percentuali di maggiorazione per il lavoro notturno: - dal 10% al 20% per lavoro notturno compreso in turni avvicendati - dal 15% al 30% per lavoro notturno non compreso in turni avvicendati.') and the testo coordinato of 2018 (art. 81 c. 7, p. 100). The compilation of 2013 (CCNL_TPL_integrato.pdf, sha256 288cec08...) reproduces art. 11 of 1980 at 10/15% on p. 29 and cuts point 1 of the CCNL 17 giugno 1982 ('(…) 2) a decorrere dal 1° aprile 1984', p. 30): the 10/15% held before were the rates of 1980-1983. Signed texts in force: the ipotesi of 28 November 2015 (https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Definitivo_CCNL_28_-11-_15.pdf, sha256 94fa810f40fa5a4d2932dd3cd2f0138a6dcee7fa9e009cc6d6a5e5bcb2b04dc1) keeps the retribuzione normale of art. 3 AN 27 novembre 2000 as the base of the 'quota oraria ai fini del lavoro straordinario, festivo e notturno' (Allegato 4, AN 15 novembre 2005 art. 5, p. 56); the accordo of 10 May 2022 (https://www.fitcisl.org/wp-content/uploads/2022/11/20220511_Tpl_-Ipotesi-Accordo-Nazionale-di-rinnovo-CCNL.pdf, sha256 62e7dfd38039bf23ac36de0e55b0d0f14791ab8676773bbeaaea03fa170ec0a9, art. 3, p. 2) and the intesa of 11 December 2024 (https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4, p. 2) revalue 'lavoro straordinario, festivo e notturno' on the new tabellari and leave every other national element in fixed amount; none restates the percentages. Missing for a verified status: a signed copy of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982 (anno 1984, p. 1 lett. B)."
+        "note": "CNEL 728 is the typed text of the ipotesi of 27 November 2000 deposited at the CNEL, not a signed scan; the same text is published by COTRAL (https://trasparenza.strategicpa.it/cotral/archivio/11160-zb5195770c/doc/1459, sha256 7881753cbfcc9761cf47b47a8d93cf17616fdbde1891e5b20d87322aa3f7c419, p. 43) and reproduced in the 2013 compilation (sha256 288cec08..., p. 86). The accordo of 14 December 2004 (AMTS Catania copy, https://www.amts.ct.it/wp-content/uploads/2020/03/CCNL-14-12-2004.pdf, sha256 57a12786ac20c52b1b6bea0c36d72f8794697249d78a7607be01e63bdb5fdefa, art. 2 lett. B d, p. 6) refers back to both clauses: 'le retribuzioni, oraria e giornaliera, si determinano con le modalità stabilite dall'articolo 15 del c.c.n.l. 23 luglio 1976 e sulle basi individuate dall'art. 3 del CCNL 27 novembre 2000'. Missing: a signed scan of art. 3 of 2000 and of art. 15 of 1976."
       },
       "individual_elements": {
         "in_hourly_base": "included",
@@ -6655,27 +6709,27 @@
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
-              "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
-              "kind": "associazione",
-              "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
-              "published_on": "2013-02-01",
-              "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+              "document_id": "cnel-728",
+              "title": "Ipotesi di accordo 27 novembre 2000 di rinnovo del CCNL Autoferrotranvieri-Internavigatori, Federtrasporti, Fenit, ANAV, FILT-CGIL, FIT-CISL, Uiltrasporti (deposito CNEL I022, typed text, plain Latin-1 served as I022000.rtf)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/728",
+              "published_on": "2000-11-27",
+              "sha256": "c836884cef2dcca81dcc04a6ceb527047a368b0f5ab750d2e88f18199f2da129"
             },
-            "page": "86",
-            "section": "CCNL 27 novembre 2000, art. 3 c. 1 lett. i",
-            "quote": "i) assegni ad personam, eventualmente spettanti in base a norme di legge, di regolamento o di accordo e trattamenti ad personam di cui al successivo punto 2)."
+            "page": null,
+            "section": "Art. 3 c. 1 lett. i",
+            "quote": "i) assegni 'ad personam', eventualmente spettanti in base a norme di legge, di regolamento o di accordo e trattamenti 'ad personam' di cui al successivo punto 2)."
           },
           "transformation": "The assegni and trattamenti ad personam are elements of the retribuzione normale: they enter the hour and its maggiorazione.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-06T00:00:00Z",
+            "extraction_timestamp": "2026-12-10T18:19:34Z",
             "verification_status": "verified",
             "effective_from": "2024-12-11",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-06T00:00:00Z",
-            "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+            "verified_at": "2026-12-10T18:19:34Z",
+            "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-edr-incidence-cnel"
           }
         }
       },
@@ -6692,27 +6746,26 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
-                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
-                "kind": "associazione",
-                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
-                "published_on": "2013-02-01",
-                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+                "document_id": "cnel-735",
+                "title": "Contratto nazionale Autoferrotranvieri-Internavigatori e Autolinee in concessione, Testo unico 23 luglio 1976 modificato integrato e aggiornato 1976-1989 (deposito CNEL I022, 'Testo definitivo', no signatories listed; plain Latin-1 text served as I022760.rtf)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735",
+                "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae"
               },
-              "page": "9",
-              "section": "CCNL 23 luglio 1976, art. 15 - Retribuzione giornaliera ed oraria",
-              "quote": "Gli importi orari della retribuzione [...] si determinano dividendo la retribuzione giornaliera per l’orario medio giornaliero stabilito dalle norme di legge o di contratto nazionale o aziendale. Se l’orario contrattuale è individuato per settimana lavorativa, l’orario medio giornaliero si ottiene dividendo per 6 quello settimanale."
+              "page": null,
+              "section": "Art. 15 - Retribuzione giornaliera ed oraria",
+              "quote": "Gli importi giornalieri della retribuzione nelle distinte nozioni previste dall'art. 6, dell'indennità di contingenza di cui all'art. 9 e 10 dei compensi di cui all'art. 12, si determinano dividendo per 30 i rispettivi importi mensili. Gli importi orari della retribuzione di cui all'art. 6, dell'indennità di contingenza di cui all'art. 9 e 10 dei compensi di cui all'art. 12, si determinano dividendo la retribuzione giornaliera per l'orario medio giornaliero stabilito dalle norme di legge o di contratto nazionale o aziendale. Se l'orario contrattuale è individuato per settimana lavorativa, l'orario medio giornaliero si ottiene dividendo per 6 quello settimanale."
             },
             "transformation": "A company week of 35 hours: 30 x 35/6 = 175 (the 40 hours of the travelling staff of art. 4/A.1, 6 hours 40 a day on six days, give 200).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "extraction_timestamp": "2026-12-10T18:19:34Z",
               "verification_status": "verified",
               "effective_from": "2024-12-11",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-06T00:00:00Z",
-              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+              "verified_at": "2026-12-10T18:19:34Z",
+              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-edr-incidence-cnel"
             }
           }
         },
@@ -6723,27 +6776,26 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
-                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
-                "kind": "associazione",
-                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
-                "published_on": "2013-02-01",
-                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+                "document_id": "cnel-735",
+                "title": "Contratto nazionale Autoferrotranvieri-Internavigatori e Autolinee in concessione, Testo unico 23 luglio 1976 modificato integrato e aggiornato 1976-1989 (deposito CNEL I022, 'Testo definitivo', no signatories listed; plain Latin-1 text served as I022760.rtf)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735",
+                "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae"
               },
-              "page": "9",
-              "section": "CCNL 23 luglio 1976, art. 15 - Retribuzione giornaliera ed oraria",
-              "quote": "Gli importi orari della retribuzione [...] si determinano dividendo la retribuzione giornaliera per l’orario medio giornaliero stabilito dalle norme di legge o di contratto nazionale o aziendale. Se l’orario contrattuale è individuato per settimana lavorativa, l’orario medio giornaliero si ottiene dividendo per 6 quello settimanale."
+              "page": null,
+              "section": "Art. 15 - Retribuzione giornaliera ed oraria",
+              "quote": "Gli importi giornalieri della retribuzione nelle distinte nozioni previste dall'art. 6, dell'indennità di contingenza di cui all'art. 9 e 10 dei compensi di cui all'art. 12, si determinano dividendo per 30 i rispettivi importi mensili. Gli importi orari della retribuzione di cui all'art. 6, dell'indennità di contingenza di cui all'art. 9 e 10 dei compensi di cui all'art. 12, si determinano dividendo la retribuzione giornaliera per l'orario medio giornaliero stabilito dalle norme di legge o di contratto nazionale o aziendale. Se l'orario contrattuale è individuato per settimana lavorativa, l'orario medio giornaliero si ottiene dividendo per 6 quello settimanale."
             },
             "transformation": "A company week of 36 hours: 30 x 36/6 = 1.8E+2 (the 40 hours of the travelling staff of art. 4/A.1, 6 hours 40 a day on six days, give 200).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "extraction_timestamp": "2026-12-10T18:19:34Z",
               "verification_status": "verified",
               "effective_from": "2024-12-11",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-06T00:00:00Z",
-              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+              "verified_at": "2026-12-10T18:19:34Z",
+              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-edr-incidence-cnel"
             }
           }
         },
@@ -6754,27 +6806,26 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
-                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
-                "kind": "associazione",
-                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
-                "published_on": "2013-02-01",
-                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+                "document_id": "cnel-735",
+                "title": "Contratto nazionale Autoferrotranvieri-Internavigatori e Autolinee in concessione, Testo unico 23 luglio 1976 modificato integrato e aggiornato 1976-1989 (deposito CNEL I022, 'Testo definitivo', no signatories listed; plain Latin-1 text served as I022760.rtf)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735",
+                "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae"
               },
-              "page": "9",
-              "section": "CCNL 23 luglio 1976, art. 15 - Retribuzione giornaliera ed oraria",
-              "quote": "Gli importi orari della retribuzione [...] si determinano dividendo la retribuzione giornaliera per l’orario medio giornaliero stabilito dalle norme di legge o di contratto nazionale o aziendale. Se l’orario contrattuale è individuato per settimana lavorativa, l’orario medio giornaliero si ottiene dividendo per 6 quello settimanale."
+              "page": null,
+              "section": "Art. 15 - Retribuzione giornaliera ed oraria",
+              "quote": "Gli importi giornalieri della retribuzione nelle distinte nozioni previste dall'art. 6, dell'indennità di contingenza di cui all'art. 9 e 10 dei compensi di cui all'art. 12, si determinano dividendo per 30 i rispettivi importi mensili. Gli importi orari della retribuzione di cui all'art. 6, dell'indennità di contingenza di cui all'art. 9 e 10 dei compensi di cui all'art. 12, si determinano dividendo la retribuzione giornaliera per l'orario medio giornaliero stabilito dalle norme di legge o di contratto nazionale o aziendale. Se l'orario contrattuale è individuato per settimana lavorativa, l'orario medio giornaliero si ottiene dividendo per 6 quello settimanale."
             },
             "transformation": "A company week of 37 hours: 30 x 37/6 = 185 (the 40 hours of the travelling staff of art. 4/A.1, 6 hours 40 a day on six days, give 200).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "extraction_timestamp": "2026-12-10T18:19:34Z",
               "verification_status": "verified",
               "effective_from": "2024-12-11",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-06T00:00:00Z",
-              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+              "verified_at": "2026-12-10T18:19:34Z",
+              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-edr-incidence-cnel"
             }
           }
         },
@@ -6785,27 +6836,26 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
-                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
-                "kind": "associazione",
-                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
-                "published_on": "2013-02-01",
-                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+                "document_id": "cnel-735",
+                "title": "Contratto nazionale Autoferrotranvieri-Internavigatori e Autolinee in concessione, Testo unico 23 luglio 1976 modificato integrato e aggiornato 1976-1989 (deposito CNEL I022, 'Testo definitivo', no signatories listed; plain Latin-1 text served as I022760.rtf)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735",
+                "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae"
               },
-              "page": "9",
-              "section": "CCNL 23 luglio 1976, art. 15 - Retribuzione giornaliera ed oraria",
-              "quote": "Gli importi orari della retribuzione [...] si determinano dividendo la retribuzione giornaliera per l’orario medio giornaliero stabilito dalle norme di legge o di contratto nazionale o aziendale. Se l’orario contrattuale è individuato per settimana lavorativa, l’orario medio giornaliero si ottiene dividendo per 6 quello settimanale."
+              "page": null,
+              "section": "Art. 15 - Retribuzione giornaliera ed oraria",
+              "quote": "Gli importi giornalieri della retribuzione nelle distinte nozioni previste dall'art. 6, dell'indennità di contingenza di cui all'art. 9 e 10 dei compensi di cui all'art. 12, si determinano dividendo per 30 i rispettivi importi mensili. Gli importi orari della retribuzione di cui all'art. 6, dell'indennità di contingenza di cui all'art. 9 e 10 dei compensi di cui all'art. 12, si determinano dividendo la retribuzione giornaliera per l'orario medio giornaliero stabilito dalle norme di legge o di contratto nazionale o aziendale. Se l'orario contrattuale è individuato per settimana lavorativa, l'orario medio giornaliero si ottiene dividendo per 6 quello settimanale."
             },
             "transformation": "A company week of 37.5 hours: 30 x 37.5/6 = 187.5 (the 40 hours of the travelling staff of art. 4/A.1, 6 hours 40 a day on six days, give 200).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "extraction_timestamp": "2026-12-10T18:19:34Z",
               "verification_status": "verified",
               "effective_from": "2024-12-11",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-06T00:00:00Z",
-              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+              "verified_at": "2026-12-10T18:19:34Z",
+              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-edr-incidence-cnel"
             }
           }
         },
@@ -6816,27 +6866,26 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
-                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
-                "kind": "associazione",
-                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
-                "published_on": "2013-02-01",
-                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+                "document_id": "cnel-735",
+                "title": "Contratto nazionale Autoferrotranvieri-Internavigatori e Autolinee in concessione, Testo unico 23 luglio 1976 modificato integrato e aggiornato 1976-1989 (deposito CNEL I022, 'Testo definitivo', no signatories listed; plain Latin-1 text served as I022760.rtf)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735",
+                "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae"
               },
-              "page": "9",
-              "section": "CCNL 23 luglio 1976, art. 15 - Retribuzione giornaliera ed oraria",
-              "quote": "Gli importi orari della retribuzione [...] si determinano dividendo la retribuzione giornaliera per l’orario medio giornaliero stabilito dalle norme di legge o di contratto nazionale o aziendale. Se l’orario contrattuale è individuato per settimana lavorativa, l’orario medio giornaliero si ottiene dividendo per 6 quello settimanale."
+              "page": null,
+              "section": "Art. 15 - Retribuzione giornaliera ed oraria",
+              "quote": "Gli importi giornalieri della retribuzione nelle distinte nozioni previste dall'art. 6, dell'indennità di contingenza di cui all'art. 9 e 10 dei compensi di cui all'art. 12, si determinano dividendo per 30 i rispettivi importi mensili. Gli importi orari della retribuzione di cui all'art. 6, dell'indennità di contingenza di cui all'art. 9 e 10 dei compensi di cui all'art. 12, si determinano dividendo la retribuzione giornaliera per l'orario medio giornaliero stabilito dalle norme di legge o di contratto nazionale o aziendale. Se l'orario contrattuale è individuato per settimana lavorativa, l'orario medio giornaliero si ottiene dividendo per 6 quello settimanale."
             },
             "transformation": "A company week of 38 hours: 30 x 38/6 = 1.9E+2 (the 40 hours of the travelling staff of art. 4/A.1, 6 hours 40 a day on six days, give 200).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "extraction_timestamp": "2026-12-10T18:19:34Z",
               "verification_status": "verified",
               "effective_from": "2024-12-11",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-06T00:00:00Z",
-              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+              "verified_at": "2026-12-10T18:19:34Z",
+              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-edr-incidence-cnel"
             }
           }
         },
@@ -6847,27 +6896,26 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
-                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
-                "kind": "associazione",
-                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
-                "published_on": "2013-02-01",
-                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+                "document_id": "cnel-735",
+                "title": "Contratto nazionale Autoferrotranvieri-Internavigatori e Autolinee in concessione, Testo unico 23 luglio 1976 modificato integrato e aggiornato 1976-1989 (deposito CNEL I022, 'Testo definitivo', no signatories listed; plain Latin-1 text served as I022760.rtf)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735",
+                "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae"
               },
-              "page": "9",
-              "section": "CCNL 23 luglio 1976, art. 15 - Retribuzione giornaliera ed oraria",
-              "quote": "Gli importi orari della retribuzione [...] si determinano dividendo la retribuzione giornaliera per l’orario medio giornaliero stabilito dalle norme di legge o di contratto nazionale o aziendale. Se l’orario contrattuale è individuato per settimana lavorativa, l’orario medio giornaliero si ottiene dividendo per 6 quello settimanale."
+              "page": null,
+              "section": "Art. 15 - Retribuzione giornaliera ed oraria",
+              "quote": "Gli importi giornalieri della retribuzione nelle distinte nozioni previste dall'art. 6, dell'indennità di contingenza di cui all'art. 9 e 10 dei compensi di cui all'art. 12, si determinano dividendo per 30 i rispettivi importi mensili. Gli importi orari della retribuzione di cui all'art. 6, dell'indennità di contingenza di cui all'art. 9 e 10 dei compensi di cui all'art. 12, si determinano dividendo la retribuzione giornaliera per l'orario medio giornaliero stabilito dalle norme di legge o di contratto nazionale o aziendale. Se l'orario contrattuale è individuato per settimana lavorativa, l'orario medio giornaliero si ottiene dividendo per 6 quello settimanale."
             },
             "transformation": "A company week of 38.5 hours: 30 x 38.5/6 = 192.5 (the 40 hours of the travelling staff of art. 4/A.1, 6 hours 40 a day on six days, give 200).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "extraction_timestamp": "2026-12-10T18:19:34Z",
               "verification_status": "verified",
               "effective_from": "2024-12-11",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-06T00:00:00Z",
-              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+              "verified_at": "2026-12-10T18:19:34Z",
+              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-edr-incidence-cnel"
             }
           }
         },
@@ -6878,27 +6926,26 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
-                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
-                "kind": "associazione",
-                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
-                "published_on": "2013-02-01",
-                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+                "document_id": "cnel-735",
+                "title": "Contratto nazionale Autoferrotranvieri-Internavigatori e Autolinee in concessione, Testo unico 23 luglio 1976 modificato integrato e aggiornato 1976-1989 (deposito CNEL I022, 'Testo definitivo', no signatories listed; plain Latin-1 text served as I022760.rtf)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735",
+                "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae"
               },
-              "page": "9",
-              "section": "CCNL 23 luglio 1976, art. 15 - Retribuzione giornaliera ed oraria",
-              "quote": "Gli importi orari della retribuzione [...] si determinano dividendo la retribuzione giornaliera per l’orario medio giornaliero stabilito dalle norme di legge o di contratto nazionale o aziendale. Se l’orario contrattuale è individuato per settimana lavorativa, l’orario medio giornaliero si ottiene dividendo per 6 quello settimanale."
+              "page": null,
+              "section": "Art. 15 - Retribuzione giornaliera ed oraria",
+              "quote": "Gli importi giornalieri della retribuzione nelle distinte nozioni previste dall'art. 6, dell'indennità di contingenza di cui all'art. 9 e 10 dei compensi di cui all'art. 12, si determinano dividendo per 30 i rispettivi importi mensili. Gli importi orari della retribuzione di cui all'art. 6, dell'indennità di contingenza di cui all'art. 9 e 10 dei compensi di cui all'art. 12, si determinano dividendo la retribuzione giornaliera per l'orario medio giornaliero stabilito dalle norme di legge o di contratto nazionale o aziendale. Se l'orario contrattuale è individuato per settimana lavorativa, l'orario medio giornaliero si ottiene dividendo per 6 quello settimanale."
             },
             "transformation": "A company week of 40 hours: 30 x 40/6 = 2E+2 (the 40 hours of the travelling staff of art. 4/A.1, 6 hours 40 a day on six days, give 200).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "extraction_timestamp": "2026-12-10T18:19:34Z",
               "verification_status": "verified",
               "effective_from": "2024-12-11",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-06T00:00:00Z",
-              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+              "verified_at": "2026-12-10T18:19:34Z",
+              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-edr-incidence-cnel"
             }
           }
         }
@@ -6920,32 +6967,31 @@
           },
           "hours_paid_apart": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "autoferrotranvieri-testo-coordinato-2018",
-                "title": "Testo coordinato CCNL Autoferrotranvieri-Internavigatori al 23 ottobre 2018 (FIT-CISL, Dipartimento Mobilità TPL; union compilation, not a signed text)",
-                "kind": "associazione",
-                "url": "https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Coordinato_23_ottobre_2018.pdf",
-                "published_on": "2018-10-23",
-                "sha256": "c1f4f396524d41f872d08b03cf63dcaf3e0bedca1747890a7b9309dcffc31cff"
+                "document_id": "cnel-735",
+                "title": "Contratto nazionale Autoferrotranvieri-Internavigatori e Autolinee in concessione, Testo unico 23 luglio 1976 modificato integrato e aggiornato 1976-1989 (deposito CNEL I022, 'Testo definitivo', no signatories listed; plain Latin-1 text served as I022760.rtf)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735",
+                "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae"
               },
-              "page": "100",
-              "section": "Art. 81 - Lavoro straordinario, festivo e notturno (art. 11, CCNL 12.3.1980: anno 1984 p. 1, lett. B), CCNL 17.6.1982)",
-              "quote": "3. Si considera lavoro notturno quello eseguito tra le ore 22 e le ore 5 antimeridiane. [...] 7. Le percentuali di maggiorazione per il lavoro notturno, da calcolarsi sulle quote orarie della retribuzione normale di cui al precedente articolo 67, comma 1, aumentate dei ratei di 13° e 14° mensilità, sono rispettivamente fissate per tutte le aziende nel 20% per lavoro notturno compreso in turni avvicendati e nel 30% per lavoro notturno non compreso in turni avvicendati. 8. Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili."
+              "page": null,
+              "section": "Art. 17 - Lavoro straordinario, festivo e notturno (C.C.N.L. 12-3-1980), and the note on 1 January 1984 that closes it",
+              "quote": "Si considera lavoro festivo quello effettuato in giorno di mancato riposo (domenicale o periodico) e quello effettuato nelle festività richiamate nel 1° comma dell'articolo 16 del C.C.N.L. 23 luglio 1976. Si considera lavoro notturno quello eseguito tra le ore 22 e le ore 5 antimeridiane. [...] La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui all'art. 6, ultimo comma, del presente accordo aumentata dei ratei di 13° e 14° mensilità e viene fissata per tutte le aziende nella misura del 10%. La percentuale di maggiorazione per lavoro festivo deve essere per tutte le aziende il doppio di quella adottata per il lavoro straordinario (20%) [...] Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili. [...] A decorrere dall'1 gennaio 1984; elevazione delle percentuali di maggiorazione per il lavoro notturno: - dal 10% al 20% per lavoro notturno compreso in turni avvicendati - dal 15% al 30% per lavoro notturno non compreso in turni avvicendati."
             },
-            "transformation": "30% on the ordinary night hours (22 to 5) outside rotating shifts, not paid to the guardiani di notte (art. 81 c. 3, 4, 7). The text computes it on the hourly quota increased by the ratei of the 13th and 14th months; the engine adds the ratei to the overtime base only, so the band holds 0.30 x 14/12 = 0.35 of the hourly quota of the monthly pay, the same amount.",
+            "transformation": "30% on the ordinary night hours (22 to 5) outside rotating shifts, not paid to the guardiani di notte (art. 11 of 1980; 1984 raise from 15%). The text computes it on the hourly quota increased by the ratei of the 13th and 14th months; the engine adds the ratei to the overtime base only, so the band holds 0.30 x 14/12 = 0.35 of the hourly quota of the monthly pay, the same amount.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-10T17:52:06Z",
+              "extraction_timestamp": "2026-12-10T18:19:34Z",
               "verification_status": "verified",
               "effective_from": "2024-12-11",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-10T17:52:06Z",
-              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-night-rates"
+              "verified_at": "2026-12-10T18:19:34Z",
+              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-edr-incidence-cnel"
             },
-            "note": "Night rates since 1 January 1984: 20% in rotating shifts, 30% outside (CCNL 17 giugno 1982, anno 1984 p. 1 lett. B). Two union compilations carry the raise: the Testo unico 23 luglio 1976 aggiornato 1976-1989 (FIT-CISL, https://www.fitcisl.org/wp-content/uploads/2021/10/ACC_NAZ_19760723_Testo_unico_aggiornato.pdf, sha256 b29182e657ce08be7746ac65e33e388801725388e9c01c188b5a797fcac84b8d, p. 12, art. 17: 'A decorrere dall'1 gennaio 1984; elevazione delle percentuali di maggiorazione per il lavoro notturno: - dal 10% al 20% per lavoro notturno compreso in turni avvicendati - dal 15% al 30% per lavoro notturno non compreso in turni avvicendati.') and the testo coordinato of 2018 (art. 81 c. 7, p. 100). The compilation of 2013 (CCNL_TPL_integrato.pdf, sha256 288cec08...) reproduces art. 11 of 1980 at 10/15% on p. 29 and cuts point 1 of the CCNL 17 giugno 1982 ('(…) 2) a decorrere dal 1° aprile 1984', p. 30): the 10/15% held before were the rates of 1980-1983. Signed texts in force: the ipotesi of 28 November 2015 (https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Definitivo_CCNL_28_-11-_15.pdf, sha256 94fa810f40fa5a4d2932dd3cd2f0138a6dcee7fa9e009cc6d6a5e5bcb2b04dc1) keeps the retribuzione normale of art. 3 AN 27 novembre 2000 as the base of the 'quota oraria ai fini del lavoro straordinario, festivo e notturno' (Allegato 4, AN 15 novembre 2005 art. 5, p. 56); the accordo of 10 May 2022 (https://www.fitcisl.org/wp-content/uploads/2022/11/20220511_Tpl_-Ipotesi-Accordo-Nazionale-di-rinnovo-CCNL.pdf, sha256 62e7dfd38039bf23ac36de0e55b0d0f14791ab8676773bbeaaea03fa170ec0a9, art. 3, p. 2) and the intesa of 11 December 2024 (https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4, p. 2) revalue 'lavoro straordinario, festivo e notturno' on the new tabellari and leave every other national element in fixed amount; none restates the percentages. Missing for a verified status: a signed copy of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982 (anno 1984, p. 1 lett. B)."
+            "note": "CNEL 735 is the archive deposit of the consolidated Testo unico 1976-1989, not a signed scan; it states the art. 11 rates of 1980 and the 1984 raise of the night rates. The same text is in the FIT-CISL Testo unico aggiornato (sha256 b29182e657ce08be7746ac65e33e388801725388e9c01c188b5a797fcac84b8d, p. 12) and the testo coordinato 2018 (sha256 c1f4f396524d41f872d08b03cf63dcaf3e0bedca1747890a7b9309dcffc31cff, art. 81 c. 5-8, p. 100); the 2013 compilation (sha256 288cec08..., p. 29-30) prints the 1980-1983 night rates and cuts the 1984 point. The signed ipotesi of 28 November 2015 (sha256 94fa810f..., Allegato 4, AN 15 novembre 2005 art. 5, p. 56), accordo of 10 May 2022 (sha256 62e7dfd3..., art. 3, p. 2) and intesa of 11 December 2024 (sha256 82c85994..., p. 2) keep the base and revalue 'lavoro straordinario, festivo e notturno' without restating the percentages. Missing: a signed scan of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982."
           }
         },
         {
@@ -6964,32 +7010,31 @@
           },
           "hours_paid_apart": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "autoferrotranvieri-testo-coordinato-2018",
-                "title": "Testo coordinato CCNL Autoferrotranvieri-Internavigatori al 23 ottobre 2018 (FIT-CISL, Dipartimento Mobilità TPL; union compilation, not a signed text)",
-                "kind": "associazione",
-                "url": "https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Coordinato_23_ottobre_2018.pdf",
-                "published_on": "2018-10-23",
-                "sha256": "c1f4f396524d41f872d08b03cf63dcaf3e0bedca1747890a7b9309dcffc31cff"
+                "document_id": "cnel-735",
+                "title": "Contratto nazionale Autoferrotranvieri-Internavigatori e Autolinee in concessione, Testo unico 23 luglio 1976 modificato integrato e aggiornato 1976-1989 (deposito CNEL I022, 'Testo definitivo', no signatories listed; plain Latin-1 text served as I022760.rtf)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735",
+                "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae"
               },
-              "page": "100",
-              "section": "Art. 81 - Lavoro straordinario, festivo e notturno (art. 11, CCNL 12.3.1980: anno 1984 p. 1, lett. B), CCNL 17.6.1982)",
-              "quote": "3. Si considera lavoro notturno quello eseguito tra le ore 22 e le ore 5 antimeridiane. [...] 7. Le percentuali di maggiorazione per il lavoro notturno, da calcolarsi sulle quote orarie della retribuzione normale di cui al precedente articolo 67, comma 1, aumentate dei ratei di 13° e 14° mensilità, sono rispettivamente fissate per tutte le aziende nel 20% per lavoro notturno compreso in turni avvicendati e nel 30% per lavoro notturno non compreso in turni avvicendati. 8. Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili."
+              "page": null,
+              "section": "Art. 17 - Lavoro straordinario, festivo e notturno (C.C.N.L. 12-3-1980), and the note on 1 January 1984 that closes it",
+              "quote": "Si considera lavoro festivo quello effettuato in giorno di mancato riposo (domenicale o periodico) e quello effettuato nelle festività richiamate nel 1° comma dell'articolo 16 del C.C.N.L. 23 luglio 1976. Si considera lavoro notturno quello eseguito tra le ore 22 e le ore 5 antimeridiane. [...] La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui all'art. 6, ultimo comma, del presente accordo aumentata dei ratei di 13° e 14° mensilità e viene fissata per tutte le aziende nella misura del 10%. La percentuale di maggiorazione per lavoro festivo deve essere per tutte le aziende il doppio di quella adottata per il lavoro straordinario (20%) [...] Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili. [...] A decorrere dall'1 gennaio 1984; elevazione delle percentuali di maggiorazione per il lavoro notturno: - dal 10% al 20% per lavoro notturno compreso in turni avvicendati - dal 15% al 30% per lavoro notturno non compreso in turni avvicendati."
             },
-            "transformation": "20% on the ordinary night hours (22 to 5) in rotating shifts (art. 81 c. 7). The text computes it on the hourly quota increased by the ratei of the 13th and 14th months; the engine adds the ratei to the overtime base only, so the band holds 0.20 x 14/12 = 0.2333333 of the hourly quota of the monthly pay, the same amount.",
+            "transformation": "20% on the ordinary night hours (22 to 5) in rotating shifts (art. 11 of 1980; 1984 raise from 10%). The text computes it on the hourly quota increased by the ratei of the 13th and 14th months; the engine adds the ratei to the overtime base only, so the band holds 0.20 x 14/12 = 0.2333333 of the hourly quota of the monthly pay, the same amount.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-10T17:52:06Z",
+              "extraction_timestamp": "2026-12-10T18:19:34Z",
               "verification_status": "verified",
               "effective_from": "2024-12-11",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-10T17:52:06Z",
-              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-night-rates"
+              "verified_at": "2026-12-10T18:19:34Z",
+              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-edr-incidence-cnel"
             },
-            "note": "Night rates since 1 January 1984: 20% in rotating shifts, 30% outside (CCNL 17 giugno 1982, anno 1984 p. 1 lett. B). Two union compilations carry the raise: the Testo unico 23 luglio 1976 aggiornato 1976-1989 (FIT-CISL, https://www.fitcisl.org/wp-content/uploads/2021/10/ACC_NAZ_19760723_Testo_unico_aggiornato.pdf, sha256 b29182e657ce08be7746ac65e33e388801725388e9c01c188b5a797fcac84b8d, p. 12, art. 17: 'A decorrere dall'1 gennaio 1984; elevazione delle percentuali di maggiorazione per il lavoro notturno: - dal 10% al 20% per lavoro notturno compreso in turni avvicendati - dal 15% al 30% per lavoro notturno non compreso in turni avvicendati.') and the testo coordinato of 2018 (art. 81 c. 7, p. 100). The compilation of 2013 (CCNL_TPL_integrato.pdf, sha256 288cec08...) reproduces art. 11 of 1980 at 10/15% on p. 29 and cuts point 1 of the CCNL 17 giugno 1982 ('(…) 2) a decorrere dal 1° aprile 1984', p. 30): the 10/15% held before were the rates of 1980-1983. Signed texts in force: the ipotesi of 28 November 2015 (https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Definitivo_CCNL_28_-11-_15.pdf, sha256 94fa810f40fa5a4d2932dd3cd2f0138a6dcee7fa9e009cc6d6a5e5bcb2b04dc1) keeps the retribuzione normale of art. 3 AN 27 novembre 2000 as the base of the 'quota oraria ai fini del lavoro straordinario, festivo e notturno' (Allegato 4, AN 15 novembre 2005 art. 5, p. 56); the accordo of 10 May 2022 (https://www.fitcisl.org/wp-content/uploads/2022/11/20220511_Tpl_-Ipotesi-Accordo-Nazionale-di-rinnovo-CCNL.pdf, sha256 62e7dfd38039bf23ac36de0e55b0d0f14791ab8676773bbeaaea03fa170ec0a9, art. 3, p. 2) and the intesa of 11 December 2024 (https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4, p. 2) revalue 'lavoro straordinario, festivo e notturno' on the new tabellari and leave every other national element in fixed amount; none restates the percentages. Missing for a verified status: a signed copy of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982 (anno 1984, p. 1 lett. B)."
+            "note": "CNEL 735 is the archive deposit of the consolidated Testo unico 1976-1989, not a signed scan; it states the art. 11 rates of 1980 and the 1984 raise of the night rates. The same text is in the FIT-CISL Testo unico aggiornato (sha256 b29182e657ce08be7746ac65e33e388801725388e9c01c188b5a797fcac84b8d, p. 12) and the testo coordinato 2018 (sha256 c1f4f396524d41f872d08b03cf63dcaf3e0bedca1747890a7b9309dcffc31cff, art. 81 c. 5-8, p. 100); the 2013 compilation (sha256 288cec08..., p. 29-30) prints the 1980-1983 night rates and cuts the 1984 point. The signed ipotesi of 28 November 2015 (sha256 94fa810f..., Allegato 4, AN 15 novembre 2005 art. 5, p. 56), accordo of 10 May 2022 (sha256 62e7dfd3..., art. 3, p. 2) and intesa of 11 December 2024 (sha256 82c85994..., p. 2) keep the base and revalue 'lavoro straordinario, festivo e notturno' without restating the percentages. Missing: a signed scan of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982."
           }
         },
         {
@@ -7008,32 +7053,31 @@
           },
           "hours_paid_apart": null,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
-                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
-                "kind": "associazione",
-                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
-                "published_on": "2013-02-01",
-                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+                "document_id": "cnel-735",
+                "title": "Contratto nazionale Autoferrotranvieri-Internavigatori e Autolinee in concessione, Testo unico 23 luglio 1976 modificato integrato e aggiornato 1976-1989 (deposito CNEL I022, 'Testo definitivo', no signatories listed; plain Latin-1 text served as I022760.rtf)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735",
+                "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae"
               },
-              "page": "29",
-              "section": "CCNL 12 marzo 1980, art. 11 - Lavoro straordinario, festivo e notturno",
-              "quote": "La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui all’art. 6, ultimo comma, del presente accordo aumentata dei ratei di 13° e 14° mensilità e viene fissata per tutte le aziende nella misura del 10%. La percentuale di maggiorazione per lavoro festivo deve essere per tutte le aziende il doppio di quella adottata per il lavoro straordinario (20%) [...] Le percentuali di maggiorazione per il lavoro notturno [...] sono rispettivamente fissate per tutte le aziende nel 10% per lavoro notturno compreso in turni avvicendati e nel 15% per lavoro notturno non compreso in turni avvicendati. Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili."
+              "page": null,
+              "section": "Art. 17 - Lavoro straordinario, festivo e notturno (C.C.N.L. 12-3-1980), and the note on 1 January 1984 that closes it",
+              "quote": "Si considera lavoro festivo quello effettuato in giorno di mancato riposo (domenicale o periodico) e quello effettuato nelle festività richiamate nel 1° comma dell'articolo 16 del C.C.N.L. 23 luglio 1976. Si considera lavoro notturno quello eseguito tra le ore 22 e le ore 5 antimeridiane. [...] La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui all'art. 6, ultimo comma, del presente accordo aumentata dei ratei di 13° e 14° mensilità e viene fissata per tutte le aziende nella misura del 10%. La percentuale di maggiorazione per lavoro festivo deve essere per tutte le aziende il doppio di quella adottata per il lavoro straordinario (20%) [...] Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili. [...] A decorrere dall'1 gennaio 1984; elevazione delle percentuali di maggiorazione per il lavoro notturno: - dal 10% al 20% per lavoro notturno compreso in turni avvicendati - dal 15% al 30% per lavoro notturno non compreso in turni avvicendati."
             },
             "transformation": "20% on the hours worked on a holiday of art. 16 of 1976; whether the hours are paid apart follows the law (L. 260/1949 art. 5). The text computes it on the hourly quota increased by the ratei of the 13th and 14th months; the engine adds the ratei to the overtime base only, so the band holds 0.20 x 14/12 = 0.2333333 of the hourly quota of the monthly pay, the same amount.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-10T17:52:06Z",
+              "extraction_timestamp": "2026-12-10T18:19:34Z",
               "verification_status": "verified",
               "effective_from": "2024-12-11",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-10T17:52:06Z",
-              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-night-rates"
+              "verified_at": "2026-12-10T18:19:34Z",
+              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-edr-incidence-cnel"
             },
-            "note": "Night rates since 1 January 1984: 20% in rotating shifts, 30% outside (CCNL 17 giugno 1982, anno 1984 p. 1 lett. B). Two union compilations carry the raise: the Testo unico 23 luglio 1976 aggiornato 1976-1989 (FIT-CISL, https://www.fitcisl.org/wp-content/uploads/2021/10/ACC_NAZ_19760723_Testo_unico_aggiornato.pdf, sha256 b29182e657ce08be7746ac65e33e388801725388e9c01c188b5a797fcac84b8d, p. 12, art. 17: 'A decorrere dall'1 gennaio 1984; elevazione delle percentuali di maggiorazione per il lavoro notturno: - dal 10% al 20% per lavoro notturno compreso in turni avvicendati - dal 15% al 30% per lavoro notturno non compreso in turni avvicendati.') and the testo coordinato of 2018 (art. 81 c. 7, p. 100). The compilation of 2013 (CCNL_TPL_integrato.pdf, sha256 288cec08...) reproduces art. 11 of 1980 at 10/15% on p. 29 and cuts point 1 of the CCNL 17 giugno 1982 ('(…) 2) a decorrere dal 1° aprile 1984', p. 30): the 10/15% held before were the rates of 1980-1983. Signed texts in force: the ipotesi of 28 November 2015 (https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Definitivo_CCNL_28_-11-_15.pdf, sha256 94fa810f40fa5a4d2932dd3cd2f0138a6dcee7fa9e009cc6d6a5e5bcb2b04dc1) keeps the retribuzione normale of art. 3 AN 27 novembre 2000 as the base of the 'quota oraria ai fini del lavoro straordinario, festivo e notturno' (Allegato 4, AN 15 novembre 2005 art. 5, p. 56); the accordo of 10 May 2022 (https://www.fitcisl.org/wp-content/uploads/2022/11/20220511_Tpl_-Ipotesi-Accordo-Nazionale-di-rinnovo-CCNL.pdf, sha256 62e7dfd38039bf23ac36de0e55b0d0f14791ab8676773bbeaaea03fa170ec0a9, art. 3, p. 2) and the intesa of 11 December 2024 (https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4, p. 2) revalue 'lavoro straordinario, festivo e notturno' on the new tabellari and leave every other national element in fixed amount; none restates the percentages. Missing for a verified status: a signed copy of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982 (anno 1984, p. 1 lett. B)."
+            "note": "CNEL 735 is the archive deposit of the consolidated Testo unico 1976-1989, not a signed scan; it states the art. 11 rates of 1980 and the 1984 raise of the night rates. The same text is in the FIT-CISL Testo unico aggiornato (sha256 b29182e657ce08be7746ac65e33e388801725388e9c01c188b5a797fcac84b8d, p. 12) and the testo coordinato 2018 (sha256 c1f4f396524d41f872d08b03cf63dcaf3e0bedca1747890a7b9309dcffc31cff, art. 81 c. 5-8, p. 100); the 2013 compilation (sha256 288cec08..., p. 29-30) prints the 1980-1983 night rates and cuts the 1984 point. The signed ipotesi of 28 November 2015 (sha256 94fa810f..., Allegato 4, AN 15 novembre 2005 art. 5, p. 56), accordo of 10 May 2022 (sha256 62e7dfd3..., art. 3, p. 2) and intesa of 11 December 2024 (sha256 82c85994..., p. 2) keep the base and revalue 'lavoro straordinario, festivo e notturno' without restating the percentages. Missing: a signed scan of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982."
           }
         },
         {
@@ -7052,32 +7096,31 @@
           },
           "hours_paid_apart": null,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "autoferrotranvieri-testo-coordinato-2018",
-                "title": "Testo coordinato CCNL Autoferrotranvieri-Internavigatori al 23 ottobre 2018 (FIT-CISL, Dipartimento Mobilità TPL; union compilation, not a signed text)",
-                "kind": "associazione",
-                "url": "https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Coordinato_23_ottobre_2018.pdf",
-                "published_on": "2018-10-23",
-                "sha256": "c1f4f396524d41f872d08b03cf63dcaf3e0bedca1747890a7b9309dcffc31cff"
+                "document_id": "cnel-735",
+                "title": "Contratto nazionale Autoferrotranvieri-Internavigatori e Autolinee in concessione, Testo unico 23 luglio 1976 modificato integrato e aggiornato 1976-1989 (deposito CNEL I022, 'Testo definitivo', no signatories listed; plain Latin-1 text served as I022760.rtf)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735",
+                "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae"
               },
-              "page": "100",
-              "section": "Art. 81 - Lavoro straordinario, festivo e notturno (art. 11, CCNL 12.3.1980: anno 1984 p. 1, lett. B), CCNL 17.6.1982)",
-              "quote": "6. La percentuale di maggiorazione per lavoro festivo deve essere per tutte le aziende il doppio di quella adottata per il lavoro straordinario (20%) [...] 7. Le percentuali di maggiorazione per il lavoro notturno, da calcolarsi sulle quote orarie della retribuzione normale di cui al precedente articolo 67, comma 1, aumentate dei ratei di 13° e 14° mensilità, sono rispettivamente fissate per tutte le aziende nel 20% per lavoro notturno compreso in turni avvicendati e nel 30% per lavoro notturno non compreso in turni avvicendati. 8. Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili."
+              "page": null,
+              "section": "Art. 17 - Lavoro straordinario, festivo e notturno (C.C.N.L. 12-3-1980), and the note on 1 January 1984 that closes it",
+              "quote": "Si considera lavoro festivo quello effettuato in giorno di mancato riposo (domenicale o periodico) e quello effettuato nelle festività richiamate nel 1° comma dell'articolo 16 del C.C.N.L. 23 luglio 1976. Si considera lavoro notturno quello eseguito tra le ore 22 e le ore 5 antimeridiane. [...] La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui all'art. 6, ultimo comma, del presente accordo aumentata dei ratei di 13° e 14° mensilità e viene fissata per tutte le aziende nella misura del 10%. La percentuale di maggiorazione per lavoro festivo deve essere per tutte le aziende il doppio di quella adottata per il lavoro straordinario (20%) [...] Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili. [...] A decorrere dall'1 gennaio 1984; elevazione delle percentuali di maggiorazione per il lavoro notturno: - dal 10% al 20% per lavoro notturno compreso in turni avvicendati - dal 15% al 30% per lavoro notturno non compreso in turni avvicendati."
             },
-            "transformation": "Cumulated (art. 81 c. 8): 20% festivo and 30% night outside rotating shifts; the night holiday hours of a rotating shift worker are FESTIVO_NOTTURNO_TURNI. The text computes it on the hourly quota increased by the ratei of the 13th and 14th months; the engine adds the ratei to the overtime base only, so the band holds 0.50 x 14/12 = 0.5833333 of the hourly quota of the monthly pay, the same amount.",
+            "transformation": "Cumulated (art. 11 of 1980: 'fra loro cumulabili'): 20% festivo and 30% night outside rotating shifts; the night holiday hours of a rotating shift worker are FESTIVO_NOTTURNO_TURNI. The text computes it on the hourly quota increased by the ratei of the 13th and 14th months; the engine adds the ratei to the overtime base only, so the band holds 0.50 x 14/12 = 0.5833333 of the hourly quota of the monthly pay, the same amount.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-10T17:52:06Z",
+              "extraction_timestamp": "2026-12-10T18:19:34Z",
               "verification_status": "verified",
               "effective_from": "2024-12-11",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-10T17:52:06Z",
-              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-night-rates"
+              "verified_at": "2026-12-10T18:19:34Z",
+              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-edr-incidence-cnel"
             },
-            "note": "Night rates since 1 January 1984: 20% in rotating shifts, 30% outside (CCNL 17 giugno 1982, anno 1984 p. 1 lett. B). Two union compilations carry the raise: the Testo unico 23 luglio 1976 aggiornato 1976-1989 (FIT-CISL, https://www.fitcisl.org/wp-content/uploads/2021/10/ACC_NAZ_19760723_Testo_unico_aggiornato.pdf, sha256 b29182e657ce08be7746ac65e33e388801725388e9c01c188b5a797fcac84b8d, p. 12, art. 17: 'A decorrere dall'1 gennaio 1984; elevazione delle percentuali di maggiorazione per il lavoro notturno: - dal 10% al 20% per lavoro notturno compreso in turni avvicendati - dal 15% al 30% per lavoro notturno non compreso in turni avvicendati.') and the testo coordinato of 2018 (art. 81 c. 7, p. 100). The compilation of 2013 (CCNL_TPL_integrato.pdf, sha256 288cec08...) reproduces art. 11 of 1980 at 10/15% on p. 29 and cuts point 1 of the CCNL 17 giugno 1982 ('(…) 2) a decorrere dal 1° aprile 1984', p. 30): the 10/15% held before were the rates of 1980-1983. Signed texts in force: the ipotesi of 28 November 2015 (https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Definitivo_CCNL_28_-11-_15.pdf, sha256 94fa810f40fa5a4d2932dd3cd2f0138a6dcee7fa9e009cc6d6a5e5bcb2b04dc1) keeps the retribuzione normale of art. 3 AN 27 novembre 2000 as the base of the 'quota oraria ai fini del lavoro straordinario, festivo e notturno' (Allegato 4, AN 15 novembre 2005 art. 5, p. 56); the accordo of 10 May 2022 (https://www.fitcisl.org/wp-content/uploads/2022/11/20220511_Tpl_-Ipotesi-Accordo-Nazionale-di-rinnovo-CCNL.pdf, sha256 62e7dfd38039bf23ac36de0e55b0d0f14791ab8676773bbeaaea03fa170ec0a9, art. 3, p. 2) and the intesa of 11 December 2024 (https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4, p. 2) revalue 'lavoro straordinario, festivo e notturno' on the new tabellari and leave every other national element in fixed amount; none restates the percentages. Missing for a verified status: a signed copy of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982 (anno 1984, p. 1 lett. B)."
+            "note": "CNEL 735 is the archive deposit of the consolidated Testo unico 1976-1989, not a signed scan; it states the art. 11 rates of 1980 and the 1984 raise of the night rates. The same text is in the FIT-CISL Testo unico aggiornato (sha256 b29182e657ce08be7746ac65e33e388801725388e9c01c188b5a797fcac84b8d, p. 12) and the testo coordinato 2018 (sha256 c1f4f396524d41f872d08b03cf63dcaf3e0bedca1747890a7b9309dcffc31cff, art. 81 c. 5-8, p. 100); the 2013 compilation (sha256 288cec08..., p. 29-30) prints the 1980-1983 night rates and cuts the 1984 point. The signed ipotesi of 28 November 2015 (sha256 94fa810f..., Allegato 4, AN 15 novembre 2005 art. 5, p. 56), accordo of 10 May 2022 (sha256 62e7dfd3..., art. 3, p. 2) and intesa of 11 December 2024 (sha256 82c85994..., p. 2) keep the base and revalue 'lavoro straordinario, festivo e notturno' without restating the percentages. Missing: a signed scan of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982."
           }
         },
         {
@@ -7096,32 +7139,31 @@
           },
           "hours_paid_apart": null,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "autoferrotranvieri-testo-coordinato-2018",
-                "title": "Testo coordinato CCNL Autoferrotranvieri-Internavigatori al 23 ottobre 2018 (FIT-CISL, Dipartimento Mobilità TPL; union compilation, not a signed text)",
-                "kind": "associazione",
-                "url": "https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Coordinato_23_ottobre_2018.pdf",
-                "published_on": "2018-10-23",
-                "sha256": "c1f4f396524d41f872d08b03cf63dcaf3e0bedca1747890a7b9309dcffc31cff"
+                "document_id": "cnel-735",
+                "title": "Contratto nazionale Autoferrotranvieri-Internavigatori e Autolinee in concessione, Testo unico 23 luglio 1976 modificato integrato e aggiornato 1976-1989 (deposito CNEL I022, 'Testo definitivo', no signatories listed; plain Latin-1 text served as I022760.rtf)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735",
+                "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae"
               },
-              "page": "100",
-              "section": "Art. 81 - Lavoro straordinario, festivo e notturno (art. 11, CCNL 12.3.1980: anno 1984 p. 1, lett. B), CCNL 17.6.1982)",
-              "quote": "6. La percentuale di maggiorazione per lavoro festivo deve essere per tutte le aziende il doppio di quella adottata per il lavoro straordinario (20%) [...] 7. Le percentuali di maggiorazione per il lavoro notturno, da calcolarsi sulle quote orarie della retribuzione normale di cui al precedente articolo 67, comma 1, aumentate dei ratei di 13° e 14° mensilità, sono rispettivamente fissate per tutte le aziende nel 20% per lavoro notturno compreso in turni avvicendati e nel 30% per lavoro notturno non compreso in turni avvicendati. 8. Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili."
+              "page": null,
+              "section": "Art. 17 - Lavoro straordinario, festivo e notturno (C.C.N.L. 12-3-1980), and the note on 1 January 1984 that closes it",
+              "quote": "Si considera lavoro festivo quello effettuato in giorno di mancato riposo (domenicale o periodico) e quello effettuato nelle festività richiamate nel 1° comma dell'articolo 16 del C.C.N.L. 23 luglio 1976. Si considera lavoro notturno quello eseguito tra le ore 22 e le ore 5 antimeridiane. [...] La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui all'art. 6, ultimo comma, del presente accordo aumentata dei ratei di 13° e 14° mensilità e viene fissata per tutte le aziende nella misura del 10%. La percentuale di maggiorazione per lavoro festivo deve essere per tutte le aziende il doppio di quella adottata per il lavoro straordinario (20%) [...] Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili. [...] A decorrere dall'1 gennaio 1984; elevazione delle percentuali di maggiorazione per il lavoro notturno: - dal 10% al 20% per lavoro notturno compreso in turni avvicendati - dal 15% al 30% per lavoro notturno non compreso in turni avvicendati."
             },
-            "transformation": "Cumulated (art. 81 c. 8): 20% festivo and 20% night in rotating shifts, on the night holiday hours (22 to 5) of a rotating shift worker. The text computes it on the hourly quota increased by the ratei of the 13th and 14th months; the engine adds the ratei to the overtime base only, so the band holds 0.40 x 14/12 = 0.4666667 of the hourly quota of the monthly pay, the same amount.",
+            "transformation": "Cumulated (art. 11 of 1980: 'fra loro cumulabili'): 20% festivo and 20% night in rotating shifts, on the night holiday hours (22 to 5) of a rotating shift worker. The text computes it on the hourly quota increased by the ratei of the 13th and 14th months; the engine adds the ratei to the overtime base only, so the band holds 0.40 x 14/12 = 0.4666667 of the hourly quota of the monthly pay, the same amount.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-10T17:52:06Z",
+              "extraction_timestamp": "2026-12-10T18:19:34Z",
               "verification_status": "verified",
               "effective_from": "2024-12-11",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-10T17:52:06Z",
-              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-night-rates"
+              "verified_at": "2026-12-10T18:19:34Z",
+              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-edr-incidence-cnel"
             },
-            "note": "Night rates since 1 January 1984: 20% in rotating shifts, 30% outside (CCNL 17 giugno 1982, anno 1984 p. 1 lett. B). Two union compilations carry the raise: the Testo unico 23 luglio 1976 aggiornato 1976-1989 (FIT-CISL, https://www.fitcisl.org/wp-content/uploads/2021/10/ACC_NAZ_19760723_Testo_unico_aggiornato.pdf, sha256 b29182e657ce08be7746ac65e33e388801725388e9c01c188b5a797fcac84b8d, p. 12, art. 17: 'A decorrere dall'1 gennaio 1984; elevazione delle percentuali di maggiorazione per il lavoro notturno: - dal 10% al 20% per lavoro notturno compreso in turni avvicendati - dal 15% al 30% per lavoro notturno non compreso in turni avvicendati.') and the testo coordinato of 2018 (art. 81 c. 7, p. 100). The compilation of 2013 (CCNL_TPL_integrato.pdf, sha256 288cec08...) reproduces art. 11 of 1980 at 10/15% on p. 29 and cuts point 1 of the CCNL 17 giugno 1982 ('(…) 2) a decorrere dal 1° aprile 1984', p. 30): the 10/15% held before were the rates of 1980-1983. Signed texts in force: the ipotesi of 28 November 2015 (https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Definitivo_CCNL_28_-11-_15.pdf, sha256 94fa810f40fa5a4d2932dd3cd2f0138a6dcee7fa9e009cc6d6a5e5bcb2b04dc1) keeps the retribuzione normale of art. 3 AN 27 novembre 2000 as the base of the 'quota oraria ai fini del lavoro straordinario, festivo e notturno' (Allegato 4, AN 15 novembre 2005 art. 5, p. 56); the accordo of 10 May 2022 (https://www.fitcisl.org/wp-content/uploads/2022/11/20220511_Tpl_-Ipotesi-Accordo-Nazionale-di-rinnovo-CCNL.pdf, sha256 62e7dfd38039bf23ac36de0e55b0d0f14791ab8676773bbeaaea03fa170ec0a9, art. 3, p. 2) and the intesa of 11 December 2024 (https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4, p. 2) revalue 'lavoro straordinario, festivo e notturno' on the new tabellari and leave every other national element in fixed amount; none restates the percentages. Missing for a verified status: a signed copy of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982 (anno 1984, p. 1 lett. B)."
+            "note": "CNEL 735 is the archive deposit of the consolidated Testo unico 1976-1989, not a signed scan; it states the art. 11 rates of 1980 and the 1984 raise of the night rates. The same text is in the FIT-CISL Testo unico aggiornato (sha256 b29182e657ce08be7746ac65e33e388801725388e9c01c188b5a797fcac84b8d, p. 12) and the testo coordinato 2018 (sha256 c1f4f396524d41f872d08b03cf63dcaf3e0bedca1747890a7b9309dcffc31cff, art. 81 c. 5-8, p. 100); the 2013 compilation (sha256 288cec08..., p. 29-30) prints the 1980-1983 night rates and cuts the 1984 point. The signed ipotesi of 28 November 2015 (sha256 94fa810f..., Allegato 4, AN 15 novembre 2005 art. 5, p. 56), accordo of 10 May 2022 (sha256 62e7dfd3..., art. 3, p. 2) and intesa of 11 December 2024 (sha256 82c85994..., p. 2) keep the base and revalue 'lavoro straordinario, festivo e notturno' without restating the percentages. Missing: a signed scan of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982."
           }
         },
         {
@@ -7293,6 +7335,9 @@
         "05-01",
         "06-02"
       ],
+      "excluded": [
+        "EDR_2024"
+      ],
       "provenance": {
         "status": "verified",
         "location": {
@@ -7307,16 +7352,16 @@
           "section": "CCNL 23 luglio 1976, art. 16",
           "quote": "quando le festività coincidono con il giorno di riposo (domenicale o periodico) regolarmente goduto, essi hanno diritto ad un'altra giornata di vacanza da aggiungersi al periodo i ferie annuali, oppure, ove ciò non sia possibile, ad una giornata di retribuzione normale."
         },
-        "transformation": "The CCNL gives a rest day for a holiday on Sunday; by the maintainer's decision of 2026-11-29 the rest day adds to the statutory quota, it does not replace it: the civil holidays of L. 260/1949 art. 5 (25 April, 1 May, 2 June) on a Sunday stay paid a daily quota (CCNL absence divisor) and the rest day is not pay. Where the rest day cannot be given the CCNL pays a day instead: not modelled.",
+        "transformation": "The CCNL gives a rest day for a holiday on Sunday; by the maintainer's decision of 2026-11-29 the rest day adds to the statutory quota, it does not replace it: the civil holidays of L. 260/1949 art. 5 (25 April, 1 May, 2 June) on a Sunday stay paid a daily quota (CCNL absence divisor) and the rest day is not pay. Where the rest day cannot be given the CCNL pays a day instead: not modelled. The EDR 2024 stays out of the daily quota: it 'non rientra nella retribuzione normale' and 'è comprensivo dell'incidenza su tutti gli istituti diretti, indiretti e differiti di legge e di contratto' (intesa 11 dicembre 2024, p. 2, https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4): the quota of L. 260/1949 art. 5 is a legal institute (excluded EDR_2024).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-29T00:00:00Z",
+          "extraction_timestamp": "2026-12-10T18:19:34Z",
           "effective_from": "1976-07-23",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-29T00:00:00Z",
+          "verified_at": "2026-12-10T18:19:34Z",
           "verification_status": "verified",
-          "review_id": "2026-11-29-ai-autoferrotranvieri-sunday-holidays"
+          "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-edr-incidence-cnel"
         }
       }
     },
@@ -7355,6 +7400,9 @@
       ],
       "tfr_base": "above_exempt",
       "bands_divisor": "30",
+      "bands_excluded": [
+        "EDR_2024"
+      ],
       "overnight_share": "0.40",
       "provenance": {
         "status": "verified",
@@ -7371,16 +7419,16 @@
           "section": "CCNL 23 luglio 1976, art. 20 c. 3, 4 and 11 - Indennità di trasferta (Federtrasporti, now ASSTRA)",
           "quote": "3. La indennità di diaria è corrisposta come segue: a) nelle ferrovie: per intero quando l’assenza dalla residenza supera le 7 ore; in misura parziale se l’assenza supera le 4 ore, ma non le 7; b) nelle linee di navigazione interna: per intero quando l’assenza dalla residenza supera le 8 ore; in misura parziale se l’assenza supera le 5 ore, ma non le 8; c) in tutti gli altri servizi: per intero quando l’assenza dalla residenza supera le 12 ore; in misura parziale se l’assenza supera le 7 ore, ma non le 12. [...] 11. L’indennità di trasferta è stabilita come segue sulla quota giornaliera della retribuzione normale: – trasferta (diaria e pernottazione): 90% – diaria interna: 50% – diaria parziale: 15% – pernottazione senza dormitorio: 40% – pernottazione con dormitorio: 10%"
         },
-        "transformation": "Every service but rail and inland navigation (c. 3 c): diaria parziale 15% past 7 hours away, diaria intera 50% past 12, plus the pernottazione 40% when the absence covers the hours 22 to 5 (c. 4: TravelAllowanceEvent.overnight) with a diaria: 90% for the whole trasferta; shares of the quota giornaliera of the retribuzione normale, the monthly pay over 30 (art. 15). The pernottazione con dormitorio (10%) is not told apart: 40% (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). The part above the IRPEF exemption enters the TFR base: the CCNL states no rule since its TFR clause was repealed (1997 art. 5), and art. 2120 c.c. counts every non-occasional sum but the refund of expenses (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)).",
+        "transformation": "Every service but rail and inland navigation (c. 3 c): diaria parziale 15% past 7 hours away, diaria intera 50% past 12, plus the pernottazione 40% when the absence covers the hours 22 to 5 (c. 4: TravelAllowanceEvent.overnight) with a diaria: 90% for the whole trasferta; shares of the quota giornaliera of the retribuzione normale, the monthly pay over 30 (art. 15). The pernottazione con dormitorio (10%) is not told apart: 40% (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). The part above the IRPEF exemption enters the TFR base: the CCNL states no rule since its TFR clause was repealed (1997 art. 5), and art. 2120 c.c. counts every non-occasional sum but the refund of expenses (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). The EDR 2024 is not in that quota: 'non rientra nella retribuzione normale' (intesa 11 dicembre 2024, p. 2, https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4; bands_excluded EDR_2024). The 1976 text of the clause is in the CNEL deposit of the Testo unico (https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735, sha256 d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae, art. 20 c. 11: 'L'indennità di trasferta è stabilita come segue sulla quota giornaliera della retribuzione normale').",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-06T00:00:00Z",
+          "extraction_timestamp": "2026-12-10T18:19:34Z",
           "verification_status": "verified",
           "effective_from": "2024-12-11",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-06T00:00:00Z",
-          "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-trasferta"
+          "verified_at": "2026-12-10T18:19:34Z",
+          "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-edr-incidence-cnel"
         }
       },
       "by_subsector": {
@@ -7419,6 +7467,9 @@
           ],
           "tfr_base": "above_exempt",
           "bands_divisor": "30",
+          "bands_excluded": [
+            "EDR_2024"
+          ],
           "overnight_share": "0.40",
           "provenance": {
             "status": "verified",
@@ -7435,16 +7486,16 @@
               "section": "CCNL 23 luglio 1976, art. 20 c. 3, 4 and 11 - Indennità di trasferta (Federtrasporti, now ASSTRA)",
               "quote": "3. La indennità di diaria è corrisposta come segue: a) nelle ferrovie: per intero quando l’assenza dalla residenza supera le 7 ore; in misura parziale se l’assenza supera le 4 ore, ma non le 7; b) nelle linee di navigazione interna: per intero quando l’assenza dalla residenza supera le 8 ore; in misura parziale se l’assenza supera le 5 ore, ma non le 8; c) in tutti gli altri servizi: per intero quando l’assenza dalla residenza supera le 12 ore; in misura parziale se l’assenza supera le 7 ore, ma non le 12. [...] 11. L’indennità di trasferta è stabilita come segue sulla quota giornaliera della retribuzione normale: – trasferta (diaria e pernottazione): 90% – diaria interna: 50% – diaria parziale: 15% – pernottazione senza dormitorio: 40% – pernottazione con dormitorio: 10%"
             },
-            "transformation": "Rail (c. 3 a): diaria parziale 15% past 4 hours away, diaria intera 50% past 7, plus the pernottazione 40% when the absence covers the hours 22 to 5 (c. 4: TravelAllowanceEvent.overnight) with a diaria: 90% for the whole trasferta; shares of the quota giornaliera of the retribuzione normale, the monthly pay over 30 (art. 15). The pernottazione con dormitorio (10%) is not told apart: 40% (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). The part above the IRPEF exemption enters the TFR base: the CCNL states no rule since its TFR clause was repealed (1997 art. 5), and art. 2120 c.c. counts every non-occasional sum but the refund of expenses (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)).",
+            "transformation": "Rail (c. 3 a): diaria parziale 15% past 4 hours away, diaria intera 50% past 7, plus the pernottazione 40% when the absence covers the hours 22 to 5 (c. 4: TravelAllowanceEvent.overnight) with a diaria: 90% for the whole trasferta; shares of the quota giornaliera of the retribuzione normale, the monthly pay over 30 (art. 15). The pernottazione con dormitorio (10%) is not told apart: 40% (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). The part above the IRPEF exemption enters the TFR base: the CCNL states no rule since its TFR clause was repealed (1997 art. 5), and art. 2120 c.c. counts every non-occasional sum but the refund of expenses (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). The EDR 2024 is not in that quota: 'non rientra nella retribuzione normale' (intesa 11 dicembre 2024, p. 2, https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4; bands_excluded EDR_2024). The 1976 text of the clause is in the CNEL deposit of the Testo unico (https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735, sha256 d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae, art. 20 c. 11: 'L'indennità di trasferta è stabilita come segue sulla quota giornaliera della retribuzione normale').",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "extraction_timestamp": "2026-12-10T18:19:34Z",
               "verification_status": "verified",
               "effective_from": "2024-12-11",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-06T00:00:00Z",
-              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-trasferta"
+              "verified_at": "2026-12-10T18:19:34Z",
+              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-edr-incidence-cnel"
             }
           }
         },
@@ -7483,6 +7534,9 @@
           ],
           "tfr_base": "above_exempt",
           "bands_divisor": "30",
+          "bands_excluded": [
+            "EDR_2024"
+          ],
           "overnight_share": "0.40",
           "provenance": {
             "status": "verified",
@@ -7499,16 +7553,16 @@
               "section": "CCNL 23 luglio 1976, art. 20 c. 3, 4 and 11 - Indennità di trasferta (Federtrasporti, now ASSTRA)",
               "quote": "3. La indennità di diaria è corrisposta come segue: a) nelle ferrovie: per intero quando l’assenza dalla residenza supera le 7 ore; in misura parziale se l’assenza supera le 4 ore, ma non le 7; b) nelle linee di navigazione interna: per intero quando l’assenza dalla residenza supera le 8 ore; in misura parziale se l’assenza supera le 5 ore, ma non le 8; c) in tutti gli altri servizi: per intero quando l’assenza dalla residenza supera le 12 ore; in misura parziale se l’assenza supera le 7 ore, ma non le 12. [...] 11. L’indennità di trasferta è stabilita come segue sulla quota giornaliera della retribuzione normale: – trasferta (diaria e pernottazione): 90% – diaria interna: 50% – diaria parziale: 15% – pernottazione senza dormitorio: 40% – pernottazione con dormitorio: 10%"
             },
-            "transformation": "Inland navigation (c. 3 b): diaria parziale 15% past 5 hours away, diaria intera 50% past 8, plus the pernottazione 40% when the absence covers the hours 22 to 5 (c. 4: TravelAllowanceEvent.overnight) with a diaria: 90% for the whole trasferta; shares of the quota giornaliera of the retribuzione normale, the monthly pay over 30 (art. 15). The pernottazione con dormitorio (10%) is not told apart: 40% (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). The part above the IRPEF exemption enters the TFR base: the CCNL states no rule since its TFR clause was repealed (1997 art. 5), and art. 2120 c.c. counts every non-occasional sum but the refund of expenses (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)).",
+            "transformation": "Inland navigation (c. 3 b): diaria parziale 15% past 5 hours away, diaria intera 50% past 8, plus the pernottazione 40% when the absence covers the hours 22 to 5 (c. 4: TravelAllowanceEvent.overnight) with a diaria: 90% for the whole trasferta; shares of the quota giornaliera of the retribuzione normale, the monthly pay over 30 (art. 15). The pernottazione con dormitorio (10%) is not told apart: 40% (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). The part above the IRPEF exemption enters the TFR base: the CCNL states no rule since its TFR clause was repealed (1997 art. 5), and art. 2120 c.c. counts every non-occasional sum but the refund of expenses (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). The EDR 2024 is not in that quota: 'non rientra nella retribuzione normale' (intesa 11 dicembre 2024, p. 2, https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4; bands_excluded EDR_2024). The 1976 text of the clause is in the CNEL deposit of the Testo unico (https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735, sha256 d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae, art. 20 c. 11: 'L'indennità di trasferta è stabilita come segue sulla quota giornaliera della retribuzione normale').",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "extraction_timestamp": "2026-12-10T18:19:34Z",
               "verification_status": "verified",
               "effective_from": "2024-12-11",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-06T00:00:00Z",
-              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-trasferta"
+              "verified_at": "2026-12-10T18:19:34Z",
+              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-edr-incidence-cnel"
             }
           }
         },
@@ -7904,6 +7958,59 @@
           "work_rules.time_supplements.overtime_bands",
           "work_rules.time_supplements.hourly_base_provenance",
           "work_rules.time_supplements.hourly_base_excluded"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-autoferrotranvieri-internavigatori-edr-incidence-cnel",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Incidence of the EDR 2024 on every institute of the file; sources of the hourly base (art. 3 of 2000) and divisor (art. 15 of 1976); status of the overtime and supplement bands, against the CNEL I022 deposits 728 and 735, the signed intesa of 11 December 2024 and the accordo of 14 December 2004.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf",
+            "sha256": "82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/728",
+            "sha256": "c836884cef2dcca81dcc04a6ceb527047a368b0f5ab750d2e88f18199f2da129"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/735",
+            "sha256": "d6507e0fc85383263cabe98fcd8e5d831d5acf975ca8d822d60bd82678fd7eae"
+          },
+          {
+            "url": "https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Definitivo_CCNL_28_-11-_15.pdf",
+            "sha256": "94fa810f40fa5a4d2932dd3cd2f0138a6dcee7fa9e009cc6d6a5e5bcb2b04dc1"
+          },
+          {
+            "url": "https://www.amts.ct.it/wp-content/uploads/2020/03/CCNL-14-12-2004.pdf",
+            "sha256": "57a12786ac20c52b1b6bea0c36d72f8794697249d78a7607be01e63bdb5fdefa"
+          },
+          {
+            "url": "https://trasparenza.strategicpa.it/cotral/archivio/11160-zb5195770c/doc/1459",
+            "sha256": "7881753cbfcc9761cf47b47a8d93cf17616fdbde1891e5b20d87322aa3f7c419"
+          }
+        ],
+        "findings": [
+          "Intesa 11 December 2024, p. 2 (scanned image read): the EDR 2024 'non rientra nella retribuzione normale, è comprensivo dell'incidenza su tutti gli istituti diretti, indiretti e differiti di legge e di contratto e non è utile ai fini del trattamento di fine rapporto e della contribuzione del Fondo Priamo'. The file counted it in the daily quota of sickness and insured absences, the trasferta shares of the quota giornaliera della retribuzione normale and the quota of a holiday on Sunday: EDR_2024 now absence_relevant false on every level (paid whole through every insured absence, maternity and parental leave included: maintainer decision of 2026-12-06 (general criterion: worker-favourable reading), the text does not say whether the absent days lose their EDR share), bands_excluded on the ASSTRA road, rail and navigation trasferta, excluded on the Sunday holiday. It stays paid in the 13th and 14th months and out of the TFR and Priamo base (now sourced on the signed intesa, not only the AGENS circular).",
+          "The EDR description said it was paid March 2025 to April 2026 only: it is permanent (14 mensilità a year); description corrected on every level.",
+          "Residuals not fixed in data: the unused-leave and monetised-permit indemnities and the notice indemnity are measured on the whole monthly pay, so they still count the EDR (0.88 to 2.20 EUR a day on a 26th, par.100-250); an unpaid absence is deducted on the hourly base, which leaves the EDR out, so it is not deducted (same amounts a day).",
+          "The CNEL archive holds the typed ipotesi of 27 November 2000 (deposit 728, art. 3 c. 1) and the consolidated Testo unico 1976-1989 (deposit 735, art. 15 and art. 17 with the 1984 night raise); both agree with the 2013 compilation. The hourly base, the individual elements, the divisor 195 (new record) and the week divisors now cite them; no signed scan of art. 3 of 2000 or art. 15 of 1976 was found (CNEL, COTRAL, AMTS, FIT-CISL searched).",
+          "Status rule: #2178 set the night overtime and supplement bands to derived because their only source was an unsigned compilation, while OT_DIURNO and OT_FESTIVO stayed verified on the 2013 compilation. Authority is recorded by the document kind, the status says whether the value was checked against the cited location: the six overtime bands and NOTTURNO, NOTTURNO_TURNI, FESTIVO, FESTIVO_NOTTURNO and FESTIVO_NOTTURNO_TURNI are now verified on the CNEL deposit 735, art. 17. RIPOSO stays derived: paying the rest-day hours apart comes from the AN 25 luglio 1997 art. 14, read only in the 2013 compilation."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "levels.fixed_allowances.EDR_2024",
+          "work_rules.sunday_holidays",
+          "work_rules.travel_allowance",
+          "work_rules.time_supplements.hourly_base_provenance",
+          "work_rules.time_supplements.individual_elements",
+          "work_rules.time_supplements.week_divisors",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.supplement_bands",
+          "parameters.hourly_divisor"
         ]
       }
     ]

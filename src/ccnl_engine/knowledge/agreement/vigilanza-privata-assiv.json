@@ -101,8 +101,8 @@
         "text": "SENIORITY triennale (36 months), max 6 scatti; per-level amounts from Art. 111 base CCNL 2013 (Q=31.30, 1°=26.12, 2°=23.83, 3°=22.46, 4°=21.13, 5°=20.52, 6°=19.66), effective 01/02/2013 and assumed current: the 2023 accord (30/05/2023) covers salary tranches and una tantum only, the 2024 integrative accord salary tables only. The 2023 clause on 'permanenza nei Livelli VI e V ... da 24 a 18 mesi' concerns classificatory progression, not seniority."
       },
       {
-        "kind": "info",
-        "text": "APPRENTICESHIP professionalizzante, 100% of the destination level for the whole period (CCNL 21/11/2024 Art. 86, olympus.uniurb.it: 'L'Apprendista ha diritto per tutta la durata del periodo di apprendistato all'inquadramento e alla corrispondente retribuzione del livello finale di collocazione'), max 36 months (Art. 82). The track covers GPG levels 6 to 1; Quadri are not a destination."
+        "kind": "source",
+        "text": "APPRENTICESHIP professionalizzante, 100% of the destination level for the whole period, GPG levels 6 to 1 (Quadri are not a destination). Texts not found: the CCNL of 8 April 2013 (PDF p. 46, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf, sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79) leaves arts. 35-51 to an annex 'Riordino della disciplina del rapporto di apprendistato' that no copy read holds (CNEL HV17 archive, ASSIV, ANIVP, UNIV, UILTUCS, the agreements of 2023 and 2024). The 'CCNL 21/11/2024 Art. 86' quoted before is another CCNL. Without a signed clause that under-grades the apprentice or pays a percentage, the apprentice is paid the level of the job: 100% is also the ceiling D.Lgs. 81/2015 art. 42 c. 5 b allows. The track length is not modelled; the law caps it at three years (art. 44 c. 2, https://www.gazzettaufficiale.it/eli/gu/2015/06/24/144/so/34/sg/pdf, sha256 3a019a68a39ea23241f145e96ea144fecd2d1dd4aae290921c3d62100c8901db, PDF p. 30)."
       },
       {
         "kind": "simplification",
@@ -383,6 +383,55 @@
         "independence": "separate_model",
         "checked": [
           "coverage.notes.apprentice_seniority"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-vigilanza-privata-assiv-hv17-texts",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Leave, absences, sickness and apprenticeship of the GPG section against the CCNL of 8 April 2013 (ADAPT searchable copy, quotes checked with pdftotext), the renewal of 30 May 2023 and the agreement of 16 February 2024.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          },
+          {
+            "url": "https://www.assiv.it/wp-content/uploads/2018/11/CCNL_Filcams_Fisascat_.pdf",
+            "sha256": "49a3b6b6076d2c01285bc8eda68db41ac9f1c02f0cbc56dc36eb42d42b086cab"
+          },
+          {
+            "url": "https://www.gazzettaufficiale.it/eli/gu/2015/06/24/144/so/34/sg/pdf",
+            "sha256": "3a019a68a39ea23241f145e96ea144fecd2d1dd4aae290921c3d62100c8901db"
+          },
+          {
+            "url": "https://www.assiv.it/wp-content/uploads/2023/08/Accordo-Vigilanza-Privata-e-Servizi-di-Sicurezza-30-Maggio-2023-Filcams-Fisascat-e-Uiltucs.pdf",
+            "sha256": "eee0861e39b5cb3709d92c3586ba1b7b4033f5d94b787f087be38f13c9cb752d"
+          },
+          {
+            "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Accordo_Integrativo_Vigilanza_Privata_e_Servizi_di_Sicurezza_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
+            "sha256": "fd68b1595ce13a6013a9d37035311d2466d681eab93c85659ff3e9e0061ab14c"
+          },
+          {
+            "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/CCNL_Vigilanza_Privata_e_Servizi_Fiduciari_Filcams_Fisascat_2013-2015.pdf",
+            "sha256": "dfdf700d1b2f68b4babcd77b82fa93959302dd4dba67b8cdcf5ec860621ea5e6"
+          }
+        ],
+        "findings": [
+          "Leave: art. 85, 25/23/22 days by rota (5+1, 6+1+1, 5+2); the file had 26 days cited to a page of another CCNL.",
+          "Absences: art. 115, the daily quota over 26 (unchanged value, re-sourced).",
+          "Sickness: art. 124, 100% of the net pay from day 1 for 180 days; the file had 75% cited to a page of another CCNL.",
+          "Apprenticeship: the art. 86 quoted was of another CCNL; the HV17 annex was not found; the 100% is kept as a declared residual (assumed).",
+          "The official UNIV text that includes the agreement of 28 February 2014 (OCR of PDF pp. 60, 80) has the same wording of the ferie by rota and of arts. 124-125."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules",
+          "work_rules.absence_rules",
+          "work_rules.sickness_rules",
+          "apprenticeship",
+          "coverage.notes"
         ]
       }
     ]
@@ -2058,7 +2107,33 @@
           "months_until": null,
           "percentage": "1.00"
         }
-      ]
+      ],
+      "provenance": {
+        "status": "assumed",
+        "location": {
+          "source_document": {
+            "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+            "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+            "kind": "altro",
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "published_on": "2013-04-08",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          },
+          "page": "46",
+          "section": "Capo 1 - Apprendistato",
+          "quote": "La specifica disciplina relativa al rapporto di apprendistato, ricompresa negli articoli da 35 a 51, e relativo riordino, costituisce oggetto di specifica articolazione nell’allegato titolato “Riordino della disciplina del rapporto di apprendistato” ai sensi del Testo Unico 167/2011."
+        },
+        "transformation": "100% of the destination level for the whole track: the CCNL leaves arts. 35-51 to an annex no text read holds, so no clause under-grades the apprentice or pays a percentage. 100% is the ceiling D.Lgs. 81/2015 art. 42 c. 5 b allows; the residual is declared: texts not found.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-10T18:18:34Z",
+          "effective_from": "2023-06-01",
+          "verification_status": "unverified",
+          "review_id": "2026-12-10-ai-vigilanza-privata-assiv-hv17-texts"
+        },
+        "note": "Searched: CNEL archive HV17 (four deposits, none the annex), the ASSIV, ANIVP, UNIV and UILTUCS copies of the 2013 text, the renewal of 30 May 2023 and the agreement of 16 February 2024. The transmittal letter of 22 April 2013 promised the annex by 30 June 2013."
+      }
     }
   ],
   "ruleset": {
@@ -2068,7 +2143,7 @@
     "effective_until": null,
     "source": "https://lavoro.gov.it/temi-e-priorita-rapporti-di-lavoro-e-relazioni-industriali/focus/decreto-direttoriale-n.-50-dell8",
     "verification_status": "unverified",
-    "source_hash": "e0a8a67a431f3c410e70691a8e94253db3161ffed79ed1642d422f11e6a87a00",
+    "source_hash": "b152806b4c9f57b87a84fa37770759b5b21512e8f4a928e1a8fb09002ad79cc0",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2416,72 +2491,189 @@
       "daily_divisor_method": "by_26",
       "daily_hours": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-vigilanza-privata-assiv-2023",
-            "title": "CCNL Vigilanza Privata e Servizi Fiduciari ASSIV 2023",
-            "kind": "tabella_retributiva",
-            "url": "https://olympus.uniurb.it/index.php?option=com_content&view=article&id=30121:vigilanza452023&catid=257&Itemid=139"
+            "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+            "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+            "kind": "altro",
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "published_on": "2013-04-08",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
           },
-          "section": "Art. orario di lavoro"
+          "page": "79",
+          "section": "Art. 115 - Paga giornaliera e oraria",
+          "quote": "La quota giornaliera della retribuzione mensile normale e di quella di fatto, agli effetti contrattualmente previsti, si ottiene dividendo convenzionalmente la retribuzione stessa per 26."
         },
+        "transformation": "The daily quota is the monthly pay over 26.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2023-05-04"
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-10T18:18:34Z",
+          "effective_from": "2023-06-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-10T18:18:34Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-10-ai-vigilanza-privata-assiv-hv17-texts"
         }
       }
     },
     "leave_rules": {
-      "default_annual_days": "26",
-      "entitlement_tiers": [
+      "default_annual_days": "25",
+      "rota_annual_days": [
         {
-          "service_months_min": 0,
-          "annual_days": "26"
+          "rota": "5+1",
+          "annual_days": "25",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+                "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+                "kind": "altro",
+                "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+                "published_on": "2013-04-08",
+                "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+              },
+              "page": "60-61",
+              "section": "Art. 85 - Durata delle ferie",
+              "quote": "Il personale ha diritto, per ogni anno di servizio prestato, ad un periodo di ferie pari a: 25 giorni di lavoro quando si applica il sistema 5 + 1 (cinque giorni di lavoro e un giorno di riposo); 23 giorni di lavoro quando si applica il sistema 6 + 1 + 1 (sei giorni di lavoro, il giorno di riposo settimanale ed un giorno di permesso); 22 giorni di lavoro quando si applica il sistema 5 + 2 (amministrativi con orario di lavoro giornaliero di 8 ore in cinque giorni)."
+            },
+            "transformation": "25 days on the 5+1 rota.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-10T18:18:34Z",
+              "effective_from": "2023-06-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-10T18:18:34Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-10-ai-vigilanza-privata-assiv-hv17-texts"
+            }
+          }
+        },
+        {
+          "rota": "6+1+1",
+          "annual_days": "23",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+                "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+                "kind": "altro",
+                "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+                "published_on": "2013-04-08",
+                "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+              },
+              "page": "60-61",
+              "section": "Art. 85 - Durata delle ferie",
+              "quote": "Il personale ha diritto, per ogni anno di servizio prestato, ad un periodo di ferie pari a: 25 giorni di lavoro quando si applica il sistema 5 + 1 (cinque giorni di lavoro e un giorno di riposo); 23 giorni di lavoro quando si applica il sistema 6 + 1 + 1 (sei giorni di lavoro, il giorno di riposo settimanale ed un giorno di permesso); 22 giorni di lavoro quando si applica il sistema 5 + 2 (amministrativi con orario di lavoro giornaliero di 8 ore in cinque giorni)."
+            },
+            "transformation": "23 days on the 6+1+1 rota.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-10T18:18:34Z",
+              "effective_from": "2023-06-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-10T18:18:34Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-10-ai-vigilanza-privata-assiv-hv17-texts"
+            }
+          }
+        },
+        {
+          "rota": "5+2",
+          "annual_days": "22",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+                "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+                "kind": "altro",
+                "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+                "published_on": "2013-04-08",
+                "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+              },
+              "page": "60-61",
+              "section": "Art. 85 - Durata delle ferie",
+              "quote": "Il personale ha diritto, per ogni anno di servizio prestato, ad un periodo di ferie pari a: 25 giorni di lavoro quando si applica il sistema 5 + 1 (cinque giorni di lavoro e un giorno di riposo); 23 giorni di lavoro quando si applica il sistema 6 + 1 + 1 (sei giorni di lavoro, il giorno di riposo settimanale ed un giorno di permesso); 22 giorni di lavoro quando si applica il sistema 5 + 2 (amministrativi con orario di lavoro giornaliero di 8 ore in cinque giorni)."
+            },
+            "transformation": "22 days on the 5+2 rota.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-10T18:18:34Z",
+              "effective_from": "2023-06-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-10T18:18:34Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-10-ai-vigilanza-privata-assiv-hv17-texts"
+            }
+          }
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-vigilanza-privata-assiv-2023",
-            "title": "CCNL Vigilanza Privata e Servizi Fiduciari ASSIV 2023",
-            "kind": "tabella_retributiva",
-            "url": "https://olympus.uniurb.it/index.php?option=com_content&view=article&id=30121:vigilanza452023&catid=257&Itemid=139"
+            "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+            "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+            "kind": "altro",
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "published_on": "2013-04-08",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
           },
-          "section": "Art. ferie"
+          "page": "60-61",
+          "section": "Art. 85 - Durata delle ferie",
+          "quote": "Il personale ha diritto, per ogni anno di servizio prestato, ad un periodo di ferie pari a: 25 giorni di lavoro quando si applica il sistema 5 + 1 (cinque giorni di lavoro e un giorno di riposo); 23 giorni di lavoro quando si applica il sistema 6 + 1 + 1 (sei giorni di lavoro, il giorno di riposo settimanale ed un giorno di permesso); 22 giorni di lavoro quando si applica il sistema 5 + 2 (amministrativi con orario di lavoro giornaliero di 8 ore in cinque giorni)."
         },
+        "transformation": "25 days a year on the 5+1 rota, the default when Employment.rota is not stated; 23 on 6+1+1, 22 on 5+2. The 26 days modelled before came from a page of another CCNL.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2023-05-04"
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-10T18:18:34Z",
+          "effective_from": "2023-06-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-10T18:18:34Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-10-ai-vigilanza-privata-assiv-hv17-texts"
         }
       }
     },
     "sickness_rules": {
-      "carenza_integration_rate": "0.75",
-      "full_pay_integration_rate": "0.75",
+      "carenza_integration_rate": "1",
+      "full_pay_integration_rate": "1",
       "max_duration_days": 240,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-vigilanza-privata-assiv-2023",
-            "title": "CCNL Vigilanza Privata e Servizi Fiduciari ASSIV 2023",
-            "kind": "tabella_retributiva",
-            "url": "https://olympus.uniurb.it/index.php?option=com_content&view=article&id=30121:vigilanza452023&catid=257&Itemid=139"
+            "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+            "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+            "kind": "altro",
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "published_on": "2013-04-08",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
           },
-          "section": "Art. malattia — 75% per 5 eventi morbosi"
+          "page": "83",
+          "section": "Art. 124 - Retribuzione; Art. 125 - Conservazione del posto di lavoro",
+          "quote": "Il lavoratore assente per malattia regolarmente riconosciuta ha diritto alla normale retribuzione netta mensile di cui all’art. 105 per un periodo massimo di 180 giorni, comprensiva dell’indennità di malattia a carico dell’INPS [...] Il lavoratore non in prova, fermo restando quanto disposto dal precedente articolo ha diritto alla conservazione del posto di lavoro per i seguenti periodi: - fino a 240 ( duecentoquaranta) giorni di malattia riferibile a più episodi morbosi, nell’arco di un anno solare;"
         },
+        "transformation": "100% of the pay from the first day (carenza included) for at most 180 days of the episode, a tier at 0 from the seventh month of 30 days; comporto of 240 days of sickness in the calendar year (art. 125), max_duration_days counted over the year.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2023-05-04"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-10T18:18:34Z",
+          "effective_from": "2023-06-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-10T18:18:34Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-10-ai-vigilanza-privata-assiv-hv17-texts"
+        },
+        "note": "Art. 124 pays the 'normale retribuzione netta mensile' with the INPS indemnity included: the INPS share, free of contributions, is grossed up by the worker's INPS rate and the employer tops it up to the gross daily quota, IRPEF left out (maintainer decision of 2026-12-05 on the net basis of sickness pay, sickness_net_basis). The 180 paid days are counted on the episode and the relapses it continues, the comporto of 240 days over the calendar year: the text does not say over which period the 180 days are summed, and the count per episode pays more, maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)."
       },
       "comporto_calendar_year": true,
       "tiers": [
@@ -2489,7 +2681,8 @@
           "month_from": 7,
           "integration_rate": "0"
         }
-      ]
+      ],
+      "net_basis": true
     },
     "insured_absence": {
       "injury": {
@@ -2556,7 +2749,7 @@
             "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
             "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
           },
-          "page": "61",
+          "page": "62",
           "section": "Art. 89",
           "quote": "In caso di coincidenza di una festività nazionale ed infrasettimanale di cui al precedente articolo con il giorno di riposo settimanale di cui alla Legge n. 370/1934 e qualora non si proceda a sostituire la festività con il godimento di un’altra giornata di riposo, spetterà al lavoratore, in aggiunta alla normale retribuzione mensile, un ulteriore importo pari alla quota giornaliera di tale retribuzione"
         },
