@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | — |
-| **Last review** | 2026-12-04 |
+| **Last review** | 2026-12-10 |
 | **Latest salary tranche** | 2028-12-01 |
 
 ## Review history
@@ -67,6 +67,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-04 | claude-opus-5-5 (ai) | Overtime, night, holiday, shift and trasferta of artt. 12, 13, 18, 19, 30 of the signed stesura 2020 (CNEL 138012), read on the page images; the renewals of 2023 and 2025 leave these articles unchanged. | corrected | The overtime bands came from a consulting site and paid 25% up to the 56th hour; art. 12 c. 4 pays 25% for the 49th hour only and 35% after, and sets night, holiday and shift rates the file lacked.<br>The hourly base is the monthly pay of art. 19 c. 1 (minimo, scatti, superminimi) over 173 (art. 18). |
 | 2026-12-04 | claude-opus-5-5 (ai) | Fixed amount per night shift of art. 12 c. 5 and art. 13 c. 2 of the signed stesura 2020 (CNEL 138012), read on the page image; the 2023 and 2025 renewals leave it unchanged. | corrected | The fixed amount per night shift was an open limitation; it is now an added band by level. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Apprenticeship classification and pay of art. 2 par. A of the signed stesura 2020 (CNEL 138012). | corrected | The file moved every apprentice 2 then 1 level below at 12 and 24 months, from a consulting site; art. 2 c. 8 leaves the level to the contract within two levels below, with a forced move to H after 12 months for the destinations H and G. |
+| 2026-12-10 | claude-opus-5-5 (ai) | The weekly hour thresholds of the overtime bands (total hours already worked in the week, OvertimeEvent.weekly_hours_before) against the signed text. | corrected | Art. 12 c. 4 (pp. 37-38): 'dalla 41a alla 48a ora settimanale 18% per la 49a ora 25% per le ore successive 35%', the same tiers for night overtime (A and B) and 'festivo e domenicale dalla 41a alla 48a ora settimanale 50% per le ore successive 70%'. The thresholds were 8 and 9 (overtime hours) where the engine reads total weekly hours already worked: now 48 for the 49th hour and the holiday second tier, 49 for the hours after. |
 
 ## Salary table
 

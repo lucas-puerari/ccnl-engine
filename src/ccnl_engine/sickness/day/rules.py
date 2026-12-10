@@ -33,7 +33,7 @@ from ccnl_engine.sickness.agricultural import rules as agricultural
 from ccnl_engine.sickness.day.annual import InpsDays, daily_share, take
 from ccnl_engine.sickness.day.condition import day_conditions
 from ccnl_engine.sickness.day.previous import used_before
-from ccnl_engine.sickness.day.recognition import recognised_share
+from ccnl_engine.sickness.day.recognition import recognised_share, unrecognised
 from ccnl_engine.sickness.holiday.rules import gross_holiday_boundary
 from ccnl_engine.sickness.window.rules import window_start
 
@@ -236,6 +236,8 @@ def _walk(
     if required is not None and stated is not None and stated < required:
         rules = replace(rules, inps_cover=False)
     rules = recognised_share(rules, episode)
+    if rules.inps_denied:
+        inps = inps.apart(episode.episode_id)
     stays = episode.hospital_stays or ()
     first, last = span
     for step in range((last - first).days + 1):
@@ -257,7 +259,7 @@ def _walk(
         stay = any(start <= day <= end for start, end in stays)
         treated = (treatment, limit)
         kind = _classify(index, day, rules, inps, treated, extra, hospital=stay)
-        yield day, index, kind
+        yield day, index, unrecognised(kind) if rules.inps_denied else kind
 
 
 def classify_days(
