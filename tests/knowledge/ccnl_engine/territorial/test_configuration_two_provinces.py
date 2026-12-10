@@ -1,0 +1,204 @@
+"""One Edilizia ANCE operaio in two provinces: same national pay, own tables.
+
+Operaio of level 2 hired on 1 March 2026, 168 ordinary hours and 21 days of
+presence in March, no paid holiday.  The national part is the same in every
+province: minimo 1,307.31 for 173 hours, paid for 168 (1,307.31 x 168 /
+173 = 1,269.53), contingenza 501.50, EDR 10.03.  The province adds its own
+elements (amounts of the Cassa Edile tables in force from 1 March 2026):
+
+- Milano (paghe dal 1 marzo 2026 p. 1): ITS 1.35 and EVR 0.29 an hour,
+  mensa 10.00 and trasporto 4.82 a day of presence;
+- Alessandria (tabelle operai dal 1 marzo 2026): ITS 1.35, mensa 0.45 and
+  EVR 0.27 an hour.
+
+The percentages of the CCNL (riposi annui 4.95%, Cassa Edile ferie and
+gratifica 18.5%) apply to minimo, contingenza and ITS, and in Alessandria
+to the mensa as well, which its table puts in that base; the EVR, the EDR
+and the Milano mensa and trasporto are in none of them.
+"""
+
+from __future__ import annotations
+
+from dataclasses import replace
+from datetime import date
+from decimal import ROUND_HALF_UP, Decimal
+
+import pytest
+
+from ccnl_engine import Employment, PayrollEngine, PeriodResult
+from ccnl_engine.inputs import (
+    ContributableHours,
+    ContributionHistory,
+    EmploymentPeriod,
+    EmploymentSector,
+    NoPensionFund,
+    PaidHolidayDays,
+    Permanent,
+    WeeklyHours,
+    WorkerCategory,
+)
+from ccnl_engine.results import BlockerCode
+from tests.knowledge.ccnl_engine.builders_configuration import (
+    RESIDENT_ALGHERO,
+    period,
+)
+from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+
+_ENGINE = PayrollEngine.bundled()
+_D = Decimal
+_HOURS = _D(168)
+_DAYS = 21
+_RUN = "2026-03-regular"
+_OPERAIO = Employment(
+    ccnl_id="edilizia-ance",
+    level_code="2",
+    category=WorkerCategory.OPERAIO,
+    seniority=new_hire(),
+    employment_period=EmploymentPeriod(date(2026, 3, 1)),
+    weekly_hours=WeeklyHours(_D(40)),
+    full_time_weekly_hours=WeeklyHours(_D(40)),
+    contribution_history=ContributionHistory(date(2005, 3, 1)),
+    sector=EmploymentSector.PRIVATE,
+    roles=frozenset(),
+    tfr_treasury_fund=False,
+    contract_type=Permanent(),
+    pension_fund=NoPensionFund(),
+)
+_NATIONAL = {
+    "base_salary": _D("1269.53"),
+    "allowance_CONTINGENZA": _D("501.50"),
+    "allowance_EDR": _D("10.03"),
+}
+
+
+def _cent(amount: Decimal) -> Decimal:
+    return amount.quantize(_D("0.01"), rounding=ROUND_HALF_UP)
+
+
+def _march(province: str | None) -> PeriodResult:
+    facts = replace(
+        RESIDENT_ALGHERO,
+        ordinary_hours_worked=ContributableHours(_HOURS),
+        presence_days=_DAYS,
+        paid_holiday_days=PaidHolidayDays(0),
+        work_province=province,
+    )
+    return _ENGINE.calculate_period(period(_OPERAIO, 3, facts=facts))
+
+
+def _provincial(province: str) -> dict[str, Decimal]:
+    if province == "IT-MI":
+        return {
+            "allowance_its": _cent(_D("1.35") * _HOURS),
+            "allowance_evr": _cent(_D("0.29") * _HOURS),
+            "allowance_mensa": _D("10.00") * _DAYS,
+            "allowance_trasporto": _cent(_D("4.82") * _DAYS),
+        }
+    return {
+        "allowance_its": _cent(_D("1.35") * _HOURS),
+        "allowance_mensa": _cent(_D("0.45") * _HOURS),
+        "allowance_evr": _cent(_D("0.27") * _HOURS),
+    }
+
+
+def _percentage_base(province: str) -> Decimal:
+    own = _provincial(province)
+    base = _NATIONAL["base_salary"] + _NATIONAL["allowance_CONTINGENZA"]
+    base += own["allowance_its"]
+    return base + (own["allowance_mensa"] if province == "IT-AL" else _D(0))
+
+
+@pytest.mark.parametrize("province", ["IT-MI", "IT-AL"])
+def test_the_national_part_is_the_same_in_both_provinces(province: str) -> None:
+    """Minimo for 168 of 173 hours, contingenza and EDR do not move."""
+    items = {
+        i.item_id.removesuffix(f"_{_RUN}"): i.amount for i in _march(province).pay_items
+    }
+
+    assert _cent(_D("1307.31") * _HOURS / 173) == _NATIONAL["base_salary"]
+    assert {k: items[k] for k in _NATIONAL} == _NATIONAL
+
+
+@pytest.mark.parametrize("province", ["IT-MI", "IT-AL"])
+def test_each_province_pays_its_own_elements(province: str) -> None:
+    """Milano adds trasporto and a daily mensa; Alessandria an hourly mensa."""
+    items = {
+        i.item_id.removesuffix(f"_{_RUN}"): i.amount for i in _march(province).pay_items
+    }
+    own = _provincial(province)
+
+    assert {k: items.get(k) for k in own} == own
+    assert ("allowance_trasporto" in items) is (province == "IT-MI")
+
+
+@pytest.mark.parametrize(
+    ("province", "gross"), [("IT-MI", _D("2836.29")), ("IT-AL", _D("2615.03"))]
+)
+def test_the_gross_is_the_national_part_the_province_and_its_percentages(
+    province: str, gross: Decimal
+) -> None:
+    """Milano: base 1,997.83, riposi 98.89, Cassa 369.60, gross 2,836.29.
+
+    Alessandria: base 2,073.43 (the mensa joins it), riposi 102.63, Cassa
+    383.58, gross 2,615.03.
+    """
+    result = _march(province)
+    items = {i.item_id.removesuffix(f"_{_RUN}"): i.amount for i in result.pay_items}
+    base = _percentage_base(province)
+    riposi = _cent(base * _D("0.0495"))
+    cassa = _cent(base * _D("0.185"))
+
+    assert (items["riposi_annui"], items["cassa_edile"]) == (riposi, cassa)
+    expected = sum(_NATIONAL.values(), _D(0)) + sum(
+        _provincial(province).values(), _D(0)
+    )
+    assert expected + riposi + cassa == gross
+    assert result.period_gross == gross
+    assert result.blockers == ()
+
+
+def test_the_two_provinces_differ_only_by_their_tables() -> None:
+    """2,836.29 - 2,615.03 = 221.26: elements and percentages of each table."""
+    milano, alessandria = _march("IT-MI"), _march("IT-AL")
+
+    def own(province: str) -> Decimal:
+        base = _percentage_base(province)
+        return (
+            sum(_provincial(province).values(), _D(0))
+            + _cent(base * _D("0.0495"))
+            + _cent(base * _D("0.185"))
+        )
+
+    assert milano.period_gross - alessandria.period_gross == own("IT-MI") - own("IT-AL")
+
+
+def test_without_the_work_province_the_provincial_elements_block() -> None:
+    """Only the national part is paid and a missing fact names the province."""
+    result = _march(None)
+
+    assert result.period_gross == (
+        _NATIONAL["base_salary"]
+        + _NATIONAL["allowance_CONTINGENZA"]
+        + _NATIONAL["allowance_EDR"]
+        + _cent(
+            (_NATIONAL["base_salary"] + _NATIONAL["allowance_CONTINGENZA"])
+            * _D("0.0495")
+        )
+        + _cent(
+            (_NATIONAL["base_salary"] + _NATIONAL["allowance_CONTINGENZA"])
+            * _D("0.185")
+        )
+    )
+    assert (BlockerCode.MISSING_FACT, "territorial_supplement", "work_province") in {
+        (b.code, b.feature, b.detail) for b in result.blockers
+    }
+
+
+def test_a_province_without_a_table_blocks() -> None:
+    """Aosta has no table in the bundle: its elements and funds are left out."""
+    result = _march("IT-AO")
+
+    assert not result.is_payable
+    assert ("territorial_table_missing", "territorial_supplement") in {
+        (i.code, i.capability) for i in result.issues if i.blocks
+    }

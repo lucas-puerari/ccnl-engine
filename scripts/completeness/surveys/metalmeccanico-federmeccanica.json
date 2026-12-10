@@ -1,0 +1,24 @@
+{
+  "ccnl_id": "metalmeccanico-federmeccanica",
+  "texts": [
+    {
+      "url": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
+      "sha256": "37152685c30627ee755fa5593faee689db76fa42a70b87f30661e9561f40f4ec",
+      "version": "Renewal agreement, 22 November 2025",
+      "signed_on": "2025-11-22"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "overtime",
+      "variant": "exempt_quota",
+      "clause": "Art. 7, signed renewal, p. 35: 8% exempt-quota overtime supplement",
+      "requirement_ids": [
+        "overtime_exempt_quota"
+      ]
+    }
+  ],
+  "exclusions": [],
+  "perimeter_verified": false,
+  "perimeter_reason": ""
+}

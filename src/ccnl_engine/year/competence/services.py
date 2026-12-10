@@ -63,9 +63,13 @@ def calculate_competence_year(
     not computed: it is listed in ``uncovered_runs`` with its
     :class:`~ccnl_engine.errors.MissingRuleError`, adds a
     ``run_not_computed`` blocker, and the other runs are computed on a
-    withholding schedule without it.  The extra months still accrue over
-    the employed months the year left out, since the worker was employed
-    in them.  ``ContractSummary.validity`` tells the dates in advance.
+    withholding schedule without it.  It has no balances: the runs after
+    it and the conguaglio of its year have a ``missing_fact opening_state``
+    blocker, and the closing states keep it in
+    :attr:`~ccnl_engine.balance.models.PeriodState.uncomputed_runs`.  The
+    extra months still accrue over the employed months the year left out,
+    since the worker was employed in them.  ``ContractSummary.validity``
+    tells the dates in advance.
 
     Each run is paid on its date in the plan, which sets its tax year.  The
     runs paid in the competence year are computed on the schedule of the

@@ -19,6 +19,7 @@ from enum import StrEnum
 from typing import TYPE_CHECKING
 
 from ccnl_engine.decision.fact.models import PUBLIC_FACTS
+from ccnl_engine.limitation.types import ALL_TOTALS, ResultTotal
 from ccnl_engine.types import FrozenDict
 
 if TYPE_CHECKING:
@@ -161,12 +162,15 @@ class CalculationIssue:
             CCNL whose territorial tables cover some provinces only: an
             omission the caller can see, not one that stops the payroll).
             A notice is at most provisional.
+        totals: The totals of the result the issue leaves unreliable: both
+            unless the amount it concerns sits in one only (the INAIL
+            premium, an employer cost, leaves the net pay alone).
 
     Raises:
         ValueError: When ``code`` is not lower snake case, ``fact`` is not
             one of :data:`PUBLIC_FACTS`, ``message`` is empty, an issue
-            without ``fact`` has no ``cause`` or the cause ``fact``, or a
-            notice is incomplete or rejected.
+            without ``fact`` has no ``cause`` or the cause ``fact``, a
+            notice is incomplete or rejected, or ``totals`` is empty.
     """
 
     code: str
@@ -177,10 +181,14 @@ class CalculationIssue:
     capability: str | None = None
     cause: IssueCause | None = None
     blocks: bool = True
+    totals: frozenset[ResultTotal] = ALL_TOTALS
 
     def __post_init__(self) -> None:  # noqa: D105
         _require_code(self.code, "code")
         _require_text(self.message, "message")
+        if not self.totals:
+            msg = f"issue {self.code!r} must leave at least one total unreliable"
+            raise ValueError(msg)
         if not self.blocks and self.status.severity > _NOTICE_SEVERITY:
             msg = f"notice {self.code!r} must be final or provisional"
             raise ValueError(msg)

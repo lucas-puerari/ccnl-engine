@@ -1,5 +1,19 @@
 {
   "schema_version": 1,
   "ccnl_id": "metalmeccanico-federmeccanica",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "overtime_exempt_quota",
+      "institute": "overtime",
+      "variant": "exempt_quota",
+      "source": {
+        "document_id": "uilm-federmeccanica-ipotesi-2025-11-22",
+        "section": "Art. 7, p. 35"
+      },
+      "discriminant": "OvertimeEvent.exempt_quota_hours_before and in_periodic_shift",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the exempt-quota supplement against an exact scenario for each applicable threshold."
+    }
+  ]
 }

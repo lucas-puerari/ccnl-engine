@@ -30,6 +30,7 @@ from ccnl_engine.inputs import (
     ContributableHours,
     EmploymentPeriod,
     FamilyComposition,
+    InailCoverage,
     NaspiCase,
     NoPensionFund,
     Permanent,
@@ -49,7 +50,11 @@ from tests.knowledge.ccnl_engine.balance.builders import (
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 
 _ENGINE = PayrollEngine.bundled()
-_EMPLOYER = EmployerProfile(provincial_pay_element=False, headcount=Headcount(50))
+_EMPLOYER = EmployerProfile(
+    inail_rate=InailCoverage.NOT_APPLICABLE,
+    provincial_pay_element=False,
+    headcount=Headcount(50),
+)
 _METALMECCANICO = "metalmeccanico-federmeccanica"
 _POSTAL_FISE = "servizi-postali-appalto-fise"
 _MILAN_NO_DEPENDANT = PeriodFacts(
@@ -358,7 +363,9 @@ def test_household_employer_needs_no_residence() -> None:
                 pension_fund=NoPensionFund(),
             ),
             employer=EmployerProfile(
-                provincial_pay_element=False, headcount=Headcount(1)
+                inail_rate=InailCoverage.NOT_APPLICABLE,
+                provincial_pay_element=False,
+                headcount=Headcount(1),
             ),
             facts=PeriodFacts(contributable_hours=ContributableHours(Decimal(108))),
         )
@@ -384,7 +391,9 @@ def test_each_missing_fact_is_one_blocker_naming_its_field() -> None:
                 level_code="4",
                 contract_type=Permanent(),
             ),
-            employer=EmployerProfile(headcount=Headcount(50)),
+            employer=EmployerProfile(
+                inail_rate=InailCoverage.NOT_APPLICABLE, headcount=Headcount(50)
+            ),
             facts=PeriodFacts(regione="IT-25", comune_belfiore="F205"),
         )
     )

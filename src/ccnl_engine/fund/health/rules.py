@@ -25,6 +25,7 @@ if TYPE_CHECKING:
 
 __all__ = [
     "PARTIAL_YEAR_VARIANT",
+    "cassa_edile_inps_delta",
     "event_cassa_share",
     "excluded",
     "fund_rate_base",
@@ -39,6 +40,30 @@ _ENROLMENT_DAY = 10
 #: Variant of the CCNL limitation on a yearly fund in a year served in part.
 PARTIAL_YEAR_VARIANT = "health_fund_partial_year"
 _Funds = tuple["ContractualFund", ...]
+
+
+def cassa_edile_inps_delta(
+    employer: Decimal, employee: Decimal, share: Decimal
+) -> Decimal:
+    """Return how the sums paid to a Cassa Edile move the INPS base.
+
+    L. 153/1969 art. 12 c. 6 subjects "le somme a carico del datore di
+    lavoro e del lavoratore versate alle predette casse ad altro titolo" to
+    contributions on ``share`` (15%) of their amount: the worker share,
+    withheld from a pay already in the base in full, leaves it and comes
+    back at the share, as the employer share enters at it (the special rule
+    of the Casse edili, not c. 4 lett. f, which keeps a worker share to a
+    fund in the base in full).  A sum outside the share (``share`` zero: no
+    Cassa Edile, a line its Cassa leaves out, the quote di adesione
+    contrattuale) leaves the base as it is, the worker share in full.
+
+    Returns:
+        ``(employer + employee) * share - employee`` when ``share`` is
+        positive, else zero; unrounded.
+    """
+    if share <= 0:
+        return Decimal(0)
+    return (employer + employee) * share - employee
 
 
 def event_cassa_share(ctx: RunContext) -> Decimal:

@@ -14,6 +14,7 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "advances_taxable": "TfrFundBalance.advances_taxable",
     "net_income_biennio": "PriorYearTaxFacts.net_income_biennio",
     "agricultural_zone": "EmployerProfile.agricultural_zone",
+    "inail_rate": "EmployerProfile.inail_rate",
     "agreement_signed_on": "BonusEvent.agreement_signed_on",
     "allocation_pct": "Dependent.allocation_pct",
     "category": "Employment.category",

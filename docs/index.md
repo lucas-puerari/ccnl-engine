@@ -48,8 +48,10 @@ Every result carries three verifiability layers:
 
 1. **Provenance**: each rule links to its primary source document (CCNL article,
    INPS circular, tax schedule) with a URL, section, and verification status.
-2. **Versioning**: `result.bundle_version` records the knowledge-base version,
-   so any figure can be reproduced after a CCNL renewal by pinning the package.
+2. **Versioning**: `result.bundle_version` records the knowledge-base version
+   and `ccnl_engine.engine_version` the code; a figure is reproduced by
+   running its stored request on the release that wrote it (see
+   [Upgrades](engine/integration.md#upgrades)).
 3. **Assurance and decisions**: `result.is_payable` says whether the amounts
    can be paid as computed and `result.blockers` why not (an issue, a missing
    fact, a capability not computed, a rule without a located source, a
@@ -88,7 +90,10 @@ walkthrough.
 - Fixed-term contracts (NASpI *addizionale*)
 - Domestic work (flat per-hour contributions, non-withholding employer)
 
-Second-level (territorial and company) allowances are not an engine input.
+Second-level elements of the employer's own company or territorial
+agreement are a caller input: `EmployerProfile.second_level_elements` (see
+[Second level](engine/second-level.md)). The provincial tables a CCNL
+bundles are read from `PeriodFacts.work_province`.
 
 What each contract computes, and its limits, is in the
 [capability matrix](contracts/capability-matrix.md).

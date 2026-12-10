@@ -18,8 +18,11 @@ own answer: `is_net_pay_payable` (no blocker touches the net pay) and
 `is_employer_cost_complete` (no blocker touches the employer cost). An open
 limitation on an amount only the employer owes, such as the mètaSalute
 health fund of the Metalmeccanico CCNL, leaves the employer cost short and
-the net pay payable. `period_employer_cost` never includes the INAIL premium,
-which rests on the tariff rate of the employer, nor IRAP.
+the net pay payable. `period_employer_cost` includes the INAIL premium on
+the rate of the employer's position (`EmployerProfile.inail_rate`); without
+a rate, and unless the employer states `InailCoverage.NOT_APPLICABLE`, it
+leaves the premium out with a `missing_fact` `inail_rate` blocker on the
+employer cost only. It never includes IRAP.
 
 The assurance axes:
 
@@ -49,6 +52,10 @@ raises the notice `work_province_unknown` when `PeriodFacts.work_province` is
 not stated: the run is paid without the territorial elements, and the
 omission stays visible. A family with a table in every province (edilizia)
 raises the same code as a blocking incomplete issue.
+
+A blocking issue names the `totals` it leaves unreliable, and its blocker
+carries them: both by default, the employer cost only for the
+`inail_rate_unknown` issue of an unstated INAIL rate.
 
 The year result combines the assurance of its runs (each axis the worst,
 rulesets, blockers and limitations each once; payable only when every run is) and lists

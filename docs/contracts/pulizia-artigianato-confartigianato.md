@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-12-17 |
-| **Last review** | 2026-12-07 |
+| **Last review** | 2026-12-10 |
 | **Latest salary tranche** | 2029-12-01 |
 
 ## Review history
@@ -78,6 +78,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | Night, holiday, Sunday, rest-day and shift supplements against the signed text. | corrected | The file had no supplement band. |
 | 2026-12-05 | claude-opus-5-5 (ai) | The INPS rates of the artigianato employees against the INPS tables of 2007 and 2013 and circ. 70/2023. | corrected | The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json). |
 | 2026-12-07 | claude-opus-5-5 (ai) | Arts. 20-22, 34, 35, 37-39 and 62 and the normativa quadri of the CCNL 2014, art. 35 and 37 of the accordo 2022 and the tables of the renewal 2025, read on the cited PDFs by sha256. | corrected | The tabellare of 2022-2024 of every level: level 5 as printed, the others reparametrised on the signed endpoints of 1 March 2017 and 31 December 2025 (levels 3 and 3S move by one cent).<br>The indennità speciale of art. 37 is owed to every level and was not paid: added (IND_SPECIALE).<br>Art. 62 cash handling (3%) and collection (5%) added as role allowances.<br>Overtime and ordinary night and holiday premiums are on the hourly tabellare (art. 22); seniority, quadri allowance and daily quota re-sourced on the signed 2014 text. |
+| 2026-12-10 | claude-opus-5-5 (ai) | Art. 44 (signed scan of 18 September 2014, p. 26, OCR): the 180 days of integration over the calendar year. | corrected | The integration stopped at day 181 of each illness (tier from month 7 at 0); art. 44: 'Le integrazioni di cui sopra saranno corrisposte per la durata massima di 180 giorni nell'anno solare (1° gennaio — 31 dicembre)'. Now integration_year_days 180: the sick days of every illness of the calendar year are summed, and an illness that crosses 1 January is integrated again in the new year.<br>Comporto unchanged: 274 days of one illness, 304 within 24 months. |
 
 ## Salary table
 

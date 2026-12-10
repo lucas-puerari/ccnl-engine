@@ -134,12 +134,18 @@ agrees with the amounts.
 - It files nothing: no F24, UniEmens or Certificazione Unica.
 - Second-level (company or territorial) agreements are not bundled: their
   monthly elements are a caller input (`SecondLevelElement`), not data.
-- Not computed: the INAIL premium, contribution exemptions and hiring
-  incentives, contractual una tantum, personal
-  withholdings (garnishments, salary-backed loans), the conguaglio of a
-  730 or of other withholding agents, and Art. 15 TUIR deductions.
-  Supplementary health and bilateral funds are computed for the CCNLs whose
-  data model them (`parameters.health_funds`), not yet for the others. The
+- The INAIL premium is computed on the rate the employer states
+  (`EmployerProfile.inail_rate`); without it the employer cost is
+  incomplete and blocked, the net pay is not.
+- Computed only when the request states the fact: the modelled
+  contribution exemptions, the una tantum a CCNL's data carry, personal
+  withholdings, the 730-4 settlement, income from other withholding agents
+  and the Art. 15 TUIR medical expenses and letter f) premiums at the
+  conguaglio (see [What the engine computes on a stated fact](https://lucas-puerari.github.io/ccnl-engine/docs/trust/perimeter/#what-the-engine-computes-on-a-stated-fact)).
+- Not computed: other hiring incentives, supplementary health and
+  bilateral funds of the CCNLs whose data do not model them, una tantum
+  the data do not carry, other Art. 15 charges, and the rounding of the
+  net to the euro. The
   [capability matrix](https://lucas-puerari.github.io/ccnl-engine/docs/contracts/capability-matrix/)
   lists every gap.
 - It does not guess facts: an unstated fact that changes an amount blocks

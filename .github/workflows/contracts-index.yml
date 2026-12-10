@@ -9,6 +9,9 @@ on:
       - "scripts/documentation/coverage_matrix/generate.py"
       - "docs/contracts/index.md"
       - "scripts/completeness/report.py"
+      - "scripts/completeness/survey.py"
+      - "scripts/completeness/surveys/**"
+      - "scripts/completeness/survey-baseline.json"
       - "scripts/census/generate.py"
       - "docs/trust/completeness.md"
 

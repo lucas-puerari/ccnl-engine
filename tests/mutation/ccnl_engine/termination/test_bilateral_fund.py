@@ -1,9 +1,11 @@
 """A bilateral fund event in the INPS base: the Cassa Edile share of the CCNL.
 
 10.00 of the worker and 30.33 of the employer: at 15% (L. 153/1969 art. 12
-c. 6) 6.0495, 6.05 to the cent; without a share, nothing.  An event stated
-out of the share (the quote di adesione contrattuale) adds nothing at any
-share, its amounts still posted.
+c. 6) 6.0495 enters the base and the worker's 10.00, withheld from a pay
+already in it, leaves it: -3.9505, -3.95 to the cent; without a share,
+nothing.  An event stated out of the share (the quote di adesione
+contrattuale) moves nothing at any share, its amounts still posted, the
+worker's in the base in full.
 """
 
 from __future__ import annotations
@@ -57,10 +59,10 @@ def test_no_share_puts_nothing_in_the_base() -> None:
 
 @pytest.mark.parametrize(
     ("share", "base"),
-    [("0.15", "6.05"), ("1", "40.33"), ("0", "0")],
+    [("0.15", "-3.95"), ("1", "30.33"), ("0.5", "10.17"), ("0", "0")],
 )
 def test_the_share_of_both_amounts_joins_the_base(share: str, base: str) -> None:
-    """The share of the worker and employer amounts, to the cent."""
+    """The share of both amounts less the worker amount, to the cent."""
     assert _inps_base(Decimal(share)) == Decimal(base)
 
 
