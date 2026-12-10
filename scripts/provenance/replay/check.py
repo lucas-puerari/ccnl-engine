@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import json
 from datetime import date
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Final
 
@@ -65,6 +66,7 @@ INPUT_KEYS: Final = frozenset({
     "year",
     "month",
     "headcount",
+    "inail_rate",
     "contract_type",
     "category",
     "public_life_insurance",
@@ -158,6 +160,11 @@ def _typed_inputs_errors(inputs: Mapping[str, object]) -> Iterator[str]:
         _iso_date(inputs["current_year_employment_only_on"]) is None
     ):
         yield "'current_year_employment_only_on' must be an ISO date"
+    if "inail_rate" in inputs and not _valid_inail_rate(inputs["inail_rate"]):
+        yield (
+            "'inail_rate' must be a non-negative decimal per mille "
+            "string or 'not_applicable'"
+        )
     yield from _events_errors(inputs.get("events", []))
     fund = inputs.get("pension_fund", "none")
     if fund != "none" and not (
@@ -166,6 +173,23 @@ def _typed_inputs_errors(inputs: Mapping[str, object]) -> Iterator[str]:
     ):
         yield "'pension_fund' is \"none\" or states " + ", ".join(sorted(_FUND_FIELDS))
     yield from _payable_facts_errors(inputs)
+
+
+def _valid_inail_rate(rate: object) -> bool:
+    """Check an explicit, replayable employer INAIL position.
+
+    Returns:
+        Whether the position states a valid rate or exemption.
+    """
+    if rate == "not_applicable":
+        return True
+    if not isinstance(rate, str):
+        return False
+    try:
+        number = Decimal(rate)
+    except InvalidOperation:
+        return False
+    return number.is_finite() and number >= 0
 
 
 #: Keys of a TFR fund balance at 31 December of the year before.

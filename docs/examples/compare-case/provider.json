@@ -1,0 +1,15 @@
+{
+  "label": "Illustrative provider values (not an actual provider output)",
+  "basis": "Engine output for request.json plus illustrative deltas; no independent validation.",
+  "tolerance": "0.01",
+  "totals": {
+    "base_salary": "2041.99",
+    "gross": "2052.35",
+    "net": "1707.41"
+  },
+  "decision_capabilities": {
+    "base_salary": "base_salary",
+    "gross": "base_salary",
+    "net": "irpef"
+  }
+}

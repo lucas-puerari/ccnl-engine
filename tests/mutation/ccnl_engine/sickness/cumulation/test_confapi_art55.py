@@ -32,10 +32,8 @@ from ccnl_engine.sickness.cumulation.rules import CumulativeTreatment, SicknessW
 from ccnl_engine.sickness.models import SicknessEpisode
 
 if TYPE_CHECKING:
-    from ccnl_engine.sickness.integration.models import (
-        SicknessCumulation,
-        SicknessRules,
-    )
+    from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
+    from ccnl_engine.sickness.integration.models import SicknessRules
 
 _START = date(2026, 7, 1)
 _HALF = Decimal("0.5")

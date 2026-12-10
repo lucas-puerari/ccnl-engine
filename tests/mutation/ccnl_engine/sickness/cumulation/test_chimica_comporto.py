@@ -24,7 +24,7 @@ from ccnl_engine.sickness.cumulation.events import continuous_events
 from ccnl_engine.sickness.cumulation.extended import disability_unknown
 from ccnl_engine.sickness.cumulation.rules import CumulativeTreatment
 from ccnl_engine.sickness.cumulation.worker import SicknessWorker
-from ccnl_engine.sickness.integration.models import SicknessCumulation
+from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
 from ccnl_engine.sickness.models import SicknessEpisode
 
 if TYPE_CHECKING:

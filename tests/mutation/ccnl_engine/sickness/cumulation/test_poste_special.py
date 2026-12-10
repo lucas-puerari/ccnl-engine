@@ -17,10 +17,8 @@ from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.sickness.cumulation.results import cumulation_report
 from ccnl_engine.sickness.cumulation.rules import CumulativeTreatment
 from ccnl_engine.sickness.integration.band.models import SicknessSeniorityBand
-from ccnl_engine.sickness.integration.models import (
-    SicknessCumulation,
-    SicknessRules,
-)
+from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
+from ccnl_engine.sickness.integration.models import SicknessRules
 from ccnl_engine.sickness.models import SeriousIllnessKind, SicknessEpisode
 
 _START = date(2025, 1, 1)
