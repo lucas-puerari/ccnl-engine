@@ -91,6 +91,10 @@
       {
         "kind": "info",
         "text": "APPRENTICESHIP PERCENTAGE (accordo apprendistato 17 luglio 2012, Confindustria Ceramica, art. 7, PDF p. 7): 'Il trattamento retributivo dell’apprendista [...] viene fissato nella misura del 95% del livello salariale (minimo di categoria più indennità di posizione organizzativa)': the percentage applies to the minimum and to the IPO (apprenticeship_pct_relevant)."
+      },
+      {
+        "kind": "info",
+        "text": "ANNUAL HOURS PREMIUM (art. 21 as amended by the renewal of 22 July 2024, p. 4, https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027.pdf, sha256 b3ba1b4418666d8e2dfb9e98787a93006734fb1b887feba2159f0058cdb5593d): at the end of each calendar year, or at the termination, 'un importo pari al 30% della retribuzione relativa alle sole prime 120 ore prestate oltre il limite globale annuo convenzionalmente stabilito in 2024 ore (2530 per i lavoratori discontinui di cui all'art. 22)', the 2024 hours counting ferie, holidays on working days, paid assemblies and union permits, bereavement, the rest days and annual reduction of art. 35, blood and marrow donation, the birth permits of art. 39 and the conto ore permits. Art. 21 c. 32: the 2024 hours and the 120 are reproportioned for a hire, a termination or a zero-hour CIG within the year; the special part of the ex-chimici workers (PDF p. 99) reads 2,429 for the discontinui, the renewal 2,530. Not computed: the engine keeps no annual count of the hours worked and credited. The caller pays it as a BonusEvent (kind 'bonus') of December or of the termination month: 30% x the hourly pay x min(120, hours over the limit); ordinary IRPEF and INPS, out of the TFR base, which art. 67 (PDF p. 83) limits to the elements it lists."
       }
     ]
   },
@@ -3937,21 +3941,30 @@
           "valid_until": null,
           "value": "13",
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ceramica.pdf",
-                "title": "Art. 45 – Tredicesima mensilità (art. 44 – gratifica feriale)",
-                "kind": "associazione",
+                "document_id": "cnel-accordi-68",
+                "title": "CCNL ceramica sanitaria, stoviglieria, testo depositato al CNEL (2014)",
+                "kind": "cnel",
                 "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
                 "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
               },
               "page": "64",
-              "section": "Art. 45 – Tredicesima mensilità (art. 44 – gratifica feriale)",
-              "quote": "In occasione della ricorrenza del S, Natale, l'azienda corrisponderà ai lavoratori una tredicesima\nmensilità di importo pari alla retribuzione di fatto. Per i cottimisti si farà riferimento al guadagno medio\ndegli ultimi 3 mesi"
+              "section": "Art. 45 - Tredicesima mensilità",
+              "quote": "In occasione della ricorrenza del S. Natale, l'azienda corrisponderà ai lavoratori una tredicesima mensilità di importo pari alla retribuzione di fatto."
             },
-            "transformation": "13 monthly pays: twelve and the additional months the article sets.",
-            "note": "Scanned PDF: the quote is read from the OCR of the page."
+            "transformation": "Scanned PDF: read on the page image. Thirteen monthly payments: the tredicesima of art. 45. The gratifica feriale of art. 44 (12% of minimo and IPO in July) is not a fourteenth month: parameters.holiday_bonus pays it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-10T18:18:00Z",
+              "effective_from": "2014-03-18",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-10T18:18:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-10-ai-ceramica-sanitaria-stoviglieria-confindustria-gratifica-feriale"
+            }
           }
         }
       ]
@@ -4137,6 +4150,39 @@
           "review_id": "2026-11-28-ai-ceramica-sanitaria-stoviglieria-confindustria-supplements"
         }
       }
+    },
+    "holiday_bonus": {
+      "rate": "0.12",
+      "base_allowances": [
+        "IPO"
+      ],
+      "payment_month": 7,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-accordi-68",
+            "title": "CCNL ceramica sanitaria, stoviglieria, testo depositato al CNEL (2014)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+            "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
+          },
+          "page": "64",
+          "section": "Art. 44 - Gratifica feriale",
+          "quote": "Nel corso del mese di luglio sarà corrisposta ai lavoratori una gratifica feriale nella misura del 12% del totale di minimo contrattuale e IPO"
+        },
+        "transformation": "Scanned PDF: read on the page image. Art. 44: in July 12% of the minimo and the IPO (base_allowances IPO; the scatti and the individual elements stay out), paid by the regular July run for the year from 1 July to 30 June; a worker hired or leaving within that year is paid the twelfths of the months of service, a fraction over 15 days counting whole (parameters.accrual_rule, the wording of art. 45), the run of the termination month paying those since the last 1 July. Art. 44 c. 3 keeps the twelfths of sickness, maternity and injury whole. Approximation: the run counts as suspended only the absences stated on it with suspends_accrual (the termination month's own); the July run does not see an unpaid leave of the earlier months of the window, which the state does not record, and pays those months. Part time: on the part-time minimo and IPO (proportional, art. 7 D.Lgs. 81/2015, the CCNL states no rule); apprentices: on their 95% of minimo and IPO. Ordinary pay for IRPEF and INPS; in the TFR base by art. 67 (PDF p. 83: the retribuzione annua 'composta esclusivamente' of elements including '13° mensilità e gratifica feriale'). No renewal of 2016, 2020 or 2024 amends art. 44.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-10T18:18:00Z",
+          "effective_from": "2014-03-18",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-10T18:18:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-10-ai-ceramica-sanitaria-stoviglieria-confindustria-gratifica-feriale"
+        }
+      }
     }
   },
   "apprenticeship": [
@@ -4174,7 +4220,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf",
     "verification_status": "unverified",
-    "source_hash": "70f4a0133f4482e8ba3898527389ddec3f0c70cbc8125b688531b49dc6891bd5",
+    "source_hash": "8b17b60b9dfb77f2149dd0ca1cdbb300c4bbee9bd973a208a50f26a897fc8bdd",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -5115,20 +5161,21 @@
           },
           "page": "63",
           "section": "Art. 42 - Trasferte",
-          "quote": "d) un'indennità pari al 25% della retribuzione di fatto giornaliera. Tale indennità non sarà dovuta nel caso che l'assenza in trasferta per servizio non superi le 24 ore."
+          "quote": "c) un'indennità pari al 50% della retribuzione oraria (calcolata su minimo ed IPO) per le ore di viaggio effettivamente compiute fuori dall'orario di lavoro; d) un'indennità pari al 25% della retribuzione di fatto giornaliera. Tale indennità non sarà dovuta nel caso che l'assenza in trasferta per servizio non superi le 24 ore."
         },
-        "transformation": "Scanned PDF: read on the page image. Operai: 25% of the daily retribuzione di fatto (the monthly pay over 26) when the absence exceeds 24 hours, read as a mission of two calendar days or more; 20% after a month away. Not modelled: the 50% of the hourly pay for the travel hours. The CCNL states no TFR rule: the event states tfr_base.",
+        "transformation": "Scanned PDF: read on the page image. Operai: 25% of the daily retribuzione di fatto (the monthly pay over 26) when the absence exceeds 24 hours, read as a mission of two calendar days or more; 20% after a month away (discount 0.2); and (c) 50% of the hourly pay for each hour of travel outside the working hours (travel_hours_share 0.5, the event states travel_hours), also on a mission of one day: the 24-hour condition follows d) only. Approximation: the hours are valued on the CCNL hourly base, the retribuzione di fatto of art. 25 (minimo, IPO, scatti and the individual elements), where the clause names minimo and IPO only, the engine having no base of these two elements: the scatti (at most 5 x 19.63) and any superminimo add their 50% over 173 to each hour. The CCNL states no TFR rule for the event and art. 67 leaves the trasferta out of the TFR base: the event states tfr_base. The workers whose employment the CCNL chimica governed until 13 March 2008 follow the special part of the text (PDF p. 104, art. 42: 50% of the daily pay over 12 hours, no travel hours), not modelled: this allowance is the general one.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "extraction_timestamp": "2026-12-10T18:18:00Z",
           "effective_from": "2014-03-18",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-28T00:00:00Z",
+          "verified_at": "2026-12-10T18:18:00Z",
           "verification_status": "verified",
-          "review_id": "2026-11-28-ai-ceramica-sanitaria-stoviglieria-confindustria-supplements"
+          "review_id": "2026-12-10-ai-ceramica-sanitaria-stoviglieria-confindustria-gratifica-feriale"
         }
-      }
+      },
+      "travel_hours_share": "0.5"
     }
   },
   "verification": {
@@ -5285,6 +5332,37 @@
           "work_rules.time_supplements",
           "work_rules.travel_allowance",
           "parameters.accrual_rule"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-ceramica-sanitaria-stoviglieria-confindustria-gratifica-feriale",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 44 gratifica feriale, art. 42 c) travel hours, art. 21 annual hours premium.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+            "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027.pdf",
+            "sha256": "b3ba1b4418666d8e2dfb9e98787a93006734fb1b887feba2159f0058cdb5593d"
+          }
+        ],
+        "findings": [
+          "Art. 44 (PDF p. 64, read on the page image): in July a gratifica feriale of 12% of minimo contrattuale and IPO, twelfths for a start or end within the year from 1 July to 30 June (fraction over 15 days whole), 100% of the twelfths of pregnancy, puerperium, sickness and injury: modelled as parameters.holiday_bonus; it was not modelled before. The renewals of 2016, 2020 and 2024 do not amend it. Art. 67 (PDF p. 83) lists the gratifica feriale in the TFR base.",
+          "Art. 42 point 1 c) (PDF p. 63): 50% of the hourly pay of minimo and IPO for the travel hours outside the schedule, operai only: travel_hours_share 0.5 on the CCNL hourly base, which also holds the scatti (approximation in the transformation); paid also on a one-day mission, the 24-hour condition following d) only. The ex-chimici cohort of the special part (p. 104) has its own art. 42, not modelled.",
+          "Art. 21 c. 30 as amended by the 2024 renewal (p. 4): 30% of the pay of the first 120 hours over 2024 a year (2530 for the discontinui), paid at year end or termination, out of the TFR base by art. 67: not computed, recorded as a coverage note with the caller's route (BonusEvent kind 'bonus').",
+          "Art. 45: additional_months 13 confirmed; the provenance now cites the CNEL text of this bundle and points to holiday_bonus for art. 44."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "parameters.holiday_bonus",
+          "parameters.additional_months",
+          "work_rules.travel_allowance",
+          "coverage.notes"
         ]
       }
     ]

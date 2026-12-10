@@ -128,6 +128,11 @@
         "kind": "source",
         "capability": "overtime",
         "text": "OVERTIME (art. 19 c. 3, testo consolidato, PDF pp. 80-81, https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf, sha256 57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756): daytime weekday 13% on the first 75 hours of the year, 20% on the next 75, 33% beyond (yearly tiers placed by OvertimeEvent.yearly_overtime_hours_before); daytime festivo 65%, night weekday 50%, night festivo 75%; on the retribuzione individuale oraria (art. 27 c. 3 over 169), individual elements included."
+      },
+      {
+        "kind": "info",
+        "capability": "base_salary",
+        "text": "AD PERSONAM OF LEVELS Q AND A1 (ipotesi 9/12/2025, p. 6, https://www.fpcgil.it/wp-content/uploads/2025/12/accordo-di-rinnovo-CCNL-servizi-ambientali.pdf, sha256 1b78a829bbce209caa6bddfe0831eccc4111b4899a8704e123db1c4a266ca9df): 'I lavoratori inquadrati nei nuovi livelli A1 e Q mantengono la differenza rispetto all'attuale retribuzione base sotto forma di assegni ad personam in cifra fissa non rivalutabile ne' assorbibile, neanche in caso di passaggio di livello e/o di passaggio di gestione ai sensi dell'art. 6 del CCNL.' The parametri fall on 1 February 2026 from 230 to 220 (Q) and from 204,67 to 200 (old 8, now A1); the minimi of the file fall that day. The assegno is a fact of the worker: the caller states it in request.individual_elements as a fixed monthly element valid from 2026-02-01, kept across a change of level or a cambio appalto. The difference is read against the new base before the first tranche (TABELLA ECONOMICA, testo consolidato PDF p. 96): Q 3.526,29 - (3.518,41 - 145,46) = 153,34; old 8 into A1 3.137,93 - (3.198,56 - 132,24) = 71,61, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading; against the minimum with the tranche Q keeps 7,88 and A1 nothing, but the assegno is 'ne' assorbibile', so the tranche does not absorb it)."
       }
     ]
   },
@@ -1221,7 +1226,151 @@
           }
         }
       }
-    }
+    },
+    "equalisation_elements": [
+      {
+        "code": "CRA",
+        "yearly": "150",
+        "paid_in_month": 3,
+        "month_min_days": 15,
+        "part_time_proportional": true,
+        "deduct_individual": false,
+        "bargaining_year_before": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "servizi-ambientali-testo-consolidato-2026",
+              "title": "CCNL Servizi Ambientali, testo consolidato 24/07/2025 con l'ipotesi di accordo 09/12/2025 (edizione 2026)",
+              "kind": "associazione",
+              "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+              "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+            },
+            "page": "14",
+            "section": "Art. 2 lett. C) cc. 12-15 - Compenso Retributivo Aziendale (C.R.A.)",
+            "quote": "12. Nelle aziende prive di contrattazione aziendale sul premio di risultato, a favore dei lavoratori a tempo indeterminato o determinato in forza nel mese di marzo, che non percepiscano, oltre quanto spettante per il presente CCNL, altri trattamenti economici collettivi o individuali, assimilabili al presente istituto quanto a caratteristiche di corresponsione, è riconosciuto con la retribuzione relativa al mese di marzo di ogni anno l'importo annuo pro capite di 150,00 euro a titolo di Compenso Retributivo Aziendale (C.R.A.)"
+          },
+          "transformation": "150 EUR a head (not parametrised), with the March pay of every year, for the months of the solar year before in force, the fractions of at least 15 days as a whole month (c. 14), to a part-time in proportion to the hours (c. 14), outside every institute (c. 15); a termination run pays with the final settlement the year before, when before March, and the ratei of its own year up to the last day (c. 13: 'per l'anno solare in corso, i ratei mensili'), the fractions of at least 15 days as a whole month. The bargaining that closes it is the one in force in the year of payment ('nelle aziende prive ... in forza nel mese di marzo'): EmployerProfile.second_level_premium false and no second-level element in that year. The 'trattamenti ... assimilabili quanto a caratteristiche di corresponsione' are yearly lump sums, not a superminimo or an assegno ad personam, so no individual element reduces it. Approximations, as for the FIPE guarantee premium: every month in force counts, though c. 12 counts only 'i mesi nei quali vi sia stata corresponsione della retribuzione ovvero di indennita'' (a whole month of unpaid leave is rare and has no field in the request); the adjustments of c. 14 'per effetto di quanto previsto dall'art. 43 lett. G), commi 2 e 5' (the short-sickness deductions left after the indennita' integrativa, and the share of the firm's deductions for the workers without them) depend on the firm's yearly pool, a fact the request has no field for, and are left out.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-10T17:55:38Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-10T17:55:38Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-10-ai-igiene-ambientale-utilitalia-erap"
+          }
+        },
+        "termination_ratei": true
+      },
+      {
+        "code": "ERAP_2026",
+        "yearly_by_level": {
+          "Q": "365.34",
+          "A1": "332.13",
+          "A2s": "306.24",
+          "A2": "291.21",
+          "B1s": "277.06",
+          "B1": "264.29",
+          "B2s": "251.24",
+          "B2": "240.56",
+          "C1s": "230.12",
+          "C1": "223.12",
+          "C2s": "216.00",
+          "C2": "210.90",
+          "D1s": "210.57",
+          "D1": "190.97",
+          "D2s": "172.71",
+          "D2": "149.46"
+        },
+        "paid_in_month": 3,
+        "paid_in_year": 2027,
+        "month_min_days": 15,
+        "part_time_proportional": true,
+        "deduct_individual": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "servizi-ambientali-rinnovo-2025-12-09-fpcgil",
+              "title": "CCNL Servizi Ambientali, ipotesi di accordo di rinnovo 9 dicembre 2025 (scansione firmata, FP-CGIL)",
+              "kind": "associazione",
+              "url": "https://www.fpcgil.it/wp-content/uploads/2025/12/accordo-di-rinnovo-CCNL-servizi-ambientali.pdf",
+              "sha256": "1b78a829bbce209caa6bddfe0831eccc4111b4899a8704e123db1c4a266ca9df"
+            },
+            "page": "3",
+            "section": "Parte economica, lett. c - Elemento retributivo aggiuntivo di produttivita' (ERAP)",
+            "quote": "Per le aziende che non contrattano il premio di risultato, le Parti stipulanti confermano l'accordo 10 febbraio 2023 per la determinazione dell'ERAP 2026-2027."
+          },
+          "transformation": "The ERAP of 2026 (ipotesi 9/12/2025, p. 3: 216 EUR on the parametro medio 130,07, '18EUR per 12 mensilita'') for the firms that do not bargain the premio di risultato, which the renewal sends to the accordo 10 febbraio 2023 (testo consolidato, Allegato 3, PDF pp. 221-226). Per level: 216 x parametro / 130,07, 'parametrato sul livello di appartenenza' (PDF p. 224), on the parametri in force from 1 October 2026 (TABELLA NUOVI PARAMETRI E CONFLUENZE, PDF pp. 70, 96: Q 220, A1 200 ... C2s 130,07, C2 127, D1s 126,8, D1 115, D2s 104, D2 90), the ones of the competence year's end and of the payment, the higher for C2, D1s, D1 and D2s by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading). Paid with the March pay of 2027 (premessa, PDF p. 222: 'con decorrenza marzo 2024 e marzo 2025', the year after the competence year as the ipotesi says), in addition to the C.R.A. ('in aggiunta al CRA/EGR'), so no individual element reduces it; to the worker in service at the payment and to the one who left before it with the final settlement (a termination run of January or February 2027); a worker who leaves during 2026 is paid, with the final settlement, the months of 2026 up to the last day, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading of 'cessi nel corso dell'anno prima dell'erogazione'), in proportion to the months of 2026 with at least 15 days ('frazioni di mese almeno pari a 15 giorni'), to a part-time in proportion to the hours. 'Presenza in servizio' is read as the months in force, not net of absences, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading). The amount is the full one: the mechanism measures company indicators (redditivita' 2/9, raccolta differenziata 1/9, assenteismo 6/9) the request has no field for, and c. 4 (PDF p. 225) obliges the whole amount when the firm does not communicate them; a firm that measured lower indicators owes less (down to 80/180 in the 2023 tables, which the renewal does not restate for 216), a fact the request has no field for, and the redistribution to the workers under 14 days of absence up to the individual cap is left out (approximation recorded in the review). The firm must state EmployerProfile.second_level_premium false and no second-level element in 2026; with true or an element in force it is not owed.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-10T17:55:38Z",
+            "effective_from": "2027-03-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-10T17:55:38Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-10-ai-igiene-ambientale-utilitalia-erap"
+          }
+        },
+        "termination_ratei": true
+      },
+      {
+        "code": "ERAP_2027",
+        "yearly_by_level": {
+          "Q": "365.34",
+          "A1": "332.13",
+          "A2s": "306.24",
+          "A2": "291.21",
+          "B1s": "277.06",
+          "B1": "264.29",
+          "B2s": "251.24",
+          "B2": "240.56",
+          "C1s": "230.12",
+          "C1": "223.12",
+          "C2s": "216.00",
+          "C2": "210.90",
+          "D1s": "210.57",
+          "D1": "190.97",
+          "D2s": "172.71",
+          "D2": "149.46"
+        },
+        "paid_in_month": 3,
+        "paid_in_year": 2028,
+        "month_min_days": 15,
+        "part_time_proportional": true,
+        "deduct_individual": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "servizi-ambientali-rinnovo-2025-12-09-fpcgil",
+              "title": "CCNL Servizi Ambientali, ipotesi di accordo di rinnovo 9 dicembre 2025 (scansione firmata, FP-CGIL)",
+              "kind": "associazione",
+              "url": "https://www.fpcgil.it/wp-content/uploads/2025/12/accordo-di-rinnovo-CCNL-servizi-ambientali.pdf",
+              "sha256": "1b78a829bbce209caa6bddfe0831eccc4111b4899a8704e123db1c4a266ca9df"
+            },
+            "page": "3",
+            "section": "Parte economica, lett. c - Elemento retributivo aggiuntivo di produttivita' (ERAP)",
+            "quote": "Per le aziende che non contrattano il premio di risultato, le Parti stipulanti confermano l'accordo 10 febbraio 2023 per la determinazione dell'ERAP 2026-2027."
+          },
+          "transformation": "The ERAP of 2027 (ipotesi 9/12/2025, p. 3: 216 EUR on the parametro medio 130,07, '18EUR per 12 mensilita'') for the firms that do not bargain the premio di risultato, which the renewal sends to the accordo 10 febbraio 2023 (testo consolidato, Allegato 3, PDF pp. 221-226). Per level: 216 x parametro / 130,07, 'parametrato sul livello di appartenenza' (PDF p. 224), on the parametri in force from 1 October 2026 (TABELLA NUOVI PARAMETRI E CONFLUENZE, PDF pp. 70, 96: Q 220, A1 200 ... C2s 130,07, C2 127, D1s 126,8, D1 115, D2s 104, D2 90), the ones of the competence year's end and of the payment, the higher for C2, D1s, D1 and D2s by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading). Paid with the March pay of 2028 (premessa, PDF p. 222: 'con decorrenza marzo 2024 e marzo 2025', the year after the competence year as the ipotesi says), in addition to the C.R.A. ('in aggiunta al CRA/EGR'), so no individual element reduces it; to the worker in service at the payment and to the one who left before it with the final settlement (a termination run of January or February 2028); a worker who leaves during 2027 is paid, with the final settlement, the months of 2027 up to the last day, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading of 'cessi nel corso dell'anno prima dell'erogazione'), in proportion to the months of 2027 with at least 15 days ('frazioni di mese almeno pari a 15 giorni'), to a part-time in proportion to the hours. 'Presenza in servizio' is read as the months in force, not net of absences, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading). The amount is the full one: the mechanism measures company indicators (redditivita' 2/9, raccolta differenziata 1/9, assenteismo 6/9) the request has no field for, and c. 4 (PDF p. 225) obliges the whole amount when the firm does not communicate them; a firm that measured lower indicators owes less (down to 80/180 in the 2023 tables, which the renewal does not restate for 216), a fact the request has no field for, and the redistribution to the workers under 14 days of absence up to the individual cap is left out (approximation recorded in the review). The firm must state EmployerProfile.second_level_premium false and no second-level element in 2027; with true or an element in force it is not owed.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-10T17:55:38Z",
+            "effective_from": "2028-03-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-10T17:55:38Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-10-ai-igiene-ambientale-utilitalia-erap"
+          }
+        },
+        "termination_ratei": true
+      }
+    ]
   },
   "apprenticeship": [
     {
@@ -5812,7 +5961,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551",
     "verification_status": "unverified",
-    "source_hash": "9eae8f9e71e030ead5ed861f70d87a7d527277630d85b67bc335ca233b555276",
+    "source_hash": "880548b7aaf91f3a3ea4fb4beb0e0c3be2bd65f856320c62cbd5e75618e876d3",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -7590,6 +7739,37 @@
         "checked": [
           "work_rules.time_supplements.overtime_bands",
           "work_rules.time_supplements.individual_elements"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-igiene-ambientale-utilitalia-erap",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The ERAP of the firms without a premio di risultato (ipotesi 9/12/2025 p. 3, accordo 10 febbraio 2023 in Allegato 3), the C.R.A. of art. 2 lett. C cc. 12-16 and the ad personam of levels Q and A1 (ipotesi p. 6).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fpcgil.it/wp-content/uploads/2025/12/accordo-di-rinnovo-CCNL-servizi-ambientali.pdf",
+            "sha256": "1b78a829bbce209caa6bddfe0831eccc4111b4899a8704e123db1c4a266ca9df"
+          },
+          {
+            "url": "https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf",
+            "sha256": "57764d9dc31e831e38fca306b9d29c0978d21fefc5dab8e09593d75ab055f756"
+          }
+        ],
+        "findings": [
+          "Neither the ERAP of the firms without a premio di risultato nor the C.R.A. of art. 2 lett. C c. 12 was modelled.",
+          "The ipotesi was read on the page images of the scan at the FP-CGIL URL above (sha256 1b78a829..., created 10 December 2025); another FP-CGIL scan of the same signed text (Ipotesi-Accordo-rinnovo-CCNL-servizi-ambientali_09.12.25.-firmato-ultimo.pdf, sha256 46bd2576..., created 11 December 2025) carries the same wording on pp. 2-3 and 6 (OCR compared).",
+          "The ERAP table is on p. 3 of the ipotesi, not p. 2: 216 EUR for 2026 and 2027 on the parametro medio 130,07.",
+          "The ad personam of Q and A1 is a fact of the worker the caller states in individual_elements; a coverage note gives the amounts.",
+          "A termination pays the C.R.A. and the ERAP of the year of the termination up to the last day (art. 2 lett. C c. 13; ERAP accord premessa): the engine element termination_ratei.",
+          "Approximations left in the transformation, not as open limitations: the ERAP is the full amount (c. 4 of the 2023 accord owes it when the firm does not communicate the indicators; the measured indicators have no input), and the C.R.A. counts every month in force and leaves out the art. 43 G adjustments of c. 14."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "parameters.equalisation_elements",
+          "coverage.notes"
         ]
       }
     ]

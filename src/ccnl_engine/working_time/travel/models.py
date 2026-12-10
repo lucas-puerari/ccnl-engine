@@ -107,6 +107,9 @@ class CcnlTravelAllowance(BaseModel):
         bands_divisor: The divisor of the monthly pay whose share the bands
             state, in place of amounts (Fiori recisi art. 39: a percentage of
             the retribuzione globale over 26); ``None`` for bands in EUR.
+        bands_excluded: Codes of the allowances that monthly pay leaves out
+            (Autoferrotranvieri: the EDR 2024 'non rientra nella retribuzione
+            normale', intesa 11 dicembre 2024); empty for none.
         overnight_share: Share of that daily pay added to a band paid on a
             day with an overnight stay away (Autoferrotranvieri art. 20 c. 4
             and 11: the pernottazione, 40%); ``None`` without one.
@@ -196,6 +199,7 @@ class CcnlTravelAllowance(BaseModel):
     tfr_base: Literal["none", "whole", "above_exempt"] | None = None
     mission_duration: bool = False
     bands_divisor: Decimal | None = Field(default=None, gt=Decimal(0))
+    bands_excluded: tuple[str, ...] = ()
     overnight_share: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(5))
     bands_by_distance: bool = False
     habitual_discount: Decimal = Field(default=Decimal(0), ge=Decimal(0), le=Decimal(1))
