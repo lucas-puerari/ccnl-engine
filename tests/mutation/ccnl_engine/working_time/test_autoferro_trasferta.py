@@ -1,7 +1,8 @@
 """Hand oracle: the trasferta of the Autoferrotranvieri, March 2026.
 
-Parametro 140: retribuzione 1,629.65 (tabellare and EDR 2024), quota
-giornaliera 1,629.65 / 30.  Art. 20 (ASSTRA): diaria parziale 15% past 7
+Parametro 140: retribuzione normale 1,597.65, quota giornaliera 1,597.65 /
+30; the EDR 2024 (32.00) "non rientra nella retribuzione normale" (intesa 11
+dicembre 2024, p. 2) and stays out.  Art. 20 (ASSTRA): diaria parziale 15% past 7
 hours away (rail 4, navigation 5), intera 50% past 12 (rail 7, navigation 8),
 pernottazione 40% with a night away.  Art. 20/B (ANAV): 13.27, 26.55, 39.82
 past 7, 14, 21 hours; the impiegati 39.82 a day past 21 hours of mission.
@@ -29,7 +30,7 @@ from ccnl_engine.period.services import (
 from ccnl_engine.run.types import PeriodId
 from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 
-_DAILY = Decimal("1629.65") / Decimal(30)
+_DAILY = Decimal("1597.65") / Decimal(30)
 
 
 def _event(

@@ -218,7 +218,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/autoferrotranvieri-internavigatori",
       "ruleset_version": "2026.2",
-      "source_hash": "edcbb61e13645abd93544c0935dab3d04d683b67610020757f8502b5a349325c",
+      "source_hash": "9616acf81d3c624bd6ffd48d16c994a5719ea84b67e52c35dba346376ec984b6",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/autoferrotranvieri-internavigatori.json.gz"
