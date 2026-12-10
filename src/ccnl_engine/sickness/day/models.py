@@ -56,6 +56,9 @@ class SickPayRules:
             is limited by D.L. 463/1983 art. 5.
         holidays: The national holidays the CCNL holiday target applies on
             (``SicknessRules.holiday``), Sundays not included.
+        inps_denied: Whether INPS has not recognised the episode
+            (``SicknessEpisode.inps_recognized`` is ``False``): it pays no
+            indemnity and its days use none of its annual maximum.
     """
 
     inps: InpsSickPayRates
@@ -64,6 +67,7 @@ class SickPayRules:
     worker: SicknessWorker = field(default_factory=SicknessWorker)
     fixed_term: bool = False
     holidays: frozenset[date] = frozenset()
+    inps_denied: bool = False
 
     @property
     def paid_directly(self) -> bool:
