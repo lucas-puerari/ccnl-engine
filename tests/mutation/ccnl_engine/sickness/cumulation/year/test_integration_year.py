@@ -1,0 +1,236 @@
+"""Pulizia artigianato art. 44: 180 days of integration in the calendar year.
+
+Hand oracle (CCNL 18 September 2014, p. 26: "per la durata massima di 180
+giorni nell'anno solare (1° gennaio — 31 dicembre)"):
+
+- 100 sick days from 1 February, then an illness from 1 July: its day 80 (18
+  September) is the 180th sick day of the year, integrated; its day 81 is
+  the 181st, not integrated, and still within the comporto of 274 days;
+- an illness from 1 November 2026: day 61 (31 December) is integrated after
+  130 days earlier in the year, while 1 January 2027 opens a new count;
+- the cap leaves the comporto alone.
+"""
+
+from __future__ import annotations
+
+from datetime import date, timedelta
+from decimal import Decimal
+from typing import TYPE_CHECKING, cast
+
+import pytest
+from pydantic import ValidationError
+
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.sickness.cumulation.rules import CcnlDay, SicknessWorker
+from ccnl_engine.sickness.cumulation.year.cap import year_capped
+from ccnl_engine.sickness.cumulation.year.rules import YearTreatment
+from ccnl_engine.sickness.day.models import SickPayRules
+from ccnl_engine.sickness.history import SicknessHistory
+from ccnl_engine.sickness.integration.models import (
+    SicknessCumulation,
+    SicknessRules,
+)
+from ccnl_engine.sickness.models import SicknessEpisode
+
+if TYPE_CHECKING:
+    from ccnl_engine.sickness.indemnity.models import InpsSickPayRates
+
+_ONE = Decimal(1)
+_ZERO = Decimal(0)
+
+
+def _pulizia() -> SicknessRules:
+    work = load_ccnl("pulizia-artigianato-confartigianato").work_rules
+    assert work is not None
+    assert work.sickness_rules is not None
+    return work.sickness_rules
+
+
+def _episode(name: str, start: date, days: int) -> SicknessEpisode:
+    return SicknessEpisode(name, start, start + timedelta(days=days - 1))
+
+
+def _year(
+    episode: SicknessEpisode,
+    *earlier: SicknessEpisode,
+    known_from: date | None = None,
+) -> YearTreatment:
+    return YearTreatment(
+        _pulizia(),
+        episode,
+        earlier,
+        SicknessWorker(known_from=known_from),
+        lambda _i: _ONE,
+    )
+
+
+def _treat(episode: SicknessEpisode, nth: int, *earlier: SicknessEpisode) -> CcnlDay:
+    return _year(episode, *earlier).day(
+        nth, episode.started_on + timedelta(days=nth - 1)
+    )
+
+
+def test_the_bundle_caps_the_year_not_the_illness() -> None:
+    """180 days of the calendar year, no tier of the seventh month."""
+    rules = _pulizia()
+
+    assert rules.integration_year_days == 180
+    assert rules.tiers == ()
+    assert rules.max_duration_days == 274
+    assert rules.counts_the_year
+
+
+@pytest.mark.parametrize(
+    ("nth", "expected"),
+    [
+        (80, CcnlDay(beyond_comporto=False, rate=_ONE, carenza_rate=_ONE)),
+        (81, CcnlDay(beyond_comporto=False, rate=_ZERO, carenza_rate=_ZERO)),
+        (120, CcnlDay(beyond_comporto=False, rate=_ZERO, carenza_rate=_ZERO)),
+    ],
+)
+def test_two_illnesses_of_a_year_share_the_180_days(
+    nth: int, expected: CcnlDay
+) -> None:
+    """100 days in February-May, the second illness stops at day 80."""
+    earlier = _episode("a", date(2026, 2, 1), 100)
+    episode = _episode("b", date(2026, 7, 1), 150)
+
+    assert _treat(episode, nth, earlier) == expected
+
+
+@pytest.mark.parametrize(
+    ("nth", "rate"),
+    [(50, _ONE), (51, _ZERO), (61, _ZERO), (62, _ONE), (100, _ONE)],
+)
+def test_a_new_year_opens_a_new_count(nth: int, rate: Decimal) -> None:
+    """130 days earlier in 2026; from 1 January 2027 the count restarts."""
+    earlier = _episode("a", date(2026, 3, 1), 130)
+    episode = _episode("b", date(2026, 11, 1), 120)
+
+    assert _treat(episode, nth, earlier).rate == rate
+
+
+def test_the_one_illness_within_the_year_is_paid_to_day_180() -> None:
+    """Without earlier illnesses the cap is the 180th day of the illness."""
+    episode = _episode("a", date(2026, 1, 10), 200)
+
+    assert _treat(episode, 180).rate == _ONE
+    assert _treat(episode, 181).rate == _ZERO
+
+
+def test_an_unknown_start_of_the_year_is_reported() -> None:
+    """A history known from 1 March could miss sick days of the year."""
+    episode = _episode("a", date(2026, 6, 1), 10)
+
+    assert _year(episode, known_from=date(2026, 3, 1)).history_reach
+
+
+@pytest.mark.parametrize(
+    ("known_from", "reach"), [(date(2026, 1, 1), False), (date(2026, 1, 2), True)]
+)
+def test_a_cap_alone_reaches_back_to_1_january(
+    known_from: date, *, reach: bool
+) -> None:
+    """Without a window, the history is complete from 1 January."""
+    rules = SicknessRules(
+        carenza_integration_rate=_ONE,
+        full_pay_integration_rate=_ONE,
+        integration_year_days=180,
+    )
+    episode = _episode("a", date(2026, 6, 1), 10)
+    worker = SicknessWorker(known_from=known_from)
+
+    year = YearTreatment(rules, episode, (), worker, lambda _i: _ONE)
+
+    assert year.history_reach is reach
+
+
+def test_year_capped_keeps_the_day_without_a_cap() -> None:
+    """Rules without a cap never read the days of the year."""
+    rules = SicknessRules(carenza_integration_rate=_ONE, full_pay_integration_rate=_ONE)
+    day = CcnlDay(beyond_comporto=True, rate=_ONE, carenza_rate=_ONE)
+
+    def unread() -> int:
+        raise AssertionError
+
+    assert year_capped(rules, unread, day) is day
+    assert not rules.counts_the_year
+
+
+@pytest.mark.parametrize(("days", "capped"), [(9, False), (10, False), (11, True)])
+def test_year_capped_at_the_boundary(days: int, *, capped: bool) -> None:
+    """The cap-th day is integrated, the next is not; comporto unchanged."""
+    rules = SicknessRules(
+        carenza_integration_rate=_ONE,
+        full_pay_integration_rate=_ONE,
+        integration_year_days=10,
+    )
+    day = CcnlDay(beyond_comporto=True, rate=Decimal("0.5"), carenza_rate=_ONE)
+
+    result = year_capped(rules, lambda: days, day)
+
+    expected = (_ZERO, _ZERO) if capped else (Decimal("0.5"), _ONE)
+    assert (result.rate, result.carenza_rate) == expected
+    assert result.beyond_comporto
+
+
+def test_a_cap_alone_counts_the_year() -> None:
+    """The cap opens the counted treatment even without a comporto window."""
+    rules = SicknessRules(
+        carenza_integration_rate=_ONE,
+        full_pay_integration_rate=_ONE,
+        integration_year_days=180,
+    )
+
+    assert rules.counts_the_year
+
+
+def test_a_cap_is_not_a_cumulation_rule() -> None:
+    """A cumulation counts its own pay: the cap is refused with it."""
+    with pytest.raises(ValidationError, match="cumulation"):
+        SicknessRules(
+            carenza_integration_rate=_ONE,
+            full_pay_integration_rate=_ONE,
+            integration_year_days=180,
+            cumulation=SicknessCumulation.model_validate({
+                "window_years": 3,
+                "reduced_integration_rate": "0.5",
+                "bands": [
+                    {
+                        "seniority_months_from": 0,
+                        "full_pay_days": 60,
+                        "comporto_days": 180,
+                    }
+                ],
+            }),
+        )
+
+
+def test_the_cap_must_be_positive() -> None:
+    """Zero days of integration is not a cap."""
+    with pytest.raises(ValidationError):
+        SicknessRules(
+            carenza_integration_rate=_ONE,
+            full_pay_integration_rate=_ONE,
+            integration_year_days=0,
+        )
+
+
+@pytest.mark.parametrize(("cap", "counted"), [(180, True), (None, False)])
+def test_the_cap_alone_opens_the_counted_treatment(
+    cap: int | None, *, counted: bool
+) -> None:
+    """A per-episode CCNL with only the cap still counts over episodes."""
+    rules = SicknessRules(
+        carenza_integration_rate=_ONE,
+        full_pay_integration_rate=_ONE,
+        integration_year_days=cap,
+    )
+    pay = SickPayRules(
+        inps=cast("InpsSickPayRates", None),
+        inps_cover=True,
+        ccnl=rules,
+    )
+    episode = _episode("a", date(2026, 6, 1), 10)
+
+    assert (pay.year(episode, SicknessHistory((episode,))) is not None) is counted

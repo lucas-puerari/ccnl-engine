@@ -40,6 +40,7 @@ _TFR_DEDUCTED = {
     "artigianato",
     "credito",
     "edilizia",
+    "enti-pubblici-economici",  # FPLD: L. 297/1982 art. 3 cc. 15-16
     "industria",
     "spettacolo",
     "terziario",

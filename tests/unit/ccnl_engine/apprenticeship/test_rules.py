@@ -187,3 +187,29 @@ class TestApprenticeChain:
         assert pct is not None
         assert code is None
         assert chain.base > Decimal(0)
+
+    def test_percentage_track_pays_its_whole_elements_whole(self) -> None:
+        """A whole element loses its flag; the others keep theirs.
+
+        Allowances M 10.00 and K 5.00, both reducible by default; the track
+        lists M as whole: M not reduced, K still reduced, the values intact.
+        """
+        raw = make_ccnl_dict(app_type="percentage")
+        raw["apprenticeship"][0]["whole_elements"] = ["M"]
+        level = next(lv for lv in raw["levels"] if lv["code"] == "4")
+        level["fixed_allowances"] = [
+            _allowance(level, "M", "10.00"),
+            _allowance(level, "K", "5.00"),
+        ]
+        ccnl = CCNL.model_validate(raw)
+        chain, _pct, _code = _apprentice_chain(
+            ccnl,
+            ccnl.level_by_code("4"),
+            Apprentice(months_elapsed=0, track=None),
+            count=0,
+            roles=frozenset(),
+            as_of=_AS_OF,
+        )
+        assert [
+            (a.code, a.apprenticeship_pct_relevant, v) for a, v in chain.allowances
+        ] == [("M", False, Decimal("10.00")), ("K", True, Decimal("5.00"))]
