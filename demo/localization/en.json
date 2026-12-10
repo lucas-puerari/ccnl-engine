@@ -95,7 +95,7 @@
   "reliability.ruleset.reviewed": "The rules of this CCNL were reviewed but are not in production yet.",
   "reliability.ruleset.exploratory": "The rules of this CCNL were extracted and not reviewed yet: check the amounts against the sources.",
   "reliability.ruleset.untracked": "This CCNL does not state how its rules were checked.",
-  "reliability.payable": "No check of the simulation mode blocks this result. The operational mode also requires a CCNL in production whose review date has not passed by the payment date, and so far only the base salary is matched against a payroll provider.",
+  "reliability.payable": "No check of the simulation mode blocks this result. The operational mode also requires a CCNL in production whose review date has not passed by the payment date, and so far at most the base salary is matched against a payroll provider.",
   "reliability.estimate": "Pay, contributions and taxes are computed, but the result is an estimate.",
   "reliability.blockers.facts": "{n} blockers come from individual facts that were not given.",
   "reliability.blockers.limits": "{n} blockers come from limits of the rules or the data that no input of the form can lift.",

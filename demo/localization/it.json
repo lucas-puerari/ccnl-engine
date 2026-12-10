@@ -95,7 +95,7 @@
   "reliability.ruleset.reviewed": "Le regole di questo CCNL sono state revisionate, ma non sono ancora in produzione.",
   "reliability.ruleset.exploratory": "Le regole di questo CCNL sono state estratte e non ancora revisionate: confronta i valori con le fonti.",
   "reliability.ruleset.untracked": "Questo CCNL non dichiara il livello di verifica delle sue regole.",
-  "reliability.payable": "Nessun controllo della modalità simulazione blocca questo risultato. La modalità operativa richiede anche un CCNL in produzione con la data di revisione non superata alla data di pagamento, e finora solo la paga base è confrontata con un fornitore di paghe.",
+  "reliability.payable": "Nessun controllo della modalità simulazione blocca questo risultato. La modalità operativa richiede anche un CCNL in produzione con la data di revisione non superata alla data di pagamento, e finora al massimo la paga base è confrontata con un fornitore di paghe.",
   "reliability.estimate": "Retribuzione, contributi e imposte sono calcolati, ma il risultato resta una stima.",
   "reliability.blockers.facts": "{n} blocker dipendono da dati individuali non forniti.",
   "reliability.blockers.limits": "{n} blocker dipendono da limiti delle regole o dei dati, che nessun dato del modulo può superare.",

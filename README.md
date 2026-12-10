@@ -103,10 +103,12 @@ agrees with the amounts.
   (full time). State both.
 - **External validation is partial.** The base salary is the only total
   matched against a provider output (a real payslip or an official worked
-  example), and only for the CCNLs the
+  example), and only where the
   [validation matrix](https://lucas-puerari.github.io/ccnl-engine/docs/trust/validation-matrix/)
-  lists. Gross, contributions, tax, net, TFR and employer cost are checked
-  against hand recomputations from the same sources. The input packets of
+  shows `provider output`. Gross, contributions, tax, net, TFR and employer
+  cost are checked against hand recomputations from the same sources only
+  where the matrix shows `hand oracle`; most bundled CCNLs have no check of
+  these totals. The input packets of
   the `production` CCNLs, ready for a payroll provider, are still
   `engine_provisional`: they pin what the engine computes today and
   validate nothing until a provider computes them
