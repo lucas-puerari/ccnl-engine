@@ -124,7 +124,8 @@ class CCNLParameters(BaseModel):
     ``cassa_edile_inps_base_share``: the share of the sums paid to the Cassa
     Edile other than the accrual that enters the INPS base (L. 153/1969
     art. 12 c. 6: 15%), on the provincial fund rates and the caller's
-    ``BilateralFundEvent``; ``None`` for a CCNL without a Cassa Edile.
+    ``BilateralFundEvent``, the worker's sums leaving the base in full;
+    ``None`` for a CCNL without a Cassa Edile.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)

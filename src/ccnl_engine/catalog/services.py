@@ -14,6 +14,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.catalog.family.services import of_family
 from ccnl_engine.catalog.level.models import LevelSummary
+from ccnl_engine.catalog.level.rules import competence_day, level_in_force
 from ccnl_engine.catalog.loaders import SLUG, resolve_contract
 from ccnl_engine.catalog.models import ccnl_ruleset_assurance
 from ccnl_engine.errors import DataIntegrityError, UnknownCcnlError
@@ -24,6 +25,7 @@ if TYPE_CHECKING:
     from ccnl_engine.catalog.loaders import ContractSummary
     from ccnl_engine.period.ports import KnowledgeRepository
     from ccnl_engine.provenance.ruleset.assurance.models import RulesetAssurance
+    from ccnl_engine.run.types import PeriodId
 
 __all__ = ["inspect_ruleset", "list_contracts", "list_levels", "resolve_ccnl"]
 
@@ -95,27 +97,40 @@ def inspect_ruleset(repo: KnowledgeRepository, ccnl_id: str) -> RulesetAssurance
     return assurance
 
 
-def list_levels(repo: KnowledgeRepository, ccnl_id: str) -> tuple[LevelSummary, ...]:
+def list_levels(
+    repo: KnowledgeRepository, ccnl_id: str, *, period: PeriodId | None = None
+) -> tuple[LevelSummary, ...]:
     """Return the levels of one CCNL: the ordinary ladder, then any other, by rank.
 
     Args:
         repo: Repository the CCNL is loaded from, integrity checked.
         ccnl_id: Slug or CNEL code of a CCNL of *repo*.
+        period: When given, only the levels a run of this competence period
+            may pay, by the rule the payslip applies
+            (:func:`~ccnl_engine.catalog.level.rules.level_in_force`);
+            ``None`` lists every level, the ceased ones included, for the
+            replay of past periods.
 
     Returns:
         One summary per level, its code as ``Employment.level_code`` takes
-        it.
+        it, with the day it ceases.
     """
     ccnl = resolve_ccnl(repo, ccnl_id)
     levels = sorted(ccnl.levels, key=lambda level: (level.ladder or "", level.order))
+    if period is not None:
+        competence = competence_day(period)
+        levels = [level for level in levels if level_in_force(level, competence)]
     tracks = ccnl.apprenticeship
     return tuple(
         LevelSummary(
-            level.code,
-            level.description,
-            level.category,
-            tuple(t.name for t in tracks if level.code in t.destination_levels),
-            level.ladder,
+            code=level.code,
+            description=level.description,
+            category=level.category,
+            valid_until=level.valid_until,
+            apprenticeship_tracks=tuple(
+                t.name for t in tracks if level.code in t.destination_levels
+            ),
+            ladder=level.ladder,
         )
         for level in levels
     )

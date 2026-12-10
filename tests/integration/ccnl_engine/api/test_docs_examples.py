@@ -20,6 +20,7 @@ from pathlib import Path
 import pytest
 
 from ccnl_engine.results import BlockerCode
+from scripts.quality.smoke.readme import ReadmeExampleError, check, quickstart, run
 
 _ROOT = Path(__file__).parents[4]
 _EXAMPLES_DIR = _ROOT / "docs" / "examples"
@@ -105,13 +106,48 @@ def test_every_contract_example_prints_the_run(
     assert missing == {}
 
 
-def test_readme_example_runs(capsys: pytest.CaptureFixture[str]) -> None:
-    """The README has one Python example, and it runs and prints."""
-    blocks = re.findall(r"```python\n(.*?)```", _README.read_text("utf-8"), re.DOTALL)
+def test_readme_example_runs_and_shows_what_it_states(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """The one README example runs, prints, and shows the values it documents.
 
-    assert len(blocks) == 1
-    exec(compile(blocks[0], str(_README), "exec"), {"__name__": "__main__"})
+    The wheel smoke job runs the same checks against the built wheel.
+    """
+    check(run(_README))
     assert capsys.readouterr().out.strip()
+
+
+def test_readme_check_rejects_a_payable_year(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """The README check fails when the example no longer shows a blocked year."""
+    namespace = run(_README)
+    capsys.readouterr()
+    namespace["year"] = _PayableYear(namespace["year"])
+
+    with pytest.raises(ReadmeExampleError, match="payable"):
+        check(namespace)
+
+
+def test_readme_check_needs_exactly_one_python_block(tmp_path: Path) -> None:
+    """A README with two examples is rejected: CI would run only one."""
+    readme = tmp_path / "README.md"
+    readme.write_text("```python\npass\n```\n\n```python\npass\n```\n", "utf-8")
+
+    with pytest.raises(ReadmeExampleError, match="2 python blocks"):
+        quickstart(readme)
+
+
+class _PayableYear:
+    """A year that claims to be payable, the rest delegated to ``year``."""
+
+    is_payable = True
+
+    def __init__(self, year: object) -> None:
+        self._year = year
+
+    def __getattr__(self, name: str) -> object:
+        return getattr(self._year, name)
 
 
 def _docstring_examples() -> list[tuple[str, str]]:

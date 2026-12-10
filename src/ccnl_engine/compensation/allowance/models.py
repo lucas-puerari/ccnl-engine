@@ -117,6 +117,15 @@ class Allowance(BaseModel):
     without a contractual default, paid by default under the maintainer's
     general criterion of 2026-12-06); without it the run leaves it out.
 
+    ``option`` pays the allowance only when the employer's choice of that
+    option of the CCNL (``EmployerProfile.options``, else its default) is
+    one of ``option_choices`` (Autoferrotranvieri trattamento integrativo:
+    40 EUR with the company agreement, 20 without).
+
+    ``indemnity_relevant=False`` leaves the allowance out of the monthly pay
+    the indemnity of the leave left at the termination and the notice
+    indemnity are measured on (Autoferrotranvieri EDR 2024: "comprensivo
+    dell'incidenza su tutti gli istituti diretti, indiretti e differiti").
     ``absence_relevant=False`` leaves the allowance out of the daily quota of
     an absence or a sickness (Logistica EDR 2021: 'non avrà incidenza su alcun
     istituto contrattuale'): it is neither deducted nor topped up.
@@ -159,12 +168,15 @@ class Allowance(BaseModel):
     contribution_relevant: bool = True
     apprenticeship_pct_relevant: bool = True
     absence_relevant: bool = True
+    indemnity_relevant: bool = True
     part_time_proportionable: bool = True
     in_kind: bool = False
     in_global_pay: bool = False
     lodging: LodgingElement | None = None
     replaced_by: Literal["provincial_element", "second_level_premium"] | None = None
     paid_when_unstated: bool = False
+    option: str | None = None
+    option_choices: tuple[str, ...] = ()
     service_months_threshold: int | None = Field(default=None, ge=0)
     service_months_until: int | None = Field(default=None, ge=1)
     career_service: bool = False
@@ -218,6 +230,13 @@ class Allowance(BaseModel):
                 f"allowance {self.code}: contribution_relevant false is not "
                 "supported, the INPS base would keep it"
             )
+            raise ValueError(msg)
+        return self
+
+    @model_validator(mode="after")
+    def _check_option(self) -> Self:
+        if (self.option is None) != (not self.option_choices):
+            msg = f"allowance {self.code}: option and option_choices go together"
             raise ValueError(msg)
         return self
 

@@ -94,14 +94,24 @@ accrual, are not in the state (`termination_window_absences_unknown`); a
 `CompetenceYearPlan` settles both.
 
 A state is persisted between runs as JSON with
-`ccnl_engine.inputs.period_state_to_json` and read back with
-`period_state_from_json`. The JSON carries `PeriodState.SCHEMA_VERSION`, the
-engine version (`ccnl_engine.engine_version`) and the knowledge-bundle version
-that computed the state. Reading checks only the schema version: the engine
-and bundle versions stay in the JSON for audit, so a release of the engine or
-of the bundle does not invalidate the stored states. A state of an earlier
+`ccnl_engine.inputs.stored_state_to_json` and read back with
+`stored_state_from_json`, as a `StoredState`: the state, its producer and
+its migrations. The producer is bound when the state is first stored:
+`stored_closing_state(result)` names this engine and the `bundle_version` of
+the repository the result read (the injected one, not the installed bundle),
+and `stored_imported_state(state)` names the import of another provider's
+totals (`StateOrigin.OPENING_BALANCES`, no bundle version). The JSON carries
+`PeriodState.SCHEMA_VERSION`, the producer and the migrations. Reading checks
+only the schema version: the producer stays as written, for audit, so a
+release of the engine or of the bundle does not invalidate the stored
+states, and writing a state read back keeps its producer instead of
+stamping the running engine and bundle. A JSON of the first envelope, with
+`engine_version` and `bundle_version` at the top, reads as a state the
+engine produced with those versions. A state of an earlier
 schema is brought to the current one, one step per version (an internal
-table of migrations), before it is decoded; a schema bump ships
+table of migrations), before it is decoded, and the migration is appended
+to `StoredState.migrations` with the version of the engine that applied it,
+separate from the producer; a schema bump ships
 with its step, and a test fails the build when one is missing. Schema 15
 added the TFR quotas: a state of schema 14 counted none, so its quotas are
 known from the year after its last closed run. A state of a

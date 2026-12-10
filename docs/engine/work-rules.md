@@ -651,9 +651,17 @@ calcolo of the year), accrues the premium on the INPS contribution base of
 the run, the same base for both (art. 12 L. 153/1969 as D.Lgs. 314/1997
 art. 6 rewrote it): `base × rate / 1000`, to the cent, an employer
 contribution (`inail`). The yearly self-assessment settles the premium on
-the pay of the year, the sum of the months. Without the rate no premium is
-accrued and the employer cost leaves it out, without a blocker (a pending
-fact). The INAIL minimum daily pay, the special premiums and the employer's
+the pay of the year, the sum of the months. Where the sector sets one rate
+by law for a category (the operai agricoli), that rate applies when the
+employer states none. The three cases:
+
+| `EmployerProfile.inail_rate` | Premium | Assurance |
+|---|---|---|
+| A rate per mille, or `None` with a sector rate for the category | `base × rate / 1000`, in the employer cost | `inail_premium_accrued` decision |
+| `InailCoverage.NOT_APPLICABLE`: no premium is owed on the worker (outside the compulsory insurance, or settled outside the payroll); it prevails over a sector rate | None | `inail_not_applicable` decision; the employer cost is complete |
+| `None` without a sector rate | None | `inail_rate_unknown` issue and a `missing_fact` `inail_rate` blocker on the employer cost only: `is_employer_cost_complete` and `is_payable` are false, `is_net_pay_payable` is not affected |
+
+The INAIL minimum daily pay, the special premiums and the employer's
 own reductions (OT23) are not modelled: they are in the applied rate or
 outside the ordinary position.
 

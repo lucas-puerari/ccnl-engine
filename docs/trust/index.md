@@ -77,7 +77,9 @@ answer: `result.is_net_pay_payable` for the net pay of the worker and
 `result.is_employer_cost_complete` for `period_employer_cost`. An amount the
 CCNL owes for every worker and the engine does not compute (the mètaSalute
 health fund of the Metalmeccanico CCNL) leaves the employer cost short: the
-net pay can be paid, the cost cannot be reported as complete.
+net pay can be paid, the cost cannot be reported as complete. So does an INAIL
+rate the employer does not state (`EmployerProfile.inail_rate`), unless it
+states `InailCoverage.NOT_APPLICABLE` or the sector sets the rate.
 
 ```python
 if not result.is_payable:

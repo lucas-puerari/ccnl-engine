@@ -23,7 +23,9 @@ from ccnl_engine.working_time.overtime.policies import (
 _DAY = date(2026, 6, 10)
 
 
-def _bands(slug: str) -> CCNLOvertimeBands:
+def _bands(slug: str, level: str | None = None) -> CCNLOvertimeBands:
+    if level is not None:
+        return CCNLOvertimeBands.of(load_ccnl(slug), 2026, level)
     rules = load_ccnl(slug).work_rules
     assert rules is not None
     assert rules.time_supplements is not None
@@ -134,20 +136,20 @@ def test_panificazione_pays_thirty_percent_from_the_41st_hour() -> None:
 
 
 @pytest.mark.parametrize(
-    ("slug", "base", "daily"),
+    ("slug", "level", "base", "daily"),
     [
         # Art. 6: 25% for the first two daily overtime hours, 30% after.
-        ("orafi-argentieri-industria-federorafi", "1.25", "OT_DIURNO_EXTRA"),
+        ("orafi-argentieri-industria-federorafi", None, "1.25", "OT_DIURNO_EXTRA"),
         # Art. 53 c. 2: 15% to the 9th hour of the day, 20% from the 10th.
-        ("portieri-fabbricati-confedilizia", "1.15", "OT_DIURNO_DALLA_10"),
+        ("portieri-fabbricati-confedilizia", "A1", "1.15", "OT_DIURNO_DALLA_10"),
     ],
 )
 def test_daily_tier_is_reported_not_paid_from_the_first_hour(
-    slug: str, base: str, daily: str
+    slug: str, level: str | None, base: str, daily: str
 ) -> None:
     """A daily tier stays out of the weekly position and raises an issue."""
     event = _event("1", "40")
-    rate = resolve_overtime_rate(event, _bands(slug))
+    rate = resolve_overtime_rate(event, _bands(slug, level))
     assert rate.multiplier == Decimal(base)
     assert [band.code for band, _ in rate.tiers] == [daily]
     assert {issue.code for issue in overtime_issues(event, rate)} == {

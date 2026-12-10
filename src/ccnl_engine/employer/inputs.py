@@ -10,6 +10,7 @@ from ccnl_engine.agreement.types import TaxSector
 from ccnl_engine.compensation.second_level.inputs import (
     SecondLevelElement,
 )
+from ccnl_engine.contribution.inail.types import InailCoverage
 from ccnl_engine.contribution.zone.models import AgriculturalZone
 from ccnl_engine.employer.headcount import Headcount
 from ccnl_engine.employer.validation import normalised_fields
@@ -24,6 +25,7 @@ __all__ = [
     "EmployerActivity",
     "EmployerProfile",
     "Headcount",
+    "InailCoverage",
     "TaxSector",
 ]
 
@@ -144,7 +146,13 @@ class EmployerProfile:
         inail_rate: The INAIL rate applied to the employer's position, per
             mille, from the INAIL basi di calcolo of the year (art. 29 DPR
             1124/1965): the run accrues the premium on its contribution
-            base.  ``None`` means not stated: no premium is computed.
+            base.  :attr:`InailCoverage.NOT_APPLICABLE` states that the
+            employer owes no premium on the worker: none is accrued and the
+            employer cost is complete without it.  ``None`` means not
+            stated: the rate the sector sets by law for the worker's
+            category applies (the operai agricoli); without one no premium
+            is accrued and the run has a ``missing_fact`` ``inail_rate``
+            blocker on the employer cost only.
         second_level_rates: The supplements of the employer's agreement
             (:class:`SecondLevelRate`), in place of the CCNL bands of a work.
         options: The employer's choice of each option its CCNL offers
@@ -174,10 +182,10 @@ class EmployerProfile:
             ``permit_carryover``, ``legacy_section_applicable``,
             ``solidarity_fund_covered``, ``extra_legem_fund_member`` or
             ``sickness_window_counting`` is not a bool, ``subsector`` is
-            not a non-blank string, ``inail_rate`` is not a non-negative
-            ``Decimal``, ``options`` is not a mapping of strings, or
-            ``territorial_shares`` is not a mapping of element codes to
-            ``Decimal`` shares from 0 to 1.
+            not a non-blank string, ``inail_rate`` is neither a non-negative
+            ``Decimal`` nor an :class:`InailCoverage` value, ``options``
+            is not a mapping of strings, or ``territorial_shares`` is not a
+            mapping of element codes to ``Decimal`` shares from 0 to 1.
     """
 
     headcount: Headcount
@@ -199,7 +207,7 @@ class EmployerProfile:
     flexibility_programme_month: int | None = None
     legacy_section_applicable: bool | None = None
     second_level_elements: tuple[SecondLevelElement, ...] = ()
-    inail_rate: Decimal | None = None
+    inail_rate: Decimal | InailCoverage | None = None
     second_level_rates: tuple[SecondLevelRate, ...] = ()
     options: Mapping[str, str] = field(default_factory=FrozenDict[str, str])
     territorial_shares: Mapping[str, Decimal] = field(
