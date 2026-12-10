@@ -115,7 +115,7 @@
       },
       {
         "kind": "info",
-        "text": "COMPORTO OF SEVERAL ILLNESSES, OPERAI (Art. 26 (testo armonizzato 15 aprile 2025), PDF p. 60, https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf, sha256 25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba): 'Nel caso di più malattie o ricadute nella stessa malattia, l'operaio ha diritto alla conservazione del posto per un periodo massimo complessivo di nove mesi nell'arco di 20 mesi consecutivi. L'operaio con un'anzianità superiore a tre anni e mezzo ha diritto alla conservazione del posto per un periodo massimo complessivo di 12 mesi nell'arco di 24 mesi consecutivi.' Modelled for the operai (sickness_rules_by_category.operaio, the base rule with the windows): 274 days within 20 months, 365 within 24 above 42 months of seniority. The impiegati keep the base rule: their 9, 12 and 15 months within 30 months by seniority and their pay steps are not modelled (engine limitation sickness_cumulation_window)."
+        "text": "COMPORTO OF SEVERAL ILLNESSES, OPERAI (Art. 26 (testo armonizzato 15 aprile 2025), PDF p. 60, https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf, sha256 25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba): 'Nel caso di più malattie o ricadute nella stessa malattia, l'operaio ha diritto alla conservazione del posto per un periodo massimo complessivo di nove mesi nell'arco di 20 mesi consecutivi. L'operaio con un'anzianità superiore a tre anni e mezzo ha diritto alla conservazione del posto per un periodo massimo complessivo di 12 mesi nell'arco di 24 mesi consecutivi.' Modelled for the operai (sickness_rules_by_category.operaio, the base rule with the windows): 274 days within 20 months, 365 within 24 above 42 months of seniority. The impiegati and quadri have their own rule (sickness_rules_by_category.impiegato and quadro, a cumulation): 9, 12 and 15 months (274, 365 and 456 days) within 30 months by seniority, with their pay steps."
       },
       {
         "kind": "info",
@@ -447,7 +447,7 @@
           "quote": "Minima stabilita dal CCNL: 1,10% calcolata su 'Retribuzione TFR' [...] Aliquota stabilita dal CCNL (cfr. tabella) calcolata su 'Retribuzione TFR'; Contributo mensile di euro 8 (riparametrati su base 100) per tutti i lavoratori in forza presso l'Azienda. [...] Per i lavoratori che alla stessa data non risultino iscritti a Fondapi, il suddetto contributo comporta l'adesione contrattuale degli stessi al Fondo medesimo. Il contributo mensile contrattuale viene aumentato di euro 2,00 a parametro 100 (operaio comune) a partire dal 1° ottobre 2019 (CCNL CONFAPI ANIEM Accordo di rinnovo del 29/07/2019). Contributo lavoratore iscritto 1,10% o superiore; Contributo azienda dal 1/10/2019 1,10% + 10 euro (riparametrati su base 100); Lavoratore non iscritto 10 euro (riparametrati su base 100)"
         },
         "transformation": "10 EUR x parametro / 100 for each level: 1: 10 x 100 / 100 = 10.00, 2: 10 x 117 / 100 = 11.70, 3: 10 x 130 / 100 = 13.00, 4: 10 x 140 / 100 = 14.00, 5: 10 x 150 / 100 = 15.00, 6: 10 x 180 / 100 = 18.00, 7: 10 x 200 / 100 = 20.00. The parametri are those of the column Par. of Allegati A and B of the CCNL Confapi Aniem armonizzato 15/04/2025 (I 100 operaio comune, II 117, III 130, IV 140, V 150, impiegati di 1a 180, quadri 200), the source of the minima of this file. Allegato Y (PDF pp. 243-245, https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf, sha256 25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba): the operai pay the level amount / 173 plus 18.5% on 'le sole ore di lavoro ordinarie effettivamente prestate' (0.0685 to 0.0959 an hour, the monthly total rounded to the euro); the impiegati pay the level amount 'per quattordici mensilità', in full with at least 15 calendar days worked in the month and none below, in proportion to a part-time schedule.",
-        "note": "Read from the PDF the url serves (sha256 7e9b29394505b6cd14125c88c6f0cc4ba78c14f026b546bb387636e40e42ee15). The Scheda states no rule for a partial month, part time or the extra months: the engine owes it in full on the runs that pay the month, with the open limitation contractual_fund_partial, and none on an extra-month run. No human review recorded."
+        "note": "Read from the PDF the url serves (sha256 7e9b29394505b6cd14125c88c6f0cc4ba78c14f026b546bb387636e40e42ee15). The Scheda states no rule for a partial month, part time or the extra months; Allegato Y does (transformation): minimum_days_in_month 15, extra_months and part_time_proportional for the impiegati, the ordinary hours worked for the operai. No human review recorded."
       },
       "hourly_by_level": {
         "1": {
@@ -2314,7 +2314,7 @@
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
     "verification_status": "verified",
-    "source_hash": "8218007182107a3815b961af9684570ebbcd55b8e48ce972b2fb47ee07c176e0",
+    "source_hash": "6e3736c46ebe2c877f19b9119b4d76e666482c1c2946135bacee3fb8afc65c5e",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -4317,6 +4317,29 @@
         "checked": [
           "coverage.notes",
           "BilateralFundEvent.in_cassa_edile_share"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-edilizia-pmi-confapi-aniem-stale-notes",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed.",
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes.14.text",
+          "parameters.contractual_fund_contribution.provenance.note"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          }
+        ],
+        "findings": [
+          "The impiegati comporto was called unmodelled under sickness_cumulation_window, resolved by this very bundle: sickness_rules_by_category.impiegato and quadro hold it.",
+          "The FONDAPI note named the resolved limitation contractual_fund_partial; Allegato Y rules are minimum_days_in_month, extra_months and part_time_proportional."
         ]
       }
     ],

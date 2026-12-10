@@ -474,7 +474,7 @@
     "effective_until": "2024-12-31",
     "source": "https://trasparenza.lavoro.gov.it/archiviofile/minlavoro/2025_10_28_CCNL_A_FC_2022-2024_Pubblicazione-1%20vigente.pdf",
     "verification_status": "unverified",
-    "source_hash": "7bc5fee7de2886f0fb646241c408336a132af8cb8fce6490aeb309aba228b58e",
+    "source_hash": "7e80d3b863e6ecc715f578a3dbf9b0c0a26a46ed5d6fe783c034a2fee6cb3ba3",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -578,7 +578,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2022-01-01",
+                "valid_from": "2020-03-09",
                 "value": "0.50",
                 "provenance": null,
                 "valid_until": null
@@ -602,16 +602,16 @@
               "section": "Art. 71 c. 3 - Lavoro straordinario",
               "quote": "La misura oraria dei compensi per lavoro straordinario è determinata maggiorando la misura oraria di cui al comma 4 delle percentuali di seguito indicate: - 15% per lavoro straordinario diurno; - 30% per lavoro straordinario prestato nei giorni festivi o in orario notturno, ossia dalle ore 22 alle 6 del giorno successivo; - 50% per quello prestato in orario notturno festivo."
             },
-            "transformation": "Overtime at night on a holiday: 50%.",
+            "transformation": "Overtime at night on a holiday: 50%, in force from the signing of the CCNL of 9 March 2020 like the other two rates of the same comma. The CCNL 2019-2021 and 2022-2024 do not replace art. 71.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-10T17:55:21Z",
-              "effective_from": "2022-01-01",
+              "extraction_timestamp": "2026-12-10T18:49:33Z",
+              "effective_from": "2020-03-09",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-10T17:55:21Z",
+              "verified_at": "2026-12-10T18:49:33Z",
               "verification_status": "verified",
-              "review_id": "2026-12-10-ai-dirigenza-funzioni-centrali-aran-overtime-weekly-thresholds"
+              "review_id": "2026-12-10-ai-dirigenza-funzioni-centrali-aran-overtime-rates"
             }
           }
         }
@@ -923,6 +923,28 @@
         ],
         "findings": [
           "Art. 71 c. 3 (PDF p. 71): 15% day, 30% 'nei giorni festivi o in orario notturno', 50% 'in orario notturno festivo'. The 30% band applied only to night_holiday and the 50% band to night_holiday past a weekly threshold of 8, so plain night and holiday overtime had no band and night holiday overtime with weekly_hours_before took 50% or 30% by the hours of the week. Now OT_NOTTURNO_O_FESTIVO (night, holiday) 30% and OT_NOTTURNO_FESTIVO (night_holiday) 50% with no threshold, as dirigenza-sanitaria-area-sanita-aran."
+        ],
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-dirigenza-funzioni-centrali-aran-overtime-rates",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The validity of the night-holiday overtime band against art. 71 c. 3.",
+        "independence": "same_process",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/09/CCNL-Area-Funzioni-Centrali-triennio-2016-2018.pdf",
+            "sha256": "928617eae62d0ee94750de302940a6e7759c34401f5f6989cbe4ed1db52378ef"
+          }
+        ],
+        "findings": [
+          "Art. 71 c. 3 (PDF p. 71) sets 15%, 30% and 50% in one comma of the CCNL of 9 March 2020; OT_NOTTURNO_FESTIVO started on 2022-01-01 while the other two bands start on 2020-03-09: now 2020-03-09. The CCNL 2019-2021 and 2022-2024 have no overtime article replacing it.",
+          "Earlier text not checked: art. 71 covers the managers of art. 56 (without a structure), and no predecessor text of that section was found among the downloaded sources; the Area I Ministeri collection of 2017 is another lineage and has no overtime rates. No period before 2020-03-09 is stored."
         ],
         "checked": [
           "work_rules.time_supplements.overtime_bands"

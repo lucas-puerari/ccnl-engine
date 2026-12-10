@@ -79,7 +79,8 @@ class RunContract:
     """CCNL, level, dates and yearly rules of a run.
 
     ``provincial_unknown`` and ``premium_unknown`` mark elements awaiting
-    employer replacement facts. ``sector_unknown`` marks INPS alternatives.
+    employer replacement facts, ``option_unstated`` the elements left to an
+    employer option not stated. ``sector_unknown`` marks INPS alternatives.
     ``territorial_gap`` and ``territorial_unpriced`` mark a provincial table
     not applied and its elements left out.
     """
@@ -96,6 +97,7 @@ class RunContract:
     subsector_unknown: bool = False
     territorial_gap: TerritorialGap | None = None
     territorial_unpriced: tuple[str, ...] = ()
+    option_unstated: tuple[tuple[str, str], ...] = ()
 
 
 def _category(ccnl: CCNL, request: PeriodCalculationRequest) -> WorkerCategory | None:
@@ -261,6 +263,7 @@ def load_contract(
         subsector_unknown,
         elements.territorial_gap,
         elements.territorial_unpriced,
+        elements.option_unstated,
     )
 
 

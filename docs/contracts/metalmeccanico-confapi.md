@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2017-07-03 |
-| **Last review** | 2026-12-07 |
+| **Last review** | 2026-12-10 |
 | **Latest salary tranche** | 2028-06-01 |
 
 ## Review history
@@ -86,6 +86,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-04 | claude-opus-5-5 (ai) | Minimi from 1 June 2025 against the signed tables of 19 June 2025, 24 July 2025 and the renewal of 4 June 2026 (pi job). | corrected | Corrected by one to five cents: 1: 1587.26 -> 1587.31; 2: 1752.96 -> 1752.97; 4: 2029.28 -> 2029.27; 5: 2173.76 -> 2173.77; 9: 3023.98 -> 3023.99<br>PAR 2027-2028 for units of at least 50 employees declared as a limitation. |
 | 2026-12-05 | claude-opus-5-5 (ai) | The trasferta allowance against the signed text. | corrected | The file had no travel allowance. |
 | 2026-12-07 | claude-opus-5-5 (ai) | The open items of the completeness report: sickness art. 55, child sickness and oncological permits, PAR, conto ore, flexibility and hours bank, art. 29 shift column, holidays, six-day ferie, standby, IPCA top-up. | corrected | The renewal of 4 June 2026 lists 4 October in letter b) of art. 32: the holiday top-ups of sickness, maternity and injury no longer exclude it.<br>Art. 55: comporto prolungato with its full pay when the illness passes the comporto breve, pay count exclusions and doubled short absences, disability extension of a comporto passed from 4 June 2026.<br>Art. 28 reperibilità of 2024-2026 read on the signed verbali; art. 29 shift column and row i; art. 23 flexibility; art. 29 banked hours to the PAR account.<br>Art. 21 a) PAR on the production areas, art. 24 steel shift hours paid with the tredicesima, renewal 2027-2028 unit hours; art. 33 six-day ferie; art. 58 bis child sickness days. |
+| 2026-12-10 | claude-opus-5-5 (ai) | Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed. | corrected | The sickness note opened with a list of unmodelled items (confapi_unmodelled_pay_elements, removed) that the cumulation now holds (prolonged, pay_count, disability); removed.<br>The FONDAPI note said the quadri function allowance was not held (fondapi_base_elements, removed); minimum_allowances holds it. |
 
 ## Salary table
 
