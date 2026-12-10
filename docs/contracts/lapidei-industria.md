@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2022-11-24 |
-| **Last review** | 2026-12-07 |
+| **Last review** | 2026-12-10 |
 | **Latest salary tranche** | 2027-07-01 |
 
 ## Review history
@@ -72,6 +72,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[3:sunday].<br>Left out: bands[0:night]: the bundle already has a night band; bands[1:night_shift]: the bundle already has a night_shift band; bands[2:holiday]: the bundle already has a holiday band; bands[4:rest_day]: the bundle already has a rest_day band; bands[5:holiday_compensatory_rest]: the bundle already has a holiday_compensatory_rest band; travel: kind share applied by hand. |
 | 2026-12-05 | claude-opus-5-5 (ai) | The trasferta diaria against the signed text. | corrected | The file had no travel allowance. |
 | 2026-12-07 | claude-opus-5-5 (ai) | Artt. 10, 12, 18, 77, 88, 94 of the CCNL 2008 and the apprenticeship of the renewal of 3 May 2013 (page images), against the verbale of 24 November 2022 and the renewal 2025-2028. | corrected | The apprenticeship is the under-classification of 2013 (18 months to D one level below; 36 months to C-AS two levels, one, then the destination for the last six months), not a 1.00 percentage; the apprentice net cap and the increments at the entry level.<br>A day of absence is 8 hours at the hourly quota of 174, not 1/26.<br>The tredicesima (artt. 77, 88, 94) is the only additional month. |
+| 2026-12-10 | claude-opus-5-5 (ai) | Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed. | corrected | Coverage note 11 called the cap across episodes unmodelled (limitation sickness_pay_cap_across_episodes), resolved on 2026-12-04 with SicknessCumulation. |
 
 ## Salary table
 
@@ -314,7 +315,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     APPRENTICE SENIORITY (renewal of 3 May 2013, PDF pp. 34-35): the struck rule of 2006 paid the apprentice 'esclusi gli scatti di anzianità'; the 2013 text pays 'quello previsto dal vigente CCNL per il livello di ingresso' and drops the exclusion: the apprentice accrues the increments at the amounts of the level he is classified at (seniority_increments.apprentice_level_amount; maintainer decision of 2026-12-07, general criterion: worker-favourable reading). 'Al lavoratore che venga mantenuto in servizio, il periodo di apprendistato verrà computato nell'anzianità di servizio'.
     
-    COMPORTO OF SEVERAL ILLNESSES (Artt. 72, 84, 95 - Malattia, PDF p. 10-12, https://www.filleacgil.net/images/cannata/LAPIDEI/CcnlLapideiIndustria_novembre2022.pdf, sha256 424d40daa56eb0a83a2fccac72d31a82afa3bf5bc2285d8edc57ccf3e0b9716f): 'In caso di più eventi morbosi, il periodo massimo di conservazione del posto viene fissato in complessivi 14 mesi e si intende riferito a un arco temporale pari a 30 mesi immediatamente precedenti l'evento.' Modelled as sickness_rules.comporto_windows: 426 days within 30 months before the day. The pay bands count by episode within a cap across episodes (180 + 180 days in 18 months, reset after five months of work), not modelled: limitation sickness_pay_cap_across_episodes.
+    COMPORTO OF SEVERAL ILLNESSES (Artt. 72, 84, 95 - Malattia, PDF p. 10-12, https://www.filleacgil.net/images/cannata/LAPIDEI/CcnlLapideiIndustria_novembre2022.pdf, sha256 424d40daa56eb0a83a2fccac72d31a82afa3bf5bc2285d8edc57ccf3e0b9716f): 'In caso di più eventi morbosi, il periodo massimo di conservazione del posto viene fissato in complessivi 14 mesi e si intende riferito a un arco temporale pari a 30 mesi immediatamente precedenti l'evento.' Modelled as sickness_rules.comporto_windows: 426 days within 30 months before the day. The pay bands count within a cap across episodes (180 + 180 days in 18 months, reset after five months of work), modelled with SicknessCumulation (note SICKNESS PAY ACROSS EPISODES).
     
     DIVISORS (CCNL 2008, https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf, sha256 6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67): hourly 174 (art. 10 c. 1, p. 21). The 1/25 is the quota of a holiday on a Sunday or the compensatory rest day (art. 18, p. 26), in work_rules.sunday_holidays. The CCNL states no general daily divisor of the absences: a day is its 8 hours ('40 ore settimanali', 'normalmente distribuito su cinque giornate', art. 12, p. 21) at the hourly quota (work_rules.absence_rules by_hourly).
     

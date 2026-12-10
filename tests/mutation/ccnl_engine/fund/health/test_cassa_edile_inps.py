@@ -5,13 +5,14 @@ minimo 1,209.07, the ex contingenza 477.62 and the indennità territoriale
 216.00 of the hours: 1,902.69.  Employer: Cassa Edile 1.875% 35.68, MIPI
 0.10% 1.90, istruzione professionale 1% 19.03, giovani imprenditori 0.15%
 2.85, qualificazione 0.20% 3.81, prepensionamenti 0.20% 3.81; worker: Cassa
-Edile 0.375% 7.14.  Sum 74.22, of which 15% is 11.13 in the INPS base.
+Edile 0.375% 7.14.  Sum 74.22, of which 15% (11.133) enters the INPS base
+and the worker's 7.14 leaves it: 3.993, 3.99 to the cent.
 
 The INPS base without it: the earnings 2,701.22 (minimo, contingenza, EDR
 9.55, ITS, EVR 46.40, mensa 200.00, trasporto 96.40, riposi 94.18 and the
 Cassa Edile 18.5% 352.00) less the exempt mensa 5.29 x 20 = 105.80 is
-2,595.42, 2,595 to the euro; with it 2,606.55, 2,607.  Worker IVS 9.19%:
-238.48 and 239.58.  Sanedil (11.47) is not a Cassa sum and adds nothing.
+2,595.42, 2,595 to the euro; with it 2,599.41, 2,599.  Worker IVS 9.19%:
+238.48 and 238.85.  Sanedil (11.47) is not a Cassa sum and adds nothing.
 """
 
 from __future__ import annotations
@@ -140,14 +141,14 @@ def _cassa_sums(result: PeriodResult) -> Decimal:
 
 
 def test_the_table_funds_add_fifteen_percent_of_their_sums() -> None:
-    """74.22 of Cassa sums: 11.13 more in the INPS base, 2,595 to 2,607."""
+    """74.22 of Cassa sums less the worker's 7.14: 3.99 more, 2,595 to 2,599."""
     with_share, without = _run(), _run(_WITHOUT)
 
     assert _cassa_sums(with_share) == Decimal("74.22")
     assert _cassa_sums(without) == Decimal("74.22")
     assert _ivs_employee(without) == (Decimal("2595.00"), Decimal("238.48"))
-    assert _ivs_employee(with_share) == (Decimal("2607.00"), Decimal("239.58"))
-    assert with_share.contribution_breakdown.employer == Decimal("878.04")
+    assert _ivs_employee(with_share) == (Decimal("2599.00"), Decimal("238.85"))
+    assert with_share.contribution_breakdown.employer == Decimal("875.34")
 
 
 def _tfr(result: PeriodResult) -> Decimal:
@@ -158,24 +159,24 @@ def _tfr(result: PeriodResult) -> Decimal:
 def test_the_share_is_no_pay() -> None:
     """The gross does not move; the TFR base neither.
 
-    The TFR accrual only loses the 0.50% of L. 297/1982 art. 3 on the 12
-    EUR more of INPS base: 182.97 - 0.06 = 182.91.
+    The TFR accrual only loses the 0.50% of L. 297/1982 art. 3 on the 4
+    EUR more of INPS base: 182.97 - 0.02 = 182.95.
     """
     with_share, without = _run(), _run(_WITHOUT)
 
     assert with_share.period_gross == without.period_gross
-    assert (_tfr(without), _tfr(with_share)) == (Decimal("182.97"), Decimal("182.91"))
+    assert (_tfr(without), _tfr(with_share)) == (Decimal("182.97"), Decimal("182.95"))
 
 
 def test_a_stated_cassa_contribution_adds_fifteen_percent() -> None:
-    """10.00 of the worker and 30.00 of the employer: 6.00, 2,606.55 + 6.00."""
+    """10.00 of the worker and 30.00 of the employer: 6.00 - 10.00, 2,599.41 - 4.00."""
     event = BilateralFundEvent(
         event_date=date(2026, 3, 31),
         employee_amount=Decimal("10.00"),
         employer_amount=Decimal("30.00"),
     )
 
-    assert _ivs_employee(_run(events=(event,)))[0] == Decimal("2613.00")
+    assert _ivs_employee(_run(events=(event,)))[0] == Decimal("2595.00")
     assert _ivs_employee(_run(_WITHOUT, events=(event,)))[0] == Decimal("2595.00")
 
 

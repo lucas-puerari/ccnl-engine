@@ -25,36 +25,72 @@
     "agreement_date": "2023-05-30",
     "sources": [
       {
-        "document_id": "olympus-uniurb-it-index-php-option-com_content-view-article-id-30121-vigilanza45",
-        "title": "https://olympus.uniurb.it/index.php?option=com_content&view=article&id=30121:vigilanza452023&catid=257&Itemid=139",
-        "kind": "altro",
-        "url": "https://olympus.uniurb.it/index.php?option=com_content&view=article&id=30121:vigilanza452023&catid=257&Itemid=139",
-        "pages": [],
-        "published_on": "2023-05-30"
+        "document_id": "univigilanza-tabelle-accordo-integrativo-16-02-2024",
+        "title": "Tabelle retributive dell'accordo integrativo del 16 febbraio 2024, Vigilanza privata, Paga Conglobata dal 1/6/2023 al 1/12/2026 (firmate)",
+        "kind": "tabella_retributiva",
+        "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
+        "pages": [
+          "1"
+        ],
+        "published_on": "2024-02-16",
+        "sha256": "d98f968443033cd953e1a50f6019004eb576292532aea6a89d1c8b105e454d5b"
       },
       {
-        "document_id": "olympus-uniurb-it-index-php-option-com_content-view-article-id-33337-servizi-vig",
-        "title": "https://olympus.uniurb.it/index.php?option=com_content&view=article&id=33337:servizi-vigilanza-privata-e-servizi-fiduciari-ccnl,-21-novembre-2024&catid=262&Itemid=139",
-        "kind": "altro",
-        "url": "https://olympus.uniurb.it/index.php?option=com_content&view=article&id=33337:servizi-vigilanza-privata-e-servizi-fiduciari-ccnl,-21-novembre-2024&catid=262&Itemid=139",
-        "pages": [],
-        "published_on": "2024-11-21"
+        "document_id": "univigilanza-accordo-integrativo-16-02-2024",
+        "title": "Ipotesi di accordo del 16 febbraio 2024, CCNL Vigilanza privata e servizi di sicurezza (firmata)",
+        "kind": "associazione",
+        "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Accordo_Integrativo_Vigilanza_Privata_e_Servizi_di_Sicurezza_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
+        "pages": [
+          "2"
+        ],
+        "published_on": "2024-02-16",
+        "sha256": "fd68b1595ce13a6013a9d37035311d2466d681eab93c85659ff3e9e0061ab14c"
       },
       {
-        "document_id": "univigilanza-it-263-codice-alfanumerico-unico-dei-ccnl--html",
-        "title": "https://www.univigilanza.it/263/CODICE-ALFANUMERICO-UNICO-DEI-CCNL-.html",
-        "kind": "altro",
-        "url": "https://www.univigilanza.it/263/CODICE-ALFANUMERICO-UNICO-DEI-CCNL-.html",
+        "document_id": "univigilanza-accordo-30-05-2023",
+        "title": "Ipotesi di accordo del 30 maggio 2023, CCNL Vigilanza privata e servizi di sicurezza (firmata)",
+        "kind": "associazione",
+        "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Accordo_Vigilanza_Privata_e_Servizi_di_Sicurezza_Filcams_Fisascat_UILTuCS_30_Maggio_2023.pdf",
         "pages": [],
-        "published_on": "2024-11-21"
+        "published_on": "2023-05-30",
+        "sha256": "44f75506c6c1dcba8b4018f473fdfca8da52d770c64009be6931499c2a2745e2"
       },
       {
-        "document_id": "olympus-uniurb-it-index-php-option-com_content-view-article-id-30385-vigilanza-p",
-        "title": "https://olympus.uniurb.it/index.php?option=com_content&view=article&id=30385:vigilanza-privata19723&catid=257&Itemid=139",
+        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "title": "Tabelle dell'accordo del 30 maggio 2023 (firmate)",
+        "kind": "tabella_retributiva",
+        "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Accordo_Vigilanza_Privata_e_Servizi_di_Sicurezza_Filcams_Fisascat_UILTuCS_30_Maggio_2023.pdf",
+        "pages": [
+          "3"
+        ],
+        "published_on": "2023-05-30",
+        "sha256": "629fdc8b61bc21746e7a36e0e97242b8256aa3d7dd478bf6e06d4de8f94f7232"
+      },
+      {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
         "kind": "altro",
-        "url": "https://olympus.uniurb.it/index.php?option=com_content&view=article&id=30385:vigilanza-privata19723&catid=257&Itemid=139",
+        "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
         "pages": [],
-        "published_on": "2023-07-19"
+        "published_on": "2013-04-08",
+        "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+      },
+      {
+        "document_id": "assiv-ccnl-vigilanza-2013-scan",
+        "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013, copia ASSIV (scansione con timbro di deposito al Ministero)",
+        "kind": "associazione",
+        "url": "https://www.assiv.it/wp-content/uploads/2018/11/CCNL_Filcams_Fisascat_.pdf",
+        "pages": [],
+        "published_on": "2013-04-08",
+        "sha256": "49a3b6b6076d2c01285bc8eda68db41ac9f1c02f0cbc56dc36eb42d42b086cab"
+      },
+      {
+        "document_id": "cnel-ccnl-vigenti-ultrattivi-xlsx",
+        "title": "CNEL, CCNL di settore vigenti e ultrattivi (foglio '1 - CCNL settore - elenco', riga 91: HV17)",
+        "kind": "cnel",
+        "url": "https://www.cnel.it/media/docs/default-source/archivio-contratti---cartelle-excel/ccnl-di-settore-vigenti-e-ultrattivi.xlsx?sfvrsn=eb19a03c_18",
+        "pages": [],
+        "sha256": "b7c4a7c4f10b13a789b467c73c319c54fe8f623a65c53be725f74fd7a7ead2c4"
       }
     ],
     "extraction": {
@@ -74,7 +110,7 @@
       },
       {
         "kind": "info",
-        "text": "CNEL CODE: HV40 confirmed from primary source: univigilanza.it (UNIV is a signatory employer association), article titled 'Codice Alfanumerico Unico dei CCNL' — 'L'attuale codice di riferimento per il settore vigilanza privata è il HV40.'"
+        "text": "CNEL CODE: HV17. The CNEL list of the CCNL in force (https://www.cnel.it/media/docs/default-source/archivio-contratti---cartelle-excel/ccnl-di-settore-vigenti-e-ultrattivi.xlsx?sfvrsn=eb19a03c_18, sha256 b7c4a7c4f10b13a789b467c73c319c54fe8f623a65c53be725f74fd7a7ead2c4, sheet '1 - CCNL settore - elenco', row 91) reads 'HV17 | CCNL vigilanza privata e servizi di sicurezza | ANIVP; ASSIV; UNIV; LEGACOOP PRODUZIONE E SERVIZI; AGCI SERVIZI; CONFCOOPERATIVE LAVORO E SERVIZI | FILCAMS CGIL; FISASCAT CISL; UILTUCS UIL | UGL SICUREZZA CIVILE'. The UNIV page that named HV40 as the code of the sector is not followed: HV40 is not the code the CNEL list gives this CCNL."
       },
       {
         "kind": "info",
@@ -82,7 +118,7 @@
       },
       {
         "kind": "info",
-        "text": "SALARY TRANCHES: 6 tranches modelled (01/06/2023 → 01/12/2026) from the 2024 integrative accord 'Tabelle Retributive' (PDF, 2 pages). A prior 01/03/2016 historical column is also present but predates current renewal scope and is not modelled. Source: 2024 integrative accord signed by all 9 signatories."
+        "text": "SALARY TRANCHES: 6 tranches modelled (01/06/2023 to 01/12/2026), read directly from the signed table of the integrative agreement of 16 February 2024 (https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf, sha256 d98f968443033cd953e1a50f6019004eb576292532aea6a89d1c8b105e454d5b, PDF p. 1, 'Paga Conglobata' by level Q and 1-6). The agreement itself (https://www.univigilanza.it/download.aspx?file=/public/ccnl/Accordo_Integrativo_Vigilanza_Privata_e_Servizi_di_Sicurezza_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf, sha256 fd68b1595ce13a6013a9d37035311d2466d681eab93c85659ff3e9e0061ab14c, PDF p. 2) replaces the tables of art. 106 CCNL 2013 as modified on 30 May 2023 and prints levels 4 and 6, the others following by the conventional parameters. The column at 01/03/2016 predates the renewal and is not modelled."
       },
       {
         "kind": "info",
@@ -433,6 +469,61 @@
           "apprenticeship",
           "coverage.notes"
         ]
+      },
+      {
+        "id": "2026-12-10-ai-vigilanza-privata-assiv-followups",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Sources of the GPG salary tables, levels and seniority, the CNEL code note and the accrual of ferie, against the signed texts of the CCNL (8 April 2013), the renewal of 30 May 2023 and the agreement of 16 February 2024, and the CNEL list of CCNL in force.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
+            "sha256": "d98f968443033cd953e1a50f6019004eb576292532aea6a89d1c8b105e454d5b"
+          },
+          {
+            "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Accordo_Integrativo_Vigilanza_Privata_e_Servizi_di_Sicurezza_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
+            "sha256": "fd68b1595ce13a6013a9d37035311d2466d681eab93c85659ff3e9e0061ab14c"
+          },
+          {
+            "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Accordo_Vigilanza_Privata_e_Servizi_di_Sicurezza_Filcams_Fisascat_UILTuCS_30_Maggio_2023.pdf",
+            "sha256": "44f75506c6c1dcba8b4018f473fdfca8da52d770c64009be6931499c2a2745e2"
+          },
+          {
+            "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Accordo_Vigilanza_Privata_e_Servizi_di_Sicurezza_Filcams_Fisascat_UILTuCS_30_Maggio_2023.pdf",
+            "sha256": "629fdc8b61bc21746e7a36e0e97242b8256aa3d7dd478bf6e06d4de8f94f7232"
+          },
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          },
+          {
+            "url": "https://www.assiv.it/wp-content/uploads/2018/11/CCNL_Filcams_Fisascat_.pdf",
+            "sha256": "49a3b6b6076d2c01285bc8eda68db41ac9f1c02f0cbc56dc36eb42d42b086cab"
+          },
+          {
+            "url": "https://www.cnel.it/media/docs/default-source/archivio-contratti---cartelle-excel/ccnl-di-settore-vigenti-e-ultrattivi.xlsx?sfvrsn=eb19a03c_18",
+            "sha256": "b7c4a7c4f10b13a789b467c73c319c54fe8f623a65c53be725f74fd7a7ead2c4"
+          }
+        ],
+        "findings": [
+          "meta.sources, the level provenance and the seniority provenance cited olympus.uniurb.it pages of other CCNL and a UNIV page; they now cite the signed tables and agreements and the CCNL text.",
+          "The 42 monthly paga conglobata values (levels Q and 1-6, 1/6/2023 to 1/12/2026) were read again on a 150 dpi render of the signed table of 16/2/2024, PDF p. 1: all equal the file, including level 5 at 1/4/2026 (1393,87, which OCR misreads as 1393,37). The transformation now states the direct monthly read.",
+          "Seniority: art. 111 (PDF p. 77) prints the seven amounts of the file; the agreements of 30/5/2023 and 16/2/2024 do not change them.",
+          "CNEL code: the CNEL list of CCNL in force gives HV17 to this CCNL (ANIVP, ASSIV, UNIV and the cooperative associations with FILCAMS, FISASCAT, UILTUCS and UGL); the note naming HV40 is corrected.",
+          "Leave: the file had no accrual and no termination basis, so no ferie accrued; art. 87 (PDF p. 61) accrues a twelfth a month with fractions over 15 days as a month, and art. 115 (p. 79) gives the daily quota over 26.",
+          "The ruleset now names the signed table of 16/2/2024 (contracting_party) instead of the Ministry cost-of-labour decree."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "meta.sources",
+          "coverage.notes",
+          "levels.provenance",
+          "parameters.seniority_increments",
+          "work_rules.leave_rules",
+          "ruleset"
+        ]
       }
     ]
   },
@@ -540,22 +631,32 @@
         }
       },
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "index-php-option-com-content-view-article-id-30121-vigilanza452023-catid-257-itemid-139",
-            "title": "index-php-option-com-content-view-article-id-30121-vigilanza452023-catid-257-itemid-139",
-            "kind": "rivista",
-            "url": "https://olympus.uniurb.it/index.php?option=com_content&view=article&id=30121:vigilanza452023&catid=257&Itemid=139"
+            "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+            "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+            "kind": "altro",
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "published_on": "2013-04-08",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
           },
-          "section": "Scatti di anzianità"
+          "page": "77",
+          "section": "Art. 111 - Scatti di anzianità",
+          "quote": "il lavoratore avrà diritto a sei scatti triennali. A decorrere dal 1° febbraio 2013 gli importi degli scatti restano fissati in cifra fissa per ciascun livello di inquadramento nelle seguenti misure: Livello Data 01/02/13 Quadri Euro 31,30 1° Livello Euro 26,12 2° livello Euro 23,83 3° livello Euro 22,46 4° livello Euro 21,13 5° livello Euro 20,52 6° livello Euro 19,66"
         },
+        "transformation": "Six triennial increments (36 months) at the fixed amount of the level. Neither the renewal of 30 May 2023 (https://www.univigilanza.it/download.aspx?file=/public/ccnl/Accordo_Vigilanza_Privata_e_Servizi_di_Sicurezza_Filcams_Fisascat_UILTuCS_30_Maggio_2023.pdf, sha256 44f75506c6c1dcba8b4018f473fdfca8da52d770c64009be6931499c2a2745e2, OCR of PDF pp. 1-3) nor the agreement of 16 February 2024 changes them.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-10T19:04:39Z",
+          "effective_from": "2013-02-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-10T19:04:39Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-10-ai-vigilanza-privata-assiv-followups"
+        },
+        "note": "Same text on the page image of the ASSIV copy (https://www.assiv.it/wp-content/uploads/2018/11/CCNL_Filcams_Fisascat_.pdf, sha256 49a3b6b6076d2c01285bc8eda68db41ac9f1c02f0cbc56dc36eb42d42b086cab, PDF p. 77), read by OCR."
       },
       "apprentice_level_amount": true
     },
@@ -613,7 +714,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "6 | 1072,34 | 1108,06 | 1185,44 | 1218,44 | 1246,73 | 1293,87 | 1350,44"
               },
-              "transformation": "Annual paga base tabellare conglobata of level VI (13.296,72, twelve monthly amounts; 13th and 14th are listed separately under B - Oneri aggiuntivi) divided by 12 = 1108.06 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of level 6 in the column from 2023-06-01, read as printed (decimal comma to point): 1108.06. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -644,7 +745,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "6 | 1072,34 | 1108,06 | 1185,44 | 1218,44 | 1246,73 | 1293,87 | 1350,44"
               },
-              "transformation": "Annual paga base tabellare conglobata of level 6 (14.225,28, twelve monthly amounts) divided by 12 = 1185.44 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of level 6 in the column from 2024-06-01, read as printed (decimal comma to point): 1185.44. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -675,7 +776,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "6 | 1072,34 | 1108,06 | 1185,44 | 1218,44 | 1246,73 | 1293,87 | 1350,44"
               },
-              "transformation": "Annual paga base tabellare conglobata of level 6 (14.621,28, twelve monthly amounts) divided by 12 = 1218.44 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of level 6 in the column from 2025-06-01, read as printed (decimal comma to point): 1218.44. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -706,7 +807,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "6 | 1072,34 | 1108,06 | 1185,44 | 1218,44 | 1246,73 | 1293,87 | 1350,44"
               },
-              "transformation": "Annual paga base tabellare conglobata of level 6 (14.960,76, twelve monthly amounts) divided by 12 = 1246.73 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of level 6 in the column from 2025-12-01, read as printed (decimal comma to point): 1246.73. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -737,7 +838,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "6 | 1072,34 | 1108,06 | 1185,44 | 1218,44 | 1246,73 | 1293,87 | 1350,44"
               },
-              "transformation": "Annual paga base tabellare conglobata of level 6 (15.526,44, twelve monthly amounts) divided by 12 = 1293.87 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of level 6 in the column from 2026-04-01, read as printed (decimal comma to point): 1293.87. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -768,7 +869,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "6 | 1072,34 | 1108,06 | 1185,44 | 1218,44 | 1246,73 | 1293,87 | 1350,44"
               },
-              "transformation": "Annual paga base tabellare conglobata of level 6 (16.205,28, twelve monthly amounts) divided by 12 = 1350.44 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of level 6 in the column from 2026-12-01, read as printed (decimal comma to point): 1350.44. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -785,21 +886,29 @@
       },
       "fixed_allowances": [],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "index-php-option-com-content-view-article-id-30121-vigilanza452023-catid-257-itemid-139",
-            "title": "index-php-option-com-content-view-article-id-30121-vigilanza452023-catid-257-itemid-139",
-            "kind": "rivista",
-            "url": "https://olympus.uniurb.it/index.php?option=com_content&view=article&id=30121:vigilanza452023&catid=257&Itemid=139"
+            "document_id": "vigilanza-privata-assiv-src-d98f9684",
+            "title": "vigilanza-privata-assiv: Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
+            "kind": "associazione",
+            "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
+            "sha256": "d98f968443033cd953e1a50f6019004eb576292532aea6a89d1c8b105e454d5b"
           },
-          "section": "Livelli contrattuali"
+          "page": "1",
+          "section": "Vigilanza privata — Paga Conglobata by level (Livello Q, 1, 2, 3, 4, 5, 6)",
+          "quote": "6 | 1072,34 | 1108,06 | 1185,44 | 1218,44 | 1246,73 | 1293,87 | 1350,44"
         },
+        "transformation": "Level 6 of the GPG section, a row of the signed table of 16 February 2024.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-10T19:04:39Z",
+          "effective_from": "2023-06-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-10T19:04:39Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-10-ai-vigilanza-privata-assiv-followups"
         }
       }
     },
@@ -827,7 +936,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "5 | 1214,72 | 1261,87 | 1285,44 | 1318,44 | 1346,73 | 1393,87 | 1450,44"
               },
-              "transformation": "Annual paga base tabellare conglobata of level V (15.142,44, twelve monthly amounts; 13th and 14th are listed separately under B - Oneri aggiuntivi) divided by 12 = 1261.87 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of level 5 in the column from 2023-06-01, read as printed (decimal comma to point): 1261.87. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -858,7 +967,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "5 | 1214,72 | 1261,87 | 1285,44 | 1318,44 | 1346,73 | 1393,87 | 1450,44"
               },
-              "transformation": "Annual paga base tabellare conglobata of level V (15.425,28, twelve monthly amounts; 13th and 14th are listed separately under B - Oneri aggiuntivi) divided by 12 = 1285.44 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of level 5 in the column from 2024-06-01, read as printed (decimal comma to point): 1285.44. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -889,7 +998,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "5 | 1214,72 | 1261,87 | 1285,44 | 1318,44 | 1346,73 | 1393,87 | 1450,44"
               },
-              "transformation": "Annual paga base tabellare conglobata of level V (15.821,28, twelve monthly amounts; 13th and 14th are listed separately under B - Oneri aggiuntivi) divided by 12 = 1318.44 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of level 5 in the column from 2025-06-01, read as printed (decimal comma to point): 1318.44. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -920,7 +1029,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "5 | 1214,72 | 1261,87 | 1285,44 | 1318,44 | 1346,73 | 1393,87 | 1450,44"
               },
-              "transformation": "Annual paga base tabellare conglobata of level V (16.160,76, twelve monthly amounts; 13th and 14th are listed separately under B - Oneri aggiuntivi) divided by 12 = 1346.73 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of level 5 in the column from 2025-12-01, read as printed (decimal comma to point): 1346.73. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -951,7 +1060,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "5 | 1214,72 | 1261,87 | 1285,44 | 1318,44 | 1346,73 | 1393,87 | 1450,44"
               },
-              "transformation": "Annual paga base tabellare conglobata of level V (16.726,44, twelve monthly amounts; 13th and 14th are listed separately under B - Oneri aggiuntivi) divided by 12 = 1393.87 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of level 5 in the column from 2026-04-01, read as printed (decimal comma to point): 1393.87. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -982,7 +1091,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "5 | 1214,72 | 1261,87 | 1285,44 | 1318,44 | 1346,73 | 1393,87 | 1450,44"
               },
-              "transformation": "Annual paga base tabellare conglobata of level V (17.405,28, twelve monthly amounts; 13th and 14th are listed separately under B - Oneri aggiuntivi) divided by 12 = 1450.44 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of level 5 in the column from 2026-12-01, read as printed (decimal comma to point): 1450.44. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -999,21 +1108,29 @@
       },
       "fixed_allowances": [],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "index-php-option-com-content-view-article-id-30121-vigilanza452023-catid-257-itemid-139",
-            "title": "index-php-option-com-content-view-article-id-30121-vigilanza452023-catid-257-itemid-139",
-            "kind": "rivista",
-            "url": "https://olympus.uniurb.it/index.php?option=com_content&view=article&id=30121:vigilanza452023&catid=257&Itemid=139"
+            "document_id": "vigilanza-privata-assiv-src-d98f9684",
+            "title": "vigilanza-privata-assiv: Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
+            "kind": "associazione",
+            "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
+            "sha256": "d98f968443033cd953e1a50f6019004eb576292532aea6a89d1c8b105e454d5b"
           },
-          "section": "Livelli contrattuali"
+          "page": "1",
+          "section": "Vigilanza privata — Paga Conglobata by level (Livello Q, 1, 2, 3, 4, 5, 6)",
+          "quote": "5 | 1214,72 | 1261,87 | 1285,44 | 1318,44 | 1346,73 | 1393,87 | 1450,44"
         },
+        "transformation": "Level 5 of the GPG section, a row of the signed table of 16 February 2024.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-10T19:04:39Z",
+          "effective_from": "2023-06-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-10T19:04:39Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-10-ai-vigilanza-privata-assiv-followups"
         }
       }
     },
@@ -1041,7 +1158,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "4 | 1278,88 | 1328,88 | 1353,88 | 1388,88 | 1418,88 | 1468,88 | 1528,88"
               },
-              "transformation": "Annual paga base tabellare conglobata of level IV (15.946,56, twelve monthly amounts; 13th and 14th are listed separately under B - Oneri aggiuntivi) divided by 12 = 1328.88 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of level 4 in the column from 2023-06-01, read as printed (decimal comma to point): 1328.88. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -1072,7 +1189,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "4 | 1278,88 | 1328,88 | 1353,88 | 1388,88 | 1418,88 | 1468,88 | 1528,88"
               },
-              "transformation": "Annual paga base tabellare conglobata of level 4 (16.246,56, twelve monthly amounts) divided by 12 = 1353.88 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of level 4 in the column from 2024-06-01, read as printed (decimal comma to point): 1353.88. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -1103,7 +1220,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "4 | 1278,88 | 1328,88 | 1353,88 | 1388,88 | 1418,88 | 1468,88 | 1528,88"
               },
-              "transformation": "Annual paga base tabellare conglobata of level 4 (16.666,56, twelve monthly amounts) divided by 12 = 1388.88 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of level 4 in the column from 2025-06-01, read as printed (decimal comma to point): 1388.88. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -1134,7 +1251,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "4 | 1278,88 | 1328,88 | 1353,88 | 1388,88 | 1418,88 | 1468,88 | 1528,88"
               },
-              "transformation": "Annual paga base tabellare conglobata of level 4 (17.026,56, twelve monthly amounts) divided by 12 = 1418.88 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of level 4 in the column from 2025-12-01, read as printed (decimal comma to point): 1418.88. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -1165,7 +1282,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "4 | 1278,88 | 1328,88 | 1353,88 | 1388,88 | 1418,88 | 1468,88 | 1528,88"
               },
-              "transformation": "Annual paga base tabellare conglobata of level 4 (17.626,56, twelve monthly amounts) divided by 12 = 1468.88 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of level 4 in the column from 2026-04-01, read as printed (decimal comma to point): 1468.88. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -1196,7 +1313,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "4 | 1278,88 | 1328,88 | 1353,88 | 1388,88 | 1418,88 | 1468,88 | 1528,88"
               },
-              "transformation": "Annual paga base tabellare conglobata of level 4 (18.346,56, twelve monthly amounts) divided by 12 = 1528.88 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of level 4 in the column from 2026-12-01, read as printed (decimal comma to point): 1528.88. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -1213,21 +1330,29 @@
       },
       "fixed_allowances": [],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "index-php-option-com-content-view-article-id-30121-vigilanza452023-catid-257-itemid-139",
-            "title": "index-php-option-com-content-view-article-id-30121-vigilanza452023-catid-257-itemid-139",
-            "kind": "rivista",
-            "url": "https://olympus.uniurb.it/index.php?option=com_content&view=article&id=30121:vigilanza452023&catid=257&Itemid=139"
+            "document_id": "vigilanza-privata-assiv-src-d98f9684",
+            "title": "vigilanza-privata-assiv: Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
+            "kind": "associazione",
+            "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
+            "sha256": "d98f968443033cd953e1a50f6019004eb576292532aea6a89d1c8b105e454d5b"
           },
-          "section": "Livelli contrattuali"
+          "page": "1",
+          "section": "Vigilanza privata — Paga Conglobata by level (Livello Q, 1, 2, 3, 4, 5, 6)",
+          "quote": "4 | 1278,88 | 1328,88 | 1353,88 | 1388,88 | 1418,88 | 1468,88 | 1528,88"
         },
+        "transformation": "Level 4 of the GPG section, a row of the signed table of 16 February 2024.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-10T19:04:39Z",
+          "effective_from": "2023-06-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-10T19:04:39Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-10-ai-vigilanza-privata-assiv-followups"
         }
       }
     },
@@ -1255,7 +1380,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "3 | 1423,31 | 1483,31 | 1513,31 | 1555,31 | 1591,31 | 1651,31 | 1723,31"
               },
-              "transformation": "Annual paga base tabellare conglobata of level III (17.799,72, twelve monthly amounts; 13th and 14th are listed separately under B - Oneri aggiuntivi) divided by 12 = 1483.31 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of level 3 in the column from 2023-06-01, read as printed (decimal comma to point): 1483.31. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -1286,7 +1411,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "3 | 1423,31 | 1483,31 | 1513,31 | 1555,31 | 1591,31 | 1651,31 | 1723,31"
               },
-              "transformation": "Annual paga base tabellare conglobata of level III (18.159,72, twelve monthly amounts; 13th and 14th are listed separately under B - Oneri aggiuntivi) divided by 12 = 1513.31 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of level 3 in the column from 2024-06-01, read as printed (decimal comma to point): 1513.31. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -1317,7 +1442,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "3 | 1423,31 | 1483,31 | 1513,31 | 1555,31 | 1591,31 | 1651,31 | 1723,31"
               },
-              "transformation": "Annual paga base tabellare conglobata of level III (18.663,72, twelve monthly amounts; 13th and 14th are listed separately under B - Oneri aggiuntivi) divided by 12 = 1555.31 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of level 3 in the column from 2025-06-01, read as printed (decimal comma to point): 1555.31. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -1348,7 +1473,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "3 | 1423,31 | 1483,31 | 1513,31 | 1555,31 | 1591,31 | 1651,31 | 1723,31"
               },
-              "transformation": "Annual paga base tabellare conglobata of level III (19.095,72, twelve monthly amounts; 13th and 14th are listed separately under B - Oneri aggiuntivi) divided by 12 = 1591.31 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of level 3 in the column from 2025-12-01, read as printed (decimal comma to point): 1591.31. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -1379,7 +1504,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "3 | 1423,31 | 1483,31 | 1513,31 | 1555,31 | 1591,31 | 1651,31 | 1723,31"
               },
-              "transformation": "Annual paga base tabellare conglobata of level III (19.815,72, twelve monthly amounts; 13th and 14th are listed separately under B - Oneri aggiuntivi) divided by 12 = 1651.31 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of level 3 in the column from 2026-04-01, read as printed (decimal comma to point): 1651.31. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -1410,7 +1535,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "3 | 1423,31 | 1483,31 | 1513,31 | 1555,31 | 1591,31 | 1651,31 | 1723,31"
               },
-              "transformation": "Annual paga base tabellare conglobata of level III (20.679,72, twelve monthly amounts; 13th and 14th are listed separately under B - Oneri aggiuntivi) divided by 12 = 1723.31 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of level 3 in the column from 2026-12-01, read as printed (decimal comma to point): 1723.31. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -1427,21 +1552,29 @@
       },
       "fixed_allowances": [],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "index-php-option-com-content-view-article-id-30121-vigilanza452023-catid-257-itemid-139",
-            "title": "index-php-option-com-content-view-article-id-30121-vigilanza452023-catid-257-itemid-139",
-            "kind": "rivista",
-            "url": "https://olympus.uniurb.it/index.php?option=com_content&view=article&id=30121:vigilanza452023&catid=257&Itemid=139"
+            "document_id": "vigilanza-privata-assiv-src-d98f9684",
+            "title": "vigilanza-privata-assiv: Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
+            "kind": "associazione",
+            "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
+            "sha256": "d98f968443033cd953e1a50f6019004eb576292532aea6a89d1c8b105e454d5b"
           },
-          "section": "Livelli contrattuali"
+          "page": "1",
+          "section": "Vigilanza privata — Paga Conglobata by level (Livello Q, 1, 2, 3, 4, 5, 6)",
+          "quote": "3 | 1423,31 | 1483,31 | 1513,31 | 1555,31 | 1591,31 | 1651,31 | 1723,31"
         },
+        "transformation": "Level 3 of the GPG section, a row of the signed table of 16 February 2024.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-10T19:04:39Z",
+          "effective_from": "2023-06-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-10T19:04:39Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-10-ai-vigilanza-privata-assiv-followups"
         }
       }
     },
@@ -1469,7 +1602,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "2 | 1588,96 | 1660,38 | 1696,09 | 1746,09 | 1788,95 | 1860,38 | 1946,09"
               },
-              "transformation": "Annual paga base tabellare conglobata of level II (19.924,56, twelve monthly amounts; 13th and 14th are listed separately under B - Oneri aggiuntivi) divided by 12 = 1660.38 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of level 2 in the column from 2023-06-01, read as printed (decimal comma to point): 1660.38. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -1500,7 +1633,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "2 | 1588,96 | 1660,38 | 1696,09 | 1746,09 | 1788,95 | 1860,38 | 1946,09"
               },
-              "transformation": "Annual paga base tabellare conglobata of level II (20.353,08, twelve monthly amounts; 13th and 14th are listed separately under B - Oneri aggiuntivi) divided by 12 = 1696.09 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of level 2 in the column from 2024-06-01, read as printed (decimal comma to point): 1696.09. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -1531,7 +1664,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "2 | 1588,96 | 1660,38 | 1696,09 | 1746,09 | 1788,95 | 1860,38 | 1946,09"
               },
-              "transformation": "Annual paga base tabellare conglobata of level II (20.953,08, twelve monthly amounts; 13th and 14th are listed separately under B - Oneri aggiuntivi) divided by 12 = 1746.09 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of level 2 in the column from 2025-06-01, read as printed (decimal comma to point): 1746.09. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -1562,7 +1695,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "2 | 1588,96 | 1660,38 | 1696,09 | 1746,09 | 1788,95 | 1860,38 | 1946,09"
               },
-              "transformation": "Annual paga base tabellare conglobata of level II (21.467,40, twelve monthly amounts; 13th and 14th are listed separately under B - Oneri aggiuntivi) divided by 12 = 1788.95 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of level 2 in the column from 2025-12-01, read as printed (decimal comma to point): 1788.95. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -1593,7 +1726,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "2 | 1588,96 | 1660,38 | 1696,09 | 1746,09 | 1788,95 | 1860,38 | 1946,09"
               },
-              "transformation": "Annual paga base tabellare conglobata of level II (22.324,56, twelve monthly amounts; 13th and 14th are listed separately under B - Oneri aggiuntivi) divided by 12 = 1860.38 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of level 2 in the column from 2026-04-01, read as printed (decimal comma to point): 1860.38. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -1624,7 +1757,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "2 | 1588,96 | 1660,38 | 1696,09 | 1746,09 | 1788,95 | 1860,38 | 1946,09"
               },
-              "transformation": "Annual paga base tabellare conglobata of level II (23.353,08, twelve monthly amounts; 13th and 14th are listed separately under B - Oneri aggiuntivi) divided by 12 = 1946.09 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of level 2 in the column from 2026-12-01, read as printed (decimal comma to point): 1946.09. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -1641,21 +1774,29 @@
       },
       "fixed_allowances": [],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "index-php-option-com-content-view-article-id-30121-vigilanza452023-catid-257-itemid-139",
-            "title": "index-php-option-com-content-view-article-id-30121-vigilanza452023-catid-257-itemid-139",
-            "kind": "rivista",
-            "url": "https://olympus.uniurb.it/index.php?option=com_content&view=article&id=30121:vigilanza452023&catid=257&Itemid=139"
+            "document_id": "vigilanza-privata-assiv-src-d98f9684",
+            "title": "vigilanza-privata-assiv: Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
+            "kind": "associazione",
+            "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
+            "sha256": "d98f968443033cd953e1a50f6019004eb576292532aea6a89d1c8b105e454d5b"
           },
-          "section": "Livelli contrattuali"
+          "page": "1",
+          "section": "Vigilanza privata — Paga Conglobata by level (Livello Q, 1, 2, 3, 4, 5, 6)",
+          "quote": "2 | 1588,96 | 1660,38 | 1696,09 | 1746,09 | 1788,95 | 1860,38 | 1946,09"
         },
+        "transformation": "Level 2 of the GPG section, a row of the signed table of 16 February 2024.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-10T19:04:39Z",
+          "effective_from": "2023-06-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-10T19:04:39Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-10-ai-vigilanza-privata-assiv-followups"
         }
       }
     },
@@ -1683,7 +1824,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "1 | 1694,03 | 1772,60 | 1811,89 | 1866,89 | 1914,03 | 1992,60 | 2086,89"
               },
-              "transformation": "Annual paga base tabellare conglobata of level I (21.271,20, twelve monthly amounts; 13th and 14th are listed separately under B - Oneri aggiuntivi) divided by 12 = 1772.60 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of level 1 in the column from 2023-06-01, read as printed (decimal comma to point): 1772.60. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -1714,7 +1855,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "1 | 1694,03 | 1772,60 | 1811,89 | 1866,89 | 1914,03 | 1992,60 | 2086,89"
               },
-              "transformation": "Annual paga base tabellare conglobata of level I (21.742,68, twelve monthly amounts; 13th and 14th are listed separately under B - Oneri aggiuntivi) divided by 12 = 1811.89 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of level 1 in the column from 2024-06-01, read as printed (decimal comma to point): 1811.89. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -1745,7 +1886,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "1 | 1694,03 | 1772,60 | 1811,89 | 1866,89 | 1914,03 | 1992,60 | 2086,89"
               },
-              "transformation": "Annual paga base tabellare conglobata of level I (22.402,68, twelve monthly amounts; 13th and 14th are listed separately under B - Oneri aggiuntivi) divided by 12 = 1866.89 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of level 1 in the column from 2025-06-01, read as printed (decimal comma to point): 1866.89. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -1776,7 +1917,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "1 | 1694,03 | 1772,60 | 1811,89 | 1866,89 | 1914,03 | 1992,60 | 2086,89"
               },
-              "transformation": "Annual paga base tabellare conglobata of level I (22.968,36, twelve monthly amounts; 13th and 14th are listed separately under B - Oneri aggiuntivi) divided by 12 = 1914.03 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of level 1 in the column from 2025-12-01, read as printed (decimal comma to point): 1914.03. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -1807,7 +1948,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "1 | 1694,03 | 1772,60 | 1811,89 | 1866,89 | 1914,03 | 1992,60 | 2086,89"
               },
-              "transformation": "Annual paga base tabellare conglobata of level I (23.911,20, twelve monthly amounts; 13th and 14th are listed separately under B - Oneri aggiuntivi) divided by 12 = 1992.60 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of level 1 in the column from 2026-04-01, read as printed (decimal comma to point): 1992.60. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -1838,7 +1979,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "1 | 1694,03 | 1772,60 | 1811,89 | 1866,89 | 1914,03 | 1992,60 | 2086,89"
               },
-              "transformation": "Annual paga base tabellare conglobata of level I (25.042,68, twelve monthly amounts; 13th and 14th are listed separately under B - Oneri aggiuntivi) divided by 12 = 2086.89 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of level 1 in the column from 2026-12-01, read as printed (decimal comma to point): 2086.89. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -1855,21 +1996,29 @@
       },
       "fixed_allowances": [],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "index-php-option-com-content-view-article-id-30121-vigilanza452023-catid-257-itemid-139",
-            "title": "index-php-option-com-content-view-article-id-30121-vigilanza452023-catid-257-itemid-139",
-            "kind": "rivista",
-            "url": "https://olympus.uniurb.it/index.php?option=com_content&view=article&id=30121:vigilanza452023&catid=257&Itemid=139"
+            "document_id": "vigilanza-privata-assiv-src-d98f9684",
+            "title": "vigilanza-privata-assiv: Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
+            "kind": "associazione",
+            "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
+            "sha256": "d98f968443033cd953e1a50f6019004eb576292532aea6a89d1c8b105e454d5b"
           },
-          "section": "Livelli contrattuali"
+          "page": "1",
+          "section": "Vigilanza privata — Paga Conglobata by level (Livello Q, 1, 2, 3, 4, 5, 6)",
+          "quote": "1 | 1694,03 | 1772,60 | 1811,89 | 1866,89 | 1914,03 | 1992,60 | 2086,89"
         },
+        "transformation": "Level 1 of the GPG section, a row of the signed table of 16 February 2024.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-10T19:04:39Z",
+          "effective_from": "2023-06-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-10T19:04:39Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-10-ai-vigilanza-privata-assiv-followups"
         }
       }
     },
@@ -1897,7 +2046,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "Q | 1952,61 | 2049,03 | 2097,24 | 2164,74 | 2222,60 | 2319,03 | 2434,74"
               },
-              "transformation": "Annual paga base tabellare conglobata of level Q (24.588,36, twelve monthly amounts; 13th and 14th are listed separately under B - Oneri aggiuntivi) divided by 12 = 2049.03 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of Q in the column from 2023-06-01, read as printed (decimal comma to point): 2049.03. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -1928,7 +2077,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "Q | 1952,61 | 2049,03 | 2097,24 | 2164,74 | 2222,60 | 2319,03 | 2434,74"
               },
-              "transformation": "Annual paga base tabellare conglobata of level Q (25.166,88, twelve monthly amounts; 13th and 14th are listed separately under B - Oneri aggiuntivi) divided by 12 = 2097.24 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of Q in the column from 2024-06-01, read as printed (decimal comma to point): 2097.24. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -1959,7 +2108,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "Q | 1952,61 | 2049,03 | 2097,24 | 2164,74 | 2222,60 | 2319,03 | 2434,74"
               },
-              "transformation": "Annual paga base tabellare conglobata of level Q (25.976,88, twelve monthly amounts; 13th and 14th are listed separately under B - Oneri aggiuntivi) divided by 12 = 2164.74 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of Q in the column from 2025-06-01, read as printed (decimal comma to point): 2164.74. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -1990,7 +2139,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "Q | 1952,61 | 2049,03 | 2097,24 | 2164,74 | 2222,60 | 2319,03 | 2434,74"
               },
-              "transformation": "Annual paga base tabellare conglobata of level Q (26.671,20, twelve monthly amounts; 13th and 14th are listed separately under B - Oneri aggiuntivi) divided by 12 = 2222.60 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of Q in the column from 2025-12-01, read as printed (decimal comma to point): 2222.60. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -2021,7 +2170,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "Q | 1952,61 | 2049,03 | 2097,24 | 2164,74 | 2222,60 | 2319,03 | 2434,74"
               },
-              "transformation": "Annual paga base tabellare conglobata of level Q (27.828,36, twelve monthly amounts; 13th and 14th are listed separately under B - Oneri aggiuntivi) divided by 12 = 2319.03 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of Q in the column from 2026-04-01, read as printed (decimal comma to point): 2319.03. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -2052,7 +2201,7 @@
                 "section": "Vigilanza privata — Paga Conglobata, columns 2023-06-01, 2024-06-01, 2025-06-01, 2025-12-01, 2026-04-01, 2026-12-01",
                 "quote": "Q | 1952,61 | 2049,03 | 2097,24 | 2164,74 | 2222,60 | 2319,03 | 2434,74"
               },
-              "transformation": "Annual paga base tabellare conglobata of level Q (29.216,88, twelve monthly amounts; 13th and 14th are listed separately under B - Oneri aggiuntivi) divided by 12 = 2434.74 per month.",
+              "transformation": "Monthly paga base tabellare conglobata of Q in the column from 2026-12-01, read as printed (decimal comma to point): 2434.74. The 13th and 14th are paid apart (art. 117).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -2070,21 +2219,29 @@
       "fixed_allowances": [],
       "category": "quadro",
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "index-php-option-com-content-view-article-id-30121-vigilanza452023-catid-257-itemid-139",
-            "title": "index-php-option-com-content-view-article-id-30121-vigilanza452023-catid-257-itemid-139",
-            "kind": "rivista",
-            "url": "https://olympus.uniurb.it/index.php?option=com_content&view=article&id=30121:vigilanza452023&catid=257&Itemid=139"
+            "document_id": "vigilanza-privata-assiv-src-d98f9684",
+            "title": "vigilanza-privata-assiv: Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
+            "kind": "associazione",
+            "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
+            "sha256": "d98f968443033cd953e1a50f6019004eb576292532aea6a89d1c8b105e454d5b"
           },
-          "section": "Livelli contrattuali"
+          "page": "1",
+          "section": "Vigilanza privata — Paga Conglobata by level (Livello Q, 1, 2, 3, 4, 5, 6)",
+          "quote": "Q | 1952,61 | 2049,03 | 2097,24 | 2164,74 | 2222,60 | 2319,03 | 2434,74"
         },
+        "transformation": "Level Q of the GPG section, a row of the signed table of 16 February 2024.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-10T19:04:39Z",
+          "effective_from": "2023-06-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-10T19:04:39Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-10-ai-vigilanza-privata-assiv-followups"
         }
       }
     }
@@ -2141,11 +2298,11 @@
     "version": "2026.2",
     "effective_from": "2023-06-01",
     "effective_until": null,
-    "source": "https://lavoro.gov.it/temi-e-priorita-rapporti-di-lavoro-e-relazioni-industriali/focus/decreto-direttoriale-n.-50-dell8",
+    "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "b152806b4c9f57b87a84fa37770759b5b21512e8f4a928e1a8fb09002ad79cc0",
+    "source_hash": "baea7452740e1991afec9f462d9d8b8f6693d92a26dd8279b88d307919e5c753",
     "published_at": "2026-09-07",
-    "source_type": "institutional_secondary"
+    "source_type": "contracting_party"
   },
   "work_rules": {
     "time_supplements": {
@@ -2615,6 +2772,69 @@
           }
         }
       ],
+      "ferie_accrual": {
+        "month_credit": "more_than_half",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+              "kind": "altro",
+              "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+              "published_on": "2013-04-08",
+              "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+            },
+            "page": "61",
+            "section": "Art. 87 - Risoluzione del rapporto di lavoro",
+            "quote": "In caso di risoluzione del rapporto di lavoro, spetteranno al lavoratore tanti dodicesimi del periodo di ferie quanti sono i mesi di effettivo servizio prestato per l’anno di competenza. Le frazioni di mese superiori a 15 giorni verranno considerate mese intero."
+          },
+          "transformation": "A twelfth of the ferie of the year for each month of service; a fraction of more than 15 days counts as a month.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-10T19:04:39Z",
+            "effective_from": "2023-06-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-10T19:04:39Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-10-ai-vigilanza-privata-assiv-followups"
+          },
+          "note": "Same text on the page image of the ASSIV copy (https://www.assiv.it/wp-content/uploads/2018/11/CCNL_Filcams_Fisascat_.pdf, sha256 49a3b6b6076d2c01285bc8eda68db41ac9f1c02f0cbc56dc36eb42d42b086cab, PDF p. 61), read by OCR."
+        }
+      },
+      "termination": {
+        "ferie_divisor": "26",
+        "permits_hourly": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+              "kind": "altro",
+              "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+              "published_on": "2013-04-08",
+              "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+            },
+            "page": "61, 79",
+            "section": "Art. 87 - Risoluzione del rapporto di lavoro; Art. 115 - Paga giornaliera e oraria",
+            "quote": "In caso di risoluzione del rapporto di lavoro, spetteranno al lavoratore tanti dodicesimi del periodo di ferie quanti sono i mesi di effettivo servizio prestato per l’anno di competenza. Le frazioni di mese superiori a 15 giorni verranno considerate mese intero. [Art. 115] La quota giornaliera della retribuzione mensile normale e di quella di fatto, agli effetti contrattualmente previsti, si ottiene dividendo convenzionalmente la retribuzione stessa per 26."
+          },
+          "transformation": "The twelfths of ferie left at the end of the employment are paid at the daily quota of art. 115, the monthly pay over 26: art. 87 owes them without naming their quota. The file has no permit buckets (the permits of art. 84 not taken are paid in January, a deadline, not a termination basis).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-10T19:04:39Z",
+            "effective_from": "2023-06-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-10T19:04:39Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-10-ai-vigilanza-privata-assiv-followups"
+          },
+          "note": "Same text on the page image of the ASSIV copy (https://www.assiv.it/wp-content/uploads/2018/11/CCNL_Filcams_Fisascat_.pdf, sha256 49a3b6b6076d2c01285bc8eda68db41ac9f1c02f0cbc56dc36eb42d42b086cab, PDF p. 79), read by OCR."
+        }
+      },
       "provenance": {
         "status": "verified",
         "location": {

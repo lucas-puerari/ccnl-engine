@@ -19,6 +19,7 @@ from ccnl_engine import (
 from ccnl_engine.inputs import (
     ContributableHours,
     CurrentYearTaxFacts,
+    InailCoverage,
     NoPensionFund,
     PeriodState,
     Permanent,
@@ -49,10 +50,17 @@ PA_FUNZIONI_CENTRALI = "funzioni-centrali-aran"
 _SUBSTITUTE_TAX = "substitute_tax"
 
 #: Employer of 50 employees, the headcount the scenarios assume.
-EMPLOYER = EmployerProfile(provincial_pay_element=False, headcount=Headcount(50))
+EMPLOYER = EmployerProfile(
+    inail_rate=InailCoverage.NOT_APPLICABLE,
+    provincial_pay_element=False,
+    headcount=Headcount(50),
+)
 #: A Servizi postali employer without second-level bargaining (art. 34 c. 3).
 POSTAL_EMPLOYER = EmployerProfile(
-    provincial_pay_element=False, headcount=Headcount(50), second_level_premium=False
+    inail_rate=InailCoverage.NOT_APPLICABLE,
+    provincial_pay_element=False,
+    headcount=Headcount(50),
+    second_level_premium=False,
 )
 
 

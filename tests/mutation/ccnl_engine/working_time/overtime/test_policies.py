@@ -33,7 +33,7 @@ from ccnl_engine.event.facade import (
 from ccnl_engine.event.standard.handlers import (
     _standard_event_gross,
 )
-from ccnl_engine.inputs import NoPensionFund, WorkerCategory
+from ccnl_engine.inputs import InailCoverage, NoPensionFund, WorkerCategory
 from ccnl_engine.period.requests import PeriodCalculationRequest
 from ccnl_engine.period.services import (
     bundled_policies,
@@ -98,7 +98,9 @@ def _run(
     return calculate_period(
         PeriodCalculationRequest(
             employer=EmployerProfile(
-                provincial_pay_element=False, headcount=Headcount(50)
+                inail_rate=InailCoverage.NOT_APPLICABLE,
+                provincial_pay_element=False,
+                headcount=Headcount(50),
             ),
             period_id=PeriodId(year=2026, month=month),
             payment_date=date(2026, month, 27),
@@ -219,7 +221,6 @@ def test_explicit_multiplier_matching_a_higher_tier_raises_no_issue() -> None:
     [
         # Only bands beyond 40 weekly hours: no first tier.
         ("impianti-sportivi-sport", OvertimeKind.WEEKDAY),
-        ("impianti-sportivi-sport", OvertimeKind.NIGHT),
     ],
 )
 def test_bands_that_give_no_multiplier_fail_closed(

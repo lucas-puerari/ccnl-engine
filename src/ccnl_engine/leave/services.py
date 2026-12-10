@@ -24,6 +24,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.inputs import AbsenceEvent
 from ccnl_engine.absence.insured.extraordinary.inputs import ExtraordinaryLeaveEvent
+from ccnl_engine.compensation.element.indemnity import indemnity_allowances
 from ccnl_engine.compensation.presence.rules import ferie_day_rate
 from ccnl_engine.decision.models import (
     CalculationDecision,
@@ -50,6 +51,7 @@ from ccnl_engine.leave.settlement.models import (
 )
 from ccnl_engine.leave.settlement.rounding import rounded_ferie
 from ccnl_engine.leave.settlement.services import settle_leave
+from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.seniority.services import seniority_months_at
 from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
@@ -157,9 +159,10 @@ def _settlement_terms(ctx: RunContext, terms: LeaveTerms) -> SettlementTerms:
     divisor = ctx.contract.ccnl.parameters.hourly_divisor.period_at(
         ctx.contract.tctx.competence
     )
+    chain = ctx.regular_chain
     return SettlementTerms(
         leave=terms,
-        monthly_pay=ctx.regular_gross,
+        monthly_pay=money(chain.base + chain.seniority + indemnity_allowances(chain)),
         hourly_divisor=None if divisor is None else divisor.value,
         hourly_pay_elements=ctx.request.hourly_pay_elements,
         part_time_ratio=part_time_ratio(ctx),

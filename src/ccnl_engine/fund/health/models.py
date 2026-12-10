@@ -129,7 +129,9 @@ class ContractualFund(BaseModel):
             (a health fund of TUIR art. 51 c. 2 lett. a).
         inps_base_share: Share of the employer and worker shares that enters
             the INPS base of the worker (a Cassa Edile fund, L. 153/1969
-            art. 12 c. 6: 15%); zero for none.
+            art. 12 c. 6: 15%), the worker share leaving the base in full
+            (:func:`~ccnl_engine.fund.health.rules.cassa_edile_inps_delta`);
+            zero for none.
         solidarity_rate: INPS solidarity contribution the employer owes on
             its share (10% for a health fund, L. 166/1991 art. 9-bis).
         default_paid: Whether the fund is paid when the employer states no
