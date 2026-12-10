@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from ccnl_engine.balance.models import PeriodState
+    from ccnl_engine.irpef.other_income.inputs import CurrentYearTaxFacts
     from ccnl_engine.period.requests import PeriodCalculationRequest
 
 
@@ -17,11 +18,23 @@ def stated_opening(request: PeriodCalculationRequest) -> PeriodState:
         ``opening_state``, with the INPS base of other employments of
         ``current_year`` when it is of the competence year.
     """
-    year, facts = request.period_id.year, request.current_year
+    return with_other_employers(
+        request.opening_state, request.current_year, request.period_id.year
+    )
+
+
+def with_other_employers(
+    state: PeriodState, facts: CurrentYearTaxFacts | None, year: int
+) -> PeriodState:
+    """State the competence-year INPS base without changing cash-year tax facts.
+
+    Returns:
+        The state with the declared base, or the unchanged state for another year.
+    """
     if facts is None or facts.tax_year != year:
-        return request.opening_state
-    accrual = request.opening_state.accrual
+        return state
+    accrual = state.accrual
     base = accrual.inps_base(year).stating_other_employers(
         facts.other_employment_inps_base
     )
-    return replace(request.opening_state, accrual=accrual.with_inps_base(base))
+    return replace(state, accrual=accrual.with_inps_base(base))

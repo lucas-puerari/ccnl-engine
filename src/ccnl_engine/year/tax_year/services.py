@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from dataclasses import replace
 from typing import TYPE_CHECKING
 
 from ccnl_engine.assurance.policies import EngineMode
@@ -17,11 +16,9 @@ from ccnl_engine.year.payment.services import (
 from ccnl_engine.year.results import TaxYearResult
 
 if TYPE_CHECKING:
-    from ccnl_engine.irpef.other_income.inputs import CurrentYearTaxFacts
     from ccnl_engine.pay_item.policies import PolicyResolver
     from ccnl_engine.period.ports import KnowledgeRepository
     from ccnl_engine.period.results import PeriodResult
-    from ccnl_engine.year.competence.inputs import CompetenceYearPlan
     from ccnl_engine.year.tax_year.inputs import TaxYearPlan
 
 __all__ = ["calculate_tax_year"]
@@ -75,10 +72,7 @@ def calculate_tax_year(
     effective_repo = repo
     tax_year = plan.tax_year
     opening = check_opening(plan.opening_state, tax_year, "TaxYearPlan.opening_state")
-    years = tuple(
-        prepare_year(_with_current_year(p, plan.current_year), effective_repo)
-        for p in plan.competence_years
-    )
+    years = tuple(prepare_year(p, effective_repo) for p in plan.competence_years)
     pending = tax_year_payments(years, tax_year, opening)
     if not pending and not opening.cash.payments:
         msg = (
@@ -93,6 +87,7 @@ def calculate_tax_year(
             tax_year_schedule(tax_year, opening, pending),
             opening,
             Engine(effective_repo, resolver, bundle_version, mode),
+            cash_year_facts=plan.current_year,
         )
     return TaxYearResult(
         results,
@@ -105,16 +100,3 @@ def calculate_tax_year(
             u for y in years for u in y.uncovered if u.payment.tax_year == tax_year
         ),
     )
-
-
-def _with_current_year(
-    plan: CompetenceYearPlan, current_year: CurrentYearTaxFacts | None
-) -> CompetenceYearPlan:
-    """Return ``plan`` reading the current-year facts of the tax year.
-
-    Returns:
-        ``plan`` unchanged when the tax year plan carries no facts.
-    """
-    if current_year is None:
-        return plan
-    return replace(plan, current_year=current_year)

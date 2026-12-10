@@ -62,6 +62,12 @@ the work events in [`ccnl_engine.events`](events.md).
 
 ::: ccnl_engine.TaxYearPlan
 
+A `TaxYearPlan.current_year` declaration supplies the cash-year tax facts.
+For a late payment, the INPS base still comes from the declaration on the
+competence-year plan (or its opening state); a cash-year declaration does not
+replace a different competence year's base. A same-year declaration supplies
+both axes. January payments use the payment month for surtax installments.
+
 ## Year calendar
 
 `CompetenceYearPlan` derives the calendar from the CCNL when `calendar_override` is
