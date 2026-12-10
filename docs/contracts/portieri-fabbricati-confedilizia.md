@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🟢 Verified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 101 verified / 6 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 102 verified / 5 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-10-30 |
-| **Last review** | 2026-12-06 |
+| **Last review** | 2026-12-10 |
 | **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
@@ -71,6 +71,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | Night, holiday, Sunday, rest-day and shift supplements against the signed text. | corrected | The file had no supplement band. |
 | 2026-12-05 | claude-opus-5-5 (ai) | The normale paga oraria of art. 117 against the signed renewal of 30.10.2025. | corrected | The file divided every profile by 173 on the minimo only; art. 117 divides the profiles A by 208 or 195 and takes the elements of art. 119. |
 | 2026-12-06 | claude-opus-5-5 (ai) | Closure of the open items by maintainer decision of 2026-12-06 against the signed renewal of 30.10.2025. | corrected | Travel: the signed text has no diaria or travel-expense clause; work_rules.capability_basis.travel_allowance set to none_in_ccnl (maintainer decision of 2026-12-06).<br>C1 and C2 modelled with the Tabella C stipendio, the art. 30 indennità di funzione of C1, the art. 127 scatti and no overtime band (maintainer decision of 2026-12-06).<br>A2, A4, A7, A9: the art. 134 c. 3 conventional values of the lodging in kind enter the TFR only; the art. 51 c. 4 lett. c TUIR fringe of the lodging is computed from Employment.service_lodging (maintainer decision of 2026-12-06). The limitation is narrowed to the art. 115 indennità supplementari, the substitute amounts and the pre-2004 seniority.<br>C4 1° impiego: transition to C4 after 12 months of effective service from the hire date, pushed by the days not of effective service the runs see; the limitation c4_first_employment_eligibility is closed (maintainer decision of 2026-12-06).<br>The pre-2004 frozen scatti of art. 125 c. 5 are the worker's EarnedIncrements (SeniorityFact.earned); the limitation no longer lists them.<br>C4 1° impiego: maternity, paternity, parental leave and injury count as effective service by law and by art. 95 c. 2; absences of hours add up to days at the worker's daily hours (coordinator correction of 2026-12-06).<br>Art. 44 c. 9: the 27% rotating-shift premium of the porters with lodging modelled as day and night shift bands on the salario; the C1/C2 premiums of art. 63 recorded as the text's reading (coordinator correction of 2026-12-06).<br>Service lodging substitutes modelled (heating 33.96 by heating months, probation housing 123.31, non-resident 11.50 a room, stated energy value and autonomous refund); art. 115 allowances are individual elements; the limitation unpriced_accommodation_and_excluded_profiles is closed (coordinator correction of 2026-12-06).<br>C4 1° impiego: sickness counts as service (art. 2110 c. 3 c.c.) and no longer pushes the end of the entry pay; only unpaid absences and extraordinary leave do (maintainer decision of 2026-12-06). |
+| 2026-12-10 | claude-opus-5-5 (ai) | The weekly hour thresholds of the overtime bands (total hours already worked in the week, OvertimeEvent.weekly_hours_before) against the signed text. | corrected | Art. 53 c. 2 (PDF p. 44, OCR): 15% 'fino alla nona ora giornaliera', 20% 'dalla decima ora giornaliera straordinaria compresa in poi'. Both bands were coded OT_DIURNO and the second had a weekly threshold of 5, which the engine read as 5 hours worked in the week (20% from the first overtime hour). The tier is daily: the second band is now OT_DIURNO_DALLA_10 with hour_threshold_per_day 9 and no weekly threshold. |
 
 ## Salary table
 

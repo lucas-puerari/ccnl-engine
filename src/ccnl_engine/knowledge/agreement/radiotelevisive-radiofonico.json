@@ -384,6 +384,27 @@
           "parameters.fpls_discontinuity",
           "coverage.notes"
         ]
+      },
+      {
+        "id": "2026-12-10-ai-radiotelevisive-radiofonico-overtime-weekly-thresholds",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The weekly hour thresholds of the overtime bands (total hours already worked in the week, OvertimeEvent.weekly_hours_before) against the signed text.",
+        "independence": "same_process",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2023/06/CCNL_2023.pdf",
+            "sha256": "5813587f3386224c72744d231d82b74989a661a6ddeccbd6eb5a79b052ed7262"
+          }
+        ],
+        "findings": [
+          "Art. 44 (p. 31): 'Le prestazioni straordinarie oltre le 48 ore settimanali saranno compensate con le seguenti maggiorazioni. 34% in orario diurno; 44% in orario notturno; 54% in orario festivo; 74% in orario festivo notturno.' The *_OLTRE_48 bands had threshold 8 (overtime hours) where the engine reads total weekly hours: now 48."
+        ],
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ]
       }
     ]
   },
@@ -1712,7 +1733,7 @@
     "source": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/01/tabelle-ccnl-2025.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "8046ffb4c547913cad64bbbdd02f5692a09a9f189b1b1528966182890f513c5e"
+    "source_hash": "367571339cb2449f74e496244ee77c395a0574698fcba4e421e8cd021b1f9a74"
   },
   "work_rules": {
     "notice": {
@@ -2165,7 +2186,7 @@
               "section": "Art. 44 (art. 42 nel testo 8.1.2026, p. 71)",
               "quote": "Le prestazioni straordinarie – oltre l’orario normale giornaliero fino a 48 ore settimanali – saranno compensate con le seguenti maggiorazioni (peraltro già previste dal 1/8/94 per le prestazioni supplementari): _ 33% in orario diurno; _ 43% in orario notturno; _ 53% in orario festivo; _ 69% in orario festivo notturno. Per i lavoratori ai quali viene richiesto lavoro oltre il normale orario in via occasionale, le maggiorazioni saranno elevate dopo la 1ª ora giornaliera, rispettivamente alle percentuali del comma seguente. Le prestazioni straordinarie oltre le 48 ore settimanali saranno compensate con le seguenti maggiorazioni. _ 34% in orario diurno; _ 44% in orario notturno; _ 54% in orario festivo; _ 74% in orario festivo notturno."
             },
-            "transformation": "Up to 48 hours a week 33/43/53/69%; past 48 (the 9th overtime hour of the week) 34/44/54/74%; occasional overtime (OvertimeEvent.non_occasional false) takes the second rates past the first hour of the day. Festivo covers holidays and Sundays. The 2026 text (art. 42, p. 71, OCR) confirms the rates.",
+            "transformation": "Up to 48 hours a week 33/43/53/69%; past 48 hours worked in the week (threshold 48) 34/44/54/74%; occasional overtime (OvertimeEvent.non_occasional false) takes the second rates past the first hour of the day. Festivo covers holidays and Sundays. The 2026 text (art. 42, p. 71, OCR) confirms the rates.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -2194,7 +2215,7 @@
           "applies_to_kinds": [
             "weekday"
           ],
-          "hour_threshold_per_week": 8,
+          "hour_threshold_per_week": 48,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2209,16 +2230,16 @@
               "section": "Art. 44 (art. 42 nel testo 8.1.2026, p. 71)",
               "quote": "Le prestazioni straordinarie – oltre l’orario normale giornaliero fino a 48 ore settimanali – saranno compensate con le seguenti maggiorazioni (peraltro già previste dal 1/8/94 per le prestazioni supplementari): _ 33% in orario diurno; _ 43% in orario notturno; _ 53% in orario festivo; _ 69% in orario festivo notturno. Per i lavoratori ai quali viene richiesto lavoro oltre il normale orario in via occasionale, le maggiorazioni saranno elevate dopo la 1ª ora giornaliera, rispettivamente alle percentuali del comma seguente. Le prestazioni straordinarie oltre le 48 ore settimanali saranno compensate con le seguenti maggiorazioni. _ 34% in orario diurno; _ 44% in orario notturno; _ 54% in orario festivo; _ 74% in orario festivo notturno."
             },
-            "transformation": "Up to 48 hours a week 33/43/53/69%; past 48 (the 9th overtime hour of the week) 34/44/54/74%; occasional overtime (OvertimeEvent.non_occasional false) takes the second rates past the first hour of the day. Festivo covers holidays and Sundays. The 2026 text (art. 42, p. 71, OCR) confirms the rates.",
+            "transformation": "Up to 48 hours a week 33/43/53/69%; past 48 hours worked in the week (threshold 48) 34/44/54/74%; occasional overtime (OvertimeEvent.non_occasional false) takes the second rates past the first hour of the day. Festivo covers holidays and Sundays. The 2026 text (art. 42, p. 71, OCR) confirms the rates.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-04T00:00:00Z",
               "effective_from": "2025-01-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-04T00:00:00Z",
+              "verified_at": "2026-12-10T17:55:21Z",
               "verification_status": "verified",
-              "review_id": "2026-12-05-ai-radiotelevisive-radiofonico-absence"
+              "review_id": "2026-12-10-ai-radiotelevisive-radiofonico-overtime-weekly-thresholds"
             }
           }
         },
@@ -2254,7 +2275,7 @@
               "section": "Art. 44 (art. 42 nel testo 8.1.2026, p. 71)",
               "quote": "Le prestazioni straordinarie – oltre l’orario normale giornaliero fino a 48 ore settimanali – saranno compensate con le seguenti maggiorazioni (peraltro già previste dal 1/8/94 per le prestazioni supplementari): _ 33% in orario diurno; _ 43% in orario notturno; _ 53% in orario festivo; _ 69% in orario festivo notturno. Per i lavoratori ai quali viene richiesto lavoro oltre il normale orario in via occasionale, le maggiorazioni saranno elevate dopo la 1ª ora giornaliera, rispettivamente alle percentuali del comma seguente. Le prestazioni straordinarie oltre le 48 ore settimanali saranno compensate con le seguenti maggiorazioni. _ 34% in orario diurno; _ 44% in orario notturno; _ 54% in orario festivo; _ 74% in orario festivo notturno."
             },
-            "transformation": "Up to 48 hours a week 33/43/53/69%; past 48 (the 9th overtime hour of the week) 34/44/54/74%; occasional overtime (OvertimeEvent.non_occasional false) takes the second rates past the first hour of the day. Festivo covers holidays and Sundays. The 2026 text (art. 42, p. 71, OCR) confirms the rates.",
+            "transformation": "Up to 48 hours a week 33/43/53/69%; past 48 hours worked in the week (threshold 48) 34/44/54/74%; occasional overtime (OvertimeEvent.non_occasional false) takes the second rates past the first hour of the day. Festivo covers holidays and Sundays. The 2026 text (art. 42, p. 71, OCR) confirms the rates.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -2297,7 +2318,7 @@
               "section": "Art. 44 (art. 42 nel testo 8.1.2026, p. 71)",
               "quote": "Le prestazioni straordinarie – oltre l’orario normale giornaliero fino a 48 ore settimanali – saranno compensate con le seguenti maggiorazioni (peraltro già previste dal 1/8/94 per le prestazioni supplementari): _ 33% in orario diurno; _ 43% in orario notturno; _ 53% in orario festivo; _ 69% in orario festivo notturno. Per i lavoratori ai quali viene richiesto lavoro oltre il normale orario in via occasionale, le maggiorazioni saranno elevate dopo la 1ª ora giornaliera, rispettivamente alle percentuali del comma seguente. Le prestazioni straordinarie oltre le 48 ore settimanali saranno compensate con le seguenti maggiorazioni. _ 34% in orario diurno; _ 44% in orario notturno; _ 54% in orario festivo; _ 74% in orario festivo notturno."
             },
-            "transformation": "Up to 48 hours a week 33/43/53/69%; past 48 (the 9th overtime hour of the week) 34/44/54/74%; occasional overtime (OvertimeEvent.non_occasional false) takes the second rates past the first hour of the day. Festivo covers holidays and Sundays. The 2026 text (art. 42, p. 71, OCR) confirms the rates.",
+            "transformation": "Up to 48 hours a week 33/43/53/69%; past 48 hours worked in the week (threshold 48) 34/44/54/74%; occasional overtime (OvertimeEvent.non_occasional false) takes the second rates past the first hour of the day. Festivo covers holidays and Sundays. The 2026 text (art. 42, p. 71, OCR) confirms the rates.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -2326,7 +2347,7 @@
           "applies_to_kinds": [
             "night"
           ],
-          "hour_threshold_per_week": 8,
+          "hour_threshold_per_week": 48,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2341,16 +2362,16 @@
               "section": "Art. 44 (art. 42 nel testo 8.1.2026, p. 71)",
               "quote": "Le prestazioni straordinarie – oltre l’orario normale giornaliero fino a 48 ore settimanali – saranno compensate con le seguenti maggiorazioni (peraltro già previste dal 1/8/94 per le prestazioni supplementari): _ 33% in orario diurno; _ 43% in orario notturno; _ 53% in orario festivo; _ 69% in orario festivo notturno. Per i lavoratori ai quali viene richiesto lavoro oltre il normale orario in via occasionale, le maggiorazioni saranno elevate dopo la 1ª ora giornaliera, rispettivamente alle percentuali del comma seguente. Le prestazioni straordinarie oltre le 48 ore settimanali saranno compensate con le seguenti maggiorazioni. _ 34% in orario diurno; _ 44% in orario notturno; _ 54% in orario festivo; _ 74% in orario festivo notturno."
             },
-            "transformation": "Up to 48 hours a week 33/43/53/69%; past 48 (the 9th overtime hour of the week) 34/44/54/74%; occasional overtime (OvertimeEvent.non_occasional false) takes the second rates past the first hour of the day. Festivo covers holidays and Sundays. The 2026 text (art. 42, p. 71, OCR) confirms the rates.",
+            "transformation": "Up to 48 hours a week 33/43/53/69%; past 48 hours worked in the week (threshold 48) 34/44/54/74%; occasional overtime (OvertimeEvent.non_occasional false) takes the second rates past the first hour of the day. Festivo covers holidays and Sundays. The 2026 text (art. 42, p. 71, OCR) confirms the rates.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-04T00:00:00Z",
               "effective_from": "2025-01-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-04T00:00:00Z",
+              "verified_at": "2026-12-10T17:55:21Z",
               "verification_status": "verified",
-              "review_id": "2026-12-05-ai-radiotelevisive-radiofonico-absence"
+              "review_id": "2026-12-10-ai-radiotelevisive-radiofonico-overtime-weekly-thresholds"
             }
           }
         },
@@ -2386,7 +2407,7 @@
               "section": "Art. 44 (art. 42 nel testo 8.1.2026, p. 71)",
               "quote": "Le prestazioni straordinarie – oltre l’orario normale giornaliero fino a 48 ore settimanali – saranno compensate con le seguenti maggiorazioni (peraltro già previste dal 1/8/94 per le prestazioni supplementari): _ 33% in orario diurno; _ 43% in orario notturno; _ 53% in orario festivo; _ 69% in orario festivo notturno. Per i lavoratori ai quali viene richiesto lavoro oltre il normale orario in via occasionale, le maggiorazioni saranno elevate dopo la 1ª ora giornaliera, rispettivamente alle percentuali del comma seguente. Le prestazioni straordinarie oltre le 48 ore settimanali saranno compensate con le seguenti maggiorazioni. _ 34% in orario diurno; _ 44% in orario notturno; _ 54% in orario festivo; _ 74% in orario festivo notturno."
             },
-            "transformation": "Up to 48 hours a week 33/43/53/69%; past 48 (the 9th overtime hour of the week) 34/44/54/74%; occasional overtime (OvertimeEvent.non_occasional false) takes the second rates past the first hour of the day. Festivo covers holidays and Sundays. The 2026 text (art. 42, p. 71, OCR) confirms the rates.",
+            "transformation": "Up to 48 hours a week 33/43/53/69%; past 48 hours worked in the week (threshold 48) 34/44/54/74%; occasional overtime (OvertimeEvent.non_occasional false) takes the second rates past the first hour of the day. Festivo covers holidays and Sundays. The 2026 text (art. 42, p. 71, OCR) confirms the rates.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -2430,7 +2451,7 @@
               "section": "Art. 44 (art. 42 nel testo 8.1.2026, p. 71)",
               "quote": "Le prestazioni straordinarie – oltre l’orario normale giornaliero fino a 48 ore settimanali – saranno compensate con le seguenti maggiorazioni (peraltro già previste dal 1/8/94 per le prestazioni supplementari): _ 33% in orario diurno; _ 43% in orario notturno; _ 53% in orario festivo; _ 69% in orario festivo notturno. Per i lavoratori ai quali viene richiesto lavoro oltre il normale orario in via occasionale, le maggiorazioni saranno elevate dopo la 1ª ora giornaliera, rispettivamente alle percentuali del comma seguente. Le prestazioni straordinarie oltre le 48 ore settimanali saranno compensate con le seguenti maggiorazioni. _ 34% in orario diurno; _ 44% in orario notturno; _ 54% in orario festivo; _ 74% in orario festivo notturno."
             },
-            "transformation": "Up to 48 hours a week 33/43/53/69%; past 48 (the 9th overtime hour of the week) 34/44/54/74%; occasional overtime (OvertimeEvent.non_occasional false) takes the second rates past the first hour of the day. Festivo covers holidays and Sundays. The 2026 text (art. 42, p. 71, OCR) confirms the rates.",
+            "transformation": "Up to 48 hours a week 33/43/53/69%; past 48 hours worked in the week (threshold 48) 34/44/54/74%; occasional overtime (OvertimeEvent.non_occasional false) takes the second rates past the first hour of the day. Festivo covers holidays and Sundays. The 2026 text (art. 42, p. 71, OCR) confirms the rates.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -2460,7 +2481,7 @@
             "holiday",
             "sunday"
           ],
-          "hour_threshold_per_week": 8,
+          "hour_threshold_per_week": 48,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2475,16 +2496,16 @@
               "section": "Art. 44 (art. 42 nel testo 8.1.2026, p. 71)",
               "quote": "Le prestazioni straordinarie – oltre l’orario normale giornaliero fino a 48 ore settimanali – saranno compensate con le seguenti maggiorazioni (peraltro già previste dal 1/8/94 per le prestazioni supplementari): _ 33% in orario diurno; _ 43% in orario notturno; _ 53% in orario festivo; _ 69% in orario festivo notturno. Per i lavoratori ai quali viene richiesto lavoro oltre il normale orario in via occasionale, le maggiorazioni saranno elevate dopo la 1ª ora giornaliera, rispettivamente alle percentuali del comma seguente. Le prestazioni straordinarie oltre le 48 ore settimanali saranno compensate con le seguenti maggiorazioni. _ 34% in orario diurno; _ 44% in orario notturno; _ 54% in orario festivo; _ 74% in orario festivo notturno."
             },
-            "transformation": "Up to 48 hours a week 33/43/53/69%; past 48 (the 9th overtime hour of the week) 34/44/54/74%; occasional overtime (OvertimeEvent.non_occasional false) takes the second rates past the first hour of the day. Festivo covers holidays and Sundays. The 2026 text (art. 42, p. 71, OCR) confirms the rates.",
+            "transformation": "Up to 48 hours a week 33/43/53/69%; past 48 hours worked in the week (threshold 48) 34/44/54/74%; occasional overtime (OvertimeEvent.non_occasional false) takes the second rates past the first hour of the day. Festivo covers holidays and Sundays. The 2026 text (art. 42, p. 71, OCR) confirms the rates.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-04T00:00:00Z",
               "effective_from": "2025-01-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-04T00:00:00Z",
+              "verified_at": "2026-12-10T17:55:21Z",
               "verification_status": "verified",
-              "review_id": "2026-12-05-ai-radiotelevisive-radiofonico-absence"
+              "review_id": "2026-12-10-ai-radiotelevisive-radiofonico-overtime-weekly-thresholds"
             }
           }
         },
@@ -2521,7 +2542,7 @@
               "section": "Art. 44 (art. 42 nel testo 8.1.2026, p. 71)",
               "quote": "Le prestazioni straordinarie – oltre l’orario normale giornaliero fino a 48 ore settimanali – saranno compensate con le seguenti maggiorazioni (peraltro già previste dal 1/8/94 per le prestazioni supplementari): _ 33% in orario diurno; _ 43% in orario notturno; _ 53% in orario festivo; _ 69% in orario festivo notturno. Per i lavoratori ai quali viene richiesto lavoro oltre il normale orario in via occasionale, le maggiorazioni saranno elevate dopo la 1ª ora giornaliera, rispettivamente alle percentuali del comma seguente. Le prestazioni straordinarie oltre le 48 ore settimanali saranno compensate con le seguenti maggiorazioni. _ 34% in orario diurno; _ 44% in orario notturno; _ 54% in orario festivo; _ 74% in orario festivo notturno."
             },
-            "transformation": "Up to 48 hours a week 33/43/53/69%; past 48 (the 9th overtime hour of the week) 34/44/54/74%; occasional overtime (OvertimeEvent.non_occasional false) takes the second rates past the first hour of the day. Festivo covers holidays and Sundays. The 2026 text (art. 42, p. 71, OCR) confirms the rates.",
+            "transformation": "Up to 48 hours a week 33/43/53/69%; past 48 hours worked in the week (threshold 48) 34/44/54/74%; occasional overtime (OvertimeEvent.non_occasional false) takes the second rates past the first hour of the day. Festivo covers holidays and Sundays. The 2026 text (art. 42, p. 71, OCR) confirms the rates.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -2565,7 +2586,7 @@
               "section": "Art. 44 (art. 42 nel testo 8.1.2026, p. 71)",
               "quote": "Le prestazioni straordinarie – oltre l’orario normale giornaliero fino a 48 ore settimanali – saranno compensate con le seguenti maggiorazioni (peraltro già previste dal 1/8/94 per le prestazioni supplementari): _ 33% in orario diurno; _ 43% in orario notturno; _ 53% in orario festivo; _ 69% in orario festivo notturno. Per i lavoratori ai quali viene richiesto lavoro oltre il normale orario in via occasionale, le maggiorazioni saranno elevate dopo la 1ª ora giornaliera, rispettivamente alle percentuali del comma seguente. Le prestazioni straordinarie oltre le 48 ore settimanali saranno compensate con le seguenti maggiorazioni. _ 34% in orario diurno; _ 44% in orario notturno; _ 54% in orario festivo; _ 74% in orario festivo notturno."
             },
-            "transformation": "Up to 48 hours a week 33/43/53/69%; past 48 (the 9th overtime hour of the week) 34/44/54/74%; occasional overtime (OvertimeEvent.non_occasional false) takes the second rates past the first hour of the day. Festivo covers holidays and Sundays. The 2026 text (art. 42, p. 71, OCR) confirms the rates.",
+            "transformation": "Up to 48 hours a week 33/43/53/69%; past 48 hours worked in the week (threshold 48) 34/44/54/74%; occasional overtime (OvertimeEvent.non_occasional false) takes the second rates past the first hour of the day. Festivo covers holidays and Sundays. The 2026 text (art. 42, p. 71, OCR) confirms the rates.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -2595,7 +2616,7 @@
             "night_holiday",
             "night_sunday"
           ],
-          "hour_threshold_per_week": 8,
+          "hour_threshold_per_week": 48,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2610,16 +2631,16 @@
               "section": "Art. 44 (art. 42 nel testo 8.1.2026, p. 71)",
               "quote": "Le prestazioni straordinarie – oltre l’orario normale giornaliero fino a 48 ore settimanali – saranno compensate con le seguenti maggiorazioni (peraltro già previste dal 1/8/94 per le prestazioni supplementari): _ 33% in orario diurno; _ 43% in orario notturno; _ 53% in orario festivo; _ 69% in orario festivo notturno. Per i lavoratori ai quali viene richiesto lavoro oltre il normale orario in via occasionale, le maggiorazioni saranno elevate dopo la 1ª ora giornaliera, rispettivamente alle percentuali del comma seguente. Le prestazioni straordinarie oltre le 48 ore settimanali saranno compensate con le seguenti maggiorazioni. _ 34% in orario diurno; _ 44% in orario notturno; _ 54% in orario festivo; _ 74% in orario festivo notturno."
             },
-            "transformation": "Up to 48 hours a week 33/43/53/69%; past 48 (the 9th overtime hour of the week) 34/44/54/74%; occasional overtime (OvertimeEvent.non_occasional false) takes the second rates past the first hour of the day. Festivo covers holidays and Sundays. The 2026 text (art. 42, p. 71, OCR) confirms the rates.",
+            "transformation": "Up to 48 hours a week 33/43/53/69%; past 48 hours worked in the week (threshold 48) 34/44/54/74%; occasional overtime (OvertimeEvent.non_occasional false) takes the second rates past the first hour of the day. Festivo covers holidays and Sundays. The 2026 text (art. 42, p. 71, OCR) confirms the rates.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-04T00:00:00Z",
               "effective_from": "2025-01-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-04T00:00:00Z",
+              "verified_at": "2026-12-10T17:55:21Z",
               "verification_status": "verified",
-              "review_id": "2026-12-05-ai-radiotelevisive-radiofonico-absence"
+              "review_id": "2026-12-10-ai-radiotelevisive-radiofonico-overtime-weekly-thresholds"
             }
           }
         },
@@ -2656,7 +2677,7 @@
               "section": "Art. 44 (art. 42 nel testo 8.1.2026, p. 71)",
               "quote": "Le prestazioni straordinarie – oltre l’orario normale giornaliero fino a 48 ore settimanali – saranno compensate con le seguenti maggiorazioni (peraltro già previste dal 1/8/94 per le prestazioni supplementari): _ 33% in orario diurno; _ 43% in orario notturno; _ 53% in orario festivo; _ 69% in orario festivo notturno. Per i lavoratori ai quali viene richiesto lavoro oltre il normale orario in via occasionale, le maggiorazioni saranno elevate dopo la 1ª ora giornaliera, rispettivamente alle percentuali del comma seguente. Le prestazioni straordinarie oltre le 48 ore settimanali saranno compensate con le seguenti maggiorazioni. _ 34% in orario diurno; _ 44% in orario notturno; _ 54% in orario festivo; _ 74% in orario festivo notturno."
             },
-            "transformation": "Up to 48 hours a week 33/43/53/69%; past 48 (the 9th overtime hour of the week) 34/44/54/74%; occasional overtime (OvertimeEvent.non_occasional false) takes the second rates past the first hour of the day. Festivo covers holidays and Sundays. The 2026 text (art. 42, p. 71, OCR) confirms the rates.",
+            "transformation": "Up to 48 hours a week 33/43/53/69%; past 48 hours worked in the week (threshold 48) 34/44/54/74%; occasional overtime (OvertimeEvent.non_occasional false) takes the second rates past the first hour of the day. Festivo covers holidays and Sundays. The 2026 text (art. 42, p. 71, OCR) confirms the rates.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",

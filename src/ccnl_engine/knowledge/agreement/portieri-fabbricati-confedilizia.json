@@ -5126,7 +5126,7 @@
     "effective_until": null,
     "source": "https://www.confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati/",
     "verification_status": "verified",
-    "source_hash": "b569d694b9d4897c82e14ebdf051fa560d76cc9789c4519eb250875667034073",
+    "source_hash": "36d797151b4d0ac7b7aab5065105dca4ff2f1b2b4d404f9346d0c7d2561ba8b4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5152,21 +5152,29 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-portieri-custodi-2025",
-                "title": "CCNL Portieri e Custodi (Confedilizia) 2025",
-                "kind": "tabella_retributiva",
-                "url": "https://www.confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati/"
+                "document_id": "ccnl-portieri-confedilizia-2025",
+                "title": "CCNL dipendenti da proprietari di fabbricati, ipotesi di accordo sottoscritta il 30 ottobre 2025",
+                "kind": "associazione",
+                "url": "https://www.filcams.cgil.it/GetMedia.aspx?id=083b6a734fb3483192e28150f9c9ad99&s=0",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
               },
-              "section": "Art. straordinario — 15% fino alla 9a ora"
+              "page": "44",
+              "section": "Art. 53 c. 2 - Lavoro straordinario, festivo e notturno (portieri senza alloggio)",
+              "quote": "Il lavoro straordinario diurno è retribuito con la normale paga oraria maggiorata del 15%, se trattasi di ore straordinarie fino alla nona ora giornaliera e del 20% dalla decima ora giornaliera straordinaria compresa in poi."
             },
+            "transformation": "Daytime overtime up to the 9th hour of the day: 15%. Page read by OCR (scanned text).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2025-10-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-10T17:55:21Z",
+              "effective_from": "2025-10-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-10T17:55:21Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-10-ai-portieri-fabbricati-confedilizia-overtime-weekly-thresholds"
             }
           },
           "levels": [
@@ -5194,7 +5202,7 @@
           ]
         },
         {
-          "code": "OT_DIURNO",
+          "code": "OT_DIURNO_DALLA_10",
           "description": "Straordinario feriale (dalla 10a ora giornaliera)",
           "kind": "percentage",
           "rate": {
@@ -5211,24 +5219,31 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-portieri-custodi-2025",
-                "title": "CCNL Portieri e Custodi (Confedilizia) 2025",
-                "kind": "tabella_retributiva",
-                "url": "https://www.confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati/"
+                "document_id": "ccnl-portieri-confedilizia-2025",
+                "title": "CCNL dipendenti da proprietari di fabbricati, ipotesi di accordo sottoscritta il 30 ottobre 2025",
+                "kind": "associazione",
+                "url": "https://www.filcams.cgil.it/GetMedia.aspx?id=083b6a734fb3483192e28150f9c9ad99&s=0",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
               },
-              "section": "Art. straordinario — 20% dalla 10a ora"
+              "page": "44",
+              "section": "Art. 53 c. 2 - Lavoro straordinario, festivo e notturno (portieri senza alloggio)",
+              "quote": "Il lavoro straordinario diurno è retribuito con la normale paga oraria maggiorata del 15%, se trattasi di ore straordinarie fino alla nona ora giornaliera e del 20% dalla decima ora giornaliera straordinaria compresa in poi."
             },
+            "transformation": "Daytime overtime from the 10th hour of the day: 20%, after 9 hours already worked in the day (hour_threshold_per_day 9). A daily tier: the engine pays the first tier and reports it (overtime_tier_not_applied). Page read by OCR (scanned text).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2025-10-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-10T17:55:21Z",
+              "effective_from": "2025-10-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-10T17:55:21Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-10-ai-portieri-fabbricati-confedilizia-overtime-weekly-thresholds"
             }
           },
-          "hour_threshold_per_week": 5,
           "levels": [
             "A1",
             "A2",
@@ -5251,7 +5266,8 @@
             "C4",
             "B1",
             "C3"
-          ]
+          ],
+          "hour_threshold_per_day": 9
         }
       ],
       "supplement_bands": [
@@ -6000,6 +6016,27 @@
           "work_rules.time_supplements.overtime_bands.levels",
           "work_rules.time_supplements.supplement_bands",
           "work_rules.time_supplements.hourly_base_excluded"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-portieri-fabbricati-confedilizia-overtime-weekly-thresholds",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The weekly hour thresholds of the overtime bands (total hours already worked in the week, OvertimeEvent.weekly_hours_before) against the signed text.",
+        "independence": "same_process",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filcams.cgil.it/GetMedia.aspx?id=083b6a734fb3483192e28150f9c9ad99&s=0",
+            "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+          }
+        ],
+        "findings": [
+          "Art. 53 c. 2 (PDF p. 44, OCR): 15% 'fino alla nona ora giornaliera', 20% 'dalla decima ora giornaliera straordinaria compresa in poi'. Both bands were coded OT_DIURNO and the second had a weekly threshold of 5, which the engine read as 5 hours worked in the week (20% from the first overtime hour). The tier is daily: the second band is now OT_DIURNO_DALLA_10 with hour_threshold_per_day 9 and no weekly threshold."
+        ],
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
         ]
       }
     ]

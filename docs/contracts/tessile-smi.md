@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-11-11 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-12-10 |
 | **Latest salary tranche** | 2027-01-01 |
 
 ## Review history
@@ -64,6 +64,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-15 | claude-opus-5-5 (ai) | Comporto of several illnesses, against the research of a separate model session; quote checked on the source. | corrected | Added the comporto window of the CCNL; the pay bands across episodes stay under the engine limitation sickness_cumulation_window. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 13 monthly pays. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Arts. 36, 38, 39, 44-45, 48, 93, 100 and 109 of the testo coordinato of 31 January 2022 (CNEL 187819) by sha256; the renewal of 11 November 2024 leaves them in force until its new chapters of 2028. | corrected | Replaced the unsourced overtime rates (25/50/50%) with art. 36 (35/45/56/61/66%); added the art. 38 and 39 supplements, the trasferta refund and the ratei rule. |
+| 2026-12-10 | claude-opus-5-5 (ai) | The weekly hour thresholds of the overtime bands (total hours already worked in the week, OvertimeEvent.weekly_hours_before) against the signed text. | corrected | Art. 36 (p. 56): 'prime 5 ore settimanali 35%, per ore successive 45%' on the 40-hour week of art. 30 ("L'orario di lavoro normalmente è di 40 ore settimanali"). OT_DIURNO_EXTRA had threshold 5 (overtime hours) where the engine reads total weekly hours: with weekly_hours_before stated it paid 45% from the first overtime hour. Now 45. |
 
 ## Salary table
 

@@ -162,13 +162,25 @@ def test_an_as_of_before_the_tables_is_rejected() -> None:
         _run(element)
 
 
-def test_no_elements_or_another_level_leave_the_ccnl_as_it_is() -> None:
-    """Only the level of the run takes the elements."""
+def test_no_elements_or_an_unknown_level_leave_the_ccnl_as_it_is() -> None:
+    """Every level takes the worker's elements, at the worker's amount.
+
+    An apprentice may be paid on a level below the destination: its chain
+    pays the element as the destination's would.  An absorbable element
+    is valued on the minimo of the worker's level 4 (1,222.46 on 1 March
+    2025, 1,257.46 on 1 June 2026: 100 - 35 = 65), not of level 5.
+    """
     ccnl = load_ccnl(_CCNL)
     element = IndividualElement("ad_personam", Decimal(10))
+    absorbable = IndividualElement(
+        "superminimo", Decimal(100), absorbable=True, as_of=date(2025, 3, 1)
+    )
+    day = date(2026, 6, 1)
 
-    assert with_individual_elements(ccnl, "4", (), date(2026, 6, 1)) is ccnl
-    changed = with_individual_elements(ccnl, "4", (element,), date(2026, 6, 1))
-    assert changed.level_by_code("5") == ccnl.level_by_code("5")
-    codes = [a.code for a in changed.level_by_code("4").fixed_allowances]
-    assert codes[-1] == "ad_personam"
+    assert with_individual_elements(ccnl, "4", (), day) is ccnl
+    assert with_individual_elements(ccnl, "9Z", (element,), day) is ccnl
+    changed = with_individual_elements(ccnl, "4", (element, absorbable), day)
+    for code in ("4", "5"):
+        added = changed.level_by_code(code).fixed_allowances[-2:]
+        assert [a.code for a in added] == ["ad_personam", "superminimo"]
+        assert [a.monthly.value_at(day) for a in added] == [Decimal(10), Decimal(65)]
