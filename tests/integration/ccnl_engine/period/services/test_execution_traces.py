@@ -291,7 +291,8 @@ class TestYearDecisions:
         assert year.decisions == tuple(d for r in runs for d in r.decisions)
         # Five base stages (pay chain, INPS worker and employer, TFR, IRPEF)
         # and three credits (ulteriore detrazione, trattamento, somma esente),
-        # the IVS massimale eligibility, the seniority, the worker category
+        # the IVS massimale eligibility, the INAIL premium the plan's employer
+        # rules out, the seniority, the worker category
         # that picks the industria employer rate, the two surtaxes left
         # undetermined by the residence the plan omits, the renewal regime on
         # the minimo (waived by the plan) from the first tranche of the renewal
@@ -312,7 +313,7 @@ class TestYearDecisions:
         # incomplete, the plan imports no leave history.
         conto_ore = 1
         assert len(year.decisions) == (
-            15 * len(runs)
+            16 * len(runs)
             + 2
             - before_the_renewal
             + funds

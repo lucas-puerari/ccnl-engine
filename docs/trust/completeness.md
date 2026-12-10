@@ -38,6 +38,7 @@ Future data, registered apart from the gaps: a contract whose validity ends insi
 - `contribution/2027/artigianato.json`
 - `contribution/2027/credito.json`
 - `contribution/2027/edilizia.json`
+- `contribution/2027/enti-pubblici-economici.json`
 - `contribution/2027/industria.json`
 - `contribution/2027/lavoro-domestico.json`
 - `contribution/2027/pubblica-amministrazione.json`
@@ -49,6 +50,7 @@ Future data, registered apart from the gaps: a contract whose validity ends insi
 - `sector/2027/artigianato.json`
 - `sector/2027/credito.json`
 - `sector/2027/edilizia.json`
+- `sector/2027/enti-pubblici-economici.json`
 - `sector/2027/industria.json`
 - `sector/2027/lavoro-domestico.json`
 - `sector/2027/pubblica-amministrazione.json`

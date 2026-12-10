@@ -40,7 +40,8 @@ def close_tax_year(closing: PeriodState) -> PeriodState:
     :class:`~ccnl_engine.balance.opening.provider.services.OpeningBalances`.
     A state that misses the history of the employment
     (:attr:`~ccnl_engine.balance.models.PeriodState.history_known`
-    ``False``) opens a year that misses it too.
+    ``False``) opens a year that misses it too, and the runs it names as
+    uncomputed stay uncomputed.
 
     Args:
         closing: ``closing_state`` of the last run of tax year N.
@@ -70,4 +71,5 @@ def close_tax_year(closing: PeriodState) -> PeriodState:
         accrual=closing.accrual,
         cash=TaxCashState(tax_year=cash.tax_year + 1, obligations=cash.obligations),
         history_known=closing.history_known,
+        uncomputed_runs=closing.uncomputed_runs,
     )

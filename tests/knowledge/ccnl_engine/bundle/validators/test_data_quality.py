@@ -296,6 +296,14 @@ _CIRCULAR_6_REVIEWED = frozenset({"inps.employee_additional", "inps.minimum_base
 _REVIEWED_PATHS = {
     "contribution/2026/artigianato.json": {"inps.cigs_indotto", *_CIRCULAR_6_REVIEWED},
     "contribution/2026/credito.json": _CIRCULAR_6_REVIEWED,
+    # Bonifica's FPLD rates and apprenticeship were checked in the
+    # bonifica-sector-2026-12-10 review of the consorzi agreement.
+    "contribution/2026/enti-pubblici-economici.json": {
+        "inps",
+        "inps.fis_reduction",
+        "apprentice",
+        *_CIRCULAR_6_REVIEWED,
+    },
     "contribution/2026/agricoltura.json": {"inps.employee_additional"},
     "contribution/2026/pubblica-amministrazione.json": {
         "inps",
@@ -363,7 +371,7 @@ def test_verified_fiscal_rules_are_the_reviewed_tables() -> None:
     assert verified
     assert [rule for rule in verified if not _reviewed(*rule)] == []
     sectors = {file for file, path in verified if path == "irpef_brackets"}
-    assert len(sectors) == 9
+    assert len(sectors) == 10
 
 
 def test_salary_period_without_provenance_fails() -> None:

@@ -2,13 +2,24 @@
 
 ## Installation
 
+The latest release on PyPI is 0.5.1, with a different API from these
+pages; its quickstart is on [PyPI](https://pypi.org/project/ccnl-engine/0.5.1/):
+
 ```bash
-pip install ccnl-engine
+pip install "ccnl-engine==0.5.1"
+```
+
+The examples below need `main`, installed from source (pin a commit for
+anything you keep):
+
+```bash
+pip install "ccnl-engine @ git+https://github.com/lucas-puerari/ccnl-engine@main"
 ```
 
 !!! warning "Version"
-    These pages document the `main` branch. The package installed from PyPI
-    may be an earlier release with a different API: compare
+    These pages, the demo and the README follow the `main` branch, which is
+    not released yet. The latest release on PyPI, 0.5.1, has a different API
+    (no `PayrollEngine`, no `is_payable`): compare
     `ccnl_engine.engine_version` with the
     [release notes](https://github.com/lucas-puerari/ccnl-engine/releases).
 
@@ -46,14 +57,24 @@ payroll.
 --8<-- "docs/examples/period/example.py"
 ```
 
-Every result says whether its amounts can be paid as computed
+Every result reports the outcome of the checks of the engine's mode
 (`result.is_payable`, `result.blockers`) and which rulesets it read, with
 their readiness (`result.rulesets`). `engine.list_contracts()` and
 `engine.inspect_ruleset(ccnl_id)` report readiness before any run.
-`PayrollEngine.bundled()` simulates; `PayrollEngine.bundled(mode="operational")`
-computes the same amounts but blocks payment unless the CCNL ruleset is
-`production`: the [catalogue](../contracts/index.md) lists them. See
+`PayrollEngine.bundled()` runs in `simulation`, the default: readiness is
+reported, not enforced, so an `exploratory` CCNL can return
+`is_payable=True`. `PayrollEngine.bundled(mode="operational")` computes the
+same amounts but blocks payment unless the CCNL ruleset is `production`
+with `verified` confidence and its review date (`review_due`) is not before
+the payment date of the run: the [catalogue](../contracts/index.md) lists
+the `production` CCNLs. See
 [Readiness](../trust/readiness.md#simulation-and-operational-modes).
+`Employment.employment_period` and `Employment.weekly_hours` still default
+to a full month and full time without a blocker: state them (see
+[Defaults of the public inputs](../trust/confidence.md#defaults-of-the-public-inputs)).
+`is_payable` is not an external validation: see the
+[validation matrix](../trust/validation-matrix.md) for the totals matched
+against a payroll provider.
 
 ## A full year
 

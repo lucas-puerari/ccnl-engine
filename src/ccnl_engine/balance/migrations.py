@@ -118,6 +118,21 @@ def _no_entry_absences(tree: object) -> object:
     return migrated
 
 
+def _no_uncomputed_runs(tree: object) -> object:
+    """Add the uncomputed runs of schema 20 to a schema 19 state: none.
+
+    A state of schema 19 recorded no run a year calculation left out: a
+    year with such runs blocked through its ``run_not_computed`` blockers,
+    not through the state.
+
+    Returns:
+        A copy of ``tree`` that names no uncomputed run.
+    """
+    migrated: Any = copy.deepcopy(tree)
+    migrated["fields"]["uncomputed_runs"] = {"$tuple": []}
+    return migrated
+
+
 #: The step from each schema version to the next, keyed by the version it reads.
 #: A bump of :attr:`PeriodState.SCHEMA_VERSION` comes with the step from the previous
 #: one, so a stored state stays readable (a test holds every version from the first).
@@ -127,4 +142,5 @@ STATE_MIGRATIONS: Mapping[int, StateMigration] = MappingProxyType({
     16: _no_personal_withholdings,
     17: _no_form730,
     18: _no_entry_absences,
+    19: _no_uncomputed_runs,
 })
