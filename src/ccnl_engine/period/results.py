@@ -8,6 +8,7 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.amount.policies import in_engine_context
 from ccnl_engine.assurance.policies import EngineMode
 from ccnl_engine.assurance.rules import assess
 from ccnl_engine.balance.models import PeriodState
@@ -151,6 +152,7 @@ class PeriodResult:
         return self.closing_state.accrual.leave.balances
 
     @property
+    @in_engine_context
     def paid_gross(self) -> Decimal:
         """Gross actually paid: ``period_gross`` less the unpaid absences.
 
@@ -160,6 +162,7 @@ class PeriodResult:
         """
         return self.period_gross - self.unpaid_absence_deduction
 
+    @in_engine_context
     def payslip_lines(
         self, voci: Mapping[str, str] | None = None
     ) -> tuple[PayslipLine, ...]:
@@ -175,6 +178,7 @@ class PeriodResult:
         return payslip_lines(self, voci)
 
     @property
+    @in_engine_context
     def progressives(self) -> Progressives:
         """The progressivi of the tax year, the INPS base, TFR and ratei."""
         return progressives(self.closing_state, self.period_id.year, self.extra_months)
@@ -204,6 +208,7 @@ class PeriodResult:
         """Every reason the amounts of this result cannot be paid."""
         return self.assurance.blockers
 
+    @in_engine_context
     def remittance_summary(self) -> tuple[RemittanceLine, ...]:
         """Return the tax and credit amounts of the run by F24 codice tributo.
 

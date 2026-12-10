@@ -2,16 +2,10 @@
 
 from __future__ import annotations
 
-from decimal import (
-    ROUND_HALF_EVEN,
-    Context,
-    DivisionByZero,
-    InvalidOperation,
-    Overflow,
-    localcontext,
-)
-from typing import TYPE_CHECKING, Final, Literal
+from decimal import localcontext
+from typing import TYPE_CHECKING, Literal
 
+from ccnl_engine.amount.policies import ENGINE_CONTEXT
 from ccnl_engine.balance.opening.services import opening_state
 from ccnl_engine.catalog import services as _catalog
 from ccnl_engine.period.input.services import (
@@ -22,10 +16,7 @@ from ccnl_engine.period.input.services import (
     period_request,
     tax_year_plan,
 )
-from ccnl_engine.period.services import (
-    bundled_policies,
-    bundled_repository,
-)
+from ccnl_engine.period.services import bundled_policies, bundled_repository
 from ccnl_engine.period.services import (
     calculate_period as _calculate_period,
 )
@@ -47,6 +38,7 @@ if TYPE_CHECKING:
     from ccnl_engine.period.ports import KnowledgeRepository
     from ccnl_engine.period.results import PeriodResult
     from ccnl_engine.provenance.ruleset.assurance.models import RulesetAssurance
+    from ccnl_engine.run.types import PeriodId
     from ccnl_engine.year.competence.inputs import CompetenceYearPlan
     from ccnl_engine.year.results import (
         CompetenceYearResult,
@@ -58,15 +50,6 @@ __all__ = ["PayrollEngine"]
 
 #: Mode names accepted in place of an :class:`EngineMode` member.
 type Mode = Literal["simulation", "operational"]
-
-#: Decimal context of every calculation, whatever the caller's thread
-#: context: the defaults of :mod:`decimal`, so a host that changes
-#: ``getcontext()`` does not change a cent.
-_CONTEXT: Final = Context(
-    prec=28,
-    rounding=ROUND_HALF_EVEN,
-    traps=[InvalidOperation, DivisionByZero, Overflow],
-)
 
 
 class PayrollEngine:
@@ -164,17 +147,19 @@ class PayrollEngine:
         """
         return _catalog.list_contracts(self._repo, family=family)
 
-    def list_levels(self, ccnl_id: str) -> tuple[LevelSummary, ...]:
-        """Return the levels of one CCNL, each code as ``Employment`` takes it.
+    def list_levels(
+        self, ccnl_id: str, *, period: PeriodId | None = None
+    ) -> tuple[LevelSummary, ...]:
+        """Return the levels of one CCNL, the ordinary ladder first, by rank.
 
         Args:
-            ccnl_id: Slug or CNEL code; an unknown one raises
-                ``UnknownCcnlError``.
+            ccnl_id: Slug or CNEL code; an unknown one raises ``UnknownCcnlError``.
+            period: Only the levels a run of it accepts; ``None`` lists all.
 
         Returns:
-            One summary per level, in the order of the CCNL data.
+            One summary per level, each code as ``Employment`` takes it.
         """
-        return _catalog.list_levels(self._repo, ccnl_id)
+        return _catalog.list_levels(self._repo, ccnl_id, period=period)
 
     def inspect_ruleset(self, ccnl_id: str) -> RulesetAssurance:
         """Return the identity, hash, readiness and confidence of a CCNL.
@@ -208,7 +193,7 @@ class PayrollEngine:
             assurance and payability, issues, decisions, amounts, closing
             state, pay items, ledger entries and capability report.
         """
-        with localcontext(_CONTEXT):
+        with localcontext(ENGINE_CONTEXT):
             return _calculate_period(
                 period_request(request),
                 repo=self._repo,
@@ -241,7 +226,7 @@ class PayrollEngine:
         grants, or does not match its reason, raises
         :class:`~ccnl_engine.errors.InvalidInputError`.
         """
-        with localcontext(_CONTEXT):
+        with localcontext(ENGINE_CONTEXT):
             return _calculate_competence_year(
                 competence_plan(plan),
                 repo=self._repo,
@@ -265,7 +250,7 @@ class PayrollEngine:
             One result per payment computed, the payments of the year and
             the conguaglio; ``next_opening_state`` opens the next tax year.
         """
-        with localcontext(_CONTEXT):
+        with localcontext(ENGINE_CONTEXT):
             return _calculate_tax_year(
                 tax_year_plan(plan),
                 repo=self._repo,
@@ -287,7 +272,7 @@ class PayrollEngine:
             The opening state of the next tax year: a fresh tax year state
             and the obligations still running.
         """
-        with localcontext(_CONTEXT):
+        with localcontext(ENGINE_CONTEXT):
             return next_tax_year(closing_state)
 
     @staticmethod
@@ -306,5 +291,5 @@ class PayrollEngine:
         Returns:
             The opening state, bound to ``balances.tax_year``.
         """
-        with localcontext(_CONTEXT):
+        with localcontext(ENGINE_CONTEXT):
             return opening_state(opening_balances(balances))

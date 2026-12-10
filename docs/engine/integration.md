@@ -18,7 +18,9 @@ The engine holds no state between calls: the state of a worker travels in
 the request (`opening_state`) and in the result (`closing_state`). Every
 calculation runs in its own decimal context (28 digits, the context is
 local to the call and to the thread), so calls from several threads do not
-interfere. The knowledge bundle is read lazily, parsed and checked against
+interfere. The totals a result derives when read (`annual_net`, `paid_gross`,
+`remittance_summary()` and the others) and `result_to_json()` run in the same
+context, so the caller's `decimal.getcontext()` changes no cent. The knowledge bundle is read lazily, parsed and checked against
 its manifest hash once per process, and kept in process-wide caches of
 frozen models that no call mutates.
 
