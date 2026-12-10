@@ -1632,7 +1632,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/orafi-argentieri-industria-federorafi",
       "ruleset_version": "2026.2",
-      "source_hash": "2a87d1649e750f05c78cdf1363e9246f358414967d3d2fe752e9ba8c6d28b2b3",
+      "source_hash": "f89ff82fb5d0408ddb0d4d7f49aadce4ce1149912f140bade21b8745d11afa33",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/orafi-argentieri-industria-federorafi.json.gz"
@@ -2125,7 +2125,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tessile-smi",
       "ruleset_version": "2026.2",
-      "source_hash": "40ee6713df89cac699cdffb59a7c1c256d90ed0c418d12620bf1708a4cee7a08",
+      "source_hash": "03beed9ae0ad5179bb0ce56cc8aeef0e5925d183da3008ccd9d72dfcbf16d7c4",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/tessile-smi.json.gz"

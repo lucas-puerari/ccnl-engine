@@ -4,7 +4,8 @@
   night-holiday overtime 50%; Sundays are festivi.
 - Orafi argentieri art. 6 (PDF pp. 80-81): no night-overtime rate, so the
   overtime premium (25%, 30% past the second daily hour) adds to the 22-6
-  premium (30%, 20% in rotating shifts); holiday overtime 55%, Sundays too.
+  premium (30%, 20% in rotating shifts); holiday overtime 55%, Sundays too;
+  Saturday overtime of a five-day week 40%.
 - Dirigenza funzioni centrali art. 71 c. 3: 50% night-holiday overtime from
   the CCNL of 9 March 2020.
 - Portieri art. 53 c. 2 and art. 72 c. 2: 15% to the 9th hour of the day for
@@ -89,12 +90,13 @@ def test_tessile_moda_night_and_holiday_overtime_at_fifty(
         (OvertimeKind.HOLIDAY, None, "1.55", "OT_FESTIVO"),
         (OvertimeKind.SUNDAY, None, "1.55", "OT_FESTIVO"),
         (OvertimeKind.WEEKDAY, None, "1.25", "OT_DIURNO"),
+        (OvertimeKind.SATURDAY, None, "1.40", "OT_SABATO"),
     ],
 )
 def test_orafi_night_overtime_adds_the_two_premiums(
     kind: OvertimeKind, in_shift: bool | None, multiplier: str, code: str
 ) -> None:
-    """Art. 6: 25% overtime plus 30% (20% in shifts) at night; 55% holiday."""
+    """Art. 6: 25% plus 30% (20% in shifts) at night; 55% holiday; 40% Saturday."""
     assert _paid(_ORAFI, kind, in_shift=in_shift) == (Decimal(multiplier), code)
 
 
