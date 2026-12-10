@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 65 verified / 16 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 66 verified / 15 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-07-22 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-12-10 |
 | **Latest salary tranche** | 2027-06-01 |
 
 ## Review history
@@ -64,6 +64,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | Whether and how apprentices accrue seniority increments. | corrected | Accordo apprendistato 17 luglio 2012, art. 7 (PDF p. 7): the apprentice is paid 95% of the livello salariale (minimo di categoria and IPO) for the whole contract, with no increment; on confirmation the seniority runs from the start of the apprenticeship. |
 | 2026-11-28 | claude-opus-5-5 (ai) | The elements the apprenticeship percentage applies to. | corrected | Accordo apprendistato 17 luglio 2012, art. 7 (PDF p. 7): 95% of the minimo di categoria and the indennità di posizione organizzativa: IPO apprenticeship_pct_relevant true on every level. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, supplements, shifts and overtime. | corrected | Maggiorazioni A) and B) (CCNL 2014, scanned, PDF p. 101, read on the page image): the overtime bands held 15/30/40% against 26% (30% beyond 48 hours for the operai, 44 for the impiegati), 55% / 70% at night and on a holiday by category: corrected.<br>Not modelled: the 5% of the hours from 38 to 40, the Sunday day shifts (20%), the multi-period schedules and Saturday (10%), the first 120 hours over 2024 a year (30%), and the 1.5% of minimo and IPO of two daily shifts.<br>Art. 42 (PDF p. 63) and art. 45 (p. 64): the trasferta by category as for the Ceramica industria (operai 25%, 20% after a month; impiegati 15% of minimo and IPO; over 24 hours) and the ratei by months of more than 15 days. |
+| 2026-12-10 | claude-opus-5-5 (ai) | Art. 44 gratifica feriale, art. 42 c) travel hours, art. 21 annual hours premium. | corrected | Art. 44 (PDF p. 64, read on the page image): in July a gratifica feriale of 12% of minimo contrattuale and IPO, twelfths for a start or end within the year from 1 July to 30 June (fraction over 15 days whole), 100% of the twelfths of pregnancy, puerperium, sickness and injury: modelled as parameters.holiday_bonus; it was not modelled before. The renewals of 2016, 2020 and 2024 do not amend it.<br>Art. 42 point 1 c) (PDF p. 63): 50% of the hourly pay of minimo and IPO for the travel hours outside the schedule, operai only: travel_hours_share 0.5 on the CCNL hourly base, which also holds the scatti (approximation in the transformation).<br>Art. 21 c. 30 as amended by the 2024 renewal (p. 4): 30% of the pay of the first 120 hours over 2024 a year (2530 for the discontinui), paid at year end or termination: not computed, recorded as a coverage note with the caller's route.<br>Art. 45: additional_months 13 confirmed; the provenance now cites the CNEL text of this bundle and points to holiday_bonus for art. 44. |
 
 ## Salary table
 
@@ -301,6 +302,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     COMPORTO OF SEVERAL ILLNESSES (Art. 37 (CNEL 2014, scanned), PDF p. 60, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68, sha256 6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154): '1) 8 mesi per anzianità di servizio fino a 3 anni compiuti; 2) 10 mesi per anzianità di servizio oltre i 3 e fino a 6 anni compiuti; 3) 12 mesi per anzianità di servizio oltre i 6 anni compiuti. [...] In caso di più assenze i periodi di conservazione del posto suindicati si intendono riferiti ad un arco temporale pari a 36 mesi.' Modelled as sickness_rules.comporto_windows; 8, 10 and 12 months as 243, 304 and 365 days (x 365/12); the 'arco temporale' read as the 36 months before the day; the hospital stays (up to 60 days) and the life-saving therapy days (up to half the comporto) left out of the count are not modelled.
     
     APPRENTICESHIP PERCENTAGE (accordo apprendistato 17 luglio 2012, Confindustria Ceramica, art. 7, PDF p. 7): 'Il trattamento retributivo dell’apprendista [...] viene fissato nella misura del 95% del livello salariale (minimo di categoria più indennità di posizione organizzativa)': the percentage applies to the minimum and to the IPO (apprenticeship_pct_relevant).
+    
+    ANNUAL HOURS PREMIUM (art. 21 as amended by the renewal of 22 July 2024, p. 4, https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027.pdf, sha256 b3ba1b4418666d8e2dfb9e98787a93006734fb1b887feba2159f0058cdb5593d): at the end of each calendar year, or at the termination, 'un importo pari al 30% della retribuzione relativa alle sole prime 120 ore prestate oltre il limite globale annuo convenzionalmente stabilito in 2024 ore (2530 per i lavoratori discontinui di cui all'art. 22)', the 2024 hours counting ferie, holidays on working days, paid assemblies and union permits, bereavement, the rest days and annual reduction of art. 35, blood and marrow donation, the birth permits of art. 39 and the conto ore permits. Not computed: the engine keeps no annual count of the hours worked and credited. The caller pays it as a one-off earning of December (or of the termination month): 30% x the hourly pay x min(120, hours over 2024 or 2530).
     
 
 ## Raw data

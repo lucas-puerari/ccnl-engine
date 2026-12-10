@@ -9,13 +9,17 @@ impiegato travelling as a habit.  Level E1, March 2026: 1,701.12 + IPO
 - operaio: 1,780.76 x 25% / 26 = 445.19 / 26 = 17.1227 -> 17.12;
 - operaio over a month: 17.12 x 0.80 = 13.696 -> 13.70;
 - impiegato: 1,780.76 x 15% / 26 = 267.114 / 26 = 10.2736 -> 10.27;
-- a mission of one day: none; an impiegato travelling as a habit: none.
+- a mission of one day: none; an impiegato travelling as a habit: none;
+- operaio, 3 hours of travel outside the schedule (c): 50% of the hourly
+  pay on the CCNL hourly base, 1,780.76 / 173 = 10.2934; 3 x 50% x 10.2934
+  = 15.44, with the daily 17.12: 32.56; an impiegato is paid no hours.
 """
 
 from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -32,6 +36,9 @@ from ccnl_engine.period.services import (
 from ccnl_engine.run.types import PeriodId
 from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 
+if TYPE_CHECKING:
+    from ccnl_engine.period.results import PeriodResult
+
 _DAY = date(2026, 3, 10)
 
 
@@ -42,6 +49,19 @@ def _daily(
     over_month: bool = False,
     habitual: bool = False,
 ) -> object:
+    result = _result(category, days, over_month=over_month, habitual=habitual)
+    (decision,) = (d for d in result.decisions if d.capability == "travel_allowance")
+    return decision.inputs["daily_amount"]
+
+
+def _result(
+    category: WorkerCategory | None,
+    days: int = 3,
+    *,
+    over_month: bool = False,
+    habitual: bool = False,
+    hours: Decimal = Decimal(0),
+) -> PeriodResult:
     event = TravelAllowanceEvent(
         event_date=_DAY,
         days=1,
@@ -51,6 +71,7 @@ def _daily(
         mission_over_month=over_month,
         habitual_travel=habitual,
         tfr_base="none",
+        travel_hours=hours,
     )
     request = PeriodCalculationRequest(
         employer=EmployerProfile(headcount=Headcount(50)),
@@ -62,11 +83,15 @@ def _daily(
         opening_state=PeriodState.zero(),
         events=(event,),
     )
-    result = calculate_period(
+    return calculate_period(
         request, repo=bundled_repository(), resolver=bundled_policies()
     )
-    (decision,) = (d for d in result.decisions if d.capability == "travel_allowance")
-    return decision.inputs["daily_amount"]
+
+
+def _travel_item(result: PeriodResult) -> Decimal:
+    (item,) = (i for i in result.pay_items if i.kind == "travel_allowance_item")
+    amount: Decimal = item.amount
+    return amount
 
 
 @pytest.mark.parametrize(
@@ -93,3 +118,39 @@ def test_the_category_is_required() -> None:
     """Without the category the run cannot choose the allowance."""
     with pytest.raises(MissingRuleError, match="by category"):
         _daily(None)
+
+
+def test_operaio_travel_hours_at_half_the_hourly_pay() -> None:
+    """Art. 42 point 1 c): 50% of the hourly pay for each hour of travel."""
+    hours = _result(WorkerCategory.OPERAIO, hours=Decimal(3))
+    none = _result(WorkerCategory.OPERAIO)
+    assert _travel_item(hours) == Decimal("32.56")
+    assert _travel_item(none) == Decimal("17.12")
+    impiegato = _result(WorkerCategory.IMPIEGATO, hours=Decimal(3))
+    assert _travel_item(impiegato) == Decimal("10.27")
+
+
+def test_operaio_travel_hours_must_be_stated() -> None:
+    """The CCNL pays the hours: an operaio's event must state them."""
+    event = TravelAllowanceEvent(
+        event_date=_DAY,
+        days=1,
+        outside_municipality=True,
+        meals_lodging="both",
+        mission_days=3,
+        tfr_base="none",
+    )
+    request = PeriodCalculationRequest(
+        employer=EmployerProfile(headcount=Headcount(50)),
+        period_id=PeriodId(year=2026, month=3),
+        payment_date=date(2026, 3, 28),
+        ccnl_id="ceramica-industria-confindustria",
+        level_code="E1",
+        category=WorkerCategory.OPERAIO,
+        opening_state=PeriodState.zero(),
+        events=(event,),
+    )
+    with pytest.raises(MissingRuleError, match="travel_hours"):
+        calculate_period(
+            request, repo=bundled_repository(), resolver=bundled_policies()
+        )
