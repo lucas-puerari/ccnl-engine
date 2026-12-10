@@ -49,7 +49,8 @@ def calculate_competence_year(
     The runs follow from the effective calendar (the CCNL standard one or
     ``plan.calendar_override``) and the employment period: a regular run
     for each month with at least one employed day, an extra-month run only
-    when its payment month is such a month.  A partly employed month pays
+    when its payment month overlaps employment and its actual payment date
+    is no later than termination.  A partly employed month pays
     the daily quotas of its employed days under the CCNL partial-month
     rule, and is not payable when the CCNL defines none (see
     :mod:`~ccnl_engine.compensation.proration.rules`).  Extra months accrue per
