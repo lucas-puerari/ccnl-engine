@@ -48,6 +48,9 @@ __all__ = [
     "with_territorial_elements",
 ]
 
+#: Kinds of element paid as an allowance of a level, at the level's amount.
+_LEVEL_KINDS = frozenset({"hourly_allowance", "monthly_allowance"})
+
 #: Why the provincial elements of a CCNL with a family are not paid.
 TerritorialGap = Literal["work_province_unknown", "territorial_table_missing"]
 
@@ -116,10 +119,15 @@ def with_territorial_elements(
         family, or its family lists its provinces and none covers
         ``province``; unchanged with the gap when the province is unknown
         or no table covers it; else a copy paying the elements of the table that
-        apply to the category and the level on ``day``.  An element that
-        repeats the code of an allowance of the level, a fund or a daily
-        allowance of the CCNL raises
-        :class:`~ccnl_engine.errors.DataIntegrityError`.
+        apply to the category on ``day``: each level holds the allowances
+        of its own amounts, so the chain of an apprentice paid on a level
+        below the destination (under-classification, the midpoint of two
+        levels, a reference level) pays the amounts of that level, as the
+        CCNL pays the apprentice as the lower level; the daily allowances,
+        the fund rates and the unpriced elements are those of the level
+        of the worker ``level_code``.  An element that repeats the code of
+        an allowance of a level, a fund or a daily allowance of the CCNL
+        raises :class:`~ccnl_engine.errors.DataIntegrityError`.
     """
     if ccnl.meta.territorial_family is None:
         return TerritorialOutcome(ccnl)
@@ -129,12 +137,53 @@ def with_territorial_elements(
     if table is None:
         return _without_table(ccnl)
     inps_share = cassa_edile_share(ccnl.parameters.cassa_edile_inps_base_share, day)
-    allowances: list[Allowance] = []
+    shares = shares or {}
+    daily, funds, unpriced = _run_wide(
+        table, category, level_code, day, shares, inps_share
+    )
+    allowances = {
+        lv.code: tuple(
+            allowance
+            for element in table.elements
+            if element.kind in _LEVEL_KINDS
+            for allowance in _priced(
+                element,
+                _state(element, category, lv.code, day, shares),
+                table.description,
+                absent_days,
+            )
+        )
+        for lv in ccnl.levels
+    }
+    return TerritorialOutcome(
+        _with(ccnl, allowances, daily, funds),
+        table=table.description,
+        unpriced=unpriced,
+    )
+
+
+def _run_wide(
+    table: TerritorialTable,
+    category: WorkerCategory | None,
+    level_code: str,
+    day: date,
+    shares: Mapping[str, Decimal],
+    inps_share: Decimal,
+) -> tuple[
+    tuple[DailyPresenceAllowance, ...], tuple[ContractualFund, ...], tuple[str, ...]
+]:
+    """Return the daily allowances, funds and unpriced elements of the worker.
+
+    Returns:
+        The daily allowances and fund rates owed at the level of the
+        worker ``level_code``, and the codes of the elements it leaves
+        unpriced.
+    """
     daily: list[DailyPresenceAllowance] = []
     funds: list[ContractualFund] = []
     unpriced: list[str] = []
     for element in table.elements:
-        state = _state(element, category, level_code, day, shares or {})
+        state = _state(element, category, level_code, day, shares)
         if state is None:
             continue
         series, share, priced = state
@@ -144,16 +193,25 @@ def with_territorial_elements(
             funds.append(fund_of(element, series, inps_share))
         elif element.kind == "daily_allowance":
             daily.append(daily_of(element, shared(series, share)))
-        else:
-            allowances.append(
-                allowance_of(
-                    element, shared(series, share), table.description, absent_days
-                )
-            )
-    return TerritorialOutcome(
-        _with(ccnl, level_code, allowances, daily, funds),
-        table=table.description,
-        unpriced=tuple(unpriced),
+    return tuple(daily), tuple(funds), tuple(unpriced)
+
+
+def _priced(
+    element: TerritorialElement,
+    state: tuple[TimeSeries, Decimal | None, bool] | None,
+    description: str,
+    absent_days: Decimal,
+) -> tuple[Allowance, ...]:
+    """Return the allowance of ``element`` a level pays, if priced.
+
+    Returns:
+        The allowance at the level's amounts and the employer's share;
+        nothing when the level is not owed it or it is not priced.
+    """
+    if state is None or not state[2]:
+        return ()
+    return (
+        allowance_of(element, shared(state[0], state[1]), description, absent_days),
     )
 
 
@@ -198,18 +256,17 @@ def _without_table(ccnl: CCNL) -> TerritorialOutcome:
 
 def _with(
     ccnl: CCNL,
-    level_code: str,
-    allowances: list[Allowance],
-    daily: list[DailyPresenceAllowance],
-    funds: list[ContractualFund],
+    allowances: Mapping[str, tuple[Allowance, ...]],
+    daily: tuple[DailyPresenceAllowance, ...],
+    funds: tuple[ContractualFund, ...],
 ) -> CCNL:
     parameters = ccnl.parameters
-    level = ccnl.level_by_code(level_code)
-    _check_new(
-        (a.code for a in allowances),
-        (a.code for a in level.fixed_allowances),
-        "allowances of the level",
-    )
+    for level in ccnl.levels:
+        _check_new(
+            (a.code for a in allowances[level.code]),
+            (a.code for a in level.fixed_allowances),
+            "allowances of the level",
+        )
     _check_new(
         (d.code for d in daily),
         (d.code for d in parameters.daily_presence_allowances),
@@ -219,8 +276,10 @@ def _with(
         (f.code for f in funds), (f.code for f in parameters.health_funds), "funds"
     )
     levels = tuple(
-        lv.model_copy(update={"fixed_allowances": (*lv.fixed_allowances, *allowances)})
-        if lv.code == level_code
+        lv.model_copy(
+            update={"fixed_allowances": (*lv.fixed_allowances, *allowances[lv.code])}
+        )
+        if allowances[lv.code]
         else lv
         for lv in ccnl.levels
     )

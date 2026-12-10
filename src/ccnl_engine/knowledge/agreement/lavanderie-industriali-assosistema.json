@@ -4803,7 +4803,7 @@
     "effective_until": null,
     "source": "https://www.assosistema.it/11527-2/",
     "verification_status": "unverified",
-    "source_hash": "7cc6ede66e03d3cc6b7f3c9fb58d1f41fb5a71645057a10e251f78045b7488e6",
+    "source_hash": "548229995d86fcca10bbdea497174138bc1419e424d48defd513c6d3f39926d3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4870,7 +4870,7 @@
           "applies_to_kinds": [
             "weekday"
           ],
-          "hour_threshold_per_week": 8,
+          "hour_threshold_per_week": 48,
           "provenance": {
             "status": "verified",
             "location": {
@@ -4892,9 +4892,9 @@
               "extraction_timestamp": "2026-12-04T00:00:00Z",
               "effective_from": "2023-01-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-04T00:00:00Z",
+              "verified_at": "2026-12-10T17:55:21Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-lavanderie-overtime"
+              "review_id": "2026-12-10-ai-lavanderie-industriali-assosistema-overtime-weekly-thresholds"
             }
           }
         },
@@ -5652,6 +5652,27 @@
         "checked": [
           "levels.base_salary",
           "levels.base_salary_by_subsector"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-lavanderie-industriali-assosistema-overtime-weekly-thresholds",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The weekly hour thresholds of the overtime bands (total hours already worked in the week, OvertimeEvent.weekly_hours_before) against the signed text.",
+        "independence": "same_process",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+            "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+          }
+        ],
+        "findings": [
+          "Art. 67 (p. 90): 'Lavoro straordinario diurno (prime 8 ore sett. per i lavoratori a regime normale, prime 10 ore sett., per i discontinui) 30% successive 40%'; art. 62: 'L'orario contrattuale di lavoro è di 40 ore settimanali'. OT_DIURNO_OLTRE_8 had threshold 8 (overtime hours) where the engine reads total weekly hours: now 48. The discontinui and the 36-hour week of the turnisti stay unmodelled as before."
+        ],
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
         ]
       }
     ]

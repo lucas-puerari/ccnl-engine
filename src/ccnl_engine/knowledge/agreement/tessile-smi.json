@@ -1991,7 +1991,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "777edb8c74e0cdc3b3391c3cc8a95c0eb17e31d9373d7d008b0e2ad12b6c00ed",
+    "source_hash": "cfcd6095642ce5e64ba2195b23fd6a7fc0a0dda45cea6712850cff0f136d2aca",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2055,7 +2055,7 @@
               }
             ]
           },
-          "hour_threshold_per_week": "5",
+          "hour_threshold_per_week": "45",
           "applies_to_kinds": [
             "weekday"
           ],
@@ -2071,18 +2071,18 @@
               },
               "page": "56",
               "section": "Art. 36 - Lavoro straordinario",
-              "quote": "La quota oraria sarà maggiorata delle seguenti percentuali: – lavoro straordinario diurno: prime 5 ore settimanali"
+              "quote": "La quota oraria sarà maggiorata delle seguenti percentuali: – lavoro straordinario diurno: prime 5 ore settimanali ...35% per ore successive ...45%"
             },
-            "transformation": "Daytime overtime past the first 5 weekly hours: 45%.",
+            "transformation": "Daytime overtime past the first 5 weekly overtime hours: 45%. Art. 30 sets the normal week at 40 hours, so the band starts after 45 hours already worked in the week.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-11-28T00:00:00Z",
               "effective_from": "2022-01-31",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-28T00:00:00Z",
+              "verified_at": "2026-12-10T17:55:21Z",
               "verification_status": "verified",
-              "review_id": "2026-11-28-ai-tessile-smi"
+              "review_id": "2026-12-10-ai-tessile-smi-overtime-weekly-thresholds"
             }
           }
         },
@@ -2960,6 +2960,27 @@
           "work_rules.time_supplements",
           "work_rules.capability_basis.travel_allowance",
           "parameters.accrual_rule"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-tessile-smi-overtime-weekly-thresholds",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The weekly hour thresholds of the overtime bands (total hours already worked in the week, OvertimeEvent.weekly_hours_before) against the signed text.",
+        "independence": "same_process",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Art. 36 (p. 56): 'prime 5 ore settimanali 35%, per ore successive 45%' on the 40-hour week of art. 30 (\"L'orario di lavoro normalmente è di 40 ore settimanali\"). OT_DIURNO_EXTRA had threshold 5 (overtime hours) where the engine reads total weekly hours: with weekly_hours_before stated it paid 45% from the first overtime hour. Now 45."
+        ],
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
         ]
       }
     ]
