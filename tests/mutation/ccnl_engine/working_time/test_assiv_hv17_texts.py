@@ -170,3 +170,29 @@ def test_the_supplementary_hours_of_part_time() -> None:
 
     assert decision.inputs["multiplier"] == Decimal("1.38")
     assert decision.amount == Decimal("20.15")
+
+
+@pytest.mark.parametrize(
+    ("slug", "days", "divisor"),
+    [(_GPG, None, "26"), (_SF, None, "26"), (_SF, 6, "26"), (_SF, 5, "22")],
+)
+def test_the_ferie_accrue_and_settle(slug: str, days: int | None, divisor: str) -> None:
+    """Art. 87: a twelfth a month, fractions over 15 days count.
+
+    The ferie left are paid at the daily quota (art. 115 over 26; SF art. 10,
+    22 on a five-day week); no permit buckets.
+    """
+    ccnl = load_ccnl(slug)
+    if days is not None:
+        ccnl = with_week_days(ccnl, days)
+    assert ccnl.work_rules is not None
+    leave = ccnl.work_rules.leave_rules
+    assert leave is not None
+    assert leave.ferie_accrual is not None
+    assert leave.termination is not None
+
+    assert (
+        leave.ferie_accrual.month_credit,
+        leave.termination.ferie_divisor,
+        leave.termination.permits_hourly,
+    ) == ("more_than_half", Decimal(divisor), False)
