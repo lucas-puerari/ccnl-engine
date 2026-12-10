@@ -17,12 +17,15 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
+from ccnl_engine.inputs import InailCoverage
 from scripts.documentation.validation_matrix.generate import matrix
+from scripts.provenance.replay.check import input_errors
 from scripts.provenance.validation_packet.check import (
     SCENARIOS,
     check_all,
     coverage,
 )
+from tests.knowledge.ccnl_engine.period.services.test_observed_replay import _request
 from tests.knowledge.ccnl_engine.period.validation_packet.runner import (
     FOLDER,
     compute,
@@ -108,6 +111,32 @@ def test_no_packet_misses_a_fact_its_inputs_can_state() -> None:
         found = compute_result(packet["inputs"])
         missing = {b.detail for b in found.blockers} & stateable
         assert not missing, (name, missing)
+
+
+@pytest.mark.parametrize("rate", ["12.50", "0", "not_applicable"])
+def test_packet_inail_position_reaches_the_employer(rate: str) -> None:
+    """The per-mille rate or explicit exemption survives schema and replay."""
+    inputs = _PACKETS["commercio-confcommercio_ordinary_month"]["inputs"] | {
+        "inail_rate": rate
+    }
+    assert input_errors({k: v for k, v in inputs.items() if k != "scenario"}) == []
+    found = compute_result(inputs)
+    assert not any(b.detail == "inail_rate" for b in found.blockers)
+    assert _request(inputs).employer.inail_rate == (
+        InailCoverage.NOT_APPLICABLE if rate == "not_applicable" else Decimal(rate)
+    )
+
+
+@pytest.mark.parametrize("rate", [None, 12.5, "NaN", "Infinity", "-1", "bogus"])
+def test_packet_rejects_invalid_inail_position(rate: object) -> None:
+    """An invalid or unsubstantiated value cannot bypass the input gate."""
+    inputs = _PACKETS["commercio-confcommercio_ordinary_month"]["inputs"] | {
+        "inail_rate": rate
+    }
+    assert any(
+        "inail_rate" in error
+        for error in input_errors({k: v for k, v in inputs.items() if k != "scenario"})
+    )
 
 
 def test_a_rewrite_needs_a_reason_and_records_it(tmp_path: Path) -> None:
