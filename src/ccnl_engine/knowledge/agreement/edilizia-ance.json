@@ -2549,7 +2549,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "bad9c23eed49dbc34925eeccca8bee282d794b9bf02141195f1b40878cd4ceb3",
+    "source_hash": "47e24721d163545d69941a3dea1fa63927dfeba61536761e208dfdf189c4d4c0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4964,7 +4964,7 @@
         "date": "2026-12-10",
         "reviewer": "claude-opus-5-5",
         "reviewer_kind": "ai",
-        "scope": "Art. 92 (ANCE text of 4 April 2019, pp. 5, 6 and 8): the elements of the retribuzione the first- and third-level percentages apply to, against the dual_apprenticeship tracks and the provincial tables of edilizia-industria.",
+        "scope": "Art. 92 (ANCE text of 4 April 2019, pp. 5, 6 and 8): the elements of the retribuzione the first- and third-level percentages apply to, against the dual_apprenticeship tracks and the provincial tables of edilizia-industria. Encoding checked by a separate session of the same model, which read the PDF afresh (sha256 checked, pdftotext) without the extracting session's reasoning.",
         "outcome": "corrected",
         "sources": [
           {
@@ -4974,9 +4974,10 @@
         ],
         "findings": [
           "p. 5 and p. 8: 'percentuali della retribuzione calcolata su minimo di paga base o stipendio mensile, ex indennità di contingenza, indennità territoriale di settore per gli operai o premio di produzione per gli impiegati, EDR, eventuale elemento variabile della retribuzione'. The tracks listed only minimo, contingenza and EDR: the provincial elements now in the bundle's territorial tables were left out of the weighting and, quoted per hour, paid whole on every hour of the month. Added to work_elements and company_training_elements ('di quella che gli sarebbe dovuta', p. 6).",
-          "p. 6: 'Per le ore di formazione svolte nell’istituzione formativa il datore di lavoro è esonerato da ogni obbligo retributivo'. The mensa and trasporto indemnities of the tables are outside the list: presence_elements, paid whole on the work and training hours, nothing on the school hours (maintainer decision of 2026-12-06, general criterion: worker-favourable reading)."
+          "p. 6: 'Per le ore di formazione svolte nell’istituzione formativa il datore di lavoro è esonerato da ogni obbligo retributivo'. The mensa and trasporto indemnities of the tables are outside the list: presence_elements, paid whole on the work and training hours, nothing on the school hours (maintainer decision of 2026-12-06, general criterion: worker-favourable reading).",
+          "Separate-session check: the element list (p. 5 and p. 8, word for word), the 10% on the training hours and the unpaid school hours (p. 6 and p. 8), the rates and the conventional levels (p. 4) match the text; the text is silent on mensa and trasporto, recorded as the worker-favourable reading. Noted outside this change: a third-level contract past the 6th semester is refused (p. 8 sets no length), and the cumulation rule of p. 2 ('la retribuzione iniziale dell’apprendista è quella relativa al semestre nel quale il precedente periodo è stato interrotto') is not part of dual_apprenticeship."
         ],
-        "independence": "same_process",
+        "independence": "separate_session",
         "checked": [
           "dual_apprenticeship"
         ]
