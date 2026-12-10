@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-05-28 |
-| **Last review** | 2026-11-16 |
+| **Last review** | 2026-12-10 |
 | **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
@@ -67,6 +67,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Parental leave by the hour (art. 32 c. 1-bis D.Lgs. 151/2001): the clause located in the cited file by sha256. | corrected | Applied: work_rules.parental_hourly. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: travel. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Arts. 48-49 (PDF p. 146) and the note of the panificazione table of art. 29 (PDF p. 119), read from the OCR of the pages of the cited file. | corrected | Sourced: 14 monthly pays.<br>Applied: the cumulation of the panificazione premiums marked *, each further one up to 55 points. |
+| 2026-12-10 | claude-opus-5-5 (ai) | Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed. | corrected | Six panificazione transformations called the cumulation of the premiums marked * unmodelled (limitation bakery_premium_cumulation, removed on 2026-11-16); they now name the combined bands that apply it. |
 
 ## Salary table
 

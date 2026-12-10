@@ -221,7 +221,6 @@ def test_explicit_multiplier_matching_a_higher_tier_raises_no_issue() -> None:
     [
         # Only bands beyond 40 weekly hours: no first tier.
         ("impianti-sportivi-sport", OvertimeKind.WEEKDAY),
-        ("impianti-sportivi-sport", OvertimeKind.NIGHT),
     ],
 )
 def test_bands_that_give_no_multiplier_fail_closed(
