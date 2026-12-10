@@ -353,12 +353,11 @@ def test_the_complete_ccnls() -> None:
     """Every other census is seeded only: those CCNLs are incomplete."""
     built = report.build_report()
 
-    assert [row.ccnl_id for row in built.complete] == _COMPLETE_CCNLS
-    assert all(
-        row.census_rows == len(row.open_rows)
-        for row in built.rows
-        if row.ccnl_id not in _COMPLETE_CCNLS
-    )
+    assert not built.complete
+    assert len([row for row in built.rows if "survey missing" in row.gaps]) == 135
+    assert [row.ccnl_id for row in built.rows if "survey missing" not in row.gaps] == [
+        "metalmeccanico-federmeccanica"
+    ]
 
 
 def test_the_page_names_every_ccnl_and_the_totals() -> None:
@@ -366,8 +365,8 @@ def test_the_page_names_every_ccnl_and_the_totals() -> None:
     built = report.build_report()
     page = report.render(built)
 
-    assert f"**Complete: 133/{len(built.rows)} CCNLs**" in page
-    assert "complete except declared residuals: 3." in page
+    assert f"**Complete: 0/{len(built.rows)} CCNLs**" in page
+    assert "complete except declared residuals: 0." in page
     assert "| [anas](../contracts/anas.md) | `trasporti-logistica` |" in page
 
 
@@ -383,7 +382,7 @@ def test_strict_fails_on_open_work(
     monkeypatch.setattr(report, "OUTPUT", tmp_path / "completeness.md")
 
     assert report.main(["--strict"]) == 1
-    assert "open: 1." in capsys.readouterr().out
+    assert "open: 136." in capsys.readouterr().out
 
 
 def test_check_and_strict_modes(
@@ -398,9 +397,9 @@ def test_check_and_strict_modes(
     assert report.main([]) == 0
     assert page.is_file()
     assert report.main(["--check"]) == 0
-    assert report.main(["--check", "--strict"]) == 0
+    assert report.main(["--check", "--strict"]) == 1
     assert (
-        "Complete: 133/136 CCNLs; complete except declared residuals: 3; open: 0."
+        "Complete: 0/136 CCNLs; complete except declared residuals: 0; open: 136."
         in capsys.readouterr().out
     )
 

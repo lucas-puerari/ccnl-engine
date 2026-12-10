@@ -3,25 +3,13 @@
 A CCNL may keep the per-episode rates and still count over several
 episodes:
 
-- the comporto: the sick days of every episode of the calendar year,
-  against ``max_duration_days`` (Commercio Art. 186);
-- the comporto: the sick days of the months of a window that end on the
-  day, against the days of the window of the worker's seniority, on top of
-  ``max_duration_days`` for one illness (Edilizia ANCE Art. 26: nine months
-  in 20, twelve in 24 above three and a half years);
-- the comporto of one illness by the worker's seniority, in place of
-  ``max_duration_days`` (ABI Art. 66 c. 1: 6 to 22 months);
-- past a comporto summed over windows, the statutory pay the last illness
-  keeps (ABI Art. 66 c. 3: R.D.L. 1825/1924);
-- the carenza: paid at a lower rate from the n-th event of the year
-  (:class:`~ccnl_engine.sickness.integration.condition.models.CarenzaByEvent`).  A
-  relapse continues its event; an event the CCNL exempts is not counted.
+- the comporto: sick days of the year or a rolling window, or one illness
+  by seniority (Commercio Art. 186, Edilizia ANCE Art. 26, ABI Art. 66);
+- statutory pay of the last illness past a summed comporto (ABI Art. 66);
+- the carenza: reduced from the n-th event of the year; relapses continue
+  their event and exempt events do not count.
 
-The count reads the recorded episodes.  When the history is known only from
-a day after the start of the year or of the window, or an earlier event
-does not say whether the CCNL exempts it, the count can be wrong: the
-higher pay is applied and the treatment says so
-(:attr:`YearTreatment.history_reach`, :attr:`YearTreatment.exemption_reach`).
+Incomplete history or unstated exemptions take higher pay and are reported.
 """
 
 from __future__ import annotations
@@ -37,6 +25,10 @@ from ccnl_engine.sickness.comporto.rules import excluded_days, for_worker, hospi
 from ccnl_engine.sickness.cumulation.rules import CcnlDay
 from ccnl_engine.sickness.cumulation.year.cap import year_capped
 from ccnl_engine.sickness.cumulation.year.minimum import last_period
+from ccnl_engine.sickness.day.episode_extension import (
+    disability_limit,
+    disability_window,
+)
 from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
 from ccnl_engine.sickness.short.rules import doubled_days
 
@@ -135,7 +127,11 @@ class YearTreatment:
         window = window_of_illness(
             self.rules.comporto_windows, self._months, serious=serious
         )
-        return for_worker(window, self.worker)
+        return disability_window(
+            for_worker(window, self.worker),
+            self.worker.disabled,
+            self.rules.disabled_comporto_days,
+        )
 
     @cached_property
     def band(self) -> ComportoBand | None:
@@ -149,7 +145,12 @@ class YearTreatment:
     def limit(self) -> int:
         """Comporto of one illness: of the seniority band, if the CCNL has bands."""
         band = self.band
-        return self._limit(band) if band is not None else self.rules.max_duration_days
+        ordinary = (
+            self._limit(band) if band is not None else self.rules.max_duration_days
+        )
+        return disability_limit(
+            ordinary, self.worker.disabled, self.rules.disabled_comporto_days
+        )
 
     def _limit(self, band: ComportoBand) -> int:
         """Select the documented diagnosis-specific limit, if provided.

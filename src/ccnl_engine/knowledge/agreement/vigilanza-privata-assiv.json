@@ -164,6 +164,10 @@
         "text": "COMPORTO OF ONE ILLNESS: up to 300 days of the same illness in the calendar year when certified as such before the 240 days; the engine ends the comporto at 240 days. The days past 180 are unpaid either way.",
         "capability": "sickness",
         "monetary_impact": "no"
+      },
+      {
+        "kind": "info",
+        "text": "REST-DAY WORK (GPG art. 73, ADAPT PDF p. 55, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79): 30% of normal daily pay when rest is recovered within seven days, or 40% in its place after seven consecutive days of work. Bands GPG_RIPOSO_SETTIMANALE and GPG_RIPOSO_SETTIMANALE_OLTRE_7 select by event service, once per day; monthly minimum and scatti /26 (arts. 105, 115). Third pay elements are not inferred."
       }
     ]
   },
@@ -523,6 +527,46 @@
           "parameters.seniority_increments",
           "work_rules.leave_rules",
           "ruleset"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-vigilanza-privata-assiv-gpg-rest",
+        "date": "2026-12-10",
+        "reviewer": "api",
+        "reviewer_kind": "ai",
+        "scope": "GPG art. 73 daily rest-day premiums and HV17 signatory scope against ADAPT 2013 text, ASSIV scan, CNEL list and signed renewals of May 2023 and February 2024.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Accordo_Integrativo_Vigilanza_Privata_e_Servizi_di_Sicurezza_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
+            "sha256": "fd68b1595ce13a6013a9d37035311d2466d681eab93c85659ff3e9e0061ab14c"
+          },
+          {
+            "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Accordo_Vigilanza_Privata_e_Servizi_di_Sicurezza_Filcams_Fisascat_UILTuCS_30_Maggio_2023.pdf",
+            "sha256": "44f75506c6c1dcba8b4018f473fdfca8da52d770c64009be6931499c2a2745e2"
+          },
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          },
+          {
+            "url": "https://www.assiv.it/wp-content/uploads/2018/11/CCNL_Filcams_Fisascat_.pdf",
+            "sha256": "49a3b6b6076d2c01285bc8eda68db41ac9f1c02f0cbc56dc36eb42d42b086cab"
+          },
+          {
+            "url": "https://www.cnel.it/media/docs/default-source/archivio-contratti---cartelle-excel/ccnl-di-settore-vigenti-e-ultrattivi.xlsx?sfvrsn=eb19a03c_18",
+            "sha256": "b7c4a7c4f10b13a789b467c73c319c54fe8f623a65c53be725f74fd7a7ead2c4"
+          }
+        ],
+        "findings": [
+          "GPG art. 73 (ADAPT PDF p. 55, pdftotext checked): 30% of normal daily pay with rest recovered within seven days; 40% instead after seven consecutive days of effective work. Added two per-day service-selected bands.",
+          "The CNEL list names UGL SICUREZZA CIVILE for HV17, but the signed 30 May 2023 renewal (PDF p. 3) and 16 February 2024 agreement (PDF p. 4) name/sign FILCAMS, FISASCAT, UILTUCS, not UGL. CNEL archive also lists a separate 2013 UGL agreement (id 6164). No evidence that UGL signed or adopted the February 2024 tables: leave meta.signatories limited to parties of the modelled renewal."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands",
+          "coverage.notes",
+          "meta.signatories"
         ]
       }
     ]
@@ -2300,7 +2344,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "baea7452740e1991afec9f462d9d8b8f6693d92a26dd8279b88d307919e5c753",
+    "source_hash": "3fb79465fe38a5f3ab81a88bdd5b0fd422927860cad4192ba6d206a9ca244c33",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2613,6 +2657,100 @@
               "verification_status": "verified",
               "review_id": "2026-11-28-ai-vigilanza-privata-assiv-night-travel-parental"
             }
+          }
+        },
+        {
+          "code": "GPG_RIPOSO_SETTIMANALE",
+          "description": "Rest-day work with recovery within seven days (art. 73)",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-06-01",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_anzianita",
+          "hours_paid_apart": false,
+          "service": "recovered",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+                "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+                "kind": "altro",
+                "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+                "pages": [],
+                "published_on": "2013-04-08",
+                "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+              },
+              "page": "55",
+              "section": "GPG, Art. 73 - Riposo settimanale",
+              "quote": "il dipendente chiamato a prestare la propria opera nel giorno di riposo settimanale avrà diritto oltre al recupero delle giornata di riposo, ad un compenso pari al 30% della quota giornaliera della normale retribuzione di cui all’art. 105 CCNL nel caso in cui il recupero del riposo avvenga entro il settimo giorno. Qualora il recupero di cui sopra avvenga dopo sette giorni consecutivi di effettivo lavoro, in sostituzione dell’indennità di cui al comma precedente, verrà corrisposto una somma anche a titolo di risarcimento danni pari al 40% della normale retribuzione giornaliera e/o oraria, di cui ad art. 105 del presente CCNL."
+            },
+            "transformation": "0.30 of the monthly normale retribuzione daily quota (art. 105, paga conglobata and scatti; art. 115: /26) once per rest day worked, independent of hours; service 'recovered' selects this alternative, not cumulative with the other. The 40% clause also mentions an hourly quota, but for one rest day worked the daily quota applies. Ordinary hours are not paid apart when the rest is recovered. Third pay elements, if applicable, require a caller-supplied amount. The 2023 renewal and February 2024 agreement do not amend art. 73.",
+            "extraction": {
+              "method": "ai",
+              "model": "api",
+              "extraction_timestamp": "2026-12-10T00:00:00Z",
+              "effective_from": "2023-06-01",
+              "verified_by": "api",
+              "verified_at": "2026-12-10T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-10-ai-vigilanza-privata-assiv-gpg-rest"
+            },
+            "note": "ASSIV scan: https://www.assiv.it/wp-content/uploads/2018/11/CCNL_Filcams_Fisascat_.pdf sha256 49a3b6b6076d2c01285bc8eda68db41ac9f1c02f0cbc56dc36eb42d42b086cab, PDF p. 55."
+          }
+        },
+        {
+          "code": "GPG_RIPOSO_SETTIMANALE_OLTRE_7",
+          "description": "Rest-day work with recovery after seven consecutive days of work (art. 73)",
+          "work": "rest_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-06-01",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "per_day": true,
+          "base": "minimo_e_anzianita",
+          "hours_paid_apart": false,
+          "service": "recovered_after_seven_days",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+                "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+                "kind": "altro",
+                "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+                "pages": [],
+                "published_on": "2013-04-08",
+                "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+              },
+              "page": "55",
+              "section": "GPG, Art. 73 - Riposo settimanale",
+              "quote": "il dipendente chiamato a prestare la propria opera nel giorno di riposo settimanale avrà diritto oltre al recupero delle giornata di riposo, ad un compenso pari al 30% della quota giornaliera della normale retribuzione di cui all’art. 105 CCNL nel caso in cui il recupero del riposo avvenga entro il settimo giorno. Qualora il recupero di cui sopra avvenga dopo sette giorni consecutivi di effettivo lavoro, in sostituzione dell’indennità di cui al comma precedente, verrà corrisposto una somma anche a titolo di risarcimento danni pari al 40% della normale retribuzione giornaliera e/o oraria, di cui ad art. 105 del presente CCNL."
+            },
+            "transformation": "0.40 of the monthly normale retribuzione daily quota (art. 105, paga conglobata and scatti; art. 115: /26) once per rest day worked, independent of hours; service 'recovered_after_seven_days' selects this alternative, not cumulative with the other. The 40% clause also mentions an hourly quota, but for one rest day worked the daily quota applies. Ordinary hours are not paid apart when the rest is recovered. Third pay elements, if applicable, require a caller-supplied amount. The 2023 renewal and February 2024 agreement do not amend art. 73.",
+            "extraction": {
+              "method": "ai",
+              "model": "api",
+              "extraction_timestamp": "2026-12-10T00:00:00Z",
+              "effective_from": "2023-06-01",
+              "verified_by": "api",
+              "verified_at": "2026-12-10T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-10-ai-vigilanza-privata-assiv-gpg-rest"
+            },
+            "note": "ASSIV scan: https://www.assiv.it/wp-content/uploads/2018/11/CCNL_Filcams_Fisascat_.pdf sha256 49a3b6b6076d2c01285bc8eda68db41ac9f1c02f0cbc56dc36eb42d42b086cab, PDF p. 55."
           }
         }
       ],

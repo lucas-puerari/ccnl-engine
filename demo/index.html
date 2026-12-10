@@ -326,6 +326,14 @@
     </div>
 
     <!-- Comparison: secondary -->
+    <section class="app-card app-card-pad" id="example-compare">
+      <h2 data-i18n="case.title">Compare an example payslip</h2>
+      <p data-i18n="case.explain">Same serialized inputs as the quickstart. Values are illustrative provider values derived from engine output, not independent provider evidence.</p>
+      <p><a href="./case/request.json" download data-i18n="case.request">Download request.json</a> · <a href="./case/provider.json" download data-i18n="case.provider">Download provider.json</a></p>
+      <button class="btn btn-sm btn-primary" id="case-run" data-i18n="case.run">Compare example</button>
+      <button class="btn btn-sm" id="case-missing" data-i18n="case.missing">Remove current-year declaration</button>
+      <div id="case-output" role="status" aria-live="polite"></div>
+    </section>
     <details class="app-card app-card-pad app-details" id="compare">
       <summary data-i18n="compare.title">Confronta con un altro contratto</summary>
       <div class="form-grid" style="margin-top:12px">

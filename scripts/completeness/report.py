@@ -60,6 +60,7 @@ from ccnl_engine.limitation.scope.models import LimitationTrigger
 from ccnl_engine.sector.raw.loaders import supported_tax_years
 from scripts.completeness import scenarios
 from scripts.completeness.accepted import BY_DESIGN, RULE_BACKED, accepted
+from scripts.completeness.survey import load_survey, survey_gaps
 from scripts.provenance.rules import PayableRule, inventory
 
 if TYPE_CHECKING:
@@ -70,6 +71,7 @@ if TYPE_CHECKING:
 
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "docs" / "trust" / "completeness.md"
+SURVEY_BASELINE = ROOT / "scripts" / "completeness" / "survey-baseline.json"
 MANIFEST = ROOT / "src" / "ccnl_engine" / "knowledge" / "manifest.json"
 WEAK = frozenset({"assumed", "missing"})
 #: Implementations that leave an amount to the caller or do not compute it.
@@ -202,6 +204,7 @@ class CcnlCompleteness:
     limitations: tuple[str, ...]
     outside_input: tuple[str, ...]
     capabilities: tuple[str, ...]
+    survey_errors: tuple[str, ...] = ()
     window_gaps: tuple[str, ...] = ()
     renewal_due: date | None = None
     residuals: tuple[str, ...] = ()
@@ -214,6 +217,7 @@ class CcnlCompleteness:
             *self.window_gaps,
             "census missing" if self.census_rows is None else "",
             _count("open requirement", len(self.open_rows)),
+            *self.survey_errors,
             _count("census error", len(self.census_errors)),
             _count("weak rule", self.weak_rules),
             _count("shared weak rule", self.shared_weak_rules),
@@ -248,7 +252,12 @@ class CcnlCompleteness:
         residual = _count("declared residual", len(self.residuals))
         if not self.gaps:
             return f"complete except {residual}"
-        return "; ".join((*self.gaps, residual) if residual else self.gaps)
+        waiting = (
+            f"{_count('limitation', len(self.awaiting))} awaiting publication"
+            if self.awaiting
+            else ""
+        )
+        return "; ".join(part for part in (*self.gaps, residual, waiting) if part)
 
 
 @dataclass(frozen=True)
@@ -603,6 +612,7 @@ def assess(
         census_rows=None if census is None else len(census.requirements),
         open_rows=open_rows,
         census_errors=errors,
+        survey_errors=survey_gaps(load_survey(meta.ccnl_id), census),
         weak_rules=weak.by_ccnl.get(meta.ccnl_id, 0),
         shared_weak_rules=weak.common
         + sum(weak.by_sector.get(sector, 0) for sector in _sectors(ccnl))
@@ -719,6 +729,13 @@ requirements and nothing the model owes it is open: no open requirement,
 no weak payable rule (`assumed` or `missing`) it reads, no open limitation
 with a monetary impact, none whose fact has no input (`outside_input`),
 and no capability left to the caller, partial or not computed.
+A documentary survey of the signed text is also required: every applicable
+institute and variant must map to census rows with scenarios; exclusions need
+clauses and reasons. Its perimeter must be explicitly verified, including
+when the census is empty. The surveyed texts and clauses live in
+[surveys](../../scripts/completeness/surveys/README.md).
+The missing-survey baseline permits existing omissions in CI without ever
+making those contracts complete; it can only shrink.
 A CCNL whose only remaining limitations are declared residuals
 (`unsourced`: a documented search of the law, the INPS and Ministry
 practice and the signed text found no source and no statutory default)
@@ -826,12 +843,36 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="fail on drift")
     parser.add_argument("--strict", action="store_true", help="fail if incomplete")
+    parser.add_argument(
+        "--update-survey-baseline",
+        action="store_true",
+        help="shrink the missing-survey baseline",
+    )
     args = parser.parse_args(argv)
     report = build_report()
+    baseline = SURVEY_BASELINE
+    missing = {
+        row.ccnl_id for row in report.rows if "survey missing" in row.survey_errors
+    }
+    if args.update_survey_baseline:
+        previous = (
+            set(json.loads(baseline.read_text("utf-8")))
+            if baseline.exists()
+            else missing
+        )
+        baseline.write_text(
+            json.dumps(sorted(previous & missing), indent=2) + "\n", encoding="utf-8"
+        )
+    allowed = (
+        set(json.loads(baseline.read_text("utf-8"))) if baseline.exists() else set()
+    )
+    regressions = missing - allowed
+    for error in sorted(regressions):
+        print(f"survey regression: {error} missing outside baseline")
     for error in report.census_errors:
         print(f"census error: {error}")
     text = render(report)
-    status = 1 if report.census_errors else 0
+    status = 1 if report.census_errors or regressions else 0
     if args.check:
         if not OUTPUT.is_file() or OUTPUT.read_text("utf-8") != text:
             print(f"FAIL: {OUTPUT.relative_to(ROOT)} is out of date: run {__file__}")

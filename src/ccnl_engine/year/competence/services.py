@@ -11,6 +11,7 @@ from ccnl_engine.calendar.services import standard_calendar
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.withholding.plan.services import standard_payments
 from ccnl_engine.withholding.schedule.models import WithholdingSlot
+from ccnl_engine.year.payment.order import validate_competence_order
 from ccnl_engine.year.payment.sequence.services import Engine, compute_payments
 from ccnl_engine.year.payment.services import (
     PreparedYear,
@@ -45,6 +46,10 @@ def calculate_competence_year(
     mode: EngineMode = EngineMode.SIMULATION,
 ) -> CompetenceYearResult:
     """Compute every run of a competence year, in payment order.
+
+    Payment dates must preserve competence-month order, including runs in
+    different tax years and runs already closed in the opening state. The
+    entire sequence is validated before the first calculation.
 
     The runs follow from the effective calendar (the CCNL standard one or
     ``plan.calendar_override``) and the employment period: a regular run
@@ -110,6 +115,11 @@ def calculate_competence_year(
     state = plan.opening_state
     first = tax_years[0] if state is None or state.tax_year is None else state.tax_year
     opening = check_opening(state, first, _PATH)
+    if opening.tax_year is not None and opening.tax_year > tax_years[0]:
+        _open_tax_year(opening, tax_years[0], prepared)
+    validate_competence_order(
+        prepared.payments, opening, "CompetenceYearPlan.payment_dates"
+    )
     engine = Engine(effective_repo, resolver, bundle_version, mode)
     results: list[PeriodResult] = []
     current = opening
