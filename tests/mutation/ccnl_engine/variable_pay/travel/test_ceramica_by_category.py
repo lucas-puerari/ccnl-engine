@@ -12,7 +12,8 @@ impiegato travelling as a habit.  Level E1, March 2026: 1,701.12 + IPO
 - a mission of one day: none; an impiegato travelling as a habit: none;
 - operaio, 3 hours of travel outside the schedule (c): 50% of the hourly
   pay on the CCNL hourly base, 1,780.76 / 173 = 10.2934; 3 x 50% x 10.2934
-  = 15.44, with the daily 17.12: 32.56; an impiegato is paid no hours.
+  = 15.44, with the daily 17.12: 32.56; on a one-day mission the hours
+  alone, 15.44; an impiegato is paid no hours.
 """
 
 from __future__ import annotations
@@ -128,6 +129,12 @@ def test_operaio_travel_hours_at_half_the_hourly_pay() -> None:
     assert _travel_item(none) == Decimal("17.12")
     impiegato = _result(WorkerCategory.IMPIEGATO, hours=Decimal(3))
     assert _travel_item(impiegato) == Decimal("10.27")
+
+
+def test_operaio_travel_hours_on_a_one_day_mission() -> None:
+    """The 24-hour condition follows d): a day trip pays the hours alone."""
+    day = _result(WorkerCategory.OPERAIO, 1, hours=Decimal(3))
+    assert _travel_item(day) == Decimal("15.44")
 
 
 def test_operaio_travel_hours_must_be_stated() -> None:

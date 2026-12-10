@@ -25,6 +25,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from ccnl_engine import CompetenceYearPlan, Employment
 from ccnl_engine.absence.inputs import AbsenceEvent
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.decision.models import CalculationStatus
@@ -32,14 +33,25 @@ from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.employment.apprentice.inputs import Apprentice
 from ccnl_engine.employment.fact.inputs import WeeklyHours
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
+from ccnl_engine.inputs import (
+    NoPensionFund,
+    Permanent,
+    SeniorityFact,
+    SenioritySource,
+)
 from ccnl_engine.period.requests import PeriodCalculationRequest
 from ccnl_engine.period.services import (
     bundled_policies,
     bundled_repository,
     calculate_period,
 )
+from ccnl_engine.reconciliation.validators import reconcile
 from ccnl_engine.run.models import PayrollRun, RunKind
 from ccnl_engine.run.types import PeriodId
+from tests.knowledge.ccnl_engine.irpef.other_income.builders import (
+    employment_only,
+)
+from tests.knowledge.ccnl_engine.support import EMPLOYER, ENGINE
 
 if TYPE_CHECKING:
     from ccnl_engine.period.results import PeriodResult
@@ -124,6 +136,16 @@ def test_the_earning_and_its_decision() -> None:
     assert decision.amount == Decimal("270.78")
     assert decision.source is not None
     assert decision.source.section == "Art. 44 - Gratifica feriale"
+    (line,) = [
+        line
+        for line in result.payslip_lines()
+        if line.voce == "fixed_allowance_earning:GRATIFICA_FERIALE"
+    ]
+    assert (line.description, line.earning) == (
+        "Gratifica feriale: 12/12",
+        Decimal("270.78"),
+    )
+    assert reconcile(result, PeriodState.zero()).ok
 
 
 def test_in_the_gross_and_the_tfr_base() -> None:
@@ -179,7 +201,9 @@ def test_termination_pays_the_months_since_july() -> None:
 def test_termination_in_july_pays_the_year_and_july() -> None:
     """Ended 20 July: the year to June and the July twelfth."""
     period = EmploymentPeriod(started_on=_SINCE_2020, ended_on=date(2026, 7, 20))
-    assert _bonus(_result(7, period=period)) == Decimal("293.35")
+    result = _result(7, period=period)
+    assert _bonus(result) == Decimal("293.35")
+    assert reconcile(result, PeriodState.zero()).ok
 
 
 def test_termination_on_30_june_pays_the_whole_year_in_june() -> None:
@@ -260,3 +284,35 @@ def test_termination_run_pays_when_the_regular_run_did_not() -> None:
     after = _calc(replace(request, opening_state=regular.closing_state))
     assert _bonus(alone) == Decimal("90.26")
     assert _bonus(after) == 0
+
+
+def test_year_pays_it_once_in_the_july_run() -> None:
+    """Hired 1 January 2026: the July run pays 6/12, no other run of the year.
+
+    2,256.54 x 12% x 6 / 12 = 135.3924 -> 135.39.
+    """
+    employment = Employment(
+        ccnl_id=_INDUSTRIA,
+        level_code="C1",
+        seniority=SeniorityFact.since(
+            date(2026, 1, 1), SenioritySource.EMPLOYER_RECORDS
+        ),
+        pension_fund=NoPensionFund(),
+        contract_type=Permanent(),
+        tfr_treasury_fund=False,
+        employment_period=EmploymentPeriod(started_on=date(2026, 1, 1)),
+    )
+    year = ENGINE.calculate_competence_year(
+        CompetenceYearPlan(
+            year=2026,
+            employment=employment,
+            employer=EMPLOYER,
+            current_year=employment_only(),
+        )
+    )
+    paid = {
+        str(r.run.run_id): _bonus(r)
+        for r in year.period_results
+        if r.run is not None and _bonus(r)
+    }
+    assert paid == {"2026-07-regular": Decimal("135.39")}

@@ -5,13 +5,14 @@ minimo and the IPO, in twelfths of the months of service of the year from
 1 July to 30 June when the employment starts or ends within it, "la
 frazione di mese superiore ai 15 giorni" counting whole.  The months are
 counted as those of the extra months are (``parameters.accrual_rule``,
-:class:`~ccnl_engine.extra_month.models.ExtraMonthAccrual`): the stated
-absences that suspend accrual count none, and art. 44 c. 3 keeps the
-twelfths of sickness, maternity and injury whole.  The base is the minimo
+:class:`~ccnl_engine.extra_month.models.ExtraMonthAccrual`): the absences
+stated on the run that suspend accrual count none (the run state does not
+record those of earlier months), and art. 44 c. 3 keeps the twelfths of
+sickness, maternity and injury whole.  The base is the minimo
 and the listed allowances of the regular chain, so a part-time worker is
 paid in proportion to the hours and an apprentice on the percentage of
 the minimo and IPO.  The bonus is ordinary pay for IRPEF, INPS and TFR
-(policy of ``fixed_allowance_earning``).
+(policy of ``fixed_allowance_earning``; art. 67 lists it in the TFR base).
 """
 
 from __future__ import annotations
