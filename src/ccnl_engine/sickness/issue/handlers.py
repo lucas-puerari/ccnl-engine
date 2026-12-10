@@ -211,6 +211,7 @@ def _inputs(
         "divisor_method": _NONE if quota is None else quota.method.value,
         "divisor": _NONE if quota is None else quota.divisor,
         "inps_cover": _NONE if cover is None else str(cover).lower(),
+        "inps_recognized": str(episode.inps_recognized).lower(),
     }
     if rules is not None and rules.ccnl.daily_share_reference_month is not None:
         inputs["employer_share_wage_reference"] = (

@@ -4,8 +4,9 @@ Testo coordinato of 31 January 2022 (CNEL 187819), art. 36: the hourly
 pay over 173, daytime overtime 35% for the first 5 weekly hours, 45% past
 them; art. 39: night work in general 44%, 45.5% for a worker stably on the
 night shift.  Level 3, March 2026: 1,853.17 / 173 = 10.7120 an hour.
-4 overtime hours from 0 weekly hours: 4 x 10.7120 x 1.35 = 57.84; from 3:
-2 x 1.35 + 2 x 1.45 = 59.99.  8 night hours: 37.71, or 38.99 at 45.5%.
+4 overtime hours after 40 weekly hours worked: 4 x 10.7120 x 1.35 = 57.84;
+after 43: 2 x 1.35 + 2 x 1.45 = 59.99 (the 45% tier starts past 45 hours).
+8 night hours: 37.71, or 38.99 at 45.5%.
 """
 
 from __future__ import annotations
@@ -40,7 +41,7 @@ def _amount(result: object, capability: str) -> Decimal | None:
     return amount
 
 
-@pytest.mark.parametrize(("before", "amount"), [("0", "57.84"), ("3", "59.99")])
+@pytest.mark.parametrize(("before", "amount"), [("40", "57.84"), ("43", "59.99")])
 def test_daytime_overtime_rises_past_five_weekly_hours(
     before: str, amount: str
 ) -> None:

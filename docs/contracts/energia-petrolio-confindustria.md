@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-04-16 |
-| **Last review** | 2026-12-04 |
+| **Last review** | 2026-12-10 |
 | **Latest salary tranche** | 2027-07-01 |
 
 ## Review history
@@ -65,6 +65,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-29 | claude-opus-5-5 (ai) | Art. 30 (PDF p. 90), holidays falling on a Sunday. | corrected | The CCNL gives a rest day for a holiday on Sunday; by the maintainer's decision of 2026-11-29 the rest day adds to the statutory quota, it does not replace it: the civil holidays of L. 260/1949 art. 5 (25 April, 1 May, 2 June) on a Sunday stay paid a daily quota (CCNL absence divisor) and the rest day is not pay. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Minimi and EDR of every level from July 2025 against the signed text (CNEL 239758), art. 34, pp. 95 and 97, text layer and page images. | corrected | The file kept the January 2025 minimo and the March 2025 EDR after July 2025: each minimo was 7.63 to 13.80 too high and each EDR as much too low, the total unchanged.<br>Minimi and EDR now follow the columns of art. 34 (01.07.2025, 01.12.2025, 01.01.2026, 01.07.2026, 01.07.2027). |
 | 2026-12-04 | claude-opus-5-5 (ai) | Overtime coefficients of art. 28 c. 2 (CNEL 239758, p. 89, text layer). | corrected | Was {'OT_DIURNO': 0.1, 'OT_DIURNO_EXTRA': 0.25, 'OT_NOTTURNO': 0.5, 'OT_FESTIVO': 0.5}; now weekday 10% (37h40'-39h) and 25% (from 39h), night 65%, holiday 60%, Sunday 55%, night holiday 85%.<br>Sunday night overtime (75%) declared as a limitation.<br>Sunday night overtime 75% on the night_sunday work kind (the limitation of #2046 removed). |
+| 2026-12-10 | claude-opus-5-5 (ai) | The weekly hour thresholds of the overtime bands (total hours already worked in the week, OvertimeEvent.weekly_hours_before) against the signed text. | corrected | Art. 28 c. 2 (p. 89): 'Diurno feriale (dalla 37h 40’ alla 39h settimanali) 1,10 Diurno feriale (dalla 39h settimanali) 1,25'. OT_DIURNO_EXTRA had threshold 8 where the engine reads total weekly hours: now 39. |
 
 ## Salary table
 
