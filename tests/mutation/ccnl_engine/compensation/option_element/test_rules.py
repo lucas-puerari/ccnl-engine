@@ -221,3 +221,22 @@ def test_the_indemnities_leave_out_the_allowances_not_relevant() -> None:
 
     assert indemnity_allowances(chain) == Decimal("12.01")
     assert chain.allowances_total == Decimal("52.01")
+
+
+def test_a_level_without_option_elements_is_kept_as_is() -> None:
+    """Only the levels that lose an element are copied."""
+    ccnl = load_ccnl(_SLUG)
+    bare = ccnl.level_by_code("100")
+    bare = bare.model_copy(
+        update={
+            "fixed_allowances": tuple(a for a in bare.fixed_allowances if not a.option)
+        }
+    )
+    levels = tuple(bare if lv.code == "100" else lv for lv in ccnl.levels)
+
+    filtered, _ = with_option_elements(
+        ccnl.model_copy(update={"levels": levels}), "100", {}, _DAY
+    )
+
+    assert filtered.level_by_code("100") is bare
+    assert filtered.level_by_code("250") is not ccnl.level_by_code("250")
