@@ -6,8 +6,10 @@ misura dell'80% della somma dei salari giornalieri tabellari, nazionale ed
 integrativo, relativi alla qualifica di appartenenza, in vigore al 1°
 febbraio dell'anno in corso"; for the operai a tempo determinato "pari
 all'80% del salario medio convenzionale previsto dai decreti ministeriali".
-The worker states that daily wage for each calendar year of the episode
-(``SicknessEpisode.contractual_daily_wage_by_year``).  The days are those
+The wage of an OTI is derived from its pay
+(:mod:`~ccnl_engine.sickness.wage.rules`); a wage the episode states
+(``SicknessEpisode.contractual_daily_wage_by_year``) replaces it, and is
+the only one of an OTD.  The days are those
 INPS pays (:func:`~ccnl_engine.sickness.base.rules.indemnified_days`); the
 waiting days, which INPS does not pay, at the full target.
 """
@@ -27,10 +29,20 @@ if TYPE_CHECKING:
     from ccnl_engine.sickness.models import SicknessEpisode
     from ccnl_engine.sickness.term.rules import SicknessTerms
 
-__all__ = ["reference_wage_days", "with_reference_wage"]
+__all__ = ["episode_wages", "reference_wage_days", "with_reference_wage"]
 
 _ZERO = Decimal(0)
 _PAID = frozenset({SickDayKind.CARENZA, SickDayKind.INDEMNIFIED})
+
+
+def episode_wages(episode: SicknessEpisode, terms: SicknessTerms) -> dict[int, Decimal]:
+    """Return the contractual daily wage of each year of ``episode``.
+
+    Returns:
+        The wages derived for the run, those the episode states replacing
+        them.
+    """
+    return {**terms.reference_wages, **(episode.contractual_daily_wage_by_year or {})}
 
 
 def reference_wage_days(
@@ -86,9 +98,7 @@ def with_reference_wage(
         or segment.kind not in _PAID
     ):
         return paid
-    wage = reference_wage_days(
-        segment, episode.contractual_daily_wage_by_year or {}, terms
-    )
+    wage = reference_wage_days(segment, episode_wages(episode, terms), terms)
     if wage is None:
         employer = _ZERO
     else:

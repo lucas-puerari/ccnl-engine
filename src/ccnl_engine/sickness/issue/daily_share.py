@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
 from ccnl_engine.sickness.day.rules import SickDayKind
 from ccnl_engine.sickness.fund.rules import fund_issues
+from ccnl_engine.sickness.pay.reference import episode_wages
 
 if TYPE_CHECKING:
     from ccnl_engine.sickness.models import SicknessEpisode
@@ -109,7 +110,7 @@ def reference_issues(
     """
     issues = list(fund_issues(pay, unstated=terms.fund_unstated))
     rules = terms.rules
-    wages = episode.contractual_daily_wage_by_year or {}
+    wages = episode_wages(episode, terms)
     if (
         rules is not None
         and rules.ccnl.reference_wage_base

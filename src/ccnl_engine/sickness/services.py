@@ -32,6 +32,7 @@ from ccnl_engine.sickness.holiday.rules import covered_holidays
 from ccnl_engine.sickness.models import SicknessHistory
 from ccnl_engine.sickness.short.rules import applied_rules
 from ccnl_engine.sickness.term.rules import DailyQuota, SicknessTerms
+from ccnl_engine.sickness.wage.rules import derived_wages
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
@@ -178,6 +179,11 @@ def sickness_terms(ctx: RunContext) -> SicknessTerms:
         holidays=ctx.repo.load_national_holidays(),
         short_unstated=unstated,
         fund_unstated=fund_unstated,
+        reference_wages=derived_wages(
+            ctx,
+            ccnl_rules,
+            fixed_term=ctx.request.contract_type.type == "fixed_term",
+        ),
     )
 
 
