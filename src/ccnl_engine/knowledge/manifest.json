@@ -337,7 +337,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/calzaturiero-assocalzaturifici",
       "ruleset_version": "2026.2",
-      "source_hash": "490a6f88658191e01575192c2114b15604c8d8daa53befc122c8c3faaa3a58c3",
+      "source_hash": "467b942913defe44cd7aaabe68fa789e986d8c34ceeadb36c33c75c2e13f9486",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/calzaturiero-assocalzaturifici.json.gz"

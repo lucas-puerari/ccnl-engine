@@ -30,10 +30,8 @@ from ccnl_engine.sickness.cumulation.rules import (
 )
 from ccnl_engine.sickness.integration.band.models import SicknessSeniorityBand
 from ccnl_engine.sickness.integration.condition.models import ShortAbsenceReduction
-from ccnl_engine.sickness.integration.models import (
-    SicknessCumulation,
-    SicknessRules,
-)
+from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
+from ccnl_engine.sickness.integration.models import SicknessRules
 from ccnl_engine.sickness.models import SicknessEpisode
 from ccnl_engine.sickness.window.rules import window_start
 
