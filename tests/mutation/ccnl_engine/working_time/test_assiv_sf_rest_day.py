@@ -23,7 +23,7 @@ import pytest
 
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.errors import InvalidInputError, MissingRuleError
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.event.facade import HolidayWorkEvent, HolidayWorkKind
 from ccnl_engine.period.requests import PeriodCalculationRequest
 from ccnl_engine.period.results import PeriodResult
@@ -150,7 +150,30 @@ def test_the_recovery_must_be_stated() -> None:
     assert error.value.field == "HolidayWorkEvent.service"
 
 
-def test_the_gpg_rest_day_is_still_the_callers() -> None:
-    """The GPG section has no rest-day band: the caller states the amount."""
-    with pytest.raises(MissingRuleError, match="no rest_day supplement band"):
-        _run(_rest_day("recovered"), ccnl="vigilanza-privata-assiv", level="4")
+@pytest.mark.parametrize(
+    ("service", "band", "amount"),
+    [
+        ("recovered", "GPG_RIPOSO_SETTIMANALE", "16.37"),
+        ("recovered_after_seven_days", "GPG_RIPOSO_SETTIMANALE_OLTRE_7", "21.83"),
+    ],
+)
+def test_gpg_rest_day_daily_quota(service: str, band: str, amount: str) -> None:
+    """Art. 73: level 4, 1418.88 / 26 x 30% = 16.37; x 40% = 21.83."""
+    decision = _decision(
+        _run(_rest_day(service), ccnl="vigilanza-privata-assiv", level="4")
+    )
+
+    assert (
+        decision.inputs["band_code"],
+        decision.inputs["per_day"],
+        decision.inputs["daily_base_monthly"],
+        decision.inputs["daily_divisor"],
+        decision.inputs["hours_paid_apart"],
+        decision.amount,
+    ) == (band, "true", Decimal("1418.88"), Decimal(26), "no", Decimal(amount))
+
+
+def test_gpg_rest_day_requires_recovery_timing() -> None:
+    """The caller must supply which of art. 73's alternatives applies."""
+    with pytest.raises(InvalidInputError, match="by the service"):
+        _run(_rest_day(None), ccnl="vigilanza-privata-assiv", level="4")
