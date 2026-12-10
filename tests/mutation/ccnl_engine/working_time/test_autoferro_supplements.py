@@ -1,11 +1,13 @@
 """Hand oracle: the time supplements of the Autoferrotranvieri, March 2026.
 
-Parametro 140, new hire: retribuzione tabellare 1,597.65 and EDR 2024 32.00,
-retribuzione normale 1,629.65 (CCNL 27 novembre 2000 art. 3).  Hourly quota:
-monthly over 30 x 39 / 6 = 195 (CCNL 23 luglio 1976 art. 15).  Art. 11 of
-the CCNL 12 marzo 1980: overtime 10%, festivo 20%, night 10% in rotating
-shifts and 15% outside, cumulable, on the hourly quota increased by the
-ratei of the 13th and 14th months (x 14/12).
+Parametro 140, new hire: retribuzione normale 1,597.65, the retribuzione
+tabellare (CCNL 27 novembre 2000 art. 3); the EDR 2024 "non rientra nella
+retribuzione normale" (intesa 11 dicembre 2024, p. 2) and stays out of the
+base.  Hourly quota: monthly over 30 x 39 / 6 = 195 (CCNL 23 luglio 1976
+art. 15).  Art. 11 of the CCNL 12 marzo 1980 as raised from 1 January 1984 by
+the CCNL 17 giugno 1982 (testo coordinato 2018 art. 81): overtime 10%,
+festivo 20%, night 20% in rotating shifts and 30% outside, cumulable, on the
+hourly quota increased by the ratei of the 13th and 14th months (x 14/12).
 """
 
 from __future__ import annotations
@@ -36,7 +38,7 @@ from ccnl_engine.working_time.inputs import NightShiftEvent, ShiftKind, ShiftWor
 if TYPE_CHECKING:
     from ccnl_engine.decision.models import CalculationDecision
 
-_MONTHLY = Decimal("1629.65")
+_MONTHLY = Decimal("1597.65")
 _RATEI = Decimal(14) / Decimal(12)
 
 
@@ -81,12 +83,12 @@ def _amount(result: PeriodResult, capability: str) -> Decimal:
     ("kind", "shift", "rate"),
     [
         (OvertimeKind.WEEKDAY, False, Decimal("1.10")),
-        (OvertimeKind.NIGHT, True, Decimal("1.20")),
-        (OvertimeKind.NIGHT, False, Decimal("1.25")),
+        (OvertimeKind.NIGHT, True, Decimal("1.30")),
+        (OvertimeKind.NIGHT, False, Decimal("1.40")),
         (OvertimeKind.HOLIDAY, False, Decimal("1.30")),
         (OvertimeKind.REST_DAY, False, Decimal("1.30")),
-        (OvertimeKind.NIGHT_HOLIDAY, True, Decimal("1.40")),
-        (OvertimeKind.NIGHT_HOLIDAY, False, Decimal("1.45")),
+        (OvertimeKind.NIGHT_HOLIDAY, True, Decimal("1.50")),
+        (OvertimeKind.NIGHT_HOLIDAY, False, Decimal("1.60")),
     ],
 )
 def test_overtime_cumulates_on_the_hour_with_the_ratei(
@@ -101,17 +103,17 @@ def test_overtime_cumulates_on_the_hour_with_the_ratei(
     assert _amount(_run(event), "overtime") == expected
 
 
-def test_night_hours_take_fifteen_outside_and_ten_in_rotating_shifts() -> None:
-    """6 ordinary night hours: 15% outside shifts, 10% in a rotating shift."""
+def test_night_hours_take_thirty_outside_and_twenty_in_rotating_shifts() -> None:
+    """6 ordinary night hours: 30% outside shifts, 20% in a rotating shift."""
     hourly = _MONTHLY / Decimal(195)
     night = _run(NightShiftEvent(date(2026, 3, 10), hours=Decimal(6)))
     shift = _run(
         ShiftWorkEvent(date(2026, 3, 10), hours=Decimal(6), kind=ShiftKind.NIGHT)
     )
 
-    assert _amount(night, "night_work") == money(Decimal(6) * hourly * Decimal("0.175"))
+    assert _amount(night, "night_work") == money(Decimal(6) * hourly * Decimal("0.35"))
     assert _amount(shift, "shift_work") == money(
-        Decimal(6) * hourly * Decimal("0.1166667")
+        Decimal(6) * hourly * Decimal("0.2333333")
     )
 
 
@@ -120,12 +122,14 @@ def test_night_hours_take_fifteen_outside_and_ten_in_rotating_shifts() -> None:
     [
         (HolidayWorkKind.HOLIDAY, Decimal("0.2333333")),
         (HolidayWorkKind.REST_DAY, Decimal("0.2333333")),
+        (HolidayWorkKind.NIGHT_HOLIDAY, Decimal("0.5833333")),
+        (HolidayWorkKind.NIGHT_HOLIDAY_SHIFT, Decimal("0.4666667")),
     ],
 )
-def test_holiday_and_rest_day_work_take_twenty(
+def test_holiday_rest_day_and_night_holiday_work(
     kind: HolidayWorkKind, rate: Decimal
 ) -> None:
-    """8 hours at 20% of the hourly quota with the ratei."""
+    """8 hours: festivo 20%, plus night 30% outside or 20% in rotating shifts."""
     result = _run(HolidayWorkEvent(date(2026, 3, 19), hours=Decimal(8), kind=kind))
 
     assert _amount(result, "holiday_work") == money(

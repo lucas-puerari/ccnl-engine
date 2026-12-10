@@ -138,6 +138,10 @@
       {
         "kind": "source",
         "text": "TRASFERTA: art. 20 of the CCNL 23 luglio 1976 (ASSTRA companies, ex Federtrasporti) pays shares of the quota giornaliera of the retribuzione normale (monthly pay over 30): diaria parziale 15% and intera 50% past 7 and 12 hours away in the road services, 4 and 7 in rail (EmployerProfile.subsector 'ferrovie'), 5 and 8 in inland navigation ('navigazione'), plus the pernottazione 40% on a night away. Art. 20/B (ANAV companies, ex ANAC, subsector 'anav') pays 13.27, 26.55 or 39.82 past 7, 14 or 21 hours to the travelling staff, 39.82 a day past 21 hours of mission to the impiegati. An employer stating no sub-sector is priced with the ASSTRA road rule, the general one and the higher, with a notice that does not block the payment (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). The diaria ridotta of art. 21, the concorso pasti and the pernottamento indemnity of art. 20/B c. 2 are separate allowances the caller states."
+      },
+      {
+        "kind": "source",
+        "text": "TIME SUPPLEMENTS: the night, holiday, holiday-night and rest-day bands stay derived. Their rates (festivo 20%, night 20% in rotating shifts and 30% outside since 1 January 1984, cumulable, on the hourly quota of the retribuzione normale with the ratei of the 13th and 14th months) come from union compilations (Testo unico 1976 aggiornato 1976-1989, p. 12; testo coordinato 2018, art. 81, p. 100). The signed texts at hand (ipotesi 28 November 2015, accordo 10 May 2022, intesa 11 December 2024 and verbale 20 March 2025) confirm the base and the revaluation of 'lavoro straordinario, festivo e notturno' but do not restate the percentages. Missing: a signed copy of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982 (anno 1984, p. 1 lett. B)."
       }
     ]
   },
@@ -6327,7 +6331,7 @@
     "effective_until": null,
     "source": "https://www.uiltrasporti.it/wp-content/uploads/2025/03/TABELLA-AUTOFERRO.pdf",
     "verification_status": "unverified",
-    "source_hash": "604c6ad1bb9ede278253ea0f4cf54ca5bfe97758538432c760af7ad59cf5a5f3",
+    "source_hash": "cfbab92884be6bf5200cc84b610eaa44c96f03d8c90fe48792a054575c0482c0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6390,7 +6394,7 @@
               {
                 "valid_from": "2024-12-11",
                 "valid_until": null,
-                "value": "0.20",
+                "value": "0.30",
                 "provenance": null
               }
             ]
@@ -6399,32 +6403,32 @@
             "night"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
-                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
+                "document_id": "autoferrotranvieri-testo-coordinato-2018",
+                "title": "Testo coordinato CCNL Autoferrotranvieri-Internavigatori al 23 ottobre 2018 (FIT-CISL, Dipartimento Mobilità TPL; union compilation, not a signed text)",
                 "kind": "associazione",
-                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
-                "published_on": "2013-02-01",
-                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+                "url": "https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Coordinato_23_ottobre_2018.pdf",
+                "published_on": "2018-10-23",
+                "sha256": "c1f4f396524d41f872d08b03cf63dcaf3e0bedca1747890a7b9309dcffc31cff"
               },
-              "page": "29",
-              "section": "CCNL 12 marzo 1980, art. 11 - Lavoro straordinario, festivo e notturno",
-              "quote": "La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui all’art. 6, ultimo comma, del presente accordo aumentata dei ratei di 13° e 14° mensilità e viene fissata per tutte le aziende nella misura del 10%. La percentuale di maggiorazione per lavoro festivo deve essere per tutte le aziende il doppio di quella adottata per il lavoro straordinario (20%) [...] Le percentuali di maggiorazione per il lavoro notturno [...] sono rispettivamente fissate per tutte le aziende nel 10% per lavoro notturno compreso in turni avvicendati e nel 15% per lavoro notturno non compreso in turni avvicendati. Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili."
+              "page": "100",
+              "section": "Art. 81 - Lavoro straordinario, festivo e notturno (art. 11, CCNL 12.3.1980: anno 1984 p. 1, lett. B), CCNL 17.6.1982)",
+              "quote": "5. La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui al precedente articolo 67, comma1, aumentata dei ratei di 13° e 14° mensilità, e viene fissata per tutte le aziende nella misura del 10%. [...] 7. Le percentuali di maggiorazione per il lavoro notturno [...] sono rispettivamente fissate per tutte le aziende nel 20% per lavoro notturno compreso in turni avvicendati e nel 30% per lavoro notturno non compreso in turni avvicendati. 8. Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili."
             },
-            "transformation": "Cumulated: 10% overtime and 10% night in rotating shifts.",
+            "transformation": "Cumulated: 10% overtime and 20% night in rotating shifts. The text computes it on the hourly quota increased by the ratei of the 13th and 14th months (hourly_base_yearly_payments 14).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "extraction_timestamp": "2026-12-10T17:52:06Z",
               "verification_status": "verified",
               "effective_from": "2024-12-11",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-06T00:00:00Z",
-              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+              "verified_at": "2026-12-10T17:52:06Z",
+              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-night-rates"
             },
-            "note": "The renewals after 2013 were searched for a change of these rates: the ipotesi of 28 November 2015 (FIT-CISL circ. 21, https://calabria.fitcisl.org/wp-content/uploads/2024/06/circ_21_comunicato_ipotesi_CCNL2015-2012.pdf, sha256 7c472b623dad8b5e14a7a1f4b1f3d47d92264428c70b7a28ddbea8c66013c81c) keeps the 39 hours and only lengthens the averaging period to 26 weeks; the renewal of 2024 (intesa 11 December 2024, verbale 20 March 2025) is economic; the company agreement AMTAB of July 2017 (https://www.amtab.it/images/trasparenza/TU_luglio_2017.pdf, sha256 83f6d440b7aef3aea2b73149e87ba3fe05b643c50776d00e9a91d6307ef50cbe) still applies the CCNL treatments; no change found."
+            "note": "Night rates since 1 January 1984: 20% in rotating shifts, 30% outside (CCNL 17 giugno 1982, anno 1984 p. 1 lett. B). Two union compilations carry the raise: the Testo unico 23 luglio 1976 aggiornato 1976-1989 (FIT-CISL, https://www.fitcisl.org/wp-content/uploads/2021/10/ACC_NAZ_19760723_Testo_unico_aggiornato.pdf, sha256 b29182e657ce08be7746ac65e33e388801725388e9c01c188b5a797fcac84b8d, p. 12, art. 17: 'A decorrere dall'1 gennaio 1984; elevazione delle percentuali di maggiorazione per il lavoro notturno: - dal 10% al 20% per lavoro notturno compreso in turni avvicendati - dal 15% al 30% per lavoro notturno non compreso in turni avvicendati.') and the testo coordinato of 2018 (art. 81 c. 7, p. 100). The compilation of 2013 (CCNL_TPL_integrato.pdf, sha256 288cec08...) reproduces art. 11 of 1980 at 10/15% on p. 29 and cuts point 1 of the CCNL 17 giugno 1982 ('(…) 2) a decorrere dal 1° aprile 1984', p. 30): the 10/15% held before were the rates of 1980-1983. Signed texts in force: the ipotesi of 28 November 2015 (https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Definitivo_CCNL_28_-11-_15.pdf, sha256 94fa810f40fa5a4d2932dd3cd2f0138a6dcee7fa9e009cc6d6a5e5bcb2b04dc1) keeps the retribuzione normale of art. 3 AN 27 novembre 2000 as the base of the 'quota oraria ai fini del lavoro straordinario, festivo e notturno' (Allegato 4, AN 15 novembre 2005 art. 5, p. 56); the accordo of 10 May 2022 (https://www.fitcisl.org/wp-content/uploads/2022/11/20220511_Tpl_-Ipotesi-Accordo-Nazionale-di-rinnovo-CCNL.pdf, sha256 62e7dfd38039bf23ac36de0e55b0d0f14791ab8676773bbeaaea03fa170ec0a9, art. 3, p. 2) and the intesa of 11 December 2024 (https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4, p. 2) revalue 'lavoro straordinario, festivo e notturno' on the new tabellari and leave every other national element in fixed amount; none restates the percentages. Missing for a verified status: a signed copy of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982 (anno 1984, p. 1 lett. B)."
           },
           "shift_workers": true
         },
@@ -6437,7 +6441,7 @@
               {
                 "valid_from": "2024-12-11",
                 "valid_until": null,
-                "value": "0.25",
+                "value": "0.40",
                 "provenance": null
               }
             ]
@@ -6446,32 +6450,32 @@
             "night"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
-                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
+                "document_id": "autoferrotranvieri-testo-coordinato-2018",
+                "title": "Testo coordinato CCNL Autoferrotranvieri-Internavigatori al 23 ottobre 2018 (FIT-CISL, Dipartimento Mobilità TPL; union compilation, not a signed text)",
                 "kind": "associazione",
-                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
-                "published_on": "2013-02-01",
-                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+                "url": "https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Coordinato_23_ottobre_2018.pdf",
+                "published_on": "2018-10-23",
+                "sha256": "c1f4f396524d41f872d08b03cf63dcaf3e0bedca1747890a7b9309dcffc31cff"
               },
-              "page": "29",
-              "section": "CCNL 12 marzo 1980, art. 11 - Lavoro straordinario, festivo e notturno",
-              "quote": "La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui all’art. 6, ultimo comma, del presente accordo aumentata dei ratei di 13° e 14° mensilità e viene fissata per tutte le aziende nella misura del 10%. La percentuale di maggiorazione per lavoro festivo deve essere per tutte le aziende il doppio di quella adottata per il lavoro straordinario (20%) [...] Le percentuali di maggiorazione per il lavoro notturno [...] sono rispettivamente fissate per tutte le aziende nel 10% per lavoro notturno compreso in turni avvicendati e nel 15% per lavoro notturno non compreso in turni avvicendati. Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili."
+              "page": "100",
+              "section": "Art. 81 - Lavoro straordinario, festivo e notturno (art. 11, CCNL 12.3.1980: anno 1984 p. 1, lett. B), CCNL 17.6.1982)",
+              "quote": "5. La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui al precedente articolo 67, comma1, aumentata dei ratei di 13° e 14° mensilità, e viene fissata per tutte le aziende nella misura del 10%. [...] 7. Le percentuali di maggiorazione per il lavoro notturno [...] sono rispettivamente fissate per tutte le aziende nel 20% per lavoro notturno compreso in turni avvicendati e nel 30% per lavoro notturno non compreso in turni avvicendati. 8. Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili."
             },
-            "transformation": "Cumulated: 10% overtime and 15% night outside rotating shifts.",
+            "transformation": "Cumulated: 10% overtime and 30% night outside rotating shifts. The text computes it on the hourly quota increased by the ratei of the 13th and 14th months (hourly_base_yearly_payments 14).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "extraction_timestamp": "2026-12-10T17:52:06Z",
               "verification_status": "verified",
               "effective_from": "2024-12-11",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-06T00:00:00Z",
-              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+              "verified_at": "2026-12-10T17:52:06Z",
+              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-night-rates"
             },
-            "note": "The renewals after 2013 were searched for a change of these rates: the ipotesi of 28 November 2015 (FIT-CISL circ. 21, https://calabria.fitcisl.org/wp-content/uploads/2024/06/circ_21_comunicato_ipotesi_CCNL2015-2012.pdf, sha256 7c472b623dad8b5e14a7a1f4b1f3d47d92264428c70b7a28ddbea8c66013c81c) keeps the 39 hours and only lengthens the averaging period to 26 weeks; the renewal of 2024 (intesa 11 December 2024, verbale 20 March 2025) is economic; the company agreement AMTAB of July 2017 (https://www.amtab.it/images/trasparenza/TU_luglio_2017.pdf, sha256 83f6d440b7aef3aea2b73149e87ba3fe05b643c50776d00e9a91d6307ef50cbe) still applies the CCNL treatments; no change found."
+            "note": "Night rates since 1 January 1984: 20% in rotating shifts, 30% outside (CCNL 17 giugno 1982, anno 1984 p. 1 lett. B). Two union compilations carry the raise: the Testo unico 23 luglio 1976 aggiornato 1976-1989 (FIT-CISL, https://www.fitcisl.org/wp-content/uploads/2021/10/ACC_NAZ_19760723_Testo_unico_aggiornato.pdf, sha256 b29182e657ce08be7746ac65e33e388801725388e9c01c188b5a797fcac84b8d, p. 12, art. 17: 'A decorrere dall'1 gennaio 1984; elevazione delle percentuali di maggiorazione per il lavoro notturno: - dal 10% al 20% per lavoro notturno compreso in turni avvicendati - dal 15% al 30% per lavoro notturno non compreso in turni avvicendati.') and the testo coordinato of 2018 (art. 81 c. 7, p. 100). The compilation of 2013 (CCNL_TPL_integrato.pdf, sha256 288cec08...) reproduces art. 11 of 1980 at 10/15% on p. 29 and cuts point 1 of the CCNL 17 giugno 1982 ('(…) 2) a decorrere dal 1° aprile 1984', p. 30): the 10/15% held before were the rates of 1980-1983. Signed texts in force: the ipotesi of 28 November 2015 (https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Definitivo_CCNL_28_-11-_15.pdf, sha256 94fa810f40fa5a4d2932dd3cd2f0138a6dcee7fa9e009cc6d6a5e5bcb2b04dc1) keeps the retribuzione normale of art. 3 AN 27 novembre 2000 as the base of the 'quota oraria ai fini del lavoro straordinario, festivo e notturno' (Allegato 4, AN 15 novembre 2005 art. 5, p. 56); the accordo of 10 May 2022 (https://www.fitcisl.org/wp-content/uploads/2022/11/20220511_Tpl_-Ipotesi-Accordo-Nazionale-di-rinnovo-CCNL.pdf, sha256 62e7dfd38039bf23ac36de0e55b0d0f14791ab8676773bbeaaea03fa170ec0a9, art. 3, p. 2) and the intesa of 11 December 2024 (https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4, p. 2) revalue 'lavoro straordinario, festivo e notturno' on the new tabellari and leave every other national element in fixed amount; none restates the percentages. Missing for a verified status: a signed copy of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982 (anno 1984, p. 1 lett. B)."
           },
           "shift_workers": false
         },
@@ -6531,7 +6535,7 @@
               {
                 "valid_from": "2024-12-11",
                 "valid_until": null,
-                "value": "0.40",
+                "value": "0.50",
                 "provenance": null
               }
             ]
@@ -6540,32 +6544,32 @@
             "night_holiday"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
-                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
+                "document_id": "autoferrotranvieri-testo-coordinato-2018",
+                "title": "Testo coordinato CCNL Autoferrotranvieri-Internavigatori al 23 ottobre 2018 (FIT-CISL, Dipartimento Mobilità TPL; union compilation, not a signed text)",
                 "kind": "associazione",
-                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
-                "published_on": "2013-02-01",
-                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+                "url": "https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Coordinato_23_ottobre_2018.pdf",
+                "published_on": "2018-10-23",
+                "sha256": "c1f4f396524d41f872d08b03cf63dcaf3e0bedca1747890a7b9309dcffc31cff"
               },
-              "page": "29",
-              "section": "CCNL 12 marzo 1980, art. 11 - Lavoro straordinario, festivo e notturno",
-              "quote": "La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui all’art. 6, ultimo comma, del presente accordo aumentata dei ratei di 13° e 14° mensilità e viene fissata per tutte le aziende nella misura del 10%. La percentuale di maggiorazione per lavoro festivo deve essere per tutte le aziende il doppio di quella adottata per il lavoro straordinario (20%) [...] Le percentuali di maggiorazione per il lavoro notturno [...] sono rispettivamente fissate per tutte le aziende nel 10% per lavoro notturno compreso in turni avvicendati e nel 15% per lavoro notturno non compreso in turni avvicendati. Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili."
+              "page": "100",
+              "section": "Art. 81 - Lavoro straordinario, festivo e notturno (art. 11, CCNL 12.3.1980: anno 1984 p. 1, lett. B), CCNL 17.6.1982)",
+              "quote": "5. La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui al precedente articolo 67, comma1, aumentata dei ratei di 13° e 14° mensilità, e viene fissata per tutte le aziende nella misura del 10%. [...] 7. Le percentuali di maggiorazione per il lavoro notturno [...] sono rispettivamente fissate per tutte le aziende nel 20% per lavoro notturno compreso in turni avvicendati e nel 30% per lavoro notturno non compreso in turni avvicendati. 8. Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili."
             },
-            "transformation": "Cumulated: 10% overtime, 20% festivo and 10% night in rotating shifts.",
+            "transformation": "Cumulated: 10% overtime, 20% festivo and 20% night in rotating shifts. The text computes it on the hourly quota increased by the ratei of the 13th and 14th months (hourly_base_yearly_payments 14).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "extraction_timestamp": "2026-12-10T17:52:06Z",
               "verification_status": "verified",
               "effective_from": "2024-12-11",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-06T00:00:00Z",
-              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+              "verified_at": "2026-12-10T17:52:06Z",
+              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-night-rates"
             },
-            "note": "The renewals after 2013 were searched for a change of these rates: the ipotesi of 28 November 2015 (FIT-CISL circ. 21, https://calabria.fitcisl.org/wp-content/uploads/2024/06/circ_21_comunicato_ipotesi_CCNL2015-2012.pdf, sha256 7c472b623dad8b5e14a7a1f4b1f3d47d92264428c70b7a28ddbea8c66013c81c) keeps the 39 hours and only lengthens the averaging period to 26 weeks; the renewal of 2024 (intesa 11 December 2024, verbale 20 March 2025) is economic; the company agreement AMTAB of July 2017 (https://www.amtab.it/images/trasparenza/TU_luglio_2017.pdf, sha256 83f6d440b7aef3aea2b73149e87ba3fe05b643c50776d00e9a91d6307ef50cbe) still applies the CCNL treatments; no change found."
+            "note": "Night rates since 1 January 1984: 20% in rotating shifts, 30% outside (CCNL 17 giugno 1982, anno 1984 p. 1 lett. B). Two union compilations carry the raise: the Testo unico 23 luglio 1976 aggiornato 1976-1989 (FIT-CISL, https://www.fitcisl.org/wp-content/uploads/2021/10/ACC_NAZ_19760723_Testo_unico_aggiornato.pdf, sha256 b29182e657ce08be7746ac65e33e388801725388e9c01c188b5a797fcac84b8d, p. 12, art. 17: 'A decorrere dall'1 gennaio 1984; elevazione delle percentuali di maggiorazione per il lavoro notturno: - dal 10% al 20% per lavoro notturno compreso in turni avvicendati - dal 15% al 30% per lavoro notturno non compreso in turni avvicendati.') and the testo coordinato of 2018 (art. 81 c. 7, p. 100). The compilation of 2013 (CCNL_TPL_integrato.pdf, sha256 288cec08...) reproduces art. 11 of 1980 at 10/15% on p. 29 and cuts point 1 of the CCNL 17 giugno 1982 ('(…) 2) a decorrere dal 1° aprile 1984', p. 30): the 10/15% held before were the rates of 1980-1983. Signed texts in force: the ipotesi of 28 November 2015 (https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Definitivo_CCNL_28_-11-_15.pdf, sha256 94fa810f40fa5a4d2932dd3cd2f0138a6dcee7fa9e009cc6d6a5e5bcb2b04dc1) keeps the retribuzione normale of art. 3 AN 27 novembre 2000 as the base of the 'quota oraria ai fini del lavoro straordinario, festivo e notturno' (Allegato 4, AN 15 novembre 2005 art. 5, p. 56); the accordo of 10 May 2022 (https://www.fitcisl.org/wp-content/uploads/2022/11/20220511_Tpl_-Ipotesi-Accordo-Nazionale-di-rinnovo-CCNL.pdf, sha256 62e7dfd38039bf23ac36de0e55b0d0f14791ab8676773bbeaaea03fa170ec0a9, art. 3, p. 2) and the intesa of 11 December 2024 (https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4, p. 2) revalue 'lavoro straordinario, festivo e notturno' on the new tabellari and leave every other national element in fixed amount; none restates the percentages. Missing for a verified status: a signed copy of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982 (anno 1984, p. 1 lett. B)."
           },
           "shift_workers": true
         },
@@ -6578,7 +6582,7 @@
               {
                 "valid_from": "2024-12-11",
                 "valid_until": null,
-                "value": "0.45",
+                "value": "0.60",
                 "provenance": null
               }
             ]
@@ -6587,32 +6591,32 @@
             "night_holiday"
           ],
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
-                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
+                "document_id": "autoferrotranvieri-testo-coordinato-2018",
+                "title": "Testo coordinato CCNL Autoferrotranvieri-Internavigatori al 23 ottobre 2018 (FIT-CISL, Dipartimento Mobilità TPL; union compilation, not a signed text)",
                 "kind": "associazione",
-                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
-                "published_on": "2013-02-01",
-                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+                "url": "https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Coordinato_23_ottobre_2018.pdf",
+                "published_on": "2018-10-23",
+                "sha256": "c1f4f396524d41f872d08b03cf63dcaf3e0bedca1747890a7b9309dcffc31cff"
               },
-              "page": "29",
-              "section": "CCNL 12 marzo 1980, art. 11 - Lavoro straordinario, festivo e notturno",
-              "quote": "La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui all’art. 6, ultimo comma, del presente accordo aumentata dei ratei di 13° e 14° mensilità e viene fissata per tutte le aziende nella misura del 10%. La percentuale di maggiorazione per lavoro festivo deve essere per tutte le aziende il doppio di quella adottata per il lavoro straordinario (20%) [...] Le percentuali di maggiorazione per il lavoro notturno [...] sono rispettivamente fissate per tutte le aziende nel 10% per lavoro notturno compreso in turni avvicendati e nel 15% per lavoro notturno non compreso in turni avvicendati. Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili."
+              "page": "100",
+              "section": "Art. 81 - Lavoro straordinario, festivo e notturno (art. 11, CCNL 12.3.1980: anno 1984 p. 1, lett. B), CCNL 17.6.1982)",
+              "quote": "5. La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui al precedente articolo 67, comma1, aumentata dei ratei di 13° e 14° mensilità, e viene fissata per tutte le aziende nella misura del 10%. [...] 7. Le percentuali di maggiorazione per il lavoro notturno [...] sono rispettivamente fissate per tutte le aziende nel 20% per lavoro notturno compreso in turni avvicendati e nel 30% per lavoro notturno non compreso in turni avvicendati. 8. Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili."
             },
-            "transformation": "Cumulated: 10% overtime, 20% festivo and 15% night outside rotating shifts.",
+            "transformation": "Cumulated: 10% overtime, 20% festivo and 30% night outside rotating shifts. The text computes it on the hourly quota increased by the ratei of the 13th and 14th months (hourly_base_yearly_payments 14).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "extraction_timestamp": "2026-12-10T17:52:06Z",
               "verification_status": "verified",
               "effective_from": "2024-12-11",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-06T00:00:00Z",
-              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+              "verified_at": "2026-12-10T17:52:06Z",
+              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-night-rates"
             },
-            "note": "The renewals after 2013 were searched for a change of these rates: the ipotesi of 28 November 2015 (FIT-CISL circ. 21, https://calabria.fitcisl.org/wp-content/uploads/2024/06/circ_21_comunicato_ipotesi_CCNL2015-2012.pdf, sha256 7c472b623dad8b5e14a7a1f4b1f3d47d92264428c70b7a28ddbea8c66013c81c) keeps the 39 hours and only lengthens the averaging period to 26 weeks; the renewal of 2024 (intesa 11 December 2024, verbale 20 March 2025) is economic; the company agreement AMTAB of July 2017 (https://www.amtab.it/images/trasparenza/TU_luglio_2017.pdf, sha256 83f6d440b7aef3aea2b73149e87ba3fe05b643c50776d00e9a91d6307ef50cbe) still applies the CCNL treatments; no change found."
+            "note": "Night rates since 1 January 1984: 20% in rotating shifts, 30% outside (CCNL 17 giugno 1982, anno 1984 p. 1 lett. B). Two union compilations carry the raise: the Testo unico 23 luglio 1976 aggiornato 1976-1989 (FIT-CISL, https://www.fitcisl.org/wp-content/uploads/2021/10/ACC_NAZ_19760723_Testo_unico_aggiornato.pdf, sha256 b29182e657ce08be7746ac65e33e388801725388e9c01c188b5a797fcac84b8d, p. 12, art. 17: 'A decorrere dall'1 gennaio 1984; elevazione delle percentuali di maggiorazione per il lavoro notturno: - dal 10% al 20% per lavoro notturno compreso in turni avvicendati - dal 15% al 30% per lavoro notturno non compreso in turni avvicendati.') and the testo coordinato of 2018 (art. 81 c. 7, p. 100). The compilation of 2013 (CCNL_TPL_integrato.pdf, sha256 288cec08...) reproduces art. 11 of 1980 at 10/15% on p. 29 and cuts point 1 of the CCNL 17 giugno 1982 ('(…) 2) a decorrere dal 1° aprile 1984', p. 30): the 10/15% held before were the rates of 1980-1983. Signed texts in force: the ipotesi of 28 November 2015 (https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Definitivo_CCNL_28_-11-_15.pdf, sha256 94fa810f40fa5a4d2932dd3cd2f0138a6dcee7fa9e009cc6d6a5e5bcb2b04dc1) keeps the retribuzione normale of art. 3 AN 27 novembre 2000 as the base of the 'quota oraria ai fini del lavoro straordinario, festivo e notturno' (Allegato 4, AN 15 novembre 2005 art. 5, p. 56); the accordo of 10 May 2022 (https://www.fitcisl.org/wp-content/uploads/2022/11/20220511_Tpl_-Ipotesi-Accordo-Nazionale-di-rinnovo-CCNL.pdf, sha256 62e7dfd38039bf23ac36de0e55b0d0f14791ab8676773bbeaaea03fa170ec0a9, art. 3, p. 2) and the intesa of 11 December 2024 (https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4, p. 2) revalue 'lavoro straordinario, festivo e notturno' on the new tabellari and leave every other national element in fixed amount; none restates the percentages. Missing for a verified status: a signed copy of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982 (anno 1984, p. 1 lett. B)."
           },
           "shift_workers": false
         }
@@ -6632,18 +6636,18 @@
           "section": "CCNL 27 novembre 2000, art. 3 c. 1 (retribuzione normale); CCNL 23 luglio 1976 art. 15 p. 9 (retribuzione oraria)",
           "quote": "Gli elementi retributivi di cui alle precedenti lettere costituiscono la retribuzione “normale” e sono corrisposti per 14 mensilità."
         },
-        "transformation": "The hourly quota of the maggiorazioni of art. 11 of 1980 is that of the retribuzione normale: retribuzione tabellare, ex contingenza with the EDR, aumenti periodici di anzianità, TDR, indennità di mensa, indennità di funzione, competenze accessorie unificate, trattamenti sostitutivi and assegni ad personam (art. 3 lett. a-i of 2000): every element of the level, the seniority and the fixed allowances. Art. 15 of 1976 divides the monthly amount by 30 for the day and the day by the average daily hours, the weekly hours over 6: 39 hours give 30 x 6.5 = 195. The EDR of 2024 (14 payments) enters it, the text naming no exclusion: maintainer decision of 2026-12-06 (general criterion: worker-favourable reading).",
+        "transformation": "The hourly quota of the maggiorazioni of art. 11 of 1980 is that of the retribuzione normale: retribuzione tabellare, ex contingenza with the EDR, aumenti periodici di anzianità, TDR, indennità di mensa, indennità di funzione, competenze accessorie unificate, trattamenti sostitutivi and assegni ad personam (art. 3 lett. a-i of 2000): every element of the level, the seniority and the fixed allowances. Art. 15 of 1976 divides the monthly amount by 30 for the day and the day by the average daily hours, the weekly hours over 6: 39 hours give 30 x 6.5 = 195. The EDR 2024 stays out: the intesa of 11 December 2024, p. 2 (signed, https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4): 'Tale EDR viene erogato per 14 mensilità, non rientra nella retribuzione normale, è comprensivo dell'incidenza su tutti gli istituti diretti, indiretti e differiti di legge e di contratto' (hourly_base_excluded EDR_2024). The ipotesi of 28 November 2015 (signed, sha256 94fa810f40fa5a4d2932dd3cd2f0138a6dcee7fa9e009cc6d6a5e5bcb2b04dc1, Allegato 4, AN 15 novembre 2005 art. 5, p. 56) keeps the 'retribuzione normale di cui all'articolo 3 dell'accordo nazionale 27 novembre 2000 e successive modificazioni, che continua a costituire base di calcolo [...] (quota oraria ai fini del lavoro straordinario, festivo e notturno, ratei d 13^ e 14^ mensilità [...])'; its art. 27 c. 1, p. 31, keeps 'la durata dell'orario di lavoro settimanale è fissata in 39 ore'.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-06T00:00:00Z",
+          "extraction_timestamp": "2026-12-10T17:52:06Z",
           "verification_status": "verified",
           "effective_from": "2024-12-11",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-06T00:00:00Z",
-          "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+          "verified_at": "2026-12-10T17:52:06Z",
+          "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-night-rates"
         },
-        "note": "The renewals after 2013 were searched for a change of these rates: the ipotesi of 28 November 2015 (FIT-CISL circ. 21, https://calabria.fitcisl.org/wp-content/uploads/2024/06/circ_21_comunicato_ipotesi_CCNL2015-2012.pdf, sha256 7c472b623dad8b5e14a7a1f4b1f3d47d92264428c70b7a28ddbea8c66013c81c) keeps the 39 hours and only lengthens the averaging period to 26 weeks; the renewal of 2024 (intesa 11 December 2024, verbale 20 March 2025) is economic; the company agreement AMTAB of July 2017 (https://www.amtab.it/images/trasparenza/TU_luglio_2017.pdf, sha256 83f6d440b7aef3aea2b73149e87ba3fe05b643c50776d00e9a91d6307ef50cbe) still applies the CCNL treatments; no change found."
+        "note": "Night rates since 1 January 1984: 20% in rotating shifts, 30% outside (CCNL 17 giugno 1982, anno 1984 p. 1 lett. B). Two union compilations carry the raise: the Testo unico 23 luglio 1976 aggiornato 1976-1989 (FIT-CISL, https://www.fitcisl.org/wp-content/uploads/2021/10/ACC_NAZ_19760723_Testo_unico_aggiornato.pdf, sha256 b29182e657ce08be7746ac65e33e388801725388e9c01c188b5a797fcac84b8d, p. 12, art. 17: 'A decorrere dall'1 gennaio 1984; elevazione delle percentuali di maggiorazione per il lavoro notturno: - dal 10% al 20% per lavoro notturno compreso in turni avvicendati - dal 15% al 30% per lavoro notturno non compreso in turni avvicendati.') and the testo coordinato of 2018 (art. 81 c. 7, p. 100). The compilation of 2013 (CCNL_TPL_integrato.pdf, sha256 288cec08...) reproduces art. 11 of 1980 at 10/15% on p. 29 and cuts point 1 of the CCNL 17 giugno 1982 ('(…) 2) a decorrere dal 1° aprile 1984', p. 30): the 10/15% held before were the rates of 1980-1983. Signed texts in force: the ipotesi of 28 November 2015 (https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Definitivo_CCNL_28_-11-_15.pdf, sha256 94fa810f40fa5a4d2932dd3cd2f0138a6dcee7fa9e009cc6d6a5e5bcb2b04dc1) keeps the retribuzione normale of art. 3 AN 27 novembre 2000 as the base of the 'quota oraria ai fini del lavoro straordinario, festivo e notturno' (Allegato 4, AN 15 novembre 2005 art. 5, p. 56); the accordo of 10 May 2022 (https://www.fitcisl.org/wp-content/uploads/2022/11/20220511_Tpl_-Ipotesi-Accordo-Nazionale-di-rinnovo-CCNL.pdf, sha256 62e7dfd38039bf23ac36de0e55b0d0f14791ab8676773bbeaaea03fa170ec0a9, art. 3, p. 2) and the intesa of 11 December 2024 (https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4, p. 2) revalue 'lavoro straordinario, festivo e notturno' on the new tabellari and leave every other national element in fixed amount; none restates the percentages. Missing for a verified status: a signed copy of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982 (anno 1984, p. 1 lett. B)."
       },
       "individual_elements": {
         "in_hourly_base": "included",
@@ -6675,6 +6679,9 @@
           }
         }
       },
+      "hourly_base_excluded": [
+        "EDR_2024"
+      ],
       "hourly_base_yearly_payments": 14,
       "hourly_divisor_weekly_hours": "39",
       "week_divisors": [
@@ -6906,7 +6913,7 @@
               {
                 "valid_from": "2024-12-11",
                 "valid_until": null,
-                "value": "0.175",
+                "value": "0.35",
                 "provenance": null
               }
             ]
@@ -6916,29 +6923,29 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
-                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
+                "document_id": "autoferrotranvieri-testo-coordinato-2018",
+                "title": "Testo coordinato CCNL Autoferrotranvieri-Internavigatori al 23 ottobre 2018 (FIT-CISL, Dipartimento Mobilità TPL; union compilation, not a signed text)",
                 "kind": "associazione",
-                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
-                "published_on": "2013-02-01",
-                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+                "url": "https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Coordinato_23_ottobre_2018.pdf",
+                "published_on": "2018-10-23",
+                "sha256": "c1f4f396524d41f872d08b03cf63dcaf3e0bedca1747890a7b9309dcffc31cff"
               },
-              "page": "29",
-              "section": "CCNL 12 marzo 1980, art. 11 - Lavoro straordinario, festivo e notturno",
-              "quote": "La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui all’art. 6, ultimo comma, del presente accordo aumentata dei ratei di 13° e 14° mensilità e viene fissata per tutte le aziende nella misura del 10%. La percentuale di maggiorazione per lavoro festivo deve essere per tutte le aziende il doppio di quella adottata per il lavoro straordinario (20%) [...] Le percentuali di maggiorazione per il lavoro notturno [...] sono rispettivamente fissate per tutte le aziende nel 10% per lavoro notturno compreso in turni avvicendati e nel 15% per lavoro notturno non compreso in turni avvicendati. Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili."
+              "page": "100",
+              "section": "Art. 81 - Lavoro straordinario, festivo e notturno (art. 11, CCNL 12.3.1980: anno 1984 p. 1, lett. B), CCNL 17.6.1982)",
+              "quote": "3. Si considera lavoro notturno quello eseguito tra le ore 22 e le ore 5 antimeridiane. [...] 7. Le percentuali di maggiorazione per il lavoro notturno, da calcolarsi sulle quote orarie della retribuzione normale di cui al precedente articolo 67, comma 1, aumentate dei ratei di 13° e 14° mensilità, sono rispettivamente fissate per tutte le aziende nel 20% per lavoro notturno compreso in turni avvicendati e nel 30% per lavoro notturno non compreso in turni avvicendati. 8. Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili."
             },
-            "transformation": "15% on the ordinary night hours (22 to 5) outside rotating shifts, not paid to the guardiani di notte. The text computes it on the hourly quota increased by the ratei of the 13th and 14th months; the engine adds the ratei to the overtime base only, so the band holds 0.15 x 14/12 = 0.175 of the hourly quota of the monthly pay, the same amount.",
+            "transformation": "30% on the ordinary night hours (22 to 5) outside rotating shifts, not paid to the guardiani di notte (art. 81 c. 3, 4, 7). The text computes it on the hourly quota increased by the ratei of the 13th and 14th months; the engine adds the ratei to the overtime base only, so the band holds 0.30 x 14/12 = 0.35 of the hourly quota of the monthly pay, the same amount.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "extraction_timestamp": "2026-12-10T17:52:06Z",
               "verification_status": "verified",
               "effective_from": "2024-12-11",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-06T00:00:00Z",
-              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+              "verified_at": "2026-12-10T17:52:06Z",
+              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-night-rates"
             },
-            "note": "The renewals after 2013 were searched for a change of these rates: the ipotesi of 28 November 2015 (FIT-CISL circ. 21, https://calabria.fitcisl.org/wp-content/uploads/2024/06/circ_21_comunicato_ipotesi_CCNL2015-2012.pdf, sha256 7c472b623dad8b5e14a7a1f4b1f3d47d92264428c70b7a28ddbea8c66013c81c) keeps the 39 hours and only lengthens the averaging period to 26 weeks; the renewal of 2024 (intesa 11 December 2024, verbale 20 March 2025) is economic; the company agreement AMTAB of July 2017 (https://www.amtab.it/images/trasparenza/TU_luglio_2017.pdf, sha256 83f6d440b7aef3aea2b73149e87ba3fe05b643c50776d00e9a91d6307ef50cbe) still applies the CCNL treatments; no change found."
+            "note": "Night rates since 1 January 1984: 20% in rotating shifts, 30% outside (CCNL 17 giugno 1982, anno 1984 p. 1 lett. B). Two union compilations carry the raise: the Testo unico 23 luglio 1976 aggiornato 1976-1989 (FIT-CISL, https://www.fitcisl.org/wp-content/uploads/2021/10/ACC_NAZ_19760723_Testo_unico_aggiornato.pdf, sha256 b29182e657ce08be7746ac65e33e388801725388e9c01c188b5a797fcac84b8d, p. 12, art. 17: 'A decorrere dall'1 gennaio 1984; elevazione delle percentuali di maggiorazione per il lavoro notturno: - dal 10% al 20% per lavoro notturno compreso in turni avvicendati - dal 15% al 30% per lavoro notturno non compreso in turni avvicendati.') and the testo coordinato of 2018 (art. 81 c. 7, p. 100). The compilation of 2013 (CCNL_TPL_integrato.pdf, sha256 288cec08...) reproduces art. 11 of 1980 at 10/15% on p. 29 and cuts point 1 of the CCNL 17 giugno 1982 ('(…) 2) a decorrere dal 1° aprile 1984', p. 30): the 10/15% held before were the rates of 1980-1983. Signed texts in force: the ipotesi of 28 November 2015 (https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Definitivo_CCNL_28_-11-_15.pdf, sha256 94fa810f40fa5a4d2932dd3cd2f0138a6dcee7fa9e009cc6d6a5e5bcb2b04dc1) keeps the retribuzione normale of art. 3 AN 27 novembre 2000 as the base of the 'quota oraria ai fini del lavoro straordinario, festivo e notturno' (Allegato 4, AN 15 novembre 2005 art. 5, p. 56); the accordo of 10 May 2022 (https://www.fitcisl.org/wp-content/uploads/2022/11/20220511_Tpl_-Ipotesi-Accordo-Nazionale-di-rinnovo-CCNL.pdf, sha256 62e7dfd38039bf23ac36de0e55b0d0f14791ab8676773bbeaaea03fa170ec0a9, art. 3, p. 2) and the intesa of 11 December 2024 (https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4, p. 2) revalue 'lavoro straordinario, festivo e notturno' on the new tabellari and leave every other national element in fixed amount; none restates the percentages. Missing for a verified status: a signed copy of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982 (anno 1984, p. 1 lett. B)."
           }
         },
         {
@@ -6950,7 +6957,7 @@
               {
                 "valid_from": "2024-12-11",
                 "valid_until": null,
-                "value": "0.1166667",
+                "value": "0.2333333",
                 "provenance": null
               }
             ]
@@ -6960,29 +6967,29 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
-                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
+                "document_id": "autoferrotranvieri-testo-coordinato-2018",
+                "title": "Testo coordinato CCNL Autoferrotranvieri-Internavigatori al 23 ottobre 2018 (FIT-CISL, Dipartimento Mobilità TPL; union compilation, not a signed text)",
                 "kind": "associazione",
-                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
-                "published_on": "2013-02-01",
-                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+                "url": "https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Coordinato_23_ottobre_2018.pdf",
+                "published_on": "2018-10-23",
+                "sha256": "c1f4f396524d41f872d08b03cf63dcaf3e0bedca1747890a7b9309dcffc31cff"
               },
-              "page": "29",
-              "section": "CCNL 12 marzo 1980, art. 11 - Lavoro straordinario, festivo e notturno",
-              "quote": "La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui all’art. 6, ultimo comma, del presente accordo aumentata dei ratei di 13° e 14° mensilità e viene fissata per tutte le aziende nella misura del 10%. La percentuale di maggiorazione per lavoro festivo deve essere per tutte le aziende il doppio di quella adottata per il lavoro straordinario (20%) [...] Le percentuali di maggiorazione per il lavoro notturno [...] sono rispettivamente fissate per tutte le aziende nel 10% per lavoro notturno compreso in turni avvicendati e nel 15% per lavoro notturno non compreso in turni avvicendati. Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili."
+              "page": "100",
+              "section": "Art. 81 - Lavoro straordinario, festivo e notturno (art. 11, CCNL 12.3.1980: anno 1984 p. 1, lett. B), CCNL 17.6.1982)",
+              "quote": "3. Si considera lavoro notturno quello eseguito tra le ore 22 e le ore 5 antimeridiane. [...] 7. Le percentuali di maggiorazione per il lavoro notturno, da calcolarsi sulle quote orarie della retribuzione normale di cui al precedente articolo 67, comma 1, aumentate dei ratei di 13° e 14° mensilità, sono rispettivamente fissate per tutte le aziende nel 20% per lavoro notturno compreso in turni avvicendati e nel 30% per lavoro notturno non compreso in turni avvicendati. 8. Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili."
             },
-            "transformation": "10% on the ordinary night hours in rotating shifts. The text computes it on the hourly quota increased by the ratei of the 13th and 14th months; the engine adds the ratei to the overtime base only, so the band holds 0.10 x 14/12 = 0.1166667 of the hourly quota of the monthly pay, the same amount.",
+            "transformation": "20% on the ordinary night hours (22 to 5) in rotating shifts (art. 81 c. 7). The text computes it on the hourly quota increased by the ratei of the 13th and 14th months; the engine adds the ratei to the overtime base only, so the band holds 0.20 x 14/12 = 0.2333333 of the hourly quota of the monthly pay, the same amount.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "extraction_timestamp": "2026-12-10T17:52:06Z",
               "verification_status": "verified",
               "effective_from": "2024-12-11",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-06T00:00:00Z",
-              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+              "verified_at": "2026-12-10T17:52:06Z",
+              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-night-rates"
             },
-            "note": "The renewals after 2013 were searched for a change of these rates: the ipotesi of 28 November 2015 (FIT-CISL circ. 21, https://calabria.fitcisl.org/wp-content/uploads/2024/06/circ_21_comunicato_ipotesi_CCNL2015-2012.pdf, sha256 7c472b623dad8b5e14a7a1f4b1f3d47d92264428c70b7a28ddbea8c66013c81c) keeps the 39 hours and only lengthens the averaging period to 26 weeks; the renewal of 2024 (intesa 11 December 2024, verbale 20 March 2025) is economic; the company agreement AMTAB of July 2017 (https://www.amtab.it/images/trasparenza/TU_luglio_2017.pdf, sha256 83f6d440b7aef3aea2b73149e87ba3fe05b643c50776d00e9a91d6307ef50cbe) still applies the CCNL treatments; no change found."
+            "note": "Night rates since 1 January 1984: 20% in rotating shifts, 30% outside (CCNL 17 giugno 1982, anno 1984 p. 1 lett. B). Two union compilations carry the raise: the Testo unico 23 luglio 1976 aggiornato 1976-1989 (FIT-CISL, https://www.fitcisl.org/wp-content/uploads/2021/10/ACC_NAZ_19760723_Testo_unico_aggiornato.pdf, sha256 b29182e657ce08be7746ac65e33e388801725388e9c01c188b5a797fcac84b8d, p. 12, art. 17: 'A decorrere dall'1 gennaio 1984; elevazione delle percentuali di maggiorazione per il lavoro notturno: - dal 10% al 20% per lavoro notturno compreso in turni avvicendati - dal 15% al 30% per lavoro notturno non compreso in turni avvicendati.') and the testo coordinato of 2018 (art. 81 c. 7, p. 100). The compilation of 2013 (CCNL_TPL_integrato.pdf, sha256 288cec08...) reproduces art. 11 of 1980 at 10/15% on p. 29 and cuts point 1 of the CCNL 17 giugno 1982 ('(…) 2) a decorrere dal 1° aprile 1984', p. 30): the 10/15% held before were the rates of 1980-1983. Signed texts in force: the ipotesi of 28 November 2015 (https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Definitivo_CCNL_28_-11-_15.pdf, sha256 94fa810f40fa5a4d2932dd3cd2f0138a6dcee7fa9e009cc6d6a5e5bcb2b04dc1) keeps the retribuzione normale of art. 3 AN 27 novembre 2000 as the base of the 'quota oraria ai fini del lavoro straordinario, festivo e notturno' (Allegato 4, AN 15 novembre 2005 art. 5, p. 56); the accordo of 10 May 2022 (https://www.fitcisl.org/wp-content/uploads/2022/11/20220511_Tpl_-Ipotesi-Accordo-Nazionale-di-rinnovo-CCNL.pdf, sha256 62e7dfd38039bf23ac36de0e55b0d0f14791ab8676773bbeaaea03fa170ec0a9, art. 3, p. 2) and the intesa of 11 December 2024 (https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4, p. 2) revalue 'lavoro straordinario, festivo e notturno' on the new tabellari and leave every other national element in fixed amount; none restates the percentages. Missing for a verified status: a signed copy of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982 (anno 1984, p. 1 lett. B)."
           }
         },
         {
@@ -7019,14 +7026,14 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "extraction_timestamp": "2026-12-10T17:52:06Z",
               "verification_status": "verified",
               "effective_from": "2024-12-11",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-06T00:00:00Z",
-              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+              "verified_at": "2026-12-10T17:52:06Z",
+              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-night-rates"
             },
-            "note": "The renewals after 2013 were searched for a change of these rates: the ipotesi of 28 November 2015 (FIT-CISL circ. 21, https://calabria.fitcisl.org/wp-content/uploads/2024/06/circ_21_comunicato_ipotesi_CCNL2015-2012.pdf, sha256 7c472b623dad8b5e14a7a1f4b1f3d47d92264428c70b7a28ddbea8c66013c81c) keeps the 39 hours and only lengthens the averaging period to 26 weeks; the renewal of 2024 (intesa 11 December 2024, verbale 20 March 2025) is economic; the company agreement AMTAB of July 2017 (https://www.amtab.it/images/trasparenza/TU_luglio_2017.pdf, sha256 83f6d440b7aef3aea2b73149e87ba3fe05b643c50776d00e9a91d6307ef50cbe) still applies the CCNL treatments; no change found."
+            "note": "Night rates since 1 January 1984: 20% in rotating shifts, 30% outside (CCNL 17 giugno 1982, anno 1984 p. 1 lett. B). Two union compilations carry the raise: the Testo unico 23 luglio 1976 aggiornato 1976-1989 (FIT-CISL, https://www.fitcisl.org/wp-content/uploads/2021/10/ACC_NAZ_19760723_Testo_unico_aggiornato.pdf, sha256 b29182e657ce08be7746ac65e33e388801725388e9c01c188b5a797fcac84b8d, p. 12, art. 17: 'A decorrere dall'1 gennaio 1984; elevazione delle percentuali di maggiorazione per il lavoro notturno: - dal 10% al 20% per lavoro notturno compreso in turni avvicendati - dal 15% al 30% per lavoro notturno non compreso in turni avvicendati.') and the testo coordinato of 2018 (art. 81 c. 7, p. 100). The compilation of 2013 (CCNL_TPL_integrato.pdf, sha256 288cec08...) reproduces art. 11 of 1980 at 10/15% on p. 29 and cuts point 1 of the CCNL 17 giugno 1982 ('(…) 2) a decorrere dal 1° aprile 1984', p. 30): the 10/15% held before were the rates of 1980-1983. Signed texts in force: the ipotesi of 28 November 2015 (https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Definitivo_CCNL_28_-11-_15.pdf, sha256 94fa810f40fa5a4d2932dd3cd2f0138a6dcee7fa9e009cc6d6a5e5bcb2b04dc1) keeps the retribuzione normale of art. 3 AN 27 novembre 2000 as the base of the 'quota oraria ai fini del lavoro straordinario, festivo e notturno' (Allegato 4, AN 15 novembre 2005 art. 5, p. 56); the accordo of 10 May 2022 (https://www.fitcisl.org/wp-content/uploads/2022/11/20220511_Tpl_-Ipotesi-Accordo-Nazionale-di-rinnovo-CCNL.pdf, sha256 62e7dfd38039bf23ac36de0e55b0d0f14791ab8676773bbeaaea03fa170ec0a9, art. 3, p. 2) and the intesa of 11 December 2024 (https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4, p. 2) revalue 'lavoro straordinario, festivo e notturno' on the new tabellari and leave every other national element in fixed amount; none restates the percentages. Missing for a verified status: a signed copy of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982 (anno 1984, p. 1 lett. B)."
           }
         },
         {
@@ -7038,7 +7045,7 @@
               {
                 "valid_from": "2024-12-11",
                 "valid_until": null,
-                "value": "0.4083333",
+                "value": "0.5833333",
                 "provenance": null
               }
             ]
@@ -7048,29 +7055,73 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "autoferrotranvieri-contrattazione-nazionale-2013",
-                "title": "Contrattazione collettiva nazionale e disposizioni legislative Autoferrotranvieri Internavigatori, febbraio 2013 (FILT-CGIL; reproduces the Accordo nazionale 19 settembre 2005 and the Accordo nazionale ANAV 15 novembre 2005)",
+                "document_id": "autoferrotranvieri-testo-coordinato-2018",
+                "title": "Testo coordinato CCNL Autoferrotranvieri-Internavigatori al 23 ottobre 2018 (FIT-CISL, Dipartimento Mobilità TPL; union compilation, not a signed text)",
                 "kind": "associazione",
-                "url": "https://www.amt.genova.it/amt/accordi_aziendali/CCNL_TPL_integrato.pdf",
-                "published_on": "2013-02-01",
-                "sha256": "288cec0840b850299ce1f5b65ae9b57dd7b338aac2d1bca742f71c71f543ee36"
+                "url": "https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Coordinato_23_ottobre_2018.pdf",
+                "published_on": "2018-10-23",
+                "sha256": "c1f4f396524d41f872d08b03cf63dcaf3e0bedca1747890a7b9309dcffc31cff"
               },
-              "page": "29",
-              "section": "CCNL 12 marzo 1980, art. 11 - Lavoro straordinario, festivo e notturno",
-              "quote": "La percentuale di maggiorazione per il lavoro straordinario prevista dalle leggi vigenti nel settore è computata sulle quote orarie della retribuzione normale di cui all’art. 6, ultimo comma, del presente accordo aumentata dei ratei di 13° e 14° mensilità e viene fissata per tutte le aziende nella misura del 10%. La percentuale di maggiorazione per lavoro festivo deve essere per tutte le aziende il doppio di quella adottata per il lavoro straordinario (20%) [...] Le percentuali di maggiorazione per il lavoro notturno [...] sono rispettivamente fissate per tutte le aziende nel 10% per lavoro notturno compreso in turni avvicendati e nel 15% per lavoro notturno non compreso in turni avvicendati. Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili."
+              "page": "100",
+              "section": "Art. 81 - Lavoro straordinario, festivo e notturno (art. 11, CCNL 12.3.1980: anno 1984 p. 1, lett. B), CCNL 17.6.1982)",
+              "quote": "6. La percentuale di maggiorazione per lavoro festivo deve essere per tutte le aziende il doppio di quella adottata per il lavoro straordinario (20%) [...] 7. Le percentuali di maggiorazione per il lavoro notturno, da calcolarsi sulle quote orarie della retribuzione normale di cui al precedente articolo 67, comma 1, aumentate dei ratei di 13° e 14° mensilità, sono rispettivamente fissate per tutte le aziende nel 20% per lavoro notturno compreso in turni avvicendati e nel 30% per lavoro notturno non compreso in turni avvicendati. 8. Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili."
             },
-            "transformation": "Cumulated: 20% festivo and 15% night. The text computes it on the hourly quota increased by the ratei of the 13th and 14th months; the engine adds the ratei to the overtime base only, so the band holds 0.35 x 14/12 = 0.4083333 of the hourly quota of the monthly pay, the same amount.",
+            "transformation": "Cumulated (art. 81 c. 8): 20% festivo and 30% night outside rotating shifts; the night holiday hours of a rotating shift worker are FESTIVO_NOTTURNO_TURNI. The text computes it on the hourly quota increased by the ratei of the 13th and 14th months; the engine adds the ratei to the overtime base only, so the band holds 0.50 x 14/12 = 0.5833333 of the hourly quota of the monthly pay, the same amount.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "extraction_timestamp": "2026-12-10T17:52:06Z",
               "verification_status": "verified",
               "effective_from": "2024-12-11",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-06T00:00:00Z",
-              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+              "verified_at": "2026-12-10T17:52:06Z",
+              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-night-rates"
             },
-            "note": "The renewals after 2013 were searched for a change of these rates: the ipotesi of 28 November 2015 (FIT-CISL circ. 21, https://calabria.fitcisl.org/wp-content/uploads/2024/06/circ_21_comunicato_ipotesi_CCNL2015-2012.pdf, sha256 7c472b623dad8b5e14a7a1f4b1f3d47d92264428c70b7a28ddbea8c66013c81c) keeps the 39 hours and only lengthens the averaging period to 26 weeks; the renewal of 2024 (intesa 11 December 2024, verbale 20 March 2025) is economic; the company agreement AMTAB of July 2017 (https://www.amtab.it/images/trasparenza/TU_luglio_2017.pdf, sha256 83f6d440b7aef3aea2b73149e87ba3fe05b643c50776d00e9a91d6307ef50cbe) still applies the CCNL treatments; no change found."
+            "note": "Night rates since 1 January 1984: 20% in rotating shifts, 30% outside (CCNL 17 giugno 1982, anno 1984 p. 1 lett. B). Two union compilations carry the raise: the Testo unico 23 luglio 1976 aggiornato 1976-1989 (FIT-CISL, https://www.fitcisl.org/wp-content/uploads/2021/10/ACC_NAZ_19760723_Testo_unico_aggiornato.pdf, sha256 b29182e657ce08be7746ac65e33e388801725388e9c01c188b5a797fcac84b8d, p. 12, art. 17: 'A decorrere dall'1 gennaio 1984; elevazione delle percentuali di maggiorazione per il lavoro notturno: - dal 10% al 20% per lavoro notturno compreso in turni avvicendati - dal 15% al 30% per lavoro notturno non compreso in turni avvicendati.') and the testo coordinato of 2018 (art. 81 c. 7, p. 100). The compilation of 2013 (CCNL_TPL_integrato.pdf, sha256 288cec08...) reproduces art. 11 of 1980 at 10/15% on p. 29 and cuts point 1 of the CCNL 17 giugno 1982 ('(…) 2) a decorrere dal 1° aprile 1984', p. 30): the 10/15% held before were the rates of 1980-1983. Signed texts in force: the ipotesi of 28 November 2015 (https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Definitivo_CCNL_28_-11-_15.pdf, sha256 94fa810f40fa5a4d2932dd3cd2f0138a6dcee7fa9e009cc6d6a5e5bcb2b04dc1) keeps the retribuzione normale of art. 3 AN 27 novembre 2000 as the base of the 'quota oraria ai fini del lavoro straordinario, festivo e notturno' (Allegato 4, AN 15 novembre 2005 art. 5, p. 56); the accordo of 10 May 2022 (https://www.fitcisl.org/wp-content/uploads/2022/11/20220511_Tpl_-Ipotesi-Accordo-Nazionale-di-rinnovo-CCNL.pdf, sha256 62e7dfd38039bf23ac36de0e55b0d0f14791ab8676773bbeaaea03fa170ec0a9, art. 3, p. 2) and the intesa of 11 December 2024 (https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4, p. 2) revalue 'lavoro straordinario, festivo e notturno' on the new tabellari and leave every other national element in fixed amount; none restates the percentages. Missing for a verified status: a signed copy of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982 (anno 1984, p. 1 lett. B)."
+          }
+        },
+        {
+          "code": "FESTIVO_NOTTURNO_TURNI",
+          "description": "Lavoro festivo notturno in turni avvicendati (22-5)",
+          "work": "night_holiday_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-12-11",
+                "valid_until": null,
+                "value": "0.4666667",
+                "provenance": null
+              }
+            ]
+          },
+          "hours_paid_apart": null,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "autoferrotranvieri-testo-coordinato-2018",
+                "title": "Testo coordinato CCNL Autoferrotranvieri-Internavigatori al 23 ottobre 2018 (FIT-CISL, Dipartimento Mobilità TPL; union compilation, not a signed text)",
+                "kind": "associazione",
+                "url": "https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Coordinato_23_ottobre_2018.pdf",
+                "published_on": "2018-10-23",
+                "sha256": "c1f4f396524d41f872d08b03cf63dcaf3e0bedca1747890a7b9309dcffc31cff"
+              },
+              "page": "100",
+              "section": "Art. 81 - Lavoro straordinario, festivo e notturno (art. 11, CCNL 12.3.1980: anno 1984 p. 1, lett. B), CCNL 17.6.1982)",
+              "quote": "6. La percentuale di maggiorazione per lavoro festivo deve essere per tutte le aziende il doppio di quella adottata per il lavoro straordinario (20%) [...] 7. Le percentuali di maggiorazione per il lavoro notturno, da calcolarsi sulle quote orarie della retribuzione normale di cui al precedente articolo 67, comma 1, aumentate dei ratei di 13° e 14° mensilità, sono rispettivamente fissate per tutte le aziende nel 20% per lavoro notturno compreso in turni avvicendati e nel 30% per lavoro notturno non compreso in turni avvicendati. 8. Le percentuali di maggiorazione sopra indicate sono fra loro cumulabili."
+            },
+            "transformation": "Cumulated (art. 81 c. 8): 20% festivo and 20% night in rotating shifts, on the night holiday hours (22 to 5) of a rotating shift worker. The text computes it on the hourly quota increased by the ratei of the 13th and 14th months; the engine adds the ratei to the overtime base only, so the band holds 0.40 x 14/12 = 0.4666667 of the hourly quota of the monthly pay, the same amount.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-10T17:52:06Z",
+              "verification_status": "verified",
+              "effective_from": "2024-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-10T17:52:06Z",
+              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-night-rates"
+            },
+            "note": "Night rates since 1 January 1984: 20% in rotating shifts, 30% outside (CCNL 17 giugno 1982, anno 1984 p. 1 lett. B). Two union compilations carry the raise: the Testo unico 23 luglio 1976 aggiornato 1976-1989 (FIT-CISL, https://www.fitcisl.org/wp-content/uploads/2021/10/ACC_NAZ_19760723_Testo_unico_aggiornato.pdf, sha256 b29182e657ce08be7746ac65e33e388801725388e9c01c188b5a797fcac84b8d, p. 12, art. 17: 'A decorrere dall'1 gennaio 1984; elevazione delle percentuali di maggiorazione per il lavoro notturno: - dal 10% al 20% per lavoro notturno compreso in turni avvicendati - dal 15% al 30% per lavoro notturno non compreso in turni avvicendati.') and the testo coordinato of 2018 (art. 81 c. 7, p. 100). The compilation of 2013 (CCNL_TPL_integrato.pdf, sha256 288cec08...) reproduces art. 11 of 1980 at 10/15% on p. 29 and cuts point 1 of the CCNL 17 giugno 1982 ('(…) 2) a decorrere dal 1° aprile 1984', p. 30): the 10/15% held before were the rates of 1980-1983. Signed texts in force: the ipotesi of 28 November 2015 (https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Definitivo_CCNL_28_-11-_15.pdf, sha256 94fa810f40fa5a4d2932dd3cd2f0138a6dcee7fa9e009cc6d6a5e5bcb2b04dc1) keeps the retribuzione normale of art. 3 AN 27 novembre 2000 as the base of the 'quota oraria ai fini del lavoro straordinario, festivo e notturno' (Allegato 4, AN 15 novembre 2005 art. 5, p. 56); the accordo of 10 May 2022 (https://www.fitcisl.org/wp-content/uploads/2022/11/20220511_Tpl_-Ipotesi-Accordo-Nazionale-di-rinnovo-CCNL.pdf, sha256 62e7dfd38039bf23ac36de0e55b0d0f14791ab8676773bbeaaea03fa170ec0a9, art. 3, p. 2) and the intesa of 11 December 2024 (https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4, p. 2) revalue 'lavoro straordinario, festivo e notturno' on the new tabellari and leave every other national element in fixed amount; none restates the percentages. Missing for a verified status: a signed copy of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982 (anno 1984, p. 1 lett. B)."
           }
         },
         {
@@ -7107,14 +7158,14 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-06T00:00:00Z",
+              "extraction_timestamp": "2026-12-10T17:52:06Z",
               "verification_status": "verified",
               "effective_from": "2024-12-11",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-06T00:00:00Z",
-              "review_id": "2026-12-06-ai-autoferrotranvieri-internavigatori-time-supplements"
+              "verified_at": "2026-12-10T17:52:06Z",
+              "review_id": "2026-12-10-ai-autoferrotranvieri-internavigatori-night-rates"
             },
-            "note": "The renewals after 2013 were searched for a change of these rates: the ipotesi of 28 November 2015 (FIT-CISL circ. 21, https://calabria.fitcisl.org/wp-content/uploads/2024/06/circ_21_comunicato_ipotesi_CCNL2015-2012.pdf, sha256 7c472b623dad8b5e14a7a1f4b1f3d47d92264428c70b7a28ddbea8c66013c81c) keeps the 39 hours and only lengthens the averaging period to 26 weeks; the renewal of 2024 (intesa 11 December 2024, verbale 20 March 2025) is economic; the company agreement AMTAB of July 2017 (https://www.amtab.it/images/trasparenza/TU_luglio_2017.pdf, sha256 83f6d440b7aef3aea2b73149e87ba3fe05b643c50776d00e9a91d6307ef50cbe) still applies the CCNL treatments; no change found."
+            "note": "Night rates since 1 January 1984: 20% in rotating shifts, 30% outside (CCNL 17 giugno 1982, anno 1984 p. 1 lett. B). Two union compilations carry the raise: the Testo unico 23 luglio 1976 aggiornato 1976-1989 (FIT-CISL, https://www.fitcisl.org/wp-content/uploads/2021/10/ACC_NAZ_19760723_Testo_unico_aggiornato.pdf, sha256 b29182e657ce08be7746ac65e33e388801725388e9c01c188b5a797fcac84b8d, p. 12, art. 17: 'A decorrere dall'1 gennaio 1984; elevazione delle percentuali di maggiorazione per il lavoro notturno: - dal 10% al 20% per lavoro notturno compreso in turni avvicendati - dal 15% al 30% per lavoro notturno non compreso in turni avvicendati.') and the testo coordinato of 2018 (art. 81 c. 7, p. 100). The compilation of 2013 (CCNL_TPL_integrato.pdf, sha256 288cec08...) reproduces art. 11 of 1980 at 10/15% on p. 29 and cuts point 1 of the CCNL 17 giugno 1982 ('(…) 2) a decorrere dal 1° aprile 1984', p. 30): the 10/15% held before were the rates of 1980-1983. Signed texts in force: the ipotesi of 28 November 2015 (https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Definitivo_CCNL_28_-11-_15.pdf, sha256 94fa810f40fa5a4d2932dd3cd2f0138a6dcee7fa9e009cc6d6a5e5bcb2b04dc1) keeps the retribuzione normale of art. 3 AN 27 novembre 2000 as the base of the 'quota oraria ai fini del lavoro straordinario, festivo e notturno' (Allegato 4, AN 15 novembre 2005 art. 5, p. 56); the accordo of 10 May 2022 (https://www.fitcisl.org/wp-content/uploads/2022/11/20220511_Tpl_-Ipotesi-Accordo-Nazionale-di-rinnovo-CCNL.pdf, sha256 62e7dfd38039bf23ac36de0e55b0d0f14791ab8676773bbeaaea03fa170ec0a9, art. 3, p. 2) and the intesa of 11 December 2024 (https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf, sha256 82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4, p. 2) revalue 'lavoro straordinario, festivo e notturno' on the new tabellari and leave every other national element in fixed amount; none restates the percentages. Missing for a verified status: a signed copy of the CCNL 12 marzo 1980 art. 11 and of the CCNL 17 giugno 1982 (anno 1984, p. 1 lett. B)."
           }
         }
       ]
@@ -7810,6 +7861,49 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.travel_allowance"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-autoferrotranvieri-internavigatori-night-rates",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Night, holiday, holiday-night and rest-day supplement bands, the night overtime bands and the hourly base, against the signed ipotesi 2015, accordo 2022 and intesa 2024 and the union compilations of 1989 and 2018.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Coordinato_23_ottobre_2018.pdf",
+            "sha256": "c1f4f396524d41f872d08b03cf63dcaf3e0bedca1747890a7b9309dcffc31cff"
+          },
+          {
+            "url": "https://www.fitcisl.org/wp-content/uploads/2021/10/ACC_NAZ_19760723_Testo_unico_aggiornato.pdf",
+            "sha256": "b29182e657ce08be7746ac65e33e388801725388e9c01c188b5a797fcac84b8d"
+          },
+          {
+            "url": "https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Definitivo_CCNL_28_-11-_15.pdf",
+            "sha256": "94fa810f40fa5a4d2932dd3cd2f0138a6dcee7fa9e009cc6d6a5e5bcb2b04dc1"
+          },
+          {
+            "url": "https://www.fitcisl.org/wp-content/uploads/2022/11/20220511_Tpl_-Ipotesi-Accordo-Nazionale-di-rinnovo-CCNL.pdf",
+            "sha256": "62e7dfd38039bf23ac36de0e55b0d0f14791ab8676773bbeaaea03fa170ec0a9"
+          },
+          {
+            "url": "https://www.fitcisl.org/wp-content/uploads/2025/03/Tpl_20250320-Rinnovo-CCNL-Autoferrotranvieri-intesa-11.12.24.pdf",
+            "sha256": "82c85994c2c31e26ba424d4d83ea43feb8d6bee975f6ec8eb3dfc5780c8713c4"
+          }
+        ],
+        "findings": [
+          "The night rates were those of art. 11 of 1980 (10% in rotating shifts, 15% outside): the CCNL 17 giugno 1982 raised them from 1 January 1984 to 20% and 30% (Testo unico aggiornato p. 12; testo coordinato 2018 art. 81 c. 7, p. 100); the 2013 compilation cuts that point (p. 30). NOTTURNO 0.175 -> 0.35, NOTTURNO_TURNI 0.1166667 -> 0.2333333, FESTIVO_NOTTURNO 0.4083333 -> 0.5833333; new FESTIVO_NOTTURNO_TURNI 0.4666667 for rotating shift workers.",
+          "The night overtime bands carried the same error: OT_NOTTURNO_TURNI 0.20 -> 0.30, OT_NOTTURNO 0.25 -> 0.40, OT_FESTIVO_NOTTURNO_TURNI 0.40 -> 0.50, OT_FESTIVO_NOTTURNO 0.45 -> 0.60; status verified -> derived (unsigned compilation).",
+          "FESTIVO and RIPOSO (20%, rest day paid apart) confirmed against art. 81 c. 2, 6 and 9 of the testo coordinato 2018; still derived, no signed text restates the rate.",
+          "The hourly base included the EDR 2024 under the worker-favourable criterion; the signed intesa of 11 December 2024, p. 2, states it 'non rientra nella retribuzione normale' and already includes its incidence on every institute: EDR_2024 now in hourly_base_excluded."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.hourly_base_provenance",
+          "work_rules.time_supplements.hourly_base_excluded"
         ]
       }
     ]
