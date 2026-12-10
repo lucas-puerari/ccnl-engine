@@ -237,6 +237,11 @@ class SicknessRules(BaseModel):
             sick days of every episode of the calendar year of the day
             (Commercio Art. 186: 180 days "in un anno solare") instead of
             the days of one episode.
+        integration_year_days: Sick days of the calendar year, every
+            episode summed, the CCNL integrates; a later day of the year has
+            no integration and no carenza, the comporto unchanged (Pulizia
+            artigianato art. 44: "per la durata massima di 180 giorni
+            nell'anno solare (1° gennaio - 31 dicembre)"); ``None`` for none.
         comporto_windows: Comporto summed over the months before the day,
             by seniority, on top of ``max_duration_days`` for one illness.
         comporto_bands: Comporto of one illness by seniority, in place of
@@ -342,6 +347,7 @@ class SicknessRules(BaseModel):
     serious_day_bands: tuple[SicknessDayBand, ...] = Field(default=())
     excluded_treatment_days: bool = False
     comporto_calendar_year: bool = False
+    integration_year_days: int | None = Field(default=None, ge=1)
     comporto_windows: tuple[ComportoWindow, ...] = ()
     comporto_bands: tuple[ComportoBand, ...] = ()
     comporto_by_equity: bool = False
@@ -377,6 +383,15 @@ class SicknessRules(BaseModel):
     short_absence_deductions: ShortSicknessDeductions | None = None
     provenance: RuleProvenance | None = None
 
+    @property
+    def counts_the_year(self) -> bool:
+        """Whether a count of the rules starts on 1 January of the year."""
+        return (
+            self.comporto_calendar_year
+            or self.integration_year_days is not None
+            or self.carenza_by_event is not None
+        )
+
     @model_validator(mode="after")
     def _one_model(self) -> Self:
         if self.annual_daily_share is not None and (
@@ -396,6 +411,7 @@ class SicknessRules(BaseModel):
             self.tiers
             or self.day_bands
             or self.comporto_calendar_year
+            or self.integration_year_days is not None
             or self.comporto_windows
             or self.comporto_bands
             or self.carenza_by_event is not None

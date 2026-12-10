@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING, Protocol
 
+from ccnl_engine.compensation.allowance.rate import apprentice_share
 from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
@@ -86,10 +87,9 @@ class MonthlyPayChain:
         is the CCNL apprentice amount, already set for apprentices, so it
         is paid in full: reducing it again would count the apprenticeship
         twice; unless ``seniority_scaled``, a CCNL that pays the level
-        increments at the apprenticeship percentage.  Allowances are reduced only when
-        :attr:`~ccnl_engine.compensation.models.Allowance.apprenticeship_pct_relevant`
-        is ``True``; the others are paid
-        at their full contractual value.
+        increments at the apprenticeship percentage.  An allowance whose
+        ``apprenticeship_pct_relevant`` is ``True`` is reduced (on its rate
+        when quoted per hour: :func:`apprentice_share`), the others whole.
 
         Returns:
             A new chain with selectively scaled components.
@@ -100,8 +100,7 @@ class MonthlyPayChain:
             if seniority_scaled
             else self.seniority,
             allowances=tuple(
-                (a, money(v * percentage) if a.apprenticeship_pct_relevant else v)
-                for a, v in self.allowances
+                apprentice_share(a, v, percentage) for a, v in self.allowances
             ),
             limitations=self.limitations,
             seniority_excluded_from=self.seniority_excluded_from,

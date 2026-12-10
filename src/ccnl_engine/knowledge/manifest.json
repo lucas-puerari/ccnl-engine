@@ -337,7 +337,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/calzaturiero-assocalzaturifici",
       "ruleset_version": "2026.2",
-      "source_hash": "331d8555be60cdf4c7550c80467af6c4021cbcea115a5cb49d9a21d8ca8bdea4",
+      "source_hash": "467b942913defe44cd7aaabe68fa789e986d8c34ceeadb36c33c75c2e13f9486",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/calzaturiero-assocalzaturifici.json.gz"
@@ -745,7 +745,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/edilizia-ance-impiegati",
       "ruleset_version": "2026.2",
-      "source_hash": "6b02f823c5816344ee0c304a19dcb2f5a6a432bea7fffabc31cacf87281a5ce0",
+      "source_hash": "dbd4d24813c383b04217a1e8a68161375291ac56c661165136e2537aab9d019b",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/edilizia-ance-impiegati.json.gz"
@@ -762,7 +762,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/edilizia-ance",
       "ruleset_version": "2026.2",
-      "source_hash": "ba27b650add003b3e40480b4dc4ea32e6bcc47555e96e1de493edbba7641c459",
+      "source_hash": "863cf64ba89f0e83ea650826d5b1cc38c40d70b183137aca6ffede5ae29545c4",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/edilizia-ance.json.gz"
@@ -1156,7 +1156,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/impianti-sportivi-sport",
       "ruleset_version": "2024.1",
-      "source_hash": "85bd1edd93791be23f6c4ac43f515fb9eb7ca57c7640ae6dcccd5864c4750c05",
+      "source_hash": "74237072a2f3d03fc409f0b4511a20df4f70052d00e8e78fdfe734d0ace46277",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/impianti-sportivi-sport.json.gz"
@@ -1666,7 +1666,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/ortofrutticoli-agrumari",
       "ruleset_version": "2024.1",
-      "source_hash": "5887b684ded3f76525da411926b7774341ed79de9042fe4e3254d9428dcb1097",
+      "source_hash": "32db4c4d6aaade51a4d44bc0e8dbe3970fb3126ffa28e29528580f6a11daaeeb",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/ortofrutticoli-agrumari.json.gz"
@@ -1802,7 +1802,7 @@
       "valid_to": "2029-12-31",
       "ruleset_id": "ccnl/pulizia-artigianato-confartigianato",
       "ruleset_version": "2025.1",
-      "source_hash": "c198c2203862b029a64a891cfc44e718b3503d12977ae08d04ef3f7f999926ba",
+      "source_hash": "29f250c31cf1632e7dc5ee3c00457fc0e3c4ebdd46aed3e32ddfb163ab5ce644",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/pulizia-artigianato-confartigianato.json.gz"

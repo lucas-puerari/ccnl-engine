@@ -140,14 +140,12 @@ class SickPayRules:
 
         Returns:
             The treatment, ``None`` unless the CCNL counts its comporto over
-            the calendar year or windows, or by seniority, or lowers the
-            carenza by event.
+            the calendar year or windows, or by seniority, caps the
+            integration of the year, or lowers the carenza by event.
         """
         ccnl = self.ccnl
-        counted = (
-            ccnl.comporto_calendar_year or ccnl.comporto_windows or ccnl.comporto_bands
-        )
-        if not counted and ccnl.carenza_by_event is None:
+        counted = ccnl.comporto_windows or ccnl.comporto_bands
+        if not counted and not ccnl.counts_the_year:
             return None
         return YearTreatment(
             ccnl,

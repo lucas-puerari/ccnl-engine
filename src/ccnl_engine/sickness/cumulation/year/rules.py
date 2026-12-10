@@ -23,6 +23,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.sickness.comporto.models import window_of, window_of_illness
 from ccnl_engine.sickness.comporto.rules import excluded_days, for_worker, hospital_days
 from ccnl_engine.sickness.cumulation.rules import CcnlDay
+from ccnl_engine.sickness.cumulation.year.cap import year_capped
 from ccnl_engine.sickness.cumulation.year.minimum import last_period
 from ccnl_engine.sickness.day.episode_extension import (
     disability_limit,
@@ -104,7 +105,7 @@ class YearTreatment:
             capped exclusions leave out.
         """
         episodes = (*self.earlier, self.episode)
-        first = window.first_day(day, [e.started_on for e in episodes])
+        first = window.first_day(day, [(e.started_on, e.ended_on) for e in episodes])
         days = self.days_from(first, day)
         if window.hospital_excluded:
             days -= sum(hospital_days(e, first, day) for e in episodes)
@@ -225,10 +226,7 @@ class YearTreatment:
         """Whether sick days before the known history could change the count."""
         known = self.worker.known_from
         start = self.episode.started_on
-        rules = self.rules
-        firsts = []
-        if rules.comporto_calendar_year or rules.carenza_by_event is not None:
-            firsts.append(date(start.year, 1, 1))
+        firsts = [date(start.year, 1, 1)] if self.rules.counts_the_year else []
         if self.window is not None:
             firsts.append(self.window.first_day(start))
         return known is not None and bool(firsts) and known > min(firsts)
@@ -241,9 +239,8 @@ class YearTreatment:
             day: The sick day.
 
         Returns:
-            Whether the day is past the comporto of the illness (of the
-            seniority band, if any), of the calendar year or of the window,
-            and its rates.
+            Whether the day is past a comporto (of the illness, year or
+            window), and its rates, none past the integration cap of the year.
         """
         limit = self.limit
         count = self._count(index, day)
@@ -257,7 +254,8 @@ class YearTreatment:
             rate=self.target_rate(index) if serious is None else serious,
             carenza_rate=self.carenza_rate if serious is None else serious,
         )
-        return last_period(self.rules, self._months, index, treatment)
+        last = last_period(self.rules, self._months, index, treatment)
+        return year_capped(self.rules, lambda: self.year_days(day), last)
 
     def _count(self, index: int, day: date) -> int:
         """Count the day against one illness, excluding qualifying treatment.

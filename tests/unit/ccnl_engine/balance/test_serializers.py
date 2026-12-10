@@ -1,4 +1,4 @@
-"""JSON form of a period state: tagged values, versions, safe reading."""
+"""JSON form of a period state: tagged values, schema, envelope, safe reading."""
 
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ from ccnl_engine.run.models import PayrollRunId, RunKind
 from ccnl_engine.sickness.models import SicknessEpisode
 from tests.unit.ccnl_engine import support
 
-_VERSIONS = {"engine_version": "1.0.0", "bundle_version": "2026.1"}
+_ENVELOPE = {"producer": {"engine_version": "1.0.0"}, "note": "kept"}
 
 
 def _state() -> PeriodState:
@@ -42,11 +42,11 @@ def _state() -> PeriodState:
 
 
 def _write(state: PeriodState) -> str:
-    return period_state_to_json(state, **_VERSIONS)
+    return period_state_to_json(state, envelope=_ENVELOPE)
 
 
 def _read(text: str) -> PeriodState:
-    return period_state_from_json(text)
+    return period_state_from_json(text).state
 
 
 @pytest.mark.parametrize("state", [PeriodState.zero(), _state()], ids=["zero", "full"])
@@ -55,12 +55,28 @@ def test_a_state_reads_back_equal(state: PeriodState) -> None:
     assert _read(_write(state)) == state
 
 
-def test_the_json_carries_the_versions_that_wrote_it() -> None:
-    """Schema, engine and bundle versions are written next to the state."""
+def test_the_json_carries_the_schema_and_the_envelope_as_given() -> None:
+    """The schema is written next to the state; the envelope is the caller's."""
     payload = json.loads(_write(PeriodState.zero()))
     assert payload["schema_version"] == PeriodState.SCHEMA_VERSION
-    assert payload["engine_version"] == "1.0.0"
-    assert payload["bundle_version"] == "2026.1"
+    assert payload["producer"] == {"engine_version": "1.0.0"}
+    assert payload["note"] == "kept"
+
+
+def test_the_envelope_reads_back_unread_with_the_schema_written() -> None:
+    """Reading hands back every key but the schema and the state, untouched."""
+    decoded = period_state_from_json(_write(_state()))
+
+    assert decoded.state == _state()
+    assert decoded.schema_version == PeriodState.SCHEMA_VERSION
+    assert decoded.envelope == _ENVELOPE
+
+
+@pytest.mark.parametrize("key", ["schema_version", "state"])
+def test_an_envelope_naming_the_state_keys_is_a_defect(key: str) -> None:
+    """The envelope cannot overwrite the schema or the state."""
+    with pytest.raises(TypeError, match=key):
+        period_state_to_json(PeriodState.zero(), envelope={key: 1})
 
 
 def test_a_type_is_tagged_by_its_registered_name() -> None:
@@ -73,23 +89,6 @@ def _payload(**changes: object) -> str:
     payload = json.loads(_write(_state()))
     payload.update(changes)
     return json.dumps(payload)
-
-
-@pytest.mark.parametrize(
-    "versions",
-    [
-        pytest.param({"engine_version": "0.1.0"}, id="other-engine"),
-        pytest.param({"bundle_version": "2025.1"}, id="other-bundle"),
-        pytest.param(
-            {"engine_version": "0.1.0", "bundle_version": "2025.1"}, id="both"
-        ),
-    ],
-)
-def test_a_state_of_another_engine_or_bundle_reads_back(
-    versions: dict[str, str],
-) -> None:
-    """Only the schema is checked: the other versions stay in the text for audit."""
-    assert _read(_payload(**versions)) == _state()
 
 
 def test_the_migrations_cover_every_schema_since_the_first() -> None:
@@ -157,8 +156,6 @@ _RUN = {"$type": "PayrollRunId", "fields": {"year": 2026, "month": 1}}
         pytest.param(_payload(schema_version="14"), id="schema-a-string"),
         pytest.param(_payload(schema_version=True), id="schema-a-bool"),
         pytest.param(_payload(schema_version=None), id="no-schema"),
-        pytest.param(_payload(engine_version=None), id="no-engine"),
-        pytest.param(_payload(bundle_version=2025), id="bundle-not-a-string"),
         pytest.param(_with_state({"$type": "dict", "fields": {}}), id="foreign"),
         pytest.param(
             _with_state({
@@ -225,7 +222,7 @@ def test_writing_a_type_outside_the_registry_is_a_defect() -> None:
         amount: Decimal
 
     with pytest.raises(TypeError, match="Stray"):
-        period_state_to_json(Stray(Decimal(1)), **_VERSIONS)  # type: ignore[arg-type]
+        period_state_to_json(Stray(Decimal(1)), envelope={})  # type: ignore[arg-type]
 
 
 def test_the_registry_holds_every_type_of_a_state() -> None:
