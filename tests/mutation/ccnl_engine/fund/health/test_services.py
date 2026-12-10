@@ -36,6 +36,7 @@ from ccnl_engine.inputs import (
     EmploymentSector,
     FamilyComposition,
     FixedTerm,
+    InailCoverage,
     IncomeEstimateQuality,
     NoPensionFund,
     PeriodState,
@@ -141,7 +142,11 @@ def _run(
                 if weekly_hours is None
                 else WeeklyHours(Decimal(40)),
             ),
-            employer=EmployerProfile(headcount=Headcount(60), contractual_funds=funds),
+            employer=EmployerProfile(
+                inail_rate=InailCoverage.NOT_APPLICABLE,
+                headcount=Headcount(60),
+                contractual_funds=funds,
+            ),
             facts=PeriodFacts(family_composition=FamilyComposition()),
         )
     )
@@ -272,6 +277,7 @@ def test_the_stated_funds_make_a_run_payable(
                 tfr_treasury_fund=True,
             ),
             employer=EmployerProfile(
+                inail_rate=InailCoverage.NOT_APPLICABLE,
                 headcount=Headcount(60),
                 provincial_pay_element=False,
                 second_level_premium=True,
@@ -338,7 +344,11 @@ def _more(funds: frozenset[str]) -> PeriodResult:
                 seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
                 pension_fund=NoPensionFund(),
             ),
-            employer=EmployerProfile(headcount=Headcount(60), contractual_funds=funds),
+            employer=EmployerProfile(
+                inail_rate=InailCoverage.NOT_APPLICABLE,
+                headcount=Headcount(60),
+                contractual_funds=funds,
+            ),
         )
     )
 
@@ -400,7 +410,9 @@ def test_an_element_owed_in_full_ignores_part_time() -> None:
                 full_time_weekly_hours=WeeklyHours(Decimal(40)),
             ),
             employer=EmployerProfile(
-                headcount=Headcount(60), contractual_funds=frozenset()
+                inail_rate=InailCoverage.NOT_APPLICABLE,
+                headcount=Headcount(60),
+                contractual_funds=frozenset(),
             ),
         )
     )
@@ -437,7 +449,9 @@ def test_a_group_without_element_owes_nothing_when_none_is_named() -> None:
                 pension_fund=NoPensionFund(),
             ),
             employer=EmployerProfile(
-                headcount=Headcount(60), contractual_funds=frozenset()
+                inail_rate=InailCoverage.NOT_APPLICABLE,
+                headcount=Headcount(60),
+                contractual_funds=frozenset(),
             ),
         )
     )

@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from ccnl_engine.default.fact.fixed_term import FIXED_TERM_DEFAULTS
+from ccnl_engine.default.fact.state import STATE_DEFAULTS
 from ccnl_engine.default.models import FactEnforcement, absence_is_fact, requires_fact
 
 if TYPE_CHECKING:
@@ -76,6 +77,7 @@ _IMPORTED_LIST = absence_is_fact(
 #: Classification of each defaulted field of the fact types.
 FACT_DEFAULTS: Mapping[str, FieldDefault] = {
     **FIXED_TERM_DEFAULTS,
+    **STATE_DEFAULTS,
     "PensionFundEnrolment.tfr_share": absence_is_fact(
         "the whole TFR maturando goes to the fund"
     ),
@@ -264,18 +266,6 @@ FACT_DEFAULTS: Mapping[str, FieldDefault] = {
     "OpeningBalances.deferred_shortfall": absence_is_fact(
         "no written request to defer the shortfall (art. 23 c. 3 DPR 600/1973; "
         "art. 33 c. 4 D.Lgs. 33/2025 from 2027)"
-    ),
-    "PeriodState.accrual": absence_is_fact(
-        "a state built by the caller starts from empty accrual accounts; the "
-        "opening state of a run is classified on PeriodInput"
-    ),
-    "PeriodState.history_known": absence_is_fact(
-        "a state the caller builds states the history of the employment; the "
-        "engine marks the closing state of a run opened without it"
-    ),
-    "PeriodState.cash": absence_is_fact(
-        "a state built by the caller starts from empty tax accounts; the "
-        "opening state of a run is classified on PeriodInput"
     ),
     "PriorYearTaxFacts.employment_income": requires_fact(
         "rinnovo_substitute_tax",

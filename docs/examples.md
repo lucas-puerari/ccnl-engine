@@ -88,7 +88,7 @@ Pass the `closing_state` of one run as the `opening_state` of the next, so progr
 
 ### Company calendar (calendar override)
 
-A company agreement that pays an extra month at another time, or grants more than the CCNL, as a `CalendarOverride` with its reason. Second-level allowances are not an input of the engine yet: see [Second level](engine/second-level.md).
+A company agreement that pays an extra month at another time, or grants more than the CCNL, as a `CalendarOverride` with its reason. The monthly elements of a company or territorial agreement are an input instead: `EmployerProfile.second_level_elements` (see [Second level](engine/second-level.md)).
 
 ```python
 --8<-- "docs/examples/calendar/example.py"

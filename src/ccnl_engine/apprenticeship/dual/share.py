@@ -17,7 +17,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.validity.rules import TimeSeries
+from ccnl_engine.compensation.allowance.rate import scaled_rate
 from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
@@ -85,12 +85,4 @@ def weighed_allowance(
     """
     share = element_share(allowance.code, track, period, hours)
     monthly = money(value * share)
-    if allowance.hourly is None:
-        return allowance, monthly
-    rate = TimeSeries(
-        periods=tuple(
-            p if p.value is None else p.model_copy(update={"value": p.value * share})
-            for p in allowance.hourly.periods
-        )
-    )
-    return allowance.model_copy(update={"hourly": rate}), monthly
+    return scaled_rate(allowance, share), monthly

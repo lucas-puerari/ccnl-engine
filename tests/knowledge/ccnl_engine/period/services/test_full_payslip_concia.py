@@ -42,6 +42,7 @@ from ccnl_engine.inputs import (
     CurrentYearTaxFacts,
     EmploymentPeriod,
     FamilyComposition,
+    InailCoverage,
     NoPensionFund,
     Permanent,
     PriorYearTaxFacts,
@@ -97,7 +98,9 @@ def _year() -> CompetenceYearResult:
                 pension_fund=NoPensionFund(),
                 contract_type=Permanent(),
             ),
-            employer=EmployerProfile(headcount=Headcount(50)),
+            employer=EmployerProfile(
+                inail_rate=InailCoverage.NOT_APPLICABLE, headcount=Headcount(50)
+            ),
             default_facts=PeriodFacts(
                 regione="IT-88",
                 comune_belfiore="A192",

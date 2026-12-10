@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.amount.policies import in_engine_context
 from ccnl_engine.assurance.models import ResultAssurance
 from ccnl_engine.assurance.rules import assess_nothing_computed
 from ccnl_engine.ledger.remittance.models import remittance_summary
@@ -65,16 +66,19 @@ class PaymentsResult:
     uncovered_runs: tuple[UncoveredRun, ...] = field(default=(), kw_only=True)
 
     @property
+    @in_engine_context
     def annual_gross(self) -> Decimal:
         """Sum of ``period_gross`` across the payments computed."""
         return sum((r.period_gross for r in self.period_results), _ZERO)
 
     @property
+    @in_engine_context
     def annual_net(self) -> Decimal:
         """Sum of ``period_net`` across the payments computed."""
         return sum((r.period_net for r in self.period_results), _ZERO)
 
     @property
+    @in_engine_context
     def annual_employer_cost(self) -> Decimal:
         """Sum of ``period_employer_cost`` across the payments computed."""
         return sum((r.period_employer_cost for r in self.period_results), _ZERO)
@@ -149,6 +153,7 @@ class PaymentsResult:
         """Decisions of every payment, concatenated in payment order."""
         return tuple(d for r in self.period_results for d in r.decisions)
 
+    @in_engine_context
     def remittance_summary(self) -> tuple[RemittanceLine, ...]:
         """Return the tax and credit amounts by codice tributo.
 

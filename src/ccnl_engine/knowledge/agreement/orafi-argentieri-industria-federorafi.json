@@ -107,6 +107,37 @@
       {
         "kind": "info",
         "text": " Art. 46 (p. 73) and Allegato 9 art. 9 (p. 120) still date the seniority from the qualification, an older wording; either way no increment accrues during the apprenticeship."
+      },
+      {
+        "kind": "info",
+        "text": "NIGHT HOLIDAY OVERTIME. Art. 6 (Parte prima PDF pp. 80-81, Parte terza p. 91, renewal of 23 December 2021 p. 14) prints rates for overtime, work between 22 and 6, holiday work and holiday overtime, and none for overtime worked at night on a holiday; it says nothing on how the holiday-overtime and the night premiums combine. The text is silent, so the bundle holds no night_holiday overtime band and does not derive one: the caller states the amount the employer applies with OvertimeEvent.multiplier, and an event of that kind without it is rejected (MissingRuleError).",
+        "capability": "overtime",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-orafi-argentieri-industria-2017",
+              "title": "CCNL Orafi, Argentieri e Orologiai - Industria (Federorafi), testo del 18 maggio 2017",
+              "kind": "associazione",
+              "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-orafi-argentieri-18-5-2017.pdf",
+              "sha256": "093a8610fb069f16df77cee5fec9e858568f2f3776bcf14013eb4673869dc45b"
+            },
+            "page": "80-81",
+            "section": "Disciplina speciale, Parte prima, Art. 6 - Lavoro straordinario, festivo e prestato tra le ore 22,00 e le ore 06,00",
+            "quote": "Le percentuali di maggiorazione per il lavoro straordinario, festivo ovvero prestato tra le ore 22,00 e le ore 06,00, da corrispondersi oltre alla normale retribuzione [...] sono le seguenti: prime due ore 25% a) Lavoro straordinario ore successive 30% a turni avvicendati 20% b) Lavoro prestato tra le ore 22,00 e le ore 06,00 non a turni 30% c) Festivo 45% d) Straordinario festivo 55%"
+          },
+          "transformation": "No row of the table names overtime at night on a holiday: no band is stored and the caller states the multiplier.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-10T20:08:44Z",
+            "effective_from": "2017-05-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-10T20:08:44Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-10-ai-orafi-argentieri-industria-federorafi-night-holiday-overtime"
+          }
+        }
       }
     ]
   },
@@ -302,6 +333,27 @@
         ],
         "checked": [
           "work_rules.time_supplements.overtime_bands"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-orafi-argentieri-industria-federorafi-night-holiday-overtime",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Whether the coverage notes say that night-holiday overtime is left to the caller.",
+        "independence": "same_process",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-orafi-argentieri-18-5-2017.pdf",
+            "sha256": "093a8610fb069f16df77cee5fec9e858568f2f3776bcf14013eb4673869dc45b"
+          }
+        ],
+        "findings": [
+          "Art. 6 (PDF pp. 80-81) prints overtime 25%/30%, 22-6 work 30% (20% in rotating shifts), holiday 45% and holiday overtime 55%, and no row for night holiday overtime. The bundle rightly holds no night_holiday band, but only the review of the overtime rates said so: added an info note on the overtime capability that the text is silent and the caller states the multiplier."
+        ],
+        "checked": [
+          "coverage.notes"
         ]
       }
     ]
@@ -2442,7 +2494,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2022/01/20211223-CCNL-Orafi-ipotesi-di-rinnovo-apprendistato-firmato.pdf",
     "verification_status": "unverified",
-    "source_hash": "f89ff82fb5d0408ddb0d4d7f49aadce4ce1149912f140bade21b8745d11afa33",
+    "source_hash": "c6675f9395e31bdfdf66875401b0441588c41df382aa942c467b7b4fc7ea7202",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

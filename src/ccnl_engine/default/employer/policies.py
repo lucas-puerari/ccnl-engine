@@ -125,9 +125,11 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
     "EmployerProfile.inail_rate": requires_fact(
         "inail",
         "employer.inail_rate",
-        FactEnforcement.PENDING,
-        "unknown INAIL rate of the position: no premium is accrued and the "
-        "employer cost leaves it out, without a blocker",
+        _REPORTED,
+        "unknown INAIL rate of the position: the rate the sector sets by law "
+        "for the category applies; without one no premium is accrued and the "
+        "run has a missing_fact inail_rate blocker on the employer cost only; "
+        "InailCoverage.NOT_APPLICABLE states that no premium is owed",
     ),
     "EmployerProfile.options": requires_fact(
         "sunday_holiday",

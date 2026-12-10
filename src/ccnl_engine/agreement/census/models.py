@@ -110,7 +110,10 @@ class Requirement(BaseModel):
         rule: Where the data and the formula live in the bundle.
         calculation: The code or capability that computes it.
         state: Where the engine stands.
-        scenarios: Test node ids or reference case ids that verify the row.
+        scenarios: What verifies the row: exact pytest node ids
+            (``tests/...py::Class::test[param]``) or reference case links
+            ``reference_case:<name>#<output>`` to a case of the same CCNL
+            and variant.
         remediation: What closes the row and how it is checked; required
             while the row is open.
         origin: How the row entered the census.

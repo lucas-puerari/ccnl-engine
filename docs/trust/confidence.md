@@ -84,7 +84,7 @@ does not report its gap as well.
 
 A `derived` rule (taken from a cited document location, with no recorded
 human check) lowers the evidence axis but does not block on its own. Only
-<!-- trust:rules-verified -->8130<!-- /trust:rules-verified --> payable rules of
+<!-- trust:rules-verified -->8140<!-- /trust:rules-verified --> payable rules of
 the bundle are `verified`, so requiring `verified` would block almost every
 result; the evidence axis keeps the difference visible instead.
 
@@ -97,7 +97,11 @@ A result is payable when every fact it reads is stated and every rule it
 executes is at least `derived`. Two CCNLs reach it in CI: Metalmeccanico
 Federmeccanica, the `production` ruleset, in `operational` mode, and Concia
 UNIC, a `reviewed` one, in `simulation`
-(`tests/integration/ccnl_engine/api/test_engine_modes.py`).
+(`tests/integration/ccnl_engine/api/test_engine_modes.py`, whose employer
+owes no INAIL premium). The ordinary month of the Federmeccanica validation
+packet is payable in `operational` with an INAIL rate stated, and its
+employer cost is blocked without one
+(`tests/integration/ccnl_engine/contribution/test_inail_employer_cost.py`).
 
 Stating only the common facts is not enough. For the first level of each
 CCNL, a regular run of June 2026 with no event, for a new hire whose
@@ -105,7 +109,9 @@ residence and empty family are stated, is not payable:
 
 - a fact the engine does not assume is still missing: the opening state of
   the year, the other employers and the income of the current year, the TFR
-  destination of a company under the Tesoreria rule;
+  destination of a company under the Tesoreria rule, and the INAIL rate of
+  the employer's position (on the employer cost only) unless the sector
+  sets one;
 - a rule the run executes is `assumed`: the municipal surtax of a comune with
   no delibera for the year and, for most CCNLs, the base salary, since
   <!-- trust:extra-months-assumed -->0 of 136<!-- /trust:extra-months-assumed -->
@@ -116,7 +122,7 @@ residence and empty family are stated, is not payable:
 
 Without the residence or the family, each run also carries a
 `requirement_unresolved` blocker per unknown fact. None has a coverage gap:
-the capabilities the engine does not compute (INAIL, health funds, maternity,
+the capabilities the engine does not compute (health funds, maternity,
 ...) do not apply to an ordinary month or are outside the request (see the
 [capability matrix](../contracts/capability-matrix.md)). The bundle holds
 <!-- trust:rules-missing -->0<!-- /trust:rules-missing --> `missing` rules
@@ -157,7 +163,8 @@ without a classification, or on a classification without its field:
     TUIR deduction,
     the apprenticeship track among several, the additional 1% IVS other
     employers withheld when their base is imported and a run settles the
-    1%, the opening state of a run that is not the first of an employment
+    1%, the INAIL rate of the employer's position where the sector sets
+    none, on the employer cost only, the opening state of a run that is not the first of an employment
     whose start is stated, the INPS base of other employments when the INPS
     rules carry a massimale or a 1% threshold, the TFR fund at 31 December
     of the year before on a December run, the Fondo Tesoreria destination
@@ -197,7 +204,9 @@ year without its INPS base is an input error. The opening state is judged
 on its content, not on the default: `PeriodState.zero()` passed
 explicitly after the start of the employment blocks as the default does,
 and so does every run that descends from it (`PeriodState.history_known`
-is `False` on its closing state). See
+is `False` on its closing state). A run a year left out without pay rules
+blocks the runs after it and the conguaglio of its year
+(`PeriodState.uncomputed_runs`). See
 [Opening state and imported balances](../engine/opening-state.md).
 
 ## Model limitations
