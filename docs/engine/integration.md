@@ -24,6 +24,17 @@ context, so the caller's `decimal.getcontext()` changes no cent. The knowledge b
 its manifest hash once per process, and kept in process-wide caches of
 frozen models that no call mutates.
 
+## Annual payment order
+
+`CompetenceYearPlan` and `TaxYearPlan` require payment dates to close
+competence months in order, even when a December payment falls in the next
+tax year. Payments on the same date use run order; multiple runs in one
+competence month may have different dates. The complete pending sequence
+is validated against the opening state's closed runs before the first
+payslip is calculated. For a late December payment, close it before January
+of the next competence year. Out-of-order payment with separate competence
+and cash transitions is not supported.
+
 ## Cost of a run
 
 The first calculation of a process loads the CCNL and the tax year it

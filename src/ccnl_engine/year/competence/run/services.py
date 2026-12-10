@@ -25,6 +25,7 @@ from ccnl_engine.extra_month.qualification.services import (
     unknown_accrual_days,
 )
 from ccnl_engine.period.inputs import PeriodInput
+from ccnl_engine.period.request.opening_state import with_other_employers
 
 if TYPE_CHECKING:
     from datetime import date
@@ -40,6 +41,7 @@ if TYPE_CHECKING:
         ExtraMonthKind,
         ExtraMonthSchedule,
     )
+    from ccnl_engine.irpef.other_income.inputs import CurrentYearTaxFacts
     from ccnl_engine.period.requests import PeriodCalculationRequest
     from ccnl_engine.run.models import PayrollRun, PayrollRunId
     from ccnl_engine.withholding.schedule.models import WithholdingSchedule
@@ -178,6 +180,7 @@ def run_request(
     withholding_schedule: WithholdingSchedule | None,
     planned_payments: tuple[PaymentId, ...] | None = None,
     uncovered: tuple[PayrollRunId, ...] = (),
+    cash_year_facts: CurrentYearTaxFacts | None = None,
 ) -> PeriodCalculationRequest:
     """Return the calculation request of ``run``, opening with ``state``.
 
@@ -197,8 +200,16 @@ def run_request(
         employer=plan.employer,
         facts=plan.facts_for(run),
         prior_year=plan.prior_year,
-        current_year=plan.current_year,
-        opening_state=state,
+        current_year=cash_year_facts
+        if cash_year_facts is not None
+        else plan.current_year,
+        opening_state=with_other_employers(
+            state,
+            cash_year_facts
+            if payment.tax_year == run.year and cash_year_facts is not None
+            else plan.current_year,
+            run.year,
+        ),
         planned_payments=planned_payments,
     )
 
