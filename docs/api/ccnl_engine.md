@@ -62,6 +62,18 @@ the work events in [`ccnl_engine.events`](events.md).
 
 ::: ccnl_engine.TaxYearPlan
 
+A `TaxYearPlan.current_year` declaration supplies the cash-year tax facts.
+For a late payment, the INPS base still comes from the declaration on the
+competence-year plan (or its opening state); a cash-year declaration does not
+replace a different competence year's base. A same-year declaration supplies
+both axes. January payments use the payment month for surtax installments.
+
+Both annual APIs require competence-month order across payment dates,
+including payments from different tax years and runs already closed in the
+opening state. Equal dates use run order. An inverted plan raises
+`InvalidInputError` before the first payslip is calculated; see
+[Annual payment order](../engine/integration.md#annual-payment-order).
+
 ## Year calendar
 
 `CompetenceYearPlan` derives the calendar from the CCNL when `calendar_override` is
@@ -89,8 +101,10 @@ computed it. A call that computed no payment assessed nothing: it is not
 payable, with `missing` evidence and a `rule_source_weak` blocker (and in
 `operational` mode a `ruleset_not_production` blocker).
 
-A competence or tax year does not compute a run whose competence date has
-no base salary of the CCNL level in the bundle. The run is listed in
+A competence or tax year does not compute a run whose effective level has
+no base salary in the bundle on its competence date. Coverage reads the
+same level and seniority terms as the payslip, including both levels of a
+promotion inside a month. The run is listed in
 `uncovered_runs` as an `UncoveredRun` (its `payment`, the fields of the
 `MissingRuleError` it would raise, and that error as `error`) and adds a `run_not_computed` blocker
 whose `detail` is the run id; the other runs are computed on a withholding

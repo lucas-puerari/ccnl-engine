@@ -23,6 +23,7 @@ class TaxSector(StrEnum):
     PUBBLICA_AMMINISTRAZIONE = "pubblica-amministrazione"
     LAVORO_DOMESTICO = "lavoro-domestico"
     AGRICOLTURA = "agricoltura"
+    ENTI_PUBBLICI_ECONOMICI = "enti-pubblici-economici"
     SPETTACOLO = "spettacolo"
 
 

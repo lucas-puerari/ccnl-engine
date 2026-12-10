@@ -455,13 +455,14 @@ class TestLoadDirigenzaFunzioniCentraliAran:
         assert ccnl.meta.ccnl_id == "dirigenza-funzioni-centrali-aran"
         assert ccnl.meta.cnel_code == "S025"
 
-    def test_dirigenza_funzioni_centrali_aran_has_2_levels(self) -> None:
-        """Contract has exactly 2 levels: PRIMA_FASCIA and SECONDA_FASCIA."""
+    def test_dirigenza_funzioni_centrali_aran_has_3_levels(self) -> None:
+        """Contract covers both general fasce and the healthcare managers."""
         ccnl = load_ccnl("dirigenza-funzioni-centrali-aran")
-        assert len(ccnl.levels) == 2
+        assert len(ccnl.levels) == 3
         assert {lv.code for lv in ccnl.levels} == {
             "PRIMA_FASCIA",
             "SECONDA_FASCIA",
+            "DIRIGENTE_SANITARIO",
         }
 
     def test_dirigenza_funzioni_centrali_aran_salary_tranche1(self) -> None:
@@ -477,11 +478,14 @@ class TestLoadDirigenzaFunzioniCentraliAran:
         assert lv.base_salary.value_at(date(2024, 1, 1)) == Decimal("4908.30")
 
     def test_dirigenza_funzioni_centrali_aran_level_ordering(self) -> None:
-        """PRIMA_FASCIA has highest order; SECONDA_FASCIA has lowest."""
+        """Healthcare managers precede the second and first fascia."""
         ccnl = load_ccnl("dirigenza-funzioni-centrali-aran")
         orders = {lv.code: lv.order for lv in ccnl.levels}
-        assert max(orders, key=lambda k: orders[k]) == "PRIMA_FASCIA"
-        assert min(orders, key=lambda k: orders[k]) == "SECONDA_FASCIA"
+        assert orders == {
+            "DIRIGENTE_SANITARIO": 0,
+            "SECONDA_FASCIA": 1,
+            "PRIMA_FASCIA": 2,
+        }
 
     def test_dirigenza_funzioni_centrali_aran_additional_months(self) -> None:
         """Additional months: 13 (tredicesima only)."""

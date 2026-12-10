@@ -1,6 +1,6 @@
 """CCNL sick pay counted over the sickness of several episodes.
 
-A CCNL with a :class:`~ccnl_engine.sickness.integration.models.SicknessCumulation`
+A CCNL with a :class:`~ccnl_engine.sickness.integration.cumulation.SicknessCumulation`
 (Federmeccanica, Sez. IV Tit. VI Art. 2) counts, for each sick day:
 
 - the treatment chain: the sick days of the episode and of the earlier
@@ -38,10 +38,8 @@ from ccnl_engine.sickness.window.rules import months_after, window_start
 
 if TYPE_CHECKING:
     from ccnl_engine.sickness.integration.band.models import SicknessSeniorityBand
-    from ccnl_engine.sickness.integration.models import (
-        SicknessCumulation,
-        SicknessRules,
-    )
+    from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
+    from ccnl_engine.sickness.integration.models import SicknessRules
     from ccnl_engine.sickness.models import SicknessEpisode
 
 __all__ = [

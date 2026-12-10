@@ -227,6 +227,12 @@ def _docstring(spec: ExampleSpec) -> str:
             f"The worker category is declared ({spec.category.lower()}): the "
             "INPS employer rate or the seniority increments depend on it."
         )
+    if not spec.domestic:
+        paragraphs.append(
+            "The employer's INAIL position is not stated: no rate is inferred "
+            "from the CCNL. Employer cost remains incomplete until the "
+            "employer supplies its rate or documents that no premium is owed."
+        )
     if spec.domestic:
         paragraphs.append(
             f"Domestic work: {spec.weekly_hours} weekly hours and "
@@ -334,6 +340,8 @@ print(f"Net:           {result.period_net} EUR")
 print(f"Payable:       {result.is_payable}")
 print(f"Net payable:   {result.is_net_pay_payable}")
 print(f"Cost complete: {result.is_employer_cost_complete}")
+if any(b.detail == "inail_rate" for b in result.blockers):
+    print("INAIL: position unstated; supply the actual rate or documented exemption")
 print(f"Readiness:     {readiness}")
 print(f"Blockers:      {blockers}")
 print(f"Issues:        {issues}")

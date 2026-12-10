@@ -16,10 +16,8 @@ from pydantic import ValidationError
 
 from ccnl_engine.sickness.integration.band.models import SicknessSeniorityBand
 from ccnl_engine.sickness.integration.condition.models import ShortAbsenceReduction
-from ccnl_engine.sickness.integration.models import (
-    SicknessCumulation,
-    SicknessRules,
-)
+from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
+from ccnl_engine.sickness.integration.models import SicknessRules
 from ccnl_engine.sickness.integration.tier import SicknessTier
 
 _ONE = Decimal(1)

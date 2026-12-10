@@ -5,7 +5,7 @@ Chimica art. 40 B-C (text of 2006) and art. 31 B (renewal of 2025):
 - "Nel caso di contratti di lavoro di durata prevista fino a tre anni e di
   apprendistato" the comporto is 60, 90, 120 or 150 days and the pay 30,
   45, 60 or 75 days in full and as many at half
-  (:attr:`~ccnl_engine.sickness.integration.models.SicknessCumulation.term_bands`);
+  (:attr:`~ccnl_engine.sickness.integration.cumulation.SicknessCumulation.term_bands`);
 - "Per i lavoratori con disabilità certificata ai sensi della Legge n.
   68/1999, i termini di conservazione del posto [...] sono estesi di un
   ulteriore 30%" (``disabled_comporto_increase``);
@@ -24,7 +24,7 @@ from ccnl_engine.errors import MissingRequiredFactError
 if TYPE_CHECKING:
     from ccnl_engine.sickness.cumulation.worker import SicknessWorker
     from ccnl_engine.sickness.integration.band.models import SicknessSeniorityBand
-    from ccnl_engine.sickness.integration.models import SicknessCumulation
+    from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
 
 __all__ = ["band_of", "disabled_limit", "therapy_left_out"]
 

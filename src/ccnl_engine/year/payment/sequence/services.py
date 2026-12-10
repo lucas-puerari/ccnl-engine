@@ -11,6 +11,7 @@ from ccnl_engine.year.competence.run.services import run_request
 if TYPE_CHECKING:
     from ccnl_engine.assurance.policies import EngineMode
     from ccnl_engine.balance.models import PeriodState
+    from ccnl_engine.irpef.other_income.inputs import CurrentYearTaxFacts
     from ccnl_engine.pay_item.policies import PolicyResolver
     from ccnl_engine.period.ports import KnowledgeRepository
     from ccnl_engine.period.results import PeriodResult
@@ -35,6 +36,7 @@ def compute_payments(
     schedule: WithholdingSchedule,
     opening: PeriodState,
     engine: Engine,
+    cash_year_facts: CurrentYearTaxFacts | None = None,
 ) -> tuple[PeriodResult, ...]:
     """Compute ``payments`` in order, each opening with the state before it.
 
@@ -56,6 +58,7 @@ def compute_payments(
             state,
             schedule,
             uncovered=planned.uncovered,
+            cash_year_facts=cash_year_facts,
         )
         result = calculate_period(
             request,
