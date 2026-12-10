@@ -67,10 +67,6 @@
     "notes": [
       {
         "kind": "info",
-        "text": "2026-12-11 same_process review of impiegati apprenticeship role allowances (Art. 92 p. 7-8, CCNL 2010 Artt. 47/50/52 pp. 68/70): production evidence gate rejects same_process in verification.reviews (\"production reviewed by the process that extracted it\"). Recorded as a coverage note pending independent review; see sources and verbatim quotations below. Sources (pdftotext): https://ance.it/wp-content/uploads/archive/37937-Art%20%2092%20Apprendistato-Nota%20a%20verbale.pdf sha256 2c1dd751b7a557e1d9bd1cea08af236bf2d24c51bc8089c698ca27d79e084c29; https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf sha256 ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b; https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf sha256 22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08. Quotes: Art. 92 (2019) p. 7: 'percentuali della retribuzione calcolata su minimo di paga base o stipendio mensile, ex indennità di contingenza, indennità territoriale di settore per gli operai o premio di produzione per gli impiegati, EDR, eventuale elemento variabile della retribuzione'. National role indemnities are outside this list: pay whole (maintainer decision of 2026-12-06, general criterion: worker-favourable reading). CCNL 2010 Art. 47 p. 68: 'Il personale di cui sopra ha diritto ad una indennità speciale nella misura del venticinque per cento dello stipendio minimo mensile, dell’ex indennità di contingenza, del premio di produzione'; Art. 50 p. 70: 'deve essere corrisposta una maggiorazione dell’otto per cento dello stipendio minimo mensile e dell’ex indennità di contingenza'. These specify bases, not an apprentice discount. CCNL 2010 Art. 52 p. 70: 'per lavori in alta montagna e nei cassoni ad aria compressa: lo stesso trattamento economico, in percentuale o in cifra, stabilito per gli operai dai contratti collettivi'; 'per lavori in galleria: una indennità di euro 25,82 mensili'. Neither prescribes an apprentice reduction. Art. 92 (2019) p. 8: 'per i contratti di apprendistato stipulati antecedentemente all’entrata in vigore della presente regolamentazione, resta fermo il trattamento economico per gli apprendisti così come definito dalle tabelle retributive condivise con il Ccnl 18 luglio 2018 e in vigore dal 1° luglio 2018'. See coverage note."
-      },
-      {
-        "kind": "info",
         "text": "ART. 92 SALVAGUARDIA (2019 p. 8): apprenticeships signed before 1 April 2019 retain the pay tables agreed with the 18 July 2018 CCNL (effective 1 July 2018). Rare historical case outside the current percentage track: caller states the applicable 2018 treatment through the closest existing input, an individual pay element (general criterion 2, maintainer decision of 2026-12-06); no automatic reconstruction of historical tables."
       },
       {
@@ -4929,7 +4925,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "0e4e7e474e2be83d66f1d70f9f7e84087ae49075bd9e38a430a7bcac615644df",
+    "source_hash": "d1fe634131f0c0bb83b4d773692e03091182af58cd65ceaf45cc2693b02d9214",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6862,6 +6858,39 @@
         "independence": "separate_session",
         "checked": [
           "apprenticeship"
+        ]
+      },
+      {
+        "id": "2026-12-11-ai-edilizia-ance-impiegati-apprentice-roles-separate-model",
+        "date": "2026-12-11",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Independent download and pdftotext verification of Art. 92 pp. 7-8, 2010 CCNL Arts. 47/50/52 (PDF pp. 68/70), classification caposquadra (PDF p. 103), and 2025 coordinated CCNL PDF pp. 85-88; professionalising apprentice role allowances and pre-2019 safeguard in both ANCE bundles.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/archive/37937-Art%20%2092%20Apprendistato-Nota%20a%20verbale.pdf",
+            "sha256": "2c1dd751b7a557e1d9bd1cea08af236bf2d24c51bc8089c698ca27d79e084c29"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          }
+        ],
+        "findings": [
+          "2019 Art. 92 p. 7 says 'percentuali della retribuzione calcolata su minimo di paga base o stipendio mensile, ex indennità di contingenza, indennità territoriale di settore per gli operai o premio di produzione per gli impiegati, EDR, eventuale elemento variabile della retribuzione'. The enumerated percentage base does not include DIRETTIVO, CASH_HANDLING, GALLERIA, CASSONE_* or CAPOSQUADRA. Paying applicable role allowances whole follows the worker-favourable interpretation; the clause gives a minimum ('non può essere inferiore'), not an explicit general rule for every allowance.",
+          "2010 CCNL Art. 47 PDF p. 68 grants directive personnel an indennità speciale of 25% of minimo, ex contingenza and premio di produzione; Art. 50 PDF p. 70 grants cash handlers 8% of minimo and ex contingenza. Art. 52 PDF p. 70 grants qualifying impiegati in compressed-air caissons the operai treatment and in tunnels EUR 25.82 monthly. The quoted fragments in the prior coverage note are verbatim after rejoining PDF line wraps/hyphenation; none of these provisions imposes an apprentice-specific reduction. Art. 47 also permits deduction from a superminimo fixed for the special duties, and Art. 52 permits absorption into certain pre-existing superminimi: these are distinct from apprenticeship percentage reductions.",
+          "2010 classification PDF p. 103 grants caposquadra a 10% supplement computed on Art. 24(3) elements while assigned; this defines its calculation base, not an apprentice-specific discount. The 2025 coordinated CCNL PDF pp. 85-88 retains the enumerated professionalising percentage base and safeguard.",
+          "2019 Art. 92 p. 8 applies the new rules to contracts signed from 1 April 2019; contracts signed earlier retain the 2018 CCNL pay tables effective 1 July 2018. Both bundles' coverage notes correctly disclose that historical treatment is caller-supplied, not automatically reconstructed. The whole-element decision applies to the current percentage tracks, not a reconstruction of pre-2019 tables."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "apprenticeship",
+          "coverage.notes"
         ]
       }
     ],
