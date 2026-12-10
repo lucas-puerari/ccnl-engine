@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-05-28 |
-| **Last review** | 2026-12-07 |
+| **Last review** | 2026-12-10 |
 | **Latest salary tranche** | 2026-06-01 |
 
 ## Review history
@@ -86,6 +86,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Holidays on a Sunday: artt. 41 and 42 of the verbale of 28 May 2026. | corrected | Operai agricoli: the law's national holidays and 4 November up to 2026, the infrasettimanali added from 1 January 2027 (art. 41); florovivaisti: every listed holiday but the Patrono (art. 42). |
 | 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_seniority. | corrected | The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount). |
 | 2026-12-07 | claude-opus-5-5 (ai) | Minimi di area 2025-2026 against the signed accord of 27 October 2023 and the verbale of 28 May 2026; art. 54-bis start; Allegato 10 apprenticeship; art. 7 EBAN; art. 43 shift premiums; CPL timing and provincial seniority profiles. | corrected | The 2025 minimi (1458.61 / 1330.25 / 991.85; florovivaisti 8.83 / 8.09 / 7.60) match the signed table of the accord of 27 October 2023 (PDF p. 6), the 2026 ones the verbale of 28 May 2026 (PDF p. 52).<br>Art. 54-bis is in force from 1 January 2027: rate 0 before, so the tables cover the whole window.<br>The apprentice stays in the destination area: the file paid an Area1 apprentice two areas below.<br>EBAN 0.30% (OTI, apprentices) and 0.60% (OTD) of the INPS taxable pay is computed, with the 10% solidarity contribution on it.<br>Holiday day hours in regular shifts of the agricoli: 10% (art. 43). |
+| 2026-12-10 | claude-opus-5-5 (ai) | Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed. | corrected | Two texts pointed to the cpl_minimi_timing limitation, resolved on 2026-12-07: the national floor applies from 1 June 2026 everywhere.<br>The florovivaisti sickness transformation called the fixed-term entitlement a limitation; fixed_term_daily_share holds it. |
 
 ## Salary table
 
@@ -372,7 +373,7 @@ Each simplification below is a model limitation of the registry. An open limitat
 ??? note "Coverage notes"
     SALARY MODEL: conglobated retribuzione tabellare minima (paga base + contingenza + EDR merged since 01/01/2009). Contingenza = 0.00 and EDR = 0.00 per ilccnl.it table. Single base_salary per area per period. Source: contratticcnl.it tabelle retributive, confirmed by research from ilccnl.it showing zero contingenza columns.
     
-    RENEWAL: CCNL signed 23/05/2022 (valid 2022-2025), renewed 28/05/2026 (quadriennio 2026-2029, signed verbale). Art. 50: the provincial salari contrattuali in force on 28 May 2026 rise by 3.4% from 2026-06-01 and by 1.7% from 2027-01-01, not compounded; the minimi di area of Allegato n. 1 include both increases (base x 1.051) and apply from 2026-06-01 in the provinces without a CPL (see the cpl_minimi_timing limitation). The file models the minimi di area. No una tantum.
+    RENEWAL: CCNL signed 23/05/2022 (valid 2022-2025), renewed 28/05/2026 (quadriennio 2026-2029, signed verbale). Art. 50: the provincial salari contrattuali in force on 28 May 2026 rise by 3.4% from 2026-06-01 and by 1.7% from 2027-01-01, not compounded; the minimi di area of Allegato n. 1 include both increases (base x 1.051) and apply from 2026-06-01 in every province, the earliest date art. 50 gives (maintainer decision of 2026-12-07, note CPL TIMING). The file models the minimi di area. No una tantum.
     
     LEVELS: Three national professional areas (OTI, Operai a Tempo Indeterminato, national minimums). Area1=Specializzati, Area2=Qualificati, Area3=Comuni. National table sets floor only; provincial contracts (contratti provinciali di lavoro) always exceed these minimums.
     

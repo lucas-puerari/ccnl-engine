@@ -2,11 +2,14 @@
 
 A caller does not need to know a file name: search the bundled contracts by
 name or slug, pick one by slug or CNEL code, list its levels, then pass the
-slug and a level code to :class:`Employment`.
+slug and a level code to :class:`Employment`.  A level that has ceased
+carries its ``valid_until``; ``period=`` lists only the levels a run of that
+competence month accepts.
 """
 
 from ccnl_engine import Employment, PayrollEngine
 from ccnl_engine.catalog import get_ccnl, search_ccnls
+from ccnl_engine.events import PeriodId
 from ccnl_engine.inputs import Permanent
 
 engine = PayrollEngine.bundled()
@@ -24,6 +27,17 @@ print(f"\n{contract.name}: {contract.readiness}")
 
 for level in engine.list_levels(contract.ccnl_id):
     print(level.code, level.description)
+
+# Every level, the ceased ones too (for replaying past periods), each with the
+# first day a run no longer accepts it.  Federdat servizi fiduciari drops F on
+# 1 July 2026: the June list has it, the July list does not.
+fiduciari = "vigilanza-privata-federdat-sf"
+for level in engine.list_levels(fiduciari):
+    print(level.code, level.valid_until)
+june = engine.list_levels(fiduciari, period=PeriodId(2026, 6))
+july = engine.list_levels(fiduciari, period=PeriodId(2026, 7))
+print("June:", [level.code for level in june])
+print("July:", [level.code for level in july])
 
 employment = Employment(
     ccnl_id=contract.ccnl_id,

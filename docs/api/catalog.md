@@ -110,7 +110,10 @@ engine.list_contracts(family="edilizia")  # the five construction CCNLs
 `PeriodFacts.regione` and `PeriodFacts.comune_belfiore`, with their names;
 `ContractSummary.sources` lists the documents a CCNL file cites and
 `ContractSummary.withholding_agent` whether its employer withholds IRPEF;
-`LevelSummary.apprenticeship_tracks` names the tracks that lead to a level.
+`LevelSummary.apprenticeship_tracks` names the tracks that lead to a level
+and `LevelSummary.valid_until` the first day a run no longer accepts it;
+`list_levels(ccnl_id, period=...)` lists the levels a run of that competence
+period accepts.
 
 ::: ccnl_engine.catalog.regions
 
