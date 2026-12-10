@@ -155,15 +155,26 @@ def _codes(result: PeriodResult) -> set[str]:
     return {i.code for i in result.issues}
 
 
-@pytest.mark.parametrize(
-    ("recognized", "asked"), [(True, True), (None, True), (False, False)]
-)
-def test_the_inps_cover_matters_only_for_an_illness_inps_pays(
-    recognized: bool | None, *, asked: bool
+@pytest.mark.parametrize("recognized", [True, None, False])
+def test_the_inps_cover_stays_a_fact_of_a_denied_illness(
+    recognized: bool | None,
 ) -> None:
-    """C3 without a category: the cover question is moot once INPS denies."""
+    """C3 without a category: an unknown cover still sets the employer part."""
     result = _metal(recognized, None)
-    assert ("sickness_inps_cover_unknown" in _codes(result)) is asked
+    assert "sickness_inps_cover_unknown" in _codes(result)
+
+
+@pytest.mark.parametrize(
+    ("category", "integration"),
+    [(None, Decimal("498.06")), (WorkerCategory.OPERAIO, Decimal("249.03"))],
+)
+def test_a_denied_illness_pays_the_target_less_the_inps_band_due(
+    category: WorkerCategory | None, integration: Decimal
+) -> None:
+    """Uncovered: the whole 100% (6/26 days); covered: 100% less the 50%."""
+    sick = _sick(_metal(False, category))
+    assert sick.get("inps", _ZERO) == _ZERO
+    assert sick["intg"] == integration
 
 
 def _cinema(recognized: bool | None) -> PeriodResult:
@@ -187,12 +198,46 @@ def _cinema(recognized: bool | None) -> PeriodResult:
 
 
 @pytest.mark.parametrize(
-    ("recognized", "asked"), [(True, True), (None, True), (False, False)]
+    ("recognized", "paid"), [(True, True), (None, True), (False, False)]
 )
-def test_the_contributions_matter_only_for_an_illness_inps_pays(
-    recognized: bool | None, *, asked: bool
+def test_the_contributions_stay_a_fact_of_a_denied_illness(
+    recognized: bool | None, *, paid: bool
 ) -> None:
-    """Spettacolo: the 40 daily contributions are moot once INPS denies."""
+    """Spettacolo: the 40 daily contributions still set the employer part."""
     result = _cinema(recognized)
-    assert ("sickness_daily_contributions_unknown" in _codes(result)) is asked
-    assert (_total(result, "sickness_inps_item") > _ZERO) is asked
+    assert "sickness_daily_contributions_unknown" in _codes(result)
+    assert (_total(result, "sickness_inps_item") > _ZERO) is paid
+
+
+def _edilizia(recognized: bool | None) -> dict[str, Decimal]:
+    episode = SicknessEpisode(
+        "E", date(2026, 3, 2), date(2026, 3, 8), inps_recognized=recognized
+    )
+    return _sick(
+        calculate_period(
+            PeriodCalculationRequest(
+                employer=EmployerProfile(headcount=Headcount(50)),
+                period_id=PeriodId(year=2026, month=3),
+                payment_date=date(2026, 3, 27),
+                ccnl_id="edilizia-ance",
+                level_code="1",
+                seniority=new_hire(),
+                opening_state=PeriodState.zero(),
+                events=(episode,),
+                category=WorkerCategory.OPERAIO,
+            ),
+            repo=bundled_repository(),
+            resolver=bundled_policies(),
+        )
+    )
+
+
+def test_edilizia_hourly_bands_need_the_inps_indemnity() -> None:
+    """The ANCE day bands require INPS: denied, only the carenza is paid."""
+    recognised, denied = _edilizia(True), _edilizia(False)
+    assert recognised["intg"] > _ZERO
+    assert recognised["inps"] > _ZERO
+    assert denied.get("intg", _ZERO) == _ZERO
+    assert denied.get("inps", _ZERO) == _ZERO
+    assert denied["crnz"] == recognised["crnz"] > _ZERO
+    assert _edilizia(None) == recognised

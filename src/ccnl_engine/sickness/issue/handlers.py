@@ -101,8 +101,8 @@ def episode_issues(
 
     Returns:
         An incomplete issue for a missing rule; a provisional one for days
-        past the comporto, for an unknown INPS cover of an illness INPS has
-        not denied, and the issues of a treatment over several episodes.
+        past the comporto and when INPS cover is unknown for indemnified days,
+        and the issues of a treatment counted over several episodes.
     """
     if pay is None:
         return (_missing(episode, terms),)
@@ -112,7 +112,6 @@ def episode_issues(
     ]
     rules = terms.rules
     kinds = {segment.kind for segment in pay.segments}
-    insured = episode.inps_recognized is not False and SickDayKind.INDEMNIFIED in kinds
     if SickDayKind.BEYOND_COMPORTO in kinds:
         issues.append(
             _issue(
@@ -130,7 +129,7 @@ def episode_issues(
         rules is not None
         and rules.inps_cover is None
         and any(rules.inps.band_rate(s.first_index) for s in pay.segments)
-        and insured
+        and SickDayKind.INDEMNIFIED in kinds
     ):
         issues.append(
             _issue(
@@ -151,7 +150,7 @@ def episode_issues(
         rules is not None
         and rules.inps.min_daily_contributions is not None
         and episode.daily_contributions is None
-        and insured
+        and SickDayKind.INDEMNIFIED in kinds
     ):
         issues.append(
             _issue(
