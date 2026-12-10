@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-07-17 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-12-10 |
 | **Latest salary tranche** | 2026-08-01 |
 
 ## Review history
@@ -65,6 +65,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 13 monthly pays. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base.<br>Left out: bands[0:night]: the bundle already has a night band; bands[1:holiday]: the bundle already has a holiday band; bands[2:sunday]: the bundle already has a sunday band; bands[3:rest_day]: the bundle already has a rest_day band; bands[4:night_holiday]: the bundle already has a night_holiday band; bands[5:night_holiday_compensatory_rest]: the bundle already has a night_holiday_compensatory_rest band; bands[6:night_shift]: more night_shift bands the engine cannot tell apart; bands[7:night_shift]: more night_shift bands the engine cannot tell apart. |
 | 2026-11-28 | claude-opus-5-5 (ai) | CCNL Calzaturiero, text of 17 July 2024 (text layer, by sha256): arts. 22 C, 23, 29, 30, 34, 43, 44, 47, 83, 93, 103 and Protocollo n. 4. | corrected | Apprentice periods 11/11/14 (levels 6-8) and 12/12/12 (levels 2-5), not 10/10/16 and 11/11/14; added the 70/80/90% tracks of the Objective 1 areas.<br>Replaced the unsourced overtime rates (15%, 30%, 30%) with art. 34: 24% to 40 hours, 27% past them, night 45%, holiday 50%, night holiday 60%, 6x6 hours 37-40 plain; part-time supplementary 24%.<br>Night 35%, shift 1.05%, night shift 30% and 38% in the 6x6 schedule (role turni_6x6), ordinary hours in the monthly pay; divisors 173 and 156 for the 40 and 36-hour weeks.<br>The tredicesima accrues by the hours worked; art. 47 sets refunds only, no travel allowance. |
+| 2026-12-10 | gpt-6 (ai) | Art. 86 of CNEL 1299 p. 143 and art. 58 B of CNEL 194333 pp. 16-17: worker sickness pay and certified disability. | corrected | Operai: 50% for days 1-3, 90% for days 4-16, 100% from day one if the episode exceeds 16 days; otherwise 100% from day 17.<br>The renewal states 60 extra days but explicitly calls the extended 394-day limit 455 days, not 454; use 455. |
 
 ## Salary table
 

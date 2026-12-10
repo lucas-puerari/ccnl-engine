@@ -1961,7 +1961,7 @@
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/News/news/9409/calzaturieri-industria-e-minimi-retributivi",
     "verification_status": "unverified",
-    "source_hash": "5bee3d521ef18d15642df6b3b7ea3e5a58217e232d4f3d72943b3fecbc97f756",
+    "source_hash": "331d8555be60cdf4c7550c80467af6c4021cbcea115a5cb49d9a21d8ca8bdea4",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2798,6 +2798,65 @@
         }
       }
     },
+    "sickness_rules_by_category": {
+      "operaio": {
+        "carenza_integration_rate": "0.5",
+        "full_pay_integration_rate": "1",
+        "max_duration_days": 394,
+        "disabled_comporto_days": 455,
+        "full_from_first_day_over": 16,
+        "full_from_first_day_until": 180,
+        "net_basis": true,
+        "day_bands": [
+          {
+            "day_from": 4,
+            "day_until": 17,
+            "integration_rate": "0.9",
+            "gross_basis": true
+          },
+          {
+            "day_from": 181,
+            "integration_rate": "0.5",
+            "gross_basis": true
+          }
+        ],
+        "comporto_windows": [
+          {
+            "seniority_months_from": 0,
+            "window_months": 30,
+            "window_days": 909,
+            "comporto_days": 394,
+            "hospital_excluded": true
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-1299",
+              "title": "CCNL calzature 2013",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1299",
+              "sha256": "34a2a31497f4cde98736db61fc632b3a62d886934a52fd95edcbfa602734d7a9"
+            },
+            "page": "PDF p. 143 (printed p. 130)",
+            "section": "Art. 86; 2024 renewal art. 58 B, PDF pp. 16-17",
+            "quote": "dal 1° al 3° giorno\n² il 50% della retribuzione normale di fatto;\ndal 4° al 16° giorno\n² il 90% della retribuzione normale di fatto;\ndal 17° al 180° giorno\n² il 100% della retribuzione netta di fatto.\nCon il trattamento di cui sopra relativo al 100% si intende assicurare il percepimento\ndella retribuzione che il lavoratore avrebbe conseguito nel caso in cui fosse stato\npresente al lavoro.\nPer malattie di durata superiore ai 16 giorni, il 100% della retribuzione normale di\nfatto netta verrà corrisposto a decorrere dal primo giorno di malattia.\nAll'operaio ammalato ove venisse a cessare il trattamento economico a carico\ndell'I.N.P.S. l'azienda riconoscerà un'indennità pari al 50% della retribuzione normale\ndi fatto per il periodo di malattia eccedente il 6° mese compiuto e fino a termine della\nconservazione del posto di lavoro."
+          },
+          "transformation": "Days 1-3 pay 50%, days 4-16 pay 90%, days 17-180 reach full net pay. An illness over 16 days reaches full net pay retroactively from day one. After month six, the employer pays 50% when INPS ceases payment. The 2024 renewal (https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194333, sha256 b9fd63ceec2324fdcf4b96702f89ab5ce1b31df489027e81b81caca4c4132866, PDF p. 17) says: 'Il periodo di conservazione del posto di 13 mesi è pari a 394 giorni di calendario, incrementato di ulteriori due mesi, pari a 455 giorni di calendario per i lavoratori con disabilità certificata ex l. 68/99.' PDF p. 16 also increases the term by 60 days, although 394 + 60 = 454. Follow the expressly printed 455-day total.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6",
+            "extraction_timestamp": "2026-12-10T00:00:00Z",
+            "effective_from": "2024-01-01",
+            "verification_status": "verified",
+            "verified_by": "ai",
+            "verified_at": "2026-12-10T00:00:00Z",
+            "review_id": "2026-12-10-ai-calzaturiero-short-sickness"
+          }
+        }
+      }
+    },
     "sickness_rules": {
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
@@ -3118,6 +3177,32 @@
           "work_rules.time_supplements",
           "work_rules.capability_basis",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-calzaturiero-short-sickness",
+        "date": "2026-12-10",
+        "reviewer": "gpt-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 86 of CNEL 1299 p. 143 and art. 58 B of CNEL 194333 pp. 16-17: worker sickness pay and certified disability.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1299",
+            "sha256": "34a2a31497f4cde98736db61fc632b3a62d886934a52fd95edcbfa602734d7a9"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194333",
+            "sha256": "b9fd63ceec2324fdcf4b96702f89ab5ce1b31df489027e81b81caca4c4132866"
+          }
+        ],
+        "findings": [
+          "Operai: 50% for days 1-3, 90% for days 4-16, 100% from day one if the episode exceeds 16 days; otherwise 100% from day 17.",
+          "The renewal states 60 extra days but explicitly calls the extended 394-day limit 455 days, not 454; use 455."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules_by_category.operaio"
         ]
       }
     ]
