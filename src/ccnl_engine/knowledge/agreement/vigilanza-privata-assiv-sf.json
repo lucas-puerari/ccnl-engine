@@ -1788,7 +1788,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2024/07/Tabelle-CCNL-16.2.2024_firmato-2023-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "38ab301e922a717bb74614743fe033a12348c4bfc582b9d8d15542581680d84c",
+    "source_hash": "59320c0b745701a4e6591135a1eff5ac897e3f714b9e175aa96fc46053e4b11a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2980,6 +2980,10 @@
           {
             "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Accordo_Integrativo_Vigilanza_Privata_e_Servizi_di_Sicurezza_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
             "sha256": "fd68b1595ce13a6013a9d37035311d2466d681eab93c85659ff3e9e0061ab14c"
+          },
+          {
+            "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/CCNL_Vigilanza_Privata_e_Servizi_Fiduciari_Filcams_Fisascat_2013-2015.pdf",
+            "sha256": "dfdf700d1b2f68b4babcd77b82fa93959302dd4dba67b8cdcf5ec860621ea5e6"
           }
         ],
         "findings": [
@@ -2988,7 +2992,8 @@
           "Sickness: art. 30 applies art. 125, which keeps art. 124: 100% of the net pay from day 1 for 180 days; the file had 75% from a FEDERDAT document.",
           "Art. 11: the sixth-day 10% added as SF_SESTO_GIORNO; Titolo III: supplementary hours of part-time at 38% added as OT_SUPPLEMENTARE_PT.",
           "Art. 14: the rest-day 10%/15% of the daily quota is not modelled (per day, on a base the bands cannot express): coverage note.",
-          "Apprenticeship: the HV17 annex of arts. 35-51 was not found; the note now says the 100% rests on the maintainer decision alone."
+          "Apprenticeship: the HV17 annex of arts. 35-51 was not found; the note now says the 100% rests on the maintainer decision alone.",
+          "The official UNIV text that includes the agreement of 28 February 2014 (OCR of PDF pp. 80, 101-110) has the same wording of arts. 124-125, SF arts. 10, 11, 19 and the 38% of Titolo III."
         ],
         "independence": "same_process",
         "checked": [

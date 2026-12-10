@@ -412,13 +412,18 @@
           {
             "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Accordo_Integrativo_Vigilanza_Privata_e_Servizi_di_Sicurezza_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
             "sha256": "fd68b1595ce13a6013a9d37035311d2466d681eab93c85659ff3e9e0061ab14c"
+          },
+          {
+            "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/CCNL_Vigilanza_Privata_e_Servizi_Fiduciari_Filcams_Fisascat_2013-2015.pdf",
+            "sha256": "dfdf700d1b2f68b4babcd77b82fa93959302dd4dba67b8cdcf5ec860621ea5e6"
           }
         ],
         "findings": [
           "Leave: art. 85, 25/23/22 days by rota (5+1, 6+1+1, 5+2); the file had 26 days cited to a page of another CCNL.",
           "Absences: art. 115, the daily quota over 26 (unchanged value, re-sourced).",
           "Sickness: art. 124, 100% of the net pay from day 1 for 180 days; the file had 75% cited to a page of another CCNL.",
-          "Apprenticeship: the art. 86 quoted was of another CCNL; the HV17 annex was not found; the 100% is kept as a declared residual (assumed)."
+          "Apprenticeship: the art. 86 quoted was of another CCNL; the HV17 annex was not found; the 100% is kept as a declared residual (assumed).",
+          "The official UNIV text that includes the agreement of 28 February 2014 (OCR of PDF pp. 60, 80) has the same wording of the ferie by rota and of arts. 124-125."
         ],
         "independence": "same_process",
         "checked": [
@@ -2138,7 +2143,7 @@
     "effective_until": null,
     "source": "https://lavoro.gov.it/temi-e-priorita-rapporti-di-lavoro-e-relazioni-industriali/focus/decreto-direttoriale-n.-50-dell8",
     "verification_status": "unverified",
-    "source_hash": "8dd831774deb06751c0b7f580861eec79d2411584cef56f9d471fcba55bfc492",
+    "source_hash": "b152806b4c9f57b87a84fa37770759b5b21512e8f4a928e1a8fb09002ad79cc0",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
