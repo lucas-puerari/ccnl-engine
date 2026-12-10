@@ -2167,7 +2167,7 @@
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=13",
     "verification_status": "unverified",
     "published_at": "2026-09-11",
-    "source_hash": "398b94e67bef19beba209675828bcd3fef828f713ebf6fd7a5adbdfc305846a2",
+    "source_hash": "85bd1edd93791be23f6c4ac43f515fb9eb7ca57c7640ae6dcccd5864c4750c05",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
@@ -2309,23 +2309,30 @@
           "applies_to_kinds": [
             "holiday"
           ],
-          "hour_threshold_per_week": 40,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-cusi-sport-2024",
                 "title": "CCNL Impianti e Attività Sportive 2024–2026 (CUSI)",
                 "kind": "altro",
-                "url": "https://www.cusi.it/wp-content/uploads/2024/02/CCNL-Sport-2024-2026.pdf"
+                "url": "https://www.cusi.it/wp-content/uploads/2024/02/CCNL-Sport-2024-2026.pdf",
+                "sha256": "aa156c97c7ab6cb27632cec71025d6bedb6fb7bc015799881379c1c9abff4bca"
               },
-              "section": "Art. 83 — straordinario festivo diurno: 30%."
+              "page": "76",
+              "section": "Art. 83 - Maggiorazione lavoro straordinario",
+              "quote": "Salvo quanto disposto dal successivo art. 84, le ore straordinarie di lavoro prestato nei giorni festivi verranno retribuite con la quota oraria della retribuzione di fatto di cui all'art. 117, e con la maggiorazione del 30% sulla quota oraria della normale retribuzione di cui all'art. 116, con esclusione della lettera b)."
             },
+            "transformation": "30% on every overtime hour worked on a holiday. Art. 83 ties only the weekday 15% and 20% to the 41st-48th and later weekly hours; the holiday and night paragraphs carry no weekly-hour condition. Which hours are straordinario ('quelle eccedenti l'orario normale di lavoro previsto dall'art. 64') is the caller's qualification of the event, so the band has no weekly threshold and pays every overtime hour of its kind whatever the hours worked before it in the week (the earlier threshold of 40 left the hours of a short week without a band).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-11T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-10T18:37:07Z",
+              "effective_from": "2024-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-10T18:37:07Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-10-ai-impianti-sportivi-sport-holiday-night-overtime"
             }
           }
         },
@@ -2342,26 +2349,33 @@
               }
             ]
           },
-          "hour_threshold_per_week": 40,
           "applies_to_kinds": [
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-cusi-sport-2024",
                 "title": "CCNL Impianti e Attività Sportive 2024–2026 (CUSI)",
                 "kind": "altro",
-                "url": "https://www.cusi.it/wp-content/uploads/2024/02/CCNL-Sport-2024-2026.pdf"
+                "url": "https://www.cusi.it/wp-content/uploads/2024/02/CCNL-Sport-2024-2026.pdf",
+                "sha256": "aa156c97c7ab6cb27632cec71025d6bedb6fb7bc015799881379c1c9abff4bca"
               },
-              "section": "Art. 83 — straordinario notturno (23:00-06:00): 50%."
+              "page": "76",
+              "section": "Art. 83 - Maggiorazione lavoro straordinario",
+              "quote": "Le ore straordinarie di lavoro prestate per la notte - intendendosi per tali quelle effettuate dalle ore 23:00 alle 6:00 del mattino, sempre che non si tratti di turni regolari di servizio - verranno retribuite con la quota della retribuzione di fatto di cui all'art. 117, e con la maggiorazione del 50% sulla quota oraria della normale retribuzione di cui all'art. 116, con esclusione della lettera b). Le varie maggiorazioni previste dal presente articolo non sono cumulabili tra loro."
             },
+            "transformation": "50% on every overtime hour worked between 23:00 and 6:00, not cumulated with the other rates of art. 83. Art. 83 ties only the weekday 15% and 20% to the 41st-48th and later weekly hours; the holiday and night paragraphs carry no weekly-hour condition. Which hours are straordinario ('quelle eccedenti l'orario normale di lavoro previsto dall'art. 64') is the caller's qualification of the event, so the band has no weekly threshold and pays every overtime hour of its kind whatever the hours worked before it in the week (the earlier threshold of 40 left the hours of a short week without a band).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-11T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2024-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-10T18:37:07Z",
+              "effective_from": "2024-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-10T18:37:07Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-10-ai-impianti-sportivi-sport-holiday-night-overtime"
             }
           }
         }
@@ -3601,6 +3615,30 @@
         "independence": "same_process",
         "checked": [
           "work_rules.time_supplements.overtime_bands"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-impianti-sportivi-sport-holiday-night-overtime",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 83 (PDF p. 76) of the CCNL of 12 January 2024: the holiday and night overtime bands against the weekly hours.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands[OT_FESTIVO]",
+          "work_rules.time_supplements.overtime_bands[OT_NOTTURNO]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.cusi.it/wp-content/uploads/2024/02/CCNL-Sport-2024-2026.pdf",
+            "sha256": "aa156c97c7ab6cb27632cec71025d6bedb6fb7bc015799881379c1c9abff4bca"
+          }
+        ],
+        "findings": [
+          "OT_FESTIVO (30%) and OT_NOTTURNO (50%) carried hour_threshold_per_week 40, so a holiday or night overtime hour with fewer than 40 hours before it in the week had no band and was blocked, and one without the weekly hours stated too. Art. 83 ties only the weekday 15% and 20% to the weekly hours; the holiday and night paragraphs carry no such condition. Threshold removed; rates unchanged.",
+          "The provenance of both bands (manual, unverified, no quote) now quotes p. 76, text layer checked against the file.",
+          "Not changed: the night paragraph excludes 'turni regolari di servizio'; the band does not tell shift workers apart."
         ]
       }
     ]

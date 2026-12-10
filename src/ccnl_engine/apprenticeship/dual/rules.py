@@ -1,8 +1,9 @@
 """Monthly pay of a first- or third-level apprentice.
 
 Each pay element of the level the hours are paid at is weighed by the
-hours of the month: the school hours are unpaid, the training at the
-employer takes the training share, the work the rate of the period.
+hours of the month (:mod:`~ccnl_engine.apprenticeship.dual.share`): the
+school hours are unpaid, the training at the employer takes the training
+share, the work the rate of the period.
 """
 
 from __future__ import annotations
@@ -12,6 +13,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.apprenticeship.dual.held import held
 from ccnl_engine.apprenticeship.dual.models import BASE, SENIORITY
+from ccnl_engine.apprenticeship.dual.share import weighed, weighed_allowance
 from ccnl_engine.compensation.element.rules import _level_chain
 from ccnl_engine.compensation.ladder.rules import level_below
 from ccnl_engine.errors import (
@@ -19,17 +21,15 @@ from ccnl_engine.errors import (
     MissingRequiredFactError,
     OutOfScopeError,
 )
-from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from datetime import date
-    from decimal import Decimal
 
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.apprenticeship.dual.models import DualPeriod, DualTrack
     from ccnl_engine.compensation.element.types import MonthlyPayChain
     from ccnl_engine.compensation.models import Level
-    from ccnl_engine.employment.apprentice.inputs import Apprentice, DualHours
+    from ccnl_engine.employment.apprentice.inputs import Apprentice
     from ccnl_engine.employment.category.models import WorkerCategory
 
 __all__ = ["dual_chain"]
@@ -219,28 +219,6 @@ def _period(track: DualTrack, apprentice: Apprentice, ccnl: CCNL) -> DualPeriod:
     )
 
 
-def _weighed(
-    value: Decimal,
-    code: str,
-    track: DualTrack,
-    period: DualPeriod,
-    hours: DualHours,
-) -> Decimal:
-    """Return the monthly ``value`` of element ``code`` for the hours.
-
-    Returns:
-        ``value`` times the paid share of the hours, rounded to the cent.
-    """
-    work = track.work_elements
-    work_rate = period.work_rate if work is None or code in work else 0
-    training = track.company_training_elements
-    paid = training is None or code in training
-    on = work_rate if track.company_training_on == "work" else 1
-    training_rate = track.company_training_rate * on if paid else 0
-    share = hours.work * work_rate + hours.company_training * training_rate
-    return money(value * share / hours.total)
-
-
 def dual_chain(
     ccnl: CCNL,
     level: Level,
@@ -256,7 +234,8 @@ def dual_chain(
 
     Returns:
         The chain of the level the period pays at, each element weighed
-        by the hours of :attr:`Apprentice.hours`.
+        by the hours of :attr:`Apprentice.hours`: a monthly amount, or the
+        rate of an element quoted per hour.
 
     Raises:
         MissingRequiredFactError: When the hours, or a fact the period
@@ -290,9 +269,9 @@ def dual_chain(
     )
     return replace(
         chain,
-        base=_weighed(chain.base, BASE, track, period, hours),
-        seniority=_weighed(chain.seniority, SENIORITY, track, period, hours),
+        base=weighed(chain.base, BASE, track, period, hours),
+        seniority=weighed(chain.seniority, SENIORITY, track, period, hours),
         allowances=tuple(
-            (a, _weighed(v, a.code, track, period, hours)) for a, v in chain.allowances
+            weighed_allowance(a, v, track, period, hours) for a, v in chain.allowances
         ),
     )

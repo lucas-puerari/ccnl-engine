@@ -303,6 +303,15 @@ class SicknessRules(BaseModel):
         daily_share_annual_max_days: Maximum paid days across episodes per year.
         daily_share_reference_month: Month whose first day's wage applies.
         fixed_term_daily_share: The share of a fixed-term worker, if any.
+        reference_wage_base: The rates are shares of the contractual daily
+            wage of the episode (``contractual_daily_wage_by_year``) on the
+            days INPS pays, not of the pay quota: the employer pays the
+            target less the INPS share (Cooperative agricole art. 63: "un
+            trattamento minimo nella misura dell'80%").
+        extra_legem_fund: A cassa extra legem pays the integration to the
+            workers of a member employer
+            (``EmployerProfile.extra_legem_fund_member``), the employer
+            otherwise (Cooperative agricole art. 12 c)).
         permanent_only: As a rule of a worker category, it covers only the
             permanent contracts (Tabacco art. 34: "l'impiegato con rapporto
             a tempo indeterminato"); the others keep the general rule.
@@ -352,6 +361,8 @@ class SicknessRules(BaseModel):
     daily_share_annual_max_days: int | None = Field(default=None, ge=1)
     daily_share_reference_month: int | None = Field(default=None, ge=1, le=12)
     fixed_term_daily_share: FixedTermDailyShare | None = None
+    reference_wage_base: bool = False
+    extra_legem_fund: bool = False
     inps_regime: str | None = None
     daily_divisor_method: DailyDivisorMethod | None = None
     holiday: SicknessHoliday | None = None

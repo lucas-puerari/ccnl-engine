@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-07-09 |
-| **Last review** | 2026-11-16 |
+| **Last review** | 2026-12-10 |
 | **Latest salary tranche** | 2026-12-01 |
 
 ## Review history
@@ -67,6 +67,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent). | corrected | Applied: work_rules.sunday_holidays. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Arts. 104, 105, 111 and 82 of the CCNL of 4 May 2023 (CNEL 167336) and arts. 100, 121 of the renewal of 9 July 2026 (CNEL 245848), read from the OCR of the scans by sha256. | corrected | Extended the Sunday and holiday bands to June 2023; added the daily night allowance by service and the travel share. |
 | 2026-11-16 | claude-opus-5-5 (ai) | The clause on the fraction of a month of the extra-month ratei, located in the cited file by sha256. | corrected | Sourced: parameters.accrual_rule. |
+| 2026-12-10 | claude-opus-5-5 (ai) | Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed. | corrected | The sickness transformation called the 240-day comporto of art. 105 unmodelled; comporto_calendar_year with max_duration_days 240 holds it. The 300 days of one illness stay unmodelled. |
 
 ## Salary table
 
