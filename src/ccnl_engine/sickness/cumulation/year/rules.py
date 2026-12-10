@@ -113,7 +113,7 @@ class YearTreatment:
             capped exclusions leave out.
         """
         episodes = (*self.earlier, self.episode)
-        first = window.first_day(day, [e.started_on for e in episodes])
+        first = window.first_day(day, [(e.started_on, e.ended_on) for e in episodes])
         days = self.days_from(first, day)
         if window.hospital_excluded:
             days -= sum(hospital_days(e, first, day) for e in episodes)

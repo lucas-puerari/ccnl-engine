@@ -84,6 +84,21 @@ def test_ortofrutticoli_opens_a_new_year_after_the_first_ends() -> None:
     assert _beyond("ortofrutticoli-agrumari", episode, 181, earlier)
 
 
+@pytest.mark.parametrize(("nth", "beyond"), [(31, True), (32, False), (60, False)])
+def test_ortofrutticoli_an_illness_over_the_end_of_the_year(
+    nth: int, *, beyond: bool
+) -> None:
+    """150 days from 1 January 2025, then 60 from 1 December 2025.
+
+    Day 31 (31 December) is the 181st of the year from 1 January 2025; on 1
+    January 2026 a new year opens with the illness running: day 32 counts 1.
+    """
+    earlier = _episode("a", date(2025, 1, 1), 150)
+    episode = _episode("b", date(2025, 12, 1), 60)
+
+    assert _beyond("ortofrutticoli-agrumari", episode, nth, earlier) is beyond
+
+
 @pytest.mark.parametrize(
     ("stays", "nth", "beyond"),
     [

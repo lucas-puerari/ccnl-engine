@@ -1666,7 +1666,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/ortofrutticoli-agrumari",
       "ruleset_version": "2024.1",
-      "source_hash": "c8f6d139f1ef90d5c8d71870d818231acf25073980453459453b7706d1a5b96f",
+      "source_hash": "32db4c4d6aaade51a4d44bc0e8dbe3970fb3126ffa28e29528580f6a11daaeeb",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/ortofrutticoli-agrumari.json.gz"
