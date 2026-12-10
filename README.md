@@ -9,19 +9,36 @@
 The open, auditable second opinion for Italian payroll. A Python engine
 that computes gross, net and employer cost according to the CCNL from
 versioned rules with cited sources, for payroll and HR teams that want to
-verify and explain a payslip. Every result says whether its amounts can be
-paid as they are.
+verify and explain a payslip. Every result reports `is_payable`: whether
+the checks of the engine's mode found anything that blocks its amounts
+([what it means](#what-is_payable-means)).
 
 > **Alpha.** The API can change between minor versions: pin a version and
 > read the [release notes](https://github.com/lucas-puerari/ccnl-engine/releases). No support, service level or warranty
 > ([policy](https://lucas-puerari.github.io/ccnl-engine/docs/trust/data-operations/#versioning-and-support)).
-> Most bundled CCNLs are extracted and not yet reviewed: use the amounts for
-> simulation unless a result says `is_payable`.
+> Most bundled CCNLs are extracted and not yet reviewed, and no total but
+> the base salary has been matched against a payroll provider yet:
+> `is_payable` is the outcome of the engine's own checks, not a validation
+> of the amounts.
 
 ## Installation
 
+The latest release on PyPI is 0.5.1:
+
 ```bash
-pip install ccnl-engine
+pip install "ccnl-engine==0.5.1"
+```
+
+0.5.1 predates the API on this page (`PayrollEngine`, `is_payable`,
+`blockers`, the modes): its own quickstart is on
+[PyPI](https://pypi.org/project/ccnl-engine/0.5.1/). This README, the
+[documentation](https://lucas-puerari.github.io/ccnl-engine/docs/) and the
+[demo](https://lucas-puerari.github.io/ccnl-engine/demo/) follow `main`,
+which is not released yet. To run the example below, install `main` from
+source, pinned to a commit for anything you keep:
+
+```bash
+pip install "ccnl-engine @ git+https://github.com/lucas-puerari/ccnl-engine@main"
 ```
 
 Python 3.12 or later. No other service is needed: the CCNL data ship with the
@@ -34,7 +51,7 @@ from ccnl_engine import CompetenceYearPlan, EmployerProfile, Employment, Headcou
 from ccnl_engine.catalog import search_ccnls
 from ccnl_engine.inputs import Permanent
 
-engine = PayrollEngine.bundled()
+engine = PayrollEngine.bundled()  # mode="simulation", the default
 
 # Find the CCNL and its levels: no file name to know in advance.
 (contract,) = search_ccnls("terziario, distribuzione")
@@ -55,9 +72,46 @@ for blocker in year.blockers[:3]:
     print(blocker.code.value, blocker.feature, blocker.detail)
 ```
 
-This example runs in CI. More in
+Every pull request and every release run this example against the wheel
+they build, checking the contract, the totals, `is_payable` and the
+blockers. More in
 [Getting started](https://lucas-puerari.github.io/ccnl-engine/docs/getting-started/)
 and the [examples](https://lucas-puerari.github.io/ccnl-engine/docs/examples/).
+
+## What `is_payable` means
+
+`is_payable` is `True` when the checks of the engine's mode find no
+blocker; `blockers` lists every reason they found, and
+`is_net_pay_payable` and `is_employer_cost_complete` narrow the answer to
+one total. It says what the engine checked, not that a payroll provider
+agrees with the amounts.
+
+- **`simulation`, the default** of `PayrollEngine.bundled()`: the readiness
+  of the CCNL ruleset is reported in `result.rulesets`, not enforced. A run
+  on an `exploratory` CCNL with every fact stated can return
+  `is_payable=True`.
+- **`operational`**, `PayrollEngine.bundled(mode="operational")`: the same
+  amounts, plus a `ruleset_not_production` blocker unless the CCNL ruleset
+  is `production` with `verified` confidence and its next review date
+  (`review_due`) is not before the payment date of the run. Only the CCNL
+  ruleset carries a readiness tier today: tax, INPS and surtax rulesets
+  never raise this blocker. See
+  [Readiness](https://lucas-puerari.github.io/ccnl-engine/docs/trust/readiness/#simulation-and-operational-modes).
+- **Two defaults still choose the calculation branch without a blocker**:
+  `Employment.employment_period` (a full month and full ratei, even for a
+  hire or a termination within the month) and `Employment.weekly_hours`
+  (full time). State both.
+- **External validation is partial.** The base salary is the only total
+  matched against a provider output (a real payslip or an official worked
+  example), and only for the CCNLs the
+  [validation matrix](https://lucas-puerari.github.io/ccnl-engine/docs/trust/validation-matrix/)
+  lists. Gross, contributions, tax, net, TFR and employer cost are checked
+  against hand recomputations from the same sources. The input packets of
+  the `production` CCNLs, ready for a payroll provider, are still
+  `engine_provisional`: they pin what the engine computes today and
+  validate nothing until a provider computes them
+  ([pilot packets](https://lucas-puerari.github.io/ccnl-engine/docs/trust/validation-packet/#the-packets-of-the-production-ccnls)).
+  The reviews of the bundle are AI reviews.
 
 ## What it does
 
@@ -69,8 +123,8 @@ and the [examples](https://lucas-puerari.github.io/ccnl-engine/docs/examples/).
 - Single runs, competence years and tax years, with the state carried between
   them and the conguaglio.
 - Work events: overtime, night and holiday work, absences, sickness, bonuses.
-- An answer on every result: `is_payable`, the `blockers` and the decisions
-  taken, each traced to a ruleset version and a source.
+- On every result: `is_payable` under the chosen mode, the `blockers` and
+  the decisions taken, each traced to a ruleset version and a source.
 
 ## What it does not do
 
@@ -87,7 +141,8 @@ and the [examples](https://lucas-puerari.github.io/ccnl-engine/docs/examples/).
   [capability matrix](https://lucas-puerari.github.io/ccnl-engine/docs/contracts/capability-matrix/)
   lists every gap.
 - It does not guess facts: an unstated fact that changes an amount blocks
-  payment instead of taking a default.
+  payment instead of taking a default, except the employment dates and the
+  weekly hours ([above](#what-is_payable-means)).
 
 ## Links
 
