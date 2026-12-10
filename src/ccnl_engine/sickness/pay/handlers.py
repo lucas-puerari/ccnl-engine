@@ -287,7 +287,7 @@ def episode_pay(
             quota.divisor,
             excluded=excluded,
         )
-        paid = with_daily_share(paid, segment, episode, excluded=excluded)
+        paid = with_daily_share(paid, segment, episode, terms, excluded=excluded)
         inps, integration, carenza = (
             inps + paid[0],
             integration + paid[1],

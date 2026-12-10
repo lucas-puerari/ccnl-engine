@@ -4085,7 +4085,7 @@
           "section": "Allegato 11, table 'Paga base dal 01/04/2023', row I categoria (operatori di vendita)",
           "quote": "I categoria € 1059,56 - € 530,04 € 1589,60"
         },
-        "transformation": "The operatori di vendita of I and II categoria (protocollo aggiuntivo art. 1: the impiegato di concetto who travels to deal with customers, the impiegato d'ordine who places the goods) are paid by their own rows of the tables, on a career ladder of their own (ladder operatori_vendita), not on the ordinary levels. base_salary is the paga base column; the 'Contingenza + EDR' column is the CONTINGENZA allowance; 'Altri elementi' is '-'. Commission pay, the guarantee of commission-paid staff and the travel reimbursements of the protocol are not modelled.",
+        "transformation": "The operatori di vendita of I and II categoria (protocollo aggiuntivo art. 1: the impiegato di concetto who travels to deal with customers, the impiegato d'ordine who places the goods) are paid by their own rows of the tables, on a career ladder of their own (ladder operatori_vendita), not on the ordinary levels. base_salary is the paga base column; the 'Contingenza + EDR' column is the CONTINGENZA allowance; 'Altri elementi' is '-'. Their commissions are BonusEvent of kind 'commission', topped up to the art. 201 minimum (work_rules.commission_guarantee, PeriodFacts.commission_fixed_part); the travel reimbursements of the protocol are not modelled.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -4391,7 +4391,7 @@
           "section": "Allegato 11, table 'Paga base dal 01/04/2023', row II categoria (operatori di vendita)",
           "quote": "II categoria € 887,96 - € 526,11 € 1414,07"
         },
-        "transformation": "The operatori di vendita of I and II categoria (protocollo aggiuntivo art. 1: the impiegato di concetto who travels to deal with customers, the impiegato d'ordine who places the goods) are paid by their own rows of the tables, on a career ladder of their own (ladder operatori_vendita), not on the ordinary levels. base_salary is the paga base column; the 'Contingenza + EDR' column is the CONTINGENZA allowance; 'Altri elementi' is '-'. Commission pay, the guarantee of commission-paid staff and the travel reimbursements of the protocol are not modelled.",
+        "transformation": "The operatori di vendita of I and II categoria (protocollo aggiuntivo art. 1: the impiegato di concetto who travels to deal with customers, the impiegato d'ordine who places the goods) are paid by their own rows of the tables, on a career ladder of their own (ladder operatori_vendita), not on the ordinary levels. base_salary is the paga base column; the 'Contingenza + EDR' column is the CONTINGENZA allowance; 'Altri elementi' is '-'. Their commissions are BonusEvent of kind 'commission', topped up to the art. 201 minimum (work_rules.commission_guarantee, PeriodFacts.commission_fixed_part); the travel reimbursements of the protocol are not modelled.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -4557,7 +4557,7 @@
     "effective_until": null,
     "source": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
     "verification_status": "unverified",
-    "source_hash": "5400374fc81fbe2fe65822eb22c1090efdc35296a0abdd40298f21e9c5d13174",
+    "source_hash": "1af67c11099c0415adb67004142b792727a0dd6e1ce58b4ebb3f7c112e7217be",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5525,7 +5525,7 @@
           "section": "Art. 170 c. 1 b), c. 2, c. 6; Art. 169 (p. 51)",
           "quote": "2) 75% (settantacinque per cento) per i giorni dal 4° al 20°; [...] 100% per i primi due eventi di malattia, al 66% per il terzo evento ed al 50% per il quarto evento,"
         },
-        "transformation": "Integration to 100% of the net daily pay for days 1-3, 75% for days 4-20, 100% from day 21; the carenza is paid 100% for the first two events of the calendar year, 66% for the third, 50% for the fourth, 0 after (c. 2, exempt events of c. 3 not modelled); apprentices excluded (c. 6); comporto 180 days in a calendar year (Art. 169).",
+        "transformation": "Integration to 100% of the net daily pay for days 1-3, 75% for days 4-20, 100% from day 21; the carenza is paid 100% for the first two events of the calendar year, 66% for the third, 50% for the fourth, 0 after (c. 2; the events exempt under c. 3 are an input, SicknessEpisode.short_absence_exempt); apprentices excluded (c. 6); comporto 180 days in a calendar year (Art. 169).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -6708,6 +6708,30 @@
         "checked": [
           "coverage.notes.sickness_net_basis",
           "coverage.notes.apprentice_hospital_share"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-dmo-federdistribuzione-stale-notes",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed.",
+        "independence": "same_process",
+        "checked": [
+          "levels.8.provenance.transformation",
+          "levels.9.provenance.transformation",
+          "work_rules.sickness_rules.provenance.transformation"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+          }
+        ],
+        "findings": [
+          "The operatori di vendita levels called commission pay and its guarantee unmodelled; work_rules.commission_guarantee holds them.",
+          "The sickness transformation called the exempt events of c. 3 unmodelled; they are an input (SicknessEpisode.short_absence_exempt), as coverage note 9 says."
         ]
       }
     ],

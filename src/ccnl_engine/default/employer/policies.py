@@ -175,6 +175,15 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
         "employer-specific eligibility is withheld, with a missing_fact "
         "solidarity_fund_covered blocker; false means no contribution",
     ),
+    "EmployerProfile.extra_legem_fund_member": requires_fact(
+        "sickness",
+        "employer.extra_legem_fund_member",
+        _REPORTED,
+        "unknown membership: on a CCNL whose sickness integration a cassa "
+        "extra legem pays for its members, the employer pays none and the "
+        "sick days it covers have a missing_fact extra_legem_fund_member "
+        "blocker; false means the employer pays it",
+    ),
     "EmployerProfile.contractual_funds": requires_fact(
         "contractual_funds",
         "employer.contractual_funds",
