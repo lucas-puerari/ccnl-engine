@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 38 verified / 34 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 39 verified / 33 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2021-12-23 |
-| **Last review** | 2026-11-16 |
+| **Last review** | 2026-12-10 |
 | **Latest salary tranche** | 2028-06-01 |
 
 ## Review history
@@ -66,6 +66,7 @@ destinazione. La retribuzione sarà corrispondente a quella minima contrattuale 
 iniziale di inquadramento. Trascorso un terzo del periodo di apprendistato la retribuzione e
 l’inquadramento saranno corrispondenti a quella minima contrattuale prevista per il livello superiore |
 | 2026-11-16 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:night_shift], bands[2:night], bands[3:night_shift], bands[4:holiday], bands[5:sunday], bands[6:rest_day], travel. |
+| 2026-12-10 | claude-opus-5-5 (ai) | The weekly hour thresholds of the overtime bands (total hours already worked in the week, OvertimeEvent.weekly_hours_before) against the signed text. | corrected | Art. 6, Parte prima (pp. 80-81) and Parte terza (p. 91): 'prime due ore 25%, ore successive 30%', with overtime 'contenuto in due ore giornaliere e otto settimanali'. OT_DIURNO_EXTRA had a weekly threshold of 8, which the engine read as 8 hours worked in the week (30% from the first overtime hour). The two hours are daily: the band now has hour_threshold_per_day 2 and no weekly threshold. |
 
 ## Salary table
 

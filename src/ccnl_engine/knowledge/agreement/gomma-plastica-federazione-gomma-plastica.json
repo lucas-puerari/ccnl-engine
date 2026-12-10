@@ -345,6 +345,27 @@
         "checked": [
           "apprenticeship"
         ]
+      },
+      {
+        "id": "2026-12-10-ai-gomma-plastica-federazione-gomma-plastica-overtime-weekly-thresholds",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The weekly hour thresholds of the overtime bands (total hours already worked in the week, OvertimeEvent.weekly_hours_before) against the signed text.",
+        "independence": "same_process",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "Art. 12 c. 4 (pp. 37-38): 'dalla 41a alla 48a ora settimanale 18% per la 49a ora 25% per le ore successive 35%', the same tiers for night overtime (A and B) and 'festivo e domenicale dalla 41a alla 48a ora settimanale 50% per le ore successive 70%'. The thresholds were 8 and 9 (overtime hours) where the engine reads total weekly hours already worked: now 48 for the 49th hour and the holiday second tier, 49 for the hours after."
+        ],
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ]
       }
     ]
   },
@@ -3269,7 +3290,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "82cb69092cbab4eb568fcb6d114c29d6d7bcc7421caa1963101909f0ace4475a",
+    "source_hash": "e0969c942f3a18e9b4efdab1c9c3f36974a86f4fba46abc010558d913c2e3c4d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3336,7 +3357,7 @@
           "applies_to_kinds": [
             "weekday"
           ],
-          "hour_threshold_per_week": 8,
+          "hour_threshold_per_week": 48,
           "provenance": {
             "status": "verified",
             "location": {
@@ -3351,16 +3372,16 @@
               "section": "Art. 12 c. 4 punti 1-7",
               "quote": "Le maggiorazioni per retribuire le prestazioni anzidette sono le seguenti: 1) lavoro straordinario diurno feriale dalla 41a alla 48a ora settimanale 18% per la 49a ora 25% per le ore successive 35% 2) lavoro non straordinario compiuto nei giorni considerati festivi 50% 3) lavoro straordinario festivo e domenicale dalla 41a alla 48a ora settimanale 50% per le ore successive 70% 4) lavoro domenicale con riposo compensativo 25% 5) lavoro notturno non compreso in turni avvicendati lavoratori di cui al Gruppo 3) dell'art. 4 30% lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% [...] 6) lavoro straordinario notturno (compreso e non compreso in turni avvicendati) A. lavoro straordinario notturno compreso in turni avvicendati dalla 41a alla 48a ora settimanale 28% per la 49a ora 60% per le ore successive 75% B. lavoro straordinario notturno non compreso in turni avvicendati dalla 41a alla 48a ora settimanale - lavoratori di cui al Gruppo 3) dell'art. 4 30% - lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% per la 49a ora 60% per le ore successive 75% 7) lavoro effettuato in turni avvicendati turni diurni 4% turno notturno 28%"
             },
-            "transformation": "Read on the page images of the signed scan. Overtime hours past 48 a week: the 49th hour is the 9th overtime hour (threshold 8), the following from the 10th (threshold 9). Gruppo 3 is the operai, Gruppi 1 and 2 the quadri, impiegati and qualifiche speciali (art. 4 c. 16); the engine maps the qualifiche speciali on the category the caller states.",
+            "transformation": "Read on the page images of the signed scan. The thresholds count the hours already worked in the week: the 49th hour starts after 48 (threshold 48), the following hours after 49 (threshold 49); the holiday second tier after 48. Gruppo 3 is the operai, Gruppi 1 and 2 the quadri, impiegati and qualifiche speciali (art. 4 c. 16); the engine maps the qualifiche speciali on the category the caller states.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-04T00:00:00Z",
               "effective_from": "2020-09-16",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-04T00:00:00Z",
+              "verified_at": "2026-12-10T17:55:21Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-gomma-plastica-time-supplements"
+              "review_id": "2026-12-10-ai-gomma-plastica-federazione-gomma-plastica-overtime-weekly-thresholds"
             }
           }
         },
@@ -3380,7 +3401,7 @@
           "applies_to_kinds": [
             "weekday"
           ],
-          "hour_threshold_per_week": 9,
+          "hour_threshold_per_week": 49,
           "provenance": {
             "status": "verified",
             "location": {
@@ -3395,16 +3416,16 @@
               "section": "Art. 12 c. 4 punti 1-7",
               "quote": "Le maggiorazioni per retribuire le prestazioni anzidette sono le seguenti: 1) lavoro straordinario diurno feriale dalla 41a alla 48a ora settimanale 18% per la 49a ora 25% per le ore successive 35% 2) lavoro non straordinario compiuto nei giorni considerati festivi 50% 3) lavoro straordinario festivo e domenicale dalla 41a alla 48a ora settimanale 50% per le ore successive 70% 4) lavoro domenicale con riposo compensativo 25% 5) lavoro notturno non compreso in turni avvicendati lavoratori di cui al Gruppo 3) dell'art. 4 30% lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% [...] 6) lavoro straordinario notturno (compreso e non compreso in turni avvicendati) A. lavoro straordinario notturno compreso in turni avvicendati dalla 41a alla 48a ora settimanale 28% per la 49a ora 60% per le ore successive 75% B. lavoro straordinario notturno non compreso in turni avvicendati dalla 41a alla 48a ora settimanale - lavoratori di cui al Gruppo 3) dell'art. 4 30% - lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% per la 49a ora 60% per le ore successive 75% 7) lavoro effettuato in turni avvicendati turni diurni 4% turno notturno 28%"
             },
-            "transformation": "Read on the page images of the signed scan. Overtime hours past 48 a week: the 49th hour is the 9th overtime hour (threshold 8), the following from the 10th (threshold 9). Gruppo 3 is the operai, Gruppi 1 and 2 the quadri, impiegati and qualifiche speciali (art. 4 c. 16); the engine maps the qualifiche speciali on the category the caller states.",
+            "transformation": "Read on the page images of the signed scan. The thresholds count the hours already worked in the week: the 49th hour starts after 48 (threshold 48), the following hours after 49 (threshold 49); the holiday second tier after 48. Gruppo 3 is the operai, Gruppi 1 and 2 the quadri, impiegati and qualifiche speciali (art. 4 c. 16); the engine maps the qualifiche speciali on the category the caller states.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-04T00:00:00Z",
               "effective_from": "2020-09-16",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-04T00:00:00Z",
+              "verified_at": "2026-12-10T17:55:21Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-gomma-plastica-time-supplements"
+              "review_id": "2026-12-10-ai-gomma-plastica-federazione-gomma-plastica-overtime-weekly-thresholds"
             }
           }
         },
@@ -3469,7 +3490,7 @@
             "holiday",
             "sunday"
           ],
-          "hour_threshold_per_week": 8,
+          "hour_threshold_per_week": 48,
           "provenance": {
             "status": "verified",
             "location": {
@@ -3484,16 +3505,16 @@
               "section": "Art. 12 c. 4 punti 1-7",
               "quote": "Le maggiorazioni per retribuire le prestazioni anzidette sono le seguenti: 1) lavoro straordinario diurno feriale dalla 41a alla 48a ora settimanale 18% per la 49a ora 25% per le ore successive 35% 2) lavoro non straordinario compiuto nei giorni considerati festivi 50% 3) lavoro straordinario festivo e domenicale dalla 41a alla 48a ora settimanale 50% per le ore successive 70% 4) lavoro domenicale con riposo compensativo 25% 5) lavoro notturno non compreso in turni avvicendati lavoratori di cui al Gruppo 3) dell'art. 4 30% lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% [...] 6) lavoro straordinario notturno (compreso e non compreso in turni avvicendati) A. lavoro straordinario notturno compreso in turni avvicendati dalla 41a alla 48a ora settimanale 28% per la 49a ora 60% per le ore successive 75% B. lavoro straordinario notturno non compreso in turni avvicendati dalla 41a alla 48a ora settimanale - lavoratori di cui al Gruppo 3) dell'art. 4 30% - lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% per la 49a ora 60% per le ore successive 75% 7) lavoro effettuato in turni avvicendati turni diurni 4% turno notturno 28%"
             },
-            "transformation": "Read on the page images of the signed scan. Overtime hours past 48 a week: the 49th hour is the 9th overtime hour (threshold 8), the following from the 10th (threshold 9). Gruppo 3 is the operai, Gruppi 1 and 2 the quadri, impiegati and qualifiche speciali (art. 4 c. 16); the engine maps the qualifiche speciali on the category the caller states.",
+            "transformation": "Read on the page images of the signed scan. The thresholds count the hours already worked in the week: the 49th hour starts after 48 (threshold 48), the following hours after 49 (threshold 49); the holiday second tier after 48. Gruppo 3 is the operai, Gruppi 1 and 2 the quadri, impiegati and qualifiche speciali (art. 4 c. 16); the engine maps the qualifiche speciali on the category the caller states.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-04T00:00:00Z",
               "effective_from": "2020-09-16",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-04T00:00:00Z",
+              "verified_at": "2026-12-10T17:55:21Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-gomma-plastica-time-supplements"
+              "review_id": "2026-12-10-ai-gomma-plastica-federazione-gomma-plastica-overtime-weekly-thresholds"
             }
           }
         },
@@ -3557,7 +3578,7 @@
           "applies_to_kinds": [
             "night"
           ],
-          "hour_threshold_per_week": 8,
+          "hour_threshold_per_week": 48,
           "shift_workers": true,
           "provenance": {
             "status": "verified",
@@ -3573,16 +3594,16 @@
               "section": "Art. 12 c. 4 punti 1-7",
               "quote": "Le maggiorazioni per retribuire le prestazioni anzidette sono le seguenti: 1) lavoro straordinario diurno feriale dalla 41a alla 48a ora settimanale 18% per la 49a ora 25% per le ore successive 35% 2) lavoro non straordinario compiuto nei giorni considerati festivi 50% 3) lavoro straordinario festivo e domenicale dalla 41a alla 48a ora settimanale 50% per le ore successive 70% 4) lavoro domenicale con riposo compensativo 25% 5) lavoro notturno non compreso in turni avvicendati lavoratori di cui al Gruppo 3) dell'art. 4 30% lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% [...] 6) lavoro straordinario notturno (compreso e non compreso in turni avvicendati) A. lavoro straordinario notturno compreso in turni avvicendati dalla 41a alla 48a ora settimanale 28% per la 49a ora 60% per le ore successive 75% B. lavoro straordinario notturno non compreso in turni avvicendati dalla 41a alla 48a ora settimanale - lavoratori di cui al Gruppo 3) dell'art. 4 30% - lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% per la 49a ora 60% per le ore successive 75% 7) lavoro effettuato in turni avvicendati turni diurni 4% turno notturno 28%"
             },
-            "transformation": "Read on the page images of the signed scan. Overtime hours past 48 a week: the 49th hour is the 9th overtime hour (threshold 8), the following from the 10th (threshold 9). Gruppo 3 is the operai, Gruppi 1 and 2 the quadri, impiegati and qualifiche speciali (art. 4 c. 16); the engine maps the qualifiche speciali on the category the caller states.",
+            "transformation": "Read on the page images of the signed scan. The thresholds count the hours already worked in the week: the 49th hour starts after 48 (threshold 48), the following hours after 49 (threshold 49); the holiday second tier after 48. Gruppo 3 is the operai, Gruppi 1 and 2 the quadri, impiegati and qualifiche speciali (art. 4 c. 16); the engine maps the qualifiche speciali on the category the caller states.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-04T00:00:00Z",
               "effective_from": "2020-09-16",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-04T00:00:00Z",
+              "verified_at": "2026-12-10T17:55:21Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-gomma-plastica-time-supplements"
+              "review_id": "2026-12-10-ai-gomma-plastica-federazione-gomma-plastica-overtime-weekly-thresholds"
             }
           }
         },
@@ -3602,7 +3623,7 @@
           "applies_to_kinds": [
             "night"
           ],
-          "hour_threshold_per_week": 9,
+          "hour_threshold_per_week": 49,
           "shift_workers": true,
           "provenance": {
             "status": "verified",
@@ -3618,16 +3639,16 @@
               "section": "Art. 12 c. 4 punti 1-7",
               "quote": "Le maggiorazioni per retribuire le prestazioni anzidette sono le seguenti: 1) lavoro straordinario diurno feriale dalla 41a alla 48a ora settimanale 18% per la 49a ora 25% per le ore successive 35% 2) lavoro non straordinario compiuto nei giorni considerati festivi 50% 3) lavoro straordinario festivo e domenicale dalla 41a alla 48a ora settimanale 50% per le ore successive 70% 4) lavoro domenicale con riposo compensativo 25% 5) lavoro notturno non compreso in turni avvicendati lavoratori di cui al Gruppo 3) dell'art. 4 30% lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% [...] 6) lavoro straordinario notturno (compreso e non compreso in turni avvicendati) A. lavoro straordinario notturno compreso in turni avvicendati dalla 41a alla 48a ora settimanale 28% per la 49a ora 60% per le ore successive 75% B. lavoro straordinario notturno non compreso in turni avvicendati dalla 41a alla 48a ora settimanale - lavoratori di cui al Gruppo 3) dell'art. 4 30% - lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% per la 49a ora 60% per le ore successive 75% 7) lavoro effettuato in turni avvicendati turni diurni 4% turno notturno 28%"
             },
-            "transformation": "Read on the page images of the signed scan. Overtime hours past 48 a week: the 49th hour is the 9th overtime hour (threshold 8), the following from the 10th (threshold 9). Gruppo 3 is the operai, Gruppi 1 and 2 the quadri, impiegati and qualifiche speciali (art. 4 c. 16); the engine maps the qualifiche speciali on the category the caller states.",
+            "transformation": "Read on the page images of the signed scan. The thresholds count the hours already worked in the week: the 49th hour starts after 48 (threshold 48), the following hours after 49 (threshold 49); the holiday second tier after 48. Gruppo 3 is the operai, Gruppi 1 and 2 the quadri, impiegati and qualifiche speciali (art. 4 c. 16); the engine maps the qualifiche speciali on the category the caller states.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-04T00:00:00Z",
               "effective_from": "2020-09-16",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-04T00:00:00Z",
+              "verified_at": "2026-12-10T17:55:21Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-gomma-plastica-time-supplements"
+              "review_id": "2026-12-10-ai-gomma-plastica-federazione-gomma-plastica-overtime-weekly-thresholds"
             }
           }
         },
@@ -3742,7 +3763,7 @@
           "applies_to_kinds": [
             "night"
           ],
-          "hour_threshold_per_week": 8,
+          "hour_threshold_per_week": 48,
           "shift_workers": false,
           "provenance": {
             "status": "verified",
@@ -3758,16 +3779,16 @@
               "section": "Art. 12 c. 4 punti 1-7",
               "quote": "Le maggiorazioni per retribuire le prestazioni anzidette sono le seguenti: 1) lavoro straordinario diurno feriale dalla 41a alla 48a ora settimanale 18% per la 49a ora 25% per le ore successive 35% 2) lavoro non straordinario compiuto nei giorni considerati festivi 50% 3) lavoro straordinario festivo e domenicale dalla 41a alla 48a ora settimanale 50% per le ore successive 70% 4) lavoro domenicale con riposo compensativo 25% 5) lavoro notturno non compreso in turni avvicendati lavoratori di cui al Gruppo 3) dell'art. 4 30% lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% [...] 6) lavoro straordinario notturno (compreso e non compreso in turni avvicendati) A. lavoro straordinario notturno compreso in turni avvicendati dalla 41a alla 48a ora settimanale 28% per la 49a ora 60% per le ore successive 75% B. lavoro straordinario notturno non compreso in turni avvicendati dalla 41a alla 48a ora settimanale - lavoratori di cui al Gruppo 3) dell'art. 4 30% - lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% per la 49a ora 60% per le ore successive 75% 7) lavoro effettuato in turni avvicendati turni diurni 4% turno notturno 28%"
             },
-            "transformation": "Read on the page images of the signed scan. Overtime hours past 48 a week: the 49th hour is the 9th overtime hour (threshold 8), the following from the 10th (threshold 9). Gruppo 3 is the operai, Gruppi 1 and 2 the quadri, impiegati and qualifiche speciali (art. 4 c. 16); the engine maps the qualifiche speciali on the category the caller states.",
+            "transformation": "Read on the page images of the signed scan. The thresholds count the hours already worked in the week: the 49th hour starts after 48 (threshold 48), the following hours after 49 (threshold 49); the holiday second tier after 48. Gruppo 3 is the operai, Gruppi 1 and 2 the quadri, impiegati and qualifiche speciali (art. 4 c. 16); the engine maps the qualifiche speciali on the category the caller states.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-04T00:00:00Z",
               "effective_from": "2020-09-16",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-04T00:00:00Z",
+              "verified_at": "2026-12-10T17:55:21Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-gomma-plastica-time-supplements"
+              "review_id": "2026-12-10-ai-gomma-plastica-federazione-gomma-plastica-overtime-weekly-thresholds"
             }
           }
         },
@@ -3787,7 +3808,7 @@
           "applies_to_kinds": [
             "night"
           ],
-          "hour_threshold_per_week": 9,
+          "hour_threshold_per_week": 49,
           "shift_workers": false,
           "provenance": {
             "status": "verified",
@@ -3803,16 +3824,16 @@
               "section": "Art. 12 c. 4 punti 1-7",
               "quote": "Le maggiorazioni per retribuire le prestazioni anzidette sono le seguenti: 1) lavoro straordinario diurno feriale dalla 41a alla 48a ora settimanale 18% per la 49a ora 25% per le ore successive 35% 2) lavoro non straordinario compiuto nei giorni considerati festivi 50% 3) lavoro straordinario festivo e domenicale dalla 41a alla 48a ora settimanale 50% per le ore successive 70% 4) lavoro domenicale con riposo compensativo 25% 5) lavoro notturno non compreso in turni avvicendati lavoratori di cui al Gruppo 3) dell'art. 4 30% lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% [...] 6) lavoro straordinario notturno (compreso e non compreso in turni avvicendati) A. lavoro straordinario notturno compreso in turni avvicendati dalla 41a alla 48a ora settimanale 28% per la 49a ora 60% per le ore successive 75% B. lavoro straordinario notturno non compreso in turni avvicendati dalla 41a alla 48a ora settimanale - lavoratori di cui al Gruppo 3) dell'art. 4 30% - lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50% per la 49a ora 60% per le ore successive 75% 7) lavoro effettuato in turni avvicendati turni diurni 4% turno notturno 28%"
             },
-            "transformation": "Read on the page images of the signed scan. Overtime hours past 48 a week: the 49th hour is the 9th overtime hour (threshold 8), the following from the 10th (threshold 9). Gruppo 3 is the operai, Gruppi 1 and 2 the quadri, impiegati and qualifiche speciali (art. 4 c. 16); the engine maps the qualifiche speciali on the category the caller states.",
+            "transformation": "Read on the page images of the signed scan. The thresholds count the hours already worked in the week: the 49th hour starts after 48 (threshold 48), the following hours after 49 (threshold 49); the holiday second tier after 48. Gruppo 3 is the operai, Gruppi 1 and 2 the quadri, impiegati and qualifiche speciali (art. 4 c. 16); the engine maps the qualifiche speciali on the category the caller states.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-04T00:00:00Z",
               "effective_from": "2020-09-16",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-04T00:00:00Z",
+              "verified_at": "2026-12-10T17:55:21Z",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-gomma-plastica-time-supplements"
+              "review_id": "2026-12-10-ai-gomma-plastica-federazione-gomma-plastica-overtime-weekly-thresholds"
             }
           }
         }
