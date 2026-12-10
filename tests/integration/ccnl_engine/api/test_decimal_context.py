@@ -20,6 +20,7 @@ from decimal import (
     Rounded,
     localcontext,
 )
+from functools import cache
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -32,6 +33,7 @@ from ccnl_engine import (
     Headcount,
     PayrollEngine,
     PeriodFacts,
+    TaxYearPlan,
 )
 from ccnl_engine.inputs import (
     ContributableHours,
@@ -45,7 +47,7 @@ from ccnl_engine.inputs import (
 from ccnl_engine.interchange.result.serializers import result_to_json
 
 if TYPE_CHECKING:
-    from ccnl_engine import CompetenceYearResult
+    from ccnl_engine import CompetenceYearResult, TaxYearResult
 
 _HIRED = date(2026, 1, 1)
 _SOURCE_DIR = Path(__file__).parents[4] / "src" / "ccnl_engine"
@@ -98,7 +100,7 @@ _HOSTILE = (
 )
 
 
-def _totals(result: CompetenceYearResult) -> dict[str, object]:
+def _totals(result: CompetenceYearResult | TaxYearResult) -> dict[str, object]:
     """Read every public total a year and its runs compute when read.
 
     Returns:
@@ -117,27 +119,44 @@ def _totals(result: CompetenceYearResult) -> dict[str, object]:
         totals[f"{index}.progressives"] = run.progressives
         totals[f"{index}.remittance_summary"] = run.remittance_summary()
         totals[f"{index}.json"] = result_to_json(run)
+        totals[f"{index}.leave_balances"] = [
+            (b.accrued, b.taken, b.residual_twelfths, b.residual, b.paid)
+            for b in run.leave_balances
+        ]
     return totals
+
+
+@cache
+def _years() -> tuple[CompetenceYearResult | TaxYearResult, ...]:
+    """Compute the competence year and the tax year 2026 in the default context.
+
+    Returns:
+        Both results of a full-time Commercio level 4.
+    """
+    engine = PayrollEngine.bundled()
+    plan = _plan("commercio-confcommercio", "4", None)
+    return (
+        engine.calculate_competence_year(plan),
+        engine.calculate_tax_year(TaxYearPlan(tax_year=2026, competence_years=(plan,))),
+    )
 
 
 @pytest.mark.parametrize("hostile", _HOSTILE)
 def test_totals_read_in_a_hostile_context_keep_every_cent(hostile: Context) -> None:
     """Totals and JSON read under the caller's context equal the default.
 
-    The year is computed in the default context and read in ``hostile``:
+    The years are computed in the default context and read in ``hostile``:
     the totals are derived when read, after the facade left its context.
     """
-    result = PayrollEngine.bundled().calculate_competence_year(
-        _plan("commercio-confcommercio", "4", None)
-    )
-    expected = _totals(result)
-    with localcontext(hostile) as caller:
-        observed = _totals(result)
-        assert caller.prec == hostile.prec
-    assert observed == expected
-    derived = json.loads(str(observed["json"]))["derived"]
-    assert derived["annual_net"] == {"$decimal": str(result.annual_net)}
-    assert str(result.annual_net) == f"{result.annual_net:.2f}"
+    for result in _years():
+        expected = _totals(result)
+        with localcontext(hostile) as caller:
+            observed = _totals(result)
+            assert caller.prec == hostile.prec
+        assert observed == expected
+        derived = json.loads(str(observed["json"]))["derived"]
+        assert derived["annual_net"] == {"$decimal": str(result.annual_net)}
+        assert str(result.annual_net) == f"{result.annual_net:.2f}"
 
 
 def test_every_quantize_states_its_rounding() -> None:
