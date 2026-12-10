@@ -107,6 +107,11 @@ blocker (issue `sickness_history_unknown`) whenever those days could pass
 a threshold: for an employment begun more than about six months before,
 always.
 
+Annual plans validate the complete payment sequence against the competence
+months already closed in the opening state before calculating a payslip.
+A plan cannot resume at an earlier competence month, even if its payment
+is still outstanding. See [Annual payment order](integration.md#annual-payment-order).
+
 ## Balances from a previous provider
 
 `OpeningBalances` takes the progressive totals of a previous payroll

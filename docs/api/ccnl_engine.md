@@ -68,6 +68,12 @@ competence-year plan (or its opening state); a cash-year declaration does not
 replace a different competence year's base. A same-year declaration supplies
 both axes. January payments use the payment month for surtax installments.
 
+Both annual APIs require competence-month order across payment dates,
+including payments from different tax years and runs already closed in the
+opening state. Equal dates use run order. An inverted plan raises
+`InvalidInputError` before the first payslip is calculated; see
+[Annual payment order](../engine/integration.md#annual-payment-order).
+
 ## Year calendar
 
 `CompetenceYearPlan` derives the calendar from the CCNL when `calendar_override` is
