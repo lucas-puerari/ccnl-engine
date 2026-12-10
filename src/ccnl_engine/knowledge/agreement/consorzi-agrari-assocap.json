@@ -103,7 +103,11 @@
       },
       {
         "kind": "source",
-        "text": "APPRENTICE INPS RATES: the apprentice rates of the sector (agricoltura) apply the 10% of L. 296/2006 art. 1 c. 773 plus the 1.61% NASpI, but no source found settles the disoccupazione and CISOA contributions of agricultural apprentices (INPS circ. 43/2026 gives no apprentice rates). The contributions of an apprentice may differ. The apprentice rates are sourced: employer 10% (L. 296/2006 art. 1 c. 773; INPS circ. 108/2018 p. 11), NASpI 1.31% 'dovuto per gli apprendisti, artigiani e non artigiani' (circ. 140/2012 p. 6) plus 0.30% (art. 25 L. 845/1978), CISOA 1.50% (circ. 1/2023 p. 3), the general apprentice regime applying to the agricultural contribution too (circ. 116/2013 p. 2). The disoccupazione agricola of 2.75% is not due: the apprentices are insured by the NASpI since 2013 (maintainer decision of 2026-12-05). The cooperatives of L. 240/1984 follow another regime (circ. 43/2026 p. 3) not used by this CCNL."
+        "text": "APPRENTICE INPS RATES: for a consorzio classified in the agricoltura (see the INPS CLASSIFICATION note), the CISOA of the 'imprese agricole' of INPS circ. 1/2023 (https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2023/01/Circolare_14038/Allegati/14955_Circolare-numero-1-del-04-01-2023.pdf, sha256 722fdf7ee788960fcd542555958f1ce347e3e06b202f36260af8b89f46d54201) p. 3: the CISOA covers 'i lavoratori agricoli operai, impiegati, quadri e apprendisti professionalizzanti dipendenti da imprese agricole con contratto di lavoro a tempo indeterminato' (circ. 77/2017) and, from 1 January 2022, the first- and third-level apprentices; the employer pays a contribution 'pari all’1,50% dell’imponibile contributivo' on their pay too (pp. 3 and 5). The operai OTI rate of the agricoltura holds it: 'CIS operai agricoli 1,5000' within the 'Totale a carico azienda 33,9530' of allegato 1 to INPS circ. 43/2026 (https://www.fiscoetasse.com/files/21591/circolare-n43-del-07-04-2026-allegato1.pdf, sha256 39a526358cec2ec2bd75e468c07a5cd72dc2bade525aeb80ee4e605ba4f16194, p. 1). An apprentice of such a consorzio owes the agricultural apprentice rates, employer 13.11%: 10% of L. 296/2006 art. 1 c. 773 (INPS circ. 108/2018 p. 11; 1.5% and 3% in the first two years up to nine employees), NASpI 1.31% 'dovuto per gli apprendisti, artigiani e non artigiani' (circ. 140/2012 p. 6) plus 0.30% (art. 25 L. 845/1978) and CISOA 1.50%; worker 5.84%. The disoccupazione agricola of 2.75% is not due: the apprentices are insured by the NASpI since 2013 (circ. 116/2013 p. 2; maintainer decision of 2026-12-05). The cooperatives of L. 240/1984 follow another regime (circ. 1/2023 p. 3) not used by this CCNL."
+      },
+      {
+        "kind": "source",
+        "text": "INPS CLASSIFICATION: INPS classifies an employer by the activity it carries out, not by the CCNL it applies: the ATECO table 'lascia impregiudicato il potere dell’Istituto di inquadrare i datori di lavoro in uno dei settori normativamente previsti in funzione dell’attività svolta' (INPS Manuale di classificazione dei datori di lavoro, May 2021 (https://www.inps.it/content/dam/inps-site/pdf/allegati/3212KEY-manuale_di_classificazione_dei_datori_di_lavoro_maggio_2021.pdf, sha256 ad8704fbb47ccf22b7f3728a2537351294a12b2aa031a7bb2cce88121d884678), PDF p. 3). The manual has no rule for the consorzi agrari as a category, and its rule for the cooperatives of L. 240/1984 (PDF p. 38) is a different regime. The bundle reads the agricoltura (operaio OTI 25.453% employer with the CISOA 1.50%, apprentice 13.11% with it); the employer's actual classification governs: a consorzio classified in another sector owes no CISOA and other rates, which no source found names, so the bundle lists no other sector."
       },
       {
         "kind": "info",
@@ -426,6 +430,37 @@
         ],
         "independence": "separate_model",
         "checked": [
+          "coverage.notes.apprentice_inps_rates_unsourced"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-consorzi-agrari-assocap-inps-classification-cisoa",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The INPS sector of the employers of the CCNL and the CISOA of its operai and apprentices, against the INPS classification manual of May 2021, circ. 1/2023, circ. 104/2023 and allegato 1 to circ. 43/2026.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/pdf/allegati/3212KEY-manuale_di_classificazione_dei_datori_di_lavoro_maggio_2021.pdf",
+            "sha256": "ad8704fbb47ccf22b7f3728a2537351294a12b2aa031a7bb2cce88121d884678"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2023/01/Circolare_14038/Allegati/14955_Circolare-numero-1-del-04-01-2023.pdf",
+            "sha256": "722fdf7ee788960fcd542555958f1ce347e3e06b202f36260af8b89f46d54201"
+          },
+          {
+            "url": "https://www.fiscoetasse.com/files/21591/circolare-n43-del-07-04-2026-allegato1.pdf",
+            "sha256": "39a526358cec2ec2bd75e468c07a5cd72dc2bade525aeb80ee4e605ba4f16194"
+          }
+        ],
+        "findings": [
+          "No INPS rule classifies the consorzi agrari as a category (manual PDF p. 3: by the activity carried out); tax_sector agricoltura kept, the employer's actual classification governs, recorded in the INPS CLASSIFICATION note.",
+          "Corrected: the apprentice note states the agricultural CISOA once, conditional on the agricultural classification."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "meta.tax_sector",
           "coverage.notes.apprentice_inps_rates_unsourced"
         ]
       }
@@ -2554,7 +2589,7 @@
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
     "verification_status": "unverified",
-    "source_hash": "524b9f5b55bbe7b2e9cb23a27e34b5589c9ec60b78ac6187c0c2e70dbc080558",
+    "source_hash": "f1ccee26da6ce3854ab32d6549901c81ee7e32d214f8a157cc62fd0be77a3b1e",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

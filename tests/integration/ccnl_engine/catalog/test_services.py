@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from datetime import date
+
 import pytest
 
 from ccnl_engine.agreement.metadata.review.models import ReviewIndependence
@@ -19,6 +21,7 @@ from ccnl_engine.provenance.ruleset.assurance.models import (
     AssuranceAxes,
     RulesetKind,
 )
+from ccnl_engine.run.types import PeriodId
 from tests.integration.ccnl_engine.catalog.builders import (
     AnonymousCcnlRepository,
 )
@@ -114,3 +117,48 @@ def test_a_ladder_of_its_own_follows_the_ordinary_one() -> None:
     assert [lv.code for lv in levels][-3:] == ["Q", "OV2", "OV1"]
     assert {lv.ladder for lv in levels[-2:]} == {"operatori_vendita"}
     assert levels[0].ladder is None
+
+
+_FEDERDAT_SF = "vigilanza-privata-federdat-sf"
+_ASSOPELLETTIERI = "pelli-cuoio-industria-assopellettieri"
+
+
+def _codes(ccnl_id: str, period: PeriodId | None = None) -> list[str]:
+    repo = BundledKnowledgeRepository()
+    return [lv.code for lv in list_levels(repo, ccnl_id, period=period)]
+
+
+def test_every_level_carries_the_day_it_ceases() -> None:
+    """Federdat F ceases on 1 July 2026; E has no end."""
+    levels = {
+        lv.code: lv for lv in list_levels(BundledKnowledgeRepository(), _FEDERDAT_SF)
+    }
+
+    assert levels["F"].valid_until == date(2026, 7, 1)
+    assert levels["E"].valid_until is None
+
+
+def test_without_a_period_the_ceased_levels_are_listed_too() -> None:
+    """No period: every level of the data, for the replay of past periods."""
+    assert "F" in _codes(_FEDERDAT_SF)
+    assert "1" in _codes(_ASSOPELLETTIERI)
+
+
+def test_a_period_before_the_end_lists_the_level() -> None:
+    """June 2026 is the last competence month in which F is paid."""
+    assert "F" in _codes(_FEDERDAT_SF, PeriodId(2026, 6))
+
+
+def test_the_period_of_the_end_drops_the_level() -> None:
+    """From July 2026 F is gone; the other levels stay."""
+    codes = _codes(_FEDERDAT_SF, PeriodId(2026, 7))
+
+    assert "F" not in codes
+    assert "E" in codes
+    assert codes == [c for c in _codes(_FEDERDAT_SF) if c != "F"]
+
+
+def test_a_historical_period_retrieves_the_ceased_level() -> None:
+    """Assopellettieri 1 ceases on 1 January 2024: December 2023 still has it."""
+    assert "1" in _codes(_ASSOPELLETTIERI, PeriodId(2023, 12))
+    assert "1" not in _codes(_ASSOPELLETTIERI, PeriodId(2024, 1))

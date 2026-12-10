@@ -199,18 +199,28 @@ only: a result is recomputed from its request, not read back.
 `compare_totals` compares the eight totals of a run with the payslip of
 another payroll computed from the same facts: build the request with
 `request_from_json` or the input types, run it, pass the other payroll's
-totals by name (`TOTALS`), and read one `TotalDifference` per total and
-whether the run is payable. The perimeter of each total is the one of the
+totals by name (`TOTALS`), and read one `TotalDifference` per total, the
+totals left out (`not_compared`) and whether the run is payable. The
+perimeter of each total is the one of the
 [validation packets](../trust/validation-packet.md).
 
+What a comparison does and does not say:
+
+- A total is **within tolerance** when the absolute difference between the
+  engine and the supplied value is at most `tolerance` (one cent by
+  default). `matches` is true when every *supplied* total is within
+  tolerance: it says nothing about the totals in `not_compared`.
+- An empty mapping raises `InvalidInputError` (field `expected`): a provider
+  row whose columns were all dropped is an error, never a successful
+  comparison. Check `not_compared` against the totals your provider exports,
+  so that a dropped column shows up.
+- A match does not make the run payable. `payable` copies the result's
+  `is_payable`, and the result can carry blockers (missing facts,
+  unresolved requirements) while every supplied total matches, as in the
+  example below: read `payable` and `result.blockers` apart from `matches`.
+
 ```python
-from decimal import Decimal
-
-from ccnl_engine.results import compare_totals
-
-comparison = compare_totals(result, {"net": Decimal("1527.84")})
-for difference in comparison.differences:
-    print(difference.total, difference.engine, difference.difference)
+--8<-- "docs/examples/comparison/example.py"
 ```
 
 ::: ccnl_engine.results.compare_totals

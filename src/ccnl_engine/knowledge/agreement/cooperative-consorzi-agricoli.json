@@ -2072,7 +2072,7 @@
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Cooperative-e-consorzi-agricoli-2024-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "28363ed9f37da8f2bd5010a8c906c52962d8376416d68a256404249e54ee2d7e",
+    "source_hash": "fedd5422134ca7fbfe961e293fc906fe8da8be19cabf9d4aa7fc66db8466189f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3115,6 +3115,164 @@
             "review_id": "2026-12-10-ai-cooperative-consorzi-agricoli-sickness"
           }
         }
+      },
+      "impiegato": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "cumulation": {
+          "window_years": 1,
+          "reduced_integration_rate": "0",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "full_pay_days": 91,
+              "comporto_days": 365,
+              "window_months": 18,
+              "pay_window_months": 12,
+              "steps": [
+                {
+                  "day_from": 92,
+                  "day_until": 184,
+                  "integration_rate": "0.50"
+                }
+              ]
+            },
+            {
+              "seniority_months_from": 60,
+              "full_pay_days": 152,
+              "comporto_days": 365,
+              "window_months": 18,
+              "pay_window_months": 12,
+              "steps": [
+                {
+                  "day_from": 153,
+                  "day_until": 305,
+                  "integration_rate": "0.50"
+                }
+              ]
+            },
+            {
+              "seniority_months_from": 120,
+              "full_pay_days": 183,
+              "comporto_days": 365,
+              "window_months": 18,
+              "pay_window_months": 12,
+              "steps": [
+                {
+                  "day_from": 184,
+                  "day_until": 366,
+                  "integration_rate": "0.50"
+                }
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-cooperative-consorzi-agricoli-2024-2027-flai",
+              "title": "CCNL per i lavoratori dipendenti di cooperative e consorzi agricoli 2024-2027, testo del 19 luglio 2024 (FLAI CGIL)",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+              "published_on": "2024-07-19",
+              "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
+            },
+            "page": "99",
+            "section": "Art. 50 - Malattia ed infortunio, a) Malattia (printed p. 98); comporto at PDF p. 98 (printed p. 97)",
+            "quote": "Agli effetti del trattamento economico previsto dalla tabella precedente, i periodi di sospensione per malattia si sommano quando si verificano nell’arco di tempo di 12 mesi; mentre non si calcolano nella sommatoria i periodi di assenza per malattia verificatisi anteriormente ai 12 mesi considerati."
+          },
+          "transformation": "Impiegati and quadri (art. 50 sits in the 'PARTE IMPIEGATI E QUADRI', PDF p. 90; the quadri are drawn from the 1st and 2nd level impiegati, art. 45, PDF p. 92). Art. 50 a) (PDF p. 99, printed p. 98): full monthly salary for 3, 5 or 6 months and half salary for as many, by seniority 'presso l'azienda' under 5 years, 5 to 10, over 10 (bands from 0, 60 and 120 months). Maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): the month that completes the tenth year is 'da 5 a 10 anni' at its first day and 'oltre i 10 anni' after it; the band of the seniority in completed months starts at 120, the higher one. Months to days at 365/12 on cumulative boundaries, as the other bundles: 3=91, 5=152, 6=183, 10=304, 12=365; full pay 91, 152, 183 days, then 50% up to day 183, 304, 365 of the count (steps). 'i periodi di sospensione per malattia si sommano quando si verificano nell'arco di tempo di 12 mesi': the full and half pay are counted over the sick days of the 12 months that end on the day (cumulation without reset_after_days, pay_window_months 12). Comporto (art. 50, PDF p. 98, printed p. 97): 'conservazione del posto per un periodo massimo di 12 mesi, anche per più eventi, nell'arco degli ultimi 18 mesi' (comporto_days 365, window_months 18), for every band; the days past the half pay and within the comporto are unpaid (reduced_integration_rate 0). The salary is paid from the first day: no waiting period (carenza_integration_rate 1). The impiegati of agriculture take the salary from the employer; the INPS cover of the impiegati agricoli is not stated in the INPS coverage table of the engine, which leaves it unknown. Not modelled: the 24 months in 36 of an injury at work or an occupational disease, and the injury pay of art. 50 b), replaced from 1 January 1985 by the ENPAIA indemnity (PDF p. 100), outside the sickness path. The CCNL covers 'quadri, impiegati, operai agricoli o florovivaisti' (art. 1, PDF p. 10): it has no rule for dirigenti.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-10T19:31:56Z",
+            "verification_status": "verified",
+            "effective_from": "2024-07-19",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-10T19:31:56Z",
+            "review_id": "2026-12-10-ai-cooperative-consorzi-agricoli-impiegati-sickness"
+          }
+        }
+      },
+      "quadro": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "cumulation": {
+          "window_years": 1,
+          "reduced_integration_rate": "0",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "full_pay_days": 91,
+              "comporto_days": 365,
+              "window_months": 18,
+              "pay_window_months": 12,
+              "steps": [
+                {
+                  "day_from": 92,
+                  "day_until": 184,
+                  "integration_rate": "0.50"
+                }
+              ]
+            },
+            {
+              "seniority_months_from": 60,
+              "full_pay_days": 152,
+              "comporto_days": 365,
+              "window_months": 18,
+              "pay_window_months": 12,
+              "steps": [
+                {
+                  "day_from": 153,
+                  "day_until": 305,
+                  "integration_rate": "0.50"
+                }
+              ]
+            },
+            {
+              "seniority_months_from": 120,
+              "full_pay_days": 183,
+              "comporto_days": 365,
+              "window_months": 18,
+              "pay_window_months": 12,
+              "steps": [
+                {
+                  "day_from": 184,
+                  "day_until": 366,
+                  "integration_rate": "0.50"
+                }
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-cooperative-consorzi-agricoli-2024-2027-flai",
+              "title": "CCNL per i lavoratori dipendenti di cooperative e consorzi agricoli 2024-2027, testo del 19 luglio 2024 (FLAI CGIL)",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+              "published_on": "2024-07-19",
+              "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
+            },
+            "page": "99",
+            "section": "Art. 50 - Malattia ed infortunio, a) Malattia (printed p. 98); comporto at PDF p. 98 (printed p. 97)",
+            "quote": "Agli effetti del trattamento economico previsto dalla tabella precedente, i periodi di sospensione per malattia si sommano quando si verificano nell’arco di tempo di 12 mesi; mentre non si calcolano nella sommatoria i periodi di assenza per malattia verificatisi anteriormente ai 12 mesi considerati."
+          },
+          "transformation": "Impiegati and quadri (art. 50 sits in the 'PARTE IMPIEGATI E QUADRI', PDF p. 90; the quadri are drawn from the 1st and 2nd level impiegati, art. 45, PDF p. 92). Art. 50 a) (PDF p. 99, printed p. 98): full monthly salary for 3, 5 or 6 months and half salary for as many, by seniority 'presso l'azienda' under 5 years, 5 to 10, over 10 (bands from 0, 60 and 120 months). Maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): the month that completes the tenth year is 'da 5 a 10 anni' at its first day and 'oltre i 10 anni' after it; the band of the seniority in completed months starts at 120, the higher one. Months to days at 365/12 on cumulative boundaries, as the other bundles: 3=91, 5=152, 6=183, 10=304, 12=365; full pay 91, 152, 183 days, then 50% up to day 183, 304, 365 of the count (steps). 'i periodi di sospensione per malattia si sommano quando si verificano nell'arco di tempo di 12 mesi': the full and half pay are counted over the sick days of the 12 months that end on the day (cumulation without reset_after_days, pay_window_months 12). Comporto (art. 50, PDF p. 98, printed p. 97): 'conservazione del posto per un periodo massimo di 12 mesi, anche per più eventi, nell'arco degli ultimi 18 mesi' (comporto_days 365, window_months 18), for every band; the days past the half pay and within the comporto are unpaid (reduced_integration_rate 0). The salary is paid from the first day: no waiting period (carenza_integration_rate 1). The impiegati of agriculture take the salary from the employer; the INPS cover of the impiegati agricoli is not stated in the INPS coverage table of the engine, which leaves it unknown. Not modelled: the 24 months in 36 of an injury at work or an occupational disease, and the injury pay of art. 50 b), replaced from 1 January 1985 by the ENPAIA indemnity (PDF p. 100), outside the sickness path. The CCNL covers 'quadri, impiegati, operai agricoli o florovivaisti' (art. 1, PDF p. 10): it has no rule for dirigenti.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-10T19:31:56Z",
+            "verification_status": "verified",
+            "effective_from": "2024-07-19",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-10T19:31:56Z",
+            "review_id": "2026-12-10-ai-cooperative-consorzi-agricoli-impiegati-sickness"
+          }
+        }
       }
     }
   },
@@ -3390,6 +3548,33 @@
         "independence": "same_process",
         "checked": [
           "work_rules.sickness_rules_by_category.operaio"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-cooperative-consorzi-agricoli-impiegati-sickness",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Sickness pay and comporto of the impiegati and quadri (art. 50 a)), read on the signed text of 19 July 2024 by sha256 and physical page.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+            "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
+          }
+        ],
+        "findings": [
+          "Corrected: the impiegati and quadri took the general rule of the bundle (no integration, 180 days in 12 months, unverified secondary source). Art. 50 a) (PDF p. 99): 'a) inferiore a 5 anni 3 3 / b) da 5 a 10 anni 5 5 / c) oltre i 10 anni 6 6' months of 'Corresponsione dello stipendio mensile' and 'di mezzo stipendio mensile', summed over 12 months.",
+          "Comporto (PDF p. 98): 'Nei casi di infortunio non sul lavoro o di malattia l’impiegato ha diritto alla conservazione del posto per un periodo massimo di 12 mesi, anche per più eventi, nell’arco degli ultimi 18 mesi.'",
+          "Quadri: art. 50 is in the 'PARTE IMPIEGATI E QUADRI' (PDF p. 90); the same rule is set for them. No dirigenti in the scope of the CCNL (art. 1).",
+          "Maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): the top band starts at 120 completed months.",
+          "Residual: the engine INPS coverage table has no entry for the impiegati and quadri of agriculture, so the INPS share stays unknown (provisional notice); the worker receives the CCNL salary either way on full-pay days.",
+          "Not changed: the 25% florovivaisti indemnity of art. 62 needs a sub-sector the bundle cannot select without making it a missing fact on every run."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules_by_category.impiegato",
+          "work_rules.sickness_rules_by_category.quadro"
         ]
       }
     ],

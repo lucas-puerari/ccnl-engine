@@ -138,8 +138,8 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
         "an option not named takes the default of the CCNL, which is then the "
         "fact; an option without a default is a missing_fact options blocker "
         "on the runs that read it (a patron saint holiday whose coincidence "
-        "the clause would pay is left out); a CCNL reads only the options it "
-        "declares",
+        "the clause would pay is left out; a pay element of an option without "
+        "a choice is not paid); a CCNL reads only the options it declares",
     ),
     "EmployerProfile.territorial_shares": requires_fact(
         "territorial_supplement",

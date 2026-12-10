@@ -128,6 +128,7 @@ _EVIDENCE = report.Evidence(
     rules=frozenset({"f.json#weak", "f.json#strong"}),
     limitations=frozenset({"x/open", "x/closed"}),
     open_limitations=frozenset({"x/open"}),
+    collected=frozenset({f"{_TEST}::test_a_ccnl_with_nothing_open_is_complete"}),
 )
 
 
@@ -165,7 +166,7 @@ def test_a_name_the_bundle_does_not_hold_is_an_error() -> None:
     census = _census(
         _row(
             "a",
-            scenarios=[f"{_TEST}::test_gone", "reference_case:gone"],
+            scenarios=[f"{_TEST}::test_gone", "reference_case:gone#base_salary"],
             links={"limitations": ["x/gone"], "rules": ["f.json#gone"]},
         )
     )
@@ -173,33 +174,20 @@ def test_a_name_the_bundle_does_not_hold_is_an_error() -> None:
     _, errors = report.census_state(census, _EVIDENCE)
 
     assert errors == (
-        f"a: no scenario {_TEST}::test_gone",
-        "a: no scenario reference_case:gone",
+        f"a: no collected test {_TEST}::test_gone",
+        "a: no reference case reference_case:gone#base_salary",
         "a: no limitation x/gone",
         "a: no rule f.json#gone",
     )
 
 
-@pytest.mark.parametrize(
-    ("scenario", "exists"),
-    [
-        (f"{_TEST}::test_a_ccnl_with_nothing_open_is_complete", True),
-        (f"{_TEST}::test_each_open_item_is_a_gap[change0-census missing]", True),
-        (f"{_TEST}::TestNone::test_gone", False),
-        (f"{_TEST}::", False),
-        ("tests/none.py::test_x", False),
-    ],
-)
-def test_a_scenario_is_a_test_function(scenario: str, exists: bool) -> None:
-    """A node id resolves to a test function defined in its file."""
-    assert report.scenario_exists(scenario) is exists
+def test_a_reference_case_is_checked_against_the_census_ccnl() -> None:
+    """A case of another CCNL verifies no row of this census."""
+    case = "reference_case:concia-unic_b1_2026#base_salary"
 
+    _, errors = report.census_state(_census(_row("a", scenarios=[case])), _EVIDENCE)
 
-def test_a_reference_case_scenario_names_a_case_file(tmp_path: Path) -> None:
-    """``reference_case:<name>`` resolves to a case of the reference set."""
-    case = next(report.REFERENCE_CASES.glob("*.json"))
-
-    assert report.scenario_exists(f"reference_case:{case.stem}", tmp_path)
+    assert errors == (f"a: reference case {case} runs concia-unic, not x",)
 
 
 def test_the_bundle_totals_match_the_evidence_snapshot() -> None:
