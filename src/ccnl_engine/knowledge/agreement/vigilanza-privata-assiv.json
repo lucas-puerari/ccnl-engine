@@ -110,7 +110,7 @@
       },
       {
         "kind": "info",
-        "text": "CNEL CODE: HV17. The CNEL list of the CCNL in force (https://www.cnel.it/media/docs/default-source/archivio-contratti---cartelle-excel/ccnl-di-settore-vigenti-e-ultrattivi.xlsx?sfvrsn=eb19a03c_18, sha256 b7c4a7c4f10b13a789b467c73c319c54fe8f623a65c53be725f74fd7a7ead2c4, sheet '1 - CCNL settore - elenco', row 91) reads 'HV17 | CCNL vigilanza privata e servizi di sicurezza | ANIVP; ASSIV; UNIV; LEGACOOP PRODUZIONE E SERVIZI; AGCI SERVIZI; CONFCOOPERATIVE LAVORO E SERVIZI | FILCAMS CGIL; FISASCAT CISL; UILTUCS UIL | UGL SICUREZZA CIVILE'. The UNIV page that named HV40 as the code of the sector is not followed: in the CNEL archive HV40 is the 'CCNL Servizi di Vigilanza, Investigazioni, Security, Safety e Ausiliari alla Sicurezza' of AISS, FEDERTERZIARIO and PIUSERVIZI, another CCNL."
+        "text": "CNEL CODE: HV17. The CNEL list of the CCNL in force (https://www.cnel.it/media/docs/default-source/archivio-contratti---cartelle-excel/ccnl-di-settore-vigenti-e-ultrattivi.xlsx?sfvrsn=eb19a03c_18, sha256 b7c4a7c4f10b13a789b467c73c319c54fe8f623a65c53be725f74fd7a7ead2c4, sheet '1 - CCNL settore - elenco', row 91) reads 'HV17 | CCNL vigilanza privata e servizi di sicurezza | ANIVP; ASSIV; UNIV; LEGACOOP PRODUZIONE E SERVIZI; AGCI SERVIZI; CONFCOOPERATIVE LAVORO E SERVIZI | FILCAMS CGIL; FISASCAT CISL; UILTUCS UIL | UGL SICUREZZA CIVILE'. The UNIV page that named HV40 as the code of the sector is not followed: HV40 is not the code the CNEL list gives this CCNL."
       },
       {
         "kind": "info",
@@ -118,7 +118,7 @@
       },
       {
         "kind": "info",
-        "text": "SALARY TRANCHES: 6 tranches modelled (01/06/2023 to 01/12/2026), read directly from the signed table of the integrative agreement of 16 February 2024 (https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf, sha256 d98f968443033cd953e1a50f6019004eb576292532aea6a89d1c8b105e454d5b, PDF p. 1, 'Paga Conglobata' by level Q and 1-6). The agreement itself (https://www.univigilanza.it/download.aspx?file=/public/ccnl/Accordo_Integrativo_Vigilanza_Privata_e_Servizi_di_Sicurezza_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf, sha256 fd68b1595ce13a6013a9d37035311d2466d681eab93c85659ff3e9e0061ab14c, PDF p. 2) replaces the tables of art. 106 CCNL 2013 as modified on 30 May 2023 and prints levels 4 and 6, the others following by the conventional parameters. The column at 01/03/2016 predates the renewal and is not modelled. The UGL renewal of the same 30 May 2023 has a lower schedule from June 2025 (level 4: 1378,88 against 1388,88): this file follows the FILCAMS, FISASCAT and UILTUCS agreements."
+        "text": "SALARY TRANCHES: 6 tranches modelled (01/06/2023 to 01/12/2026), read directly from the signed table of the integrative agreement of 16 February 2024 (https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf, sha256 d98f968443033cd953e1a50f6019004eb576292532aea6a89d1c8b105e454d5b, PDF p. 1, 'Paga Conglobata' by level Q and 1-6). The agreement itself (https://www.univigilanza.it/download.aspx?file=/public/ccnl/Accordo_Integrativo_Vigilanza_Privata_e_Servizi_di_Sicurezza_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf, sha256 fd68b1595ce13a6013a9d37035311d2466d681eab93c85659ff3e9e0061ab14c, PDF p. 2) replaces the tables of art. 106 CCNL 2013 as modified on 30 May 2023 and prints levels 4 and 6, the others following by the conventional parameters. The column at 01/03/2016 predates the renewal and is not modelled."
       },
       {
         "kind": "info",
@@ -511,7 +511,7 @@
           "meta.sources, the level provenance and the seniority provenance cited olympus.uniurb.it pages of other CCNL and a UNIV page; they now cite the signed tables and agreements and the CCNL text.",
           "The 42 monthly paga conglobata values (levels Q and 1-6, 1/6/2023 to 1/12/2026) were read again on a 150 dpi render of the signed table of 16/2/2024, PDF p. 1: all equal the file, including level 5 at 1/4/2026 (1393,87, which OCR misreads as 1393,37). The transformation now states the direct monthly read.",
           "Seniority: art. 111 (PDF p. 77) prints the seven amounts of the file; the agreements of 30/5/2023 and 16/2/2024 do not change them.",
-          "CNEL code: the CNEL list of CCNL in force gives HV17 to this CCNL (ANIVP, ASSIV, UNIV and the cooperative associations with FILCAMS, FISASCAT, UILTUCS and UGL); the note naming HV40, the code of another CCNL, is corrected.",
+          "CNEL code: the CNEL list of CCNL in force gives HV17 to this CCNL (ANIVP, ASSIV, UNIV and the cooperative associations with FILCAMS, FISASCAT, UILTUCS and UGL); the note naming HV40 is corrected.",
           "Leave: the file had no accrual and no termination basis, so no ferie accrued; art. 87 (PDF p. 61) accrues a twelfth a month with fractions over 15 days as a month, and art. 115 (p. 79) gives the daily quota over 26.",
           "The ruleset now names the signed table of 16/2/2024 (contracting_party) instead of the Ministry cost-of-labour decree."
         ],
@@ -2300,7 +2300,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "b3cc468073b70197497b77b6f0dd5407616a824fc6968a60cc2f92d601adcfac",
+    "source_hash": "baea7452740e1991afec9f462d9d8b8f6693d92a26dd8279b88d307919e5c753",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

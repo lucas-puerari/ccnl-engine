@@ -97,11 +97,22 @@ def test_one_rest_day_worked(service: str, band: str, amount: str) -> None:
     assert (
         decision.inputs["band_code"],
         decision.inputs["per_day"],
+        decision.inputs["hours"],
         decision.inputs["daily_divisor"],
         decision.inputs["hours_paid_apart"],
         decision.status.value,
         decision.amount,
-    ) == (band, "true", Decimal(26), "no", "final", Decimal(amount))
+    ) == (band, "true", Decimal(8), Decimal(26), "no", "final", Decimal(amount))
+
+
+def test_one_day_whatever_its_hours() -> None:
+    """An event of one turn and no hours still pays the day: 4.86."""
+    event = HolidayWorkEvent(
+        _DAY, shifts=1, kind=HolidayWorkKind.REST_DAY, service="recovered"
+    )
+    decision = _decision(_run(event))
+
+    assert (decision.inputs["hours"], decision.amount) == (Decimal(0), Decimal("4.86"))
 
 
 @pytest.mark.parametrize(
