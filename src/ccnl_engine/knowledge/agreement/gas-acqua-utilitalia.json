@@ -100,6 +100,11 @@
       {
         "kind": "info",
         "text": "COMPORTO OF SEVERAL ILLNESSES (Art. 32 c. 3 (text from 8 May 2025), https://www.smatorino.it/wp-content/uploads/2026/08/CCNL-GAS-ACQUA-2025.pdf, sha256 a9bfe082f2d84f22b016c2423c6c041179ca9494b8f5d8dd57449d04b01c3292): 'Cesseranno per l'azienda gli obblighi di cui sopra qualora il lavoratore raggiunga, in complesso, anche in caso di una pluralità di eventi morbosi ed indipendentemente dalla durata dei singoli intervalli, il limite massimo di 18 mesi di assenza, durante l'arco temporale massimo dei 36 mesi consecutivi precedenti l'ultimo evento morboso. I periodi di assenza dovuti a ricovero ospedaliero debitamente certificato non vengono computati nel calcolo del periodo massimo di conservazione del posto.' Modelled as sickness_rules.comporto_windows; 18 months as 548 days, hospital stays left out; the 12 continuous months and the extensions for disability are not modelled."
+      },
+      {
+        "kind": "info",
+        "capability": "holiday_work",
+        "text": "HOLIDAY WORK (art. 24 c. 10, art. 26 lavoro festivo c. 1): the day holiday hours of a worker on shifts are paid 31% (band U_HOLIDAY_2, role 'turnista'), those of a worker not on shifts 35% within the normal daily work (GA_FESTIVO_ORDINARIO). State Employment.roles: 'turnista' for a shift worker, an empty set otherwise; without roles the holiday hours are blocked as a missing fact."
       }
     ]
   },
@@ -2364,7 +2369,7 @@
     "effective_until": null,
     "source": "https://sosvavsrl.it/media/attachments/2024/05/24/ccnl.pdf",
     "verification_status": "unverified",
-    "source_hash": "6d8ed628256c7024f82b15ca595547837ddc66175cfd8826658484cd38ab7139",
+    "source_hash": "3b7492869f2ff1bea6f2771a2166af554e23eb0fc9a3096538fb36a7d29f14da",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2672,7 +2677,7 @@
         },
         {
           "code": "U_HOLIDAY_2",
-          "description": "Esclusivamente turno ordinario festivo diurno, comprese le domeniche; non è l'aliquota del lavoratore non turnista.",
+          "description": "Turno ordinario festivo diurno, comprese le domeniche (art. 24 c. 10): solo per il lavoratore addetto a turni (ruolo turnista).",
           "work": "holiday",
           "rate": {
             "periods": [
@@ -2709,7 +2714,8 @@
               "verification_status": "verified",
               "review_id": "2026-11-28-ai-gas-acqua-utilitalia-time-supplements"
             }
-          }
+          },
+          "role": "turnista"
         },
         {
           "code": "GA_NOTTURNO_ORDINARIO",
@@ -2749,6 +2755,47 @@
               "verified_at": "2026-11-28T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-28-ai-gas-acqua-utilitalia-night"
+            }
+          }
+        },
+        {
+          "code": "GA_FESTIVO_ORDINARIO",
+          "description": "Lavoro ordinario festivo, nei limiti della normale prestazione giornaliera, personale non a turni (art. 26, lavoro festivo c. 1)",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-10-01",
+                "valid_until": null,
+                "value": "0.35"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-gas-acqua-2023",
+                "title": "CCNL Gas-Acqua 30 settembre 2022 (edizione 2023)",
+                "kind": "associazione",
+                "url": "https://www.smatorino.it/wp-content/uploads/2024/06/CCNL-GAS-ACQUA-2023-WEB.pdf",
+                "sha256": "39d5127aa6c8f888cc245925eb91373619d18e7d9ec6d1b94992eb9a040d0d1c"
+              },
+              "page": "103",
+              "section": "Art. 26 - Lavoro festivo c. 1",
+              "quote": "le ore di lavoro prestate dal lavoratore non addetto a turni in un giorno riconosciuto come festivo a norma dell’art. 29 del presente CCNL nei limiti della sua normale prestazione giornaliera di lavoro vengono compensate con la sola maggiorazione del 35% calcolata sulla quota oraria della retribuzione mensile individuale."
+            },
+            "transformation": "Holiday hours within the normal daily work of the staff not on shifts, already in the monthly pay: only the 35% premium, on the hourly quota of the individual monthly pay (art. 35: divisor 167). Art. 26 unchanged by the renewal of 8 May 2025.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-10T17:33:57",
+              "effective_from": "2022-10-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-10T17:34:04Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-10-ai-gas-acqua-utilitalia-holiday"
             }
           }
         }
@@ -3200,6 +3247,28 @@
         "checked": [
           "coverage.notes",
           "work_rules.sunday_holidays"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-gas-acqua-utilitalia-holiday",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Ordinary holiday work of the staff on shifts and not on shifts (art. 24 c. 10, art. 26 lavoro festivo c. 1).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.smatorino.it/wp-content/uploads/2024/06/CCNL-GAS-ACQUA-2023-WEB.pdf",
+            "sha256": "39d5127aa6c8f888cc245925eb91373619d18e7d9ec6d1b94992eb9a040d0d1c"
+          }
+        ],
+        "findings": [
+          "Art. 24 c. 10 (p. 97): 31% for each hour worked on a holiday outside the night hours, only for the worker on shifts; U_HOLIDAY_2 now carries the role turnista.",
+          "Art. 26, lavoro festivo c. 1 (p. 103): the worker not on shifts is paid only the 35% on the hourly quota of the individual monthly pay for the holiday hours within the normal daily work; new band GA_FESTIVO_ORDINARIO without role. Before this the 31% applied to everyone."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements"
         ]
       }
     ]

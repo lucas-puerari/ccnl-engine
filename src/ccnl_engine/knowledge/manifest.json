@@ -1088,7 +1088,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/gas-acqua-utilitalia",
       "ruleset_version": "2026.2",
-      "source_hash": "6d8ed628256c7024f82b15ca595547837ddc66175cfd8826658484cd38ab7139",
+      "source_hash": "3b7492869f2ff1bea6f2771a2166af554e23eb0fc9a3096538fb36a7d29f14da",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/gas-acqua-utilitalia.json.gz"
