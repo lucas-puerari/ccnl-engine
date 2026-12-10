@@ -95,8 +95,10 @@ computed it. A call that computed no payment assessed nothing: it is not
 payable, with `missing` evidence and a `rule_source_weak` blocker (and in
 `operational` mode a `ruleset_not_production` blocker).
 
-A competence or tax year does not compute a run whose competence date has
-no base salary of the CCNL level in the bundle. The run is listed in
+A competence or tax year does not compute a run whose effective level has
+no base salary in the bundle on its competence date. Coverage reads the
+same level and seniority terms as the payslip, including both levels of a
+promotion inside a month. The run is listed in
 `uncovered_runs` as an `UncoveredRun` (its `payment`, the fields of the
 `MissingRuleError` it would raise, and that error as `error`) and adds a `run_not_computed` blocker
 whose `detail` is the run id; the other runs are computed on a withholding
