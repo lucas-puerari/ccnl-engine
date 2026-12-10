@@ -10,7 +10,7 @@
       "reason": "Land reclamation and irrigation consortia (SNEBI).",
       "related": []
     },
-    "tax_sector": "agricoltura",
+    "tax_sector": "enti-pubblici-economici",
     "agreement_date": "2025-05-21",
     "signatories": [
       "SNEBI",
@@ -123,11 +123,11 @@
       },
       {
         "kind": "source",
-        "text": "APPRENTICE INPS RATES: the bundle reads the agricultural apprentice rates because its tax_sector is agricoltura (see the INPS CLASSIFICATION note): employer 13.11%: 10% of L. 296/2006 art. 1 c. 773 (INPS circ. 108/2018 p. 11; 1.5% and 3% in the first two years up to nine employees), NASpI 1.31% 'dovuto per gli apprendisti, artigiani e non artigiani' (circ. 140/2012 p. 6) plus 0.30% (art. 25 L. 845/1978) and CISOA 1.50%; worker 5.84%. The disoccupazione agricola of 2.75% is not due: the apprentices are insured by the NASpI since 2013 (circ. 116/2013 p. 2; maintainer decision of 2026-12-05). Under INPS circ. 104/2023 (https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2023/12/Circolare_14369/Allegati/14523_Circolare-numero-104-del-14-12-2023.pdf, sha256 2a106520a08b9b2b4f2a4c27d8777f460c09f2a6bc515c72269a0b466afa7cd7) the consorzio owes no CISOA: its apprentices owe the NASpI 1.31% + 0.30% and the FIS on the pay of every employee, 'compresi gli apprendisti con contratto di qualsiasi tipologia' (p. 6), with the 10% of L. 296/2006 unchanged; the engine has no sector file for that set, so an apprentice is charged 1.50% CISOA in place of the employer FIS share (0.33% up to 5 employees, 0.53% above) and pays no worker FIS share (0.17%, 0.27%)."
+        "text": "APPRENTICE INPS RATES: the enti pubblici economici sector uses FPLD apprenticeship IVS (10% employer, 5.84% worker, reduced employer IVS in the first two years for employers up to nine), NASpI 1.31% plus 0.30%, FIS at every size and CIGS over fifteen employees. INPS circular 104/2023 p. 6 explicitly includes apprentices of every type in FIS; there is no agricultural CISOA."
       },
       {
         "kind": "source",
-        "text": "INPS CLASSIFICATION (recorded deviation): INPS circ. 104/2023 (https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2023/12/Circolare_14369/Allegati/14523_Circolare-numero-104-del-14-12-2023.pdf, sha256 2a106520a08b9b2b4f2a4c27d8777f460c09f2a6bc515c72269a0b466afa7cd7) classifies the consorzi di bonifica as enti pubblici economici, 'un nuovo codice statistico contributivo (C.S.C.) 20201' (Settore 2 Enti pubblici, Classe 02 Enti pubblici economici), CA '0V' and '0J' ('in quanto aziende rientranti nell'ambito di applicazione del FIS'), Uniemens flow (pp. 7-8), for the 'personale dipendente dei Consorzi di bonifica iscritto sia al Fondo pensioni lavoratori dipendenti (FPLD) che alla Cassa pensioni dipendenti enti locali (CPDEL)' (p. 3). Its table (p. 7): NASpI 1,31% + 0,30%, Fondo Garanzia TFR 0,20%, Maternità 0,46%, Malattia 2,22% (solo operai), CUAF not due where the consorzio grants a family treatment not below the ANF, FIS 0,50% up to 5 employees (0,17% worker) and 0,80% above (0,27% worker), CIGS 0,90% above 15 employees (p. 6); no CISOA and no disoccupazione agricola. With the FPLD IVS of 33% (23.81 employer, 9.19 worker) and the CIGS split 0.60 / 0.30 of D.Lgs. 148/2015 art. 23 (as in the terziario record), an operaio without CUAF costs the employer 28.63% up to 5 employees, 28.83% from 6 to 15 and 29.43% above 15 (an impiegato 2.22 points less), the worker 9.36%, 9.46% and 9.76%. No sector file of the engine holds this set, so the bundle keeps tax_sector agricoltura: an operaio costs 25.453% with the CISOA 1.50% and the worker 8.84%, 3.98 and 0.92 points below the circular above 15 employees, and the run carries the agricultural minimum bases and the agricultural_zone fact. The nearest file, terziario, charges the operaio 30.11% (the CUAF 0.68 the consorzio need not owe) and gives the impiegati a malattia contribution and an INPS sickness cover they do not have; industria adds the CIGO. A sector of the enti pubblici economici is needed to model it; the staff in the CPDEL is not expressible either."
+        "text": "INPS CLASSIFICATION: INPS circular 104/2023 (https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2023/12/Circolare_14369/Allegati/14523_Circolare-numero-104-del-14-12-2023.pdf, sha256 2a106520a08b9b2b4f2a4c27d8777f460c09f2a6bc515c72269a0b466afa7cd7), pp. 6-8: CSC 20201, CA 0V/0J, UniEmens. The FPLD sector charges NASpI, TFR guarantee, maternity, sickness (operai only), FIS and CIGS above fifteen, without CISOA or CIGO. CUAF 0.68% is charged by default: the p. 5 exemption requires a family treatment at least equal to ANF, and no existing employer fact represents that condition. CPDEL pension enrolment and consortia with CA 1D (fully public capital and industrial activity, exempt from CIGS under p. 7) are outside the model."
       },
       {
         "kind": "info",
@@ -419,6 +419,30 @@
         "checked": [
           "meta.tax_sector",
           "coverage.notes.apprentice_inps_rates_unsourced"
+        ]
+      },
+      {
+        "id": "bonifica-sector-2026-12-10",
+        "date": "2026-12-10",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "FPLD INPS classification, contribution tiers and sickness coverage against INPS circular 104/2023, pp. 5-8",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2023/12/Circolare_14369/Allegati/14523_Circolare-numero-104-del-14-12-2023.pdf",
+            "sha256": "2a106520a08b9b2b4f2a4c27d8777f460c09f2a6bc515c72269a0b466afa7cd7"
+          }
+        ],
+        "findings": [
+          "Switched FPLD employees from agricultural to economic-public-entity contributions; CUAF charged unless exemption is demonstrable; CPDEL and CA 1D remain out of scope."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "meta.tax_sector",
+          "coverage.notes",
+          "contribution/2026/enti-pubblici-economici.json",
+          "contribution/2027/enti-pubblici-economici.json"
         ]
       }
     ]
@@ -5237,7 +5261,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/2026/03/06/ccnl-consorzi-di-bonifica-le-tabelle-retributive-aggiornate/",
     "verification_status": "unverified",
-    "source_hash": "9150a3330da85a90cc80e2912fa1953332f477d2584b20aac7992398727cac14",
+    "source_hash": "62dfd914901c15b07d785b6e6e7d016ef384a56111fd67603bbe5e7ad63e704b",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
