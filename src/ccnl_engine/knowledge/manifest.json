@@ -5233,8 +5233,8 @@
       "valid_to": "2026-12-31",
       "ruleset_id": "inps/2026/industria",
       "ruleset_version": "2026.1",
-      "source_hash": "d7b9c898497b9c3c5309d3d751bee4857567a12f2c6c4c39bbd7ed30afad10a7",
-      "source_type": "contracting_party",
+      "source_hash": "1530b640080c96fd28a09cfc7de58246fab376577d917e2ed64af47effb167da",
+      "source_type": "official_primary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "contribution/2026/industria.json.gz",
       "schema_note": "validated by InpsRates; the resource format does not declare an explicit schema version"
