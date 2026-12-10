@@ -3,10 +3,11 @@
 March 2026, 173 hours.  A BilateralFundEvent of 20.00 withheld from the
 operaio and 80.00 of the employer is a sum paid to the Cassa Edile (the
 Edilcassa of Confapi Aniem, the Cassa Edile Artigiana of CNA, the Cassa
-edile of the cooperatives): 15% of 100.00 = 15.00 joins the INPS base.
-Level 3 operaio: Confapi Aniem 2,398 to 2,413 (IVS 9.19%: 220.38 to 221.75),
-CNA 2,411 to 2,426 (221.57 to 222.95), cooperatives 2,436 to 2,451 (223.87
-to 225.25).  The impiegati are not enrolled with the Cassa: a level 7
+edile of the cooperatives): 15% of 100.00 = 15.00 joins the INPS base and
+the worker's 20.00, withheld from a pay already in it, leaves it: 5.00 less.
+Level 3 operaio: Confapi Aniem 2,398 to 2,393 (IVS 9.19%: 220.38 to 219.92),
+CNA 2,411 to 2,406 (221.57 to 221.11), cooperatives 2,436 to 2,431 (223.87
+to 223.41).  The impiegati are not enrolled with the Cassa: a level 7
 impiegato's event adds nothing (2,763, 2,814, 2,970), nor does one of a
 run that states no category.
 """
@@ -86,16 +87,16 @@ def _ivs_employee(result: PeriodResult) -> tuple[Decimal, Decimal]:
 @pytest.mark.parametrize(
     ("ccnl_id", "without", "with_event"),
     [
-        (_PMI, ("2398.00", "220.38"), ("2413.00", "221.75")),
-        (_CNA, ("2411.00", "221.57"), ("2426.00", "222.95")),
-        (_COOP, ("2436.00", "223.87"), ("2451.00", "225.25")),
+        (_PMI, ("2398.00", "220.38"), ("2393.00", "219.92")),
+        (_CNA, ("2411.00", "221.57"), ("2406.00", "221.11")),
+        (_COOP, ("2436.00", "223.87"), ("2431.00", "223.41")),
     ],
     ids=["confapi-aniem", "cna", "ancpl"],
 )
 def test_an_operaio_event_adds_fifteen_percent(
     ccnl_id: str, without: tuple[str, str], with_event: tuple[str, str]
 ) -> None:
-    """100.00 paid to the Cassa: 15.00 more in the INPS base."""
+    """100.00 paid to the Cassa: 15.00 in, the worker's 20.00 out."""
     base = _ivs_employee(_run(ccnl_id, "3", WorkerCategory.OPERAIO, ()))
     stated = _ivs_employee(_run(ccnl_id, "3", WorkerCategory.OPERAIO, (_EVENT,)))
 

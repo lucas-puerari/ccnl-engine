@@ -23,7 +23,7 @@ from ccnl_engine.contribution.exemption.inputs import (
     MothersExemption,
 )
 from ccnl_engine.contribution.zone.models import AgriculturalZone
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
+from ccnl_engine.employer.inputs import EmployerProfile, Headcount, InailCoverage
 from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme, DualHours
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.change.inputs import EmploymentChange
@@ -160,6 +160,7 @@ REQUEST_TYPES: Mapping[str, type] = MappingProxyType({
             MothersExemption,
             Art15Kind,
             HolidayWorkKind,
+            InailCoverage,
             IncomeEstimateQuality,
             IndividualElement,
             ParentalLeaveTaken,

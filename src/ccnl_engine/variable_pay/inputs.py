@@ -135,7 +135,8 @@ class BilateralFundEvent:
     employer cost.  Under a CCNL with a Cassa Edile
     (``CCNLParameters.cassa_edile_inps_base_share``) the contribution is a
     sum paid to the Cassa: that share of both portions joins the INPS base
-    (L. 153/1969 art. 12 c. 6: 15%).  A line the provincial Cassa leaves
+    and the employee portion, withheld from a pay already in it, leaves it
+    in full (L. 153/1969 art. 12 c. 6: 15%).  A line the provincial Cassa leaves
     out of its 15% goes in an event of its own with ``in_cassa_edile_share``
     false: the quote di adesione contrattuale, which every Cassa document
     read leaves out, and any line the Cassa's own list omits.

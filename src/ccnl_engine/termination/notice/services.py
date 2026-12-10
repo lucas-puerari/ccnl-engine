@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.element.indemnity import indemnity_allowances
 from ccnl_engine.employment.inputs import Permanent
 
 if TYPE_CHECKING:
@@ -79,7 +80,7 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
         ended_by=None if period is None else period.ended_by,
         just_cause=None if period is None else period.just_cause,
         permanent=isinstance(request.contract_type, Permanent),
-        monthly=chain.base + chain.seniority + chain.allowances_total,
+        monthly=chain.base + chain.seniority + indemnity_allowances(chain),
         yearly_payments=ccnl.parameters.additional_months.value_at(
             ctx.contract.tctx.competence
         ),

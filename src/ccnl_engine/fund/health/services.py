@@ -7,10 +7,10 @@ one way of a group, the employer states whether it pays it
 (``EmployerProfile.contractual_funds``).  A fund paid posts the employer
 share as a cost, with the INPS solidarity contribution on it, and withholds
 the worker share, out of the IRPEF base when the fund is a health fund,
-the INPS base taking the ``inps_base_share`` of both (rounded once on the
-total of the funds); a fund not paid owes the worker its elemento
-distinto, an earning in the INPS and IRPEF bases (and the TFR base when
-the CCNL says so).  The shares are
+the INPS base taking the ``inps_base_share`` of both less the worker
+share of a fund with a share (rounded once on the total of the funds); a
+fund not paid owes the worker its elemento distinto, an earning in the
+INPS and IRPEF bases (and the TFR base when the CCNL says so).  The shares are
 per capita (a share in percent follows the minimo of the run); the element
 is pay, following the minimo of the run unless the CCNL owes it in full.
 Left unstated, the choices are a missing fact: the owed funds are posted,
@@ -37,6 +37,7 @@ from ccnl_engine.fund.health.default import (
     unknown_issue,
 )
 from ccnl_engine.fund.health.rules import (
+    cassa_edile_inps_delta,
     excluded,
     fund_rate_base,
     with_opt_ins,
@@ -288,7 +289,7 @@ def _paid(ctx: RunContext, fund: ContractualFund) -> ExtraMonthSettlement:
     return ExtraMonthSettlement(
         items=tuple(items),
         entries=tuple(entries),
-        inps_base=(employer + employee) * fund.inps_base_share,
+        inps_base=cassa_edile_inps_delta(employer, employee, fund.inps_base_share),
         irpef_base=-employee if fund.employee_deductible else _ZERO,
     )
 

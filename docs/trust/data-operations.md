@@ -193,7 +193,10 @@ exact version and read the release notes before an upgrade.
 (`2026.3`) plus a digest of the manifest. Every `PeriodResult` and
 `CompetenceYearResult` records it in `bundle_version`, and each decision
 names the ruleset it applied (`rule`, `rule_version`), so a figure is
-reproduced by installing the same package version.
+reproduced by installing the same package version and running its stored
+request again. Comparing two releases, and what the digest says when code
+and data change together, is in
+[Upgrades](../engine/integration.md#upgrades).
 
 **Support.** ccnl-engine is an open project with one maintainer. It comes
 with no support, no service level and no warranty (see the MIT licence):

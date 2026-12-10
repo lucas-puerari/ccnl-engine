@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.agreement.types import TaxSector
 from ccnl_engine.compensation.second_level.inputs import check_second_level_elements
+from ccnl_engine.contribution.inail.types import InailCoverage
 from ccnl_engine.contribution.zone.models import AgriculturalZone
 from ccnl_engine.employer.headcount import Headcount
 from ccnl_engine.errors import InvalidInputError
@@ -54,6 +55,22 @@ def _validate_patron_day(day: str | None) -> None:
     if not valid:
         msg = f"{field} must be a valid MM-DD; got {day!r}"
         raise InvalidInputError(msg, field=field, feature=_FEATURE)
+
+
+def _inail_rate(rate: object) -> Decimal | InailCoverage | None:
+    """Return the INAIL rate as stated: a rate per mille or a coverage value.
+
+    Anything else is rejected with an ``InvalidInputError``.
+
+    Returns:
+        The non-negative rate, the :class:`InailCoverage` member a string
+        names, or ``None``.
+    """
+    field = "EmployerProfile.inail_rate"
+    if isinstance(rate, str):
+        return parse_enum(rate, InailCoverage, field, feature=_FEATURE)
+    require_decimal(rate, field, feature=_FEATURE, minimum=Decimal(0), optional=True)
+    return rate if isinstance(rate, Decimal) else None
 
 
 def _frozen_options(options: object) -> FrozenDict[str, str]:
@@ -172,13 +189,7 @@ def normalised_fields(profile: EmployerProfile) -> dict[str, object]:
     _validate_patron_day(profile.patron_saint_day)
     fixed["options"] = _frozen_options(profile.options)
     fixed["territorial_shares"] = _frozen_shares(profile.territorial_shares)
-    require_decimal(
-        profile.inail_rate,
-        "EmployerProfile.inail_rate",
-        feature=_FEATURE,
-        minimum=Decimal(0),
-        optional=True,
-    )
+    fixed["inail_rate"] = _inail_rate(profile.inail_rate)
     require_int(
         profile.flexibility_programme_month,
         "EmployerProfile.flexibility_programme_month",

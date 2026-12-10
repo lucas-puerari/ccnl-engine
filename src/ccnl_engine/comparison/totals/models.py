@@ -92,17 +92,30 @@ class TotalDifference:
 class TotalsComparison:
     """The totals of a run compared with another output.
 
+    A comparison covers only the totals the caller supplied: ``matches``
+    says nothing about the totals in ``not_compared`` nor about whether the
+    run can be paid, which ``payable`` and the result's ``blockers`` tell.
+
     Attributes:
-        differences: One entry per total compared, in the order given.
+        differences: One entry per total compared, in the order given; never
+            empty.
+        not_compared: The totals of :data:`TOTALS` the caller did not
+            supply, in the order of :data:`TOTALS`.
         tolerance: The largest absolute difference that counts as a match.
-        payable: Whether the engine's result is payable as it is.
+        payable: Whether the engine's result is payable as it is; a
+            comparison within tolerance can still have ``payable`` false.
     """
 
     differences: tuple[TotalDifference, ...]
+    not_compared: tuple[str, ...]
     tolerance: Decimal
     payable: bool
 
     @property
     def matches(self) -> bool:
-        """Whether every compared total is within the tolerance."""
+        """Whether every supplied total is within the tolerance.
+
+        Only the totals in ``differences`` count: a total in
+        ``not_compared`` or a blocker of the run does not change it.
+        """
         return all(d.within_tolerance for d in self.differences)

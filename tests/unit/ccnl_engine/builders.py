@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING, Any
 
 from ccnl_engine.agreement.facade import CCNL
 from ccnl_engine.calendar.tax_year.rules import DEFAULT_PAYMENT_DAY
-from ccnl_engine.employer.inputs import EmployerProfile, Headcount
+from ccnl_engine.employer.inputs import EmployerProfile, Headcount, InailCoverage
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.inputs import Employment, Permanent
 from ccnl_engine.irpef.models import WorkDeductionMinimum, WorkDeductionRules
@@ -358,8 +358,13 @@ def make_minimal_ccnl(*, app_type: str = "percentage") -> CCNL:
 # Payroll inputs
 # ---------------------------------------------------------------------------
 
-#: Employer of 50 employees, the headcount the fixtures assume.
-EMPLOYER_50 = EmployerProfile(provincial_pay_element=False, headcount=Headcount(50))
+#: Employer of 50 employees, the headcount the fixtures assume; the fixtures
+#: leave the INAIL premium out of the employer cost.
+EMPLOYER_50 = EmployerProfile(
+    provincial_pay_element=False,
+    headcount=Headcount(50),
+    inail_rate=InailCoverage.NOT_APPLICABLE,
+)
 
 
 def year_plan(

@@ -285,6 +285,10 @@ jobs:
       - name: Smoke test, end-to-end scenario
         run: .smokeenv/bin/python scripts/quality/smoke/test.py
 
+      # -I keeps the source tree off sys.path: the example imports the wheel.
+      - name: Smoke test, README example
+        run: .smokeenv/bin/python -I scripts/quality/smoke/readme.py
+
   public-snippets:
     name: Public snippets smoke test
     runs-on: ubuntu-latest

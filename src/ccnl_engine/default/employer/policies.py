@@ -125,9 +125,11 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
     "EmployerProfile.inail_rate": requires_fact(
         "inail",
         "employer.inail_rate",
-        FactEnforcement.PENDING,
-        "unknown INAIL rate of the position: no premium is accrued and the "
-        "employer cost leaves it out, without a blocker",
+        _REPORTED,
+        "unknown INAIL rate of the position: the rate the sector sets by law "
+        "for the category applies; without one no premium is accrued and the "
+        "run has a missing_fact inail_rate blocker on the employer cost only; "
+        "InailCoverage.NOT_APPLICABLE states that no premium is owed",
     ),
     "EmployerProfile.options": requires_fact(
         "sunday_holiday",
@@ -136,8 +138,8 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
         "an option not named takes the default of the CCNL, which is then the "
         "fact; an option without a default is a missing_fact options blocker "
         "on the runs that read it (a patron saint holiday whose coincidence "
-        "the clause would pay is left out); a CCNL reads only the options it "
-        "declares",
+        "the clause would pay is left out; a pay element of an option without "
+        "a choice is not paid); a CCNL reads only the options it declares",
     ),
     "EmployerProfile.territorial_shares": requires_fact(
         "territorial_supplement",

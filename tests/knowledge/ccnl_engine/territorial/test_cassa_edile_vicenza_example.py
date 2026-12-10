@@ -37,9 +37,10 @@ Not pinned, each a known difference of convention, not an engine defect:
   and no ulteriore detrazione of L. 207/2024 art. 1 c. 6, the engine
   projects the year and grants it, so tax and net differ.
 
-One difference is an engine defect, a strict xfail: the example deducts the
-worker's 0.375% (7.89) from the INPS base before adding the 15%, the engine
-keeps it in full (2,614 against 2,606 on the engine's own amounts).
+The INPS base deducts the worker's 0.375% (7.89) before adding the 15%, as
+the example does: L. 153/1969 art. 12 c. 6 subjects the sums "a carico
+[...] del lavoratore versate alle predette casse" at 15% only.  The quote di
+adesione contrattuale of the worker (F and G, 4.63 and 13.05) stay in it.
 """
 
 from __future__ import annotations
@@ -174,16 +175,6 @@ _FIFTEEN_PERCENT_FUNDS = (
 )
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason=(
-        "engine keeps the worker's 0.375% Cassa Edile contribution (7.89) in the "
-        "INPS base at 100% and adds its 15% on top; L. 153/1969 art. 12 c. 6 "
-        "subjects the sums 'a carico [...] del lavoratore versate alle predette "
-        "casse' at 15% only, and the Cassa's example deducts them: "
-        "'Totale retribuzione imponibile previdenziale = (2.598,58 - 7,89 + 19,84)'"
-    ),
-)
 def test_inps_base_leaves_out_the_worker_cassa_contribution(
     result: PeriodResult,
 ) -> None:

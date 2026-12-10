@@ -3,7 +3,8 @@
 Everything a request or a plan carries beyond the common path: contract
 types, hours, seniority, the TFR fund, family, prior and current year tax
 facts, the calendar, the opening state and the balances imported from another provider,
-and the JSON form of a request, with every error it holds.
+the JSON form of a request, with every error it holds, and the JSON form of
+a stored state, bound to the engine and repository that produced it.
 """
 
 from __future__ import annotations
@@ -12,9 +13,15 @@ from ccnl_engine.assurance.policies import EngineMode
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.balance.obligation.models import RecoveryObligation
 from ccnl_engine.balance.opening.provider.services import OpeningBalances
+from ccnl_engine.balance.persistence.models import (
+    SchemaMigration,
+    StateOrigin,
+    StateProducer,
+    StoredState,
+)
 from ccnl_engine.balance.persistence.serializers import (
-    period_state_from_json,
-    period_state_to_json,
+    stored_state_from_json,
+    stored_state_to_json,
 )
 from ccnl_engine.calendar.inputs import (
     CalendarOverride,
@@ -37,6 +44,7 @@ from ccnl_engine.contribution.exemption.inputs import (
 from ccnl_engine.employer.inputs import (
     AgriculturalZone,
     EmployerActivity,
+    InailCoverage,
     TaxSector,
 )
 from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme, DualHours
@@ -70,6 +78,10 @@ from ccnl_engine.interchange.request.serializers import (
     request_to_json,
 )
 from ccnl_engine.interchange.request.validators import validate_request_json
+from ccnl_engine.interchange.state.services import (
+    stored_closing_state,
+    stored_imported_state,
+)
 from ccnl_engine.irpef.declaration.inputs import (
     ForeignTaxPaid,
     PriorYearTaxFacts,
@@ -136,6 +148,7 @@ __all__ = [
     "FamilyComposition",
     "FixedTerm",
     "ForeignTaxPaid",
+    "InailCoverage",
     "IncomeEstimateQuality",
     "IndividualElement",
     "InpsBaseYtd",
@@ -160,6 +173,7 @@ __all__ = [
     "RecoveryObligation",
     "RecoveryPlan",
     "Rota",
+    "SchemaMigration",
     "SecondLevelAgreement",
     "SecondLevelElement",
     "SecondLevelRate",
@@ -168,6 +182,9 @@ __all__ = [
     "SenioritySource",
     "ServiceLodging",
     "ShortfallDeferralRequest",
+    "StateOrigin",
+    "StateProducer",
+    "StoredState",
     "SubstituteTaxRegime",
     "SurtaxComponent",
     "SurtaxObligation",
@@ -180,9 +197,11 @@ __all__ = [
     "WorkCalendar",
     "WorkPattern",
     "WorkerCategory",
-    "period_state_from_json",
-    "period_state_to_json",
     "request_from_json",
     "request_to_json",
+    "stored_closing_state",
+    "stored_imported_state",
+    "stored_state_from_json",
+    "stored_state_to_json",
     "validate_request_json",
 ]

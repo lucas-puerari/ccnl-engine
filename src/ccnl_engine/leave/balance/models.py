@@ -18,6 +18,7 @@ from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import final
 
+from ccnl_engine.amount.policies import in_engine_context
 from ccnl_engine.collection.validators import items_of_type, tuple_of
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.leave.types import LeaveBucket
@@ -87,16 +88,19 @@ class LeaveBalance:
         require_bool(self.exact, "LeaveBalance.exact", feature=_FEATURE)
 
     @property
+    @in_engine_context
     def accrued(self) -> Decimal:
         """Days or hours accrued: :attr:`accrued_twelfths` over twelve."""
         return self.accrued_twelfths / _TWELVE
 
     @property
+    @in_engine_context
     def taken(self) -> Decimal:
         """Days or hours taken: :attr:`taken_twelfths` over twelve."""
         return self.taken_twelfths / _TWELVE
 
     @property
+    @in_engine_context
     def residual_twelfths(self) -> Decimal:
         """Twelve times the residual, zero once settled; negative when overdrawn."""
         if self.settled:
@@ -104,11 +108,13 @@ class LeaveBalance:
         return self.accrued_twelfths - self.taken_twelfths
 
     @property
+    @in_engine_context
     def residual(self) -> Decimal:
         """Days or hours left: accrued less taken, zero once paid."""
         return self.residual_twelfths / _TWELVE
 
     @property
+    @in_engine_context
     def paid(self) -> Decimal:
         """Days or hours paid at the settlement, zero before it."""
         if not self.settled:
