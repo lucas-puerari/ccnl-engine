@@ -9,10 +9,11 @@ import pickle
 from ccnl_engine import CompetenceYearPlan, PayrollEngine, PeriodInput
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.inputs import (
-    period_state_from_json,
-    period_state_to_json,
     request_from_json,
     request_to_json,
+    stored_closing_state,
+    stored_state_from_json,
+    stored_state_to_json,
 )
 from ccnl_engine.reconciliation.validators import reconcile
 from ccnl_engine.results import result_to_json
@@ -36,8 +37,9 @@ def test_every_closing_state_of_a_year_reads_back_from_json() -> None:
     """The state persisted between runs is the state the next run opens on."""
     year = _ENGINE.calculate_competence_year(competence_year())
     for result in year.period_results:
-        state = result.closing_state
-        assert period_state_from_json(period_state_to_json(state)) == state
+        stored = stored_closing_state(result)
+        assert stored_state_from_json(stored_state_to_json(stored)) == stored
+        assert stored.state == result.closing_state
 
 
 def test_a_request_read_from_json_computes_the_same_result() -> None:
@@ -71,4 +73,5 @@ def test_runs_opened_on_states_read_back_from_json_match_the_year() -> None:
         assert (result.run, result.period_net) == (expected.run, expected.period_net)
         assert result.ledger_entries == expected.ledger_entries
         assert reconcile(result, state).ok
-        state = period_state_from_json(period_state_to_json(result.closing_state))
+        text = stored_state_to_json(stored_closing_state(result))
+        state = stored_state_from_json(text).state
