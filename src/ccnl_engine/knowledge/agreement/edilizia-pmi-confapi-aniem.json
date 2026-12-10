@@ -4331,6 +4331,12 @@
           "parameters.contractual_fund_contribution.provenance.note"
         ],
         "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          }
+        ],
         "findings": [
           "The impiegati comporto was called unmodelled under sickness_cumulation_window, resolved by this very bundle: sickness_rules_by_category.impiegato and quadro hold it.",
           "The FONDAPI note named the resolved limitation contractual_fund_partial; Allegato Y rules are minimum_days_in_month, extra_months and part_time_proportional."

@@ -5254,6 +5254,12 @@
           "parameters.hourly_pay.percentages.1.provenance.note"
         ],
         "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          }
+        ],
         "findings": [
           "Two texts called the 4.95% on short-illness waiting days and the Cassa Edile accrual on sick days unmodelled (limitation cassa_edile_sickness_accrual, removed); they are the absence rules of RIPOSI_ANNUI and CASSA_EDILE."
         ]

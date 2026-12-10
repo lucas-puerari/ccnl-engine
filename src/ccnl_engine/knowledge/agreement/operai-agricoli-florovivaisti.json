@@ -3335,6 +3335,20 @@
           "work_rules.subsector_rules.florovivaisti.sickness_rules.provenance.transformation"
         ],
         "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2023/11/CCNL-Operai-Agricoli-e-Florovivaisti-2022-2025.pdf",
+            "sha256": "49ae5803f2081985a0e1a10f64e9019e1b999e808da9d3681eaab24c3dee674c"
+          },
+          {
+            "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-OPERAI-AGRICOLI-E-FLOROVIVAISTI-31-10-23.pdf",
+            "sha256": "64e7b93cae86cb9a6cdf9c2af05eb36ed4760a77a0a9d64f0c4bc68c918fb6b1"
+          },
+          {
+            "url": "https://www.confagricolturaragusa.it/rinnovo-del-ccnl-per-gli-operai-agricoli-e-florovivaisti-2026-2029/verbale-di-accordo-ccnl-operai-agricoli-e-florovivaisti-28-maggio-2026/",
+            "sha256": "487f3412d7fdb68c80b4d7e5cff223888c34ce51fc109b6a9ebdecda689dd6fa"
+          }
+        ],
         "findings": [
           "Two texts pointed to the cpl_minimi_timing limitation, resolved on 2026-12-07: the national floor applies from 1 June 2026 everywhere.",
           "The florovivaisti sickness transformation called the fixed-term entitlement a limitation; fixed_term_daily_share holds it."

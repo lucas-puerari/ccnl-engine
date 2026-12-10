@@ -2316,6 +2316,12 @@
           "work_rules.sickness_rules.provenance.transformation"
         ],
         "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848",
+            "sha256": "6a3c337847f6be1a3bae390eff58b7d95b9ec2f7a21d79130cb6ae1519de3a29"
+          }
+        ],
         "findings": [
           "The sickness transformation called the 240-day comporto of art. 105 unmodelled; comporto_calendar_year with max_duration_days 240 holds it. The 300 days of one illness stay unmodelled."
         ]

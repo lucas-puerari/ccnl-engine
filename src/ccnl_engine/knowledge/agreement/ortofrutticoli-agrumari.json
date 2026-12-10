@@ -556,6 +556,12 @@
           "work_rules.sickness_rules.provenance.note"
         ],
         "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Ortofrutticolo-Agrumario-2025-FLAI.pdf",
+            "sha256": "0264d1857a1f61cf0ff2e4028e78cb6e7d5c74ca133b765acef993dd2edfa38e"
+          }
+        ],
         "findings": [
           "The sickness note said the engine does not sum episodes (sickness_cumulation_window, resolved); the bundle counts the 180 days over the calendar year (comporto_calendar_year). The CCNL's 'anno solare' of 365 days from the first episode is not the model: recorded as the approximation, no value changed."
         ]

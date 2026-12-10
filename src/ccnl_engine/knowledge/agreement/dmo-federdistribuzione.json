@@ -6723,6 +6723,12 @@
           "work_rules.sickness_rules.provenance.transformation"
         ],
         "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+          }
+        ],
         "findings": [
           "The operatori di vendita levels called commission pay and its guarantee unmodelled; work_rules.commission_guarantee holds them.",
           "The sickness transformation called the exempt events of c. 3 unmodelled; they are an input (SicknessEpisode.short_absence_exempt), as coverage note 9 says."

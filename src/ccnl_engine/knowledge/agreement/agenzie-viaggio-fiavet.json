@@ -3135,6 +3135,12 @@
           "coverage.notes.7.text"
         ],
         "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/109727",
+            "sha256": "1b62f2f580ad1224285f10d899341f6dcf89b51914dd0b7eac5572dd9b2cca2b"
+          }
+        ],
         "findings": [
           "The note said the supplements on ordinary night and holiday hours were left to the caller; U_HOLIDAY_0 and U_SUNDAY_1 now pay holiday and Sunday work, only ordinary night hours stay with the caller."
         ]

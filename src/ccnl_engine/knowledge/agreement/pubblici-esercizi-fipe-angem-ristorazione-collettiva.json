@@ -3993,16 +3993,27 @@
         "reviewer": "claude-opus-5-5",
         "reviewer_kind": "ai",
         "scope": "Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed.",
-        "independence": "same_process",
+        "independence": "separate_session",
         "checked": [
           "parameters.equalisation_element.provenance.transformation",
           "work_rules.time_supplements.overtime_bands.2.provenance.note",
           "work_rules.time_supplements.overtime_bands.3.provenance.note"
         ],
         "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+            "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+          },
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
         "findings": [
           "The guarantee element named the limitation guarantee_premium_2027, removed by the decision of 2026-12-05.",
-          "The holiday overtime bands left the 20% of art. 132 open; the decision of 2026-12-05 settled it (note HOLIDAY OVERTIME)."
+          "The holiday overtime bands left the 20% of art. 132 open; the decision of 2026-12-05 settled it (note HOLIDAY OVERTIME).",
+          "A separate session checked the reworded texts against the bundle data and the engine code on the same day: all true; its two precisions (the small-firm first-level rates, the note the net-basis decision points to) applied."
         ]
       }
     ],

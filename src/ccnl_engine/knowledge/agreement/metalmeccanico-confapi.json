@@ -8084,6 +8084,16 @@
           "work_rules.sickness_rules.provenance.note"
         ],
         "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fondapi.it/documenti/i-destinatari-e-i-contributi",
+            "sha256": "7e9b29394505b6cd14125c88c6f0cc4ba78c14f026b546bb387636e40e42ee15"
+          },
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+            "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+          }
+        ],
         "findings": [
           "The sickness note opened with a list of unmodelled items (confapi_unmodelled_pay_elements, removed) that the cumulation now holds (prolonged, pay_count, disability); removed.",
           "The FONDAPI note said the quadri function allowance was not held (fondapi_base_elements, removed); minimum_allowances holds it."

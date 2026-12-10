@@ -10191,6 +10191,12 @@
           "work_rules.sunday_holidays.provenance.note"
         ],
         "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/579",
+            "sha256": "a9926705b06590a6d8fbe2e6ab683c75d56dfd9e898e7b0f71fb377d7edef3d6"
+          }
+        ],
         "findings": [
           "The Sunday-holiday note kept a sentence naming the resolved limitation easter_and_sunday_holiday, contradicted by the decision of 2026-12-07 that follows it; removed."
         ]
