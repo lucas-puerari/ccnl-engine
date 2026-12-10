@@ -176,3 +176,13 @@ def test_the_same_run_left_out_is_not_missing_before_itself() -> None:
     state = PeriodState(uncomputed_runs=(_JUNE,))
 
     assert opening_gap(state, _JUNE, date(2026, 6, 1)) is None
+    assert opening_gap(state, _JUNE, date(2026, 6, 1), (_JUNE,), settles=True) is None
+
+
+def test_the_runs_left_out_are_named_before_the_history_flag() -> None:
+    """A state that misses January names it, not only the flag it carries."""
+    state = PeriodState(history_known=False, uncomputed_runs=(_JANUARY,))
+
+    assert opening_gap(state, _JUNE, date(2026, 1, 1)) == (
+        "the runs ['2026-01-regular'] were due before it and were not computed"
+    )

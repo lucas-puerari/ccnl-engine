@@ -42,8 +42,8 @@ class PeriodState:
     A run a year calculation could not compute (the bundle holds no pay
     rules on its date) was due but left no balances: :attr:`uncomputed_runs`
     keeps it, so every later run and the conguaglio that would settle it
-    block even when their request no longer names it, and the closing
-    state of that conguaglio has :attr:`history_known` ``False``.
+    block even when their request no longer names it, and their closing
+    states have :attr:`history_known` ``False``.
 
     A run closes once (its competence run in :attr:`accrual`) and is paid
     once (its payment in :attr:`cash`).  The same request on the same

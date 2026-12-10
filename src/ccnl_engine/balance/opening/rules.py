@@ -89,12 +89,7 @@ def opening_gap(
         A description of the missing history, or ``None`` when the state
         holds it.
     """
-    if not opening.history_known:
-        return (
-            "it descends from a run whose closing state misses the history "
-            "(a run opened without it, or a conguaglio without the residence)"
-        )
-    left_out = sorted({*opening.uncomputed_runs, *uncovered}, key=_order)
+    left_out = sorted({*opening.uncomputed_runs, *uncovered} - {run_id}, key=_order)
     before = [str(r) for r in left_out if r.order_key < run_id.order_key]
     if before:
         return f"the runs {before} were due before it and were not computed"
@@ -102,6 +97,11 @@ def opening_gap(
         return (
             f"it settles the conguaglio, and the runs {[str(r) for r in left_out]} "
             "of the year were not computed"
+        )
+    if not opening.history_known:
+        return (
+            "it descends from a run whose closing state misses the history "
+            "(a run opened without it, or a conguaglio without the residence)"
         )
     year = run_id.year
     earlier = started_on is None or started_on < date(year, 1, 1)

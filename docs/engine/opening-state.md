@@ -46,7 +46,7 @@ it in `PeriodState.uncomputed_runs`, and the same blocker applies:
   (December and its tredicesima without tables: November settles the
   year and blocks).
 
-The closing state of that conguaglio has `history_known` `False`, and
+Every run that blocks closes with `history_known` `False`, and
 `close_tax_year()` keeps both fields, so the next tax year blocks too.
 The state carries the runs left out on its own: a state written with
 `period_state_to_json()` and read back blocks a single `calculate_period`
