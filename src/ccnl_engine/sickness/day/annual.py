@@ -20,11 +20,15 @@ class InpsDays:
 
     ``used`` counts the INPS days, ``short_term`` the days of a yearly
     fixed-term limit (D.L. 463/1983 art. 5 c. 3, the agricultural lists).
+    The days INPS would pay an illness it has not recognised are counted
+    apart, per episode, in ``denied`` (:meth:`apart`).
     """
 
     used: dict[int, int] = field(default_factory=dict)
     short_term: dict[int, int] = field(default_factory=dict)
     employer_share: dict[int, int] = field(default_factory=dict)
+    denied: dict[str, dict[int, int]] = field(default_factory=dict)
+    paid: dict[int, int] = field(default_factory=dict)
 
     def take(self, day: date, limit: int) -> bool:
         """Count ``day`` as paid when the year has room left.
@@ -32,7 +36,24 @@ class InpsDays:
         Returns:
             Whether INPS pays ``day``.
         """
-        return take(self.used, day, limit)
+        return take(self.used, day, limit - self.paid.get(day.year, 0))
+
+    def apart(self, episode_id: str) -> InpsDays:
+        """Return the counter of an episode INPS has not recognised.
+
+        Its days are those INPS would pay, within the room the paid days of
+        the year leave; they use none of that room for later episodes.
+
+        Returns:
+            A counter of the days of ``episode_id`` alone, read against the
+            INPS days of ``self``, sharing its other counters.
+        """
+        return InpsDays(
+            self.denied.setdefault(episode_id, {}),
+            self.short_term,
+            self.employer_share,
+            paid=self.used,
+        )
 
 
 def take(used: dict[int, int], day: date, limit: int) -> bool:
