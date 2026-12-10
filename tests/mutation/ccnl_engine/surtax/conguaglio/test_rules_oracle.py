@@ -294,13 +294,14 @@ def test_termination_refunds_an_acconto_above_the_surtax_due() -> None:
     """Ending on 30 June 2027 below the Sassari threshold: acconto refunded.
 
     The 2027 taxable income paid is at most 15,000 EUR, so no municipal
-    surtax is due; the four acconto installments of March to June are
+    surtax is due; the three acconto installments of March to May are
     given back ("al netto ... di quanto eventualmente restituito", CU 2026
-    instructions, point 26) on a ``SURTAX_REFUNDS`` line.
+    instructions, point 26) on a ``SURTAX_REFUNDS`` line. June is the
+    final payment and settles the advance before a June installment.
     """
     last = _year_2027(date(2027, 6, 30)).period_results[-1]
     _, _, acconto = _saldi_2026()
-    withheld = sum(installments(acconto, ADVANCE_MONTHS)[m] for m in range(3, 7))
+    withheld = sum(installments(acconto, ADVANCE_MONTHS)[m] for m in range(3, 6))
 
     assert municipal_sassari(_taxable(last), Decimal(1)) == _ZERO
     refunds = [e for e in last.ledger_entries if e.account == "surtax_refunds"]

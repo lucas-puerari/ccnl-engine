@@ -756,12 +756,8 @@ _TERZIARIO_LEAVE = _cents(Decimal(13) * _IV_UNTIL_OCTOBER / 26) + _cents(
 def _terziario_june() -> tuple[Pay, ...]:
     pays = [Pay(_run(m), _IV_UNTIL_OCTOBER, _IV_UNTIL_OCTOBER) for m in range(1, 6)]
     rateo = _cents(_IV_UNTIL_OCTOBER * 6 / 12)
-    june = _IV_UNTIL_OCTOBER + rateo + _TERZIARIO_LEAVE
-    return (
-        *pays,
-        Pay(_run(6), june, june),
-        Pay(_run(6, "fourteenth"), rateo, rateo),
-    )
+    june = _IV_UNTIL_OCTOBER + rateo + rateo + _TERZIARIO_LEAVE
+    return (*pays, Pay(_run(6), june, june))
 
 
 TERZIARIO_YEAR = sector_year(
@@ -1088,12 +1084,8 @@ def _dmo_june() -> tuple[Pay, ...]:
     #: the first two years of a hire after 1 March 2011 (Art. 141 c. 8).
     pay = _DMO_UNTIL_OCTOBER
     leave = _cents(Decimal(13) * pay / 26) + _cents(Decimal(16) * pay / 168)
-    june = pay + _cents(pay * 6 / 12) + leave
-    return (
-        *pays,
-        Pay(_run(6), june, june),
-        Pay(_run(6, "fourteenth"), _DMO_FOURTEENTH, _DMO_FOURTEENTH),
-    )
+    june = pay + _cents(pay * 6 / 12) + _DMO_FOURTEENTH + leave
+    return (*pays, Pay(_run(6), june, june))
 
 
 DMO_YEAR = sector_year(_dmo_year(), _TERZIARIO, _FULL_YEAR, terminated=False)
@@ -1143,13 +1135,13 @@ def _commercio_june() -> tuple[Pay, ...]:
     leave = _cents(Decimal(13) * _commercio(6) / 26) + _cents(
         Decimal(16) * _commercio(6) / 168
     )
-    june = _commercio(6) + _twelfths(_COMMERCIO_UNTIL_OCTOBER, 6) + leave
-    fourteenth = _COMMERCIO_FOURTEENTH
-    return (
-        *pays,
-        Pay(_run(6), june, june),
-        Pay(_run(6, "fourteenth"), fourteenth, fourteenth),
+    june = (
+        _commercio(6)
+        + _twelfths(_COMMERCIO_UNTIL_OCTOBER, 6)
+        + _COMMERCIO_FOURTEENTH
+        + leave
     )
+    return (*pays, Pay(_run(6), june, june))
 
 
 COMMERCIO_YEAR = sector_year(

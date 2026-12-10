@@ -291,9 +291,15 @@ def _ratei(ccnl: str, level: str, last_day: int) -> Decimal:
 def test_the_month_of_leaving_counts_from_the_day_the_ccnl_names(
     ccnl: str, level: str
 ) -> None:
-    """Leaving on the day before: five twelfths; on the day: six."""
+    """Each extra month counts five twelfths before the cutoff, six on it."""
     day = _COUNTED_FROM[ccnl, level]
 
     twelfths = [_ratei(ccnl, level, d) * 12 for d in (day - 1, day, day + 1)]
-
-    assert [t.quantize(_D(1)) for t in twelfths] == [5, 6, 6]
+    # The fourteenth is settled on the final run too if its scheduled payment
+    # falls after termination; thirteen-month contracts still have one rateo.
+    multiplier = 1 if ccnl == "metalmeccanico-federmeccanica" else 2
+    assert [t.quantize(_D(1)) for t in twelfths] == [
+        5 * multiplier,
+        6 * multiplier,
+        6 * multiplier,
+    ]
