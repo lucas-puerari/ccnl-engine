@@ -99,7 +99,7 @@
       },
       {
         "kind": "info",
-        "text": "COMPORTO OF SEVERAL ILLNESSES (Art. 58 B - Malattia, conservazione del posto e chiarimento a verbale, PDF p. 16, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194333, sha256 b9fd63ceec2324fdcf4b96702f89ab5ce1b31df489027e81b81caca4c4132866): 'L'obbligo di conservazione del posto per l'azienda cesserà comunque ove nell'arco di 30 mesi si raggiungano i limiti predetti anche con più malattie con esclusione, per entrambi i limiti, dei periodi di ricovero ospedaliero. [...] il periodo di conservazione del posto si considera nell'ambito di un periodo mobile da determinare con riferimento ai 909 giorni di calendario immediatamente precedenti. Il periodo di conservazione del posto di 13 mesi è pari a 394 giorni di calendario' Modelled as sickness_rules.comporto_windows: 394 days within 909 days before the day, hospital stays left out. The pay bands of the operai count by day of each illness; those of the impiegati and quadri (6 months in full, then half to the end of the comporto) say nothing on several episodes and are counted per illness."
+        "text": "COMPORTO OF SEVERAL ILLNESSES (Art. 58 B - Malattia, conservazione del posto e chiarimento a verbale, PDF p. 16, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194333, sha256 b9fd63ceec2324fdcf4b96702f89ab5ce1b31df489027e81b81caca4c4132866): 'L'obbligo di conservazione del posto per l'azienda cesserà comunque ove nell'arco di 30 mesi si raggiungano i limiti predetti anche con più malattie con esclusione, per entrambi i limiti, dei periodi di ricovero ospedaliero. [...] il periodo di conservazione del posto si considera nell'ambito di un periodo mobile da determinare con riferimento ai 909 giorni di calendario immediatamente precedenti. Il periodo di conservazione del posto di 13 mesi è pari a 394 giorni di calendario' Modelled as sickness_rules.comporto_windows: 394 days within 909 days before the day, hospital stays left out. One illness keeps the job for the same 394 days, hospital stays left out, which the window holds. The pay is 100% to day 180 and 50% from the seventh month to the end of the comporto (arts. 86 and 108), counted per illness: the CCNL says nothing on summing episodes for the pay."
       },
       {
         "kind": "info",
@@ -1961,7 +1961,7 @@
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/News/news/9409/calzaturieri-industria-e-minimi-retributivi",
     "verification_status": "unverified",
-    "source_hash": "5bee3d521ef18d15642df6b3b7ea3e5a58217e232d4f3d72943b3fecbc97f756",
+    "source_hash": "490a6f88658191e01575192c2114b15604c8d8daa53befc122c8c3faaa3a58c3",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2801,23 +2801,40 @@
     "sickness_rules": {
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
-      "max_duration_days": 270,
+      "tiers": [
+        {
+          "month_from": 7,
+          "month_until": null,
+          "integration_rate": "0.5"
+        }
+      ],
+      "max_duration_days": 909,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "calzaturiero-assocalzaturifici",
-            "title": "CCNL per i lavoratori addetti all'industria delle calzature",
-            "kind": "tabella_retributiva",
-            "url": "https://ilccnl.it/contratto/ccnl/calzature---industria"
+            "document_id": "ccnl-calzaturiero-2024-07-17-cnel-194333",
+            "title": "CCNL Calzaturiero, accordo di rinnovo 17 luglio 2024 (CNEL archive, scanned, read by OCR)",
+            "kind": "associazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194333",
+            "published_on": "2024-07-17",
+            "sha256": "b9fd63ceec2324fdcf4b96702f89ab5ce1b31df489027e81b81caca4c4132866"
           },
-          "section": "Malattia — integrazione al 100%; comporto 13 mesi (390 giorni); usato 270 giorni come stima conservativa"
+          "page": "16-17",
+          "section": "Art. 58 B - Conservazione del posto e chiarimento a verbale",
+          "quote": "Al lavoratore ammalato sarà conservato il posto con decorrenza dell'anzianità a tutti gli effetti contrattuali per 13 mesi. L'obbligo di conservazione del posto per l'azienda cesserà comunque ove nell'arco di 30 mesi si raggiungano i limiti predetti anche con più malattie con esclusione, per entrambi i limiti, dei periodi di ricovero ospedaliero. [...] Il periodo di conservazione del posto di 13 mesi è pari a 394 giorni di calendario"
         },
+        "transformation": "Comporto (art. 58 B, renewal of 17 July 2024, PDF pp. 16-17, OCR of the scan): 394 days of one illness or of several within the 909 days before the day, hospital stays (day hospital included) left out of both limits; comporto_windows holds both, since every illness shorter than 909 days lies in the window. max_duration_days is 909, not 394: the count of one illness would include the hospital stays the clause leaves out, so it is set to the window length and never binds before the window. Pay (art. 58 refers to artt. 85, 97 and 107; text of the 2013 CCNL, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1299, sha256 34a2a31497f4cde98736db61fc632b3a62d886934a52fd95edcbfa602734d7a9): impiegati and quadri, art. 108 p. 158: 'l'intera retribuzione normale di fatto per i primi 6 mesi di assenza ed alla metà di essa, per il periodo eccedente il 6° mese sino al termine della conservazione del posto di lavoro'; operai, art. 86 p. 143: 'un'indennità pari al 50% della retribuzione normale di fatto per il periodo di malattia eccedente il 6° mese compiuto e fino a termine della conservazione del posto di lavoro'. Stored as 100% to day 180 and a tier of 50% from the seventh month (day 181, months of 30 days) to the end of the comporto. The earlier value (max_duration_days 270, 'stima conservativa' of a commercial page) cut the integration at day 270 and left days 271-394 without pay.",
+        "note": "Not modelled: the operai rates of art. 86 for short illnesses ('dal 1° al 3° giorno il 50%', 'dal 4° al 16° giorno il 90%', 100% from day 17, and 'Per malattie di durata superiore ai 16 giorni, il 100% [...] a decorrere dal primo giorno di malattia') are not expressible as day bands; the flat 100% is exact for illnesses over 16 days and pays more on shorter ones. The comporto 'aumentati di 60 giorni per il lavoratore con disabilità certificata ai sensi della L. n. 68/1999' (p. 16; the chiarimento says '455 giorni', 394 + 60 = 454) and the unpaid aspettativa of up to eight months are not modelled. The pay counts the days of each illness and the relapses it continues.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2024-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-10T19:54:38Z",
+          "effective_from": "2024-07-17",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-10T19:54:38Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-10-ai-calzaturiero-assocalzaturifici-sickness-comporto"
         }
       },
       "comporto_windows": [
@@ -3118,6 +3135,36 @@
           "work_rules.time_supplements",
           "work_rules.capability_basis",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-calzaturiero-assocalzaturifici-sickness-comporto",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 58 B (renewal of 17 July 2024, PDF pp. 16-17, OCR) and arts. 86 and 108 (text of 2013, PDF pp. 143 and 158): comporto of one illness and the pay past the sixth month.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules",
+          "coverage.notes"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194333",
+            "sha256": "b9fd63ceec2324fdcf4b96702f89ab5ce1b31df489027e81b81caca4c4132866"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1299",
+            "sha256": "34a2a31497f4cde98736db61fc632b3a62d886934a52fd95edcbfa602734d7a9"
+          }
+        ],
+        "findings": [
+          "The sickness_rules provenance said 'comporto 13 mesi (390 giorni); usato 270 giorni come stima conservativa' from a commercial page; the clause sets 394 days ('pari a 394 giorni di calendario') for one illness and within 909 days for several, hospital stays out of both. Provenance repointed to the renewal of 2024 with the quote.",
+          "max_duration_days 270 cut the integration at day 270; now 909, so the hospital-excluded window of 394 days decides the comporto of one illness too.",
+          "The pay was 100% to the end of the comporto; arts. 86 (operai) and 108 (impiegati, quadri) pay 50% past the sixth month: added the tier of 50% from month 7.",
+          "Not modelled, recorded in the note: the operai rates of the first 16 days of a short illness, the 60 more days of a certified disability, the aspettativa.",
+          "The coverage note of the comporto named operai pay bands the file does not hold: reworded."
         ]
       }
     ]

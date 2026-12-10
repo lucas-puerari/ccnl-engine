@@ -118,7 +118,11 @@ is still outstanding. See [Annual payment order](integration.md#annual-payment-o
 provider for one tax year, with the recoveries still running, and
 `PayrollEngine.import_opening_balances(balances)` turns them into the
 `PeriodState` of the first run the engine computes: the one entry point for
-totals the engine did not compute. `inps_bases`, `recoveries` and
+totals the engine did not compute. To persist that state, wrap it with
+`stored_imported_state(state)` and write it with `stored_state_to_json`:
+the JSON names the import (`StateOrigin.OPENING_BALANCES`) and the engine
+that built it, with no `bundle_version`, and keeps them when read and
+written again. `inps_bases`, `recoveries` and
 `surtax_obligations` have no default: what the previous provider
 determined is stated, `()` when there is nothing, and every competence year
 of `payments` and `competence_runs` needs its `InpsBaseYtd`. They are
