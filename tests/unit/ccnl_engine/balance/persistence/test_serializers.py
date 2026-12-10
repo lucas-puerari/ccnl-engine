@@ -174,6 +174,16 @@ _MIGRATION_JSON = {
             id="unknown-origin",
         ),
         pytest.param(
+            _text(producer={**_PRODUCER_JSON, "origin": []}),
+            "is not known",
+            id="origin-a-list",
+        ),
+        pytest.param(
+            _text(producer={**_PRODUCER_JSON, "origin": {}}),
+            "is not known",
+            id="origin-an-object",
+        ),
+        pytest.param(
             _text(producer={**_PRODUCER_JSON, "engine_version": None}),
             "engine_version",
             id="no-engine",
@@ -237,3 +247,24 @@ def test_a_malformed_envelope_is_invalid_input(text: str, match: str) -> None:
     """Every malformed producer or migration is an InvalidInputError, nothing else."""
     with pytest.raises(InvalidInputError, match=match):
         stored_state_from_json(text)
+
+
+_GOLDEN = (
+    '{"migrations": [{"engine_version": "0.6.0", "from_schema": %d, "to_schema": %d}], '
+    '"producer": {"bundle_version": "audit-synthetic", "engine_version": "0.5.0", '
+    '"origin": "engine"}, "schema_version": %d, "state": %s}'
+)
+
+
+def test_the_envelope_format_is_pinned() -> None:
+    """A literal text reads as its stored state, which writes the same literal."""
+    tree = json.dumps(json.loads(_text())["state"], sort_keys=True)
+    text = _GOLDEN % (_CURRENT - 1, _CURRENT, _CURRENT, tree)
+    stored = StoredState(
+        PeriodState.zero(),
+        _PRODUCER,
+        (SchemaMigration(_CURRENT - 1, _CURRENT, "0.6.0"),),
+    )
+
+    assert stored_state_from_json(text) == stored
+    assert stored_state_to_json(stored) == text

@@ -121,7 +121,7 @@ def _object(found: object, expected: frozenset[str], what: str) -> dict[str, Any
 def _producer(found: object) -> StateProducer:
     fields = _object(found, _PRODUCER_KEYS, "the producer")
     origin = fields["origin"]
-    if origin not in {o.value for o in StateOrigin}:
+    if not isinstance(origin, str) or origin not in {o.value for o in StateOrigin}:
         state_codec.reject_state(f"the producer origin {origin!r} is not known")
     return _built(
         lambda: StateProducer(
