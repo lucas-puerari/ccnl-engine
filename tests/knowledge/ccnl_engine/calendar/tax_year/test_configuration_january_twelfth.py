@@ -8,7 +8,10 @@ income, and the last payment of 2026, so it takes the conguaglio; paid on
 13 January it is 2027 income and the conguaglio of 2026 falls on the last
 payment made in 2026, the tredicesima of 28 December.
 
-Federmeccanica C3 impiegato hired on 1 January 2026, resident in Alghero.
+Federmeccanica C3 impiegato hired on 1 January 2026, resident in Alghero,
+paid 2,211.43 a month from 1 June 2026 (Ipotesi di accordo per il rinnovo
+del CCNL, 22 novembre 2025, p. 2: "C3 2.211,43 2.271,01 2.335,88"), the
+tredicesima the pay of December.
 A tredicesima that is not the conguaglio is withheld "senza tener conto
 delle detrazioni" at the rates of the monthly brackets (art. 23 c. 2
 lett. b DPR 600/1973): 2,211.43 less the worker INPS of 9.49% on 2,211,

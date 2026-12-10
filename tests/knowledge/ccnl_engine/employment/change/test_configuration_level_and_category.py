@@ -8,15 +8,16 @@ the engine:
   3rd, contingenza 524.22 and 527.90; terzo elemento nazionale 2.07 at
   both (Testo Unico 30 luglio 2019 art. 199).  A day is 1/26 of the month
   (by_26: Mondays to Saturdays).
-- Federmeccanica C3, 2,158.26 a month to May 2026, the INPS base to the
-  whole euro 2,158.  Industria of 16 to 50 employees (INPS rate tables,
-  2026): worker 9.19% IVS + 0.30% CIGS = 9.49%; employer of an operaio
-  31.28% (IVS 23.81, CUAF 0.68, NASpI 1.31, formazione continua 0.30,
-  CIGO 1.70, CIGS 0.60, Fondo di garanzia TFR 0.20, maternita 0.46,
-  malattia 2.22), of an impiegato the same less the malattia, which INPS
-  charges for the operai only: 29.06%.  INPS charges one contribution at
-  the whole rate, rounded once (UniEmens <Contributo>); the employer pays
-  it less the worker share.
+- Federmeccanica C3, 2,158.26 a month from June 2025 to May 2026 (Verbale
+  di incontro 12 giugno 2025, minimi giugno 2025, p. 1: "C3 2.158,26"),
+  the INPS base to the whole euro 2,158.  Industria of 16 to 50
+  employees (INPS rate tables, 2026): worker 9.19% IVS + 0.30% CIGS =
+  9.49%; employer of an operaio 31.28% (IVS 23.81, CUAF 0.68, NASpI 1.31,
+  formazione continua 0.30, CIGO 1.70, CIGS 0.60, Fondo di garanzia TFR
+  0.20, maternita 0.46, malattia 2.22), of an impiegato the same less the
+  malattia, which INPS charges for the operai only: 29.06%.  INPS charges
+  one contribution at the whole rate, rounded once (UniEmens
+  <Contributo>); the employer pays it less the worker share.
 """
 
 from __future__ import annotations

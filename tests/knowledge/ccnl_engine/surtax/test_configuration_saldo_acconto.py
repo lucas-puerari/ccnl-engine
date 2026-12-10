@@ -17,11 +17,27 @@ opening balances, CU 2026 points 22, 27 and 29): regional surtax of 2025
   its own conguaglio determines.
 
 Commercio 4th level hired on 1 January 2026, resigning on 30 April.  The
-2026 taxable income of four months is 7,503.91 (the gross less the worker
-INPS and the Fondo Est contributions, art. 51 c. 2 lett. a TUIR): below
-15,000, so Lombardia charges 1.23% (L.R. 10/2003 art. 72 c. 1, MEF table
-2026), and below the 23,000 exemption of Milano (0.8%), whose surtax is
-zero: the acconto withheld in March is given back.
+2026 taxable income of four months, from the tables:
+
+- gross: 4 x 1,783.75 (paga base 1,257.46, contingenza 524.22, terzo
+  elemento 2.07: Ipotesi di accordo 22 marzo 2024 pp. 64-65, Testo Unico
+  30 luglio 2019 art. 199) and on the April run the tredicesima and the
+  quattordicesima at 4/12 of each element, 419.15 + 174.74 + 0.69 = 594.58
+  each: 8,324.16.  The opening balances imported carry no leave, so the
+  April run pays no residual leave and says so with a blocker;
+- worker INPS, terziario above 15 employees: 9.19% IVS, one third of the
+  0.80% FIS (D.Lgs. 148/2015 art. 33 c. 1; INPS circ. 117/2022 all. 1)
+  and 0.30% CIGS, at the whole rate on the base to the euro: 174.06 on
+  1,784 in each of January to March, 290.07 on 2,973 in April: 812.25;
+- Fondo Est, 2.00 a month of the worker (Testo Unico art. 104), out of
+  the income (art. 51 c. 2 lett. a TUIR): 8.00.
+
+8,324.16 - 812.25 - 8.00 = 7,503.91: below 15,000, so Lombardia charges
+1.23% (L.R. 10/2003 art. 72 c. 1, MEF table 2026), and below the 23,000
+exemption of Milano (0.8%), whose surtax is zero: the acconto withheld in
+March is given back.  So it is at the conguaglio of the open-ended year:
+14 x 1,783.75 = 24,972.50 less about 9.76% of INPS and 24.00 of Fondo Est
+is about 22,510, below 23,000 as well.
 """
 
 from __future__ import annotations
@@ -136,26 +152,43 @@ def test_the_end_of_the_employment_withholds_every_residual_at_once() -> None:
     assert surtax["surtax_refund"] == _ADVANCE_2026 / 9
 
 
+def test_the_december_conguaglio_gives_the_acconto_back() -> None:
+    """Below the Milano exemption the 45.00 withheld from March is refunded."""
+    december = _regular(_until(None), 12)
+
+    assert _surtax(december) == {"surtax_refund": _ADVANCE_2026}
+
+
+def _taxable_of_four_months() -> Decimal:
+    month = (_D("1257.46"), _D("524.22"), _D("2.07"))
+    ratei = sum((_cent(v * 4 / 12) for v in month), _D(0))
+    gross = 4 * sum(month, _D(0)) + 2 * ratei
+    rate = _D("0.0919") + _D("0.0080") / 3 + _D("0.0030")
+    inps = 3 * _cent(_D(1784) * rate) + _cent(
+        (sum(month, _D(0)) + 2 * ratei).quantize(_D(1)) * rate
+    )
+    return gross - inps - 4 * _D("2.00")
+
+
 def test_the_end_of_the_employment_withholds_the_2026_regional_surtax() -> None:
     """1.23% of 7,503.91 = 92.30, on the last run, not left to 2027."""
-    result = _until(date(2026, 4, 30))
-    runs = result.period_results
-    taxable = sum(
-        (r.period_gross - r.contribution_breakdown.employee for r in runs), _D(0)
-    )
-    taxable -= sum(
-        (
-            i.amount
-            for r in runs
-            for i in r.pay_items
-            if i.item_id.startswith("fondo_est_") and i.item_id.endswith("_emp")
-        ),
-        _D(0),
-    )
+    runs = _until(date(2026, 4, 30)).period_results
+    taxable = _taxable_of_four_months()
 
     assert taxable == _D("7503.91")
+    assert sum((r.period_gross for r in runs), _D(0)) == _D("8324.16")
     assert _surtax(runs[-1])["surtax_regional_balance_2026"] == _cent(
         taxable * _D("0.0123")
     )
     assert all("surtax_regional_balance_2026" not in _surtax(r) for r in runs[:-1])
     assert "surtax_municipal_balance_2026" not in _surtax(runs[-1])
+
+
+def test_imported_balances_without_leave_leave_the_residual_unpaid() -> None:
+    """No leave line; a missing fact names the leave balances."""
+    april = _until(date(2026, 4, 30)).period_results[-1]
+
+    assert not [i for i in april.pay_items if i.item_id.startswith("leave_")]
+    assert ("termination_residual_leave", "leave_balances") in {
+        (b.feature, b.detail) for b in april.blockers
+    }
