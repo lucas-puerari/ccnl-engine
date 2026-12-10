@@ -4906,7 +4906,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "76f6628ca12e63dbbb97c1d8d4e38077668f0e4ae87b5024be6c4695ae3d56c4",
+    "source_hash": "6b02f823c5816344ee0c304a19dcb2f5a6a432bea7fffabc31cacf87281a5ce0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6793,6 +6793,29 @@
           "The note named the engine limitation dual_apprenticeship_contributions, resolved: it now states the INPS contributions the engine applies to first- and third-level apprentices (INPS circ. 108/2018 par. 3.4).",
           "A separate session checked the reworded texts against the bundle data and the engine code on the same day: all true; its two precisions (the small-firm first-level rates, the note the net-basis decision points to) applied."
         ]
+      },
+      {
+        "id": "2026-12-10-ai-edilizia-ance-impiegati-dual-provincial-elements",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 92 (ANCE text of 4 April 2019, pp. 5, 6 and 8): the elements of the retribuzione the first- and third-level percentages apply to, against the dual_apprenticeship tracks and the provincial tables of edilizia-industria. Encoding checked by a separate session of the same model, which read the PDF afresh (sha256 checked, pdftotext) without the extracting session's reasoning.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/archive/37937-Art%20%2092%20Apprendistato-Nota%20a%20verbale.pdf",
+            "sha256": "2c1dd751b7a557e1d9bd1cea08af236bf2d24c51bc8089c698ca27d79e084c29"
+          }
+        ],
+        "findings": [
+          "p. 5 and p. 8: 'percentuali della retribuzione calcolata su minimo di paga base o stipendio mensile, ex indennità di contingenza, indennità territoriale di settore per gli operai o premio di produzione per gli impiegati, EDR, eventuale elemento variabile della retribuzione'. The tracks listed only minimo, contingenza and EDR: the provincial elements now in the bundle's territorial tables were left out of the weighting and, quoted per hour, paid whole on every hour of the month. Added to work_elements and company_training_elements ('di quella che gli sarebbe dovuta', p. 6).",
+          "p. 6: 'Per le ore di formazione svolte nell’istituzione formativa il datore di lavoro è esonerato da ogni obbligo retributivo'. The mensa and trasporto indemnities of the tables are outside the list: presence_elements, paid whole on the work and training hours, nothing on the school hours (maintainer decision of 2026-12-06, general criterion: worker-favourable reading).",
+          "Separate-session check: the element list (p. 5 and p. 8, word for word), the 10% on the training hours and the unpaid school hours (p. 6 and p. 8), the rates and the conventional levels (p. 4) match the text; the text is silent on mensa and trasporto, recorded as the worker-favourable reading. Noted outside this change: a third-level contract past the 6th semester is refused (p. 8 sets no length), and the cumulation rule of p. 2 ('la retribuzione iniziale dell’apprendista è quella relativa al semestre nel quale il precedente periodo è stato interrotto') is not part of dual_apprenticeship."
+        ],
+        "independence": "separate_session",
+        "checked": [
+          "dual_apprenticeship"
+        ]
       }
     ],
     "owner": "maintainer",
@@ -6887,29 +6910,37 @@
           },
           "page": "4-6",
           "section": "Art. 92, Apprendistato per la qualifica e il diploma professionale",
-          "quote": "All'apprendista viene attribuito convenzionalmente: il 2° livello di inquadramento nel caso di conseguimento di specializzazione tecnica superiore o conseguimento di diploma di formazione professionale o di istruzione secondaria superiore; il 1° livello di inquadramento in tutti gli altri casi. [p. 5] Il trattamento economico degli apprendisti non può essere inferiore alle sottoindicate percentuali della retribuzione calcolata su minimo di paga base o stipendio mensile, ex indennità di contingenza, indennità territoriale di settore per gli operai o premio di produzione per gli impiegati, EDR, eventuale elemento variabile della retribuzione, riferita al livello di inquadramento del lavoratore: Primo 1°semestre 65% 2° semestre 70%; Secondo 3° semestre 75% 4° semestre 80%; Terzo 5° semestre 85% 6°semestre 90%; Quarto dal 7°semestre 90% [p. 6] Per le ore di formazione svolte nell'istituzione formativa il datore di lavoro è esonerato da ogni obbligo retributivo. Per le ore di formazione a carico dell'azienda è riconosciuta all'apprendista una retribuzione pari al 10% di quella che gli sarebbe dovuta."
+          "quote": "All'apprendista viene attribuito convenzionalmente: il 2° livello di inquadramento nel caso di conseguimento di specializzazione tecnica superiore o conseguimento di diploma di formazione professionale o di istruzione secondaria superiore; il 1° livello di inquadramento in tutti gli altri casi. [p. 5] Il trattamento economico degli apprendisti non può essere inferiore alle sottoindicate percentuali della retribuzione calcolata su minimo di paga base o stipendio mensile, ex indennità di contingenza, indennità territoriale di settore per gli operai o premio di produzione per gli impiegati, EDR, eventuale elemento variabile della retribuzione, riferita al livello di inquadramento del lavoratore: Primo 1°semestre 65% 2° semestre 70%; Secondo 3° semestre 75% 4° semestre 80%; Terzo 5° semestre 85% 6°semestre 90%; Quarto dal 7°semestre 90% [p. 6] Per le ore di formazione svolte nell’istituzione formativa il datore di lavoro è esonerato da ogni obbligo retributivo. Per le ore di formazione a carico dell'azienda è riconosciuta all'apprendista una retribuzione pari al 10% di quella che gli sarebbe dovuta."
         },
-        "transformation": "Conventional level 2 (track diploma_ifts: diploma, IFTS or secondary-school diploma) or 1 (track qualifica_altri: every other course), whatever the destination. Work hours by semester of the contract: 65, 70, 75, 80, 85, 90%, 90% from the 7th. Elements: minimo, ex contingenza and EDR (the indennità territoriale, premio di produzione and elemento variabile are provincial and not in the national tables). Training at the employer: 10% of the work pay of the period ('di quella che gli sarebbe dovuta', read as the pay due to the apprentice); school hours unpaid.",
+        "transformation": "Conventional level 2 (track diploma_ifts: diploma, IFTS or secondary-school diploma) or 1 (track qualifica_altri: every other course), whatever the destination. Work hours by semester of the contract: 65, 70, 75, 80, 85, 90%, 90% from the 7th. Elements: minimo, ex contingenza, EDR and the premio di produzione (premio_produzione) and elemento variabile della retribuzione (evr) of the table of the work province, at the amounts of the level the hours are paid at; an element quoted per hour takes the share on its hourly rate. The provincial mensa and trasporto indemnities are not in the list of the retribuzione: paid whole on the hours at the employer (work and training) and not on the school hours, for which 'il datore di lavoro è esonerato da ogni obbligo retributivo' (maintainer decision of 2026-12-06, general criterion: worker-favourable reading; the text is silent on them, and a daily mensa is already paid on the days at work only). Training at the employer: 10% of the work pay of the period ('di quella che gli sarebbe dovuta', read as the pay due to the apprentice); school hours unpaid.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-08T00:10:00Z",
+          "extraction_timestamp": "2026-12-10T18:42:28Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-08T00:10:00Z",
+          "verified_at": "2026-12-10T18:42:28Z",
           "verification_status": "verified",
-          "review_id": "2026-11-08-gpt-edilizia-ance-impiegati-dual-apprenticeship"
+          "review_id": "2026-12-10-ai-edilizia-ance-impiegati-dual-provincial-elements"
         }
       },
       "reference_level": "2",
       "work_elements": [
         "base",
         "CONTINGENZA",
-        "EDR"
+        "EDR",
+        "premio_produzione",
+        "evr"
       ],
       "company_training_elements": [
         "base",
         "CONTINGENZA",
-        "EDR"
+        "EDR",
+        "premio_produzione",
+        "evr"
+      ],
+      "presence_elements": [
+        "mensa",
+        "trasporto"
       ]
     },
     {
@@ -7000,29 +7031,37 @@
           },
           "page": "4-6",
           "section": "Art. 92, Apprendistato per la qualifica e il diploma professionale",
-          "quote": "All'apprendista viene attribuito convenzionalmente: il 2° livello di inquadramento nel caso di conseguimento di specializzazione tecnica superiore o conseguimento di diploma di formazione professionale o di istruzione secondaria superiore; il 1° livello di inquadramento in tutti gli altri casi. [p. 5] Il trattamento economico degli apprendisti non può essere inferiore alle sottoindicate percentuali della retribuzione calcolata su minimo di paga base o stipendio mensile, ex indennità di contingenza, indennità territoriale di settore per gli operai o premio di produzione per gli impiegati, EDR, eventuale elemento variabile della retribuzione, riferita al livello di inquadramento del lavoratore: Primo 1°semestre 65% 2° semestre 70%; Secondo 3° semestre 75% 4° semestre 80%; Terzo 5° semestre 85% 6°semestre 90%; Quarto dal 7°semestre 90% [p. 6] Per le ore di formazione svolte nell'istituzione formativa il datore di lavoro è esonerato da ogni obbligo retributivo. Per le ore di formazione a carico dell'azienda è riconosciuta all'apprendista una retribuzione pari al 10% di quella che gli sarebbe dovuta."
+          "quote": "All'apprendista viene attribuito convenzionalmente: il 2° livello di inquadramento nel caso di conseguimento di specializzazione tecnica superiore o conseguimento di diploma di formazione professionale o di istruzione secondaria superiore; il 1° livello di inquadramento in tutti gli altri casi. [p. 5] Il trattamento economico degli apprendisti non può essere inferiore alle sottoindicate percentuali della retribuzione calcolata su minimo di paga base o stipendio mensile, ex indennità di contingenza, indennità territoriale di settore per gli operai o premio di produzione per gli impiegati, EDR, eventuale elemento variabile della retribuzione, riferita al livello di inquadramento del lavoratore: Primo 1°semestre 65% 2° semestre 70%; Secondo 3° semestre 75% 4° semestre 80%; Terzo 5° semestre 85% 6°semestre 90%; Quarto dal 7°semestre 90% [p. 6] Per le ore di formazione svolte nell’istituzione formativa il datore di lavoro è esonerato da ogni obbligo retributivo. Per le ore di formazione a carico dell'azienda è riconosciuta all'apprendista una retribuzione pari al 10% di quella che gli sarebbe dovuta."
         },
-        "transformation": "Conventional level 2 (track diploma_ifts: diploma, IFTS or secondary-school diploma) or 1 (track qualifica_altri: every other course), whatever the destination. Work hours by semester of the contract: 65, 70, 75, 80, 85, 90%, 90% from the 7th. Elements: minimo, ex contingenza and EDR (the indennità territoriale, premio di produzione and elemento variabile are provincial and not in the national tables). Training at the employer: 10% of the work pay of the period ('di quella che gli sarebbe dovuta', read as the pay due to the apprentice); school hours unpaid.",
+        "transformation": "Conventional level 2 (track diploma_ifts: diploma, IFTS or secondary-school diploma) or 1 (track qualifica_altri: every other course), whatever the destination. Work hours by semester of the contract: 65, 70, 75, 80, 85, 90%, 90% from the 7th. Elements: minimo, ex contingenza, EDR and the premio di produzione (premio_produzione) and elemento variabile della retribuzione (evr) of the table of the work province, at the amounts of the level the hours are paid at; an element quoted per hour takes the share on its hourly rate. The provincial mensa and trasporto indemnities are not in the list of the retribuzione: paid whole on the hours at the employer (work and training) and not on the school hours, for which 'il datore di lavoro è esonerato da ogni obbligo retributivo' (maintainer decision of 2026-12-06, general criterion: worker-favourable reading; the text is silent on them, and a daily mensa is already paid on the days at work only). Training at the employer: 10% of the work pay of the period ('di quella che gli sarebbe dovuta', read as the pay due to the apprentice); school hours unpaid.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-08T00:10:00Z",
+          "extraction_timestamp": "2026-12-10T18:42:28Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-08T00:10:00Z",
+          "verified_at": "2026-12-10T18:42:28Z",
           "verification_status": "verified",
-          "review_id": "2026-11-08-gpt-edilizia-ance-impiegati-dual-apprenticeship"
+          "review_id": "2026-12-10-ai-edilizia-ance-impiegati-dual-provincial-elements"
         }
       },
       "reference_level": "1",
       "work_elements": [
         "base",
         "CONTINGENZA",
-        "EDR"
+        "EDR",
+        "premio_produzione",
+        "evr"
       ],
       "company_training_elements": [
         "base",
         "CONTINGENZA",
-        "EDR"
+        "EDR",
+        "premio_produzione",
+        "evr"
+      ],
+      "presence_elements": [
+        "mensa",
+        "trasporto"
       ]
     },
     {
@@ -7082,28 +7121,36 @@
           },
           "page": "8",
           "section": "Art. 92, Apprendistato di alta formazione e di ricerca",
-          "quote": "Per le ore di formazione svolte nell'istituzione formativa il datore di lavoro è esonerato da ogni obbligo retributivo. Per le ore di formazione a carico dell'azienda è riconosciuta all'apprendista una retribuzione pari al 10% di quella che gli sarebbe dovuta. [...] Il trattamento economico degli apprendisti non può essere inferiore alle sottoindicate percentuali della retribuzione calcolata su minimo di paga base o stipendio mensile, ex indennità di contingenza, indennità territoriale di settore per gli operai o premio di produzione per gli impiegati, EDR, eventuale elemento variabile della retribuzione, riferita al livello di inquadramento del lavoratore: Livelli dal 2° al 7° 1° sem. 70% 2° sem. 70% 3° sem. 78% 4° sem. 78% 5° sem. 85% 6° sem. 90%"
+          "quote": "Per le ore di formazione svolte nell’istituzione formativa il datore di lavoro è esonerato da ogni obbligo retributivo. Per le ore di formazione a carico dell'azienda è riconosciuta all'apprendista una retribuzione pari al 10% di quella che gli sarebbe dovuta. [...] Il trattamento economico degli apprendisti non può essere inferiore alle sottoindicate percentuali della retribuzione calcolata su minimo di paga base o stipendio mensile, ex indennità di contingenza, indennità territoriale di settore per gli operai o premio di produzione per gli impiegati, EDR, eventuale elemento variabile della retribuzione, riferita al livello di inquadramento del lavoratore: Livelli dal 2° al 7° 1° sem. 70% 2° sem. 70% 3° sem. 78% 4° sem. 78% 5° sem. 85% 6° sem. 90%"
         },
-        "transformation": "Destination levels 2 to 7, by semester of the contract: 70, 70, 78, 78, 85, 90%; the 7th and 8th semesters are blank in the table and are not paid (the run is refused). Elements: minimo, ex contingenza and EDR (the indennità territoriale, premio di produzione and elemento variabile are provincial and not in the national tables). Training at the employer: 10% of the work pay of the period ('di quella che gli sarebbe dovuta', read as the pay due to the apprentice); school hours unpaid.",
+        "transformation": "Destination levels 2 to 7, by semester of the contract: 70, 70, 78, 78, 85, 90%; the 7th and 8th semesters are blank in the table and are not paid (the run is refused). Elements: minimo, ex contingenza, EDR and the premio di produzione (premio_produzione) and elemento variabile della retribuzione (evr) of the table of the work province, at the amounts of the level the hours are paid at; an element quoted per hour takes the share on its hourly rate. The provincial mensa and trasporto indemnities are not in the list of the retribuzione: paid whole on the hours at the employer (work and training) and not on the school hours, for which 'il datore di lavoro è esonerato da ogni obbligo retributivo' (maintainer decision of 2026-12-06, general criterion: worker-favourable reading; the text is silent on them, and a daily mensa is already paid on the days at work only). Training at the employer: 10% of the work pay of the period ('di quella che gli sarebbe dovuta', read as the pay due to the apprentice); school hours unpaid.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-08T00:10:00Z",
+          "extraction_timestamp": "2026-12-10T18:42:28Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-08T00:10:00Z",
+          "verified_at": "2026-12-10T18:42:28Z",
           "verification_status": "verified",
-          "review_id": "2026-11-08-gpt-edilizia-ance-impiegati-dual-apprenticeship"
+          "review_id": "2026-12-10-ai-edilizia-ance-impiegati-dual-provincial-elements"
         }
       },
       "work_elements": [
         "base",
         "CONTINGENZA",
-        "EDR"
+        "EDR",
+        "premio_produzione",
+        "evr"
       ],
       "company_training_elements": [
         "base",
         "CONTINGENZA",
-        "EDR"
+        "EDR",
+        "premio_produzione",
+        "evr"
+      ],
+      "presence_elements": [
+        "mensa",
+        "trasporto"
       ]
     }
   ]
