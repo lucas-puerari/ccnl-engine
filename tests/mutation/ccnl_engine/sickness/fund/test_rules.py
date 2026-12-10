@@ -187,9 +187,16 @@ def test_a_period_integrates_the_otd_on_the_wage() -> None:
     assert decision.inputs["employer_integration"] == Decimal("48.00")
 
 
-def test_an_impiegato_keeps_the_general_rule() -> None:
-    """The impiegato is outside art. 63: no wage base, no membership asked."""
+def test_an_impiegato_takes_the_salary_of_art_50() -> None:
+    """The impiegato is outside art. 63: no membership asked, full salary.
+
+    Art. 50 pays the salary from the first day: the five sick days are
+    paid back in full (absence 319.30 = 191.58 + 127.72), by the employer.
+    """
     result = _run(Permanent(), None, WorkerCategory.IMPIEGATO)
     decision = next(d for d in result.decisions if d.capability == "sickness")
-    assert decision.inputs["carenza_pay"] == Decimal(0)
+    assert decision.inputs["carenza_pay"] == Decimal("191.58")
+    assert decision.inputs["employer_integration"] == Decimal("127.72")
+    assert decision.inputs["absence"] == Decimal("319.30")
+    assert decision.inputs["band_full_pay_days"] == Decimal(91)
     assert MEMBER_FACT not in {i.fact for i in result.issues}
