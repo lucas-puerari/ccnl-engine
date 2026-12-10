@@ -133,7 +133,7 @@
       },
       {
         "kind": "info",
-        "text": "FIRST- AND THIRD-LEVEL APPRENTICES (Art. 69): modelled in dual_apprenticeship (first level 50/50/65/70% of the qualified worker's pay by year of the contract, third level two then one level below the destination by half of the programme; training at the employer 10%, school hours unpaid). The contributions of these apprentices are the engine limitation dual_apprenticeship_contributions."
+        "text": "FIRST- AND THIRD-LEVEL APPRENTICES (Art. 69): modelled in dual_apprenticeship (first level 50/50/65/70% of the qualified worker's pay by year of the contract, third level two then one level below the destination by half of the programme; training at the employer 10%, school hours unpaid). The INPS contributions of these apprentices are those of D.Lgs. 81/2015 artt. 43 and 45: a third-level apprentice pays those of the professionalising one, a first-level one the employer rate of INPS circ. 108/2018 par. 3.4 (5%, or the 1.5% and 3% of a firm with up to nine employees in the first two years), without NASpI, the 0.30% and the dismissal contribution."
       },
       {
         "kind": "source",
@@ -3884,7 +3884,7 @@
           "section": "Accordo integrativo 28/03/2024, table 'Paga base dal 1/4/2024', section 'Operatori di vendita', row I categoria (scanned page read on the image)",
           "quote": "I categoria 1125,64 530,04 1655,68"
         },
-        "transformation": "The operatori di vendita of I and II categoria are paid by their own rows of the tables of the accordo integrativo of 28 March 2024, on a career ladder of their own (ladder operatori_vendita): base_salary is the paga base column, CONTINGENZA_EDR the 'Contingenza + EDR' one, 'Altri el.' is empty. Commission pay and the travel reimbursements of the protocollo aggiuntivo are not modelled.",
+        "transformation": "The operatori di vendita of I and II categoria are paid by their own rows of the tables of the accordo integrativo of 28 March 2024, on a career ladder of their own (ladder operatori_vendita): base_salary is the paga base column, CONTINGENZA_EDR the 'Contingenza + EDR' one, 'Altri el.' is empty. Their commissions are BonusEvent of kind 'commission', topped up to the art. 217 minimum (work_rules.commission_guarantee, PeriodFacts.commission_fixed_part); the travel reimbursements of the protocollo aggiuntivo are not modelled.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -4158,7 +4158,7 @@
           "section": "Accordo integrativo 28/03/2024, table 'Paga base dal 1/4/2024', section 'Operatori di vendita', row II categoria (scanned page read on the image)",
           "quote": "II categoria 943,44 526,11 1469,55"
         },
-        "transformation": "The operatori di vendita of I and II categoria are paid by their own rows of the tables of the accordo integrativo of 28 March 2024, on a career ladder of their own (ladder operatori_vendita): base_salary is the paga base column, CONTINGENZA_EDR the 'Contingenza + EDR' one, 'Altri el.' is empty. Commission pay and the travel reimbursements of the protocollo aggiuntivo are not modelled.",
+        "transformation": "The operatori di vendita of I and II categoria are paid by their own rows of the tables of the accordo integrativo of 28 March 2024, on a career ladder of their own (ladder operatori_vendita): base_salary is the paga base column, CONTINGENZA_EDR the 'Contingenza + EDR' one, 'Altri el.' is empty. Their commissions are BonusEvent of kind 'commission', topped up to the art. 217 minimum (work_rules.commission_guarantee, PeriodFacts.commission_fixed_part); the travel reimbursements of the protocollo aggiuntivo are not modelled.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -4363,7 +4363,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "88c56ae457272250b421320803c4e31b1b6dbee50a9bae06325fbe0d8cbe3531",
+    "source_hash": "000b526050607226e0a70d17dd20db29b5c25601d2c3b5b26fe311c626e41bda",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5399,7 +5399,7 @@
           "review_id": "2026-10-11-ai"
         },
         "transformation": "Art. 187 b): 100% for the three days of carenza, 75% for days 4-20 and 100% from day 21, stored as day_bands of the episode; the carenza at 66%, 50% and 0% from the third event of the calendar year as carenza_by_event; comporto of 180 days in the calendar year (Art. 186) as max_duration_days counted over the year. The measures are of the 'retribuzione giornaliera netta' (net_basis): the INPS share, free of contributions, is grossed up by the worker's INPS rate before the company tops it up to the measure, so that the worker's pay net of contributions reaches it; the company owes apprentices no integration and no carenza (apprentices_excluded).",
-        "note": "Net basis, p. 177: '100% (cento per cento) per i giorni dal 21° in poi della retribuzione giornaliera netta cui il lavoratore avrebbe avuto diritto in caso di normale svolgimento del rapporto. Per retribuzione giornaliera si intende la quota giornaliera della retribuzione di fatto di cui all'art.208.' Apprentices, p. 178: 'Le indennità a carico del datore di lavoro non sono dovute nei casi di cui ai successivi artt. 189 e 195 né agli apprendisti.' The CCNL does not say how the net pay is computed: the gross-up of the INPS indemnity by the worker's contributions ('lordizzazione') is the payroll practice described by the Ordine dei Consulenti del Lavoro di Salerno (https://www.ordineconsulentilavorosalerno.it/files/2021/06/slides_zinno.pdf, 'la somma a carico dell'INAIL dev'essere aumentata dei contributi INPS'), not a norm; the open limitation sickness_net_basis records it. Quotes read on 2026-10-10."
+        "note": "Net basis, p. 177: '100% (cento per cento) per i giorni dal 21° in poi della retribuzione giornaliera netta cui il lavoratore avrebbe avuto diritto in caso di normale svolgimento del rapporto. Per retribuzione giornaliera si intende la quota giornaliera della retribuzione di fatto di cui all'art.208.' Apprentices, p. 178: 'Le indennità a carico del datore di lavoro non sono dovute nei casi di cui ai successivi artt. 189 e 195 né agli apprendisti.' The CCNL does not say how the net pay is computed: the gross-up of the INPS indemnity by the worker's contributions ('lordizzazione') is the payroll practice described by the Ordine dei Consulenti del Lavoro di Salerno (https://www.ordineconsulentilavorosalerno.it/files/2021/06/slides_zinno.pdf, 'la somma a carico dell'INAIL dev'essere aumentata dei contributi INPS'), not a norm; the maintainer decision of 2026-12-05 adopts it, IRPEF left out (note SICKNESS, Art. 187). Quotes read on 2026-10-10."
       },
       "day_bands": [
         {
@@ -5772,7 +5772,7 @@
           "quote": "I termini di preavviso, a decorrere dal primo o dal sedicesimo giorno di ciascun mese, sono i seguenti [...] una indennità equivalente all'importo della retribuzione di fatto di cui all'art. 208 corrispondente al periodo di cui all'articolo precedente, comprensiva dei ratei di 13a e 14a mensilità [...] sono escluse dalla quota annua della retribuzione utile ai fini del calcolo del trattamento di fine rapporto [...] l'indennità sostitutiva del preavviso, di cui agli artt. 200, 248, 251 e 252"
         },
         "transformation": "Art. 247 for dismissal and art. 254 for resignation, in calendar days, by 'fino a cinque anni di servizio compiuti' (up to 60 months), 'oltre i cinque anni e fino a dieci' (up to 120) and 'oltre i dieci anni'; level groups Quadri and I, II and III, IV and V, VI and VII. The indemnity of art. 248 is the pay of the calendar days of notice with the ratei of the 13th and 14th; art. 249 leaves it out of the TFR base.",
-        "note": "Art. 209 refers the monthly pay to all the days of the calendar month and art. 210 sets the daily quota at 1/26 'in tutti i casi': which of the two measures the calendar days of the notice is not stated (limitation notice_indemnity_day_measure). Art. 254 lets the employer withhold the indemnity of a resignation without notice 'dalle competenze nette'.",
+        "note": "Art. 209 refers the monthly pay to all the days of the calendar month and art. 210 sets the daily quota at 1/26 'in tutti i casi': which of the two measures the calendar days of the notice is not stated; a calendar day of notice is paid at a thirtieth of the monthly pay (maintainer decision of 2026-11-15). Art. 254 lets the employer withhold the indemnity of a resignation without notice 'dalle competenze nette'.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -6807,6 +6807,39 @@
         "independence": "separate_model",
         "checked": [
           "coverage.notes.ov_company_premium"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-commercio-confcommercio-stale-notes",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed.",
+        "independence": "separate_session",
+        "checked": [
+          "coverage.notes.12.text",
+          "levels.8.provenance.transformation",
+          "levels.9.provenance.transformation",
+          "work_rules.notice.provenance.note",
+          "work_rules.sickness_rules.provenance.note"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2024/07/Ccnl_Tds_Confcommercio_2023-2027_e_accordo_integrativo.pdf",
+            "sha256": "980356a766c5fad7450dd234052a9f311a2b66d732cb72b6632b354ffaf18001"
+          },
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
+            "sha256": "76420e3a21e002e2cb37b71db515356ee260a239c7cf38e7df94f68b8f730016"
+          }
+        ],
+        "findings": [
+          "The note named the engine limitation dual_apprenticeship_contributions, resolved: it now states the INPS contributions the engine applies to first- and third-level apprentices (INPS circ. 108/2018 par. 3.4).",
+          "The notice note named the resolved limitation notice_indemnity_day_measure: a calendar day is a thirtieth of the monthly pay (decision of 2026-11-15).",
+          "The sickness note called sickness_net_basis an open limitation; the decision of 2026-12-05 settled it.",
+          "The operatori di vendita levels called commission pay unmodelled; it is BonusEvent 'commission' with work_rules.commission_guarantee. The protocol travel reimbursements stay unmodelled (art. 179 excludes the operatori di vendita from the diaria).",
+          "A separate session checked the reworded texts against the bundle data and the engine code on the same day: all true; its two precisions (the small-firm first-level rates, the note the net-basis decision points to) applied."
         ]
       }
     ],

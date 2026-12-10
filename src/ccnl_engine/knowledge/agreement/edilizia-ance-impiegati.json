@@ -87,7 +87,7 @@
       },
       {
         "kind": "info",
-        "text": "FIRST- AND THIRD-LEVEL APPRENTICES (Art. 92, ANCE text of 4 April 2019): modelled in dual_apprenticeship (first level at the conventional level 2 or 1, 65-90% by semester; third level 70-90% by semester for six semesters; on minimo, ex contingenza and EDR; training at the employer 10% of the work pay, school hours unpaid). The provincial elements of the edilizia-industria table of the work province join the level of the run; whether the dual apprenticeship percentages reduce them is not stated by Art. 92 and not checked. The contributions of these apprentices are the engine limitation dual_apprenticeship_contributions."
+        "text": "FIRST- AND THIRD-LEVEL APPRENTICES (Art. 92, ANCE text of 4 April 2019): modelled in dual_apprenticeship (first level at the conventional level 2 or 1, 65-90% by semester; third level 70-90% by semester for six semesters; on minimo, ex contingenza and EDR; training at the employer 10% of the work pay, school hours unpaid). The provincial elements of the edilizia-industria table of the work province join the level of the run; whether the dual apprenticeship percentages reduce them is not stated by Art. 92 and not checked. The INPS contributions of these apprentices are those of D.Lgs. 81/2015 artt. 43 and 45: a third-level apprentice pays those of the professionalising one, a first-level one the employer rate of INPS circ. 108/2018 par. 3.4 (5%, or the 1.5% and 3% of a firm with up to nine employees in the first two years), without NASpI, the 0.30% and the dismissal contribution."
       },
       {
         "kind": "source",
@@ -4906,7 +4906,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "4bf21ecd32610840d25534ab174e4e1026e6a4edaafe88be14706ea59200bef2",
+    "source_hash": "6b02f823c5816344ee0c304a19dcb2f5a6a432bea7fffabc31cacf87281a5ce0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6770,6 +6770,28 @@
           "territorial/edilizia-industria/brescia.json fondo_mutualizzazione_prevedi",
           "territorial/edilizia-industria/torino.json fondo_qualificazione_settore",
           "territorial/edilizia-industria/vicenza.json cpt, rlst"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-edilizia-ance-impiegati-stale-notes",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed.",
+        "independence": "separate_session",
+        "checked": [
+          "coverage.notes.5.text"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/archive/37937-Art%20%2092%20Apprendistato-Nota%20a%20verbale.pdf",
+            "sha256": "2c1dd751b7a557e1d9bd1cea08af236bf2d24c51bc8089c698ca27d79e084c29"
+          }
+        ],
+        "findings": [
+          "The note named the engine limitation dual_apprenticeship_contributions, resolved: it now states the INPS contributions the engine applies to first- and third-level apprentices (INPS circ. 108/2018 par. 3.4).",
+          "A separate session checked the reworded texts against the bundle data and the engine code on the same day: all true; its two precisions (the small-firm first-level rates, the note the net-basis decision points to) applied."
         ]
       },
       {

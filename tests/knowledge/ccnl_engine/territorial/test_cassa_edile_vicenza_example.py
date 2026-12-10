@@ -1,0 +1,205 @@
+"""The worked payslip of the Cassa Edile di Vicenza, March 2026, item by item.
+
+Source: Cassa Edile di Vicenza e Provincia, "Esempio di busta paga (azienda
+con più di 15 dipendenti), operaio edile 2° livello, Provincia di Vicenza,
+mese di marzo 2026"
+(https://cevi.it/wp-content/uploads/2026/03/Esempio-di-busta-paga-operaio-dal-01.03.2026.pdf,
+sha256 848bc922b438de3d122d0a476077672a2309c19b4868fda203209a509d75975f,
+pp. 1-2), the same document as the observed record ``p66``.  176 ordinary
+hours of an operaio of level 2 (Edilizia Industria ANCE) in Vicenza.
+
+Only what the engine computes on the same footing as the example is pinned:
+
+- p. 1, "indennità territoriale di settore 1,35", times 176 hours: 237.60;
+- p. 1, "ritenuta contributo funzionamento Cassa Edile a carico dipendente
+  (0,375% x 176 x 11,96) 7,89";
+- p. 1, "Ritenute previdenziali a carico dipendente = (2.610,53 x 9,49%)":
+  the rate, 9.19% IVS and 0.30% CIGS above 15 employees;
+- p. 2, note (1), the 10% INPS solidarity on the Fondo Sanitario,
+  "(11,96 x 176 x 0,60%) x 10% 1,26";
+- p. 1, the rates of "riposi annui 11,96 x 176 x 4,95%", "accantonamento
+  C.E. 11,96 x 176 x 18,50%" and "accantonamento netto Cassa Edile 14,20%",
+  each on the engine's Art. 24 point 3 elements.
+
+Not pinned, each a known difference of convention, not an engine defect:
+
+- the example rounds each hourly element to the cent (minimo 7,56,
+  contingenza 2,99, EDR 0,06), the engine takes the monthly national
+  amounts over 173: 1,329.98 + 525.39 + 10.51 against 1,330.56 + 526.24 +
+  10.56;
+- the example computes the 4.95%, 18.5% and 14.2% on "i primi 4 elementi",
+  the EDR included; Art. 24 point 3 of the CCNL does not list the EDR and
+  the bundle leaves it out (``parameters.hourly_pay.percentages``);
+- the INPS base to the cent: the engine rounds it to the euro.  Both add
+  the 15% of L. 166/1991 on the same 6.285% of Cassa Edile rates (19.84 in
+  the example, 19.83 in the engine);
+- IRPEF: the example applies one month of the art. 13 deduction (163.06)
+  and no ulteriore detrazione of L. 207/2024 art. 1 c. 6, the engine
+  projects the year and grants it, so tax and net differ.
+
+One difference is an engine defect, a strict xfail: the example deducts the
+worker's 0.375% (7.89) from the INPS base before adding the 15%, the engine
+keeps it in full (2,614 against 2,606 on the engine's own amounts).
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import ROUND_HALF_UP, Decimal
+
+import pytest
+
+from ccnl_engine import (
+    EmployerProfile,
+    Employment,
+    Headcount,
+    PayrollEngine,
+    PayrollRun,
+    PeriodFacts,
+    PeriodInput,
+    PeriodResult,
+)
+from ccnl_engine.inputs import ContributableHours, Permanent, WorkerCategory
+
+_D = Decimal
+_CENT = _D("0.01")
+_HOURS = _D(176)
+
+
+@pytest.fixture(scope="module")
+def result() -> PeriodResult:
+    """Run March 2026 as the example states it.
+
+    Returns:
+        The result of the run.
+    """
+    return PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(year=2026, month=3),
+            payment_date=date(2026, 3, 27),
+            employment=Employment(
+                ccnl_id="edilizia-ance",
+                level_code="2",
+                contract_type=Permanent(),
+                category=WorkerCategory("operaio"),
+            ),
+            employer=EmployerProfile(headcount=Headcount(50)),
+            facts=PeriodFacts(
+                ordinary_hours_worked=ContributableHours(_HOURS),
+                work_province="IT-VI",
+            ),
+        )
+    )
+
+
+def _item(result: PeriodResult, item_id: str) -> Decimal:
+    (amount,) = (i.amount for i in result.pay_items if i.item_id == item_id)
+    return amount
+
+
+def _cents(amount: Decimal) -> Decimal:
+    return amount.quantize(_CENT, rounding=ROUND_HALF_UP)
+
+
+def test_territorial_allowance_is_the_hourly_1_35(result: PeriodResult) -> None:
+    """1.35 x 176 = 237.60, as the example's hourly element."""
+    assert _item(result, "allowance_its_2026-03-regular") == _cents(_D("1.35") * _HOURS)
+
+
+def test_worker_cassa_edile_contribution_is_the_printed_7_89(
+    result: PeriodResult,
+) -> None:
+    """0.375% on the four hourly elements: 7.89."""
+    assert _item(result, "cassa_edile_contributi_2026-03-regular_emp") == _D("7.89")
+
+
+def test_fondo_sanitario_solidarity_is_the_printed_1_26(
+    result: PeriodResult,
+) -> None:
+    """10% INPS solidarity on the 0.60% Fondo Sanitario: 1.26."""
+    assert _item(result, "sanedil_2026-03-regular_solidarity") == _D("1.26")
+
+
+def test_employee_inps_rate_is_the_printed_9_49(result: PeriodResult) -> None:
+    """9.19% IVS and 0.30% CIGS, above 15 employees."""
+    rate = sum(
+        (
+            c.rate
+            for c in result.contribution_breakdown.components
+            if c.name.endswith("_employee")
+        ),
+        _D(0),
+    )
+
+    assert rate == _D("0.0949")
+
+
+@pytest.mark.parametrize(
+    ("item_id", "rate"),
+    [
+        pytest.param("riposi_annui_2026-03-regular", _D("0.0495"), id="riposi"),
+        pytest.param("cassa_edile_2026-03-regular", _D("0.185"), id="accantonamento"),
+        pytest.param(
+            "cassa_edile_accrual_2026-03-regular",
+            _D("0.142"),
+            id="accantonamento-netto",
+        ),
+    ],
+)
+def test_percentages_take_the_printed_rates(
+    result: PeriodResult, item_id: str, rate: Decimal
+) -> None:
+    """4.95%, 18.5% and 14.2% of minimo, contingenza and indennità territoriale."""
+    elements = _item(result, "base_salary_2026-03-regular") + sum(
+        (
+            _item(result, f"allowance_{code}_2026-03-regular")
+            for code in ("CONTINGENZA", "its")
+        ),
+        _D(0),
+    )
+
+    assert _item(result, item_id) == _cents(elements * rate)
+
+
+#: Funds of the Vicenza table the Cassa counts in the 15% of L. 166/1991,
+#: 6.285% in all (p. 1: "3,04% + 2,25% + 0,095% + 0,50%+0,20%+0,20%").
+_FIFTEEN_PERCENT_FUNDS = (
+    "ape_2026-03-regular_er",
+    "cassa_edile_contributi_2026-03-regular_er",
+    "cassa_edile_contributi_2026-03-regular_emp",
+    "vestiario_2026-03-regular_er",
+    "scuola_edile_2026-03-regular_er",
+    "fondo_prepensionamenti_2026-03-regular_er",
+    "fondo_qualificazione_settore_2026-03-regular_er",
+)
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason=(
+        "engine keeps the worker's 0.375% Cassa Edile contribution (7.89) in the "
+        "INPS base at 100% and adds its 15% on top; L. 153/1969 art. 12 c. 6 "
+        "subjects the sums 'a carico [...] del lavoratore versate alle predette "
+        "casse' at 15% only, and the Cassa's example deducts them: "
+        "'Totale retribuzione imponibile previdenziale = (2.598,58 - 7,89 + 19,84)'"
+    ),
+)
+def test_inps_base_leaves_out_the_worker_cassa_contribution(
+    result: PeriodResult,
+) -> None:
+    """Gross less the worker's 0.375%, plus 15% of the funds, to the euro."""
+    fifteen = _cents(
+        sum((_item(result, i) for i in _FIFTEEN_PERCENT_FUNDS), _D(0)) * _D("0.15")
+    )
+    expected = (
+        result.period_gross
+        - _item(result, "cassa_edile_contributi_2026-03-regular_emp")
+        + fifteen
+    ).quantize(_D(1), rounding=ROUND_HALF_UP)
+    (base,) = {
+        c.base
+        for c in result.contribution_breakdown.components
+        if c.name == "ivs_employee"
+    }
+
+    assert base == expected

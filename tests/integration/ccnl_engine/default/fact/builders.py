@@ -940,6 +940,30 @@ def _florovivaisti_sickness(
     )
 
 
+def _coop_fund_sickness(member: bool | None) -> PeriodInput:
+    """Return a five-day episode of a cooperative agricola operaio.
+
+    Returns:
+        The March run of an employer that states, or does not, whether a
+        cassa extra legem pays the integration of art. 63.
+    """
+    episode = SicknessEpisode(
+        "sick",
+        date(2026, 3, 2),
+        date(2026, 3, 6),
+        inps_recognized=True,
+        contractual_daily_wage_by_year={2026: Decimal(80)},
+    )
+    run = _march(PeriodState.zero(), episode)
+    return replace(
+        run,
+        employment=replace(
+            _EMPLOYMENT, ccnl_id="cooperative-consorzi-agricoli", level_code="5"
+        ),
+        employer=replace(run.employer, extra_legem_fund_member=member),
+    )
+
+
 def sickness_cases[C](
     case: Callable[[PeriodInput, PeriodInput, str], C],
 ) -> Mapping[str, tuple[C, ...]]:
@@ -954,6 +978,13 @@ def sickness_cases[C](
                 _florovivaisti_sickness(True, Decimal(80)),
                 _florovivaisti_sickness(None, Decimal(80)),
                 "inps_recognized",
+            ),
+        ),
+        "EmployerProfile.extra_legem_fund_member": (
+            case(
+                _coop_fund_sickness(False),
+                _coop_fund_sickness(None),
+                "extra_legem_fund_member",
             ),
         ),
         "SicknessEpisode.contractual_daily_wage_by_year": (

@@ -2072,7 +2072,7 @@
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Cooperative-e-consorzi-agricoli-2024-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "77e8bbbf23c331b246afc4814e360436e7bb6857c7bdac1f56d244bcab6d56bb",
+    "source_hash": "28363ed9f37da8f2bd5010a8c906c52962d8376416d68a256404249e54ee2d7e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3072,6 +3072,50 @@
           }
         }
       }
+    },
+    "sickness_rules_by_category": {
+      "operaio": {
+        "carenza_integration_rate": "0.80",
+        "full_pay_integration_rate": "0.80",
+        "max_duration_days": 180,
+        "inps_regime": "agricoltura",
+        "reference_wage_base": true,
+        "extra_legem_fund": true,
+        "comporto_windows": [
+          {
+            "seniority_months_from": 0,
+            "window_months": 12,
+            "comporto_days": 180
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-cooperative-consorzi-agricoli-2024-2027-flai",
+              "title": "CCNL per i lavoratori dipendenti di cooperative e consorzi agricoli 2024-2027, testo del 19 luglio 2024 (FLAI CGIL)",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+              "published_on": "2024-07-19",
+              "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
+            },
+            "page": "117",
+            "section": "Art. 63 - Integrazione malattia ed infortunio (printed p. 116); Art. 12 c) - Casse integrazioni extra-legem (PDF p. 43)",
+            "quote": "agli operai agricoli a tempo indeterminato in caso di malattia, dovrà assicurare a detti operai, tra indennità di legge ed integrazione, un trattamento minimo nella misura dell’80% della somma dei salari giornalieri tabellari, nazionale ed integrativo, relativi alla qualifica di appartenenza, in vigore al 1° febbraio dell’anno in corso."
+          },
+          "transformation": "Operai (agricoli and florovivaisti, OTI and OTD). Art. 63 (PDF p. 117, printed p. 116): the cassa extra legem integration brings 'tra indennità di legge ed integrazione' the OTI to 80% of the national plus integrative tabular daily wage in force on 1 February of the year, the OTD to 80% of the 'salario medio convenzionale previsto dai decreti ministeriali'. Art. 12 c) (PDF p. 43, printed p. 42): a cooperative that does not join a cassa extra legem pays these integrations directly, to the OTI from 1 January 2014 and to the OTD from 31 December 2015 (extra_legem_fund: EmployerProfile.extra_legem_fund_member True posts nothing, the cassa pays outside the payroll; False the employer pays; None posts nothing with a missing_fact blocker). reference_wage_base: the 80% (carenza_integration_rate and full_pay_integration_rate 0.80) is of SicknessEpisode.contractual_daily_wage_by_year on the days INPS pays (weekdays for an operaio), less the INPS share: the share the employer advances for an OTI, the INPS rate on the same wage for an OTD, whom INPS pays directly (inps_regime agricoltura). The OTI wage is derived (ccnl_engine.sickness.wage.rules): the level's national minimo contrattuale conglobato in force on 1 February of the run's year plus the second-level elements in force that day (the salario integrativo the employer states as EmployerProfile.second_level_elements, as for the OTD terzo elemento), divided by 26 (art. 60, PDF p. 110: 'la paga giornaliera si ottiene dividendo quella mensile per 26'), in the proportion of a part-time worker's pay; a wage the episode states replaces it. The OTD salario medio convenzionale is set per province (art. 28 DPR 488/1968, the INPS yearly survey of provincial contractual wages) and is not printed in the CCNL or in a national table the bundle can hold for 2026: the caller states it through SicknessEpisode.contractual_daily_wage_by_year, the closest existing input (maintainer criterion of 2026-12-06); without it the OTD integration is unpaid with a provisional sickness_reference_wage_unknown issue. Maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): the clause sets no waiting period and no recognition condition, so the three carenza days INPS does not pay are paid at 80% and an episode with unknown recognition is integrated; 'indennità di legge (nazionale e regionale)' subtracts the INPS share only. An illness INPS does not recognise is paid the employer part alone (80% less the INPS rate, on the contractual wage). Not modelled: the 25% florovivaisti indemnity of art. 62 (PDF p. 116, up to 90 days a year, OTD after 30 days of continuous work for 45 days), which this bundle has no sub-sector to select; the 12-month oncological comporto; injury is an INAIL matter outside the sickness path.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-10T18:26:06Z",
+            "verification_status": "verified",
+            "effective_from": "2024-07-19",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-10T18:26:06Z",
+            "review_id": "2026-12-10-ai-cooperative-consorzi-agricoli-sickness"
+          }
+        }
+      }
     }
   },
   "verification": {
@@ -3321,6 +3365,31 @@
           "coverage.notes.apprenticeship_passthrough",
           "coverage.notes.otd_terzo_elemento_missing",
           "work_rules.time_supplements"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-cooperative-consorzi-agricoli-sickness",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Sickness integration of the operai (artt. 12 c), 62 and 63), read on the signed text of 19 July 2024 by sha256 and physical page.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+            "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
+          }
+        ],
+        "findings": [
+          "Corrected: the operai had no employer integration (0/0 from a secondary site); art. 63 sets 80% of the national plus integrative tabular daily wage of 1 February for the OTI and of the salario medio convenzionale for the OTD, paid by the cassa extra legem or, for a cooperative that is not a member, by the employer (art. 12 c), PDF p. 43: 'dal 31.12.2015 le cooperative che non aderiscono a una cassa extra-legem saranno tenute a corrispondere direttamente agli operai a tempo determinato le integrazioni di malattia e infortunio di cui agli articoli 62 e 63 del presente CCNL.').",
+          "The OTI wage of 1 February is derived from the level minimum and the stated second-level elements, divided by 26 (art. 60, PDF p. 110).",
+          "OTD quote (PDF p. 117): 'Per gli operai a tempo determinato, resta confermato che l’integrazione salariale da parte delle Casse extra legem medesime dovrà assicurare un trattamento minimo, tra indennità di legge (nazionale e regionale) ed integrazione, pari all’80% del salario medio convenzionale previsto dai decreti ministeriali.' The provincial salario medio convenzionale is not sourceable as bundle data for 2026: the caller states it as the contractual daily wage of the episode.",
+          "Maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): carenza days at 80%, no recognition condition, INPS share alone subtracted.",
+          "Not changed here: the impiegati keep the general rule of the bundle (no integration, 180 days in 12 months, unverified secondary source), which art. 50 (PDF pp. 98-99) contradicts: full pay for 3, 5 or 6 months and half pay for as many by seniority (under 5, 5 to 10, over 10 years), summed over 12 months, the job kept 12 months in 18."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules_by_category.operaio"
         ]
       }
     ],

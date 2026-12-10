@@ -93,7 +93,7 @@
       },
       {
         "kind": "info",
-        "text": "FIRST- AND THIRD-LEVEL APPRENTICES (Art. 92, ANCE text of 4 April 2019): modelled in dual_apprenticeship (first level at the conventional level 2 or 1, 65-90% by semester; third level 70-90% by semester for six semesters; on minimo, ex contingenza and EDR; training at the employer 10% of the work pay, school hours unpaid). The provincial elements of the edilizia-industria table of the work province join the level of the run; whether the dual apprenticeship percentages reduce them is not stated by Art. 92 and not checked. The contributions of these apprentices are the engine limitation dual_apprenticeship_contributions."
+        "text": "FIRST- AND THIRD-LEVEL APPRENTICES (Art. 92, ANCE text of 4 April 2019): modelled in dual_apprenticeship (first level at the conventional level 2 or 1, 65-90% by semester; third level 70-90% by semester for six semesters; on minimo, ex contingenza and EDR; training at the employer 10% of the work pay, school hours unpaid). The provincial elements of the edilizia-industria table of the work province join the level of the run; whether the dual apprenticeship percentages reduce them is not stated by Art. 92 and not checked. The INPS contributions of these apprentices are those of D.Lgs. 81/2015 artt. 43 and 45: a third-level apprentice pays those of the professionalising one, a first-level one the employer rate of INPS circ. 108/2018 par. 3.4 (5%, or the 1.5% and 3% of a firm with up to nine employees in the first two years), without NASpI, the 0.30% and the dismissal contribution."
       },
       {
         "kind": "source",
@@ -834,7 +834,7 @@
           "quote": "contrattuali si determina dividendo per 173 i minimi tabellari della classificazione. L’ammontare così ottenuto verrà moltiplicato per le ore lavorate e per quelle"
         },
         "transformation": "The operai are paid by the hour: the monthly elements (minimo, ex contingenza, EDR) over the hourly divisor 173 times PeriodFacts.ordinary_hours_worked. The ferie and the riposi permits are not paid as days of the month: the 18.5% of Art. 18 and the 4.95% of Art. 5 cover them. Apprentices are paid their reduced hourly elements (Art. 92); a part-time operaio the hourly elements of the level on the hours worked.",
-        "note": "The hours 'dovute dal datore di lavoro a norma di legge e di contratto' (the festività of Art. 17 point 3, 8 hours of the point 4 elements) are not paid: declared in edilizia_operai_unmodelled.",
+        "note": "The hours 'dovute dal datore di lavoro a norma di legge e di contratto' (the festività of Art. 17 point 3, 8 hours of the point 4 elements) are paid as holiday_hours (holiday_provenance).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -2549,7 +2549,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "47e24721d163545d69941a3dea1fa63927dfeba61536761e208dfdf189c4d4c0",
+    "source_hash": "909ff8164d179fecc9a1fe27b912c16732d732318936b604e63c28d20ae3860a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4957,6 +4957,29 @@
           "territorial/edilizia-industria/vicenza.json cpt, rlst",
           "coverage.notes",
           "BilateralFundEvent.in_cassa_edile_share"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-edilizia-ance-stale-notes",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed.",
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes.5.text",
+          "parameters.hourly_pay.provenance.note"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+          }
+        ],
+        "findings": [
+          "The note named the engine limitation dual_apprenticeship_contributions, resolved: it now states the INPS contributions the engine applies to first- and third-level apprentices (INPS circ. 108/2018 par. 3.4).",
+          "The hourly_pay note said the festività of Art. 17 point 3 were not paid (edilizia_operai_unmodelled, removed); they are holiday_hours 8."
         ]
       },
       {
