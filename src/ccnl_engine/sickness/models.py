@@ -89,7 +89,10 @@ class SicknessEpisode:
             employer supplement that requires recognition is not paid.
         contractual_daily_wage_by_year: Contractual daily wage on the rule's
             reference date in each calendar year of the episode; not the
-            statutory INPS base. Read only for a reference-date supplement.
+            statutory INPS base. Read only for a reference-date supplement
+            and for a CCNL target on it (Cooperative agricole art. 63: the
+            national and integrative tabular wage of 1 February of an OTI,
+            the provincial salario medio convenzionale of an OTD).
             Supply the wage applicable to this worker: for part-time work,
             supply the contractual reference wage already prorated by the
             worker's reduced-hours ratio (not the full-time profile wage).

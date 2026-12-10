@@ -203,6 +203,7 @@ def normalised_fields(profile: EmployerProfile) -> dict[str, object]:
         "permit_carryover",
         "legacy_section_applicable",
         "solidarity_fund_covered",
+        "extra_legem_fund_member",
     ):
         value = getattr(profile, name)
         if value is not None:

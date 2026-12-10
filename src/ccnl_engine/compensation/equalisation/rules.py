@@ -5,7 +5,9 @@ regular pay of its month, to the worker in service on 1 January of the
 year, for the months of the year before with more than 15 days of service
 over twelve.  A termination run of that year before its month pays it with
 the final settlement ("all'atto della liquidazione delle competenze"), so a
-worker who leaves before June is paid it once.
+worker who leaves before June is paid it once.  An element with
+``termination_ratei`` also pays a termination run the months of its own
+year up to the last day (:mod:`~ccnl_engine.compensation.equalisation.ratei`).
 
 The firm must have no second-level bargaining with economic content:
 ``EmployerProfile.second_level_premium`` false and no
@@ -30,6 +32,11 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.equalisation.ratei import (
+    bargained_in,
+    ratei_elements,
+    ratei_share,
+)
 from ccnl_engine.compensation.equalisation.share import served
 from ccnl_engine.compensation.individual.rules import monthly_on
 from ccnl_engine.employer.option.models import (
@@ -108,21 +115,6 @@ def _ratio(request: PeriodCalculationRequest) -> Decimal:
     return weekly.value / full.value
 
 
-def _company(request: PeriodCalculationRequest, *, before: bool) -> bool:
-    """Return whether a stated second-level element was in force.
-
-    Returns:
-        ``True`` when an element of the employer covers a day of the year
-        before the run, or of its year when not ``before``.
-    """
-    year = request.period_id.year - before
-    first, last = date(year, 1, 1), date(year, 12, 31)
-    return any(
-        e.valid_from <= last and (e.valid_until is None or e.valid_until >= first)
-        for e in request.employer.second_level_elements
-    )
-
-
 def _amount(
     element: EqualisationElement,
     request: PeriodCalculationRequest,
@@ -175,9 +167,10 @@ def equalisation_outcome(
     unknowns: list[str] = []
     premium = request.employer.second_level_premium
     paid = date(request.period_id.year, request.period_id.month, 1)
-    for element in owed_elements(request, ccnl, kind):
+    ratei = ratei_elements(elements_of(ccnl), request, kind)
+    owed = [(e, served(e, request)) for e in owed_elements(request, ccnl, kind)]
+    for element, share in (*owed, *((e, ratei_share(e, request)) for e in ratei)):
         choice = settlement(element, request, ccnl)
-        share = served(element, request)
         if choice == GUARANTEE_NOT_DUE or not share:
             continue
         welfare = choice == GUARANTEE_WELFARE and element.welfare_yearly is not None
@@ -227,7 +220,9 @@ def owed_elements(
         element
         for element in elements_of(ccnl)
         if _pays(element, request, kind)
-        and not _company(request, before=element.bargaining_year_before)
+        and not bargained_in(
+            request, request.period_id.year - element.bargaining_year_before
+        )
     )
 
 
