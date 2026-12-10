@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-05-19 |
-| **Last review** | 2026-12-04 |
+| **Last review** | 2026-12-10 |
 | **Latest salary tranche** | 2028-10-01 |
 
 ## Review history
@@ -65,6 +65,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-04 | claude-opus-5-5 (ai) | Overtime and supplements of art. 67 and 69 of the signed CCNL 2023 (CNEL 245795). | corrected | The derived overtime paid 50% on holidays and 60% at night on holidays; art. 67 pays 55% and 75%, and 40% past the 8th weekly overtime hour.<br>The night shift of the workers in teams adds the 35% on the pay increased by 1.05%. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent). | corrected | Applied: work_rules.sunday_holidays. |
 | 2026-12-04 | claude-opus-5-5 (ai) | RCC tables of 2025 of the settore turismo (Tabella B, p. 146) and sanitario (Tabella 2/B, p. 149) of the CCNL 2023 (CNEL 245795). | corrected | The pay tables started on 1 May 2026; the window needs the 2025 tranches, different for the turismo (May and October 2025) and sanitario (April 2025) sectors. |
+| 2026-12-10 | claude-opus-5-5 (ai) | The weekly hour thresholds of the overtime bands (total hours already worked in the week, OvertimeEvent.weekly_hours_before) against the signed text. | corrected | Art. 67 (p. 90): 'Lavoro straordinario diurno (prime 8 ore sett. per i lavoratori a regime normale, prime 10 ore sett., per i discontinui) 30% successive 40%'; art. 62: 'L'orario contrattuale di lavoro è di 40 ore settimanali'. OT_DIURNO_OLTRE_8 had threshold 8 (overtime hours) where the engine reads total weekly hours: now 48. The discontinui and the 36-hour week of the turnisti stay unmodelled as before. |
 
 ## Salary table
 

@@ -43,7 +43,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 38 verified / 15 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 39 verified / 14 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-02-26 |
-| **Last review** | 2026-11-16 |
+| **Last review** | 2026-12-10 |
 | **Latest salary tranche** | 2026-09-01 |
 
 ## Review history
@@ -68,6 +68,7 @@ sugli elementi retributivi di seguito specificati, propri del lavoratore non app
 corrispondente a quello al cui conseguimento è finalizzato il contratto: paga base, ex indennità di contingenza,
 E.D.R., eventuali elementi derivanti dalla contrattazione di secondo livello: |
 | 2026-11-16 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:holiday], none.shift_work.<br>Left out: bands[2:sunday]: more sunday bands the engine cannot tell apart; bands[3:sunday]: more sunday bands the engine cannot tell apart. |
+| 2026-12-10 | claude-opus-5-5 (ai) | The weekly hour thresholds of the overtime bands (total hours already worked in the week, OvertimeEvent.weekly_hours_before) against the signed text. | corrected | OT_DIURNO_EXTRA (30% past 48 hours) had threshold 8 where the engine reads total weekly hours, and OT_DIURNO paid 20% for the 41st to 48th hour. Art. 33 (p. 53) pays all overtime at 30% and the Protocollo of 13 January 2024 (allegato 2, pp. 74-75) brought the 41st-48th hour tier to 30% from 1 February 2024: OT_DIURNO is now 30% and OT_DIURNO_EXTRA, identical to it, is removed. |
 
 ## Salary table
 

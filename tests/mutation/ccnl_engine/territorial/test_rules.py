@@ -92,7 +92,11 @@ def test_an_hourly_allowance_is_an_allowance_of_the_level() -> None:
     assert outcome.table == "Cassa Edile di Modena"
     assert outcome.unpriced == ()
     assert _codes(outcome.ccnl) == [*_codes(_ccnl()), "its"]
-    assert _codes(outcome.ccnl, "2") == _codes(_ccnl(), "2")
+    assert _codes(outcome.ccnl, "2") == [*_codes(_ccnl(), "2"), "its"]
+    assert _codes(outcome.ccnl, "4") == _codes(_ccnl(), "4")
+    other = outcome.ccnl.level_by_code("2").fixed_allowances[-1].hourly
+    assert other is not None
+    assert other.value_at(_DAY) == Decimal("1.20")
     added = outcome.ccnl.level_by_code("1").fixed_allowances[-1]
     assert added.description == "ITS (Cassa Edile di Modena)"
     assert added.hourly is not None

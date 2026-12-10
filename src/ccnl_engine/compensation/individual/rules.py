@@ -1,7 +1,7 @@
 """Individual pay elements as fixed allowances of the level of a run.
 
 Each :class:`~ccnl_engine.compensation.individual.inputs.IndividualElement`
-of the employment joins the fixed allowances of the level, so the pay chain
+of the employment joins the fixed allowances of every level, so the pay chain
 treats it like a CCNL allowance: part time, a partial month and the ratei
 of an extra month scale it, and its flags decide the extra months and the
 TFR base.  An apprentice is paid the agreed amount whole: the
@@ -74,29 +74,37 @@ def with_individual_elements(
     elements: tuple[IndividualElement, ...],
     day: date,
 ) -> CCNL:
-    """Return the CCNL with the elements among the allowances of the level.
+    """Return the CCNL with the elements among the allowances of every level.
+
+    The elements are the worker's own: each is valued on the level of the
+    worker ``level_code`` (an absorbable one by the increases of its
+    minimo, as :func:`individual_element_decisions` reports it) and joins
+    every level at that amount, so the chain of an apprentice paid on
+    another level (under-classification, the midpoint of two levels, a
+    reference level) pays it whole as the chain of the destination would.
 
     Returns:
         ``ccnl`` unchanged without elements or without the level (the run
-        reports the unknown level); else a copy whose level ``level_code``
-        pays each element, at its amount on ``day``, as a fixed allowance.
+        reports the unknown level); else a copy whose levels pay each
+        element, at its amount on ``day``, as a fixed allowance.
     """
-    if not elements and not any(
-        a.absorbed_by_individual_excess
-        for level in ccnl.levels
-        if level.code == level_code
-        for a in level.fixed_allowances
+    worker = next((lv for lv in ccnl.levels if lv.code == level_code), None)
+    if worker is None or (
+        not elements
+        and not any(a.absorbed_by_individual_excess for a in worker.fixed_allowances)
     ):
         return ccnl
-    levels = tuple(
-        _with(level, elements, day) if level.code == level_code else level
-        for level in ccnl.levels
-    )
+    amounts = {e.code: monthly_on(e, worker, day) for e in elements}
+    levels = tuple(_with(level, elements, dict(amounts), day) for level in ccnl.levels)
     return ccnl.model_copy(update={"levels": levels})
 
 
-def _with(level: Level, elements: tuple[IndividualElement, ...], day: date) -> Level:
-    amounts = {e.code: monthly_on(e, level, day) for e in elements}
+def _with(
+    level: Level,
+    elements: tuple[IndividualElement, ...],
+    amounts: dict[str, Decimal],
+    day: date,
+) -> Level:
     allowances = tuple(
         line
         for a in level.fixed_allowances

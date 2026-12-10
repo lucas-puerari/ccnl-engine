@@ -217,6 +217,27 @@
           "work_rules.time_supplements",
           "work_rules.capability_basis"
         ]
+      },
+      {
+        "id": "2026-12-10-ai-panificazione-assipan-overtime-weekly-thresholds",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The weekly hour thresholds of the overtime bands (total hours already worked in the week, OvertimeEvent.weekly_hours_before) against the signed text.",
+        "independence": "same_process",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://assipan.it/wp-content/uploads/2025/03/CCNL-della-Panificazione-26-febbraio-2025.pdf",
+            "sha256": "8533abbd8719e1de2e7f3fa2f228ebe44e62154d27b2e9a3120bd47ab31e1abf"
+          }
+        ],
+        "findings": [
+          "OT_DIURNO_EXTRA (30% past 48 hours) had threshold 8 where the engine reads total weekly hours, and OT_DIURNO paid 20% for the 41st to 48th hour. Art. 33 (p. 53) pays all overtime at 30% and the Protocollo of 13 January 2024 (allegato 2, pp. 74-75) brought the 41st-48th hour tier to 30% from 1 February 2024: OT_DIURNO is now 30% and OT_DIURNO_EXTRA, identical to it, is removed."
+        ],
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ]
       }
     ]
   },
@@ -2120,7 +2141,7 @@
     "effective_until": "2026-12-31",
     "source": "https://www.assipan.it/contratto-collettivo-nazionale-lavoro/",
     "verification_status": "unverified",
-    "source_hash": "d9a76e1c6b544ad9037606fe6e7c6479be761fa6013709d9de871f67206ffc14",
+    "source_hash": "ff6e267ba6a5c5c2095f55dba4f1634ad87b085d0331d5b2481eab50d33844a5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2130,43 +2151,7 @@
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
-          "description": "Straordinario feriale (41-48h sett.)",
-          "kind": "percentage",
-          "rate": {
-            "periods": [
-              {
-                "valid_from": "2025-02-01",
-                "value": 0.2,
-                "provenance": null,
-                "valid_until": null
-              }
-            ]
-          },
-          "applies_to_kinds": [
-            "weekday"
-          ],
-          "provenance": {
-            "status": "derived",
-            "location": {
-              "source_document": {
-                "document_id": "ccnl-panificazione-assipan-2025",
-                "title": "CCNL Panificazione — Panifici ad indirizzo industriale (Assipan) 2025",
-                "kind": "tabella_retributiva",
-                "url": "https://assipan.it/wp-content/uploads/2025/03/CCNL-della-Panificazione-26-febbraio-2025.pdf"
-              },
-              "section": "Art. 30 straordinario — 20% fascia 41-48h"
-            },
-            "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2025-02-01"
-            }
-          }
-        },
-        {
-          "code": "OT_DIURNO_EXTRA",
-          "description": "Straordinario feriale (oltre 48h sett.)",
+          "description": "Straordinario feriale (oltre 40h sett. o 8h giornaliere)",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -2182,24 +2167,31 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-panificazione-assipan-2025",
-                "title": "CCNL Panificazione — Panifici ad indirizzo industriale (Assipan) 2025",
-                "kind": "tabella_retributiva",
-                "url": "https://assipan.it/wp-content/uploads/2025/03/CCNL-della-Panificazione-26-febbraio-2025.pdf"
+                "title": "CCNL Panificazione e settori affini (Assipan), testo del 26 febbraio 2025",
+                "kind": "associazione",
+                "url": "https://assipan.it/wp-content/uploads/2025/03/CCNL-della-Panificazione-26-febbraio-2025.pdf",
+                "sha256": "8533abbd8719e1de2e7f3fa2f228ebe44e62154d27b2e9a3120bd47ab31e1abf"
               },
-              "section": "Art. 30 straordinario — 30% oltre 48h"
+              "page": "53",
+              "section": "Art. 33 - Lavoro straordinario",
+              "quote": "è considerato straordinario il lavoro eseguito oltre le 40 ore settimanali e/o oltre le 8 ore giornaliere [...] Il lavoro straordinario sarà compensato con una maggiorazione del 30% sulla retribuzione normale."
             },
+            "transformation": "Weekday overtime: one 30% rate from the 41st weekly hour. The 20% tier from the 41st to the 48th hour of the Protocollo of 13 January 2024 (allegato 2, p. 75) ended on 1 February 2024: 'A partire dal 1° febbraio 2024 la maggiorazione sarà pari al 30% per le prestazioni di lavoro eccedenti la 40º ora.'",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2025-02-01"
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-10T17:55:21Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-10T17:55:21Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-10-ai-panificazione-assipan-overtime-weekly-thresholds"
             }
-          },
-          "hour_threshold_per_week": 8
+          }
         },
         {
           "code": "OT_NOTTURNO",
