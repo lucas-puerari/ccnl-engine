@@ -141,10 +141,13 @@ class ComportoWindow(ComportoBand):
             art. 49, renewal 2022: "12 mesi in un periodo di 24 mesi
             consecutivi" against 18); ``None`` uses ``window_months``.
         anchored: Whether the window opens on the first day of the first
-            episode and the next one on the first episode after it ends (ANAS
+            episode and the next one on the first sick day after it ends (ANAS
             art. 48 c. 2: "entro l'arco massimo di 48 mesi consecutivi. I
             termini si computano dal primo giorno del primo periodo di
-            assenza"), instead of ending on the day.
+            assenza"), instead of ending on the day: the day the arc ends on
+            when an illness runs over it, its earlier days left in the arc
+            before (maintainer decision of 2026-12-06, general criterion:
+            worker-favourable reading; the texts are silent).
         exclusions: Days left out of the sum up to a maximum each
             (Igiene ambientale art. 43 B cc. 3-4), if any.
         apprentice: The comporto of an apprentice
@@ -160,24 +163,26 @@ class ComportoWindow(ComportoBand):
     exclusions: ComportoExclusions | None = None
     apprentice: ApprenticeWindow | None = None
 
-    def first_day(self, day: date, starts: Sequence[date] = ()) -> date:
+    def first_day(self, day: date, spans: Sequence[tuple[date, date]] = ()) -> date:
         """Return the first day of the window that holds ``day``.
 
         Args:
             day: The sick day.
-            starts: First days of the episodes, for an anchored window.
+            spans: First and last days of the episodes, for an anchored
+                window.
 
         Returns:
-            For an anchored window with ``starts``, the first episode start
-            of the arc that holds ``day``; else ``window_days - 1`` days
-            before ``day`` when the window counts days, else the start of
-            the ``window_months`` ending on it.
+            For an anchored window with ``spans``, the first sick day of the
+            arc that holds ``day``; else ``window_days - 1`` days before
+            ``day`` when the window counts days, else the start of the
+            ``window_months`` ending on it.
         """
-        known = sorted(s for s in starts if s <= day)
+        known = sorted(span for span in spans if span[0] <= day)
         if self.anchored and known:
-            first = known[0]
+            first = known[0][0]
             while day >= (end := months_after(first, self.window_months)):
-                first = next(s for s in known if s >= end)
+                later = (max(start, end) for start, last in known if last >= end)
+                first = min(later, default=day)
             return first
         if self.window_days is not None:
             return day - timedelta(days=self.window_days - 1)

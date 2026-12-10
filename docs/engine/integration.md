@@ -50,16 +50,25 @@ For each payslip keep:
 - the request JSON (`request_to_json`) and the result JSON
   (`result_to_json`), which carries the payslip lines, the progressivi and
   the remittance lines;
-- the closing state JSON (`period_state_to_json`), which opens the next
-  run;
+- the closing state JSON
+  (`stored_state_to_json(stored_closing_state(result))`), which opens the
+  next run and names its producer: the engine version and the
+  `bundle_version` of the repository the run read, the injected one when
+  you inject one;
 - `engine_version`, `bundle_version` and, from `result.rulesets`, the id,
   version and source hash of each ruleset the run read.
 
-A stored state of an earlier schema is migrated when read. A stored
-request is not: `ccnl_engine.inputs.request_from_json` accepts only the
-current request schema (`REQUEST_SCHEMA_VERSION`) and raises
-`InvalidInputError` on any other, with no migration. A result is never read back; recompute it from its
-request.
+Balances imported from another provider are stored the same way, with
+`stored_imported_state(engine.import_opening_balances(...))`: their
+producer is the import, with no `bundle_version`. Reading a stored state
+(`stored_state_from_json`) and writing it again keeps its producer; a
+later engine never stamps its own versions on it. A stored state of an
+earlier schema is migrated when read, and the migration is recorded in
+`StoredState.migrations` with the version of the engine that applied it. A
+stored request is not migrated: `ccnl_engine.inputs.request_from_json`
+accepts only the current request schema (`REQUEST_SCHEMA_VERSION`) and
+raises `InvalidInputError` on any other. A result is never read back;
+recompute it from its request.
 
 ## Upgrades
 

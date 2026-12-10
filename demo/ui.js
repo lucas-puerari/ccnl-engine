@@ -660,7 +660,53 @@ function setDelta(id, val, base, digits) {
   el.className = `kpi-delta ${Math.abs(d) < 0.005 ? "neu" : d > 0 ? "pos" : "neg"}`;
 }
 
+async function runExampleCompare(missing) {
+  const output = document.getElementById("case-output");
+  output.replaceChildren();
+  try {
+    const [request, provider] = await Promise.all(
+      ["request.json", "provider.json"].map(async name => {
+        const response = await fetch(`./case/${name}`);
+        if (!response.ok) throw new Error(`${name}: ${response.status}`);
+        return response.text();
+      })
+    );
+    const data = py("compare_case", request, provider, missing);
+    const line = text => {
+      const p = document.createElement("p");
+      p.textContent = text;
+      output.append(p);
+    };
+    if (!data.payable) {
+      line(t("case.stopped"));
+      for (const blocker of data.blockers) line(`${blocker.code}: ${blocker.detail}`);
+      return;
+    }
+    line(`${data.inputs.ccnl} · ${data.inputs.level} · ${data.inputs.run} · ${data.inputs.payment_date} · ${t("case.headcount")}: ${data.inputs.headcount}`);
+    line(`${t("case.shared")}: ${data.inputs.category}, ${data.inputs.weekly_hours} h/week, ${data.inputs.region}, ${data.inputs.municipality}; ${t("case.current_year")}: ${data.inputs.current_year_declared}`);
+    line(`${t("case.tolerance")}: €${data.tolerance}; ${t("case.not_compared")}: ${data.not_compared.join(", ")}`);
+    for (const row of data.differences) {
+      const id = `case-decision-${row.total}`;
+      const p = document.createElement("p");
+      p.textContent = `${row.total}: ${t("case.provider_amount")} €${row.provider} · ${t("case.engine")} €${row.engine} · Δ €${row.delta} · ${row.within_tolerance ? t("case.within") : t("case.outside")}`;
+      const link = document.createElement("a");
+      link.href = `#${id}`;
+      link.textContent = t("case.decisions");
+      p.append(" · ", link);
+      output.append(p);
+      const trace = document.createElement("p");
+      trace.id = id;
+      trace.textContent = row.decisions.map(d => `${d.code} (${d.status}): ${d.rule}`).join("; ");
+      output.append(trace);
+    }
+  } catch (error) {
+    output.textContent = String(error);
+  }
+}
+
 function initCompare() {
+  document.getElementById("case-run").addEventListener("click", () => runExampleCompare(false));
+  document.getElementById("case-missing").addEventListener("click", () => runExampleCompare(true));
   const src = document.getElementById("sel-ccnl");
   const dest = document.getElementById("cmp-ccnl");
   dest.innerHTML = src.innerHTML;
