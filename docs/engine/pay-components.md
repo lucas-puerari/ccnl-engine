@@ -549,7 +549,9 @@ yet keeps its open limitation; for those, pass the amounts due in the period
 as a `BilateralFundEvent`. The employee portion
 reduces net pay; the employer portion increases employer cost. Under a CCNL
 with a Cassa Edile, 15% of both portions of an operaio's event joins the INPS
-base (L. 153/1969 art. 12 c. 6); state the quote di adesione contrattuale, and
+base and the employee portion, withheld from a pay already in it, leaves it
+in full (L. 153/1969 art. 12 c. 6: the worker's sums paid to the Cassa enter
+at 15% only); state the quote di adesione contrattuale, and
 any line the provincial Cassa leaves out of its 15%, in an event of their own
 with `in_cassa_edile_share=False`. For the
 pension fund of the CCNL use the enrolment described in
