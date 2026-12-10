@@ -626,7 +626,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/dirigenza-funzioni-centrali-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "7bc5fee7de2886f0fb646241c408336a132af8cb8fce6490aeb309aba228b58e",
+      "source_hash": "7e80d3b863e6ecc715f578a3dbf9b0c0a26a46ed5d6fe783c034a2fee6cb3ba3",
       "source_type": "official_primary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/dirigenza-funzioni-centrali-aran.json.gz"
@@ -1632,7 +1632,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/orafi-argentieri-industria-federorafi",
       "ruleset_version": "2026.2",
-      "source_hash": "31c865e01e02babe13f8263de25ffb8b99d7490707c5cbc1c681e109c1e482dc",
+      "source_hash": "f89ff82fb5d0408ddb0d4d7f49aadce4ce1149912f140bade21b8745d11afa33",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/orafi-argentieri-industria-federorafi.json.gz"
@@ -1734,7 +1734,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/portieri-fabbricati-confedilizia",
       "ruleset_version": "2026.2",
-      "source_hash": "36d797151b4d0ac7b7aab5065105dca4ff2f1b2b4d404f9346d0c7d2561ba8b4",
+      "source_hash": "b0d3ccd538f7089bbf2c1baf6150f662141033f8e78f4906b5b7e6b7892dbf3f",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/portieri-fabbricati-confedilizia.json.gz"
@@ -2091,7 +2091,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tessile-moda-artigianato-confartigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "995d63251a726f7acdf1bd4d338d1399179fcfde67ae972cefb90b48d88a2d03",
+      "source_hash": "4a06c1bcab002187c64630ea136249067da6569b7122fbd0d005e2fa87b3c31a",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/tessile-moda-artigianato-confartigianato.json.gz"
@@ -2125,7 +2125,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tessile-smi",
       "ruleset_version": "2026.2",
-      "source_hash": "cfcd6095642ce5e64ba2195b23fd6a7fc0a0dda45cea6712850cff0f136d2aca",
+      "source_hash": "03beed9ae0ad5179bb0ce56cc8aeef0e5925d183da3008ccd9d72dfcbf16d7c4",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/tessile-smi.json.gz"
