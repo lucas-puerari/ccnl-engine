@@ -83,8 +83,10 @@ class SicknessEpisode:
             the month before the illness, or of the last daily contributions
             for a lavoratore dello spettacolo; ``None`` when not stated.
             A relapse without one takes that of the episode it continues.
-        inps_recognized: Whether INPS recognized this illness; read only by
-            a CCNL whose employer supplement requires recognition.
+        inps_recognized: Whether INPS recognized this illness.  ``False``:
+            INPS pays no indemnity and the employer pays its own part of the
+            CCNL treatment only; ``None`` keeps the INPS indemnity, and an
+            employer supplement that requires recognition is not paid.
         contractual_daily_wage_by_year: Contractual daily wage on the rule's
             reference date in each calendar year of the episode; not the
             statutory INPS base. Read only for a reference-date supplement.
