@@ -50,8 +50,16 @@ first competence month that starts on or after its `valid_until`.
 
 ## Quickstart
 
-The minimum working example: load a CCNL, describe the employee, compute the
-payroll.
+Download the [serialized request](../examples/compare-case/request.json) and
+[illustrative provider values](../examples/compare-case/provider.json) into
+`docs/examples/compare-case/`, then run `python docs/examples/period/example.py`
+from the source checkout. The demo's **Compare an example payslip** uses these
+same files. The provider values are **illustrative**, derived from engine output
+plus labelled deltas; they are not independent provider evidence. The script
+shows the shared inputs, compared totals, engine-minus-provider deltas,
+tolerance, decision codes and rules, and the totals not compared. Removing the
+current-year declaration produces blockers: stop the comparison rather than
+paying or interpreting incomplete amounts.
 
 ```python
 --8<-- "docs/examples/period/example.py"

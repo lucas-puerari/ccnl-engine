@@ -155,6 +155,25 @@ def demo_app() -> types.ModuleType:
     return module
 
 
+def test_downloadable_comparison_and_missing_fact(demo_app: types.ModuleType) -> None:
+    """The browser loads the quickstart files; missing facts stop the comparison."""
+    case = _DEMO.parent / "docs" / "examples" / "compare-case"
+    request = (case / "request.json").read_text(encoding="utf-8")
+    provider = (case / "provider.json").read_text(encoding="utf-8")
+    shown = json.loads(demo_app.compare_case(request, provider))
+    assert shown["payable"] is True
+    assert shown["differences"]
+    assert any(not row["within_tolerance"] for row in shown["differences"])
+    assert all(row["decisions"] for row in shown["differences"])
+    stopped = json.loads(demo_app.compare_case(request, provider, True))
+    assert stopped["payable"] is False
+    assert stopped["differences"] == []
+    assert {b["detail"] for b in stopped["blockers"]} >= {"current_year"}
+    assert 'id="example-compare"' in _HTML
+    assert "./case/request.json" in _HTML
+    assert "./case/provider.json" in _HTML
+
+
 def test_the_four_examples_compute(demo_app: types.ModuleType) -> None:
     """Each example runs, states its seniority and names a different case."""
     examples = _examples()
