@@ -21,9 +21,11 @@ circ. 1/2023 pp. 3, 5).  A bundle read in another INPS sector owes neither.
 from __future__ import annotations
 
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
+from ccnl_engine import EmployerProfile, Headcount
 from ccnl_engine.agreement.facade import TaxSector
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.contribution.rate.rules import resolve_rates
@@ -32,6 +34,10 @@ from ccnl_engine.employment.inputs import Apprentice, Permanent
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.period.context.agreement.sector import with_employer_sector
 from ccnl_engine.sector.loaders import load_year_rules
+from tests.knowledge.ccnl_engine.support import regular_period
+
+if TYPE_CHECKING:
+    from ccnl_engine import PeriodResult
 
 _YEAR = 2026
 #: Above the nine employees of the reduced apprentice rates.
@@ -133,3 +139,43 @@ def test_apprentice_notes_state_the_cisoa_once() -> None:
         assert len(texts) == 1, slug
         assert "no source found settles" not in texts[0], slug
         assert any(n.text.startswith("INPS CLASSIFICATION") for n in notes), slug
+
+
+def _forestali_run(sector: TaxSector | None) -> PeriodResult:
+    """Run March for a forestali operaio O3 of an employer of 20.
+
+    Returns:
+        The engine result of the run.
+    """
+    employer = EmployerProfile(
+        provincial_pay_element=False, headcount=Headcount(20), inps_sector=sector
+    )
+    return regular_period(
+        ccnl_id=_FORESTALI[0], level_code="O3", employer=employer, month=3
+    )
+
+
+def _ivs_employer_rate(result: PeriodResult) -> Decimal:
+    (ivs,) = [
+        c for c in result.contribution_breakdown.components if c.name == "ivs_employer"
+    ]
+    return ivs.rate
+
+
+def test_forestali_unstated_sector_reads_agricoltura_with_a_notice() -> None:
+    """Without a stated sector the run reads the agricoltura, not blocked."""
+    result = _forestali_run(None)
+    (notice,) = [i for i in result.notices if i.code == "inps_sector_unknown"]
+    assert "agricoltura" in notice.message
+    assert not any("inps_sector" in b.detail for b in result.blockers)
+    stated = _forestali_run(TaxSector.AGRICOLTURA)
+    assert result.contribution_breakdown == stated.contribution_breakdown
+    assert _ivs_employer_rate(result) == Decimal("0.2166")
+
+
+def test_forestali_edilizia_run_reads_the_edilizia() -> None:
+    """A stated edilizia runs end to end on the FPLD rates, no agricultural zone."""
+    result = _forestali_run(TaxSector.EDILIZIA)
+    assert not [i for i in result.notices if i.code == "inps_sector_unknown"]
+    assert not any("agricultural_zone" in b.detail for b in result.blockers)
+    assert _ivs_employer_rate(result) == Decimal("0.2381")
