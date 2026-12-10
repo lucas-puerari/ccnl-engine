@@ -97,7 +97,11 @@ A result is payable when every fact it reads is stated and every rule it
 executes is at least `derived`. Two CCNLs reach it in CI: Metalmeccanico
 Federmeccanica, the `production` ruleset, in `operational` mode, and Concia
 UNIC, a `reviewed` one, in `simulation`
-(`tests/integration/ccnl_engine/api/test_engine_modes.py`).
+(`tests/integration/ccnl_engine/api/test_engine_modes.py`, whose employer
+owes no INAIL premium). The ordinary month of the Federmeccanica validation
+packet is payable in `operational` with an INAIL rate stated, and its
+employer cost is blocked without one
+(`tests/integration/ccnl_engine/contribution/test_inail_employer_cost.py`).
 
 Stating only the common facts is not enough. For the first level of each
 CCNL, a regular run of June 2026 with no event, for a new hire whose

@@ -53,6 +53,10 @@ not stated: the run is paid without the territorial elements, and the
 omission stays visible. A family with a table in every province (edilizia)
 raises the same code as a blocking incomplete issue.
 
+A blocking issue names the `totals` it leaves unreliable, and its blocker
+carries them: both by default, the employer cost only for the
+`inail_rate_unknown` issue of an unstated INAIL rate.
+
 The year result combines the assurance of its runs (each axis the worst,
 rulesets, blockers and limitations each once; payable only when every run is) and lists
 their issues in payment order, each issue once: one repeated on every run
