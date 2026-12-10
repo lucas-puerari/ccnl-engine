@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+from ccnl_engine.catalog.level.rules import level_in_force
 from ccnl_engine.catalog.services import resolve_ccnl
 from ccnl_engine.compensation.category_months.rules import with_category_months
 from ccnl_engine.compensation.cohort.rules import with_hire_cohort
@@ -78,7 +79,8 @@ class RunContract:
     """CCNL, level, dates and yearly rules of a run.
 
     ``provincial_unknown`` and ``premium_unknown`` mark elements awaiting
-    employer replacement facts. ``sector_unknown`` marks INPS alternatives.
+    employer replacement facts, ``option_unstated`` the elements left to an
+    employer option not stated. ``sector_unknown`` marks INPS alternatives.
     ``territorial_gap`` and ``territorial_unpriced`` mark a provincial table
     not applied and its elements left out.
     """
@@ -95,6 +97,7 @@ class RunContract:
     subsector_unknown: bool = False
     territorial_gap: TerritorialGap | None = None
     territorial_unpriced: tuple[str, ...] = ()
+    option_unstated: tuple[tuple[str, str], ...] = ()
 
 
 def _category(ccnl: CCNL, request: PeriodCalculationRequest) -> WorkerCategory | None:
@@ -163,10 +166,7 @@ def load_contract(
         selected_level = ccnl.level_by_code(request.level_code)
     except ValueError:
         raise UnknownLevelError(request.level_code, ccnl.meta.ccnl_id) from None
-    if (
-        selected_level.valid_until is not None
-        and tctx.competence >= selected_level.valid_until
-    ):
+    if not level_in_force(selected_level, tctx.competence):
         msg = (
             f"level {selected_level.code!r} is no longer valid on {tctx.competence}; "
             "the worker's level must be restated"
@@ -263,6 +263,7 @@ def load_contract(
         subsector_unknown,
         elements.territorial_gap,
         elements.territorial_unpriced,
+        elements.option_unstated,
     )
 
 

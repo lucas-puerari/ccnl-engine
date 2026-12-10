@@ -44,6 +44,7 @@ from ccnl_engine.contribution.exemption.inputs import (
 from ccnl_engine.employer.inputs import (
     AgriculturalZone,
     EmployerActivity,
+    InailCoverage,
     TaxSector,
 )
 from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme, DualHours
@@ -147,6 +148,7 @@ __all__ = [
     "FamilyComposition",
     "FixedTerm",
     "ForeignTaxPaid",
+    "InailCoverage",
     "IncomeEstimateQuality",
     "IndividualElement",
     "InpsBaseYtd",

@@ -402,45 +402,55 @@ july = CalendarOverride(
 
 ## Computation chain
 
-The engine applies rules in a fixed sequence:
+`calculate_period()` runs one fixed sequence
+(`ccnl_engine.period.services.calculate_period`); the year calculations
+call it once per run, in payment order:
 
 ```
-1. Resolve time-series values (base salary, seniority amounts, hourly divisor)
+1. build_context: normalise the request into the context of the run
+   (CCNL ruleset and level, competence and tax year, monthly pay of the
+   level after apprenticeship and part time, opening state)
    ↓
-2. Apply apprenticeship percentage (base and allowances flagged
-   apprenticeship_pct_relevant; the apprentice seniority amount is paid in
-   full), then part-time coefficient
+2. run_events: post every event of PeriodFacts.events and the settlements
+   of the run (extra-month ratei, renewal, contractual funds, leave taken,
+   Sunday holidays, ...). Each event adds a pay item and a ledger entry,
+   and its share of the INPS, TFR and IRPEF bases:
+     OvertimeEvent, night, holiday, shift   → CASH_EARNINGS, bases up
+     AbsenceEvent (unpaid)                  → EMPLOYEE_DEDUCTIONS, bases down
+     sickness, maternity, injury, leave     → the paid share of the days,
+                                              INPS indemnity, CCNL top-up
+     bonus, arrears, una tantum             → ordinary, substitute or
+                                              separate taxation
    ↓
-3. Add fixed allowances
+3. run_amounts: on the monthly pay plus the event bases, INPS minimum base
+   and IVS ceiling, employee and employer contributions, TFR accrual,
+   taxable income, IRPEF (bracket tax, work-income deduction, Art. 12
+   family deductions, trattamento integrativo; at the conguaglio the
+   income of other withholding agents and the Art. 15 deductions), surtax,
+   then the contribution exemptions
    ↓
-4. Compute INPS contributions (employee + employer, NASpI surcharge of a fixed term)
+4. run_accruals, run_tfr_settlement, run_employer_charges: accruals of a
+   run without hours worked, the TFR settled at the termination, the
+   INAIL premium on the contribution base
    ↓
-5. Compute TFR accrual (Art. 2120 c.c.), less the 0.50% additional IVS
-   (L. 297/1982 art. 3 c. 16), to the company, the Fondo Tesoreria or
-   the pension fund; a TFR conferred to a fund cuts the employer
-   contributions (D.Lgs. 252/2005 art. 10); on the December run, decide
-   the revaluation of the fund at 31 December (art. 2120 c. 4 c.c.)
+5. run_decisions, run_credits: the decisions of the run; the somma esente
+   and the recoveries carried into the year
    ↓
-6. Compute employer contractual funds
+6. post_run: withholding capped to the pay left, deferred IRPEF, the
+   730-4 lines, and last the personal withholdings on the net
    ↓
-7. Compute IRPEF: bracket tax → work-income deduction → trattamento integrativo
-   ↓
-8. Apply regional + municipal surtax (when jurisdiction is provided)
-   ↓
-9. Apply Art. 12 family deductions and Art. 15 mortgage interest deduction
-   (reduce irpef_net / net_annual; only when inputs are provided)
-   ↓
-10. Compute L3 work-rules supplements (informational, do not mutate gross/net):
-    overtime pay, absence deduction, leave accrual, sick-pay integration,
-    fringe benefits, welfare, PdR bonus
-    ↓
-11. Assemble PeriodResult: gross, net, employer cost, issues, decisions,
-    capability report, rulesets; the assurance is derived from them
+7. assemble_result: period_gross (cash earnings), period_net, employer
+   cost, unpaid_absence_deduction, closing state, issues, decisions,
+   capability report, rulesets; every reconciliation invariant is checked
 ```
 
-Steps 7–9 are fiscal and can be parameterised heavily. See
-[Fiscal](fiscal.md) for the full reference. Step 10 is optional; see
-[Work rules](work-rules.md).
+The events are part of the run: an overtime hour raises the gross, the
+contributions, the tax and the employer cost of the same result, and an
+unpaid absence lowers them, in the ledger entries and in the totals.
+Steps 3 and 6 are fiscal: see [Fiscal](fiscal.md) for the IRPEF flow and
+the [Art. 15 deductions](fiscal.md#art-15-deductions-at-the-conguaglio)
+the conguaglio takes (medical expenses and premiums of letter f). The
+events and their treatment are in [Work rules](work-rules.md).
 
 ## Input types
 

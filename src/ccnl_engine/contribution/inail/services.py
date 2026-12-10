@@ -11,8 +11,19 @@ accrues its month, an employer cost, never a deduction from the worker.
 The rate is a fact of the employer's position
 (``EmployerProfile.inail_rate``); where the sector sets one rate by law for
 a category of workers (``YearRules.inail``: the operai agricoli), that rate
-applies when the employer states none.  Without either no premium is
-computed.
+applies when the employer states none.  Domestic work owes no premium of
+its own: the INPS hourly contribution holds the INAIL share (INPS circ.
+9/2026 par. 3, coefficienti di ripartizione: INAIL 1,3100%), so a domestic
+run takes a final ``inail_in_domestic_contribution`` decision whatever the
+employer states.  Otherwise three cases follow:
+
+- a rate, stated or set by the sector: the premium is accrued;
+- :attr:`~ccnl_engine.contribution.inail.types.InailCoverage.NOT_APPLICABLE`
+  stated by the employer, which prevails over a sector rate: no premium,
+  and a final ``inail_not_applicable`` decision rules the capability out;
+- neither: no premium, and a ``missing_fact`` ``inail_rate`` issue that
+  leaves the employer cost unreliable and the net pay alone, since the
+  premium is an employer cost only.
 """
 
 from __future__ import annotations
@@ -21,8 +32,18 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
+from ccnl_engine.contribution.inail.types import (
+    INAIL_IN_DOMESTIC_CONTRIBUTION,
+    INAIL_NOT_APPLICABLE,
+    InailCoverage,
+)
+from ccnl_engine.decision.models import (
+    CalculationDecision,
+    CalculationIssue,
+    CalculationStatus,
+)
 from ccnl_engine.ledger.models import AccountKind
+from ccnl_engine.limitation.types import ResultTotal
 from ccnl_engine.pay_item.models import EmployerContributionItem
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.pay_item.services import _make_entry, _require_resolution
@@ -32,7 +53,7 @@ if TYPE_CHECKING:
     from ccnl_engine.pay_item.facade import PayItem
     from ccnl_engine.period.context.services import RunContext
 
-__all__ = ["INAIL", "InailPremium", "inail_premium"]
+__all__ = ["INAIL", "INAIL_RATE_UNKNOWN", "InailPremium", "inail_premium"]
 
 #: Capability of the INAIL premium.
 INAIL = "inail"
@@ -40,31 +61,83 @@ _KIND = "employer_contribution_item"
 _RULE = "dpr-1124-1965-art29"
 _PER_MILLE = Decimal(1000)
 
+#: Neither the employer nor the sector states the rate of the position.
+INAIL_RATE_UNKNOWN = CalculationIssue(
+    code="inail_rate_unknown",
+    capability=INAIL,
+    message=(
+        "the INAIL rate of the employer's position is not stated and the "
+        "sector sets none for the worker's category: the employer cost leaves "
+        "the INAIL premium out; state EmployerProfile.inail_rate, or "
+        "InailCoverage.NOT_APPLICABLE when no premium is owed"
+    ),
+    status=CalculationStatus.INCOMPLETE,
+    fact="inail_rate",
+    totals=frozenset({ResultTotal.EMPLOYER_COST}),
+)
+
 
 @dataclass(frozen=True)
 class InailPremium:
-    """The premium the run accrues, with its entry and decision."""
+    """The premium the run accrues, with its entry, decision and issue."""
 
     items: tuple[PayItem, ...] = ()
     entries: tuple[LedgerEntry, ...] = ()
     decisions: tuple[CalculationDecision, ...] = ()
+    issues: tuple[CalculationIssue, ...] = ()
 
 
 def inail_premium(ctx: RunContext, base: Decimal) -> InailPremium:
     """Return the INAIL premium of the run on its contribution ``base``.
 
     Returns:
-        Nothing without the employer's rate; the item, entry and decision of
-        ``base`` times the rate per mille, rounded to the cent.
+        The item, entry and decision of ``base`` times the rate per mille,
+        rounded to the cent; the decision that rules the premium out on a
+        domestic run or when the employer owes none; the
+        :data:`INAIL_RATE_UNKNOWN` issue when no rate is known.
     """
+    if ctx.contract.year_rules.domestic_contributions is not None:
+        return InailPremium(
+            decisions=(_ruled_out(ctx, INAIL_IN_DOMESTIC_CONTRIBUTION, "domestic"),)
+        )
     employer = ctx.request.employer
     rate = None if employer is None else employer.inail_rate
+    if rate is InailCoverage.NOT_APPLICABLE:
+        return InailPremium(
+            decisions=(_ruled_out(ctx, INAIL_NOT_APPLICABLE, rate.value),)
+        )
     sector = ctx.contract.year_rules.inail
     if rate is None and sector is not None and ctx.worker_category is not None:
         share = sector.rate_by_category.get(ctx.worker_category)
         rate = None if share is None else share * _PER_MILLE
     if rate is None:
-        return InailPremium()
+        return InailPremium(issues=(INAIL_RATE_UNKNOWN,))
+    return _accrued(ctx, base, rate)
+
+
+def _ruled_out(ctx: RunContext, reason: str, position: str) -> CalculationDecision:
+    """Return the final decision of a run that accrues no premium of its own.
+
+    Returns:
+        The decision of ``reason``, recording the ``position`` that rules
+        the premium out.
+    """
+    return CalculationDecision(
+        capability=INAIL,
+        status=CalculationStatus.FINAL,
+        reason_code=reason,
+        rule=_RULE,
+        rule_version=str(ctx.fiscal_year),
+        inputs={"inail_position": position},
+    )
+
+
+def _accrued(ctx: RunContext, base: Decimal, rate: Decimal) -> InailPremium:
+    """Return the premium of ``base`` at ``rate`` per mille.
+
+    Returns:
+        The item, ledger entry and decision of the premium, to the cent.
+    """
     amount = money(base * rate / _PER_MILLE)
     item_id = f"inail_{ctx.run_id}"
     payment = ctx.contract.tctx.payment

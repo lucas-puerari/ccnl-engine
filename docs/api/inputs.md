@@ -78,6 +78,8 @@ state types.
 
 ::: ccnl_engine.inputs.AgriculturalZone
 
+::: ccnl_engine.inputs.InailCoverage
+
 ::: ccnl_engine.inputs.TaxSector
 
 ::: ccnl_engine.inputs.TerminationCause

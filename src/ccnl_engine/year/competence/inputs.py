@@ -78,14 +78,14 @@ class CompetenceYearPlan:
             year ignore it.  Its INPS base of other employments counts
             toward the massimale of the runs of the same competence year.
             ``None`` means not known.
-        periods: Facts per run, keyed by run id (``"2026-12-thirteenth"``,
-            any run kind) or by month number (1-12, the regular run of the
-            month).  :attr:`facts_by_run` holds them keyed by run id.  The
-            plan keeps a read-only copy: changing the mapping passed in, or
-            mutating this one, cannot change the runs it calculates.  An
-            entry replaces :attr:`default_facts` for its run: repeat the
-            jurisdiction and family in it, e.g. with
-            ``dataclasses.replace(default_facts, events=...)``.
+        periods: Facts per run the year computes (another raises when it is
+            calculated), keyed by run id (``"2026-12-thirteenth"``, any run
+            kind) or by month 1-12 (its regular run).  :attr:`facts_by_run`
+            holds them keyed by run id.  The plan keeps a read-only copy:
+            changing the mapping passed in, or mutating this one, cannot
+            change the runs it calculates.  An entry replaces
+            :attr:`default_facts` for its run: repeat the jurisdiction and
+            family in it, e.g. ``replace(default_facts, events=...)``.
         default_facts: Facts of every run without an entry in
             :attr:`periods`, extra-month runs included.  Must carry no event.
         calendar_override: A calendar that replaces the CCNL standard one,

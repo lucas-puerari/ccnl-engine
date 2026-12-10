@@ -137,6 +137,14 @@ class SupplementBand(BaseModel):
             share over this divisor (Igiene ambientale art. 32 lett. g: 3.65%
             "della sola retribuzione base parametrale mensile", "nella misura
             di 1/22 del loro valore mensile"); ``None`` for an amount.
+        per_day: Whether the rate is a share of the daily quota of the
+            monthly pay elements of :attr:`base`, paid once for the day of
+            the event whatever its hours; the daily quota is the monthly
+            elements over the daily divisor of the CCNL absence rule for the
+            full-time week of the employment (Vigilanza ASSIV servizi
+            fiduciari art. 14: "un compenso pari al 10% della quota
+            giornaliera della normale retribuzione", art. 10: "22 o 26 per
+            la determinazione della retribuzione giornaliera").
         base: Monthly pay elements of its hourly base when the CCNL names
             others than those of :attr:`TimeSupplements.hourly_base_method`
             (Pubblici Esercizi art. 130: paga base and contingenza only);
@@ -180,6 +188,7 @@ class SupplementBand(BaseModel):
     fixed_per_hour: bool = False
     per_shift: bool = False
     shift_divisor: int | None = Field(default=None, ge=1)
+    per_day: bool = False
     base: HourlyBaseMethod | None = None
     hours_paid_apart: bool | None
     service: str | None = Field(default=None, pattern=r"^[a-z][a-z0-9_]*$")
@@ -200,8 +209,12 @@ class SupplementBand(BaseModel):
             The validated band.
 
         Raises:
-            ValueError: When ``fixed_per_hour`` and ``per_shift`` are both set.
+            ValueError: When ``fixed_per_hour`` and ``per_shift`` are both
+                set, or ``per_day`` is set with either or on an added band.
         """
+        if self.per_day and (self.fixed_per_hour or self.per_shift or self.added):
+            msg = f"supplement band {self.code} paid per day is a share of the day"
+            raise ValueError(msg)
         if self.fixed_per_hour and self.per_shift:
             msg = f"supplement band {self.code} is paid per hour or per turn, not both"
             raise ValueError(msg)

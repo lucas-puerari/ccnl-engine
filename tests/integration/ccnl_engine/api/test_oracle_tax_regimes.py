@@ -26,6 +26,7 @@ from ccnl_engine.events import BonusEvent
 from ccnl_engine.inputs import (
     DependentRelationship,
     FamilyComposition,
+    InailCoverage,
     NoPensionFund,
     Permanent,
     PriorYearTaxFacts,
@@ -82,7 +83,9 @@ def test_addizionali_emilia_romagna_modena() -> None:
             payment_date=date(2026, 1, 28),
             employment=_C3,
             employer=EmployerProfile(
-                provincial_pay_element=False, headcount=Headcount(100)
+                inail_rate=InailCoverage.NOT_APPLICABLE,
+                provincial_pay_element=False,
+                headcount=Headcount(100),
             ),
         )
     )
@@ -92,7 +95,9 @@ def test_addizionali_emilia_romagna_modena() -> None:
             payment_date=date(2026, 1, 28),
             employment=_C3,
             employer=EmployerProfile(
-                provincial_pay_element=False, headcount=Headcount(100)
+                inail_rate=InailCoverage.NOT_APPLICABLE,
+                provincial_pay_element=False,
+                headcount=Headcount(100),
             ),
             facts=PeriodFacts(regione="IT-45", comune_belfiore="F257"),
             opening_state=opening_with_2025_surtax("IT-45", "F257"),
@@ -131,7 +136,9 @@ def test_pdr_productivity_bonus_separate_from_ordinary_irpef() -> None:
             payment_date=date(2026, 3, 27),
             employment=_C3,
             employer=EmployerProfile(
-                provincial_pay_element=False, headcount=Headcount(100)
+                inail_rate=InailCoverage.NOT_APPLICABLE,
+                provincial_pay_element=False,
+                headcount=Headcount(100),
             ),
             facts=PeriodFacts(
                 events=(
@@ -151,7 +158,9 @@ def test_pdr_productivity_bonus_separate_from_ordinary_irpef() -> None:
             payment_date=date(2026, 3, 27),
             employment=_C3,
             employer=EmployerProfile(
-                provincial_pay_element=False, headcount=Headcount(100)
+                inail_rate=InailCoverage.NOT_APPLICABLE,
+                provincial_pay_element=False,
+                headcount=Headcount(100),
             ),
             facts=PeriodFacts(
                 events=(
@@ -197,7 +206,9 @@ def test_family_deductions_increase_net() -> None:
                 contract_type=Permanent(),
             ),
             employer=EmployerProfile(
-                provincial_pay_element=False, headcount=Headcount(50)
+                inail_rate=InailCoverage.NOT_APPLICABLE,
+                provincial_pay_element=False,
+                headcount=Headcount(50),
             ),
             facts=PeriodFacts(regione="IT-45"),
         )
@@ -213,7 +224,9 @@ def test_family_deductions_increase_net() -> None:
                 contract_type=Permanent(),
             ),
             employer=EmployerProfile(
-                provincial_pay_element=False, headcount=Headcount(50)
+                inail_rate=InailCoverage.NOT_APPLICABLE,
+                provincial_pay_element=False,
+                headcount=Headcount(50),
             ),
             facts=PeriodFacts(
                 regione="IT-45",
@@ -256,7 +269,9 @@ def test_spouse_deduction_flat_band() -> None:
                 contract_type=Permanent(),
             ),
             employer=EmployerProfile(
-                provincial_pay_element=False, headcount=Headcount(50)
+                inail_rate=InailCoverage.NOT_APPLICABLE,
+                provincial_pay_element=False,
+                headcount=Headcount(50),
             ),
             facts=PeriodFacts(
                 family_composition=FamilyComposition(

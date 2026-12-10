@@ -81,12 +81,11 @@ def test_a_year_of_an_earlier_employment_opened_from_nothing_blocks_every_run() 
     assert not any(_misses_history(result) for result in stated)
 
 
-def test_a_month_without_pay_tables_blocks_the_year_once() -> None:
+def test_a_month_without_pay_tables_blocks_the_runs_after_it() -> None:
     """Università tecnologi tables start on 25 February 2026: two months out.
 
-    January and February are left out.  The year reports each of them once
-    as not computed; the later runs do not report them again as missing
-    history.
+    January and February are left out: the year reports each of them as not
+    computed, and every later run misses their balances.
     """
     employment = replace(
         CONCIA_D2,
@@ -100,5 +99,8 @@ def test_a_month_without_pay_tables_blocks_the_year_once() -> None:
         "2026-01-regular",
         "2026-02-regular",
     ]
-    assert not any(_misses_history(result) for result in year.period_results)
-    assert {b.code for b in year.assurance.blockers} >= {BlockerCode.RUN_NOT_COMPUTED}
+    assert all(_misses_history(result) for result in year.period_results)
+    assert {b.code for b in year.assurance.blockers} >= {
+        BlockerCode.RUN_NOT_COMPUTED,
+        BlockerCode.MISSING_FACT,
+    }
