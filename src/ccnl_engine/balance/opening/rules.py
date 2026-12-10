@@ -18,6 +18,14 @@ The history is missing when:
   of the year for lack of the residence
   (:attr:`~ccnl_engine.balance.models.PeriodState.history_known`
   is ``False``);
+- a run due before the run was not computed: a year calculation left it
+  out because the bundle holds no pay rules on its date
+  (:attr:`~ccnl_engine.balance.models.PeriodState.uncomputed_runs`, or
+  ``uncovered_runs`` of the request), so the progressive totals miss its
+  amounts;
+- the run settles the conguaglio of its tax year and a run of the year
+  calculation was not computed, whatever its date: the conguaglio
+  withholds on the income of the whole year;
 - a regular month of the competence year of the run, from January or from
   the start of the employment, before the month of the run, is not closed
   in it;
@@ -53,7 +61,9 @@ _REMEDY = (
     "pass the closing state of the previous run, close_tax_year() of the "
     "previous tax year, or the balances imported with "
     "import_opening_balances(); PeriodState.zero() only opens the first run "
-    "of an employment whose start is stated"
+    "of an employment whose start is stated; for a run a year calculation left "
+    "out, recompute the chain once the bundle covers its date, or import the "
+    "balances"
 )
 
 
@@ -62,6 +72,8 @@ def opening_gap(
     run_id: PayrollRunId,
     started_on: date | None,
     uncovered: tuple[PayrollRunId, ...] = (),
+    *,
+    settles: bool = False,
 ) -> str | None:
     """Return what the opening state of ``run_id`` misses of the history.
 
@@ -70,13 +82,22 @@ def opening_gap(
         run_id: The run.
         started_on: First day of the employment, ``None`` when not stated.
         uncovered: Runs a year calculation left out because the bundle
-            holds no pay rules on their date; already reported as
-            ``run_not_computed`` on the year, they are not missing history.
+            holds no pay rules on their date: due, but without balances.
+        settles: Whether the run settles the conguaglio of its tax year.
 
     Returns:
         A description of the missing history, or ``None`` when the state
         holds it.
     """
+    left_out = sorted({*opening.uncomputed_runs, *uncovered} - {run_id}, key=_order)
+    before = [str(r) for r in left_out if r.order_key < run_id.order_key]
+    if before:
+        return f"the runs {before} were due before it and were not computed"
+    if settles and left_out:
+        return (
+            f"it settles the conguaglio, and the runs {[str(r) for r in left_out]} "
+            "of the year were not computed"
+        )
     if not opening.history_known:
         return (
             "it descends from a run whose closing state misses the history "
@@ -86,7 +107,7 @@ def opening_gap(
     earlier = started_on is None or started_on < date(year, 1, 1)
     closed = {
         r.month
-        for r in (*opening.accrual.runs_of(year), *uncovered)
+        for r in opening.accrual.runs_of(year)
         if r.kind is RunKind.REGULAR and r.year == year
     }
     first = _first_month(year, started_on)
@@ -107,13 +128,16 @@ def opening_state_issue(
     run_id: PayrollRunId,
     started_on: date | None,
     uncovered: tuple[PayrollRunId, ...] = (),
+    *,
+    settles: bool = False,
 ) -> CalculationIssue | None:
     """Return the missing-fact issue of a run opened without its history.
 
     Returns:
-        An incomplete issue naming ``opening_state``, or ``None``.
+        An incomplete issue naming ``opening_state``, or ``None``; see
+        :func:`opening_gap` for the arguments.
     """
-    gap = opening_gap(opening, run_id, started_on, uncovered)
+    gap = opening_gap(opening, run_id, started_on, uncovered, settles=settles)
     if gap is None:
         return None
     return CalculationIssue(
@@ -141,6 +165,10 @@ def _first_month(year: int, started_on: date | None) -> int:
     if started_on is None or started_on.year < year:
         return 1
     return started_on.month if started_on.year == year else _NO_MONTH
+
+
+def _order(run_id: PayrollRunId) -> tuple[int, int, int, int]:
+    return run_id.order_key
 
 
 def _carries_nothing(opening: PeriodState) -> bool:

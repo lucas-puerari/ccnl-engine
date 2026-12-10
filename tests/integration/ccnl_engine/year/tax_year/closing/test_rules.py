@@ -162,6 +162,21 @@ class TestCloseTaxYear:
         assert not year.closing_state.history_known
         assert not opening.history_known
 
+    def test_the_runs_left_out_cross_the_tax_year(self) -> None:
+        """The uncomputed runs of the closing state open the next year."""
+        year = calculate_competence_year(
+            year_plan(2026, _CCNL, _LEVEL),
+            repo=bundled_repository(),
+            resolver=bundled_policies(),
+        )
+        closing = year.period_results[-1].closing_state
+        left_out = (PayrollRunId.parse("2025-12-thirteenth"),)
+
+        opening = close_tax_year(replace(closing, uncomputed_runs=left_out))
+
+        assert opening.uncomputed_runs == left_out
+        assert close_tax_year(closing).uncomputed_runs == ()
+
 
 class TestCarriedRecoveryInAYear:
     """A recovery opened in 2025 keeps running on the 2026 runs."""

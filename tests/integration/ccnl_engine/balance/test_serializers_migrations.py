@@ -11,22 +11,32 @@ import pytest
 
 from ccnl_engine.balance.competence.models import EmploymentAccrualState
 from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.balance.serializers import (
-    FIRST_SCHEMA_VERSION,
-    STATE_MIGRATIONS,
-    period_state_from_json,
+from ccnl_engine.balance.persistence.models import (
+    SchemaMigration,
+    StateOrigin,
+    StateProducer,
 )
+from ccnl_engine.balance.persistence.serializers import (
+    stored_state_from_json,
+    stored_state_to_json,
+)
+from ccnl_engine.balance.serializers import FIRST_SCHEMA_VERSION, STATE_MIGRATIONS
 from ccnl_engine.contribution.base.models import InpsBaseYtd
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.leave.balance.models import LeaveAccount
 from ccnl_engine.run.models import PayrollRunId, RunKind
 from ccnl_engine.sickness.models import SicknessEpisode
+from ccnl_engine.version import __version__ as engine_version
 
 _STATES = Path(__file__).parent / "persisted_state"
 
 
 def _stored(schema: int) -> str:
     return (_STATES / f"schema_{schema}.json").read_text(encoding="utf-8")
+
+
+def _read(text: str) -> PeriodState:
+    return stored_state_from_json(text).state
 
 
 def _expected() -> PeriodState:
@@ -61,13 +71,13 @@ def test_a_state_of_an_earlier_release_reads_under_this_one(schema: int) -> None
         "0.5.1",
         "2025.1",
     )
-    assert period_state_from_json(_stored(schema)) == _expected()
+    assert _read(_stored(schema)) == _expected()
 
 
 @pytest.mark.parametrize("schema", [14, 15])
 def test_a_state_before_schema_16_has_its_leave_unknown(schema: int) -> None:
     """Written before the leave accrued, a state carries no known leave."""
-    state = period_state_from_json(_stored(schema))
+    state = _read(_stored(schema))
 
     assert state.accrual.leave == LeaveAccount(known=False)
 
@@ -77,7 +87,7 @@ def test_a_state_before_schema_17_has_withheld_nothing_for_third_parties(
     schema: int,
 ) -> None:
     """Written before the personal withholdings, a state carries none."""
-    state = period_state_from_json(_stored(schema))
+    state = _read(_stored(schema))
 
     assert state.cash.obligations.personal_withholdings == ()
 
@@ -94,18 +104,39 @@ def test_a_state_of_a_later_schema_is_rejected() -> None:
     payload["schema_version"] = PeriodState.SCHEMA_VERSION + 1
 
     with pytest.raises(InvalidInputError, match="newer than"):
-        period_state_from_json(json.dumps(payload))
+        _read(json.dumps(payload))
 
 
 @pytest.mark.parametrize("schema", [14, 15, 16, 17])
 def test_a_state_before_schema_18_carries_no_730_installment(schema: int) -> None:
     """Written before the 730 settlement, a state carries no installment."""
-    state = period_state_from_json(_stored(schema))
+    state = _read(_stored(schema))
     assert state.cash.obligations.form730 == ()
 
 
 @pytest.mark.parametrize("schema", range(FIRST_SCHEMA_VERSION, 19))
 def test_a_state_before_schema_19_records_no_entry_absence(schema: int) -> None:
     """Written before the effective service was counted, a state records none."""
-    state = period_state_from_json(_stored(schema))
+    state = _read(_stored(schema))
     assert state.accrual.entry_absence_days == ()
+
+
+@pytest.mark.parametrize(
+    "schema", range(FIRST_SCHEMA_VERSION, PeriodState.SCHEMA_VERSION + 1)
+)
+def test_a_state_of_the_first_envelope_keeps_its_producer(schema: int) -> None:
+    """The versions at the top of an earlier text are the producer, kept as read.
+
+    The migration this engine applies is recorded apart from the producer,
+    once: writing the state again and reading it back adds no second record.
+    """
+    stored = stored_state_from_json(_stored(schema))
+    migrated = (
+        (SchemaMigration(schema, PeriodState.SCHEMA_VERSION, engine_version),)
+        if schema < PeriodState.SCHEMA_VERSION
+        else ()
+    )
+
+    assert stored.producer == StateProducer(StateOrigin.ENGINE, "0.5.1", "2025.1")
+    assert stored.migrations == migrated
+    assert stored_state_from_json(stored_state_to_json(stored)) == stored

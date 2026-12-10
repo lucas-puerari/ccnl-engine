@@ -26,6 +26,13 @@
       "inps.employee_additional": "assumed",
       "inps.minimum_base": "assumed"
     },
+    "contribution/2027/enti-pubblici-economici.json": {
+      "apprentice": "assumed",
+      "inps": "assumed",
+      "inps.employee_additional": "assumed",
+      "inps.fis_reduction": "assumed",
+      "inps.minimum_base": "assumed"
+    },
     "contribution/2027/industria.json": {
       "apprentice": "assumed",
       "inps": "assumed",
@@ -110,6 +117,16 @@
       "ulteriore_detrazione": "assumed"
     },
     "sector/2027/edilizia.json": {
+      "complementary_pension": "assumed",
+      "fixed_term_additional_rate": "assumed",
+      "irpef_brackets": "assumed",
+      "tfr": "assumed",
+      "tfr.additional_ivs": "assumed",
+      "tfr.compensation": "assumed",
+      "trattamento_integrativo": "assumed",
+      "ulteriore_detrazione": "assumed"
+    },
+    "sector/2027/enti-pubblici-economici.json": {
       "complementary_pension": "assumed",
       "fixed_term_additional_rate": "assumed",
       "irpef_brackets": "assumed",

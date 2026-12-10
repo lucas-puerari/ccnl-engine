@@ -9,9 +9,10 @@ c. 4).
 Level 2 operaio, Como, March 2026, 160 hours.  The Cassa sums that take the
 15% (Cassa Edile 35.88 + 7.18, APE 54.16, addestramento 14.93, CPT 4.21,
 RLST 4.67, prepensionamento 3.83, qualificazione 3.83) are 128.69; 15% is
-19.3035, 19.30 in the INPS base; the vestiario 10.53 and the Fondo Prevedi
-2.30 add nothing.  The INPS base without any share is 2,360.39, 2,360 to the
-euro; with it 2,379.69, 2,380, and the worker IVS 9.19% of it 218.72.
+19.3035, and the worker's 7.18 leaves the base: 12.1235, 12.12; the
+vestiario 10.53 and the Fondo Prevedi 2.30 add nothing.  The INPS base
+without any share is 2,360.39, 2,360 to the euro; with it 2,372.51, 2,373,
+and the worker IVS 9.19% of it 218.08.
 """
 
 from __future__ import annotations
@@ -187,7 +188,7 @@ def _amount(result: PeriodResult, item_id: str) -> Decimal:
 
 
 def test_como_vestiario_and_fondo_prevedi_take_no_share() -> None:
-    """19.30 of the 128.69 in the base; no solidarity on the Fondo Prevedi."""
+    """12.12 more in the base; no solidarity on the Fondo Prevedi."""
     with_share = _run()
     without = _run(PayrollEngine(repository=_WithoutShare()))
     items = {i.item_id for i in with_share.pay_items}
@@ -196,7 +197,7 @@ def test_como_vestiario_and_fondo_prevedi_take_no_share() -> None:
     assert _amount(with_share, "vestiario_2026-03-regular_er") == Decimal("10.53")
     assert "fondo_prevedi_2026-03-regular_solidarity" not in items
     assert _ivs_employee(without) == (Decimal("2360.00"), Decimal("216.88"))
-    assert _ivs_employee(with_share) == (Decimal("2380.00"), Decimal("218.72"))
+    assert _ivs_employee(with_share) == (Decimal("2373.00"), Decimal("218.08"))
 
 
 def test_the_bundled_como_element() -> None:

@@ -44,6 +44,7 @@ from ccnl_engine.inputs import (
     DependentRelationship,
     EmploymentPeriod,
     FamilyComposition,
+    InailCoverage,
     NoPensionFund,
     Permanent,
 )
@@ -118,6 +119,7 @@ def _conguaglio(
                 tfr_treasury_fund=False,
             ),
             employer=EmployerProfile(
+                inail_rate=InailCoverage.NOT_APPLICABLE,
                 provincial_pay_element=False,
                 headcount=Headcount(50),
                 contractual_funds=frozenset(),

@@ -9,7 +9,8 @@ is one :class:`~ccnl_engine.assurance.models.ResultBlocker`:
 
 - an issue, whatever its status: ``missing_fact`` when it names the fact,
   ``missing_rule`` when its cause is a rule the bundle or the engine lacks,
-  ``calculation_issue`` otherwise;
+  ``calculation_issue`` otherwise; it leaves unreliable the totals the
+  issue names (the missing INAIL rate only the employer cost);
 - a decision that is not final;
 - a required capability whose applicability fact was left to its default
   (``requirement_unresolved``);
@@ -223,10 +224,12 @@ def _readiness_blocker(
 
 def _issue_blocker(issue: CalculationIssue) -> ResultBlocker:
     if issue.fact is not None:
-        return blocker(BlockerCode.MISSING_FACT, issue.capability, issue.fact)
-    if issue.cause is IssueCause.RULE:
-        return blocker(BlockerCode.MISSING_RULE, issue.capability, issue.code)
-    return blocker(BlockerCode.CALCULATION_ISSUE, issue.capability, issue.code)
+        code, detail = BlockerCode.MISSING_FACT, issue.fact
+    elif issue.cause is IssueCause.RULE:
+        code, detail = BlockerCode.MISSING_RULE, issue.code
+    else:
+        code, detail = BlockerCode.CALCULATION_ISSUE, issue.code
+    return blocker(code, issue.capability, detail, issue.totals)
 
 
 #: Blockers of a capability from the most to the least specific cause: a

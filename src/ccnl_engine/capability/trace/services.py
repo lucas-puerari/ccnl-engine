@@ -14,6 +14,10 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.capability.registry.models import CapabilityHandler
 from ccnl_engine.capability.trace.models import DecisionTrace, TraceState
+from ccnl_engine.contribution.inail.types import (
+    INAIL_IN_DOMESTIC_CONTRIBUTION,
+    INAIL_NOT_APPLICABLE,
+)
 from ccnl_engine.decision.models import (
     CalculationStatus,
     DecisionOrigin,
@@ -70,7 +74,9 @@ _DECISION_FEATURES: dict[str, TraceState] = {
     # Decided on every run that closes the employment: no other run has it.
     "termination_residual_leave": TraceState.NOT_APPLICABLE,
     "naspi_dismissal": TraceState.NOT_APPLICABLE,
-    # Accrued on every run whose employer states its INAIL rate.
+    # Accrued on every run with a known INAIL rate; ruled out by a decision
+    # on a domestic run or when the employer owes none; a missing rate is an
+    # issue of the run.
     "inail": TraceState.NOT_APPLICABLE,
 }
 
@@ -88,6 +94,8 @@ _NOT_APPLICABLE_REASONS = frozenset({
     NOT_ENROLLED,
     NOT_APPLICABLE_BY_CONTRACT,
     NO_OPENING_FUND,
+    INAIL_NOT_APPLICABLE,
+    INAIL_IN_DOMESTIC_CONTRIBUTION,
 })
 
 _STATE_OF_STATUS: dict[CalculationStatus, TraceState] = {
@@ -108,7 +116,9 @@ def _worst_state_by_capability(
     (:data:`NOT_WITHHOLDING_AGENT`) or the worker is not enrolled in a
     pension fund (:data:`NOT_ENROLLED`), or the level pays no seniority
     increment (:data:`NOT_APPLICABLE_BY_CONTRACT`), or there is no TFR fund
-    to revalue (:data:`NO_OPENING_FUND`).  Otherwise the worst status of its
+    to revalue (:data:`NO_OPENING_FUND`), or the employer owes no INAIL
+    premium of its own (:data:`INAIL_NOT_APPLICABLE`,
+    :data:`INAIL_IN_DOMESTIC_CONTRIBUTION`).  Otherwise the worst status of its
     decisions gives the state.  Caller-supplied decisions are left out.
 
     Returns:

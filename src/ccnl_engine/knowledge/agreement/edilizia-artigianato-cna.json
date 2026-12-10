@@ -162,7 +162,7 @@
       {
         "kind": "info",
         "capability": "bilateral_funds",
-        "text": "CASSA EDILE ARTIGIANA SUMS IN THE INPS BASE (L. 153/1969 art. 12 c. 6, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1969-04-30;153, Normattiva HTML, sha256 d740720b62ce6a0dffe40f59b044a13a6f3516040cfe532e81436200cad84ca2: 'Le somme a carico del datore di lavoro e del lavoratore versate alle predette casse ad altro titolo sono soggette a contribuzione di previdenza e assistenza nella misura pari al 15 per cento del loro ammontare'): 15% of the employer and worker shares of every BilateralFundEvent of an operaio (the Cassa Edile Artigiana contributions the employer states) joins the INPS base, rounded to the cent on each event (parameters.cassa_edile_inps_base_share); it enters neither the IRPEF nor the TFR base, and the IRPEF base falls by the worker INPS on it. Only the operai are enrolled with the Cassa Edile Artigiana (Art. 43 (PDF p. 76: 'La quota di contribuzione a carico dell’operaio deve essere trattenuta dal datore di lavoro sulla retribuzione di ogni singolo periodo di paga per il successivo versamento alla Cassa Edile Artigiana'), in the Parte Prima for the operai): an impiegato's BilateralFundEvent, or one of a run that states no category, takes no share. Maintainer decision of 2026-12-08 (general criterion: statutory INPS derivation), the literal reading of edilizia-ance; an event stated with in_cassa_edile_share false takes no share: the caller states so the quote di adesione contrattuale, which the Casse Edili leave out of their 15% (Alessandria, note alla tabella operai of March 2026, p. 1: 'nonché delle quote di adesione contrattuale'; Brescia, contributi of January 2026, p. 2: 'con esclusione di: - quote di adesione contrattuale'), and any line its own Cassa leaves out of its list (user decision of 2026-12-08: each Cassa Edile's own document governs its 15%)."
+        "text": "CASSA EDILE ARTIGIANA SUMS IN THE INPS BASE (L. 153/1969 art. 12 c. 6, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1969-04-30;153, Normattiva HTML, sha256 d740720b62ce6a0dffe40f59b044a13a6f3516040cfe532e81436200cad84ca2: 'Le somme a carico del datore di lavoro e del lavoratore versate alle predette casse ad altro titolo sono soggette a contribuzione di previdenza e assistenza nella misura pari al 15 per cento del loro ammontare'): 15% of the employer and worker shares of every BilateralFundEvent of an operaio (the Cassa Edile Artigiana contributions the employer states) joins the INPS base, rounded to the cent on each event (parameters.cassa_edile_inps_base_share); it enters neither the IRPEF nor the TFR base, and the IRPEF base falls by the worker INPS on it. Only the operai are enrolled with the Cassa Edile Artigiana (Art. 43 (PDF p. 76: 'La quota di contribuzione a carico dell’operaio deve essere trattenuta dal datore di lavoro sulla retribuzione di ogni singolo periodo di paga per il successivo versamento alla Cassa Edile Artigiana'), in the Parte Prima for the operai): an impiegato's BilateralFundEvent, or one of a run that states no category, takes no share. Maintainer decision of 2026-12-08 (general criterion: statutory INPS derivation), the literal reading of edilizia-ance; an event stated with in_cassa_edile_share false takes no share: the caller states so the quote di adesione contrattuale, which the Casse Edili leave out of their 15% (Alessandria, note alla tabella operai of March 2026, p. 1: 'nonché delle quote di adesione contrattuale'; Brescia, contributi of January 2026, p. 2: 'con esclusione di: - quote di adesione contrattuale'), and any line its own Cassa leaves out of its list (user decision of 2026-12-08: each Cassa Edile's own document governs its 15%). The worker's share of a sum in the 15%, withheld from a pay already in the INPS base in full, leaves it and enters at the 15% only (c. 6: 'Le somme a carico del datore di lavoro e del lavoratore versate alle predette casse ad altro titolo'; the Cassa Edile di Vicenza worked payslip of March 2026, p. 1, '( 2.598,58 - 7,89 + 19,84) 2.610,53', https://cevi.it/wp-content/uploads/2026/03/Esempio-di-busta-paga-operaio-dal-01.03.2026.pdf, sha256 848bc922b438de3d122d0a476077672a2309c19b4868fda203209a509d75975f); a sum out of the share keeps the worker's share in the base in full."
       }
     ]
   },
@@ -1023,16 +1023,16 @@
               "section": "Art. 12 c. 6",
               "quote": "Le somme versate alle casse edili per ferie, gratifica natalizia e riposi annui sono soggette a contribuzione di previdenza e assistenza per il loro intero ammontare. Le somme a carico del datore di lavoro e del lavoratore versate alle predette casse ad altro titolo sono soggette a contribuzione di previdenza e assistenza nella misura pari al 15 per cento del loro ammontare."
             },
-            "transformation": "15% of the sums the employer and the operaio pay to the Cassa Edile Artigiana 'ad altro titolo' (the Cassa Edile and APE contributions and the other territorial funds the employer states with a BilateralFundEvent) enters the INPS base of the operaio, on which the ordinary INPS rates of both apply: not a contribution of 15%. The 18.5% accrual for ferie and gratifica natalizia is already a gross earning in the INPS base in full. Only the operai are enrolled with the Cassa Edile Artigiana (Art. 43 (PDF p. 76: 'La quota di contribuzione a carico dell’operaio deve essere trattenuta dal datore di lavoro sulla retribuzione di ogni singolo periodo di paga per il successivo versamento alla Cassa Edile Artigiana'), in the Parte Prima for the operai): a BilateralFundEvent of an impiegato, or of a worker of no stated category, adds nothing. Maintainer decision of 2026-12-08 (general criterion: statutory INPS derivation), on the literal reading of the statute as for edilizia-ance. Text in force from 1 January 1998 (Normattiva).",
+            "transformation": "15% of the sums the employer and the operaio pay to the Cassa Edile Artigiana 'ad altro titolo' (the Cassa Edile and APE contributions and the other territorial funds the employer states with a BilateralFundEvent) enters the INPS base of the operaio, on which the ordinary INPS rates of both apply: not a contribution of 15%. The 18.5% accrual for ferie and gratifica natalizia is already a gross earning in the INPS base in full. Only the operai are enrolled with the Cassa Edile Artigiana (Art. 43 (PDF p. 76: 'La quota di contribuzione a carico dell’operaio deve essere trattenuta dal datore di lavoro sulla retribuzione di ogni singolo periodo di paga per il successivo versamento alla Cassa Edile Artigiana'), in the Parte Prima for the operai): a BilateralFundEvent of an impiegato, or of a worker of no stated category, adds nothing. Maintainer decision of 2026-12-08 (general criterion: statutory INPS derivation), on the literal reading of the statute as for edilizia-ance. Text in force from 1 January 1998 (Normattiva). The worker's sums in the share (the employee portion of a BilateralFundEvent of an operaio) leave the INPS base in full and come back at the share: c. 6 names the sums 'a carico [...] del lavoratore versate alle predette casse' and subjects them at 15% only, the special rule of the Casse edili, not c. 4 lett. f, which keeps in the ordinary base the worker's quotas to the other casse, fondi and gestioni ('Resta fermo l'assoggettamento a contribuzione ordinaria [...] delle quote ed elementi retributivi a carico del lavoratore'). The Cassa Edile di Vicenza worked payslip of March 2026 does so, p. 1: 'Totale retribuzione imponibile previdenziale (*) (1) = ( 2.598,58 - 7,89 + 19,84) 2.610,53' (https://cevi.it/wp-content/uploads/2026/03/Esempio-di-busta-paga-operaio-dal-01.03.2026.pdf, sha256 848bc922b438de3d122d0a476077672a2309c19b4868fda203209a509d75975f); its quote di adesione contrattuale of the worker (0.22% and 0.62%) stay in the base in full, as a sum out of the share does.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-12-08T12:00:00Z",
               "effective_from": "1998-01-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-08T12:00:00Z",
+              "verified_at": "2026-12-10T19:43:44Z",
               "verification_status": "verified",
-              "review_id": "2026-12-08-ai-edilizia-artigianato-cna-cassa-inps-base"
+              "review_id": "2026-12-10-ai-edilizia-artigianato-cna-cassa-worker-share"
             }
           }
         }
@@ -2984,7 +2984,7 @@
     "effective_until": "2028-09-30",
     "source": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/",
     "verification_status": "unverified",
-    "source_hash": "040500fe27e627040212045418cc50ea396a60e446c99553f63b29aec354663e",
+    "source_hash": "19bff20f18cdcddf715378111b97ec89fa64d2ea84d12eed152b836c9a6dd950",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -5262,6 +5262,34 @@
         ],
         "findings": [
           "Two texts called the 4.95% on short-illness waiting days and the Cassa Edile accrual on sick days unmodelled (limitation cassa_edile_sickness_accrual, removed); they are the absence rules of RIPOSI_ANNUI and CASSA_EDILE."
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-edilizia-artigianato-cna-cassa-worker-share",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The worker's share of the sums paid to the Cassa Edile in the INPS base (L. 153/1969 art. 12 c. 6, Normattiva HTML in force from 1 January 1998, sha256 checked, both sentences of c. 6 and c. 4 lett. f located verbatim), against the worked payslip of the Cassa Edile di Vicenza of March 2026 (PDF pp. 1-2, sha256 checked, text extracted with pdftotext).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1969-04-30;153",
+            "sha256": "d740720b62ce6a0dffe40f59b044a13a6f3516040cfe532e81436200cad84ca2"
+          },
+          {
+            "url": "https://cevi.it/wp-content/uploads/2026/03/Esempio-di-busta-paga-operaio-dal-01.03.2026.pdf",
+            "sha256": "848bc922b438de3d122d0a476077672a2309c19b4868fda203209a509d75975f"
+          }
+        ],
+        "findings": [
+          "The engine kept the worker's share of a Cassa Edile sum in the INPS base in full, already in the gross it is withheld from, and added 15% of it on top: 85% of it too much in the base. Art. 12 c. 6 subjects the sums 'a carico del datore di lavoro e del lavoratore versate alle predette casse ad altro titolo' at 15% only; the worker's share now leaves the base and enters at the share, on the provincial fund rates and on the BilateralFundEvent alike.",
+          "c. 6 is the special rule of the Casse edili: c. 4 lett. f keeps in the ordinary base the worker's quotas to the other casse, fondi and gestioni, and a sum out of the 15% (a line the provincial Cassa leaves out, the quote di adesione contrattuale) keeps the worker's share in the base in full.",
+          "The Cassa Edile di Vicenza example, p. 1: '( 2.598,58 - 7,89 + 19,84) 2.610,53', the 0.375% (7.89) deducted, the 15% of the 6.285% of Cassa rates (19.84) added, the quote di adesione contrattuale (4.63 and 13.05) not deducted; note (*): 'sommando alla retribuzione imponibile del mese l'importo derivante dalla moltiplicazione dei primi 4 elementi della paga per il coefficiente percentuale 0,56775%', which is 15% of 6.285% less 0.375%."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "parameters.cassa_edile_inps_base_share",
+          "coverage.notes"
         ]
       }
     ]

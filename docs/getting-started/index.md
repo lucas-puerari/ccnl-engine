@@ -55,7 +55,8 @@ Download the [serialized request](../examples/compare-case/request.json) and
 `docs/examples/compare-case/`, then run `python docs/examples/period/example.py`
 from the source checkout. The demo's **Compare an example payslip** uses these
 same files. The provider values are **illustrative**, derived from engine output
-plus labelled deltas; they are not independent provider evidence. The script
+plus labelled deltas; they are not independent provider evidence. The request states an illustrative INAIL rate of 12 per mille, so the
+employer cost is complete; it is not the rate of any real employer. The script
 shows the shared inputs, compared totals, engine-minus-provider deltas,
 tolerance, decision codes and rules, and the totals not compared. Removing the
 current-year declaration produces blockers: stop the comparison rather than

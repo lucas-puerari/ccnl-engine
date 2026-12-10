@@ -8,7 +8,7 @@ employer INPS rate the industria sets by category, with each field a caller
 could leave to its default given its value: hours, contribution history,
 sector, no pension fund, the TFR kept in the company (not paid to the Fondo
 Tesoreria),
-employer activity, residence, an empty family and the current-year
+employer activity, the INAIL position, residence, an empty family and the current-year
 income, which states no other employment.  Its June run, opened with the
 state May closed, has one blocker, ``rule_source_weak somma_esente``, so a
 test that drops or changes one fact sees exactly the blockers that fact adds
@@ -38,6 +38,7 @@ from ccnl_engine.inputs import (
     EmploymentPeriod,
     EmploymentSector,
     FamilyComposition,
+    InailCoverage,
     NoPensionFund,
     PeriodState,
     Permanent,
@@ -77,6 +78,8 @@ EMPLOYER = EmployerProfile(
     headcount=Headcount(50),
     activity=EmployerActivity.OTHER,
     provincial_pay_element=False,
+    # The oracles leave the INAIL premium out of the employer cost.
+    inail_rate=InailCoverage.NOT_APPLICABLE,
 )
 #: Resident in Alghero (Sardegna), no dependant.
 FACTS = PeriodFacts(

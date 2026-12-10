@@ -55,7 +55,9 @@
               "value": 50
             }
           },
-          "inail_rate": null,
+          "inail_rate": {
+            "$decimal": "12"
+          },
           "inps_sector": null,
           "legacy_section_applicable": null,
           "options": {
@@ -408,7 +410,10 @@
               }
             }
           },
-          "history_known": true
+          "history_known": true,
+          "uncomputed_runs": {
+            "$tuple": []
+          }
         }
       },
       "payment_date": {
