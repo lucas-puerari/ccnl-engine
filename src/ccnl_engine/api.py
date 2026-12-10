@@ -22,10 +22,7 @@ from ccnl_engine.period.input.services import (
     period_request,
     tax_year_plan,
 )
-from ccnl_engine.period.services import (
-    bundled_policies,
-    bundled_repository,
-)
+from ccnl_engine.period.services import bundled_policies, bundled_repository
 from ccnl_engine.period.services import (
     calculate_period as _calculate_period,
 )
@@ -47,6 +44,7 @@ if TYPE_CHECKING:
     from ccnl_engine.period.ports import KnowledgeRepository
     from ccnl_engine.period.results import PeriodResult
     from ccnl_engine.provenance.ruleset.assurance.models import RulesetAssurance
+    from ccnl_engine.run.types import PeriodId
     from ccnl_engine.year.competence.inputs import CompetenceYearPlan
     from ccnl_engine.year.results import (
         CompetenceYearResult,
@@ -164,17 +162,19 @@ class PayrollEngine:
         """
         return _catalog.list_contracts(self._repo, family=family)
 
-    def list_levels(self, ccnl_id: str) -> tuple[LevelSummary, ...]:
-        """Return the levels of one CCNL, each code as ``Employment`` takes it.
+    def list_levels(
+        self, ccnl_id: str, *, period: PeriodId | None = None
+    ) -> tuple[LevelSummary, ...]:
+        """Return the levels of one CCNL, the ordinary ladder first, by rank.
 
         Args:
-            ccnl_id: Slug or CNEL code; an unknown one raises
-                ``UnknownCcnlError``.
+            ccnl_id: Slug or CNEL code; an unknown one raises ``UnknownCcnlError``.
+            period: Only the levels a run of it accepts; ``None`` lists all.
 
         Returns:
-            One summary per level, in the order of the CCNL data.
+            One summary per level, each code as ``Employment`` takes it.
         """
-        return _catalog.list_levels(self._repo, ccnl_id)
+        return _catalog.list_levels(self._repo, ccnl_id, period=period)
 
     def inspect_ruleset(self, ccnl_id: str) -> RulesetAssurance:
         """Return the identity, hash, readiness and confidence of a CCNL.

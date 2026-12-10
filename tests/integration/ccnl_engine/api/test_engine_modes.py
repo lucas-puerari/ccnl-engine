@@ -128,12 +128,13 @@ def test_an_operational_year_is_blocked_on_every_run() -> None:
     assert not year.is_payable
 
 
-def test_the_levels_of_a_contract_are_listed_for_employment() -> None:
-    """Each listed level code computes a run of its CCNL."""
+def test_the_levels_of_a_contract_are_listed_by_slug_or_cnel_code() -> None:
+    """A slug and the CNEL code of the same CCNL list the same levels."""
     engine = PayrollEngine.bundled()
-    (level, *_) = engine.list_levels("metalmeccanico-federmeccanica")
 
-    assert level.code in {lv.code for lv in engine.list_levels("C011")}
+    assert engine.list_levels("metalmeccanico-federmeccanica") == (
+        engine.list_levels("C011")
+    )
 
 
 def test_a_reviewed_ccnl_is_payable_only_in_simulation() -> None:
