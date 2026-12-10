@@ -102,3 +102,47 @@ uv run python -m tests.knowledge.ccnl_engine.period.validation_packet.runner \
 When a provider output arrives, the packet takes its `artifact` (kind,
 `sha256`), `provenance`, `versions.provider`, the values of the provider and
 a `result` per output; only then does it cover anything.
+
+## How to record a provider reconciliation (Federmeccanica C3)
+
+Use `metalmeccanico-federmeccanica_ordinary_month.json`: permanent full-time
+impiegato, March 2026, 20 employees, no dependants, IT-25/A005; January
+opening balances zero, January and February replayed with the same inputs.
+`inputs.inail_rate = "9.5"` per mille is **illustrative**, not an attested
+employer position (see `assumptions`); obtain the real position and agree the
+same rate with the provider before closing. If it differs, change the input
+and recompute the hand oracle and provisional packet with a dated reason.
+The hand calculation and automatic comparison are in
+`test_federmeccanica_reconciliation.py`. It reads the sourced C3 minimum
+(Verbale 12 June 2025, p. 1), empty fixed allowances/EDR, industria 2026
+INPS and tax tables, and mètaSalute. The engine's eight provisional figures
+are **not** provider evidence.
+
+`provider: null` and `provider_status: pending_provider` must remain until
+an independent provider supplies a retained, hashed output. Then record:
+
+```json
+{
+  "provider_status": "reconciled",
+  "provider": {
+    "totals": {"base_salary": "...", "gross": "...", "employee_contributions": "...", "employer_contributions": "...", "tax": "...", "net": "...", "tfr": "...", "employer_cost": "..."},
+    "progressivi": {"opening": "...", "jan_feb": "...", "march": "..."},
+    "excluded_items": [],
+    "perimeter": {"base_salary": "...", "gross": "...", "employee_contributions": "...", "employer_contributions": "...", "tax": "...", "net": "...", "tfr": "...", "employer_cost": "..."},
+    "tolerances": {"base_salary": "0.01", "gross": "0.01", "employee_contributions": "0.01", "employer_contributions": "0.01", "tax": "0.01", "net": "0.01", "tfr": "0.01", "employer_cost": "0.01"},
+    "date": "YYYY-MM-DD", "reason": "...", "closure_evidence": "...",
+    "artifact_sha256": "64 lowercase hexadecimal characters", "provider_version": "..."
+  }
+}
+```
+
+Document excluded items even if the list is empty; specify the basis for
+each total (INAIL, mètaSalute, surtaxes, 13th month and TFR included or
+excluded), rounding, progressivi and any variance. Keep the provider artifact
+and its SHA-256, date, reviewer, version, anonymisation and retention in the
+packet provenance/review. The test refuses missing fields or mismatched totals
+via `compare_totals` at each stated tolerance. Only after **all eight** match
+(or individually documented explained differences with closure evidence) may
+the standard packet artifact be changed to `provider_output` and its output
+results to `match`/`explained_difference`. Never label a hand calculation or
+an unverified illustrative INAIL rate as an independent provider payslip.
