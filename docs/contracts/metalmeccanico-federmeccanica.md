@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-11-22 |
-| **Last review** | 2026-11-29 |
+| **Last review** | 2026-12-10 |
 | **Latest salary tranche** | 2028-06-01 |
 
 ## Review history
@@ -87,6 +87,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-14 | gpt-6-sol (ai) | Part-time supplementary work clause, read by a separate model session. | confirmed | Confirmed: 10% up to 50% of the normal annual part-time hours, 20% past it (CCNL 2021 PDF p. 58); the 2025 ipotesi does not change the clause. |
 | 2026-11-15 | gpt-6-sol (ai) | Shift column of the overtime table of art. 7, read by a separate model session on the 2021 text and the 2025 ipotesi. | confirmed | Confirmed: night overtime 50% non a turni, 40% for two hours and 45% after a turni; night holiday overtime 75% and 65%; the 2025 ipotesi leaves the table (Omissis). |
 | 2026-11-29 | gpt-6-sol (ai) | Sez. Quarta Titolo VI art. 2 of the CCNL of 5 February 2021 (PDF pp. 199-203) and of the ipotesi of 22 November 2025 (p. 40). | confirmed | Confirmed on the signed text (sha256 checked): comporto breve 183/274/365 (PDF p. 200), prolungato 274/411/548 (p. 201), the three triggers (61-day single return, two illnesses of 91 days, a running illness of 91 days with its prognosis, p. 200), the three-year window (p. 201), full pay 122/153/214 days and 80% within the comporto (p. 202). |
+| 2026-12-10 | claude-opus-5-5 (ai) | Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed. | corrected | The sickness note listed the full pay of hospital stays over 10 days as unmodelled; cumulation.hospital_stay holds it. The disability days and the fixed-term scaling stay unmodelled.<br>A separate session checked the reworded texts against the bundle data and the engine code on the same day: all true; its two precisions (the small-firm first-level rates, the note the net-basis decision points to) applied. |
 
 ## Salary table
 
