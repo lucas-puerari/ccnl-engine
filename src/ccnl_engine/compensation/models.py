@@ -16,6 +16,7 @@ from ccnl_engine.compensation.cohort.models import ClassTable, CohortSalary
 from ccnl_engine.compensation.entry.models import TransitionHireBand
 from ccnl_engine.compensation.equalisation.models import EqualisationElement
 from ccnl_engine.compensation.fixed_term.models import FixedTermPay
+from ccnl_engine.compensation.holiday_bonus.models import HolidayBonus
 from ccnl_engine.compensation.hourly.models import HourlyPay
 from ccnl_engine.compensation.loyalty.models import LoyaltyPremium
 from ccnl_engine.compensation.presence.models import DailyPresenceAllowance
@@ -91,6 +92,7 @@ class CCNLParameters(BaseModel):
     ``flat_pay_max_weekly_hours``: hours at the full minimum (domestic: 30);
     ``solidarity_fund``: D.Lgs. 148/2015 art. 26, ``solidarity_funds`` the
     funds by INPS sector and date the run selects it from; ``raccordo_element``: ERC;
+    ``holiday_bonus``: a yearly share of the minimo (Ceramica gratifica feriale);
     ``enam_levels``: ex ENAM; ``enam_iis_monthly``: the IIS conglobata in the
     tabellare of a level, which the ENAM stipendio leaves out; ``renewals``:
     raising the minimo (L. 199/2025);
@@ -164,6 +166,7 @@ class CCNLParameters(BaseModel):
     equalisation_element: EqualisationElement | None = None
     equalisation_elements: tuple[EqualisationElement, ...] = ()
     loyalty_premium: LoyaltyPremium | None = None
+    holiday_bonus: HolidayBonus | None = None
     daily_presence_allowances: tuple[DailyPresenceAllowance, ...] = ()
     meal_benefit_daily: TimeSeries | None = None
     meal_benefit_min_headcount: int | None = Field(default=None, ge=1)

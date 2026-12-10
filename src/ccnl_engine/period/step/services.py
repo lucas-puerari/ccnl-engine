@@ -12,6 +12,7 @@ from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.holiday_bonus.services import holiday_bonus
 from ccnl_engine.compensation.hourly.services import (
     percentage_decisions,
     percentage_settlement,
@@ -151,6 +152,7 @@ def run_events(ctx: RunContext) -> RunEvents:
         run_leave(ctx),
         sunday_holiday(ctx),
         loyalty_award(ctx),
+        holiday_bonus(ctx),
     ) + paid
     totals = events.totals
     for part in parts:
