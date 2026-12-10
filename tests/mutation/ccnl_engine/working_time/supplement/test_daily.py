@@ -1,0 +1,209 @@
+"""A band paid per day on the daily quota of the monthly pay.
+
+Vigilanza ASSIV servizi fiduciari, level D, March 2026: paga conglobata
+1262.86 and one scatto of 15.00 (art. 25), normale retribuzione 1277.86
+(art. 23).  Over 26 (art. 10) the daily quota is 49.14846, 10% = 4.91; over
+22 on a five-day week 58.08455, 10% = 5.81.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import date
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+import pytest
+
+from ccnl_engine.absence.models import DailyDivisorMethod
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.compensation.element.types import MonthlyPayChain
+from ccnl_engine.errors import MissingRuleError
+from ccnl_engine.event.facade import HolidayWorkEvent, HolidayWorkKind
+from ccnl_engine.working_time.hourly.base import HourlyBase
+from ccnl_engine.working_time.hourly.policies import HourlyTerms
+from ccnl_engine.working_time.supplement.daily import DailyQuota, day_pay
+from ccnl_engine.working_time.supplement.models import (
+    HourlyBaseMethod,
+    SupplementBand,
+)
+from ccnl_engine.working_time.week.rules import with_week_days
+
+if TYPE_CHECKING:
+    from ccnl_engine.agreement.facade import CCNL
+
+_SF = load_ccnl("vigilanza-privata-assiv-sf")
+_DAY = date(2026, 3, 15)
+_CHAIN = MonthlyPayChain(
+    base=Decimal("1262.86"), seniority=Decimal("15.00"), allowances=()
+)
+_EVENT = HolidayWorkEvent(
+    _DAY, hours=Decimal(8), kind=HolidayWorkKind.REST_DAY, service="recovered"
+)
+_RULESET = "ccnl/vigilanza-privata-assiv-sf"
+_WHERE = ("HolidayWorkEvent.supplement_amount", "holiday_work")
+
+
+def _band() -> SupplementBand:
+    rules = _SF.work_rules
+    assert rules is not None
+    assert rules.time_supplements is not None
+    return next(
+        b
+        for b in rules.time_supplements.supplement_bands
+        if b.code == "SF_RIPOSO_SETTIMANALE"
+    )
+
+
+def _terms(ccnl: CCNL = _SF, **changes: object) -> HourlyTerms:
+    values: dict[str, object] = {
+        "ccnl": ccnl,
+        "chain": _CHAIN,
+        "level_code": "D",
+        "ruleset": _RULESET,
+    }
+    values.update(changes)
+    return HourlyTerms(**values)  # type: ignore[arg-type]
+
+
+def _with_absence(**update: object) -> CCNL:
+    rules = _SF.work_rules
+    assert rules is not None
+    assert rules.absence_rules is not None
+    absence = rules.absence_rules.model_copy(update=update)
+    return _SF.model_copy(
+        update={"work_rules": rules.model_copy(update={"absence_rules": absence})}
+    )
+
+
+def test_the_share_of_the_daily_quota_on_26() -> None:
+    """(1262.86 + 15.00) / 26 x 10% = 4.91, whatever the hours."""
+    amount, quota = day_pay(_EVENT, _band(), Decimal("0.10"), _terms(), _WHERE)
+
+    assert amount == Decimal("4.91")
+    assert (quota.method, quota.divisor, quota.base.monthly) == (
+        DailyDivisorMethod.BY_26,
+        Decimal(26),
+        Decimal("1277.86"),
+    )
+    assert quota.quota == Decimal("1277.86") / Decimal(26)
+
+
+def test_the_five_day_week_divides_by_22() -> None:
+    """Art. 10: 22 on a five-day week, 1277.86 / 22 x 10% = 5.81."""
+    amount, quota = day_pay(
+        _EVENT, _band(), Decimal("0.10"), _terms(with_week_days(_SF, 5)), _WHERE
+    )
+
+    assert (amount, quota.divisor) == (Decimal("5.81"), Decimal(22))
+
+
+def test_the_inputs_show_the_quota() -> None:
+    """The elements, the daily method, divisor and rule, the quota."""
+    _, quota = day_pay(_EVENT, _band(), Decimal("0.10"), _terms(), _WHERE)
+    terms = _terms()
+
+    assert quota.inputs(terms) == {
+        "per_day": "true",
+        "hourly_base_method": "minimo_e_anzianita",
+        "daily_base[base_salary]": Decimal("1262.86"),
+        "daily_base[seniority]": Decimal("15.00"),
+        "daily_base_monthly": Decimal("1277.86"),
+        "daily_divisor_method": "by_26",
+        "daily_divisor": Decimal(26),
+        "daily_divisor_rule": _RULESET + ":work_rules.absence_rules",
+        "daily_quota": Decimal("1277.86") / Decimal(26),
+        "individual_elements": "none",
+        "hourly_base_rule": (
+            _RULESET + ":work_rules.time_supplements.hourly_base_method"
+        ),
+    }
+
+
+def test_a_part_time_day_is_not_derived() -> None:
+    """The full-time quota is not the day of a part-time worker."""
+    with pytest.raises(MissingRuleError, match="part-time worker"):
+        day_pay(_EVENT, _band(), Decimal("0.10"), _terms(part_time=True), _WHERE)
+
+
+def test_an_unverified_absence_rule_is_not_read() -> None:
+    """No provenance on the absence rule: status none."""
+    terms = _terms(_with_absence(provenance=None))
+
+    with pytest.raises(MissingRuleError, match="status none"):
+        day_pay(_EVENT, _band(), Decimal("0.10"), terms, _WHERE)
+
+
+@pytest.mark.parametrize(
+    "method", [DailyDivisorMethod.BY_HOURLY, DailyDivisorMethod.BY_MONTH_HOURS]
+)
+def test_a_method_without_days_is_not_derived(method: DailyDivisorMethod) -> None:
+    """Only the 22, 25, 26 and 30 days of a monthly pay give a daily quota."""
+    terms = _terms(_with_absence(daily_divisor_method=method))
+
+    with pytest.raises(MissingRuleError, match=f"by {method.value}, which the band"):
+        day_pay(_EVENT, _band(), Decimal("0.10"), terms, _WHERE)
+
+
+@dataclass(frozen=True)
+class _DirectTerms(HourlyTerms):
+    """Terms whose base is a printed hourly minimum."""
+
+    def base(self, *_: object, **__: object) -> HourlyBase:
+        return HourlyBase(
+            Decimal(8),
+            Decimal(0),
+            Decimal(1),
+            HourlyBaseMethod.MINIMO_TABELLARE,
+            (),
+            direct=True,
+        )
+
+
+def test_an_hourly_minimum_has_no_daily_quota() -> None:
+    """A printed hourly minimum has no monthly pay to divide."""
+    terms = _DirectTerms(ccnl=_SF, chain=_CHAIN, level_code="D")
+
+    with pytest.raises(MissingRuleError, match="prints an hourly minimum"):
+        day_pay(_EVENT, _band(), Decimal("0.10"), terms, _WHERE)
+
+
+def test_the_quota_property() -> None:
+    """The monthly elements over the divisor, unrounded."""
+    base = HourlyBase(
+        Decimal(0), Decimal(52), Decimal(173), HourlyBaseMethod.MINIMO_TABELLARE, ()
+    )
+
+    assert DailyQuota(DailyDivisorMethod.BY_26, Decimal(26), base).quota == 2
+
+
+def _raw(**fields: object) -> dict[str, object]:
+    return {
+        "code": "X",
+        "description": "x",
+        "work": "rest_day",
+        "rate": {
+            "periods": [
+                {"valid_from": "2024-01-01", "valid_until": None, "value": "0.1"}
+            ]
+        },
+        "hours_paid_apart": False,
+        "provenance": {"status": "missing"},
+        "per_day": True,
+        **fields,
+    }
+
+
+@pytest.mark.parametrize(
+    "other", [{"fixed_per_hour": True}, {"per_shift": True}, {"added": True}]
+)
+def test_a_band_per_day_has_no_other_unit(other: dict[str, object]) -> None:
+    """Per day excludes per hour, per turn and an added band."""
+    with pytest.raises(ValueError, match="share of the day"):
+        SupplementBand.model_validate(_raw(**other))
+
+
+def test_a_band_per_day_alone_is_valid() -> None:
+    """Per day alone validates; the default is not per day."""
+    assert SupplementBand.model_validate(_raw()).per_day is True
+    assert SupplementBand.model_validate(_raw(per_day=False)).per_day is False

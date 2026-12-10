@@ -77,6 +77,10 @@ class DualTrack(BaseModel):
             ``reference`` level or of the ``work`` pay of the period.
         company_training_elements: Pay elements the training share is
             paid on; ``None`` for all.
+        presence_elements: Indemnities paid whole on the hours at the
+            employer (work and training) and not on the school hours,
+            outside the retribuzione the rates apply to (Edilizia: the
+            provincial mensa and trasporto); none in the other lists.
         provenance: Source of the track.
         failed_title_extension: Source of the rule paying the previous
             year's rate during a failed-qualification extension, if any.
@@ -99,6 +103,7 @@ class DualTrack(BaseModel):
     company_training_rate: Decimal = Field(ge=0, le=1)
     company_training_on: Literal["reference", "work"]
     company_training_elements: tuple[str, ...] | None = None
+    presence_elements: tuple[str, ...] = ()
     provenance: RuleProvenance
     failed_title_extension: RuleProvenance | None = None
     entry_floor: RuleProvenance | None = None
@@ -119,6 +124,15 @@ class DualTrack(BaseModel):
         ]
         if len(keys) != len(set(keys)):
             msg = f"dual track {self.name!r} repeats a period: {keys}"
+            raise ValueError(msg)
+        return self
+
+    @model_validator(mode="after")
+    def _presence_apart(self) -> Self:
+        listed = {*(self.work_elements or ()), *(self.company_training_elements or ())}
+        both = sorted(listed.intersection(self.presence_elements))
+        if both:
+            msg = f"dual track {self.name!r} lists {both} as presence elements too"
             raise ValueError(msg)
         return self
 

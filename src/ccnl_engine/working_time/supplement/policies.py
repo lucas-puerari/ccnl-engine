@@ -47,11 +47,13 @@ from ccnl_engine.working_time.hourly.policies import (
 )
 from ccnl_engine.working_time.inputs import ShiftKind
 from ccnl_engine.working_time.supplement.bands import band_for
+from ccnl_engine.working_time.supplement.daily import day_pay
 from ccnl_engine.working_time.supplement.models import SupplementWork
 from ccnl_engine.working_time.supplement.turn import shift_pay
 
 if TYPE_CHECKING:
     from ccnl_engine.working_time.hourly.policies import HourlyBase, HourlyTerms
+    from ccnl_engine.working_time.supplement.daily import DailyQuota
     from ccnl_engine.working_time.supplement.models import SupplementBand
 
 __all__ = [
@@ -116,6 +118,7 @@ class SupplementPay:
         rate: Its rate on the event date.
         hours: Hours of the event.
         base: The hourly base, absent for fixed per-hour allowances.
+        daily: The daily quota of a band paid per day, else ``None``.
     """
 
     amount: Decimal
@@ -123,6 +126,7 @@ class SupplementPay:
     rate: Decimal
     hours: Decimal
     base: HourlyBase | None
+    daily: DailyQuota | None = None
 
     @property
     def apart(self) -> Decimal:
@@ -177,6 +181,10 @@ def resolve_supplement(event: SupplementEvent, terms: HourlyTerms) -> Supplement
     if band.per_shift:
         amount, turns = shift_pay(event, band, rate, terms, (field, feature))
         return SupplementPay(amount, band, rate, turns, None)
+    if band.per_day:
+        amount, daily = day_pay(event, band, rate, terms, (field, feature))
+        hours = event.hours or Decimal(0)
+        return SupplementPay(amount, band, rate, hours, None, daily)
     base = (
         None
         if band.fixed_per_hour
@@ -224,6 +232,7 @@ def supplement_decision(
                 else {}
             ),
             "hours": pay.hours,
+            **({} if pay.daily is None else pay.daily.inputs(terms)),
             **({} if pay.base is None else pay.base.inputs()),
             **(
                 {}

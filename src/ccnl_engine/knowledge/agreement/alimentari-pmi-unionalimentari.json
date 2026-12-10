@@ -334,6 +334,32 @@
           "parameters.additional_months",
           "work_rules.time_supplements"
         ]
+      },
+      {
+        "id": "2026-12-10-ai-alimentari-pmi-unionalimentari-stale-notes",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands.65.provenance.transformation",
+          "work_rules.time_supplements.supplement_bands.121.provenance.transformation",
+          "work_rules.time_supplements.supplement_bands.122.provenance.transformation",
+          "work_rules.time_supplements.supplement_bands.123.provenance.transformation",
+          "work_rules.time_supplements.supplement_bands.124.provenance.transformation",
+          "work_rules.time_supplements.supplement_bands.125.provenance.transformation"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-piccola-e-media-industria-alimentare-28-05-2025q.pdf",
+            "sha256": "1cec66bff121aef674237795a22e01653d3ca8fe7cd17297061e627a80c86dae"
+          }
+        ],
+        "findings": [
+          "Six panificazione transformations called the cumulation of the premiums marked * unmodelled (limitation bakery_premium_cumulation, removed on 2026-11-16); they now name the combined bands that apply it."
+        ]
       }
     ]
   },
@@ -6149,7 +6175,7 @@
     "effective_until": null,
     "source": "https://www.unionalimentari.com/",
     "verification_status": "unverified",
-    "source_hash": "23b08af0c5861b4f9df4eb2defabbe46223cf1bf0e65078f6bf8a38087094555",
+    "source_hash": "db6c659443ee9be619b826e1b911d529391a13ea042c076e0031aba18b3c9810",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9563,7 +9589,7 @@
               "section": "Art. 29 - Tabelle delle maggiorazioni, PANIFICAZIONE (printed p. 117)",
               "quote": "PANIFICAZIONE [...] 1) Lavoro oltre le 40 ore settimanali diurno* 45% 45%"
             },
-            "transformation": "Panificazione table, the same rate for operai and impiegati. Its premiums marked * cumulate with the others up to 55%, which is not modelled (limitation bakery_premium_cumulation).",
+            "transformation": "Panificazione table, the same rate for operai and impiegati. Its premiums marked * cumulate with the others, each further one adding at most 55 points (maintainer reading of 2026-11-16, note BAKERY PREMIUM CUMULATION): the combined bands OT_NOTTURNO_PANIFICAZIONE, OT_FESTIVO_PANIFICAZIONE, OT_NOTTURNO_FESTIVO_PANIFICAZIONE and PANIF_NOTTURNO_FESTIVO.",
             "note": "Scanned PDF without a text layer: the tables read on the page images.",
             "extraction": {
               "method": "ai",
@@ -15707,7 +15733,7 @@
               "section": "Art. 29 - Tabelle delle maggiorazioni, PANIFICAZIONE (printed p. 117)",
               "quote": "PANIFICAZIONE [...] 2) Lavoro festivo o domenicale* 65% 65%"
             },
-            "transformation": "Panificazione table, the same rate for operai and impiegati. Its premiums marked * cumulate with the others up to 55%, which is not modelled (limitation bakery_premium_cumulation).",
+            "transformation": "Panificazione table, the same rate for operai and impiegati. Its premiums marked * cumulate with the others, each further one adding at most 55 points (maintainer reading of 2026-11-16, note BAKERY PREMIUM CUMULATION): the combined bands OT_NOTTURNO_PANIFICAZIONE, OT_FESTIVO_PANIFICAZIONE, OT_NOTTURNO_FESTIVO_PANIFICAZIONE and PANIF_NOTTURNO_FESTIVO.",
             "note": "Scanned PDF without a text layer: the tables read on the page images.",
             "extraction": {
               "method": "ai",
@@ -15753,7 +15779,7 @@
               "section": "Art. 29 - Tabelle delle maggiorazioni, PANIFICAZIONE (printed p. 117)",
               "quote": "PANIFICAZIONE [...] 2) Lavoro festivo o domenicale* 65% 65% [...] 4) Lavoro domenicale (personale addetto alla produzione e vendita di prodotti diversi dal pane)* 65% 65%"
             },
-            "transformation": "Panificazione table, the same rate for operai and impiegati. Its premiums marked * cumulate with the others up to 55%, which is not modelled (limitation bakery_premium_cumulation).",
+            "transformation": "Panificazione table, the same rate for operai and impiegati. Its premiums marked * cumulate with the others, each further one adding at most 55 points (maintainer reading of 2026-11-16, note BAKERY PREMIUM CUMULATION): the combined bands OT_NOTTURNO_PANIFICAZIONE, OT_FESTIVO_PANIFICAZIONE, OT_NOTTURNO_FESTIVO_PANIFICAZIONE and PANIF_NOTTURNO_FESTIVO.",
             "note": "Scanned PDF without a text layer: the tables read on the page images.",
             "extraction": {
               "method": "ai",
@@ -15799,7 +15825,7 @@
               "section": "Art. 29 - Tabelle delle maggiorazioni, PANIFICAZIONE (printed p. 117)",
               "quote": "PANIFICAZIONE [...] 4) Lavoro domenicale (personale addetto alla produzione e vendita di prodotti diversi dal pane)* 65% 65%"
             },
-            "transformation": "Panificazione table, the same rate for operai and impiegati. Its premiums marked * cumulate with the others up to 55%, which is not modelled (limitation bakery_premium_cumulation).",
+            "transformation": "Panificazione table, the same rate for operai and impiegati. Its premiums marked * cumulate with the others, each further one adding at most 55 points (maintainer reading of 2026-11-16, note BAKERY PREMIUM CUMULATION): the combined bands OT_NOTTURNO_PANIFICAZIONE, OT_FESTIVO_PANIFICAZIONE, OT_NOTTURNO_FESTIVO_PANIFICAZIONE and PANIF_NOTTURNO_FESTIVO.",
             "note": "Scanned PDF without a text layer: the tables read on the page images.",
             "extraction": {
               "method": "ai",
@@ -15846,7 +15872,7 @@
               "section": "Art. 29 - Tabelle delle maggiorazioni, PANIFICAZIONE (printed p. 117)",
               "quote": "PANIFICAZIONE [...] 3) Lavoro domenicale (personale addetto alla produzione, confezionamento, distribuzione e vendita del pane)** 90% 90% [...] ** Non cumulabile con le altre maggiorazioni. Da corrispondersi indipendentemente dal godimento del riposo compensativo in altro giorno della settimana."
             },
-            "transformation": "Panificazione table, the same rate for operai and impiegati. Its premiums marked * cumulate with the others up to 55%, which is not modelled (limitation bakery_premium_cumulation).",
+            "transformation": "Panificazione table, the same rate for operai and impiegati. Its premiums marked * cumulate with the others, each further one adding at most 55 points (maintainer reading of 2026-11-16, note BAKERY PREMIUM CUMULATION): the combined bands OT_NOTTURNO_PANIFICAZIONE, OT_FESTIVO_PANIFICAZIONE, OT_NOTTURNO_FESTIVO_PANIFICAZIONE and PANIF_NOTTURNO_FESTIVO.",
             "note": "Scanned PDF without a text layer: the tables read on the page images.",
             "extraction": {
               "method": "ai",
@@ -15892,7 +15918,7 @@
               "section": "Art. 29 - Tabelle delle maggiorazioni, PANIFICAZIONE (printed p. 117)",
               "quote": "PANIFICAZIONE [...] 5) Lavoro notturno (inteso per tale quello prestato dalle 21.00 alle 4.00)* 65% 65%"
             },
-            "transformation": "Panificazione table, the same rate for operai and impiegati. Its premiums marked * cumulate with the others up to 55%, which is not modelled (limitation bakery_premium_cumulation).",
+            "transformation": "Panificazione table, the same rate for operai and impiegati. Its premiums marked * cumulate with the others, each further one adding at most 55 points (maintainer reading of 2026-11-16, note BAKERY PREMIUM CUMULATION): the combined bands OT_NOTTURNO_PANIFICAZIONE, OT_FESTIVO_PANIFICAZIONE, OT_NOTTURNO_FESTIVO_PANIFICAZIONE and PANIF_NOTTURNO_FESTIVO.",
             "note": "Scanned PDF without a text layer: the tables read on the page images.",
             "extraction": {
               "method": "ai",

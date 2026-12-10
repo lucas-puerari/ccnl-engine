@@ -5126,7 +5126,7 @@
     "effective_until": null,
     "source": "https://www.confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati/",
     "verification_status": "verified",
-    "source_hash": "36d797151b4d0ac7b7aab5065105dca4ff2f1b2b4d404f9346d0c7d2561ba8b4",
+    "source_hash": "b0d3ccd538f7089bbf2c1baf6150f662141033f8e78f4906b5b7e6b7892dbf3f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5161,20 +5161,20 @@
                 "url": "https://www.filcams.cgil.it/GetMedia.aspx?id=083b6a734fb3483192e28150f9c9ad99&s=0",
                 "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
               },
-              "page": "44",
-              "section": "Art. 53 c. 2 - Lavoro straordinario, festivo e notturno (portieri senza alloggio)",
+              "page": "44, 52",
+              "section": "Art. 53 c. 2 (portieri senza alloggio) and Art. 72 c. 2 (profili D) - Lavoro straordinario, festivo e notturno",
               "quote": "Il lavoro straordinario diurno è retribuito con la normale paga oraria maggiorata del 15%, se trattasi di ore straordinarie fino alla nona ora giornaliera e del 20% dalla decima ora giornaliera straordinaria compresa in poi."
             },
-            "transformation": "Daytime overtime up to the 9th hour of the day: 15%. Page read by OCR (scanned text).",
+            "transformation": "Daytime overtime up to the 9th hour of the day: 15%. Profiles A without accommodation (Capo II, art. 53 c. 2, PDF p. 44) and profiles D (Capo VII, art. 72 c. 2, PDF p. 52: the same words) take this tier. Profiles A with accommodation (A2, A4, A7, A9, Capo I) have no overtime rate in art. 48 (p. 43), which sets only holiday and night work; art. 57 c. 6 (p. 46) sends the overtime of every part-time profile A, with or without accommodation, to art. 53, so the full-time ones take it too: maintainer decision of 2026-12-06 (general criterion: worker-favourable reading; without it their overtime would have no rate). Profiles B and C take the flat 20% of OT_DIURNO_PROFILI_B_C; C1 and C2 have no hours limit (art. 62 c. 2) and no band. Page read by OCR (scanned text).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-10T17:55:21Z",
+              "extraction_timestamp": "2026-12-10T18:49:33Z",
               "effective_from": "2025-10-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-10T17:55:21Z",
+              "verified_at": "2026-12-10T18:49:33Z",
               "verification_status": "verified",
-              "review_id": "2026-12-10-ai-portieri-fabbricati-confedilizia-overtime-weekly-thresholds"
+              "review_id": "2026-12-10-ai-portieri-fabbricati-confedilizia-overtime-rates"
             }
           },
           "levels": [
@@ -5187,18 +5187,10 @@
             "A7",
             "A8",
             "A9",
-            "B5",
-            "C4_PRIMO_IMPIEGO",
-            "B4",
-            "D4",
-            "D3",
-            "D2",
             "D1",
-            "B3",
-            "B2",
-            "C4",
-            "B1",
-            "C3"
+            "D2",
+            "D3",
+            "D4"
           ]
         },
         {
@@ -5228,20 +5220,20 @@
                 "url": "https://www.filcams.cgil.it/GetMedia.aspx?id=083b6a734fb3483192e28150f9c9ad99&s=0",
                 "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
               },
-              "page": "44",
-              "section": "Art. 53 c. 2 - Lavoro straordinario, festivo e notturno (portieri senza alloggio)",
+              "page": "44, 52",
+              "section": "Art. 53 c. 2 (portieri senza alloggio) and Art. 72 c. 2 (profili D) - Lavoro straordinario, festivo e notturno",
               "quote": "Il lavoro straordinario diurno è retribuito con la normale paga oraria maggiorata del 15%, se trattasi di ore straordinarie fino alla nona ora giornaliera e del 20% dalla decima ora giornaliera straordinaria compresa in poi."
             },
-            "transformation": "Daytime overtime from the 10th hour of the day: 20%, after 9 hours already worked in the day (hour_threshold_per_day 9). A daily tier: the engine pays the first tier and reports it (overtime_tier_not_applied). Page read by OCR (scanned text).",
+            "transformation": "Daytime overtime from the 10th hour of the day: 20%, after 9 hours already worked in the day (hour_threshold_per_day 9). A daily tier: the engine pays the first tier and reports it (overtime_tier_not_applied). Profiles A without accommodation (Capo II, art. 53 c. 2, PDF p. 44) and profiles D (Capo VII, art. 72 c. 2, PDF p. 52: the same words) take this tier. Profiles A with accommodation (A2, A4, A7, A9, Capo I) have no overtime rate in art. 48 (p. 43), which sets only holiday and night work; art. 57 c. 6 (p. 46) sends the overtime of every part-time profile A, with or without accommodation, to art. 53, so the full-time ones take it too: maintainer decision of 2026-12-06 (general criterion: worker-favourable reading; without it their overtime would have no rate). Profiles B and C take the flat 20% of OT_DIURNO_PROFILI_B_C; C1 and C2 have no hours limit (art. 62 c. 2) and no band. Page read by OCR (scanned text).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-10T17:55:21Z",
+              "extraction_timestamp": "2026-12-10T18:49:33Z",
               "effective_from": "2025-10-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-10T17:55:21Z",
+              "verified_at": "2026-12-10T18:49:33Z",
               "verification_status": "verified",
-              "review_id": "2026-12-10-ai-portieri-fabbricati-confedilizia-overtime-weekly-thresholds"
+              "review_id": "2026-12-10-ai-portieri-fabbricati-confedilizia-overtime-rates"
             }
           },
           "levels": [
@@ -5254,20 +5246,133 @@
             "A7",
             "A8",
             "A9",
-            "B5",
-            "C4_PRIMO_IMPIEGO",
-            "B4",
-            "D4",
-            "D3",
-            "D2",
             "D1",
-            "B3",
-            "B2",
-            "C4",
-            "B1",
-            "C3"
+            "D2",
+            "D3",
+            "D4"
           ],
           "hour_threshold_per_day": 9
+        },
+        {
+          "code": "OT_DIURNO_PROFILI_B_C",
+          "description": "Straordinario diurno profili B e C (20%)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-10-01",
+                "value": "0.20",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-portieri-confedilizia-2025",
+                "title": "CCNL dipendenti da proprietari di fabbricati, ipotesi di accordo sottoscritta il 30 ottobre 2025",
+                "kind": "associazione",
+                "url": "https://www.filcams.cgil.it/GetMedia.aspx?id=083b6a734fb3483192e28150f9c9ad99&s=0",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "48",
+              "section": "Art. 61 (Capo IV, profili B) and Art. 63 (Capo V, profili C) - Lavoro straordinario, festivo e notturno",
+              "quote": "Il lavoro straordinario diurno è retribuito con la normale paga oraria maggiorata del 20%."
+            },
+            "transformation": "Daytime overtime of the profiles B (art. 61 c. 1) and C (art. 63 c. 1): a flat 20% from the first hour, with no daily tier; the 15%/20% tier of art. 53 is the profiles A without accommodation and D. C1 and C2 have no hours limit (art. 62 c. 2) and no band. Page read by OCR (scanned text).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-10T18:49:33Z",
+              "effective_from": "2025-10-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-10T18:49:33Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-10-ai-portieri-fabbricati-confedilizia-overtime-rates"
+            }
+          },
+          "levels": [
+            "B1",
+            "B2",
+            "B3",
+            "B4",
+            "B5",
+            "C3",
+            "C4",
+            "C4_PRIMO_IMPIEGO"
+          ]
+        },
+        {
+          "code": "OT_NOTTURNO",
+          "description": "Straordinario notturno (22-6)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-10-01",
+                "value": "0.40",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-portieri-confedilizia-2025",
+                "title": "CCNL dipendenti da proprietari di fabbricati, ipotesi di accordo sottoscritta il 30 ottobre 2025",
+                "kind": "associazione",
+                "url": "https://www.filcams.cgil.it/GetMedia.aspx?id=083b6a734fb3483192e28150f9c9ad99&s=0",
+                "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+              },
+              "page": "44, 48, 49, 52",
+              "section": "Art. 53 c. 4, Art. 61 c. 3, Art. 63 c. 3, Art. 72 c. 4 - Lavoro straordinario, festivo e notturno",
+              "quote": "Il lavoro notturno, intendendosi per tale quello effettuato fra le ore 22 e le ore 6, è retribuito con la normale paga oraria maggiorata del 30%, se ordinario, o del 40%, se straordinario."
+            },
+            "transformation": "Night overtime (22-6): 40%, the same words in the articles of the profiles A without accommodation (art. 53 c. 4, p. 44), B (art. 61 c. 3, p. 48), C (art. 63 c. 3, p. 49) and D (art. 72 c. 4, p. 52). Profiles A with accommodation take it through art. 57 c. 6, as the daytime bands (maintainer decision of 2026-12-06, general criterion: worker-favourable reading). C1 and C2 have no band (art. 62 c. 2). Page read by OCR (scanned text).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-10T18:49:33Z",
+              "effective_from": "2025-10-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-10T18:49:33Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-10-ai-portieri-fabbricati-confedilizia-overtime-rates"
+            }
+          },
+          "levels": [
+            "A1",
+            "A2",
+            "A3",
+            "A4",
+            "A5",
+            "A6",
+            "A7",
+            "A8",
+            "A9",
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "B1",
+            "B2",
+            "B3",
+            "B4",
+            "B5",
+            "C3",
+            "C4",
+            "C4_PRIMO_IMPIEGO"
+          ]
         }
       ],
       "supplement_bands": [
@@ -6034,6 +6139,30 @@
         ],
         "findings": [
           "Art. 53 c. 2 (PDF p. 44, OCR): 15% 'fino alla nona ora giornaliera', 20% 'dalla decima ora giornaliera straordinaria compresa in poi'. Both bands were coded OT_DIURNO and the second had a weekly threshold of 5, which the engine read as 5 hours worked in the week (20% from the first overtime hour). The tier is daily: the second band is now OT_DIURNO_DALLA_10 with hour_threshold_per_day 9 and no weekly threshold."
+        ],
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-portieri-fabbricati-confedilizia-overtime-rates",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The overtime bands by professional profile against arts. 48, 53, 57, 61, 63 and 72 of the signed text.",
+        "independence": "same_process",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filcams.cgil.it/GetMedia.aspx?id=083b6a734fb3483192e28150f9c9ad99&s=0",
+            "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+          }
+        ],
+        "findings": [
+          "Art. 53 c. 2 (Capo II, portieri senza alloggio, PDF p. 44) and art. 72 c. 2 (Capo VII, profili D, p. 52): 15% to the 9th hour of the day, 20% from the 10th. Art. 61 c. 1 (profili B) and art. 63 c. 1 (profili C), p. 48: a flat 20%. The two tiered bands named every level but C1 and C2, so profiles B and C were paid 15% for the first hours: the tiered bands now name A1-A9 and D1-D4, and OT_DIURNO_PROFILI_B_C (20%) names B1-B5, C3, C4 and C4_PRIMO_IMPIEGO. The profiles are the level codes of art. 18 (pp. 22-24), so the bands use levels, not roles or categories: no input beyond the level is needed.",
+          "Profiles A with accommodation (Capo I): art. 48 (p. 43) sets no overtime rate; art. 57 c. 6 (p. 46) sends the overtime of the part-time profiles A, with or without accommodation, to art. 53. A2, A4, A7 and A9 keep the art. 53 tier: maintainer decision of 2026-12-06 (general criterion: worker-favourable reading).",
+          "Night overtime: 40% in arts. 53 c. 4, 61 c. 3, 63 c. 3 and 72 c. 4; the bundle had no night overtime band, so such an event was blocked. Added OT_NOTTURNO 0.40 for the same levels.",
+          "Pages read by OCR of the page images of the signed hypothesis (sha256 4d08a1dd)."
         ],
         "checked": [
           "work_rules.time_supplements.overtime_bands"

@@ -76,7 +76,7 @@
       },
       {
         "kind": "info",
-        "text": "RENEWAL: CCNL signed 23/05/2022 (valid 2022-2025), renewed 28/05/2026 (quadriennio 2026-2029, signed verbale). Art. 50: the provincial salari contrattuali in force on 28 May 2026 rise by 3.4% from 2026-06-01 and by 1.7% from 2027-01-01, not compounded; the minimi di area of Allegato n. 1 include both increases (base x 1.051) and apply from 2026-06-01 in the provinces without a CPL (see the cpl_minimi_timing limitation). The file models the minimi di area. No una tantum."
+        "text": "RENEWAL: CCNL signed 23/05/2022 (valid 2022-2025), renewed 28/05/2026 (quadriennio 2026-2029, signed verbale). Art. 50: the provincial salari contrattuali in force on 28 May 2026 rise by 3.4% from 2026-06-01 and by 1.7% from 2027-01-01, not compounded; the minimi di area of Allegato n. 1 include both increases (base x 1.051) and apply from 2026-06-01 in every province, the earliest date art. 50 gives (maintainer decision of 2026-12-07, note CPL TIMING). The file models the minimi di area. No una tantum."
       },
       {
         "kind": "info",
@@ -1484,7 +1484,7 @@
     "effective_until": null,
     "source": "https://ebta.it/documenti/CCNL_operai_agricoli_e_florovivaisti_2022-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "b2428ce1f7864445d776eaa346ac7bab2632bcd00eff56cbd4bc99fa7c1658c1",
+    "source_hash": "e03ae75d98c020eb3d4be63c6cdc6fe9b6869ba656b9ed452f7d31a21da60df1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2478,7 +2478,7 @@
             "section": "Allegato n. 1, Tabella n. 2 (Minimi salariali di area orari — Operai florovivaisti)",
             "quote": "MINIMI SALARIALI DI AREA ORARI\n\n                Tabella n. 2\n\n      OPERAI FLOROVIVAISTI\n\n       Area 1                  9,28033\n       Area2                   8,50259\n       Area3                    7,9876"
           },
-          "transformation": "The annex prints floriculture hourly minima, not agricultural monthly minima / 169. National minima apply from 1 June 2026 in provinces without a CPL; in other provinces the CPL renewal date controls (cpl_minimi_timing limitation). Earlier periods, aligned with the agricultural monthly tables of the levels: 8.41 / 7.71 / 7.24 to 31 December 2024, Tabella n. 2 of the CCNL 23 May 2022 (https://www.flai.it/wp-content/uploads/2023/11/CCNL-Operai-Agricoli-e-Florovivaisti-2022-2025.pdf, sha256 49ae5803f2081985a0e1a10f64e9019e1b999e808da9d3681eaab24c3dee674c, PDF p. 84): 'OPERAI FLOROVIVAISTI ... Area 1 8,41 ... Area 2 7,71 ... Area 3 7,24'; 8.83 / 8.09 / 7.60 from 1 January 2025, Tabella n. 2 of the accordo of 27 October 2023 (https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-OPERAI-AGRICOLI-E-FLOROVIVAISTI-31-10-23.pdf, sha256 64e7b93cae86cb9a6cdf9c2af05eb36ed4760a77a0a9d64f0c4bc68c918fb6b1, PDF p. 6): 'MINIMI SALARIALI DI AREA ORARI ... OPERAI FLOROVIVAISTI ... Area 1 | 8,83 Area 2 | 8,09 Area 3 | 7,60', point 3: 'i predetti importi dei minimi salariali di area sono incrementati del 5 per cento a decorrere dal 1° gennaio 2025'. The 2026 table is the 2025 one raised by 5.1%, the 3.4% of June 2026 plus the 1.7% of January 2027 (8.83 x 1.051 = 9.28033).",
+          "transformation": "The annex prints floriculture hourly minima, not agricultural monthly minima / 169. The national minima apply from 1 June 2026 in every province, the earliest date art. 50 gives (maintainer decision of 2026-12-07, note CPL TIMING). Earlier periods, aligned with the agricultural monthly tables of the levels: 8.41 / 7.71 / 7.24 to 31 December 2024, Tabella n. 2 of the CCNL 23 May 2022 (https://www.flai.it/wp-content/uploads/2023/11/CCNL-Operai-Agricoli-e-Florovivaisti-2022-2025.pdf, sha256 49ae5803f2081985a0e1a10f64e9019e1b999e808da9d3681eaab24c3dee674c, PDF p. 84): 'OPERAI FLOROVIVAISTI ... Area 1 8,41 ... Area 2 7,71 ... Area 3 7,24'; 8.83 / 8.09 / 7.60 from 1 January 2025, Tabella n. 2 of the accordo of 27 October 2023 (https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-OPERAI-AGRICOLI-E-FLOROVIVAISTI-31-10-23.pdf, sha256 64e7b93cae86cb9a6cdf9c2af05eb36ed4760a77a0a9d64f0c4bc68c918fb6b1, PDF p. 6): 'MINIMI SALARIALI DI AREA ORARI ... OPERAI FLOROVIVAISTI ... Area 1 | 8,83 Area 2 | 8,09 Area 3 | 7,60', point 3: 'i predetti importi dei minimi salariali di area sono incrementati del 5 per cento a decorrere dal 1° gennaio 2025'. The 2026 table is the 2025 one raised by 5.1%, the 3.4% of June 2026 plus the 1.7% of January 2027 (8.83 x 1.051 = 9.28033).",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -2515,7 +2515,7 @@
               "section": "Art. 62 (Malattia ed infortunio operai florovivaisti)",
               "quote": "In caso di malattia, l'operaio, in aggiunta al trattamento di legge, avrà diritto, per un periodo massimo di 90 giornate in un anno, all' erogazione, da parte del datore di lavoro, di una indennità giornaliera, nella misura del 25 per cento del salario giornaliero contrattuale relativo al profilo professionale di appartenenza, in vigore al 1 ° febbraio dell'anno in corso. L'indennità sarà corrisposta dal giorno in cui si è verificata la malattia, se questa si protrae oltre il terzo giorno, e subordinatamente al riconoscimento della malattia stessa da parte dell'INPS."
             },
-            "transformation": "Permanent workers of the florovivaisti sub-sector receive an additional 25% of the stated contractual daily wage as of February 1 of each year, on all employed days of recognized illness lasting more than three days across a relapse chain, up to 90 paid days per calendar year. The wage is an episode fact because provincial contractual daily wages are not printed here; the caller supplies the wage prorated for part-time work per Art. 17(c) p. 10. Unknown recognition or wage leaves the supplement unpaid with an issue. Previously posted months need rerunning after a qualifying relapse; fixed-term entitlement remains a limitation. fixed_term_daily_share: art. 62 (CCNL 2022-2025, https://www.flai.it/wp-content/uploads/2023/11/CCNL-Operai-Agricoli-e-Florovivaisti-2022-2025.pdf, sha256 49ae5803f2081985a0e1a10f64e9019e1b999e808da9d3681eaab24c3dee674c, PDF p. 61; unchanged by the 2026 verbale): 'Qualora, invece, l'operaio a tempo determinato abbia effettuato presso la stessa azienda il periodo lavorativo sopra indicato, avrà diritto, nel caso di malattia od infortunio, rispettivamente riconosciuti dall'INPS e dall'INAIL, a partire dal trentunesimo giorno dalla data di assunzione e per la durata di quarantacinque giornate in un anno, alla medesima indennità giornaliera'. Reading: the thirty continuous days of work are the days since hiring of a continuous employment, so the share starts on day 31 of the employment; the 45 days are counted per calendar year as the 90 of the permanent workers.",
+            "transformation": "Permanent workers of the florovivaisti sub-sector receive an additional 25% of the stated contractual daily wage as of February 1 of each year, on all employed days of recognized illness lasting more than three days across a relapse chain, up to 90 paid days per calendar year. The wage is an episode fact because provincial contractual daily wages are not printed here; the caller supplies the wage prorated for part-time work per Art. 17(c) p. 10. Unknown recognition or wage leaves the supplement unpaid with an issue. Previously posted months need rerunning after a qualifying relapse; the fixed-term entitlement is fixed_term_daily_share: art. 62 (CCNL 2022-2025, https://www.flai.it/wp-content/uploads/2023/11/CCNL-Operai-Agricoli-e-Florovivaisti-2022-2025.pdf, sha256 49ae5803f2081985a0e1a10f64e9019e1b999e808da9d3681eaab24c3dee674c, PDF p. 61; unchanged by the 2026 verbale): 'Qualora, invece, l'operaio a tempo determinato abbia effettuato presso la stessa azienda il periodo lavorativo sopra indicato, avrà diritto, nel caso di malattia od infortunio, rispettivamente riconosciuti dall'INPS e dall'INAIL, a partire dal trentunesimo giorno dalla data di assunzione e per la durata di quarantacinque giornate in un anno, alla medesima indennità giornaliera'. Reading: the thirty continuous days of work are the days since hiring of a continuous employment, so the share starts on day 31 of the employment; the 45 days are counted per calendar year as the 90 of the permanent workers.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -3320,6 +3320,38 @@
           "parameters.health_funds",
           "work_rules.time_supplements.supplement_bands",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-10-ai-operai-agricoli-florovivaisti-stale-notes",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed.",
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes.1.text",
+          "work_rules.subsector_rules.florovivaisti.hourly_minimum_provenance.transformation",
+          "work_rules.subsector_rules.florovivaisti.sickness_rules.provenance.transformation"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2023/11/CCNL-Operai-Agricoli-e-Florovivaisti-2022-2025.pdf",
+            "sha256": "49ae5803f2081985a0e1a10f64e9019e1b999e808da9d3681eaab24c3dee674c"
+          },
+          {
+            "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-OPERAI-AGRICOLI-E-FLOROVIVAISTI-31-10-23.pdf",
+            "sha256": "64e7b93cae86cb9a6cdf9c2af05eb36ed4760a77a0a9d64f0c4bc68c918fb6b1"
+          },
+          {
+            "url": "https://www.confagricolturaragusa.it/rinnovo-del-ccnl-per-gli-operai-agricoli-e-florovivaisti-2026-2029/verbale-di-accordo-ccnl-operai-agricoli-e-florovivaisti-28-maggio-2026/",
+            "sha256": "487f3412d7fdb68c80b4d7e5cff223888c34ce51fc109b6a9ebdecda689dd6fa"
+          }
+        ],
+        "findings": [
+          "Two texts pointed to the cpl_minimi_timing limitation, resolved on 2026-12-07: the national floor applies from 1 June 2026 everywhere.",
+          "The florovivaisti sickness transformation called the fixed-term entitlement a limitation; fixed_term_daily_share holds it."
         ]
       }
     ],
