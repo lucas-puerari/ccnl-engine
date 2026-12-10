@@ -9,6 +9,10 @@ Level PRIMA_FASCIA (middle of the level list), regular run of September
 2026, full-time permanent employment, 50 employees, worker resident in Milan
 (region IT-25, municipality F205), seniority recognised from 1 September
 2026.
+
+The employer's INAIL position is not stated: no rate is inferred from the
+CCNL. Employer cost remains incomplete until the employer supplies its rate
+or documents that no premium is owed.
 """
 
 from datetime import date
@@ -61,6 +65,8 @@ print(f"Net:           {result.period_net} EUR")
 print(f"Payable:       {result.is_payable}")
 print(f"Net payable:   {result.is_net_pay_payable}")
 print(f"Cost complete: {result.is_employer_cost_complete}")
+if any(b.detail == "inail_rate" for b in result.blockers):
+    print("INAIL: position unstated; supply the actual rate or documented exemption")
 print(f"Readiness:     {readiness}")
 print(f"Blockers:      {blockers}")
 print(f"Issues:        {issues}")

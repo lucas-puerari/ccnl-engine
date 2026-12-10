@@ -98,9 +98,8 @@ class CompetenceYearPlan:
             has no :attr:`calendar_override`.
         payment_dates: Payment date per run, keyed like :attr:`periods`:
             ``{12: date(2027, 1, 13)}`` pays the December salary on 13
-            January 2027; an employer that pays in arrears names every
-            month.  A date before the first day of the run month is
-            rejected.
+            January 2027. Dates cannot precede their run month, and the
+            whole plan must preserve competence order (ties use run order).
         employment_changes: Changes of level, weekly hours or category
             during :attr:`year`, one a month in date order (a list is
             accepted), from the first day, or any day for a promotion: its

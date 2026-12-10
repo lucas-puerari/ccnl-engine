@@ -54,10 +54,11 @@ class TaxYearPlan:
             tax year, imported balances, or a state of :attr:`tax_year` that
             already closed some of the payments; those are not computed
             again (resume after a retry).
-        current_year: Income of :attr:`tax_year` beyond this employment and
-            the INPS base of the other employments, read by every payment in
-            place of the ``current_year`` of the competence years.  ``None``
-            keeps theirs.
+        current_year: Cash-year income beyond this employment for tax
+            calculations. Its INPS base applies to payments of the same
+            competence year; payments of an earlier competence year retain
+            that year's declaration in its ``CompetenceYearPlan.current_year``.
+            ``None`` keeps the competence plans' tax declarations.
 
     Raises:
         InvalidInputError: When a field is not of its type, there is no

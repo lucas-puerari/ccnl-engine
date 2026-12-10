@@ -16,10 +16,8 @@ from ccnl_engine.sickness.comporto.models import HospitalComportoRule
 from ccnl_engine.sickness.cumulation.rules import CumulativeTreatment, SicknessWorker
 from ccnl_engine.sickness.integration.band.models import SicknessSeniorityBand
 from ccnl_engine.sickness.integration.condition.models import SeriousIllnessRule
-from ccnl_engine.sickness.integration.models import (
-    SicknessCumulation,
-    SicknessRules,
-)
+from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
+from ccnl_engine.sickness.integration.models import SicknessRules
 from ccnl_engine.sickness.models import SicknessEpisode
 
 _ONE = Decimal(1)

@@ -23,6 +23,7 @@ from ccnl_engine.sickness.cumulation.rules import (
     SicknessWorker,
 )
 from ccnl_engine.sickness.cumulation.year.rules import YearTreatment
+from ccnl_engine.sickness.day.episode_extension import full_from_first_day
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -169,7 +170,14 @@ class SickPayRules:
         Returns:
             A function of the relapse-chain index and the date of a day.
         """
-        treatment = self._with_holidays(self._treatment(episode, history))
+        base_treatment = self._treatment(episode, history)
+
+        def with_episode_length(index: int, day: date) -> CcnlDay:
+            return full_from_first_day(
+                self.ccnl, episode, index, base_treatment(index, day)
+            )
+
+        treatment = self._with_holidays(with_episode_length)
         length = (episode.ended_on - episode.started_on).days
         unpaid_from = _unpaid_carenza_from(self.ccnl, length)
         if unpaid_from is None:

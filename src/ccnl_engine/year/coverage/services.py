@@ -5,10 +5,15 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from ccnl_engine.agreement.validity.rules import rule_scope
+from ccnl_engine.balance.models import PeriodState
+from ccnl_engine.compensation.change.rules import month_change
 from ccnl_engine.errors import MissingRuleError, UnknownLevelError
+from ccnl_engine.year.competence.run.services import run_request
 from ccnl_engine.year.coverage.models import UncoveredRun
 
 if TYPE_CHECKING:
+    from datetime import date
+
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.year.payment.services import PlannedPayment
 
@@ -19,10 +24,7 @@ _FEATURE = "base_salary"
 
 def split_covered(
     ccnl: CCNL,
-    level_code: str,
     payments: tuple[PlannedPayment, ...],
-    *,
-    seniority_stated: bool = False,
 ) -> tuple[tuple[PlannedPayment, ...], tuple[UncoveredRun, ...]]:
     """Return the payments whose pay tables are in force, and the others.
 
@@ -38,24 +40,33 @@ def split_covered(
     Returns:
         The payments to compute, in their order, and the runs set aside.
 
-    Raises:
-        UnknownLevelError: When the CCNL has no level ``level_code``.
+    An unknown level raises :class:`~ccnl_engine.errors.UnknownLevelError`.
     """
-    try:
-        level = ccnl.level_by_code(level_code)
-    except ValueError:
-        raise UnknownLevelError(level_code, ccnl.meta.ccnl_id) from None
-    series = [(_FEATURE, level.base_salary)]
-    seniority = ccnl.parameters.seniority_increments.amount_by_level.get(level_code)
-    if seniority_stated and seniority is not None:
-        series.append(("seniority", seniority))
     covered: list[PlannedPayment] = []
     uncovered: list[UncoveredRun] = []
     for planned in payments:
+        request = run_request(
+            planned.plan,
+            planned.year_plan,
+            planned.run,
+            planned.payment,
+            PeriodState.zero(),
+            None,
+        )
+        change = month_change(request, ccnl, planned.payment.run_id.kind)
+        codes = (
+            (request.level_code,)
+            if change is None
+            else (change.from_level, request.level_code)
+        )
         try:
-            for feature, values in series:
-                with rule_scope(ruleset=ccnl.meta.ccnl_id, feature=feature):
-                    values.value_at(planned.payment.competence)
+            for code in codes:
+                _check_level(
+                    ccnl,
+                    code,
+                    request.seniority is not None,
+                    planned.payment.competence,
+                )
         except MissingRuleError as error:
             uncovered.append(UncoveredRun.of(planned.payment, error))
         else:
@@ -63,3 +74,22 @@ def split_covered(
     if not covered:
         raise uncovered[0].error
     return tuple(covered), tuple(uncovered)
+
+
+def _check_level(ccnl: CCNL, code: str, seniority_stated: bool, day: date) -> None:
+    """Check the same level and seniority series used by the payslip.
+
+    Raises:
+        UnknownLevelError: When the level is absent.
+    """
+    try:
+        level = ccnl.level_by_code(code)
+    except ValueError:
+        raise UnknownLevelError(code, ccnl.meta.ccnl_id) from None
+    series = [(_FEATURE, level.base_salary)]
+    seniority = ccnl.parameters.seniority_increments.amount_by_level.get(code)
+    if seniority_stated and seniority is not None:
+        series.append(("seniority", seniority))
+    for feature, values in series:
+        with rule_scope(ruleset=ccnl.meta.ccnl_id, feature=feature):
+            values.value_at(day)
