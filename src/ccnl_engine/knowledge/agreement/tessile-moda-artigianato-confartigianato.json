@@ -539,6 +539,34 @@
           "work_rules.time_supplements.overtime_bands",
           "work_rules.sickness_rules"
         ]
+      },
+      {
+        "id": "2026-12-10-ai-tessile-moda-artigianato-confartigianato-overtime-subsectors",
+        "date": "2026-12-10",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The overtime rates of the chimica, vetro and ceramica sub-sectors against art. 43 of the signed text.",
+        "independence": "same_process",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+            "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+          },
+          {
+            "url": "https://www.cna.it/wp-content/uploads/2021/01/CCNL-Area-Tessile-Moda-Chimica-Ceramica.pdf",
+            "sha256": "27240326b23f4e0ca597de9bb3029e83bf057d8ed3ef1183090c76bcbd712800"
+          }
+        ],
+        "findings": [
+          "The overtime bands named no sub-sector, so the chimica, vetro and ceramica sub-sectors took the Tessile/Moda rates (30% and 35% past the fourth hour, 50% night, holiday and night holiday).",
+          "Art. 43, Settore Chimica, Gomma-Plastica, Vetro (PDF pp. 77-78, read on the page images): daytime overtime 25%, night overtime 65%, holiday or Sunday overtime 60%, night holiday overtime 70%, which also takes Sunday night overtime (row 4 pays Sunday with holiday overtime; worker-favourable criterion of 2026-12-06); every hour past 40 a week is overtime. Added as bands of the sub-sectors chimica and vetro.",
+          "Art. 43, Settore Ceramica, Terracotta, Gres e Decorazione di Piastrelle (PDF p. 78): daytime overtime 24%, night overtime 45%, holiday overtime (past the eighth hour) 45%; no night holiday row, set to 45% by the non-cumulation clause (the higher of 45% and 45%); Sunday overtime 45% by the worker-favourable criterion of 2026-12-06. The figures 25/65/60/70 belong to chimica and vetro only.",
+          "Both sub-sectors pay one daytime rate past 40 hours: a band at the 44-hour threshold with the same rate replaces the 35% tier of Tessile/Moda. A run that states no sub-sector is priced with Tessile/Moda, as before. The 2017 text (CNA, art. 43, PDF pp. 69-70) prints the same two tables."
+        ],
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ]
       }
     ]
   },
@@ -9714,7 +9742,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
     "verification_status": "unverified",
-    "source_hash": "4a06c1bcab002187c64630ea136249067da6569b7122fbd0d005e2fa87b3c31a",
+    "source_hash": "1018eb5900e478db654bbfd7415354d42fc001cbe187c36a51f30723e5bb5329",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9941,6 +9969,533 @@
               "verified_at": "2026-12-10T18:49:33Z",
               "verification_status": "verified",
               "review_id": "2026-12-10-ai-tessile-moda-artigianato-confartigianato-overtime-rates"
+            }
+          }
+        },
+        {
+          "code": "OT_DIURNO_CHIMICA_VETRO",
+          "description": "Straordinario diurno, settore Chimica, Gomma-Plastica, Vetro",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-09-07",
+                "value": "0.25",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "subsectors": [
+            "chimica",
+            "vetro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-2024",
+                "title": "CCNL Area Tessile-Moda-Chimica-Ceramica artigianato, stesura definitiva del 16 luglio 2024",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "77-78",
+              "section": "Art. 43 Lavoro straordinario, festivo e notturno - Settore Chimica, Gomma-Plastica, Vetro",
+              "quote": "Settore Chimica, Gomma-Plastica, Vetro Ferme restando le disposizioni di legge, verranno considerate come ore di lavoro straordinario tutte le ore lavorate al di sopra delle 40 ore settimanali. [...] 1) lavoro straordinario diurno 25% 2) lavoro straordinario notturno (compreso e non compreso in turni avvicendati) 65% 3) lavoro compiuto nei giorni festivi 40% 4) lavoro straordinario festivo o domenicale 60% [...] 8) lavoro straordinario festivo notturno 70% [...] Le percentuali di maggiorazione sopra dette non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+            },
+            "transformation": "Daytime overtime of the chimica and vetro sub-sectors: 25% (row 1), in place of the 30% of Tessile/Moda. The same table is in the 2017 text (CNA, sha256 27240326, art. 43, PDF pp. 69-70). Page read on the page image (scanned text).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-10T20:05:58Z",
+              "effective_from": "2022-09-07",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-10T20:05:58Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-10-ai-tessile-moda-artigianato-confartigianato-overtime-subsectors"
+            }
+          }
+        },
+        {
+          "code": "OT_DIURNO_EXTRA_CHIMICA_VETRO",
+          "description": "Straordinario diurno oltre la 44a ora settimanale, settore Chimica, Gomma-Plastica, Vetro",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-09-07",
+                "value": "0.25",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "hour_threshold_per_week": 44,
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "subsectors": [
+            "chimica",
+            "vetro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-2024",
+                "title": "CCNL Area Tessile-Moda-Chimica-Ceramica artigianato, stesura definitiva del 16 luglio 2024",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "77-78",
+              "section": "Art. 43 Lavoro straordinario, festivo e notturno - Settore Chimica, Gomma-Plastica, Vetro",
+              "quote": "Settore Chimica, Gomma-Plastica, Vetro Ferme restando le disposizioni di legge, verranno considerate come ore di lavoro straordinario tutte le ore lavorate al di sopra delle 40 ore settimanali. [...] 1) lavoro straordinario diurno 25% 2) lavoro straordinario notturno (compreso e non compreso in turni avvicendati) 65% 3) lavoro compiuto nei giorni festivi 40% 4) lavoro straordinario festivo o domenicale 60% [...] 8) lavoro straordinario festivo notturno 70% [...] Le percentuali di maggiorazione sopra dette non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+            },
+            "transformation": "Daytime overtime past the 44th weekly hour of the chimica and vetro sub-sectors: 25% (row 1). The sub-sector pays every hour past 40 a week at one rate: this band at the threshold of the Tessile/Moda tier (44 hours) holds the same rate, so the 35% of the hours past the fourth of Tessile/Moda does not reach it. The same table is in the 2017 text (CNA, sha256 27240326, art. 43, PDF pp. 69-70). Page read on the page image (scanned text).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-10T20:05:58Z",
+              "effective_from": "2022-09-07",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-10T20:05:58Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-10-ai-tessile-moda-artigianato-confartigianato-overtime-subsectors"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_CHIMICA_VETRO",
+          "description": "Straordinario notturno, settore Chimica, Gomma-Plastica, Vetro",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-09-07",
+                "value": "0.65",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "subsectors": [
+            "chimica",
+            "vetro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-2024",
+                "title": "CCNL Area Tessile-Moda-Chimica-Ceramica artigianato, stesura definitiva del 16 luglio 2024",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "77-78",
+              "section": "Art. 43 Lavoro straordinario, festivo e notturno - Settore Chimica, Gomma-Plastica, Vetro",
+              "quote": "Settore Chimica, Gomma-Plastica, Vetro Ferme restando le disposizioni di legge, verranno considerate come ore di lavoro straordinario tutte le ore lavorate al di sopra delle 40 ore settimanali. [...] 1) lavoro straordinario diurno 25% 2) lavoro straordinario notturno (compreso e non compreso in turni avvicendati) 65% 3) lavoro compiuto nei giorni festivi 40% 4) lavoro straordinario festivo o domenicale 60% [...] 8) lavoro straordinario festivo notturno 70% [...] Le percentuali di maggiorazione sopra dette non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+            },
+            "transformation": "Night overtime (22-6) of the chimica and vetro sub-sectors, in rotating shifts or not: 65% (row 2). The rates do not cumulate: the 30% of ordinary night work (row 6) is absorbed. The same table is in the 2017 text (CNA, sha256 27240326, art. 43, PDF pp. 69-70). Page read on the page image (scanned text).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-10T20:05:58Z",
+              "effective_from": "2022-09-07",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-10T20:05:58Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-10-ai-tessile-moda-artigianato-confartigianato-overtime-subsectors"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_CHIMICA_VETRO",
+          "description": "Straordinario festivo o domenicale, settore Chimica, Gomma-Plastica, Vetro",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-09-07",
+                "value": "0.60",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday",
+            "sunday"
+          ],
+          "subsectors": [
+            "chimica",
+            "vetro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-2024",
+                "title": "CCNL Area Tessile-Moda-Chimica-Ceramica artigianato, stesura definitiva del 16 luglio 2024",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "77-78",
+              "section": "Art. 43 Lavoro straordinario, festivo e notturno - Settore Chimica, Gomma-Plastica, Vetro",
+              "quote": "Settore Chimica, Gomma-Plastica, Vetro Ferme restando le disposizioni di legge, verranno considerate come ore di lavoro straordinario tutte le ore lavorate al di sopra delle 40 ore settimanali. [...] 1) lavoro straordinario diurno 25% 2) lavoro straordinario notturno (compreso e non compreso in turni avvicendati) 65% 3) lavoro compiuto nei giorni festivi 40% 4) lavoro straordinario festivo o domenicale 60% [...] 8) lavoro straordinario festivo notturno 70% [...] Le percentuali di maggiorazione sopra dette non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+            },
+            "transformation": "Holiday or Sunday overtime of the chimica and vetro sub-sectors: 60% (row 4, 'festivo o domenicale'); the 40% of row 3 is ordinary holiday work. The same table is in the 2017 text (CNA, sha256 27240326, art. 43, PDF pp. 69-70). Page read on the page image (scanned text).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-10T20:05:58Z",
+              "effective_from": "2022-09-07",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-10T20:05:58Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-10-ai-tessile-moda-artigianato-confartigianato-overtime-subsectors"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO_CHIMICA_VETRO",
+          "description": "Straordinario festivo notturno, settore Chimica, Gomma-Plastica, Vetro",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-09-07",
+                "value": "0.70",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "subsectors": [
+            "chimica",
+            "vetro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-2024",
+                "title": "CCNL Area Tessile-Moda-Chimica-Ceramica artigianato, stesura definitiva del 16 luglio 2024",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "77-78",
+              "section": "Art. 43 Lavoro straordinario, festivo e notturno - Settore Chimica, Gomma-Plastica, Vetro",
+              "quote": "Settore Chimica, Gomma-Plastica, Vetro Ferme restando le disposizioni di legge, verranno considerate come ore di lavoro straordinario tutte le ore lavorate al di sopra delle 40 ore settimanali. [...] 1) lavoro straordinario diurno 25% 2) lavoro straordinario notturno (compreso e non compreso in turni avvicendati) 65% 3) lavoro compiuto nei giorni festivi 40% 4) lavoro straordinario festivo o domenicale 60% [...] 8) lavoro straordinario festivo notturno 70% [...] Le percentuali di maggiorazione sopra dette non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+            },
+            "transformation": "Night overtime on a holiday of the chimica and vetro sub-sectors: 70% (row 8, PDF p. 78). The same table is in the 2017 text (CNA, sha256 27240326, art. 43, PDF pp. 69-70). Page read on the page image (scanned text).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-10T20:05:58Z",
+              "effective_from": "2022-09-07",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-10T20:05:58Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-10-ai-tessile-moda-artigianato-confartigianato-overtime-subsectors"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_DOMENICALE_CHIMICA_VETRO",
+          "description": "Straordinario domenicale notturno, settore Chimica, Gomma-Plastica, Vetro",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-09-07",
+                "value": "0.70",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_sunday"
+          ],
+          "subsectors": [
+            "chimica",
+            "vetro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-2024",
+                "title": "CCNL Area Tessile-Moda-Chimica-Ceramica artigianato, stesura definitiva del 16 luglio 2024",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "77-78",
+              "section": "Art. 43 Lavoro straordinario, festivo e notturno - Settore Chimica, Gomma-Plastica, Vetro",
+              "quote": "Settore Chimica, Gomma-Plastica, Vetro Ferme restando le disposizioni di legge, verranno considerate come ore di lavoro straordinario tutte le ore lavorate al di sopra delle 40 ore settimanali. [...] 1) lavoro straordinario diurno 25% 2) lavoro straordinario notturno (compreso e non compreso in turni avvicendati) 65% 3) lavoro compiuto nei giorni festivi 40% 4) lavoro straordinario festivo o domenicale 60% [...] 8) lavoro straordinario festivo notturno 70% [...] Le percentuali di maggiorazione sopra dette non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+            },
+            "transformation": "Night overtime on a Sunday that is not a holiday, chimica and vetro sub-sectors: 70% (row 8, 'lavoro straordinario festivo notturno'). Row 4 pays Sunday overtime with holiday overtime ('festivo o domenicale'), so a Sunday night takes the holiday night rate rather than the 65% of night overtime (row 2): maintainer decision of 2026-12-06 (general criterion: worker-favourable reading). The same table is in the 2017 text (CNA, sha256 27240326, art. 43, PDF pp. 69-70). Page read on the page image (scanned text).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-10T20:05:58Z",
+              "effective_from": "2022-09-07",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-10T20:05:58Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-10-ai-tessile-moda-artigianato-confartigianato-overtime-subsectors"
+            }
+          }
+        },
+        {
+          "code": "OT_DIURNO_CERAMICA",
+          "description": "Straordinario diurno, settore Ceramica, Terracotta, Gres e Decorazione di Piastrelle",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-09-07",
+                "value": "0.24",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "subsectors": [
+            "ceramica"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-2024",
+                "title": "CCNL Area Tessile-Moda-Chimica-Ceramica artigianato, stesura definitiva del 16 luglio 2024",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "78",
+              "section": "Art. 43 Lavoro straordinario, festivo e notturno - Settore Ceramica, Terracotta, Gres e Decorazione di Piastrelle",
+              "quote": "Settore Ceramica, Terracotta, Gres e Decorazione di Piastrelle Verranno considerate come ore di lavoro straordinario tutte le ore lavorate al di sopra delle 40 ore settimanali. [...] 1) lavoro straordinario diurno 24% 2) lavoro straordinario notturno dalle ore 22 alle 6 45% 3) lavoro straordinario festivo (oltre le 8 ore) 45% [...] 6) lavoro festivo 35% [...] Le percentuali di maggiorazione sopra dette non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+            },
+            "transformation": "Daytime overtime of the ceramica sub-sector: 24% (row 1), in place of the 30% of Tessile/Moda. The same table is in the 2017 text (CNA, sha256 27240326, art. 43, PDF pp. 69-70). Page read on the page image (scanned text).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-10T20:05:58Z",
+              "effective_from": "2022-09-07",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-10T20:05:58Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-10-ai-tessile-moda-artigianato-confartigianato-overtime-subsectors"
+            }
+          }
+        },
+        {
+          "code": "OT_DIURNO_EXTRA_CERAMICA",
+          "description": "Straordinario diurno oltre la 44a ora settimanale, settore Ceramica",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-09-07",
+                "value": "0.24",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "hour_threshold_per_week": 44,
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "subsectors": [
+            "ceramica"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-2024",
+                "title": "CCNL Area Tessile-Moda-Chimica-Ceramica artigianato, stesura definitiva del 16 luglio 2024",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "78",
+              "section": "Art. 43 Lavoro straordinario, festivo e notturno - Settore Ceramica, Terracotta, Gres e Decorazione di Piastrelle",
+              "quote": "Settore Ceramica, Terracotta, Gres e Decorazione di Piastrelle Verranno considerate come ore di lavoro straordinario tutte le ore lavorate al di sopra delle 40 ore settimanali. [...] 1) lavoro straordinario diurno 24% 2) lavoro straordinario notturno dalle ore 22 alle 6 45% 3) lavoro straordinario festivo (oltre le 8 ore) 45% [...] 6) lavoro festivo 35% [...] Le percentuali di maggiorazione sopra dette non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+            },
+            "transformation": "Daytime overtime past the 44th weekly hour of the ceramica sub-sector: 24% (row 1). The sub-sector pays every hour past 40 a week at one rate: this band at the threshold of the Tessile/Moda tier (44 hours) holds the same rate, so the 35% of the hours past the fourth of Tessile/Moda does not reach it. The same table is in the 2017 text (CNA, sha256 27240326, art. 43, PDF pp. 69-70). Page read on the page image (scanned text).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-10T20:05:58Z",
+              "effective_from": "2022-09-07",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-10T20:05:58Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-10-ai-tessile-moda-artigianato-confartigianato-overtime-subsectors"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_CERAMICA",
+          "description": "Straordinario notturno, settore Ceramica, Terracotta, Gres e Decorazione di Piastrelle",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-09-07",
+                "value": "0.45",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "subsectors": [
+            "ceramica"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-2024",
+                "title": "CCNL Area Tessile-Moda-Chimica-Ceramica artigianato, stesura definitiva del 16 luglio 2024",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "78",
+              "section": "Art. 43 Lavoro straordinario, festivo e notturno - Settore Ceramica, Terracotta, Gres e Decorazione di Piastrelle",
+              "quote": "Settore Ceramica, Terracotta, Gres e Decorazione di Piastrelle Verranno considerate come ore di lavoro straordinario tutte le ore lavorate al di sopra delle 40 ore settimanali. [...] 1) lavoro straordinario diurno 24% 2) lavoro straordinario notturno dalle ore 22 alle 6 45% 3) lavoro straordinario festivo (oltre le 8 ore) 45% [...] 6) lavoro festivo 35% [...] Le percentuali di maggiorazione sopra dette non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+            },
+            "transformation": "Night overtime (22-6) of the ceramica sub-sector: 45% (row 2), in place of the 50% of Tessile/Moda. The same table is in the 2017 text (CNA, sha256 27240326, art. 43, PDF pp. 69-70). Page read on the page image (scanned text).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-10T20:05:58Z",
+              "effective_from": "2022-09-07",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-10T20:05:58Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-10-ai-tessile-moda-artigianato-confartigianato-overtime-subsectors"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_CERAMICA",
+          "description": "Straordinario festivo e domenicale, settore Ceramica",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-09-07",
+                "value": "0.45",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday",
+            "sunday"
+          ],
+          "subsectors": [
+            "ceramica"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-2024",
+                "title": "CCNL Area Tessile-Moda-Chimica-Ceramica artigianato, stesura definitiva del 16 luglio 2024",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "78",
+              "section": "Art. 43 Lavoro straordinario, festivo e notturno - Settore Ceramica, Terracotta, Gres e Decorazione di Piastrelle",
+              "quote": "Settore Ceramica, Terracotta, Gres e Decorazione di Piastrelle Verranno considerate come ore di lavoro straordinario tutte le ore lavorate al di sopra delle 40 ore settimanali. [...] 1) lavoro straordinario diurno 24% 2) lavoro straordinario notturno dalle ore 22 alle 6 45% 3) lavoro straordinario festivo (oltre le 8 ore) 45% [...] 6) lavoro festivo 35% [...] Le percentuali di maggiorazione sopra dette non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+            },
+            "transformation": "Holiday overtime of the ceramica sub-sector: 45% (row 3, 'lavoro straordinario festivo (oltre le 8 ore)': on a holiday the hours past the eighth are overtime, the first eight take the 35% of row 6 as ordinary holiday work). The ceramica section does not say whether Sundays are festivi; Sunday overtime takes this band. Maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): the Tessile/Moda part of the same article counts the 'giornate domenicali' as festive and the ceramica table pays Sunday work apart (rows 7-8), so Sunday overtime is paid 45%, not the 24% of weekday overtime. The same table is in the 2017 text (CNA, sha256 27240326, art. 43, PDF pp. 69-70). Page read on the page image (scanned text).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-10T20:05:58Z",
+              "effective_from": "2022-09-07",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-10T20:05:58Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-10-ai-tessile-moda-artigianato-confartigianato-overtime-subsectors"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO_CERAMICA",
+          "description": "Straordinario notturno festivo, settore Ceramica",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-09-07",
+                "value": "0.45",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "subsectors": [
+            "ceramica"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-2024",
+                "title": "CCNL Area Tessile-Moda-Chimica-Ceramica artigianato, stesura definitiva del 16 luglio 2024",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "78",
+              "section": "Art. 43 Lavoro straordinario, festivo e notturno - Settore Ceramica, Terracotta, Gres e Decorazione di Piastrelle",
+              "quote": "Settore Ceramica, Terracotta, Gres e Decorazione di Piastrelle Verranno considerate come ore di lavoro straordinario tutte le ore lavorate al di sopra delle 40 ore settimanali. [...] 1) lavoro straordinario diurno 24% 2) lavoro straordinario notturno dalle ore 22 alle 6 45% 3) lavoro straordinario festivo (oltre le 8 ore) 45% [...] 6) lavoro festivo 35% [...] Le percentuali di maggiorazione sopra dette non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+            },
+            "transformation": "Night overtime on a holiday of the ceramica sub-sector: the table prints no row for it, and its rates 'non sono cumulabili, intendendosi che la maggiore assorbe la minore': the higher of night overtime (45%) and holiday overtime (45%), 45%. Without this band the sub-sector took the 50% of Tessile/Moda. The same table is in the 2017 text (CNA, sha256 27240326, art. 43, PDF pp. 69-70). Page read on the page image (scanned text).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-10T20:05:58Z",
+              "effective_from": "2022-09-07",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-10T20:05:58Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-10-ai-tessile-moda-artigianato-confartigianato-overtime-subsectors"
             }
           }
         }

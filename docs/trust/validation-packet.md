@@ -24,14 +24,19 @@ one. Packets live in
 The inputs also state the facts a payable case needs beyond the payslip:
 `family_composition` (`none`), `employment_sector`, `contractual_funds`,
 `provincial_pay_element`, `tfr_fund` (fund, revaluations and advances at
-31 December of the year before), the seniority, and `opening`
+31 December of the year before), the seniority, and optional `inail_rate`
+(a non-negative decimal string in per mille from the employer's INAIL position,
+or `"not_applicable"` only when no premium is owed), and `opening`
 (`zero_balances_at_january`: the tax year opens with imported balances that
 carry nothing from the year before, and the months before the run are
 computed on the same facts). A packet then blocks only on what the engine
-does not compute yet and on the INAIL rate of the employer's position, which
-the packet inputs have no key for yet: none of the 42 pilot packets is
-payable, and 14 block on that rate alone (`missing_fact` `inail_rate`, on the
-employer cost only).
+does not compute yet and on the INAIL position where its source does not
+supply one. The 42 synthetic pilot packets have no source for an employer's
+INAIL rate or exemption, so none states `inail_rate`: all 42 remain
+non-payable; 14 block on that fact alone (`missing_fact` `inail_rate`, on the
+employer cost only). An INPS contribution total that excludes INAIL is not
+proof of exemption. A provider must supply the actual employer position before
+those packets can be used to validate a complete employer cost.
 
 ## Each output on its own
 
