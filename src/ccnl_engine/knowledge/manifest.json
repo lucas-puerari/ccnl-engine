@@ -745,7 +745,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/edilizia-ance-impiegati",
       "ruleset_version": "2026.2",
-      "source_hash": "6b02f823c5816344ee0c304a19dcb2f5a6a432bea7fffabc31cacf87281a5ce0",
+      "source_hash": "dbd4d24813c383b04217a1e8a68161375291ac56c661165136e2537aab9d019b",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/edilizia-ance-impiegati.json.gz"
@@ -762,7 +762,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/edilizia-ance",
       "ruleset_version": "2026.2",
-      "source_hash": "ba27b650add003b3e40480b4dc4ea32e6bcc47555e96e1de493edbba7641c459",
+      "source_hash": "863cf64ba89f0e83ea650826d5b1cc38c40d70b183137aca6ffede5ae29545c4",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/edilizia-ance.json.gz"
