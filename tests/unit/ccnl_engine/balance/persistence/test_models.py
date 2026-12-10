@@ -92,7 +92,7 @@ def test_a_stored_state_chains_its_migrations_up_to_the_current_schema() -> None
     )
 
     assert StoredState(PeriodState.zero(), _ENGINE, chain).migrations == chain
-    assert StoredState(PeriodState.zero(), _ENGINE).migrations == ()
+    assert StoredState(PeriodState.zero(), _ENGINE, ()).migrations == ()
 
 
 @pytest.mark.parametrize(

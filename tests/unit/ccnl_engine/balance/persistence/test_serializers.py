@@ -31,7 +31,7 @@ _MIGRATED = (SchemaMigration(_CURRENT - 1, _CURRENT, "0.5.1"),)
 
 def _text(**changes: object) -> str:
     payload = json.loads(
-        stored_state_to_json(StoredState(PeriodState.zero(), _PRODUCER))
+        stored_state_to_json(StoredState(PeriodState.zero(), _PRODUCER, ()))
     )
     payload.update(changes)
     return json.dumps({k: v for k, v in payload.items() if v is not _DROP})
@@ -43,8 +43,8 @@ _DROP = object()
 @pytest.mark.parametrize(
     "stored",
     [
-        pytest.param(StoredState(PeriodState.zero(), _PRODUCER), id="engine"),
-        pytest.param(StoredState(PeriodState.zero(), _IMPORTED), id="imported"),
+        pytest.param(StoredState(PeriodState.zero(), _PRODUCER, ()), id="engine"),
+        pytest.param(StoredState(PeriodState.zero(), _IMPORTED, ()), id="imported"),
         pytest.param(
             StoredState(PeriodState.zero(), _PRODUCER, _MIGRATED), id="migrated"
         ),

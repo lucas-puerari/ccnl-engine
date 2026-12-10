@@ -139,7 +139,7 @@ class StoredState:
 
     state: PeriodState
     producer: StateProducer
-    migrations: tuple[SchemaMigration, ...] = ()
+    migrations: tuple[SchemaMigration, ...]
 
     def __post_init__(self) -> None:
         """Validate the types and the chain of migrations.

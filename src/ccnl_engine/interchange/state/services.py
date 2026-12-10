@@ -55,7 +55,7 @@ def stored_closing_state(result: PeriodResult | PaymentsResult) -> StoredState:
         )
         raise InvalidInputError(msg, field="result.bundle_version", feature=_FEATURE)
     producer = StateProducer(StateOrigin.ENGINE, engine_version, result.bundle_version)
-    return StoredState(result.closing_state, producer)
+    return StoredState(result.closing_state, producer, ())
 
 
 def stored_imported_state(state: PeriodState) -> StoredState:
@@ -78,4 +78,4 @@ def stored_imported_state(state: PeriodState) -> StoredState:
     """
     require_instance(state, PeriodState, "state", feature=_FEATURE)
     producer = StateProducer(StateOrigin.OPENING_BALANCES, engine_version, None)
-    return StoredState(state, producer)
+    return StoredState(state, producer, ())
