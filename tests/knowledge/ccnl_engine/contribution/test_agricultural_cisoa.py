@@ -13,9 +13,8 @@ circ. 1/2023 pp. 3, 5).  A bundle read in another INPS sector owes neither.
 * Sistemazioni idraulico-forestali: agricoltura by default (manual PDF
   p. 47, CSC 50102), edilizia when the employer states it (CSC 11303 of
   42.91.00, p. 159).
-* Consorzi di bonifica: recorded deviation.  INPS circ. 104/2023 gives them
-  CSC 20201 with FIS and CIGS and no CISOA; no sector file holds that set,
-  so the bundle still reads the agricoltura and these tests pin it.
+* Consorzi di bonifica: CSC 20201 reads the economic-public-entity sector,
+  not the agricultural CISOA (tested separately).
 """
 
 from __future__ import annotations
@@ -51,7 +50,6 @@ _AGRICULTURAL = (
     "consorzi-agrari-assocap",
     "sistemazioni-idraulico-forestali-operai",
     "sistemazioni-idraulico-forestali-impiegati",
-    "consorzi-di-bonifica-snebi",
 )
 _FORESTALI = (
     "sistemazioni-idraulico-forestali-operai",
@@ -121,11 +119,10 @@ def test_forestali_reject_the_artigianato(slug: str) -> None:
     [
         "organizzazioni-allevatori-aia",
         "consorzi-agrari-assocap",
-        "consorzi-di-bonifica-snebi",
     ],
 )
 def test_single_sector_bundles_list_no_other_sector(slug: str) -> None:
-    """Allevatori, consorzi agrari and bonifica stay in the agricoltura alone."""
+    """Allevatori and consorzi agrari stay in the agricoltura alone."""
     meta = load_ccnl(slug).meta
     assert meta.inps_sectors is None
     assert meta.tax_sector is TaxSector.AGRICOLTURA

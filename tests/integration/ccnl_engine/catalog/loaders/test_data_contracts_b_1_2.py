@@ -80,9 +80,9 @@ class TestLoadConsorziDiBonificaSnebi:
             assert codes == (("IND_FUNZIONE_QUADRI",) if quadro else ()), lv.code
 
     def test_consorzi_di_bonifica_snebi_tax_sector(self) -> None:
-        """Contract uses AGRICOLTURA tax sector."""
+        """Consortia classified CSC 20201 use the FPLD economic-entity sector."""
         ccnl = load_ccnl("consorzi-di-bonifica-snebi")
-        assert ccnl.meta.tax_sector == TaxSector.AGRICOLTURA
+        assert ccnl.meta.tax_sector == TaxSector.ENTI_PUBBLICI_ECONOMICI
 
     def test_consorzi_di_bonifica_snebi_seniority_tiers(self) -> None:
         """Ten scatti in three tiers: 6 biennial, 1 dodecennial, 3 quadrennial."""

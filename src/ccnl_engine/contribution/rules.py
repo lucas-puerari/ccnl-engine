@@ -38,9 +38,8 @@ if TYPE_CHECKING:
 
 _ZERO = Decimal(0)
 #: Sectors whose employers declare each worker in the <DenunciaIndividuale>
-#: of the UniEmens flow, one contribution at the whole rate.  The public
-#: administrations declare each fund apart (ListaPosPA) and the farm
-#: workers go through the DMAG: their rates stay rounded one by one.
+#: of UniEmens at the whole rate. Public administrations use ListaPosPA;
+#: farm workers use DMAG. Their rates are rounded component by component.
 _DENUNCIA_INDIVIDUALE = frozenset({
     TaxSector.INDUSTRIA,
     TaxSector.TERZIARIO,
@@ -48,6 +47,7 @@ _DENUNCIA_INDIVIDUALE = frozenset({
     TaxSector.CREDITO,
     TaxSector.ARTIGIANATO,
     TaxSector.SPETTACOLO,
+    TaxSector.ENTI_PUBBLICI_ECONOMICI,
 })
 _NO_POSITION = AdditionalIvsPosition()
 
