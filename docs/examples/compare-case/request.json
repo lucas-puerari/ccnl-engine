@@ -1,0 +1,458 @@
+{
+  "request": {
+    "$type": "PeriodInput",
+    "fields": {
+      "current_year": {
+        "$type": "CurrentYearTaxFacts",
+        "fields": {
+          "art15_expenses": {
+            "$tuple": []
+          },
+          "estimated_on": {
+            "$date": "2026-01-01"
+          },
+          "exempt_regime_income": {
+            "$decimal": "0"
+          },
+          "main_dwelling_income": {
+            "$decimal": "0"
+          },
+          "other_employment_income": {
+            "$decimal": "0"
+          },
+          "other_employment_inps_base": {
+            "$decimal": "0"
+          },
+          "other_income": {
+            "$decimal": "0"
+          },
+          "prior_employers": {
+            "$tuple": []
+          },
+          "quality": {
+            "$enum": "IncomeEstimateQuality",
+            "value": "declared"
+          },
+          "tax_year": 2026
+        }
+      },
+      "employer": {
+        "$type": "EmployerProfile",
+        "fields": {
+          "activity": {
+            "$enum": "EmployerActivity",
+            "value": "other"
+          },
+          "agricultural_zone": null,
+          "cigs_indotto": null,
+          "contractual_funds": null,
+          "extra_legem_fund_member": null,
+          "fis_reduction": null,
+          "flexibility_programme_month": null,
+          "headcount": {
+            "$type": "Headcount",
+            "fields": {
+              "value": 50
+            }
+          },
+          "inail_rate": {
+            "$decimal": "12"
+          },
+          "inps_sector": null,
+          "legacy_section_applicable": null,
+          "options": {
+            "$map": []
+          },
+          "patron_saint_day": null,
+          "permit_carryover": null,
+          "provincial_pay_element": false,
+          "public_life_insurance": null,
+          "second_level_elements": {
+            "$tuple": []
+          },
+          "second_level_premium": null,
+          "second_level_rates": {
+            "$tuple": []
+          },
+          "sickness_window_counting": false,
+          "solidarity_fund_covered": null,
+          "subsector": null,
+          "territorial_shares": {
+            "$map": []
+          }
+        }
+      },
+      "employment": {
+        "$type": "Employment",
+        "fields": {
+          "category": {
+            "$enum": "WorkerCategory",
+            "value": "operaio"
+          },
+          "ccnl_id": "concia-unic",
+          "contract_type": {
+            "$type": "Permanent",
+            "fields": {
+              "entry_pay": false
+            }
+          },
+          "contribution_exemption": null,
+          "contribution_history": {
+            "$type": "ContributionHistory",
+            "fields": {
+              "contributory_option": false,
+              "first_enrolled_on": {
+                "$date": "2005-03-01"
+              }
+            }
+          },
+          "employment_period": {
+            "$type": "EmploymentPeriod",
+            "fields": {
+              "disciplinary_dismissal": null,
+              "ended_by": null,
+              "ended_on": null,
+              "just_cause": null,
+              "naspi_case": null,
+              "permanent_incapacity": null,
+              "probation_until": null,
+              "started_on": {
+                "$date": "2026-01-01"
+              },
+              "uninterrupted_service_started_on": null
+            }
+          },
+          "erc_amount": null,
+          "full_time_week_days": null,
+          "full_time_weekly_hours": {
+            "$type": "WeeklyHours",
+            "fields": {
+              "value": {
+                "$decimal": "40"
+              }
+            }
+          },
+          "fund_opt_ins": null,
+          "holiday_company_offset": null,
+          "individual_elements": {
+            "$tuple": []
+          },
+          "level_code": "D2",
+          "level_started_on": null,
+          "mothers_exemption": null,
+          "pension_fund": {
+            "$type": "NoPensionFund",
+            "fields": {}
+          },
+          "personal_withholdings": {
+            "$tuple": []
+          },
+          "prior_extra_month_amount": null,
+          "public_end_of_service": null,
+          "qualifying_shifts": null,
+          "roles": null,
+          "rota": null,
+          "sector": {
+            "$enum": "EmploymentSector",
+            "value": "private"
+          },
+          "seniority": {
+            "$type": "SeniorityFact",
+            "fields": {
+              "apprenticeship_months": 0,
+              "as_of": {
+                "$date": "2026-01-01"
+              },
+              "birth_date": null,
+              "career_months": null,
+              "earned": null,
+              "months": 0,
+              "promotion": null,
+              "source": {
+                "$enum": "SenioritySource",
+                "value": "employer_records"
+              }
+            }
+          },
+          "service_lodging": null,
+          "tax_returns": {
+            "$tuple": []
+          },
+          "tfr_fund": null,
+          "tfr_treasury_fund": false,
+          "type_b_detainee": null,
+          "type_b_disadvantaged": null,
+          "una_tantum_reduced_months": null,
+          "weekly_hours": {
+            "$type": "WeeklyHours",
+            "fields": {
+              "value": {
+                "$decimal": "40"
+              }
+            }
+          },
+          "weekly_rest_day": {
+            "$enum": "Weekday",
+            "value": "sunday"
+          },
+          "weekly_shifts": null,
+          "work_pattern": null
+        }
+      },
+      "facts": {
+        "$type": "PeriodFacts",
+        "fields": {
+          "commission_average": null,
+          "commission_fixed_part": null,
+          "comune_belfiore": "A192",
+          "contributable_hours": null,
+          "events": {
+            "$tuple": []
+          },
+          "family_composition": {
+            "$type": "FamilyComposition",
+            "fields": {
+              "dependents": {
+                "$tuple": []
+              },
+              "sole_parent": false
+            }
+          },
+          "hourly_pay_elements": null,
+          "meal_benefit_days": null,
+          "ordinary_hours_worked": null,
+          "paid_holiday_days": null,
+          "presence_days": null,
+          "regione": "IT-88",
+          "site_presence_days": null,
+          "work_province": null
+        }
+      },
+      "opening_state": {
+        "$type": "PeriodState",
+        "fields": {
+          "accrual": {
+            "$type": "EmploymentAccrualState",
+            "fields": {
+              "competence_runs": {
+                "$tuple": []
+              },
+              "entry_absence_days": {
+                "$tuple": []
+              },
+              "entry_absence_hours": {
+                "$tuple": []
+              },
+              "inps_bases": {
+                "$tuple": []
+              },
+              "leave": {
+                "$type": "LeaveAccount",
+                "fields": {
+                  "balances": {
+                    "$tuple": []
+                  },
+                  "known": true
+                }
+              },
+              "sickness_episodes": {
+                "$tuple": []
+              },
+              "sickness_known_from": null,
+              "tfr_quotas": {
+                "$tuple": []
+              },
+              "tfr_quotas_known_from": null
+            }
+          },
+          "cash": {
+            "$type": "TaxCashState",
+            "fields": {
+              "conguaglio": null,
+              "earnings": {
+                "$type": "EarningsYtd",
+                "fields": {
+                  "gross": {
+                    "$decimal": "0"
+                  },
+                  "inps_employee": {
+                    "$decimal": "0"
+                  },
+                  "pension_deducted": {
+                    "$decimal": "0"
+                  },
+                  "taxable": {
+                    "$decimal": "0"
+                  }
+                }
+              },
+              "employment_spells": {
+                "$tuple": []
+              },
+              "fringe": {
+                "$type": "FringeYtd",
+                "fields": {
+                  "pdr": {
+                    "$decimal": "0"
+                  },
+                  "taxed": {
+                    "$decimal": "0"
+                  },
+                  "value": {
+                    "$decimal": "0"
+                  }
+                }
+              },
+              "obligations": {
+                "$type": "EmploymentObligations",
+                "fields": {
+                  "deferred_shortfall": {
+                    "$tuple": []
+                  },
+                  "form730": {
+                    "$tuple": []
+                  },
+                  "personal_withholdings": {
+                    "$tuple": []
+                  },
+                  "recoveries": {
+                    "$tuple": []
+                  },
+                  "surtax": {
+                    "$tuple": []
+                  }
+                }
+              },
+              "payments": {
+                "$tuple": []
+              },
+              "shortfall": {
+                "$type": "WithholdingShortfall",
+                "fields": {
+                  "credit_recovery": {
+                    "$decimal": "0"
+                  },
+                  "irpef": {
+                    "$decimal": "0"
+                  },
+                  "surtax": {
+                    "$decimal": "0"
+                  }
+                }
+              },
+              "somma_esente": {
+                "$type": "SommaEsenteAccount",
+                "fields": {
+                  "due": null,
+                  "reason": null,
+                  "recognized": {
+                    "$decimal": "0"
+                  },
+                  "recovered": {
+                    "$decimal": "0"
+                  }
+                }
+              },
+              "tax": {
+                "$type": "TaxYtd",
+                "fields": {
+                  "irpef": {
+                    "$decimal": "0"
+                  },
+                  "municipal_advance": {
+                    "$decimal": "0"
+                  },
+                  "municipal_settled": {
+                    "$decimal": "0"
+                  },
+                  "regional_settled": {
+                    "$decimal": "0"
+                  },
+                  "surtax": {
+                    "$decimal": "0"
+                  }
+                }
+              },
+              "tax_year": null,
+              "trattamento": {
+                "$type": "TrattamentoAccount",
+                "fields": {
+                  "due": null,
+                  "reason": null,
+                  "recognized": {
+                    "$decimal": "0"
+                  },
+                  "recovered": {
+                    "$decimal": "0"
+                  }
+                }
+              },
+              "ulteriore_detrazione": {
+                "$type": "UlterioreDetrazioneAccount",
+                "fields": {
+                  "due": null,
+                  "reason": null,
+                  "recognized": {
+                    "$decimal": "0"
+                  },
+                  "recovered": {
+                    "$decimal": "0"
+                  }
+                }
+              },
+              "work_time_regime": {
+                "$type": "RegimeCapAccount",
+                "fields": {
+                  "used": {
+                    "$decimal": "0"
+                  }
+                }
+              }
+            }
+          },
+          "history_known": true,
+          "uncomputed_runs": {
+            "$tuple": []
+          }
+        }
+      },
+      "payment_date": {
+        "$date": "2026-01-28"
+      },
+      "planned_payments": null,
+      "prior_year": {
+        "$type": "PriorYearTaxFacts",
+        "fields": {
+          "arrears_unused_deductions": null,
+          "employment_income": {
+            "$decimal": "40000"
+          },
+          "foreign_taxes": {
+            "$tuple": []
+          },
+          "net_income_biennio": null,
+          "pay_above_ccnl": null,
+          "shortfall_deferral": null,
+          "special_supplement_requested": false,
+          "unpaid_absence_days": null,
+          "waived_regimes": {
+            "$set": []
+          }
+        }
+      },
+      "run": {
+        "$type": "PayrollRun",
+        "fields": {
+          "month": 1,
+          "run_kind": {
+            "$enum": "RunKind",
+            "value": "regular"
+          },
+          "sequence": 1,
+          "year": 2026
+        }
+      }
+    }
+  },
+  "schema_version": 2
+}

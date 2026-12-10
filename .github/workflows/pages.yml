@@ -45,6 +45,8 @@ jobs:
           WHEEL_BUILD=${GITHUB_SHA::12}
           mkdir -p "docs/_build/demo/wheels/${WHEEL_BUILD}" docs/_build/demo/i18n
           sed "s/WHEEL_VERSION/${WHEEL_VERSION}/g" demo/index.html > docs/_build/demo/index.html
+          mkdir -p docs/_build/demo/case
+          cp docs/examples/compare-case/*.json docs/_build/demo/case/
           cp demo/app.py       docs/_build/demo/app.py
           cp demo/style.css    docs/_build/demo/style.css
           sed -e "s/WHEEL_VERSION/${WHEEL_VERSION}/g" -e "s/WHEEL_BUILD/${WHEEL_BUILD}/g" demo/ui.js > docs/_build/demo/ui.js
@@ -107,6 +109,11 @@ jobs:
 
       - name: "Docs: build with Zensical"
         run: uv run zensical build
+
+      - name: "Docs: publish downloadable comparison case"
+        run: |
+          mkdir -p docs/_build/docs/examples/compare-case
+          cp docs/examples/compare-case/*.json docs/_build/docs/examples/compare-case/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9  # v5.0.0
