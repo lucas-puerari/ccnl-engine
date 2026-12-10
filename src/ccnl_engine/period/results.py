@@ -51,12 +51,12 @@ class PeriodResult:
             ``period_gross - unpaid_absence_deduction + employer_contributions
             + bilateral_fund_employer + tfr_accrual + non_cash_benefits
             + pension_fund_employer + pension_fund_tfr
-            + tfr_treasury_fund``.  It leaves out the INAIL premium, which
-            rests on the tariff rate of the employer, and IRAP.  It is
-            complete within that perimeter only when
+            + tfr_treasury_fund``.  The employer contributions hold the
+            INAIL premium on the rate of the position; IRAP is left out.
+            It is complete within that perimeter only when
             :attr:`is_employer_cost_complete`: an amount the CCNL owes for
-            every worker that the engine does not compute (a health fund)
-            leaves it short.
+            every worker that the engine does not compute (a health fund),
+            or an INAIL rate nobody states, leaves it short.
         unpaid_absence_deduction: Sum of EMPLOYEE_DEDUCTIONS ledger entries.
             Represents wages not paid due to unpaid absences or sickness.
             Zero when no absences are present.

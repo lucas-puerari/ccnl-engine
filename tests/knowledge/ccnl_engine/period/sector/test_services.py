@@ -40,6 +40,7 @@ from ccnl_engine.inputs import (
     EmploymentPeriod,
     FamilyComposition,
     FixedTerm,
+    InailCoverage,
     NaspiExclusion,
     NoPensionFund,
     Permanent,
@@ -598,6 +599,7 @@ def _year(name: str) -> CompetenceYearResult:
                 full_time_weekly_hours=None if hours is None else _FULL_TIME,
             ),
             employer=EmployerProfile(
+                inail_rate=InailCoverage.NOT_APPLICABLE,
                 headcount=Headcount(s.headcount),
                 provincial_pay_element=s.provincial_pay_element,
                 # Chimica: a premio di partecipazione, no elemento perequativo.

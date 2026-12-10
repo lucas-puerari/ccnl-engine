@@ -46,6 +46,7 @@ from ccnl_engine.contribution.exemption.inputs import (
     ExemptionMeasure,
     MothersExemption,
 )
+from ccnl_engine.contribution.inail.types import InailCoverage
 from ccnl_engine.contribution.zone.models import AgriculturalZone
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme, DualHours
@@ -326,6 +327,7 @@ def _employer() -> EmployerProfile:
         activity=next(iter(EmployerActivity)),
         agricultural_zone=next(iter(AgriculturalZone)),
         inps_sector=next(iter(TaxSector)),
+        inail_rate=InailCoverage.NOT_APPLICABLE,
         options={"patron_permits": "permits"},
         second_level_elements=(
             SecondLevelElement(

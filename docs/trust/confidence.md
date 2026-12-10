@@ -105,7 +105,9 @@ residence and empty family are stated, is not payable:
 
 - a fact the engine does not assume is still missing: the opening state of
   the year, the other employers and the income of the current year, the TFR
-  destination of a company under the Tesoreria rule;
+  destination of a company under the Tesoreria rule, and the INAIL rate of
+  the employer's position (on the employer cost only) unless the sector
+  sets one;
 - a rule the run executes is `assumed`: the municipal surtax of a comune with
   no delibera for the year and, for most CCNLs, the base salary, since
   <!-- trust:extra-months-assumed -->0 of 136<!-- /trust:extra-months-assumed -->
@@ -116,7 +118,7 @@ residence and empty family are stated, is not payable:
 
 Without the residence or the family, each run also carries a
 `requirement_unresolved` blocker per unknown fact. None has a coverage gap:
-the capabilities the engine does not compute (INAIL, health funds, maternity,
+the capabilities the engine does not compute (health funds, maternity,
 ...) do not apply to an ordinary month or are outside the request (see the
 [capability matrix](../contracts/capability-matrix.md)). The bundle holds
 <!-- trust:rules-missing -->0<!-- /trust:rules-missing --> `missing` rules
@@ -157,7 +159,8 @@ without a classification, or on a classification without its field:
     TUIR deduction,
     the apprenticeship track among several, the additional 1% IVS other
     employers withheld when their base is imported and a run settles the
-    1%, the opening state of a run that is not the first of an employment
+    1%, the INAIL rate of the employer's position where the sector sets
+    none, on the employer cost only, the opening state of a run that is not the first of an employment
     whose start is stated, the INPS base of other employments when the INPS
     rules carry a massimale or a 1% threshold, the TFR fund at 31 December
     of the year before on a December run, the Fondo Tesoreria destination

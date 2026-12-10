@@ -18,8 +18,11 @@ own answer: `is_net_pay_payable` (no blocker touches the net pay) and
 `is_employer_cost_complete` (no blocker touches the employer cost). An open
 limitation on an amount only the employer owes, such as the mètaSalute
 health fund of the Metalmeccanico CCNL, leaves the employer cost short and
-the net pay payable. `period_employer_cost` never includes the INAIL premium,
-which rests on the tariff rate of the employer, nor IRAP.
+the net pay payable. `period_employer_cost` includes the INAIL premium on
+the rate of the employer's position (`EmployerProfile.inail_rate`); without
+a rate, and unless the employer states `InailCoverage.NOT_APPLICABLE`, it
+leaves the premium out with a `missing_fact` `inail_rate` blocker on the
+employer cost only. It never includes IRAP.
 
 The assurance axes:
 

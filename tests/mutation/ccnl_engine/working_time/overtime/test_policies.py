@@ -33,7 +33,7 @@ from ccnl_engine.event.facade import (
 from ccnl_engine.event.standard.handlers import (
     _standard_event_gross,
 )
-from ccnl_engine.inputs import NoPensionFund, WorkerCategory
+from ccnl_engine.inputs import InailCoverage, NoPensionFund, WorkerCategory
 from ccnl_engine.period.requests import PeriodCalculationRequest
 from ccnl_engine.period.services import (
     bundled_policies,
@@ -98,7 +98,9 @@ def _run(
     return calculate_period(
         PeriodCalculationRequest(
             employer=EmployerProfile(
-                provincial_pay_element=False, headcount=Headcount(50)
+                inail_rate=InailCoverage.NOT_APPLICABLE,
+                provincial_pay_element=False,
+                headcount=Headcount(50),
             ),
             period_id=PeriodId(year=2026, month=month),
             payment_date=date(2026, month, 27),

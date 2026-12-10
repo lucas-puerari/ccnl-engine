@@ -38,6 +38,7 @@ from ccnl_engine.inputs import (
     EmploymentPeriod,
     EmploymentSector,
     FamilyComposition,
+    InailCoverage,
     IncomeEstimateQuality,
     NoPensionFund,
     Permanent,
@@ -213,6 +214,7 @@ def _base_case(
                 tfr_treasury_fund=True,
             ),
             employer=EmployerProfile(
+                inail_rate=InailCoverage.NOT_APPLICABLE,
                 headcount=Headcount(60),
                 provincial_pay_element=False,
                 # Chimica: the premio di partecipazione in place of the
