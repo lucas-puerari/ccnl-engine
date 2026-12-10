@@ -85,6 +85,8 @@ class SicknessTerms:
             proration; the contracted hours scale these exactly once.
         short_unstated: Deductions on short events the CCNL sets and the
             employer neither applies nor refuses: a short event notices them.
+        fund_unstated: Whether the integration is left out because the
+            employer does not state whether a cassa extra legem pays it.
     """
 
     employed: tuple[date, date] | None = None
@@ -108,3 +110,4 @@ class SicknessTerms:
     daily_base: RegimeDailyBase | None = None
     holidays: NationalHolidays | None = None
     short_unstated: ShortSicknessDeductions | None = None
+    fund_unstated: bool = False

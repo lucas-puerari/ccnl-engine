@@ -6,11 +6,14 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
 from ccnl_engine.sickness.day.rules import SickDayKind
+from ccnl_engine.sickness.fund.rules import fund_issues
 
 if TYPE_CHECKING:
     from ccnl_engine.sickness.models import SicknessEpisode
     from ccnl_engine.sickness.pay.handlers import EpisodePay
     from ccnl_engine.sickness.term.rules import SicknessTerms
+
+_PAID = frozenset({SickDayKind.CARENZA, SickDayKind.INDEMNIFIED})
 
 
 def daily_share_issues(
@@ -91,3 +94,41 @@ def share_recognition_issues(
             IssueCause.RULE,
         ),
     )
+
+
+def reference_issues(
+    episode: SicknessEpisode, pay: EpisodePay, terms: SicknessTerms
+) -> tuple[CalculationIssue, ...]:
+    """Flag the facts missing for an integration on a contractual wage.
+
+    Returns:
+        The ``missing_fact`` blocker of an unstated cassa extra legem
+        membership; a provisional ``sickness_reference_wage_unknown`` issue
+        when the CCNL target is a share of the contractual daily wage and a
+        year of a waiting or indemnified day has none; else nothing.
+    """
+    issues = list(fund_issues(pay, unstated=terms.fund_unstated))
+    rules = terms.rules
+    wages = episode.contractual_daily_wage_by_year or {}
+    if (
+        rules is not None
+        and rules.ccnl.reference_wage_base
+        and any(
+            s.kind in _PAID and year not in wages
+            for s in pay.segments
+            for year in range(s.first.year, s.last.year + 1)
+        )
+    ):
+        issues.append(
+            CalculationIssue(
+                "sickness_reference_wage_unknown",
+                "The CCNL sickness treatment is a share of the contractual "
+                "daily wage of each year; no integration is paid without it",
+                CalculationStatus.PROVISIONAL,
+                None,
+                "contractual_daily_wage_by_year",
+                "sickness",
+                IssueCause.RULE,
+            )
+        )
+    return tuple(issues)

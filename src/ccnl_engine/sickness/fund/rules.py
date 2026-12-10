@@ -1,0 +1,82 @@
+"""The sickness integration a cassa extra legem pays in place of the employer.
+
+Cooperative agricole art. 12 c): "dal 31.12.2015 le cooperative che non
+aderiscono a una cassa extra-legem saranno tenute a corrispondere
+direttamente agli operai a tempo determinato le integrazioni di malattia e
+infortunio di cui agli articoli 62 e 63 del presente CCNL.  Per gli operai
+agricoli a tempo indeterminato, le integrazioni di cui agli articoli 62 e
+63, in assenza di adesione a casse extra legem saranno corrisposte a
+decorrere dal 1° gennaio 2014".  A member employer pays nothing: the cassa
+pays the worker outside the payroll.
+"""
+
+from __future__ import annotations
+
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
+from ccnl_engine.sickness.day.rules import SickDayKind
+
+if TYPE_CHECKING:
+    from ccnl_engine.sickness.integration.models import SicknessRules
+    from ccnl_engine.sickness.pay.handlers import EpisodePay
+
+__all__ = ["MEMBER_FACT", "fund_issues", "fund_rules"]
+
+#: The employer fact that says whether a cassa extra legem pays.
+MEMBER_FACT = "extra_legem_fund_member"
+_COVERED = frozenset({SickDayKind.CARENZA, SickDayKind.INDEMNIFIED})
+_ZERO = Decimal(0)
+
+
+def fund_rules(
+    rules: SicknessRules | None, member: bool | None
+) -> tuple[SicknessRules | None, bool]:
+    """Return the sickness rules the employer pays, given its membership.
+
+    Args:
+        rules: The CCNL sickness rules of the worker, if any.
+        member: ``EmployerProfile.extra_legem_fund_member``.
+
+    Returns:
+        ``rules`` unchanged when no cassa can pay their integration or the
+        employer is not a member; else the rules without the integration
+        (no carenza or integration rate, the INPS share alone), and whether
+        that is for want of the membership.
+    """
+    if rules is None or not rules.extra_legem_fund or member is False:
+        return rules, False
+    paid_by_fund = rules.model_copy(
+        update={
+            "carenza_integration_rate": _ZERO,
+            "full_pay_integration_rate": _ZERO,
+            "reference_wage_base": False,
+        }
+    )
+    return paid_by_fund, member is None
+
+
+def fund_issues(pay: EpisodePay, *, unstated: bool) -> tuple[CalculationIssue, ...]:
+    """Return the blocker of an integration left out for want of membership.
+
+    Returns:
+        A ``missing_fact`` blocker when the membership is unstated and the
+        run has a waiting or indemnified day, else an empty tuple.
+    """
+    if not unstated or all(s.kind not in _COVERED for s in pay.segments):
+        return ()
+    return (
+        CalculationIssue(
+            code="missing_fact",
+            message=(
+                "the sickness integration of the CCNL is paid by a cassa extra "
+                "legem to the workers of its members, by the employer "
+                "otherwise: state EmployerProfile.extra_legem_fund_member; "
+                "the integration is left out meanwhile"
+            ),
+            status=CalculationStatus.INCOMPLETE,
+            fact=MEMBER_FACT,
+            capability="sickness",
+        ),
+    )

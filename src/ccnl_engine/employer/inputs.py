@@ -113,6 +113,12 @@ class EmployerProfile:
             of the agreement's solidarity fund. ``None`` means unknown;
             funds requiring employer-specific eligibility are withheld and
             reported as a missing fact.
+        extra_legem_fund_member: Whether the employer belongs to a cassa
+            extra legem that pays the sickness integration of its operai
+            (Cooperative agricole art. 12 c)): ``True`` the cassa pays it,
+            outside the payroll; ``False`` the employer pays it.  ``None``
+            means unknown: a sick day the integration covers is paid without
+            it, with a ``missing_fact`` blocker.
         contractual_funds: Codes of the health and bilateral funds of the
             CCNL the employer pays (``parameters.health_funds``, e.g.
             ``"fondo_est"``); a fund of the CCNL not named owes the worker its
@@ -166,7 +172,7 @@ class EmployerProfile:
             ``public_life_insurance``, ``fis_reduction``,
             ``provincial_pay_element``, ``second_level_premium``,
             ``permit_carryover``, ``legacy_section_applicable``,
-            ``solidarity_fund_covered`` or
+            ``solidarity_fund_covered``, ``extra_legem_fund_member`` or
             ``sickness_window_counting`` is not a bool, ``subsector`` is
             not a non-blank string, ``inail_rate`` is not a non-negative
             ``Decimal``, ``options`` is not a mapping of strings, or
@@ -186,6 +192,7 @@ class EmployerProfile:
     inps_sector: TaxSector | None = None
     contractual_funds: frozenset[str] | None = None
     solidarity_fund_covered: bool | None = None
+    extra_legem_fund_member: bool | None = None
     sickness_window_counting: bool = False
     permit_carryover: bool | None = None
     patron_saint_day: str | None = None
