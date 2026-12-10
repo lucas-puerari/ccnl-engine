@@ -225,6 +225,7 @@ def _run_day(valid_until: date | None) -> date:
 
 def _employer(ccnl: CCNL, subsectors: tuple[str, ...]) -> EmployerProfile:
     return EmployerProfile(
+        inail_rate=Decimal(10),
         headcount=Headcount(50),
         provincial_pay_element=False,
         second_level_premium=False,

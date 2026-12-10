@@ -29,6 +29,7 @@ from ccnl_engine.inputs import (
     EmploymentPeriod,
     EmploymentSector,
     FamilyComposition,
+    InailCoverage,
     IncomeEstimateQuality,
     NoPensionFund,
     Permanent,
@@ -152,6 +153,7 @@ def test_a_closed_list_leaves_no_surtax_blocker(
                 tfr_treasury_fund=True,
             ),
             employer=EmployerProfile(
+                inail_rate=InailCoverage.NOT_APPLICABLE,
                 headcount=Headcount(60),
                 provincial_pay_element=False,
                 second_level_premium=True,

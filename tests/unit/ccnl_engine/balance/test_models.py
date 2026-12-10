@@ -37,8 +37,8 @@ class TestPeriodState:
         assert state.tax_year is None
 
     def test_schema_version(self) -> None:
-        """SCHEMA_VERSION is 19 since the accrual records entry absences."""
-        assert PeriodState.SCHEMA_VERSION == 19
+        """SCHEMA_VERSION is 20 since the state records the uncomputed runs."""
+        assert PeriodState.SCHEMA_VERSION == 20
 
     def test_tax_year_is_that_of_the_cash_state(self) -> None:
         """The tax year is read from the cash state."""
@@ -83,6 +83,47 @@ class TestPeriodState:
             PeriodState(**kwargs)  # type: ignore[arg-type]
 
         assert info.value.field == field
+
+    def test_uncomputed_runs_are_kept_once_in_run_order(self) -> None:
+        """A list in any order, with repeats, becomes a tuple in run order."""
+        march = PayrollRunId.parse("2026-03-regular")
+        thirteenth = PayrollRunId.parse("2026-12-thirteenth")
+
+        state = PeriodState(
+            uncomputed_runs=[thirteenth, march, thirteenth]  # type: ignore[arg-type]
+        )
+
+        assert state.uncomputed_runs == (march, thirteenth)
+        assert PeriodState.zero().uncomputed_runs == ()
+
+    @pytest.mark.parametrize(
+        ("runs", "match"),
+        [
+            ("2026-03-regular", "a tuple of PayrollRunId"),
+            ({_JANUARY}, "a tuple of PayrollRunId"),
+            (("2026-03-regular",), "PayrollRunId only"),
+        ],
+    )
+    def test_rejects_uncomputed_runs_that_are_not_run_ids(
+        self, runs: object, match: str
+    ) -> None:
+        """The runs are PayrollRunId in a tuple or a list."""
+        with pytest.raises(InvalidInputError, match=match) as info:
+            PeriodState(uncomputed_runs=runs)  # type: ignore[arg-type]
+
+        assert info.value.field == "PeriodState.uncomputed_runs"
+
+    def test_rejects_a_run_both_closed_and_uncomputed(self) -> None:
+        """A run left out of a year has no balances to close."""
+        with pytest.raises(
+            InvalidInputError, match="run '2026-01-regular' is both closed"
+        ) as info:
+            PeriodState(
+                accrual=EmploymentAccrualState(competence_runs=(_JANUARY,)),
+                uncomputed_runs=(_JANUARY,),
+            )
+
+        assert info.value.field == "PeriodState.uncomputed_runs"
 
     def test_check_next_rejects_a_retry_of_the_same_payment(self) -> None:
         """A state that closed the payment rejects it: no double count."""

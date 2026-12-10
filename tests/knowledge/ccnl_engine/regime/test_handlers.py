@@ -40,6 +40,7 @@ from ccnl_engine.events import (
 from ccnl_engine.inputs import (
     EmployerActivity,
     EmploymentSector,
+    InailCoverage,
     NoPensionFund,
     Permanent,
     PriorYearTaxFacts,
@@ -145,6 +146,7 @@ def _period(
         contract_type=Permanent(),
     )
     employer = EmployerProfile(
+        inail_rate=InailCoverage.NOT_APPLICABLE,
         provincial_pay_element=False,
         headcount=Headcount(50),
         activity=worker.activity,

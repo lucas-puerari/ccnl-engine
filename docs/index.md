@@ -7,8 +7,9 @@ for payroll and HR teams that want to verify and explain a payslip.
 [**Demo**](../demo/) · [**GitHub**](https://github.com/lucas-puerari/ccnl-engine) · [**CCNL coverage**](contracts/index.md)
 
 !!! warning "Version"
-    These pages document the `main` branch. The package installed from PyPI
-    may be an earlier release with a different API: compare
+    These pages, the demo and the README follow the `main` branch, which is
+    not released yet. The latest release on PyPI, 0.5.1, has a different API
+    (no `PayrollEngine`, no `is_payable`): compare
     `ccnl_engine.engine_version` with the
     [release notes](https://github.com/lucas-puerari/ccnl-engine/releases).
 
