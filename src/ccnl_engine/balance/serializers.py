@@ -2,15 +2,15 @@
 
 A state persisted between runs is plain JSON: the tagged tree of
 :mod:`ccnl_engine.codec.serializers`, where every value is written
-with a tag that names its type.  The envelope carries the schema
-version and the engine and knowledge-bundle versions that wrote it.  Reading
-checks only the schema: a state of an earlier schema, back to
+with a tag that names its type, next to the schema version of the state.
+The rest of the envelope (who produced the state, the migrations it went
+through) belongs to :mod:`ccnl_engine.balance.persistence.serializers`:
+this codec writes it as given and hands it back unread.  Reading checks
+only the schema: a state of an earlier schema, back to
 :data:`FIRST_SCHEMA_VERSION`, is brought to the current one by the
-:data:`STATE_MIGRATIONS` before it is decoded, and the engine and bundle
-versions stay in the text for audit, so a release of either does not
-invalidate the stored states.  Types are named by :data:`STATE_TYPES`, an
-explicit registry, and rebuilt through their constructors, so every
-invariant of the state is checked again.
+:data:`STATE_MIGRATIONS` before it is decoded.  Types are named by
+:data:`STATE_TYPES`, an explicit registry, and rebuilt through their
+constructors, so every invariant of the state is checked again.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from __future__ import annotations
 import json
 from collections.abc import Mapping
 from types import MappingProxyType
-from typing import Any, NoReturn
+from typing import Any, NamedTuple, NoReturn
 
 from ccnl_engine.balance.cash.account.models import (
     EarningsYtd,
@@ -67,10 +67,12 @@ __all__ = [
     "FIRST_SCHEMA_VERSION",
     "STATE_MIGRATIONS",
     "STATE_TYPES",
+    "DecodedState",
     "StateMigration",
     "migrate_state",
     "period_state_from_json",
     "period_state_to_json",
+    "reject_state",
 ]
 
 _FEATURE = "period_state"
@@ -125,36 +127,51 @@ _NAMES: Mapping[type, str] = MappingProxyType({
 })
 
 
-def period_state_to_json(
-    state: PeriodState, *, engine_version: str, bundle_version: str
-) -> str:
-    """Return ``state`` as JSON text, with the versions that wrote it.
+class DecodedState(NamedTuple):
+    """A state read by :func:`period_state_from_json`, with its envelope.
 
-    A state holding a type outside :data:`STATE_TYPES` is a defect of the
-    registry and raises ``TypeError``.
+    Attributes:
+        state: The state, migrated to the current schema.
+        schema_version: Schema version the text was written with.
+        envelope: The keys of the text other than ``schema_version`` and
+            ``state``, unread.
+    """
+
+    state: PeriodState
+    schema_version: int
+    envelope: dict[str, Any]
+
+
+def period_state_to_json(state: PeriodState, *, envelope: Mapping[str, Any]) -> str:
+    """Return ``state`` as JSON text, with its schema version and ``envelope``.
 
     Returns:
         The JSON text of the state.
+
+    Raises:
+        TypeError: When ``state`` holds a type outside :data:`STATE_TYPES`
+            (a defect of the registry), or ``envelope`` names
+            ``schema_version`` or ``state``.
     """
+    clash = sorted(set(envelope) & {"schema_version", "state"})
+    if clash:
+        msg = f"the envelope of a state cannot name {clash}"
+        raise TypeError(msg)
     payload = {
+        **envelope,
         "schema_version": PeriodState.SCHEMA_VERSION,
-        "engine_version": engine_version,
-        "bundle_version": bundle_version,
         "state": encode(state, _NAMES),
     }
     return json.dumps(payload, sort_keys=True)
 
 
-def period_state_from_json(text: str) -> PeriodState:
-    """Return the state written by :func:`period_state_to_json`.
+def period_state_from_json(text: str) -> DecodedState:
+    """Return the state written by :func:`period_state_to_json`, with its envelope.
 
     The state of an earlier schema is migrated to the current one first.
-    The engine and bundle versions that wrote it are not compared with the
-    running ones: they stay in the text, for audit.
 
-    A text that is not such JSON, whose schema version is not an integer
-    from :data:`FIRST_SCHEMA_VERSION` to the current one, or whose engine
-    or bundle version is not a string raises
+    A text that is not such JSON or whose schema version is not an integer
+    from :data:`FIRST_SCHEMA_VERSION` to the current one raises
     :class:`~ccnl_engine.errors.InvalidInputError` with no field; so does a
     migration that rejects the tree.  The first node of the state that is
     malformed, names a type outside :data:`STATE_TYPES` or is rejected by
@@ -162,25 +179,26 @@ def period_state_from_json(text: str) -> PeriodState:
     ``"PeriodState.accrual.inps_bases[0]"``, as field.
 
     Returns:
-        The state, its invariants checked by its constructors.
+        The state, its invariants checked by its constructors, the schema
+        it was written with and the rest of its envelope.
     """
     payload = loads(text, subject=_SUBJECT, feature=_FEATURE)
     schema = _schema_version(payload)
-    for key in ("engine_version", "bundle_version"):
-        if not isinstance(payload.get(key), str):
-            _reject(f"{key} {payload.get(key)!r} is not a version string")
     try:
         tree = migrate_state(payload.get("state"), schema)
     except (ArithmeticError, LookupError, TypeError, ValueError) as exc:
-        _reject(f"the state cannot be migrated: {exc}")
+        reject_state(f"the state cannot be migrated: {exc}")
     state, errors = read_tree(
         tree, "PeriodState", types=STATE_TYPES, subject=_SUBJECT, feature=_FEATURE
     )
     if errors:
         raise errors[0]
     if not isinstance(state, PeriodState):
-        _reject("the state is not a PeriodState")
-    return state
+        reject_state("the state is not a PeriodState")
+    envelope = {
+        k: v for k, v in payload.items() if k not in {"schema_version", "state"}
+    }
+    return DecodedState(state, schema, envelope)
 
 
 def migrate_state(
@@ -208,19 +226,23 @@ def migrate_state(
 def _schema_version(payload: dict[str, Any]) -> int:
     found = payload.get("schema_version")
     if type(found) is not int:
-        _reject(f"schema_version {found!r} is not an integer")
+        reject_state(f"schema_version {found!r} is not an integer")
     if found > PeriodState.SCHEMA_VERSION:
-        _reject(
+        reject_state(
             f"schema_version {found}, newer than {PeriodState.SCHEMA_VERSION}: "
             "a state written by a later engine is read by that engine"
         )
     if found < FIRST_SCHEMA_VERSION:
-        _reject(
+        reject_state(
             f"schema_version {found}, older than {FIRST_SCHEMA_VERSION}: the "
             "state is recomputed or imported as opening balances, not read"
         )
     return found
 
 
-def _reject(reason: str) -> NoReturn:
+def reject_state(reason: str) -> NoReturn:
+    """Raise the :class:`~ccnl_engine.errors.InvalidInputError` of a persisted state.
+
+    The error carries ``reason`` and no field.
+    """
     reject(_SUBJECT, reason, feature=_FEATURE)

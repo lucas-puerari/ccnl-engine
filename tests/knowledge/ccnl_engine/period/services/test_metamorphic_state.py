@@ -38,8 +38,9 @@ from ccnl_engine.inputs import (
     PeriodState,
     Permanent,
     PriorYearTaxFacts,
-    period_state_from_json,
-    period_state_to_json,
+    stored_closing_state,
+    stored_state_from_json,
+    stored_state_to_json,
 )
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 
@@ -206,7 +207,8 @@ def test_the_state_an_end_closes_reads_back_from_json_with_nothing_left(
         d for d in end.decisions if d.capability == "termination_residual_leave"
     )
 
-    assert period_state_from_json(period_state_to_json(state)) == state
+    stored = stored_closing_state(end)
+    assert stored_state_from_json(stored_state_to_json(stored)) == stored
     assert state.accrual.leave.known
     for balance in state.accrual.leave.balances:
         assert balance.settled is (leave.amount is not None), balance

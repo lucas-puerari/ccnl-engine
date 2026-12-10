@@ -16,7 +16,9 @@ or a weak rule, not yet read from the text), when its rule is ``absent`` or
 ``unverified``, when an implemented row names no scenario, or when a
 limitation it links is still open or a rule it links is still weak.  A
 scenario, a limitation or a rule a row names and the bundle does not hold
-is a census error.
+is a census error: a test node id pytest does not collect exactly, or a
+reference case link to a case of another CCNL, of another variant or
+without the output it verifies (:mod:`scripts.completeness.scenarios`).
 
 Usage::
 
@@ -56,6 +58,7 @@ from ccnl_engine.limitation.loaders import load_engine_limitations
 from ccnl_engine.limitation.models import LimitationStatus, ModelLimitation
 from ccnl_engine.limitation.scope.models import LimitationTrigger
 from ccnl_engine.sector.raw.loaders import supported_tax_years
+from scripts.completeness import scenarios
 from scripts.completeness.accepted import BY_DESIGN, RULE_BACKED, accepted
 from scripts.provenance.rules import PayableRule, inventory
 
@@ -75,9 +78,6 @@ NOT_NATIVE = frozenset({
     CapabilityImplementation.PARTIAL,
     CapabilityImplementation.UNSUPPORTED,
 })
-REFERENCE_CASES = (
-    ROOT / "tests" / "knowledge" / "ccnl_engine" / "period" / "reference_case"
-)
 
 
 @dataclass(frozen=True)
@@ -493,24 +493,6 @@ def non_native(
     return tuple(sorted(found))
 
 
-def scenario_exists(scenario: str, root: Path = ROOT) -> bool:
-    """Return whether a scenario a census row names exists.
-
-    A scenario is a pytest node id (``tests/...py::test_name``) or a
-    reference case id (``reference_case:<name>``).
-
-    Returns:
-        ``True`` when the test function or the case file is there.
-    """
-    kind, _, name = scenario.partition(":")
-    if kind == "reference_case":
-        return (REFERENCE_CASES / f"{name}.json").is_file()
-    file, _, node = scenario.partition("::")
-    path = root / file
-    test = node.split("::")[-1].split("[")[0]
-    return bool(test) and path.is_file() and f"def {test}(" in path.read_text("utf-8")
-
-
 @dataclass(frozen=True)
 class Evidence:
     """What the census rows are checked against.
@@ -520,12 +502,15 @@ class Evidence:
         rules: Every payable rule id of the bundle.
         limitations: Every limitation id, of the CCNLs and of the engine.
         open_limitations: The ids of the limitations still open.
+        collected: The pytest node ids collected from the test files the
+            censuses name (:func:`scripts.completeness.scenarios.collect`).
     """
 
     weakness: Weakness
     rules: frozenset[str]
     limitations: frozenset[str]
     open_limitations: frozenset[str]
+    collected: frozenset[str]
 
 
 def row_open(row: Requirement, evidence: Evidence) -> bool:
@@ -544,6 +529,20 @@ def row_open(row: Requirement, evidence: Evidence) -> bool:
     ))
 
 
+def scenario_errors(
+    scenario: str, ccnl_id: str, variant: str, evidence: Evidence
+) -> tuple[str, ...]:
+    """Return why a scenario a census row names verifies nothing.
+
+    Returns:
+        The errors of a reference case link or of a pytest node id that
+        pytest does not collect; empty when the scenario holds.
+    """
+    if scenario.startswith(scenarios.REFERENCE_CASE):
+        return scenarios.case_errors(scenario, ccnl_id, variant)
+    return scenarios.node_errors(scenario, evidence.collected)
+
+
 def census_state(
     census: Census, evidence: Evidence
 ) -> tuple[tuple[str, ...], tuple[str, ...]]:
@@ -558,9 +557,9 @@ def census_state(
     for row in census.requirements:
         links = row.links
         errors.extend(
-            f"{row.id}: no scenario {s}"
+            f"{row.id}: {error}"
             for s in row.scenarios
-            if not scenario_exists(s)
+            for error in scenario_errors(s, census.ccnl_id, row.variant, evidence)
         )
         errors.extend(
             f"{row.id}: no limitation {i}"
@@ -675,6 +674,13 @@ def build_report(today: date | None = None) -> Report:
     rules = inventory()
     pending = pending_data()
     ccnls = [load_ccnl(summary.ccnl_id) for summary in list_contracts()]
+    named = (
+        s
+        for ccnl in ccnls
+        if (census := load_census(ccnl.meta.ccnl_id)) is not None
+        for row in census.requirements
+        for s in row.scenarios
+    )
     engine = load_engine_limitations()
     every = (*engine, *(lim for ccnl in ccnls for lim in ccnl.limitations))
     opened = [lim for lim in every if still_open(lim, day)]
@@ -685,6 +691,7 @@ def build_report(today: date | None = None) -> Report:
         rules=frozenset(map(rule_id, rules)),
         limitations=frozenset(lim.id for lim in every),
         open_limitations=frozenset(lim.id for lim in opened),
+        collected=scenarios.collect(scenarios.scenario_files(named)),
     )
     years = supported_tax_years()
     return Report(

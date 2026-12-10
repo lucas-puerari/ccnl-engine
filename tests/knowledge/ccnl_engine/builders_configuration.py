@@ -39,6 +39,7 @@ from ccnl_engine.inputs import (
     EmploymentPeriod,
     EmploymentSector,
     FamilyComposition,
+    InailCoverage,
     NoPensionFund,
     PeriodState,
     Permanent,
@@ -132,6 +133,8 @@ def employer(ccnl_id: str) -> EmployerProfile:
         activity=EmployerActivity.OTHER,
         provincial_pay_element=False,
         contractual_funds=funds,
+        # The oracles leave the INAIL premium out of the employer cost.
+        inail_rate=InailCoverage.NOT_APPLICABLE,
     )
 
 

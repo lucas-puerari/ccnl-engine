@@ -52,7 +52,8 @@ def _percentage_track_chain(
     """Build the pay chain for a percentage-based apprenticeship track.
 
     Every bundled percentage track declares whether the percentage reduces
-    each allowance of its levels (``apprenticeship_pct_relevant``).
+    each allowance of its levels (``apprenticeship_pct_relevant``); an
+    allowance in the track's ``whole_elements`` is paid whole.
 
     Returns:
         A tuple of (chain, apprenticeship_pct, None).
@@ -72,6 +73,17 @@ def _percentage_track_chain(
         is_apprentice=True,
         seniority_months=seniority_months,
     )
+    whole = track.whole_elements
+    if whole:
+        chain = replace(
+            chain,
+            allowances=tuple(
+                (a.model_copy(update={"apprenticeship_pct_relevant": False}), v)
+                if a.code in whole
+                else (a, v)
+                for a, v in chain.allowances
+            ),
+        )
     return chain, track.periods[period_index].percentage, None
 
 

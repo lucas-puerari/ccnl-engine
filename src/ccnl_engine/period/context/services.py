@@ -189,11 +189,10 @@ class RunContext:
     def opening_issue(self) -> CalculationIssue | None:
         """Issue of an opening state that misses the employment history."""
         period = self.request.employment_period
+        started_on = None if period is None else period.started_on
+        run_id, uncovered = self.payment.run_id, self.request.uncovered_runs
         return opening_state_issue(
-            self.opening,
-            self.payment.run_id,
-            None if period is None else period.started_on,
-            self.request.uncovered_runs,
+            self.opening, run_id, started_on, uncovered, settles=self.conguaglio
         )
 
     @property
