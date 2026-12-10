@@ -204,7 +204,9 @@ year without its INPS base is an input error. The opening state is judged
 on its content, not on the default: `PeriodState.zero()` passed
 explicitly after the start of the employment blocks as the default does,
 and so does every run that descends from it (`PeriodState.history_known`
-is `False` on its closing state). See
+is `False` on its closing state). A run a year left out without pay rules
+blocks the runs after it and the conguaglio of its year
+(`PeriodState.uncomputed_runs`). See
 [Opening state and imported balances](../engine/opening-state.md).
 
 ## Model limitations

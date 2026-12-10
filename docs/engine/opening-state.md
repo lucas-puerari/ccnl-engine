@@ -38,8 +38,21 @@ was passed. It reports a `missing_fact opening_state` blocker (issue
 
 A run that a year calculation leaves out because the bundle holds no pay
 rules on its date (`uncovered_runs`, a `run_not_computed` blocker of the
-year) is not counted as missing history: the year reports it once, and the
-runs after it do not report it again.
+year) was due but has no balances. Every closing state of the year keeps
+it in `PeriodState.uncomputed_runs`, and the same blocker applies:
+
+- to every run after it, since the progressive totals miss its amounts;
+- to the conguaglio of the year even when the run left out comes later
+  (December and its tredicesima without tables: November settles the
+  year and blocks).
+
+Every run that blocks closes with `history_known` `False`, and
+`close_tax_year()` keeps both fields, so the next tax year blocks too.
+The state carries the runs left out on its own: a state written with
+`period_state_to_json()` and read back blocks a single `calculate_period`
+whose request names no run left out. A chain recomputed from its start
+once the bundle covers the date, or balances imported with
+`import_opening_balances()`, start with no uncomputed run.
 
 `PeriodState.zero()` is the fact only for the first run of an employment
 whose start is stated and falls in the month of the run. The same rule

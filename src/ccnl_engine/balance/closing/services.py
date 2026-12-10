@@ -35,6 +35,7 @@ if TYPE_CHECKING:
     from ccnl_engine.event.total.handlers import _EventTotals
     from ccnl_engine.ledger.models import LedgerEntry
     from ccnl_engine.personal_withholding.models import WithheldToDate
+    from ccnl_engine.run.models import PayrollRunId
     from ccnl_engine.tax_credit.recovery.models import RecoveryPlan
     from ccnl_engine.tax_credit.somma_esente.services import (
         SommaEsenteOutcome,
@@ -92,6 +93,8 @@ class RunOutcome:
             run, the run's included.
         entry_absences: Entry absence days and hours after the run, ``None``
             to keep the state's.
+        uncomputed: Runs of the year left out of its calculation, added to
+            the uncomputed runs of the state unless closed.
     """
 
     tax_year: int
@@ -114,6 +117,7 @@ class RunOutcome:
     entry_absences: tuple[tuple[date, ...], tuple[tuple[date, Decimal], ...]] | None = (
         None
     )
+    uncomputed: tuple[PayrollRunId, ...] = ()
 
 
 def closing_state(opening: PeriodState, outcome: RunOutcome) -> PeriodState:
@@ -172,18 +176,21 @@ def _advance(opening: PeriodState, outcome: RunOutcome) -> PeriodState:
         personal_withholdings=outcome.personal_withholdings,
         form730=outcome.form730,
     )
+    accrual = opening.accrual.after(
+        outcome.payment.run_id,
+        outcome.period_inps_base,
+        outcome.events.sickness_episodes,
+        outcome.additional_ivs,
+        tfr_quota=_held_tfr(outcome.entries),
+        leave=outcome.events.leave,
+        entry_absences=outcome.entry_absences,
+    )
+    uncomputed = {*opening.uncomputed_runs, *outcome.uncomputed}
     return PeriodState(
-        accrual=opening.accrual.after(
-            outcome.payment.run_id,
-            outcome.period_inps_base,
-            outcome.events.sickness_episodes,
-            outcome.additional_ivs,
-            tfr_quota=_held_tfr(outcome.entries),
-            leave=outcome.events.leave,
-            entry_absences=outcome.entry_absences,
-        ),
+        accrual=accrual,
         cash=_closing_cash(opening.cash, outcome, obligations),
         history_known=outcome.history_known,
+        uncomputed_runs=tuple(uncomputed - set(accrual.competence_runs)),
     )
 
 
