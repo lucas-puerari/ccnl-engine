@@ -35,7 +35,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | **Core payroll path** | ⚠️ |
 | **Limits of this contract** | base_salary |
 
-13 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+14 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -43,7 +43,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 145 verified / 5 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 189 verified / 5 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 👁 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-04-15 |
-| **Last review** | 2026-12-10 |
+| **Last review** | 2026-12-11 |
 | **Latest salary tranche** | 2028-06-01 |
 
 ## Review history
@@ -75,6 +75,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-07 | claude-opus-5-5 (ai) | The open limitations of the completeness report, read on the CNEL text 579 (Word file, artt. 8, 9, 11, 12, 13, 20) and the signed scans of the renewals of 18/12/2009 (pp. 39-45, 64), 15/10/2015 (pp. 9, 22), 19/7/2018 (pp. 14, 16) and 15/4/2025 (pp. 36-37, 45-47), page images and OCR. | corrected | Night shift: the amount in cifra of art. 9 H, 13.50 EUR per 8 hours from 1/4/2019 and 15.50 from 1/7/2027, is the added band CHIM_TURNO_NOTTURNO_CIFRA, per hour.<br>EDR: never deducted for an absence nor counted in the sickness quota (absence_relevant false), as art. 15 B 2 reads.<br>Absences: art. 20 punto 3 and art. 8 chiarimento 3 verify the by_hourly rule on the scheduled hours of the day (was derived): the engine derives the deduction.<br>ROL: 76 hours for the turnisti 3x5 and 3x6 (role turno_semicontinuo) with 2 more rest days, none for the continuous cycle (turno_3x7, turno_2x7).<br>Overtime: rested hours keep the whole premium (art. 8 E 2, bank share 1); 10% on 37h45-40 for the non-collective hours of a multi-period schedule through the event multiplier; multi-period hours beyond the 8th or on Saturday 10% premium only; the premio presenza is abolished from 31/12/2016 (renewal of 2015 p. 9).<br>Una tantum withholding of July 2025: a net deduction for non-members, stated as a PersonalWithholding (general criterion for rare or historical cases).<br>Sunday holidays: the holidays of art. 11 on the art. 15 punto 1 pay without EAR and EDR; Easter (art. 12) and the ex 4 November of art. 13 on the fixed retribuzione di fatto, EAR included; the shift supplements of the Easter base stay open.<br>Premi: the premio di partecipazione and the premio variabile PMI are company-agreement facts; the elemento perequativo of the employers without them (2015 renewal, p. 22: A 41 to F 21 from 1/1/2018) is the allowance ELEMENTO_PEREQUATIVO, replaced by a second-level premium. |
 | 2026-12-07 | claude-opus-5-5 (ai) | The last open limitations of the completeness report and the trasferta, read on the stesura CNEL n. 468 (pp. 1, 16, 22, page images), the CNEL text 579 (Word file, artt. 25, 40), the Intesa of 8/1/2024 (CNEL n. 178786, p. 3, text layer) and the signed scan of the renewal of 15/4/2025 (pp. 36-37, 47-48, page images). | corrected | Elemento perequativo: paid by default with a non-blocking notice when the employer does not state second_level_premium (general criterion 4).<br>Easter: the quota of the retribuzione globale di fatto counts the night and shift supplements of the month (worker-favourable reading).<br>Apprenticeship: stesura CNEL 468 art. 3 A for every apprentice, one category below then the destination, at the minimo of the category without IPO; the minimo of each category and tranche checked against every level's IPO.<br>Injury: top-up in full for 90, 120 or 150 days and at half to day 240, 300 or 360 by seniority, apart from the sickness.<br>Sickness: short-contract scales by planned length, comporto +30% for a certified disability, therapy days out up to 100% of the comporto, stays out up to 40 days per continuous event, restart of an exhausted treatment on a stay over 10 days; the half pay ends with the scale.<br>Other sectors: Fibre on its July 2024 rows (sub-sector fibre); the post-July-2025 sector tables awaited, Abrasivi and Lubrificanti e GPL not modelled.<br>Trasferta (art. 25): 50% of 1/25 of the art. 15 punto 1 pay past 12 hours, 35% and 20% after the first and second month, 20% if frequent, the pay net of 232.41 without an overnight stay, no TFR. |
 | 2026-12-10 | claude-opus-5-5 (ai) | Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed. | corrected | The Sunday-holiday note kept a sentence naming the resolved limitation easter_and_sunday_holiday, contradicted by the decision of 2026-12-07 that follows it; removed. |
+| 2026-12-11 | pi (ai) | All four published comparto tables, each row cross-checked against pdftotext -layout and PDF sha256. | corrected | Fibre, Abrasivi and Lubrificanti/GPL TEM tables acquired for four effective dates; sector-specific non-monthly rules remain limited.<br>2006 text, art. 20 specificità settoriali: Ceramica e Abrasivi divide actual pay by 173; art. 52: Lubrificanti/GPL receive a fourteenth month at end of June (1 July to 30 June accrual). |
 
 ## Salary table
 
@@ -82,6 +83,17 @@ Latest effective values per level (monthly gross, EUR).
 
 | Level | Description | Base salary (monthly) | Effective from |
 |---|---|---:|:---:|
+| `Q1` | Q1 — Settore lubrificanti | € 3,652.00 | 2026-07-01 |
+| `Q2` | Q2 — Settore lubrificanti | € 3,302.00 | 2026-07-01 |
+| `A` | A — Settore lubrificanti | € 3,146.00 | 2026-07-01 |
+| `B` | B — Settore lubrificanti | € 2,912.00 | 2026-07-01 |
+| `C` | C — Settore lubrificanti | € 2,649.00 | 2026-07-01 |
+| `D` | D — Settore lubrificanti | € 2,485.00 | 2026-07-01 |
+| `E` | E — Settore lubrificanti | € 2,289.00 | 2026-07-01 |
+| `G` | G — Settore lubrificanti | € 2,078.00 | 2026-07-01 |
+| `H` | H — Settore lubrificanti | € 1,964.00 | 2026-07-01 |
+| `I` | I — Settore lubrificanti | € 1,799.00 | 2026-07-01 |
+| `C3` | C3 — Settore abrasivi | € 2,217.97 | 2026-07-01 |
 | `A1` | A (Quadri) — QA/HSE/IT manager, senior scientist, plant manager, 1st grade | € 3,453.48 | 2028-06-01 |
 | `A2` | A (Quadri) — laboratory manager, complex systems expert, 2nd grade | € 3,172.59 | 2028-06-01 |
 | `A3` | A (Quadri) — area coordinator, department head, 3rd grade | € 3,102.22 | 2028-06-01 |
@@ -182,12 +194,19 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: term bands, disability increase, therapy cap, hospital stays per event and the restart of an exhausted treatment (review of 2026-12-07).
 
-!!! warning "chimica-farmaceutica-federchimica/other_sector_tables · base_salary · impact yes · awaiting_publication"
-    OTHER SECTORS (Intesa 8/1/2024, CNEL n. 178786 pp. 3-5; 2025 renewal p. 47: the tables of the other sectors 'saranno diffusi non appena definiti'). Fibre: the July 2024 rows are the last published and stay in force, modelled as the sub-sector fibre (EmployerProfile.subsector, base_salary_by_subsector; minimo + IPO, D1 2185.26); an employer that states no sub-sector is of the general chemical table. Not modelled until the new tables: the Abrasivi rows of p. 4 (own positions, C3 and no A2, A3, E4, and the 173 divisor), the Lubrificanti e GPL rows of p. 5 (own levels Q1-I and a quattordicesima), and Ceramica, in the 2006 text but in neither the 2024 nor the 2025 lists. A Fibre worker takes the chimica EDR from July 2027, the chimica apprenticeship minimo and the elemento perequativo of the table of the 'Settore Chimico, Chimico-farmaceutico e delle Fibre Chimiche' (2015 renewal p. 22). Maintainer decision of 2026-12-07: a limitation awaiting the publication of the sector tables, not blocking, expected by the next review of this file (2027-04-30), the text setting no date.
+!!! warning "chimica-farmaceutica-federchimica/other_sector_tables · base_salary · impact yes · open"
+    OTHER SECTORS: published Federchimica TEM tables for Fibre (p. 1), Abrasivi (p. 2), Lubrificanti e GPL (p. 2): July 2024 available/acquired/validated; July 2025 available/acquired/validated; December 2025 available/acquired/validated; July 2026 available/acquired/validated. Fibre keeps its July 2024 historical row. Abrasivi has its own C3, no A2/A3/E4. Lubrificanti/GPL has Q1, Q2, A-I and no IPO. Ceramica remains without a sourced table. For Fibre the chimica EDR, apprenticeship minimo and elemento perequativo remain as previously modelled. Abrasivi hourly divisor 173 (2006 text) and Lubrificanti/GPL quattordicesima are NOT modelled; these sector-specific rules require further implementation and verification.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Add the sector tables from 1 July 2025 once published, and the Abrasivi and Lubrificanti e GPL classifications.
+    **Remediation:** Source Ceramica and model the Abrasivi hourly divisor 173; review other sector-specific allowances and apprenticeship rules.
+
+!!! warning "chimica-farmaceutica-federchimica/lubrificanti_fourteenth_month · base_salary · impact yes · open"
+    LUBRIFICANTI/GPL FOURTEENTH MONTH (2006 text, art. 52): 'alla fine del mese di giugno una quattordicesima mensilità', accrued from 1 July to 30 June. Only the 13th month is presently implemented for the bundle. A fourteenth-month run for this subsector is blocked until sector-specific additional months can be modelled.
+
+    **Applies when:** `base_salary` applies; run kind in fourteenth.
+
+    **Remediation:** Implement the fourteenth month for Lubrificanti/GPL only, then verify its source and payment date.
 
 !!! note "chimica-farmaceutica-federchimica/rol_shift_workers · leave · impact yes · resolved"
     LEAVE, ROL OF THE TURNISTI (Art. 13 A of the 2006 text, not reprinted by the later renewals): 68 hours for the giornalieri and the turnisti 2x5 and 2x6; 76 for the turnisti 3x5 and 3x6 (role turno_semicontinuo: 8 extra hours), with 2 more rest days (16 hours in the ex festività bucket) for their night-shift work; neither ROL nor ex festività hours for the turnisti a ciclo continuo 3x7 and 2x7 (roles turno_3x7, turno_2x7), whose 28.5 rest days of art. 8 B 3 hold both and are placed by the company agreement. The shift pattern is Employment.roles, a fact of the worker.
@@ -370,9 +389,9 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     SENIORITY INCREMENTS abolished from 1 January 2010 (renewal 18/12/2009 p. 37); the amounts accrued by 31/12/2009 are a frozen, non-absorbable personal element, passed as Employment.individual_elements (IndividualElement with absorbable false). maximum_count=0 and amount_by_level={}.
     
-    HOURLY DIVISOR: 175 (art. 20 punto 4). The 173 divisor applies only to Ceramica e Abrasivi.
+    HOURLY DIVISOR: 175 (art. 20 punto 4) for the general chemical table and Fibre; Ceramica and Abrasivi use 173 in the 2006 text, still unmodelled for Abrasivi.
     
-    ADDITIONAL MONTHS: 13, the tredicesima paid on Christmas Eve (art. 21). The quattordicesima of the Lubrificanti e GPL sectors is outside this file.
+    ADDITIONAL MONTHS: 13, tredicesima paid on Christmas Eve (art. 21). Lubrificanti e GPL also require a quattordicesima: the engine currently pays only 13 for this sector (open limitation other_sector_tables).
     
     INPS: tax_sector industria (CNEL B011, ATECO C20 and C21).
     

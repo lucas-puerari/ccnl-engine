@@ -62,6 +62,7 @@ class LimitationFacts:
         applicable: Capabilities that concern the run.
         traversed: Ids of the engine limitations whose path the run took.
         headcount: Employer headcount, ``None`` when unknown.
+        subsector: Stated employer sub-sector, ``None`` for the ordinary sector.
     """
 
     ccnl_id: str
@@ -74,6 +75,7 @@ class LimitationFacts:
     applicable: frozenset[str]
     traversed: frozenset[str] = frozenset()
     headcount: int | None = None
+    subsector: str | None = None
 
 
 class LimitationScope(BaseModel):
@@ -93,6 +95,8 @@ class LimitationScope(BaseModel):
         seniority_months_from: Least seniority, in months, concerned.
         headcount_from: Least employer headcount concerned (a rate that
             changes above a size threshold).
+        subsectors: Employer sub-sectors concerned (an unstated sector does
+            not match).
         effective_from: First date concerned.
         effective_until: First date no longer concerned.
     """
@@ -106,6 +110,7 @@ class LimitationScope(BaseModel):
     run_kinds: frozenset[RunKindName] | None = Field(None, min_length=1)
     seniority_months_from: int | None = Field(None, ge=1)
     headcount_from: int | None = Field(None, ge=2)
+    subsectors: frozenset[str] | None = Field(None, min_length=1)
     effective_from: date | None = None
     effective_until: date | None = None
 
@@ -133,6 +138,7 @@ class LimitationScope(BaseModel):
             )
             and _at_least(self.seniority_months_from, facts.seniority_months)
             and _at_least(self.headcount_from, facts.headcount)
+            and (self.subsectors is None or facts.subsector in self.subsectors)
             and (self.effective_from is None or facts.as_of >= self.effective_from)
             and (self.effective_until is None or facts.as_of < self.effective_until)
         )

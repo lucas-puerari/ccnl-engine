@@ -102,10 +102,12 @@ class RenewalMinimumAssessment:
             the substitute tax posted, zero when the increment is not taxed.
         issues: One issue per missing fact, or the issue of the unquantified
             increment; empty when a known fact excludes the worker.
+        taxed_increment: The increment taxed, ``None`` when none is.
     """
 
     decision: CalculationDecision
     issues: tuple[CalculationIssue, ...]
+    taxed_increment: Decimal | None = None
 
 
 def renewal_table_from(
@@ -226,11 +228,9 @@ def assess_renewal_minimum(
         paid: The minimo of the run and its table dated within the window.
 
     Returns:
-        A final decision with the reason that excludes the worker; a
-        provisional one with an issue per missing fact; a final one with
-        reason :data:`INCREMENT_TAXED` and the substitute tax as amount when
-        the increment is measured; or a provisional one with reason
-        :data:`INCREMENT_UNQUANTIFIED` and its issue.
+        A final decision excluding the worker; a provisional one per missing
+        fact; :data:`INCREMENT_TAXED`, final, with the tax as amount; or
+        :data:`INCREMENT_UNQUANTIFIED`, provisional, and its issue.
     """
     excluded = ineligibility(regime, facts, tax_year)
     missing = (
@@ -250,6 +250,7 @@ def assess_renewal_minimum(
     return RenewalMinimumAssessment(
         decision=_decision(regime, facts, tax_year, paid, reason, status),
         issues=issues,
+        taxed_increment=paid.increment if reason == INCREMENT_TAXED else None,
     )
 
 
