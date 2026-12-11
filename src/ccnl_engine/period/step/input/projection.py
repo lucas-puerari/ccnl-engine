@@ -14,9 +14,8 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.renewal_minimum.rules import INCREMENT_TAXED
 from ccnl_engine.compensation.renewal_minimum.services import renewal_minimum
-from ccnl_engine.fund.health.services import contractual_funds
+from ccnl_engine.fund.health.run import run_funds
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.run.models import RunKind
 
@@ -49,18 +48,9 @@ def upcoming_adjustments(ctx: RunContext) -> tuple[Decimal, Decimal]:
     if ctx.run_kind is not RunKind.REGULAR or ctx.upcoming_gross <= 0 or full <= 0:
         return _ZERO, _ZERO
     months = ctx.upcoming_gross / full
-    elements = sum(
-        (
-            item.amount
-            for item in contractual_funds(ctx).settlement.items
-            if getattr(item, "allowance_code", "").endswith("_element")
-        ),
-        _ZERO,
-    )
+    elements = run_funds(ctx).elements
     increment = _ZERO
     renewal = renewal_minimum(ctx)
-    if renewal is not None and renewal.decision.reason_code == INCREMENT_TAXED:
-        # A taxed decision carries the measured increment of a positive minimo.
-        taxed = Decimal(str(renewal.decision.inputs["increment"]))
-        increment = taxed * ctx.regular_chain.base / ctx.chain.base
+    if renewal is not None and renewal.taxed_increment is not None:
+        increment = renewal.taxed_increment * ctx.regular_chain.base / ctx.chain.base
     return money(months * elements), money(months * increment)
