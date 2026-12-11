@@ -11,6 +11,7 @@ from ccnl_engine.ledger.models import AccountKind
 if TYPE_CHECKING:
     from collections.abc import Callable
 
+    from ccnl_engine.comparison.totals.items import UnreconciledItem
     from ccnl_engine.period.results import PeriodResult
 
 __all__ = ["TOTALS", "TotalDifference", "TotalsComparison", "read_total"]
@@ -104,12 +105,16 @@ class TotalsComparison:
         tolerance: The largest absolute difference that counts as a match.
         payable: Whether the engine's result is payable as it is; a
             comparison within tolerance can still have ``payable`` false.
+        unreconciled: The items of the other payslip the caller listed that
+            no pay item of the run matches, with the total each moves and
+            why (:mod:`~ccnl_engine.comparison.totals.items`).
     """
 
     differences: tuple[TotalDifference, ...]
     not_compared: tuple[str, ...]
     tolerance: Decimal
     payable: bool
+    unreconciled: tuple[UnreconciledItem, ...] = ()
 
     @property
     def matches(self) -> bool:

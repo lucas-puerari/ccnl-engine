@@ -67,6 +67,14 @@ _PROVIDED = {
         "tax",
         "tfr",
     ),
+    "metalmeccanico-federmeccanica_termination": (
+        "base_salary",
+        "employee_contributions",
+        "gross",
+        "net",
+        "tax",
+        "tfr",
+    ),
 }
 
 
