@@ -140,6 +140,37 @@ _CORRECTION_NOTES: Final[dict[tuple[int, str], str]] = {
         "read as 15,000."
     ),
 }
+_ACERRA_92_2024: Final = (
+    "Comune di Acerra, delibera del Consiglio comunale n. 92 del 2 dicembre 2024, "
+    "PDF p. 7, sha256 8eaa475de175f7af29311cd64b596c7c32fdc02641f3d7ecb6453ece7f9da5a2 "
+    "(https://www.comune.acerra.na.it/content/download/22098/894725/file/"
+    "Deliberazione_del_Consiglio_comunale_2024_92.pdf); confirmed for 2026 by "
+    "delibera n. 100 del 23 dicembre 2025, PDF p. 8; the threshold taxes the whole "
+    "income above it (p. 6)"
+)
+#: Category exemptions read on the delibera and reviewed, keyed by the year
+#: of the list the row comes from and the code: each types one clause of
+#: ``specific_exemptions`` (its exact text) as ``(category, threshold,
+#: source)``; the clauses left out stay as text.
+TYPED_EXEMPTIONS: Final[dict[tuple[int, str], dict[str, tuple[str, str, str]]]] = {
+    (2025, "A024"): {
+        "Esenzione per i redditi di lavoratori dipendenti 8.174,00 euro": (
+            "employment",
+            "8174.00",
+            _ACERRA_92_2024,
+        ),
+        "Esenzione per i pensionati fino a un reddito da pensione di 8.500,00 euro": (
+            "pension",
+            "8500.00",
+            _ACERRA_92_2024,
+        ),
+        "Esenzione per i redditi assimilati al lavoro dipendente 5.500,00 euro": (
+            "assimilated",
+            "5500.00",
+            _ACERRA_92_2024,
+        ),
+    },
+}
 _CENT: Final = Decimal("0.01")
 _EURO: Final = Decimal(1)
 _HUNDRED: Final = Decimal(100)
@@ -490,6 +521,7 @@ def _entry(year: int, code: str, source: _Source, retrieved: str) -> dict[str, A
         entry: dict[str, Any] = {"brackets": [{"up_to": None, "rate": "0"}]}
     else:
         entry = parse_row({**source.row, **(correction or {})})
+    _type_exemptions(entry, TYPED_EXEMPTIONS.get((source.year, code), {}))
     if source.year < year:
         entry["rates_year"] = source.year
         note = _carried_note(year, source, retrieved)
@@ -507,6 +539,33 @@ def _entry(year: int, code: str, source: _Source, retrieved: str) -> dict[str, A
         note = _CORRECTION_NOTES.get((source.year, code), _CORRECTION_NOTE)
         entry["provenance"] = {"status": "assumed", "transformation": note}
     return entry
+
+
+def _type_exemptions(
+    entry: dict[str, Any], typed: dict[str, tuple[str, str, str]]
+) -> None:
+    """Move the reviewed clauses of ``entry`` from text to typed exemptions.
+
+    Raises:
+        RowError: When a reviewed clause is no longer in the row: the list
+            changed and the review must be done again.
+    """
+    if not typed:
+        return
+    texts = entry.get("specific_exemptions", [])
+    missing = sorted(set(typed) - set(texts))
+    if missing:
+        msg = f"reviewed category exemptions not in the row: {missing}"
+        raise RowError(msg)
+    entry["category_exemptions"] = [
+        {"category": c, "threshold": t, "text": text, "source": src}
+        for text, (c, t, src) in typed.items()
+    ]
+    rest = [text for text in texts if text not in typed]
+    if rest:
+        entry["specific_exemptions"] = rest
+    else:
+        entry.pop("specific_exemptions")
 
 
 def _document(year: int, retrieved: str) -> dict[str, str]:

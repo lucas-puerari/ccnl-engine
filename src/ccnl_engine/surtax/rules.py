@@ -197,7 +197,9 @@ def run_surtax(inp: _AmountsInput, taxable: Decimal, irpef_due: Decimal) -> RunS
     """
     parts, remaining, posted = _installments(inp)
     decisions = [
-        *residence_unknown_decisions(inp.regione, inp.comune_belfiore, inp.rules.year),
+        *residence_unknown_decisions(
+            inp.position.regione, inp.position.comune_belfiore, inp.rules.year
+        ),
         *posted,
     ]
     carried_in = inp.opening.shortfall.surtax
@@ -211,11 +213,11 @@ def run_surtax(inp: _AmountsInput, taxable: Decimal, irpef_due: Decimal) -> RunS
     annual = compute_surtax(
         taxable,
         inp.surtax_rules,
-        regione=inp.regione,
-        comune_belfiore=inp.comune_belfiore,
+        regione=inp.position.regione,
+        comune_belfiore=inp.position.comune_belfiore,
         irpef_due=irpef_due,
         at_conguaglio=inp.conguaglio,
-        family_composition=inp.family_composition,
+        family_composition=inp.position.family_composition,
     )
     if not inp.conguaglio:
         return RunSurtax(

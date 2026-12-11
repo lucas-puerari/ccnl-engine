@@ -54,6 +54,20 @@ FIS_REDUCTION_UNKNOWN = CalculationIssue(
     fact="fis_reduction",
 )
 
+#: An employer the CUAF exemption may apply to must say whether it does.
+CUAF_EXEMPTION_UNKNOWN = CalculationIssue(
+    code="cuaf_exemption_unknown",
+    capability="inps_employer",
+    message=(
+        "a land reclamation consortium owes no CUAF (0.68%) when it pays its "
+        "workers a family treatment not lower than the assegno per il nucleo "
+        "familiare (INPS circ. 104/2023, point 2.c); the amounts shown charge "
+        "the CUAF; state EmployerProfile.cuaf_exemption"
+    ),
+    status=CalculationStatus.INCOMPLETE,
+    fact="cuaf_exemption",
+)
+
 #: A craft firm above fifteen employees must say whether it owes the CIGS.
 CIGS_INDOTTO_UNKNOWN = CalculationIssue(
     code="cigs_indotto_unknown",

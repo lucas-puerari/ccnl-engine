@@ -34,6 +34,7 @@ from ccnl_engine.fund.assistance.policies import assistance_terms
 from ccnl_engine.fund.contractual.rules import contractual_run
 from ccnl_engine.fund.health.rules import event_cassa_share
 from ccnl_engine.fund.solidarity.coverage import covered_fund, permanent_amount
+from ccnl_engine.irpef.position.models import FiscalPosition
 from ccnl_engine.irpef.prior.rules import conguaglio_intake
 from ccnl_engine.leave.services import leave_terms
 from ccnl_engine.pay_item.services import _hours_value
@@ -234,11 +235,13 @@ def amounts_input(
         contract_type=request.contract_type,
         category=ctx.worker_category,
         surtax_rules=surtax_rules,
-        regione=request.regione,
-        comune_belfiore=request.comune_belfiore,
-        family_composition=request.family_composition,
+        position=FiscalPosition(
+            request.regione,
+            request.comune_belfiore,
+            request.family_composition,
+            intake.facts,
+        ),
         family_deduction_rules=family_rules,
-        current_year=intake.facts,
         ivs_ceiling_applies=ivs_ceiling_applies,
         inps_minimum=inps_minimum,
         pdr_rules=ctx.var_pay_rules.pdr,

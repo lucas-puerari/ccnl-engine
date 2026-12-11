@@ -116,6 +116,18 @@ never does it.
 
 ---
 
+## National tax blocks of the sector files
+
+IRPEF brackets, trattamento integrativo, ulteriore detrazione, the
+sterilizzazione of the deductions and the complementary pension cap are the
+same for every sector. Edit them in `sector/<year>/industria.json` only, then
+run `uv run python scripts/knowledge/national/sync.py`: it copies them into the
+other nine files of the year and recomputes their `source_hash`
+(`--check` fails while a copy differs). The TFR block stays per sector, in
+four variants.
+
+---
+
 ## Calendar of yearly data
 
 The bundle ships the tax and INPS tables of the years

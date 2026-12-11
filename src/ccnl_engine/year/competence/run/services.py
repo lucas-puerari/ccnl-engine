@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.calendar.schedule.models import PayrollSchedule
 from ccnl_engine.employment.change.services import month_segments, rateo_scale
 from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.extra_month.balance.models import window_days
 from ccnl_engine.extra_month.days import PlanAccrualDays
 from ccnl_engine.extra_month.leave_share import (
     LeaveShare,
@@ -150,8 +151,13 @@ def plan_year(
         )
         reject_facts_of_unpaid_runs(plan, schedule.runs, paid, ended_on)
         schedule = PayrollSchedule(schedule.year, paid)
-    non_accruing = non_accruing_days(events)
-    unknown_days = unknown_accrual_days(events)
+    stated, unstated = window_days(
+        ()
+        if plan.opening_state is None
+        else plan.opening_state.accrual.extra_month_windows
+    )
+    non_accruing = non_accruing_days(events) | stated
+    unknown_days = unknown_accrual_days(events) | unstated
     kind_days = kind_non_accruing(parental, events)
     return YearPlan(
         schedule=schedule,

@@ -230,6 +230,7 @@ def _employer(ccnl: CCNL, subsectors: tuple[str, ...]) -> EmployerProfile:
         provincial_pay_element=False,
         second_level_premium=False,
         cigs_indotto=False,
+        cuaf_exemption=False,
         agricultural_zone=AgriculturalZone.ORDINARY,
         public_life_insurance=False if _public_regime(ccnl) else None,
         inps_sector=ccnl.meta.tax_sector,

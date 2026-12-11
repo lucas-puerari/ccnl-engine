@@ -32,6 +32,7 @@ from ccnl_engine.balance.competence.order import check_next
 from ccnl_engine.collection.validators import items_of_type, tuple_of
 from ccnl_engine.contribution.base.models import InpsBaseYtd
 from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.extra_month.balance.models import ExtraMonthWindow, checked_windows
 from ccnl_engine.leave.balance.models import LeaveAccount
 from ccnl_engine.run.models import PayrollRunId, RunKind
 from ccnl_engine.severance.provision import models as tfr
@@ -88,6 +89,9 @@ class EmploymentAccrualState:
             count in full (balances imported without them: the year after
             the import); ``None`` for every year.
         leave: Ferie, ROL and ex festività balances, per bucket and year.
+        extra_month_windows: Ratei of each extra-month window still to pay;
+            ``extra_month_windows_known_from`` the first day they record every
+            absence of, ``None`` for the whole employment.
         entry_absence_days: Days that were not effective service, recorded
             while the worker was paid an entry level counted in months of
             effective service (Portieri C4 1° impiego), in day order; the
@@ -110,6 +114,8 @@ class EmploymentAccrualState:
     tfr_quotas: tuple[tfr.TfrQuotaYtd, ...] = ()
     tfr_quotas_known_from: int | None = None
     leave: LeaveAccount = field(default_factory=LeaveAccount)
+    extra_month_windows: tuple[ExtraMonthWindow, ...] = ()
+    extra_month_windows_known_from: date | None = None
     entry_absence_days: tuple[date, ...] = ()
     entry_absence_hours: tuple[tuple[date, Decimal], ...] = ()
 
@@ -134,6 +140,8 @@ class EmploymentAccrualState:
             optional=True,
         )
         require_instance(self.leave, LeaveAccount, f"{_STATE}.leave", feature=_FEATURE)
+        windows = checked_windows(self, f"{_STATE}.extra_month_windows")
+        object.__setattr__(self, "extra_month_windows", windows)
         days = _items(self.entry_absence_days, f"{_STATE}.entry_absence_days", date)
         if list(days) != sorted(set(days)):
             msg = "entry_absence_days must be distinct days, in day order"
@@ -163,6 +171,7 @@ class EmploymentAccrualState:
         leave: LeaveAccount | None = None,
         entry_absences: tuple[tuple[date, ...], tuple[tuple[date, Decimal], ...]]
         | None = None,
+        windows: tuple[ExtraMonthWindow, ...] | None = None,
     ) -> EmploymentAccrualState:
         """Return the state with ``run_id`` closed and its INPS base added.
 
@@ -179,6 +188,7 @@ class EmploymentAccrualState:
             leave: Leave account after the run, ``None`` to keep the state's.
             entry_absences: Entry absence days and hours after the run,
                 ``None`` to keep the state's.
+            windows: Extra-month windows after the run, ``None`` to keep them.
 
         Returns:
             A new state with ``run_id`` appended; it is validated again.
@@ -203,6 +213,9 @@ class EmploymentAccrualState:
             ),
             tfr_quotas=tfr.quotas_with(self.tfr_quotas, run_id.year, tfr_quota),
             leave=self.leave if leave is None else leave,
+            extra_month_windows=self.extra_month_windows
+            if windows is None
+            else windows,
             entry_absence_days=days,
             entry_absence_hours=hours,
         )

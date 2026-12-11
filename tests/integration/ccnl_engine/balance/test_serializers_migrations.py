@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import copy
 import json
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -47,6 +49,7 @@ def _expected() -> PeriodState:
         sickness_known_from=date(2026, 1, 1),
         tfr_quotas_known_from=2027,
         leave=LeaveAccount(known=False),
+        extra_month_windows_known_from=date(2026, 2, 1),
     )
     return PeriodState(
         accrual=accrual, cash=PeriodState.zero().cash, history_known=False
@@ -140,3 +143,27 @@ def test_a_state_of_the_first_envelope_keeps_its_producer(schema: int) -> None:
     assert stored.producer == StateProducer(StateOrigin.ENGINE, "0.5.1", "2025.1")
     assert stored.migrations == migrated
     assert stored_state_from_json(stored_state_to_json(stored)) == stored
+
+
+def test_a_state_before_schema_21_knows_its_windows_after_its_last_month() -> None:
+    """No window was recorded: they are known from the next month, or always."""
+    tree = json.loads(_stored(20))["state"]
+    migrated: Any = STATE_MIGRATIONS[20](tree)
+    accrual = migrated["fields"]["accrual"]["fields"]
+    assert accrual["extra_month_windows"] == {"$tuple": []}
+    assert accrual["extra_month_windows_known_from"] == {"$date": "2026-02-01"}
+
+    december = copy.deepcopy(tree)
+    runs = december["fields"]["accrual"]["fields"]["competence_runs"]["$tuple"]
+    runs[0]["fields"]["month"] = 12
+    migrated = STATE_MIGRATIONS[20](december)
+    assert migrated["fields"]["accrual"]["fields"][
+        "extra_month_windows_known_from"
+    ] == {"$date": "2027-01-01"}
+
+    tree["fields"]["accrual"]["fields"]["competence_runs"] = {"$tuple": []}
+    migrated = STATE_MIGRATIONS[20](tree)
+    assert (
+        migrated["fields"]["accrual"]["fields"]["extra_month_windows_known_from"]
+        is None
+    )
