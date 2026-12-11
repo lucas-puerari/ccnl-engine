@@ -20,6 +20,7 @@ from ccnl_engine.termination.notice.models import NoticeStart
 from ccnl_engine.termination.notice.rules import (
     NoticePeriod,
     _first_or_sixteenth,
+    next_monday,
     notice_period,
 )
 
@@ -57,6 +58,8 @@ def period_of(
         first = _first_or_sixteenth(received_on)
     elif starts is NoticeStart.SAME_DAY:
         first = received_on
+    elif starts is NoticeStart.MONDAY:
+        first = next_monday(received_on)
     else:
         first = received_on + _DAY
     weekdays = 5 if week_days == 5 else 6

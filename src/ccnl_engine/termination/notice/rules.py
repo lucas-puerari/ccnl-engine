@@ -12,7 +12,7 @@ from ccnl_engine.termination.notice.models import NoticeStart
 if TYPE_CHECKING:
     from ccnl_engine.termination.notice.models import NoticeBand
 
-__all__ = ["NoticePeriod", "notice_period"]
+__all__ = ["NoticePeriod", "next_monday", "notice_period"]
 
 _DAY = timedelta(days=1)
 
@@ -60,6 +60,15 @@ class NoticePeriod:
         return max((self.last_day - start).days + 1, 0)
 
 
+def next_monday(received_on: date) -> date:
+    """Return the first Monday after ``received_on``.
+
+    Returns:
+        The Monday of the week after, for an act received on a Monday.
+    """
+    return received_on + timedelta(days=7 - received_on.weekday())
+
+
 def _first_or_sixteenth(received_on: date) -> date:
     day = received_on + _DAY
     while day.day not in {1, 16}:
@@ -97,5 +106,9 @@ def notice_period(
     if starts is NoticeStart.SAME_DAY:
         last = _add_months(received_on, band.months) + timedelta(days=band.days)
         return NoticePeriod(received_on, last - _DAY, band)
+    if starts is NoticeStart.MONDAY:
+        first = next_monday(received_on)
+        last = _add_months(first, band.months) + timedelta(days=band.days) - _DAY
+        return NoticePeriod(first, last, band)
     last = _add_months(received_on, band.months) + timedelta(days=band.days)
     return NoticePeriod(received_on + _DAY, last, band)

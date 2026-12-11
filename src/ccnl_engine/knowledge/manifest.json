@@ -82,7 +82,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/agenzie-marittime-i481",
       "ruleset_version": "2026.2",
-      "source_hash": "57cb7b57a4e90781a6679cfd6dafc73e9b7e5ec18cd9cc8adbbaf672d04e2462",
+      "source_hash": "879b1ba8b2583830beff03ccf465a8eb73ee002e9e3cb3b01e6f3dc5dcc8dfc1",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/agenzie-marittime-i481.json.gz"
