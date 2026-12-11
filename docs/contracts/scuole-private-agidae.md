@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-07-03 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-12-11 |
 | **Latest salary tranche** | 2027-12-01 |
 
 ## Review history
@@ -66,6 +66,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: bands[0:holiday], bands[1:sunday], bands[2:holiday_compensatory_rest].<br>Left out: travel: kind quotas applied by hand; none.rest_day: skipped. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent). | corrected | Applied: work_rules.sunday_holidays. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Travel allowance of art. 36 and the salario di anzianità of arts. 29, 32-33, 43, 90: clauses read on the OCR of the signed PDF located by sha256. | corrected | Applied: work_rules.travel_allowance (EUR 50 a day, missions of several days only).<br>Resolved: the salario_di_anzianita limitation; the balance at 31/12/2005 is a worker fact (IndividualElement), re-sourced to the signed PDF. |
+| 2026-12-11 | claude-opus-5-5 (ai) | Apprenticeship source availability and destination-area classification, checked directly on page images of both agreements. | confirmed | The 2024 signed PDF refers to Annex 4 in Art. 25 but omits its economic text; the old Annex 4 is publicly available, so the former inaccessible-annex claim was incorrect. No apprenticeship rates were added without a verified current schedule.<br>Only L1 is exclusively Area Prima ATA; L2-L5 have posts in other areas, requiring the post Area for eligibility. |
 
 ## Salary table
 
@@ -255,7 +256,7 @@ Each simplification below is a model limitation of the registry. An open limitat
 ### Without monetary impact
 
 !!! note ""
-    APPRENTICESHIP (Layer 2): apprendistato professionalizzante not modelled. Governed by Allegato 4 of the CCNL (Art. 25). Allegato 4 is not publicly accessible. Part-time and fixed-term (NASpI addizionale) function via generic engine rules without per-contract data. Layer 2 is therefore partial: apprenticeship gap is the only missing component.
+    APPRENTICESHIP (Layer 2): not modelled. Art. 25 of the signed 2024 agreement (PDF p. 17) incorporates Annex 4, but the available signed 56-page PDF does not reproduce that annex and does not state its duration or pay schedule. Annex 4 of the publicly available 2021-2023 CCNL (PDF pp. 96-97) specifies Area Prima ATA only, 24 months for level I and 36 months for levels II-IV, with 90% of tabular pay in the first year and 100% from month 13. Whether those exact terms remain in force in the 2024 Annex 4 is unverified; obtain its signed text before encoding a 2026 apprenticeship rate. The 2024 classification (PDF pp. 25-27) places L1 exclusively in Area Prima ATA; L2 and L3 occur in both Area Prima ATA and Area Seconda education/support, L4 includes ATA and teaching posts, and L5 also spans ATA and teaching. For these shared level codes the worker's post Area is required to identify eligibility; level alone must not admit them. L6 is not among the Annex 4 destinations. Until the current schedule and eligibility are established, apprenticeship calculations remain out of scope. Part-time and fixed-term (NASpI surcharge) use generic engine rules. Sources: signed 2024 CCNL https://www.agidae.it/wp-content/uploads/2024/07/2024-CCNL_Scuola_2024_2027_Firmato.pdf (sha256 f16a8e86e3195aa48878ec280de975c8c3dbd0067c52f379ab28fcccf722bc7a); preceding complete CCNL https://www.agidae.it/wp-content/uploads/2022/02/CCNL-SCUOLA-2021-2023.pdf (sha256 d0428e25efde1d1cb30e3afae683a15afa9da17c964dbb0f9f71b7bf1ce16da4).
 
 ## Sources
 
