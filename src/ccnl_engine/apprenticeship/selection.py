@@ -120,6 +120,7 @@ def select_track(
     if len(candidates) == 1:
         return candidates[0]
     if not candidates:
+        _reject_unsourced(ccnl, level.code)
         eligible = _eligible_destination_levels(ccnl)
         msg = (
             f"CCNL '{ccnl.meta.ccnl_id}' has no apprenticeship track for destination "
@@ -148,3 +149,29 @@ def select_track(
         ruleset=ccnl.meta.ccnl_id,
         remediation=remediation,
     )
+
+
+def _reject_unsourced(ccnl: CCNL, level_code: str) -> None:
+    """Refuse a destination the CCNL admits but whose pay is not sourced.
+
+    Raises:
+        OutOfScopeError: With reason ``schedule_not_sourced`` and the data
+            to acquire, when the CCNL lists ``level_code`` among its
+            unsourced destinations.
+    """
+    for entry in ccnl.parameters.apprenticeship_unsourced:
+        if level_code in entry.levels:
+            location = entry.provenance.location
+            clause = "" if location is None else f" ({location.section})"
+            msg = (
+                f"CCNL '{ccnl.meta.ccnl_id}' admits destination level "
+                f"{level_code!r}{clause}, but its apprenticeship pay is not "
+                f"sourced: {entry.missing}"
+            )
+            raise OutOfScopeError(
+                msg,
+                reason="schedule_not_sourced",
+                feature="apprenticeship",
+                ruleset=ccnl.meta.ccnl_id,
+                remediation=f"Acquire the missing data: {entry.missing}",
+            )

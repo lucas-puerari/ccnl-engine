@@ -27,7 +27,11 @@ from ccnl_engine.decision.models import (
     IssueCause,
 )
 from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.extra_month.balance.models import window_days, with_window_balance
+from ccnl_engine.extra_month.balance.models import (
+    absences_unknown,
+    window_days,
+    with_window_balance,
+)
 from ccnl_engine.extra_month.leave_share import (
     leave_share,
     maternity_share,
@@ -171,11 +175,7 @@ def settlement_issues(
     issues = tuple(
         _paid_issue(kind.value) for kind in sorted(paid, key=lambda k: k.value)
     )
-    closed_before = any(
-        r.kind is RunKind.REGULAR and r.year == year and r.month < ended_on.month
-        for r in request.opening_state.accrual.competence_runs
-    )
-    if settlements and closed_before:
+    if absences_unknown(request.opening_state.accrual, settlements, ended_on):
         issues += (_absences_issue(),)
     return issues
 
