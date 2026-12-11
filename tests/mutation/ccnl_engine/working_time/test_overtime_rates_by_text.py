@@ -137,7 +137,7 @@ def test_dirigenza_night_holiday_overtime_from_march_2020(
 ) -> None:
     """Art. 71 c. 3 of the CCNL of 9 March 2020 sets the 50% with the others."""
     event = OvertimeEvent(day, Decimal(1), Decimal(30), kind=OvertimeKind.NIGHT_HOLIDAY)
-    rate = resolve_overtime_rate(event, _bands(_DIRIGENZA))
+    rate = resolve_overtime_rate(event, _bands(_DIRIGENZA, "DIRIGENTE_SANITARIO"))
     assert rate.multiplier == Decimal(multiplier)
     assert rate.band is not None
     assert rate.band.code == "OT_NOTTURNO_FESTIVO"
@@ -149,7 +149,13 @@ def test_dirigenza_has_no_night_holiday_rate_before_the_ccnl() -> None:
         date(2020, 3, 8), Decimal(1), Decimal(30), kind=OvertimeKind.NIGHT_HOLIDAY
     )
     with pytest.raises(MissingRuleError, match="no first-tier percentage"):
-        resolve_overtime_rate(event, _bands(_DIRIGENZA))
+        resolve_overtime_rate(event, _bands(_DIRIGENZA, "DIRIGENTE_SANITARIO"))
+
+
+@pytest.mark.parametrize("level", ["PRIMA_FASCIA", "SECONDA_FASCIA"])
+def test_dirigenza_general_fasce_have_no_art_71_band(level: str) -> None:
+    """Art. 71 overtime bands are limited to healthcare managers."""
+    assert not _bands(_DIRIGENZA, level).bands
 
 
 @pytest.mark.parametrize(
