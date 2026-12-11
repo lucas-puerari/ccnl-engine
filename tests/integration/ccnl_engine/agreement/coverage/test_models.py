@@ -62,6 +62,9 @@ _DECLARED_GAPS: dict[tuple[str, SalaryGapKind, date], int] = {
     ): 1,
     # Scatti and F-level allowances under the 2023 table not read (18 series).
     ("trasporto-ferroviario-agens", _MISSING, date(2025, 6, 1)): 18,
+    # Tabella 4 CCNL 27.10.2025: the tutela del malato of the assistente
+    # infermiere, a profile absent from Tabella I of the 2022 text.
+    ("sanita-aran", _NOT_APPLICABLE, date(2024, 1, 1)): 1,
     # Art. 4 B c. 7: the IVC at 50% from July 2025 (16 levels).
     ("federcasa", _NOT_APPLICABLE, date(2025, 7, 1)): 16,
 }
