@@ -15,7 +15,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.calendar.services import standard_calendar
 from ccnl_engine.compensation.fixed_term.rules import covers
 from ccnl_engine.compensation.hourly.inclusive import all_inclusive
-from ccnl_engine.errors import OutOfScopeError
+from ccnl_engine.errors import InvalidInputError, OutOfScopeError
 from ccnl_engine.extra_month.balance.models import window_days, with_window_balance
 from ccnl_engine.extra_month.models import ExtraMonthAccrual
 from ccnl_engine.extra_month.qualification.services import worker_accrual_rule
@@ -50,6 +50,12 @@ def run_accrual(
 
     Returns:
         The accrual of an extra-month run, ``None`` for any other run.
+
+    Raises:
+        InvalidInputError: For an extra-month run, without its stated
+            ``extra_month_accrual``, of an extra month the CCNL does not grant
+            in the year (a quattordicesima of Federmeccanica): nothing is
+            paid or recorded.
     """
     run = request.run
     if run is None or run.run_kind not in {k.value for k in ExtraMonthKind}:
@@ -60,9 +66,16 @@ def run_accrual(
     _reject_folded(request, ccnl, kind)
     standard = standard_calendar(ccnl, run.year, competence)
     max_fraction = next(
-        (s.max_fraction for s in standard.extra_months if s.kind is kind),
-        Decimal(1),
+        (s.max_fraction for s in standard.extra_months if s.kind is kind), None
     )
+    if max_fraction is None:
+        msg = (
+            f"the CCNL {ccnl.meta.ccnl_id} grants no {kind.value} in {run.year}: "
+            "an extra month of an individual or company agreement is paid by a "
+            "plan with a CalendarOverride (more_favourable_treatment) or with "
+            "the extra_month_accrual of the request"
+        )
+        raise InvalidInputError(msg, field="run", feature="extra_month")
     schedule = run_schedule(kind, run.month, max_fraction)
     windows = request.opening_state.accrual.extra_month_windows
     stated, unstated = window_days(windows)

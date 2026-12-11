@@ -55,18 +55,20 @@ def terms_day(run: PayrollRun, paid_on: date) -> date:
 
     A regular or termination run pays its month at the terms of its last
     day, whose promotion inside the month splits it
-    (:mod:`~ccnl_engine.compensation.change.rules`).  An extra-month run
-    pays the retribuzione in atto when it is paid, but no later than the
-    last day of its month: the Commercio quattordicesima of June, paid on
-    1 July, takes the pay in force on 30 June (art. 221), and a tredicesima
-    paid on 18 December the pay of that day.
+    (:mod:`~ccnl_engine.compensation.change.rules`).  A quattordicesima
+    pays the retribuzione in atto on the last day of its month even when
+    paid earlier: the Commercio one of June takes the pay in force on 30
+    June (art. 221), so an advance on 18 June keeps a promotion of 25 June
+    that the plan already states.  A tredicesima pays the retribuzione in
+    atto when it is paid, no later than the last day of its month: paid on
+    18 December, the pay of that day.
 
     Returns:
-        The last day of the month of ``run``, or ``paid_on`` for an extra
-        month paid before it.
+        The last day of the month of ``run``, or ``paid_on`` for a
+        tredicesima paid before it.
     """
     last = date(run.year, run.month, calendar.monthrange(run.year, run.month)[1])
-    if run.run_kind in {RunKind.REGULAR, RunKind.TERMINATION}:
+    if run.run_kind in {RunKind.REGULAR, RunKind.TERMINATION, RunKind.FOURTEENTH}:
         return last
     return min(last, paid_on)
 
