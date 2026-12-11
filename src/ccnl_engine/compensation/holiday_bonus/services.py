@@ -6,9 +6,9 @@ minimo and the IPO, in twelfths of the months of service of the year from
 frazione di mese superiore ai 15 giorni" counting whole.  The months are
 counted as those of the extra months are (``parameters.accrual_rule``,
 :class:`~ccnl_engine.extra_month.models.ExtraMonthAccrual`): the absences
-stated on the run that suspend accrual count none (the run state does not
-record those of earlier months), and art. 44 c. 3 keeps the twelfths of
-sickness, maternity and injury whole.  The base is the minimo
+that suspend accrual count none, those stated on the run and those of the
+earlier months the extra-month windows of the state record, and art. 44
+c. 3 keeps the twelfths of sickness, maternity and injury whole.  The base is the minimo
 and the listed allowances of the regular chain, so a part-time worker is
 paid in proportion to the hours and an apprentice on the percentage of
 the minimo and IPO.  The bonus is ordinary pay for IRPEF, INPS and TFR
@@ -25,6 +25,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
 from ccnl_engine.decision.rules import _ccnl_rule
+from ccnl_engine.extra_month.balance.models import window_days
 from ccnl_engine.extra_month.models import ExtraMonthAccrual
 from ccnl_engine.extra_month.qualification.services import (
     non_accruing_days,
@@ -129,16 +130,18 @@ def _pays_month(ctx: RunContext) -> bool:
 def _accrual(ctx: RunContext, clause: HolidayBonus, year: int) -> ExtraMonthAccrual:
     """Count the months of the window that ends in ``year``.
 
-    The absences that suspend the accrual are those of the run and, in a
-    year plan, those the plan states on its other runs.
+    The absences that suspend the accrual are those of the run, those the
+    extra-month windows of the opening state record for the months closed
+    before it and, in a year plan, those the plan states on its other runs.
 
     Returns:
         The accrual, clipped to the hire and the termination dates.
     """
     request = ctx.request
     plan = request.plan_accrual_days
-    non_accruing = non_accruing_days(request.events)
-    unknown = unknown_accrual_days(request.events)
+    stated, unstated = window_days(request.opening_state.accrual.extra_month_windows)
+    non_accruing = non_accruing_days(request.events) | stated
+    unknown = unknown_accrual_days(request.events) | unstated
     if plan is not None:
         non_accruing |= plan.non_accruing
         unknown |= plan.unknown
