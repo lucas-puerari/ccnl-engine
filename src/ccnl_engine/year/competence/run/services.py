@@ -205,7 +205,7 @@ def run_request(
     """
     period = plan.employment.employment_period
     extra_sched = year_plan.extra_months.get((run.run_kind, run.month))
-    employment = plan.employment_for(run)
+    employment = plan.employment_for(run, payment.payment_date)
     period_input = PeriodInput(
         run=run,
         payment_date=payment.payment_date,
