@@ -29,6 +29,7 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
+from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.events import NoticeIndemnityEvent
 from ccnl_engine.inputs import (
@@ -40,6 +41,8 @@ from ccnl_engine.inputs import (
     SenioritySource,
     TerminationCause,
 )
+from ccnl_engine.termination.notice.services import NoticeTerms
+from ccnl_engine.termination.notice.worker import resignation_unworked_days
 
 _POSTE = "poste-italiane-k700"
 
@@ -141,3 +144,46 @@ def test_a_resignation_owes_only_the_notice_not_worked(
     )
     assert found == decisions
     assert ("notice_owed_by_worker" in issues) is owed
+
+
+def _terms(**changes: object) -> NoticeTerms:
+    """Return the terms of a Poste level D resignation, with ``changes``.
+
+    Returns:
+        The notice terms.
+    """
+    rules = load_ccnl(_POSTE).work_rules
+    assert rules is not None
+    base: dict[str, object] = {
+        "rules": rules.notice,
+        "level": "D",
+        "seniority": SeniorityFact.since(
+            date(2025, 1, 1), SenioritySource.EMPLOYER_RECORDS
+        ),
+        "ended_on": date(2026, 1, 31),
+        "ended_by": TerminationCause.RESIGNATION,
+        "just_cause": False,
+        "permanent": True,
+        "monthly": Decimal(2000),
+        "yearly_payments": Decimal(14),
+        "rule": "test",
+        "rule_version": "test",
+    }
+    base.update(changes)
+    return NoticeTerms(**base)  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [{"seniority": None}, {"level": "unknown"}],
+    ids=["seniority_not_stated", "no_band_for_the_level"],
+)
+def test_without_a_band_the_unworked_days_are_unknown(
+    changes: dict[str, object],
+) -> None:
+    """No seniority or no band: the days left are not known."""
+    event = NoticeIndemnityEvent(date(2025, 12, 30))
+
+    assert (
+        resignation_unworked_days(event, _terms(**changes), date(2026, 1, 31)) is None
+    )
