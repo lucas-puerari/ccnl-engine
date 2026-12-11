@@ -169,6 +169,7 @@ FACT_DEFAULTS: Mapping[str, FieldDefault] = {
     "FamilyComposition.dependents": absence_is_fact(
         "a composition without dependants states that there is none"
     ),
+    "FamilyComposition.taxpayer_disabled": absence_is_fact("no disability declared"),
     "FamilyComposition.sole_parent": absence_is_fact(
         "the sole-parent condition of art. 12 c. 1 lett. c TUIR is declared "
         "by the worker: not declared, it does not apply"

@@ -139,8 +139,19 @@ _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
 #: the CCNL does not list its renewal (``parameters.renewals``) or the
 #: minimo before it.
 _RENEWAL_UNMEASURED: Final[frozenset[str]] = frozenset()
+#: Blockers of the same resident under the comune's exemption threshold: the
+#: threshold comes from the earlier year's table, still assumed, so the zero
+#: it gives is provisional as an amount computed on those rates would be.
+_SURTAX_PRIOR_THRESHOLD: Final[frozenset[Blocker]] = frozenset({
+    (
+        "missing_rule",
+        "addizionale_comunale",
+        "municipal_surtax_prior_year_rates",
+    ),
+    ("calculation_issue", "addizionale_comunale", "prior_year_rates_applied"),
+})
 #: Pilots whose middle level stays under Milan's exemption threshold: the
-#: comunale is a final zero and only its source is weak.
+#: comunale is a provisional zero.
 _UNDER_MILAN_THRESHOLD: Final = frozenset({
     "turismo-federalberghi",
     "pubblici-esercizi-fipe-angem",
@@ -171,8 +182,7 @@ def _expected(ccnl_id: str, income: Decimal, comune: str) -> frozenset[Blocker]:
         under = ccnl_id in _UNDER_MILAN_THRESHOLD or (
             income == _ELIGIBLE and ccnl_id in _UNDER_MILAN_THRESHOLD_TAXED
         )
-        if not under:
-            expected |= _SURTAX_PRIOR_RATES
+        expected |= _SURTAX_PRIOR_THRESHOLD if under else _SURTAX_PRIOR_RATES
     return frozenset(expected)
 
 

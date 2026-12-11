@@ -9,6 +9,7 @@ selected in :mod:`._extra_month_qualification` and paid by
 
 from __future__ import annotations
 
+from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -16,7 +17,11 @@ from ccnl_engine.calendar.services import standard_calendar
 from ccnl_engine.compensation.fixed_term.rules import covers
 from ccnl_engine.compensation.hourly.inclusive import all_inclusive
 from ccnl_engine.errors import InvalidInputError, OutOfScopeError
-from ccnl_engine.extra_month.balance.models import window_days, with_window_balance
+from ccnl_engine.extra_month.balance.models import (
+    window_days,
+    window_scale,
+    with_window_balance,
+)
 from ccnl_engine.extra_month.models import ExtraMonthAccrual
 from ccnl_engine.extra_month.qualification.services import worker_accrual_rule
 from ccnl_engine.extra_month.schedule.models import (
@@ -79,7 +84,7 @@ def run_accrual(
     schedule = run_schedule(kind, run.month, max_fraction)
     windows = request.opening_state.accrual.extra_month_windows
     stated, unstated = window_days(windows)
-    return with_window_balance(
+    accrual = with_window_balance(
         ExtraMonthAccrual.of(
             schedule,
             run.year,
@@ -91,6 +96,9 @@ def run_accrual(
         ),
         windows,
     )
+    hours, full = request.weekly_hours, request.full_time_weekly_hours
+    ratio = Decimal(1) if hours is None or full is None else hours.value / full.value
+    return replace(accrual, scale=window_scale(windows, kind, run.year, ratio))
 
 
 def _reject_folded(
