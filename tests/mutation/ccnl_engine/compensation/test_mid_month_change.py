@@ -122,6 +122,7 @@ def _request(
     return cast(
         "PeriodCalculationRequest",
         SimpleNamespace(
+            month_segments=(),
             seniority=replace(_SENIORITY, promotion=SeniorityPromotion(day, "5")),
             period_id=PeriodId(year=day.year, month=day.month),
             employment_period=EmploymentPeriod(hired),
