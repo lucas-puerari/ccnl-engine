@@ -61,6 +61,7 @@ from ccnl_engine.employment.inputs import Apprentice, FixedTerm, Permanent
 from ccnl_engine.employment.lodging.inputs import LodgingHeating, ServiceLodging
 from ccnl_engine.employment.period.inputs import (
     CollectiveDismissal,
+    DismissalGround,
     EmploymentPeriod,
     NaspiCase,
     TerminationCause,
@@ -137,6 +138,7 @@ __all__ = [
     "DeferredShortfall",
     "Dependent",
     "DependentRelationship",
+    "DismissalGround",
     "DualHours",
     "EarnedIncrements",
     "EmployerActivity",

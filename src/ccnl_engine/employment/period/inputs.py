@@ -9,6 +9,7 @@ from datetime import date
 from ccnl_engine.employment.period.causes import (
     _CASE_CAUSE,
     _JUST_CAUSE,
+    DismissalGround,
     NaspiCase,
     TerminationCause,
 )
@@ -16,7 +17,13 @@ from ccnl_engine.employment.period.collective import CollectiveDismissal
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.validators import parse_enum, require_bool, require_date
 
-__all__ = ["CollectiveDismissal", "EmploymentPeriod", "NaspiCase", "TerminationCause"]
+__all__ = [
+    "CollectiveDismissal",
+    "DismissalGround",
+    "EmploymentPeriod",
+    "NaspiCase",
+    "TerminationCause",
+]
 
 FEATURE = "employment_facts"
 
@@ -53,6 +60,9 @@ class EmploymentPeriod:
             permanent incapacity (invalidità permanente), read by a service
             award that settles its ratei on it (Alimentari saccarifero,
             punto 25); ``None`` when not stated.
+        dismissal_ground: The ground of a dismissal, read by a CCNL whose
+            notice depends on it (ABI allegato 6, Federcasse art. 84);
+            ``None`` when not stated.
 
     Raises:
         InvalidInputError: When a date is not a ``date``, ``ended_on`` or
@@ -61,7 +71,8 @@ class EmploymentPeriod:
             comes without ``ended_on``,
             ``just_cause`` with a cause other than a dismissal or a
             resignation, ``disciplinary_dismissal`` without a dismissal,
-            or ``naspi_case`` without its own cause.
+            ``naspi_case`` without its own cause, or ``dismissal_ground``
+            without a dismissal.
     """
 
     started_on: date
@@ -73,6 +84,7 @@ class EmploymentPeriod:
     uninterrupted_service_started_on: date | None = None
     disciplinary_dismissal: bool | None = None
     permanent_incapacity: bool | None = None
+    dismissal_ground: DismissalGround | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         require_date(self.started_on, "EmploymentPeriod.started_on", feature=FEATURE)
@@ -134,6 +146,7 @@ class EmploymentPeriod:
         if self.permanent_incapacity is not None:
             path = "EmploymentPeriod.permanent_incapacity"
             require_bool(self.permanent_incapacity, path, feature=FEATURE)
+        object.__setattr__(self, "dismissal_ground", self._ground())
 
     def _naspi_case(self) -> NaspiCase | CollectiveDismissal:
         path = "EmploymentPeriod.naspi_case"
@@ -161,6 +174,18 @@ class EmploymentPeriod:
                 msg, field="EmploymentPeriod.ended_by", feature=FEATURE
             )
         return cause
+
+    def _ground(self) -> DismissalGround | None:
+        if self.dismissal_ground is None:
+            return None
+        path = "EmploymentPeriod.dismissal_ground"
+        ground = parse_enum(
+            self.dismissal_ground, DismissalGround, path, feature=FEATURE
+        )
+        if self.ended_by is not TerminationCause.DISMISSAL:
+            msg = f"{path} applies only to a dismissal"
+            raise InvalidInputError(msg, field=path, feature=FEATURE)
+        return ground
 
     def _check_just_cause(self) -> None:
         if self.just_cause is None:
