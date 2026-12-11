@@ -16,6 +16,7 @@ from __future__ import annotations
 
 from datetime import date, timedelta
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -38,6 +39,9 @@ from ccnl_engine.inputs import (
     WorkerCategory,
 )
 
+if TYPE_CHECKING:
+    from ccnl_engine.period.results import PeriodResult
+
 _HIRED = date(2025, 1, 1)
 
 
@@ -51,13 +55,11 @@ def _working_days(start: date, count: int) -> tuple[date, ...]:
     return tuple(days)
 
 
-def _lines(
-    days: tuple[date, ...], *, multiple_birth: bool = False
-) -> dict[str, Decimal]:
+def _result(days: tuple[date, ...], *, multiple_birth: bool = False) -> PeriodResult:
     leave = PaternityLeaveEvent(
         days, InpsSicknessBase(Decimal(1800), Decimal(0)), multiple_birth=multiple_birth
     )
-    result = PayrollEngine.bundled().calculate_period(
+    return PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, 1),
             payment_date=date(2026, 1, 31),
@@ -75,9 +77,14 @@ def _lines(
             facts=PeriodFacts(events=(leave,)),
         )
     )
+
+
+def _lines(
+    days: tuple[date, ...], *, multiple_birth: bool = False
+) -> dict[str, Decimal]:
     return {
         item.item_id.rsplit("_", 1)[1]: item.amount
-        for item in result.pay_items
+        for item in _result(days, multiple_birth=multiple_birth).pay_items
         if "_evt0_" in item.item_id
     }
 
@@ -118,3 +125,24 @@ def test_the_day_after_the_statutory_ones_is_the_employer_s(
 ) -> None:
     """INPS keeps the statutory days; the employer pays the added one."""
     assert _lines(days, multiple_birth=multiple_birth) == expected
+
+
+def test_each_line_carries_its_kind_and_days() -> None:
+    """Ten INPS days withheld and advanced; the eleventh withheld and paid."""
+    result = _result(_working_days(date(2026, 1, 12), 11))
+    lines = {
+        item.item_id.rsplit("_", 1)[1]: (
+            item.kind,
+            item.quantity,
+            getattr(item, "absence_days", None),
+        )
+        for item in result.pay_items
+        if "_evt0_" in item.item_id
+    }
+
+    assert lines == {
+        "abs": ("absence_deduction", Decimal(10), Decimal(10)),
+        "inps": ("maternity_item", Decimal(1), Decimal(10)),
+        "ownabs": ("absence_deduction", Decimal(1), Decimal(1)),
+        "own": ("absence_integration_item", Decimal(1), Decimal(1)),
+    }
