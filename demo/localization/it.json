@@ -76,7 +76,7 @@
   "results.custom": "Il tuo scenario",
   "results.stale": "Hai modificato i dati: ricalcola la stima.",
   "results.error": "Il calcolo non è riuscito: {msg}",
-  "results.part_time": " · part-time {pct}%",
+  "results.part_time": " · part-time {pct}% ({hours} h/settimana)",
   "results.year": "Anno {year}",
   "results.engine": "Motore {engine} · dati {bundle}",
   "kpi.gross": "Lordo mensile",

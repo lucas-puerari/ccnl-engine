@@ -76,7 +76,7 @@
   "results.custom": "Your scenario",
   "results.stale": "You changed the inputs: calculate again.",
   "results.error": "The calculation failed: {msg}",
-  "results.part_time": " · part time {pct}%",
+  "results.part_time": " · part time {pct}% ({hours} h/week)",
   "results.year": "Year {year}",
   "results.engine": "Engine {engine} · data {bundle}",
   "kpi.gross": "Monthly gross",

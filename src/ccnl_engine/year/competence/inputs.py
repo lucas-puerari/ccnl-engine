@@ -259,13 +259,13 @@ class CompetenceYearPlan:
     def timeline(self) -> Timeline:  # noqa: D102 - the employment from each date
         return self._timeline
 
-    def employment_for(self, run: PayrollRun) -> Employment:
-        """Return the employment of ``run``.
+    def employment_for(self, run: PayrollRun, paid_on: date) -> Employment:
+        """Return the employment of ``run`` paid on ``paid_on``.
 
         Returns:
             :attr:`employment` with the changes up to :func:`terms_day`.
         """
-        return in_force_on(self._timeline, terms_day(run))
+        return in_force_on(self._timeline, terms_day(run, paid_on))
 
     def facts_for(self, run: PayrollRun) -> PeriodFacts:
         """Return the facts of ``run``.

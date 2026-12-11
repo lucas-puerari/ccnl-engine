@@ -1,4 +1,4 @@
-"""Fail from 1 December while the next year's statutory data are assumed.
+"""Fail on assumed statutory data of the year in force or, from December, the next.
 
 The payroll of January runs on the statutory files of its year: IRPEF and
 deductions (``sector``), INPS rates (``contribution``), the surtaxes and the
@@ -8,7 +8,8 @@ them is not payable.  Nothing in the repository changes when December
 comes, so this check, run by the weekly freshness job and never by the
 merge gate, fails from 1 December of a year while any payable rule of the
 next year is ``assumed`` or ``missing``, or a yearly dataset has no file
-for it.
+for it.  New Year does not silence it: the gaps of the year in force keep
+failing it in every month until they are sourced.
 
 Usage::
 
@@ -84,29 +85,31 @@ def gaps(
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Check the statutory data of the next year from 1 December.
+    """Check the statutory data of the year in force and, in December, the next.
 
     Returns:
-        1 when ``--today`` is in December and the next year has gaps, else 0.
+        1 when the year of ``--today`` has gaps, or ``--today`` is in
+        December and the next year has gaps, else 0.
     """
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--today", type=date.fromisoformat, default=None)
     args = parser.parse_args(argv)
     today = args.today or datetime.now(tz=UTC).date()
-    if today.month != _DECEMBER:
-        print(f"{today}: the next year's payroll is not in sight yet.")
-        return 0
-    found = gaps(today.year + 1)
-    for line in found:
-        print(line)
-    if found:
-        print(
-            f"The January {today.year + 1} payroll would run on assumed "
-            "statutory data: source them or accept the blockers."
-        )
-        return 1
-    print(f"The statutory data of {today.year + 1} are sourced.")
-    return 0
+    years = (today.year, today.year + 1) if today.month == _DECEMBER else (today.year,)
+    failed = False
+    for year in years:
+        found = gaps(year)
+        for line in found:
+            print(line)
+        if found:
+            failed = True
+            print(
+                f"The {year} payroll would run on assumed statutory data: "
+                "source them or accept the blockers."
+            )
+        else:
+            print(f"The statutory data of {year} are sourced.")
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

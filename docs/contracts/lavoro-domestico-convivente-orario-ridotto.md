@@ -120,7 +120,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** Resolved: an extra-month run charges no INPS and no Cas.Sa.Colf hours; the regular runs of the year carry them (review of 2026-11-16).
 
 !!! note "lavoro-domestico-convivente-orario-ridotto/oncological_comporto · sickness · impact unknown · resolved"
-    Art. 27 c. 6: the comporto is 50% longer for an oncological illness certified by the ASL. The episode can state a serious illness (SicknessEpisode.serious_illness), but the domestic sickness rules have no serious-illness rule, so the engine keeps the ordinary comporto (review of 2026-10-30).
+    Art. 27 c. 6: the comporto is 50% longer for an oncological illness certified by the ASL. The sickness bands carry it (serious_comporto_days 15, 68 and 270 days, the periods of c. 4 raised by 50%) and apply it when the episode states SicknessEpisode.serious_illness. History: the review of 2026-10-30 found the ordinary comporto applied to such an episode; resolved since by those bands.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
