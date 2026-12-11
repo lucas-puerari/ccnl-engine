@@ -660,6 +660,9 @@ def scenario_snippet(params_json: str) -> str:
         f"level_code={json.dumps(employment.level_code)}",
         f"contract_type={_contract_code(employment)}",
     ]
+    if employment.category is not None:
+        inputs.add("WorkerCategory")
+        fields.append(f"category=WorkerCategory.{employment.category.name}")
     if employment.seniority is not None:
         inputs |= {"SeniorityFact", "SenioritySource"}
         fields.append(
