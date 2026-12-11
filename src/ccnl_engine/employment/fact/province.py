@@ -95,14 +95,16 @@ def _listed_province_issue(ctx: RunContext, family: str) -> CalculationIssue:
     """
     tables = ctx.repo.load_territorial_tables(family)
     provinces = sorted({p for table in tables for p in table.provinces})
+    elements = sorted({e.code for table in tables for e in table.elements})
     return CalculationIssue(
         code="work_province_unknown",
         capability=CAPABILITY,
         message=(
-            f"the CCNL pays the elements of the {family} tables to a worker "
-            f"whose place of work is in {', '.join(provinces)}; the province "
-            "of work is not stated, so the amounts shown leave them out and "
-            "hold elsewhere: state PeriodFacts.work_province"
+            f"the CCNL pays the elements of the {family} tables "
+            f"({', '.join(elements)}) to a worker whose place of work is in "
+            f"{', '.join(provinces)}; the province of work is not stated, so "
+            "the amounts shown leave them out and hold elsewhere: state "
+            "PeriodFacts.work_province"
         ),
         status=CalculationStatus.PROVISIONAL,
         fact=WORK_PROVINCE_FACT,
