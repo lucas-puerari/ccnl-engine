@@ -317,13 +317,28 @@ function refreshLevels(levelSel, ccnlId) {
   levelSel.innerHTML = `<option value="">${esc(t("form.level.placeholder"))}</option>`;
   levelSel.disabled = !ccnlId;
   if (!ccnlId) return;
+  _levelSubsectors = {};
   for (const level of py("load_ccnl_levels", ccnlId)) {
     const opt = document.createElement("option");
     opt.value = level.code;
     opt.textContent = levelLabel(level);
     levelSel.appendChild(opt);
+    _levelSubsectors[level.code] = level.subsectors || [];
   }
   if (Array.from(levelSel.options).some(o => o.value === current)) levelSel.value = current;
+  refreshSubsectors(levelSel.value);
+}
+
+// Sub-sectors a level is reserved to, by level code, for the chosen CCNL.
+let _levelSubsectors = {};
+
+// A level reserved to some sub-sectors asks which one: the request and the
+// snippet carry it in EmployerProfile.subsector.
+function refreshSubsectors(levelCode) {
+  const options = _levelSubsectors[levelCode] || [];
+  const sel = document.getElementById("sel-subsector");
+  sel.innerHTML = options.map(s => `<option value="${esc(s)}">${esc(s.replaceAll("_", " "))}</option>`).join("");
+  show("subsector-field", options.length > 0);
 }
 
 function updateApprentice(track) {
@@ -361,6 +376,9 @@ function readForm() {
     regione: document.getElementById("sel-regione").value,
     comune: document.getElementById("sel-comune").value,
     work_province: document.getElementById("sel-work-province").value,
+    subsector: document.getElementById("subsector-field").hidden
+      ? ""
+      : document.getElementById("sel-subsector").value,
   };
 }
 
@@ -855,6 +873,7 @@ function wireForm() {
   document.getElementById("sel-regione").addEventListener("change", dropComuneOutsideRegion);
   document.getElementById("sel-level").addEventListener("change", e => {
     document.getElementById("calc-btn").disabled = !e.target.value;
+    refreshSubsectors(e.target.value);
     updateApprentice("");
   });
   document.getElementById("sel-contract").addEventListener("change", () => updateApprentice(""));

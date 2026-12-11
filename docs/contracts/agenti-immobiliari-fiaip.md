@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 44 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 45 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-05-19 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-12-11 |
 | **Latest salary tranche** | 2027-05-01 |
 
 ## Review history
@@ -76,6 +76,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: none.night_work, none.shift_work.<br>Left out: travel: kind bands applied by hand. |
 | 2026-11-28 | claude-opus-5-5 (ai) | The trasferta clause of the research proposal, its quote found in the cited file by sha256. | corrected | Applied the trasferta rule. |
 | 2026-11-28 | claude-opus-5-5 (ai) | The readings of the una tantum of art. 163, the daily quota of art. 160 and the scatti of art. 157 of the official edition of the CCNL of 19 May 2025. | corrected | Una tantum readings: the months of service from art. 163 and art. 152 (p. 93, a fraction of at least 15 days is a month); the part time from art. 64 (p. 61); the covered months, January 2024 to April 2025, as arrears from art. 193 (p. 107) with art. 158 and art. 178 keeping it out of the retribuzione and the TFR base. The una tantum leaves the engine limitation una_tantum_readings.<br>The signed ipotesi of 19 May 2025 published by FIAIP (p. 8, scan) prints other eligibility dates for the una tantum (hire before 1 January 2025; pro rata from 1 January 2023 to 1 September 2025); the official edition of the signatory unions prints 1 January 2024 and 1 May 2025, consistent with the end of the previous contract on 30 April 2025 (art. 193). The file keeps the official edition.<br>Absence: art. 160 (p. 96) sets the daily quota at the monthly pay over 26 for deductions and payments: work_rules.absence_rules by_26.<br>Seniority: art. 157 (p. 95) verified: ten scatti every 36 months, the per-level amounts unchanged; the apprentice is paid the amounts of the level of art. 40 (p. 41). |
+| 2026-12-11 | claude-opus-5-5 (ai) | Ordinary INPS-recognised sickness, arts. 136-137, PDF pp. 84-85. | confirmed | The 180-day calendar-year limit and the 100%, 85%, 100% net target bands were checked with pdftotext against the signed edition. Employer top-up depends on the INPS indemnity being recognised. |
 
 ## Salary table
 
@@ -286,6 +287,8 @@ Each simplification below is a model limitation of the registry. An open limitat
 | https://www.ebnaip.it/ | altro | 2025-05-19 | [↗](https://www.ebnaip.it/) |
 
 ??? note "Coverage notes"
+    The art. 137 ordinary sickness targets assume INPS recognition. The contract denies employer sickness indemnities when INPS refuses payment and does not restore an INPS reduction; the existing sickness schema does not encode this conditional exception. Do not apply ordinary employer top-ups to denied or reduced INPS benefits without separate review.
+    
     Salary model: CONGLOBATED. Art. 158 explicitly lists the composition: paga base nazionale conglobata comprising paga base + contingenza ex art. 98 CCNL 11/6/97 + EDR accordo interconfederale 21/07/92 + elemento economico di 2° livello ex art. 95 CCNL 11/6/97. Art. 162 title: 'Paga base nazionale conglobata'. Modelled as base_salary (TimeSeries per level) with fixed_allowances: [] for all levels.
     
     CatA/CatB cross-verification: Art. 164 defines CatA = 90% of level II and CatB = 90% of level III for agencies ≤15 employees with commission-based pay. Cross-check at 01/05/2025: 0.9×2156.50=1940.85 (CatA matches), 0.9×1925.95=1733.355≈1733.36 (CatB matches). This independently confirms all four tranche values for levels II and III.

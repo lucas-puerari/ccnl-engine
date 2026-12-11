@@ -22,6 +22,8 @@ from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.calendar.payment.models import PaymentId
 from ccnl_engine.collection.validators import items_of_type, tuple_of
 from ccnl_engine.employer.inputs import EmployerProfile
+from ccnl_engine.employment.apprentice.inputs import Apprentice
+from ccnl_engine.employment.apprentice.rules import on_month
 from ccnl_engine.employment.inputs import Employment
 from ccnl_engine.irpef.declaration.inputs import PriorYearTaxFacts
 from ccnl_engine.irpef.other_income.inputs import CurrentYearTaxFacts
@@ -33,6 +35,8 @@ from ccnl_engine.validators import require_date, require_instances
 
 if TYPE_CHECKING:
     from ccnl_engine.compensation.change.rules import MonthSegment
+    from ccnl_engine.employment.contract.types import Permanent
+    from ccnl_engine.employment.fixed_term.inputs import FixedTerm
     from ccnl_engine.extra_month.days import PlanAccrualDays
     from ccnl_engine.extra_month.models import ExtraMonthAccrual
     from ccnl_engine.run.models import PayrollRunId
@@ -165,7 +169,7 @@ class PeriodInput:
             level_code=employment.level_code,
             employer=self.employer,
             opening_state=self.opening_state,
-            contract_type=employment.contract_type,
+            contract_type=_on_month(employment.contract_type, self.run),
             contribution_history=employment.contribution_history,
             events=facts.events,
             regione=facts.regione,
@@ -224,3 +228,17 @@ class PeriodInput:
             uncovered_runs=uncovered_runs,
             planned_payments=self.planned_payments,
         )
+
+
+def _on_month(
+    contract: Permanent | Apprentice | FixedTerm, run: PayrollRun
+) -> Permanent | Apprentice | FixedTerm:
+    """Return the contract with the apprenticeship months of the run month.
+
+    Returns:
+        An apprentice whose ``months_elapsed`` counts the months to the run
+        from ``months_as_of``; any other contract unchanged.
+    """
+    if isinstance(contract, Apprentice):
+        return on_month(contract, run.year, run.month)
+    return contract
