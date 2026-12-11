@@ -2544,7 +2544,7 @@
     "effective_until": null,
     "source": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "ee328d766f51aa63aa86ad5ae7ff2923b96502bebaec5e63b13d34d228296054",
+    "source_hash": "b7a6f4233e5d6c9fe4d146ef411f3b57ce88f69bb14a957c1778a4c8fa7f91e0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3530,6 +3530,59 @@
           "months": 4,
           "days": 0,
           "categories": []
+        },
+        {
+          "levels": [
+            "F",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A2",
+            "A1"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 0,
+          "categories": []
+        },
+        {
+          "levels": [
+            "F",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A2",
+            "A1"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15,
+          "categories": []
+        },
+        {
+          "levels": [
+            "F",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A2",
+            "A1"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 2,
+          "days": 0,
+          "categories": []
         }
       ],
       "starts": "first_or_sixteenth",
@@ -3548,7 +3601,7 @@
           "section": "Art. 83 - Preavviso",
           "quote": "I termini di detto preavviso sono stabiliti come segue:\n anni di servizio   mesi di preavviso\n fino a 5    2\n oltre 5 e fino a 10   3\n oltre 10   4\nII. In caso di dimissioni i termini di preavviso sono ridotti alla metà.\nIII. I termini di preavviso decorrono dall’1 o dal 16 di ciascun mese."
         },
-        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. The resignation bands are left out where halving gives a fraction of a month (the engine computes only the indemnity the employer owes on a dismissal); a start day the text does not set is read as the day after the notice; the ratei of the extra months and the TFR treatment are set only where the text states them.",
+        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. The resignation bands halve the dismissal ones (c. II): one month, one month and 15 days (half of three months, the notice running from the 1st or the 16th, c. III), two months; they tell a resignation notice worked in full from one the worker owes. A start day the text does not set is read as the day after the notice; the ratei of the extra months and the TFR treatment are set only where the text states them.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
