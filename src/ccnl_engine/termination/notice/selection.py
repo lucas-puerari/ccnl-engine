@@ -52,6 +52,13 @@ def _band(
             "notice_rule_missing",
             f"the CCNL ({terms.rule}) states no notice: the indemnity is not computed",
         )
+    if terms.regime_unknown:
+        return _issue(
+            "notice_regime_unknown",
+            "the CCNL sets the notice by the regime the employer applies "
+            "(EmployerProfile.subsector), which is not stated",
+            fact="subsector",
+        )
     if terms.seniority is None:
         return _issue(
             "notice_seniority_unknown",

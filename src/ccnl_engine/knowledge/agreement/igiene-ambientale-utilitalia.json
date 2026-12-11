@@ -5961,7 +5961,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551",
     "verification_status": "unverified",
-    "source_hash": "78689d3415a8956f4ea6fe9254f7877a21b224d51e9bc09de914214bdf02509a",
+    "source_hash": "4662c7841a304585c82c128b4f626b8c74045039a9b53ea2137fc35556dfa280",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -7423,7 +7423,7 @@
           "section": "Art. 69 - Estinzione del rapporto di lavoro - preavviso",
           "quote": "3. Per i dipendenti inquadrati dal livello J al livello 5: a. 30 giorni calendariali per i dipendenti che hanno superato il periodo di prova e fino a 10 anni di anzianità di servizio; b. 60 giorni calendariali per i dipendenti che hanno superato 10 anni di anzianità di servizio. Per i dipendenti inquadrati dal livello 6 al livello Q: a. 90 giorni calendariali [...] b. 180 giorni calendariali per i dipendenti che hanno superato 10 anni di anzianità di servizio. 4. Per tutta la vigenza del presente contratto resta confermata l'applicazione della previgente normativa contrattuale nazionale applicata a livello aziendale nelle aziende aderenti alle associazioni datoriali stipulanti del CCNL 10 luglio 2016 come rinnovato dal presente CCNL nonché in quelle che comunque applicano il presente CCNL in quanto rinnovo del CCNL 10 luglio 2016 precedentemente applicato, che prevede i seguenti termini di preavviso: a) per coloro i quali hanno superato il periodo di prova e non i 2 anni di servizio: 30 giorni b) per coloro i quali hanno superato i 2 anni di servizio e non i 5: 60 giorni; c) per coloro i quali hanno superato i 5 anni di servizio e non i 15: 90 giorni; d) per coloro i quali hanno superato i 15 anni di servizio: 120 giorni. 5. Il preavviso nei confronti dei lavoratori in possesso dei requisiti previsti dalla Legge per il pensionamento di vecchiaia è pari a 8 giorni di calendario. [...] 8. In caso di licenziamento i termini del periodo di preavviso decorrono dal 1º o dal 16 di ciascun mese. 9. I periodi di preavviso sopraindicati, ridotti a metà, dovranno essere osservati a favore dell'Azienda anche dai lavoratori in caso di dimissioni."
         },
-        "transformation": "The ordinary regime (art. 69 c. 3). Art. 69 names the levels of the classification before 1 February 2026: J to 5 are D2 to B2s, 6 to Q are B1 to Q, by the 'tabella nuovi parametri e confluenze' (C1 comes from 4B). 'Fino a 10 anni' closes the first band at 120 months. A dismissal of a worker meeting the requirements of the old-age pension (DismissalGround.RETIREMENT) has 8 days. A dismissal runs from the 1st or the 16th, a resignation, half the dismissal term, from the day after the act. Not modelled: the 4 days a half of the 8 would give a resigning pensioner, which the text does not state.",
+        "transformation": "The ordinary regime (art. 69 c. 3), stated as EmployerProfile.subsector ordinary_regime; with no regime stated the notice is a missing fact. Art. 69 names the levels of the classification before 1 February 2026: J to 5 are D2 to B2s, 6 to Q are B1 to Q, by the 'tabella nuovi parametri e confluenze' (C1 comes from 4B). 'Fino a 10 anni' closes the first band at 120 months. A dismissal of a worker meeting the requirements of the old-age pension (DismissalGround.RETIREMENT) has 8 days. A dismissal runs from the 1st or the 16th, a resignation, half the dismissal term, from the day after the act. Not modelled: the 4 days a half of the 8 would give a resigning pensioner, which the text does not state.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -7696,7 +7696,8 @@
             }
           }
         }
-      }
+      },
+      "ordinary_regime": {}
     }
   },
   "verification": {
