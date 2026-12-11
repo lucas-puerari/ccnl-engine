@@ -9,6 +9,7 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine import CompetenceYearResult, PayrollEngine, TaxYearPlan
+from ccnl_engine.employment.change.inputs import EmploymentChange
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.inputs import EmploymentPeriod, PeriodState
 from ccnl_engine.variable_pay.inputs import BonusEvent
@@ -158,3 +159,38 @@ def test_a_fourteenth_deferred_past_the_termination_keeps_its_ratei() -> None:
         (Decimal(1) / 12, Decimal("148.65")),
         (Decimal(6) / 12, Decimal("891.88")),
     ]
+
+
+def test_a_deferred_window_keeps_the_level_it_closed_at() -> None:
+    """Promoted to level 3 on 1 July, ending on 15 July, fourteenth on 20 July.
+
+    The window closed on 30 June keeps the level 4 pay (891.88, art. 221) as
+    when it is paid on 1 July; the twelfth of the new window takes level 3
+    (165.32): deferring the payment moves no euro.
+    """
+    engine = PayrollEngine.bundled()
+    employment = commercio_l4(EmploymentPeriod(date(2026, 1, 1), date(2026, 7, 15)))
+    promotion = (EmploymentChange(date(2026, 7, 1), level_code="3"),)
+    on_time = engine.calculate_competence_year(year(employment, changes=promotion))
+    deferred = engine.calculate_competence_year(
+        year(
+            employment,
+            changes=promotion,
+            payment_dates={"2026-06-fourteenth": date(2026, 7, 20)},
+        )
+    )
+    july = next(
+        r
+        for r in deferred.period_results
+        if r.run is not None and r.run.run_id == "2026-07-regular"
+    )
+    fourteenths = sorted(
+        item.amount
+        for item in july.pay_items
+        if item.kind == "extra_month_earning" and item.month_number == 14
+    )
+
+    assert fourteenths == [Decimal("165.32"), Decimal("891.88")]
+    assert sum((r.period_gross for r in deferred.period_results), Decimal(0)) == sum(
+        (r.period_gross for r in on_time.period_results), Decimal(0)
+    )
