@@ -28,6 +28,7 @@ from ccnl_engine.extra_month.models import (
 )
 from ccnl_engine.extra_month.offset.services import offset_fourteenth
 from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
+from ccnl_engine.extra_month.schedule.rules import extra_payment_date
 from ccnl_engine.extra_month.services import run_schedule
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.pay_item.services import _apply_extra_month_policy
@@ -108,7 +109,8 @@ def _projected(
 
     Returns:
         :func:`standard_payments` after the run of ``payment``, excluding
-        extra months contractually payable after the employment ends.
+        extra months payable after the employment ends
+        (:func:`~ccnl_engine.extra_month.schedule.rules.extra_payment_date`).
     """
     projected = standard_payments(
         calendar,
@@ -123,15 +125,15 @@ def _projected(
     )
     if ended_on is None:
         return projected
-    days = {
-        "thirteenth": ccnl.parameters.thirteenth_payment_day,
-        "fourteenth": ccnl.parameters.fourteenth_payment_day,
-    }
+    extra = {k.value for k in ExtraMonthKind}
     return tuple(
         p
         for p in projected
-        if (day := days.get(p.run_id.kind.value)) is None
-        or date(p.run_id.year, day.month, day.day) <= ended_on
+        if (kind := p.run_id.kind.value) not in extra
+        or extra_payment_date(
+            ccnl, kind, p.run_id.year, p.run_id.month, p.payment_date.day
+        )
+        <= ended_on
     )
 
 
