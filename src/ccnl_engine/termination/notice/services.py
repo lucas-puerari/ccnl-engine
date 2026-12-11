@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     from datetime import date
     from decimal import Decimal
 
+    from ccnl_engine.calendar.holiday.models import NationalHolidays
     from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.employment.period.inputs import TerminationCause
     from ccnl_engine.period.context.services import RunContext
@@ -41,6 +42,9 @@ class NoticeTerms:
             an act received within it owes no notice.
         hired_on: First day of the employment, ``None`` when not stated: it
             selects the bands of a cohort of hires.
+        week_days: Working days of the full-time week, ``None`` when not
+            stated; with the national ``holidays`` it counts a notice in
+            working days.
         monthly: Monthly pay of art. 2121 c.c.: base salary, seniority and
             cash allowances of the worker's month.
         yearly_payments: Monthly payments of a year (13 with the 13th, 14
@@ -65,6 +69,8 @@ class NoticeTerms:
     category: WorkerCategory | None = None
     probation_until: date | None = None
     hired_on: date | None = None
+    week_days: int | None = None
+    holidays: NationalHolidays | None = None
 
 
 def notice_terms(ctx: RunContext) -> NoticeTerms:
@@ -102,4 +108,6 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
         category=ctx.worker_category,
         probation_until=None if period is None else period.probation_until,
         hired_on=None if period is None else period.started_on,
+        week_days=request.full_time_week_days,
+        holidays=ctx.repo.load_national_holidays(),
     )

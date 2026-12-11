@@ -13,7 +13,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.termination.notice.rules import notice_period
+from ccnl_engine.termination.notice.workdays import period_of
 
 if TYPE_CHECKING:
     from datetime import date
@@ -57,5 +57,6 @@ def resignation_unworked_days(
     )
     if band is None:
         return None
-    period = notice_period(band, event.received_on, band.starts or rules.starts)
+    starts = band.starts or rules.starts
+    period = period_of(band, event.received_on, starts, terms.week_days, terms.holidays)
     return period.unworked_days(ended)

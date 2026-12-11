@@ -62,6 +62,8 @@ class NoticeBand(BaseModel):
             51: the staff "assunto a decorrere dal 7 luglio 2021").
         hired_until: Last hire day of the cohort, inclusive; ``None`` for any
             later hire.
+        working_days: Whether :attr:`days` are working days of the worker
+            (Acconciatura art. 38: "20 giorni lavorativi"), not calendar days.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -76,6 +78,7 @@ class NoticeBand(BaseModel):
     starts: NoticeStart | None = None
     hired_from: date | None = None
     hired_until: date | None = None
+    working_days: bool = False
 
     @property
     def cohort(self) -> tuple[date | None, date | None]:
