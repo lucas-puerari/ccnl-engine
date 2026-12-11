@@ -60,7 +60,8 @@ class TestEpisode:
     def test_through_and_before_cut_the_episode(self) -> None:
         """Cut at 5 February, before 5 February, before its start."""
         assert _A.through(date(2026, 2, 5)).ended_on == date(2026, 2, 5)
-        assert _A.through(date(2026, 2, 28)) is _A
+        whole = _A.through(date(2026, 2, 28))
+        assert (whole.ended_on, whole.certified_until) == (_A.ended_on, _A.ended_on)
         before = _A.before(date(2026, 2, 5))
         assert before is not None
         assert before.ended_on == date(2026, 2, 4)

@@ -13,6 +13,10 @@ if TYPE_CHECKING:
 
 
 APPRENTICE_DEFAULTS: Mapping[str, FieldDefault] = {
+    "Apprentice.months_as_of": absence_is_fact(
+        "a run counts months_elapsed as stated; a year plan dates it at its "
+        "first month and advances it run by run"
+    ),
     "Apprentice.levels_below": absence_is_fact(
         "read only by an apprenticeship track the hiring contract states "
         "(Gomma Plastica art. 2 c. 8): there, unstated, the run is rejected"
@@ -36,6 +40,16 @@ APPRENTICE_DEFAULTS: Mapping[str, FieldDefault] = {
         FactEnforcement.REPORTED,
         "unknown programme length: a dual track paying by its half or length "
         "raises a missing-fact error",
+    ),
+    "Apprentice.training_ends_on": absence_is_fact(
+        "no employer-communicated end was supplied; a CCNL with suspension "
+        "extensions rejects an unknown end at training completion unless "
+        "the suspension history is supplied"
+    ),
+    "Apprentice.suspension_days": absence_is_fact(
+        "no verified suspension history was supplied; this is not a claim "
+        "that there were no suspensions, and completion without an end date "
+        "is blocked"
     ),
     "Apprentice.hours": requires_fact(
         "base_salary",

@@ -60,11 +60,13 @@ class CcnlDay:
         beyond_comporto: Whether the day is past the comporto.
         rate: Integration target of an indemnified day.
         carenza_rate: Share of the daily pay of a waiting day.
+        uncovered_only: Whether the rate is paid only on a day INPS does not.
     """
 
     beyond_comporto: bool
     rate: Decimal
     carenza_rate: Decimal
+    uncovered_only: bool = False
 
 
 def _restarts(episode: SicknessEpisode, ended: date | None, months: int | None) -> bool:
@@ -354,6 +356,8 @@ class CumulativeTreatment:
             or (single is not None and index > single),
             rate=rate,
             carenza_rate=min(self.rules.carenza_integration_rate, rate),
+            uncovered_only=self.cumulation.reduced_uncovered_only
+            and rate < self.rules.full_pay_integration_rate,
         )
         return ext.disability_day(self, day, treated)
 
