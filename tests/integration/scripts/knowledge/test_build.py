@@ -10,6 +10,7 @@ import pytest
 from ccnl_engine.provenance.ruleset.models import source_hash
 from ccnl_engine.surtax.models import ComunaleRaw
 from scripts.knowledge.build import (
+    TYPED_EXEMPTIONS,
     BuildOptions,
     RowError,
     Tally,
@@ -231,6 +232,52 @@ def test_build_carries_rows_without_a_delibera() -> None:
     assert raw.rates["A002"].rates_year == 2025
 
 
+def test_build_keeps_the_province_of_the_list() -> None:
+    """``PR`` ties the comune to its region; a row without it states none."""
+    current, previous = _lists()
+    current["A001"]["PR"] = "SS"
+
+    rates = build(2026, [current, previous], _OPTIONS).payload["rates"]
+
+    assert rates["A001"]["provincia"] == "SS"
+    assert list(rates["A001"])[:2] == ["nome", "provincia"]
+    assert "provincia" not in rates["A002"]
+    assert (
+        ComunaleRaw
+        .model_validate(build(2026, [current, previous], _OPTIONS).payload)
+        .rates["A001"]
+        .provincia
+        == "SS"
+    )
+
+
+def test_a_typed_correction_carries_its_own_note() -> None:
+    """Sale 2026: '15.000.00' read as 15,000, with the note of that typo."""
+    row = _row(
+        "H694",
+        "SALE",
+        [
+            ("0,6", "Applicabile a scaglione di reddito fino a euro 15.000.00"),
+            (
+                ",6",
+                "Applicabile a scaglione da euro 15.000,01 fino a euro 28.000",
+            ),
+            (
+                ",7",
+                "Applicabile a scaglione da euro 28.000,01 fino a euro 50.000",
+            ),
+            (",8", "Applicabile a scaglione di reddito oltre 50.000,00"),
+        ],
+    )
+
+    result = build(2026, [{"H694": row}, {}], _OPTIONS)
+
+    entry = result.payload["rates"]["H694"]
+    assert result.errors == []
+    assert entry["brackets"][0] == {"up_to": "15000.00", "rate": "0.006"}
+    assert "'15.000.00'" in entry["provenance"]["transformation"]
+
+
 def test_a_closed_list_carries_the_rates_as_derived() -> None:
     """After 20 December no delibera takes effect: carried rates are final."""
     current, previous = _lists()
@@ -413,3 +460,40 @@ def test_main_fails_without_writing(tmp_path: Path) -> None:
 
     assert _main(tmp_path, out) == 1
     assert not out.exists()
+
+
+def _acerra(texts: list[str]) -> dict[str, dict[str, str]]:
+    slots = [(",8", "Aliquota unica")] + [("0", text) for text in texts]
+    return {"A024": _row("A024", "ACERRA", slots, flag="5")}
+
+
+def test_reviewed_category_exemptions_are_typed() -> None:
+    """Acerra 2025: the three clauses become typed, the others stay text."""
+    clauses = list(TYPED_EXEMPTIONS[2025, "A024"])
+    entry = build(
+        2026,
+        [
+            {"A024": _undeliberated("A024", "ACERRA")},
+            _acerra([*clauses, "Esenzione per altro reddito 1.000,00 euro"]),
+        ],
+        _OPTIONS,
+    ).payload["rates"]["A024"]
+
+    assert [e["category"] for e in entry["category_exemptions"]] == [
+        "employment",
+        "pension",
+        "assimilated",
+    ]
+    assert entry["category_exemptions"][0]["threshold"] == "8174.00"
+    assert entry["specific_exemptions"] == ["Esenzione per altro reddito 1.000,00 euro"]
+
+
+def test_a_reviewed_clause_gone_from_the_list_stops_the_build() -> None:
+    """The list changed: the review must be done again."""
+    clauses = list(TYPED_EXEMPTIONS[2025, "A024"])[:2]
+    result = build(
+        2026,
+        [{"A024": _undeliberated("A024", "ACERRA")}, _acerra(clauses)],
+        _OPTIONS,
+    )
+    assert any("reviewed category exemptions" in e for e in result.errors)

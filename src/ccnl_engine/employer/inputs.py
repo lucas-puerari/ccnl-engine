@@ -69,6 +69,11 @@ class EmployerProfile:
             salariale in the last twenty-four months (D.Lgs. 148/2015 art. 29
             c. 8-bis).  ``None`` means not known: a run of such an employer
             has a ``missing_fact`` blocker and is charged the full rate.
+        cuaf_exemption: Whether an employer whose sector exempts it from the
+            CUAF pays its workers a family treatment not lower than the
+            assegno per il nucleo familiare (land reclamation consortia,
+            INPS circ. 104/2023 point 2.c).  ``None`` means not known: the
+            run is charged the CUAF and has a ``missing_fact`` blocker.
         cigs_indotto: Whether a craft firm with more than fifteen employees
             works in the indotto of a firm with the prevailing management
             influence, owing the CIGS contribution (D.Lgs. 148/2015 art. 20
@@ -192,6 +197,7 @@ class EmployerProfile:
     activity: EmployerActivity | None = None
     public_life_insurance: bool | None = None
     fis_reduction: bool | None = None
+    cuaf_exemption: bool | None = None
     cigs_indotto: bool | None = None
     provincial_pay_element: bool | None = None
     second_level_premium: bool | None = None
