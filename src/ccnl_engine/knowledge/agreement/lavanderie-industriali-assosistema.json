@@ -4803,7 +4803,7 @@
     "effective_until": null,
     "source": "https://www.assosistema.it/11527-2/",
     "verification_status": "unverified",
-    "source_hash": "548229995d86fcca10bbdea497174138bc1419e424d48defd513c6d3f39926d3",
+    "source_hash": "48231fbe1aa51848c4eae459bc01954947ba9636d9a7b6e02aff502f805c0bdb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5477,6 +5477,276 @@
           "verification_status": "unverified"
         }
       }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "B3",
+            "B2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "months": 1,
+          "days": 0,
+          "up_to_months": 60,
+          "starts": "day_after"
+        },
+        {
+          "levels": [
+            "B3",
+            "B2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "months": 1,
+          "days": 15,
+          "up_to_months": 120,
+          "starts": "day_after"
+        },
+        {
+          "levels": [
+            "B3",
+            "B2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "months": 2,
+          "days": 0,
+          "starts": "day_after"
+        },
+        {
+          "levels": [
+            "B1"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "months": 1,
+          "days": 0,
+          "starts": "day_after"
+        },
+        {
+          "levels": [
+            "A3"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "months": 0,
+          "days": 20,
+          "starts": "day_after"
+        },
+        {
+          "levels": [
+            "A2",
+            "A1"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "months": 0,
+          "days": 14,
+          "starts": "day_after"
+        },
+        {
+          "levels": [
+            "C3"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "months": 2,
+          "days": 0,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "C3"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "months": 3,
+          "days": 0,
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "C3"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "months": 4,
+          "days": 0
+        },
+        {
+          "levels": [
+            "C2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "months": 1,
+          "days": 15,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "C2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "months": 2,
+          "days": 0,
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "C2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "months": 2,
+          "days": 15
+        },
+        {
+          "levels": [
+            "C1",
+            "B3",
+            "B2",
+            "B1",
+            "A3"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "months": 1,
+          "days": 0,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "C1",
+            "B3",
+            "B2",
+            "B1",
+            "A3"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "months": 1,
+          "days": 15,
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "C1",
+            "B3",
+            "B2",
+            "B1",
+            "A3"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "months": 2,
+          "days": 0
+        }
+      ],
+      "starts": "first_or_sixteenth",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-lavanderie-2023",
+            "title": "CCNL Lavanderie industriali 28 marzo 2023, testo unico (CNEL)",
+            "kind": "cnel",
+            "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2026%2F1785247097907%2FCCNL%20Lavanderie%20industriali%2028%20marzo%202023.pdf",
+            "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+          },
+          "page": "135, 141",
+          "section": "Art. 114 (Parte operai) and art. 124 (Parte impiegati) - Preavviso",
+          "quote": "Art. 114 - Risoluzione del rapporto di lavoro e preavviso. Il licenziamento dell'operaio non in prova, attuato non ai sensi dell'art. 96 - Parte generale, o le dimissioni, possono aver luogo in qualunque giorno della settimana con un preavviso i cui termini sono stabiliti come segue: Area professionale/Modulo Fino a 5 anni compiuti Oltre 5 e fino a 10 anni compiuti Oltre 10 anni compiuti Qualificata/Consolidato 1 mese 1 mese e mezzo 2 mesi Qualificata/Centrato 1 mese 1 mese e mezzo 2 mesi Qualificata/Base 1 mese 1 mese 1 mese Operativa/Consolidato 20 giorni 20 giorni 20 giorni Operativa Centrato/Base 14 giorni 14 giorni 14 giorni [...] Art. 124 - Preavviso. Il rapporto d'impiego a tempo indeterminato non può essere risolto da nessuna delle due parti senza preavviso, i cui termini sono stabiliti come segue per l'impiegato che abbia superato il periodo di prova: Tecnica e Gestionale/Consolidato 2 mesi 3 mesi 4 mesi Tecnica e Gestionale/Centrato 1 mese e mezzo 2 mesi 2 mesi e mezzo Tecnica e Gestionale/Base 1 mese 1 mese e mezzo 2 mesi Qualificata/Consolidato 1 mese 1 mese e mezzo 2 mesi Qualificata/Centrato 1 mese 1 mese e mezzo 2 mesi Qualificata/Base 1 mese 1 mese e mezzo 2 mesi Operativa/Consolidato 1 mese 1 mese e mezzo 2 mesi I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese."
+        },
+        "transformation": "Area and modulo to the level codes: Tecnica e Gestionale C1-C3, Qualificata B1-B3, Operativa A1-A3 (Base, Centrato, Consolidato). 'Fino a 5 anni compiuti' closes the first band at 60 months, 'fino a 10' the second at 120. Operai (category operaio) from any day, impiegati and intermedi (category impiegato) from the 16th or the 1st; the same terms for a dismissal or a resignation. The table has no impiegato row for A1-A2, no operaio row for C1-C3 and none for the quadro D2: no band. The text dates the notice from the day the letter is sent; the engine dates it from the act. The renewal of 19 May 2026 leaves both articles unchanged.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-11T21:33:56Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-11T21:33:56Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-ai-lavanderie-notice"
+        }
+      }
     }
   },
   "verification": {
@@ -5673,6 +5943,27 @@
         ],
         "checked": [
           "work_rules.time_supplements.overtime_bands"
+        ]
+      },
+      {
+        "id": "2026-12-11-ai-lavanderie-notice",
+        "date": "2026-12-11",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 114 and 124 notice, CCNL Lavanderie industriali 28 March 2023 (CNEL testo unico), PDF pp. 135, 141; 2026 renewal OCR checked.",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2026%2F1785247097907%2FCCNL%20Lavanderie%20industriali%2028%20marzo%202023.pdf",
+            "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+          }
+        ],
+        "findings": [
+          "Operai and impiegati tables by area, modulo and service; operai from any day, impiegati from the 16th or the 1st; B1 operaio one month, B1 impiegato 1, 1.5 or 2 months."
         ]
       }
     ]
