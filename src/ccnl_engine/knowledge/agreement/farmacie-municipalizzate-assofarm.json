@@ -362,6 +362,27 @@
         ]
       },
       {
+        "id": "2026-12-11-ai-assofarm-apprenticeship-destinations",
+        "date": "2026-12-11",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Apprenticeship destinations of art. 7 c. 4 and the Annex F progression, PDF pp. 10 and 46.",
+        "checked": [
+          "parameters.apprenticeship_unsourced"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+            "sha256": "31dbf30a09f942830176634dff56320a55b830e07cee11f5629595192d852365"
+          }
+        ],
+        "findings": [
+          "Art. 7 c. 4 admits the Primo, Secondo, Terzo and Quarto livello; Annex F prints the entry, intermediate and exit levels only for the Farmacista Collaboratore and the Quarto livello posts, read on the OCR of the scanned pages."
+        ]
+      },
+      {
         "id": "2026-12-11-ai-assofarm-notice",
         "date": "2026-12-11",
         "reviewer": "claude-opus-5-5",
@@ -708,6 +729,41 @@
               "verification_status": "unverified"
             },
             "transformation": "It pays the 'periodo di vacanza contrattuale', 1 January 2025 to 30 September 2026 (the new minimi run from 1 October 2026): the months of 2025 are arrears of an earlier year."
+          }
+        }
+      }
+    ],
+    "apprenticeship_unsourced": [
+      {
+        "levels": [
+          "2",
+          "3"
+        ],
+        "missing": "the entry, intermediate and exit levels of an apprentice to the Secondo and Terzo livello: Annex F prints them only for the Farmacista Collaboratore (Primo) and the Quarto livello posts",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-2022-2024.pdf",
+              "title": "Articolo 7",
+              "kind": "associazione",
+              "url": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+              "sha256": "31dbf30a09f942830176634dff56320a55b830e07cee11f5629595192d852365"
+            },
+            "page": "10",
+            "section": "Art. 7 c. 4; Allegato F (p. 46)",
+            "quote": "La durata dell’apprendistato è fissata in quella massima prevista dalla legge di tre anni per le figure professionali inquadrate al Primo livello farmacista collaboratore, Secondo, Terzo e Quarto livello di cui all’articolo 10 del presente contratto collettivo nazionale"
+          },
+          "transformation": "Levels 2 and 3 are admitted destinations; no pay schedule is printed for them.",
+          "note": "Scanned PDF: the quote is read from the OCR of the page.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-11T19:57:32Z",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-11T19:57:32Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-11-ai-assofarm-apprenticeship-destinations"
           }
         }
       }
@@ -3698,10 +3754,9 @@
     "id": "ccnl/farmacie-municipalizzate-assofarm",
     "version": "2026.2",
     "effective_from": "2022-07-01",
-    "effective_until": null,
     "source": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
     "verification_status": "unverified",
-    "source_hash": "42a442b0966e6989f47e3b9789d73268d605a8a8c0adaf0c86ebc1d9e983467a",
+    "source_hash": "aa229ae9e993d045add221121881b9933a06d5374837c25fa8aa8f38a9e68336",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

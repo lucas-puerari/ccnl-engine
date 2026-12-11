@@ -7,6 +7,7 @@ from typing import Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.agreement.validity.rules import TimeSeries
+from ccnl_engine.apprenticeship.unsourced import UnsourcedDestination
 from ccnl_engine.compensation.accrual_comparison.models import (
     AccrualComparison as AccrualComparison,  # noqa: PLC0414
 )
@@ -110,6 +111,8 @@ class CCNLParameters(BaseModel):
     ``meal_benefit_min_headcount``: the employees the employer needs for it.
     ``equalisation_element`` retains the legacy single yearly element;
     ``equalisation_elements`` adds other yearly elements without replacing it.
+    ``apprenticeship_unsourced``: destinations the CCNL admits whose pay
+    schedule is not sourced (:class:`UnsourcedDestination`).
     ``apprentice_net_cap``: the clause that caps an apprentice's net pay at
     the qualified worker's on the lower contributions (Turismo art. 58 c. 3).
     ``employer_options``: the alternatives the employer chooses
@@ -133,6 +136,7 @@ class CCNLParameters(BaseModel):
     hourly_divisor: TimeSeries
     additional_months: TimeSeries
     apprentice_net_cap: RuleProvenance | None = None
+    apprenticeship_unsourced: tuple[UnsourcedDestination, ...] = ()
     fourteenth_prior_extra_offset: FourteenthPriorExtraOffset | None = None
     parental_leave_accrual: ParentalLeaveAccrual | None = None
     additional_months_by_category: dict[WorkerCategory, TimeSeries] = Field(
