@@ -162,10 +162,19 @@ def test_a_packet_pins_its_outputs_with_its_independence(
 def test_a_stale_page_fails_the_check(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """``--check`` fails on a page that differs, and writing fixes it."""
+    """``--check`` fails on a page that differs, and writing fixes it.
+
+    The page, the README and the demo view are written under ``tmp_path``:
+    the test passes on a read-only checkout and never rewrites its README.
+    """
     page = tmp_path / "validation-matrix.md"
     page.write_text("stale", encoding="utf-8")
+    readme = tmp_path / "README.md"
+    readme.write_text(generate.README.read_text(encoding="utf-8"), encoding="utf-8")
     monkeypatch.setattr("scripts.documentation.validation_matrix.generate.PAGE", page)
+    monkeypatch.setattr(
+        "scripts.documentation.validation_matrix.generate.README", readme
+    )
     demo = tmp_path / "validation.json"
     monkeypatch.setattr("scripts.documentation.validation_matrix.generate.DEMO", demo)
 
