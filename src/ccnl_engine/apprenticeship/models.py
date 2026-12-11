@@ -170,6 +170,12 @@ class ApprenticeshipUnderClassification(BaseModel):
     (Multiservizi Allegato 8: "la durata sarà ridotta di 6 mesi"): a stated
     ``Apprentice.programme_months`` scales the months elapsed to it.
 
+    ``training_months`` dates conversion to qualified pay at the destination
+    level; unlike ``term_months`` it closes the training phase. When
+    ``suspension_extension_over_days`` is stated, each continuous suspension
+    longer than that many days extends the training by its full length.
+    An unknown extension at completion must not pay another apprentice month.
+
     ``level_groups`` puts the levels in groups (Chimica categories A-F):
     the ``levels_below`` of a period then count groups, the period paying
     the highest level of the group.  ``minimum_by_group`` pays, in place of
@@ -194,6 +200,8 @@ class ApprenticeshipUnderClassification(BaseModel):
     categories: tuple[WorkerCategory, ...] = ()
     seasonal: bool = False
     term_months: int | None = Field(default=None, ge=1)
+    training_months: int | None = Field(default=None, ge=1)
+    suspension_extension_over_days: int | None = Field(default=None, ge=0)
     minimum_by_group: dict[str, TimeSeries] = Field(default_factory=dict)
     level_groups: dict[str, str] = Field(default_factory=dict)
     midpoint_month_second: bool = False
@@ -202,6 +210,12 @@ class ApprenticeshipUnderClassification(BaseModel):
     @model_validator(mode="after")
     def _check(self) -> Self:
         _validate_destination_levels(self.destination_levels)
+        if (
+            self.suspension_extension_over_days is not None
+            and self.training_months is None
+        ):
+            msg = "a suspension extension requires training_months"
+            raise ValueError(msg)
         _validate_groups(self)
         halves = [p.half for p in self.periods]
         if any(h is not None for h in halves):

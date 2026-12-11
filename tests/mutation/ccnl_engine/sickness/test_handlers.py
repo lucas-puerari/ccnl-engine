@@ -230,13 +230,17 @@ class TestMissingRulesAndFacts:
     """A missing rule posts nothing; a missing fact is provisional."""
 
     def test_ccnl_without_sickness_rule_is_incomplete(self) -> None:
-        """Radiotelevisive (radiofonico) defines no sickness rule."""
+        """A CCNL that defines no sickness rule posts nothing."""
+
+        class _NoSickness(BundledKnowledgeRepository):
+            def load_ccnl(self, ccnl_id: str) -> CCNL:
+                ccnl = load_ccnl(ccnl_id)
+                assert ccnl.work_rules is not None
+                rules = ccnl.work_rules.model_copy(update={"sickness_rules": None})
+                return ccnl.model_copy(update={"work_rules": rules})
+
         result = calculate_period(
-            _req(
-                3, _MARCH, slug="radiotelevisive-radiofonico", level="2", category=None
-            ),
-            repo=bundled_repository(),
-            resolver=bundled_policies(),
+            _req(3, _MARCH), repo=_NoSickness(), resolver=bundled_policies()
         )
         assert _sick(result) == {}
         decision = _decision(result)
