@@ -118,7 +118,9 @@ def _group_level(
     if below == 0:
         return destination
     groups = track.level_groups
-    ranked = sorted(ccnl.levels, key=lambda lv: lv.order)
+    ranked = sorted(
+        (lv for lv in ccnl.levels if lv.code in groups), key=lambda lv: lv.order
+    )
     order = list(dict.fromkeys(groups[lv.code] for lv in ranked))
     index = order.index(groups[destination.code]) - below
     if index < 0:

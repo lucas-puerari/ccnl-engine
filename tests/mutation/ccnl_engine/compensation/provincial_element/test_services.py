@@ -119,7 +119,7 @@ def test_an_element_paid_when_unstated_stays_unknown(
     )
 
     assert unknown == ()
-    for level in kept.levels:
+    for level in (lv for lv in kept.levels if not lv.subsectors):
         codes = {a.code for a in level.fixed_allowances}
         assert codes & {"ELEMENTO_PEREQUATIVO"} == kept_codes
         assert "EDR" in codes

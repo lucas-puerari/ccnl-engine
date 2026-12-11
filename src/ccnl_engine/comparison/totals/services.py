@@ -5,6 +5,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.comparison.totals.items import ProviderItem, unreconciled_items
 from ccnl_engine.comparison.totals.models import (
     TOTALS,
     TotalDifference,
@@ -30,6 +31,7 @@ def compare_totals(
     expected: Mapping[str, Decimal],
     *,
     tolerance: Decimal = _CENT,
+    provider_items: tuple[ProviderItem, ...] = (),
 ) -> TotalsComparison:
     """Compare the totals of ``result`` with ``expected``, at ``tolerance``.
 
@@ -52,10 +54,14 @@ def compare_totals(
         expected: The other output's value of each total to compare, keyed
             by a name of :data:`~ccnl_engine.comparison.totals.models.TOTALS`.
         tolerance: The largest absolute difference that counts as a match.
+        provider_items: Items of the other payslip to look for in the run
+            (a withholding on the final TFR, a fund, an una tantum, a
+            charge); those no pay item matches are reported.
 
     Returns:
         One difference per total, in the order of ``expected``, the totals
-        not compared, and whether the engine's result is payable.
+        not compared, whether the engine's result is payable, and the
+        provider items left unreconciled.
 
     Raises:
         InvalidInputError: When ``expected`` is empty, a name is not a
@@ -80,5 +86,9 @@ def compare_totals(
         )
     not_compared = tuple(total for total in TOTALS if total not in expected)
     return TotalsComparison(
-        tuple(differences), not_compared, tolerance, result.is_payable
+        tuple(differences),
+        not_compared,
+        tolerance,
+        result.is_payable,
+        unreconciled_items(result, provider_items, tolerance),
     )

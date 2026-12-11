@@ -58,6 +58,7 @@ def limitation_facts(
         ),
         traversed=frozenset(ctx.chain.limitations) | traversed | contractual_paths(ctx),
         headcount=request.employer.headcount.value,
+        subsector=request.employer.subsector,
     )
 
 

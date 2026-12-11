@@ -20,6 +20,7 @@ from ccnl_engine.assurance.models import (
 )
 from ccnl_engine.capability.requirement.rules import UnresolvedRequirement
 from ccnl_engine.capability.results import CapabilityGap, CapabilityScope
+from ccnl_engine.comparison.totals.items import ProviderItem, UnreconciledItem
 from ccnl_engine.comparison.totals.models import (
     TOTALS,
     TotalDifference,
@@ -72,6 +73,7 @@ __all__ = [
     "Payability",
     "PayslipLine",
     "Progressives",
+    "ProviderItem",
     "RemittanceColumn",
     "RemittanceLine",
     "ResultAssurance",
@@ -80,6 +82,7 @@ __all__ = [
     "TotalDifference",
     "TotalsComparison",
     "UncoveredRun",
+    "UnreconciledItem",
     "UnresolvedRequirement",
     "VoceSide",
     "VoceUnit",
