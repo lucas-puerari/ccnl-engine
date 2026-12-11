@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from datetime import date
 from decimal import Decimal
 from enum import StrEnum
 from typing import Literal
@@ -101,6 +102,12 @@ class Apprentice:
             for a CCNL that pays by the half of the programme or by its
             length, or whose printed term the contract shortens; ``None``
             when not stated.
+        training_ends_on: Last date of training communicated by the employer,
+            including any suspension extensions; ``None`` when not stated.
+        suspension_days: Length of each continuous sickness, injury or other
+            qualifying suspension. An empty tuple explicitly states none;
+            ``None`` means unknown. A CCNL with a threshold extends the end
+            by the whole length of each event above that threshold.
         hours: Hours of the month by kind, for a first- or third-level
             apprentice; on an extra-month run, the hours of the period the
             ratei accrue over.  ``None`` when not stated.
@@ -146,6 +153,8 @@ class Apprentice:
     programme: ApprenticeshipProgramme = ApprenticeshipProgramme.PROFESSIONALISING
     school_year: int | None = None
     programme_months: int | None = None
+    training_ends_on: date | None = None
+    suspension_days: tuple[int, ...] | None = None
     hours: DualHours | None = None
     ratei_hours: DualHours | None = None
     failed_title_extension_start_month: int | None = None
@@ -188,6 +197,27 @@ class Apprentice:
                 minimum=1,
                 optional=True,
             )
+        require_instance(
+            self.training_ends_on,
+            date,
+            "Apprentice.training_ends_on",
+            feature=_CONTRACT_FEATURE,
+            optional=True,
+        )
+        if self.suspension_days is not None:
+            require_instance(
+                self.suspension_days,
+                tuple,
+                "Apprentice.suspension_days",
+                feature=_CONTRACT_FEATURE,
+            )
+            for days in self.suspension_days:
+                require_int(
+                    days,
+                    "Apprentice.suspension_days",
+                    feature=_CONTRACT_FEATURE,
+                    minimum=1,
+                )
         require_int(
             self.levels_below,
             "Apprentice.levels_below",

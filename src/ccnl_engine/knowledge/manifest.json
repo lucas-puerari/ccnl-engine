@@ -918,7 +918,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/farmacie-municipalizzate-assofarm",
       "ruleset_version": "2026.2",
-      "source_hash": "1a1d3d3b0c7ba9082502d98e0aa2913ffe895bed14d7a3557a57dfec0446e04a",
+      "source_hash": "d55d5da8ecb6d0aabba83b51403990de75c176f9c0cb345c6f3d472c60f5d235",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/farmacie-municipalizzate-assofarm.json.gz"

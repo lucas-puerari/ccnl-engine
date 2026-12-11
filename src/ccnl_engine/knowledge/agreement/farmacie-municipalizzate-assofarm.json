@@ -360,6 +360,28 @@
         "checked": [
           "coverage.notes.terziario_rates_proxy"
         ]
+      },
+      {
+        "id": "2026-12-11-ai-assofarm-training-completion",
+        "date": "2026-12-11",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 7 paragraphs 4, 6 and 9, signed CCNL PDF page 10, OCR checked against page image; training end and suspension threshold.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+            "sha256": "31dbf30a09f942830176634dff56320a55b830e07cee11f5629595192d852365"
+          }
+        ],
+        "findings": [
+          "Art. 7(4): 'La durata dell’apprendistato è fissata in quella massima prevista dalla legge di tre anni'; art. 7(6): 'In caso di mancato esercizio della facoltà di recesso, il rapporto prosegue come ordinario rapporto di lavoro subordinato a tempo indeterminato.'; art. 7(9): suspensions longer than 30 consecutive days extend the end by their full length and the employer communicates the new date."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "apprenticeship.professionalizzante.training_months",
+          "apprenticeship.professionalizzante.suspension_extension_over_days"
+        ]
       }
     ]
   },
@@ -710,6 +732,33 @@
     {
       "type": "under_classification",
       "name": "professionalizzante",
+      "training_months": 36,
+      "suspension_extension_over_days": 30,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "farmacie-municipalizzate-assofarm-src-31dbf30a",
+            "title": "farmacie-municipalizzate-assofarm: signed-2022.pdf",
+            "kind": "associazione",
+            "url": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+            "sha256": "31dbf30a09f942830176634dff56320a55b830e07cee11f5629595192d852365"
+          },
+          "page": "10",
+          "section": "Art. 7 paragraphs 4, 6 and 9",
+          "quote": "La malattia, l'infortunio, o altre cause sospensive del rapporto di lavoro superiori a 30 giorni consecutivi comportano la proroga dei termini di scadenza del contratto di apprendistato, con il conseguente posticipo dei benefici contributivi. In tal caso, il datore di lavoro comunicherà al lavoratore la nuova scadenza del contratto di apprendistato."
+        },
+        "transformation": "Three years are 36 calendar months; each continuous suspension exceeding 30 days postpones the end by its full length. After the communicated end, a continuing relationship is paid at the destination level.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-11T20:01:22Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-11T20:01:22Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-ai-assofarm-training-completion"
+        }
+      },
       "destination_levels": [
         "4"
       ],
@@ -3680,7 +3729,7 @@
     "effective_until": null,
     "source": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
     "verification_status": "unverified",
-    "source_hash": "1a1d3d3b0c7ba9082502d98e0aa2913ffe895bed14d7a3557a57dfec0446e04a",
+    "source_hash": "d55d5da8ecb6d0aabba83b51403990de75c176f9c0cb345c6f3d472c60f5d235",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

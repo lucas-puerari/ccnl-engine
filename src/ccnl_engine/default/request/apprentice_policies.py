@@ -37,6 +37,16 @@ APPRENTICE_DEFAULTS: Mapping[str, FieldDefault] = {
         "unknown programme length: a dual track paying by its half or length "
         "raises a missing-fact error",
     ),
+    "Apprentice.training_ends_on": absence_is_fact(
+        "no employer-communicated end was supplied; a CCNL with suspension "
+        "extensions rejects an unknown end at training completion unless "
+        "the suspension history is supplied"
+    ),
+    "Apprentice.suspension_days": absence_is_fact(
+        "no verified suspension history was supplied; this is not a claim "
+        "that there were no suspensions, and completion without an end date "
+        "is blocked"
+    ),
     "Apprentice.hours": requires_fact(
         "base_salary",
         "employment.contract_type.hours",
