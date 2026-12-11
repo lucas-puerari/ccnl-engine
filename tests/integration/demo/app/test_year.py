@@ -216,3 +216,47 @@ def test_apprentice_tracks_of_a_level(demo_app: types.ModuleType) -> None:
     assert set(tracks) == {"professionalizzante_36", "professionalizzante_30"}
     assert "error" in json.loads(demo_app.compute_salary(json.dumps(apprentice)))
     assert _year(demo_app, **apprentice, track="professionalizzante_36")["runs"] == 13
+
+
+def test_a_comune_names_its_region(demo_app: types.ModuleType) -> None:
+    """Alghero lies in Sardegna: the form proposes it with the comune."""
+    comuni = {c["code"]: c for c in json.loads(demo_app.list_comuni())}
+
+    assert comuni["A192"]["region"] == "IT-88"
+    assert comuni["F205"]["region"] == "IT-25"
+
+
+def test_the_place_of_work_selects_the_territorial_elements(
+    demo_app: types.ModuleType,
+) -> None:
+    """Panificazione A1S: Vicenza adds ERT and E.R.R., Firenze and none do not."""
+    base = {
+        "ccnl": "panificazione-artigianato-confartigianato",
+        "level": "A1S",
+        "contract": "permanent",
+        "headcount": 10,
+    }
+    territory = json.loads(
+        demo_app.load_ccnl_territory("panificazione-artigianato-confartigianato")
+    )
+    vicenza = _year(demo_app, **base, work_province="IT-VI")
+    firenze = _year(demo_app, **base, work_province="IT-FI")
+    unknown = _year(demo_app, **base)
+
+    assert "IT-VI" in territory["provinces"]
+    assert territory["every_province"] is False
+    assert vicenza["monthly_gross"] > firenze["monthly_gross"]
+    assert firenze["monthly_gross"] == unknown["monthly_gross"]
+    assert (vicenza["territorial_notice"], firenze["territorial_notice"]) == (
+        None,
+        None,
+    )
+    assert "ert_veneto" in unknown["territorial_notice"]
+    assert {p["code"] for p in json.loads(demo_app.list_provinces())} >= {
+        "IT-VI",
+        "IT-FI",
+    }
+    assert (
+        json.loads(demo_app.load_ccnl_territory("commercio-confcommercio"))["family"]
+        is None
+    )
