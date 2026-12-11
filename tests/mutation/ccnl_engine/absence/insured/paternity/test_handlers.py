@@ -128,8 +128,9 @@ def test_an_operaio_without_his_days_has_a_missing_fact() -> None:
 def test_the_days_are_one_to_twenty_five_in_order(
     days: tuple[date, ...], match: str
 ) -> None:
-    """Art. 27-bis: ten working days, twenty for a multiple birth, and a few
-    more a CCNL adds at the employer's charge.
+    """Art. 27-bis: ten working days, twenty for a multiple birth, and more.
+
+    A CCNL may add a few days at the employer's charge.
     """
     with pytest.raises(InvalidInputError, match=match):
         PaternityLeaveEvent(days)
