@@ -286,7 +286,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/aziende-termali-federterme",
       "ruleset_version": "2024.1",
-      "source_hash": "d8f5bae83163f695d35b536ad5d2933e901e7cb7ee7bcd62144c17a2bf691d8e",
+      "source_hash": "0e69571edb7e6b6222ba09c66fa09ae3bc4ced5a09e3c6e2ce158d3fc3fd2141",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/aziende-termali-federterme.json.gz"
@@ -986,7 +986,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/fiori-recisi-ancef",
       "ruleset_version": "2026.2",
-      "source_hash": "96cae6dd02a1bcfea6b0b777325eb88fd6fd4ed26a51d52a3af587c9589cd80a",
+      "source_hash": "3bb189191a0a482f87397ba18cce6e825abd15fc77af70eacd07134339f06f12",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/fiori-recisi-ancef.json.gz"
@@ -1224,7 +1224,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/istituzioni-servizi-socio-assistenziali-anaste",
       "ruleset_version": "2026.2",
-      "source_hash": "20bf79d927f9d57194acb743bbdd5e9faa91f17133fefc14144ecf495bb1ef24",
+      "source_hash": "a0dd6d54a87802b710feb222f4d715ede9a2e96b27ec82ccfdb817f837d273b8",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/istituzioni-servizi-socio-assistenziali-anaste.json.gz"
@@ -1462,7 +1462,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanica-cooperative",
       "ruleset_version": "2026.2",
-      "source_hash": "4db315920a93c33478962b859e399b2d3ba83addd4e6b7f8a3050b302a24b380",
+      "source_hash": "0c66192eeac383b96253c895ec171bfd2cbd285190689424a336b341f9904f48",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/metalmeccanica-cooperative.json.gz"
@@ -2006,7 +2006,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/sistemazioni-idraulico-forestali-operai",
       "ruleset_version": "2026.1",
-      "source_hash": "fe21050ca48e6cc1e2f3fdcacb0cd9e8ddf244fc56d4db2fb1689b8c2a714b44",
+      "source_hash": "7ad1845bea626c3707b27c7f5cc3b8749d8edbb456b082d4ab5c4e59450ab1b0",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/sistemazioni-idraulico-forestali-operai.json.gz"
@@ -2227,7 +2227,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/uneba-uneba",
       "ruleset_version": "2026.2",
-      "source_hash": "f056a1eb118ebc3a9de44708913d74285b52d66a86932e761a0c6da1724b0c55",
+      "source_hash": "16ffd717b23b5026198d5e535f4c44d8c00cd9e29023b8e4a957b70694bc60c3",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/uneba-uneba.json.gz"
