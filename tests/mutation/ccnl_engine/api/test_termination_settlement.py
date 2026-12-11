@@ -5,9 +5,9 @@ CCNL Terziario Confcommercio, Testo Unico 30 July 2019
 CCNL-Terziario-Distribuzione-e-Servizi_30-Luglio-2019.pdf), art. 220: the
 tredicesima counts the months of the calendar year, art. 221: the
 quattordicesima the twelve months before 1 July.  A run computed on its own
-does not know what an earlier extra-month run of the window paid, nor the
-absences of the earlier months that suspend the accrual: it names both
-instead of settling them.
+does not know what an earlier extra-month run of the window paid, nor, on
+an imported history, the absences of the earlier months that suspend the
+accrual: it names both instead of settling them.
 """
 
 from __future__ import annotations
@@ -27,10 +27,18 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
+from ccnl_engine.contribution.base.models import InpsBaseYtd
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.extra_month.liquidation.services import _window_months
-from ccnl_engine.inputs import EmploymentPeriod, PayrollRunId, PeriodState, Permanent
+from ccnl_engine.inputs import (
+    EmploymentPeriod,
+    OpeningBalances,
+    PayrollRunId,
+    PeriodState,
+    Permanent,
+)
+from ccnl_engine.run.models import RunKind
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 
 _ENGINE = PayrollEngine.bundled()
@@ -68,6 +76,25 @@ def _chain(employment: Employment, runs: list[PayrollRun]) -> PeriodState:
     return state
 
 
+def _imported() -> PeriodState:
+    """March to October 2026 imported without the windows of the extra months.
+
+    Returns:
+        The opening state of November.
+    """
+    return _ENGINE.import_opening_balances(
+        OpeningBalances(
+            tax_year=2026,
+            competence_runs=tuple(
+                PayrollRunId(2026, m, RunKind.REGULAR) for m in range(3, 11)
+            ),
+            inps_bases=(InpsBaseYtd(2026, Decimal(16000), Decimal(0)),),
+            recoveries=(),
+            surtax_obligations=(),
+        )
+    )
+
+
 def _codes(result: PeriodResult) -> set[str]:
     return {issue.code for issue in result.issues}
 
@@ -101,13 +128,21 @@ def test_an_early_tredicesima_is_not_liquidated_again() -> None:
     assert not november.is_payable
 
 
-def test_chained_ratei_name_the_absences_of_the_earlier_months() -> None:
-    """March to October closed before: their absences are not in the state."""
+def test_chained_ratei_read_the_absences_the_state_records() -> None:
+    """March to October closed in order: their windows hold the absences."""
     runs = [PayrollRun.regular(2026, month) for month in range(3, 11)]
     november = _run(_LEAVER, PayrollRun.regular(2026, 11), _chain(_LEAVER, runs))
 
-    assert "termination_window_absences_unknown" in _codes(november)
+    assert "termination_window_absences_unknown" not in _codes(november)
     assert "extra_month_paid_before_termination" not in _codes(november)
+    assert _ratei(november)
+
+
+def test_imported_ratei_name_the_absences_of_the_earlier_months() -> None:
+    """March to October imported without windows: their absences are unknown."""
+    november = _run(_LEAVER, PayrollRun.regular(2026, 11), _imported())
+
+    assert "termination_window_absences_unknown" in _codes(november)
     ratei = [d for d in november.decisions if "window_start" in d.inputs]
     assert ratei
     assert {(d.status, d.reason_code) for d in ratei} == {
@@ -174,8 +209,7 @@ def test_the_residual_issue_names_its_extra_month_and_blocks() -> None:
 
 def test_the_absences_issue_is_provisional_on_the_base_salary() -> None:
     """The earlier months of the window may hold absences the state lacks."""
-    runs = [PayrollRun.regular(2026, month) for month in range(3, 11)]
-    november = _run(_LEAVER, PayrollRun.regular(2026, 11), _chain(_LEAVER, runs))
+    november = _run(_LEAVER, PayrollRun.regular(2026, 11), _imported())
     issue = _issue(november, "termination_window_absences_unknown")
 
     assert issue.capability == "base_salary"
