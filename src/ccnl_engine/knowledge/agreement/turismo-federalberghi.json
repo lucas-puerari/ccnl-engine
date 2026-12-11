@@ -4064,7 +4064,64 @@
         "3",
         "4",
         "5",
-        "6s",
+        "6s"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "percentage": "0.80"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "percentage": "0.85"
+        },
+        {
+          "months_from": 24,
+          "months_until": 36,
+          "percentage": "0.90"
+        },
+        {
+          "months_from": 36,
+          "months_until": null,
+          "percentage": "0.95"
+        }
+      ],
+      "maximum_months": 36,
+      "description": "Ordinary professionalising apprenticeship (levels 2, 3, 4, 5, 6s).",
+      "named_only": false,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "turismo-apprendistato-2012",
+            "title": "Accordo per la disciplina contrattuale dell’apprendistato nel settore Turismo, 17 aprile 2012",
+            "kind": "amministrazione",
+            "url": "https://www.lavoro.gov.it/temi-e-priorita/orientamento-e-formazione/focus-on/Apprendistato/Documents/turismo-assoturismo.pdf",
+            "published_on": "2012-04-17",
+            "sha256": "9785d1f8ad113da809ed760ddb4339fbfbe61e368c77307c15bc8be18f8db4ac"
+          },
+          "page": "7",
+          "section": "Art. 13 c. 1",
+          "quote": "2, 3, 4, 5, 6s  36"
+        },
+        "transformation": "Maximum 36 months for Ordinary professionalising apprenticeship (levels 2, 3, 4, 5, 6s). The open-ended 95% pay band is retained independently of the contractual maximum.",
+        "extraction": {
+          "method": "ai",
+          "model": "coding-assistant",
+          "extraction_timestamp": "2026-12-11T00:00:00Z",
+          "verified_by": "coding-assistant",
+          "verified_at": "2026-12-11T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-apprenticeship-durations"
+        }
+      }
+    },
+    {
+      "type": "percentage",
+      "name": "standard_livello_6",
+      "destination_levels": [
         "6"
       ],
       "periods": [
@@ -4088,7 +4145,561 @@
           "months_until": null,
           "percentage": "0.95"
         }
-      ]
+      ],
+      "maximum_months": 24,
+      "description": "Ordinary professionalising apprenticeship, level 6.",
+      "named_only": false,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "turismo-apprendistato-2012",
+            "title": "Accordo per la disciplina contrattuale dell’apprendistato nel settore Turismo, 17 aprile 2012",
+            "kind": "amministrazione",
+            "url": "https://www.lavoro.gov.it/temi-e-priorita/orientamento-e-formazione/focus-on/Apprendistato/Documents/turismo-assoturismo.pdf",
+            "published_on": "2012-04-17",
+            "sha256": "9785d1f8ad113da809ed760ddb4339fbfbe61e368c77307c15bc8be18f8db4ac"
+          },
+          "page": "7",
+          "section": "Art. 13 c. 1",
+          "quote": "6  24"
+        },
+        "transformation": "Maximum 24 months for Ordinary professionalising apprenticeship, level 6. The open-ended 95% pay band is retained independently of the contractual maximum.",
+        "extraction": {
+          "method": "ai",
+          "model": "coding-assistant",
+          "extraction_timestamp": "2026-12-11T00:00:00Z",
+          "verified_by": "coding-assistant",
+          "verified_at": "2026-12-11T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-apprenticeship-durations"
+        }
+      }
+    },
+    {
+      "type": "percentage",
+      "name": "artigiano_2",
+      "destination_levels": [
+        "2"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "percentage": "0.80"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "percentage": "0.85"
+        },
+        {
+          "months_from": 24,
+          "months_until": 36,
+          "percentage": "0.90"
+        },
+        {
+          "months_from": 36,
+          "months_until": null,
+          "percentage": "0.95"
+        }
+      ],
+      "maximum_months": 48,
+      "description": "Artisan-like qualifications at level 2 only (Annex 4): Capo cuoco; Capo laboratorio gelateria / pasticceria; Capo barista / capo barman / primo barman; Capo banconiere di pasticceria.",
+      "named_only": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "turismo-apprendistato-2012",
+            "title": "Accordo per la disciplina contrattuale dell’apprendistato nel settore Turismo, 17 aprile 2012",
+            "kind": "amministrazione",
+            "url": "https://www.lavoro.gov.it/temi-e-priorita/orientamento-e-formazione/focus-on/Apprendistato/Documents/turismo-assoturismo.pdf",
+            "published_on": "2012-04-17",
+            "sha256": "9785d1f8ad113da809ed760ddb4339fbfbe61e368c77307c15bc8be18f8db4ac"
+          },
+          "page": "42",
+          "section": "Allegato 4, elenco qualifiche",
+          "quote": "2° livello – durata massima 48 mesi"
+        },
+        "transformation": "Maximum 48 months for Artisan-like qualifications at level 2 only (Annex 4): Capo cuoco; Capo laboratorio gelateria / pasticceria; Capo barista / capo barman / primo barman; Capo banconiere di pasticceria. The open-ended 95% pay band is retained independently of the contractual maximum.",
+        "extraction": {
+          "method": "ai",
+          "model": "coding-assistant",
+          "extraction_timestamp": "2026-12-11T00:00:00Z",
+          "verified_by": "coding-assistant",
+          "verified_at": "2026-12-11T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-apprenticeship-durations"
+        }
+      }
+    },
+    {
+      "type": "percentage",
+      "name": "artigiano_3",
+      "destination_levels": [
+        "3"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "percentage": "0.80"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "percentage": "0.85"
+        },
+        {
+          "months_from": 24,
+          "months_until": 36,
+          "percentage": "0.90"
+        },
+        {
+          "months_from": 36,
+          "months_until": null,
+          "percentage": "0.95"
+        }
+      ],
+      "maximum_months": 48,
+      "description": "Artisan-like qualifications at level 3 only (Annex 4): Cuoco unico; Primo pasticcere; Coordinatore housekeeping villaggi turistici; Primo barman, barman unico; Governante unica; Addetto alle prenotazioni (imprese di viaggi e turismo).",
+      "named_only": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "turismo-apprendistato-2012",
+            "title": "Accordo per la disciplina contrattuale dell’apprendistato nel settore Turismo, 17 aprile 2012",
+            "kind": "amministrazione",
+            "url": "https://www.lavoro.gov.it/temi-e-priorita/orientamento-e-formazione/focus-on/Apprendistato/Documents/turismo-assoturismo.pdf",
+            "published_on": "2012-04-17",
+            "sha256": "9785d1f8ad113da809ed760ddb4339fbfbe61e368c77307c15bc8be18f8db4ac"
+          },
+          "page": "42",
+          "section": "Allegato 4, elenco qualifiche",
+          "quote": "3° livello – durata massima 48 mesi"
+        },
+        "transformation": "Maximum 48 months for Artisan-like qualifications at level 3 only (Annex 4): Cuoco unico; Primo pasticcere; Coordinatore housekeeping villaggi turistici; Primo barman, barman unico; Governante unica; Addetto alle prenotazioni (imprese di viaggi e turismo). The open-ended 95% pay band is retained independently of the contractual maximum.",
+        "extraction": {
+          "method": "ai",
+          "model": "coding-assistant",
+          "extraction_timestamp": "2026-12-11T00:00:00Z",
+          "verified_by": "coding-assistant",
+          "verified_at": "2026-12-11T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-apprenticeship-durations"
+        }
+      }
+    },
+    {
+      "type": "percentage",
+      "name": "artigiano_4",
+      "destination_levels": [
+        "4"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "percentage": "0.80"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "percentage": "0.85"
+        },
+        {
+          "months_from": 24,
+          "months_until": 36,
+          "percentage": "0.90"
+        },
+        {
+          "months_from": 36,
+          "months_until": null,
+          "percentage": "0.95"
+        }
+      ],
+      "maximum_months": 42,
+      "description": "Artisan-like qualifications at level 4 only (Annex 4): Gastronomo; Gelatiere; Pizzaiolo; Cuoco capo partita, Cuoco di cucina non organizzata in partita.",
+      "named_only": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "turismo-apprendistato-2012",
+            "title": "Accordo per la disciplina contrattuale dell’apprendistato nel settore Turismo, 17 aprile 2012",
+            "kind": "amministrazione",
+            "url": "https://www.lavoro.gov.it/temi-e-priorita/orientamento-e-formazione/focus-on/Apprendistato/Documents/turismo-assoturismo.pdf",
+            "published_on": "2012-04-17",
+            "sha256": "9785d1f8ad113da809ed760ddb4339fbfbe61e368c77307c15bc8be18f8db4ac"
+          },
+          "page": "42",
+          "section": "Allegato 4, elenco qualifiche",
+          "quote": "4° livello – durata massima 42 mesi"
+        },
+        "transformation": "Maximum 42 months for Artisan-like qualifications at level 4 only (Annex 4): Gastronomo; Gelatiere; Pizzaiolo; Cuoco capo partita, Cuoco di cucina non organizzata in partita. The open-ended 95% pay band is retained independently of the contractual maximum.",
+        "extraction": {
+          "method": "ai",
+          "model": "coding-assistant",
+          "extraction_timestamp": "2026-12-11T00:00:00Z",
+          "verified_by": "coding-assistant",
+          "verified_at": "2026-12-11T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-apprenticeship-durations"
+        }
+      }
+    },
+    {
+      "type": "percentage",
+      "name": "professionalizzante_14bis_2_3",
+      "destination_levels": [
+        "2",
+        "3"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "percentage": "0.80"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "percentage": "0.85"
+        },
+        {
+          "months_from": 24,
+          "months_until": 36,
+          "percentage": "0.90"
+        },
+        {
+          "months_from": 36,
+          "months_until": null,
+          "percentage": "0.95"
+        }
+      ],
+      "maximum_months": 34,
+      "description": "Art. 14 bis(2): at least one of (a) a tourism-related formal qualification/diploma, (b) non-formal learning through educational or training initiatives, or (c) informal learning through relevant experience. Redetermination is optional, not automatic. Ordinary profiles: 2, 3.",
+      "named_only": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "turismo-rinnovo-2014",
+            "title": "Rinnovo CCNL Turismo Federalberghi 18 gennaio 2014",
+            "kind": "associazione",
+            "url": "https://www.federalberghi.it/download/download.aspx?file=240a858d-9cdd-492d-b6d0-c88cdc96e524&listId=d04a4141-fcf1-42a7-a41e-a14861df68d4",
+            "published_on": "2014-01-18",
+            "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356"
+          },
+          "page": "12",
+          "section": "Art. 14 bis cc. 1-2",
+          "quote": "2, 3  34  60"
+        },
+        "transformation": "Maximum 34 months for Art. 14 bis(2): at least one of (a) a tourism-related formal qualification/diploma, (b) non-formal learning through educational or training initiatives, or (c) informal learning through relevant experience. Redetermination is optional, not automatic. Ordinary profiles: 2, 3. The open-ended 95% pay band is retained independently of the contractual maximum.",
+        "extraction": {
+          "method": "ai",
+          "model": "coding-assistant",
+          "extraction_timestamp": "2026-12-11T00:00:00Z",
+          "verified_by": "coding-assistant",
+          "verified_at": "2026-12-11T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-apprenticeship-durations"
+        }
+      }
+    },
+    {
+      "type": "percentage",
+      "name": "professionalizzante_14bis_4_5_6s",
+      "destination_levels": [
+        "4",
+        "5",
+        "6s"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "percentage": "0.80"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "percentage": "0.85"
+        },
+        {
+          "months_from": 24,
+          "months_until": 36,
+          "percentage": "0.90"
+        },
+        {
+          "months_from": 36,
+          "months_until": null,
+          "percentage": "0.95"
+        }
+      ],
+      "maximum_months": 34,
+      "description": "Art. 14 bis(2): at least one of (a) a tourism-related formal qualification/diploma, (b) non-formal learning through educational or training initiatives, or (c) informal learning through relevant experience. Redetermination is optional, not automatic. Ordinary profiles: 4, 5, 6s.",
+      "named_only": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "turismo-rinnovo-2014",
+            "title": "Rinnovo CCNL Turismo Federalberghi 18 gennaio 2014",
+            "kind": "associazione",
+            "url": "https://www.federalberghi.it/download/download.aspx?file=240a858d-9cdd-492d-b6d0-c88cdc96e524&listId=d04a4141-fcf1-42a7-a41e-a14861df68d4",
+            "published_on": "2014-01-18",
+            "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356"
+          },
+          "page": "12",
+          "section": "Art. 14 bis cc. 1-2",
+          "quote": "4, 5, 6s  34  45"
+        },
+        "transformation": "Maximum 34 months for Art. 14 bis(2): at least one of (a) a tourism-related formal qualification/diploma, (b) non-formal learning through educational or training initiatives, or (c) informal learning through relevant experience. Redetermination is optional, not automatic. Ordinary profiles: 4, 5, 6s. The open-ended 95% pay band is retained independently of the contractual maximum.",
+        "extraction": {
+          "method": "ai",
+          "model": "coding-assistant",
+          "extraction_timestamp": "2026-12-11T00:00:00Z",
+          "verified_by": "coding-assistant",
+          "verified_at": "2026-12-11T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-apprenticeship-durations"
+        }
+      }
+    },
+    {
+      "type": "percentage",
+      "name": "professionalizzante_14bis_6",
+      "destination_levels": [
+        "6"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "percentage": "0.80"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "percentage": "0.85"
+        },
+        {
+          "months_from": 24,
+          "months_until": 36,
+          "percentage": "0.90"
+        },
+        {
+          "months_from": 36,
+          "months_until": null,
+          "percentage": "0.95"
+        }
+      ],
+      "maximum_months": 22,
+      "description": "Art. 14 bis(2): at least one of (a) a tourism-related formal qualification/diploma, (b) non-formal learning through educational or training initiatives, or (c) informal learning through relevant experience. Redetermination is optional, not automatic. Ordinary profiles: 6.",
+      "named_only": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "turismo-rinnovo-2014",
+            "title": "Rinnovo CCNL Turismo Federalberghi 18 gennaio 2014",
+            "kind": "associazione",
+            "url": "https://www.federalberghi.it/download/download.aspx?file=240a858d-9cdd-492d-b6d0-c88cdc96e524&listId=d04a4141-fcf1-42a7-a41e-a14861df68d4",
+            "published_on": "2014-01-18",
+            "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356"
+          },
+          "page": "12",
+          "section": "Art. 14 bis cc. 1-2",
+          "quote": "6  22  30"
+        },
+        "transformation": "Maximum 22 months for Art. 14 bis(2): at least one of (a) a tourism-related formal qualification/diploma, (b) non-formal learning through educational or training initiatives, or (c) informal learning through relevant experience. Redetermination is optional, not automatic. Ordinary profiles: 6. The open-ended 95% pay band is retained independently of the contractual maximum.",
+        "extraction": {
+          "method": "ai",
+          "model": "coding-assistant",
+          "extraction_timestamp": "2026-12-11T00:00:00Z",
+          "verified_by": "coding-assistant",
+          "verified_at": "2026-12-11T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-apprenticeship-durations"
+        }
+      }
+    },
+    {
+      "type": "percentage",
+      "name": "professionalizzante_14bis_artigiano_2",
+      "destination_levels": [
+        "2"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "percentage": "0.80"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "percentage": "0.85"
+        },
+        {
+          "months_from": 24,
+          "months_until": 36,
+          "percentage": "0.90"
+        },
+        {
+          "months_from": 36,
+          "months_until": null,
+          "percentage": "0.95"
+        }
+      ],
+      "maximum_months": 46,
+      "description": "Art. 14 bis(2): at least one of (a) a tourism-related formal qualification/diploma, (b) non-formal learning through educational or training initiatives, or (c) informal learning through relevant experience. Redetermination is optional, not automatic. Artisan-like qualifications at level 2 only: Capo cuoco; Capo laboratorio gelateria / pasticceria; Capo barista / capo barman / primo barman; Capo banconiere di pasticceria.",
+      "named_only": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "turismo-rinnovo-2014",
+            "title": "Rinnovo CCNL Turismo Federalberghi 18 gennaio 2014",
+            "kind": "associazione",
+            "url": "https://www.federalberghi.it/download/download.aspx?file=240a858d-9cdd-492d-b6d0-c88cdc96e524&listId=d04a4141-fcf1-42a7-a41e-a14861df68d4",
+            "published_on": "2014-01-18",
+            "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356"
+          },
+          "page": "12",
+          "section": "Art. 14 bis cc. 1-2, asterisk footnote",
+          "quote": "2*, 3*  46  60"
+        },
+        "transformation": "Maximum 46 months for Art. 14 bis(2): at least one of (a) a tourism-related formal qualification/diploma, (b) non-formal learning through educational or training initiatives, or (c) informal learning through relevant experience. Redetermination is optional, not automatic. Artisan-like qualifications at level 2 only: Capo cuoco; Capo laboratorio gelateria / pasticceria; Capo barista / capo barman / primo barman; Capo banconiere di pasticceria. The open-ended 95% pay band is retained independently of the contractual maximum.",
+        "extraction": {
+          "method": "ai",
+          "model": "coding-assistant",
+          "extraction_timestamp": "2026-12-11T00:00:00Z",
+          "verified_by": "coding-assistant",
+          "verified_at": "2026-12-11T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-apprenticeship-durations"
+        }
+      }
+    },
+    {
+      "type": "percentage",
+      "name": "professionalizzante_14bis_artigiano_3",
+      "destination_levels": [
+        "3"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "percentage": "0.80"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "percentage": "0.85"
+        },
+        {
+          "months_from": 24,
+          "months_until": 36,
+          "percentage": "0.90"
+        },
+        {
+          "months_from": 36,
+          "months_until": null,
+          "percentage": "0.95"
+        }
+      ],
+      "maximum_months": 46,
+      "description": "Art. 14 bis(2): at least one of (a) a tourism-related formal qualification/diploma, (b) non-formal learning through educational or training initiatives, or (c) informal learning through relevant experience. Redetermination is optional, not automatic. Artisan-like qualifications at level 3 only: Cuoco unico; Primo pasticcere; Coordinatore housekeeping villaggi turistici; Primo barman, barman unico; Governante unica; Addetto alle prenotazioni (imprese di viaggi e turismo).",
+      "named_only": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "turismo-rinnovo-2014",
+            "title": "Rinnovo CCNL Turismo Federalberghi 18 gennaio 2014",
+            "kind": "associazione",
+            "url": "https://www.federalberghi.it/download/download.aspx?file=240a858d-9cdd-492d-b6d0-c88cdc96e524&listId=d04a4141-fcf1-42a7-a41e-a14861df68d4",
+            "published_on": "2014-01-18",
+            "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356"
+          },
+          "page": "12",
+          "section": "Art. 14 bis cc. 1-2, asterisk footnote",
+          "quote": "2*, 3*  46  60"
+        },
+        "transformation": "Maximum 46 months for Art. 14 bis(2): at least one of (a) a tourism-related formal qualification/diploma, (b) non-formal learning through educational or training initiatives, or (c) informal learning through relevant experience. Redetermination is optional, not automatic. Artisan-like qualifications at level 3 only: Cuoco unico; Primo pasticcere; Coordinatore housekeeping villaggi turistici; Primo barman, barman unico; Governante unica; Addetto alle prenotazioni (imprese di viaggi e turismo). The open-ended 95% pay band is retained independently of the contractual maximum.",
+        "extraction": {
+          "method": "ai",
+          "model": "coding-assistant",
+          "extraction_timestamp": "2026-12-11T00:00:00Z",
+          "verified_by": "coding-assistant",
+          "verified_at": "2026-12-11T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-apprenticeship-durations"
+        }
+      }
+    },
+    {
+      "type": "percentage",
+      "name": "professionalizzante_14bis_artigiano_4",
+      "destination_levels": [
+        "4"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "percentage": "0.80"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "percentage": "0.85"
+        },
+        {
+          "months_from": 24,
+          "months_until": 36,
+          "percentage": "0.90"
+        },
+        {
+          "months_from": 36,
+          "months_until": null,
+          "percentage": "0.95"
+        }
+      ],
+      "maximum_months": 40,
+      "description": "Art. 14 bis(2): at least one of (a) a tourism-related formal qualification/diploma, (b) non-formal learning through educational or training initiatives, or (c) informal learning through relevant experience. Redetermination is optional, not automatic. Artisan-like qualifications at level 4 only: Gastronomo; Gelatiere; Pizzaiolo; Cuoco capo partita, Cuoco di cucina non organizzata in partita.",
+      "named_only": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "turismo-rinnovo-2014",
+            "title": "Rinnovo CCNL Turismo Federalberghi 18 gennaio 2014",
+            "kind": "associazione",
+            "url": "https://www.federalberghi.it/download/download.aspx?file=240a858d-9cdd-492d-b6d0-c88cdc96e524&listId=d04a4141-fcf1-42a7-a41e-a14861df68d4",
+            "published_on": "2014-01-18",
+            "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356"
+          },
+          "page": "12",
+          "section": "Art. 14 bis cc. 1-2, asterisk footnote",
+          "quote": "4*  40  45"
+        },
+        "transformation": "Maximum 40 months for Art. 14 bis(2): at least one of (a) a tourism-related formal qualification/diploma, (b) non-formal learning through educational or training initiatives, or (c) informal learning through relevant experience. Redetermination is optional, not automatic. Artisan-like qualifications at level 4 only: Gastronomo; Gelatiere; Pizzaiolo; Cuoco capo partita, Cuoco di cucina non organizzata in partita. The open-ended 95% pay band is retained independently of the contractual maximum.",
+        "extraction": {
+          "method": "ai",
+          "model": "coding-assistant",
+          "extraction_timestamp": "2026-12-11T00:00:00Z",
+          "verified_by": "coding-assistant",
+          "verified_at": "2026-12-11T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-apprenticeship-durations"
+        }
+      }
     }
   ],
   "coverage": {
@@ -4099,7 +4710,7 @@
       },
       {
         "kind": "source",
-        "text": "APPRENTICESHIP: 80%, 85%, 90% and 95% from the fourth year (art. 58 c.1, 2010 text p. 90), to which art. 152 c.4 of the 2024 text still refers. Destination levels 2, 3, 4, 5, 6s and 6. The durations of art. 54 of the 2010 text were replaced by the accordo apprendistato of 17 April 2012 and its art. 14 bis (renewal of 18 January 2014, p. 12: 2 and 3 34 months, 6 22 months with prior learning); no signed copy of the 2012 accord was found, so its base durations are not sourced. The 95% band is open-ended."
+        "text": "APPRENTICESHIP: 80%, 85%, 90% and 95% from the fourth year (art. 58 c.1, 2010 text p. 90); the 95% pay band is open-ended. Contractual maximum is separately stated by the selected track; it is not a payroll termination date. Select the named art. 14 bis track only if at least one learning condition in its description holds and the parties apply redetermination. Artisan-like profiles must select the matching named artisan track (ordinary or art. 14 bis); the engine cannot infer a job profile from level alone. Other apprenticeship types and individual shorter or seasonal programmes are not assigned a professionalising maximum."
       },
       {
         "kind": "source",
@@ -4146,45 +4757,6 @@
         "text": "Verbale of 30 November 2016: the lower ramp of the hires from 14 November 2016 ran by calendar date (November 2016, August 2017, January 2018). The renewal of 5 July 2024 (CNEL 194291, p. 42) replaces the tables with one per level from July 2024, with no separate ramp: nothing of it applies to the tax years the engine computes."
       },
       {
-        "kind": "simplification",
-        "text": "APPRENTICESHIP DURATIONS: the durations of the professionalizzante come from the accord of 17 April 2012 as amended in 2014, of which no signed or CNEL copy was found (only aggregator copies); the percentages of art. 58 are verified. Every apprentice run carries this limitation.",
-        "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "apprenticeship_durations_unsourced",
-          "applies_when": {
-            "trigger": "run",
-            "contract_types": [
-              "apprentice"
-            ]
-          },
-          "remediation": "Read a signed copy of the accord of 17 April 2012 and its 2014 amendment.",
-          "status": "unsourced",
-          "searched": [
-            {
-              "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%2018%20gennaio%202014/ccnl%20turismo%2018%2001%2014%20versione%20guida.pdf",
-              "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356",
-              "title": "PDF p. 12 (pagina stampata non indicata), titolo IV, capo I, art. 14 bis."
-            },
-            {
-              "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/Accordo%20apprendistato%2001%20agosto%202017/accordo%20apprendistato%2001082017.pdf",
-              "sha256": "92666822eab8d3767d80214c0ad575d62a6af410d14210c9410f50159ff4bb8c",
-              "title": "accordo successivo; richiama l'accordo del 2012 come modificato nel 2014, senza riprodurre la tabella originaria delle durate del professionalizzante."
-            },
-            {
-              "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/Accordo%2016%20giugno%202014%20-%20apprendistato/accordo%2016%20giugno%202014.pdf",
-              "sha256": "92ed6727025b1c830388bd043841c4d48497399cf7c6c04416e3b9e3543dd829",
-              "title": "accordo scansito, letto mediante OCR; modifica l'articolo 15 dell'accordo del 2012, non documenta le durate degli articoli 13–14."
-            },
-            {
-              "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
-              "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b",
-              "title": "accordo di rinnovo scansito; l'estrazione testuale non restituisce le durate richieste. Non costituisce copia degli accordi ricercati."
-            }
-          ]
-        }
-      },
-      {
         "kind": "info",
         "text": "HOURLY RATE AND SUPPLEMENTS (artt. 148, 151, 216, 220 of the 2010 text): without a caller value the engine derives the hourly base (the art. 148 retribuzione over 172), the 25% on ordinary night hours from 24 to 6 (art. 216 c.1; 12% for the role qualifica_notturna, c.2: Employment.roles must be stated) and the 20% on the hours worked on a festività (art. 220). The night window of the lavoratori notturni (23:30-6:30, art. 218) only changes which hours the caller declares. Art. 220 also pays the festività hours themselves on top of the monthly pay: the engine posts the 20% only and the run is provisional. Not derived: the Sunday allowance of art. 126 (10% of the hourly paga base and contingenza: the bundle does not record that base_salary holds exactly those two voci), holiday overtime (art. 219 sets no rate). The divisors 190 and 192 of the 44- and 45-hour weeks are derived from Employment.full_time_weekly_hours; another week than 40, 44 or 45 is not derived."
       },
@@ -4221,6 +4793,10 @@
       {
         "kind": "source",
         "text": "QUADRI ALLOWANCE (art. 145 of the CCNL of 20 February 2010, http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf, sha256 47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4, PDF p. 133, read on the page image): 'Ai Quadri è riconosciuta una indennità di funzione mensile, assorbibile fino a concorrenza dai trattamenti economici individuali comunque denominati riconosciuti aziendalmente', A 75,00 and B 70,00 from January 2009 (absorbed_by_individual_excess; the caller states the treatments as Employment.individual_elements). Art. 145 does not say whether an element paid only in the twelve ordinary months (IndividualElement.extra_months false) absorbs the allowance in the 13th and 14th, where it is not paid: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading), it absorbs it only in the months it is paid. The extra months pay the allowance net of the elements paid in them; in an ordinary month the twelve-month element gives up the part it absorbs, so the month pays the same total. Example: quadro A with an element of 100 paid 12 times, an ordinary month pays 100 (allowance 75, element 25), each extra month the allowance of 75."
+      },
+      {
+        "kind": "source",
+        "text": "APPRENTICESHIP DURATIONS: 2012 accordo art. 2 c. 1, PDF p. 2, 'da qualsiasi azienda del settore Turismo, di qualsiasi dimensione'; art. 13 c. 1 PDF p. 7, '2, 3, 4, 5, 6s  36' and '6  24'; annex 4 PDF p. 42, '2° livello – durata massima 48 mesi', '3° livello – durata massima 48 mesi', '4° livello – durata massima 42 mesi'. https://www.lavoro.gov.it/temi-e-priorita/orientamento-e-formazione/focus-on/Apprendistato/Documents/turismo-assoturismo.pdf sha256 9785d1f8ad113da809ed760ddb4339fbfbe61e368c77307c15bc8be18f8db4ac. 2014 renewal art. 14 bis cc. 1-2 PDF p. 12, '2*, 3*  46  60', '4*  40  45', '2, 3  34  60', '4, 5, 6s  34  45', '6  22  30'; 'I valori indicati al comma 1 sono applicabili qualora ricorra almeno una delle seguenti condizioni'. https://www.federalberghi.it/download/download.aspx?file=240a858d-9cdd-492d-b6d0-c88cdc96e524&listId=d04a4141-fcf1-42a7-a41e-a14861df68d4 sha256 c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356. Asterisk denotes artisan-like profiles only. The 2017, 2018 and 2024 texts inspected do not replace these tables."
       }
     ]
   },
@@ -4231,7 +4807,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "7adb993c64915fd8cebc6b3d0b0158db5eddc486910b56b4f341e54261fcb4e3",
+    "source_hash": "dccdc0382a5656825995b7ac950811a243930230bceac139bcf0cd86cfcf16ec",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5761,6 +6337,33 @@
         "checked": [
           "parameters.parental_leave_accrual",
           "coverage.notes.extra_months_during_leave"
+        ]
+      },
+      {
+        "id": "2026-12-11-apprenticeship-durations",
+        "date": "2026-12-11",
+        "reviewer": "coding-assistant",
+        "reviewer_kind": "ai",
+        "scope": "2012 professionalising apprenticeship maximum durations, Annex 4 profiles and 2014 art. 14 bis redetermination; both hotel sizes",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.lavoro.gov.it/temi-e-priorita/orientamento-e-formazione/focus-on/Apprendistato/Documents/turismo-assoturismo.pdf",
+            "sha256": "9785d1f8ad113da809ed760ddb4339fbfbe61e368c77307c15bc8be18f8db4ac"
+          },
+          {
+            "url": "https://www.federalberghi.it/download/download.aspx?file=240a858d-9cdd-492d-b6d0-c88cdc96e524&listId=d04a4141-fcf1-42a7-a41e-a14861df68d4",
+            "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356"
+          }
+        ],
+        "findings": [
+          "Verified 2012 PDF page images 2, 7 and 42; art. 14 bis text layer pages 12-13; checked 2017, 2018 and 2024 texts. Ordinary maxima 36/24; artisan 48/42; conditional redetermination 34/22 and 46/40.",
+          "Closed the unsourced-duration run limitation; named tracks require explicit selection for artisan qualifications and the optional reduction. Individual shorter plans and other apprenticeship programmes have no modelled contractual maximum."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "apprenticeship",
+          "coverage.notes.apprenticeship_durations"
         ]
       }
     ],

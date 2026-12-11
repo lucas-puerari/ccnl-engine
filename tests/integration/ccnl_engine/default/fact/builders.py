@@ -229,6 +229,22 @@ def _craft_firm(
     return replace(request, employer=employer)
 
 
+def _consortium(
+    january: Callable[[Employment], PeriodInput], exempt: bool | None
+) -> PeriodInput:
+    """Return a run of a land reclamation consortium, its CUAF exemption given.
+
+    Returns:
+        The January run of an operaio of level D100.
+    """
+    consortium = replace(
+        CONCIA_D2, ccnl_id="consorzi-di-bonifica-snebi", level_code="D100"
+    )
+    request = january(consortium)
+    employer = replace(request.employer, cuaf_exemption=exempt)
+    return replace(request, employer=employer)
+
+
 def _commercio_employer(
     january: Callable[[Employment], PeriodInput], in_force: bool | None
 ) -> PeriodInput:
@@ -465,6 +481,18 @@ def pension_cases[C](
                 _rail_fund_employer(january, False),
                 _rail_fund_employer(january, None),
                 "solidarity_fund_covered",
+            ),
+        ),
+        "EmployerProfile.cuaf_exemption": (
+            case(
+                _consortium(january, True),
+                _consortium(january, None),
+                "cuaf_exemption",
+            ),
+            case(
+                _consortium(january, False),
+                _consortium(january, None),
+                "cuaf_exemption",
             ),
         ),
         "EmployerProfile.fis_reduction": (

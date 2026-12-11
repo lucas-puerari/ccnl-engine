@@ -121,6 +121,8 @@ class ApprenticeshipPercentage(BaseModel):
     lists the allowances the percentage does not reduce whatever their
     ``apprenticeship_pct_relevant`` (Edilizia art. 92: the provincial mensa
     and trasporto, outside the retribuzione the percentages apply to).
+    ``maximum_months`` records the contractual maximum, not a payroll
+    termination date. ``description`` states conditions for named tracks.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -134,6 +136,8 @@ class ApprenticeshipPercentage(BaseModel):
     objective_one: bool = False
     named_only: bool = False
     whole_elements: tuple[str, ...] = ()
+    maximum_months: int | None = Field(default=None, ge=1)
+    description: str | None = None
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")

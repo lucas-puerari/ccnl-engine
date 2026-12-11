@@ -31,7 +31,7 @@ _TEXT = {"id": "b", "origin": "text", "state": "implemented"}
 def test_a_limitation_row_links_its_limitation() -> None:
     """The row of a CCNL limitation takes its variant as id and links it."""
     ccnl = load_ccnl("turismo-federalberghi")
-    variant = "apprenticeship_durations_unsourced"
+    variant = "balneari_reduction_hours"
     limitation = next(lim for lim in ccnl.limitations if lim.variant == variant)
 
     row = generate.limitation_row(limitation)
