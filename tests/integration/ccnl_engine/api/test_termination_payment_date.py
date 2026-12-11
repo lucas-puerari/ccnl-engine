@@ -147,6 +147,12 @@ def test_a_fourteenth_deferred_past_the_termination_keeps_its_ratei() -> None:
         for i in july.pay_items
         if i.kind == "extra_month_earning" and i.month_number == 14
     )
+    ids = sorted(i.item_id for i in july.pay_items if i.kind == "extra_month_earning")
+    assert ids == [
+        "extra_month_fourteenth_2026-06_2026-07-regular",
+        "extra_month_fourteenth_2026-07-regular",
+        "extra_month_thirteenth_2026-07-regular",
+    ]
     assert gross(deferred) == gross(ordinary) == Decimal("14737.20")
     assert fourteenths == [
         (Decimal(1) / 12, Decimal("148.65")),
