@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2017-07-03 |
-| **Last review** | 2026-12-10 |
+| **Last review** | 2026-12-11 |
 | **Latest salary tranche** | 2028-06-01 |
 
 ## Review history
@@ -87,6 +87,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | The trasferta allowance against the signed text. | corrected | The file had no travel allowance. |
 | 2026-12-07 | claude-opus-5-5 (ai) | The open items of the completeness report: sickness art. 55, child sickness and oncological permits, PAR, conto ore, flexibility and hours bank, art. 29 shift column, holidays, six-day ferie, standby, IPCA top-up. | corrected | The renewal of 4 June 2026 lists 4 October in letter b) of art. 32: the holiday top-ups of sickness, maternity and injury no longer exclude it.<br>Art. 55: comporto prolungato with its full pay when the illness passes the comporto breve, pay count exclusions and doubled short absences, disability extension of a comporto passed from 4 June 2026.<br>Art. 28 reperibilità of 2024-2026 read on the signed verbali; art. 29 shift column and row i; art. 23 flexibility; art. 29 banked hours to the PAR account.<br>Art. 21 a) PAR on the production areas, art. 24 steel shift hours paid with the tredicesima, renewal 2027-2028 unit hours; art. 33 six-day ferie; art. 58 bis child sickness days. |
 | 2026-12-10 | claude-opus-5-5 (ai) | Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed. | corrected | The sickness note opened with a list of unmodelled items (confapi_unmodelled_pay_elements, removed) that the cumulation now holds (prolonged, pay_count, disability); removed.<br>The FONDAPI note said the quadri function allowance was not held (fondapi_base_elements, removed); minimum_allowances holds it. |
+| 2026-12-11 | coding-agent (ai) | Correct the coverage note on EDR against art. 50(2) of the 2017 CCNL; no monetary value changed. | corrected | PDF p. 123, art. 50(2): 'un’aliquota ragguagliata al valore cumulato dei minimi conglobati, EDR, indennità di funzione quadri ed elemento retributivo per la 8a e la 9a categoria'. This distinguishes EDR from the minimi for the FONDAPI base; it does not source EDR amount or eligibility. |
 
 ## Salary table
 
@@ -401,7 +402,7 @@ Each simplification below is a model limitation of the registry. An open limitat
 | https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260617-Unionmeccanica-Confapi-Verbale-accordo-minimi-1-giugno-2026-IPCA-signed.pdf | tabella_retributiva | 2026-06-17 | [↗](https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260617-Unionmeccanica-Confapi-Verbale-accordo-minimi-1-giugno-2026-IPCA-signed.pdf) |
 
 ??? note "Coverage notes"
-    CONSOLIDATED MINIMUMS: base_salary holds the 'minimi tabellari conglobati della classificazione unica' (Art. 38 p. 112 and Art. 40 p. 113 of the CCNL of 3 July 2017), which absorb paga base, contingenza and EDR; fixed_allowances is empty for all levels.
+    CONSOLIDATED MINIMUMS: base_salary holds the 'minimi tabellari conglobati della classificazione unica' (Art. 38 p. 112 and Art. 40 p. 113 of the CCNL of 3 July 2017). Art. 50(2), PDF p. 123, separately lists 'minimi conglobati, EDR' in the FONDAPI base: EDR is not established as absorbed into the minimi. Its amount and eligibility are not yet sourced, so no EDR value is added; the existing quadri function allowances remain separate.
     
     TRANCHES: June 2024 from the signed verbale of 11 June 2024; June 2025 from the verbale of 19 June 2025; September 2025 from the printed minimi of the accordo of 24 July 2025; June 2026 from the verbale of 17 June 2026 (IPCA 2025 absorbed); June 2027 and June 2028 from the renewal of 4 June 2026 (p. 5, ratified 23 July 2026), raised in those Junes only for the IPCA above 2.653% and 2.729%. The accordo of 24 July 2025 and the renewal restate the minimo at 31 December 2024 of level 1 as 1566.94 (verbale 1566.89) and the June 2025 minimi of levels 1, 2, 4, 5, 9 one to five cents apart from the verbale of 19 June 2025: the verbale values are kept, as derived.
     

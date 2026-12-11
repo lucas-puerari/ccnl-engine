@@ -72,7 +72,7 @@
     "notes": [
       {
         "kind": "info",
-        "text": "CONGLOBATED MINIMUMS: base_salary values are conglobated minimum pay figures, incorporating base pay, contingenza and EDR in a single amount. Conglobation confirmed in force from 16.06.2011 (source: EBNA CCNL 17.12.2021, Art. 28 and attached tables). fixed_allowances is empty for all levels."
+        "text": "CONGLOBATED MINIMUMS: base_salary values are conglobated minimum pay figures, incorporating base pay, contingenza and EDR in a single amount. Conglobation confirmed in force from 16.06.2011 (source: EBNA CCNL 17.12.2021, Art. 28 and attached tables). The separate monthly fixed allowances are EUR 70 for level 1Q and EUR 50 for level 1 only with funzioni direttive (Employment.roles contains 'funzioni_direttive'). The 2021 text states monthly amounts but not the number of instalments, TFR/absence incidence or apprentice entitlement; ordinary fixed-allowance defaults apply for the former, and the level-1 duty allowance is not scaled by the apprentice salary percentage (explicit flag false, provisional reading: the percentage is applied to the tabellare, not a separately listed duty allowance). The initial effective date is not stated: 2022-01-01 is the earliest salary period in this bundle covered by the 2021 text."
       },
       {
         "kind": "info",
@@ -2518,7 +2518,55 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_FUNZIONI_DIRETTIVE",
+          "description": "Monthly allowance for level 1 workers with funzioni direttive",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "50.00",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ebna-area-meccanica-2021",
+                      "title": "CCNL Area Meccanica 17 dicembre 2021 (testo EBNA)",
+                      "kind": "associazione",
+                      "url": "https://www.ebat.tn.it/wp-content/uploads/2024/02/EBNA-Contratto-CCNL-Area-Meccanica_web_LR_compressed-1.pdf",
+                      "sha256": "f8cd3c42582324aa4484bb2bb9465a5a0a442467aae64e3ea3a1c57e089f3151"
+                    },
+                    "page": "107",
+                    "section": "Settore Metalmeccanica e Installazione di impianti, tabella retributiva",
+                    "quote": "Ai lavoratori inquadrati al livello 1Q spetta un’indennità quadri di 70,00€ mensili e ai lavoratori con funzioni direttive inquadrati al livello 1 spetta un’indennità mensile di 50€."
+                  },
+                  "note": "EUR 50 monthly is stated; 2022-01-01 is the first modelled salary period, not a contractual start date. No separate incidence or instalment rule is established by this quote."
+                }
+              }
+            ]
+          },
+          "role": "funzioni_direttive",
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ebna-area-meccanica-2021",
+                "title": "CCNL Area Meccanica 17 dicembre 2021 (testo EBNA)",
+                "kind": "associazione",
+                "url": "https://www.ebat.tn.it/wp-content/uploads/2024/02/EBNA-Contratto-CCNL-Area-Meccanica_web_LR_compressed-1.pdf",
+                "sha256": "f8cd3c42582324aa4484bb2bb9465a5a0a442467aae64e3ea3a1c57e089f3151"
+              },
+              "page": "107",
+              "section": "Settore Metalmeccanica e Installazione di impianti, tabella retributiva",
+              "quote": "Ai lavoratori inquadrati al livello 1Q spetta un’indennità quadri di 70,00€ mensili e ai lavoratori con funzioni direttive inquadrati al livello 1 spetta un’indennità mensile di 50€."
+            },
+            "note": "Role condition is stated in the CCNL; caller supplies Employment.roles funzioni_direttive. The apprenticeship salary percentage applies to the tabellare; the separate function allowance is kept whole if the apprentice actually has the duties (provisional: apprentice eligibility is not expressly specified)."
+          }
+        }
+      ],
       "category": "impiegato",
       "provenance": {
         "status": "derived",
@@ -2814,7 +2862,53 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_QUADRI",
+          "description": "Monthly allowance for level 1Q quadri",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "70.00",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ebna-area-meccanica-2021",
+                      "title": "CCNL Area Meccanica 17 dicembre 2021 (testo EBNA)",
+                      "kind": "associazione",
+                      "url": "https://www.ebat.tn.it/wp-content/uploads/2024/02/EBNA-Contratto-CCNL-Area-Meccanica_web_LR_compressed-1.pdf",
+                      "sha256": "f8cd3c42582324aa4484bb2bb9465a5a0a442467aae64e3ea3a1c57e089f3151"
+                    },
+                    "page": "107",
+                    "section": "Settore Metalmeccanica e Installazione di impianti, tabella retributiva",
+                    "quote": "Ai lavoratori inquadrati al livello 1Q spetta un’indennità quadri di 70,00€ mensili e ai lavoratori con funzioni direttive inquadrati al livello 1 spetta un’indennità mensile di 50€."
+                  },
+                  "note": "EUR 70 monthly is stated; 2022-01-01 is the first modelled salary period, not a contractual start date. No separate incidence or instalment rule is established by this quote."
+                }
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ebna-area-meccanica-2021",
+                "title": "CCNL Area Meccanica 17 dicembre 2021 (testo EBNA)",
+                "kind": "associazione",
+                "url": "https://www.ebat.tn.it/wp-content/uploads/2024/02/EBNA-Contratto-CCNL-Area-Meccanica_web_LR_compressed-1.pdf",
+                "sha256": "f8cd3c42582324aa4484bb2bb9465a5a0a442467aae64e3ea3a1c57e089f3151"
+              },
+              "page": "107",
+              "section": "Settore Metalmeccanica e Installazione di impianti, tabella retributiva",
+              "quote": "Ai lavoratori inquadrati al livello 1Q spetta un’indennità quadri di 70,00€ mensili e ai lavoratori con funzioni direttive inquadrati al livello 1 spetta un’indennità mensile di 50€."
+            },
+            "note": "Level 1Q is the contractual condition; no separate role is required."
+          }
+        }
+      ],
       "category": "quadro",
       "provenance": {
         "status": "derived",
@@ -2971,7 +3065,7 @@
     "effective_until": null,
     "source": "https://www.ebna.it/wp-content/uploads/2022/01/CCNL-artigianato-metalmeccanico-2021.pdf",
     "verification_status": "unverified",
-    "source_hash": "80ea22e6159e36b2961d884099b1d4e844c1c5b55e84988af6b77d570d15395c",
+    "source_hash": "9befa8f6d76a5405ccedd37bc7a87738a6be9ef638f38f5cca352582640b7b55",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4428,6 +4522,33 @@
         ],
         "findings": [
           "The note named the engine limitation dual_apprenticeship_contributions, resolved: it now states the INPS contributions the engine applies to first- and third-level apprentices (INPS circ. 108/2018 par. 3.4)."
+        ]
+      },
+      {
+        "id": "2026-12-11-ai-artigianato-quadri",
+        "date": "2026-12-11",
+        "reviewer": "coding-agent",
+        "reviewer_kind": "ai",
+        "scope": "Level 1Q and level 1 monthly allowances, checked against the EBNA 2021 and 2026 sector tables using pdftotext.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ebat.tn.it/wp-content/uploads/2024/02/EBNA-Contratto-CCNL-Area-Meccanica_web_LR_compressed-1.pdf",
+            "sha256": "f8cd3c42582324aa4484bb2bb9465a5a0a442467aae64e3ea3a1c57e089f3151"
+          },
+          {
+            "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+          }
+        ],
+        "findings": [
+          "2021 PDF p. 107 and 2026 PDF p. 149 both state EUR 70 monthly for 1Q and EUR 50 monthly only for level 1 with funzioni direttive; neither supplies an original start date or separate incidence rules. The 2022-01-01 start follows the earliest modelled table. The level-1 allowance is explicitly not scaled by apprenticeship percentage; apprentice entitlement remains a provisional reading."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "levels.1Q.fixed_allowances",
+          "levels.1.fixed_allowances",
+          "coverage.notes.0.text"
         ]
       }
     ],
