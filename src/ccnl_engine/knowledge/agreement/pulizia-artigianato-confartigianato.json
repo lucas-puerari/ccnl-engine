@@ -126,7 +126,7 @@
       {
         "kind": "info",
         "capability": "leave",
-        "text": "LEAVE (artt. 21, 23, 24, 34 of the 2014 text): 22 days of ferie on five days, 26 on six (Employment.full_time_week_days), in twelfths with the month over 15 days; 32 hours of ex festività (month of 15 days or more), usable until 30 September of the next year and then paid; 16 hours of permits (art. 21), paid when unused. At termination a day of ferie is the monthly pay over 22 (26 on six days), an hour of permits over 173. Not modelled: the 30 September deadline, the 8 further hours of a flexible week above 40 hours, the 4 days of Rome."
+        "text": "LEAVE (artt. 21, 23, 24, 34 of the 2014 text): 22 days of ferie on five days, 26 on six (Employment.full_time_week_days), in twelfths with the month over 15 days; 32 hours of ex festività (month of 15 days or more), usable until 30 September of the next year and then paid; 16 hours of permits (art. 21), paid when unused. At termination a day of ferie is the monthly pay over 22 (26 on six days), an hour of permits over 173. The 30 September deadline and payment are modelled by leave_rules.permit_deadline.carry_fixed. Still not modelled: the 8 further hours of a flexible week above 40 hours and the 4 compensatory days for Rome."
       },
       {
         "kind": "info",
@@ -600,6 +600,28 @@
         "independence": "same_process",
         "checked": [
           "levels.fixed_allowances"
+        ]
+      },
+      {
+        "id": "2026-12-11-ai-pulizia-leave-note",
+        "date": "2026-12-11",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Documentation correction for the already encoded ex-festivita carry deadline, art. 23, PDF p. 13.",
+        "checked": [
+          "coverage.notes",
+          "work_rules.leave_rules.permit_deadline"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+            "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
+          }
+        ],
+        "findings": [
+          "The source scan's OCR confirms unused permits expire and are paid at the current global remuneration after 30 September of the following year. The existing permit_deadline with carry_fixed already encodes this; only the stale limitation note changed. Rome and extra flexibility hours remain outside that rule."
         ]
       }
     ]
@@ -5514,7 +5536,7 @@
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
     "verification_status": "unverified",
     "published_at": "2026-09-12",
-    "source_hash": "ea9c17a4f0d83c018c268c309d884819142f40402a2d3817b67d276d2807bc50",
+    "source_hash": "275f8acec9d207fd3bd9a34e466b3a66032a32cc8093594ce4f309a87187ba58",
     "source_type": "commercial_secondary"
   },
   "work_rules": {

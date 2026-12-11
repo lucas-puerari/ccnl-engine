@@ -49,6 +49,11 @@
     "notes": [
       {
         "kind": "info",
+        "capability": "sickness",
+        "text": "Ordinary sickness uses 30-day approximations for contractual months. The exclusion of T.B.C. episodes from rolling counts and requested unpaid post-limit leave are not modelled."
+      },
+      {
+        "kind": "info",
         "text": "Salary model: SPLIT. Paga base (minimo tabellare) is a time series with 3 tranches (2021-01-01, 2021-09-01, 2022-02-01). Contingenza (frozen) and EDR (10.33) are fixed_allowances per level. Q level additionally carries indennità di funzione 25.82 EUR (Art. 6). Source: verbale di rettifica 14/03/2023 (authoritative; annuls salary table in main CCNL)."
       },
       {
@@ -205,6 +210,27 @@
           "work_rules.absence_rules",
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-11-ai-autoscuole-sickness",
+        "date": "2026-12-11",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Ordinary sickness under art. 23, PDF pp. 23 and 25.",
+        "checked": [
+          "work_rules.sickness_rules"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          }
+        ],
+        "findings": [
+          "Checked the source scan through its searchable OCR PDF with pdftotext: seniority bands, 24/30-month rolling windows and full/half-pay blocks; month-to-day conversion uses the engine's 30-day convention. T.B.C. exclusion and requested unpaid leave remain outside the ordinary rule."
         ]
       }
     ]
@@ -1590,11 +1616,58 @@
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "9403f5ff585d9c02780d403d26ca7ee911bca4473b53b5fceef2e791ad19e5c2",
+    "source_hash": "5ed05370cc2253d9c823252509f211af4fbdeb5b4cf52e66fb6a5dbb6de1e28d",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },
   "work_rules": {
+    "sickness_rules": {
+      "carenza_integration_rate": "1",
+      "full_pay_integration_rate": "1",
+      "cumulation": {
+        "window_years": 2,
+        "reduced_integration_rate": "0.5",
+        "bands": [
+          {
+            "seniority_months_from": 0,
+            "full_pay_days": 90,
+            "comporto_days": 240,
+            "window_months": 24
+          },
+          {
+            "seniority_months_from": 61,
+            "full_pay_days": 150,
+            "comporto_days": 360,
+            "window_months": 30
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "unasca-ccnl-autoscuole-2023",
+            "title": "CCNL autoscuole, scuole nautiche e studi di consulenza automobilistica, signed 28 February 2023",
+            "kind": "associazione",
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          },
+          "page": "23, 25",
+          "section": "Art. 23, clauses 7-8 and D.1-2",
+          "quote": "per 8 mesi se aventi anzianità di servizio non superiore a 5 anni; 2) per 12 mesi se aventi anzianità di servizio superiore ai 5 anni. [...] si sommano tutti i periodi di assenza per malattia, ad esclusione di quelli per T.B.C., occorsi al lavoratore durante un arco temporale di 24 mesi per i lavoratori di cui al punto 1) del precedente comma e di 30 mesi per i lavoratori di cui al punto 2). [...] corresponsione dell'intera retribuzione globale mensile per 3 mesi e della metà di essa per altri 5 mesi [...] corresponsione dell'intera retribuzione globale mensile per 5 mesi e della metà di essa per altri 7 [...] Il trattamento sopra stabilito non si cumula con le indennità dovute dall'INPS e dall'INAIL ma le integra per differenza"
+        },
+        "transformation": "Ordinary sickness is paid at full monthly remuneration for three months and half for five up to five years of seniority; above five years, full pay for five months and half for seven. The rolling windows are 24 and 30 months respectively. The engine converts each contractual month to 30 days: 90/240 or 150/360 days; the over-five-year band starts at month 61. INPS is part of the target, not additional. T.B.C. exclusion from the cumulative count and requested unpaid post-limit leave are not represented by this ordinary rule.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-11T19:32:56Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-11T19:32:56Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-ai-autoscuole-sickness"
+        }
+      }
+    },
     "parental_hourly": {
       "provenance": {
         "status": "derived",
