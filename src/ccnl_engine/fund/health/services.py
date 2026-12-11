@@ -1,20 +1,18 @@
 """The contractual funds of a run: the shares, or the element instead.
 
 For every fund of the CCNL that covers the worker
-(:class:`~ccnl_engine.fund.health.models.ContractualFund`): a fund the CCNL
-owes with no alternative is paid; for a fund with an elemento distinto, or
-one way of a group, the employer states whether it pays it
-(``EmployerProfile.contractual_funds``).  A fund paid posts the employer
-share as a cost, with the INPS solidarity contribution on it, and withholds
-the worker share, out of the IRPEF base when the fund is a health fund,
-the INPS base taking the ``inps_base_share`` of both less the worker
-share of a fund with a share (rounded once on the total of the funds); a
-fund not paid owes the worker its elemento distinto, an earning in the
-INPS and IRPEF bases (and the TFR base when the CCNL says so).  The shares are
-per capita (a share in percent follows the minimo of the run); the element
-is pay, following the minimo of the run unless the CCNL owes it in full.
-Left unstated, the choices are a missing fact: the owed funds are posted,
-the others are not, and the run is not payable.
+(:class:`~ccnl_engine.fund.health.models.ContractualFund`): a fund owed with
+no alternative is paid; for a fund with an elemento distinto, or one way of a
+group, the employer states whether it pays it (``EmployerProfile.
+contractual_funds``).  A fund paid posts the employer share as a cost, with
+the INPS solidarity contribution, and withholds the worker share, out of the
+IRPEF base for a health fund, the INPS base taking the ``inps_base_share`` of
+both less the worker share (rounded once on the total of the funds); a fund
+not paid owes its elemento distinto, an earning in the INPS and IRPEF bases
+(and the TFR base when the CCNL says so).  Shares are per capita (one in
+percent follows the minimo of the run); the element is pay, following the
+minimo unless owed in full.  Unstated choices are a missing fact: the owed
+funds are posted, the others are not, and the run is not payable.
 """
 
 from __future__ import annotations
@@ -73,11 +71,13 @@ class FundOutcome:
         settlement: Items, ledger entries and bases of the run.
         decisions: One decision per fund that covers the worker.
         issues: The missing fact, when the funds are not stated.
+        elements: Amount of the elementi distinti paid in place of a fund.
     """
 
     settlement: ExtraMonthSettlement = field(default_factory=ExtraMonthSettlement)
     decisions: tuple[CalculationDecision, ...] = ()
     issues: tuple[CalculationIssue, ...] = ()
+    elements: Decimal = _ZERO
 
 
 def contractual_funds(ctx: RunContext) -> FundOutcome:
@@ -99,6 +99,7 @@ def contractual_funds(ctx: RunContext) -> FundOutcome:
         owed = tuple(f for f in funds if not _a_choice(f))
         posted = _post(ctx, owed, frozenset(f.code for f in owed))
         outcome = FundOutcome(
+            elements=posted.elements,
             settlement=posted.settlement,
             decisions=posted.decisions
             + tuple(_decision(ctx, f, "required_fact_missing", None) for f in chosen),
@@ -139,7 +140,9 @@ def _post(
         The settlement and one decision per fund.
     """
     parts = [_paid(ctx, f) if f.code in paid else _element(ctx, f) for f in funds]
+    elements = (p for f, p in zip(funds, parts, strict=True) if f.code not in paid)
     return FundOutcome(
+        elements=sum((i.amount for p in elements for i in p.items), _ZERO),
         settlement=ExtraMonthSettlement(
             items=tuple(i for p in parts for i in p.items),
             entries=tuple(e for p in parts for e in p.entries),
