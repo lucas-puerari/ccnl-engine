@@ -105,6 +105,7 @@ EXPECTED_PUBLIC: dict[str, frozenset[str]] = {
         "IndividualElement",
         "InpsBaseYtd",
         "LeaveBalance",
+        "DismissalGround",
         "NaspiCase",
         "NaspiExclusion",
         "NoPensionFund",

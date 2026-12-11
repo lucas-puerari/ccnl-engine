@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2023-11-23 |
-| **Last review** | 2026-12-10 |
+| **Last review** | 2026-12-11 |
 | **Latest salary tranche** | 2026-03-01 |
 
 ## Review history
@@ -84,6 +84,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-06 | claude-opus-5-5 (ai) | The scatti of the quadri direttivi in service on 19 December 1994 (art. 94 c. 2) against the testo coordinato. | corrected | The scatti of the CCNL of 1994 are not printed: the historical cohort states them.<br>SCATTI: the freeze of 1 January 2013 - 31 July 2014 (Art. 103 c. 3, testo coordinato of the CCNL of 23 November 2023, https://www.fabi.it/wp-content/uploads/2025/07/ccnl-23-nov-2023_fabi.pdf, sha256 4d92bc5226736682ddb1eedfaf7940df989fdc3cbbd99d0fa6347fd91979a933, PDF p. 142) is modelled (seniority_increments.freezes). The aree professionali in service on 19 December 1994 keep 'il numero massimo complessivo di 12 scatti' (Art. 103 c. 2, PDF p. 142): seniority_increments.in_service_cohort, read from the stated employment period. The quadri direttivi in service on 19 December 1994 (1 July 1995 for ACRI) keep 'il numero degli scatti ivi stabilito' by the CCNL of 1994 (Art. 94 c. 2, PDF p. 131), which no text at hand prints: a closed historical cohort, whose scatti beyond the caps of the later hires the caller states through SeniorityFact.earned (maintainer criterion of 2026-12-06 on rare and historical cases). |
 | 2026-12-07 | claude-opus-5-5 (ai) | Overtime bands of arts. 114-115 (FABI coordinated text, PDF pp. 150-151): codes the engine reads. | corrected | The holiday and rest-day bands were coded FESTIVO and RIPOSO: the engine reads only OT_* overtime bands, so daytime overtime on those days was rejected. Renamed OT_FESTIVO and OT_RIPOSO. |
 | 2026-12-10 | claude-opus-5-5 (ai) | Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed. | corrected | The sickness note called the 48-month counting of art. 66 c. 2 unmodelled (limitation sickness_cumulation_window, resolved); it is sickness_rules.window_alternative, chosen by EmployerProfile.sickness_window_counting. |
+| 2026-12-11 | claude-opus-5-5 (ai) | Art. 86-87 and allegato 6, CCNL 23 November 2023, PDF pp. 121, 171-172. | confirmed | Allegato 6 point 3 gives the notice of a dismissal for justified reason by area and four service bands; points 1-2 depend on the supplementary pension treatment and are left out. |
 
 ## Salary table
 

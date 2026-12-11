@@ -303,7 +303,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/bancari-abi",
       "ruleset_version": "2026.2",
-      "source_hash": "563a646e9a938a1885667534a8ea40937d618fd2cd1bc6a9594afdea45ecb239",
+      "source_hash": "aa2a2fff62fdb6938e6d6261efdc09a8914dc48e55b4ef6966abebe8d3bf8a51",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/bancari-abi.json.gz"
@@ -320,7 +320,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/bcc-credito-cooperativo",
       "ruleset_version": "2026.2",
-      "source_hash": "030bfdb3c055da610169c082d58f02bbb387cf5a380b64c55e5dee5885330678",
+      "source_hash": "4987a306c89d35abda8d26772659ce33a1c225889108d60cb9c73031ae3edfed",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/bcc-credito-cooperativo.json.gz"

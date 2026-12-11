@@ -38,6 +38,7 @@ from ccnl_engine.employment.inputs import Apprentice, Employment, Permanent
 from ccnl_engine.employment.lodging.inputs import LodgingHeating, ServiceLodging
 from ccnl_engine.employment.period.inputs import (
     CollectiveDismissal,
+    DismissalGround,
     EmploymentPeriod,
     NaspiCase,
     TerminationCause,
@@ -166,6 +167,7 @@ REQUEST_TYPES: Mapping[str, type] = MappingProxyType({
             IncomeEstimateQuality,
             IndividualElement,
             ParentalLeaveTaken,
+            DismissalGround,
             NaspiCase,
             NaspiExclusion,
             NoPensionFund,

@@ -20,9 +20,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.decision.models import (
     CalculationDecision,
-    CalculationIssue,
     CalculationStatus,
-    IssueCause,
 )
 from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.errors import InvalidInputError
@@ -35,6 +33,7 @@ from ccnl_engine.pay_item.services import (
     _treatment_from_resolution,
 )
 from ccnl_engine.termination.notice.inputs import employer_owes
+from ccnl_engine.termination.notice.selection import NOTICE, _band, _issue
 from ccnl_engine.termination.notice.workdays import band_months, period_of
 from ccnl_engine.termination.notice.worker import (
     in_probation,
@@ -46,13 +45,10 @@ if TYPE_CHECKING:
 
     from ccnl_engine.event.handlers import _EventHandlerCtx
     from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
-    from ccnl_engine.termination.notice.models import NoticeBand
     from ccnl_engine.termination.notice.services import NoticeTerms
 
 __all__ = ["NOTICE", "_handle_notice_indemnity"]
 
-#: Capability of the notice of a termination.
-NOTICE = "termination_notice"
 _KIND = "notice_indemnity_item"
 _FEATURE = "termination_notice"
 _ZERO = Decimal(0)
@@ -97,21 +93,6 @@ def _check(
     return ended
 
 
-def _issue(code: str, message: str, *, fact: str | None = None) -> EventEffect:
-    return EventEffect(
-        issues=[
-            CalculationIssue(
-                code=code,
-                message=message,
-                status=CalculationStatus.INCOMPLETE,
-                capability=NOTICE,
-                fact=fact,
-                cause=IssueCause.RULE,
-            )
-        ]
-    )
-
-
 def _decision(
     terms: NoticeTerms, reason: str, amount: Decimal, inputs: _Inputs
 ) -> CalculationDecision:
@@ -125,40 +106,6 @@ def _decision(
         source=terms.source,
         amount=amount,
     )
-
-
-def _band(
-    event: NoticeIndemnityEvent, terms: NoticeTerms
-) -> tuple[NoticeBand, int] | EventEffect:
-    """Return the CCNL band of the worker and the months of service, or why not.
-
-    Returns:
-        The band and the months of service on the day of the act, or the
-        ``incomplete`` issue that leaves the indemnity out.
-    """
-    if terms.rules is None:
-        return _issue(
-            "notice_rule_missing",
-            f"the CCNL ({terms.rule}) states no notice: the indemnity is not computed",
-        )
-    if terms.seniority is None:
-        return _issue(
-            "notice_seniority_unknown",
-            "the notice band depends on the service of the worker, which "
-            "Employment.seniority does not state: the indemnity is not computed",
-            fact="seniority",
-        )
-    months = terms.seniority.months_at(event.received_on)
-    band = terms.rules.band(
-        terms.level, TerminationCause.DISMISSAL, months, terms.category, terms.hired_on
-    )
-    if band is None:
-        return _issue(
-            "notice_band_missing",
-            f"the CCNL notice has no band for level {terms.level}: the "
-            "indemnity is not computed",
-        )
-    return band, months
 
 
 def _cause(terms: NoticeTerms) -> tuple[TerminationCause, bool | None] | EventEffect:

@@ -17,7 +17,7 @@ from typing import Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.period.inputs import TerminationCause
+from ccnl_engine.employment.period.inputs import DismissalGround, TerminationCause
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = ["NoticeBand", "NoticeRules", "NoticeStart"]
@@ -62,6 +62,8 @@ class NoticeBand(BaseModel):
             51: the staff "assunto a decorrere dal 7 luglio 2021").
         hired_until: Last hire day of the cohort, inclusive; ``None`` for any
             later hire.
+        grounds: The dismissal grounds the band applies to (ABI allegato 6,
+            Federcasse art. 84); empty for any.
         working_days: Whether :attr:`days` are working days of the worker
             (Acconciatura art. 38: "20 giorni lavorativi"), not calendar days.
     """
@@ -79,6 +81,7 @@ class NoticeBand(BaseModel):
     hired_from: date | None = None
     hired_until: date | None = None
     working_days: bool = False
+    grounds: tuple[DismissalGround, ...] = ()
 
     @property
     def cohort(self) -> tuple[date | None, date | None]:
@@ -91,13 +94,15 @@ class NoticeBand(BaseModel):
         cause: TerminationCause,
         category: WorkerCategory | None,
         hired_on: date | None = None,
+        ground: DismissalGround | None = None,
     ) -> bool:
         """Return whether the band covers ``level``, ``cause`` and ``category``.
 
         Returns:
             ``True`` for its levels and causes, for its categories or any
-            category when it names none, and for a hire within its cohort
-            (any hire, a known one or not, when it states none).
+            category when it names none, for a hire within its cohort
+            (any hire, a known one or not, when it states none), and for
+            its dismissal grounds (any, when it names none).
         """
         first, last = self.cohort
         within = (first is None and last is None) or (
@@ -110,6 +115,7 @@ class NoticeBand(BaseModel):
             and cause in self.causes
             and (not self.categories or category in self.categories)
             and within
+            and (not self.grounds or ground in self.grounds)
         )
 
     @model_validator(mode="after")
@@ -146,12 +152,14 @@ class NoticeRules(BaseModel):
 
     @model_validator(mode="after")
     def _ordered(self) -> Self:
-        for level, cause, category, cohort in _ladders(self.bands):
+        for level, cause, category, cohort, grounds in _ladders(self.bands):
             ceilings = [
                 b.up_to_months
                 for b in self.bands
-                if b.cohort == cohort
-                and b.applies(level, cause, category, cohort[0] or cohort[1])
+                if (b.cohort, b.grounds) == (cohort, grounds)
+                and b.applies(
+                    level, cause, category, cohort[0] or cohort[1], *grounds[:1]
+                )
             ]
             if not _grows(ceilings):
                 msg = (
@@ -162,6 +170,11 @@ class NoticeRules(BaseModel):
                 raise ValueError(msg)
         return self
 
+    @property
+    def grounded(self) -> bool:
+        """Whether some band applies only to some dismissal grounds."""
+        return any(b.grounds for b in self.bands)
+
     def band(
         self,
         level: str,
@@ -169,6 +182,7 @@ class NoticeRules(BaseModel):
         months_of_service: int,
         category: WorkerCategory | None = None,
         hired_on: date | None = None,
+        ground: DismissalGround | None = None,
     ) -> NoticeBand | None:
         """Return the band of ``level``, ``cause`` and ``category`` for a service.
 
@@ -182,7 +196,7 @@ class NoticeRules(BaseModel):
             (
                 b
                 for b in self.bands
-                if b.applies(level, cause, category, hired_on)
+                if b.applies(level, cause, category, hired_on, ground)
                 and (b.up_to_months is None or months_of_service <= b.up_to_months)
             ),
             None,
@@ -192,18 +206,24 @@ class NoticeRules(BaseModel):
 def _ladders(
     bands: tuple[NoticeBand, ...],
 ) -> list[
-    tuple[str, TerminationCause, WorkerCategory | None, tuple[date | None, date | None]]
+    tuple[
+        str,
+        TerminationCause,
+        WorkerCategory | None,
+        tuple[date | None, date | None],
+        tuple[DismissalGround, ...],
+    ]
 ]:
-    """Return each level, cause, category and cohort whose bands make one ladder.
+    """Return each level, cause, category, cohort and grounds of one ladder.
 
     Returns:
         The keys in a stable order; a band that names no category joins the
-        ladder of every category another band names; each cohort of hires is
-        a ladder of its own.
+        ladder of every category another band names; each cohort of hires and
+        each set of dismissal grounds is a ladder of its own.
     """
     named = {k for b in bands for k in b.categories}
     keys = {
-        (level, cause, category, b.cohort)
+        (level, cause, category, b.cohort, b.grounds)
         for b in bands
         for level in b.levels
         for cause in b.causes

@@ -49,6 +49,14 @@ PERIOD_DEFAULTS: Mapping[str, FieldDefault] = {
         "incapacity, not by death: the ratei have a missing_fact "
         "permanent_incapacity blocker",
     ),
+    "EmploymentPeriod.dismissal_ground": requires_fact(
+        "termination_notice",
+        "employment.employment_period.dismissal_ground",
+        _REPORTED,
+        "a dismissal under a CCNL that sets its notice by the ground (ABI, "
+        "Federcasse): the notice indemnity has a missing_fact dismissal_ground "
+        "blocker",
+    ),
     "EmploymentPeriod.naspi_case": requires_fact(
         "naspi_dismissal",
         "employment.employment_period.naspi_case",
