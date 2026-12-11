@@ -17,6 +17,7 @@ from ccnl_engine.employment.fact.inputs import WeeklyHours, WorkPattern
 from ccnl_engine.employment.lodging.inputs import ServiceLodging
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.pension_fund.inputs import PENSION_FUND_TYPES
+from ccnl_engine.regime.impatriati.inputs import ImpatriatiRegime
 from ccnl_engine.seniority.inputs import SeniorityFact
 from ccnl_engine.severance.provision.models import TfrFundBalance
 from ccnl_engine.validators import FieldSpec
@@ -54,4 +55,5 @@ def employment_fields(
         ("type_b_disadvantaged", e.type_b_disadvantaged, bool, True),
         ("type_b_detainee", e.type_b_detainee, bool, True),
         ("service_lodging", e.service_lodging, ServiceLodging, True),
+        ("impatriati", e.impatriati, ImpatriatiRegime, True),
     )

@@ -36,6 +36,7 @@ from ccnl_engine.period.request.validators import (
     check_prior_extra_amount,
     employment_gap,
 )
+from ccnl_engine.regime.impatriati.inputs import ImpatriatiRegime
 from ccnl_engine.regime.models import EmploymentSector
 from ccnl_engine.run.types import PeriodId
 from ccnl_engine.seniority.inputs import SeniorityFact
@@ -174,7 +175,8 @@ class PeriodCalculationRequest:
             ``mothers_exemption`` that of the worker's IVS share;
             ``type_b_disadvantaged`` and ``type_b_detainee`` L. 381/1991 art. 4.
         personal_withholdings: Garnishments and assignments withheld from net;
-            ``service_lodging`` the lodging the worker is bound to live in.
+            ``service_lodging`` the lodging the worker is bound to live in,
+            ``impatriati`` the impatriati regime requested.
     """
 
     period_id: PeriodId
@@ -239,6 +241,7 @@ class PeriodCalculationRequest:
     type_b_disadvantaged: bool | None = None
     type_b_detainee: bool | None = None
     service_lodging: ServiceLodging | None = None
+    impatriati: ImpatriatiRegime | None = None
 
     def __post_init__(self) -> None:
         """Guard dates, cross-year state or schedule and hours above full time.

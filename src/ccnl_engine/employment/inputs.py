@@ -47,6 +47,7 @@ from ccnl_engine.personal_withholding.inputs import (
     PersonalWithholding,
     check_personal_withholdings,
 )
+from ccnl_engine.regime.impatriati.inputs import ImpatriatiRegime
 from ccnl_engine.regime.models import EmploymentSector
 from ccnl_engine.seniority.inputs import SeniorityFact
 from ccnl_engine.severance.provision.models import TfrFundBalance
@@ -153,15 +154,15 @@ class Employment:
             INPS or TFR at the employer), which sets the contributions to INPS Gestione
             Dipendenti Pubblici and whether the run accrues the TFR.  ``None`` (unknown)
             gives a run on a public-administration CCNL a ``missing_fact`` blocker.
-        individual_elements: Pay agreed above the CCNL minimum (superminimo, assegno
-            ad personam), each with its own code.
-        personal_withholdings: Garnishments and salary assignments notified, each a
-            :class:`~ccnl_engine.personal_withholding.inputs.PersonalWithholding`.
+        individual_elements: Pay above the CCNL minimum, each with its code.
+        personal_withholdings: Garnishments and salary assignments notified.
         fund_opt_ins: Funds whose optional worker share the worker pays (FASA,
             FIA unless waived in writing); empty for none, ``None`` unknown.
         tax_returns: The 730-4 statements the payslips settle.
         service_lodging: The lodging the worker is bound to live in, for its
             TFR and fringe values (Portieri art. 119); ``None`` not stated.
+        impatriati: The worker's request for the impatriati regime (D.Lgs.
+            209/2023 art. 5); ``None`` for none.
         contribution_exemption: The exemption of the employer contributions
             (:mod:`~ccnl_engine.contribution.exemption.inputs`);
             ``mothers_exemption`` that of the worker's own IVS share;
@@ -212,6 +213,7 @@ class Employment:
     type_b_detainee: bool | None = None
     fund_opt_ins: frozenset[str] | None = None
     service_lodging: ServiceLodging | None = None
+    impatriati: ImpatriatiRegime | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         if not isinstance(self.ccnl_id, str) or not _CCNL_ID.fullmatch(self.ccnl_id):
