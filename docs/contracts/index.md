@@ -213,8 +213,8 @@ on unverified sources, or be well sourced and not cleared for production.
 | 92 | E023 | [CCNL Panificazione e Settori Affini — Industria (Assipan/Fiesa)](panificazione-assipan.md) | alimentare | ~20k | 2025 | ✅ | — | 39 / 14 / 0 / 0 | 🧪 | 🤖 |
 | 93 | K700 | [CCNL Poste Italiane S.p.A. (personale non dirigente)](poste-italiane-k700.md) | Servizi postali | ~117k | 2024 | ✅ | — | 17 / 54 / 0 / 0 | 🧪 | 🤖 |
 | 94 | T091 | [CCNL RSA e Strutture Residenziali Socio-Assistenziali (AIOP)](rsa-aiop.md) | residenze sanitarie assistenziali — personale non medico | ~17k | 2012 | ✅ | — | 37 / 9 / 0 / 0 | 🧪 | 🤖 |
-| 95 | G091 | [CCNL Radiotelevisivo — Settore Radiofonico](radiotelevisive-radiofonico.md) | radiotelevisione — settore radiofonico | — | 2026 | ✅ | — | 34 / 0 / 0 / 0 | 🧪 | 🤖 |
-| 96 | G091 | [CCNL Radiotelevisivo — Settore Televisivo Multimediale](radiotelevisive-televisivo.md) | radiotelevisione — settore televisivo multimediale | — | 2026 | ✅ | — | 51 / 1 / 0 / 0 | 🧪 | 🤖 |
+| 95 | G091 | [CCNL Radiotelevisivo — Settore Radiofonico](radiotelevisive-radiofonico.md) | radiotelevisione — settore radiofonico | — | 2026 | ✅ | — | 35 / 0 / 0 / 0 | 🧪 | 🤖 |
+| 96 | G091 | [CCNL Radiotelevisivo — Settore Televisivo Multimediale](radiotelevisive-televisivo.md) | radiotelevisione — settore televisivo multimediale | — | 2026 | ✅ | — | 52 / 1 / 0 / 0 | 🧪 | 🤖 |
 | 97 | K711 | [CCNL Recapito Corrispondenza (FISE-ARE)](recapito-corrispondenza-fise.md) | Recapito corrispondenza e spedizioni | ~1k | 2023 | ✅ | — | 40 / 16 / 0 / 0 | 🧪 | 🤖 |
 | 98 | T271 | [CCNL Scuole Materne — FISM](scuole-materne-fism.md) | istruzione privata cattolica per l'infanzia | ~30k | — | ✅ | — | 61 / 8 / 0 / 0 | 🧪 | 🤖 |
 | 99 | T231 | [CCNL Scuole Private Laiche (ANINSEI-Assoscuola)](scuole-private-laiche-aninsei.md) | istruzione privata laica | ~25k | — | ✅ | — | 45 / 67 / 0 / 0 | 🧪 | 🤖 |

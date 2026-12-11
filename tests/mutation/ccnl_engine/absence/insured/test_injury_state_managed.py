@@ -9,9 +9,10 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
+from ccnl_engine.absence.insured.injury_pay import injury_pay
 from ccnl_engine.absence.insured.loaders import load_insured_absence_rates
 from ccnl_engine.absence.insured.models import InjuryRules
-from ccnl_engine.absence.insured.rules import MonthPay, injury_pay
+from ccnl_engine.absence.insured.rules import MonthPay
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.compensation.element.types import MonthlyPayChain
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance

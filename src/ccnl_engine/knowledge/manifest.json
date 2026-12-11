@@ -31,7 +31,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/acconciatura-estetica-confartigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "089699371326d861db91a75911a3f95754242b44cc43badaa0a942d509763828",
+      "source_hash": "74d908b14da878cca72e3ddcde2dc0ba3d7a5b86a1e3b4252a921f40897436ac",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/acconciatura-estetica-confartigianato.json.gz"
@@ -592,7 +592,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/cooperative-consorzi-agricoli",
       "ruleset_version": "2026.2",
-      "source_hash": "fedd5422134ca7fbfe961e293fc906fe8da8be19cabf9d4aa7fc66db8466189f",
+      "source_hash": "9f3cb0fa30b130cb60b387e0b9b4afa887a4db7e8e5623d8a99f95c92dd3dc1c",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/cooperative-consorzi-agricoli.json.gz"
@@ -918,7 +918,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/farmacie-municipalizzate-assofarm",
       "ruleset_version": "2026.2",
-      "source_hash": "d87628ed6c8b6e31f8936abc35a89ece37dec4bb4065c815033da77f6d4b3412",
+      "source_hash": "09e9659823489f4619ea603990feadf166c5bebab06f2933bb8252391ff7aee5",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/farmacie-municipalizzate-assofarm.json.gz"
@@ -1173,7 +1173,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/impiegati-tecnici-agricoli",
       "ruleset_version": "2026.2",
-      "source_hash": "435a121b31a7e67fe6a00059d8a8c380d1b8fcb002d8cce9cfa1f07f38ae5681",
+      "source_hash": "3468ac4f131727b9c6e7bdda9a088acf0e83af9301e759f4ef433dd72ef76865",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/impiegati-tecnici-agricoli.json.gz"
@@ -1428,7 +1428,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/marittimi-industria-armatoriale",
       "ruleset_version": "2026.2",
-      "source_hash": "44e8812bae5f5aae0efad861a48ff5e0e37421420a551d2244c3b532ac24d530",
+      "source_hash": "e9c3eae39d47fa5de53939b3b2a77409c5130dc907aa2bea1722ce475077743e",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/marittimi-industria-armatoriale.json.gz"
@@ -1700,7 +1700,7 @@
       "valid_to": "2026-12-31",
       "ruleset_id": "ccnl/panificazione-assipan",
       "ruleset_version": "2026.2",
-      "source_hash": "ff6e267ba6a5c5c2095f55dba4f1634ad87b085d0331d5b2481eab50d33844a5",
+      "source_hash": "58345dc11239856764310bead6fc3994a5582a7fdbd8869e4fcfd2cfec843444",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/panificazione-assipan.json.gz"
@@ -1751,7 +1751,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/poste-italiane-k700",
       "ruleset_version": "2026.2",
-      "source_hash": "f41947990e16f17261227c93b73908d9cea99f1d7743b18467148f42307718a1",
+      "source_hash": "5a33f63a162813ed2fdcce603baa142d439e1a306d5eba246e8970a0dc9a3f88",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/poste-italiane-k700.json.gz"
@@ -1819,7 +1819,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/radiotelevisive-radiofonico",
       "ruleset_version": "2026.2",
-      "source_hash": "367571339cb2449f74e496244ee77c395a0574698fcba4e421e8cd021b1f9a74",
+      "source_hash": "5f0342ad1a84ff114af2824e3be7972402fb20afcdf94dc3ab4cc27b429cd809",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/radiotelevisive-radiofonico.json.gz"
@@ -1836,7 +1836,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/radiotelevisive-televisivo",
       "ruleset_version": "2026.2",
-      "source_hash": "dbe3a3c55eebbfdb892500c9a802839d148bedb0ec482d61dd67890e70b26160",
+      "source_hash": "bdb51b977f768d3cd1b33380e81cfa5b032f392e991fee61bce81c3c9f30ae35",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/radiotelevisive-televisivo.json.gz"
@@ -1904,7 +1904,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/sanita-privata-aiop-aris",
       "ruleset_version": "2026.2",
-      "source_hash": "0c59e623aa8db916a0abf896b524215488c7d079570d87215f10a81711a4124e",
+      "source_hash": "caff2d261895c4f45227ae069d6aa3ac16ad03851bdd194f5d4a60afbdee7d60",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/sanita-privata-aiop-aris.json.gz"

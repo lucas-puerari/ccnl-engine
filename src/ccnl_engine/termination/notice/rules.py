@@ -31,16 +31,24 @@ class NoticePeriod:
         first_day: First day of notice, the day after the act is received.
         last_day: Last day of notice.
         band: The CCNL band it comes from.
+        absent_days: Days of documented absence within it, which the notice
+            does not count (:mod:`.absences`).
     """
 
     first_day: date
     last_day: date
     band: NoticeBand
+    absent_days: int = 0
 
     @property
     def days(self) -> int:
-        """Calendar days of notice."""
+        """Calendar days of notice, the absent ones included."""
         return (self.last_day - self.first_day).days + 1
+
+    @property
+    def counted(self) -> int:
+        """Days of notice counted: the calendar days less the absent ones."""
+        return self.days - self.absent_days
 
     def unworked_days(self, ended_on: date) -> int:
         """Return the days of notice after the last day of employment.

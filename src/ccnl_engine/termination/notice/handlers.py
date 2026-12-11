@@ -35,7 +35,7 @@ from ccnl_engine.pay_item.services import (
     _treatment_from_resolution,
 )
 from ccnl_engine.termination.notice.inputs import employer_owes
-from ccnl_engine.termination.notice.rules import notice_period
+from ccnl_engine.termination.notice.workdays import band_months, period_of
 from ccnl_engine.termination.notice.worker import (
     in_probation,
     resignation_unworked_days,
@@ -57,7 +57,6 @@ _KIND = "notice_indemnity_item"
 _FEATURE = "termination_notice"
 _ZERO = Decimal(0)
 _WITH_JUST_CAUSE = frozenset({TerminationCause.DISMISSAL, TerminationCause.RESIGNATION})
-_MONTH_DAYS = Decimal(30)
 _MONTHS = Decimal(12)
 type _Inputs = dict[str, Decimal | str]
 
@@ -151,7 +150,7 @@ def _band(
         )
     months = terms.seniority.months_at(event.received_on)
     band = terms.rules.band(
-        terms.level, TerminationCause.DISMISSAL, months, terms.category
+        terms.level, TerminationCause.DISMISSAL, months, terms.category, terms.hired_on
     )
     if band is None:
         return _issue(
@@ -241,11 +240,12 @@ def _handle_notice_indemnity(
     band, months = found
     rules = terms.rules
     assert rules is not None, "a band comes from the CCNL notice"  # pragma: no mutate
-    period = notice_period(band, event.received_on, band.starts or rules.starts)
+    starts = band.starts or rules.starts
+    period = period_of(
+        band, event.received_on, starts, terms.week_days, terms.holidays, terms.absences
+    )
     unworked = period.unworked_days(ended)
-    pays = band.indemnity_months
-    if pays is None:
-        pays = Decimal(band.months) + Decimal(band.days) / _MONTH_DAYS
+    pays = band_months(band, period)
     monthly = terms.monthly * terms.yearly_payments / _MONTHS
     inputs |= {
         "months_of_service": str(months),
@@ -258,7 +258,7 @@ def _handle_notice_indemnity(
     }
     if not unworked:
         return EventEffect(decisions=[_decision(terms, "notice_worked", _ZERO, inputs)])
-    amount = money(monthly * pays * unworked / Decimal(period.days))
+    amount = money(monthly * pays * unworked / Decimal(period.counted))
     return _post(amount, terms, inputs, ctx, (), tfr=rules.tfr_base is True)
 
 
