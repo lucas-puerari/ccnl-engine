@@ -119,16 +119,18 @@ def test_an_operaio_without_his_days_has_a_missing_fact() -> None:
 @pytest.mark.parametrize(
     ("days", "match"),
     [
-        ((), "1 to 20 days"),
-        (tuple(date(2026, 3, d) for d in range(1, 22)), "1 to 20 days"),
+        ((), "1 to 25 days"),
+        (tuple(date(2026, 3, d) for d in range(1, 27)), "1 to 25 days"),
         ((date(2026, 3, 3), date(2026, 3, 2)), "in order, each day once"),
         ((date(2026, 3, 2), date(2026, 3, 2)), "in order, each day once"),
     ],
 )
-def test_the_days_are_one_to_twenty_in_order(
+def test_the_days_are_one_to_twenty_five_in_order(
     days: tuple[date, ...], match: str
 ) -> None:
-    """Art. 27-bis: ten working days, twenty for a multiple birth."""
+    """Art. 27-bis: ten working days, twenty for a multiple birth, and a few
+    more a CCNL adds at the employer's charge.
+    """
     with pytest.raises(InvalidInputError, match=match):
         PaternityLeaveEvent(days)
 
