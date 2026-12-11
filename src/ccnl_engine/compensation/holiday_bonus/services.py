@@ -129,19 +129,28 @@ def _pays_month(ctx: RunContext) -> bool:
 def _accrual(ctx: RunContext, clause: HolidayBonus, year: int) -> ExtraMonthAccrual:
     """Count the months of the window that ends in ``year``.
 
+    The absences that suspend the accrual are those of the run and, in a
+    year plan, those the plan states on its other runs.
+
     Returns:
         The accrual, clipped to the hire and the termination dates.
     """
     request = ctx.request
+    plan = request.plan_accrual_days
+    non_accruing = non_accruing_days(request.events)
+    unknown = unknown_accrual_days(request.events)
+    if plan is not None:
+        non_accruing |= plan.non_accruing
+        unknown |= plan.unknown
     return ExtraMonthAccrual.of(
         _schedule(clause),
         year,
         request.employment_period,
-        non_accruing_days=non_accruing_days(request.events),
+        non_accruing_days=non_accruing,
         rule=worker_accrual_rule(
             ctx.contract.ccnl, request.level_code, request.category
         ),
-        unknown_days=unknown_accrual_days(request.events),
+        unknown_days=unknown,
         pattern=request.work_pattern,
     )
 
