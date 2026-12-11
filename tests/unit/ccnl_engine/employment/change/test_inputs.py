@@ -75,17 +75,16 @@ def test_the_timeline_dates_each_employment() -> None:
 @pytest.mark.parametrize(
     ("days", "reason"),
     [
-        ((date(2026, 3, 15),), "needs Employment.seniority"),
         ((date(2027, 1, 1),), "competence year"),
-        ((date(2026, 5, 1), date(2026, 3, 1)), "later month"),
-        ((date(2026, 3, 1), date(2026, 3, 20)), "later month"),
+        ((date(2026, 5, 1), date(2026, 3, 1)), "after the previous change"),
+        ((date(2026, 3, 20), date(2026, 3, 20)), "after the previous change"),
         ((date(2026, 11, 1),), "within the employment period"),
     ],
 )
 def test_a_change_the_plan_cannot_apply_is_rejected(
     days: tuple[date, ...], reason: str
 ) -> None:
-    """Mid-month without seniority, another year, two in a month, after the end."""
+    """Another year, out of order or on the same day, after the end."""
     changes = [EmploymentChange(d, level_code=f"{3 - i}") for i, d in enumerate(days)]
 
     with pytest.raises(InvalidInputError, match=reason):
@@ -98,16 +97,6 @@ _SENIOR = replace(_EMPLOYMENT, seniority=new_hire(2025))
 @pytest.mark.parametrize(
     ("change", "reason"),
     [
-        (
-            EmploymentChange(date(2026, 3, 15), weekly_hours=WeeklyHours(Decimal(20))),
-            "weekly hours must fall on the first day",
-        ),
-        (
-            EmploymentChange(
-                date(2026, 3, 15), level_code="3", weekly_hours=WeeklyHours(Decimal(20))
-            ),
-            "weekly hours must fall on the first day",
-        ),
         (EmploymentChange(date(2026, 3, 15), level_code="4"), "must change the level"),
         (
             EmploymentChange(date(2026, 3, 15), category=WorkerCategory.IMPIEGATO),
@@ -115,10 +104,10 @@ _SENIOR = replace(_EMPLOYMENT, seniority=new_hire(2025))
         ),
     ],
 )
-def test_only_a_promotion_falls_inside_a_month(
+def test_a_change_inside_a_month_moves_the_level_or_the_hours(
     change: EmploymentChange, reason: str
 ) -> None:
-    """Hours, the same level or a category alone change from the first day."""
+    """The same level or a category alone change from the first day."""
     with pytest.raises(InvalidInputError, match=reason):
         timeline(_SENIOR, [change], 2026, "p")
 
@@ -157,4 +146,20 @@ def test_an_employment_without_period_takes_any_month() -> None:
 
     assert timeline(
         untracked, [EmploymentChange(date(2026, 2, 1), level_code="3")], 2026, "p"
+    )
+
+
+def test_hours_and_level_may_change_twice_inside_a_month() -> None:
+    """A promotion on 10 March and part time from 20 March: both in force."""
+    changes = [
+        EmploymentChange(date(2026, 3, 10), level_code="3"),
+        EmploymentChange(date(2026, 3, 20), weekly_hours=WeeklyHours(Decimal(20))),
+    ]
+
+    (first, second) = timeline(_EMPLOYMENT, changes, 2026, "p")
+
+    assert (first[0], first[1].level_code) == (date(2026, 3, 10), "3")
+    assert (second[0], second[1].weekly_hours) == (
+        date(2026, 3, 20),
+        WeeklyHours(Decimal(20)),
     )
