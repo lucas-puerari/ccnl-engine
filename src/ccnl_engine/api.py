@@ -17,15 +17,11 @@ from ccnl_engine.period.input.services import (
     tax_year_plan,
 )
 from ccnl_engine.period.services import bundled_policies, bundled_repository
-from ccnl_engine.period.services import (
-    calculate_period as _calculate_period,
-)
+from ccnl_engine.period.services import calculate_period as _calculate_period
 from ccnl_engine.year.competence.services import (
     calculate_competence_year as _calculate_competence_year,
 )
-from ccnl_engine.year.tax_year.services import (
-    calculate_tax_year as _calculate_tax_year,
-)
+from ccnl_engine.year.tax_year.services import calculate_tax_year as _calculate_tax_year
 
 if TYPE_CHECKING:
     from ccnl_engine.assurance.policies import EngineMode
