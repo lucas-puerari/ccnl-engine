@@ -56,6 +56,8 @@ class LeaveBalance:
             (a month fraction the CCNL text does not rule on, an unknown
             seniority or hire date, an absence whose effect on the accrual
             is not stated).
+        fraction_days: Days of the fractions of month of the year summed,
+            under a CCNL that cumulates them (``MonthCredit.CUMULATED``).
 
     Raises:
         InvalidInputError: When a field is not of its type, the year is not
@@ -68,6 +70,7 @@ class LeaveBalance:
     taken_twelfths: Decimal
     settled: bool = False
     exact: bool = True
+    fraction_days: int = 0
 
     def __post_init__(self) -> None:  # noqa: D105
         bucket = parse_enum(
@@ -86,6 +89,13 @@ class LeaveBalance:
             )
         require_bool(self.settled, "LeaveBalance.settled", feature=_FEATURE)
         require_bool(self.exact, "LeaveBalance.exact", feature=_FEATURE)
+        require_int(
+            self.fraction_days,
+            "LeaveBalance.fraction_days",
+            feature=_FEATURE,
+            minimum=0,
+            maximum=366,
+        )
 
     @property
     @in_engine_context
@@ -182,12 +192,19 @@ class LeaveAccount:
         return replace(self, balances=tuple(replaced[k] for k in sorted(replaced)))
 
     def credited(
-        self, bucket: LeaveBucket, year: int, twelfths: Decimal, *, exact: bool
+        self,
+        bucket: LeaveBucket,
+        year: int,
+        twelfths: Decimal,
+        *,
+        exact: bool,
+        fraction_days: int | None = None,
     ) -> LeaveAccount:
         """Return the account with ``twelfths`` accrued on ``bucket`` in ``year``.
 
         Returns:
-            A new account; the balance turns inexact with an inexact month.
+            A new account; the balance turns inexact with an inexact month,
+            and keeps ``fraction_days`` when given.
         """
         current = self.balance(bucket, year)
         return self.with_balances(
@@ -195,6 +212,9 @@ class LeaveAccount:
                 current,
                 accrued_twelfths=current.accrued_twelfths + twelfths,
                 exact=current.exact and exact,
+                fraction_days=(
+                    current.fraction_days if fraction_days is None else fraction_days
+                ),
             )
         )
 
