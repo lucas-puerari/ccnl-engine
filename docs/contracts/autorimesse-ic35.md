@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 64 verified / 41 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 66 verified / 41 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-12-09 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-12-11 |
 | **Latest salary tranche** | 2027-11-01 |
 
 ## Review history
@@ -76,6 +76,7 @@ concerne la retribuzione, la stessa è determinata come segue:
 | 2026-11-16 | claude-opus-5-5 (ai) | The clause on the fraction of a month of the extra-month ratei, located in the cited file by sha256. | corrected | Sourced: parameters.accrual_rule. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[1:night_early], bands[5:day_shift], bands[6:night_shift].<br>Left out: bands[0:night]: the bundle already has a night band; bands[2:holiday]: the bundle already has a holiday band; bands[3:rest_day]: the bundle already has a rest_day band; bands[4:sunday]: the bundle already has a sunday band; travel: kind quotas applied by hand. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Trasferta of art. 22 and the parental top-up of art. 68 and 79: quotes located in the cited file by sha256 with pdftotext, values read against the quotes. | corrected | Corrected: the research proposal put the abroad amounts 8.50 and 11.00 on the Italian bands of 12-18 and 18-24 hours; the text has 6.50 and 8.50 in Italy, 8.50 and 11.00 abroad.<br>Applied: work_rules.travel_allowance for the personale viaggiante (meal and overnight quotas in Italy and abroad, no trasferta up to 6 hours, bands of hours away with board and lodging in kind); the altro personale is refunded its costs; no TFR rule.<br>Applied: the parental top-up re-sourced to art. 68 of the 2025-2027 text; adoption and foster care counted from the entry into the family; the administrative hours of art. 79 are shares of the daily hours, deducted at the daily pay by 26 over the daily hours (work_rules.parental_hourly.daily_quota_hours); limitation parental_top_up_scope resolved. |
+| 2026-12-11 | ai (ai) | CCNL 2025-2027, PDF p. 25, Indennità di funzione, checked with pdftotext against the full signed text. | corrected | Q1 receives EUR 67 and Q2 EUR 51 gross monthly from qualification; included in TFR and the 13th and 14th only, not the hourly overtime base or other contractual institutes; ordinary INPS/IRPEF applies. |
 
 ## Salary table
 
@@ -312,7 +313,7 @@ Each simplification below is a model limitation of the registry. An open limitat
 | https://www.comuneportofinomare.it/wp-content/uploads/CCNL-Autorimesse.pdf | altro | 2019-10-23 | [↗](https://www.comuneportofinomare.it/wp-content/uploads/CCNL-Autorimesse.pdf) |
 
 ??? note "Coverage notes"
-    Salary model: split. base_salary = retribuzione tabellare (Allegato 1 of 2025-12-09 verbale); fixed_allowances = CONTINGENZA (per-level, frozen) + EDR (10.33 all levels, frozen since Protocollo Intesa 1992) + EAR (per-level, frozen; Art. 41 vigente CCNL; labeled 'E.A.S. CCNL 23/10/2019' in Allegato 1).
+    Salary model: split. base_salary = retribuzione tabellare (Allegato 1 of 2025-12-09 verbale); fixed_allowances = CONTINGENZA (per-level, frozen) + EDR (10.33 all levels, frozen since Protocollo Intesa 1992) + EAR (per-level, frozen; Art. 41 vigente CCNL; labeled 'E.A.S. CCNL 23/10/2019' in Allegato 1) + IND_FUNZIONE for Q1 (67) and Q2 (51). The function allowance is paid monthly from qualification, including the 13th and 14th and TFR, but excluded from other contractual institutes; it remains subject to INPS and IRPEF. The hourly base is minimo_e_anzianita and therefore does not include it.
     
     Hourly divisor 173 confirmed from 2019 CCNL primary source. Cross-check: 40h/week x 52 / 12 = 173.33, consistent with 173.
     

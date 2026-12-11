@@ -235,7 +235,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/autorimesse-ic35",
       "ruleset_version": "2026.2",
-      "source_hash": "c183e627e4eeb46bdd2594916291a33a57238c9c7912b5c648561f9038bbd038",
+      "source_hash": "f01b930560a1bd00a9056a96a4ee588340918f98b87a03b4be7987e16999b11d",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/autorimesse-ic35.json.gz"
@@ -1802,7 +1802,7 @@
       "valid_to": "2029-12-31",
       "ruleset_id": "ccnl/pulizia-artigianato-confartigianato",
       "ruleset_version": "2025.1",
-      "source_hash": "29f250c31cf1632e7dc5ee3c00457fc0e3c4ebdd46aed3e32ddfb163ab5ce644",
+      "source_hash": "ea9c17a4f0d83c018c268c309d884819142f40402a2d3817b67d276d2807bc50",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/pulizia-artigianato-confartigianato.json.gz"

@@ -576,6 +576,31 @@
           "The integration stopped at day 181 of each illness (tier from month 7 at 0); art. 44: 'Le integrazioni di cui sopra saranno corrisposte per la durata massima di 180 giorni nell'anno solare (1° gennaio — 31 dicembre)'. Now integration_year_days 180: the sick days of every illness of the calendar year are summed, and an illness that crosses 1 January is integrated again in the new year.",
           "Comporto unchanged: 274 days of one illness, 304 within 24 months."
         ]
+      },
+      {
+        "id": "2026-12-11-ai-pulizia-ind-speciale-provenance",
+        "date": "2026-12-11",
+        "reviewer": "ai",
+        "reviewer_kind": "ai",
+        "scope": "Art. 37 of the 2014 CCNL (PDF p. 22) and the 2022 renewal (PDF pp. 27-28), IND_SPECIALE after 1 December 2024.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2014/09/CCNL-Pulizie-18-sette-2014_Firmato-84b.pdf",
+            "sha256": "3b9549505ed29bae42278201160fadfb7427d07ec4113228eeb09aefb33b212e"
+          },
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
+            "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+          }
+        ],
+        "findings": [
+          "2014 p. 22: 'A decorrere dal 1° ottobre 2014 verrà corrisposto a titolo di indennità speciale un importo mensile differenziato per ciascun livello retributivo'. 2022 p. 28 prints '5 88,17' from 1.12.2024, but leaves the other level cells blank: the existing status derived and reparametrisation transformations for levels 1, 2, 3S, 3, 4 and 6 correctly do not claim those values are printed; no value changed."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "levels.fixed_allowances"
+        ]
       }
     ]
   },
@@ -5489,7 +5514,7 @@
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
     "verification_status": "unverified",
     "published_at": "2026-09-12",
-    "source_hash": "29f250c31cf1632e7dc5ee3c00457fc0e3c4ebdd46aed3e32ddfb163ab5ce644",
+    "source_hash": "ea9c17a4f0d83c018c268c309d884819142f40402a2d3817b67d276d2807bc50",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
