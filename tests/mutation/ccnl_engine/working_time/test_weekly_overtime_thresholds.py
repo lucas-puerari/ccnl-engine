@@ -173,6 +173,8 @@ def test_funzioni_centrali_night_or_holiday_bands(
 ) -> None:
     """Art. 71 c. 3: 30% night or holiday, 50% night holiday, at any hour."""
     event = _event("1", before, kind)
-    rate = resolve_overtime_rate(event, _bands("dirigenza-funzioni-centrali-aran"))
+    rate = resolve_overtime_rate(
+        event, _bands("dirigenza-funzioni-centrali-aran", "DIRIGENTE_SANITARIO")
+    )
     assert rate.multiplier == Decimal(multiplier)
     assert not overtime_issues(event, rate)
