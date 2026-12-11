@@ -1980,7 +1980,7 @@
     "effective_until": null,
     "source": "https://www.uneba.org/wp-content/uploads/2025/01/contratto-uneba-2025-testo-firmato.pdf",
     "verification_status": "unverified",
-    "source_hash": "ccf1c36aefda60c881f17083096aa736e7a84f7a46d677620b87e48e99e46c26",
+    "source_hash": "16ffd717b23b5026198d5e535f4c44d8c00cd9e29023b8e4a957b70694bc60c3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2615,16 +2615,6 @@
             "dismissal"
           ],
           "days": 30
-        },
-        {
-          "levels": [
-            "7"
-          ],
-          "causes": [
-            "dismissal",
-            "resignation"
-          ],
-          "days": 15
         }
       ],
       "starts": "first_or_sixteenth",
@@ -2643,7 +2633,7 @@
           "section": "Art. 73 Preavviso di licenziamento e dimissioni",
           "quote": "Art. 73 Preavviso di licenziamento e dimissioni\nLa risoluzione del rapporto di lavoro per il personale assunto a tempo indeterminato, tanto nel caso di licenziamento da parte dell’Ente quanto in quello di dimissioni della lavoratrice o del lavoratore, deve essere preceduta dal regolare preavviso scritto [...] I termini di preavviso sono i seguenti:\nQuadri e 1° livello mesi 3\n2° livello mesi 2\n3° S – 3° livello mesi 1\n4° S – 4° livello gg. 25\n5° S – 5° livello gg. 25\n6° S – 6° livello gg. 15\n7° livello gg. 15\n[...] I termini di preavviso per il personale inquadrato dal 4° al 6° livello compresi, in caso di licenziamento da parte dell’Ente, sono incrementati di 15 (quindici) giorni.\nI termini di preavviso decorrono dalla fine o dal giorno 16 di ciascun mese."
         },
-        "transformation": "Quadri maps to Q; super levels retain S. The one open-ended band for each level and cause applies at any service. For dismissal, add 15 calendar days at levels 4, 5 and 6 including their super levels. The original seventh-level row is retained although the current salary-level list has no seventh level. The text does not state that the indemnity enters the TFR base.",
+        "transformation": "Quadri maps to Q; super levels retain S. The one open-ended band for each level and cause applies at any service. For dismissal, add 15 calendar days at levels 4, 5 and 6 including their super levels. The seventh-level row of the text is left out: the current level list has no seventh level. The text does not state that the indemnity enters the TFR base.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",

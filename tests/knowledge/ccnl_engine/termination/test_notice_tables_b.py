@@ -14,7 +14,6 @@ from ccnl_engine.employment.period.inputs import TerminationCause
         ("fiori-recisi-ancef", "6", 121, TerminationCause.RESIGNATION, (0, 45)),
         ("uneba-uneba", "4S", 60, TerminationCause.RESIGNATION, (0, 25)),
         ("uneba-uneba", "4S", 61, TerminationCause.DISMISSAL, (0, 40)),
-        ("uneba-uneba", "7", 121, TerminationCause.RESIGNATION, (0, 15)),
     ],
 )
 def test_notice_table(
