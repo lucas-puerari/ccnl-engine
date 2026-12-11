@@ -2072,11 +2072,111 @@
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Cooperative-e-consorzi-agricoli-2024-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "fedd5422134ca7fbfe961e293fc906fe8da8be19cabf9d4aa7fc66db8466189f",
+    "source_hash": "9f3cb0fa30b130cb60b387e0b9b4afa887a4db7e8e5623d8a99f95c92dd3dc1c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
   "work_rules": {
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "1",
+            "2"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 6
+        },
+        {
+          "levels": [
+            "1",
+            "2"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 3
+        },
+        {
+          "levels": [
+            "3",
+            "4"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 4
+        },
+        {
+          "levels": [
+            "3",
+            "4"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 2
+        },
+        {
+          "levels": [
+            "5",
+            "6",
+            "7",
+            "np"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2
+        },
+        {
+          "levels": [
+            "5",
+            "6",
+            "7",
+            "np"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1
+        }
+      ],
+      "starts": "same_day",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cooperative-consorzi-agricoli-2024-consolidated",
+            "title": "CCNL cooperative e consorzi agricoli 2024-2027, consolidated agreement",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Cooperative-e-consorzi-agricoli-2024-2027.pdf",
+            "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
+          },
+          "page": "87",
+          "section": "Art. 39 - Preavviso",
+          "quote": "I termini di preavviso, che decorrono dalla data di ricevimento della comunicazione, sono così stabiliti: • 6 mesi in caso di licenziamento e tre mesi in caso di dimissioni per gli impiegati di 1° e 2° livello; • 4 mesi in caso di licenziamento e 2 mesi in caso di dimissioni per gli impiegati e gli operai di 3° e 4° livello; • 2 mesi in caso di licenziamento ed 1 mese in caso di dimissioni per tutti gli altri lavoratori. In caso di mancato preavviso [...] una indennità sostitutiva equivalente all'importo della retribuzione che sarebbe spettata per il periodo di preavviso."
+        },
+        "transformation": "The consolidated 2024-2027 text reproduces Art. 39 from the earlier research source. Levels 1/2 are exclusively clerical under the classification and salary table, 3/4 include clerical and manual personnel, and 5/6/7/np are the remaining codes. Separate cause bands have no service threshold; notice starts on receipt. The clause does not state that the substitute indemnity enters the TFR pay base.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-11T20:55:48Z",
+          "verified_at": "2026-12-11T20:55:48Z",
+          "verified_by": "claude-opus-5-5",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-ai-cooperative-agricoli-notice"
+        }
+      }
+    },
     "time_supplements": {
       "hourly_base_method": "minimo_e_secondo_livello",
       "overtime_bands": [
@@ -3575,6 +3675,27 @@
         "checked": [
           "work_rules.sickness_rules_by_category.impiegato",
           "work_rules.sickness_rules_by_category.quadro"
+        ]
+      },
+      {
+        "id": "2026-12-11-ai-cooperative-agricoli-notice",
+        "date": "2026-12-11",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 39 of the 2024-2027 consolidated agreement and level qualification tables",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Cooperative-e-consorzi-agricoli-2024-2027.pdf",
+            "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
+          }
+        ],
+        "findings": [
+          "The full 2024-2027 consolidated agreement retains Art. 39: separate notice lengths for each cause and three level groups, beginning when communication is received."
         ]
       }
     ],
