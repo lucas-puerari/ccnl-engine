@@ -2852,10 +2852,9 @@
     "id": "ccnl/aziende-termali-federterme",
     "version": "2024.1",
     "effective_from": "2024-10-01",
-    "effective_until": null,
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
     "verification_status": "unverified",
-    "source_hash": "73e28ff03dc314f605a06d97b3848f46e66a70389278d6482604e8f789f365c5",
+    "source_hash": "0e69571edb7e6b6222ba09c66fa09ae3bc4ced5a09e3c6e2ce158d3fc3fd2141",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },
