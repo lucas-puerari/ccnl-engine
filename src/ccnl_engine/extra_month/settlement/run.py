@@ -8,18 +8,23 @@ from ccnl_engine.extra_month.offset.services import offset_terms, with_offset_is
 from ccnl_engine.extra_month.settlement.services import settle_extra_months
 
 if TYPE_CHECKING:
+    from ccnl_engine.compensation.element.types import MonthlyPayChain
     from ccnl_engine.extra_month.settlement.services import ExtraMonthSettlement
     from ccnl_engine.period.context.services import RunContext
 
 __all__ = ["run_settlement"]
 
 
-def run_settlement(ctx: RunContext) -> ExtraMonthSettlement:
+def run_settlement(
+    ctx: RunContext, chains: tuple[MonthlyPayChain, ...] = ()
+) -> ExtraMonthSettlement:
     """Settle the extra months the run liquidates.
 
     The pre-existing extra month of the worker is credited against the
     fourteenth where the CCNL says so, and an unknown amount adds its
-    missing-fact issue.
+    missing-fact issue.  ``chains`` holds the pay of each settlement when
+    a window is valued at other terms than the run (see
+    :func:`~ccnl_engine.period.context.request.window_terms.window_chains`).
 
     Returns:
         The settlement of the run.
@@ -33,5 +38,6 @@ def run_settlement(ctx: RunContext) -> ExtraMonthSettlement:
         ctx.resolver,
         ctx.policy_context,
         *offset_terms(ctx),
+        chains=chains,
     )
     return with_offset_issue(settlement, ctx)
