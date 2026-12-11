@@ -42,7 +42,8 @@
       "revaluations": "0.00",
       "advances": "0.00"
     },
-    "opening": "zero_balances_at_january"
+    "opening": "zero_balances_at_january",
+    "inail_rate": "9.5"
   },
   "outputs": [
     {
@@ -71,8 +72,8 @@
     },
     {
       "output": "employer_contributions",
-      "value": "628.42",
-      "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "value": "648.92",
+      "perimeter": "INPS (627.12), mètaSalute solidarity (1.30) and illustrative INAIL premium (20.50) due by the employer for the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "pending"
@@ -103,13 +104,18 @@
     },
     {
       "output": "employer_cost",
-      "value": "2948.76",
-      "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
+      "value": "2969.26",
+      "perimeter": "Gross pay, employer INPS, mètaSalute solidarity and 13.00 fund premium, illustrative INAIL premium and TFR accrual of the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "pending"
     }
   ],
+  "assumptions": {
+    "inail_rate": "Illustrative 9.5 per mille for this synthetic manufacturing employer, NOT an attested INAIL position; obtain the provider employer's actual rate before claiming external reconciliation."
+  },
+  "provider_status": "pending_provider",
+  "provider": null,
   "review": {
     "reviewer": "claude-opus-5-5",
     "date": "2026-10-24",
