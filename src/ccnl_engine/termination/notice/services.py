@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.compensation.element.indemnity import indemnity_allowances
 from ccnl_engine.employment.apprentice.inputs import Apprentice
 from ccnl_engine.employment.inputs import Permanent
+from ccnl_engine.termination.notice.absences import notice_absences
 
 if TYPE_CHECKING:
     from datetime import date
@@ -45,6 +46,8 @@ class NoticeTerms:
         week_days: Working days of the full-time week, ``None`` when not
             stated; with the national ``holidays`` it counts a notice in
             working days.
+        absences: The documented sickness and work injuries that suspend the
+            notice, by a CCNL that says so (:mod:`.absences`).
         monthly: Monthly pay of art. 2121 c.c.: base salary, seniority and
             cash allowances of the worker's month.
         yearly_payments: Monthly payments of a year (13 with the 13th, 14
@@ -71,6 +74,7 @@ class NoticeTerms:
     hired_on: date | None = None
     week_days: int | None = None
     holidays: NationalHolidays | None = None
+    absences: tuple[tuple[date, date], ...] = ()
 
 
 def notice_terms(ctx: RunContext) -> NoticeTerms:
@@ -110,4 +114,5 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
         hired_on=None if period is None else period.started_on,
         week_days=request.full_time_week_days,
         holidays=ctx.repo.load_national_holidays(),
+        absences=notice_absences(ctx, rules),
     )

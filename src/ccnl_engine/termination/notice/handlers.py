@@ -241,7 +241,9 @@ def _handle_notice_indemnity(
     rules = terms.rules
     assert rules is not None, "a band comes from the CCNL notice"  # pragma: no mutate
     starts = band.starts or rules.starts
-    period = period_of(band, event.received_on, starts, terms.week_days, terms.holidays)
+    period = period_of(
+        band, event.received_on, starts, terms.week_days, terms.holidays, terms.absences
+    )
     unworked = period.unworked_days(ended)
     pays = band_months(band, period)
     monthly = terms.monthly * terms.yearly_payments / _MONTHS
@@ -256,7 +258,7 @@ def _handle_notice_indemnity(
     }
     if not unworked:
         return EventEffect(decisions=[_decision(terms, "notice_worked", _ZERO, inputs)])
-    amount = money(monthly * pays * unworked / Decimal(period.days))
+    amount = money(monthly * pays * unworked / Decimal(period.counted))
     return _post(amount, terms, inputs, ctx, (), tfr=rules.tfr_base is True)
 
 

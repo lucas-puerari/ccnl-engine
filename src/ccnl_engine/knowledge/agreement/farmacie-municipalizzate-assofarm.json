@@ -360,6 +360,27 @@
         "checked": [
           "coverage.notes.terziario_rates_proxy"
         ]
+      },
+      {
+        "id": "2026-12-11-ai-assofarm-notice",
+        "date": "2026-12-11",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 43 notice and art. 44 c. 2, CCNL 2022-2024 signed text, PDF pp. 31-32.",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+            "sha256": "31dbf30a09f942830176634dff56320a55b830e07cee11f5629595192d852365"
+          }
+        ],
+        "findings": [
+          "Three service bands per level group, the same for a dismissal and a resignation; start on the 16th or the 1st; sickness and injury suspend the notice; indemnity out of the TFR."
+        ]
       }
     ]
   },
@@ -3680,7 +3701,7 @@
     "effective_until": null,
     "source": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
     "verification_status": "unverified",
-    "source_hash": "1a1d3d3b0c7ba9082502d98e0aa2913ffe895bed14d7a3557a57dfec0446e04a",
+    "source_hash": "42a442b0966e6989f47e3b9789d73268d605a8a8c0adaf0c86ebc1d9e983467a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4407,6 +4428,140 @@
           "verified_at": "2026-12-02T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-02-ai-farmacie-municipalizzate-assofarm-time-supplements"
+        }
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "1Q",
+            "1S",
+            "1C",
+            "1_12",
+            "1_2",
+            "1"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "days": 0
+        },
+        {
+          "levels": [
+            "2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 1,
+          "days": 0,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 0,
+          "days": 45,
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "days": 0
+        },
+        {
+          "levels": [
+            "3",
+            "4"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 0,
+          "days": 20,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "3",
+            "4"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 1,
+          "days": 0
+        },
+        {
+          "levels": [
+            "5",
+            "6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 0,
+          "days": 15,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "5",
+            "6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 0,
+          "days": 20
+        }
+      ],
+      "starts": "first_or_sixteenth",
+      "suspended_by_absence": true,
+      "tfr_base": false,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "CCNL2022.2024.signedcorrect.pdf",
+            "title": "CCNL Assofarm 2022-2024, testo firmato",
+            "kind": "associazione",
+            "url": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+            "sha256": "31dbf30a09f942830176634dff56320a55b830e07cee11f5629595192d852365"
+          },
+          "page": "31-32",
+          "section": "Art. 43 - Preavviso di licenziamento e di dimissioni e indennità sostitutiva; art. 44 c. 2",
+          "quote": "1. In caso di cessazione del rapporto di lavoro a tempo indeterminato, ad eccezione dei casi in cui la vigente normativa non prevede il preavviso, al lavoratore compete il preavviso nelle seguenti misure: Fino a 5 anni di servizio effettivamente compiuto: 1°Q e 1° Super e 1° C e 1° 2 mesi 2° 1 mese 3° e 4° 20 giorni 5° e 6° 15 giorni Da oltre 5 anni fino a 10 anni di servizio effettivamente compiuto: 1°Q e 1° Super e 1° C e 1° 2 mesi 2° 45 giorni di calendario 3° e 4° 1 mese 5° e 6° 20 giorni di calendario Oltre i 10 anni di servizio effettivamente compiuto: 1°Q e 1° Super e 1° C e 1° 2 mesi 2° 2 mesi di calendario 3° e 4° 1 mese 5° e 6° 20 giorni di calendario 2. I periodi di preavviso sopra indicati dovranno essere osservati a favore dell'azienda anche dai lavoratori in caso di dimissioni. [...] 4. I termini di preavviso decorrono: dal 16 del mese, quando la disdetta venga data entro il giorno 15; dal primo giorno del mese successivo, quando la disdetta venga data dopo il giorno 15. [...] 6. Il periodo di preavviso non può avere inizio nel decorso di comprovata malattia od infortunio, e la malattia e l'infortunio inoltre interrompono il periodo di preavviso. [...] art. 44 c. 2: sono escluse dalla quota annua della retribuzione utile ai fini del calcolo del trattamento di fine rapporto [...] l'indennità sostitutiva del preavviso"
+        },
+        "transformation": "'Fino a 5 anni [...] compiuto' closes the first band at 60 months, 'fino a 10 anni' the second at 120; equal lengths of consecutive bands are merged. The act by the 15th starts the notice on the 16th, a later one on the 1st of the next month (first_or_sixteenth). Sickness and work injury keep the notice from starting and interrupt it (suspended_by_absence). Art. 44 c. 2 keeps the indemnity out of the TFR. The termination at the end of an apprenticeship's training is not this notice.",
+        "note": "Scanned signed PDF: the quote is read from the OCR of physical pages 31-32, identical to the text layer of the same text published by a municipal pharmacy (sha256 9f5a4695...).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-11T20:51:05Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-11T20:51:05Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-ai-assofarm-notice"
         }
       }
     }
