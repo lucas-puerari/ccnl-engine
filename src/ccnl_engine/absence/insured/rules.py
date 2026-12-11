@@ -1,23 +1,19 @@
 """Pay of the days of a maternity leave or a work injury in one month.
 
-The days the worker is away are deducted from the monthly pay at the CCNL
-daily quota, as an unpaid absence or a sick day is (they leave the INPS
-base; the TFR base keeps them, art. 2120 c. 3 c.c.).  What is paid back:
+Absence days are deducted at the CCNL daily quota (outside the INPS base;
+inside the TFR base, art. 2120 c. 3 c.c.). What is paid back:
 
 - maternity: the INPS indemnity, 80% of the pay of the month before over
-  thirty plus the daily rateo of the extra months, for every calendar day
-  (D.Lgs. 151/2001 artt. 22-23), and the CCNL top-up of the days within its
-  limit;
+  thirty plus extra-month rateo (D.Lgs. 151/2001 artt. 22-23), and the
+  CCNL top-up within its limit;
 - work injury: the injury day is paid in full and never deducted; the
   three days after it at the CCNL waiting-period rate (60% by law); from
   the fourth day the INAIL indemnity, 60% of the daily base to the
   ninetieth day and 75% after it (D.P.R. 1124/1965 artt. 68, 73, 116-117),
   and the CCNL top-up.
 
-A top-up on the net pay grosses the insurer share, free of contributions,
-up by the worker's INPS rate before the employer tops it up, as a sick day
-on a net basis is.  The pay of the month before is the monthly pay of the
-run (its variable pay is not known).
+Net top-ups gross up the insurer share by the worker's INPS rate; the prior
+month's pay defaults to the monthly pay of the run.
 """
 
 from __future__ import annotations
@@ -34,10 +30,12 @@ from ccnl_engine.absence.insured.injury_integration import (
 )
 from ccnl_engine.absence.insured.maternity_base import maternity_daily_base
 from ccnl_engine.absence.insured.maternity_holiday import holiday_top_up
+from ccnl_engine.absence.insured.maternity_variable import variable_target
 from ccnl_engine.compensation.proration.rules import payable_days
 from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
+    from ccnl_engine.absence.insured.inputs import MaternityVariablePay
     from ccnl_engine.absence.insured.models import (
         InjuryRates,
         InjuryRules,
@@ -152,6 +150,7 @@ def maternity_pay(
     rules: MaternityRules | None,
     rmgg: Decimal | None = None,
     holidays: frozenset[date] = frozenset(),
+    variable_pay: tuple[MaternityVariablePay, ...] = (),
 ) -> InsuredPay:
     """Return the deduction, the INPS indemnity and the top-up of the month.
 
@@ -165,6 +164,7 @@ def maternity_pay(
         rmgg: Daily base of the month before the leave (art. 23 D.Lgs.
             151/2001); ``None`` takes the monthly pay of the run instead.
         holidays: National holidays of the leave month.
+        variable_pay: Normally earned monthly variable amounts by kind.
 
     Returns:
         The amounts, each rounded to the cent.
@@ -172,6 +172,7 @@ def maternity_pay(
     units, deduction = pay.deducted(first, last)
     days = _days(first, last)
     monthly = pay.monthly
+    variable = variable_target(variable_pay, rules, units, pay.quota.divisor)
     divisor = Decimal(rates.daily_divisor)
     if rmgg is None:
         daily = monthly / divisor + monthly * pay.extra_months / (_MONTHS * divisor)
@@ -191,7 +192,7 @@ def maternity_pay(
         covered = _days(first, min(last, end))
         if covered:
             share = Decimal(covered) / Decimal(days)
-            target = rules.integration_rate * deduction * share
+            target = rules.integration_rate * (deduction + variable) * share
             insurer = pay.grossed(indemnity * share, net_basis=rules.net_basis)
             integration = money(max(target - insurer, _ZERO))
         if (
@@ -202,7 +203,7 @@ def maternity_pay(
             next_days = _days(max(first, end + timedelta(days=1)), min(last, next_end))
             if next_days:
                 share = Decimal(next_days) / Decimal(days)
-                target = rules.next_integration_rate * deduction * share
+                target = rules.next_integration_rate * (deduction + variable) * share
                 insurer = pay.grossed(indemnity * share, net_basis=rules.net_basis)
                 integration += money(max(target - insurer, _ZERO))
     if rules is not None and rules.holiday is not None and days:

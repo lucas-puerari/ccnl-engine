@@ -211,6 +211,7 @@ def _handle_maternity_leave(
             if rules is not None and rules.holiday is not None
             else frozenset()
         ),
+        event.variable_pay,
     )
     effect = post_lines(
         (

@@ -16,6 +16,7 @@ from ccnl_engine.absence.insured.extraordinary.inputs import ExtraordinaryLeaveE
 from ccnl_engine.absence.insured.hours.inputs import LeaveHours
 from ccnl_engine.absence.insured.inputs import (
     MaternityLeaveEvent,
+    MaternityVariablePay,
     PaternityLeaveEvent,
     WorkInjuryEvent,
 )
@@ -80,6 +81,7 @@ __all__ = [
     "LeaveHours",
     "LeaveTakenEvent",
     "MaternityLeaveEvent",
+    "MaternityVariablePay",
     "MealIndennityEvent",
     "NightShiftEvent",
     "NoticeIndemnityEvent",
