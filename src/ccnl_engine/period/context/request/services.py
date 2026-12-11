@@ -41,6 +41,7 @@ from ccnl_engine.period.context.request.chain import (
     base_chain,
     ratei_chain,
     with_change,
+    with_segments,
 )
 from ccnl_engine.period.context.services import RunContext
 from ccnl_engine.period.payslip.services import resolve_payment
@@ -111,7 +112,9 @@ def build_context(
     settlements = run_settlements(request, contract.ccnl)
     payment = resolve_payment(request)
     change = month_change(request, contract.ccnl, payment.run_id.kind)
-    if change is not None:
+    if request.month_segments:
+        chain, full_time = with_segments(request, contract, worker_category)
+    elif change is not None:
         chain, full_time = with_change(
             request, contract, worker_category, change, (chain, full_time)
         )

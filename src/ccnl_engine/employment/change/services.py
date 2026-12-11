@@ -16,6 +16,7 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.change.rules import MonthSegment
 from ccnl_engine.extra_month.days import absence_days
 from ccnl_engine.run.models import RunKind
 
@@ -26,7 +27,7 @@ if TYPE_CHECKING:
     from ccnl_engine.extra_month.models import ExtraMonthAccrual
     from ccnl_engine.run.models import PayrollRun
 
-__all__ = ["hours_ratio", "in_force_on", "rateo_scale", "terms_day"]
+__all__ = ["hours_ratio", "in_force_on", "month_segments", "rateo_scale", "terms_day"]
 
 #: The employment from each date: the first entry is the employment of the
 #: plan, dated by the first day it can apply to.
@@ -117,3 +118,34 @@ def rateo_scale(
             outside |= absence_days(end + timedelta(days=1), window.end)
         weighted += accrual(outside).accrued * hours_ratio(employment)
     return weighted / (whole.accrued * paid)
+
+
+def month_segments(timeline: Timeline, run: PayrollRun) -> tuple[MonthSegment, ...]:
+    """Return the terms of each stretch of the month of ``run``, if they change.
+
+    A regular or termination run whose month holds a change on a day other
+    than the first is paid by stretches: the terms in force on the first
+    day, then those of each change, in day order.
+
+    Returns:
+        The segments, ``()`` for an extra-month run or a month whose terms
+        hold from its first day to its last.
+    """
+    if run.run_kind not in {RunKind.REGULAR, RunKind.TERMINATION}:
+        return ()
+    first = date(run.year, run.month, 1)
+    starts = [
+        day
+        for day, _ in timeline
+        if (day.year, day.month) == (run.year, run.month) and day.day > 1
+    ]
+    if not starts:
+        return ()
+    return tuple(
+        MonthSegment(
+            day,
+            in_force_on(timeline, day).level_code,
+            in_force_on(timeline, day).weekly_hours,
+        )
+        for day in (first, *starts)
+    )

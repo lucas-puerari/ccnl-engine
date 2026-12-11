@@ -37,8 +37,9 @@ class EmploymentChange:
     """New terms of the employment from a date: level, weekly hours, category.
 
     A field left ``None`` keeps the value in force before the change.  The
-    change applies from :attr:`effective_on`, the first day of a month: the
-    runs of that month and of the months after price it (see
+    change applies from :attr:`effective_on`: from the first day of a month
+    the runs of that month and after price it; from another day the month is
+    paid by stretches, each at its terms (see
     :class:`~ccnl_engine.CompetenceYearPlan`).
 
     Attributes:
@@ -133,8 +134,9 @@ def timeline(
     :class:`EmploymentChange`, the dates are not strictly increasing, a
     change falls outside ``year`` or outside the employment period (on its
     first day included), or a change on a day other than the first of a
-    month states weekly hours or keeps the level: only a promotion splits a
-    month (:mod:`~ccnl_engine.compensation.change.rules`).
+    month changes neither the level nor the weekly hours.  A month with
+    changes inside it is paid by stretches
+    (:func:`~ccnl_engine.employment.change.services.month_segments`).
     """
     item = items_of_type(EmploymentChange, feature=_FEATURE)
     validated = tuple_of(changes, path, item, feature=_FEATURE)
@@ -164,11 +166,8 @@ def _check_date(
     day, problem = change.effective_on, None
     if day.year != year:
         problem = f"must fall in the competence year {year}"
-    elif previous is not None and (day.year, day.month) <= (
-        previous.year,
-        previous.month,
-    ):
-        problem = "must fall in a later month than the previous change"
+    elif previous is not None and day <= previous:
+        problem = "must fall after the previous change"
     else:
         problem = _outside_employment(day, employment)
     if problem is None and day.day != 1:
@@ -184,12 +183,9 @@ def _inside_month(change: EmploymentChange, employment: Employment) -> str | Non
     Returns:
         The reason, or ``None`` for a promotion recorded on the seniority.
     """
-    if change.weekly_hours is not None:
-        return "of the weekly hours must fall on the first day of a month"
-    if change.level_code in {None, employment.level_code}:
-        return "inside a month must change the level (a promotion)"
-    if employment.seniority is None:
-        return "inside a month needs Employment.seniority, which records it"
+    changes_hours = change.weekly_hours not in {None, employment.weekly_hours}
+    if not changes_hours and change.level_code in {None, employment.level_code}:
+        return "inside a month must change the level or the weekly hours"
     return None
 
 
