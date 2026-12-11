@@ -11,13 +11,16 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
+from ccnl_engine.apprenticeship.completion import completed_contract
 from ccnl_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,
 )
 from ccnl_engine.employment.category.models import parse_worker_category
+from ccnl_engine.employment.inputs import Apprentice
 
 if TYPE_CHECKING:
+    from datetime import date
     from decimal import Decimal
 
     from ccnl_engine.agreement.facade import CCNL
@@ -25,6 +28,7 @@ if TYPE_CHECKING:
     from ccnl_engine.compensation.models import Level
     from ccnl_engine.decision.models import CalculationIssue
     from ccnl_engine.employment.category.models import WorkerCategory
+    from ccnl_engine.period.context.services import RunContext
     from ccnl_engine.variable_pay.models import PdRRules
 
 _NONE = "none"
@@ -179,6 +183,9 @@ def contract_decisions(
     seniority: CalculationDecision,
     year: int,
     apprenticeship: ApprenticeshipScaling | None = None,
+    contract_type: Apprentice | None = None,
+    competence: date | None = None,
+    hired_on: date | None = None,
 ) -> tuple[CalculationDecision, ...]:
     """Return the worker category, seniority and apprenticeship decisions.
 
@@ -190,6 +197,9 @@ def contract_decisions(
         seniority: The seniority decision of the run, always taken.
         year: Competence year, the rule version when the CCNL has no ruleset.
         apprenticeship: Percentage scaling of a percentage apprenticeship.
+        contract_type: Apprentice contract, when one was declared.
+        competence: First day of the competence month.
+        hired_on: Start date of the employment or apprenticeship.
 
     Returns:
         The decisions of :func:`worker_category_decision`, the seniority
@@ -200,8 +210,56 @@ def contract_decisions(
         worker_category_decision(ccnl, level, declared, category, year),
         seniority,
         apprenticeship_scaling_decision(ccnl, apprenticeship, year),
+        (
+            _final(
+                "base_salary",
+                "training_completed_qualified_level",
+                _ccnl_rule(ccnl, year),
+                {
+                    "destination_level": level.code,
+                    "training_ends_on": (
+                        str(contract_type.training_ends_on)
+                        if contract_type is not None and contract_type.training_ends_on
+                        else "derived_from_suspensions"
+                    ),
+                },
+            )
+            if contract_type is not None
+            and competence is not None
+            and not isinstance(
+                completed_contract(ccnl, level, contract_type, competence, hired_on),
+                type(contract_type),
+            )
+            else None
+        ),
     )
     return tuple(d for d in taken if d is not None)
+
+
+def contract_decisions_for_run(
+    ctx: RunContext, seniority: CalculationDecision
+) -> tuple[CalculationDecision, ...]:
+    """Record the contract decisions from the run's employment facts.
+
+    Returns:
+        The decisions taken for the run's contract.
+    """
+    request, contract = ctx.request, ctx.contract
+    original = ctx.memo.get("completed_apprentice", request.contract_type)
+    return contract_decisions(
+        contract.ccnl,
+        contract.level,
+        request.category,
+        ctx.worker_category,
+        seniority,
+        contract.tctx.competence.year,
+        ctx.apprenticeship,
+        contract_type=(original if isinstance(original, Apprentice) else None),
+        competence=contract.tctx.competence,
+        hired_on=(
+            request.employment_period.started_on if request.employment_period else None
+        ),
+    )
 
 
 def with_open_facts(
