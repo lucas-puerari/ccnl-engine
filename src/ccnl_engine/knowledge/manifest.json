@@ -6352,6 +6352,27 @@
       "source_note": "a provincial table lists its sources and the provenance of each element"
     },
     {
+      "dataset_id": "territorial/edilizia-industria/firenze",
+      "path": "territorial/edilizia-industria/firenze.json",
+      "dataset": "territorial",
+      "year": null,
+      "scope": "firenze",
+      "model": "TerritorialTable",
+      "schema_version": null,
+      "valid_from": null,
+      "valid_to": null,
+      "ruleset_id": null,
+      "ruleset_version": null,
+      "source_hash": "81cb5e403e013525b9140505a336a9d44d7e9533a9830e74aaa4b01129ab0079",
+      "source_type": null,
+      "owner": "ccnl-engine maintainers",
+      "wheel_resource": "territorial/edilizia-industria/firenze.json.gz",
+      "validity_note": "each element of the table states the periods of its values",
+      "schema_note": "validated by TerritorialTable; the resource format does not declare an explicit schema version",
+      "ruleset_note": "a provincial table lists its sources and the provenance of each element",
+      "source_note": "a provincial table lists its sources and the provenance of each element"
+    },
+    {
       "dataset_id": "territorial/edilizia-industria/genova",
       "path": "territorial/edilizia-industria/genova.json",
       "dataset": "territorial",
