@@ -2989,7 +2989,7 @@
           "section": "Art. 44 - Gratifica feriale",
           "quote": "Nel corso del mese di luglio sarà corrisposta ai lavoratori una gratifica feriale nella misura del 12% del totale di minimo contrattuale e IPO"
         },
-        "transformation": "Scanned PDF: read on the page image. Art. 44: in July 12% of the minimo and the IPO (base_allowances IPO; the scatti and the individual elements stay out), paid by the regular July run for the year from 1 July to 30 June; a worker hired or leaving within that year is paid the twelfths of the months of service, a fraction over 15 days counting whole (parameters.accrual_rule, the wording of art. 45), the run of the termination month paying those since the last 1 July. Art. 44 c. 3 keeps the twelfths of sickness, maternity and injury whole. Approximation: the run counts as suspended only the absences stated on it with suspends_accrual (the termination month's own); the July run does not see an unpaid leave of the earlier months of the window, which the state does not record, and pays those months. Part time: on the part-time minimo and IPO (proportional, art. 7 D.Lgs. 81/2015, the CCNL states no rule); apprentices: on their 95% of minimo and IPO. Ordinary pay for IRPEF and INPS; in the TFR base by art. 67 (PDF p. 77: the retribuzione annua 'composta esclusivamente' of elements including '13° mensilità e gratifica feriale'). No renewal of 2016, 2020 or 2024 amends art. 44.",
+        "transformation": "Scanned PDF: read on the page image. Art. 44: in July 12% of the minimo and the IPO (base_allowances IPO; the scatti and the individual elements stay out), paid by the regular July run for the year from 1 July to 30 June; a worker hired or leaving within that year is paid the twelfths of the months of service, a fraction over 15 days counting whole (parameters.accrual_rule, the wording of art. 45), the run of the termination month paying those since the last 1 July. Art. 44 c. 3 keeps the twelfths of sickness, maternity and injury whole. The absences stated with suspends_accrual take their months out: in a competence year plan the July run counts those the plan states on every run of its year; a payslip computed on its own counts only its own. Approximation: the months of the window in the previous year (July to December) are not in the state, so a suspending absence there is not seen by the July run and those months are paid. Part time: on the part-time minimo and IPO (proportional, art. 7 D.Lgs. 81/2015, the CCNL states no rule); apprentices: on their 95% of minimo and IPO. Ordinary pay for IRPEF and INPS; in the TFR base by art. 67 (PDF p. 77: the retribuzione annua 'composta esclusivamente' of elements including '13° mensilità e gratifica feriale'). No renewal of 2016, 2020 or 2024 amends art. 44.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -3037,7 +3037,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf",
     "verification_status": "unverified",
-    "source_hash": "9e0871771ccb791bf9be460f8402f1d9c849bced3d7adcf459a1ca5e9073acd6",
+    "source_hash": "a538d55bb0341dbea3f1dff8d937fedcb8b5c617e7f91d84d6ff9e8b06cf85dd",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
