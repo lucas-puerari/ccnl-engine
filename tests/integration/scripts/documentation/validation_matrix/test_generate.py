@@ -180,8 +180,19 @@ def test_the_readme_summary_lists_each_provider_comparison() -> None:
     assert "ordinary month, 2026-03, synthetic inputs" in row
     assert "PagheOpen" in row
     assert "base_salary, gross, employee_contributions, tax, net, tfr" in row
-    assert row.endswith("| employer_contributions, employer_cost |")
+    assert row.endswith("| — | employer_contributions, employer_cost |")
     assert "Employer cost has no independent comparison for" in block
+
+
+def test_an_explained_difference_has_its_own_column() -> None:
+    """The termination: base salary matched, five gaps explained, two pending."""
+    block = summary(matrix())
+
+    row = next(line for line in block.splitlines() if "termination, 2026-04" in line)
+    assert row.endswith(
+        "| base_salary | gross, employee_contributions, tax, net, tfr "
+        "| employer_contributions, employer_cost |"
+    )
 
 
 def test_a_readme_without_the_markers_is_refused(
