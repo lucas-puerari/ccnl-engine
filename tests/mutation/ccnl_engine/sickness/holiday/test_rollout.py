@@ -71,12 +71,12 @@ def test_confapi_illness_within_the_breve_is_half_paid_in_may() -> None:
 
     Art. 55 leaves 60 days of the illness over 21 days out of the pay count,
     so day 121 counts 61, past the 60 full-pay days: May 1 is art. 32(a),
-    not topped up; eight days at 528.97, INPS 352.61, no integration (the
-    INPS share is above the 50%).
+    not topped up; eight days at 531.75 and INPS 354.46, the EDR in the
+    daily pay, no integration (the INPS share is above the 50%).
     """
     assert _may("metalmeccanico-confapi", "3", WorkerCategory.OPERAIO) == {
-        "abs": Decimal("528.97"),
-        "inps": Decimal("352.61"),
+        "abs": Decimal("531.75"),
+        "inps": Decimal("354.46"),
     }
 
 

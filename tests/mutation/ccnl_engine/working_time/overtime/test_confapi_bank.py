@@ -37,15 +37,15 @@ def test_paid_and_banked_months() -> None:
 
 
 def test_derived_hourly_rate_decision_uses_banked_amount() -> None:
-    """Two hours at EUR 2195.87 / 173 pay EUR 2.54 (half 20% premium)."""
+    """Two hours at EUR (2195.87 + EDR 10.33) / 173 pay EUR 2.55 (half 20%)."""
     banked = _run(
         OvertimeEvent(date(2026, 3, 10), Decimal(2), banked=True),
         "metalmeccanico-confapi",
         "5",
     )
-    assert _overtime_paid(banked) == Decimal("2.54")
+    assert _overtime_paid(banked) == Decimal("2.55")
     assert any(
-        d.reason_code == "ccnl_hourly_rate_derived" and d.amount == Decimal("2.54")
+        d.reason_code == "ccnl_hourly_rate_derived" and d.amount == Decimal("2.55")
         for d in banked.decisions
     )
 

@@ -6,7 +6,7 @@ each CCNL on its hourly base over 173, 8 hours:
 - Edilizia ANCE art. 19 n. 10: 50%, level 2, 1823.74 -> 42.17;
 - Edilizia ANCE impiegati art. 54: 50%, level 3, 1982.05 -> 45.83;
 - Metalmeccanico Confapi art. 29 row h: 60%, 55% for shift workers, level
-  4, 2049.91 -> 56.88 and 52.14;
+  4, 2049.91 + EDR 10.33 -> 57.16 and 52.40;
 - Alimentari art. 31, vini-liquori impiegati: 65%, level 3, 2088.48 ->
   62.78.
 """
@@ -99,7 +99,7 @@ def _run(
             None,
             None,
             "CONFAPI_NOTTURNO_FESTIVO",
-            "56.88",
+            "57.16",
         ),
         (
             "metalmeccanico-confapi",
@@ -108,7 +108,7 @@ def _run(
             None,
             None,
             "CONFAPI_NOTTURNO_FESTIVO_TURNI",
-            "52.14",
+            "52.40",
         ),
         (
             "alimentari-federalimentare",

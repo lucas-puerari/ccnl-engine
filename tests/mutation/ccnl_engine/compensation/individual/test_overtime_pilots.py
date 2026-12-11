@@ -12,7 +12,7 @@ whether the superminimo enters the hourly base (work_rules.time_supplements
 | turismo (art. 148) | 1660.69 / 172 | 1.30 | neither | 25.10 | 25.10 |
 | FIPE (art. 157) | 1757.14 / 172 | 1.30 | neither | 26.56 | 26.56 |
 | terziario (art. 149) | 1781.68 / 168 | 1.15 | hour only | 24.39 | 26.77 |
-| confapi (art. 38) | 2195.87 / 173 | 1.20 | both | 30.46 | 33.24 |
+| confapi (art. 38) | (2195.87 + EDR 10.33) / 173 | 1.20 | both | 30.61 | 33.38 |
 | federmeccanica (art. 3) | 2158.26 / 173 | 1.25 | both | 31.19 | 34.08 |
 | studi (artt. 95, 135) | 1722.01 / 170 | 1.15 | both | 23.30 | 26.00 |
 | commercio (art. 149) | 1781.68 / 168 | 1.15 | hour only | 24.39 | 26.77 |
@@ -90,7 +90,7 @@ def _overtime(ccnl_id: str, level: str, *, with_element: bool) -> Decimal:
         ("turismo-federalberghi", "4", "25.10", "25.10"),
         ("pubblici-esercizi-fipe-angem", "3", "26.56", "26.56"),
         ("terziario-confesercenti", "IV", "24.39", "26.77"),
-        ("metalmeccanico-confapi", "5", "30.46", "33.24"),
+        ("metalmeccanico-confapi", "5", "30.61", "33.38"),
         ("metalmeccanico-federmeccanica", "C3", "31.19", "34.08"),
         ("studi-professionali-confprofessioni", "3S", "23.30", "26.00"),
         ("commercio-confcommercio", "4", "24.39", "26.77"),

@@ -182,17 +182,19 @@ class TestLoadMetalmeccanicoConfapi:
         value = ccnl.parameters.additional_months.value_at(date(2026, 1, 1))
         assert value == Decimal(13)
 
-    def test_confapi_fixed_allowances_are_the_quadri_allowance(self) -> None:
-        """Minimi conglobati: only the quadri of levels 8 and 9 (Art. 98)."""
+    def test_confapi_fixed_allowances_are_the_edr_and_the_quadri_allowance(
+        self,
+    ) -> None:
+        """The EDR on every level (Protocollo 1992); quadri of 8 and 9 (Art. 98)."""
         ccnl = load_ccnl("metalmeccanico-confapi")
         codes = {
             level.code: tuple(a.code for a in level.fixed_allowances)
             for level in ccnl.levels
-            if level.fixed_allowances
         }
         assert codes == {
-            "8": ("IND_FUNZIONE_QUADRO", "IND_FUNZIONE_QUADRO_OREFICERIA"),
-            "9": ("IND_FUNZIONE_QUADRO",),
+            **{str(n): ("EDR",) for n in range(1, 8)},
+            "8": ("EDR", "IND_FUNZIONE_QUADRO", "IND_FUNZIONE_QUADRO_OREFICERIA"),
+            "9": ("EDR", "IND_FUNZIONE_QUADRO"),
         }
 
 

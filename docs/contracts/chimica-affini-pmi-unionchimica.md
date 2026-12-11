@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-02-23 |
-| **Last review** | 2026-12-07 |
+| **Last review** | 2026-12-11 |
 | **Latest salary tranche** | 2028-12-01 |
 
 ## Review history
@@ -63,6 +63,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent). | corrected | Applied: work_rules.sunday_holidays. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Overtime, night, holiday, Sunday, rest-day and shift supplements against the signed text. | corrected | The file had no supplement or overtime band. |
 | 2026-12-07 | claude-opus-5-5 (ai) | Artt. 24, 25, 33, 37, 45 of the testo completo 2010 (Chimica - Concia e Settori accorpati), art. 46 of the renewal of 8 March 2019, art. 45 of the renewal of 5 December 2023 and the ipotesi of 23 February 2026, page images. | corrected | Art. 45: comporto of 215 or 260 working days over the last 1,095 days, paid 100% / 2/3 / 50% in working days; hospital stays out of the comporto up to 65 working days; the 2023 renewal leaves the life-saving therapies out of it. The file held a per-episode comporto of 365 days at 100%.<br>Art. 33: the tredicesima, the only additional month of the chimica-concia pay (art. 25).<br>Art. 46 (2019): the leave by the hour at half the average daily hours, the general criterion of art. 32 c. 1-ter.<br>Art. 17: overtime 10% from 38.5 to 48 weekly hours (from the average week from 1 May 2026), 30% beyond, holiday 50% and 70% past the 48th hour, night 50%, 60% the 49th hour and 75% the next; art. 24 divides the minimo, the scatti and the merit increases by 175. The file held 25%, 35% and 50% read from a secondary site.<br>Art. 37: 50% of the daily pay over 25 past 12 hours away, 35% after a month, 20% after two or for habitual travel, the level table without an overnight stay, travel hours at 50% absorbed by the indennità; coibenti diaria 46.48 / 77.47 from 2024. |
+| 2026-12-11 | coding-agent (ai) | Condition of the AGG_PERSONALE of levels E, F, G. | corrected | Art. 22, PDF p. 156: the elemento aggiuntivo of levels E, F, G became 'elemento aggiuntivo ad personam' from 6 February 1987: paid only to workers in service on that day (in_service_on), no longer to every worker of those levels.<br>The amounts are not on a signed text found; they stay unverified. |
 
 ## Salary table
 

@@ -193,7 +193,7 @@ def _metalmeccanico(
     ("slug", "level", "amount"),
     [
         ("metalmeccanico-federmeccanica", "C3", Decimal("131.27")),
-        ("metalmeccanico-confapi", "5", Decimal("132.42")),
+        ("metalmeccanico-confapi", "5", Decimal("133.02")),
     ],
     ids=["federmeccanica", "confapi"],
 )
@@ -235,9 +235,9 @@ def test_federmeccanica_par_hourly_elements_at_expiry() -> None:
 
 
 def test_hourly_elements_are_added_only_when_stated_at_expiry() -> None:
-    """Confapi art. 38: 10 * (2290.87 / 173 + 2.50) = 157.42 euros.
+    """Confapi art. 38: 10 * ((2290.87 + EDR 10.33) / 173 + 2.50) = 158.02 euros.
 
-    The same ten hours without hourly elements pay 132.42 euros; omitting
+    The same ten hours without hourly elements pay 133.02 euros; omitting
     the fact instead blocks the payout and leaves the balance unsettled.
     """
     slug = "metalmeccanico-confapi"
@@ -246,10 +246,10 @@ def test_hourly_elements_are_added_only_when_stated_at_expiry() -> None:
     missing = _metalmeccanico(slug, "5", 2027, None)
     assert next(
         i.amount for i in without.pay_items if i.item_id.startswith("leave_")
-    ) == Decimal("132.42")
+    ) == Decimal("133.02")
     assert next(
         i.amount for i in with_elements.pay_items if i.item_id.startswith("leave_")
-    ) == Decimal("157.42")
+    ) == Decimal("158.02")
     assert not _paid(missing)
     assert "hourly_pay_elements" in {b.detail for b in missing.blockers}
     assert not missing.closing_state.accrual.leave.balances[0].settled

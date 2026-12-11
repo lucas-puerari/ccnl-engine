@@ -88,7 +88,7 @@
     "notes": [
       {
         "kind": "info",
-        "text": "CONSOLIDATED MINIMUMS: base_salary holds the 'minimi tabellari conglobati della classificazione unica' (Art. 38 p. 112 and Art. 40 p. 113 of the CCNL of 3 July 2017). Art. 50(2), PDF p. 123, separately lists 'minimi conglobati, EDR' in the FONDAPI base: EDR is not established as absorbed into the minimi. Its amount and eligibility are not yet sourced, so no EDR value is added; the existing quadri function allowances remain separate."
+        "text": "CONSOLIDATED MINIMUMS: base_salary holds the 'minimi tabellari conglobati della classificazione unica' (Art. 38 p. 112 and Art. 40 p. 113 of the CCNL of 3 July 2017). Art. 50(2), PDF p. 123, separately lists 'minimi conglobati, EDR' in the FONDAPI base: EDR is not established as absorbed into the minimi. The EDR of EUR 10.33 (Protocollo 31 luglio 1992, 20,000 lire for 13 months, signed by CONFAPI) is a fixed allowance of every level; the existing quadri function allowances remain separate."
       },
       {
         "kind": "info",
@@ -124,7 +124,7 @@
       },
       {
         "kind": "info",
-        "text": "The Fondapi base ('retribuzione FONDAPI', Art. 50 p. 123) counts, besides the minimi conglobati, the EDR, the indennità di funzione of the quadri and the elemento retributivo of the 8th and 9th categories. The CCNL text sets no EDR amount and no elemento retributivo; the indennità di funzione (Art. 98 p. 182: 69.72 quadri A, 49.06 quadri B, 32.75 quadri B oreficeria) is paid on levels 8 and 9 and counted in the Fondapi base (minimum_allowances).",
+        "text": "The Fondapi base ('retribuzione FONDAPI', Art. 50 p. 123) counts, besides the minimi conglobati, the EDR, the indennità di funzione of the quadri and the elemento retributivo of the 8th and 9th categories. The CCNL text sets no EDR amount (it comes from the Protocollo 31 luglio 1992: EUR 10.33, a fixed allowance of every level) and no elemento retributivo; the indennità di funzione (Art. 98 p. 182: 69.72 quadri A, 49.06 quadri B, 32.75 quadri B oreficeria) is paid on levels 8 and 9 and counted in the Fondapi base (minimum_allowances).",
         "capability": "pension_fund_contribution"
       },
       {
@@ -1102,7 +1102,46 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "EDR",
+          "description": "Elemento distinto della retribuzione (Protocollo 31 luglio 1992), separate from the minimi conglobati",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "1993-01-01",
+                "valid_until": null,
+                "value": "10.33"
+              }
+            ]
+          },
+          "tfr_relevant": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-protocollo-1992-07-31",
+                "title": "Verbale di intesa Governo-parti sociali del 31 luglio 1992 (firmato anche da CONFAPI), copia archivio CNEL",
+                "kind": "cnel",
+                "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F0%2F72e83d1e-c10a-4c08-99b6-5bddcf5a8a17%2F01944.doc",
+                "sha256": "647d387179053db2902463e80ef0a6501343038e387f9720073bdd638fc4cbb6"
+              },
+              "section": "Protocollo, paragrafo 'Conseguentemente', secondo punto",
+              "quote": "Elemento Distinto dalla Retribuzione, di lire 20.000 mensili per 13 mensilità, a partire dal mese di Gennaio 1993 [...] che resterà allo stesso titolo acquisita per il futuro nella retribuzione."
+            },
+            "transformation": "20,000 lire / 1,936.27 = EUR 10.33 a month, 13 months, no hire-date condition. The CCNL keeps it separate from the minimi: art. 50(2) of the consolidated CCNL deposited at CNEL after the 2021 renewal (PDF p. 182, sha256 2c8709c7267cb6b382b37ca7e77e2180f0d922bf18d140f9cc07dd19bc7be8a5) lists 'minimi conglobati, EDR, indennità di funzione quadri'. TFR base: art. 2120 c. 2 c.c. counts every non-occasional sum and no CCNL clause found excludes it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-11T12:00:00Z",
+              "effective_from": "1993-01-01",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-11T12:00:00Z"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "verified",
         "location": {
@@ -1330,7 +1369,46 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "EDR",
+          "description": "Elemento distinto della retribuzione (Protocollo 31 luglio 1992), separate from the minimi conglobati",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "1993-01-01",
+                "valid_until": null,
+                "value": "10.33"
+              }
+            ]
+          },
+          "tfr_relevant": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-protocollo-1992-07-31",
+                "title": "Verbale di intesa Governo-parti sociali del 31 luglio 1992 (firmato anche da CONFAPI), copia archivio CNEL",
+                "kind": "cnel",
+                "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F0%2F72e83d1e-c10a-4c08-99b6-5bddcf5a8a17%2F01944.doc",
+                "sha256": "647d387179053db2902463e80ef0a6501343038e387f9720073bdd638fc4cbb6"
+              },
+              "section": "Protocollo, paragrafo 'Conseguentemente', secondo punto",
+              "quote": "Elemento Distinto dalla Retribuzione, di lire 20.000 mensili per 13 mensilità, a partire dal mese di Gennaio 1993 [...] che resterà allo stesso titolo acquisita per il futuro nella retribuzione."
+            },
+            "transformation": "20,000 lire / 1,936.27 = EUR 10.33 a month, 13 months, no hire-date condition. The CCNL keeps it separate from the minimi: art. 50(2) of the consolidated CCNL deposited at CNEL after the 2021 renewal (PDF p. 182, sha256 2c8709c7267cb6b382b37ca7e77e2180f0d922bf18d140f9cc07dd19bc7be8a5) lists 'minimi conglobati, EDR, indennità di funzione quadri'. TFR base: art. 2120 c. 2 c.c. counts every non-occasional sum and no CCNL clause found excludes it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-11T12:00:00Z",
+              "effective_from": "1993-01-01",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-11T12:00:00Z"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "verified",
         "location": {
@@ -1559,7 +1637,46 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "EDR",
+          "description": "Elemento distinto della retribuzione (Protocollo 31 luglio 1992), separate from the minimi conglobati",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "1993-01-01",
+                "valid_until": null,
+                "value": "10.33"
+              }
+            ]
+          },
+          "tfr_relevant": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-protocollo-1992-07-31",
+                "title": "Verbale di intesa Governo-parti sociali del 31 luglio 1992 (firmato anche da CONFAPI), copia archivio CNEL",
+                "kind": "cnel",
+                "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F0%2F72e83d1e-c10a-4c08-99b6-5bddcf5a8a17%2F01944.doc",
+                "sha256": "647d387179053db2902463e80ef0a6501343038e387f9720073bdd638fc4cbb6"
+              },
+              "section": "Protocollo, paragrafo 'Conseguentemente', secondo punto",
+              "quote": "Elemento Distinto dalla Retribuzione, di lire 20.000 mensili per 13 mensilità, a partire dal mese di Gennaio 1993 [...] che resterà allo stesso titolo acquisita per il futuro nella retribuzione."
+            },
+            "transformation": "20,000 lire / 1,936.27 = EUR 10.33 a month, 13 months, no hire-date condition. The CCNL keeps it separate from the minimi: art. 50(2) of the consolidated CCNL deposited at CNEL after the 2021 renewal (PDF p. 182, sha256 2c8709c7267cb6b382b37ca7e77e2180f0d922bf18d140f9cc07dd19bc7be8a5) lists 'minimi conglobati, EDR, indennità di funzione quadri'. TFR base: art. 2120 c. 2 c.c. counts every non-occasional sum and no CCNL clause found excludes it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-11T12:00:00Z",
+              "effective_from": "1993-01-01",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-11T12:00:00Z"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "verified",
         "location": {
@@ -1787,7 +1904,46 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "EDR",
+          "description": "Elemento distinto della retribuzione (Protocollo 31 luglio 1992), separate from the minimi conglobati",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "1993-01-01",
+                "valid_until": null,
+                "value": "10.33"
+              }
+            ]
+          },
+          "tfr_relevant": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-protocollo-1992-07-31",
+                "title": "Verbale di intesa Governo-parti sociali del 31 luglio 1992 (firmato anche da CONFAPI), copia archivio CNEL",
+                "kind": "cnel",
+                "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F0%2F72e83d1e-c10a-4c08-99b6-5bddcf5a8a17%2F01944.doc",
+                "sha256": "647d387179053db2902463e80ef0a6501343038e387f9720073bdd638fc4cbb6"
+              },
+              "section": "Protocollo, paragrafo 'Conseguentemente', secondo punto",
+              "quote": "Elemento Distinto dalla Retribuzione, di lire 20.000 mensili per 13 mensilità, a partire dal mese di Gennaio 1993 [...] che resterà allo stesso titolo acquisita per il futuro nella retribuzione."
+            },
+            "transformation": "20,000 lire / 1,936.27 = EUR 10.33 a month, 13 months, no hire-date condition. The CCNL keeps it separate from the minimi: art. 50(2) of the consolidated CCNL deposited at CNEL after the 2021 renewal (PDF p. 182, sha256 2c8709c7267cb6b382b37ca7e77e2180f0d922bf18d140f9cc07dd19bc7be8a5) lists 'minimi conglobati, EDR, indennità di funzione quadri'. TFR base: art. 2120 c. 2 c.c. counts every non-occasional sum and no CCNL clause found excludes it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-11T12:00:00Z",
+              "effective_from": "1993-01-01",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-11T12:00:00Z"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "verified",
         "location": {
@@ -2015,7 +2171,46 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "EDR",
+          "description": "Elemento distinto della retribuzione (Protocollo 31 luglio 1992), separate from the minimi conglobati",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "1993-01-01",
+                "valid_until": null,
+                "value": "10.33"
+              }
+            ]
+          },
+          "tfr_relevant": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-protocollo-1992-07-31",
+                "title": "Verbale di intesa Governo-parti sociali del 31 luglio 1992 (firmato anche da CONFAPI), copia archivio CNEL",
+                "kind": "cnel",
+                "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F0%2F72e83d1e-c10a-4c08-99b6-5bddcf5a8a17%2F01944.doc",
+                "sha256": "647d387179053db2902463e80ef0a6501343038e387f9720073bdd638fc4cbb6"
+              },
+              "section": "Protocollo, paragrafo 'Conseguentemente', secondo punto",
+              "quote": "Elemento Distinto dalla Retribuzione, di lire 20.000 mensili per 13 mensilità, a partire dal mese di Gennaio 1993 [...] che resterà allo stesso titolo acquisita per il futuro nella retribuzione."
+            },
+            "transformation": "20,000 lire / 1,936.27 = EUR 10.33 a month, 13 months, no hire-date condition. The CCNL keeps it separate from the minimi: art. 50(2) of the consolidated CCNL deposited at CNEL after the 2021 renewal (PDF p. 182, sha256 2c8709c7267cb6b382b37ca7e77e2180f0d922bf18d140f9cc07dd19bc7be8a5) lists 'minimi conglobati, EDR, indennità di funzione quadri'. TFR base: art. 2120 c. 2 c.c. counts every non-occasional sum and no CCNL clause found excludes it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-11T12:00:00Z",
+              "effective_from": "1993-01-01",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-11T12:00:00Z"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "verified",
         "location": {
@@ -2244,7 +2439,46 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "EDR",
+          "description": "Elemento distinto della retribuzione (Protocollo 31 luglio 1992), separate from the minimi conglobati",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "1993-01-01",
+                "valid_until": null,
+                "value": "10.33"
+              }
+            ]
+          },
+          "tfr_relevant": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-protocollo-1992-07-31",
+                "title": "Verbale di intesa Governo-parti sociali del 31 luglio 1992 (firmato anche da CONFAPI), copia archivio CNEL",
+                "kind": "cnel",
+                "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F0%2F72e83d1e-c10a-4c08-99b6-5bddcf5a8a17%2F01944.doc",
+                "sha256": "647d387179053db2902463e80ef0a6501343038e387f9720073bdd638fc4cbb6"
+              },
+              "section": "Protocollo, paragrafo 'Conseguentemente', secondo punto",
+              "quote": "Elemento Distinto dalla Retribuzione, di lire 20.000 mensili per 13 mensilità, a partire dal mese di Gennaio 1993 [...] che resterà allo stesso titolo acquisita per il futuro nella retribuzione."
+            },
+            "transformation": "20,000 lire / 1,936.27 = EUR 10.33 a month, 13 months, no hire-date condition. The CCNL keeps it separate from the minimi: art. 50(2) of the consolidated CCNL deposited at CNEL after the 2021 renewal (PDF p. 182, sha256 2c8709c7267cb6b382b37ca7e77e2180f0d922bf18d140f9cc07dd19bc7be8a5) lists 'minimi conglobati, EDR, indennità di funzione quadri'. TFR base: art. 2120 c. 2 c.c. counts every non-occasional sum and no CCNL clause found excludes it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-11T12:00:00Z",
+              "effective_from": "1993-01-01",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-11T12:00:00Z"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "verified",
         "location": {
@@ -2473,7 +2707,46 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "EDR",
+          "description": "Elemento distinto della retribuzione (Protocollo 31 luglio 1992), separate from the minimi conglobati",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "1993-01-01",
+                "valid_until": null,
+                "value": "10.33"
+              }
+            ]
+          },
+          "tfr_relevant": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-protocollo-1992-07-31",
+                "title": "Verbale di intesa Governo-parti sociali del 31 luglio 1992 (firmato anche da CONFAPI), copia archivio CNEL",
+                "kind": "cnel",
+                "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F0%2F72e83d1e-c10a-4c08-99b6-5bddcf5a8a17%2F01944.doc",
+                "sha256": "647d387179053db2902463e80ef0a6501343038e387f9720073bdd638fc4cbb6"
+              },
+              "section": "Protocollo, paragrafo 'Conseguentemente', secondo punto",
+              "quote": "Elemento Distinto dalla Retribuzione, di lire 20.000 mensili per 13 mensilità, a partire dal mese di Gennaio 1993 [...] che resterà allo stesso titolo acquisita per il futuro nella retribuzione."
+            },
+            "transformation": "20,000 lire / 1,936.27 = EUR 10.33 a month, 13 months, no hire-date condition. The CCNL keeps it separate from the minimi: art. 50(2) of the consolidated CCNL deposited at CNEL after the 2021 renewal (PDF p. 182, sha256 2c8709c7267cb6b382b37ca7e77e2180f0d922bf18d140f9cc07dd19bc7be8a5) lists 'minimi conglobati, EDR, indennità di funzione quadri'. TFR base: art. 2120 c. 2 c.c. counts every non-occasional sum and no CCNL clause found excludes it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-11T12:00:00Z",
+              "effective_from": "1993-01-01",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-11T12:00:00Z"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "verified",
         "location": {
@@ -2703,6 +2976,44 @@
         ]
       },
       "fixed_allowances": [
+        {
+          "code": "EDR",
+          "description": "Elemento distinto della retribuzione (Protocollo 31 luglio 1992), separate from the minimi conglobati",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "1993-01-01",
+                "valid_until": null,
+                "value": "10.33"
+              }
+            ]
+          },
+          "tfr_relevant": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-protocollo-1992-07-31",
+                "title": "Verbale di intesa Governo-parti sociali del 31 luglio 1992 (firmato anche da CONFAPI), copia archivio CNEL",
+                "kind": "cnel",
+                "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F0%2F72e83d1e-c10a-4c08-99b6-5bddcf5a8a17%2F01944.doc",
+                "sha256": "647d387179053db2902463e80ef0a6501343038e387f9720073bdd638fc4cbb6"
+              },
+              "section": "Protocollo, paragrafo 'Conseguentemente', secondo punto",
+              "quote": "Elemento Distinto dalla Retribuzione, di lire 20.000 mensili per 13 mensilità, a partire dal mese di Gennaio 1993 [...] che resterà allo stesso titolo acquisita per il futuro nella retribuzione."
+            },
+            "transformation": "20,000 lire / 1,936.27 = EUR 10.33 a month, 13 months, no hire-date condition. The CCNL keeps it separate from the minimi: art. 50(2) of the consolidated CCNL deposited at CNEL after the 2021 renewal (PDF p. 182, sha256 2c8709c7267cb6b382b37ca7e77e2180f0d922bf18d140f9cc07dd19bc7be8a5) lists 'minimi conglobati, EDR, indennità di funzione quadri'. TFR base: art. 2120 c. 2 c.c. counts every non-occasional sum and no CCNL clause found excludes it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-11T12:00:00Z",
+              "effective_from": "1993-01-01",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-11T12:00:00Z"
+            }
+          }
+        },
         {
           "code": "IND_FUNZIONE_QUADRO",
           "description": "Indennità di funzione of the quadri of livello B, 8th category (Art. 98)",
@@ -3069,6 +3380,44 @@
       },
       "fixed_allowances": [
         {
+          "code": "EDR",
+          "description": "Elemento distinto della retribuzione (Protocollo 31 luglio 1992), separate from the minimi conglobati",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "1993-01-01",
+                "valid_until": null,
+                "value": "10.33"
+              }
+            ]
+          },
+          "tfr_relevant": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-protocollo-1992-07-31",
+                "title": "Verbale di intesa Governo-parti sociali del 31 luglio 1992 (firmato anche da CONFAPI), copia archivio CNEL",
+                "kind": "cnel",
+                "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F0%2F72e83d1e-c10a-4c08-99b6-5bddcf5a8a17%2F01944.doc",
+                "sha256": "647d387179053db2902463e80ef0a6501343038e387f9720073bdd638fc4cbb6"
+              },
+              "section": "Protocollo, paragrafo 'Conseguentemente', secondo punto",
+              "quote": "Elemento Distinto dalla Retribuzione, di lire 20.000 mensili per 13 mensilità, a partire dal mese di Gennaio 1993 [...] che resterà allo stesso titolo acquisita per il futuro nella retribuzione."
+            },
+            "transformation": "20,000 lire / 1,936.27 = EUR 10.33 a month, 13 months, no hire-date condition. The CCNL keeps it separate from the minimi: art. 50(2) of the consolidated CCNL deposited at CNEL after the 2021 renewal (PDF p. 182, sha256 2c8709c7267cb6b382b37ca7e77e2180f0d922bf18d140f9cc07dd19bc7be8a5) lists 'minimi conglobati, EDR, indennità di funzione quadri'. TFR base: art. 2120 c. 2 c.c. counts every non-occasional sum and no CCNL clause found excludes it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-11T12:00:00Z",
+              "effective_from": "1993-01-01",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-11T12:00:00Z"
+            }
+          }
+        },
+        {
           "code": "IND_FUNZIONE_QUADRO",
           "description": "Indennità di funzione of the quadri of livello A, 9th category (Art. 98)",
           "monthly": {
@@ -3341,7 +3690,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "a9bf51b704930caa8bd6dccc536bd6cd0e2c43389efc3e95241ab3a8839f6f25",
+    "source_hash": "9b0d3aac8567c8eb015fefb13fc461889a61b11bd3e739d53d3fdd9b1165ce0e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8118,6 +8467,28 @@
         "independence": "same_process",
         "checked": [
           "coverage.notes.0.text"
+        ]
+      },
+      {
+        "id": "2026-12-11-ai-confapi-edr",
+        "date": "2026-12-11",
+        "reviewer": "coding-agent",
+        "reviewer_kind": "ai",
+        "scope": "Add the EDR of the Protocollo 31 luglio 1992 to every level.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F0%2F72e83d1e-c10a-4c08-99b6-5bddcf5a8a17%2F01944.doc",
+            "sha256": "647d387179053db2902463e80ef0a6501343038e387f9720073bdd638fc4cbb6"
+          },
+          {
+            "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2021%2F12d4241f-ff68-4fa6-977a-3c754c2857aa%2F20539.pdf",
+            "sha256": "2c8709c7267cb6b382b37ca7e77e2180f0d922bf18d140f9cc07dd19bc7be8a5"
+          }
+        ],
+        "findings": [
+          "Protocollo 31/7/1992 (CONFAPI among the signatories): 'Elemento Distinto dalla Retribuzione, di lire 20.000 mensili per 13 mensilità', no hire-date condition: EUR 10.33.",
+          "Consolidated CCNL after the 2021 renewal, PDF p. 182, art. 50(2): 'minimi conglobati, EDR, indennità di funzione quadri' as separate items."
         ]
       }
     ],

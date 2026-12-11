@@ -71,7 +71,7 @@ def hourly_paid(
                 premium_method,
                 supplement=True,
             )
-            restated = 1 + (multiplier - 1) * premium.rate / base.rate
+            restated = _on_premium_base(multiplier, premium.rate / base.rate)
             paid = replace(paid, multiplier=restated)
             inputs["multiplier_on_hour"] = restated
             inputs["premium_monthly_base"] = premium.monthly
@@ -105,6 +105,24 @@ def hourly_paid(
         )
         paid = replace(
             paid,
-            multiplier=1 + (rate.multiplier - 1) * premium.rate / event.hourly_rate,
+            multiplier=_on_premium_base(
+                rate.multiplier, premium.rate / event.hourly_rate
+            ),
         )
     return paid, decisions
+
+
+def _on_premium_base(multiplier: Decimal, ratio: Decimal) -> Decimal:
+    """Restate ``multiplier`` on the hour when its premium has its own base.
+
+    A multiplier of at least 1 pays the hour and a premium: only the premium
+    moves to the premium base.  Below 1 the band pays the premium alone
+    (Unionmeccanica-Confapi art. 23: 15% of the minimi conglobati for an
+    hour of a flexible week), so all of it moves.
+
+    Returns:
+        The multiplier on the hourly rate of the run.
+    """
+    if multiplier < 1:
+        return multiplier * ratio
+    return 1 + (multiplier - 1) * ratio
