@@ -287,6 +287,9 @@ function fillForm(p) {
 // ── Form ────────────────────────────────────────────────────────────────────
 
 let _pyodide = null;
+// The independent comparisons of each CCNL (demo/validation.json), or null
+// when the file could not be read.
+let _checks = null;
 
 function py(call, ...args) {
   const encoded = args.map(a => JSON.stringify(a)).join(", ");
@@ -435,6 +438,7 @@ function renderResult(r, example) {
   renderReliability(r);
   renderMonths(r);
   renderTrace(r);
+  renderChecks(r);
   renderSources(r);
   renderBlockers(r);
   renderBreakdown(r);
@@ -506,6 +510,47 @@ function renderReliability(r) {
     ? `<li class="omissions-title">${esc(t("reliability.omissions"))}</li>` +
       [...topics].map(k => `<li>${esc(t(`reliability.omission.${k}`))}</li>`).join("")
     : "";
+}
+
+function totalNames(totals) {
+  return totals.map(k => t(`checks.total.${k}`)).join(", ") || "—";
+}
+
+// What an independent output verified for the CCNL of the result, and
+// what no external comparison covers, the employer cost first of all.
+function renderChecks(r) {
+  const rows = document.getElementById("checks-rows");
+  const list = document.getElementById("checks-summary");
+  if (_checks === null) {
+    show("checks-table", false);
+    list.innerHTML = `<li>${esc(t("checks.unavailable"))}</li>`;
+    return;
+  }
+  const entry = _checks.ccnl[r.ccnl_id];
+  const scenarios = entry ? entry.scenarios : [];
+  rows.innerHTML = scenarios.map(s =>
+    `<tr><td>${esc(t("checks.scenario", {
+      scenario: t(`checks.scenario.${s.scenario}`), level: s.level, period: s.period, provider: s.provider,
+    }))}</td><td>${esc(totalNames(s.matched))}</td>` +
+    `<td>${esc(totalNames(s.explained))}</td><td>${esc(totalNames(s.not_compared))}</td></tr>`,
+  ).join("");
+  show("checks-table", scenarios.length > 0);
+  const uncovered = entry ? entry.uncovered : _checks.totals;
+  const lines = entry
+    ? [t("checks.covered", { totals: totalNames(entry.covered) }),
+       t("checks.uncovered", { totals: totalNames(uncovered) })]
+    : [t("checks.none")];
+  if (uncovered.includes("employer_cost")) lines.push(t("checks.employer_cost"));
+  list.innerHTML = lines.map(l => `<li>${esc(l)}</li>`).join("");
+}
+
+async function loadChecks() {
+  try {
+    const resp = await fetch("./validation.json?build=WHEEL_BUILD");
+    if (resp.ok) _checks = await resp.json();
+  } catch (e) {
+    console.warn("validation.json load failed:", e);
+  }
 }
 
 function renderMonths(r) {
@@ -865,6 +910,7 @@ async function main() {
     wireForm();
     initCompare();
     renderExamples();
+    await loadChecks();
     document.getElementById("btn-hero").disabled = false;
     setProgress(100, "loading.ready");
     setTimeout(() => document.getElementById("loading").classList.add("hidden"), 300);

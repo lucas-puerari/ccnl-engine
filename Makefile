@@ -85,7 +85,7 @@ demo:
 	mkdir -p $(SITE)/wheels/local $(SITE)/i18n
 	sed "s/WHEEL_VERSION/$$(uv version --short)/g" demo/index.html > $(SITE)/index.html
 	sed -e "s/WHEEL_VERSION/$$(uv version --short)/g" -e "s/WHEEL_BUILD/local/g" demo/ui.js > $(SITE)/ui.js
-	cp demo/app.py demo/style.css $(SITE)/
+	cp demo/app.py demo/style.css demo/validation.json $(SITE)/
 	cp $(PACKAGES)/*.whl $(SITE)/wheels/local/
 	cp demo/localization/*.json $(SITE)/i18n/
 	python3 -m http.server 8080 --directory $(SITE) --bind 127.0.0.1

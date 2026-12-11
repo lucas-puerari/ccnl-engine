@@ -268,6 +268,23 @@
           <div class="trace-body" id="trace-body"></div>
         </details>
 
+        <details class="collapsible-section" id="checks-section">
+          <summary><span class="card-title" data-i18n="checks.title">Confronti indipendenti</span></summary>
+          <div class="sources-body">
+            <p class="section-note" data-i18n="checks.note">Totali confrontati con un programma paghe indipendente sugli stessi dati di prova. Un confronto vale solo per lo scenario documentato.</p>
+            <table class="breakdown-table tech-table" id="checks-table" hidden>
+              <thead><tr>
+                <th data-i18n="checks.col.scenario">Scenario</th>
+                <th data-i18n="checks.col.matched">Verificati</th>
+                <th data-i18n="checks.col.explained">Differenza spiegata</th>
+                <th data-i18n="checks.col.not_compared">Non confrontati</th>
+              </tr></thead>
+              <tbody id="checks-rows"></tbody>
+            </table>
+            <ul class="reliability-list" id="checks-summary"></ul>
+          </div>
+        </details>
+
         <details class="collapsible-section" id="sources-section">
           <summary><span class="card-title" data-i18n="sources.title">Fonti</span></summary>
           <div class="sources-body">

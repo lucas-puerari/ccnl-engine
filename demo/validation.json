@@ -1,0 +1,194 @@
+{
+  "totals": [
+    "base_salary",
+    "gross",
+    "employee_contributions",
+    "employer_contributions",
+    "tax",
+    "net",
+    "tfr",
+    "employer_cost"
+  ],
+  "ccnl": {
+    "commercio-confcommercio": {
+      "scenarios": [
+        {
+          "scenario": "ordinary_month",
+          "level": "4",
+          "period": "2026-03",
+          "provider": "PagheOpen 02.80.34",
+          "matched": [
+            "gross",
+            "tfr"
+          ],
+          "explained": [],
+          "not_compared": [
+            "base_salary",
+            "employee_contributions",
+            "employer_contributions",
+            "tax",
+            "net",
+            "employer_cost"
+          ]
+        }
+      ],
+      "covered": [
+        "base_salary",
+        "gross",
+        "tfr"
+      ],
+      "uncovered": [
+        "employee_contributions",
+        "employer_contributions",
+        "tax",
+        "net",
+        "employer_cost"
+      ]
+    },
+    "edilizia-ance-impiegati": {
+      "scenarios": [],
+      "covered": [
+        "base_salary"
+      ],
+      "uncovered": [
+        "gross",
+        "employee_contributions",
+        "employer_contributions",
+        "tax",
+        "net",
+        "tfr",
+        "employer_cost"
+      ]
+    },
+    "funzioni-locali-aran": {
+      "scenarios": [],
+      "covered": [
+        "base_salary"
+      ],
+      "uncovered": [
+        "gross",
+        "employee_contributions",
+        "employer_contributions",
+        "tax",
+        "net",
+        "tfr",
+        "employer_cost"
+      ]
+    },
+    "industria-turistica-federturismo": {
+      "scenarios": [],
+      "covered": [
+        "base_salary"
+      ],
+      "uncovered": [
+        "gross",
+        "employee_contributions",
+        "employer_contributions",
+        "tax",
+        "net",
+        "tfr",
+        "employer_cost"
+      ]
+    },
+    "metalmeccanico-federmeccanica": {
+      "scenarios": [
+        {
+          "scenario": "ordinary_month",
+          "level": "C3",
+          "period": "2026-03",
+          "provider": "PagheOpen 02.80.34",
+          "matched": [
+            "base_salary",
+            "gross",
+            "employee_contributions",
+            "tax",
+            "net",
+            "tfr"
+          ],
+          "explained": [],
+          "not_compared": [
+            "employer_contributions",
+            "employer_cost"
+          ]
+        },
+        {
+          "scenario": "termination",
+          "level": "C3",
+          "period": "2026-04",
+          "provider": "PagheOpen 02.80.34",
+          "matched": [
+            "base_salary"
+          ],
+          "explained": [
+            "gross",
+            "employee_contributions",
+            "tax",
+            "net",
+            "tfr"
+          ],
+          "not_compared": [
+            "employer_contributions",
+            "employer_cost"
+          ]
+        }
+      ],
+      "covered": [
+        "base_salary",
+        "gross",
+        "employee_contributions",
+        "tax",
+        "net",
+        "tfr"
+      ],
+      "uncovered": [
+        "employer_contributions",
+        "employer_cost"
+      ]
+    },
+    "pubblici-esercizi-fipe-angem-ristorazione-collettiva": {
+      "scenarios": [],
+      "covered": [
+        "base_salary"
+      ],
+      "uncovered": [
+        "gross",
+        "employee_contributions",
+        "employer_contributions",
+        "tax",
+        "net",
+        "tfr",
+        "employer_cost"
+      ]
+    },
+    "pubblici-esercizi-fipe-angem": {
+      "scenarios": [],
+      "covered": [
+        "base_salary"
+      ],
+      "uncovered": [
+        "gross",
+        "employee_contributions",
+        "employer_contributions",
+        "tax",
+        "net",
+        "tfr",
+        "employer_cost"
+      ]
+    },
+    "turismo-federalberghi": {
+      "scenarios": [],
+      "covered": [
+        "base_salary"
+      ],
+      "uncovered": [
+        "gross",
+        "employee_contributions",
+        "employer_contributions",
+        "tax",
+        "net",
+        "tfr",
+        "employer_cost"
+      ]
+    }
+  }
+}

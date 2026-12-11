@@ -18,6 +18,8 @@ import pytest
 
 from ccnl_engine.catalog import RulesetReadiness, VerificationStatus
 from ccnl_engine.provenance.source.models import SourceKind
+from scripts.provenance.reference_case.check import AXES
+from scripts.provenance.validation_packet.check import SCENARIOS
 
 if TYPE_CHECKING:
     import types
@@ -114,6 +116,8 @@ def _dynamic_keys() -> set[str]:
             for c in ("base_salary", "seniority", "allowance", "gross")
         ),
         *(f"reliability.omission.{topic}" for topic in topics),
+        *(f"checks.scenario.{scenario}" for scenario in SCENARIOS),
+        *(f"checks.total.{total}" for total in AXES),
     }
 
 
@@ -137,6 +141,22 @@ def test_no_untranslated_label_in_the_script() -> None:
     assert "FEATURE_LABELS" not in _JS
     assert "Simulation only" not in _JS
     assert not re.search(r'textContent = "[A-Za-z]', _JS)
+
+
+def test_the_independent_comparisons_reach_the_page() -> None:
+    """The demo reads demo/validation.json, which every build publishes."""
+    view = json.loads((_DEMO / "validation.json").read_text(encoding="utf-8"))
+    pages = (_DEMO.parent / ".github" / "workflows" / "pages.yml").read_text(
+        encoding="utf-8"
+    )
+
+    assert 'fetch("./validation.json' in _JS
+    assert "renderChecks(r);" in _JS
+    assert "demo/validation.json" in pages
+    assert set(view["totals"]) == set(AXES)
+    assert {
+        s["scenario"] for c in view["ccnl"].values() for s in c["scenarios"]
+    } <= set(SCENARIOS)
 
 
 @pytest.fixture(scope="module")
