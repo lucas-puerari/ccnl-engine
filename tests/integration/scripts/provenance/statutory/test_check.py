@@ -1,4 +1,4 @@
-"""The statutory gate fails from 1 December on the next year's assumed data."""
+"""The statutory gate fails on assumed data of the year in force or the next."""
 
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ from scripts.provenance.statutory import check
 from scripts.provenance.statutory.check import DATASETS, gaps, main
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
     from pathlib import Path
 
 
@@ -42,10 +43,23 @@ def test_a_sourced_year_has_no_gap(tmp_path: Path) -> None:
     assert gaps(2027, (), tmp_path) == []
 
 
+def _gaps_of(*years: int) -> Callable[[int], list[str]]:
+    return lambda year: [f"sector: no file for {year}"] if year in years else []
+
+
 def test_the_gate_waits_for_december() -> None:
-    """In November nothing fails; on 1 December the gaps of next year do."""
-    with patch.object(check, "gaps", return_value=["sector: no file for 2027"]):
+    """In November the next year's gaps pass; on 1 December they fail."""
+    with patch.object(check, "gaps", side_effect=_gaps_of(2027)):
         assert main(["--today", "2026-11-30"]) == 0
         assert main(["--today", "2026-12-01"]) == 1
     with patch.object(check, "gaps", return_value=[]):
         assert main(["--today", "2026-12-15"]) == 0
+
+
+def test_the_gate_still_fails_after_new_year() -> None:
+    """On 4 January 2027 the open gaps of 2027, now in force, still fail it."""
+    with patch.object(check, "gaps", side_effect=_gaps_of(2027)):
+        assert main(["--today", "2027-01-04"]) == 1
+        assert main(["--today", "2027-06-30"]) == 1
+    with patch.object(check, "gaps", side_effect=_gaps_of(2028)):
+        assert main(["--today", "2027-01-04"]) == 0

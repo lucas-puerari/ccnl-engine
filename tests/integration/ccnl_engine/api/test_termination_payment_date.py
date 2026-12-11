@@ -8,7 +8,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollEngine, TaxYearPlan
+from ccnl_engine import CompetenceYearResult, PayrollEngine, TaxYearPlan
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.inputs import EmploymentPeriod, PeriodState
 from ccnl_engine.variable_pay.inputs import BonusEvent
@@ -118,3 +118,43 @@ def test_facts_of_an_extra_month_paid_before_the_termination_are_kept() -> None:
         if r.run is not None and r.run.run_id == "2026-06-fourteenth"
     )
     assert any(item.amount == Decimal("100.00") for item in fourteenth.pay_items)
+
+
+def test_a_fourteenth_deferred_past_the_termination_keeps_its_ratei() -> None:
+    """Ending on 15 July, the June fourteenth moved to 20 July is not lost.
+
+    The run paid after the termination is dropped, so the July payslip
+    liquidates both the closed window (six twelfths, 891.88) and the
+    twelfth of the new one (148.65): the gross of the year is unchanged.
+    """
+    engine = PayrollEngine.bundled()
+    employment = commercio_l4(EmploymentPeriod(date(2026, 1, 1), date(2026, 7, 15)))
+    ordinary = engine.calculate_competence_year(year(employment))
+    deferred = engine.calculate_competence_year(
+        year(employment, payment_dates={"2026-06-fourteenth": date(2026, 7, 20)})
+    )
+
+    def gross(result: CompetenceYearResult) -> Decimal:
+        return sum((r.period_gross for r in result.period_results), Decimal(0))
+
+    july = next(
+        r
+        for r in deferred.period_results
+        if r.run is not None and r.run.run_id == "2026-07-regular"
+    )
+    fourteenths = sorted(
+        (i.quantity, i.amount)
+        for i in july.pay_items
+        if i.kind == "extra_month_earning" and i.month_number == 14
+    )
+    ids = sorted(i.item_id for i in july.pay_items if i.kind == "extra_month_earning")
+    assert ids == [
+        "extra_month_fourteenth_2026-06_2026-07-regular",
+        "extra_month_fourteenth_2026-07-regular",
+        "extra_month_thirteenth_2026-07-regular",
+    ]
+    assert gross(deferred) == gross(ordinary) == Decimal("14737.20")
+    assert fourteenths == [
+        (Decimal(1) / 12, Decimal("148.65")),
+        (Decimal(6) / 12, Decimal("891.88")),
+    ]
