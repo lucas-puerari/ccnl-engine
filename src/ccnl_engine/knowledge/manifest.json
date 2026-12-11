@@ -1938,7 +1938,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/scuole-private-agidae",
       "ruleset_version": "2026.2",
-      "source_hash": "5fb9b293287052fd7989b8c4d835895d901e2484eadc65b01f55610936181a76",
+      "source_hash": "e14017ada60148de1db042c20572e9e7e2f1786d5500a4833e7019079a7ff849",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/scuole-private-agidae.json.gz"

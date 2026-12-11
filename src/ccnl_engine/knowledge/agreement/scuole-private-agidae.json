@@ -120,10 +120,8 @@
         "text": "HOURLY RATE — TEACHING STAFF: hourly_divisor=164 (38h/week) applies to ATA/non-teaching staff. L4 docenti (scuola infanzia/primaria) have 24h/week; L5 docenti (scuola secondaria) have 18–22h/week; L6 (presidi) differ. The engine derives no hourly base for this CCNL (no verified hourly base provenance): overtime and absences take the caller's hourly rate, so the single divisor reaches no amount; it must be split by profile before the hourly base is verified. Base monthly salary and all annual financial figures (gross, net, INPS, TFR, IRPEF) are unaffected. (review of 2026-10-30)"
       },
       {
-        "kind": "simplification",
-        "text": "APPRENTICESHIP (Layer 2): not modelled. Art. 25 of the signed 2024 agreement (PDF p. 17) incorporates Annex 4, but the available signed 56-page PDF does not reproduce that annex and does not state its duration or pay schedule. Annex 4 of the publicly available 2021-2023 CCNL (PDF pp. 96-97) specifies Area Prima ATA only, 24 months for level I and 36 months for levels II-IV, with 90% of tabular pay in the first year and 100% from month 13. Whether those exact terms remain in force in the 2024 Annex 4 is unverified; obtain its signed text before encoding a 2026 apprenticeship rate. The 2024 classification (PDF pp. 25-27) places L1 exclusively in Area Prima ATA; L2 and L3 occur in both Area Prima ATA and Area Seconda education/support, L4 includes ATA and teaching posts, and L5 also spans ATA and teaching. For these shared level codes the worker's post Area is required to identify eligibility; level alone must not admit them. L6 is not among the Annex 4 destinations. Until the current schedule and eligibility are established, apprenticeship calculations remain out of scope. Part-time and fixed-term (NASpI surcharge) use generic engine rules. Sources: signed 2024 CCNL https://www.agidae.it/wp-content/uploads/2024/07/2024-CCNL_Scuola_2024_2027_Firmato.pdf (sha256 f16a8e86e3195aa48878ec280de975c8c3dbd0067c52f379ab28fcccf722bc7a); preceding complete CCNL https://www.agidae.it/wp-content/uploads/2022/02/CCNL-SCUOLA-2021-2023.pdf (sha256 d0428e25efde1d1cb30e3afae683a15afa9da17c964dbb0f9f71b7bf1ce16da4).",
-        "capability": "base_salary",
-        "monetary_impact": "no"
+        "kind": "info",
+        "text": "APPRENTICESHIP (Layer 2): the 2018 agreement incorporated as Annex 4 in the CNEL 2024 testo definitivo (PDF pp. 73-75) restricts professional apprenticeships to Area Prima ATA. L1 is exclusively Area Prima ATA and has a default 24-month percentage track; L2-L4 include other posts and have a 36-month track only when Apprentice.track='area_prima_ata_36' confirms the post is Area Prima ATA. Without that named track L2-L4 are out of scope, as are L5-L6 (not listed among the Annex 4 destinations). Months 0-11 pay 90% and months 12 onward pay 100% of the destination level's tabellare (Annex 4 §8(1)-(2), p. 74; §13(1), p. 75). The maximum durations are contractual; the caller must supply elapsed apprenticeship months and the eligible post. Source: CNEL agreement 196245 https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/196245 (base64-decoded model.fileContent; sha256 ed5ddf286be20cec3dda922a7b1cbb5d4191027e846ce4459a452e65644e344c)."
       },
       {
         "kind": "info",
@@ -333,7 +331,7 @@
         "reviewer": "claude-opus-5-5",
         "reviewer_kind": "ai",
         "independence": "same_process",
-        "scope": "Apprenticeship source availability and destination-area classification, checked directly on page images of both agreements.",
+        "scope": "Apprenticeship source availability and destination-area classification, checked directly on page images of both agreements; superseded by the CNEL testo definitivo annex review below.",
         "outcome": "confirmed",
         "sources": [
           {
@@ -346,10 +344,33 @@
           }
         ],
         "findings": [
-          "The 2024 signed PDF refers to Annex 4 in Art. 25 but omits its economic text; the old Annex 4 is publicly available, so the former inaccessible-annex claim was incorrect. No apprenticeship rates were added without a verified current schedule.",
+          "The 56-page signed 2024 PDF refers to Annex 4 in Art. 25 but omits its economic text; the CNEL 84-page testo definitivo incorporates the 2018 agreement as Annex 4, verified and encoded in the subsequent review.",
           "Only L1 is exclusively Area Prima ATA; L2-L5 have posts in other areas, requiring the post Area for eligibility."
         ],
         "checked": [
+          "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-11-ai-agidae-cnel-annex",
+        "date": "2026-12-11",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Annex 4 of the CNEL 2024 testo definitivo: 2018 agreement, scope, durations and tabular pay read directly from PDF pages 73-75 after checking its SHA-256.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/196245",
+            "sha256": "ed5ddf286be20cec3dda922a7b1cbb5d4191027e846ce4459a452e65644e344c"
+          }
+        ],
+        "findings": [
+          "The 2018 agreement is included as Annex 4 of the 2024 CNEL archive copy: L1 has 24 months and L2-L4 36 months, at 90% in the first year and 100% from month 13.",
+          "Only Area Prima ATA posts qualify; L2-L4 require the named track to prevent teaching posts being paid as apprentices. L5-L6 have no track."
+        ],
+        "checked": [
+          "apprenticeship",
           "coverage.notes"
         ]
       }
@@ -1584,6 +1605,102 @@
       }
     }
   ],
+  "apprenticeship": [
+    {
+      "type": "percentage",
+      "name": "area_prima_ata_l1",
+      "destination_levels": [
+        "L1"
+      ],
+      "maximum_months": 24,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "percentage": "0.90"
+        },
+        {
+          "months_from": 12,
+          "months_until": null,
+          "percentage": "1.00"
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-t241-196245-testo-definitivo",
+            "title": "CNEL T241, 2024 testo definitivo with Annex 4 (2018 agreement)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/196245",
+            "sha256": "ed5ddf286be20cec3dda922a7b1cbb5d4191027e846ce4459a452e65644e344c"
+          },
+          "page": "74-75",
+          "section": "Annex 4, §8(1)-(2) and §13(1)",
+          "quote": "Il contratto di apprendistato professionalizzante si applica esclusivamente al personale dell'Area Prima del personale amministrativo, tecnico e ausiliario di cui all'art. 39 del CCNL AGIDAE. | livello primo: 24 mesi; | primo anno: 90% della retribuzione tabellare di cui all’art. 29 del presente CCNL; | dal 13° mese: 100% della retribuzione tabellare di cui all’art. 29 del presente CCNL."
+        },
+        "transformation": "L1 is exclusively Area Prima ATA. Its 24-month track pays 90% of destination tabular pay for months 0-11 and 100% from month 12 (contractual maximum 24 months); both periods are supported by §13(1), PDF p. 75, with duration and eligible area in §8(1)-(2), PDF p. 74.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-11T20:03:22Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-11T20:03:22Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-ai-agidae-cnel-annex"
+        }
+      }
+    },
+    {
+      "type": "percentage",
+      "name": "area_prima_ata_36",
+      "destination_levels": [
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "named_only": true,
+      "description": "Only Area Prima ATA posts; the caller confirms the eligible post by naming this track on Apprentice.track.",
+      "maximum_months": 36,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "percentage": "0.90"
+        },
+        {
+          "months_from": 12,
+          "months_until": null,
+          "percentage": "1.00"
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-t241-196245-testo-definitivo",
+            "title": "CNEL T241, 2024 testo definitivo with Annex 4 (2018 agreement)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/196245",
+            "sha256": "ed5ddf286be20cec3dda922a7b1cbb5d4191027e846ce4459a452e65644e344c"
+          },
+          "page": "74-75",
+          "section": "Annex 4, §8(1)-(2) and §13(1)",
+          "quote": "Il contratto di apprendistato professionalizzante si applica esclusivamente al personale dell'Area Prima del personale amministrativo, tecnico e ausiliario di cui all'art. 39 del CCNL AGIDAE. | livelli secondo, terzo e quarto: 36 mesi. | primo anno: 90% della retribuzione tabellare di cui all’art. 29 del presente CCNL; | dal 13° mese: 100% della retribuzione tabellare di cui all’art. 29 del presente CCNL."
+        },
+        "transformation": "L2-L4 contain both eligible and ineligible posts: Apprentice.track must name area_prima_ata_36 to confirm an Area Prima ATA post. Their 36-month track pays 90% of destination tabular pay for months 0-11 and 100% from month 12 (contractual maximum 36 months); both periods are supported by §13(1), PDF p. 75, with duration and eligible area in §8(1)-(2), PDF p. 74.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-11T20:03:22Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-11T20:03:22Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-ai-agidae-cnel-annex"
+        }
+      }
+    }
+  ],
   "ruleset": {
     "id": "ccnl/scuole-private-agidae",
     "version": "2026.2",
@@ -1591,7 +1708,7 @@
     "effective_until": null,
     "source": "https://www.terrazzini.it/wp-content/uploads/14bis-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "5fb9b293287052fd7989b8c4d835895d901e2484eadc65b01f55610936181a76",
+    "source_hash": "e14017ada60148de1db042c20572e9e7e2f1786d5500a4833e7019079a7ff849",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
