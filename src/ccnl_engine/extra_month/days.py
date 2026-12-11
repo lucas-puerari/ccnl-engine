@@ -2,9 +2,27 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from datetime import date, timedelta
 
-__all__ = ["absence_days", "week_days"]
+__all__ = ["PlanAccrualDays", "absence_days", "week_days"]
+
+
+@dataclass(frozen=True, slots=True)
+class PlanAccrualDays:
+    """The days of a competence year plan whose events bear on the ratei.
+
+    A run computed on its own sees only its own events; in a year plan an
+    accrual counted on a later run (a window paid in July) must also see
+    the absences the plan states on the earlier runs.
+
+    Attributes:
+        non_accruing: Days of the plan that accrue no ratei.
+        unknown: Days of the plan whose effect on the ratei is not known.
+    """
+
+    non_accruing: frozenset[date]
+    unknown: frozenset[date]
 
 
 def absence_days(first: date, last: date) -> frozenset[date]:

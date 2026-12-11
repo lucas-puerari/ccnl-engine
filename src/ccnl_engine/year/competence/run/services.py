@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.calendar.schedule.models import PayrollSchedule
 from ccnl_engine.employment.change.services import rateo_scale
 from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.extra_month.days import PlanAccrualDays
 from ccnl_engine.extra_month.leave_share import (
     LeaveShare,
     leave_share,
@@ -196,7 +197,7 @@ def run_request(
     """
     period = plan.employment.employment_period
     extra_sched = year_plan.extra_months.get((run.run_kind, run.month))
-    employment = plan.employment_for(run)
+    employment = plan.employment_for(run, payment.payment_date)
     period_input = PeriodInput(
         run=run,
         payment_date=payment.payment_date,
@@ -269,6 +270,9 @@ def run_request(
             scaled(extra_sched, plan.year) if extra_sched is not None else None
         ),
         extra_month_settlements=settlements,
+        plan_accrual_days=PlanAccrualDays(
+            year_plan.non_accruing, year_plan.unknown_accrual
+        ),
         withholding_schedule=withholding_schedule,
         uncovered_runs=uncovered,
     )

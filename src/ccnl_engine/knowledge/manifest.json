@@ -405,7 +405,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/ceramica-industria-confindustria",
       "ruleset_version": "2026.2",
-      "source_hash": "9e0871771ccb791bf9be460f8402f1d9c849bced3d7adcf459a1ca5e9073acd6",
+      "source_hash": "a538d55bb0341dbea3f1dff8d937fedcb8b5c617e7f91d84d6ff9e8b06cf85dd",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/ceramica-industria-confindustria.json.gz"
@@ -422,7 +422,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/ceramica-sanitaria-stoviglieria-confindustria",
       "ruleset_version": "2026.2",
-      "source_hash": "8b17b60b9dfb77f2149dd0ca1cdbb300c4bbee9bd973a208a50f26a897fc8bdd",
+      "source_hash": "83fbb3e47b219de21436c0367226ead4b5aee1891d776e264d0b7eea903310a3",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/ceramica-sanitaria-stoviglieria-confindustria.json.gz"
@@ -1309,7 +1309,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavoro-domestico-convivente-orario-ridotto",
       "ruleset_version": "2026.3",
-      "source_hash": "1c53b071045400ce1b8f117471044106d128ee360eda14f78bad3271f64dfcb1",
+      "source_hash": "2c7e5d1031b94141085737ee7108fa604d5eb76df6f3f86d42054b7360b6fc94",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/lavoro-domestico-convivente-orario-ridotto.json.gz"
@@ -1326,7 +1326,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavoro-domestico-convivente",
       "ruleset_version": "2026.3",
-      "source_hash": "6a0a7754ac9c3a95fa95a5a67409e66255de9eadc5d99b1d95cb651503c90bca",
+      "source_hash": "cafb97ebb316e51ed253eff9384c6242c808d07ba2ae63a8d589213797a9b3c4",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/lavoro-domestico-convivente.json.gz"
@@ -1343,7 +1343,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavoro-domestico-non-convivente",
       "ruleset_version": "2026.3",
-      "source_hash": "be658395b90585773b3ef8a59664248f259494c347627b871a6795960e34162a",
+      "source_hash": "dc0c8e351da62aeb5bc9ccc037050c2fc22a6678505573b34306be634d8cd89a",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/lavoro-domestico-non-convivente.json.gz"
