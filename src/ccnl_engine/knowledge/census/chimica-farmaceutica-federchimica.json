@@ -1,5 +1,38 @@
 {
   "schema_version": 1,
   "ccnl_id": "chimica-farmaceutica-federchimica",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "lubrificanti_fourteenth_month",
+      "institute": "base_salary",
+      "variant": "all",
+      "discriminant": "applies_when.trigger = run",
+      "rule": "LUBRIFICANTI/GPL FOURTEENTH MONTH (2006 text, art. 52): 'alla fine del mese di giugno una quattordicesima mensilità', accrued from 1 July to 30 June. Only the 13th month is presently implemented for the bundle. A fourteenth-month run for this subsector is blocked until sector-specific additional months can be modelled.",
+      "calculation": "ccnl/chimica-farmaceutica-federchimica:coverage.notes",
+      "state": "absent",
+      "remediation": "Implement the fourteenth month for Lubrificanti/GPL only, then verify its source and payment date.",
+      "origin": "seeded",
+      "links": {
+        "limitations": [
+          "chimica-farmaceutica-federchimica/lubrificanti_fourteenth_month"
+        ]
+      }
+    },
+    {
+      "id": "other_sector_tables",
+      "institute": "base_salary",
+      "variant": "all",
+      "discriminant": "applies_when.trigger = outside_input",
+      "rule": "OTHER SECTORS: published Federchimica TEM tables for Fibre (p. 1), Abrasivi (p. 2), Lubrificanti e GPL (p. 2): July 2024 available/acquired/validated; July 2025 available/acquired/validated; December 2025 available/acquired/validated; July 2026 available/acquired/validated. Fibre keeps its July 2024 historical row. Abrasivi has its own C3, no A2/A3/E4. Lubrificanti/GPL has Q1, Q2, A-I and no IPO. Ceramica remains without a sourced table. For Fibre the chimica EDR, apprenticeship minimo and elemento perequativo remain as previously modelled. Abrasivi hourly divisor 173 (2006 text) and Lubrificanti/GPL quattordicesima are NOT modelled; these sector-specific rules require further implementation and verification.",
+      "calculation": "ccnl/chimica-farmaceutica-federchimica:coverage.notes",
+      "state": "absent",
+      "remediation": "Source Ceramica and model the Abrasivi hourly divisor 173; review other sector-specific allowances and apprenticeship rules.",
+      "origin": "seeded",
+      "links": {
+        "limitations": [
+          "chimica-farmaceutica-federchimica/other_sector_tables"
+        ]
+      }
+    }
+  ]
 }
