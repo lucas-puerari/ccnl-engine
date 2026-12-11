@@ -125,7 +125,7 @@ def settle_extra_months(
     entries: list[LedgerEntry] = []
     for accrual, scaled in due:
         gross = _gross(scaled)
-        item_id = f"extra_month_{accrual.kind.value}_{run_id}"
+        item_id = _item_id(accrual, run_id, due)
         items.append(
             ExtraMonthEarning(
                 item_id=item_id,
@@ -160,6 +160,25 @@ def settle_extra_months(
         tfr_base=total - excluded if treatment.tfr else _ZERO,
         irpef_base=total if treatment.irpef else _ZERO,
     )
+
+
+def _item_id(
+    accrual: ExtraMonthAccrual,
+    run_id: str,
+    due: list[tuple[ExtraMonthAccrual, MonthlyPayChain]],
+) -> str:
+    """Return the item id of the ratei of ``accrual`` settled on ``run_id``.
+
+    Returns:
+        ``extra_month_<kind>_<run>``; a window closed before a later window
+        of its kind settled on the same run adds the month its window ends.
+    """
+    later = any(
+        a.kind is accrual.kind and a.window.end > accrual.window.end for a, _ in due
+    )
+    if later:
+        return f"extra_month_{accrual.kind.value}_{accrual.window.end:%Y-%m}_{run_id}"
+    return f"extra_month_{accrual.kind.value}_{run_id}"
 
 
 def _scaled(chain: MonthlyPayChain, accrual: ExtraMonthAccrual) -> MonthlyPayChain:
