@@ -60,7 +60,7 @@ def upcoming_adjustments(ctx: RunContext) -> tuple[Decimal, Decimal]:
     increment = _ZERO
     renewal = renewal_minimum(ctx)
     if renewal is not None and renewal.decision.reason_code == INCREMENT_TAXED:
-        taxed = renewal.decision.inputs.get("increment")
-        if isinstance(taxed, Decimal) and ctx.chain.base > 0:
-            increment = taxed * ctx.regular_chain.base / ctx.chain.base
+        # A taxed decision carries the measured increment of a positive minimo.
+        taxed = Decimal(str(renewal.decision.inputs["increment"]))
+        increment = taxed * ctx.regular_chain.base / ctx.chain.base
     return money(months * elements), money(months * increment)
