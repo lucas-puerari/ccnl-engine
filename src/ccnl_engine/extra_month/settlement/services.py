@@ -89,12 +89,15 @@ def settle_extra_months(
     fourteenth_offset: FourteenthPriorExtraOffset | None = None,
     employment: EmploymentPeriod | None = None,
     prior_extra_month_amount: Decimal | None = None,
+    *,
+    chains: tuple[MonthlyPayChain, ...] = (),
 ) -> ExtraMonthSettlement:
     """Pay the ratei of ``settlements`` on this run.
 
-    Each extra month pays ``chain`` restricted to the allowances of that
-    extra month, every component scaled by the accrued fraction and rounded
-    to cents.  A settlement with no qualifying month pays nothing.
+    Each extra month pays ``chain``, or its own entry of ``chains`` when
+    given (one per settlement), restricted to the allowances of that extra
+    month, every component scaled by the accrued fraction and rounded to
+    cents.  A settlement with no qualifying month pays nothing.
 
     Returns:
         The earnings, their ledger entries and the bases they enter.
@@ -103,7 +106,7 @@ def settle_extra_months(
         (
             accrual,
             offset_fourteenth(
-                _scaled(chain, accrual),
+                _scaled(chains[i] if chains else chain, accrual),
                 (
                     fourteenth_offset
                     if accrual.kind is ExtraMonthKind.FOURTEENTH
@@ -114,7 +117,7 @@ def settle_extra_months(
                 accrual.fraction,
             ),
         )
-        for accrual in settlements
+        for i, accrual in enumerate(settlements)
         if accrual.accrued > 0
     ]
     if not due:
