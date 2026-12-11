@@ -151,7 +151,7 @@ def _band(
         )
     months = terms.seniority.months_at(event.received_on)
     band = terms.rules.band(
-        terms.level, TerminationCause.DISMISSAL, months, terms.category
+        terms.level, TerminationCause.DISMISSAL, months, terms.category, terms.hired_on
     )
     if band is None:
         return _issue(

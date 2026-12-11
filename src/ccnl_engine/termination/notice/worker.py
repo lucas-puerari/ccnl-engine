@@ -48,7 +48,13 @@ def resignation_unworked_days(
     if rules is None or seniority is None:
         return None
     months = seniority.months_at(event.received_on)
-    band = rules.band(terms.level, TerminationCause.RESIGNATION, months, terms.category)
+    band = rules.band(
+        terms.level,
+        TerminationCause.RESIGNATION,
+        months,
+        terms.category,
+        terms.hired_on,
+    )
     if band is None:
         return None
     period = notice_period(band, event.received_on, band.starts or rules.starts)
