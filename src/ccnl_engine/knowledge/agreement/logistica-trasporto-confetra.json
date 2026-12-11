@@ -214,6 +214,10 @@
       {
         "kind": "info",
         "text": "TRASFERTA (art. 62, pp. 86-87; art. 79, p. 96): a non-travelling worker on a mission is refunded its costs (c. 1) and paid no allowance; the staff sent beside the travelling staff on an extra-urban service (Employment.roles affiancato_viaggiante) has the bands of c. 3 for more than 6 hours away. An employer of the Sezione seconda (EmployerProfile.legacy_section_applicable true) pays every worker on a mission 50% of the daily retribuzione di fatto (1/26) past 12 hours (art. 79); its event states the TFR rule, which art. 79 does not set."
+      },
+      {
+        "kind": "info",
+        "text": "TERZO ELEMENTO (art. 61, p. 86 of the consolidated text of 25 September 2025, sha256 99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24): a further element (EUR 17.52 at the 3rd level) is due only to workers with seniority up to 30 September 1981. A rare historical case, not modelled on the levels: the caller states it as an individual element (general criterion: rare cases through existing inputs)."
       }
     ]
   },
@@ -3037,7 +3041,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "0694fd06397fa83760b147df0256b85e6ae8ab94245e03e0e2765d19b67c35a9",
+    "source_hash": "ac5f7d61bc5aabf2e39ac346258114d3235699ab2fe18fa0d69210275ef21dc8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
