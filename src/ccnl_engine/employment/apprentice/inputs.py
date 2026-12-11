@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from datetime import date
 from decimal import Decimal
 from enum import StrEnum
 from typing import Literal
@@ -10,6 +11,7 @@ from typing import Literal
 from ccnl_engine.validators import (
     parse_enum,
     require_bool,
+    require_date,
     require_decimal,
     require_instance,
     require_int,
@@ -101,6 +103,12 @@ class Apprentice:
             for a CCNL that pays by the half of the programme or by its
             length, or whose printed term the contract shortens; ``None``
             when not stated.
+        training_ends_on: Last date of training communicated by the employer,
+            including any suspension extensions; ``None`` when not stated.
+        suspension_days: Length of each continuous sickness, injury or other
+            qualifying suspension. An empty tuple explicitly states none;
+            ``None`` means unknown. A CCNL with a threshold extends the end
+            by the whole length of each event above that threshold.
         hours: Hours of the month by kind, for a first- or third-level
             apprentice; on an extra-month run, the hours of the period the
             ratei accrue over.  ``None`` when not stated.
@@ -136,6 +144,11 @@ class Apprentice:
             classifies the apprentice at, for a CCNL that leaves it to the
             contract within a limit (Gomma Plastica art. 2 c. 8: at most
             two); ``None`` when not stated.
+        months_as_of: Day whose month ``months_elapsed`` is counted at; each
+            later competence month adds one
+            (:func:`~ccnl_engine.employment.apprentice.rules.on_month`).
+            ``None``: a single run counts ``months_elapsed`` as stated, a
+            year plan at its first month.
 
     Raises:
         InvalidInputError: When a field has the wrong type or range.
@@ -146,6 +159,8 @@ class Apprentice:
     programme: ApprenticeshipProgramme = ApprenticeshipProgramme.PROFESSIONALISING
     school_year: int | None = None
     programme_months: int | None = None
+    training_ends_on: date | None = None
+    suspension_days: tuple[int, ...] | None = None
     hours: DualHours | None = None
     ratei_hours: DualHours | None = None
     failed_title_extension_start_month: int | None = None
@@ -154,6 +169,7 @@ class Apprentice:
     objective_one_area: bool | None = None
     prior_rate: Decimal | None = None
     levels_below: int | None = None
+    months_as_of: date | None = None
     type: Literal["apprentice"] = field(default="apprentice", init=False)
 
     def __post_init__(self) -> None:  # noqa: D105
@@ -162,6 +178,12 @@ class Apprentice:
             "Apprentice.months_elapsed",
             feature=_CONTRACT_FEATURE,
             minimum=0,
+        )
+        require_date(
+            self.months_as_of,
+            "Apprentice.months_as_of",
+            feature=_CONTRACT_FEATURE,
+            optional=True,
         )
         require_str(
             self.track,
@@ -188,6 +210,27 @@ class Apprentice:
                 minimum=1,
                 optional=True,
             )
+        require_instance(
+            self.training_ends_on,
+            date,
+            "Apprentice.training_ends_on",
+            feature=_CONTRACT_FEATURE,
+            optional=True,
+        )
+        if self.suspension_days is not None:
+            require_instance(
+                self.suspension_days,
+                tuple,
+                "Apprentice.suspension_days",
+                feature=_CONTRACT_FEATURE,
+            )
+            for days in self.suspension_days:
+                require_int(
+                    days,
+                    "Apprentice.suspension_days",
+                    feature=_CONTRACT_FEATURE,
+                    minimum=1,
+                )
         require_int(
             self.levels_below,
             "Apprentice.levels_below",

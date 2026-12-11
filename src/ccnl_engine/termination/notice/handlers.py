@@ -36,6 +36,10 @@ from ccnl_engine.pay_item.services import (
 )
 from ccnl_engine.termination.notice.inputs import employer_owes
 from ccnl_engine.termination.notice.rules import notice_period
+from ccnl_engine.termination.notice.worker import (
+    in_probation,
+    resignation_unworked_days,
+)
 
 if TYPE_CHECKING:
     from datetime import date
@@ -52,7 +56,6 @@ NOTICE = "termination_notice"
 _KIND = "notice_indemnity_item"
 _FEATURE = "termination_notice"
 _ZERO = Decimal(0)
-#: Limitations of the indemnity.
 _WITH_JUST_CAUSE = frozenset({TerminationCause.DISMISSAL, TerminationCause.RESIGNATION})
 _MONTH_DAYS = Decimal(30)
 _MONTHS = Decimal(12)
@@ -148,7 +151,7 @@ def _band(
         )
     months = terms.seniority.months_at(event.received_on)
     band = terms.rules.band(
-        terms.level, TerminationCause.DISMISSAL, months, terms.category
+        terms.level, TerminationCause.DISMISSAL, months, terms.category, terms.hired_on
     )
     if band is None:
         return _issue(
@@ -185,21 +188,23 @@ def _cause(terms: NoticeTerms) -> tuple[TerminationCause, bool | None] | EventEf
 
 
 def _not_owed(
-    cause: TerminationCause, terms: NoticeTerms, inputs: _Inputs
+    cause: TerminationCause, terms: NoticeTerms, inputs: _Inputs, unworked: int | None
 ) -> EventEffect:
     """Return the effect of a termination whose notice the employer does not owe.
 
     Returns:
-        The issue of a resignation without just cause, or a nil decision.
+        A resignation without just cause not worked in full: the issue of the
+        indemnity the worker owes; else a nil decision.
     """
-    if cause is TerminationCause.RESIGNATION:
+    if cause is TerminationCause.RESIGNATION and unworked != 0:
+        days = "" if unworked is None else f" for {unworked} unworked days"
         return _issue(
             "notice_owed_by_worker",
-            "a resignation without just cause and without the notice makes "
-            "the worker owe the indemnity to the employer (art. 2118 c.c.), "
-            "which the engine does not compute",
+            f"a resignation without just cause and notice: the worker owes the "
+            f"indemnity{days} (art. 2118 c.c.), which the engine does not compute",
         )
-    return EventEffect(decisions=[_decision(terms, "notice_not_owed", _ZERO, inputs)])
+    reason = "notice_worked" if unworked == 0 else "notice_not_owed"
+    return EventEffect(decisions=[_decision(terms, reason, _ZERO, inputs)])
 
 
 def _handle_notice_indemnity(
@@ -223,8 +228,13 @@ def _handle_notice_indemnity(
         "received_on": event.received_on.isoformat(),
         "ended_on": ended.isoformat(),
     }
+    if in_probation(event, terms):
+        return EventEffect(
+            decisions=[_decision(terms, "notice_not_owed_in_probation", _ZERO, inputs)]
+        )
     if not employer_owes(cause, just_cause):
-        return _not_owed(cause, terms, inputs)
+        unworked = resignation_unworked_days(event, terms, ended)
+        return _not_owed(cause, terms, inputs, unworked)
     found = _band(event, terms)
     if isinstance(found, EventEffect):
         return found
@@ -235,7 +245,7 @@ def _handle_notice_indemnity(
     unworked = period.unworked_days(ended)
     pays = band.indemnity_months
     if pays is None:
-        pays = Decimal(period.days) / _MONTH_DAYS
+        pays = Decimal(band.months) + Decimal(band.days) / _MONTH_DAYS
     monthly = terms.monthly * terms.yearly_payments / _MONTHS
     inputs |= {
         "months_of_service": str(months),

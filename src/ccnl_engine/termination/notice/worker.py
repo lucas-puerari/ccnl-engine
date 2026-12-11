@@ -1,0 +1,61 @@
+"""The notice of a termination the employer does not owe an indemnity for.
+
+Two cases leave the employer nothing to pay.  An act received within the
+probation the employment states (``EmploymentPeriod.probation_until``) ends
+it without notice (art. 2096 c.c.).  A resignation without just cause owes
+the notice to the employer: worked in full it settles nothing, so only the
+unworked days of the notice of the CCNL band make the worker owe the
+indemnity (art. 2118 c.c.), which the engine does not withhold.
+"""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from ccnl_engine.employment.period.inputs import TerminationCause
+from ccnl_engine.termination.notice.rules import notice_period
+
+if TYPE_CHECKING:
+    from datetime import date
+
+    from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
+    from ccnl_engine.termination.notice.services import NoticeTerms
+
+__all__ = ["in_probation", "resignation_unworked_days"]
+
+
+def in_probation(event: NoticeIndemnityEvent, terms: NoticeTerms) -> bool:
+    """Whether the act was received within the stated probation.
+
+    Returns:
+        ``True`` when ``probation_until`` is stated and the act falls on or
+        before it.
+    """
+    until = terms.probation_until
+    return until is not None and event.received_on <= until
+
+
+def resignation_unworked_days(
+    event: NoticeIndemnityEvent, terms: NoticeTerms, ended: date
+) -> int | None:
+    """Return the days of the resignation notice the worker did not work.
+
+    Returns:
+        The unworked days of the notice of the CCNL band for a resignation,
+        ``None`` when the CCNL or the seniority does not give the band.
+    """
+    rules, seniority = terms.rules, terms.seniority
+    if rules is None or seniority is None:
+        return None
+    months = seniority.months_at(event.received_on)
+    band = rules.band(
+        terms.level,
+        TerminationCause.RESIGNATION,
+        months,
+        terms.category,
+        terms.hired_on,
+    )
+    if band is None:
+        return None
+    period = notice_period(band, event.received_on, band.starts or rules.starts)
+    return period.unworked_days(ended)

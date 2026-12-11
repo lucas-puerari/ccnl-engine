@@ -30,6 +30,12 @@ _ENTRY = (
 )
 
 PARENTAL_DEFAULTS: Mapping[str, FieldDefault] = {
+    "MaternityLeaveEvent.variable_pay": absence_is_fact(
+        "no variable pay in the CCNL top-up: the fixed monthly pay"
+    ),
+    "PaternityLeaveEvent.multiple_birth": absence_is_fact(
+        "a single birth: INPS pays ten days (art. 27-bis D.Lgs. 151/2001)"
+    ),
     "ParentalLeaveEvent.entered_family_on": absence_is_fact(_ENTRY),
     "HourlyParentalLeaveEvent.entered_family_on": absence_is_fact(_ENTRY),
     "ParentalLeaveEvent.individual_income": requires_fact(
