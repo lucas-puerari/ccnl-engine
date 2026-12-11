@@ -48,6 +48,7 @@ def _november(
     subsector: str | None = None,
     events: tuple[WorkEvent, ...] = (),
     elements: tuple[IndividualElement, ...] = (),
+    month: int = 11,
 ) -> PeriodResult:
     employment = Employment(
         ccnl_id=_CCNL,
@@ -61,7 +62,7 @@ def _november(
     )
     return regular_period(
         employment=employment,
-        month=11,
+        month=month,
         current_year=employment_only(),
         employer=EmployerProfile(
             provincial_pay_element=False, headcount=Headcount(10), subsector=subsector
@@ -109,6 +110,43 @@ def test_the_quadri_allowance_absorbs_half(
     result = _november("1A", elements=() if element is None else (element,))
 
     assert _amounts(result, "allowance_IND_FUN_") == [Decimal(allowance)]
+
+
+@pytest.mark.parametrize("subsector", [None, "pmi"], ids=["artigiana", "pmi"])
+@pytest.mark.parametrize(
+    ("element", "july", "august"),
+    [
+        (None, "0.00", "51.65"),
+        (
+            IndividualElement(
+                "superminimo", Decimal(40), absorbable=True, as_of=date(2026, 8, 1)
+            ),
+            "0.00",
+            "25.83",
+        ),
+    ],
+    ids=["none", "absorbed"],
+)
+def test_the_quadri_allowance_starts_in_august(
+    subsector: str | None, element: IndividualElement | None, july: str, august: str
+) -> None:
+    """Zero until 1 August 2026, then 51.65: every month is paid.
+
+    January and July pay a zero allowance with nothing to absorb; August
+    pays the 51.65 less the absorbed half when a superminimo stated on 1
+    August absorbs it (25.82 absorbed, 25.83 paid).
+    """
+    elements = () if element is None else (element,)
+    paid = {
+        month: _amounts(
+            _november("1A", subsector=subsector, elements=elements, month=month),
+            "allowance_IND_FUN_",
+        )
+        for month in (1, 7, 8)
+    }
+
+    assert sum(paid[1], Decimal(0)) == sum(paid[7], Decimal(0)) == Decimal(july)
+    assert paid[8] == [Decimal(august)]
 
 
 def test_level_1a_is_the_quadri() -> None:
