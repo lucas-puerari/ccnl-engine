@@ -405,7 +405,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/ceramica-industria-confindustria",
       "ruleset_version": "2026.2",
-      "source_hash": "9e0871771ccb791bf9be460f8402f1d9c849bced3d7adcf459a1ca5e9073acd6",
+      "source_hash": "a538d55bb0341dbea3f1dff8d937fedcb8b5c617e7f91d84d6ff9e8b06cf85dd",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/ceramica-industria-confindustria.json.gz"
@@ -422,7 +422,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/ceramica-sanitaria-stoviglieria-confindustria",
       "ruleset_version": "2026.2",
-      "source_hash": "8b17b60b9dfb77f2149dd0ca1cdbb300c4bbee9bd973a208a50f26a897fc8bdd",
+      "source_hash": "83fbb3e47b219de21436c0367226ead4b5aee1891d776e264d0b7eea903310a3",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/ceramica-sanitaria-stoviglieria-confindustria.json.gz"
@@ -1309,7 +1309,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavoro-domestico-convivente-orario-ridotto",
       "ruleset_version": "2026.3",
-      "source_hash": "1c53b071045400ce1b8f117471044106d128ee360eda14f78bad3271f64dfcb1",
+      "source_hash": "2c7e5d1031b94141085737ee7108fa604d5eb76df6f3f86d42054b7360b6fc94",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/lavoro-domestico-convivente-orario-ridotto.json.gz"
@@ -1326,7 +1326,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavoro-domestico-convivente",
       "ruleset_version": "2026.3",
-      "source_hash": "6a0a7754ac9c3a95fa95a5a67409e66255de9eadc5d99b1d95cb651503c90bca",
+      "source_hash": "cafb97ebb316e51ed253eff9384c6242c808d07ba2ae63a8d589213797a9b3c4",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/lavoro-domestico-convivente.json.gz"
@@ -1343,7 +1343,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavoro-domestico-non-convivente",
       "ruleset_version": "2026.3",
-      "source_hash": "be658395b90585773b3ef8a59664248f259494c347627b871a6795960e34162a",
+      "source_hash": "dc0c8e351da62aeb5bc9ccc037050c2fc22a6678505573b34306be634d8cd89a",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/lavoro-domestico-non-convivente.json.gz"
@@ -1887,7 +1887,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/sanita-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "61f6fcae86c8b7ed3eb749b4a884659f6e1621f6923ed9b7323a46023ae6a727",
+      "source_hash": "a37c210f2b4790d5a7b97f5e8409fe32236f01bcbbd1cf19beeb79af6b75dd49",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/sanita-aran.json.gz"
@@ -2193,7 +2193,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/turismo-federalberghi-alberghi-minori",
       "ruleset_version": "2026.2",
-      "source_hash": "3dfdc86f4821b2c078e3f2b48da176f9111c69c7c123dc5460bf05669b035c12",
+      "source_hash": "1cfba9c4bc4a9f520e2ea6351cf05f813ac87ddef0eb341f90abea702e1c49cf",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/turismo-federalberghi-alberghi-minori.json.gz"
@@ -2210,7 +2210,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/turismo-federalberghi",
       "ruleset_version": "2026.2",
-      "source_hash": "7adb993c64915fd8cebc6b3d0b0158db5eddc486910b56b4f341e54261fcb4e3",
+      "source_hash": "dccdc0382a5656825995b7ac950811a243930230bceac139bcf0cd86cfcf16ec",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/turismo-federalberghi.json.gz"
@@ -6047,8 +6047,8 @@
       "valid_from": "2026-01-01",
       "valid_to": "2026-12-31",
       "ruleset_id": "surtax/2026/comunale",
-      "ruleset_version": "2026.5",
-      "source_hash": "c452690a8944dafa51430936108cdc763532ee271f4866d13c573596961f8387",
+      "ruleset_version": "2026.6",
+      "source_hash": "9859788629477237c203f600f3df452ed8d753ff9092e3ea8105eeea67c8329b",
       "source_type": "official_primary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "surtax/municipal/2026.json.gz",
@@ -6065,8 +6065,8 @@
       "valid_from": "2027-01-01",
       "valid_to": "2027-12-31",
       "ruleset_id": "surtax/2027/comunale",
-      "ruleset_version": "2026.5",
-      "source_hash": "0754251101571b42a80781e6adb1c5ec8db163c654931d0143e3a39c897c2c71",
+      "ruleset_version": "2026.6",
+      "source_hash": "c017e4d98bb303b57312e216685ff2369e40a0dd7045d5f6aecff565e2215f69",
       "source_type": "estimated",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "surtax/municipal/2027.json.gz",

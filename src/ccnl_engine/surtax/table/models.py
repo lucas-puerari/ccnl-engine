@@ -198,6 +198,10 @@ class ComunaleEntry(BaseModel):
     nome: str
     """Italian municipality name (e.g. ``"Roma"``)."""
 
+    provincia: str | None = Field(default=None, pattern=r"^[A-Z]{2}$")
+    """Sigla of the province of the municipality in the MEF list of the tax
+    year (e.g. ``"SS"``); ``None`` when the table does not state it."""
+
     brackets: tuple[SurtaxBracket, ...]
     """Marginal rate brackets, ascending by ``up_to`` with the last entry unbounded."""
 

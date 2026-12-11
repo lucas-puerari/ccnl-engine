@@ -54,6 +54,7 @@ if TYPE_CHECKING:
     from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.employment.lodging.inputs import ServiceLodging
     from ccnl_engine.event.facade import WorkEvent
+    from ccnl_engine.extra_month.days import PlanAccrualDays
     from ccnl_engine.extra_month.models import ExtraMonthAccrual
     from ccnl_engine.family.inputs import FamilyComposition
     from ccnl_engine.pension_fund.inputs import NoPensionFund, PensionFundEnrolment
@@ -141,28 +142,26 @@ class PeriodCalculationRequest:
         planned_payments: Payments of the tax year still planned after this one, in
             payment order; ``()`` makes this payment the conguaglio.  ``None`` projects
             the runs of the CCNL standard calendar that follow this run.
-        extra_month_accrual: Rateo of an extra-month run (window, qualifying
-            months), from ``calculate_year``; ``None`` counts it from
-            ``employment_period`` over the 12 months ending in the run month,
-            without absences.  Ignored on a regular run.
+        extra_month_accrual: Rateo of an extra-month run, from ``calculate_year``;
+            ``None`` counts it from ``employment_period`` over the 12 months ending
+            in the run month, without absences.  Ignored on a regular run.
+        plan_accrual_days: Accrual days of the whole year plan; ``None`` alone.
         extra_month_settlements: Ratei the run liquidates at the end of the employment,
             as extra-month earnings; ``None`` derives them
             (:mod:`~ccnl_engine.extra_month.liquidation.services`).
         sector: Private or public sector, ``None`` unknown; read by one-sector regimes.
         prior_year: Prior-year income and written waivers, read by every
             preferential tax regime.
-        current_year: Income of the tax year beyond this employment, read
-            by the family deductions and the somma esente; ``None`` when not
-            known.  When its tax year is the competence year of the run, its
-            INPS base of other employments is stated in ``opening_state``
-            for that year, in place of the one the state carries.
+        current_year: Income of the tax year beyond this employment (family
+            deductions, somma esente); ``None`` unknown.  When its tax year is the
+            run's competence year, its INPS base of other employments is stated in
+            ``opening_state`` for that year, in place of the one the state carries.
         pension_fund: Enrolment in a CCNL pension fund (``NoPensionFund``: none).
         uncovered_runs: Runs of the competence year the year calculation left out
             because the bundle holds no pay rules on their date: a run after one, or
             the conguaglio of the year, misses them (``missing_fact opening_state``),
             and the closing state keeps them in ``PeriodState.uncomputed_runs``.
-        tfr_fund: TFR fund at 31 December of the year before, if known;
-            ``tfr_treasury_fund`` whether the TFR goes to the Fondo Tesoreria.
+        tfr_fund: TFR fund on 31 December before; ``tfr_treasury_fund``: to Tesoreria.
         holiday_company_offset: Former-worker holiday pay already paid; zero none.
         una_tantum_reduced_months: Full-time months of an una tantum period
             lost to absences, part time and reduced hours; ``None`` unknown.
@@ -218,6 +217,7 @@ class PeriodCalculationRequest:
     category: WorkerCategory | None = None
     extra_month_accrual: ExtraMonthAccrual | None = None
     extra_month_settlements: tuple[ExtraMonthAccrual, ...] | None = None
+    plan_accrual_days: PlanAccrualDays | None = None
     withholding_schedule: WithholdingSchedule | None = None
     planned_payments: tuple[PaymentId, ...] | None = None
     sector: EmploymentSector | None = None

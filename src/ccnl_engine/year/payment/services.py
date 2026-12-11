@@ -13,7 +13,6 @@ skips a payment.
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
-from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -26,6 +25,7 @@ from ccnl_engine.catalog.services import resolve_ccnl
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.extra_month.leave_share import maternity_share
 from ccnl_engine.extra_month.qualification.services import worker_accrual_rule
+from ccnl_engine.extra_month.schedule.rules import extra_payment_date
 from ccnl_engine.run.models import PayrollRun, RunKind
 from ccnl_engine.withholding.schedule.models import (
     WithholdingSchedule,
@@ -166,26 +166,32 @@ def prepare_year(plan: CompetenceYearPlan, repo: KnowledgeRepository) -> Prepare
 def _payment_of(plan: CompetenceYearPlan, run: PayrollRun, ccnl: CCNL) -> PaymentId:
     """Return the payment of ``run``: the plan's, or the CCNL day of the month.
 
-    An extra month the plan gives no date is paid on the day the CCNL fixes
-    (``parameters.thirteenth_payment_day`` or ``fourteenth_payment_day``,
-    e.g. Christmas Eve and 1 July for the CCNL Terziario art. 220 and 221),
-    unless the plan overrides the calendar.
+    An extra month the plan gives no date is paid on the day
+    :func:`~ccnl_engine.extra_month.schedule.rules.extra_payment_date`
+    resolves (the CCNL day, e.g. Christmas Eve and 1 July for the CCNL
+    Terziario art. 220 and 221, else the plan's day of its month), unless
+    the plan overrides the calendar.
 
     Returns:
         The payment of the run.
     """
-    days = {
-        RunKind.THIRTEENTH: ccnl.parameters.thirteenth_payment_day,
-        RunKind.FOURTEENTH: ccnl.parameters.fourteenth_payment_day,
-    }
-    clause = days.get(run.run_kind)
+    planned = plan.payment_for(run)
     if (
-        clause is None
+        run.run_kind not in {RunKind.THIRTEENTH, RunKind.FOURTEENTH}
         or plan.calendar_override is not None
         or run.run_id in plan.dated_runs
     ):
-        return plan.payment_for(run)
-    return PaymentId(run.identifier, date(run.year, clause.month, clause.day))
+        return planned
+    return PaymentId(
+        run.identifier,
+        extra_payment_date(
+            ccnl,
+            run.run_kind.value,
+            run.year,
+            run.month,
+            planned.payment_date.day,
+        ),
+    )
 
 
 def check_opening(opening: PeriodState | None, tax_year: int, path: str) -> PeriodState:
