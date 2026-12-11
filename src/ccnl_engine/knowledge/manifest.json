@@ -6084,7 +6084,7 @@
       "valid_to": "2026-12-31",
       "ruleset_id": "surtax/2026/regionale",
       "ruleset_version": "2026.2",
-      "source_hash": "3fbfa0ab4701ea355acb79a1ea43210764c9a1a36997dc93e20b68b830907b09",
+      "source_hash": "2c0921fe401ef1ece85cfac7e43d5eda391a0b2914b306aecca2c776e40b71b1",
       "source_type": "official_primary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "surtax/regional/2026.json.gz",
