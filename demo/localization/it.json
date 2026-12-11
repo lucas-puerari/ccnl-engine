@@ -254,5 +254,7 @@
   "checks.total.tax": "imposte",
   "checks.total.net": "netto",
   "checks.total.tfr": "TFR",
-  "checks.total.employer_cost": "costo aziendale"
+  "checks.total.employer_cost": "costo aziendale",
+  "form.subsector.label": "Sottosettore",
+  "form.subsector.tip": "Il livello scelto è previsto solo in alcuni sottosettori del contratto: indica quello dell'azienda."
 }
