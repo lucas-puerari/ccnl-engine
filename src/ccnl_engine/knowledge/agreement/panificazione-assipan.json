@@ -238,6 +238,27 @@
         "checked": [
           "work_rules.time_supplements.overtime_bands"
         ]
+      },
+      {
+        "id": "2026-12-11-ai-panificazione-notice",
+        "date": "2026-12-11",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 54 notice against the full 2025 agreement and its level classifications",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://assipan.it/wp-content/uploads/2025/03/CCNL-della-Panificazione-26-febbraio-2025.pdf",
+            "sha256": "8533abbd8719e1de2e7f3fa2f228ebe44e62154d27b2e9a3120bd47ab31e1abf"
+          }
+        ],
+        "findings": [
+          "Art. 54 sets calendar days, with distinct clerical and other personnel durations; no service threshold or special start is stated."
+        ]
       }
     ]
   },
@@ -2141,11 +2162,72 @@
     "effective_until": "2026-12-31",
     "source": "https://www.assipan.it/contratto-collettivo-nazionale-lavoro/",
     "verification_status": "unverified",
-    "source_hash": "ff6e267ba6a5c5c2095f55dba4f1634ad87b085d0331d5b2481eab50d33844a5",
+    "source_hash": "58345dc11239856764310bead6fc3994a5582a7fdbd8869e4fcfd2cfec843444",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
   "work_rules": {
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "I",
+            "II"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 30,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "IIIA",
+            "IIIB",
+            "IV",
+            "V",
+            "VI"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 15,
+          "categories": [
+            "operaio"
+          ]
+        }
+      ],
+      "starts": "day_after",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "assipan-2025-full-agreement",
+            "title": "CCNL Panificazione e Settori Affini Industria, 26 February 2025",
+            "kind": "associazione",
+            "url": "https://assipan.it/wp-content/uploads/2025/03/CCNL-della-Panificazione-26-febbraio-2025.pdf",
+            "sha256": "8533abbd8719e1de2e7f3fa2f228ebe44e62154d27b2e9a3120bd47ab31e1abf"
+          },
+          "page": "66",
+          "section": "Art. 54 - Preavviso di risoluzione del rapporto di lavoro",
+          "quote": "il licenziamento o le dimissioni del lavoratore che abbia superato il periodo di prova, devono essere comunicate per iscritto con lettera raccomandata ovvero raccomandata a mano e preceduti da un periodo di preavviso, fatto salvo il caso di cui all’ultimo comma del successivo art. 61, di 30 giorni di calendario per il personale impiegatizio e di 15 giorni di calendario per il restante personale. In caso di mancato preavviso, la parte inosservante deve all’altra una indennità sostitutiva pari all’importo della retribuzione corrispondente."
+        },
+        "transformation": "I and II are the agreement's clerical levels (30 calendar days); IIIA, IIIB, IV, V and VI are its other, manual-worker levels (15 calendar days). Both durations apply to dismissal and resignation at every service length. The article does not specify a deferred start or include the indemnity in the TFR base.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-11T20:55:48Z",
+          "verified_at": "2026-12-11T20:55:48Z",
+          "verified_by": "claude-opus-5-5",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-ai-panificazione-notice"
+        }
+      }
+    },
     "time_supplements": {
       "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
