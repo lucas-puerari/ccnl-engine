@@ -30,6 +30,7 @@ from ccnl_engine.fund.solidarity.models import (
     with_solidarity_tiers,
 )
 from ccnl_engine.period.context.agreement.elements import with_pay_elements
+from ccnl_engine.period.context.agreement.hire_day import from_the_hire_day
 from ccnl_engine.period.context.agreement.sector import with_employer_sector
 from ccnl_engine.sickness.counting.rules import with_window_counting
 from ccnl_engine.sickness.variant.rules import with_sickness_variant
@@ -157,13 +158,17 @@ def load_contract(
         request.roles,
         request.level_code,
     )
-    tctx = TemporalContext.from_period(
-        period_id.year, period_id.month, request.payment_date
-    )
     try:
         selected_level = ccnl.level_by_code(request.level_code)
     except ValueError:
         raise UnknownLevelError(request.level_code, ccnl.meta.ccnl_id) from None
+    tctx = from_the_hire_day(
+        TemporalContext.from_period(
+            period_id.year, period_id.month, request.payment_date
+        ),
+        selected_level,
+        request.employment_period,
+    )
     if not level_in_force(selected_level, tctx.competence):
         msg = (
             f"level {selected_level.code!r} is no longer valid on {tctx.competence}; "
