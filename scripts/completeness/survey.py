@@ -28,20 +28,33 @@ class SignedText(BaseModel):
     signed_on: date
 
 
-class Institute(BaseModel):
-    """Applicable institute/variant and its clause; ids link census rows."""
+class Quoted(BaseModel):
+    """Where a clause stands in a surveyed text, to check it again.
+
+    ``text`` is the index of the edition in ``Survey.texts``, ``page`` the
+    page of its PDF and ``quote`` a verbatim passage of that page:
+    :mod:`scripts.completeness.quotes` finds it again in the text, so the
+    reading can be repeated for a clause the engine does not read yet.
+    """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
+    text: int = Field(default=0, ge=0)
+    page: int | None = Field(default=None, ge=1)
+    quote: str = ""
+
+
+class Institute(Quoted):
+    """Applicable institute/variant and its clause; ids link census rows."""
+
     id: str = Field(min_length=1)
     variant: str = Field(min_length=1)
     clause: str = Field(min_length=1)
     requirement_ids: tuple[str, ...] = ()
 
 
-class Exclusion(BaseModel):
+class Exclusion(Quoted):
     """Out-of-scope institute with a clause and a concrete reason."""
 
-    model_config = ConfigDict(extra="forbid", frozen=True)
     institute: str = Field(min_length=1)
     clause: str = Field(min_length=1)
     reason: str = Field(min_length=1)
@@ -66,14 +79,19 @@ class Survey(BaseModel):
             The validated survey.
 
         Raises:
-            ValueError: When the perimeter or institute ids are invalid.
+            ValueError: When the perimeter, the institute and variant keys or
+                the text of a quoted clause are invalid.
         """
         if self.perimeter_verified and not self.perimeter_reason.strip():
             msg = "perimeter verification requires a reason"
             raise ValueError(msg)
-        ids = [row.id for row in self.institutes]
-        if len(set(ids)) != len(ids):
-            msg = "duplicate survey institute"
+        keys = [(row.id, row.variant) for row in self.institutes]
+        if len(set(keys)) != len(keys):
+            msg = "duplicate survey institute and variant"
+            raise ValueError(msg)
+        quoted = (*self.institutes, *self.exclusions)
+        if any(row.text >= len(self.texts) for row in quoted):
+            msg = "a quoted clause names a text the survey does not list"
             raise ValueError(msg)
         return self
 
