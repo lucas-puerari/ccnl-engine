@@ -27,7 +27,7 @@ from ccnl_engine.decision.models import (
     IssueCause,
 )
 from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.extra_month.balance.models import window_days
+from ccnl_engine.extra_month.balance.models import window_days, with_window_balance
 from ccnl_engine.extra_month.leave_share import (
     leave_share,
     maternity_share,
@@ -120,7 +120,12 @@ def run_settlements(
     if run_id.month != ended_on.month or not _pays_month(request, run_id, regular):
         return ()
     paid = _paid_early(request, ended_on.month, accruals)
-    return tuple(accrual for accrual in accruals if accrual.kind not in paid)
+    windows = request.opening_state.accrual.extra_month_windows
+    return tuple(
+        with_window_balance(accrual, windows)
+        for accrual in accruals
+        if accrual.kind not in paid
+    )
 
 
 def settlement_issues(

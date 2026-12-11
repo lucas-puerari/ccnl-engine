@@ -134,11 +134,13 @@ def accrual_issue(ctx: RunContext) -> CalculationIssue | None:
 
     Returns:
         An incomplete issue naming ``suspends_accrual`` when an accrual the
-        run pays is undetermined, else ``None``.
+        run pays is undetermined; else the provisional issue of a window
+        that starts before the absences the state knows; else ``None``.
     """
-    kinds = [a.kind.value for a in run_accruals(ctx) if a.undetermined]
+    accruals = run_accruals(ctx)
+    kinds = [a.kind.value for a in accruals if a.undetermined]
     if not kinds:
-        return None
+        return _history_issue(ctx, accruals)
     return CalculationIssue(
         code="accrual_suspension_unknown",
         capability="base_salary",
@@ -149,6 +151,46 @@ def accrual_issue(ctx: RunContext) -> CalculationIssue | None:
         ),
         status=CalculationStatus.INCOMPLETE,
         fact=FACT,
+    )
+
+
+def _history_issue(
+    ctx: RunContext, accruals: tuple[ExtraMonthAccrual, ...]
+) -> CalculationIssue | None:
+    """Return the issue of a rateo whose window the state knows only in part.
+
+    A state of an earlier schema, or imported without its windows, knows
+    the absences from ``extra_month_windows_known_from`` only: a window that
+    starts before it, with no record of its own, counts its earlier months
+    as accruing.
+
+    Returns:
+        A provisional issue naming the extra months, ``None`` when none.
+    """
+    state = ctx.request.opening_state.accrual
+    known_from = state.extra_month_windows_known_from
+    if known_from is None:
+        return None
+    recorded = {(w.kind, w.payment_year) for w in state.extra_month_windows}
+    kinds = [
+        a.kind.value
+        for a in accruals
+        if a.window.start < known_from and (a.kind, a.window.end.year) not in recorded
+    ]
+    if not kinds:
+        return None
+    return CalculationIssue(
+        code="extra_month_history_unknown",
+        capability="base_salary",
+        message=(
+            f"the ratei of {', '.join(kinds)} count as accruing the months "
+            f"before {known_from.isoformat()}, whose absences the state does "
+            "not record (an earlier schema or an import without its windows): "
+            "import the window with OpeningBalances.extra_month_windows"
+        ),
+        status=CalculationStatus.PROVISIONAL,
+        fact="opening_state",
+        blocks=False,
     )
 
 

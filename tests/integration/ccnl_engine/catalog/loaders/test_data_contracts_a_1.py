@@ -216,8 +216,9 @@ class TestLoadChimicaFederchimica:
     def test_chimica_has_fifteen_levels(self) -> None:
         """Contract must have exactly 15 classification levels."""
         ccnl = load_ccnl("chimica-farmaceutica-federchimica")
-        assert len(ccnl.levels) == 15
-        codes = {lv.code for lv in ccnl.levels}
+        ordinary = [lv for lv in ccnl.levels if not lv.subsectors]
+        assert len(ordinary) == 15
+        codes = {lv.code for lv in ordinary}
         assert codes == {
             "A1",
             "A2",
@@ -257,7 +258,9 @@ class TestLoadChimicaFederchimica:
     def test_chimica_a1_highest_f_lowest(self) -> None:
         """A1 must have the highest order; F the lowest."""
         ccnl = load_ccnl("chimica-farmaceutica-federchimica")
-        by_order = sorted(ccnl.levels, key=lambda lv: lv.order)
+        by_order = sorted(
+            (lv for lv in ccnl.levels if not lv.subsectors), key=lambda lv: lv.order
+        )
         assert by_order[0].code == "F"
         assert by_order[-1].code == "A1"
 
@@ -294,7 +297,7 @@ class TestLoadChimicaFederchimica:
     def test_chimica_edr_allowance_only(self) -> None:
         """Each level has the 2025 EDR, outside the TFR base, from July 2027."""
         ccnl = load_ccnl("chimica-farmaceutica-federchimica")
-        for level in ccnl.levels:
+        for level in (lv for lv in ccnl.levels if not lv.subsectors):
             (edr,) = (a for a in level.fixed_allowances if a.code == "EDR")
             assert edr.tfr_relevant is False
             assert edr.monthly.periods[0].value is None

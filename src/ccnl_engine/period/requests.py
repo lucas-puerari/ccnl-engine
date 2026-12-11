@@ -47,6 +47,7 @@ from ccnl_engine.validators import require_decimal, require_instances
 
 if TYPE_CHECKING:
     from ccnl_engine.calendar.payment.models import PaymentId
+    from ccnl_engine.compensation.change.rules import MonthSegment
     from ccnl_engine.compensation.individual.inputs import IndividualElement
     from ccnl_engine.contribution.exemption.inputs import (
         ContributionExemption,
@@ -80,17 +81,13 @@ class PeriodCalculationRequest:
         ccnl_id: Slug (``metalmeccanico-federmeccanica``) or CNEL code (``E042``).
         level_code: Contractual level code, e.g. ``C3``.
         level_started_on: Date the worker entered the level, if known.
-        opening_state: State entering this period, with the history of
-            the employment.  :meth:`PeriodState.zero` is the fact only for
-            the first run of an employment whose start is stated; use
-            :func:`~ccnl_engine.year.tax_year.closing.rules.close_tax_year` for the
-            first run of a later tax year.  Missing history gives a
-            ``missing_fact opening_state`` issue.
-        employer: The employer; its headcount resolves INPS rates (some
-            rates differ by firm size) and its activity the applicable regimes.
-        contribution_history: Pension history the IVS massimale eligibility
-            is derived from.  ``None`` means not known: a run whose INPS base
-            crosses the massimale gives a ``missing_fact`` blocker.
+        opening_state: State entering this period, with the history of the
+            employment: :meth:`PeriodState.zero` only for the first run of an
+            employment whose start is stated, ``close_tax_year`` for the first
+            of a later tax year; else a ``missing_fact opening_state`` issue.
+        employer: The employer: headcount for INPS rates, activity for regimes.
+        contribution_history: Pension history of the IVS massimale; ``None``
+            unknown, a ``missing_fact`` blocker when the base crosses it.
         events: Variable work events of the period (overtime, absences...).
         regione: ISO 3166-2:IT region code for the regional surtax (``"IT-45"``,
             ``"IT-BZ"``); ``None`` unknown, a ``requirement_unresolved`` blocker
@@ -147,6 +144,8 @@ class PeriodCalculationRequest:
             ``None`` counts it from ``employment_period`` over the 12 months ending
             in the run month, without absences.  Ignored on a regular run.
         plan_accrual_days: Accrual days of the whole year plan; ``None`` alone.
+        month_segments: Terms from each day of the month, in order, when they
+            change inside it (year plan); ``()`` for one set of terms.
         extra_month_settlements: Ratei the run liquidates at the end of the employment,
             as extra-month earnings; ``None`` derives them
             (:mod:`~ccnl_engine.extra_month.liquidation.services`).
@@ -216,6 +215,7 @@ class PeriodCalculationRequest:
     extra_month_accrual: ExtraMonthAccrual | None = None
     extra_month_settlements: tuple[ExtraMonthAccrual, ...] | None = None
     plan_accrual_days: PlanAccrualDays | None = None
+    month_segments: tuple[MonthSegment, ...] = ()
     withholding_schedule: WithholdingSchedule | None = None
     planned_payments: tuple[PaymentId, ...] | None = None
     sector: EmploymentSector | None = None

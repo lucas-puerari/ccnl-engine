@@ -8,13 +8,17 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine.balance.competence.models import EmploymentAccrualState
+from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.extra_month.balance.models import (
     ExtraMonthWindow,
     window_days,
     windows_known_from,
+    with_window_balance,
 )
+from ccnl_engine.extra_month.models import ExtraMonthAccrual
 from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
+from ccnl_engine.extra_month.services import run_schedule
 from ccnl_engine.run.models import PayrollRunId, RunKind
 
 _DEC = date(2026, 12, 31)
@@ -115,3 +119,48 @@ def test_windows_are_known_from_the_month_after_the_last_run() -> None:
         2027, 1, 1
     )
     assert windows_known_from(()) is None
+
+
+def _fourteenth(**window: object) -> ExtraMonthAccrual:
+    """Hired 1 July 2025: twelve twelfths of the June 2026 quattordicesima.
+
+    Returns:
+        The accrual, net of ``window`` when one is given.
+    """
+    accrual = ExtraMonthAccrual.of(
+        run_schedule(ExtraMonthKind.FOURTEENTH, 6, Decimal(1)),
+        2026,
+        EmploymentPeriod(date(2025, 7, 1)),
+    )
+    if not window:
+        return accrual
+    fields: dict[str, object] = {
+        "kind": ExtraMonthKind.FOURTEENTH,
+        "payment_year": 2026,
+        "through": date(2026, 3, 31),
+        "matured": Decimal(9),
+    }
+    return with_window_balance(accrual, (ExtraMonthWindow(**{**fields, **window}),))  # type: ignore[arg-type]
+
+
+def test_an_imported_window_replaces_the_months_to_its_day() -> None:
+    """Imported: eight of the nine months to March matured; twelve less one."""
+    assert _fourteenth().accrued == 12
+    assert _fourteenth(matured=Decimal(8), days_known=False).accrued == 11
+    assert _fourteenth(matured=Decimal(9), days_known=False).accrued == 12
+
+
+def test_the_part_already_paid_leaves_the_residual() -> None:
+    """Three twelfths advanced by the previous provider: nine are due."""
+    assert _fourteenth(matured=Decimal(9), liquidated=Decimal(3)).accrued == 9
+    assert (
+        _fourteenth(matured=Decimal(8), liquidated=Decimal(3), days_known=False).accrued
+        == 8
+    )
+
+
+def test_a_recorded_window_keeps_the_rule_count() -> None:
+    """A window the engine recorded only takes out what it paid."""
+    assert _fourteenth(matured=Decimal(4)).accrued == 12
+    other_year = _fourteenth(payment_year=2027, matured=Decimal(1), days_known=False)
+    assert other_year.accrued == 12

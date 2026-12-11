@@ -221,9 +221,11 @@ def test_the_ordinary_hour_premiums_of_the_table_and_column(
 
 
 def test_a_ccnl_without_sub_sectors_keeps_its_supplement_bands() -> None:
-    """Chimica names no sub-sector: its bands pass through unchanged."""
+    """Without a stated sector, the chemical supplement bands stay unchanged."""
     chimica = load_ccnl("chimica-farmaceutica-federchimica")
     ccnl, unknown = with_subsector(chimica, None, _OPERAIO)
 
-    assert ccnl is chimica
+    assert ccnl.work_rules is not None
+    assert chimica.work_rules is not None
+    assert ccnl.work_rules.time_supplements == chimica.work_rules.time_supplements
     assert not unknown

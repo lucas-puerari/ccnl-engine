@@ -6,7 +6,11 @@ from dataclasses import replace
 from typing import TYPE_CHECKING
 
 from ccnl_engine.apprenticeship.dual.settlement import ratei_apprentice
-from ccnl_engine.compensation.change.rules import blended
+from ccnl_engine.compensation.change.rules import (
+    blended,
+    blended_segments,
+    segment_shares,
+)
 from ccnl_engine.compensation.element.services import _resolve_chain
 from ccnl_engine.employment.lodging.chain import with_lodging
 from ccnl_engine.pay_item.services import _hours_value
@@ -144,6 +148,35 @@ def with_change(
         blended(old_chain, chain, change.share),
         blended(old_full, full_time, change.share),
     )
+
+
+def with_segments(
+    request: PeriodCalculationRequest,
+    contract: RunContract,
+    worker_category: WorkerCategory | None,
+) -> tuple[MonthlyPayChain, MonthlyPayChain]:
+    """Return the chain and the full-time chain of a month paid by stretches.
+
+    Each stretch of ``request.month_segments`` is priced at its level and
+    weekly hours and weighs its share of the payable days of the month
+    (:func:`~ccnl_engine.compensation.change.rules.segment_shares`).
+
+    Returns:
+        The chains of the month.
+    """
+    shares = segment_shares(request, contract.ccnl)
+    parts, full = [], []
+    for segment, share in zip(request.month_segments, shares, strict=True):
+        terms = replace(
+            request, level_code=segment.level_code, weekly_hours=segment.weekly_hours
+        )
+        level = replace(contract, level=contract.ccnl.level_by_code(segment.level_code))
+        parts.append((base_chain(terms, level, worker_category)[0], share))
+        full.append((
+            base_chain(terms, level, worker_category, part_time=False)[0],
+            share,
+        ))
+    return blended_segments(tuple(parts)), blended_segments(tuple(full))
 
 
 def ratei_chain(
