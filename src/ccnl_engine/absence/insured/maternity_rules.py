@@ -7,6 +7,7 @@ from typing import Annotated, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from ccnl_engine.absence.insured.inputs import MaternityVariableKind
 from ccnl_engine.absence.insured.maternity_holiday import MaternityHoliday
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
@@ -37,6 +38,8 @@ class MaternityRules(BaseModel):
             CCNL limits it (ANASTE art. 45 c. 23: "la 13° mensilità
             limitatamente all'aliquota corrispondente al 20%"); ``None`` for
             the whole rateo.
+        included_variable_kinds: Kinds of normally earned variable pay
+            included in the employer's integration target; empty by default.
         provenance: Source of the clause.
     """
 
@@ -52,6 +55,7 @@ class MaternityRules(BaseModel):
     paternity_holiday: MaternityHoliday | None = None
     parental_holiday: MaternityHoliday | None = None
     extra_month_share: Share | None = None
+    included_variable_kinds: frozenset[MaternityVariableKind] = frozenset()
     provenance: RuleProvenance
 
     @model_validator(mode="after")
