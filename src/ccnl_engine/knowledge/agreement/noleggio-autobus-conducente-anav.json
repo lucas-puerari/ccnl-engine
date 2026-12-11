@@ -65,6 +65,11 @@
     "notes": [
       {
         "kind": "info",
+        "capability": "sickness",
+        "text": "Ordinary INPS-recognised sickness uses 30-day approximations for contractual months. Requested post-comporto unpaid leave of up to four months (eight in listed severe cases) is not modelled; employment protection cannot be extended separately from pay in the sickness schema."
+      },
+      {
+        "kind": "info",
         "text": "SALARY MODEL: split. base_salary = retribuzione tabellare; fixed_allowances per level: CONTINGENZA (frozen) + EDR (10.33, frozen since Protocollo 1992) + EDR_RINNOVO (new EDR from 2025-07-01, per level, 14 mensilita) + INDENNITA_FUNZIONE (Q1=67.00, Q2=51.00 only)."
       },
       {
@@ -499,6 +504,31 @@
         "checked": [
           "parameters.seniority_increments",
           "coverage.notes.seniority_month_and_promotion"
+        ]
+      },
+      {
+        "id": "2026-12-11-ai-anav-sickness",
+        "date": "2026-12-11",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Ordinary INPS-recognised sickness, art. 39, signed PDF pp. 52-54; 2025 renewal checked for changes.",
+        "checked": [
+          "work_rules.sickness_rules"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf",
+            "sha256": "d42285732f2b7918d8672b53ac57a50f46887c14c586b44d0f7fbcb97ba2bfa9"
+          },
+          {
+            "url": "https://anav.it/wp-content/uploads/2025/05/accordo-nazionale-di-rinnovo-del-ccnl-noleggio-autobus-con-conducente-e-le-relativie-attivita-correlate-23-maggio-2025.pdf",
+            "sha256": "a66db54eb020e05893f2685b5beb4b279fde605e0213ca48b7aa0b9c590cc093"
+          }
+        ],
+        "findings": [
+          "Independently OCRed the signed scan and checked the extracted text via pdftotext: twelve months in 36, full net pay for six months then half for six for all employees, INPS deducted. Requested post-comporto unpaid leave is not encodable as ordinary pay."
         ]
       }
     ]
@@ -4465,11 +4495,52 @@
     "effective_until": "2026-12-31",
     "source": "https://anav.it/wp-content/uploads/2025/05/accordo-nazionale-di-rinnovo-del-ccnl-noleggio-autobus-con-conducente-e-le-relativie-attivita-correlate-23-maggio-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "6120956d6b3b35718a1c4951b74d58bc59314053908c3c8175e08c4a12367da8",
+    "source_hash": "02135a1cf4d52f5922ea8f699364f299de257e4c8a905630bf968b3a9a8cc2dc",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
   "work_rules": {
+    "sickness_rules": {
+      "carenza_integration_rate": "1",
+      "full_pay_integration_rate": "1",
+      "net_basis": true,
+      "cumulation": {
+        "window_years": 3,
+        "reduced_integration_rate": "0.5",
+        "bands": [
+          {
+            "seniority_months_from": 0,
+            "full_pay_days": 180,
+            "comporto_days": 360
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "anav-ccnl-noleggio-autobus-2022",
+            "title": "CCNL noleggio autobus con conducente, signed 6 October 2022",
+            "kind": "associazione",
+            "url": "https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf",
+            "sha256": "d42285732f2b7918d8672b53ac57a50f46887c14c586b44d0f7fbcb97ba2bfa9"
+          },
+          "page": "52-54",
+          "section": "Art. 39 Trattamento di malattia e infortunio",
+          "quote": "Il diritto alla conservazione del posto in caso di malattia viene a cessare qualora il lavoratore con più periodi di malattia raggiunga in complesso dodici mesi di assenza nell'arco di 36 mesi consecutivi. [...] a tutti i dipendenti viene riconosciuto il 100% per i primi 6 mesi della retribuzione globale netta e il 50% per gli ulteriori 6 mesi della retribuzione globale netta, dedotti gli importi eventualmente corrisposti dall'I.N.P.S."
+        },
+        "transformation": "For ordinary INPS-recognised sickness of all employees, including Q1 and drivers, target full net pay for six months followed by half net pay for six months, with INPS amounts deducted. The 36-month window counts absences cumulatively; contractual months are converted to 30-day blocks (180/360). The requested unpaid leave beyond comporto is not represented by this pay rule. The signed May 2025 renewal does not amend art. 39.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-11T19:33:27Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-11T19:33:27Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-ai-anav-sickness"
+        }
+      }
+    },
     "parental_hourly": {
       "regulated": true,
       "provenance": {

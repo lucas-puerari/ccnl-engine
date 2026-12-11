@@ -204,11 +204,14 @@ def _offset_allowance(allowance: Allowance, excess: Decimal, day: date) -> Allow
     """Keep individual pay whole and pay only the unabsorbed allowance.
 
     The absorption stops at ``absorbed_share`` of the allowance, rounded
-    down to the cent so it never passes the share.
+    down to the cent so it never passes the share.  Only the tranche in
+    force on ``day`` is lowered: the other tranches of the series stay, so
+    a tranche that ends before a later one (an allowance of zero until 1
+    August, then 51.65) keeps the series valid, its last tranche open.
 
     Returns:
         A copy with the remaining amount for this month, or the original
-        allowance outside its validity period.
+        allowance outside its validity period or with nothing absorbed.
     """
     period = allowance.monthly.period_at(day)
     if period is None or period.value is None:
@@ -216,14 +219,13 @@ def _offset_allowance(allowance: Allowance, excess: Decimal, day: date) -> Allow
     if allowance.absorbed_share is not None:
         cap = period.value * allowance.absorbed_share
         excess = min(excess, cap.quantize(_CENT, rounding=ROUND_DOWN))
+    if excess <= _ZERO:
+        return allowance
+    lowered = period.model_copy(update={"value": max(_ZERO, period.value - excess)})
     monthly = TimeSeries(
-        periods=(
-            ValidityPeriod(
-                valid_from=period.valid_from,
-                valid_until=period.valid_until,
-                value=max(_ZERO, period.value - excess),
-                provenance=period.provenance,
-            ),
+        periods=tuple(
+            lowered if p.valid_from == period.valid_from else p
+            for p in allowance.monthly.periods
         )
     )
     return allowance.model_copy(update={"monthly": monthly})

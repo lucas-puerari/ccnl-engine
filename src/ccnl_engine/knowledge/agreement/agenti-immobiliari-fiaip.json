@@ -40,6 +40,11 @@
     "notes": [
       {
         "kind": "info",
+        "capability": "sickness",
+        "text": "The art. 137 ordinary sickness targets assume INPS recognition. The contract denies employer sickness indemnities when INPS refuses payment and does not restore an INPS reduction; the existing sickness schema does not encode this conditional exception. Do not apply ordinary employer top-ups to denied or reduced INPS benefits without separate review."
+      },
+      {
+        "kind": "info",
         "text": "Salary model: CONGLOBATED. Art. 158 explicitly lists the composition: paga base nazionale conglobata comprising paga base + contingenza ex art. 98 CCNL 11/6/97 + EDR accordo interconfederale 21/07/92 + elemento economico di 2° livello ex art. 95 CCNL 11/6/97. Art. 162 title: 'Paga base nazionale conglobata'. Modelled as base_salary (TimeSeries per level) with fixed_allowances: [] for all levels."
       },
       {
@@ -534,6 +539,27 @@
           "parameters.una_tantum[UT_2025].readings",
           "work_rules.absence_rules",
           "parameters.seniority_increments"
+        ]
+      },
+      {
+        "id": "2026-12-11-ai-fiaip-sickness",
+        "date": "2026-12-11",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Ordinary INPS-recognised sickness, arts. 136-137, PDF pp. 84-85.",
+        "checked": [
+          "work_rules.sickness_rules"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.ebnaip.it/download.aspx?file=/public/ccnl/1_CCNL_CONTRATTO_COLLETTIVO_NAZIONALE_LAVORO_2025.pdf",
+            "sha256": "560d16410d3e41dc0bfb00bfe2a40ef65f2cd900234aeaee92018ed9fa21ead5"
+          }
+        ],
+        "findings": [
+          "The 180-day calendar-year limit and the 100%, 85%, 100% net target bands were checked with pdftotext against the signed edition. Employer top-up depends on the INPS indemnity being recognised."
         ]
       }
     ]
@@ -2260,9 +2286,53 @@
     "source": "https://www.fiaip.it/wp-content/uploads/2025/06/250519-Ipotesi-di-accordo-Fiaip-OOSS-firmata-1.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "7c5343697516df7da4601fe17f58e65f2d254e869010aab288a308f2deb485fe"
+    "source_hash": "173975c14d23b693ecf227bcf47628c3e944b72be4035cb27ff6c80faf903d49"
   },
   "work_rules": {
+    "sickness_rules": {
+      "carenza_integration_rate": "1",
+      "full_pay_integration_rate": "1",
+      "max_duration_days": 180,
+      "comporto_calendar_year": true,
+      "net_basis": true,
+      "day_bands": [
+        {
+          "day_from": 4,
+          "day_until": 21,
+          "integration_rate": "0.85"
+        },
+        {
+          "day_from": 21,
+          "day_until": null,
+          "integration_rate": "1"
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ebnaip-ccnl-agenti-immobiliari-2025",
+            "title": "CCNL per i dipendenti da agenti immobiliari professionali e mandatari a titolo oneroso 2025",
+            "kind": "associazione",
+            "url": "https://www.ebnaip.it/download.aspx?file=/public/ccnl/1_CCNL_CONTRATTO_COLLETTIVO_NAZIONALE_LAVORO_2025.pdf",
+            "sha256": "560d16410d3e41dc0bfb00bfe2a40ef65f2cd900234aeaee92018ed9fa21ead5"
+          },
+          "page": "84-85",
+          "section": "Artt. 136-137 Periodo di comporto; Trattamento economico di malattia",
+          "quote": "Durante la malattia, il lavoratore non in prova ha diritto alla conservazione del posto per un periodo massimo di 180 giorni in un anno solare [...] a)     100% (cento per cento) per i primi tre giorni (periodo di carenza); b)     85% (ottantacinque per cento) per i giorni dal 4° al 20°; c)      100% (cento per cento) per i giorni dal 21° in poi della retribuzione giornaliera netta"
+        },
+        "transformation": "For ordinary INPS-recognised sickness, the first three days reach full pay, days 4-20 reach 85% and days 21 onward reach full net daily pay. The 180-day job-protection limit is counted in the calendar year. INPS pays 50% on days 4-20 and two thirds thereafter; the employer tops up rather than paying the INPS share twice. No employer indemnity is owed if INPS denies the benefit; reduced INPS benefit is not restored by the employer.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-11T19:31:39Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-11T19:31:39Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-ai-fiaip-sickness"
+        }
+      }
+    },
     "notice": {
       "bands": [
         {
