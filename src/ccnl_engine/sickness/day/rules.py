@@ -208,7 +208,7 @@ def _classify(
     worker = max(ccnl.rate, rate) if share is None else rate + share * paid
     if sick.rate_of_integration and ccnl.rate < sick.full_pay_integration_rate:
         worker = rate + ccnl.rate * max(_ZERO, sick.full_pay_integration_rate - rate)
-    worker = max(worker, rate + stay)
+    worker = rate if ccnl.uncovered_only and paid else max(worker, rate + stay)
     return _Day(SickDayKind.INDEMNIFIED, rate, worker, direct, daily_share)
 
 
