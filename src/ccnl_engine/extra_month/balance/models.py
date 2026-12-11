@@ -24,13 +24,16 @@ from ccnl_engine.validators import require_date
 
 if TYPE_CHECKING:
     from ccnl_engine.balance.competence.models import EmploymentAccrualState
+    from ccnl_engine.balance.models import PeriodState
     from ccnl_engine.extra_month.models import ExtraMonthAccrual
     from ccnl_engine.run.models import PayrollRunId
 
 __all__ = [
     "ExtraMonthWindow",
     "checked_windows",
+    "prior_weight",
     "window_days",
+    "window_scale",
     "windows_known_from",
     "with_window_balance",
 ]
@@ -55,6 +58,11 @@ class ExtraMonthWindow:
         days_known: Whether the days are recorded: ``False`` for a window
             imported from another payroll, whose ``matured`` stands for the
             months up to ``through`` and whose days are not known.
+        weighted: The ratei of ``matured`` each times the part-time ratio of
+            the run that matured it (weekly over full-time hours), so a
+            window that spans a change of hours pays each rateo at its own
+            hours; ``None`` when not recorded (an import, or a state of an
+            earlier schema): the ratei are then paid at the hours of the run.
 
     Raises:
         InvalidInputError: When a value is out of range or a list of days is
@@ -69,10 +77,14 @@ class ExtraMonthWindow:
     non_accruing_days: tuple[date, ...] = ()
     unknown_days: tuple[date, ...] = ()
     days_known: bool = True
+    weighted: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         path = "ExtraMonthWindow"
         require_date(self.through, f"{path}.through", feature=_FEATURE)
+        if self.weighted is not None and not _ZERO <= self.weighted <= self.matured:
+            msg = f"weighted ratei must be 0 to matured; got {self.weighted}"
+            raise InvalidInputError(msg, field=f"{path}.weighted", feature=_FEATURE)
         if not _ZERO <= self.liquidated <= self.matured <= Decimal(12):
             msg = (
                 "the ratei of a window must be 0 <= liquidated <= matured <= 12; "
@@ -190,3 +202,47 @@ def with_window_balance(
     total = max(accrual.accrued - delta, Decimal(0))
     months = int(total)
     return replace(accrual, months=months, day_units=total - months)
+
+
+def prior_weight(
+    state: PeriodState | None, kind: ExtraMonthKind, payment_year: int
+) -> tuple[date, Decimal] | None:
+    """Return the last day recorded and the hours-weighted ratei of a window.
+
+    Returns:
+        ``(through, weighted)`` of the window of ``kind`` paid in
+        ``payment_year`` that ``state`` (the opening state of a year plan)
+        holds; ``None`` without a state, a window or its weight.
+    """
+    windows = () if state is None else state.accrual.extra_month_windows
+    for w in windows:
+        if (w.kind, w.payment_year) == (kind, payment_year) and w.weighted is not None:
+            return w.through, w.weighted
+    return None
+
+
+def window_scale(
+    windows: tuple[ExtraMonthWindow, ...],
+    kind: ExtraMonthKind,
+    payment_year: int,
+    ratio: Decimal,
+) -> Decimal:
+    """Return the factor that pays the ratei of a window at their own hours.
+
+    Args:
+        windows: The windows of the state the extra-month run opens with.
+        kind: The extra month the run pays.
+        payment_year: The year it is paid in.
+        ratio: The part-time ratio of the run.
+
+    Returns:
+        The hours-weighted ratei over the ratei matured times ``ratio``;
+        ``1`` without the window, its weight, a matured rateo or hours.
+    """
+    for w in windows:
+        if (w.kind, w.payment_year) != (kind, payment_year):
+            continue
+        if w.weighted is None or not w.matured or not ratio:
+            break
+        return w.weighted / (w.matured * ratio)
+    return Decimal(1)

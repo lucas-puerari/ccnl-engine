@@ -8,11 +8,14 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine.balance.competence.models import EmploymentAccrualState
+from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.extra_month.balance.models import (
     ExtraMonthWindow,
+    prior_weight,
     window_days,
+    window_scale,
     windows_known_from,
     with_window_balance,
 )
@@ -164,3 +167,42 @@ def test_a_recorded_window_keeps_the_rule_count() -> None:
     assert _fourteenth(matured=Decimal(4)).accrued == 12
     other_year = _fourteenth(payment_year=2027, matured=Decimal(1), days_known=False)
     assert other_year.accrued == 12
+
+
+def _weighted(weighted: Decimal | None) -> ExtraMonthWindow:
+    return ExtraMonthWindow(
+        kind=ExtraMonthKind.FOURTEENTH,
+        payment_year=2027,
+        through=_DEC,
+        matured=Decimal(6),
+        weighted=weighted,
+    )
+
+
+def test_a_weight_above_the_matured_ratei_is_rejected() -> None:
+    """Each rateo weighs at most one: a part-time ratio never exceeds one."""
+    with pytest.raises(InvalidInputError, match="weighted"):
+        _weighted(Decimal(7))
+
+
+def test_the_window_scale_pays_each_rateo_at_its_hours() -> None:
+    """Six ratei weighing 3 at half time pay as six at half time; else one."""
+    windows = (_weighted(Decimal(3)),)
+    kind = ExtraMonthKind.FOURTEENTH
+
+    assert window_scale(windows, kind, 2027, Decimal("0.5")) == Decimal(1)
+    assert window_scale(windows, kind, 2027, Decimal(1)) == Decimal("0.5")
+    assert window_scale(windows, kind, 2026, Decimal(1)) == Decimal(1)
+    assert window_scale((_weighted(None),), kind, 2027, Decimal(1)) == Decimal(1)
+
+
+def test_the_prior_weight_comes_from_the_opening_state() -> None:
+    """The window of the kind and year with its weight; none otherwise."""
+    state = PeriodState.zero()
+    accrual = EmploymentAccrualState(extra_month_windows=(_weighted(Decimal(3)),))
+    opened = PeriodState(accrual=accrual, cash=state.cash)
+    kind = ExtraMonthKind.FOURTEENTH
+
+    assert prior_weight(opened, kind, 2027) == (_DEC, Decimal(3))
+    assert prior_weight(opened, kind, 2026) is None
+    assert prior_weight(None, kind, 2027) is None
