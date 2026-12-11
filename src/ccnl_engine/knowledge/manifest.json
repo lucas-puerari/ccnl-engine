@@ -918,7 +918,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/farmacie-municipalizzate-assofarm",
       "ruleset_version": "2026.2",
-      "source_hash": "1a1d3d3b0c7ba9082502d98e0aa2913ffe895bed14d7a3557a57dfec0446e04a",
+      "source_hash": "d87628ed6c8b6e31f8936abc35a89ece37dec4bb4065c815033da77f6d4b3412",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/farmacie-municipalizzate-assofarm.json.gz"
@@ -1751,7 +1751,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/poste-italiane-k700",
       "ruleset_version": "2026.2",
-      "source_hash": "ee328d766f51aa63aa86ad5ae7ff2923b96502bebaec5e63b13d34d228296054",
+      "source_hash": "7f2d54a9d8d03788cba88ff467428b17f5fcdc62368d9df05813414097156600",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/poste-italiane-k700.json.gz"
@@ -1938,7 +1938,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/scuole-private-agidae",
       "ruleset_version": "2026.2",
-      "source_hash": "71134b3ee943f7f9a80588b861df759c5f58bef39fdc7fbfbc1922205a33de70",
+      "source_hash": "e5936bd49a9fe6ea93c8dcd2ed415a6091eca2f66641fcc1ce6c6d8e3f3461be",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/scuole-private-agidae.json.gz"
@@ -5593,7 +5593,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "6fe241317b94e3b804350f634b0ffa1686341a57606b9bdf37c45e6ad247dfec",
+      "source_hash": "6536262a6ac170fdedff18f25dde4dbbc4f791af46ffcb906787472fe3ed8c0e",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "limitation/engine.json.gz",
