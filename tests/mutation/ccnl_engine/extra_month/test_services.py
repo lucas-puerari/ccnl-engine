@@ -11,6 +11,7 @@ import pytest
 from ccnl_engine.calendar.models import WorkCalendar
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.event.facade import AbsenceEvent
 from ccnl_engine.irpef.computation.services import compute_tax
 from ccnl_engine.irpef.deduction.rules import work_income_deduction
@@ -193,13 +194,15 @@ class TestStandaloneExtraRun:
         half = self._gross("cooperative-sociali", "D2", run, None)
         assert half == pytest.approx(full / 2, abs=Decimal("0.02"))
 
-    def test_extra_month_absent_from_the_ccnl_counts_as_full(self) -> None:
-        """A 13-month CCNL has no quattordicesima fraction: a full month."""
-        run = PayrollRun.fourteenth(_YEAR, 6)
+    def test_an_extra_month_absent_from_the_ccnl_is_rejected(self) -> None:
+        """Federmeccanica grants 13 months: no quattordicesima, the 13th stays."""
         hired = EmploymentPeriod(date(_YEAR, 1, 1))
-        six = self._gross(_METALMECCANICO, "C3", run, hired)
-        twelve = self._gross(_METALMECCANICO, "C3", run, None)
-        assert six == pytest.approx(twelve / 2, abs=Decimal("0.02"))
+        with pytest.raises(InvalidInputError, match="grants no fourteenth"):
+            self._gross(_METALMECCANICO, "C3", PayrollRun.fourteenth(_YEAR, 6), hired)
+        thirteenth = self._gross(
+            _METALMECCANICO, "C3", PayrollRun.thirteenth(_YEAR, 12), hired
+        )
+        assert thirteenth > 0
 
 
 def test_employment_days_reach_the_work_deduction() -> None:
