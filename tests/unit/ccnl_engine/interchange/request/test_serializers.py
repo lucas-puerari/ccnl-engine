@@ -107,6 +107,7 @@ from ccnl_engine.personal_withholding.inputs import (
     PersonalWithholding,
     PersonalWithholdingKind,
 )
+from ccnl_engine.regime.impatriati.inputs import ImpatriatiRegime
 from ccnl_engine.regime.models import (
     EmployerActivity,
     EmploymentSector,
@@ -286,6 +287,7 @@ def _employment(contract: Contract) -> Employment:
         ),
         roles=frozenset({"capo_squadra", "addetto_primo_soccorso"}),
         contribution_history=ContributionHistory(date(2001, 9, 1)),
+        impatriati=ImpatriatiRegime(date(2024, 3, 1), minor_child=True),
         sector=next(iter(EmploymentSector)),
         pension_fund=PensionFundEnrolment("cometa", Decimal("0.012"), True),
         tfr_fund=TfrFundBalance(2025, Decimal("8000.00")),

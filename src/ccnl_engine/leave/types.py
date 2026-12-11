@@ -56,11 +56,16 @@ class MonthCredit(StrEnum):
         HALF_OR_MORE: A month served fifteen days or more counts as a whole
             month (lavoro domestico: "le frazioni di mese, quando
             raggiungono o superano i 15 giorni").
+        CUMULATED: The days of the fractions of month of the year are summed:
+            one twelfth for every thirty, and one for a residue of fifteen or
+            more (FIPE art. 114 c. 13 and art. 135 c. 9: "le frazioni di mese
+            saranno cumulate"); the balance keeps the days summed.
     """
 
     WHOLE_MONTH = "whole_month"
     MORE_THAN_HALF = "more_than_half"
     HALF_OR_MORE = "half_or_more"
+    CUMULATED = "cumulated"
 
     def credits(self, served_days: int, month_days: int) -> bool:
         """Return whether a month served ``served_days`` days accrues.
@@ -72,4 +77,6 @@ class MonthCredit(StrEnum):
             return served_days >= month_days
         if self is MonthCredit.HALF_OR_MORE:
             return served_days >= HALF_MONTH_DAYS
+        if self is MonthCredit.CUMULATED:
+            return False
         return served_days > HALF_MONTH_DAYS

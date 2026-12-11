@@ -37,6 +37,7 @@ if TYPE_CHECKING:
         PensionContribution,
         PensionFundTerms,
     )
+    from ccnl_engine.regime.impatriati.inputs import ImpatriatiRegime
     from ccnl_engine.sector.models import YearRules
     from ccnl_engine.surtax.models import SurtaxRules
     from ccnl_engine.surtax.obligation.models import SurtaxObligation
@@ -112,6 +113,7 @@ class _AmountsInput:
     place the run in the installment windows.
     ``foreign_taxes`` are credited on the conguaglio only; ``position`` is the
     residence, family and income of the tax year of the worker.
+    ``impatriati`` is the regime of art. 5 D.Lgs. 209/2023 the worker requested.
     ``deferred_irpef`` is the IRPEF a conguaglio of this tax year deferred
     on written request: it counts as withheld when the balance is settled
     again.  ``additional_ivs`` is the position of the run toward the
@@ -147,6 +149,7 @@ class _AmountsInput:
     surtax_rules: SurtaxRules | None = None
     position: FiscalPosition = field(default_factory=FiscalPosition)
     family_deduction_rules: FamilyDeductionRules | None = None
+    impatriati: ImpatriatiRegime | None = None
     weekly_hours: Decimal | None = None
     contributable_hours: Decimal | None = None
     domestic_hourly_rate: Decimal | None = None

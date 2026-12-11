@@ -242,6 +242,7 @@ def amounts_input(
             intake.facts,
         ),
         family_deduction_rules=family_rules,
+        impatriati=request.impatriati,
         ivs_ceiling_applies=ivs_ceiling_applies,
         inps_minimum=inps_minimum,
         pdr_rules=ctx.var_pay_rules.pdr,

@@ -2677,7 +2677,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "65e946fb0b07ceb997c5462134aeb55b50101cec49b4f033a7d411c4664e2c45",
+    "source_hash": "8528f99684b8d8bd991e0789f0f6a36262c6523990739f88c86d5f3317273274",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3095,7 +3095,7 @@
         }
       },
       "ferie_accrual": {
-        "month_credit": null,
+        "month_credit": "cumulated",
         "provenance": {
           "status": "derived",
           "location": {
@@ -3118,7 +3118,7 @@
             "verification_status": "unverified",
             "effective_from": "2018-02-08"
           },
-          "note": "Twelfths of the 26 days. The cumulated month fractions are not modelled: a partial month accrues nothing and the balance is marked inexact."
+          "note": "Twelfths of the 26 days. The month fractions of the year are cumulated (MonthCredit.CUMULATED): one rateo for every thirty days and one for a residue of fifteen or more, the days summed kept on the balance."
         }
       },
       "permits": [
@@ -3129,7 +3129,7 @@
               "hours": "32"
             }
           ],
-          "month_credit": null,
+          "month_credit": "cumulated",
           "provenance": {
             "status": "derived",
             "location": {
@@ -3162,7 +3162,7 @@
               "hours": "72"
             }
           ],
-          "month_credit": null,
+          "month_credit": "cumulated",
           "ramp": {
             "hired_after": "2018-01-01",
             "steps": [
@@ -3231,7 +3231,7 @@
               "verification_status": "unverified",
               "effective_from": "2018-02-08"
             },
-            "transformation": "72 = 104 - 32: the text states the 104-hour total holding the 32 hours of ex festività. Cumulated month fractions (c.13) not modelled."
+            "transformation": "72 = 104 - 32: the text states the 104-hour total holding the 32 hours of ex festività. Art. 114 c.13 (PDF p. 95 of the 2018 text, read on the page image): 'ai fini della determinazione dei ratei di permessi di cui al comma 2, 3 e 8, le frazioni di mese saranno cumulate. La somma così ottenuta comporterà la corresponsione di un rateo mensile per ogni trenta giorni di calendario, nonché per la eventuale frazione residua pari o superiore a quindici giorni'; c.14: 'I permessi di cui sopra non maturano per i periodi di assenza del lavoratore senza diritto alla retribuzione' (an unpaid absence suspends the accrual). The month fractions of each bucket are cumulated on its own balance (MonthCredit.CUMULATED)."
           }
         }
       ]
