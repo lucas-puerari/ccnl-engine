@@ -259,10 +259,25 @@
           "rate": "0.008"
         }
       ],
-      "specific_exemptions": [
-        "Esenzione per i pensionati fino a un reddito da pensione di 8.500,00 euro",
-        "Esenzione per i redditi assimilati al lavoro dipendente 5.500,00 euro",
-        "Esenzione per i redditi di lavoratori dipendenti 8.174,00 euro"
+      "category_exemptions": [
+        {
+          "category": "employment",
+          "threshold": "8174.00",
+          "text": "Esenzione per i redditi di lavoratori dipendenti 8.174,00 euro",
+          "source": "Comune di Acerra, delibera del Consiglio comunale n. 92 del 2 dicembre 2024, PDF p. 7, sha256 8eaa475de175f7af29311cd64b596c7c32fdc02641f3d7ecb6453ece7f9da5a2 (https://www.comune.acerra.na.it/content/download/22098/894725/file/Deliberazione_del_Consiglio_comunale_2024_92.pdf); confirmed for 2026 by delibera n. 100 del 23 dicembre 2025, PDF p. 8; the threshold taxes the whole income above it (p. 6)"
+        },
+        {
+          "category": "pension",
+          "threshold": "8500.00",
+          "text": "Esenzione per i pensionati fino a un reddito da pensione di 8.500,00 euro",
+          "source": "Comune di Acerra, delibera del Consiglio comunale n. 92 del 2 dicembre 2024, PDF p. 7, sha256 8eaa475de175f7af29311cd64b596c7c32fdc02641f3d7ecb6453ece7f9da5a2 (https://www.comune.acerra.na.it/content/download/22098/894725/file/Deliberazione_del_Consiglio_comunale_2024_92.pdf); confirmed for 2026 by delibera n. 100 del 23 dicembre 2025, PDF p. 8; the threshold taxes the whole income above it (p. 6)"
+        },
+        {
+          "category": "assimilated",
+          "threshold": "5500.00",
+          "text": "Esenzione per i redditi assimilati al lavoro dipendente 5.500,00 euro",
+          "source": "Comune di Acerra, delibera del Consiglio comunale n. 92 del 2 dicembre 2024, PDF p. 7, sha256 8eaa475de175f7af29311cd64b596c7c32fdc02641f3d7ecb6453ece7f9da5a2 (https://www.comune.acerra.na.it/content/download/22098/894725/file/Deliberazione_del_Consiglio_comunale_2024_92.pdf); confirmed for 2026 by delibera n. 100 del 23 dicembre 2025, PDF p. 8; the threshold taxes the whole income above it (p. 6)"
+        }
       ],
       "rates_year": 2025,
       "provenance": {
@@ -112185,12 +112200,12 @@
   ],
   "ruleset": {
     "id": "surtax/2026/comunale",
-    "version": "2026.6",
+    "version": "2026.7",
     "effective_from": "2026-01-01",
     "effective_until": "2026-12-31",
     "published_at": "2026-12-11",
     "source": "https://www1.finanze.gov.it/finanze2/dipartimentopolitichefiscali/fiscalitalocale/nuova_addcomirpef/download/tabella.htm",
-    "source_hash": "9859788629477237c203f600f3df452ed8d753ff9092e3ea8105eeea67c8329b",
+    "source_hash": "0d23def0c46cdf949cec6f68ab2be17338877d0cb82ae32b514aec784b54898b",
     "verification_status": "unverified",
     "source_type": "official_primary"
   },
