@@ -1751,7 +1751,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/poste-italiane-k700",
       "ruleset_version": "2026.2",
-      "source_hash": "7f2d54a9d8d03788cba88ff467428b17f5fcdc62368d9df05813414097156600",
+      "source_hash": "f41947990e16f17261227c93b73908d9cea99f1d7743b18467148f42307718a1",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/poste-italiane-k700.json.gz"
