@@ -304,8 +304,9 @@ function setPartTime(pct) {
 // Level descriptions come from the CCNL data, often in English: the Italian
 // interface shows the level code only.
 function levelLabel(level) {
-  return _lang === "it" ? t("form.level.option", { code: level.code })
+  const label = _lang === "it" ? t("form.level.option", { code: level.code })
     : `${level.code} — ${level.description}`;
+  return level.months ? `${label} ${t("form.level.partial", { months: level.months.join(", ") })}` : label;
 }
 
 function refreshLevels(levelSel, ccnlId) {

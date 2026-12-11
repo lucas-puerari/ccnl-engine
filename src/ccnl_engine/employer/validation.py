@@ -207,6 +207,7 @@ def normalised_fields(profile: EmployerProfile) -> dict[str, object]:
     )
     for name in (
         "fis_reduction",
+        "cuaf_exemption",
         "provincial_pay_element",
         "second_level_premium",
         "cigs_indotto",

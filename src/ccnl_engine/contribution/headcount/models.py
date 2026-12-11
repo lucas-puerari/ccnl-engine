@@ -14,6 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ccnl_engine.agreement.facade import PublicPensionFund
 from ccnl_engine.contribution.additional_ivs.models import AdditionalIvsRule
 from ccnl_engine.contribution.cigs.models import CigsIndotto
+from ccnl_engine.contribution.cuaf.models import CuafExemption
 from ccnl_engine.contribution.exemption.models import ReliefExclusion
 from ccnl_engine.contribution.fis.models import FisReduction
 from ccnl_engine.contribution.fpls.models import FplsRules
@@ -102,7 +103,8 @@ class InpsRawRates(BaseModel):
     Pubblici other than the tiers, by fund (``CCNLMeta.public_pension_fund``);
     ``end_of_service`` the end-of-service fund of the tiers (ENPAS).
     ``ceiling_provenance`` backs the massimale apart from the rates;
-    ``fis_reduction`` is the cut of the FIS rate of the smallest employers.
+    ``fis_reduction`` is the cut of the FIS rate of the smallest employers;
+    ``cuaf_exemption`` the CUAF an equivalent family treatment removes.
     ``base_whole_euro`` rounds the base of a run to the whole euro (INPS
     circ. 208/2001, the denunce of private employers); the Gestione
     Dipendenti Pubblici keeps it to the cent.
@@ -129,6 +131,7 @@ class InpsRawRates(BaseModel):
     public_enam: PublicEnamRate | None = None
     ceiling_provenance: RuleProvenance | None = None
     fis_reduction: FisReduction | None = None
+    cuaf_exemption: CuafExemption | None = None
     cigs_indotto: CigsIndotto | None = None
     base_whole_euro: bool = True
     zone_reduction: ZoneReduction | None = None

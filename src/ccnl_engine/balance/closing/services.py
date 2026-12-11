@@ -33,6 +33,7 @@ if TYPE_CHECKING:
     from ccnl_engine.decision.models import CalculationDecision
     from ccnl_engine.employment.spell.models import EmploymentSpell
     from ccnl_engine.event.total.handlers import _EventTotals
+    from ccnl_engine.extra_month.balance.models import ExtraMonthWindow
     from ccnl_engine.ledger.models import LedgerEntry
     from ccnl_engine.personal_withholding.models import WithheldToDate
     from ccnl_engine.run.models import PayrollRunId
@@ -93,8 +94,8 @@ class RunOutcome:
             run, the run's included.
         entry_absences: Entry absence days and hours after the run, ``None``
             to keep the state's.
-        uncomputed: Runs of the year left out of its calculation, added to
-            the uncomputed runs of the state unless closed.
+        uncomputed: Runs of the year left out, added to the state's unless closed.
+        windows: Extra-month windows after the run, ``None`` to keep them.
     """
 
     tax_year: int
@@ -118,6 +119,7 @@ class RunOutcome:
         None
     )
     uncomputed: tuple[PayrollRunId, ...] = ()
+    windows: tuple[ExtraMonthWindow, ...] | None = None
 
 
 def closing_state(opening: PeriodState, outcome: RunOutcome) -> PeriodState:
@@ -184,6 +186,7 @@ def _advance(opening: PeriodState, outcome: RunOutcome) -> PeriodState:
         tfr_quota=_held_tfr(outcome.entries),
         leave=outcome.events.leave,
         entry_absences=outcome.entry_absences,
+        windows=outcome.windows,
     )
     uncomputed = {*opening.uncomputed_runs, *outcome.uncomputed}
     return PeriodState(

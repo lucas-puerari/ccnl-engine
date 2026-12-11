@@ -7,12 +7,14 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from scripts.documentation.validation_matrix import generate
 from scripts.documentation.validation_matrix.generate import (
     PAGE,
     Row,
     build_page,
     main,
     matrix,
+    summary,
 )
 from scripts.provenance.reference_case.check import AXES, AXIS_OF
 from scripts.provenance.replay.check import credited_records
@@ -168,3 +170,27 @@ def test_a_stale_page_fails_the_check(
     assert main([]) == 0
     assert page.read_text(encoding="utf-8") == build_page(matrix())
     assert PAGE.name == page.name
+
+
+def test_the_readme_summary_lists_each_provider_comparison() -> None:
+    """Federmeccanica C3: six totals matched by PagheOpen, two not compared."""
+    block = summary(matrix())
+
+    row = next(line for line in block.splitlines() if "| C3 |" in line)
+    assert "ordinary month, 2026-03, synthetic inputs" in row
+    assert "PagheOpen" in row
+    assert "base_salary, gross, employee_contributions, tax, net, tfr" in row
+    assert row.endswith("| employer_contributions, employer_cost |")
+    assert "Employer cost has no independent comparison for" in block
+
+
+def test_a_readme_without_the_markers_is_refused(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The summary goes between its two markers, never appended blindly."""
+    readme = tmp_path / "README.md"
+    readme.write_text("# ccnl-engine\n", encoding="utf-8")
+    monkeypatch.setattr(generate, "README", readme)
+
+    with pytest.raises(ValueError, match="markers"):
+        generate.main([])

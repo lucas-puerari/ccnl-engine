@@ -34,6 +34,7 @@
   "form.level.label": "Livello",
   "form.level.tip": "Il livello di inquadramento del lavoratore nel CCNL.",
   "form.level.placeholder": "Seleziona un livello",
+  "form.level.partial": "(in vigore nei mesi {months})",
   "form.level.option": "Livello {code}",
   "form.contract.label": "Tipo di contratto",
   "form.contract.tip": "Il tempo determinato aggiunge il contributo NASpI addizionale; l'apprendistato applica la retribuzione del percorso del CCNL.",

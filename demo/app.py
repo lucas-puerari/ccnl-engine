@@ -52,6 +52,7 @@ from ccnl_engine.results import compare_totals
 from ccnl_engine.surtax.jurisdiction.provinces import PROVINCE_REGIONS
 from ccnl_engine.surtax.loaders import load_surtax_rules
 from ccnl_engine.territorial.loaders import load_territorial_tables
+from ccnl_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
     from ccnl_engine.surtax.table.models import ComunaleEntry
@@ -186,19 +187,59 @@ def list_ccnls() -> str:
     return json.dumps(result)
 
 
+def _months_in_force(ccnl_id: str, year: int) -> dict[str, list[int]]:
+    """Return the months of ``year`` each level of the CCNL can be paid in.
+
+    Returns:
+        The months 1-12 a run of each level accepts, by level code; a level
+        in force in no month of the year is absent.
+    """
+    months: dict[str, list[int]] = {}
+    for month in range(1, 13):
+        for level in _ENGINE.list_levels(ccnl_id, period=PeriodId(year, month)):
+            months.setdefault(level.code, []).append(month)
+    return months
+
+
+def _level_out_of_force(level: str, months: list[int]) -> dict[str, Any]:
+    """Return the error of a year the level does not cover in full.
+
+    Returns:
+        The error payload, naming the months the level is not in force.
+    """
+    missing = [m for m in range(1, 13) if m not in months]
+    msg = (
+        f"level {level} is not in force in months {missing} of {_DEFAULT_YEAR}: "
+        "the demo simulates the whole year, so choose a level in force in every "
+        "month"
+    )
+    return {"error": msg, "level_months_out_of_force": missing}
+
+
 def load_ccnl_levels(ccnl_id: str) -> str:
-    """Return JSON list of levels for a CCNL.
+    """Return JSON list of the levels of a CCNL in force in the demo year.
+
+    A level that ceased before the year (or starts after it) is left out; a
+    level in force in part of the year lists the months it covers, so the
+    form can mark it and the result can name the months it cannot price.
 
     Args:
         ccnl_id: Slug of the CCNL (e.g. ``metalmeccanico-federmeccanica``).
 
     Returns:
-        JSON-encoded list of ``{code, description}`` dicts in the order of
-        the CCNL.
+        JSON-encoded list of ``{code, description, months}`` dicts in the
+        order of the CCNL; ``months`` is ``null`` for a level in force in
+        every month of the year.
     """
+    in_force = _months_in_force(ccnl_id, _DEFAULT_YEAR)
     return json.dumps([
-        {"code": level.code, "description": level.description}
+        {
+            "code": level.code,
+            "description": level.description,
+            "months": None if len(in_force[level.code]) == 12 else in_force[level.code],
+        }
         for level in _ENGINE.list_levels(ccnl_id)
+        if level.code in in_force
     ])
 
 
@@ -445,6 +486,9 @@ def compute_salary(params_json: str) -> str:
         params: dict[str, Any] = json.loads(params_json)
         ccnl_id = str(params["ccnl"])
         params["domestic"] = not get_ccnl(ccnl_id).withholding_agent
+        months = _months_in_force(ccnl_id, _DEFAULT_YEAR).get(str(params["level"]), [])
+        if len(months) < 12:
+            return json.dumps(_level_out_of_force(str(params["level"]), months))
         employment = _employment(params, ccnl_id)
         year = _ENGINE.calculate_competence_year(
             CompetenceYearPlan(

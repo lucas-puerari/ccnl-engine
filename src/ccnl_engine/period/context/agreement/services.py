@@ -17,11 +17,9 @@ from ccnl_engine.compensation.fixed_term.rules import (
 )
 from ccnl_engine.compensation.hourly.inclusive import with_all_inclusive_rate
 from ccnl_engine.contribution.cigo.activity import with_activity_cigo
-from ccnl_engine.contribution.cigs.models import with_cigs_indotto
-from ccnl_engine.contribution.fis.models import with_fis_reduction
 from ccnl_engine.contribution.fpls.rules import with_fpls_discontinuity
+from ccnl_engine.contribution.rate.rules import with_employer_facts
 from ccnl_engine.contribution.special_fund.models import with_special_fund
-from ccnl_engine.contribution.zone.models import with_zone_reduction
 from ccnl_engine.employer.option.rules import check_options
 from ccnl_engine.employment.context.models import EffectiveDateContext, TemporalContext
 from ccnl_engine.errors import InvalidInputError, UnknownLevelError
@@ -228,16 +226,9 @@ def load_contract(
         tctx.competence,
     )
     if year_rules.inps is not None:
-        inps = with_cigs_indotto(
-            with_zone_reduction(
-                with_fis_reduction(
-                    year_rules.inps.for_public_fund(ccnl.meta.public_pension_fund),
-                    request.employer.fis_reduction,
-                    headcount,
-                ),
-                request.employer.agricultural_zone,
-            ),
-            request.employer.cigs_indotto,
+        inps = with_employer_facts(
+            year_rules.inps.for_public_fund(ccnl.meta.public_pension_fund),
+            request.employer,
             headcount,
         )
         year_rules = year_rules.model_copy(update={"inps": inps})
