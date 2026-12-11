@@ -155,7 +155,7 @@ def _municipal(
     if entry is None:
         decision = table.decide("table_unknown", None)
         return decision, table.issues_of(decision)
-    threshold = entry.exemption_threshold
+    threshold = entry.exemption_for("employment")
     if table.taxable_income <= threshold:
         decision = table.decide("below_exemption_threshold", _ZERO)
         return decision, table.issues_of(decision)

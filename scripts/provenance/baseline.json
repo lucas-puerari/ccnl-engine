@@ -29,6 +29,7 @@
     "contribution/2027/enti-pubblici-economici.json": {
       "apprentice": "assumed",
       "inps": "assumed",
+      "inps.cuaf_exemption": "assumed",
       "inps.employee_additional": "assumed",
       "inps.fis_reduction": "assumed",
       "inps.minimum_base": "assumed"

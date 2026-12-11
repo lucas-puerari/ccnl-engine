@@ -1,0 +1,117 @@
+"""The ratei of an extra-month window carried in the state, validated."""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine.balance.competence.models import EmploymentAccrualState
+from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.extra_month.balance.models import (
+    ExtraMonthWindow,
+    window_days,
+    windows_known_from,
+)
+from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
+from ccnl_engine.run.models import PayrollRunId, RunKind
+
+_DEC = date(2026, 12, 31)
+
+
+def _window(**changes: object) -> ExtraMonthWindow:
+    fields: dict[str, object] = {
+        "kind": ExtraMonthKind.FOURTEENTH,
+        "payment_year": 2027,
+        "through": _DEC,
+        "matured": Decimal(5),
+    }
+    return ExtraMonthWindow(**{**fields, **changes})  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize(
+    ("matured", "liquidated"),
+    [(Decimal(13), Decimal(0)), (Decimal(5), Decimal(6)), (Decimal(5), Decimal(-1))],
+)
+def test_ratei_stay_between_zero_and_twelve(
+    matured: Decimal, liquidated: Decimal
+) -> None:
+    """0 <= liquidated <= matured <= 12."""
+    with pytest.raises(InvalidInputError, match="liquidated <= matured"):
+        _window(matured=matured, liquidated=liquidated)
+
+
+def test_the_bounds_are_valid() -> None:
+    """Nothing matured, or twelve all paid."""
+    assert _window(matured=Decimal(0)).liquidated == 0
+    assert _window(matured=Decimal(12), liquidated=Decimal(12)).matured == 12
+
+
+@pytest.mark.parametrize("name", ["non_accruing_days", "unknown_days"])
+@pytest.mark.parametrize(
+    "days",
+    [
+        (date(2026, 8, 2), date(2026, 8, 1)),
+        (date(2026, 8, 1), date(2026, 8, 1)),
+        (date(2027, 1, 1),),
+    ],
+    ids=["unordered", "repeated", "after-through"],
+)
+def test_days_are_ordered_and_up_to_through(name: str, days: tuple[date, ...]) -> None:
+    """A list of days in order, none after the day the record counts."""
+    with pytest.raises(InvalidInputError, match=name):
+        _window(**{name: days})
+
+
+def test_through_is_a_date() -> None:
+    """The day the record counts is a date."""
+    with pytest.raises(InvalidInputError):
+        _window(through="2026-12-31")
+
+
+def test_a_state_holds_one_window_per_extra_month_and_year() -> None:
+    """Two windows of the quattordicesima of 2027 are one too many."""
+    with pytest.raises(InvalidInputError, match="one window per extra month"):
+        EmploymentAccrualState(extra_month_windows=(_window(), _window()))
+    state = EmploymentAccrualState(
+        extra_month_windows=(_window(), _window(kind=ExtraMonthKind.THIRTEENTH))
+    )
+    assert len(state.extra_month_windows) == 2
+
+
+def test_the_known_from_day_is_a_date() -> None:
+    """The first day the windows record every absence of."""
+    with pytest.raises(InvalidInputError, match="known_from"):
+        EmploymentAccrualState(extra_month_windows_known_from="2026-02-01")  # type: ignore[arg-type]
+    known = EmploymentAccrualState(extra_month_windows_known_from=date(2026, 2, 1))
+    assert known.extra_month_windows_known_from == date(2026, 2, 1)
+
+
+def test_window_days_unites_the_windows() -> None:
+    """The days of every window, by kind of day."""
+    first = _window(non_accruing_days=(date(2026, 8, 1),))
+    second = _window(
+        kind=ExtraMonthKind.THIRTEENTH,
+        payment_year=2026,
+        non_accruing_days=(date(2026, 8, 2),),
+        unknown_days=(date(2026, 9, 1),),
+    )
+    assert window_days((first, second)) == (
+        frozenset({date(2026, 8, 1), date(2026, 8, 2)}),
+        frozenset({date(2026, 9, 1)}),
+    )
+    assert window_days(()) == (frozenset(), frozenset())
+
+
+def test_windows_are_known_from_the_month_after_the_last_run() -> None:
+    """June closed: July; December closed: January; nothing closed: always."""
+    june = (
+        PayrollRunId(2026, 1, RunKind.REGULAR),
+        PayrollRunId(2026, 6, RunKind.REGULAR),
+    )
+    assert windows_known_from(june) == date(2026, 7, 1)
+    assert windows_known_from((PayrollRunId(2026, 12, RunKind.REGULAR),)) == date(
+        2027, 1, 1
+    )
+    assert windows_known_from(()) is None
