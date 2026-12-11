@@ -76,3 +76,22 @@ def test_past_the_window_the_comporto_ends() -> None:
 
     assert days[4][0] is not SickDayKind.BEYOND_COMPORTO
     assert days[5][0] is SickDayKind.BEYOND_COMPORTO
+
+
+def test_a_serious_illness_reaches_fifteen_months() -> None:
+    """One long illness: ordinary past day 394, serious past day 455."""
+    first_past = []
+    for serious in (False, True):
+        episode = SicknessEpisode(
+            "long", date(2025, 1, 1), date(2026, 4, 30), serious_illness=serious
+        )
+        days = _days(episode, SicknessHistory())
+        first_past.append(
+            min(
+                d
+                for d, (kind, _) in days.items()
+                if kind is SickDayKind.BEYOND_COMPORTO
+            )
+        )
+
+    assert first_past == [395, 456]
