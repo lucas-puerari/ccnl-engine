@@ -204,9 +204,9 @@ def absences_unknown(
     Returns:
         ``True`` when the run liquidates windows, a regular run of the year
         closed before the month of ``ended_on``, and the state does not
-        record the days of those months: a window without its days (an
-        import) or windows known only from a month after the earliest one
-        liquidated starts.
+        record the days of those months: no window, a window without its
+        days (an import) or windows known only from a month after the
+        earliest one liquidated starts.
     """
     if not settlements or not any(
         r.kind is RunKind.REGULAR
@@ -217,6 +217,9 @@ def absences_unknown(
         return False
     start = min(s.window.start for s in settlements)
     known_from = accrual.extra_month_windows_known_from
-    return not all(w.days_known for w in accrual.extra_month_windows) or (
-        known_from is not None and known_from > start
+    windows = accrual.extra_month_windows
+    return (
+        not windows
+        or not all(w.days_known for w in windows)
+        or (known_from is not None and known_from > start)
     )
