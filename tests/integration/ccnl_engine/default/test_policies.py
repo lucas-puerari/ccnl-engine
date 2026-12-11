@@ -44,6 +44,11 @@ _CATALOG = load_capability_catalog(2026)
 
 #: ``requires_fact`` fields without a case, and why.
 _NOT_EXERCISED: dict[str, str] = {
+    "ImpatriatiRegime.minor_child": (
+        "read only for a worker who requested the impatriati regime, which no "
+        "registry pair states; tests/mutation/ccnl_engine/regime/impatriati/"
+        "test_rules.py exercises the stated and the unknown fact"
+    ),
     "Employment.una_tantum_reduced_months": (
         "read only by the una tantum of the Terziario Confesercenti, paid in "
         "July 2024 and July 2025, years the bundle has no tax tables for; "

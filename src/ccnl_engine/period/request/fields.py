@@ -27,6 +27,7 @@ from ccnl_engine.irpef.other_income.inputs import CurrentYearTaxFacts
 from ccnl_engine.pension_fund.inputs import PENSION_FUND_TYPES
 from ccnl_engine.period.facts.holiday import PaidHolidayDays
 from ccnl_engine.period.request.field_specs import contract_field_specs
+from ccnl_engine.regime.impatriati.inputs import ImpatriatiRegime
 from ccnl_engine.regime.models import EmploymentSector
 from ccnl_engine.run.types import PeriodId
 from ccnl_engine.seniority.inputs import SeniorityFact
@@ -82,6 +83,7 @@ def period_field_specs(request: PeriodCalculationRequest) -> tuple[FieldSpec, ..
         ("type_b_disadvantaged", request.type_b_disadvantaged, bool, True),
         ("type_b_detainee", request.type_b_detainee, bool, True),
         ("service_lodging", request.service_lodging, ServiceLodging, True),
+        ("impatriati", request.impatriati, ImpatriatiRegime, True),
         ("erc_amount", request.erc_amount, Decimal, True),
         ("prior_extra_month_amount", request.prior_extra_month_amount, Decimal, True),
         ("holiday_company_offset", request.holiday_company_offset, Decimal, True),

@@ -42,6 +42,7 @@ from ccnl_engine.pension_fund.services import (
     extra_deduction_issue,
     run_pension,
 )
+from ccnl_engine.regime.impatriati.issues import IMPATRIATI_CHILD_UNKNOWN
 from ccnl_engine.severance.relief.services import (
     with_tfr_compensation,
 )
@@ -122,6 +123,12 @@ def _issues(inp: _AmountsInput, irpef: _Irpef) -> tuple[CalculationIssue, ...]:
     contractual = inp.contractual_fund.issue
     public = end_of_service_issue(inp)
     life = life_insurance_issue(inp)
+    regime = inp.impatriati
+    child = (
+        regime is not None
+        and regime.minor_child is None
+        and regime.applies_in(inp.rules.year)
+    )
     return (
         family
         + ulteriore_issues(inp, irpef)
@@ -132,6 +139,7 @@ def _issues(inp: _AmountsInput, irpef: _Irpef) -> tuple[CalculationIssue, ...]:
         + (() if public is None else (public,))
         + (() if life is None else (life,))
         + inps
+        + ((IMPATRIATI_CHILD_UNKNOWN,) if child else ())
     )
 
 
