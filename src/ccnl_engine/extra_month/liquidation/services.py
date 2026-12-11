@@ -27,6 +27,7 @@ from ccnl_engine.decision.models import (
     IssueCause,
 )
 from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.extra_month.balance.models import window_days
 from ccnl_engine.extra_month.leave_share import (
     leave_share,
     maternity_share,
@@ -91,7 +92,8 @@ def run_settlements(
     if ended_on is None or ended_on.year != run_id.year:
         return ()
     calendar = effective_calendar(ccnl, run_id.year, None)
-    non_accruing = non_accruing_days(request.events)
+    stated, _ = window_days(request.opening_state.accrual.extra_month_windows)
+    non_accruing = non_accruing_days(request.events) | stated
     own = kind_non_accruing(ccnl.parameters.parental_leave_accrual, request.events)
     settled = termination_settlements(
         calendar,

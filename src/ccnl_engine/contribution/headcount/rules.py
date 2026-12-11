@@ -122,6 +122,7 @@ def _resolve_inps(
         public_enam=raw.public_enam,
         ceiling_provenance=raw.ceiling_provenance,
         fis_reduction=raw.fis_reduction,
+        cuaf_exemption=raw.cuaf_exemption,
         cigs_indotto=raw.cigs_indotto,
         base_whole_euro=raw.base_whole_euro,
         sick_pay_supplements=raw.sick_pay_supplements,

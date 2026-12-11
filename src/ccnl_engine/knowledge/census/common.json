@@ -303,6 +303,21 @@
       }
     },
     {
+      "id": "rule_contribution_2027_enti_pubblici_economici_inps_cua_62ad8b93",
+      "institute": "inps_employee",
+      "variant": "all",
+      "rule": "contribution/2027/enti-pubblici-economici.json#inps.cuaf_exemption",
+      "calculation": "inps_employee, inps_employer",
+      "state": "unverified",
+      "remediation": "Verify the value on its primary source and record the provenance; a derivation states its formula and inputs.",
+      "origin": "seeded",
+      "links": {
+        "rules": [
+          "contribution/2027/enti-pubblici-economici.json#inps.cuaf_exemption"
+        ]
+      }
+    },
+    {
       "id": "rule_contribution_2027_enti_pubblici_economici_inps_emp_5503d6d4",
       "institute": "inps_employee",
       "variant": "all",
