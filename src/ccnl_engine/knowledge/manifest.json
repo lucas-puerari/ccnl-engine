@@ -1819,7 +1819,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/radiotelevisive-radiofonico",
       "ruleset_version": "2026.2",
-      "source_hash": "367571339cb2449f74e496244ee77c395a0574698fcba4e421e8cd021b1f9a74",
+      "source_hash": "5f0342ad1a84ff114af2824e3be7972402fb20afcdf94dc3ab4cc27b429cd809",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/radiotelevisive-radiofonico.json.gz"
@@ -1836,7 +1836,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/radiotelevisive-televisivo",
       "ruleset_version": "2026.2",
-      "source_hash": "dbe3a3c55eebbfdb892500c9a802839d148bedb0ec482d61dd67890e70b26160",
+      "source_hash": "bdb51b977f768d3cd1b33380e81cfa5b032f392e991fee61bce81c3c9f30ae35",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/radiotelevisive-televisivo.json.gz"
