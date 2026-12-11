@@ -34,6 +34,7 @@
   "form.level.label": "Level",
   "form.level.tip": "The worker's grade in the CCNL.",
   "form.level.placeholder": "Select a level",
+  "form.level.partial": "(in force in months {months})",
   "form.level.option": "Level {code}",
   "form.contract.label": "Contract type",
   "form.contract.tip": "A fixed-term contract adds the additional NASpI contribution; an apprenticeship applies the pay of the CCNL track.",

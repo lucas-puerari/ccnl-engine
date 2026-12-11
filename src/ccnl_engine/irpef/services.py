@@ -70,7 +70,7 @@ def ulteriore_issues(inp: _AmountsInput, irpef: _Irpef) -> tuple[CalculationIssu
         c.name == "ulteriore_detrazione" and c.amount > _ZERO
         for c in irpef.tax.computation.components
     )
-    facts = inp.current_year
+    facts = inp.position.current_year
     if not due or (facts is not None and facts.tax_year == inp.rules.year):
         return ()
     return (ULTERIORE_INCOME_UNKNOWN,)
@@ -118,7 +118,7 @@ def _external_income(inp: _AmountsInput) -> Decimal:
         somma esente is then computed on this employment alone and flagged
         (c. 4).
     """
-    facts = inp.current_year
+    facts = inp.position.current_year
     if facts is None or facts.tax_year != inp.rules.year:
         return _ZERO
     return facts.somma_esente_income
@@ -130,7 +130,7 @@ def _art15(inp: _AmountsInput, projected: Decimal) -> Decimal:
     Returns:
         Zero outside the conguaglio or without the charges of the year.
     """
-    facts = inp.current_year
+    facts = inp.position.current_year
     if not inp.conguaglio or facts is None or facts.tax_year != inp.rules.year:
         return _ZERO
     return art15_deduction(facts.art15_expenses, projected + facts.external_income)
@@ -179,9 +179,9 @@ def withhold_irpef(inp: _AmountsInput, taxable: _Taxable) -> _Irpef:
     prior = inp.prior
     projected = taxable.projected + prior.taxable
     family = resolve_family(
-        inp.family_composition,
+        inp.position.family_composition,
         inp.family_deduction_rules,
-        inp.current_year,
+        inp.position.current_year,
         projected,
         conguaglio=inp.conguaglio,
     )

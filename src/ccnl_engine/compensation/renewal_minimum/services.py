@@ -14,7 +14,7 @@ of the run and posts its substitute tax.
 from __future__ import annotations
 
 from decimal import Decimal
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 from ccnl_engine.compensation.renewal_minimum.rules import (
     INCREMENT_TAXED,
@@ -42,6 +42,17 @@ _KIND = "base_salary"
 
 
 def renewal_minimum(ctx: RunContext) -> RenewalMinimumAssessment | None:
+    """Assess the renewal regime on the minimo the run pays, once per run.
+
+    Returns:
+        :func:`_assess` of the run, computed on the first call only.
+    """
+    if "renewal_minimum" not in ctx.memo:
+        ctx.memo["renewal_minimum"] = _assess(ctx)
+    return cast("RenewalMinimumAssessment | None", ctx.memo["renewal_minimum"])
+
+
+def _assess(ctx: RunContext) -> RenewalMinimumAssessment | None:
     """Assess the renewal regime on the minimo the run pays.
 
     Returns:
@@ -107,8 +118,8 @@ def renewal_settlement(ctx: RunContext) -> ExtraMonthSettlement:
     if assessment is None or assessment.decision.reason_code != INCREMENT_TAXED:
         return ExtraMonthSettlement()
     decision = assessment.decision
-    increment = decision.inputs["increment"]
-    if not isinstance(increment, Decimal) or not increment:
+    increment = assessment.taxed_increment
+    if not increment:
         return ExtraMonthSettlement()
     tax = decision.amount or Decimal(0)
     regime = ctx.var_pay_rules.rinnovo
