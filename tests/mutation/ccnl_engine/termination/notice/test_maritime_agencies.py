@@ -21,8 +21,8 @@ import pytest
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.inputs import TerminationCause
-from ccnl_engine.termination.notice.models import NoticeRules, NoticeStart
-from ccnl_engine.termination.notice.rules import next_monday
+from ccnl_engine.termination.notice.models import NoticeBand, NoticeRules, NoticeStart
+from ccnl_engine.termination.notice.rules import next_monday, notice_period
 from ccnl_engine.termination.notice.workdays import period_of
 
 _D, _R = TerminationCause.DISMISSAL, TerminationCause.RESIGNATION
@@ -98,3 +98,17 @@ def test_non_clerical_staff_count_working_days_from_monday(
 def test_the_monday_after_the_act(received: date, monday: date) -> None:
     """From Sunday, the next day; from Monday, the next week."""
     assert next_monday(received) == monday
+
+
+def test_a_calendar_band_from_monday() -> None:
+    """One month from Monday 16 March ends on 15 April."""
+    band = NoticeBand(
+        levels=("2",),
+        causes=(_D,),
+        months=1,
+        starts=NoticeStart.MONDAY,
+    )
+
+    period = notice_period(band, date(2026, 3, 11), NoticeStart.MONDAY)
+
+    assert (period.first_day, period.last_day) == (date(2026, 3, 16), date(2026, 4, 15))
