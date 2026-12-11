@@ -147,12 +147,15 @@ class TestLoadAutorimesseIC35:
         val = ccnl.parameters.hourly_divisor.value_at(date(2026, 1, 1))
         assert val == Decimal(173)
 
-    def test_ic35_three_fixed_allowances(self) -> None:
-        """Every level carries CONTINGENZA, EDR and EAR allowances."""
+    def test_ic35_fixed_allowances_include_quadri_function(self) -> None:
+        """All levels carry the table elements; only Q1/Q2 carry function pay."""
         ccnl = load_ccnl("autorimesse-ic35")
         for lv in ccnl.levels:
             codes = {a.code for a in lv.fixed_allowances}
-            assert codes == {"CONTINGENZA", "EDR", "EAR"}
+            expected = {"CONTINGENZA", "EDR", "EAR"}
+            if lv.code in {"Q1", "Q2"}:
+                expected.add("IND_FUNZIONE")
+            assert codes == expected
 
     def test_ic35_tax_sector(self) -> None:
         """Contract uses TERZIARIO tax sector (service/transport sector)."""

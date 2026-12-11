@@ -51,7 +51,7 @@
     "notes": [
       {
         "kind": "info",
-        "text": "Salary model: split. base_salary = retribuzione tabellare (Allegato 1 of 2025-12-09 verbale); fixed_allowances = CONTINGENZA (per-level, frozen) + EDR (10.33 all levels, frozen since Protocollo Intesa 1992) + EAR (per-level, frozen; Art. 41 vigente CCNL; labeled 'E.A.S. CCNL 23/10/2019' in Allegato 1)."
+        "text": "Salary model: split. base_salary = retribuzione tabellare (Allegato 1 of 2025-12-09 verbale); fixed_allowances = CONTINGENZA (per-level, frozen) + EDR (10.33 all levels, frozen since Protocollo Intesa 1992) + EAR (per-level, frozen; Art. 41 vigente CCNL; labeled 'E.A.S. CCNL 23/10/2019' in Allegato 1) + IND_FUNZIONE for Q1 (67) and Q2 (51). The function allowance is paid monthly from qualification, including the 13th and 14th and TFR, but excluded from other contractual institutes; it remains subject to INPS and IRPEF. The hourly base is minimo_e_anzianita and therefore does not include it."
       },
       {
         "kind": "info",
@@ -3914,6 +3914,48 @@
             }
           },
           "apprenticeship_pct_relevant": true
+        },
+        {
+          "code": "IND_FUNZIONE",
+          "description": "Indennità di funzione dei quadri Q2",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-12-09",
+                "valid_until": null,
+                "value": "51.00"
+              }
+            ]
+          },
+          "apprenticeship_pct_relevant": true,
+          "months_per_year": 14,
+          "tfr_relevant": true,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "autorimesse-ic35-2025-full-af0c6b25",
+                "title": "CCNL Autonoleggio e Autorimesse 2025-2027",
+                "kind": "associazione",
+                "url": "https://www.filtcgil.it/images/Contratti/Contratto_Aniasa_a_stampa_2025-2027.pdf",
+                "sha256": "af0c6b2555f502ab52fcedb82b5d138093ef49499cac97ac19ec241e696f686d"
+              },
+              "page": "25",
+              "section": "Indennità di funzione",
+              "quote": "A decorrere dalla data di attribuzione della qualifica di quadro Q1 o Q2, ai lavoratori interessati, viene corrisposta una indennità di funzione nella misura rispettivamente di € 67,00 e di € 51,00 lorde mensili. Tale indennità è utile ai soli fini del computo del trattamento di fine rapporto, della 13a mensilità e della 14a mensilità."
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-11T00:00:00Z",
+              "effective_from": "2025-12-09",
+              "verified_by": "ai",
+              "verified_at": "2026-12-11T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-11-ai-autorimesse-quadri"
+            }
+          }
         }
       ],
       "provenance": {
@@ -4264,6 +4306,48 @@
             }
           },
           "apprenticeship_pct_relevant": true
+        },
+        {
+          "code": "IND_FUNZIONE",
+          "description": "Indennità di funzione dei quadri Q1",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-12-09",
+                "valid_until": null,
+                "value": "67.00"
+              }
+            ]
+          },
+          "apprenticeship_pct_relevant": true,
+          "months_per_year": 14,
+          "tfr_relevant": true,
+          "absence_relevant": false,
+          "indemnity_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "autorimesse-ic35-2025-full-af0c6b25",
+                "title": "CCNL Autonoleggio e Autorimesse 2025-2027",
+                "kind": "associazione",
+                "url": "https://www.filtcgil.it/images/Contratti/Contratto_Aniasa_a_stampa_2025-2027.pdf",
+                "sha256": "af0c6b2555f502ab52fcedb82b5d138093ef49499cac97ac19ec241e696f686d"
+              },
+              "page": "25",
+              "section": "Indennità di funzione",
+              "quote": "A decorrere dalla data di attribuzione della qualifica di quadro Q1 o Q2, ai lavoratori interessati, viene corrisposta una indennità di funzione nella misura rispettivamente di € 67,00 e di € 51,00 lorde mensili. Tale indennità è utile ai soli fini del computo del trattamento di fine rapporto, della 13a mensilità e della 14a mensilità."
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-11T00:00:00Z",
+              "effective_from": "2025-12-09",
+              "verified_by": "ai",
+              "verified_at": "2026-12-11T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-11-ai-autorimesse-quadri"
+            }
+          }
         }
       ],
       "provenance": {
@@ -4293,7 +4377,7 @@
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mobilita/ic35-verbale-accordo-09122025.pdf",
     "verification_status": "unverified",
-    "source_hash": "c183e627e4eeb46bdd2594916291a33a57238c9c7912b5c648561f9038bbd038",
+    "source_hash": "f01b930560a1bd00a9056a96a4ee588340918f98b87a03b4be7987e16999b11d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5536,6 +5620,28 @@
           "work_rules.insured_absence.parental",
           "coverage.notes",
           "work_rules.parental_hourly"
+        ]
+      },
+      {
+        "id": "2026-12-11-ai-autorimesse-quadri",
+        "date": "2026-12-11",
+        "reviewer": "ai",
+        "reviewer_kind": "ai",
+        "scope": "CCNL 2025-2027, PDF p. 25, Indennità di funzione, checked with pdftotext against the full signed text.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filtcgil.it/images/Contratti/Contratto_Aniasa_a_stampa_2025-2027.pdf",
+            "sha256": "af0c6b2555f502ab52fcedb82b5d138093ef49499cac97ac19ec241e696f686d"
+          }
+        ],
+        "findings": [
+          "Q1 receives EUR 67 and Q2 EUR 51 gross monthly from qualification; included in TFR and the 13th and 14th only, not the hourly overtime base or other contractual institutes; ordinary INPS/IRPEF applies."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "levels.fixed_allowances",
+          "work_rules.time_supplements.hourly_base_method"
         ]
       }
     ]
