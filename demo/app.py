@@ -47,10 +47,15 @@ from ccnl_engine.inputs import (
     WorkerCategory,
     request_from_json,
 )
+from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.results import compare_totals
+from ccnl_engine.surtax.jurisdiction.provinces import PROVINCE_REGIONS
+from ccnl_engine.surtax.loaders import load_surtax_rules
+from ccnl_engine.territorial.loaders import load_territorial_tables
 from ccnl_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
+    from ccnl_engine.surtax.table.models import ComunaleEntry
     from ccnl_engine import PeriodResult
 
 #: First day of the cohort the IVS massimale applies to (L. 335/1995 art. 2 c. 18).
@@ -120,12 +125,51 @@ def list_comuni() -> str:
     """Return JSON list of comuni with addizionale comunale data.
 
     Returns:
-        JSON-encoded sorted list of ``{code, name}`` dicts, one per comune
-        that has a rate in the current year's data, ordered by name.
+        JSON-encoded sorted list of ``{code, name, region}`` dicts, one per
+        comune that has a rate in the current year's data, ordered by name;
+        ``region`` is the region of its province in that year's MEF list
+        (the domicilio fiscale is one place), ``null`` when not stated.
+    """
+    table = load_surtax_rules(_DEFAULT_YEAR).comunale
+    return json.dumps([
+        {"code": c.code, "name": c.name, "region": _region_of(table.get(c.code))}
+        for c in municipalities(_DEFAULT_YEAR)
+    ])
+
+
+def _region_of(entry: ComunaleEntry | None) -> str | None:
+    if entry is None or entry.provincia is None:
+        return None
+    return PROVINCE_REGIONS.get(entry.provincia)
+
+
+def list_provinces() -> str:
+    """Return JSON list of the province codes a place of work can take.
+
+    Returns:
+        JSON-encoded list of ``{code, name}``: ``IT-`` and the sigla.
     """
     return json.dumps([
-        {"code": c.code, "name": c.name} for c in municipalities(_DEFAULT_YEAR)
+        {"code": f"IT-{sigla}", "name": sigla} for sigla in sorted(PROVINCE_REGIONS)
     ])
+
+
+def load_ccnl_territory(ccnl_id: str) -> str:
+    """Return the provinces whose tables a CCNL pays, for the work province.
+
+    Returns:
+        JSON ``{family, every_province, provinces}``: ``family`` ``null``
+        for a CCNL without provincial tables; ``provinces`` those the
+        bundled tables cover.
+    """
+    meta = load_ccnl(ccnl_id).meta
+    family = meta.territorial_family
+    tables = () if family is None else load_territorial_tables(family)
+    return json.dumps({
+        "family": family,
+        "every_province": meta.territorial_coverage == "every_province",
+        "provinces": sorted({p for t in tables for p in t.provinces}),
+    })
 
 
 def list_ccnls() -> str:
@@ -418,6 +462,7 @@ def _facts(params: dict[str, Any], employment: Employment) -> PeriodFacts:
     return PeriodFacts(
         regione=str(params.get("regione") or "") or None,
         comune_belfiore=str(params.get("comune") or "") or None,
+        work_province=str(params.get("work_province") or "") or None,
         contributable_hours=hours,
     )
 
@@ -524,6 +569,10 @@ def _payload(
             for b in year.blockers
         ],
         "issues": [{"code": i.code, "message": i.message} for i in year.issues],
+        "territorial_notice": next(
+            (i.message for i in year.issues if i.code == "work_province_unknown"),
+            None,
+        ),
         "decisions": sorted({(d.capability, str(d.status)) for d in year.decisions}),
     }
 

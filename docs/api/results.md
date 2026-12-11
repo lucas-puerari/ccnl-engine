@@ -230,3 +230,7 @@ What a comparison does and does not say:
 ::: ccnl_engine.results.TotalsComparison
 
 ::: ccnl_engine.results.TotalDifference
+
+::: ccnl_engine.results.ProviderItem
+
+::: ccnl_engine.results.UnreconciledItem

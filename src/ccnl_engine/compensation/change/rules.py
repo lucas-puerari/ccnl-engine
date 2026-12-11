@@ -30,9 +30,18 @@ from ccnl_engine.run.models import RunKind
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
+    from ccnl_engine.compensation.allowance.models import Allowance
+    from ccnl_engine.employment.fact.inputs import WeeklyHours
     from ccnl_engine.period.requests import PeriodCalculationRequest
 
-__all__ = ["MonthChange", "blended", "month_change"]
+__all__ = [
+    "MonthChange",
+    "MonthSegment",
+    "blended",
+    "blended_segments",
+    "month_change",
+    "segment_shares",
+]
 
 _FEATURE = "employment_change"
 _PAYING = frozenset({RunKind.REGULAR, RunKind.TERMINATION})
@@ -53,6 +62,77 @@ class MonthChange:
     share: Decimal
 
 
+@dataclass(frozen=True)
+class MonthSegment:
+    """Terms of the employment from a day of the month of a run.
+
+    Attributes:
+        starts_on: First day of the terms.
+        level_code: Level in force from it.
+        weekly_hours: Weekly hours in force from it, ``None`` for full time.
+    """
+
+    starts_on: date
+    level_code: str
+    weekly_hours: WeeklyHours | None = None
+
+
+def segment_shares(
+    request: PeriodCalculationRequest, ccnl: CCNL
+) -> tuple[Decimal, ...]:
+    """Return the share of the month each segment of the request pays.
+
+    The payable days of the CCNL daily quota from each segment to the day
+    before the next (or the end of the employed days) over those of the
+    month, as for a promotion inside the month; rejected
+    (``InvalidInputError``) like :func:`month_change`.
+
+    Returns:
+        One share per segment of ``request.month_segments``, in their order.
+    """
+    method = _method(ccnl)
+    first, last = _span(request)
+    total = payable_days(method, first, last)
+    if not total:
+        _reject("the employment covers no payable day of the month")
+    segments = request.month_segments
+    ends = [s.starts_on - timedelta(days=1) for s in segments[1:]] + [last]
+    return tuple(
+        Decimal(payable_days(method, max(first, s.starts_on), min(end, last)))
+        / Decimal(total)
+        for s, end in zip(segments, ends, strict=True)
+    )
+
+
+def blended_segments(
+    parts: tuple[tuple[MonthlyPayChain, Decimal], ...],
+) -> MonthlyPayChain:
+    """Return the chain of a month paid by stretches, one chain per share.
+
+    Each component sums the one of every stretch times its share, rounded
+    to the cent apart; the limitations are those of the last stretch.
+
+    Returns:
+        The chain of the month.
+    """
+    codes: dict[str, Allowance] = {}
+    amounts: dict[str, Decimal] = {}
+    for chain, share in parts:
+        for allowance, value in chain.allowances:
+            codes[allowance.code] = allowance
+            amounts[allowance.code] = amounts.get(allowance.code, Decimal(0)) + money(
+                value * share
+            )
+    last = parts[-1][0]
+    return MonthlyPayChain(
+        base=sum((money(c.base * s) for c, s in parts), Decimal(0)),
+        seniority=sum((money(c.seniority * s) for c, s in parts), Decimal(0)),
+        allowances=tuple((codes[k], amounts[k]) for k in codes),
+        limitations=last.limitations,
+        seniority_excluded_from=last.seniority_excluded_from,
+    )
+
+
 def month_change(
     request: PeriodCalculationRequest, ccnl: CCNL, run_kind: RunKind
 ) -> MonthChange | None:
@@ -71,7 +151,8 @@ def month_change(
     promotion = None if seniority is None else seniority.promotion
     month = request.period_id
     if (
-        promotion is None
+        request.month_segments
+        or promotion is None
         or run_kind not in _PAYING
         or (promotion.effective_on.year, promotion.effective_on.month)
         != (month.year, month.month)

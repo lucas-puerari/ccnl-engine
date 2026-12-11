@@ -32,6 +32,7 @@ from ccnl_engine.run.types import PeriodId
 from ccnl_engine.validators import require_date, require_instances
 
 if TYPE_CHECKING:
+    from ccnl_engine.compensation.change.rules import MonthSegment
     from ccnl_engine.extra_month.days import PlanAccrualDays
     from ccnl_engine.extra_month.models import ExtraMonthAccrual
     from ccnl_engine.run.models import PayrollRunId
@@ -128,6 +129,7 @@ class PeriodInput:
         extra_month_accrual: ExtraMonthAccrual | None = None,
         extra_month_settlements: tuple[ExtraMonthAccrual, ...] | None = None,
         plan_accrual_days: PlanAccrualDays | None = None,
+        month_segments: tuple[MonthSegment, ...] = (),
         withholding_schedule: WithholdingSchedule | None = None,
         uncovered_runs: tuple[PayrollRunId, ...] = (),
     ) -> PeriodCalculationRequest:
@@ -145,6 +147,8 @@ class PeriodInput:
                 calendar.
             plan_accrual_days: Non-accruing and unknown days of the whole
                 year plan, supplied by the year calculation.
+            month_segments: Terms from each day of a month whose terms change
+                inside it, supplied by the year calculation.
             withholding_schedule: Withholding slots of the tax year.
                 ``None`` uses the standard calendar of the CCNL.
             uncovered_runs: Runs of the year the year calculation left out
@@ -214,6 +218,7 @@ class PeriodInput:
             extra_month_accrual=extra_month_accrual,
             extra_month_settlements=extra_month_settlements,
             plan_accrual_days=plan_accrual_days,
+            month_segments=month_segments,
             withholding_schedule=withholding_schedule,
             uncovered_runs=uncovered_runs,
             planned_payments=self.planned_payments,
