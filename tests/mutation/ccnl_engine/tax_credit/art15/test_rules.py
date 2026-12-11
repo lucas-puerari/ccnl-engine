@@ -42,6 +42,22 @@ def _of(**amounts: int) -> tuple[Art15Expense, ...]:
         (_of(life_insurance=530), Decimal(240000), Decimal("0.00")),
         # The medical expenses are never reduced.
         (_of(health=1000), Decimal(250000), Decimal("165.47")),
+        # Art. 16-ter c. 5-bis: at 200,000 exactly no cut, 530 x 19% x 1/3.
+        (_of(life_insurance=530), Decimal(200000), Decimal("33.57")),
+        # Just above 200,000 the 440 cut takes the whole premium deduction.
+        (_of(life_insurance=530), Decimal("200000.01"), Decimal("0.00")),
+        (_of(life_insurance=530), Decimal(210000), Decimal("0.00")),
+        # The medical expenses stay whole beside the cut premiums.
+        (
+            _of(health=1000, life_insurance=530),
+            Decimal(210000),
+            Decimal("165.47"),
+        ),
+        (
+            _of(health=1000, life_insurance=530),
+            Decimal(200000),
+            Decimal("199.04"),
+        ),
     ],
 )
 def test_the_deduction_of_each_charge(
