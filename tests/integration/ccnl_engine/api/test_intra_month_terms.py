@@ -55,7 +55,11 @@ def test_part_time_from_the_fifteenth_pays_march_by_stretches() -> None:
     assert _gross(split, "2026-03-regular") < _gross(full, "2026-03-regular")
     assert _gross(split, "2026-04-regular") == _gross(half, "2026-04-regular")
     june = "2026-06-fourteenth"
-    assert _gross(half, june) < _gross(split, june) < _gross(full, june)
+    # From 15 March, 14 full-time days: March accrues at part time (15 days).
+    assert _gross(split, june) == _gross(half, june)
+    late = _march(EmploymentChange(date(2026, 3, 20), weekly_hours=_HALF))
+    # From 20 March, 19 full-time days: March accrues at full time.
+    assert _gross(half, june) < _gross(late, june) < _gross(full, june)
 
 
 def test_two_changes_in_a_month_make_three_ordered_stretches() -> None:
