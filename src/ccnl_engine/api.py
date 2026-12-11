@@ -148,18 +148,27 @@ class PayrollEngine:
         return _catalog.list_contracts(self._repo, family=family)
 
     def list_levels(
-        self, ccnl_id: str, *, period: PeriodId | None = None
+        self,
+        ccnl_id: str,
+        *,
+        period: PeriodId | None = None,
+        subsector: str | None = None,
     ) -> tuple[LevelSummary, ...]:
         """Return the levels of one CCNL, the ordinary ladder first, by rank.
 
         Args:
             ccnl_id: Slug or CNEL code; an unknown one raises ``UnknownCcnlError``.
             period: Only the levels a run of it accepts; ``None`` lists all.
+            subsector: The classification of this employer sub-sector (as
+                ``EmployerProfile.subsector`` states it); ``None`` lists the
+                ordinary one.
 
         Returns:
             One summary per level, each code as ``Employment`` takes it.
         """
-        return _catalog.list_levels(self._repo, ccnl_id, period=period)
+        return _catalog.list_levels(
+            self._repo, ccnl_id, period=period, subsector=subsector
+        )
 
     def inspect_ruleset(self, ccnl_id: str) -> RulesetAssurance:
         """Return the identity, hash, readiness and confidence of a CCNL.
