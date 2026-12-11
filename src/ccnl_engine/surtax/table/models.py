@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from decimal import Decimal
-from typing import Self
+from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -181,6 +181,33 @@ class WithholdingCalendar(BaseModel):
     """Number of equal installments for the balance (saldo), starting March."""
 
 
+#: Income categories a municipal delibera may exempt up to a threshold.
+IncomeCategory = Literal["employment", "pension", "assimilated"]
+
+
+class CategoryExemption(BaseModel):
+    """An exemption of the addizionale comunale for one category of income.
+
+    As for :attr:`ComunaleEntry.exemption_threshold`, an income up to the
+    threshold owes nothing and one above it owes the surtax on the whole
+    income (D.L. 138/2011 art. 1 c. 11).
+
+    Attributes:
+        category: The income it exempts: ``employment`` (lavoro dipendente),
+            ``pension`` or ``assimilated`` (assimilati al lavoro dipendente).
+        threshold: The income up to which nothing is due.
+        text: The clause as the MEF list publishes it.
+        source: The delibera that sets it, with its page.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    category: IncomeCategory
+    threshold: Decimal = Field(ge=0)
+    text: str = Field(min_length=1)
+    source: str = Field(min_length=1)
+
+
 class ComunaleEntry(BaseModel):
     """Addizionale comunale IRPEF for one municipality.
 
@@ -225,8 +252,22 @@ class ComunaleEntry(BaseModel):
     """
     specific_exemptions: tuple[str, ...] = ()
     """Exemptions for a category of income only (e.g. lavoro dipendente up
-    to a limit), as published; not computed by the engine."""
+    to a limit), as published, not yet typed; not computed by the engine."""
+    category_exemptions: tuple[CategoryExemption, ...] = ()
+    """The category exemptions read from the delibera and typed."""
     provenance: RuleProvenance | None = None
+
+    def exemption_for(self, category: IncomeCategory) -> Decimal:
+        """Return the exemption threshold of an income of ``category``.
+
+        Returns:
+            The higher of :attr:`exemption_threshold` and the threshold of
+            the typed exemption of the category, if any.
+        """
+        typed = (
+            e.threshold for e in self.category_exemptions if e.category == category
+        )
+        return max(self.exemption_threshold, *typed)
 
     @model_validator(mode="after")
     def _check_brackets(self) -> Self:
