@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
@@ -12,7 +13,7 @@ import pytest
 from pydantic import ValidationError
 
 from ccnl_engine.agreement.census.models import Census
-from scripts.completeness import report, survey
+from scripts.completeness import quotes, report, survey
 
 _TEXT = {
     "url": "https://example.org/signed.pdf",
@@ -107,3 +108,82 @@ def test_survey_baseline_never_grows(
     )
     assert report.main(["--update-survey-baseline"]) == 1
     assert baseline.read_text() == '[\n  "old"\n]\n'
+
+
+def _institute(variant: str, **quoted: object) -> dict[str, object]:
+    return {
+        "id": "sickness",
+        "variant": variant,
+        "clause": "Art. 187",
+        **quoted,
+    }
+
+
+def test_an_institute_may_have_several_variants() -> None:
+    """One institute, two variants; the same pair twice is refused."""
+    two = survey.Survey.model_validate({
+        "ccnl_id": "fixture",
+        "texts": [_TEXT],
+        "institutes": [_institute("ordinary"), _institute("apprentice")],
+    })
+
+    assert [i.variant for i in two.institutes] == ["ordinary", "apprentice"]
+    with pytest.raises(ValidationError, match="institute and variant"):
+        survey.Survey.model_validate({
+            "ccnl_id": "fixture",
+            "texts": [_TEXT],
+            "institutes": [_institute("ordinary"), _institute("ordinary")],
+        })
+    with pytest.raises(ValidationError, match="does not list"):
+        survey.Survey.model_validate({
+            "ccnl_id": "fixture",
+            "texts": [_TEXT],
+            "institutes": [_institute("ordinary", text=1)],
+        })
+
+
+def test_the_quotes_are_found_again_on_their_page(tmp_path: Path) -> None:
+    """A quote split across lines is found; a wrong page or a missing one is not."""
+    page = tmp_path / ("a" * 64)
+    page.mkdir()
+    (page / "179.txt").write_text(
+        "2) 75% (settanta-\ncinque per cento)   per i giorni dal 4° al 20°;",
+        encoding="utf-8",
+    )
+    reviewed = survey.Survey.model_validate({
+        "ccnl_id": "fixture",
+        "texts": [_TEXT],
+        "institutes": [
+            _institute(
+                "ordinary",
+                page=179,
+                quote="75% (settantacinque per cento) per i giorni",
+            ),
+            _institute("wrong", page=179, quote="90% per i giorni"),
+            _institute("unread", page=180, quote="anything"),
+            _institute("unquoted"),
+        ],
+        "exclusions": [{"institute": "x", "clause": "Art. 1", "reason": "none"}],
+    })
+
+    assert quotes.missing_quotes(reviewed, tmp_path) == [
+        "sickness: quote not on page 179 of Signed edition",
+        "sickness: no text of page 180 of Signed edition",
+    ]
+
+
+def test_the_quote_check_runs_on_a_survey(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The command checks the survey of a CCNL and fails without one."""
+    monkeypatch.setattr(survey, "DIRECTORY", tmp_path)
+    (tmp_path / "fixture.json").write_text(
+        '{"ccnl_id": "fixture", "texts": [' + _json(_TEXT) + "]}", encoding="utf-8"
+    )
+
+    assert quotes.main(["fixture", "--texts", str(tmp_path)]) == 0
+    assert quotes.main(["absent", "--texts", str(tmp_path)]) == 1
+
+
+def _json(value: dict[str, str]) -> str:
+    return json.dumps(value)
