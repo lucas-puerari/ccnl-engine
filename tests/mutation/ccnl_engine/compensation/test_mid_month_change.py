@@ -26,7 +26,11 @@ import pytest
 
 from ccnl_engine import InvalidInputError, PayrollEngine, PeriodInput
 from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.change.rules import month_change
+from ccnl_engine.compensation.change.rules import (
+    MonthSegment,
+    month_change,
+    segment_shares,
+)
 from ccnl_engine.inputs import (
     EmploymentChange,
     EmploymentPeriod,
@@ -226,3 +230,17 @@ def _loaded(ccnl_id: str) -> CCNL:
     """
     ccnl = load_ccnl(ccnl_id)
     return without_daily_quota(ccnl) if ccnl_id == DEGRADED else ccnl
+
+
+def test_segments_of_a_month_without_a_payable_day_are_rejected() -> None:
+    """Employed only on Sunday 26 July: no stretch has a day to share."""
+    request = cast(
+        "PeriodCalculationRequest",
+        SimpleNamespace(
+            period_id=PeriodId(year=2026, month=7),
+            employment_period=EmploymentPeriod(date(2026, 7, 26), date(2026, 7, 26)),
+            month_segments=(MonthSegment(date(2026, 7, 26), "4"),),
+        ),
+    )
+    with pytest.raises(InvalidInputError, match="no payable day"):
+        segment_shares(request, load_ccnl("commercio-confcommercio"))
