@@ -56,6 +56,7 @@ from ccnl_engine.decision.models import (
 )
 from ccnl_engine.irpef import rules as _irpef
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
+from ccnl_engine.surtax.jurisdiction.provinces import check_domicile
 from ccnl_engine.surtax.jurisdiction.types import region_table_name
 from ccnl_engine.surtax.table.rules import (
     DEPENDENT_PROVISIONS_ISSUE,
@@ -154,7 +155,7 @@ def _municipal(
     if entry is None:
         decision = table.decide("table_unknown", None)
         return decision, table.issues_of(decision)
-    threshold = entry.exemption_threshold
+    threshold = entry.exemption_for("employment")
     if table.taxable_income <= threshold:
         decision = table.decide("below_exemption_threshold", _ZERO)
         return decision, table.issues_of(decision)
@@ -248,9 +249,9 @@ def compute_surtax(
 
     Returns:
         The annual amounts, one decision per supplied jurisdiction and the
-        issues of each: unknown table, rates of an earlier year, provisions
-        not applied.
+        issues of each: unknown table, earlier rates, provisions not applied.
     """
+    check_domicile(surtax.comunale, surtax.year, regione, comune_belfiore)
     decisions: list[CalculationDecision] = []
     issues: list[CalculationIssue] = []
     if regione is not None:

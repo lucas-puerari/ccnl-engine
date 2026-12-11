@@ -216,3 +216,38 @@ def test_apprentice_tracks_of_a_level(demo_app: types.ModuleType) -> None:
     assert set(tracks) == {"professionalizzante_36", "professionalizzante_30"}
     assert "error" in json.loads(demo_app.compute_salary(json.dumps(apprentice)))
     assert _year(demo_app, **apprentice, track="professionalizzante_36")["runs"] == 13
+
+
+def test_levels_follow_the_months_in_force(demo_app: types.ModuleType) -> None:
+    """Pelli level 1 ceased before 2026; Vigilanza F is in force in January."""
+    pelli = json.loads(
+        demo_app.load_ccnl_levels("pelli-cuoio-industria-assopellettieri")
+    )
+    vigilanza = {
+        lv["code"]: lv["months"]
+        for lv in json.loads(demo_app.load_ccnl_levels("vigilanza-privata-federdat-sf"))
+    }
+
+    assert "1" not in {lv["code"] for lv in pelli}
+    assert 1 in vigilanza["F"]
+    assert 12 not in vigilanza["F"]
+
+
+def test_a_level_ceasing_in_the_year_names_its_months(
+    demo_app: types.ModuleType,
+) -> None:
+    """A year of Vigilanza F reaches December, where F is no longer in force."""
+    payload = json.loads(
+        demo_app.compute_salary(
+            json.dumps({
+                "ccnl": "vigilanza-privata-federdat-sf",
+                "level": "F",
+                "contract": "permanent",
+                "headcount": 50,
+            })
+        )
+    )
+
+    assert 12 in payload["level_months_out_of_force"]
+    assert 1 not in payload["level_months_out_of_force"]
+    assert "not in force in months" in payload["error"]

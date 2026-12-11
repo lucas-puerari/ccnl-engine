@@ -13,7 +13,7 @@ from ccnl_engine.territorial.loaders import load_territorial_tables, parse_table
 from tests.mutation.ccnl_engine.territorial.builders import FAMILY, document
 
 
-def test_the_bundle_holds_the_tables_of_twenty_nine_provincial_groups() -> None:
+def test_the_bundle_holds_the_tables_of_thirty_provincial_groups() -> None:
     """Edilizia industria: one table a Cassa (C.E.I.V. one a province).
 
     Milano, Bari and Cagliari cover more provinces.
@@ -30,6 +30,7 @@ def test_the_bundle_holds_the_tables_of_twenty_nine_provincial_groups() -> None:
         ["IT-CA", "IT-SU"],
         ["IT-CT"],
         ["IT-CO"],
+        ["IT-FI"],
         ["IT-GE"],
         ["IT-LE"],
         ["IT-LO", "IT-MB", "IT-MI"],

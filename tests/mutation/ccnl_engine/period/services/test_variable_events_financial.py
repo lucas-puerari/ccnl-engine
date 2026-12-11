@@ -154,10 +154,10 @@ def _req_surtax(*events: object) -> PeriodCalculationRequest:
         payment_date=_PAYMENT,
         ccnl_id=_CCNL,
         level_code=_LEVEL,
-        opening_state=opening_with_2025_surtax("IT-25", "A001"),
+        opening_state=opening_with_2025_surtax("IT-25", "F205"),
         events=tuple(events),  # type: ignore[arg-type]
         regione="IT-25",
-        comune_belfiore="A001",
+        comune_belfiore="F205",
     )
 
 
