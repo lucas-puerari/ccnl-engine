@@ -32,6 +32,7 @@ from ccnl_engine.run.types import PeriodId
 from ccnl_engine.validators import require_date, require_instances
 
 if TYPE_CHECKING:
+    from ccnl_engine.extra_month.days import PlanAccrualDays
     from ccnl_engine.extra_month.models import ExtraMonthAccrual
     from ccnl_engine.run.models import PayrollRunId
     from ccnl_engine.withholding.schedule.models import WithholdingSchedule
@@ -126,6 +127,7 @@ class PeriodInput:
         *,
         extra_month_accrual: ExtraMonthAccrual | None = None,
         extra_month_settlements: tuple[ExtraMonthAccrual, ...] | None = None,
+        plan_accrual_days: PlanAccrualDays | None = None,
         withholding_schedule: WithholdingSchedule | None = None,
         uncovered_runs: tuple[PayrollRunId, ...] = (),
     ) -> PeriodCalculationRequest:
@@ -141,6 +143,8 @@ class PeriodInput:
                 employment ends before their payment month, supplied by the
                 year calculation.  ``None`` derives them from the CCNL
                 calendar.
+            plan_accrual_days: Non-accruing and unknown days of the whole
+                year plan, supplied by the year calculation.
             withholding_schedule: Withholding slots of the tax year.
                 ``None`` uses the standard calendar of the CCNL.
             uncovered_runs: Runs of the year the year calculation left out
@@ -209,6 +213,7 @@ class PeriodInput:
             current_year=self.current_year,
             extra_month_accrual=extra_month_accrual,
             extra_month_settlements=extra_month_settlements,
+            plan_accrual_days=plan_accrual_days,
             withholding_schedule=withholding_schedule,
             uncovered_runs=uncovered_runs,
             planned_payments=self.planned_payments,

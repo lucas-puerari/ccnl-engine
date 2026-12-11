@@ -25,7 +25,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import CompetenceYearPlan, Employment
+from ccnl_engine import CompetenceYearPlan, Employment, PeriodFacts
 from ccnl_engine.absence.inputs import AbsenceEvent
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.decision.models import CalculationStatus
@@ -316,3 +316,69 @@ def test_year_pays_it_once_in_the_july_run() -> None:
         if r.run is not None and _bonus(r)
     }
     assert paid == {"2026-07-regular": Decimal("135.39")}
+
+
+def _july_of_plan(ccnl: str, level: str, suspends: bool | None) -> PeriodResult:
+    employment = Employment(
+        ccnl_id=ccnl,
+        level_code=level,
+        seniority=SeniorityFact.since(
+            date(2026, 1, 1), SenioritySource.EMPLOYER_RECORDS
+        ),
+        pension_fund=NoPensionFund(),
+        contract_type=Permanent(),
+        tfr_treasury_fund=False,
+        employment_period=EmploymentPeriod(started_on=date(2026, 1, 1)),
+    )
+    absence = AbsenceEvent(
+        event_date=date(2026, 3, 1),
+        end_date=date(2026, 3, 31),
+        hours=Decimal(176),
+        hourly_rate=Decimal(10),
+        suspends_accrual=suspends,
+    )
+    year = ENGINE.calculate_competence_year(
+        CompetenceYearPlan(
+            year=2026,
+            employment=employment,
+            employer=EMPLOYER,
+            current_year=employment_only(),
+            periods={3: PeriodFacts(events=(absence,))},
+        )
+    )
+    return next(
+        r
+        for r in year.period_results
+        if r.run is not None and str(r.run.run_id) == "2026-07-regular"
+    )
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "level", "suspends", "amount"),
+    [
+        # 2,256.54 x 12% x 5 / 12 = 112.827 -> 112.83.
+        (_INDUSTRIA, "C1", True, "112.83"),
+        (_INDUSTRIA, "C1", False, "135.39"),
+        # 2,731.79 x 12% x 5 / 12 = 136.5895 -> 136.59.
+        (_SANITARIA, "A", True, "136.59"),
+        (_SANITARIA, "A", False, "163.91"),
+    ],
+)
+def test_year_counts_a_suspending_absence_of_an_earlier_month(
+    ccnl: str, level: str, *, suspends: bool, amount: str
+) -> None:
+    """Absent for the whole of March: the July run of the plan sees it.
+
+    Hired 1 January 2026, six twelfths; a suspending March leaves five, an
+    absence that does not suspend (or one art. 44 c. 3 protects) six.
+    """
+    july = _july_of_plan(ccnl, level, suspends)
+    assert _bonus(july) == Decimal(amount)
+
+
+def test_year_marks_an_unstated_suspension_of_an_earlier_month() -> None:
+    """March without suspends_accrual: six twelfths paid, provisionally."""
+    july = _july_of_plan(_INDUSTRIA, "C1", None)
+    (decision,) = [d for d in july.decisions if d.reason_code == "holiday_bonus_paid"]
+    assert decision.status is CalculationStatus.PROVISIONAL
+    assert _bonus(july) == Decimal("135.39")

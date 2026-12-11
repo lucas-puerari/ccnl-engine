@@ -113,23 +113,17 @@ def test_refund_above_the_saldo_comes_from_the_acconto() -> None:
     )
 
 
-def test_a_next_year_delibera_sets_the_acconto() -> None:
-    """D.Lgs. 360/1998 art. 1 c. 4: the acconto of N+1 takes the N+1 rate.
+def test_the_acconto_keeps_the_rate_of_the_year() -> None:
+    """D.Lgs. 360/1998 art. 1 c. 4, as amended by D.Lgs. 175/2014 art. 8.
 
-    The rate of the year of the acconto applies when its delibera is
-    published by 20 December of N; the municipal surtax of N at the N+1
-    rate is 250.00, so the acconto is 30% of it, 75.00, not 30% of 200.00.
+    The acconto of N+1 is 30% of the municipal surtax of N at the rate and
+    threshold in force in N: a delibera of N+1, even one published by 20
+    December, no longer changes it. Saldo 200.00, acconto 60.00.
     """
     out = conguaglio_surtax(
-        _annual("300", "200"),
-        2026,
-        TaxYtd(),
-        final=False,
-        fraction=_FRACTION,
-        advance_base=Decimal(250),
+        _annual("300", "200"), 2026, TaxYtd(), final=False, fraction=_FRACTION
     )
 
-    advance = [
-        o for o in out.obligations if o.component is SurtaxComponent.MUNICIPAL_ADVANCE
-    ]
-    assert [o.plan.original_amount for o in advance] == [Decimal("75.00")]
+    by_component = {o.component: o.plan.original_amount for o in out.obligations}
+    assert by_component[SurtaxComponent.MUNICIPAL_BALANCE] == Decimal("200.00")
+    assert by_component[SurtaxComponent.MUNICIPAL_ADVANCE] == Decimal("60.00")

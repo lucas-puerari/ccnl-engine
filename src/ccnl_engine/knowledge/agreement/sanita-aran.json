@@ -440,6 +440,272 @@
               "effective_from": "2023-01-01"
             }
           }
+        },
+        {
+          "code": "IND_TUTELA_MALATO",
+          "description": "Indennità tutela del malato e promozione della salute (Art. 105 CCNL 2.11.2022, Art. 66 CCNL 27.10.2025)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2024-01-01",
+                "value": "35.46",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-2019-2021",
+                      "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                      "published_on": "2022-11-02",
+                      "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                    },
+                    "page": "170",
+                    "section": "Tabella I - Indennità tutela del malato e promozione della salute",
+                    "quote": "Area degli OPERATORI (3)                                                                                               35,46"
+                  },
+                  "transformation": "Role oss (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2023-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2025-01-01",
+                "value": "38.00",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                      "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                      "published_on": "2025-10-27",
+                      "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+                    },
+                    "page": "108",
+                    "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+                    "quote": "Area degli OPERATORI (4)                                                                         38,00                        43,51"
+                  },
+                  "transformation": "Role oss (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2024-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "43.51",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                      "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                      "published_on": "2025-10-27",
+                      "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+                    },
+                    "page": "108",
+                    "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+                    "quote": "Area degli OPERATORI (4)                                                                         38,00                        43,51"
+                  },
+                  "transformation": "Role oss (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2024-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "oss",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "associazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+              },
+              "page": "108",
+              "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+              "quote": "Area degli OPERATORI (4)                                                                         38,00                        43,51"
+            },
+            "transformation": "Role oss (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+            "extraction": {
+              "method": "ai",
+              "model": "pi",
+              "extraction_timestamp": "2026-12-11",
+              "verification_status": "verified",
+              "effective_from": "2024-01-01",
+              "verified_by": "pi",
+              "verified_at": "2026-12-11",
+              "review_id": "2026-12-11-ai"
+            }
+          }
+        },
+        {
+          "code": "IND_TUTELA_MALATO",
+          "description": "Indennità tutela del malato e promozione della salute (Art. 105 CCNL 2.11.2022, Art. 66 CCNL 27.10.2025)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2024-01-01",
+                "value": "35.46",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-2019-2021",
+                      "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                      "published_on": "2022-11-02",
+                      "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                    },
+                    "page": "170",
+                    "section": "Tabella I - Indennità tutela del malato e promozione della salute",
+                    "quote": "Area degli OPERATORI (3)                                                                                               35,46"
+                  },
+                  "transformation": "Role massaggiatore (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2023-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2025-01-01",
+                "value": "38.00",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                      "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                      "published_on": "2025-10-27",
+                      "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+                    },
+                    "page": "108",
+                    "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+                    "quote": "Area degli OPERATORI (4)                                                                         38,00                        43,51"
+                  },
+                  "transformation": "Role massaggiatore (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2024-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "43.51",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                      "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                      "published_on": "2025-10-27",
+                      "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+                    },
+                    "page": "108",
+                    "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+                    "quote": "Area degli OPERATORI (4)                                                                         38,00                        43,51"
+                  },
+                  "transformation": "Role massaggiatore (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2024-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "massaggiatore",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "associazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+              },
+              "page": "108",
+              "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+              "quote": "Area degli OPERATORI (4)                                                                         38,00                        43,51"
+            },
+            "transformation": "Role massaggiatore (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+            "extraction": {
+              "method": "ai",
+              "model": "pi",
+              "extraction_timestamp": "2026-12-11",
+              "verification_status": "verified",
+              "effective_from": "2024-01-01",
+              "verified_by": "pi",
+              "verified_at": "2026-12-11",
+              "review_id": "2026-12-11-ai"
+            }
+          }
         }
       ],
       "provenance": {
@@ -581,6 +847,405 @@
               "extraction_timestamp": "2026-11-02T09:20:21Z",
               "verification_status": "unverified",
               "effective_from": "2023-01-01"
+            }
+          }
+        },
+        {
+          "code": "IND_TUTELA_MALATO",
+          "description": "Indennità tutela del malato e promozione della salute (Art. 105 CCNL 2.11.2022, Art. 66 CCNL 27.10.2025)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2024-01-01",
+                "value": "37.81",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-2019-2021",
+                      "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                      "published_on": "2022-11-02",
+                      "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                    },
+                    "page": "170",
+                    "section": "Tabella I - Indennità tutela del malato e promozione della salute",
+                    "quote": "Area degli ASSISTENTI (2)                                                                                              37,81"
+                  },
+                  "transformation": "Role oss_senior (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2023-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2025-01-01",
+                "value": "40.52",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                      "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                      "published_on": "2025-10-27",
+                      "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+                    },
+                    "page": "108",
+                    "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+                    "quote": "Area degli ASSISTENTI (3)                                                                        40,52                        46,40"
+                  },
+                  "transformation": "Role oss_senior (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2024-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "46.40",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                      "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                      "published_on": "2025-10-27",
+                      "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+                    },
+                    "page": "108",
+                    "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+                    "quote": "Area degli ASSISTENTI (3)                                                                        40,52                        46,40"
+                  },
+                  "transformation": "Role oss_senior (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2024-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "oss_senior",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "associazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+              },
+              "page": "108",
+              "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+              "quote": "Area degli ASSISTENTI (3)                                                                        40,52                        46,40"
+            },
+            "transformation": "Role oss_senior (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+            "extraction": {
+              "method": "ai",
+              "model": "pi",
+              "extraction_timestamp": "2026-12-11",
+              "verification_status": "verified",
+              "effective_from": "2024-01-01",
+              "verified_by": "pi",
+              "verified_at": "2026-12-11",
+              "review_id": "2026-12-11-ai"
+            }
+          }
+        },
+        {
+          "code": "IND_TUTELA_MALATO",
+          "description": "Indennità tutela del malato e promozione della salute (Art. 105 CCNL 2.11.2022, Art. 66 CCNL 27.10.2025)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2024-01-01",
+                "value": "37.81",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-2019-2021",
+                      "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                      "published_on": "2022-11-02",
+                      "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                    },
+                    "page": "170",
+                    "section": "Tabella I - Indennità tutela del malato e promozione della salute",
+                    "quote": "Area degli ASSISTENTI (2)                                                                                              37,81"
+                  },
+                  "transformation": "Role massaggiatore_senior (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2023-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2025-01-01",
+                "value": "40.52",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                      "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                      "published_on": "2025-10-27",
+                      "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+                    },
+                    "page": "108",
+                    "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+                    "quote": "Area degli ASSISTENTI (3)                                                                        40,52                        46,40"
+                  },
+                  "transformation": "Role massaggiatore_senior (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2024-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "46.40",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                      "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                      "published_on": "2025-10-27",
+                      "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+                    },
+                    "page": "108",
+                    "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+                    "quote": "Area degli ASSISTENTI (3)                                                                        40,52                        46,40"
+                  },
+                  "transformation": "Role massaggiatore_senior (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2024-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "massaggiatore_senior",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "associazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+              },
+              "page": "108",
+              "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+              "quote": "Area degli ASSISTENTI (3)                                                                        40,52                        46,40"
+            },
+            "transformation": "Role massaggiatore_senior (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+            "extraction": {
+              "method": "ai",
+              "model": "pi",
+              "extraction_timestamp": "2026-12-11",
+              "verification_status": "verified",
+              "effective_from": "2024-01-01",
+              "verified_by": "pi",
+              "verified_at": "2026-12-11",
+              "review_id": "2026-12-11-ai"
+            }
+          }
+        },
+        {
+          "code": "IND_TUTELA_MALATO",
+          "description": "Indennità tutela del malato e promozione della salute (Art. 105 CCNL 2.11.2022, Art. 66 CCNL 27.10.2025)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2024-01-01",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-2019-2021",
+                      "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                      "published_on": "2022-11-02",
+                      "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                    },
+                    "page": "170",
+                    "section": "Tabella I, nota (2)",
+                    "quote": "L'indennità è corrisposta a: M assaggiatore o massofisioterapista senior, Operatore socio-sanitario senior."
+                  },
+                  "transformation": "Assistente infermiere is absent from the 2022 footnote (2); introduced in the 2025 agreement footnote (3) from 2024.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2023-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                },
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2025-01-01",
+                "value": "40.52",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                      "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                      "published_on": "2025-10-27",
+                      "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+                    },
+                    "page": "108",
+                    "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+                    "quote": "Area degli ASSISTENTI (3)                                                                        40,52                        46,40"
+                  },
+                  "transformation": "Role assistente_infermiere (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2024-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "46.40",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                      "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                      "published_on": "2025-10-27",
+                      "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+                    },
+                    "page": "108",
+                    "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+                    "quote": "Area degli ASSISTENTI (3)                                                                        40,52                        46,40"
+                  },
+                  "transformation": "Role assistente_infermiere (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2024-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "assistente_infermiere",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "associazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+              },
+              "page": "108",
+              "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+              "quote": "Area degli ASSISTENTI (3)                                                                        40,52                        46,40"
+            },
+            "transformation": "Role assistente_infermiere (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+            "extraction": {
+              "method": "ai",
+              "model": "pi",
+              "extraction_timestamp": "2026-12-11",
+              "verification_status": "verified",
+              "effective_from": "2024-01-01",
+              "verified_by": "pi",
+              "verified_at": "2026-12-11",
+              "review_id": "2026-12-11-ai"
             }
           }
         }
@@ -726,6 +1391,405 @@
               "effective_from": "2023-01-01"
             }
           }
+        },
+        {
+          "code": "IND_TUTELA_MALATO",
+          "description": "Indennità tutela del malato e promozione della salute (Art. 105 CCNL 2.11.2022, Art. 66 CCNL 27.10.2025)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2024-01-01",
+                "value": "41.10",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-2019-2021",
+                      "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                      "published_on": "2022-11-02",
+                      "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                    },
+                    "page": "170",
+                    "section": "Tabella I - Indennità tutela del malato e promozione della salute",
+                    "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                                              41,10"
+                  },
+                  "transformation": "Role professionista_tutela_malato (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2023-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2025-01-01",
+                "value": "45.58",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                      "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                      "published_on": "2025-10-27",
+                      "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+                    },
+                    "page": "108",
+                    "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+                    "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                        45,58                        51,97"
+                  },
+                  "transformation": "Role professionista_tutela_malato (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2024-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "51.97",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                      "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                      "published_on": "2025-10-27",
+                      "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+                    },
+                    "page": "108",
+                    "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+                    "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                        45,58                        51,97"
+                  },
+                  "transformation": "Role professionista_tutela_malato (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2024-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "professionista_tutela_malato",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "associazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+              },
+              "page": "108",
+              "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+              "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                        45,58                        51,97"
+            },
+            "transformation": "Role professionista_tutela_malato (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+            "extraction": {
+              "method": "ai",
+              "model": "pi",
+              "extraction_timestamp": "2026-12-11",
+              "verification_status": "verified",
+              "effective_from": "2024-01-01",
+              "verified_by": "pi",
+              "verified_at": "2026-12-11",
+              "review_id": "2026-12-11-ai"
+            }
+          }
+        },
+        {
+          "code": "IND_TUTELA_MALATO",
+          "description": "Indennità tutela del malato e promozione della salute (Art. 105 CCNL 2.11.2022, Art. 66 CCNL 27.10.2025)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2024-01-01",
+                "value": "41.10",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-2019-2021",
+                      "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                      "published_on": "2022-11-02",
+                      "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                    },
+                    "page": "170",
+                    "section": "Tabella I - Indennità tutela del malato e promozione della salute",
+                    "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                                              41,10"
+                  },
+                  "transformation": "Role fisioterapista (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2023-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2025-01-01",
+                "value": "45.58",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                      "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                      "published_on": "2025-10-27",
+                      "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+                    },
+                    "page": "108",
+                    "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+                    "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                        45,58                        51,97"
+                  },
+                  "transformation": "Role fisioterapista (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2024-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "51.97",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                      "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                      "published_on": "2025-10-27",
+                      "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+                    },
+                    "page": "108",
+                    "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+                    "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                        45,58                        51,97"
+                  },
+                  "transformation": "Role fisioterapista (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2024-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "fisioterapista",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "associazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+              },
+              "page": "108",
+              "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+              "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                        45,58                        51,97"
+            },
+            "transformation": "Role fisioterapista (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+            "extraction": {
+              "method": "ai",
+              "model": "pi",
+              "extraction_timestamp": "2026-12-11",
+              "verification_status": "verified",
+              "effective_from": "2024-01-01",
+              "verified_by": "pi",
+              "verified_at": "2026-12-11",
+              "review_id": "2026-12-11-ai"
+            }
+          }
+        },
+        {
+          "code": "IND_TUTELA_MALATO",
+          "description": "Indennità tutela del malato e promozione della salute (Art. 105 CCNL 2.11.2022, Art. 66 CCNL 27.10.2025)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2024-01-01",
+                "value": "41.10",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-2019-2021",
+                      "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                      "published_on": "2022-11-02",
+                      "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                    },
+                    "page": "170",
+                    "section": "Tabella I - Indennità tutela del malato e promozione della salute",
+                    "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                                              41,10"
+                  },
+                  "transformation": "Role ostetrica (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2023-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2025-01-01",
+                "value": "80.73",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                      "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                      "published_on": "2025-10-27",
+                      "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+                    },
+                    "page": "108",
+                    "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+                    "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                                80,73                           87,79"
+                  },
+                  "transformation": "Role ostetrica (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2024-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "87.79",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                      "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                      "kind": "associazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                      "published_on": "2025-10-27",
+                      "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+                    },
+                    "page": "108",
+                    "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+                    "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                                80,73                           87,79"
+                  },
+                  "transformation": "Role ostetrica (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "pi",
+                    "extraction_timestamp": "2026-12-11",
+                    "verification_status": "verified",
+                    "effective_from": "2024-01-01",
+                    "verified_by": "pi",
+                    "verified_at": "2026-12-11",
+                    "review_id": "2026-12-11-ai"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "ostetrica",
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-comparto-sanita-2022-2024",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "associazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "2d5a0d966527851b1e06cd2d7e758905877e65eedaf84e0aaaeb083f3b2fac47"
+              },
+              "page": "108",
+              "section": "Tabella 4 - Nuovi valori dell'indennità tutela del malato e promozione della salute (Art. 66)",
+              "quote": "Area dei PROFESSIONISTI DELLA SALUTE e dei FUNZIONARI (1)                                                80,73                           87,79"
+            },
+            "transformation": "Role ostetrica (including senior where applicable), restricted to the applicable table footnote; 12 monthly payments, excluded from the thirteenth under Art. 60 c. 2 (CCNL 27.10.2025, p. 88).",
+            "extraction": {
+              "method": "ai",
+              "model": "pi",
+              "extraction_timestamp": "2026-12-11",
+              "verification_status": "verified",
+              "effective_from": "2024-01-01",
+              "verified_by": "pi",
+              "verified_at": "2026-12-11",
+              "review_id": "2026-12-11-ai"
+            }
+          }
         }
       ],
       "provenance": {
@@ -858,7 +1922,7 @@
       },
       {
         "kind": "info",
-        "text": "NURSING ALLOWANCE (Art. 104 CCNL 2.11.2022, Tabella H p. 170; Art. 65 CCNL 27.10.2025, Tabella 3 p. 108): the indennità di specificità infermieristica of the nursing profiles of each area, 12 months a year and out of the tredicesima (Art. 60 c. 2), allowance IND_SPECIFICITA_INFERMIERISTICA for the role infermiere. The ostetriche take the indennità tutela del malato of Tabella 4 instead, not modelled."
+        "text": "NURSING ALLOWANCE (Art. 104 CCNL 2.11.2022, Tabella H p. 170; Art. 65 CCNL 27.10.2025, Tabella 3 p. 108): the indennità di specificità infermieristica of the nursing profiles of each area, 12 months a year and out of the tredicesima (Art. 60 c. 2), allowance IND_SPECIFICITA_INFERMIERISTICA for the role infermiere. TUTELA DEL MALATO (Art. 105 CCNL 2.11.2022, Tabella I p. 170; Art. 66 CCNL 27.10.2025, Tabella 4 p. 108): IND_TUTELA_MALATO for the applicable profiles in PROFESSIONISTI (ostetrica includes ostetrica senior; fisioterapista includes senior; professionista_tutela_malato represents ONLY the other footnote (1) technical, rehabilitation, prevention and social-worker profiles, including senior), ASSISTENTI (oss_senior, massaggiatore_senior, assistente_infermiere from 2024 only) and OPERATORI (oss, massaggiatore); 12 monthly payments, excluded from the tredicesima (Art. 60 c. 2). The caller must attest the actual profile with exactly one qualifying role; the engine does not verify professional qualifications or prevent contradictory profile roles being supplied together. No tutela allowance for nursing roles."
       },
       {
         "kind": "info",
@@ -895,7 +1959,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
     "verification_status": "unverified",
-    "source_hash": "61f6fcae86c8b7ed3eb749b4a884659f6e1621f6923ed9b7323a46023ae6a727",
+    "source_hash": "a37c210f2b4790d5a7b97f5e8409fe32236f01bcbbd1cf19beeb79af6b75dd49",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

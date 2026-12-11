@@ -154,7 +154,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Art. 27 c. 6: the comporto is 50% longer for an oncological illness certified by the ASL. The episode can state a serious illness (SicknessEpisode.serious_illness), but the domestic sickness rules have no serious-illness rule, so the engine keeps the ordinary comporto (review of 2026-10-30).",
+        "text": "Art. 27 c. 6: the comporto is 50% longer for an oncological illness certified by the ASL. The sickness bands carry it (serious_comporto_days 15, 68 and 270 days, the periods of c. 4 raised by 50%) and apply it when the episode states SicknessEpisode.serious_illness. History: the review of 2026-10-30 found the ordinary comporto applied to such an episode; resolved since by those bands.",
         "capability": "sickness",
         "monetary_impact": "unknown",
         "limitation": {
@@ -1050,7 +1050,7 @@
     "effective_until": null,
     "source": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
     "verification_status": "unverified",
-    "source_hash": "1c53b071045400ce1b8f117471044106d128ee360eda14f78bad3271f64dfcb1",
+    "source_hash": "2c7e5d1031b94141085737ee7108fa604d5eb76df6f3f86d42054b7360b6fc94",
     "published_at": "2026-10-08",
     "source_type": "commercial_secondary"
   },
