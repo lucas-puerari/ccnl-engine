@@ -75,6 +75,7 @@ def test_a_month_without_an_employment_period_is_the_calendar_month() -> None:
     request = cast(
         "PeriodCalculationRequest",
         SimpleNamespace(
+            month_segments=(),
             seniority=SeniorityFact(
                 0,
                 date(2026, 1, 1),
@@ -111,6 +112,7 @@ def test_the_rejection_names_the_promotion(ccnl: str, reason: str) -> None:
     request = cast(
         "PeriodCalculationRequest",
         SimpleNamespace(
+            month_segments=(),
             seniority=SeniorityFact(
                 0,
                 date(2026, 1, 1),

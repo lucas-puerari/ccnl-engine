@@ -12,7 +12,7 @@ the absences again.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
@@ -24,9 +24,16 @@ from ccnl_engine.validators import require_date
 
 if TYPE_CHECKING:
     from ccnl_engine.balance.competence.models import EmploymentAccrualState
+    from ccnl_engine.extra_month.models import ExtraMonthAccrual
     from ccnl_engine.run.models import PayrollRunId
 
-__all__ = ["ExtraMonthWindow", "checked_windows", "window_days", "windows_known_from"]
+__all__ = [
+    "ExtraMonthWindow",
+    "checked_windows",
+    "window_days",
+    "windows_known_from",
+    "with_window_balance",
+]
 
 _FEATURE = "accrual_state"
 _ZERO = Decimal(0)
@@ -45,6 +52,9 @@ class ExtraMonthWindow:
         non_accruing_days: Days of the window up to ``through`` that accrue
             nothing (absences that suspend the accrual), in day order.
         unknown_days: Days whose suspension is not stated, in day order.
+        days_known: Whether the days are recorded: ``False`` for a window
+            imported from another payroll, whose ``matured`` stands for the
+            months up to ``through`` and whose days are not known.
 
     Raises:
         InvalidInputError: When a value is out of range or a list of days is
@@ -58,6 +68,7 @@ class ExtraMonthWindow:
     liquidated: Decimal = _ZERO
     non_accruing_days: tuple[date, ...] = ()
     unknown_days: tuple[date, ...] = ()
+    days_known: bool = True
 
     def __post_init__(self) -> None:  # noqa: D105
         path = "ExtraMonthWindow"
@@ -146,3 +157,36 @@ def windows_known_from(runs: tuple[PayrollRunId, ...]) -> date | None:
         return None
     year, month = max((r.year, r.month) for r in runs)
     return date(year + 1, 1, 1) if month == 12 else date(year, month + 1, 1)
+
+
+def with_window_balance(
+    accrual: ExtraMonthAccrual, windows: tuple[ExtraMonthWindow, ...]
+) -> ExtraMonthAccrual:
+    """Return ``accrual`` net of what the recorded window says.
+
+    An imported window (``days_known`` false) replaces the months the rule
+    counts up to its ``through`` day with its ``matured`` ones; any window
+    takes out the ratei already ``liquidated``, so only the residual is paid.
+
+    Returns:
+        ``accrual`` unchanged without a window of its extra month and year;
+        else with its months lowered, never below zero.
+    """
+    window = next(
+        (
+            w
+            for w in windows
+            if w.kind is accrual.kind and w.payment_year == accrual.window.end.year
+        ),
+        None,
+    )
+    if window is None:
+        return accrual
+    delta = window.liquidated
+    if not window.days_known and window.through >= accrual.window.start:
+        span = replace(accrual.window, end=min(window.through, accrual.window.end))
+        counted = accrual.rule.qualifying_months(span) + accrual.rule.day_units(span)
+        delta += max(counted - window.matured, Decimal(0))
+    total = max(accrual.accrued - delta, Decimal(0))
+    months = int(total)
+    return replace(accrual, months=months, day_units=total - months)
