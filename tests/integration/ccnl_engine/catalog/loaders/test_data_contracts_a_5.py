@@ -158,9 +158,11 @@ class TestLoadSanitaAran:
     ) -> None:
         """Art. 65 Tabella 3 p. 108: 12 months, role infermiere."""
         ccnl = load_ccnl("sanita-aran")
-        (allowance,) = next(
-            lv for lv in ccnl.levels if lv.code == level
-        ).fixed_allowances
+        allowance = next(
+            a
+            for a in ccnl.level_by_code(level).fixed_allowances
+            if a.code == "IND_SPECIFICITA_INFERMIERISTICA"
+        )
         assert allowance.monthly.value_at(on) == Decimal(amount)
         assert (allowance.role, allowance.months_per_year) == ("infermiere", 12)
 
