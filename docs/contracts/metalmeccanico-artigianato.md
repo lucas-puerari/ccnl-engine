@@ -44,7 +44,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 76 verified / 12 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 76 verified / 14 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-11-19 |
-| **Last review** | 2026-12-10 |
+| **Last review** | 2026-12-11 |
 | **Latest salary tranche** | 2026-11-01 |
 
 ## Review history
@@ -86,6 +86,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | Point 9 of the accordo interconfederale 1 febbraio 2018 on first-level apprentices who miss the school objectives, against the signed EBNA text. | corrected | The rule was an outside-input limitation: the caller now states the objectives not met and the track keeps the previous year's rate. |
 | 2026-12-05 | claude-opus-5-5 (ai) | The INPS rates of the artigianato employees against the INPS tables of 2007 and 2013 and circ. 70/2023. | corrected | The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json). |
 | 2026-12-10 | claude-opus-5-5 (ai) | Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed. | corrected | The note named the engine limitation dual_apprenticeship_contributions, resolved: it now states the INPS contributions the engine applies to first- and third-level apprentices (INPS circ. 108/2018 par. 3.4). |
+| 2026-12-11 | coding-agent (ai) | Level 1Q and level 1 monthly allowances, checked against the EBNA 2021 and 2026 sector tables using pdftotext. | corrected | 2021 PDF p. 107 and 2026 PDF p. 149 both state EUR 70 monthly for 1Q and EUR 50 monthly only for level 1 with funzioni direttive; neither supplies an original start date or separate incidence rules. The 2022-01-01 start follows the earliest modelled table. The level-1 allowance is explicitly not scaled by apprenticeship percentage; apprentice entitlement remains a provisional reading. |
 
 ## Salary table
 
@@ -314,7 +315,7 @@ Each simplification below is a model limitation of the registry. An open limitat
 | https://www.direzionelavoro.it/ccnl-metalmeccanici-artigianato-tabelle-retributive/ | tabella_retributiva | — | [↗](https://www.direzionelavoro.it/ccnl-metalmeccanici-artigianato-tabelle-retributive/) |
 
 ??? note "Coverage notes"
-    CONGLOBATED MINIMUMS: base_salary values are conglobated minimum pay figures, incorporating base pay, contingenza and EDR in a single amount. Conglobation confirmed in force from 16.06.2011 (source: EBNA CCNL 17.12.2021, Art. 28 and attached tables). fixed_allowances is empty for all levels.
+    CONGLOBATED MINIMUMS: base_salary values are conglobated minimum pay figures, incorporating base pay, contingenza and EDR in a single amount. Conglobation confirmed in force from 16.06.2011 (source: EBNA CCNL 17.12.2021, Art. 28 and attached tables). The separate monthly fixed allowances are EUR 70 for level 1Q and EUR 50 for level 1 only with funzioni direttive (Employment.roles contains 'funzioni_direttive'). The 2021 text states monthly amounts but not the number of instalments, TFR/absence incidence or apprentice entitlement; ordinary fixed-allowance defaults apply for the former, and the level-1 duty allowance is not scaled by the apprentice salary percentage (explicit flag false, provisional reading: the percentage is applied to the tabellare, not a separately listed duty allowance). The initial effective date is not stated: 2022-01-01 is the earliest salary period in this bundle covered by the 2021 text.
     
     2022 TRANCHES: three tranches CCNL 17.12.2021 (01.01.2022, 01.05.2022, 01.12.2022). Per-level increments verified against EBNA/Direzionelavoro.it. Values at 01.12.2022 confirmed from EBNA primary source.
     

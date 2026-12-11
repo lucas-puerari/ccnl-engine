@@ -88,7 +88,7 @@
     "notes": [
       {
         "kind": "info",
-        "text": "CONSOLIDATED MINIMUMS: base_salary holds the 'minimi tabellari conglobati della classificazione unica' (Art. 38 p. 112 and Art. 40 p. 113 of the CCNL of 3 July 2017), which absorb paga base, contingenza and EDR; fixed_allowances is empty for all levels."
+        "text": "CONSOLIDATED MINIMUMS: base_salary holds the 'minimi tabellari conglobati della classificazione unica' (Art. 38 p. 112 and Art. 40 p. 113 of the CCNL of 3 July 2017). Art. 50(2), PDF p. 123, separately lists 'minimi conglobati, EDR' in the FONDAPI base: EDR is not established as absorbed into the minimi. Its amount and eligibility are not yet sourced, so no EDR value is added; the existing quadri function allowances remain separate."
       },
       {
         "kind": "info",
@@ -3341,7 +3341,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "a0efde27d36328f4ff21dea75e5219448a6c4be2dca32c9dc19737285005c7af",
+    "source_hash": "a9bf51b704930caa8bd6dccc536bd6cd0e2c43389efc3e95241ab3a8839f6f25",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8097,6 +8097,27 @@
         "findings": [
           "The sickness note opened with a list of unmodelled items (confapi_unmodelled_pay_elements, removed) that the cumulation now holds (prolonged, pay_count, disability); removed.",
           "The FONDAPI note said the quadri function allowance was not held (fondapi_base_elements, removed); minimum_allowances holds it."
+        ]
+      },
+      {
+        "id": "2026-12-11-ai-confapi-edr-note",
+        "date": "2026-12-11",
+        "reviewer": "coding-agent",
+        "reviewer_kind": "ai",
+        "scope": "Correct the coverage note on EDR against art. 50(2) of the 2017 CCNL; no monetary value changed.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+            "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+          }
+        ],
+        "findings": [
+          "PDF p. 123, art. 50(2): 'un’aliquota ragguagliata al valore cumulato dei minimi conglobati, EDR, indennità di funzione quadri ed elemento retributivo per la 8a e la 9a categoria'. This distinguishes EDR from the minimi for the FONDAPI base; it does not source EDR amount or eligibility."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes.0.text"
         ]
       }
     ],
