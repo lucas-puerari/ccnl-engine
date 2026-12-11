@@ -140,7 +140,7 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
     "Employment.impatriati": absence_is_fact("no impatriati regime requested"),
     "ImpatriatiRegime.minor_child": requires_fact(
         "irpef",
-        "employment.impatriati",
+        "employment.impatriati.minor_child",
         FactEnforcement.REPORTED,
         "50% of the income taxable, with an incomplete "
         "impatriati_minor_child_unknown issue",

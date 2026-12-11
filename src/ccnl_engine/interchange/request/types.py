@@ -67,6 +67,7 @@ from ccnl_engine.personal_withholding.inputs import (
     PersonalWithholding,
     PersonalWithholdingKind,
 )
+from ccnl_engine.regime.impatriati.inputs import ImpatriatiRegime
 from ccnl_engine.regime.models import (
     EmployerActivity,
     EmploymentSector,
@@ -150,6 +151,7 @@ REQUEST_TYPES: Mapping[str, type] = MappingProxyType({
             ForeignTaxPaid,
             EarlierYearTax,
             Headcount,
+            ImpatriatiRegime,
             PriorEmployerIncome,
             Form730Settlement,
             Form730Line,

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 from datetime import date
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 
 import pytest
 
@@ -19,6 +19,7 @@ from ccnl_engine.regime.impatriati.inputs import ImpatriatiRegime
 from ccnl_engine.regime.impatriati.rules import impatriati_reduction
 from tests.knowledge.ccnl_engine.builders_configuration import commercio_l4, period
 
+_CENT = Decimal("0.01")
 _MOVED = ImpatriatiRegime(date(2026, 1, 1), minor_child=False)
 _CHILD = ImpatriatiRegime(date(2026, 1, 1), minor_child=True)
 
@@ -71,8 +72,8 @@ def test_a_payslip_takes_the_share_out_of_its_taxable() -> None:
     child, _ = _january(_CHILD)
     unstated, unstated_codes = _january(ImpatriatiRegime(date(2026, 1, 1)))
 
-    assert half == full - (full * Decimal("0.5")).quantize(Decimal("0.01"))
-    assert child == full - (full * Decimal("0.6")).quantize(Decimal("0.01"))
+    assert half == full - (full * Decimal("0.5")).quantize(_CENT, ROUND_HALF_UP)
+    assert child == full - (full * Decimal("0.6")).quantize(_CENT, ROUND_HALF_UP)
     assert unstated == half
     assert "impatriati_minor_child_unknown" in unstated_codes
     assert "impatriati_minor_child_unknown" not in codes

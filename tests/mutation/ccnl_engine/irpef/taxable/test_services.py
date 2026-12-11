@@ -39,6 +39,7 @@ def _inp(**changes: object) -> Any:  # noqa: ANN401
         "upcoming_elements": _D(0),
         "upcoming_substitute": _D(0),
         "additional_month": False,
+        "impatriati": None,
     }
     facts.update(changes)
     return SimpleNamespace(**facts)

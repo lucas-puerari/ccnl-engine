@@ -16,5 +16,5 @@ IMPATRIATI_CHILD_UNKNOWN = CalculationIssue(
         "during the regime, 40% is (c. 3): state ImpatriatiRegime.minor_child"
     ),
     status=CalculationStatus.INCOMPLETE,
-    fact="impatriati",
+    fact="minor_child",
 )
