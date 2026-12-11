@@ -39,6 +39,8 @@ class NoticeTerms:
             an apprenticeship without a term (D.Lgs. 81/2015 art. 41 c. 1).
         probation_until: Last day of the probation, ``None`` when not stated:
             an act received within it owes no notice.
+        hired_on: First day of the employment, ``None`` when not stated: it
+            selects the bands of a cohort of hires.
         monthly: Monthly pay of art. 2121 c.c.: base salary, seniority and
             cash allowances of the worker's month.
         yearly_payments: Monthly payments of a year (13 with the 13th, 14
@@ -62,6 +64,7 @@ class NoticeTerms:
     source: SourceLocation | None = None
     category: WorkerCategory | None = None
     probation_until: date | None = None
+    hired_on: date | None = None
 
 
 def notice_terms(ctx: RunContext) -> NoticeTerms:
@@ -98,4 +101,5 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
         source=None if rules is None else rules.provenance.location,
         category=ctx.worker_category,
         probation_until=None if period is None else period.probation_until,
+        hired_on=None if period is None else period.started_on,
     )
