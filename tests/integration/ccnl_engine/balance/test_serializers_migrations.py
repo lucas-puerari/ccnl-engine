@@ -167,3 +167,15 @@ def test_a_state_before_schema_21_knows_its_windows_after_its_last_month() -> No
         migrated["fields"]["accrual"]["fields"]["extra_month_windows_known_from"]
         is None
     )
+
+
+def test_a_leave_balance_before_schema_22_holds_no_fraction_days() -> None:
+    """Every balance of schema 21 gains zero fraction days."""
+    tree = json.loads(_stored(21))["state"]
+    leave = tree["fields"]["accrual"]["fields"]["leave"]["fields"]
+    leave["balances"] = {"$tuple": [{"fields": {"year": 2026}}]}
+
+    migrated: Any = STATE_MIGRATIONS[21](tree)
+    balances = migrated["fields"]["accrual"]["fields"]["leave"]["fields"]["balances"]
+    assert balances == {"$tuple": [{"fields": {"year": 2026, "fraction_days": 0}}]}
+    assert "fraction_days" not in leave["balances"]["$tuple"][0]["fields"]
