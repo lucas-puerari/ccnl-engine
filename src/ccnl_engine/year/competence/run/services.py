@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.calendar.schedule.models import PayrollSchedule
 from ccnl_engine.employment.change.services import month_segments, rateo_scale
 from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.extra_month.balance.models import window_days
+from ccnl_engine.extra_month.balance.models import window_days, with_window_balance
 from ccnl_engine.extra_month.days import PlanAccrualDays
 from ccnl_engine.extra_month.leave_share import (
     LeaveShare,
@@ -270,10 +270,16 @@ def run_request(
             plan.employment.work_pattern,
         )
 
-    settlements = tuple(settled(s) for s in year_plan.settlements.get(run.run_id, ()))
+    windows = state.accrual.extra_month_windows
+    settlements = tuple(
+        with_window_balance(settled(s), windows)
+        for s in year_plan.settlements.get(run.run_id, ())
+    )
     return period_input.calculation_request(
         extra_month_accrual=(
-            scaled(extra_sched, plan.year) if extra_sched is not None else None
+            with_window_balance(scaled(extra_sched, plan.year), windows)
+            if extra_sched is not None
+            else None
         ),
         extra_month_settlements=settlements,
         plan_accrual_days=PlanAccrualDays(

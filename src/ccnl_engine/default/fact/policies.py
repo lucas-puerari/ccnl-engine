@@ -255,6 +255,10 @@ FACT_DEFAULTS: Mapping[str, FieldDefault] = {
         "the employment pays no residual leave and has a missing_fact "
         "leave_balances blocker",
     ),
+    "OpeningBalances.extra_month_windows": absence_is_fact(
+        "the windows of the previous provider are not known: they are known "
+        "from the month after the import, an older one with a notice"
+    ),
     "LeaveBalance.settled": absence_is_fact(
         "the residual of the balance was not paid: a settled balance is the "
         "one paid at the end of the employment"

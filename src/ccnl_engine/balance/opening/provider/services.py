@@ -31,6 +31,7 @@ from ccnl_engine.calendar.payment.models import PaymentId
 from ccnl_engine.contribution.base.models import InpsBaseYtd
 from ccnl_engine.employment.spell.models import EmploymentSpell
 from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.extra_month.balance.models import ExtraMonthWindow
 from ccnl_engine.leave.balance.models import LeaveBalance
 from ccnl_engine.run.models import PayrollRunId
 from ccnl_engine.severance.provision.models import TfrQuotaYtd
@@ -170,6 +171,10 @@ class OpeningBalances:
             left.  ``None`` means not known: the run that closes the
             employment pays no residual leave and has a ``missing_fact``
             blocker.
+        extra_month_windows: Ratei of each extra-month window still to pay, as
+            kept by the previous provider: ``matured`` up to ``through`` and
+            the ``liquidated`` part, the residual paid.  ``None`` not known:
+            the windows are known from the month after the last run imported.
     """
 
     tax_year: int
@@ -214,6 +219,7 @@ class OpeningBalances:
     employment_spells: tuple[EmploymentSpell, ...] = ()
     tfr_quotas: tuple[TfrQuotaYtd, ...] | None = None
     leave_balances: tuple[LeaveBalance, ...] | None = None
+    extra_month_windows: tuple[ExtraMonthWindow, ...] | None = None
 
     def __post_init__(self) -> None:
         """Validate every amount and the consistency of the totals.
@@ -249,12 +255,13 @@ class OpeningBalances:
         object.__setattr__(
             self, "recoveries", items(self.recoveries, "recoveries", RecoveryObligation)
         )
-        if self.leave_balances is not None:
-            object.__setattr__(
-                self,
-                "leave_balances",
-                items(self.leave_balances, "leave_balances", LeaveBalance),
-            )
+        optional: tuple[tuple[str, type[object]], ...] = (
+            ("extra_month_windows", ExtraMonthWindow),
+            ("leave_balances", LeaveBalance),
+        )
+        for field_name, kind in optional:
+            if (value := getattr(self, field_name)) is not None:
+                object.__setattr__(self, field_name, items(value, field_name, kind))
         object.__setattr__(
             self,
             "surtax_obligations",

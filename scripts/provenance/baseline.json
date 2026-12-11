@@ -200,6 +200,10 @@
     }
   },
   "open_limitations": {
+    "agreement/chimica-farmaceutica-federchimica.json": [
+      "chimica-farmaceutica-federchimica/lubrificanti_fourteenth_month",
+      "chimica-farmaceutica-federchimica/other_sector_tables"
+    ],
     "agreement/marittimi-industria-armatoriale.json": [
       "marittimi-industria-armatoriale/una_tantum_2024_2025"
     ],
