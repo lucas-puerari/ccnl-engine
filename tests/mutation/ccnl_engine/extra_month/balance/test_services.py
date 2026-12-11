@@ -138,3 +138,23 @@ def test_an_import_keeps_its_windows_as_matured_not_days() -> None:
     assert with_windows.accrual.extra_month_windows_known_from is None
     assert without.accrual.extra_month_windows == ()
     assert without.accrual.extra_month_windows_known_from == date(2026, 4, 1)
+
+
+def test_a_window_without_weight_stays_without() -> None:
+    """A window of an earlier schema has no weight: April does not invent one."""
+    march = _chain(3)
+    unweighted = replace(
+        march,
+        accrual=replace(
+            march.accrual,
+            extra_month_windows=tuple(
+                replace(w, weighted=None) for w in march.accrual.extra_month_windows
+            ),
+        ),
+    )
+    april = _ENGINE.calculate_period(
+        replace(period(commercio_l4(), 4), opening_state=unweighted)
+    ).closing_state
+
+    assert {w.weighted for w in april.accrual.extra_month_windows} == {None}
+    assert {w.weighted for w in _chain(4).accrual.extra_month_windows} == {Decimal(4)}

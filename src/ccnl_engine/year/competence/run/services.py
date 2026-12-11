@@ -8,7 +8,11 @@ from typing import TYPE_CHECKING
 from ccnl_engine.calendar.schedule.models import PayrollSchedule
 from ccnl_engine.employment.change.services import month_segments, rateo_scale
 from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.extra_month.balance.models import window_days, with_window_balance
+from ccnl_engine.extra_month.balance.models import (
+    prior_weight,
+    window_days,
+    with_window_balance,
+)
 from ccnl_engine.extra_month.days import PlanAccrualDays
 from ccnl_engine.extra_month.leave_share import (
     LeaveShare,
@@ -239,7 +243,10 @@ def run_request(
 
     def scaled(schedule: ExtraMonthSchedule, year: int) -> ExtraMonthAccrual:
         scale = rateo_scale(
-            lambda outside: accrual(schedule, year, outside), plan.timeline, employment
+            lambda outside: accrual(schedule, year, outside),
+            plan.timeline,
+            employment,
+            prior_weight(plan.opening_state, schedule.kind, year),
         )
         scaled_accrual = replace(accrual(schedule, year, frozenset()), scale=scale)
         return with_leave_share(
@@ -262,9 +269,10 @@ def run_request(
                 ),
             )
 
-        rescaled = replace(s, scale=rateo_scale(counted, plan.timeline, employment))
+        prior = prior_weight(plan.opening_state, s.kind, s.window.end.year)
+        scale = rateo_scale(counted, plan.timeline, employment, prior)
         return with_leave_share(
-            rescaled,
+            replace(s, scale=scale),
             year_plan.without(s.kind),
             year_plan.leave_share,
             plan.employment.work_pattern,
