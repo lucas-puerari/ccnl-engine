@@ -184,6 +184,27 @@
           "work_rules.time_supplements",
           "work_rules.capability_basis"
         ]
+      },
+      {
+        "id": "2026-12-11-ai-uneba-uneba-notice",
+        "date": "2026-12-11",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 73 notice, the dismissal supplement for levels 4–6 and first-or-sixteenth start; checked the later signed renewal for changes.",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.uneba.org/wp-content/uploads/2021/10/CONTRATTO-UNEBA-TESTO-UFFICIALE.pdf",
+            "sha256": "c3e95f87c3de20b0aceec1b2dad227efa509bfe40da4eb97fee78c1c844c812d"
+          }
+        ],
+        "findings": [
+          "The later signed 2025 renewal cited in the agreement does not replace art. 73. The older source includes the former seventh level although it is not present in the current agreement level list; the notice table retains the source's row without inventing pay for that level."
+        ]
       }
     ]
   },
@@ -1959,7 +1980,7 @@
     "effective_until": null,
     "source": "https://www.uneba.org/wp-content/uploads/2025/01/contratto-uneba-2025-testo-firmato.pdf",
     "verification_status": "unverified",
-    "source_hash": "f056a1eb118ebc3a9de44708913d74285b52d66a86932e761a0c6da1724b0c55",
+    "source_hash": "ccf1c36aefda60c881f17083096aa736e7a84f7a46d677620b87e48e99e46c26",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2514,6 +2535,123 @@
           "extraction_timestamp": "2026-11-16T00:00:00Z",
           "effective_from": "2024-10-01",
           "verification_status": "unverified"
+        }
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "Q",
+            "1"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 3
+        },
+        {
+          "levels": [
+            "2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2
+        },
+        {
+          "levels": [
+            "3S",
+            "3"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 1
+        },
+        {
+          "levels": [
+            "4S",
+            "4",
+            "5S",
+            "5"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "days": 25
+        },
+        {
+          "levels": [
+            "4S",
+            "4",
+            "5S",
+            "5"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "days": 40
+        },
+        {
+          "levels": [
+            "6S",
+            "6"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "days": 15
+        },
+        {
+          "levels": [
+            "6S",
+            "6"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "days": 30
+        },
+        {
+          "levels": [
+            "7"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 15
+        }
+      ],
+      "starts": "first_or_sixteenth",
+      "tfr_base": null,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "uneba-uneba-official-notice",
+            "title": "UNEBA official collective agreement, art. 73",
+            "kind": "associazione",
+            "url": "https://www.uneba.org/wp-content/uploads/2021/10/CONTRATTO-UNEBA-TESTO-UFFICIALE.pdf",
+            "sha256": "c3e95f87c3de20b0aceec1b2dad227efa509bfe40da4eb97fee78c1c844c812d"
+          },
+          "page": "78",
+          "section": "Art. 73 Preavviso di licenziamento e dimissioni",
+          "quote": "Art. 73 Preavviso di licenziamento e dimissioni\nLa risoluzione del rapporto di lavoro per il personale assunto a tempo indeterminato, tanto nel caso di licenziamento da parte dell’Ente quanto in quello di dimissioni della lavoratrice o del lavoratore, deve essere preceduta dal regolare preavviso scritto [...] I termini di preavviso sono i seguenti:\nQuadri e 1° livello mesi 3\n2° livello mesi 2\n3° S – 3° livello mesi 1\n4° S – 4° livello gg. 25\n5° S – 5° livello gg. 25\n6° S – 6° livello gg. 15\n7° livello gg. 15\n[...] I termini di preavviso per il personale inquadrato dal 4° al 6° livello compresi, in caso di licenziamento da parte dell’Ente, sono incrementati di 15 (quindici) giorni.\nI termini di preavviso decorrono dalla fine o dal giorno 16 di ciascun mese."
+        },
+        "transformation": "Quadri maps to Q; super levels retain S. The one open-ended band for each level and cause applies at any service. For dismissal, add 15 calendar days at levels 4, 5 and 6 including their super levels. The original seventh-level row is retained although the current salary-level list has no seventh level. The text does not state that the indemnity enters the TFR base.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-11T20:58:09Z",
+          "verified_at": "2026-12-11T20:58:09Z",
+          "verified_by": "claude-opus-5-5",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-ai-uneba-uneba-notice"
         }
       }
     }

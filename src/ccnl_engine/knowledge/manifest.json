@@ -986,7 +986,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/fiori-recisi-ancef",
       "ruleset_version": "2026.2",
-      "source_hash": "96cae6dd02a1bcfea6b0b777325eb88fd6fd4ed26a51d52a3af587c9589cd80a",
+      "source_hash": "3bb189191a0a482f87397ba18cce6e825abd15fc77af70eacd07134339f06f12",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/fiori-recisi-ancef.json.gz"
@@ -2227,7 +2227,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/uneba-uneba",
       "ruleset_version": "2026.2",
-      "source_hash": "f056a1eb118ebc3a9de44708913d74285b52d66a86932e761a0c6da1724b0c55",
+      "source_hash": "ccf1c36aefda60c881f17083096aa736e7a84f7a46d677620b87e48e99e46c26",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/uneba-uneba.json.gz"
