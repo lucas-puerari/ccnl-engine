@@ -51,6 +51,7 @@ from ccnl_engine.pension_fund.decision.services import (
     pension_unresolved,
 )
 from ccnl_engine.period.amount.services import _compute_amounts
+from ccnl_engine.period.context.request.window_terms import window_chains
 from ccnl_engine.period.decision.override.services import caller_supplied_decisions
 from ccnl_engine.period.decision.services import base_stage_decisions
 from ccnl_engine.period.payslip.services import check_absences_within_pay
@@ -132,7 +133,7 @@ def run_events(ctx: RunContext) -> RunEvents:
         added, and the items and entries of events and settlements.
     """
     events = RunEvents(*variable_events(ctx))
-    settlement = run_settlement(ctx)
+    settlement = run_settlement(ctx, window_chains(ctx))
     erc = erc_settlement(ctx)
     hourly = percentage_settlement(ctx)
     reduction = public_tfr_reduction(ctx, events.totals)

@@ -19,10 +19,11 @@ from tests.knowledge.ccnl_engine.builders_configuration import commercio_l4, yea
 _PROMOTED_FOURTEENTH = Decimal("991.96")
 
 
-def _fourteenth(promoted_on: date) -> tuple[Decimal, bool]:
+def _fourteenth(promoted_on: date, paid_on: date | None = None) -> tuple[Decimal, bool]:
     plan = year(
         commercio_l4(),
         changes=(EmploymentChange(promoted_on, level_code="3"),),
+        payment_dates=None if paid_on is None else {"2026-06-fourteenth": paid_on},
     )
     result = PayrollEngine.bundled().calculate_competence_year(plan)
     run = next(
@@ -47,3 +48,11 @@ def test_a_july_promotion_leaves_the_fourteenth_at_level_4() -> None:
     gross, _ = _fourteenth(date(2026, 7, 1))
 
     assert gross == Decimal("891.88")
+
+
+def test_an_advance_keeps_the_pay_in_force_on_30_june() -> None:
+    """Paid on 18 June, promoted on 25 June: still six twelfths at level 3."""
+    gross, payable = _fourteenth(date(2026, 6, 25), paid_on=date(2026, 6, 18))
+
+    assert gross == _PROMOTED_FOURTEENTH
+    assert payable
