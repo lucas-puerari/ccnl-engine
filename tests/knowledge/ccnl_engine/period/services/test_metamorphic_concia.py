@@ -276,18 +276,26 @@ class TestStateExportAndImport:
         """Return ``state`` as an import knows it: sickness from 1 January.
 
         The engine's own state lists every sick day of the employment; an
-        import without ``sickness_known_from`` lists those of its tax year.
+        import without ``sickness_known_from`` lists those of its tax year,
+        and knows the extra-month windows from the month after June only.
 
         Returns:
             The state with its sickness known from 1 January 2026.
         """
-        accrual = replace(state.accrual, sickness_known_from=date(2026, 1, 1))
+        accrual = replace(
+            state.accrual,
+            sickness_known_from=date(2026, 1, 1),
+            extra_month_windows_known_from=date(2026, 7, 1),
+        )
         return replace(state, accrual=accrual)
 
     def test_import_gives_back_the_exported_state(self) -> None:
         """The imported June totals are the state the engine closed June with."""
         imported = _ENGINE.import_opening_balances(self._exported_june())
-        assert imported == self._imported(_one_pass().period_results[5].closing_state)
+        june = self._imported(_one_pass().period_results[5].closing_state)
+        # The balances carry no window: the import knows none before July.
+        june = replace(june, accrual=replace(june.accrual, extra_month_windows=()))
+        assert imported == june
 
     def test_resuming_from_the_import_equals_one_pass(self) -> None:
         """July to the tredicesima from the import match the one-pass year."""

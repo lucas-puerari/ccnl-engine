@@ -10,7 +10,11 @@ from ccnl_engine.contribution.apprenticeship.rules import (
     apprentice_employer_rate,
     first_level_employer_rate,
 )
+from ccnl_engine.contribution.cigs.models import with_cigs_indotto
+from ccnl_engine.contribution.cuaf.models import with_cuaf_exemption
+from ccnl_engine.contribution.fis.models import with_fis_reduction
 from ccnl_engine.contribution.naspi.rules import naspi_surcharge
+from ccnl_engine.contribution.zone.models import with_zone_reduction
 from ccnl_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
@@ -22,6 +26,7 @@ if TYPE_CHECKING:
     from decimal import Decimal
 
     from ccnl_engine.contribution.rate.models import InpsRates
+    from ccnl_engine.employer.inputs import EmployerProfile
     from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.employment.inputs import Contract as Employment
     from ccnl_engine.sector.models import YearRules
@@ -155,3 +160,20 @@ def resolve_rates(
         ),
         employer_ivs_rate=rules.inps.employer_ivs_rate,
     )
+
+
+def with_employer_facts(
+    rates: InpsRates, employer: EmployerProfile, headcount: int
+) -> InpsRates:
+    """Return ``rates`` with the cuts and charges the employer's facts select.
+
+    The FIS cut of the smallest employers, the CUAF exemption, the
+    agricultural zone cut and the CIGS of a craft firm of an indotto.
+
+    Returns:
+        The rates of the employer, flagged where a fact is unknown.
+    """
+    rates = with_fis_reduction(rates, employer.fis_reduction, headcount)
+    rates = with_cuaf_exemption(rates, employer.cuaf_exemption)
+    rates = with_zone_reduction(rates, employer.agricultural_zone)
+    return with_cigs_indotto(rates, employer.cigs_indotto, headcount)

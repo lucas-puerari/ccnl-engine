@@ -42,7 +42,7 @@ from ccnl_engine.decision.rules import contract_decisions
 from ccnl_engine.extra_month.decision.services import accrual_decisions
 from ccnl_engine.extra_month.settlement.run import run_settlement
 from ccnl_engine.fund.assistance.policies import assistance_decision
-from ccnl_engine.fund.health.services import contractual_funds
+from ccnl_engine.fund.health.run import run_funds
 from ccnl_engine.leave.permit.monetised import monetised_permit_payment
 from ccnl_engine.leave.services import run_leave
 from ccnl_engine.pay_item.rounding.policies import contribution_base
@@ -148,7 +148,7 @@ def run_events(ctx: RunContext) -> RunEvents:
         reduction,
         hourly,
         renewal_settlement(ctx),
-        contractual_funds(ctx).settlement,
+        run_funds(ctx).settlement,
         run_leave(ctx),
         sunday_holiday(ctx),
         loyalty_award(ctx),
@@ -285,7 +285,7 @@ def run_decisions(
         + ((assistance,) if assistance is not None else ())
         + tfr_revaluation_decisions(ctx)
         + (() if renewal is None else (renewal.decision,))
-        + contractual_funds(ctx).decisions
+        + run_funds(ctx).decisions
         + individual_element_decisions(ctx)
         + second_level_decisions(ctx)
         + totals.decisions

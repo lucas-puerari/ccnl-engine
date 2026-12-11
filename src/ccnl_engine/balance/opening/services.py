@@ -21,6 +21,7 @@ from ccnl_engine.balance.cash.models import TaxCashState
 from ccnl_engine.balance.competence.models import EmploymentAccrualState
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.balance.obligation.models import EmploymentObligations
+from ccnl_engine.extra_month.balance.models import windows_known_from
 from ccnl_engine.leave.balance.models import LeaveAccount
 from ccnl_engine.tax_credit.account.models import (
     SommaEsenteAccount,
@@ -96,14 +97,14 @@ def _accrual(balances: OpeningBalances) -> EmploymentAccrualState:
         The runs closed, the INPS bases, the sickness episodes, known
         from 1 January of the tax year unless the balances state a day, and
         the TFR quotas, known from the year after the import unless the
-        balances state them, and the leave balances, unknown unless the
-        balances state them.
+        balances state them, the leave balances, unknown unless the
+        balances state them, and no extra-month window, known from the
+        month after the last run imported.
     """
+    runs = (*balances.competence_runs, *(p.run_id for p in balances.payments))
     return EmploymentAccrualState(
-        competence_runs=(
-            *balances.competence_runs,
-            *(p.run_id for p in balances.payments),
-        ),
+        competence_runs=runs,
+        extra_month_windows_known_from=windows_known_from(runs),
         inps_bases=balances.inps_bases,
         sickness_episodes=balances.sickness_episodes,
         entry_absence_days=tuple(sorted(set(balances.entry_absence_days))),
