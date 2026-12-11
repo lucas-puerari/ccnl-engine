@@ -1224,7 +1224,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/istituzioni-servizi-socio-assistenziali-anaste",
       "ruleset_version": "2026.2",
-      "source_hash": "20bf79d927f9d57194acb743bbdd5e9faa91f17133fefc14144ecf495bb1ef24",
+      "source_hash": "a0dd6d54a87802b710feb222f4d715ede9a2e96b27ec82ccfdb817f837d273b8",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/istituzioni-servizi-socio-assistenziali-anaste.json.gz"
@@ -1462,7 +1462,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanica-cooperative",
       "ruleset_version": "2026.2",
-      "source_hash": "4db315920a93c33478962b859e399b2d3ba83addd4e6b7f8a3050b302a24b380",
+      "source_hash": "0c66192eeac383b96253c895ec171bfd2cbd285190689424a336b341f9904f48",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/metalmeccanica-cooperative.json.gz"
@@ -2006,7 +2006,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/sistemazioni-idraulico-forestali-operai",
       "ruleset_version": "2026.1",
-      "source_hash": "fe21050ca48e6cc1e2f3fdcacb0cd9e8ddf244fc56d4db2fb1689b8c2a714b44",
+      "source_hash": "7ad1845bea626c3707b27c7f5cc3b8749d8edbb456b082d4ab5c4e59450ab1b0",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/sistemazioni-idraulico-forestali-operai.json.gz"
