@@ -88,6 +88,7 @@ def rateo_scale(
     accrual: Callable[[frozenset[date]], ExtraMonthAccrual],
     timeline: Timeline,
     paid_with: Employment,
+    prior: tuple[date, Decimal] | None = None,
 ) -> Decimal:
     """Return the factor that pays each stretch of a rateo at its own hours.
 
@@ -95,20 +96,28 @@ def rateo_scale(
         accrual: The rateo of the window with the given days not accruing.
         timeline: The employment from each date.
         paid_with: The employment of the run that pays the rateo.
+        prior: The last day before the year and the hours-weighted ratei of
+            the window up to it, recorded in the state
+            (:attr:`~ccnl_engine.extra_month.balance.models.ExtraMonthWindow.weighted`);
+            ``None`` counts those months at the hours of the first stretch.
 
     Returns:
-        The months accrued at each stretch, times its ratio, over the months
-        accrued times the ratio of ``paid_with``; ``1`` when the hours do not
-        change or nothing accrues.
+        The months accrued at each stretch, times its ratio, plus the prior
+        weight, over the months accrued times the ratio of ``paid_with``;
+        ``1`` when the hours do not change or nothing accrues.
     """
     paid = hours_ratio(paid_with)
-    if all(hours_ratio(e) == paid for _, e in timeline):
+    if prior is None and all(hours_ratio(e) == paid for _, e in timeline):
         return _ONE
     whole = accrual(frozenset())
     if not whole.accrued:
         return _ONE
     window = whole.window
     weighted = Decimal(0)
+    before: frozenset[date] = frozenset()
+    if prior is not None and prior[0] >= window.start:
+        before = absence_days(window.start, prior[0])
+        weighted = prior[1]
     for i, (start, employment) in enumerate(timeline):
         end = timeline[i + 1][0] - timedelta(days=1) if i + 1 < len(timeline) else None
         outside: frozenset[date] = frozenset()
@@ -116,7 +125,7 @@ def rateo_scale(
             outside = absence_days(window.start, start - timedelta(days=1))
         if end is not None:
             outside |= absence_days(end + timedelta(days=1), window.end)
-        weighted += accrual(outside).accrued * hours_ratio(employment)
+        weighted += accrual(outside | before).accrued * hours_ratio(employment)
     return weighted / (whole.accrued * paid)
 
 

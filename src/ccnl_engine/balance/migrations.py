@@ -175,6 +175,22 @@ def _no_leave_fractions(tree: object) -> object:
     return migrated
 
 
+def _windows_unweighted(tree: object) -> object:
+    """Add the hours weight of schema 23 to the extra-month windows of schema 22.
+
+    A state of schema 22 recorded no weight: each window takes ``None``, so
+    its ratei are paid at the hours of the run that pays them, as before.
+
+    Returns:
+        A copy of ``tree`` whose windows hold no weight.
+    """
+    migrated: Any = copy.deepcopy(tree)
+    accrual = migrated["fields"]["accrual"]["fields"]
+    for window in accrual["extra_month_windows"]["$tuple"]:
+        window["fields"]["weighted"] = None
+    return migrated
+
+
 #: The step from each schema version to the next, keyed by the version it reads.
 #: A bump of :attr:`PeriodState.SCHEMA_VERSION` comes with the step from the previous
 #: one, so a stored state stays readable (a test holds every version from the first).
@@ -187,4 +203,5 @@ STATE_MIGRATIONS: Mapping[int, StateMigration] = MappingProxyType({
     19: _no_uncomputed_runs,
     20: _extra_month_windows_unknown,
     21: _no_leave_fractions,
+    22: _windows_unweighted,
 })

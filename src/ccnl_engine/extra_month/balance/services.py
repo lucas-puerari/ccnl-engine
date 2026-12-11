@@ -138,4 +138,27 @@ def _window(
         liquidated=Decimal(0) if before is None else before.liquidated,
         non_accruing_days=tuple(sorted(non_accruing)),
         unknown_days=tuple(sorted(unknown)),
+        weighted=_weighted(before, matured, ctx),
+    )
+
+
+def _weighted(
+    before: ExtraMonthWindow | None, matured: Decimal, ctx: RunContext
+) -> Decimal | None:
+    """Return the hours-weighted ratei after the run.
+
+    Returns:
+        The weight recorded before plus the ratei the run matures at its
+        part-time ratio; the ratei at that ratio for a new window; ``None``
+        when the window before has no weight recorded.
+    """
+    request = ctx.request
+    hours, full = request.weekly_hours, request.full_time_weekly_hours
+    ratio = Decimal(1) if hours is None or full is None else hours.value / full.value
+    if before is None:
+        return matured * ratio
+    if before.weighted is None:
+        return None
+    return min(
+        before.weighted + max(matured - before.matured, Decimal(0)) * ratio, matured
     )
