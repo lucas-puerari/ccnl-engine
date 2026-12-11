@@ -19,7 +19,9 @@ from ccnl_engine.period.services import (
     calculate_period,
 )
 from ccnl_engine.run.types import PeriodId
+from ccnl_engine.sickness.carenza_adjustment import carenza_adjustment
 from ccnl_engine.sickness.models import SicknessEpisode
+from ccnl_engine.sickness.term.rules import SicknessTerms
 from tests.integration.ccnl_engine.sickness.builders import sickness_episode
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 
@@ -103,3 +105,10 @@ def test_state_with_known_certificate_does_not_adjust_again() -> None:
     )
     february = _run(2, date(2026, 2, 6), january.closing_state)
     assert not any("_crnz_extension" in item.item_id for item in february.pay_items)
+
+
+def test_without_the_terms_of_a_paid_run_nothing_is_adjusted() -> None:
+    """No employment span, rules, quota or pay chain: no adjustment."""
+    episode = SicknessEpisode("same", date(2026, 1, 28), date(2026, 3, 2))
+
+    assert carenza_adjustment(episode, SicknessTerms()) is None
