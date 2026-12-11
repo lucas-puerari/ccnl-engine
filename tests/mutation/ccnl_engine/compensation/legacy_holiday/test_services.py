@@ -1,12 +1,13 @@
 """Hand oracles for the two distinct Confapi former-worker clauses.
 
-For level 5 in May 2026, EUR 2,195.87 / 173 x 80/60 = EUR 16.92
-for the single Friday holiday (1 May), or EUR 11.92 after a EUR 5 company
+For level 5 in May 2026, EUR (2,195.87 + EDR 10.33) / 173 x 80/60 = EUR
+17.00 (art. 38: the hourly pay counts the monthly compensi) for the single
+Friday holiday (1 May), or EUR 12.00 after a EUR 5 company
 holiday payment. December 2026 has two weekday holidays (8 and 25
 December), so the same formula applies twice using the June 2026 pay.
-January 2029 has Monday New Year and Saturday Epiphany: EUR 2,345.87
-/ 173 x (80/60) x 2 = EUR 36.16. The former Part One worker receives
-11h10 only in December 2026: EUR 2,245.87 / 173 x 670/60 = EUR 144.96,
+January 2029 has Monday New Year and Saturday Epiphany: EUR (2,345.87 +
+10.33) / 173 x (80/60) x 2 = EUR 36.32. The former Part One worker receives
+11h10 only in December 2026: EUR 2,256.20 / 173 x 670/60 = EUR 145.63,
 not twelve monthly instalments.
 """
 
@@ -92,21 +93,21 @@ def _payment(result: PeriodResult, code: str) -> Decimal:
 
 
 def test_weekday_holiday_and_company_absorption() -> None:
-    """May 2026: one Friday, EUR 16.92 gross; EUR 5 offset leaves 11.92."""
+    """May 2026: one Friday, EUR 17.00 gross; EUR 5 offset leaves 12.00."""
     roles = frozenset({"former_legal_operaio"})
     assert _payment(_result(2026, 5, roles), "former_operaio_holidays") == Decimal(
-        "16.92"
+        "17.00"
     )
     assert _payment(
         _result(2026, 5, roles, Decimal(5)), "former_operaio_holidays"
-    ) == Decimal("11.92")
+    ) == Decimal("12.00")
     assert (
         _payment(_result(2026, 5, roles, Decimal(20)), "former_operaio_holidays") == 0
     )
     assert _payment(_result(2026, 3, roles), "former_operaio_holidays") == 0
     assert _payment(_result(2026, 5, frozenset()), "former_operaio_holidays") == 0
     assert _payment(_result(2026, 12, roles), "former_operaio_holidays") == Decimal(
-        "34.62"
+        "34.78"
     )
 
 
@@ -165,11 +166,11 @@ def test_november_fourth_is_not_a_weekday_holiday_supplement() -> None:
 
 
 def test_annual_december_only() -> None:
-    """December 2026: EUR 2,245.87 / 173 x 670/60 = EUR 144.96."""
+    """December 2026: EUR 2,256.20 / 173 x 670/60 = EUR 145.63."""
     roles = frozenset({"former_part_one_2008"})
     old = date(2008, 12, 1)
     december = _result(2026, 12, roles, hired=old)
-    assert _payment(december, "former_part_one_annual") == Decimal("144.96")
+    assert _payment(december, "former_part_one_annual") == Decimal("145.63")
     assert _payment(_result(2026, 11, roles, hired=old), "former_part_one_annual") == 0
     assert _payment(_result(2026, 12, roles), "former_part_one_annual") == 0
     assert (
@@ -209,7 +210,7 @@ def test_missing_offset_only_on_a_qualifying_holiday() -> None:
 
 
 def test_direct_request_rejects_negative_company_offset() -> None:
-    """A negative EUR 5 cannot turn a EUR 16.92 holiday into EUR 21.92."""
+    """A negative EUR 5 cannot turn a EUR 17.00 holiday into EUR 22.00."""
     base = PeriodInput(
         run=PayrollRun.regular(2026, 5),
         payment_date=date(2026, 5, 27),
@@ -241,7 +242,7 @@ def test_pre_2009_holiday_has_no_extra_hours() -> None:
 
 
 def test_patron_holiday_within_service_and_not_double_counted() -> None:
-    """June 2026 patron adds EUR 17.31 to the national EUR 17.31: EUR 34.62."""
+    """June 2026 patron adds EUR 17.39 to the national EUR 17.39: EUR 34.78."""
     roles = frozenset({"former_legal_operaio"})
     assert _count(2026, 6, patron="06-24") == 2
     assert _count(2026, 6, patron="06-28") == 1
@@ -250,14 +251,14 @@ def test_patron_holiday_within_service_and_not_double_counted() -> None:
     assert _count(2026, 6, EmploymentPeriod(date(2026, 6, 25), None), "06-24") == 0
     assert _payment(
         _result(2026, 6, roles, patron="06-24"), "former_operaio_holidays"
-    ) == Decimal("34.62")
+    ) == Decimal("34.78")
     assert _payment(_result(2026, 6, roles), "former_operaio_holidays") == Decimal(
-        "17.31"
+        "17.39"
     )
 
 
 def test_standalone_termination_holiday_and_december_payment() -> None:
-    """May 15 exit pays EUR 16.92; Dec 24 exit pays EUR 17.31 plus EUR 144.96."""
+    """May 15 exit pays EUR 17.00; Dec 24 exit pays EUR 17.39 plus EUR 145.63."""
     worker = frozenset({"former_legal_operaio", "former_part_one_2008"})
     may = _result(
         2026,
@@ -267,7 +268,7 @@ def test_standalone_termination_holiday_and_december_payment() -> None:
         ended=date(2026, 5, 15),
         termination=True,
     )
-    assert _payment(may, "former_operaio_holidays") == Decimal("16.92")
+    assert _payment(may, "former_operaio_holidays") == Decimal("17.00")
     assert _payment(may, "former_part_one_annual") == 0
     december = _result(
         2026,
@@ -277,8 +278,8 @@ def test_standalone_termination_holiday_and_december_payment() -> None:
         ended=date(2026, 12, 24),
         termination=True,
     )
-    assert _payment(december, "former_operaio_holidays") == Decimal("17.31")
-    assert _payment(december, "former_part_one_annual") == Decimal("144.96")
+    assert _payment(december, "former_operaio_holidays") == Decimal("17.39")
+    assert _payment(december, "former_part_one_annual") == Decimal("145.63")
     before = _result(
         2026,
         11,
@@ -291,17 +292,17 @@ def test_standalone_termination_holiday_and_december_payment() -> None:
 
 
 def test_unstated_offset_pays_in_full_with_a_notice() -> None:
-    """May 2026, one Friday: EUR 16.92 paid, the offset a non-blocking notice."""
+    """May 2026, one Friday: EUR 17.00 paid, the offset a non-blocking notice."""
     result = _result(2026, 5, frozenset({"former_legal_operaio"}), None)
-    assert _payment(result, "former_operaio_holidays") == Decimal("16.92")
+    assert _payment(result, "former_operaio_holidays") == Decimal("17.00")
     (notice,) = (i for i in result.issues if i.fact == "holiday_company_offset")
     assert notice.code == "legacy_holiday_company_offset_unstated"
     assert notice.blocks is False
 
 
 def test_stated_hourly_elements_raise_the_hour() -> None:
-    """May 2026: (2195.87 / 173 + 1.50) x 4 / 3 = 18.92 in place of 16.92."""
+    """May 2026: ((2195.87 + 10.33) / 173 + 1.50) x 4 / 3 = 19.00 in place of 17.00."""
     result = _result(
         2026, 5, frozenset({"former_legal_operaio"}), elements=Decimal("1.50")
     )
-    assert _payment(result, "former_operaio_holidays") == Decimal("18.92")
+    assert _payment(result, "former_operaio_holidays") == Decimal("19.00")

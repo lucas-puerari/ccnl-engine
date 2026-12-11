@@ -114,8 +114,17 @@ _PILOTS = (
         "0.15",
         "0.30",
     ),
-    # Art. 29 (20%, night after 22 35%, festivo 55%), art. 38 (173); level 5.
-    Pilot("metalmeccanico-confapi", "5", ("2195.87",), "173", "0.20", "0.35", "0.55"),
+    # Art. 29 (20%, night after 22 35%, festivo 55%), art. 38 (173, the
+    # monthly compensi: the EDR of the Protocollo 31 luglio 1992); level 5.
+    Pilot(
+        "metalmeccanico-confapi",
+        "5",
+        ("2195.87", "10.33"),
+        "173",
+        "0.20",
+        "0.35",
+        "0.55",
+    ),
     # Art. 7 (25%, night after 22 30%, festivo 50%), art. 3 Tit. IV (173); C3.
     Pilot(
         "metalmeccanico-federmeccanica",

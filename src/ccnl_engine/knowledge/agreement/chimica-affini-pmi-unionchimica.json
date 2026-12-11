@@ -260,6 +260,30 @@
           "parameters.hourly_divisor",
           "work_rules.travel_allowance"
         ]
+      },
+      {
+        "id": "2026-12-11-ai-unionchimica-ad-personam",
+        "date": "2026-12-11",
+        "reviewer": "coding-agent",
+        "reviewer_kind": "ai",
+        "scope": "Condition of the AGG_PERSONALE of levels E, F, G.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+            "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
+          }
+        ],
+        "findings": [
+          "Art. 22, PDF p. 156: the elemento aggiuntivo of levels E, F, G became 'elemento aggiuntivo ad personam' from 6 February 1987: paid only to workers in service on that day (in_service_on), no longer to every worker of those levels.",
+          "The amounts are not on a signed text found; they stay unverified."
+        ],
+        "checked": [
+          "levels.4.fixed_allowances.0",
+          "levels.5.fixed_allowances.0",
+          "levels.6.fixed_allowances.0"
+        ],
+        "independence": "same_process"
       }
     ]
   },
@@ -1451,7 +1475,7 @@
       "fixed_allowances": [
         {
           "code": "AGG_PERSONALE",
-          "description": "Aggiunta personale livello E",
+          "description": "Elemento aggiuntivo ad personam (art. 22, Chimica-Concia): only workers already in levels E, F, G when it became ad personam on 6 February 1987",
           "monthly": {
             "periods": [
               {
@@ -1477,8 +1501,10 @@
               "extraction_timestamp": "2026-09-07T15:03:36",
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
-            }
-          }
+            },
+            "transformation": "Condition from the signed consolidated CCNL Unionchimica-Confapi approved 3 February 2011 (FILCTEM-CGIL copy, sha256 7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7), art. 22, PDF p. 156: 'Per i lavoratori inquadrati nei parametri E, F, e G l'elemento aggiuntivo della retribuzione di cui all'art. 17 del CCNL 07.04.1983 viene trasformato, con decorrenza dal 06.02.1987, in elemento aggiuntivo ad personam'. Modelled as in_service_on 1987-02-06; the level held on that day is not checked. The amounts (10,000 / 30,000 / 50,000 lire) remain unverified on a signed text."
+          },
+          "in_service_on": "1987-02-06"
         }
       ],
       "category": "impiegato",
@@ -1667,7 +1693,7 @@
       "fixed_allowances": [
         {
           "code": "AGG_PERSONALE",
-          "description": "Aggiunta personale livello F",
+          "description": "Elemento aggiuntivo ad personam (art. 22, Chimica-Concia): only workers already in levels E, F, G when it became ad personam on 6 February 1987",
           "monthly": {
             "periods": [
               {
@@ -1693,8 +1719,10 @@
               "extraction_timestamp": "2026-09-07T15:03:36",
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
-            }
-          }
+            },
+            "transformation": "Condition from the signed consolidated CCNL Unionchimica-Confapi approved 3 February 2011 (FILCTEM-CGIL copy, sha256 7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7), art. 22, PDF p. 156: 'Per i lavoratori inquadrati nei parametri E, F, e G l'elemento aggiuntivo della retribuzione di cui all'art. 17 del CCNL 07.04.1983 viene trasformato, con decorrenza dal 06.02.1987, in elemento aggiuntivo ad personam'. Modelled as in_service_on 1987-02-06; the level held on that day is not checked. The amounts (10,000 / 30,000 / 50,000 lire) remain unverified on a signed text."
+          },
+          "in_service_on": "1987-02-06"
         }
       ],
       "category": "impiegato",
@@ -1883,7 +1911,7 @@
       "fixed_allowances": [
         {
           "code": "AGG_PERSONALE",
-          "description": "Aggiunta personale livello G",
+          "description": "Elemento aggiuntivo ad personam (art. 22, Chimica-Concia): only workers already in levels E, F, G when it became ad personam on 6 February 1987",
           "monthly": {
             "periods": [
               {
@@ -1909,8 +1937,10 @@
               "extraction_timestamp": "2026-09-07T15:03:36",
               "verification_status": "unverified",
               "effective_from": "2020-01-01"
-            }
-          }
+            },
+            "transformation": "Condition from the signed consolidated CCNL Unionchimica-Confapi approved 3 February 2011 (FILCTEM-CGIL copy, sha256 7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7), art. 22, PDF p. 156: 'Per i lavoratori inquadrati nei parametri E, F, e G l'elemento aggiuntivo della retribuzione di cui all'art. 17 del CCNL 07.04.1983 viene trasformato, con decorrenza dal 06.02.1987, in elemento aggiuntivo ad personam'. Modelled as in_service_on 1987-02-06; the level held on that day is not checked. The amounts (10,000 / 30,000 / 50,000 lire) remain unverified on a signed text."
+          },
+          "in_service_on": "1987-02-06"
         }
       ],
       "category": "impiegato",
@@ -2236,7 +2266,7 @@
     "effective_until": "2028-12-31",
     "source": "https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "aa8539b3cdcccef3f5718f6280449c95feca12c5eddfb49e5da4491209fb48fc",
+    "source_hash": "89d62bffc92307c33392f78ff4be58b821455a1a83d209c22fe31c2766f108a2",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },

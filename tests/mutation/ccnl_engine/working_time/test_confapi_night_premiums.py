@@ -3,8 +3,8 @@
 Art. 29 row b (p. 101 of the CCNL 3 July 2017): night work until 22:00
 25%, after 22:00 35% for the workers not on shifts, 25% for shift workers;
 the night starts 12 hours after the start of the morning shift.  Level 4,
-March 2026: 2049.91 / 173 = 11.849; 2 h x 25% = 5.92, 6 h x 35% = 24.88,
-6 h x 25% = 17.77.
+March 2026: (2049.91 + EDR 10.33) / 173 = 11.909; 2 h x 25% = 5.95, 6 h x
+35% = 25.01, 6 h x 25% = 17.86.
 """
 
 from __future__ import annotations
@@ -50,9 +50,9 @@ def _run(event: NightShiftEvent, roles: frozenset[str]) -> PeriodResult:
 @pytest.mark.parametrize(
     ("hours", "before_22", "roles", "band", "amount"),
     [
-        (2, True, frozenset(), "CONFAPI_NOTTURNO_FINO_22", "5.92"),
-        (6, False, frozenset(), "CONFAPI_NOTTURNO", "24.88"),
-        (6, False, frozenset({"turnista"}), "CONFAPI_NOTTURNO_TURNI", "17.77"),
+        (2, True, frozenset(), "CONFAPI_NOTTURNO_FINO_22", "5.95"),
+        (6, False, frozenset(), "CONFAPI_NOTTURNO", "25.01"),
+        (6, False, frozenset({"turnista"}), "CONFAPI_NOTTURNO_TURNI", "17.86"),
     ],
 )
 def test_the_night_premium_by_the_hour_of_the_night(

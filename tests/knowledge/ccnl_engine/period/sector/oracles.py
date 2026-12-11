@@ -1247,8 +1247,14 @@ RISTORAZIONE_JUNE = sector_year(_fipe_june(9), _FIPE_RATES, _HALF_YEAR, terminat
 #: 2,245.87 from 1 June 2026, confirmed by the verbale of 17 June 2026, p. 1
 #: (sha256 61857a25fcb618e5df4353ee564a718c7b549919b37bf60734a722c2a69756f5):
 #: "5 € 50,00 € 2.245,87".
-_CONFAPI_UNTIL_MAY = Decimal("2195.87")
-_CONFAPI_FROM_JUNE = Decimal("2245.87")
+#: EDR of 10.33 on every level, thirteen payments, in the hourly pay (art.
+#: 38, p. 112: "gli altri compensi già eventualmente fissati a mese"):
+#: Protocollo 31 luglio 1992, "lire 20.000 mensili per 13 mensilità" (CNEL
+#: copy, sha256
+#: 647d387179053db2902463e80ef0a6501343038e387f9720073bdd638fc4cbb6).
+_CONFAPI_EDR = Decimal("10.33")
+_CONFAPI_UNTIL_MAY = Decimal("2195.87") + _CONFAPI_EDR
+_CONFAPI_FROM_JUNE = Decimal("2245.87") + _CONFAPI_EDR
 
 
 def _confapi(month: int) -> Decimal:
@@ -1269,7 +1275,10 @@ def _confapi_june() -> tuple[Pay, ...]:
     #: residual leave as for Federmeccanica (art. 24, p. 106; divisor 173, p.
     #: 48): 10 days of ferie, 52 PAR hours.
     leave = _metal_leave(_CONFAPI_FROM_JUNE, Decimal(10), Decimal(52))
-    june = _CONFAPI_FROM_JUNE + _cents(_CONFAPI_FROM_JUNE * 6 / 12) + leave
+    #: The ratei of the minimo and of the EDR are two lines, each to the cent.
+    minimo = _CONFAPI_FROM_JUNE - _CONFAPI_EDR
+    ratei = _cents(minimo * 6 / 12) + _cents(_CONFAPI_EDR * 6 / 12)
+    june = _CONFAPI_FROM_JUNE + ratei + leave
     return (*pays, Pay(_run(6), june, june))
 
 

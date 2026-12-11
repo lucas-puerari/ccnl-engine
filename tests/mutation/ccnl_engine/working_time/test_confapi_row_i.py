@@ -1,8 +1,8 @@
 """Hand oracle: Unionmeccanica-Confapi art. 29 row i, March 2026.
 
 "i) notturno festivo con riposo compensativo 35% 30%" (p. 101): level 4,
-2049.91 / 173 = 11.8492 an hour, 8 hours 94.7935; 35% 33.18 for a worker
-not on shifts, 30% 28.44 for a turnista.
+(2049.91 + EDR 10.33) / 173 = 11.9089 an hour, 8 hours 95.2712; 35% 33.34
+for a worker not on shifts, 30% 28.58 for a turnista.
 """
 
 from __future__ import annotations
@@ -27,8 +27,8 @@ from ccnl_engine.run.types import PeriodId
 @pytest.mark.parametrize(
     ("roles", "band", "amount"),
     [
-        (frozenset(), "CONFAPI_NOTTURNO_FESTIVO_RIPOSO", "33.18"),
-        (frozenset({"turnista"}), "CONFAPI_NOTTURNO_FESTIVO_RIPOSO_TURNI", "28.44"),
+        (frozenset(), "CONFAPI_NOTTURNO_FESTIVO_RIPOSO", "33.34"),
+        (frozenset({"turnista"}), "CONFAPI_NOTTURNO_FESTIVO_RIPOSO_TURNI", "28.58"),
     ],
 )
 def test_row_i(roles: frozenset[str], band: str, amount: str) -> None:
