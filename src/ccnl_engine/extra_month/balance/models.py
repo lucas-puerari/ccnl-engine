@@ -1,0 +1,131 @@
+"""The ratei of each open extra-month window, carried in the state.
+
+An accrual window of the quattordicesima runs from July to June: a year plan
+sees only the runs of its competence year, so the months of the window in
+the year before come from the closing state of that year.  Each regular or
+termination run records, for every window still to be paid, the ratei
+matured by the end of its month (``matured``), those already paid
+(``liquidated``) and the days of the window that accrue nothing or whose
+suspension is not stated, so a later run counts them without asking for
+the absences again.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import date
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+from ccnl_engine.collection.validators import items_of_type, tuple_of
+from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
+from ccnl_engine.validators import require_date
+
+if TYPE_CHECKING:
+    from ccnl_engine.balance.competence.models import EmploymentAccrualState
+
+__all__ = ["ExtraMonthWindow", "checked_windows", "window_days"]
+
+_FEATURE = "accrual_state"
+_ZERO = Decimal(0)
+
+
+@dataclass(frozen=True)
+class ExtraMonthWindow:
+    """The ratei of one extra month and its window, up to a day.
+
+    Attributes:
+        kind: Which extra month.
+        payment_year: Year the extra month of the window is paid in.
+        through: Last day the record counts.
+        matured: Ratei maturati of the window by ``through``, 0 to 12.
+        liquidated: Ratei of the window already paid, 0 to ``matured``.
+        non_accruing_days: Days of the window up to ``through`` that accrue
+            nothing (absences that suspend the accrual), in day order.
+        unknown_days: Days whose suspension is not stated, in day order.
+
+    Raises:
+        InvalidInputError: When a value is out of range or a list of days is
+            not in day order.
+    """
+
+    kind: ExtraMonthKind
+    payment_year: int
+    through: date
+    matured: Decimal
+    liquidated: Decimal = _ZERO
+    non_accruing_days: tuple[date, ...] = ()
+    unknown_days: tuple[date, ...] = ()
+
+    def __post_init__(self) -> None:  # noqa: D105
+        path = "ExtraMonthWindow"
+        require_date(self.through, f"{path}.through", feature=_FEATURE)
+        if not _ZERO <= self.liquidated <= self.matured <= Decimal(12):
+            msg = (
+                "the ratei of a window must be 0 <= liquidated <= matured <= 12; "
+                f"got {self.liquidated} and {self.matured}"
+            )
+            raise InvalidInputError(msg, field=path, feature=_FEATURE)
+        for name in ("non_accruing_days", "unknown_days"):
+            days = tuple_of(
+                getattr(self, name),
+                f"{path}.{name}",
+                items_of_type(date, feature=_FEATURE),
+                feature=_FEATURE,
+            )
+            if list(days) != sorted(set(days)) or (days and days[-1] > self.through):
+                msg = f"{name} must be distinct days up to {self.through}, in order"
+                raise InvalidInputError(msg, field=f"{path}.{name}", feature=_FEATURE)
+            object.__setattr__(self, name, days)
+
+
+def checked_windows(
+    state: EmploymentAccrualState, path: str
+) -> tuple[ExtraMonthWindow, ...]:
+    """Validate the windows of a state: one per extra month and payment year.
+
+    ``state`` carries ``extra_month_windows`` and the date they are known
+    from, ``extra_month_windows_known_from`` (``None`` for every day).
+
+    Returns:
+        The windows as a tuple.
+
+    Raises:
+        InvalidInputError: When an item is not an :class:`ExtraMonthWindow`
+            or two are of the same extra month and payment year, or the
+            date they are known from is not a date.
+    """
+    require_date(
+        state.extra_month_windows_known_from,
+        f"{path}_known_from",
+        feature=_FEATURE,
+        optional=True,
+    )
+    windows = tuple_of(
+        state.extra_month_windows,
+        path,
+        items_of_type(ExtraMonthWindow, feature=_FEATURE),
+        feature=_FEATURE,
+    )
+    keys = [(w.kind, w.payment_year) for w in windows]
+    if len(set(keys)) != len(keys):
+        msg = "extra_month_windows must hold one window per extra month and year"
+        raise InvalidInputError(msg, field=path, feature=_FEATURE)
+    return windows
+
+
+def window_days(
+    windows: tuple[ExtraMonthWindow, ...],
+) -> tuple[frozenset[date], frozenset[date]]:
+    """Return the non-accruing and the unknown days the windows record.
+
+    Returns:
+        ``(non_accruing, unknown)``, the union over the windows.
+    """
+    non_accruing: set[date] = set()
+    unknown: set[date] = set()
+    for window in windows:
+        non_accruing.update(window.non_accruing_days)
+        unknown.update(window.unknown_days)
+    return frozenset(non_accruing), frozenset(unknown)

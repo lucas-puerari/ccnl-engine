@@ -47,6 +47,7 @@ def _expected() -> PeriodState:
         sickness_known_from=date(2026, 1, 1),
         tfr_quotas_known_from=2027,
         leave=LeaveAccount(known=False),
+        extra_month_windows_known_from=date(2026, 2, 1),
     )
     return PeriodState(
         accrual=accrual, cash=PeriodState.zero().cash, history_known=False
