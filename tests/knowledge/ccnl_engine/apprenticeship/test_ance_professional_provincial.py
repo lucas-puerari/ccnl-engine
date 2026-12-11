@@ -62,6 +62,7 @@ def _run(
     ccnl_id: str = "edilizia-ance",
     level: str = "2",
     category: WorkerCategory = WorkerCategory.OPERAIO,
+    roles: frozenset[str] = frozenset(),
 ) -> dict[str, Decimal]:
     hours = (
         ContributableHours(Decimal(168)) if category is WorkerCategory.OPERAIO else None
@@ -75,7 +76,7 @@ def _run(
                 level_code=level,
                 category=category,
                 seniority=new_hire(2026),
-                roles=frozenset(),
+                roles=roles,
                 tfr_fund=no_tfr_fund(2026),
                 tfr_treasury_fund=False,
                 contract_type=contract,
@@ -106,6 +107,14 @@ def test_the_apprentice_takes_the_percentage_on_the_hourly_its_and_evr() -> None
     assert pay["allowance_trasporto"] == Decimal("101.22")
 
 
+@pytest.mark.parametrize("track", ["standard", "lavorazioni_artistiche"])
+def test_caposquadra_is_not_discounted_by_apprenticeship(track: str) -> None:
+    """Milano level 2: 10% x (1212.72 + 501.50) = 171.42, not 123.42."""
+    pay = _run(Apprentice(0, track=track), roles=frozenset({"caposquadra"}))
+    assert pay["allowance_CAPOSQUADRA"] == Decimal("171.42")
+    assert pay["allowance_its"] == Decimal("163.30")
+
+
 def test_the_qualified_worker_keeps_the_whole_rates() -> None:
     """Milano, permanent level 2: ITS 226.80 and EVR 48.72."""
     pay = _run(Permanent())
@@ -126,6 +135,37 @@ def test_an_hourly_mensa_and_trasporto_are_not_reduced(
     pay = _run(contract, "IT-RM")
     assert pay["allowance_mensa"] == Decimal("168.00")
     assert pay["allowance_trasporto"] == Decimal("65.52")
+
+
+@pytest.mark.parametrize(
+    ("role", "allowance"),
+    [
+        ("cash_handler_with_error_liability", "cash_handling"),
+        ("direttivo_senza_limitazione_orario", "direttivo"),
+        ("lavori_galleria", "galleria"),
+        ("cassone_fino_10_metri", "cassone_0_10"),
+    ],
+)
+def test_impiegati_role_allowances_are_whole(role: str, allowance: str) -> None:
+    """The role supplement is unchanged while the Art. 92 base is reduced."""
+    apprentice = _run(
+        _APPRENTICE,
+        ccnl_id="edilizia-ance-impiegati",
+        level="5",
+        category=WorkerCategory.IMPIEGATO,
+        roles=frozenset({role}),
+    )
+    permanent = _run(
+        Permanent(),
+        ccnl_id="edilizia-ance-impiegati",
+        level="5",
+        category=WorkerCategory.IMPIEGATO,
+        roles=frozenset({role}),
+    )
+    assert (
+        apprentice[f"allowance_{allowance.upper()}"]
+        == permanent[f"allowance_{allowance.upper()}"]
+    )
 
 
 def test_the_impiegato_keeps_the_monthly_mensa_and_trasporto_whole() -> None:

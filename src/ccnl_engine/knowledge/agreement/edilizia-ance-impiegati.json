@@ -67,6 +67,14 @@
     "notes": [
       {
         "kind": "info",
+        "text": "ART. 92 SALVAGUARDIA (2019 p. 8): apprenticeships signed before 1 April 2019 retain the pay tables agreed with the 18 July 2018 CCNL (effective 1 July 2018). Rare historical case outside the current percentage track: caller states the applicable 2018 treatment through the closest existing input, an individual pay element (general criterion 2, maintainer decision of 2026-12-06); no automatic reconstruction of historical tables."
+      },
+      {
+        "kind": "info",
+        "text": "ART. 92 RENEWALS: the publicly available 2025 coordinated CCNL (PDF p. 85-88) repeats the 2019 professionalising percentages and base and the pre-2019 safeguard; no amendment to that formula found in the 21 February 2025 signed renewal (scanned; text search alone inconclusive). The 3 March 2022 signed renewal and any separate 2024 national renewal were not independently verified; no claim of exhaustive absence of amendments."
+      },
+      {
+        "kind": "info",
         "text": "RENEWAL: verbale di accordo of 21 February 2025 (ANCE, Legacoop Produzione e Servizi, Confcooperative Lavoro e Servizi, AGCI Produzione e Lavoro, Feneal-Uil, Filca-Cisl, Fillea-Cgil) renewing the CCNL of 3 March 2022 to 30 June 2028; three tranches of the minimi from 1 February 2025, 1 March 2026 and 1 March 2027 (ANCE table of the new minimi, the same as Allegato 10 of the verbale). Normative text: CCNL of 19 April 2010 (FILLEA text), as amended by the verbali of 2014, 2018, 2022 and 2025. The testo coordinato signed on 24 March 2026 is in the ANCE members' area and was not read."
       },
       {
@@ -4872,7 +4880,14 @@
       ],
       "whole_elements": [
         "mensa",
-        "trasporto"
+        "trasporto",
+        "DIRETTIVO",
+        "CASH_HANDLING",
+        "GALLERIA",
+        "CASSONE_0_10",
+        "CASSONE_10_16",
+        "CASSONE_16_22",
+        "CASSONE_OLTRE_22"
       ],
       "provenance": {
         "status": "verified",
@@ -4910,7 +4925,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "dbd4d24813c383b04217a1e8a68161375291ac56c661165136e2537aab9d019b",
+    "source_hash": "d1fe634131f0c0bb83b4d773692e03091182af58cd65ceaf45cc2693b02d9214",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6843,6 +6858,39 @@
         "independence": "separate_session",
         "checked": [
           "apprenticeship"
+        ]
+      },
+      {
+        "id": "2026-12-11-ai-edilizia-ance-impiegati-apprentice-roles-separate-model",
+        "date": "2026-12-11",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Independent download and pdftotext verification of Art. 92 pp. 7-8, 2010 CCNL Arts. 47/50/52 (PDF pp. 68/70), classification caposquadra (PDF p. 103), and 2025 coordinated CCNL PDF pp. 85-88; professionalising apprentice role allowances and pre-2019 safeguard in both ANCE bundles.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/archive/37937-Art%20%2092%20Apprendistato-Nota%20a%20verbale.pdf",
+            "sha256": "2c1dd751b7a557e1d9bd1cea08af236bf2d24c51bc8089c698ca27d79e084c29"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          }
+        ],
+        "findings": [
+          "2019 Art. 92 p. 7 says 'percentuali della retribuzione calcolata su minimo di paga base o stipendio mensile, ex indennità di contingenza, indennità territoriale di settore per gli operai o premio di produzione per gli impiegati, EDR, eventuale elemento variabile della retribuzione'. The enumerated percentage base does not include DIRETTIVO, CASH_HANDLING, GALLERIA, CASSONE_* or CAPOSQUADRA. Paying applicable role allowances whole follows the worker-favourable interpretation; the clause gives a minimum ('non può essere inferiore'), not an explicit general rule for every allowance.",
+          "2010 CCNL Art. 47 PDF p. 68 grants directive personnel an indennità speciale of 25% of minimo, ex contingenza and premio di produzione; Art. 50 PDF p. 70 grants cash handlers 8% of minimo and ex contingenza. Art. 52 PDF p. 70 grants qualifying impiegati in compressed-air caissons the operai treatment and in tunnels EUR 25.82 monthly. The quoted fragments in the prior coverage note are verbatim after rejoining PDF line wraps/hyphenation; none of these provisions imposes an apprentice-specific reduction. Art. 47 also permits deduction from a superminimo fixed for the special duties, and Art. 52 permits absorption into certain pre-existing superminimi: these are distinct from apprenticeship percentage reductions.",
+          "2010 classification PDF p. 103 grants caposquadra a 10% supplement computed on Art. 24(3) elements while assigned; this defines its calculation base, not an apprentice-specific discount. The 2025 coordinated CCNL PDF pp. 85-88 retains the enumerated professionalising percentage base and safeguard.",
+          "2019 Art. 92 p. 8 applies the new rules to contracts signed from 1 April 2019; contracts signed earlier retain the 2018 CCNL pay tables effective 1 July 2018. Both bundles' coverage notes correctly disclose that historical treatment is caller-supplied, not automatically reconstructed. The whole-element decision applies to the current percentage tracks, not a reconstruction of pre-2019 tables."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "apprenticeship",
+          "coverage.notes"
         ]
       }
     ],
