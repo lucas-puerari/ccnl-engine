@@ -41,6 +41,7 @@ if TYPE_CHECKING:
     from ccnl_engine.employment.period.inputs import EmploymentPeriod
     from ccnl_engine.event.facade import WorkEvent
     from ccnl_engine.extra_month.parental.services import KindDays
+    from ccnl_engine.extra_month.schedule.models import ExtraMonthSchedule
 
 
 __all__ = [
@@ -113,7 +114,10 @@ def termination_settlements(
     An extra month whose next payment after the termination month falls
     outside the employment is liquidated on the regular run of the
     termination month.  A payment in that month but after its last employed
-    day is also liquidated there when ``payment_dates`` are supplied.  Its
+    day is also liquidated there when ``payment_dates`` are supplied, and so
+    is the window closed before the termination month whose payment
+    ``payment_dates`` defers past the last employed day: its ratei were
+    matured and no run pays them.  Its
     window is the one of that next payment (the
     following year when the payment month precedes the termination month),
     clipped to the hire date and counted up to the termination date with
@@ -132,24 +136,29 @@ def termination_settlements(
     if ended_on.year != calendar.year:
         return {}
     own = {} if kind_days is None else kind_days
-    accruals = tuple(
-        ExtraMonthAccrual.of(
+    dates = {} if payment_dates is None else payment_dates
+
+    def accrual(extra: ExtraMonthSchedule, year: int) -> ExtraMonthAccrual:
+        return ExtraMonthAccrual.of(
             extra,
-            calendar.year + (1 if extra.payment_month < ended_on.month else 0),
+            year,
             employment_period,
             non_accruing_days=non_accruing_days | own.get(extra.kind, frozenset()),
             rule=rule,
             unknown_days=unknown_days,
             pattern=pattern,
         )
-        for extra in calendar.extra_months
-        if extra.payment_month != ended_on.month
-        or (
-            payment_dates is not None
-            and payment_dates.get(extra.kind.value, ended_on) > ended_on
-        )
-    )
-    return {PayrollRun.regular(calendar.year, ended_on.month).run_id: accruals}
+
+    accruals: list[ExtraMonthAccrual] = []
+    for extra in calendar.extra_months:
+        paid_after = dates.get(extra.kind.value, ended_on) > ended_on
+        if extra.payment_month < ended_on.month:
+            if paid_after:
+                accruals.append(accrual(extra, calendar.year))
+            accruals.append(accrual(extra, calendar.year + 1))
+        elif extra.payment_month > ended_on.month or paid_after:
+            accruals.append(accrual(extra, calendar.year))
+    return {PayrollRun.regular(calendar.year, ended_on.month).run_id: tuple(accruals)}
 
 
 #: Provenance of the engine default applied for a CCNL without the clause.
