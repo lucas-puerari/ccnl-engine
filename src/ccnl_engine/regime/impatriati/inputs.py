@@ -41,12 +41,10 @@ class ImpatriatiRegime:
 
     def __post_init__(self) -> None:  # noqa: D105
         require_date(self.started_on, "ImpatriatiRegime.started_on", feature=_FEATURE)
-        require_bool(
-            self.minor_child,
-            "ImpatriatiRegime.minor_child",
-            feature=_FEATURE,
-            optional=True,
-        )
+        if self.minor_child is not None:
+            require_bool(
+                self.minor_child, "ImpatriatiRegime.minor_child", feature=_FEATURE
+            )
 
     def applies_in(self, tax_year: int) -> bool:
         """Return whether the regime covers ``tax_year``.

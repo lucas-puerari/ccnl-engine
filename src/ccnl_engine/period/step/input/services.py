@@ -238,6 +238,7 @@ def amounts_input(
         comune_belfiore=request.comune_belfiore,
         family_composition=request.family_composition,
         family_deduction_rules=family_rules,
+        impatriati=request.impatriati,
         current_year=intake.facts,
         ivs_ceiling_applies=ivs_ceiling_applies,
         inps_minimum=inps_minimum,

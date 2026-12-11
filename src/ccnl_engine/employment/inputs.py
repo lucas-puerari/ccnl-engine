@@ -140,10 +140,8 @@ class Employment:
         holiday_company_offset: Former-worker holiday pay already paid; zero none.
         una_tantum_reduced_months: Full-time months of an una tantum period lost to
             absences, part time and reduced hours; zero none, ``None`` unknown.
-        prior_extra_month_amount: Annual extra remuneration month(s) already received
-            beyond the thirteenth at the contract's entry, excluding merit bonuses,
-            as a full monthly amount before accrual proration; zero for none,
-            ``None`` unknown.
+        prior_extra_month_amount: Extra monthly pay already received beyond the
+            thirteenth at entry, merit bonuses out; zero none, ``None`` unknown.
         erc_amount: Annual Elemento di Raccordo Contrattuale of the CCNL grafici
             editoriali (renewal of 19 January 2021), frozen in December 2020; zero when
             the worker has none.  It is paid with the tredicesima, by its months, and

@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.pay_item.services import _ZERO
 from ccnl_engine.pension_fund.services import projected_adjustment
+from ccnl_engine.regime.impatriati.rules import impatriati_reduction
 
 if TYPE_CHECKING:
     from decimal import Decimal
@@ -104,6 +105,16 @@ def taxable_income(
         period_taxable += pension.taxable_adjustment
     upcoming = inp.upcoming_gross + inp.upcoming_elements
     upcoming_inps = money(upcoming * employee_rate)
+    # D.Lgs. 209/2023 art. 5: the impatriati regime takes its share of the
+    # income still within the yearly limit out of the taxable.
+    earnings = inp.opening.earnings
+    before = earnings.gross - earnings.inps_employee - earnings.pension_deducted
+    year = inp.rules.year
+    cut = impatriati_reduction(inp.impatriati, year, period_taxable, before)
+    upcoming_cut = impatriati_reduction(
+        inp.impatriati, year, upcoming - upcoming_inps, before + period_taxable
+    )
+    period_taxable -= cut
     # AdE circ. 2/E/2026 par. 1: pay under the substitute tax "non concorre
     # alla formazione del reddito complessivo", so it stays out of the
     # projection the deductions are set on.
@@ -113,6 +124,7 @@ def taxable_income(
         + upcoming
         - upcoming_inps
         - inp.upcoming_substitute
+        - upcoming_cut
         + projected_adjustment(inp, pension)
     )
     return _Taxable(
