@@ -26,7 +26,7 @@ from ccnl_engine.catalog.services import resolve_ccnl
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.extra_month.leave_share import maternity_share
 from ccnl_engine.extra_month.qualification.services import worker_accrual_rule
-from ccnl_engine.run.models import RunKind
+from ccnl_engine.run.models import PayrollRun, RunKind
 from ccnl_engine.withholding.schedule.models import (
     WithholdingSchedule,
     WithholdingSlot,
@@ -40,7 +40,7 @@ if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.calendar.models import WorkCalendar
     from ccnl_engine.period.ports import KnowledgeRepository
-    from ccnl_engine.run.models import PayrollRun, PayrollRunId
+    from ccnl_engine.run.models import PayrollRunId
     from ccnl_engine.year.competence.inputs import CompetenceYearPlan
     from ccnl_engine.year.competence.run.services import YearPlan
     from ccnl_engine.year.coverage.models import UncoveredRun
@@ -130,6 +130,16 @@ def prepare_year(plan: CompetenceYearPlan, repo: KnowledgeRepository) -> Prepare
         worker_accrual_rule(ccnl, plan.employment.level_code, plan.employment.category),
         maternity_share(ccnl),
         ccnl.parameters.parental_leave_accrual,
+        extra_payment_dates={
+            extra.kind.value: _payment_of(
+                plan,
+                PayrollRun.fourteenth(plan.year, extra.payment_month)
+                if extra.kind.value == RunKind.FOURTEENTH.value
+                else PayrollRun.thirteenth(plan.year, extra.payment_month),
+                ccnl,
+            ).payment_date
+            for extra in calendar.extra_months
+        },
     )
     fractions = {e.kind.value: e.max_fraction for e in calendar.extra_months}
     planned = tuple(

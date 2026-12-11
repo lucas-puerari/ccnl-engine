@@ -87,18 +87,21 @@ class TestTerminationSettlement:
             "6775.00"
         )
 
-    def test_extra_run_in_the_termination_month_is_not_settled_again(self) -> None:
-        """Ended 10 June: the June quattordicesima run pays; May closes 13th.
+    def test_fourteenth_due_after_termination_settles_on_final_run(self) -> None:
+        """Ended 10 June: May closes both extras on the June regular run.
 
-        June has 10 employed days, so it does not qualify: the
-        quattordicesima accrues July 2025 to May 2026 (11/12) and the
-        tredicesima January to May (5/12), both on the June runs.
+        Ten June days do not qualify: the fourteenth accrues July 2025
+        to May 2026 (11/12), the thirteenth January to May (5/12).
         """
         employment = EmploymentPeriod(date(2020, 1, 1), date(_YEAR, 6, 10))
         result = _commercio_year(employment)
         kinds = [r.run.run_kind for r in result.period_results if r.run]
-        assert kinds[-2:] == [RunKind.REGULAR, RunKind.FOURTEENTH]
-        assert list(_extra_items(result)) == ["extra_month_thirteenth_2026-06-regular"]
+        assert kinds[-1] == RunKind.REGULAR
+        assert RunKind.FOURTEENTH not in kinds
+        assert _extra_items(result) == {
+            "extra_month_thirteenth_2026-06-regular": Decimal("743.23"),
+            "extra_month_fourteenth_2026-06-regular": Decimal("1635.11"),
+        }
 
     def test_short_employment_below_the_threshold_settles_nothing(self) -> None:
         """Employed 20 to 30 September: 11 days, no qualifying month.

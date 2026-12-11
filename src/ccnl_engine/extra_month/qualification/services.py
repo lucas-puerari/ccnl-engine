@@ -106,12 +106,15 @@ def termination_settlements(
     unknown_days: frozenset[date] = frozenset(),
     pattern: WorkPattern | None = None,
     kind_days: KindDays | None = None,
+    payment_dates: dict[str, date] | None = None,
 ) -> dict[str, tuple[ExtraMonthAccrual, ...]]:
     """Return the ratei the last run of an employment ending this year pays.
 
     An extra month whose next payment after the termination month falls
     outside the employment is liquidated on the regular run of the
-    termination month.  Its window is the one of that next payment (the
+    termination month.  A payment in that month but after its last employed
+    day is also liquidated there when ``payment_dates`` are supplied.  Its
+    window is the one of that next payment (the
     following year when the payment month precedes the termination month),
     clipped to the hire date and counted up to the termination date with
     ``rule``; the days of ``unknown_days`` count as accruing and mark
@@ -141,6 +144,10 @@ def termination_settlements(
         )
         for extra in calendar.extra_months
         if extra.payment_month != ended_on.month
+        or (
+            payment_dates is not None
+            and payment_dates.get(extra.kind.value, ended_on) > ended_on
+        )
     )
     return {PayrollRun.regular(calendar.year, ended_on.month).run_id: accruals}
 

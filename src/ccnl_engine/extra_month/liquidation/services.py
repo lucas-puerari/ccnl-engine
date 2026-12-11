@@ -18,6 +18,7 @@ window, which suspend the accrual but are not in the state.
 
 from __future__ import annotations
 
+from datetime import date
 from typing import TYPE_CHECKING
 
 from ccnl_engine.calendar.services import effective_calendar
@@ -47,6 +48,7 @@ from ccnl_engine.run.models import (
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
+    from ccnl_engine.calendar.models import WorkCalendar
     from ccnl_engine.extra_month.models import ExtraMonthAccrual
     from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
     from ccnl_engine.period.requests import PeriodCalculationRequest
@@ -96,6 +98,7 @@ def run_settlements(
         worker_accrual_rule(ccnl, request.level_code, request.category),
         pattern=request.work_pattern,
         kind_days=own,
+        payment_dates=_extra_payment_dates(ccnl, calendar),
     )
     regular = PayrollRun.regular(run_id.year, ended_on.month).identifier
     share = leave_share(maternity_share(ccnl), request.events)
@@ -150,6 +153,7 @@ def settlement_issues(
         non_accruing_days(request.events),
         worker_accrual_rule(ccnl, request.level_code, request.category),
         pattern=request.work_pattern,
+        payment_dates=_extra_payment_dates(ccnl, calendar),
     ).get(str(regular), ())
     run_id = run_identifier(request.run, month.year, month.month)
     if not settled or not _pays_month(request, run_id, regular):
@@ -165,6 +169,23 @@ def settlement_issues(
     if settlements and closed_before:
         issues += (_absences_issue(),)
     return issues
+
+
+def _extra_payment_dates(ccnl: CCNL, calendar: WorkCalendar) -> dict[str, date]:
+    """Return the contractual extra-month payment dates in this year.
+
+    Returns:
+        Dates by extra-month kind, when the CCNL specifies a payment day.
+    """
+    days = {
+        RunKind.THIRTEENTH.value: ccnl.parameters.thirteenth_payment_day,
+        RunKind.FOURTEENTH.value: ccnl.parameters.fourteenth_payment_day,
+    }
+    return {
+        extra.kind.value: date(calendar.year, day.month, day.day)
+        for extra in calendar.extra_months
+        if (day := days[extra.kind.value]) is not None
+    }
 
 
 def _window_months(payment_month: int, ended_month: int) -> range:

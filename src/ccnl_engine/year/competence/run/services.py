@@ -110,6 +110,7 @@ def plan_year(
     accrual_rule: MonthAccrualRule = DEFAULT_MONTH_ACCRUAL_RULE,
     extra_month_share: Decimal | None = None,
     parental: ParentalLeaveAccrual | None = None,
+    extra_payment_dates: dict[str, date] | None = None,
 ) -> YearPlan:
     """Select the runs of the year and the ratei their requests carry.
 
@@ -146,6 +147,17 @@ def plan_year(
     events = tuple(
         event for facts in plan.facts_by_run.values() for event in facts.events
     )
+    ended_on = None if period is None else period.ended_on
+    if ended_on is not None and extra_payment_dates is not None:
+        schedule = PayrollSchedule(
+            schedule.year,
+            tuple(
+                run
+                for run in schedule.runs
+                if run.run_kind not in extra_payment_dates
+                or extra_payment_dates[run.run_kind] <= ended_on
+            ),
+        )
     non_accruing = non_accruing_days(events)
     unknown_days = unknown_accrual_days(events)
     kind_days = kind_non_accruing(parental, events)
@@ -163,6 +175,7 @@ def plan_year(
             unknown_days,
             pattern=plan.employment.work_pattern,
             kind_days=kind_days,
+            payment_dates=extra_payment_dates,
         ),
         accrual_rule=accrual_rule,
         unknown_accrual=unknown_days,

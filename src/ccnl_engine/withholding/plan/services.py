@@ -9,6 +9,7 @@ and is never used as a slot count.
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -33,8 +34,6 @@ from ccnl_engine.pay_item.services import _apply_extra_month_policy
 from ccnl_engine.withholding.schedule.models import WithholdingSchedule
 
 if TYPE_CHECKING:
-    from datetime import date
-
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.calendar.models import WorkCalendar
     from ccnl_engine.compensation.element.types import MonthlyPayChain
@@ -90,7 +89,7 @@ def resolve_withholding_schedule(
     paid = request.opening_state.cash.payments
     planned = request.planned_payments
     if planned is None:
-        planned = _projected(calendar, payment, request)
+        planned = _projected(calendar, payment, request, ccnl)
     else:
         _check_planned(planned, payment, request)
     fractions = {e.kind.value: e.max_fraction for e in calendar.extra_months}
@@ -100,18 +99,39 @@ def resolve_withholding_schedule(
 
 
 def _projected(
-    calendar: WorkCalendar, payment: PaymentId, request: PeriodCalculationRequest
+    calendar: WorkCalendar,
+    payment: PaymentId,
+    request: PeriodCalculationRequest,
+    ccnl: CCNL,
 ) -> tuple[PaymentId, ...]:
     """Return the standard runs still to pay after ``payment``.
 
     Returns:
-        :func:`standard_payments` after the run of ``payment``, on its day.
+        :func:`standard_payments` after the run of ``payment``, excluding
+        extra months contractually payable after the employment ends.
     """
-    return standard_payments(
+    projected = standard_payments(
         calendar,
         exclude=request.opening_state.cash.paid_runs | {payment.run_id},
         employment=request.employment_period,
         day=payment.payment_date.day,
+    )
+    ended_on = (
+        None
+        if request.employment_period is None
+        else request.employment_period.ended_on
+    )
+    if ended_on is None:
+        return projected
+    days = {
+        "thirteenth": ccnl.parameters.thirteenth_payment_day,
+        "fourteenth": ccnl.parameters.fourteenth_payment_day,
+    }
+    return tuple(
+        p
+        for p in projected
+        if (day := days.get(p.run_id.kind.value)) is None
+        or date(p.run_id.year, day.month, day.day) <= ended_on
     )
 
 
