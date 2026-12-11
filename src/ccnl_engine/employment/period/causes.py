@@ -33,11 +33,15 @@ class DismissalGround(StrEnum):
             86 lett. a), Federcasse art. 75 ("invalidità perdurante").
         RETIREMENT: The worker meets the pension requirements: ABI art. 86
             lett. b), Federcasse art. 81 ("collocamento a riposo").
+        CLOSURE: The total closure of the employer or of a unit of it: FISM
+            art. 88 ("chiusura totale della scuola o di un ordine della
+            stessa").
     """
 
     JUSTIFIED_REASON = "justified_reason"
     INCAPACITY = "incapacity"
     RETIREMENT = "retirement"
+    CLOSURE = "closure"
 
 
 class NaspiCase(StrEnum):
