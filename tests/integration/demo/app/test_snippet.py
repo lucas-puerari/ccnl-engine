@@ -44,6 +44,13 @@ _SCENARIOS = [
         "headcount": 200,
     },
     {
+        "ccnl": "alimentari-pmi-unionalimentari",
+        "level": "P6",
+        "contract": "permanent",
+        "headcount": 50,
+        "subsector": "panificazione_industriale",
+    },
+    {
         "ccnl": "metalmeccanico-federmeccanica",
         "level": "C3",
         "contract": "permanent",
@@ -115,3 +122,27 @@ def test_snippet_imports_the_public_api_only(demo_app: types.ModuleType) -> None
     }
 
     assert modules == {"ccnl_engine", "ccnl_engine.inputs"}
+
+
+def test_a_level_reserved_to_a_subsector_names_it(demo_app: types.ModuleType) -> None:
+    """Alimentari PMI P6 exists in industrial bakery only: the form asks for it."""
+    levels = {
+        lv["code"]: lv["subsectors"]
+        for lv in json.loads(
+            demo_app.load_ccnl_levels("alimentari-pmi-unionalimentari")
+        )
+    }
+    params = {
+        "ccnl": "alimentari-pmi-unionalimentari",
+        "level": "P6",
+        "contract": "permanent",
+        "headcount": 50,
+    }
+
+    assert levels["P6"] == ["panificazione_industriale"]
+    assert "error" in json.loads(demo_app.compute_salary(json.dumps(params)))
+    assert "error" not in json.loads(
+        demo_app.compute_salary(
+            json.dumps({**params, "subsector": "panificazione_industriale"})
+        )
+    )
