@@ -6,7 +6,7 @@ the request and :mod:`._context_facts` derives the facts it exposes.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
 from ccnl_engine.balance.opening.rules import opening_state_issue
@@ -82,8 +82,8 @@ class RunContext:
         settlements: Ratei the run liquidates at the termination of the
             employment, paid as extra-month earnings.
         full_time_chain: Pay chain of a fully employed regular month at full
-            time, which the CCNL hourly base divides by its full-time
-            divisor.
+            time, which the CCNL hourly base divides by its full-time divisor.
+        memo: Outcomes computed once per run (funds, renewal minimum).
     """
 
     request: PeriodCalculationRequest
@@ -106,6 +106,7 @@ class RunContext:
     proration: RunProration
     settlements: tuple[ExtraMonthAccrual, ...]
     full_time_chain: MonthlyPayChain
+    memo: dict[str, object] = field(default_factory=dict, init=False, compare=False)
 
     @property
     def fiscal_year(self) -> int:

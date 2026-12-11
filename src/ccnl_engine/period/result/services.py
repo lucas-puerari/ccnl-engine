@@ -35,7 +35,7 @@ from ccnl_engine.employment.fact.services import fact_issues
 from ccnl_engine.extra_month.decision.services import accrual_issue, run_accruals
 from ccnl_engine.extra_month.liquidation.services import settlement_issues
 from ccnl_engine.extra_month.progress.services import run_extra_month_progress
-from ccnl_engine.fund.health.services import contractual_funds
+from ccnl_engine.fund.health.run import run_funds
 from ccnl_engine.fund.solidarity.coverage import solidarity_coverage_issue
 from ccnl_engine.ledger.models import AccountKind
 from ccnl_engine.pay_item.services import _sum_ledger
@@ -194,7 +194,7 @@ def _input_issues(
         + settlement_issues(ctx.request, ctx.contract.ccnl, ctx.settlements)
         + tfr_revaluation_issues(ctx)
         + (() if renewal is None else renewal.issues)
-        + contractual_funds(ctx).issues
+        + run_funds(ctx).issues
     )
 
 
