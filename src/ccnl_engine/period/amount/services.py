@@ -12,6 +12,7 @@ from ccnl_engine.contribution.exemption.social import with_social_relief
 from ccnl_engine.contribution.services import (
     AGRICULTURAL_ZONE_UNKNOWN,
     CIGS_INDOTTO_UNKNOWN,
+    CUAF_EXEMPTION_UNKNOWN,
     FIS_REDUCTION_UNKNOWN,
     run_contributions,
 )
@@ -106,6 +107,7 @@ def _inps_flags(inp: _AmountsInput) -> tuple[tuple[CalculationIssue, bool], ...]
         if inps is None
         else (
             (FIS_REDUCTION_UNKNOWN, inps.fis_reduction_open),
+            (CUAF_EXEMPTION_UNKNOWN, inps.cuaf_exemption_open),
             (AGRICULTURAL_ZONE_UNKNOWN, inps.zone_reduction_open),
             (CIGS_INDOTTO_UNKNOWN, inps.cigs_indotto_open),
         )
