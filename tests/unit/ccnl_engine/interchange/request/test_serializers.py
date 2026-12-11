@@ -15,6 +15,7 @@ from ccnl_engine.absence.insured.extraordinary.inputs import ExtraordinaryLeaveE
 from ccnl_engine.absence.insured.hours.inputs import LeaveHours
 from ccnl_engine.absence.insured.inputs import (
     MaternityLeaveEvent,
+    MaternityVariablePay,
     PaternityLeaveEvent,
     WorkInjuryEvent,
 )
@@ -182,7 +183,13 @@ _EVENTS: dict[type, WorkEvent] = {
         LeaveTakenEvent(_DAY, next(iter(LeaveBucket)), Decimal(2)),
         FlexibilityWeekEvent(_DAY, Decimal(42)),
         HolidayWorkEvent(_DAY, _AMOUNT),
-        MaternityLeaveEvent(_DAY, date(2026, 8, 7)),
+        MaternityLeaveEvent(
+            _DAY,
+            date(2026, 8, 7),
+            variable_pay=(
+                MaternityVariablePay("unit_productivity", Decimal("100.00")),
+            ),
+        ),
         PaternityLeaveEvent((_DAY,)),
         DisabilityPermitEvent((_DAY,), (LeaveHours(date(2026, 3, 3), Decimal("1.5")),)),
         ExtraordinaryLeaveEvent(_DAY, _DAY, Decimal("2000.00")),

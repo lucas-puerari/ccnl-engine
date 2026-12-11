@@ -10,9 +10,10 @@ from pydantic import ValidationError
 
 from ccnl_engine.absence.insured.base.rules import run_daily_base
 from ccnl_engine.absence.insured.days.rules import deducted_days
+from ccnl_engine.absence.insured.injury_pay import injury_pay
 from ccnl_engine.absence.insured.loaders import load_insured_absence_rates
 from ccnl_engine.absence.insured.models import InjuryIntegrationBand, InjuryRules
-from ccnl_engine.absence.insured.rules import MonthPay, injury_pay
+from ccnl_engine.absence.insured.rules import MonthPay
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.catalog.loaders import load_ccnl
