@@ -102,12 +102,17 @@ def taxable_income(
     period_taxable = money(inp.monthly_gross - inps_employee + apart_inps + irpef_base)
     if pension is not None:
         period_taxable += pension.taxable_adjustment
-    upcoming_inps = money(inp.upcoming_gross * employee_rate)
+    upcoming = inp.upcoming_gross + inp.upcoming_elements
+    upcoming_inps = money(upcoming * employee_rate)
+    # AdE circ. 2/E/2026 par. 1: pay under the substitute tax "non concorre
+    # alla formazione del reddito complessivo", so it stays out of the
+    # projection the deductions are set on.
     projected = (
         inp.opening.earnings.taxable
         + period_taxable
-        + inp.upcoming_gross
+        + upcoming
         - upcoming_inps
+        - inp.upcoming_substitute
         + projected_adjustment(inp, pension)
     )
     return _Taxable(

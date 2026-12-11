@@ -79,9 +79,13 @@ class _AmountsInput:
     """Everything the amounts of one run are computed from.
 
     ``upcoming_gross`` is the recurring gross of the withholding slots still
-    to come, zero on the last slot.  ``eligible_work_days`` are the days of
-    employment in the tax year the deductions are proportioned to: the union
-    of the employments the tax cash state paid in it, the run's included.
+    to come, zero on the last slot; ``upcoming_elements`` the elementi
+    distinti a fund owes in place of its contribution on those slots, and
+    ``upcoming_substitute`` the renewal increment they pay under the 5%
+    substitute tax, which stays out of the ordinary taxable.
+    ``eligible_work_days`` are the days of employment in the tax year the
+    deductions are proportioned to: the union of the employments the tax
+    cash state paid in it, the run's included.
     ``fixed_term_in_year`` tells whether one of them is fixed-term, which
     sets the art. 13 c. 1 lett. a) TUIR minimum at 1,380 EUR.
     ``period_days`` are the days of the pay period of a regular run, zero
@@ -179,6 +183,8 @@ class _AmountsInput:
     sick_pay_regime: str | None = None
     mother_cap: Decimal | None = None
     social_relief: SocialRelief | None = None
+    upcoming_elements: Decimal = Decimal(0)
+    upcoming_substitute: Decimal = Decimal(0)
 
     @property
     def tfr_pay(self) -> Decimal:

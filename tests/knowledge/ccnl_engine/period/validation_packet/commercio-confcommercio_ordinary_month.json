@@ -83,21 +83,21 @@
     },
     {
       "output": "tax",
-      "value": "58.04",
+      "value": "48.15",
       "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "pending",
-      "explanation": "Provider 62.84 (56.09 IRPEF + 6.75 substitute tax): the annual projection of the work deduction differs, under review."
+      "explanation": "Provider 62.84 (56.09 IRPEF + 6.75 substitute tax) counts the 135.00 renewal increment in the income the work deduction is set on; AdE circ. 2/E/2026 par. 1 keeps it out, as the engine does."
     },
     {
       "output": "net",
-      "value": "1570.95",
+      "value": "1580.84",
       "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "pending",
-      "explanation": "Provider 1566.15: follows the tax difference under review."
+      "explanation": "Provider 1566.15: follows its tax, which counts the renewal increment in the deduction income."
     },
     {
       "output": "tfr",

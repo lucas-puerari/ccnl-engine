@@ -36,6 +36,8 @@ def _inp(**changes: object) -> Any:  # noqa: ANN401
         "event_apart_inps_base": _D(0),
         "monthly_gross": _D(2000),
         "upcoming_gross": _D(12000),
+        "upcoming_elements": _D(0),
+        "upcoming_substitute": _D(0),
         "additional_month": False,
     }
     facts.update(changes)
@@ -117,3 +119,19 @@ def test_the_inps_of_the_pay_taxed_apart_is_no_ordinary_deduction() -> None:
     apart = taxable_income(inp, _D("284.70"), _D("0.0949"), pdr_split(inp))
 
     assert (apart.period, apart.apart_inps) == (plain.period, _D("94.90"))
+
+
+def test_the_projection_adds_the_elements_and_leaves_out_the_taxed_increment() -> None:
+    """Elements recur net of INPS; the 5% renewal increment stays out.
+
+    10,000 opening + 1,800 run + 12,000 upcoming less 1,200 INPS, plus
+    300 elements less 30 INPS, less 1,000 increment under the substitute tax.
+    """
+    found = taxable_income(
+        _inp(upcoming_elements=_D(300), upcoming_substitute=_D(1000)),
+        _D(200),
+        _D("0.1"),
+        _NO_PDR,
+    )
+
+    assert found.projected == _D(10000) + _D(1800) + _D(12300) - _D(1230) - _D(1000)

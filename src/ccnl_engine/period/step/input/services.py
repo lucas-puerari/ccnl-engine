@@ -38,6 +38,7 @@ from ccnl_engine.irpef.prior.rules import conguaglio_intake
 from ccnl_engine.leave.services import leave_terms
 from ccnl_engine.pay_item.services import _hours_value
 from ccnl_engine.pension_fund.decision.services import pension_terms
+from ccnl_engine.period.step.input.projection import upcoming_adjustments
 from ccnl_engine.period.step.input.terms import (
     availability_terms,
     standby_terms,
@@ -212,7 +213,10 @@ def amounts_input(
         conguaglio=ctx.conguaglio,
         settled=ctx.opening.cash.conguaglio is not None,
     )
+    upcoming_elements, upcoming_substitute = upcoming_adjustments(ctx)
     return _AmountsInput(
+        upcoming_elements=upcoming_elements,
+        upcoming_substitute=upcoming_substitute,
         monthly_gross=ctx.monthly_gross,
         in_kind=ctx.chain.in_kind_total,
         tfr_excluded=inclusive_tfr_excluded(ctx.chain, ctx.proration),
