@@ -179,3 +179,14 @@ def test_a_leave_balance_before_schema_22_holds_no_fraction_days() -> None:
     balances = migrated["fields"]["accrual"]["fields"]["leave"]["fields"]["balances"]
     assert balances == {"$tuple": [{"fields": {"year": 2026, "fraction_days": 0}}]}
     assert "fraction_days" not in leave["balances"]["$tuple"][0]["fields"]
+
+
+def test_a_window_before_schema_23_carries_no_weight() -> None:
+    """Every window of schema 22 gains an unknown hours weight."""
+    tree = json.loads(_stored(22))["state"]
+    accrual = tree["fields"]["accrual"]["fields"]
+    accrual["extra_month_windows"] = {"$tuple": [{"fields": {"matured": "6"}}]}
+
+    migrated: Any = STATE_MIGRATIONS[22](tree)
+    windows = migrated["fields"]["accrual"]["fields"]["extra_month_windows"]
+    assert windows == {"$tuple": [{"fields": {"matured": "6", "weighted": None}}]}
