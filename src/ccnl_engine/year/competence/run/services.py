@@ -26,6 +26,10 @@ from ccnl_engine.extra_month.qualification.services import (
 )
 from ccnl_engine.period.inputs import PeriodInput
 from ccnl_engine.period.request.opening_state import with_other_employers
+from ccnl_engine.year.competence.run.validators import (
+    reject_facts_of_unpaid_runs,
+    reject_unknown_runs,
+)
 
 if TYPE_CHECKING:
     from datetime import date
@@ -118,35 +122,20 @@ def plan_year(
     the parental leave days ``parental`` names accrue none of its extra
     months.
 
+    ``plan.periods`` or ``plan.payment_dates`` naming a run the year does
+    not compute (an adjustment or an extra month the calendar lacks, or a
+    month outside the employment) raises an ``InvalidInputError``: facts of
+    such a run would count toward the ratei of the year without any payslip
+    applying their pay items.  So does ``plan.periods`` naming an extra
+    month whose contractual payment falls after the termination; the error
+    names the last payslip of the employment, which settles its ratei.
+
     Returns:
         The plan of the year.
-
-    Raises:
-        InvalidInputError: When ``plan.periods`` or ``plan.payment_dates``
-            names a run the year does not compute: an adjustment or an extra
-            month the calendar lacks, or a month outside the employment.
-            Facts of such a run would count toward the ratei of the year
-            without any payslip applying their pay items.  The same holds
-            for ``plan.periods`` naming an extra month whose contractual
-            payment falls after the termination: the error names the last
-            payslip of the employment, which settles its ratei.
     """
     period = plan.employment.employment_period
     schedule = select_runs(year_calendar, period)
-    runs = {run.run_id for run in schedule.runs}
-    for name, named in (
-        ("periods", plan.facts_by_run.keys()),
-        ("payment_dates", plan.dated_runs),
-    ):
-        unknown = sorted(set(named) - runs)
-        if unknown:
-            msg = (
-                f"{name} names {unknown}, not a run of {plan.year} for this "
-                f"calendar and employment (runs: {sorted(runs)})"
-            )
-            raise InvalidInputError(
-                msg, field=f"CompetenceYearPlan.{name}", feature="tax_year"
-            )
+    reject_unknown_runs(plan, schedule.runs)
     events = tuple(
         event for facts in plan.facts_by_run.values() for event in facts.events
     )
@@ -158,7 +147,7 @@ def plan_year(
             if run.run_kind not in extra_payment_dates
             or extra_payment_dates[run.run_kind] <= ended_on
         )
-        _reject_facts_of_unpaid_runs(plan, schedule.runs, paid, ended_on)
+        reject_facts_of_unpaid_runs(plan, schedule.runs, paid, ended_on)
         schedule = PayrollSchedule(schedule.year, paid)
     non_accruing = non_accruing_days(events)
     unknown_days = unknown_accrual_days(events)
@@ -184,35 +173,6 @@ def plan_year(
         leave_share=leave_share(extra_month_share, events),
         kind_days=kind_days,
     )
-
-
-def _reject_facts_of_unpaid_runs(
-    plan: CompetenceYearPlan,
-    runs: tuple[PayrollRun, ...],
-    paid: tuple[PayrollRun, ...],
-    ended_on: date,
-) -> None:
-    """Reject facts of a run the termination leaves unpaid.
-
-    Raises:
-        InvalidInputError: When ``plan.periods`` names a run of ``runs``
-            missing from ``paid``.
-    """
-    paid_ids = {run.run_id for run in paid}
-    unpaid = sorted(
-        run.run_id
-        for run in runs
-        if run.run_id not in paid_ids and run.run_id in plan.facts_by_run
-    )
-    if not unpaid:
-        return
-    last = paid[-1].run_id
-    msg = (
-        f"periods names {unpaid}, not paid: the contractual payment falls "
-        f"after the termination on {ended_on.isoformat()}, so {last} "
-        f"settles its ratei; put the facts on {last}"
-    )
-    raise InvalidInputError(msg, field="CompetenceYearPlan.periods", feature="tax_year")
 
 
 def run_request(
