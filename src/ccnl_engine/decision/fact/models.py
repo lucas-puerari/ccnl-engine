@@ -29,6 +29,7 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "permanent_incapacity": "EmploymentPeriod.permanent_incapacity",
     "fis_reduction": "EmployerProfile.fis_reduction",
     "cigs_indotto": "EmployerProfile.cigs_indotto",
+    "minor_child": "ImpatriatiRegime.minor_child",
     "cuaf_exemption": "EmployerProfile.cuaf_exemption",
     "provincial_pay_element": "EmployerProfile.provincial_pay_element",
     "second_level_premium": "EmployerProfile.second_level_premium",

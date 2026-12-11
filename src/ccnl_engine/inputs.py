@@ -102,6 +102,7 @@ from ccnl_engine.personal_withholding.inputs import (
     PersonalWithholding,
     PersonalWithholdingKind,
 )
+from ccnl_engine.regime.impatriati.inputs import ImpatriatiRegime
 from ccnl_engine.regime.models import EmploymentSector
 from ccnl_engine.run.models import PayrollRunId
 from ccnl_engine.seniority.inputs import (
@@ -148,6 +149,7 @@ __all__ = [
     "FamilyComposition",
     "FixedTerm",
     "ForeignTaxPaid",
+    "ImpatriatiRegime",
     "InailCoverage",
     "IncomeEstimateQuality",
     "IndividualElement",
