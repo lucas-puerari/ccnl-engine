@@ -191,6 +191,19 @@ def _windows_unweighted(tree: object) -> object:
     return migrated
 
 
+def _certificate_length_unknown(tree: object) -> object:
+    """Add unknown certificate end dates to episodes in a schema 23 state.
+
+    Returns:
+        A copy with each recorded episode's certificate end unknown.
+    """
+    migrated: Any = copy.deepcopy(tree)
+    episodes = migrated["fields"]["accrual"]["fields"]["sickness_episodes"]["$tuple"]
+    for episode in episodes:
+        episode["fields"]["certified_until"] = None
+    return migrated
+
+
 #: The step from each schema version to the next, keyed by the version it reads.
 #: A bump of :attr:`PeriodState.SCHEMA_VERSION` comes with the step from the previous
 #: one, so a stored state stays readable (a test holds every version from the first).
@@ -204,4 +217,5 @@ STATE_MIGRATIONS: Mapping[int, StateMigration] = MappingProxyType({
     20: _extra_month_windows_unknown,
     21: _no_leave_fractions,
     22: _windows_unweighted,
+    23: _certificate_length_unknown,
 })

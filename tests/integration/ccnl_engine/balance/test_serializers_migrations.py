@@ -56,6 +56,19 @@ def _expected() -> PeriodState:
     )
 
 
+def test_schema_23_migrates_a_recorded_episode_with_unknown_certificate() -> None:
+    """The non-empty episode list receives a null certificate end."""
+    payload = json.loads(_stored(23))
+    tree = payload["state"]
+    episodes = tree["fields"]["accrual"]["fields"]["sickness_episodes"]["$tuple"]
+    assert len(episodes) == 1
+    migrated = STATE_MIGRATIONS[23](tree)
+    assert isinstance(migrated, dict)
+    converted = migrated["fields"]["accrual"]["fields"]["sickness_episodes"]["$tuple"]
+    assert converted[0]["fields"]["certified_until"] is None
+    assert "certified_until" not in episodes[0]["fields"]
+
+
 def test_every_stored_schema_has_a_frozen_state() -> None:
     """Each schema from the first one persisted keeps a state written by it."""
     stored = {int(p.stem.removeprefix("schema_")) for p in _STATES.glob("*.json")}

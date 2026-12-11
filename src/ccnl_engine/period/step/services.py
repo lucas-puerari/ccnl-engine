@@ -38,7 +38,7 @@ from ccnl_engine.contribution.exemption.mothers import mother_cap
 from ccnl_engine.contribution.exemption.services import exempted, exemption_decisions
 from ccnl_engine.contribution.exemption.social import social_relief
 from ccnl_engine.contribution.minimum_base.services import run_minimum_base
-from ccnl_engine.decision.rules import contract_decisions
+from ccnl_engine.decision.rules import contract_decisions_for_run
 from ccnl_engine.extra_month.decision.services import accrual_decisions
 from ccnl_engine.extra_month.settlement.run import run_settlement
 from ccnl_engine.fund.assistance.policies import assistance_decision
@@ -273,15 +273,7 @@ def run_decisions(
         + ivs_decision
         + accrual_decisions(ctx)
         + percentage_decisions(ctx)
-        + contract_decisions(
-            contract.ccnl,
-            contract.level,
-            request.category,
-            ctx.worker_category,
-            seniority_decision(ctx, run_seniority(ctx)),
-            contract.tctx.competence.year,
-            ctx.apprenticeship,
-        )
+        + contract_decisions_for_run(ctx, seniority_decision(ctx, run_seniority(ctx)))
         + ((pension,) if pension is not None else ())
         + ((assistance,) if assistance is not None else ())
         + tfr_revaluation_decisions(ctx)

@@ -13,13 +13,14 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.base.rules import leave_base
+from ccnl_engine.absence.insured.days.rules import deducted_days
 from ccnl_engine.absence.insured.handlers import (
     _INTEGRATION,
     _decision,
     _no_quota,
     _span,
 )
-from ccnl_engine.absence.insured.paternity.rules import paternity_pay
+from ccnl_engine.absence.insured.paternity.rules import employer_split, paternity_pay
 from ccnl_engine.absence.insured.posting.services import post_lines
 
 if TYPE_CHECKING:
@@ -62,7 +63,9 @@ def _handle_paternity_leave(
         code=PATERNITY_BASE_UNKNOWN,
         limitation=PATERNITY_BASE_LIMITATION,
     )
-    days = event.days_within(*span)
+    days, employer_days = employer_split(
+        event, None if terms.rules is None else terms.rules.paternity, span
+    )
     maternity = None if terms.rules is None else terms.rules.maternity
     holiday = None if maternity is None else maternity.paternity_holiday
     pay = paternity_pay(
@@ -80,11 +83,14 @@ def _handle_paternity_leave(
             else frozenset()
         ),
     )
+    own_units, own = deducted_days(terms.pay, employer_days)
     effect = post_lines(
         (
             ("abs", -pay.deduction, _INTEGRATION, pay.units),
             ("inps", pay.indemnity, "maternity_item", Decimal(pay.days)),
             ("intg", pay.integration, _INTEGRATION, Decimal(pay.days)),
+            ("ownabs", -own, _INTEGRATION, own_units),
+            ("own", own, _INTEGRATION, Decimal(len(employer_days))),
         ),
         ctx,
     )
