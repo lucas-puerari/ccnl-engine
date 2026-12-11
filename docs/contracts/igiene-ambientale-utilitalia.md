@@ -55,7 +55,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-12-09 |
-| **Last review** | 2026-12-10 |
+| **Last review** | 2026-12-11 |
 | **Latest salary tranche** | 2027-12-01 |
 
 ## Review history
@@ -85,6 +85,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-06 | claude-opus-5-5 (ai) | The short-sickness deductions and double counting of art. 43 G. | corrected | The file did not model art. 43 G; it is now an employer option, unapplied by default with a notice. |
 | 2026-12-06 | claude-opus-5-5 (ai) | The overtime bands of art. 19 c. 3 against the signed text. | corrected | The 20% and 33% tiers had weekly thresholds of 8 and 16 hours, read as 8 and 16 hours already worked in the week; the text sets yearly tiers of 75 and 150 overtime hours.<br>Holiday overtime was 50% (the ordinary festivo rate); the text pays 65% by day and 75% at night on a festivo, the latter missing.<br>The individual elements were not in the hourly base, though the text pays the retribuzione individuale oraria. |
 | 2026-12-10 | claude-opus-5-5 (ai) | The ERAP of the firms without a premio di risultato (ipotesi 9/12/2025 p. 3, accordo 10 febbraio 2023 in Allegato 3), the C.R.A. of art. 2 lett. C cc. 12-16 and the ad personam of levels Q and A1 (ipotesi p. 6). | corrected | Neither the ERAP of the firms without a premio di risultato nor the C.R.A. of art. 2 lett. C c. 12 was modelled.<br>The ipotesi was read on the page images of the scan at the FP-CGIL URL above (sha256 1b78a829..., created 10 December 2025); another FP-CGIL scan of the same signed text (Ipotesi-Accordo-rinnovo-CCNL-servizi-ambientali_09.12.25.-firmato-ultimo.pdf, sha256 46bd2576..., created 11 December 2025) carries the same wording on pp. 2-3 and 6 (OCR compared).<br>The ERAP table is on p. 3 of the ipotesi, not p. 2: 216 EUR for 2026 and 2027 on the parametro medio 130,07.<br>The ad personam of Q and A1 is a fact of the worker the caller states in individual_elements; a coverage note gives the amounts.<br>A termination pays the C.R.A. and the ERAP of the year of the termination up to the last day (art. 2 lett. C c. 13; ERAP accord premessa): the engine element termination_ratei.<br>Approximations left in the transformation, not as open limitations: the ERAP is the full amount (c. 4 of the 2023 accord owes it when the firm does not communicate the indicators; the measured indicators have no input), and the C.R.A. counts every month in force and leaves out the art. 43 G adjustments of c. 14. |
+| 2026-12-11 | claude-opus-5-5 (ai) | Art. 69 notice, CCNL Servizi ambientali consolidated text 2026, PDF pp. 175-176; level mapping from the confluenze table. | confirmed | Ordinary regime by level group (J-5, 6-Q) and 10 years; the 2016 regime by service for the companies that applied that CCNL; 8 days for a worker meeting the old-age pension requirements. |
 
 ## Salary table
 

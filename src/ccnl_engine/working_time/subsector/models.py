@@ -17,6 +17,7 @@ from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.sickness.integration.models import SicknessRules
+from ccnl_engine.termination.notice.models import NoticeRules
 from ccnl_engine.working_time.models import TimeSupplements
 from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
 
@@ -49,6 +50,9 @@ class SubsectorRules(BaseModel):
         absence_rules_by_category: The daily quota of an absence of the
             workers of a category, in place of the CCNL's (Vetro art. 28:
             the lampade e display quadri and impiegati divide by 25).
+        notice: The notice of the employers of the sub-sector, in place of
+            the CCNL's (Servizi ambientali art. 69 c. 4: the companies that
+            applied the CCNL of 10 July 2016 keep its notice).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -68,3 +72,4 @@ class SubsectorRules(BaseModel):
     absence_rules_by_category: dict[WorkerCategory, AbsenceRules] = Field(
         default_factory=dict
     )
+    notice: NoticeRules | None = None
