@@ -163,43 +163,7 @@
     "reason": "Same synthetic inputs computed by an independent payroll program",
     "closure_evidence": "Six totals within 0.01; employer INPS alone 627.11 against 627.12",
     "artifact_sha256": "1e398959550e0555cea3916dcfbcdeb166ea5793fe8a4248fa455084afbedc16",
-    "provider_version": "PagheOpen 02.80.34",
-    "employer_cost_breakdown": {
-      "inps_taxable": {
-        "provider": "2158.26",
-        "engine": "2158.26",
-        "result": "match"
-      },
-      "employer_inps": {
-        "provider": "627.11",
-        "engine": "627.12",
-        "result": "match",
-        "note": "627.1148 before rounding"
-      },
-      "funds": {
-        "provider": "0.00",
-        "engine": "14.30",
-        "result": "pending",
-        "note": "m\u00e8taSalute 13.00 premium and 1.30 solidarity: no fund in the provider"
-      },
-      "inail": {
-        "provider": "0.00",
-        "engine": "20.50",
-        "result": "pending",
-        "note": "No INAIL premium per payslip in the provider; the engine rate is illustrative"
-      },
-      "tfr": {
-        "provider": "149.08",
-        "engine": "149.08",
-        "result": "match"
-      },
-      "total": {
-        "provider": "2934.46",
-        "engine": "2969.26",
-        "difference": "34.80",
-        "note": "The difference is the funds and INAIL the provider does not compute, 14.30 + 20.50"
-      }
-    }
+    "provider_version": "PagheOpen 02.80.34"
   },
   "review": {
     "reviewer": "claude-opus-5-5",

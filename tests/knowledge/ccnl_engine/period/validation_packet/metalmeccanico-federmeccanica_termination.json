@@ -89,7 +89,7 @@
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "explained_difference",
-      "explanation": "Provider 1069.07 withheld = IRPEF on the thirteenth 149.77 + conguaglio 804.20 (annual net IRPEF 1509.52 less 705.32 withheld) + regional surtax saldo 2026 115.10 (its element prints 125.03 but the net deducts 115.10, 1.23% of its annual taxable). Of the 526.60 gap, 216.30 is the tax on the residual leave the engine does not pay (IRPEF 205.32 at 23%, surtax 10.98) and 310.30 the January-March path: the engine plan knows the termination and withholds 865.85 on the 120-day work deduction, the provider 555.55 as an open-ended employment; the conguaglio takes the gap back. On the common income both settle net IRPEF 1304.20 (1946.94 gross less the work deduction 642.74 for 120 days) and trattamento integrativo 394.52"
+      "explanation": "Provider 1069.07 withheld = IRPEF on the thirteenth 149.77 + conguaglio 804.20 (annual net IRPEF 1509.52 less 705.32 withheld) + regional surtax saldo 2026 115.10 (1.23% of its annual taxable). Of the 526.60 gap, 216.30 is the tax on the residual leave the engine does not pay (IRPEF 205.32 at 23%, surtax 10.98) and 310.30 the January-March path: the engine plan knows the termination and withholds 865.85 on the 120-day work deduction, the provider 555.55 as an open-ended employment; the conguaglio takes the gap back. On the common income both settle net IRPEF 1304.20 (1946.94 gross less the work deduction 642.74 for 120 days) and trattamento integrativo 394.52"
     },
     {
       "output": "net",
@@ -107,7 +107,7 @@
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "explained_difference",
-      "explanation": "Provider 244.70 against 198.77: the provider adds 664.92 of the 986.17 residual leave to the TFR base (3542.60 / 13.5 less 0.5%), the engine pays no leave. January to March accrue 149.08 a month in both"
+      "explanation": "Provider 244.70 against 198.77. Back-solved from the provider's TFRSPETTANTE (x / 13.5 - 0.5% x = 244.70), its TFR base is 3542.60: the month and the thirteenth plus 664.92 of the 986.17 residual leave, which the engine does not pay. January to March accrue 149.08 a month in both"
     },
     {
       "output": "employer_cost",
@@ -136,58 +136,34 @@
       "employer_contributions",
       "employer_cost"
     ],
-    "opening": {
-      "balances": "zero_balances_at_january: no INPS base of other employers, no recovery, no surtax of 2025, no leave carried from 2025",
-      "january_march": "computed in PagheOpen with the same inputs as open-ended months, before the termination was set",
-      "april": "compared run, last of the employment"
-    },
-    "payment_date": "Engine run paid on 2026-04-28 with the termination on 2026-04-30; the provider computes the April position of the termination month",
-    "liquidated": {
-      "thirteenth_rateo": {
-        "provider": "719.42",
-        "engine": "719.42",
-        "result": "match"
-      },
-      "residual_leave": {
-        "provider": "986.17",
-        "engine": "0.00",
-        "result": "explained_difference"
-      },
-      "tfr_settlement": {
-        "provider": "691.94",
-        "provider_net": "602.79",
-        "provider_substitute_tax": "89.15",
-        "engine": "not paid in the run",
-        "note": "The provider pays the 2026 accruals (447.24 + 244.70) without the 2025 fund of the inputs, which it does not hold"
-      }
-    },
-    "tax": {
-      "annual_net_irpef": {
-        "provider": "1509.52",
-        "engine": "1304.20",
-        "gap_from_leave": "205.32"
-      },
-      "trattamento_integrativo_annual": {
-        "provider": "394.52",
-        "engine": "394.52"
-      },
-      "regional_surtax_saldo_2026": {
-        "provider": "115.10",
-        "engine": "104.12",
-        "gap_from_leave": "10.98"
-      },
-      "municipal_surtax": {
-        "provider": "0.00",
-        "engine": "0.00"
-      }
+    "progressivi": {
+      "opening": "zero_balances_at_january: no INPS base of other employers, no recovery, no surtax of 2025, no leave carried from 2025",
+      "jan_mar": "January to March computed in PagheOpen with the same inputs as open-ended months, before the termination was set",
+      "april": "compared run, last of the employment, termination on 2026-04-30; the engine pays it on 2026-04-28, the provider stores no payment date"
     },
     "excluded_items": [
       "INAIL premium and m\u00e8taSalute are not computed by the provider",
-      "The TFR settlement sheet is outside the run in both"
+      "TFR settlement 691.94 (the 2026 accruals, without the 2025 fund of the inputs, which the provider does not hold): the engine pays no TFR in the run"
     ],
+    "perimeter": {
+      "base_salary": "Paga base (minimo tabellare) of the month, before any other element",
+      "gross": "Gross pay of the month and thirteenth sheets, residual leave included; the TFR settlement sheet excluded",
+      "employee_contributions": "INPS contributions withheld on the month and thirteenth sheets",
+      "tax": "IRPEF of the thirteenth, IRPEF conguaglio and regional surtax saldo 2026 withheld, before tax credits",
+      "net": "Net of the month and thirteenth sheets; the TFR settlement sheet (net 602.79, substitute tax 89.15) excluded",
+      "tfr": "TFR accrued in April (TFRSPETTANTE)"
+    },
+    "tolerances": {
+      "base_salary": "0.01",
+      "gross": "0.01",
+      "employee_contributions": "0.01",
+      "tax": "0.01",
+      "net": "0.01",
+      "tfr": "0.01"
+    },
     "date": "2026-12-11",
     "reason": "Same synthetic inputs computed by an independent payroll program",
-    "closure_evidence": "Base salary and thirteenth rateo within 0.01; every other gap decomposed into the residual leave, the withholding path before the conguaglio and the tax credits",
+    "closure_evidence": "Base salary and thirteenth rateo (719.42) within 0.01; residual leave 986.17 against none; annual net IRPEF 1509.52 against 1304.20 (205.32 on the leave); every other gap decomposed per output",
     "artifact_sha256": "cfb408184b966914f6bf689b98e3f432bd93648dff6ba98826890370277cf390",
     "provider_version": "PagheOpen 02.80.34"
   },
