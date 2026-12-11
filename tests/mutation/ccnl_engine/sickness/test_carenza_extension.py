@@ -1,0 +1,105 @@
+"""Certificate length, idempotency and the threshold for waiting pay."""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+import pytest
+
+from ccnl_engine.balance.models import PeriodState
+from ccnl_engine.employer.inputs import EmployerProfile, Headcount
+from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.period.requests import PeriodCalculationRequest
+from ccnl_engine.period.services import (
+    bundled_policies,
+    bundled_repository,
+    calculate_period,
+)
+from ccnl_engine.run.types import PeriodId
+from ccnl_engine.sickness.models import SicknessEpisode
+from tests.integration.ccnl_engine.sickness.builders import sickness_episode
+from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+
+if TYPE_CHECKING:
+    from ccnl_engine.period.results import PeriodResult
+
+
+def _run(
+    month: int, end: date, opening: PeriodState, *, start: int = 28
+) -> PeriodResult:
+    request = PeriodCalculationRequest(
+        employer=EmployerProfile(headcount=Headcount(50)),
+        period_id=PeriodId(year=2026, month=month),
+        payment_date=date(2026, month, 27),
+        ccnl_id="acconciatura-estetica-confartigianato",
+        level_code="3",
+        seniority=new_hire(),
+        opening_state=opening,
+        events=(sickness_episode("same", date(2026, 1, start), end),),
+        category=WorkerCategory.OPERAIO,
+    )
+    return calculate_period(
+        request, repo=bundled_repository(), resolver=bundled_policies()
+    )
+
+
+@pytest.mark.parametrize(
+    ("length", "expected"),
+    [(7, Decimal(0)), (8, Decimal(0)), (9, Decimal("169.85"))],
+)
+def test_minimum_length_in_one_month(length: int, expected: Decimal) -> None:
+    """From 12 January, only day 9 passes the eight-day minimum: EUR 169.85."""
+    result = _run(1, date(2026, 1, 11 + length), PeriodState.zero(), start=12)
+    amount = sum(
+        (item.amount for item in result.pay_items if item.item_id.endswith("_crnz")),
+        Decimal(0),
+    )
+    assert amount == expected
+
+
+def test_cut_remembers_largest_certificate_end() -> None:
+    """A certificate to 6 February survives the cut at 31 January."""
+    episode = SicknessEpisode("same", date(2026, 1, 28), date(2026, 2, 6))
+    cut = episode.through(date(2026, 1, 31))
+    assert cut.ended_on == date(2026, 1, 31)
+    assert cut.certified_until == date(2026, 2, 6)
+    assert cut.through(date(2026, 1, 30)).certified_until == date(2026, 2, 6)
+
+
+@pytest.mark.parametrize("value", ["2026-02-06", date(2026, 1, 30)])
+def test_invalid_certificate_end(value: object) -> None:
+    """Reject non-date values and ends before the recorded episode."""
+    with pytest.raises(InvalidInputError, match="certified_until"):
+        SicknessEpisode(
+            "same",
+            date(2026, 1, 28),
+            date(2026, 1, 31),
+            certified_until=value,  # type: ignore[arg-type]
+        )
+
+
+def test_short_extension_then_long_extension_settles_only_once() -> None:
+    """Four days, then eight: EUR 0; a March certificate pays EUR 169.85."""
+    january = _run(1, date(2026, 1, 31), PeriodState.zero())
+    february = _run(2, date(2026, 2, 4), january.closing_state)
+    assert not any("_crnz_extension" in item.item_id for item in february.pay_items)
+    march = _run(3, date(2026, 3, 2), february.closing_state)
+    adjustment = [item for item in march.pay_items if "_crnz_extension" in item.item_id]
+    assert len(adjustment) == 1
+    assert adjustment[0].amount == Decimal("169.85")
+    assert march.closing_state.accrual.sickness_episodes[0].certified_until == date(
+        2026, 3, 2
+    )
+
+
+def test_state_with_known_certificate_does_not_adjust_again() -> None:
+    """January already knew 6 February: no retroactive posting in February."""
+    january = _run(1, date(2026, 2, 6), PeriodState.zero())
+    assert january.closing_state.accrual.sickness_episodes[0].certified_until == date(
+        2026, 2, 6
+    )
+    february = _run(2, date(2026, 2, 6), january.closing_state)
+    assert not any("_crnz_extension" in item.item_id for item in february.pay_items)
