@@ -17,6 +17,7 @@ from ccnl_engine.catalog.level.models import LevelSummary
 from ccnl_engine.catalog.level.rules import competence_day, level_in_force
 from ccnl_engine.catalog.loaders import SLUG, resolve_contract
 from ccnl_engine.catalog.models import ccnl_ruleset_assurance
+from ccnl_engine.compensation.ladder.rules import levels_for
 from ccnl_engine.errors import DataIntegrityError, UnknownCcnlError
 from ccnl_engine.validators import require_str
 
@@ -98,13 +99,19 @@ def inspect_ruleset(repo: KnowledgeRepository, ccnl_id: str) -> RulesetAssurance
 
 
 def list_levels(
-    repo: KnowledgeRepository, ccnl_id: str, *, period: PeriodId | None = None
+    repo: KnowledgeRepository,
+    ccnl_id: str,
+    *,
+    period: PeriodId | None = None,
+    subsector: str | None = None,
 ) -> tuple[LevelSummary, ...]:
-    """Return the levels of one CCNL: the ordinary ladder, then any other, by rank.
+    """Return the levels of one sector: the ordinary ladder, then any other, by rank.
 
     Args:
         repo: Repository the CCNL is loaded from, integrity checked.
         ccnl_id: Slug or CNEL code of a CCNL of *repo*.
+        subsector: Employer sub-sector whose classification is listed; when
+            omitted, only the ordinary classification is listed.
         period: When given, only the levels a run of this competence period
             may pay, by the rule the payslip applies
             (:func:`~ccnl_engine.catalog.level.rules.level_in_force`);
@@ -112,11 +119,18 @@ def list_levels(
             replay of past periods.
 
     Returns:
-        One summary per level, its code as ``Employment.level_code`` takes
-        it, with the day it ceases.
+        One summary per selectable level, its code as ``Employment.level_code``
+        takes it, with the day it ceases.
     """
     ccnl = resolve_ccnl(repo, ccnl_id)
-    levels = sorted(ccnl.levels, key=lambda level: (level.ladder or "", level.order))
+    levels = sorted(
+        (
+            lv
+            for lv in levels_for(ccnl.levels, subsector)
+            if subsector not in lv.absent_subsectors
+        ),
+        key=lambda level: (level.ladder or "", level.order),
+    )
     if period is not None:
         competence = competence_day(period)
         levels = [level for level in levels if level_in_force(level, competence)]

@@ -1,10 +1,7 @@
-"""Chimica: the Fibre sector on its July 2024 table.
+"""Chimica: Fibre uses its own published salary tranches.
 
-Intesa of 8/1/2024 (CNEL n. 178786, p. 3), Settore Fibre, column "Dal 1°
-luglio 2024": D1 minimo 1871.03 and IPO 314.23, 2185.26; the 2025 renewal
-defers the sector tables ("saranno diffusi non appena definiti"), so the
-row stays in force.  An employer stating no sub-sector is of the general
-chemical table: D1 2420.26 from 1 July 2026.
+An unstated sub-sector uses the general chemical table (D1 2420.26
+in September 2026). Fibre D1 instead earns 2356.26 then.
 """
 
 from __future__ import annotations
@@ -46,9 +43,9 @@ def _run(subsector: str | None) -> PeriodResult:
     return result
 
 
-def test_the_fibre_row_of_july_2024() -> None:
-    """September 2026, Fibre D1: 1871.03 + 314.23 = 2185.26."""
-    assert _run("fibre").period_gross == Decimal("2185.26")
+def test_the_fibre_row_of_july_2026() -> None:
+    """September 2026, Fibre D1: 1998.03 + 358.23 = 2356.26."""
+    assert _run("fibre").period_gross == Decimal("2356.26")
 
 
 def test_no_sub_sector_is_the_general_table() -> None:

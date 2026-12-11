@@ -190,6 +190,7 @@ def test_no_province_leaves_the_run_provisional() -> None:
     assert issue.cause is IssueCause.FACT
     assert issue.message == (
         "the CCNL pays the elements of the panificazione-artigianato tables "
+        "(err_veneto, ert_veneto) "
         "to a worker whose place of work is in IT-BL, IT-PD, IT-RO, IT-TV, "
         "IT-VE, IT-VI, IT-VR; the province of work is not stated, so the "
         "amounts shown leave them out and hold elsewhere: state "

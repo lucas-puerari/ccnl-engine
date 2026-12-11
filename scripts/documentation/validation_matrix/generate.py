@@ -326,11 +326,23 @@ def _totals(labels: Iterable[str]) -> str:
     return ", ".join(found) if found else "—"
 
 
+def _group(output: dict[str, Any]) -> str:
+    """Return the column of an output: matched, explained or not compared.
+
+    Returns:
+        ``"match"``, ``"explained"`` or ``"rest"``.
+    """
+    if output["result"] == "match":
+        return "match"
+    return "explained" if RESULTS[output["result"]] else "rest"
+
+
 def summary(rows: dict[str, Row]) -> str:
     """Render the README summary of the comparisons with independent outputs.
 
     One row per valid packet compared with a payroll provider or an official
-    example (its scenario, the totals it matched and those it left out), then
+    example (its scenario, the totals it matched, those whose difference it
+    explained and those it left out), then
     the totals real payslips and official examples pin per CCNL, then the
     ``production`` CCNLs whose employer cost no independent output covers.
 
@@ -345,8 +357,11 @@ def summary(rows: dict[str, Row]) -> str:
             " do not edit. -->"
         ),
         "",
-        "| CCNL | Level | Scenario | Compared with | Totals matched | Not compared |",
-        "|---|---|---|---|---|---|",
+        (
+            "| CCNL | Level | Scenario | Compared with | Totals matched "
+            "| Difference explained | Not compared |"
+        ),
+        "|---|---|---|---|---|---|---|",
     ]
     for path in sorted(PACKETS_DIR.glob("*.json")):
         packet: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
@@ -358,12 +373,14 @@ def summary(rows: dict[str, Row]) -> str:
             f"{inputs['scenario'].replace('_', ' ')}, "
             f"{inputs['year']}-{inputs['month']:02d}, synthetic inputs"
         )
-        matched = [o["output"] for o in packet["outputs"] if RESULTS[o["result"]]]
-        rest = [o["output"] for o in packet["outputs"] if not RESULTS[o["result"]]]
+        by_result = {
+            group: [o["output"] for o in packet["outputs"] if _group(o) == group]
+            for group in ("match", "explained", "rest")
+        }
         lines.append(
             f"| `{inputs['ccnl_id']}` | {inputs['level_code']} | {scenario} "
-            f"| {packet['versions']['provider']} | {_totals(matched)} "
-            f"| {_totals(rest)} |"
+            f"| {packet['versions']['provider']} | {_totals(by_result['match'])} "
+            f"| {_totals(by_result['explained'])} | {_totals(by_result['rest'])} |"
         )
     pinned = {
         ccnl: [a for a in AXES if row.covered(a, "provider output")]

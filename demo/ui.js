@@ -278,6 +278,8 @@ function fillForm(p) {
   document.getElementById("chk-ivs").checked = Boolean(p.first_enrolled_after_1995);
   _combos["sel-regione"].set(p.regione || "");
   _combos["sel-comune"].set(p.comune || "");
+  refreshWorkProvince(p.ccnl);
+  document.getElementById("sel-work-province").value = p.work_province || "";
   updateApprentice(p.track || "");
   document.getElementById("calc-btn").disabled = false;
 }
@@ -358,6 +360,7 @@ function readForm() {
     first_enrolled_after_1995: document.getElementById("chk-ivs").checked,
     regione: document.getElementById("sel-regione").value,
     comune: document.getElementById("sel-comune").value,
+    work_province: document.getElementById("sel-work-province").value,
   };
 }
 
@@ -501,6 +504,7 @@ function renderReliability(r) {
     }
   }
   if (!r.withholding_agent) topics.delete("other_income");
+  if (r.territorial_notice) topics.add("work_province");
   const list = document.getElementById("reliability-omissions");
   list.innerHTML = topics.size
     ? `<li class="omissions-title">${esc(t("reliability.omissions"))}</li>` +
@@ -790,6 +794,41 @@ function initCompare() {
 // Same symbols as the documentation catalogue.
 const TIER_SYMBOL = { production: "🏭", reviewed: "👁", exploratory: "🧪" };
 
+// Region of each comune in the year of the demo: the domicilio fiscale is
+// one place, so a comune proposes its region and a region drops a comune
+// outside it.
+const _comuneRegion = {};
+let _provinces = [];
+
+function syncRegionToComune() {
+  const region = _comuneRegion[document.getElementById("sel-comune").value];
+  if (region) _combos["sel-regione"].set(region);
+}
+
+function dropComuneOutsideRegion() {
+  const comune = document.getElementById("sel-comune").value;
+  const region = document.getElementById("sel-regione").value;
+  if (comune && region && _comuneRegion[comune] && _comuneRegion[comune] !== region) {
+    _combos["sel-comune"].set("");
+  }
+}
+
+// The province of work matters for a CCNL with provincial tables: the form
+// asks it and names the provinces the bundled tables cover.
+function refreshWorkProvince(ccnlId) {
+  const box = document.getElementById("div-work-province");
+  const sel = document.getElementById("sel-work-province");
+  const territory = ccnlId ? py("load_ccnl_territory", ccnlId) : { family: null };
+  box.hidden = !territory.family;
+  if (!territory.family) { sel.value = ""; return; }
+  const current = sel.value;
+  sel.innerHTML = `<option value="">${esc(t("form.work_province.unknown"))}</option>` +
+    _provinces.map(p => `<option value="${esc(p.code)}">${esc(p.name)}</option>`).join("");
+  sel.value = _provinces.some(p => p.code === current) ? current : "";
+  document.getElementById("work-province-hint").textContent =
+    t("form.work_province.hint", { provinces: territory.provinces.map(p => p.slice(3)).join(", ") });
+}
+
 function populate(selectId, items, label) {
   const sel = document.getElementById(selectId);
   sel.innerHTML = `<option value=""></option>`;
@@ -809,8 +848,11 @@ function wireForm() {
   document.getElementById("inp-parttime-pct").addEventListener("change", e => setPartTime(e.target.value));
   document.getElementById("sel-ccnl").addEventListener("change", () => {
     refreshLevels(document.getElementById("sel-level"), selectedCcnl());
+    refreshWorkProvince(selectedCcnl());
     updateApprentice("");
   });
+  document.getElementById("sel-comune").addEventListener("change", syncRegionToComune);
+  document.getElementById("sel-regione").addEventListener("change", dropComuneOutsideRegion);
   document.getElementById("sel-level").addEventListener("change", e => {
     document.getElementById("calc-btn").disabled = !e.target.value;
     updateApprentice("");
@@ -861,7 +903,10 @@ async function main() {
     _pyodide = pyodide;
     populate("sel-ccnl", py("list_ccnls"), c => `${c.name} ${TIER_SYMBOL[c.readiness] ?? ""}`.trim());
     populate("sel-regione", py("list_regioni"), r => r.name);
-    populate("sel-comune", py("list_comuni"), c => `${c.name} (${c.code})`);
+    const comuni = py("list_comuni");
+    for (const c of comuni) _comuneRegion[c.code] = c.region;
+    populate("sel-comune", comuni, c => `${c.name} (${c.code})`);
+    _provinces = py("list_provinces");
     wireForm();
     initCompare();
     renderExamples();

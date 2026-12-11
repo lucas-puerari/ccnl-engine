@@ -8,7 +8,7 @@
   "provenance": {
     "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
     "obtained_on": "2026-12-11",
-    "independence": "Independent software with its own CCNL, INPS and tax tables, not derived from ccnl-engine or its bundle. Settings chosen to match the inputs: INPS employer rate 29.06% for industry up to 50 employees (its newer 38.55% row adds the employee share by mistake), annual presumed income for the work deduction. It computes no INAIL premium per payslip and has no mètaSalute, so employer_contributions and employer_cost stay pending.",
+    "independence": "Independent software with its own CCNL, INPS and tax tables, not derived from ccnl-engine or its bundle. Settings chosen to match the inputs: INPS employer rate 29.06% for industry up to 50 employees (its newer 38.55% row adds the employee share by mistake), annual presumed income for the work deduction. It computes no INAIL premium per payslip and has no m\u00e8taSalute, so employer_contributions and employer_cost stay pending.",
     "anonymisation": "Synthetic worker and employer: no personal data.",
     "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
   },
@@ -75,11 +75,11 @@
     {
       "output": "employer_contributions",
       "value": "648.92",
-      "perimeter": "INPS (627.12), mètaSalute solidarity (1.30) and illustrative INAIL premium (20.50) due by the employer for the run",
+      "perimeter": "INPS (627.12), m\u00e8taSalute solidarity (1.30) and illustrative INAIL premium (20.50) due by the employer for the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "pending",
-      "explanation": "Not computed by the provider (no INAIL premium per payslip, no mètaSalute); the value is the engine's and covers nothing."
+      "explanation": "Pending: the provider has no m\u00e8taSalute and no INAIL premium per payslip. Its INPS 627.11 matches the engine's 627.12 (627.1148 before rounding); the 21.80 left is m\u00e8taSalute solidarity 1.30 and the illustrative INAIL 20.50, uncompared."
     },
     {
       "output": "tax",
@@ -111,11 +111,11 @@
     {
       "output": "employer_cost",
       "value": "2969.26",
-      "perimeter": "Gross pay, employer INPS, mètaSalute solidarity and 13.00 fund premium, illustrative INAIL premium and TFR accrual of the run",
+      "perimeter": "Gross pay, employer INPS, m\u00e8taSalute solidarity and 13.00 fund premium, illustrative INAIL premium and TFR accrual of the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "pending",
-      "explanation": "Not computed by the provider (no INAIL premium per payslip, no mètaSalute); the value is the engine's and covers nothing."
+      "explanation": "Pending: provider 2934.46 = gross 2158.26 + INPS 627.11 + TFR 149.08 (2934.4548 before rounding); the difference of 34.80 on the total is exactly the items it does not compute: m\u00e8taSalute premium 13.00 and solidarity 1.30, illustrative INAIL 20.50."
     }
   ],
   "assumptions": {
@@ -141,7 +141,7 @@
       "march": "compared run"
     },
     "excluded_items": [
-      "INAIL premium and mètaSalute are not computed by the provider"
+      "INAIL premium and m\u00e8taSalute are not computed by the provider"
     ],
     "perimeter": {
       "base_salary": "Paga base (minimo tabellare) of the month, before any other element",
