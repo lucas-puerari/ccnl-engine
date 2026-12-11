@@ -102,6 +102,24 @@ def test_part_time_scales_the_pay(demo_app: types.ModuleType) -> None:
     assert part["monthly_gross"] == pytest.approx(full["monthly_gross"] * 0.6, abs=0.05)
 
 
+def test_part_time_keeps_decimal_hours(demo_app: types.ModuleType) -> None:
+    """75% of a 38-hour week is 28.5 hours: the pay and the summary keep it."""
+    full = _year(demo_app, **_COMMERCIO, full_time_hours=38)
+    part = _year(demo_app, **_COMMERCIO, full_time_hours=38, part_time_pct=75)
+    code = json.loads(
+        demo_app.scenario_snippet(
+            json.dumps({**_COMMERCIO, "full_time_hours": 38, "part_time_pct": 75})
+        )
+    )["code"]
+
+    assert (part["part_time_pct"], part["weekly_hours"]) == (75, "28.5")
+    assert part["monthly_gross"] == pytest.approx(
+        full["monthly_gross"] * 0.75, abs=0.05
+    )
+    assert 'weekly_hours=WeeklyHours(Decimal("28.5"))' in code
+    assert 'full_time_weekly_hours=WeeklyHours(Decimal("38"))' in code
+
+
 def test_stated_seniority_adds_increments(demo_app: types.ModuleType) -> None:
     """Months of service enter the pay and clear the missing seniority fact."""
     unknown = _year(demo_app, **_COMMERCIO)
