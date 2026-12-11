@@ -356,6 +356,27 @@
           "work_rules.travel_allowance",
           "work_rules.capability_basis"
         ]
+      },
+      {
+        "id": "2026-12-11-ai-marittimi-notice",
+        "date": "2026-12-11",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 32 notice and page 7 classification in the cached agreement cited in the bundle",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.filtcgil.it/images/Contratti/Mare/15_-_SEZIONE_PERSONALE_DI_TERRA.pdf",
+            "sha256": "747f2eb3af9ec92581cd21f2dfe746554ef4336495cc1738d23579c284088cc3"
+          }
+        ],
+        "findings": [
+          "Three inclusive service brackets apply to both causes; VIIQ is a 7th-level quadro. Article 32 starts at midmonth or month end and only states that notice counts toward TFR seniority."
+        ]
       }
     ]
   },
@@ -2794,11 +2815,154 @@
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mare/15_-_SEZIONE_PERSONALE_DI_TERRA.pdf",
     "verification_status": "verified",
-    "source_hash": "44e8812bae5f5aae0efad861a48ff5e0e37421420a551d2244c3b532ac24d530",
+    "source_hash": "e9c3eae39d47fa5de53939b3b2a77409c5130dc907aa2bea1722ce475077743e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
   "work_rules": {
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "VI",
+            "VII",
+            "VIIQ"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 2
+        },
+        {
+          "levels": [
+            "VI",
+            "VII",
+            "VIIQ"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 3
+        },
+        {
+          "levels": [
+            "VI",
+            "VII",
+            "VIIQ"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 4
+        },
+        {
+          "levels": [
+            "IV",
+            "V"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "IV",
+            "V"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 2
+        },
+        {
+          "levels": [
+            "IV",
+            "V"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 3
+        },
+        {
+          "levels": [
+            "I",
+            "II",
+            "III"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1
+        },
+        {
+          "levels": [
+            "I",
+            "II",
+            "III"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "I",
+            "II",
+            "III"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2
+        }
+      ],
+      "starts": "first_or_sixteenth",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "filtcgil-it-images-contratti-mare-15_-_sezione_personale_di_terra-pdf",
+            "title": "CCNL personale di terra delle imprese di navigazione, section 15",
+            "kind": "associazione",
+            "url": "https://www.filtcgil.it/images/Contratti/Mare/15_-_SEZIONE_PERSONALE_DI_TERRA.pdf",
+            "sha256": "747f2eb3af9ec92581cd21f2dfe746554ef4336495cc1738d23579c284088cc3"
+          },
+          "page": "26-27",
+          "section": "Art. 32 - Preavviso di licenziamento o di dimissioni",
+          "quote": "a) per i lavoratori che, avendo compiuto il periodo di prova, non hanno superato i cinque anni di servizio: - mesi due per i lavoratori del 6° e 7° livello; - mesi uno e mezzo per i lavoratori del 4° e 5° livello; - mesi uno per i lavoratori degli altri livelli; b) per i lavoratori che hanno superato i cinque anni di servizio e non i dieci: - mesi tre per i lavoratori del 6° e 7° livello; - mesi due per i lavoratori del 4° e 5° livello; - mesi uno e mezzo per i lavoratori degli altri livelli: c) per i lavoratori che hanno superato i dieci anni di servizio: - mesi quattro per i lavoratori del 6° e 7° livello; - mesi tre per i lavoratori del 4° e 5° livello; - mesi due per i lavoratori degli altri livelli. [...] I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [...] Il periodo di preavviso, anche se sostituito dalla corrispondente indennità, sarà computato nell'anzianità agli effetti del trattamento di fine rapporto."
+        },
+        "transformation": "The first two service ceilings include 60 and 120 months. VI and VII are 6th and 7th; VIIQ is the repository's 7th-level quadro code (the classification calls quadri 7th level). IV/V are 4th/5th and I/II/III the other levels. One and a half months means one month and 15 days. The same schedule applies to dismissal and resignation; the period counts towards TFR seniority, but the article does not explicitly include the indemnity in the TFR pay base.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-11T20:55:48Z",
+          "verified_at": "2026-12-11T20:55:48Z",
+          "verified_by": "claude-opus-5-5",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-ai-marittimi-notice"
+        }
+      }
+    },
     "time_supplements": {
       "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
