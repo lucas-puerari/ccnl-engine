@@ -13,6 +13,10 @@ if TYPE_CHECKING:
 
 
 APPRENTICE_DEFAULTS: Mapping[str, FieldDefault] = {
+    "Apprentice.months_as_of": absence_is_fact(
+        "a run counts months_elapsed as stated; a year plan dates it at its "
+        "first month and advances it run by run"
+    ),
     "Apprentice.levels_below": absence_is_fact(
         "read only by an apprenticeship track the hiring contract states "
         "(Gomma Plastica art. 2 c. 8): there, unstated, the run is rejected"

@@ -316,7 +316,7 @@ class TestEmploymentPeriodRuns:
         )
         march = result.period_results[0]
         partial = (
-            BlockerCode.CALCULATION_ISSUE,
+            BlockerCode.MISSING_RULE,
             "base_salary",
             "partial_month_rule_missing",
         )

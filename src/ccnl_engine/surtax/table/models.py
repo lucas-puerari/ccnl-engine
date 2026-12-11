@@ -108,6 +108,22 @@ class RegionalDeduction(BaseModel):
         return self
 
 
+class DisabilityRate(BaseModel):
+    """A reduced regional rate for a taxpayer with a disability.
+
+    Veneto, L.R. 19/2005 art. 1 c. 5: 0.9% on the whole income up to
+    50,000 euro for a taxpayer with a disability (or with a disabled
+    dependent, whose conditions the engine does not verify).
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    rate: Decimal = Field(ge=0, le=1)
+    """Rate on the whole taxable income."""
+    up_to: Decimal = Field(gt=0)
+    """Highest taxable income the rate applies to."""
+
+
 class RegionaleEntry(BaseModel):
     """Addizionale regionale IRPEF for one region/autonomous province.
 
@@ -138,6 +154,8 @@ class RegionaleEntry(BaseModel):
     """Income-only detrazioni, subtracted from the surtax and floored at zero."""
     dependent_provisions: str | None = None
     """Provisions for dependents or disability that the engine does not apply."""
+    disability_rate: DisabilityRate | None = None
+    """Reduced rate on the whole income of a taxpayer with a disability."""
     notes: str = ""
     """Free-form note (e.g. reference to the regional law)."""
     provenance: RuleProvenance | None = None
