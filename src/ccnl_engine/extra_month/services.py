@@ -16,6 +16,7 @@ from ccnl_engine.calendar.services import standard_calendar
 from ccnl_engine.compensation.fixed_term.rules import covers
 from ccnl_engine.compensation.hourly.inclusive import all_inclusive
 from ccnl_engine.errors import OutOfScopeError
+from ccnl_engine.extra_month.balance.models import window_days, with_window_balance
 from ccnl_engine.extra_month.models import ExtraMonthAccrual
 from ccnl_engine.extra_month.qualification.services import worker_accrual_rule
 from ccnl_engine.extra_month.schedule.models import (
@@ -63,12 +64,19 @@ def run_accrual(
         Decimal(1),
     )
     schedule = run_schedule(kind, run.month, max_fraction)
-    return ExtraMonthAccrual.of(
-        schedule,
-        run.year,
-        request.employment_period,
-        rule=worker_accrual_rule(ccnl, request.level_code, request.category),
-        pattern=request.work_pattern,
+    windows = request.opening_state.accrual.extra_month_windows
+    stated, unstated = window_days(windows)
+    return with_window_balance(
+        ExtraMonthAccrual.of(
+            schedule,
+            run.year,
+            request.employment_period,
+            non_accruing_days=stated,
+            rule=worker_accrual_rule(ccnl, request.level_code, request.category),
+            unknown_days=unstated,
+            pattern=request.work_pattern,
+        ),
+        windows,
     )
 
 
