@@ -43,6 +43,7 @@ from ccnl_engine.pay_item.services import (
     _require_resolution,
     _treatment_from_resolution,
 )
+from ccnl_engine.sickness.carenza_adjustment import carenza_adjustment
 from ccnl_engine.sickness.day.rules import SickDayKind
 from ccnl_engine.sickness.holiday.rules import legacy_section_issue
 from ccnl_engine.sickness.issue.handlers import (
@@ -234,6 +235,26 @@ def _handle_sickness_episode(
     if pay is None:
         return effect
     effect.items, effect.intents, deltas = _postings(pay, ctx)
+    adjustment = carenza_adjustment(event, terms)
+    if adjustment is not None:
+        amount, units, decision = adjustment
+        item_id = f"{ctx.evt_id}_crnz_extension"
+        item, account, kind = _item(item_id, amount, units, False, ctx)
+        resolution = _require_resolution(ctx.resolver, "sickness_item", ctx.context)
+        effect.items.append(item)
+        effect.intents.append(
+            PostingIntent(
+                entry_id=f"cash_{item_id}",
+                source_item_id=item_id,
+                pay_item_kind=kind,
+                account=account,
+                amount=amount,
+                policy_decision_id=resolution.policy_id,
+            )
+        )
+        extra = _treatment_deltas(_treatment_from_resolution(resolution), amount)
+        deltas = (deltas[0] + extra[0], deltas[1] + extra[1], deltas[2] + extra[2])
+        effect.decisions.append(decision)
     effect.sick_units = pay.units_of(SickDayKind.INDEMNIFIED) + pay.units_of(
         SickDayKind.CARENZA
     )
