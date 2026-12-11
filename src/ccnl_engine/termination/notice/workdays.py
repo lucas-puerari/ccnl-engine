@@ -15,6 +15,7 @@ from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.termination.notice.absences import suspended
 from ccnl_engine.termination.notice.models import NoticeStart
 from ccnl_engine.termination.notice.rules import (
     NoticePeriod,
@@ -40,16 +41,18 @@ def period_of(
     starts: NoticeStart,
     week_days: int | None,
     holidays: NationalHolidays | None,
+    absences: tuple[tuple[date, date], ...] = (),
 ) -> NoticePeriod:
     """Return the notice of ``band`` on an act received on ``received_on``.
 
     Returns:
         :func:`~ccnl_engine.termination.notice.rules.notice_period` for a
         band in calendar time; for one in working days, the period from its
-        first day to the day that completes them.
+        first day to the day that completes them; either moved past the
+        ``absences`` that suspend it (:func:`.absences.suspended`).
     """
     if not band.working_days:
-        return notice_period(band, received_on, starts)
+        return suspended(notice_period(band, received_on, starts), absences)
     if starts is NoticeStart.FIRST_OR_SIXTEENTH:
         first = _first_or_sixteenth(received_on)
     elif starts is NoticeStart.SAME_DAY:
@@ -64,7 +67,7 @@ def period_of(
             holidays is not None and holidays.is_holiday(day)
         ):
             counted += 1
-    return NoticePeriod(first, day, band)
+    return suspended(NoticePeriod(first, day, band), absences)
 
 
 def band_months(band: NoticeBand, period: NoticePeriod) -> Decimal:
@@ -78,5 +81,5 @@ def band_months(band: NoticeBand, period: NoticePeriod) -> Decimal:
     if band.indemnity_months is not None:
         return band.indemnity_months
     if band.working_days:
-        return Decimal(period.days) / _MONTH_DAYS
+        return Decimal(period.counted) / _MONTH_DAYS
     return Decimal(band.months) + Decimal(band.days) / _MONTH_DAYS
