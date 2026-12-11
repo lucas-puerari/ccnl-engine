@@ -29,6 +29,7 @@ from ccnl_engine.absence.insured.maternity_holiday import MaternityHoliday
 from ccnl_engine.absence.insured.maternity_rules import MaternityRules
 from ccnl_engine.absence.insured.parental.models import ParentalRates
 from ccnl_engine.absence.insured.parental.top_up import ParentalTopUp
+from ccnl_engine.absence.insured.paternity.models import PaternityRules
 from ccnl_engine.provenance.ruleset.models import RulesetIdentity
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.sickness.holiday.models import SicknessHoliday
@@ -296,3 +297,4 @@ class InsuredAbsenceRules(BaseModel):
     maternity: MaternityRules | None = None
     injury: InjuryRules | None = None
     parental: ParentalTopUp | None = None
+    paternity: PaternityRules | None = None

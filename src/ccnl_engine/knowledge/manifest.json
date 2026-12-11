@@ -286,7 +286,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/aziende-termali-federterme",
       "ruleset_version": "2024.1",
-      "source_hash": "7ada6184733f690b3b6ddfce6281d37fb22172707525e1d427cc01c0d5b2de47",
+      "source_hash": "d8f5bae83163f695d35b536ad5d2933e901e7cb7ee7bcd62144c17a2bf691d8e",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/aziende-termali-federterme.json.gz"
@@ -2108,7 +2108,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tessile-pmi-uniontessile",
       "ruleset_version": "2026.2",
-      "source_hash": "214cf6473961b9664eb6e2ad335f8e6cd645b2752e858bb6b05e284c3f6b2f34",
+      "source_hash": "8ec54ab13bd90d5f8d1f02f7bcb6ee87af3a4acd568f05f249de66365437cb15",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/tessile-pmi-uniontessile.json.gz"
@@ -6029,8 +6029,8 @@
       "valid_from": "1980-01-01",
       "valid_to": null,
       "ruleset_id": "inps/sick-pay-rates",
-      "ruleset_version": "1.1",
-      "source_hash": "87ff95e3767ec5c768587d39c2c09126fd0d9882de6f3477acfa64161cffd491",
+      "ruleset_version": "1.2",
+      "source_hash": "4a95fe9e30d73589b86636a209052750ff0a1c84248a10260ed260d851950861",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "sickness/indemnity/rates.json.gz",
