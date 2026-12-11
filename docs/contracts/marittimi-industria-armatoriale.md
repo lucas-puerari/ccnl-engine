@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-07-11 |
-| **Last review** | 2026-11-29 |
+| **Last review** | 2026-12-11 |
 | **Latest salary tranche** | 2026-07-01 |
 
 ## Review history
@@ -72,6 +72,7 @@ lavoratore non apprendista avente inquadramento corrispondente a quello al cui c
 è finalizzato il contratto: |
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:sunday], bands[1:holiday_compensatory_rest], none.shift_work.<br>Left out: travel: kind bands applied by hand; none.night_work: skipped; none.rest_day: skipped. |
 | 2026-11-29 | claude-opus-5-5 (ai) | Arts. 10, 12, 13, 24 and 33 of the Sezione 15 Personale di Terra of 11 July 2024 (PDF pp. 11-13, 19, 27), text layer. | corrected | Art. 10 c. 7: holiday overtime 50% and night holiday overtime 60%, not 65% and 75% (unsourced); Saturday daytime overtime 35% was missing.<br>Art. 12: holidays on a Sunday, or Saturday on a five-day week, owe a 26th of minimo, superminimo, scatti and indennità di funzione; recorded as work_rules.sunday_holidays.<br>Art. 24 c. 4: 15.00 a day for a trasferta over 4 hours, out of the TFR base (art. 33); recorded as work_rules.travel_allowance.<br>Art. 10: no premium for ordinary night hours; night_work none_in_ccnl. |
+| 2026-12-11 | claude-opus-5-5 (ai) | Art. 32 notice and page 7 classification in the cached agreement cited in the bundle | confirmed | Three inclusive service brackets apply to both causes; VIIQ is a 7th-level quadro. Article 32 starts at midmonth or month end and only states that notice counts toward TFR seniority. |
 
 ## Salary table
 

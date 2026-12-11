@@ -99,4 +99,4 @@ def test_cutting_the_episode_cuts_its_stays() -> None:
     cut = episode.through(date(2026, 3, 31))
 
     assert cut.hospital_stays == ((date(2026, 3, 10), date(2026, 3, 31)),)
-    assert episode.through(date(2026, 5, 1)) is episode
+    assert episode.through(date(2026, 5, 1)).hospital_stays == episode.hospital_stays

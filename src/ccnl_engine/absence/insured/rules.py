@@ -17,7 +17,8 @@ base; the TFR base keeps them, art. 2120 c. 3 c.c.).  What is paid back:
 A top-up on the net pay grosses the insurer share, free of contributions,
 up by the worker's INPS rate before the employer tops it up, as a sick day
 on a net basis is.  The pay of the month before is the monthly pay of the
-run (its variable pay is not known).
+run; a CCNL whose maternity top-up counts some variable pay adds the
+monthly amounts of those kinds the leave states (``MaternityVariablePay``).
 """
 
 from __future__ import annotations
@@ -28,19 +29,15 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.injury_integration import (
-    holiday_extra,
-    integration_target,
-)
 from ccnl_engine.absence.insured.maternity_base import maternity_daily_base
 from ccnl_engine.absence.insured.maternity_holiday import holiday_top_up
+from ccnl_engine.absence.insured.maternity_variable import variable_target
 from ccnl_engine.compensation.proration.rules import payable_days
 from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
+    from ccnl_engine.absence.insured.inputs import MaternityVariablePay
     from ccnl_engine.absence.insured.models import (
-        InjuryRates,
-        InjuryRules,
         MaternityRates,
         MaternityRules,
     )
@@ -50,7 +47,6 @@ if TYPE_CHECKING:
 __all__ = [
     "InsuredPay",
     "MonthPay",
-    "injury_pay",
     "maternity_daily_base",
     "maternity_pay",
 ]
@@ -152,6 +148,7 @@ def maternity_pay(
     rules: MaternityRules | None,
     rmgg: Decimal | None = None,
     holidays: frozenset[date] = frozenset(),
+    variable_pay: tuple[MaternityVariablePay, ...] = (),
 ) -> InsuredPay:
     """Return the deduction, the INPS indemnity and the top-up of the month.
 
@@ -165,6 +162,7 @@ def maternity_pay(
         rmgg: Daily base of the month before the leave (art. 23 D.Lgs.
             151/2001); ``None`` takes the monthly pay of the run instead.
         holidays: National holidays of the leave month.
+        variable_pay: Normally earned monthly variable amounts by kind.
 
     Returns:
         The amounts, each rounded to the cent.
@@ -172,6 +170,7 @@ def maternity_pay(
     units, deduction = pay.deducted(first, last)
     days = _days(first, last)
     monthly = pay.monthly
+    variable = variable_target(variable_pay, rules, units, pay.quota.divisor)
     divisor = Decimal(rates.daily_divisor)
     if rmgg is None:
         daily = monthly / divisor + monthly * pay.extra_months / (_MONTHS * divisor)
@@ -191,7 +190,7 @@ def maternity_pay(
         covered = _days(first, min(last, end))
         if covered:
             share = Decimal(covered) / Decimal(days)
-            target = rules.integration_rate * deduction * share
+            target = rules.integration_rate * (deduction + variable) * share
             insurer = pay.grossed(indemnity * share, net_basis=rules.net_basis)
             integration = money(max(target - insurer, _ZERO))
         if (
@@ -202,7 +201,7 @@ def maternity_pay(
             next_days = _days(max(first, end + timedelta(days=1)), min(last, next_end))
             if next_days:
                 share = Decimal(next_days) / Decimal(days)
-                target = rules.next_integration_rate * deduction * share
+                target = rules.next_integration_rate * (deduction + variable) * share
                 insurer = pay.grossed(indemnity * share, net_basis=rules.net_basis)
                 integration += money(max(target - insurer, _ZERO))
     if rules is not None and rules.holiday is not None and days:
@@ -219,81 +218,3 @@ def maternity_pay(
             sundays=rules.holiday.includes_sundays,
         )
     return InsuredPay(units, deduction, indemnity, days, integration)
-
-
-def injury_pay(
-    first: date,
-    last: date,
-    injury_on: date,
-    pay: MonthPay,
-    hourly_divisor: Decimal,
-    weekly_hours: Decimal,
-    rates: InjuryRates,
-    rules: InjuryRules | None,
-    holidays: frozenset[date] = frozenset(),
-) -> InsuredPay:
-    """Return the deduction, the waiting period, the INAIL share and the top-up.
-
-    Args:
-        first: First day of the inability in the month (the injury day
-            when it falls in it).
-        last: Last day of the inability in the month.
-        injury_on: Day of the injury.
-        pay: The pay of the month.
-        hourly_divisor: CCNL monthly hours, for the hourly earnings.
-        weekly_hours: Normal weekly hours, for the daily base.
-        rates: The statutory measures.
-        rules: The CCNL treatment, ``None`` for the statutory one.
-        holidays: Covered national weekday holidays of the injury episode.
-
-    Returns:
-        The amounts, each rounded to the cent.
-    """
-    after = max(first, injury_on + timedelta(days=1))
-    units, deduction = pay.deducted(after, last)
-    waiting_end = injury_on + timedelta(days=rates.carenza_days)
-    carenza_units, carenza_pay = pay.deducted(after, min(last, waiting_end))
-    carenza_rate = rates.carenza_rate
-    if rules is not None and rules.carenza_rate is not None:
-        carenza_rate = max(rules.carenza_rate, carenza_rate)
-    carenza = money(carenza_rate * carenza_pay)
-    indemnified_from = max(after, waiting_end + timedelta(days=1))
-    daily = pay.monthly / hourly_divisor * weekly_hours / Decimal(rates.weekly_days)
-    indemnity = _ZERO
-    insured = rules is None or rules.inail_indemnity
-    day = indemnified_from
-    while insured and day <= last:
-        indemnity += rates.rate_on((day - injury_on).days) * daily
-        day += timedelta(days=1)
-    indemnity = money(indemnity)
-    days = _days(indemnified_from, last)
-    integration = _ZERO
-    if rules is not None and days:
-        target = integration_target(
-            rules, pay, injury_on, indemnified_from, last, deduction - carenza_pay
-        )
-        if target is not None:
-            insurer = pay.grossed(indemnity, net_basis=rules.net_basis)
-            integration = money(max(target - insurer, _ZERO))
-    if rules is not None and rules.holiday is not None:
-        integration += holiday_extra(
-            rules,
-            rates,
-            pay,
-            injury_on,
-            first,
-            last,
-            waiting_end,
-            daily,
-            holidays,
-            rules.holiday,
-        )
-    return InsuredPay(
-        units,
-        deduction,
-        indemnity,
-        days,
-        integration,
-        carenza,
-        carenza_units,
-    )
