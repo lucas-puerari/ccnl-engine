@@ -49,6 +49,7 @@ jobs:
           cp docs/examples/compare-case/*.json docs/_build/demo/case/
           cp demo/app.py       docs/_build/demo/app.py
           cp demo/style.css    docs/_build/demo/style.css
+          cp demo/validation.json docs/_build/demo/validation.json
           sed -e "s/WHEEL_VERSION/${WHEEL_VERSION}/g" -e "s/WHEEL_BUILD/${WHEEL_BUILD}/g" demo/ui.js > docs/_build/demo/ui.js
           cp demo/release/packages/*.whl "docs/_build/demo/wheels/${WHEEL_BUILD}/"
           cp demo/localization/*.json  docs/_build/demo/i18n/

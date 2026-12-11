@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 import pytest
 
 from scripts.documentation.validation_matrix import generate
+from scripts.documentation.validation_matrix.demo import render
 from scripts.documentation.validation_matrix.generate import (
     PAGE,
     Row,
@@ -165,10 +166,13 @@ def test_a_stale_page_fails_the_check(
     page = tmp_path / "validation-matrix.md"
     page.write_text("stale", encoding="utf-8")
     monkeypatch.setattr("scripts.documentation.validation_matrix.generate.PAGE", page)
+    demo = tmp_path / "validation.json"
+    monkeypatch.setattr("scripts.documentation.validation_matrix.generate.DEMO", demo)
 
     assert main(["--check"]) == 1
     assert main([]) == 0
     assert page.read_text(encoding="utf-8") == build_page(matrix())
+    assert demo.read_text(encoding="utf-8") == render(matrix())
     assert PAGE.name == page.name
 
 
