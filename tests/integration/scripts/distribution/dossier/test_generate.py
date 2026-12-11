@@ -57,7 +57,7 @@ def test_the_dossier_gathers_every_section() -> None:
     assert coverage["metalmeccanico-federmeccanica"]["base_salary"] == (
         "provider output"
     )
-    assert coverage["metalmeccanico-federmeccanica"]["net"] == "hand oracle"
+    assert coverage["metalmeccanico-federmeccanica"]["employer_cost"] == ("hand oracle")
     assert dossier["sign_off"]["human_signed_off"] == []
     assert dossier["gold_cases"]["verified_reference_cases"]
     page = render(dossier)

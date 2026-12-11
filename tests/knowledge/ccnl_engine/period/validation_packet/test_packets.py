@@ -5,7 +5,8 @@ and Pubblici esercizi) has a
 packet for each scenario of the minimum set of the validation review, ready
 to hand to a payroll provider.  Until a provider
 computes them they are ``engine_provisional``: valid, covering nothing,
-and pinned to what the engine computes today.
+and pinned to what the engine computes today.  A packet a provider has
+computed covers the totals it matched.
 """
 
 from __future__ import annotations
@@ -56,11 +57,29 @@ def test_every_production_ccnl_has_a_packet_for_every_scenario() -> None:
     assert all(p["inputs"]["scenario"] in k for k, p in _PACKETS.items())
 
 
-def test_the_packets_are_valid_and_cover_nothing_yet() -> None:
-    """A provisional packet passes the schema and lends no independence."""
+_PROVIDED = {
+    "metalmeccanico-federmeccanica_ordinary_month": (
+        "base_salary",
+        "employee_contributions",
+        "gross",
+        "net",
+        "tax",
+        "tfr",
+    ),
+}
+
+
+def test_the_packets_are_valid_and_cover_only_provider_outputs() -> None:
+    """A provisional packet lends no independence; a provider packet its matches."""
     assert check_all(FOLDER) == []
-    assert coverage(FOLDER) == set()
-    assert {p["artifact"]["kind"] for p in _PACKETS.values()} == {"engine_provisional"}
+    assert coverage(FOLDER) == {
+        (_PACKETS[name]["inputs"]["ccnl_id"], output, "provider output")
+        for name, outputs in _PROVIDED.items()
+        for output in outputs
+    }
+    for name, packet in _PACKETS.items():
+        kind = "provider_output" if name in _PROVIDED else "engine_provisional"
+        assert packet["artifact"]["kind"] == kind, name
 
 
 def test_the_employer_cost_packets_compare_the_employer_side() -> None:

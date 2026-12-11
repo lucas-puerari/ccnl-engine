@@ -1,16 +1,16 @@
 {
-  "_description": "metalmeccanico-federmeccanica level C3, 2026: Ordinary month, full time. Input packet for a payroll provider.",
+  "_description": "metalmeccanico-federmeccanica level C3, 2026: Ordinary month, full time, compared with an independent payroll program on synthetic data.",
   "artifact": {
-    "id": "engine-provisional/metalmeccanico-federmeccanica/ordinary_month",
-    "kind": "engine_provisional",
-    "sha256": null
+    "id": "pagheopen-02.80.34/metalmeccanico-federmeccanica/c3-2026-03",
+    "kind": "provider_output",
+    "sha256": "1e398959550e0555cea3916dcfbcdeb166ea5793fe8a4248fa455084afbedc16"
   },
   "provenance": {
-    "source": "Input packet written for an independent payroll provider; the values are computed by ccnl-engine while no provider output exists.",
-    "obtained_on": "2026-10-24",
-    "independence": "None yet: the values are an output of this engine, so the packet covers no output until a provider computes the same inputs.",
+    "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
+    "obtained_on": "2026-12-11",
+    "independence": "Independent software with its own CCNL, INPS and tax tables, not derived from ccnl-engine or its bundle. Settings chosen to match the inputs: INPS employer rate 29.06% for industry up to 50 employees (its newer 38.55% row adds the employee share by mistake), annual presumed income for the work deduction. It computes no INAIL premium per payslip and has no mètaSalute, so employer_contributions and employer_cost stay pending.",
     "anonymisation": "Synthetic worker and employer: no personal data.",
-    "retention": "Kept in the repository under its licence."
+    "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
   },
   "inputs": {
     "scenario": "ordinary_month",
@@ -52,7 +52,8 @@
       "perimeter": "Paga base (minimo tabellare) of the month, before any other element",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "match",
+      "explanation": "26 days at the daily paga base 83.01"
     },
     {
       "output": "gross",
@@ -60,7 +61,7 @@
       "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "match"
     },
     {
       "output": "employee_contributions",
@@ -68,7 +69,8 @@
       "perimeter": "INPS contributions withheld from the worker in the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "match",
+      "explanation": "204.7942 before rounding"
     },
     {
       "output": "employer_contributions",
@@ -76,23 +78,26 @@
       "perimeter": "INPS (627.12), mètaSalute solidarity (1.30) and illustrative INAIL premium (20.50) due by the employer for the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "pending",
+      "explanation": "Not computed by the provider (no INAIL premium per payslip, no mètaSalute); the value is the engine's and covers nothing."
     },
     {
       "output": "tax",
-      "value": "176.39",
+      "value": "176.38",
       "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "match",
+      "explanation": "The engine truncates the art. 13 deduction ratio to four decimals (176.39); within tolerance"
     },
     {
       "output": "net",
-      "value": "1777.08",
+      "value": "1777.09",
       "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "match",
+      "explanation": "Follows from the tax"
     },
     {
       "output": "tfr",
@@ -100,7 +105,8 @@
       "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "match",
+      "explanation": "149.081 before rounding"
     },
     {
       "output": "employer_cost",
@@ -108,22 +114,66 @@
       "perimeter": "Gross pay, employer INPS, mètaSalute solidarity and 13.00 fund premium, illustrative INAIL premium and TFR accrual of the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "pending",
+      "explanation": "Not computed by the provider (no INAIL premium per payslip, no mètaSalute); the value is the engine's and covers nothing."
     }
   ],
   "assumptions": {
     "inail_rate": "Illustrative 9.5 per mille for this synthetic manufacturing employer, NOT an attested INAIL position; obtain the provider employer's actual rate before claiming external reconciliation."
   },
-  "provider_status": "pending_provider",
-  "provider": null,
+  "provider_status": "reconciled",
+  "provider": {
+    "totals": {
+      "base_salary": "2158.26",
+      "gross": "2158.26",
+      "employee_contributions": "204.79",
+      "tax": "176.38",
+      "net": "1777.09",
+      "tfr": "149.08"
+    },
+    "pending": [
+      "employer_contributions",
+      "employer_cost"
+    ],
+    "progressivi": {
+      "opening": "zero_balances_at_january",
+      "jan_feb": "January and February computed in PagheOpen with the same inputs",
+      "march": "compared run"
+    },
+    "excluded_items": [
+      "INAIL premium and mètaSalute are not computed by the provider"
+    ],
+    "perimeter": {
+      "base_salary": "Paga base (minimo tabellare) of the month, before any other element",
+      "gross": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "employee_contributions": "INPS contributions withheld from the worker in the run",
+      "tax": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "net": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tfr": "TFR accrued in the run, kept by the employer or paid to a fund"
+    },
+    "tolerances": {
+      "base_salary": "0.01",
+      "gross": "0.01",
+      "employee_contributions": "0.01",
+      "tax": "0.01",
+      "net": "0.01",
+      "tfr": "0.01"
+    },
+    "date": "2026-12-11",
+    "reason": "Same synthetic inputs computed by an independent payroll program",
+    "closure_evidence": "Six totals within 0.01; employer INPS alone 627.11 against 627.12",
+    "artifact_sha256": "1e398959550e0555cea3916dcfbcdeb166ea5793fe8a4248fa455084afbedc16",
+    "provider_version": "PagheOpen 02.80.34"
+  },
   "review": {
     "reviewer": "claude-opus-5-5",
-    "date": "2026-10-24",
+    "date": "2026-12-11",
     "owner": "maintainer",
-    "review_by": "2027-04-24"
+    "review_by": "2027-06-11"
   },
   "versions": {
     "engine": "0.6.0",
-    "bundle": "bundled"
+    "bundle": "bundled",
+    "provider": "PagheOpen 02.80.34"
   }
 }

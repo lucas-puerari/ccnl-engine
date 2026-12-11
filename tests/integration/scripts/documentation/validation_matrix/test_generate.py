@@ -47,16 +47,16 @@ def test_the_independence_of_each_kind_of_evidence_is_kept_apart() -> None:
 
 
 def test_an_output_keeps_the_independence_of_its_own_evidence() -> None:
-    """A provider output on the base salary lends nothing to the net.
+    """A provider output on the net lends nothing to the employer cost.
 
-    Metalmeccanico holds a provider output on the base salary and hand
-    oracles on every total: only the base salary is independently covered.
+    Metalmeccanico holds provider outputs on six totals and hand oracles on
+    every total: the employer cost is not independently covered.
     """
     metal = matrix()["metalmeccanico-federmeccanica"]
 
     assert metal.covered("base_salary", "provider output")
-    assert metal.covered("net", "hand oracle")
-    assert not metal.covered("net", "provider output")
+    assert metal.covered("employer_cost", "hand oracle")
+    assert not metal.covered("employer_cost", "provider output")
 
 
 def test_the_page_shows_the_strongest_independence_of_each_output() -> None:
