@@ -288,7 +288,7 @@ Each simplification below is a model limitation of the registry. An open limitat
 
 ??? note "Coverage notes"
     Ordinary INPS-recognised sickness uses 30-day approximations for contractual months. Requested post-comporto unpaid leave of up to four months (eight in listed severe cases) is not modelled; employment protection cannot be extended separately from pay in the sickness schema.
-
+    
     SALARY MODEL: split. base_salary = retribuzione tabellare; fixed_allowances per level: CONTINGENZA (frozen) + EDR (10.33, frozen since Protocollo 1992) + EDR_RINNOVO (new EDR from 2025-07-01, per level, 14 mensilita) + INDENNITA_FUNZIONE (Q1=67.00, Q2=51.00 only).
     
     SALARY TABLE: 2024-2026 contract signed 23/05/2025, validity 01/01/2024-31/12/2026. Two salary tranches: T1 from 01/07/2025 (+60 EUR at C2, riparametrate), T2 from 01/08/2026 (+100 EUR at C2, riparametrate). New EDR (EDR_RINNOVO) introduced from 01/07/2025: 40.00 EUR at C2, riparametrate per level, paid for 14 mensilita.
