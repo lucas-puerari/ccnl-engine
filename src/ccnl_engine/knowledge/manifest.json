@@ -592,7 +592,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/cooperative-consorzi-agricoli",
       "ruleset_version": "2026.2",
-      "source_hash": "fedd5422134ca7fbfe961e293fc906fe8da8be19cabf9d4aa7fc66db8466189f",
+      "source_hash": "9f3cb0fa30b130cb60b387e0b9b4afa887a4db7e8e5623d8a99f95c92dd3dc1c",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/cooperative-consorzi-agricoli.json.gz"
@@ -1428,7 +1428,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/marittimi-industria-armatoriale",
       "ruleset_version": "2026.2",
-      "source_hash": "44e8812bae5f5aae0efad861a48ff5e0e37421420a551d2244c3b532ac24d530",
+      "source_hash": "e9c3eae39d47fa5de53939b3b2a77409c5130dc907aa2bea1722ce475077743e",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/marittimi-industria-armatoriale.json.gz"
@@ -1700,7 +1700,7 @@
       "valid_to": "2026-12-31",
       "ruleset_id": "ccnl/panificazione-assipan",
       "ruleset_version": "2026.2",
-      "source_hash": "ff6e267ba6a5c5c2095f55dba4f1634ad87b085d0331d5b2481eab50d33844a5",
+      "source_hash": "58345dc11239856764310bead6fc3994a5582a7fdbd8869e4fcfd2cfec843444",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/panificazione-assipan.json.gz"
@@ -1904,7 +1904,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/sanita-privata-aiop-aris",
       "ruleset_version": "2026.2",
-      "source_hash": "0c59e623aa8db916a0abf896b524215488c7d079570d87215f10a81711a4124e",
+      "source_hash": "caff2d261895c4f45227ae069d6aa3ac16ad03851bdd194f5d4a60afbdee7d60",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/sanita-privata-aiop-aris.json.gz"
