@@ -9,8 +9,13 @@ import pytest
 
 from ccnl_engine.balance.competence.models import EmploymentAccrualState
 from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.extra_month.balance.models import ExtraMonthWindow, window_days
+from ccnl_engine.extra_month.balance.models import (
+    ExtraMonthWindow,
+    window_days,
+    windows_known_from,
+)
 from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
+from ccnl_engine.run.models import PayrollRunId, RunKind
 
 _DEC = date(2026, 12, 31)
 
@@ -97,3 +102,16 @@ def test_window_days_unites_the_windows() -> None:
         frozenset({date(2026, 9, 1)}),
     )
     assert window_days(()) == (frozenset(), frozenset())
+
+
+def test_windows_are_known_from_the_month_after_the_last_run() -> None:
+    """June closed: July; December closed: January; nothing closed: always."""
+    june = (
+        PayrollRunId(2026, 1, RunKind.REGULAR),
+        PayrollRunId(2026, 6, RunKind.REGULAR),
+    )
+    assert windows_known_from(june) == date(2026, 7, 1)
+    assert windows_known_from((PayrollRunId(2026, 12, RunKind.REGULAR),)) == date(
+        2027, 1, 1
+    )
+    assert windows_known_from(()) is None

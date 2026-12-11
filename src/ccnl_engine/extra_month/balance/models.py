@@ -24,8 +24,9 @@ from ccnl_engine.validators import require_date
 
 if TYPE_CHECKING:
     from ccnl_engine.balance.competence.models import EmploymentAccrualState
+    from ccnl_engine.run.models import PayrollRunId
 
-__all__ = ["ExtraMonthWindow", "checked_windows", "window_days"]
+__all__ = ["ExtraMonthWindow", "checked_windows", "window_days", "windows_known_from"]
 
 _FEATURE = "accrual_state"
 _ZERO = Decimal(0)
@@ -129,3 +130,19 @@ def window_days(
         non_accruing.update(window.non_accruing_days)
         unknown.update(window.unknown_days)
     return frozenset(non_accruing), frozenset(unknown)
+
+
+def windows_known_from(runs: tuple[PayrollRunId, ...]) -> date | None:
+    """Return the first day the windows of a state without them are known.
+
+    A state that closed ``runs`` without recording their windows (an import,
+    a state of an earlier schema) does not know the absences of their months.
+
+    Returns:
+        The first day of the month after the last month closed, ``None``
+        when nothing closed.
+    """
+    if not runs:
+        return None
+    year, month = max((r.year, r.month) for r in runs)
+    return date(year + 1, 1, 1) if month == 12 else date(year, month + 1, 1)
