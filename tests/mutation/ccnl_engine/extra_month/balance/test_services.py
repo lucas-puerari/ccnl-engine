@@ -14,8 +14,10 @@ from decimal import Decimal
 
 from ccnl_engine import PayrollEngine, PayrollRun
 from ccnl_engine.balance.models import PeriodState
+from ccnl_engine.extra_month.balance.models import ExtraMonthWindow
 from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
-from ccnl_engine.inputs import EmploymentPeriod
+from ccnl_engine.inputs import EmploymentPeriod, OpeningBalances
+from ccnl_engine.run.models import PayrollRunId, RunKind
 from tests.knowledge.ccnl_engine.builders_configuration import commercio_l4, period
 
 _ENGINE = PayrollEngine.bundled()
@@ -67,3 +69,71 @@ def test_the_fourteenth_run_pays_its_window() -> None:
 def test_the_termination_month_leaves_no_window() -> None:
     """Ending on 20 March, the March payslip liquidates every window."""
     assert _keys(_chain(3, ended_on=date(2026, 3, 20))) == []
+
+
+def _june_fourteenth(state: PeriodState) -> frozenset[str]:
+    employment = commercio_l4()
+    result = _ENGINE.calculate_period(
+        replace(
+            period(employment, 6, payment_date=date(2026, 7, 1)),
+            run=PayrollRun.fourteenth(2026, 6),
+            opening_state=state,
+        )
+    )
+    return frozenset(i.code for i in result.issues)
+
+
+def test_a_window_older_than_the_known_history_is_provisional() -> None:
+    """Known from April: the months to March count as accruing, said so."""
+    state = _chain(3)
+    unknown = replace(
+        state,
+        accrual=replace(
+            state.accrual,
+            extra_month_windows=(),
+            extra_month_windows_known_from=date(2026, 4, 1),
+        ),
+    )
+    assert "extra_month_history_unknown" in _june_fourteenth(unknown)
+    assert "extra_month_history_unknown" not in _june_fourteenth(state)
+
+
+def test_an_import_keeps_its_windows_as_matured_not_days() -> None:
+    """Imported windows count by their months; without them, from the month after."""
+    window = ExtraMonthWindow(
+        kind=_14,
+        payment_year=2026,
+        through=date(2026, 3, 31),
+        matured=Decimal(2),
+        liquidated=Decimal(1),
+    )
+    runs = tuple(PayrollRunId(2026, m, RunKind.REGULAR) for m in (1, 2, 3))
+    with_windows = _ENGINE.import_opening_balances(
+        OpeningBalances(
+            tax_year=2026,
+            competence_runs=runs,
+            inps_bases=(),
+            recoveries=(),
+            surtax_obligations=(),
+            extra_month_windows=(window,),
+        )
+    )
+    without = _ENGINE.import_opening_balances(
+        OpeningBalances(
+            tax_year=2026,
+            competence_runs=runs,
+            inps_bases=(),
+            recoveries=(),
+            surtax_obligations=(),
+        )
+    )
+
+    (imported,) = with_windows.accrual.extra_month_windows
+    assert (imported.days_known, imported.matured, imported.liquidated) == (
+        False,
+        Decimal(2),
+        Decimal(1),
+    )
+    assert with_windows.accrual.extra_month_windows_known_from is None
+    assert without.accrual.extra_month_windows == ()
+    assert without.accrual.extra_month_windows_known_from == date(2026, 4, 1)
