@@ -61,6 +61,10 @@
     "notes": [
       {
         "kind": "info",
+        "text": "Sickness, art. 44: On request, permanent employees hospitalised or requiring treatment for tuberculosis, or with oncological or cardiovascular illness, AIDS or vital-organ transplants, retain the job for an additional 120 days after comporto without any pay. The conditional unpaid retention extension is not modelled; no employer pay is inferred for it. The special carenza treatment for fixed-term contracts of at most four months and for life-saving treatment, hospital stays and pregnancy is not modelled. Ten months of comporto and six months of pay are approximated as 300 and 180 days respectively (30-day engine months)."
+      },
+      {
+        "kind": "info",
         "text": "Salary model: SPLIT. Paga base (minimo tabellare) is a time series with 5 tranches (Oct 2024, Jun 2025, Dec 2025, Jun 2026, Dec 2026). Contingenza and EDR are frozen fixed_allowances. Source: AziendeTermali_CCNL_2024_2027 PDF Art. 82 (minimi tabellari) and Art. 83 (contingenza). Cross-verified with filcams.cgil.it/page/aziende_termali and kitech CodiceCateg=91."
       },
       {
@@ -2848,14 +2852,71 @@
     "id": "ccnl/aziende-termali-federterme",
     "version": "2024.1",
     "effective_from": "2024-10-01",
-    "effective_until": null,
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
     "verification_status": "unverified",
-    "source_hash": "d8f5bae83163f695d35b536ad5d2933e901e7cb7ee7bcd62144c17a2bf691d8e",
+    "source_hash": "3c4827caf633e2d1f4a8c3f2981f8291ef374dde3031aad67458b848c0bb2f5c",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
+    "sickness_rules": {
+      "carenza_integration_rate": "1",
+      "full_pay_integration_rate": "1",
+      "net_basis": true,
+      "max_duration_days": 300,
+      "comporto_windows": [
+        {
+          "seniority_months_from": 0,
+          "window_months": 24,
+          "comporto_days": 300
+        }
+      ],
+      "tiers": [
+        {
+          "month_from": 7,
+          "month_until": null,
+          "integration_rate": "0"
+        }
+      ],
+      "carenza_by_event": {
+        "from_event": 3,
+        "rates": [
+          "0.66",
+          "0.50"
+        ],
+        "day_rates": [
+          "0",
+          "0",
+          "0.50"
+        ],
+        "exemptions": true
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "termali.pdf",
+            "title": "CCNL aziende termali 8 ottobre 2024",
+            "kind": "associazione",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          },
+          "page": "53-54",
+          "section": "Art. 44, points 3 II-V and 4 I-II",
+          "quote": "Cesseranno per l’Azienda gli obblighi della conservazione del posto qualora il dipendente raggiunga, in complesso, nell’arco di un biennio, anche in caso di diverse malattie, il limite massimo di 10 mesi. [...] l’azienda integrerà l’indennità corrisposta dall'INPS fino al 100% della retribuzione netta dal quarto giorno di malattia fino a sei mesi. [...] a) al 100% limitatamente ai primi due eventi di malattia; b) al 66% per il terzo evento di malattia; c) al 50% per il quarto evento di malattia [...] d) dal quinto evento di malattia in poi: 1. per il primo e secondo giorno, l’azienda non corrisponderà alcuna retribuzione e/o integrazione; 2. peril terzo giorno l'azienda corrisponderà il 50% della retribuzione netta. [...] IV. L'integrazione di cui al precedente comma I è sempre corrisposta nella misura del 100% anche per i primi tre giorni di malattia a tutte la lavoratrici e tutti i lavoratori che svolgono le c.d. ‘terapie salvavita’, nel caso di ricovero ospedaliero e per gli eventi morbosi delle lavoratrici verificatisi durante il periodo di gravidanza."
+        },
+        "transformation": "Sum illness days in a rolling 24-month window. Convert the contractual 10-month comporto to 300 days and the six-month employer integration limit to 180 days using the engine's 30-day month convention. The episode limit is also set to 300 days. Apply net-basis INPS top-up to 100% from day four, and zero employer top-up from month seven. Count calendar-year events for carenza at 100%, 100%, 66%, 50%, then 0% on waiting days one and two and 50% on waiting day three. The requested diagnosis-qualified 120-day extension is unpaid and is not represented as a payable period. Point IV (life-saving therapy, hospital stay, pregnancy) is SicknessEpisode.short_absence_exempt: such an episode is paid in full and, on the worker-favourable reading, does not raise the event count. Point III (fixed term of four months or less: letter d from the third event) is not modelled: those contracts get the ordinary event rates.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-11T20:26:27Z",
+          "verified_at": "2026-12-11T20:26:27Z",
+          "verified_by": "claude-opus-5-5",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-federterme-sickness"
+        }
+      }
+    },
     "parental_hourly": {
       "regulated": true,
       "provenance": {
@@ -4176,6 +4237,27 @@
         ],
         "findings": [
           "Read on the OCR of the scanned pages: integration to 100% of the net pay from the day after the injury, the day of the injury at full pay."
+        ]
+      },
+      {
+        "id": "2026-12-11-federterme-sickness",
+        "date": "2026-12-11",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Sickness rules, OCR verification of art. 44 on scanned PDF pages 53-54.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          }
+        ],
+        "findings": [
+          "Verified 10-month rolling comporto, six-month integration and per-event waiting-day rates on the scan."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules"
         ]
       }
     ]
