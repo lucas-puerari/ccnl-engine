@@ -22,7 +22,7 @@ from ccnl_engine.collection.validators import (
 )
 from ccnl_engine.employer.inputs import EmployerProfile
 from ccnl_engine.employment.change.inputs import EmploymentChange, timeline
-from ccnl_engine.employment.change.services import Timeline, in_force_on, terms_day
+from ccnl_engine.employment.change.services import Timeline
 from ccnl_engine.employment.inputs import Employment
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.irpef.declaration.inputs import PriorYearTaxFacts
@@ -35,6 +35,7 @@ from ccnl_engine.validators import (
     require_instances,
     require_int,
 )
+from ccnl_engine.year.competence.apprentice import employment_on
 
 __all__ = ["CompetenceYearPlan"]
 
@@ -263,9 +264,9 @@ class CompetenceYearPlan:
         """Return the employment of ``run`` paid on ``paid_on``.
 
         Returns:
-            :attr:`employment` with the changes up to :func:`terms_day`.
+            :func:`~ccnl_engine.year.competence.apprentice.employment_on`.
         """
-        return in_force_on(self._timeline, terms_day(run, paid_on))
+        return employment_on(self._timeline, run, paid_on, self.year)
 
     def facts_for(self, run: PayrollRun) -> PeriodFacts:
         """Return the facts of ``run``.

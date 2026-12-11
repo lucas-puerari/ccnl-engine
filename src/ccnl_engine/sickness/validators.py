@@ -27,6 +27,22 @@ _FEATURE = "sickness"
 _OWNER = "SicknessEpisode"
 
 
+def _validate_certificate(episode: SicknessEpisode) -> None:
+    """Validate the known certificate end against the processed days.
+
+    Raises:
+        InvalidInputError: When the date is invalid or precedes the episode end.
+    """
+    if episode.certified_until is None:
+        return
+    require_date(episode.certified_until, f"{_OWNER}.certified_until", feature=_FEATURE)
+    if episode.certified_until < episode.ended_on:
+        msg = f"{_OWNER}.certified_until must not precede ended_on"
+        raise InvalidInputError(
+            msg, field=f"{_OWNER}.certified_until", feature=_FEATURE
+        )
+
+
 def validate_episode(episode: SicknessEpisode) -> None:
     """Reject an episode whose fields are malformed or inconsistent.
 
@@ -39,6 +55,7 @@ def validate_episode(episode: SicknessEpisode) -> None:
     )
     require_date(episode.started_on, f"{_OWNER}.started_on", feature=_FEATURE)
     require_date(episode.ended_on, f"{_OWNER}.ended_on", feature=_FEATURE)
+    _validate_certificate(episode)
     require_str(
         episode.relapse_of,
         f"{_OWNER}.relapse_of",
