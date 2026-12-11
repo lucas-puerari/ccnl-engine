@@ -14,6 +14,7 @@ from decimal import Decimal
 
 from ccnl_engine import PayrollEngine, PayrollRun
 from ccnl_engine.balance.models import PeriodState
+from ccnl_engine.contribution.base.models import InpsBaseYtd
 from ccnl_engine.extra_month.balance.models import ExtraMonthWindow
 from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
 from ccnl_engine.inputs import EmploymentPeriod, OpeningBalances
@@ -112,7 +113,7 @@ def test_an_import_keeps_its_windows_as_matured_not_days() -> None:
         OpeningBalances(
             tax_year=2026,
             competence_runs=runs,
-            inps_bases=(),
+            inps_bases=(InpsBaseYtd(2026, Decimal(6000), Decimal(0)),),
             recoveries=(),
             surtax_obligations=(),
             extra_month_windows=(window,),
@@ -122,7 +123,7 @@ def test_an_import_keeps_its_windows_as_matured_not_days() -> None:
         OpeningBalances(
             tax_year=2026,
             competence_runs=runs,
-            inps_bases=(),
+            inps_bases=(InpsBaseYtd(2026, Decimal(6000), Decimal(0)),),
             recoveries=(),
             surtax_obligations=(),
         )

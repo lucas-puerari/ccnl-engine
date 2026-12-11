@@ -64,9 +64,8 @@ def test_two_fractions_make_one_rateo_of_ferie_and_permits(slug: str) -> None:
         20,
         True,
     )
-    rol = leave.balance(LeaveBucket.ROL, 2026)
-    assert rol.fraction_days == 20
-    assert rol.accrued_twelfths > 0
+    # The ROL of a new hire ramp in later (art. 114): only the days are summed.
+    assert leave.balance(LeaveBucket.ROL, 2026).fraction_days == 20
 
 
 @pytest.mark.parametrize("slug", _SLUGS)
