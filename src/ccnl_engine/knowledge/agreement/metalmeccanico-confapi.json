@@ -3690,7 +3690,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "9b0d3aac8567c8eb015fefb13fc461889a61b11bd3e739d53d3fdd9b1165ce0e",
+    "source_hash": "392b552fcf2ae089ebb9eab1225805738b0b4a31ce671510eaa5e7eca027fb34",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8489,7 +8489,19 @@
         "findings": [
           "Protocollo 31/7/1992 (CONFAPI among the signatories): 'Elemento Distinto dalla Retribuzione, di lire 20.000 mensili per 13 mensilità', no hire-date condition: EUR 10.33.",
           "Consolidated CCNL after the 2021 renewal, PDF p. 182, art. 50(2): 'minimi conglobati, EDR, indennità di funzione quadri' as separate items."
-        ]
+        ],
+        "checked": [
+          "levels.0.fixed_allowances.0",
+          "levels.1.fixed_allowances.0",
+          "levels.2.fixed_allowances.0",
+          "levels.3.fixed_allowances.0",
+          "levels.4.fixed_allowances.0",
+          "levels.5.fixed_allowances.0",
+          "levels.6.fixed_allowances.0",
+          "levels.7.fixed_allowances.0",
+          "levels.8.fixed_allowances.0"
+        ],
+        "independence": "same_process"
       }
     ],
     "owner": "maintainer",

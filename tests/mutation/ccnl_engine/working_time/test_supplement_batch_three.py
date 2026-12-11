@@ -1,7 +1,8 @@
 """Ristorazione collettiva and Confapi supplements, March 2026, eight hours.
 
 Ristorazione collettiva level 6s: 1480.77 / 172 (art. 160): night 25%,
-holiday 20%.  Metalmeccanico Confapi level 3: 1964.74 / 173, night shift 25%.
+holiday 20%.  Metalmeccanico Confapi level 3: (1964.74 + EDR 10.33) / 173,
+night shift 25%.
 """
 
 from __future__ import annotations
@@ -33,7 +34,7 @@ _RISTORAZIONE = ("pubblici-esercizi-fipe-angem-ristorazione-collettiva", "6s")
             ("metalmeccanico-confapi", "3"),
             ShiftWorkEvent(_DAY, hours=Decimal(8), kind=ShiftKind.NIGHT),
             "shift_work",
-            "22.71",
+            "22.83",
         ),
     ],
 )

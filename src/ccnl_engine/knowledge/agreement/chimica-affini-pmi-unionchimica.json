@@ -277,7 +277,13 @@
         "findings": [
           "Art. 22, PDF p. 156: the elemento aggiuntivo of levels E, F, G became 'elemento aggiuntivo ad personam' from 6 February 1987: paid only to workers in service on that day (in_service_on), no longer to every worker of those levels.",
           "The amounts are not on a signed text found; they stay unverified."
-        ]
+        ],
+        "checked": [
+          "levels.4.fixed_allowances.0",
+          "levels.5.fixed_allowances.0",
+          "levels.6.fixed_allowances.0"
+        ],
+        "independence": "same_process"
       }
     ]
   },
@@ -2260,7 +2266,7 @@
     "effective_until": "2028-12-31",
     "source": "https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "65d3fda8be4ce8cc1bbab521e53bf2e5c1607501428e42076803c60d00b02d16",
+    "source_hash": "89d62bffc92307c33392f78ff4be58b821455a1a83d209c22fe31c2766f108a2",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
