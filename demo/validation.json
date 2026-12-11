@@ -110,6 +110,26 @@
             "employer_contributions",
             "employer_cost"
           ]
+        },
+        {
+          "scenario": "termination",
+          "level": "C3",
+          "period": "2026-04",
+          "provider": "PagheOpen 02.80.34",
+          "matched": [
+            "base_salary"
+          ],
+          "explained": [
+            "gross",
+            "employee_contributions",
+            "tax",
+            "net",
+            "tfr"
+          ],
+          "not_compared": [
+            "employer_contributions",
+            "employer_cost"
+          ]
         }
       ],
       "covered": [
