@@ -297,7 +297,7 @@ Each simplification below is a model limitation of the registry. An open limitat
 
 ??? note "Coverage notes"
     Sickness, art. 44: On request, permanent employees hospitalised or requiring treatment for tuberculosis, or with oncological or cardiovascular illness, AIDS or vital-organ transplants, retain the job for an additional 120 days after comporto without any pay. The conditional unpaid retention extension is not modelled; no employer pay is inferred for it. The special carenza treatment for fixed-term contracts of at most four months and for life-saving treatment, hospital stays and pregnancy is not modelled. Ten months of comporto and six months of pay are approximated as 300 and 180 days respectively (30-day engine months).
-
+    
     Salary model: SPLIT. Paga base (minimo tabellare) is a time series with 5 tranches (Oct 2024, Jun 2025, Dec 2025, Jun 2026, Dec 2026). Contingenza and EDR are frozen fixed_allowances. Source: AziendeTermali_CCNL_2024_2027 PDF Art. 82 (minimi tabellari) and Art. 83 (contingenza). Cross-verified with filcams.cgil.it/page/aziende_termali and kitech CodiceCateg=91.
     
     hourly_divisor: 173.33 — confirmed from PDF Art. 35 (Modalità di corresponsione della retribuzione): 'il minimo di paga base oraria moltiplicato per 173,33' and 'dividendo per 173,33 la retribuzione mensile'. Also confirmed in Art. 37 (13a e 14a mensilità): 'una 13a mensilità pari alla retribuzione mensile di fatto percepita (173,33 ore)'. Source: CCNL PDF pages 45 and 47.
