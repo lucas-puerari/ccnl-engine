@@ -31,6 +31,9 @@ SICKNESS_DEFAULTS: Mapping[str, FieldDefault] = {
         "based on it is unpaid, with a provisional "
         "sickness_reference_wage_unknown issue",
     ),
+    "SicknessEpisode.certified_until": absence_is_fact(
+        "the certificate ends on the last day of the episode"
+    ),
     "SicknessEpisode.periodic_check": absence_is_fact("an ordinary sickness absence"),
     "SicknessEpisode.daily_contributions": requires_fact(
         "sickness",

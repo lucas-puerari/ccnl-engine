@@ -1444,7 +1444,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "435a121b31a7e67fe6a00059d8a8c380d1b8fcb002d8cce9cfa1f07f38ae5681",
+    "source_hash": "3468ac4f131727b9c6e7bdda9a088acf0e83af9301e759f4ef433dd72ef76865",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -1913,6 +1913,646 @@
           "categories": [
             "impiegato"
           ]
+        },
+        {
+          "levels": [
+            "1Q"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2,
+          "days": 0,
+          "categories": [
+            "quadro"
+          ],
+          "up_to_months": 24,
+          "hired_until": "2012-11-30"
+        },
+        {
+          "levels": [
+            "1Q"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 4,
+          "days": 0,
+          "categories": [
+            "quadro"
+          ],
+          "up_to_months": 60,
+          "hired_until": "2012-11-30"
+        },
+        {
+          "levels": [
+            "1Q"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 6,
+          "days": 0,
+          "categories": [
+            "quadro"
+          ],
+          "up_to_months": 120,
+          "hired_until": "2012-11-30"
+        },
+        {
+          "levels": [
+            "1Q"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 9,
+          "days": 0,
+          "categories": [
+            "quadro"
+          ],
+          "up_to_months": 180,
+          "hired_until": "2012-11-30"
+        },
+        {
+          "levels": [
+            "1Q"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 12,
+          "days": 0,
+          "categories": [
+            "quadro"
+          ],
+          "hired_until": "2012-11-30"
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ],
+          "up_to_months": 24,
+          "hired_until": "2012-11-30"
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 4,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ],
+          "up_to_months": 60,
+          "hired_until": "2012-11-30"
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 6,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ],
+          "up_to_months": 120,
+          "hired_until": "2012-11-30"
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 9,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ],
+          "up_to_months": 180,
+          "hired_until": "2012-11-30"
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 12,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ],
+          "hired_until": "2012-11-30"
+        },
+        {
+          "levels": [
+            "4",
+            "5",
+            "6"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 1,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ],
+          "up_to_months": 24,
+          "hired_until": "2012-11-30"
+        },
+        {
+          "levels": [
+            "4",
+            "5",
+            "6"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 3,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ],
+          "up_to_months": 60,
+          "hired_until": "2012-11-30"
+        },
+        {
+          "levels": [
+            "4",
+            "5",
+            "6"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 5,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ],
+          "up_to_months": 120,
+          "hired_until": "2012-11-30"
+        },
+        {
+          "levels": [
+            "4",
+            "5",
+            "6"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 7,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ],
+          "up_to_months": 180,
+          "hired_until": "2012-11-30"
+        },
+        {
+          "levels": [
+            "4",
+            "5",
+            "6"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 9,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ],
+          "hired_until": "2012-11-30"
+        },
+        {
+          "levels": [
+            "1Q"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2,
+          "days": 0,
+          "categories": [
+            "quadro"
+          ],
+          "up_to_months": 24,
+          "hired_from": "2012-12-01",
+          "hired_until": "2021-07-06"
+        },
+        {
+          "levels": [
+            "1Q"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 4,
+          "days": 0,
+          "categories": [
+            "quadro"
+          ],
+          "up_to_months": 60,
+          "hired_from": "2012-12-01",
+          "hired_until": "2021-07-06"
+        },
+        {
+          "levels": [
+            "1Q"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 6,
+          "days": 0,
+          "categories": [
+            "quadro"
+          ],
+          "up_to_months": 120,
+          "hired_from": "2012-12-01",
+          "hired_until": "2021-07-06"
+        },
+        {
+          "levels": [
+            "1Q"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 9,
+          "days": 0,
+          "categories": [
+            "quadro"
+          ],
+          "hired_from": "2012-12-01",
+          "hired_until": "2021-07-06"
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ],
+          "up_to_months": 24,
+          "hired_from": "2012-12-01",
+          "hired_until": "2021-07-06"
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 4,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ],
+          "up_to_months": 60,
+          "hired_from": "2012-12-01",
+          "hired_until": "2021-07-06"
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 6,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ],
+          "up_to_months": 120,
+          "hired_from": "2012-12-01",
+          "hired_until": "2021-07-06"
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 9,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ],
+          "hired_from": "2012-12-01",
+          "hired_until": "2021-07-06"
+        },
+        {
+          "levels": [
+            "4",
+            "5",
+            "6"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 1,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ],
+          "up_to_months": 24,
+          "hired_from": "2012-12-01",
+          "hired_until": "2021-07-06"
+        },
+        {
+          "levels": [
+            "4",
+            "5",
+            "6"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 3,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ],
+          "up_to_months": 60,
+          "hired_from": "2012-12-01",
+          "hired_until": "2021-07-06"
+        },
+        {
+          "levels": [
+            "4",
+            "5",
+            "6"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 5,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ],
+          "up_to_months": 120,
+          "hired_from": "2012-12-01",
+          "hired_until": "2021-07-06"
+        },
+        {
+          "levels": [
+            "4",
+            "5",
+            "6"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 7,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ],
+          "hired_from": "2012-12-01",
+          "hired_until": "2021-07-06"
+        },
+        {
+          "levels": [
+            "1Q"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2,
+          "days": 0,
+          "categories": [
+            "quadro"
+          ],
+          "up_to_months": 24,
+          "hired_from": "2021-07-07"
+        },
+        {
+          "levels": [
+            "1Q"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 3,
+          "days": 0,
+          "categories": [
+            "quadro"
+          ],
+          "up_to_months": 60,
+          "hired_from": "2021-07-07"
+        },
+        {
+          "levels": [
+            "1Q"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 5,
+          "days": 0,
+          "categories": [
+            "quadro"
+          ],
+          "up_to_months": 120,
+          "hired_from": "2021-07-07"
+        },
+        {
+          "levels": [
+            "1Q"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 8,
+          "days": 0,
+          "categories": [
+            "quadro"
+          ],
+          "hired_from": "2021-07-07"
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ],
+          "up_to_months": 24,
+          "hired_from": "2021-07-07"
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 3,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ],
+          "up_to_months": 60,
+          "hired_from": "2021-07-07"
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 5,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ],
+          "up_to_months": 120,
+          "hired_from": "2021-07-07"
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 8,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ],
+          "hired_from": "2021-07-07"
+        },
+        {
+          "levels": [
+            "4",
+            "5",
+            "6"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 1,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ],
+          "up_to_months": 24,
+          "hired_from": "2021-07-07"
+        },
+        {
+          "levels": [
+            "4",
+            "5",
+            "6"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ],
+          "up_to_months": 60,
+          "hired_from": "2021-07-07"
+        },
+        {
+          "levels": [
+            "4",
+            "5",
+            "6"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 4,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ],
+          "up_to_months": 120,
+          "hired_from": "2021-07-07"
+        },
+        {
+          "levels": [
+            "4",
+            "5",
+            "6"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 6,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ],
+          "hired_from": "2021-07-07"
         }
       ],
       "starts": "first_or_sixteenth",
@@ -1929,9 +2569,9 @@
           },
           "page": "47-48",
           "section": "Art. 51 - Preavviso di risoluzione del rapporto",
-          "quote": "In caso di dimissioni a) 2 mesi per il quadro e l’impiegato di 1°, 2° e 3° categoria; b) 1 mese per l’impiegato di 4°, 5° e 6° categoria. I termini di preavviso decorrono, in ogni caso, dalla metà o dalla fine di ciascun mese. In caso di mancato preavviso è dovuta [...] una indennità sostitutiva pari all’importo della retribuzione globale corrispondente al periodo di omesso preavviso. L’indennità sostitutiva del preavviso va considerata ai fini del trattamento di fine rapporto."
+          "quote": "In caso di licenziamento Per i quadri e gli impiegati di 1°, 2° e 3° categoria: a) 2 mesi per anzianità di servizio non superiore a 2 anni; b) 4 mesi per anzianità di servizio dai 2 ai 5 anni; c) 6 mesi per anzianità di servizio dai 5 ai 10 anni; d) 9 mesi per anzianità di servizio dai 10 ai 15 anni; e) 12 mesi per anzianità di servizio oltre 15 anni. Per gli impiegati di 4°, 5° e 6° categoria: a) 1 mese per anzianità di servizio non superiore a 2 anni; b) 3 mesi [...] c) 5 mesi [...] d) 7 mesi [...] e) 9 mesi per anzianità di servizio oltre i 15 anni. Per il personale assunto a decorrere dal 1° dicembre 2012 [...] d) 9 mesi per anzianità di servizio superiore ai 10 anni [...] d) 7 mesi per anzianità di servizio superiore ai 10 anni. Per il personale assunto a decorrere dal 7 luglio 2021 Per i quadri e gli impiegati di 1°, 2° e 3 categoria: a) 2 mesi [...] b) 3 mesi [...] c) 5 mesi [...] d) 8 mesi per anzianità di servizio superiore ai 10 anni. Per gli impiegati di 4°, 5° e 6° categoria: a) 1 mese per anzianità di servizio non superiore a 2 anni; b) 2 mesi per anzianità di servizio dai 2 ai 5 anni; c) 4 mesi per anzianità di servizio dai 5 ai 10 anni; d) 6 mesi per anzianità di servizio superiore ai 10 anni. In caso di dimissioni a) 2 mesi per il quadro e l’impiegato di 1°, 2° e 3° categoria; b) 1 mese per l’impiegato di 4°, 5° e 6° categoria. I termini di preavviso decorrono, in ogni caso, dalla metà o dalla fine di ciascun mese."
         },
-        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. A start day the text does not set is read as the day after the notice; the ratei of the extra months and the TFR treatment are set only where the text states them. The clause does not say whether the indemnity carries the rateo of the extra months: it is read as not.",
+        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. A start day the text does not set is read as the day after the notice; the ratei of the extra months and the TFR treatment are set only where the text states them. The clause does not say whether the indemnity carries the rateo of the extra months: it is read as not. The dismissal ladders are three, by the hire date: before 1 December 2012, from 1 December 2012, from 7 July 2021 (hired_from/hired_until); 'non superiore a 2 anni' closes the first band at 24 months, 'dai 2 ai 5 anni' the second at 60.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",

@@ -9,6 +9,7 @@ when the CCNL says so.
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import Decimal
 from enum import StrEnum
 from typing import Self
@@ -49,13 +50,20 @@ class NoticeBand(BaseModel):
         months: Calendar months of notice.
         days: Further days of notice.
         indemnity_months: Monthly pays owed for a notice not given;
-            ``None`` when the CCNL measures the indemnity on the pay of the
-            calendar days of notice.
+            ``None`` pays the months and days of the band, a day as a
+            thirtieth of a month.
         categories: The worker categories the band applies to; empty for
             every category (Alimentari art. 72 sets apart impiegati,
             intermedi and operai of the same level).
         starts: The day the notice of the band starts from, when it is not
             the one of the CCNL (Alimentari: the operai from any day).
+        hired_from: First hire day of the cohort the band applies to,
+            inclusive; ``None`` for any earlier hire (Impiegati agricoli art.
+            51: the staff "assunto a decorrere dal 7 luglio 2021").
+        hired_until: Last hire day of the cohort, inclusive; ``None`` for any
+            later hire.
+        working_days: Whether :attr:`days` are working days of the worker
+            (Acconciatura art. 38: "20 giorni lavorativi"), not calendar days.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -68,20 +76,40 @@ class NoticeBand(BaseModel):
     indemnity_months: Decimal | None = Field(default=None, gt=Decimal(0))
     categories: tuple[WorkerCategory, ...] = ()
     starts: NoticeStart | None = None
+    hired_from: date | None = None
+    hired_until: date | None = None
+    working_days: bool = False
+
+    @property
+    def cohort(self) -> tuple[date | None, date | None]:
+        """The hire days of the band, ``(None, None)`` for any hire."""
+        return self.hired_from, self.hired_until
 
     def applies(
-        self, level: str, cause: TerminationCause, category: WorkerCategory | None
+        self,
+        level: str,
+        cause: TerminationCause,
+        category: WorkerCategory | None,
+        hired_on: date | None = None,
     ) -> bool:
         """Return whether the band covers ``level``, ``cause`` and ``category``.
 
         Returns:
-            ``True`` for its levels and causes, and for its categories or
-            any category when it names none.
+            ``True`` for its levels and causes, for its categories or any
+            category when it names none, and for a hire within its cohort
+            (any hire, a known one or not, when it states none).
         """
+        first, last = self.cohort
+        within = (first is None and last is None) or (
+            hired_on is not None
+            and (first is None or first <= hired_on)
+            and (last is None or hired_on <= last)
+        )
         return (
             level in self.levels
             and cause in self.causes
             and (not self.categories or category in self.categories)
+            and within
         )
 
     @model_validator(mode="after")
@@ -99,6 +127,9 @@ class NoticeRules(BaseModel):
         bands: The bands; for a level and a cause, ordered by
             ``up_to_months`` with the open-ended band last.
         starts: The day the notice starts from.
+        suspended_by_absence: Whether a documented sickness or work injury
+            keeps the notice from starting and interrupts it (Assofarm art.
+            43 c. 6).
         tfr_base: Whether the indemnity is in the TFR base by the CCNL;
             ``None`` when the CCNL does not say, and then it is out of it
             (Cass. 19 January 2023 n. 1581).
@@ -109,14 +140,18 @@ class NoticeRules(BaseModel):
 
     bands: tuple[NoticeBand, ...] = Field(min_length=1)
     starts: NoticeStart = NoticeStart.DAY_AFTER
+    suspended_by_absence: bool = False
     tfr_base: bool | None = None
     provenance: RuleProvenance
 
     @model_validator(mode="after")
     def _ordered(self) -> Self:
-        for level, cause, category in _ladders(self.bands):
+        for level, cause, category, cohort in _ladders(self.bands):
             ceilings = [
-                b.up_to_months for b in self.bands if b.applies(level, cause, category)
+                b.up_to_months
+                for b in self.bands
+                if b.cohort == cohort
+                and b.applies(level, cause, category, cohort[0] or cohort[1])
             ]
             if not _grows(ceilings):
                 msg = (
@@ -133,6 +168,7 @@ class NoticeRules(BaseModel):
         cause: TerminationCause,
         months_of_service: int,
         category: WorkerCategory | None = None,
+        hired_on: date | None = None,
     ) -> NoticeBand | None:
         """Return the band of ``level``, ``cause`` and ``category`` for a service.
 
@@ -146,7 +182,7 @@ class NoticeRules(BaseModel):
             (
                 b
                 for b in self.bands
-                if b.applies(level, cause, category)
+                if b.applies(level, cause, category, hired_on)
                 and (b.up_to_months is None or months_of_service <= b.up_to_months)
             ),
             None,
@@ -155,16 +191,19 @@ class NoticeRules(BaseModel):
 
 def _ladders(
     bands: tuple[NoticeBand, ...],
-) -> list[tuple[str, TerminationCause, WorkerCategory | None]]:
-    """Return each level, cause and category whose bands make one ladder.
+) -> list[
+    tuple[str, TerminationCause, WorkerCategory | None, tuple[date | None, date | None]]
+]:
+    """Return each level, cause, category and cohort whose bands make one ladder.
 
     Returns:
         The keys in a stable order; a band that names no category joins the
-        ladder of every category another band names.
+        ladder of every category another band names; each cohort of hires is
+        a ladder of its own.
     """
     named = {k for b in bands for k in b.categories}
     keys = {
-        (level, cause, category)
+        (level, cause, category, b.cohort)
         for b in bands
         for level in b.levels
         for cause in b.causes

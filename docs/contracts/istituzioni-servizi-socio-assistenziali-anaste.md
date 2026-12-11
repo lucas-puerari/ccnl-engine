@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-07-23 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-12-11 |
 | **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
@@ -72,6 +72,7 @@ conglobato previsto dall’art. 68 del presente CCNL, con riferimento al livello
 conseguire, secondo le seguenti progressioni: |
 | 2026-11-16 | claude-opus-5-5 (ai) | Art. 45 c. 23 and art. 55 cc. 1 and 5, read in the 2025 text by sha256 and checked against the text signed on 9 October 2026 (sha256 e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381, PDF pp. 51, 55). | corrected | Applied: the 13th of the compulsory maternity leave at 20% (decision of the maintainer of 2026-11-16: a share only where the CCNL states it).<br>The Sunday holiday is paid by art. 55 c. 5 and 4 October is not a holiday of the CCNL: the existing model holds. |
 | 2026-11-28 | claude-opus-5-5 (ai) | The holiday clauses of sickness, injury and maternity against L. 260/1949 as amended by L. 151/2025: open or closed list of festività. | corrected | 4 October covered from 2026 by 1 holiday clauses that name the festività without a closed list. |
+| 2026-12-11 | claude-opus-5-5 (ai) | Notice article and adjacent PDF pages compared against the agreement level codes and dated sources. | confirmed | The 2026 signed text supersedes the older source. |
 
 ## Salary table
 
