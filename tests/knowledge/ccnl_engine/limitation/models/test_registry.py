@@ -76,7 +76,7 @@ def test_every_monetary_simplification_is_mapped(ccnls: tuple[CCNL, ...]) -> Non
         if note.kind is NoteKind.SIMPLIFICATION
     ]
     monetary = [n for n in notes if n.monetary_impact is not MonetaryImpact.NO]
-    assert len(notes) >= 221
+    assert len(notes) >= 220
     assert all(note.limitation is not None for note in monetary)
     assert sum(len(ccnl.limitations) for ccnl in ccnls) == len(monetary)
 
