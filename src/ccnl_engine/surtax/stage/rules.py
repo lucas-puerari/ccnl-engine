@@ -55,6 +55,7 @@ from ccnl_engine.decision.models import (
     CalculationStatus,
 )
 from ccnl_engine.irpef import rules as _irpef
+from ccnl_engine.surtax.disability.rules import regional_due
 from ccnl_engine.surtax.jurisdiction.provinces import check_domicile
 from ccnl_engine.surtax.jurisdiction.types import region_table_name
 from ccnl_engine.surtax.stage.rates import rates_status
@@ -62,8 +63,6 @@ from ccnl_engine.surtax.table.rules import (
     DEPENDENT_PROVISIONS_ISSUE,
     SPECIFIC_EXEMPTIONS_ISSUE,
     SurtaxTable,
-    has_dependent_child_or_disability,
-    regional_surtax_amount,
 )
 
 if TYPE_CHECKING:
@@ -121,12 +120,8 @@ def _regional(
     elif table.taxable_income <= entry.exemption_threshold:
         decision = table.decide("below_exemption_threshold", _ZERO)
     else:
-        amount = regional_surtax_amount(table.taxable_income, entry)
-        if (
-            entry.dependent_provisions is None
-            or amount == _ZERO
-            or not has_dependent_child_or_disability(family)
-        ):
+        amount, settled = regional_due(table.taxable_income, entry, family)
+        if entry.dependent_provisions is None or amount == _ZERO or settled:
             decision = table.decide("table_applied", amount)
         else:
             decision = table.decide(

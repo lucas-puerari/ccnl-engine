@@ -782,7 +782,7 @@
           "rate": "0.0123"
         }
       ],
-      "dependent_provisions": "0.9% rate for taxable income up to 50,000 euro for taxpayers with a disability or with a dependent family member with a disability (L.R. 19/2005 art. 1 c. 5).",
+      "dependent_provisions": "0.9% rate for taxable income up to 50,000 euro for taxpayers with a dependent family member with a disability (L.R. 19/2005 art. 1 c. 5); the same rate for the taxpayer's own disability is applied (disability_rate).",
       "provenance": {
         "status": "assumed",
         "location": {
@@ -802,6 +802,10 @@
           "effective_until": "2026-12-31"
         },
         "note": "Provisional 2027: carried over from the 2026 ruleset until the 2027 sources are published; assumed, not derived. 2026 record: Retrieved on 2026-09-27 from https://www1.finanze.gov.it/finanze2/dipartimentopolitichefiscali/fiscalitalocale/addregirpef/addregirpef.php?reg=21&anno=2026."
+      },
+      "disability_rate": {
+        "rate": "0.009",
+        "up_to": "50000"
       }
     }
   },
@@ -813,7 +817,7 @@
     "published_at": "2026-10-09",
     "source": "https://www1.finanze.gov.it/finanze2/dipartimentopolitichefiscali/fiscalitalocale/addregirpef/sceltaregione.htm",
     "verification_status": "unverified",
-    "source_hash": "96a1bf22e6f7adc3980b2b627ff840f096f492b846f067b239933c2efce6011a",
+    "source_hash": "e49f6b817b9e0405e138e2feab0777a381bd31e05337aca56170230076e6d73d",
     "source_type": "estimated",
     "provisional": true
   },
