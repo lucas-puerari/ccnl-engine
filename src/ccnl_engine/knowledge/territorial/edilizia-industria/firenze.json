@@ -1,0 +1,1090 @@
+{
+  "family": "edilizia-industria",
+  "provinces": [
+    "IT-FI"
+  ],
+  "description": "ANCE Firenze: retribuzioni impiegati 2026; solo premio di produzione conglobato. Operai e indennità condizionate non valorizzati.",
+  "checked_on": "2026-12-11",
+  "sources": [
+    {
+      "document_id": "ance-firenze-impiegati-2026-02",
+      "title": "ANCE Firenze: tabella retribuzione mensile impiegati 02 2026",
+      "kind": "tabella_retributiva",
+      "url": "https://www.ancefirenze.it/wp-content/uploads/2026/07/Tabella-retribuzione-mensile-degli-impiegati-provincia-di-Firenze.pdf",
+      "sha256": "6c67e1465f27f411b49b40a81f42469842e2932001b168bb915e6cf9562db5cd"
+    },
+    {
+      "document_id": "ance-firenze-impiegati-2026-03",
+      "title": "ANCE Firenze: tabella retribuzione mensile impiegati 03 2026",
+      "kind": "tabella_retributiva",
+      "url": "https://www.ancefirenze.it/wp-content/uploads/2026/07/Tabella-della-retribuzione-degli-impiegati-Edili-della-Provincia-di-Firenze-Marzo-2026.pdf",
+      "sha256": "3ebd6facd15b97cef39eb1062da3a706462e3bffc5e07684d5f90c17170587dd"
+    },
+    {
+      "document_id": "ance-firenze-impiegati-2026-09",
+      "title": "ANCE Firenze: tabella retribuzione mensile impiegati 09 2026",
+      "kind": "tabella_retributiva",
+      "url": "https://www.ancefirenze.it/wp-content/uploads/2026/09/ANCE-Firenze_Tabelle-Retributive-operai-e-impiegati_01092026.pdf",
+      "sha256": "708481f28852b46bc7caac855998ac9af22cdf45fa0664c32dd5934b6f586d78"
+    },
+    {
+      "document_id": "ance-firenze-accordo-2026-07-30",
+      "title": "Accordo integrativo CCPL Firenze 30 luglio 2026",
+      "kind": "associazione",
+      "url": "https://www.ancefirenze.it/wp-content/uploads/2026/07/Accordo-integrativo-CCPL-Firenze-30-07-2026.pdf",
+      "sha256": "1578a938f91179bc81158ea80c47b91fbe37b36860f2b0cd68278f551c4cf020"
+    }
+  ],
+  "elements": [
+    {
+      "code": "premio_produzione",
+      "description": "Premio di produzione conglobato impiegati e quadri (CCNL art. 44 n. 5): mensile, compreso in tredicesima, premio annuo e TFR. Identico nelle tabelle febbraio, marzo e settembre 2026; il CCPL 30 luglio 2026 non stabilisce la decorrenza originaria di questi importi. Nessun importo pre-febbraio 2026 è attestato.",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "extra_months": true,
+      "amount_by_level": {
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2026-02-01",
+              "valid_until": "2026-03-01",
+              "value": "376.48",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-firenze-impiegati-2026-02",
+                    "title": "ANCE Firenze: tabella retribuzione mensile impiegati 02 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.ancefirenze.it/wp-content/uploads/2026/07/Tabella-retribuzione-mensile-degli-impiegati-provincia-di-Firenze.pdf",
+                    "sha256": "6c67e1465f27f411b49b40a81f42469842e2932001b168bb915e6cf9562db5cd"
+                  },
+                  "quote": "7° 1^cat. Super 2.134,71 376,48 533,82 10,33 3.055,34 60 120 78,99",
+                  "page": "1",
+                  "section": "Impiegati, colonna premio di prod. Conglobato"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "pi",
+                  "extraction_timestamp": "2026-12-11T13:58:18Z",
+                  "verified_by": "pi",
+                  "verified_at": "2026-12-11T13:58:18Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-11-ai-ance-firenze-premio",
+                  "effective_from": "2026-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2026-09-01",
+              "value": "376.48",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-firenze-impiegati-2026-03",
+                    "title": "ANCE Firenze: tabella retribuzione mensile impiegati 03 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.ancefirenze.it/wp-content/uploads/2026/07/Tabella-della-retribuzione-degli-impiegati-Edili-della-Provincia-di-Firenze-Marzo-2026.pdf",
+                    "sha256": "3ebd6facd15b97cef39eb1062da3a706462e3bffc5e07684d5f90c17170587dd"
+                  },
+                  "quote": "7° 1^cat. Super 2.234,71 376,48 533,82 10,33 3.155,34 60 120 78,99",
+                  "page": "1",
+                  "section": "Impiegati, colonna premio di prod. Conglobato"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "pi",
+                  "extraction_timestamp": "2026-12-11T13:58:18Z",
+                  "verified_by": "pi",
+                  "verified_at": "2026-12-11T13:58:18Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-11-ai-ance-firenze-premio",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": null,
+              "value": "376.48",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-firenze-impiegati-2026-09",
+                    "title": "ANCE Firenze: tabella retribuzione mensile impiegati 09 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.ancefirenze.it/wp-content/uploads/2026/09/ANCE-Firenze_Tabelle-Retributive-operai-e-impiegati_01092026.pdf",
+                    "sha256": "708481f28852b46bc7caac855998ac9af22cdf45fa0664c32dd5934b6f586d78"
+                  },
+                  "quote": "7° 1^cat. Super 2.234,71 376,48 533,82 10,33 3.155,34 71 140 78,99",
+                  "page": "1",
+                  "section": "Impiegati, colonna premio di prod. Conglobato"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "pi",
+                  "extraction_timestamp": "2026-12-11T13:58:18Z",
+                  "verified_by": "pi",
+                  "verified_at": "2026-12-11T13:58:18Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-11-ai-ance-firenze-premio",
+                  "effective_from": "2026-09-01"
+                }
+              }
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2026-02-01",
+              "valid_until": "2026-03-01",
+              "value": "344.40",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-firenze-impiegati-2026-02",
+                    "title": "ANCE Firenze: tabella retribuzione mensile impiegati 02 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.ancefirenze.it/wp-content/uploads/2026/07/Tabella-retribuzione-mensile-degli-impiegati-provincia-di-Firenze.pdf",
+                    "sha256": "6c67e1465f27f411b49b40a81f42469842e2932001b168bb915e6cf9562db5cd"
+                  },
+                  "quote": "6° 1^ cat. 1.921,23 344,4 529,63 10,33 2.805,59 60 120 71,09",
+                  "page": "1",
+                  "section": "Impiegati, colonna premio di prod. Conglobato"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "pi",
+                  "extraction_timestamp": "2026-12-11T13:58:18Z",
+                  "verified_by": "pi",
+                  "verified_at": "2026-12-11T13:58:18Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-11-ai-ance-firenze-premio",
+                  "effective_from": "2026-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2026-09-01",
+              "value": "344.40",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-firenze-impiegati-2026-03",
+                    "title": "ANCE Firenze: tabella retribuzione mensile impiegati 03 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.ancefirenze.it/wp-content/uploads/2026/07/Tabella-della-retribuzione-degli-impiegati-Edili-della-Provincia-di-Firenze-Marzo-2026.pdf",
+                    "sha256": "3ebd6facd15b97cef39eb1062da3a706462e3bffc5e07684d5f90c17170587dd"
+                  },
+                  "quote": "6° 1^ cat. 2.011,23 344,4 529,63 10,33 2.895,59 60 120 71,09",
+                  "page": "1",
+                  "section": "Impiegati, colonna premio di prod. Conglobato"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "pi",
+                  "extraction_timestamp": "2026-12-11T13:58:18Z",
+                  "verified_by": "pi",
+                  "verified_at": "2026-12-11T13:58:18Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-11-ai-ance-firenze-premio",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": null,
+              "value": "344.40",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-firenze-impiegati-2026-09",
+                    "title": "ANCE Firenze: tabella retribuzione mensile impiegati 09 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.ancefirenze.it/wp-content/uploads/2026/09/ANCE-Firenze_Tabelle-Retributive-operai-e-impiegati_01092026.pdf",
+                    "sha256": "708481f28852b46bc7caac855998ac9af22cdf45fa0664c32dd5934b6f586d78"
+                  },
+                  "quote": "6° 1^ cat. 2.011,23 344,4 529,63 10,33 2.895,59 71 140 71,09",
+                  "page": "1",
+                  "section": "Impiegati, colonna premio di prod. Conglobato"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "pi",
+                  "extraction_timestamp": "2026-12-11T13:58:18Z",
+                  "verified_by": "pi",
+                  "verified_at": "2026-12-11T13:58:18Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-11-ai-ance-firenze-premio",
+                  "effective_from": "2026-09-01"
+                }
+              }
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2026-02-01",
+              "valid_until": "2026-03-01",
+              "value": "286.73",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-firenze-impiegati-2026-02",
+                    "title": "ANCE Firenze: tabella retribuzione mensile impiegati 02 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.ancefirenze.it/wp-content/uploads/2026/07/Tabella-retribuzione-mensile-degli-impiegati-provincia-di-Firenze.pdf",
+                    "sha256": "6c67e1465f27f411b49b40a81f42469842e2932001b168bb915e6cf9562db5cd"
+                  },
+                  "quote": "5° 2^ cat. 1.601,02 286,73 523,35 10,33 2.421,43 60 120 59,24",
+                  "page": "1",
+                  "section": "Impiegati, colonna premio di prod. Conglobato"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "pi",
+                  "extraction_timestamp": "2026-12-11T13:58:18Z",
+                  "verified_by": "pi",
+                  "verified_at": "2026-12-11T13:58:18Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-11-ai-ance-firenze-premio",
+                  "effective_from": "2026-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2026-09-01",
+              "value": "286.73",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-firenze-impiegati-2026-03",
+                    "title": "ANCE Firenze: tabella retribuzione mensile impiegati 03 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.ancefirenze.it/wp-content/uploads/2026/07/Tabella-della-retribuzione-degli-impiegati-Edili-della-Provincia-di-Firenze-Marzo-2026.pdf",
+                    "sha256": "3ebd6facd15b97cef39eb1062da3a706462e3bffc5e07684d5f90c17170587dd"
+                  },
+                  "quote": "5° 2^ cat. 1.676,02 286,73 523,35 10,33 2.496,43 60 120 59,24",
+                  "page": "1",
+                  "section": "Impiegati, colonna premio di prod. Conglobato"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "pi",
+                  "extraction_timestamp": "2026-12-11T13:58:18Z",
+                  "verified_by": "pi",
+                  "verified_at": "2026-12-11T13:58:18Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-11-ai-ance-firenze-premio",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": null,
+              "value": "286.73",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-firenze-impiegati-2026-09",
+                    "title": "ANCE Firenze: tabella retribuzione mensile impiegati 09 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.ancefirenze.it/wp-content/uploads/2026/09/ANCE-Firenze_Tabelle-Retributive-operai-e-impiegati_01092026.pdf",
+                    "sha256": "708481f28852b46bc7caac855998ac9af22cdf45fa0664c32dd5934b6f586d78"
+                  },
+                  "quote": "5° 2^ cat. 1.676,02 286,73 523,35 10,33 2.496,43 71 140 59,24",
+                  "page": "1",
+                  "section": "Impiegati, colonna premio di prod. Conglobato"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "pi",
+                  "extraction_timestamp": "2026-12-11T13:58:18Z",
+                  "verified_by": "pi",
+                  "verified_at": "2026-12-11T13:58:18Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-11-ai-ance-firenze-premio",
+                  "effective_from": "2026-09-01"
+                }
+              }
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2026-02-01",
+              "valid_until": "2026-03-01",
+              "value": "263.16",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-firenze-impiegati-2026-02",
+                    "title": "ANCE Firenze: tabella retribuzione mensile impiegati 02 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.ancefirenze.it/wp-content/uploads/2026/07/Tabella-retribuzione-mensile-degli-impiegati-provincia-di-Firenze.pdf",
+                    "sha256": "6c67e1465f27f411b49b40a81f42469842e2932001b168bb915e6cf9562db5cd"
+                  },
+                  "quote": "4° livello 1.494,31 263,16 521,25 10,33 2.289,05 60 120 55,29",
+                  "page": "1",
+                  "section": "Impiegati, colonna premio di prod. Conglobato"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "pi",
+                  "extraction_timestamp": "2026-12-11T13:58:18Z",
+                  "verified_by": "pi",
+                  "verified_at": "2026-12-11T13:58:18Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-11-ai-ance-firenze-premio",
+                  "effective_from": "2026-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2026-09-01",
+              "value": "263.16",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-firenze-impiegati-2026-03",
+                    "title": "ANCE Firenze: tabella retribuzione mensile impiegati 03 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.ancefirenze.it/wp-content/uploads/2026/07/Tabella-della-retribuzione-degli-impiegati-Edili-della-Provincia-di-Firenze-Marzo-2026.pdf",
+                    "sha256": "3ebd6facd15b97cef39eb1062da3a706462e3bffc5e07684d5f90c17170587dd"
+                  },
+                  "quote": "4° livello 1.564,31 263,16 521,25 10,33 2.359,05 60 120 55,29",
+                  "page": "1",
+                  "section": "Impiegati, colonna premio di prod. Conglobato"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "pi",
+                  "extraction_timestamp": "2026-12-11T13:58:18Z",
+                  "verified_by": "pi",
+                  "verified_at": "2026-12-11T13:58:18Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-11-ai-ance-firenze-premio",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": null,
+              "value": "263.16",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-firenze-impiegati-2026-09",
+                    "title": "ANCE Firenze: tabella retribuzione mensile impiegati 09 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.ancefirenze.it/wp-content/uploads/2026/09/ANCE-Firenze_Tabelle-Retributive-operai-e-impiegati_01092026.pdf",
+                    "sha256": "708481f28852b46bc7caac855998ac9af22cdf45fa0664c32dd5934b6f586d78"
+                  },
+                  "quote": "4° livello 1.564,31 263,16 521,25 10,33 2.359,05 71 140 55,29",
+                  "page": "1",
+                  "section": "Impiegati, colonna premio di prod. Conglobato"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "pi",
+                  "extraction_timestamp": "2026-12-11T13:58:18Z",
+                  "verified_by": "pi",
+                  "verified_at": "2026-12-11T13:58:18Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-11-ai-ance-firenze-premio",
+                  "effective_from": "2026-09-01"
+                }
+              }
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2026-02-01",
+              "valid_until": "2026-03-01",
+              "value": "240.31",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-firenze-impiegati-2026-02",
+                    "title": "ANCE Firenze: tabella retribuzione mensile impiegati 02 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.ancefirenze.it/wp-content/uploads/2026/07/Tabella-retribuzione-mensile-degli-impiegati-provincia-di-Firenze.pdf",
+                    "sha256": "6c67e1465f27f411b49b40a81f42469842e2932001b168bb915e6cf9562db5cd"
+                  },
+                  "quote": "3° 3^ cat. 1.387,56 240,31 519,16 10,33 2.157,36 60 120 51,34",
+                  "page": "1",
+                  "section": "Impiegati, colonna premio di prod. Conglobato"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "pi",
+                  "extraction_timestamp": "2026-12-11T13:58:18Z",
+                  "verified_by": "pi",
+                  "verified_at": "2026-12-11T13:58:18Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-11-ai-ance-firenze-premio",
+                  "effective_from": "2026-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2026-09-01",
+              "value": "240.31",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-firenze-impiegati-2026-03",
+                    "title": "ANCE Firenze: tabella retribuzione mensile impiegati 03 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.ancefirenze.it/wp-content/uploads/2026/07/Tabella-della-retribuzione-degli-impiegati-Edili-della-Provincia-di-Firenze-Marzo-2026.pdf",
+                    "sha256": "3ebd6facd15b97cef39eb1062da3a706462e3bffc5e07684d5f90c17170587dd"
+                  },
+                  "quote": "3° 3^ cat. 1.452,56 240,31 519,16 10,33 2.222,36 60 120 51,34",
+                  "page": "1",
+                  "section": "Impiegati, colonna premio di prod. Conglobato"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "pi",
+                  "extraction_timestamp": "2026-12-11T13:58:18Z",
+                  "verified_by": "pi",
+                  "verified_at": "2026-12-11T13:58:18Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-11-ai-ance-firenze-premio",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": null,
+              "value": "240.31",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-firenze-impiegati-2026-09",
+                    "title": "ANCE Firenze: tabella retribuzione mensile impiegati 09 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.ancefirenze.it/wp-content/uploads/2026/09/ANCE-Firenze_Tabelle-Retributive-operai-e-impiegati_01092026.pdf",
+                    "sha256": "708481f28852b46bc7caac855998ac9af22cdf45fa0664c32dd5934b6f586d78"
+                  },
+                  "quote": "3° 3^ cat. 1.452,56 240,31 519,16 10,33 2.222,36 71 140 51,34",
+                  "page": "1",
+                  "section": "Impiegati, colonna premio di prod. Conglobato"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "pi",
+                  "extraction_timestamp": "2026-12-11T13:58:18Z",
+                  "verified_by": "pi",
+                  "verified_at": "2026-12-11T13:58:18Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-11-ai-ance-firenze-premio",
+                  "effective_from": "2026-09-01"
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2026-02-01",
+              "valid_until": "2026-03-01",
+              "value": "217.03",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-firenze-impiegati-2026-02",
+                    "title": "ANCE Firenze: tabella retribuzione mensile impiegati 02 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.ancefirenze.it/wp-content/uploads/2026/07/Tabella-retribuzione-mensile-degli-impiegati-provincia-di-Firenze.pdf",
+                    "sha256": "6c67e1465f27f411b49b40a81f42469842e2932001b168bb915e6cf9562db5cd"
+                  },
+                  "quote": "2° 4^ cat. 1.248,81 217,03 516,43 10,33 1.992,60 60 120 46,21",
+                  "page": "1",
+                  "section": "Impiegati, colonna premio di prod. Conglobato"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "pi",
+                  "extraction_timestamp": "2026-12-11T13:58:18Z",
+                  "verified_by": "pi",
+                  "verified_at": "2026-12-11T13:58:18Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-11-ai-ance-firenze-premio",
+                  "effective_from": "2026-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2026-09-01",
+              "value": "217.03",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-firenze-impiegati-2026-03",
+                    "title": "ANCE Firenze: tabella retribuzione mensile impiegati 03 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.ancefirenze.it/wp-content/uploads/2026/07/Tabella-della-retribuzione-degli-impiegati-Edili-della-Provincia-di-Firenze-Marzo-2026.pdf",
+                    "sha256": "3ebd6facd15b97cef39eb1062da3a706462e3bffc5e07684d5f90c17170587dd"
+                  },
+                  "quote": "2° 4^ cat. 1.307,31 217,03 516,43 10,33 2.051,10 60 120 46,21",
+                  "page": "1",
+                  "section": "Impiegati, colonna premio di prod. Conglobato"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "pi",
+                  "extraction_timestamp": "2026-12-11T13:58:18Z",
+                  "verified_by": "pi",
+                  "verified_at": "2026-12-11T13:58:18Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-11-ai-ance-firenze-premio",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": null,
+              "value": "217.03",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-firenze-impiegati-2026-09",
+                    "title": "ANCE Firenze: tabella retribuzione mensile impiegati 09 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.ancefirenze.it/wp-content/uploads/2026/09/ANCE-Firenze_Tabelle-Retributive-operai-e-impiegati_01092026.pdf",
+                    "sha256": "708481f28852b46bc7caac855998ac9af22cdf45fa0664c32dd5934b6f586d78"
+                  },
+                  "quote": "2° 4^ cat. 1.307,31 217,03 516,43 10,33 2.051,10 71 140 46,21",
+                  "page": "1",
+                  "section": "Impiegati, colonna premio di prod. Conglobato"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "pi",
+                  "extraction_timestamp": "2026-12-11T13:58:18Z",
+                  "verified_by": "pi",
+                  "verified_at": "2026-12-11T13:58:18Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-11-ai-ance-firenze-premio",
+                  "effective_from": "2026-09-01"
+                }
+              }
+            }
+          ]
+        },
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2026-02-01",
+              "valid_until": "2026-03-01",
+              "value": "186.62",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-firenze-impiegati-2026-02",
+                    "title": "ANCE Firenze: tabella retribuzione mensile impiegati 02 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.ancefirenze.it/wp-content/uploads/2026/07/Tabella-retribuzione-mensile-degli-impiegati-provincia-di-Firenze.pdf",
+                    "sha256": "6c67e1465f27f411b49b40a81f42469842e2932001b168bb915e6cf9562db5cd"
+                  },
+                  "quote": "1° 4^ cat. 1° imp. 1.067,36 186,62 512,87 10,33 1.777,18 60 120 39,49",
+                  "page": "1",
+                  "section": "Impiegati, colonna premio di prod. Conglobato"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "pi",
+                  "extraction_timestamp": "2026-12-11T13:58:18Z",
+                  "verified_by": "pi",
+                  "verified_at": "2026-12-11T13:58:18Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-11-ai-ance-firenze-premio",
+                  "effective_from": "2026-02-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2026-09-01",
+              "value": "186.62",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-firenze-impiegati-2026-03",
+                    "title": "ANCE Firenze: tabella retribuzione mensile impiegati 03 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.ancefirenze.it/wp-content/uploads/2026/07/Tabella-della-retribuzione-degli-impiegati-Edili-della-Provincia-di-Firenze-Marzo-2026.pdf",
+                    "sha256": "3ebd6facd15b97cef39eb1062da3a706462e3bffc5e07684d5f90c17170587dd"
+                  },
+                  "quote": "1° 4^ cat. 1° imp. 1.117,36 186,62 512,87 10,33 1.827,18 60 120 39,49",
+                  "page": "1",
+                  "section": "Impiegati, colonna premio di prod. Conglobato"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "pi",
+                  "extraction_timestamp": "2026-12-11T13:58:18Z",
+                  "verified_by": "pi",
+                  "verified_at": "2026-12-11T13:58:18Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-11-ai-ance-firenze-premio",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": null,
+              "value": "186.62",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-firenze-impiegati-2026-09",
+                    "title": "ANCE Firenze: tabella retribuzione mensile impiegati 09 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.ancefirenze.it/wp-content/uploads/2026/09/ANCE-Firenze_Tabelle-Retributive-operai-e-impiegati_01092026.pdf",
+                    "sha256": "708481f28852b46bc7caac855998ac9af22cdf45fa0664c32dd5934b6f586d78"
+                  },
+                  "quote": "1° 4^ cat. 1° imp. 1.117,36 186,62 512,87 10,33 1.827,18 71 140 39,49",
+                  "page": "1",
+                  "section": "Impiegati, colonna premio di prod. Conglobato"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "pi",
+                  "extraction_timestamp": "2026-12-11T13:58:18Z",
+                  "verified_by": "pi",
+                  "verified_at": "2026-12-11T13:58:18Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-11-ai-ance-firenze-premio",
+                  "effective_from": "2026-09-01"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ance-firenze-impiegati-2026-02",
+            "title": "ANCE Firenze: tabella retribuzione mensile impiegati 02 2026",
+            "kind": "tabella_retributiva",
+            "url": "https://www.ancefirenze.it/wp-content/uploads/2026/07/Tabella-retribuzione-mensile-degli-impiegati-provincia-di-Firenze.pdf",
+            "sha256": "6c67e1465f27f411b49b40a81f42469842e2932001b168bb915e6cf9562db5cd"
+          },
+          "quote": "1° 4^ cat. 1° imp. 1.067,36 186,62 512,87 10,33 1.777,18 60 120 39,49",
+          "page": "1",
+          "section": "Impiegati, retribuzione e note"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "pi",
+          "extraction_timestamp": "2026-12-11T13:58:18Z",
+          "verified_by": "pi",
+          "verified_at": "2026-12-11T13:58:18Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-ai-ance-firenze-premio",
+          "effective_from": "2026-02-01"
+        }
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR impiegati sospeso: il CCPL precedente è scaduto il 31.12.2023; i valori stampati sono storici (erogazione piena 2024), non paga fissa corrente. Nessun EVR corrente valorizzato.",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2026-02-01",
+            "valid_until": null,
+            "gap_kind": "missing"
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ance-firenze-impiegati-2026-02",
+            "title": "ANCE Firenze: tabella retribuzione mensile impiegati 02 2026",
+            "kind": "tabella_retributiva",
+            "url": "https://www.ancefirenze.it/wp-content/uploads/2026/07/Tabella-retribuzione-mensile-degli-impiegati-provincia-di-Firenze.pdf",
+            "sha256": "6c67e1465f27f411b49b40a81f42469842e2932001b168bb915e6cf9562db5cd"
+          },
+          "quote": "EVR - l'elemento variabile della retribuzione è al momento fermo in quanto il contratto provinciale è scaduto in data 31.12.2023.",
+          "page": "1",
+          "section": "Impiegati, retribuzione e note"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "pi",
+          "extraction_timestamp": "2026-12-11T13:58:18Z",
+          "verified_by": "pi",
+          "verified_at": "2026-12-11T13:58:18Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-ai-ance-firenze-premio",
+          "effective_from": "2026-02-01"
+        }
+      }
+    },
+    {
+      "code": "mensa",
+      "description": "Indennità sostitutiva di mensa condizionata alla mancata disponibilità del pasto caldo; non inclusa nella paga fissa.",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2026-02-01",
+            "valid_until": null,
+            "gap_kind": "missing"
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ance-firenze-impiegati-2026-02",
+            "title": "ANCE Firenze: tabella retribuzione mensile impiegati 02 2026",
+            "kind": "tabella_retributiva",
+            "url": "https://www.ancefirenze.it/wp-content/uploads/2026/07/Tabella-retribuzione-mensile-degli-impiegati-provincia-di-Firenze.pdf",
+            "sha256": "6c67e1465f27f411b49b40a81f42469842e2932001b168bb915e6cf9562db5cd"
+          },
+          "quote": "L'indennità sostitutiva di mensa è dovuta qualora non ricorrano le condizioni di pasto caldo in cantiere o in trattoria",
+          "page": "1",
+          "section": "Impiegati, retribuzione e note"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "pi",
+          "extraction_timestamp": "2026-12-11T13:58:18Z",
+          "verified_by": "pi",
+          "verified_at": "2026-12-11T13:58:18Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-ai-ance-firenze-premio",
+          "effective_from": "2026-02-01"
+        }
+      }
+    },
+    {
+      "code": "trasporto",
+      "description": "Indennità di trasporto condizionata al mancato uso di un mezzo aziendale; non inclusa nella paga fissa.",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2026-02-01",
+            "valid_until": null,
+            "gap_kind": "missing"
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ance-firenze-impiegati-2026-02",
+            "title": "ANCE Firenze: tabella retribuzione mensile impiegati 02 2026",
+            "kind": "tabella_retributiva",
+            "url": "https://www.ancefirenze.it/wp-content/uploads/2026/07/Tabella-retribuzione-mensile-degli-impiegati-provincia-di-Firenze.pdf",
+            "sha256": "6c67e1465f27f411b49b40a81f42469842e2932001b168bb915e6cf9562db5cd"
+          },
+          "quote": "L'indennità di trasporto non è dovuta qualora si utilizzi per il tragitto casa lavoro un mezzo aziendale",
+          "page": "1",
+          "section": "Impiegati, retribuzione e note"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "pi",
+          "extraction_timestamp": "2026-12-11T13:58:18Z",
+          "verified_by": "pi",
+          "verified_at": "2026-12-11T13:58:18Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-ai-ance-firenze-premio",
+          "effective_from": "2026-02-01"
+        }
+      }
+    },
+    {
+      "code": "its",
+      "description": "Operai: la tabella di settembre 2026 riporta indennità territoriale di settore conglobata, ma non è stata ricostruita la decorrenza per febbraio 2026; operai esplicitamente non coperti da questa estrazione.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2026-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2026-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2026-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2026-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ance-firenze-impiegati-2026-09",
+            "title": "ANCE Firenze: tabella retribuzione mensile impiegati 09 2026",
+            "kind": "tabella_retributiva",
+            "url": "https://www.ancefirenze.it/wp-content/uploads/2026/09/ANCE-Firenze_Tabelle-Retributive-operai-e-impiegati_01092026.pdf",
+            "sha256": "708481f28852b46bc7caac855998ac9af22cdf45fa0664c32dd5934b6f586d78"
+          },
+          "quote": "4° 4° livello 9,04 1,57 3,01 0,06 13,68 0,41 1 0,35",
+          "page": "2",
+          "section": "Operai, retribuzione e note"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "pi",
+          "extraction_timestamp": "2026-12-11T13:58:18Z",
+          "verified_by": "pi",
+          "verified_at": "2026-12-11T13:58:18Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-ai-ance-firenze-premio",
+          "effective_from": "2026-09-01"
+        }
+      }
+    },
+    {
+      "code": "evr",
+      "description": "Operai: EVR storico/condizionato, non valorizzato come paga fissa.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2026-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2026-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2026-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2026-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ance-firenze-impiegati-2026-09",
+            "title": "ANCE Firenze: tabella retribuzione mensile impiegati 09 2026",
+            "kind": "tabella_retributiva",
+            "url": "https://www.ancefirenze.it/wp-content/uploads/2026/09/ANCE-Firenze_Tabelle-Retributive-operai-e-impiegati_01092026.pdf",
+            "sha256": "708481f28852b46bc7caac855998ac9af22cdf45fa0664c32dd5934b6f586d78"
+          },
+          "quote": "EVR - l'elemento variabile della retribuzione ad oggi rimane invariato",
+          "page": "2",
+          "section": "Operai, retribuzione e note"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "pi",
+          "extraction_timestamp": "2026-12-11T13:58:18Z",
+          "verified_by": "pi",
+          "verified_at": "2026-12-11T13:58:18Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-ai-ance-firenze-premio",
+          "effective_from": "2026-09-01"
+        }
+      }
+    },
+    {
+      "code": "mensa",
+      "description": "Operai: mensa condizionato, non valorizzato.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2026-02-01",
+            "valid_until": null,
+            "gap_kind": "missing"
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ance-firenze-impiegati-2026-09",
+            "title": "ANCE Firenze: tabella retribuzione mensile impiegati 09 2026",
+            "kind": "tabella_retributiva",
+            "url": "https://www.ancefirenze.it/wp-content/uploads/2026/09/ANCE-Firenze_Tabelle-Retributive-operai-e-impiegati_01092026.pdf",
+            "sha256": "708481f28852b46bc7caac855998ac9af22cdf45fa0664c32dd5934b6f586d78"
+          },
+          "quote": "L'indennità sostitutiva di mensa è dovuta qualora non ricorrano le condizioni di pasto caldo in cantiere o in trattoria",
+          "page": "2",
+          "section": "Operai, retribuzione e note"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "pi",
+          "extraction_timestamp": "2026-12-11T13:58:18Z",
+          "verified_by": "pi",
+          "verified_at": "2026-12-11T13:58:18Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-ai-ance-firenze-premio",
+          "effective_from": "2026-09-01"
+        }
+      }
+    },
+    {
+      "code": "trasporto",
+      "description": "Operai: trasporto condizionato, non valorizzato.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2026-02-01",
+            "valid_until": null,
+            "gap_kind": "missing"
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ance-firenze-impiegati-2026-09",
+            "title": "ANCE Firenze: tabella retribuzione mensile impiegati 09 2026",
+            "kind": "tabella_retributiva",
+            "url": "https://www.ancefirenze.it/wp-content/uploads/2026/09/ANCE-Firenze_Tabelle-Retributive-operai-e-impiegati_01092026.pdf",
+            "sha256": "708481f28852b46bc7caac855998ac9af22cdf45fa0664c32dd5934b6f586d78"
+          },
+          "quote": "L'indennità di trasporto non è dovuta qualora si utilizzi per il tragitto casa lavoro un mezzo aziendale",
+          "page": "2",
+          "section": "Operai, retribuzione e note"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "pi",
+          "extraction_timestamp": "2026-12-11T13:58:18Z",
+          "verified_by": "pi",
+          "verified_at": "2026-12-11T13:58:18Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-ai-ance-firenze-premio",
+          "effective_from": "2026-09-01"
+        }
+      }
+    }
+  ]
+}
