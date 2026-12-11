@@ -250,10 +250,15 @@ class FamilyComposition:
             alone, and the worker is not married or is legally separated:
             for the first child the spouse deduction of lett. a applies
             when more favourable (art. 12 c. 1 lett. c, last period).
+        taxpayer_disabled: ``True`` when the worker has the disability a
+            regional surtax relief requires (Veneto, L.R. 19/2005 art. 1
+            c. 5): the reduced regional rate applies to the worker's own
+            income without a disabled dependent.
     """
 
     dependents: tuple[Dependent, ...] = ()
     sole_parent: bool = False
+    taxpayer_disabled: bool = False
 
     def __post_init__(self) -> None:
         """Validate every dependent and accept at most one spouse.
@@ -263,9 +268,9 @@ class FamilyComposition:
                 more than one is a spouse, or a sole parent declares a
                 spouse.
         """
-        require_bool(
-            self.sole_parent, "FamilyComposition.sole_parent", feature=_FEATURE
-        )
+        for name in ("sole_parent", "taxpayer_disabled"):
+            path = f"FamilyComposition.{name}"
+            require_bool(getattr(self, name), path, feature=_FEATURE)
         dependents = tuple_of(
             self.dependents,
             "FamilyComposition.dependents",
