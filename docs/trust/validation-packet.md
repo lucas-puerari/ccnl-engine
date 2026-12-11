@@ -87,7 +87,7 @@ verified hourly base for those CCNLs. A test keeps the packets on the
 `production` tier: a CCNL promoted to it gets its packets in the same
 change.
 
-Until a provider computes them they are `engine_provisional`: valid, with
+Until a provider computes them they are `engine_provisional` (41 of the 42 today): valid, with
 `result` `pending`, covering nothing, and pinned to what the engine computes
 today by `tests/knowledge/ccnl_engine/period/validation_packet/test_packets.py`.
 After a change of the engine that is meant, rewrite their values with the
@@ -105,44 +105,50 @@ a `result` per output; only then does it cover anything.
 
 ## How to record a provider reconciliation (Federmeccanica C3)
 
-Use `metalmeccanico-federmeccanica_ordinary_month.json`: permanent full-time
-impiegato, March 2026, 20 employees, no dependants, IT-25/A005; January
-opening balances zero, January and February replayed with the same inputs.
-`inputs.inail_rate = "9.5"` per mille is **illustrative**, not an attested
-employer position (see `assumptions`); obtain the real position and agree the
-same rate with the provider before closing. If it differs, change the input
-and recompute the hand oracle and provisional packet with a dated reason.
-The hand calculation and automatic comparison are in
-`test_federmeccanica_reconciliation.py`. It reads the sourced C3 minimum
-(Verbale 12 June 2025, p. 1), empty fixed allowances/EDR, industria 2026
-INPS and tax tables, and mètaSalute. The engine's eight provisional figures
-are **not** provider evidence.
+`metalmeccanico-federmeccanica_ordinary_month.json` is the first packet a
+provider has computed: permanent full-time impiegato, March 2026, 20
+employees, no dependants, IT-25/A005; January opening balances zero,
+January and February computed with the same inputs. The provider is
+PagheOpen 02.80.34, an open-source payroll program run locally on the
+synthetic inputs; its exported payslip is pinned by SHA-256. The hand
+calculation and the automatic comparison are in
+`test_federmeccanica_reconciliation.py`.
 
-`provider: null` and `provider_status: pending_provider` must remain until
-an independent provider supplies a retained, hashed output. Then record:
+A provider records only the totals it computes. Totals it does not compute
+stay `pending`, cover nothing and are listed in `provider.pending`; their
+`value` remains the engine's. PagheOpen computes no INAIL premium per
+payslip and has no mètaSalute, so `employer_contributions` and
+`employer_cost` stay pending and remain in
+`scripts/provenance/readiness/baseline.json`.
+`inputs.inail_rate = "9.5"` per mille is still **illustrative** (see
+`assumptions`): obtain a real employer position before closing those two.
+
+`provider_status: reconciled` then carries:
 
 ```json
 {
   "provider_status": "reconciled",
   "provider": {
-    "totals": {"base_salary": "...", "gross": "...", "employee_contributions": "...", "employer_contributions": "...", "tax": "...", "net": "...", "tfr": "...", "employer_cost": "..."},
+    "totals": {"<computed output>": "..."},
+    "pending": ["<output the provider does not compute>"],
     "progressivi": {"opening": "...", "jan_feb": "...", "march": "..."},
     "excluded_items": [],
-    "perimeter": {"base_salary": "...", "gross": "...", "employee_contributions": "...", "employer_contributions": "...", "tax": "...", "net": "...", "tfr": "...", "employer_cost": "..."},
-    "tolerances": {"base_salary": "0.01", "gross": "0.01", "employee_contributions": "0.01", "employer_contributions": "0.01", "tax": "0.01", "net": "0.01", "tfr": "0.01", "employer_cost": "0.01"},
+    "perimeter": {"<computed output>": "..."},
+    "tolerances": {"<computed output>": "0.01"},
     "date": "YYYY-MM-DD", "reason": "...", "closure_evidence": "...",
     "artifact_sha256": "64 lowercase hexadecimal characters", "provider_version": "..."
   }
 }
 ```
 
-Document excluded items even if the list is empty; specify the basis for
-each total (INAIL, mètaSalute, surtaxes, 13th month and TFR included or
-excluded), rounding, progressivi and any variance. Keep the provider artifact
-and its SHA-256, date, reviewer, version, anonymisation and retention in the
-packet provenance/review. The test refuses missing fields or mismatched totals
-via `compare_totals` at each stated tolerance. Only after **all eight** match
-(or individually documented explained differences with closure evidence) may
-the standard packet artifact be changed to `provider_output` and its output
-results to `match`/`explained_difference`. Never label a hand calculation or
-an unverified illustrative INAIL rate as an independent provider payslip.
+`totals` and `pending` together name all eight totals, without overlap;
+`perimeter` and `tolerances` name the computed ones. Document excluded
+items even if the list is empty; specify the basis for each total (INAIL,
+mètaSalute, surtaxes, 13th month and TFR included or excluded), rounding,
+progressivi and any variance. Keep the provider artifact and its SHA-256,
+date, reviewer, version, anonymisation and retention in the packet
+provenance/review. The test refuses missing fields, a computed total whose
+packet value differs from the provider's, a pending total marked as
+covered, and totals outside the stated tolerance (`compare_totals`, each
+tolerance on its own). Never label a hand calculation or an unverified
+illustrative INAIL rate as an independent provider payslip.

@@ -1,6 +1,7 @@
-"""Independent arithmetic for the synthetic C3 March 2026 provider input packet.
+"""Independent arithmetic and the provider gate for the C3 March 2026 packet.
 
-The provider slot is deliberately empty: an engine result is not external evidence.
+The provider records only the totals it computes; the others stay pending
+and cover nothing.
 """
 
 import json
@@ -133,6 +134,7 @@ def _provider_comparison(packet: dict[str, Any]) -> list[Any] | None:
     assert packet["provider_status"] == "reconciled"
     assert set(provider) == {
         "totals",
+        "pending",
         "progressivi",
         "excluded_items",
         "perimeter",
@@ -143,9 +145,18 @@ def _provider_comparison(packet: dict[str, Any]) -> list[Any] | None:
         "artifact_sha256",
         "provider_version",
     }
-    assert set(provider["totals"]) == set(TOTALS)
-    assert set(provider["perimeter"]) == set(TOTALS)
-    assert set(provider["tolerances"]) == set(TOTALS)
+    computed = set(provider["totals"])
+    assert computed
+    assert computed | set(provider["pending"]) == set(TOTALS)
+    assert not computed & set(provider["pending"])
+    assert set(provider["perimeter"]) == computed
+    assert set(provider["tolerances"]) == computed
+    for output in packet.get("outputs", []):
+        if output["output"] in computed:
+            assert output["value"] == provider["totals"][output["output"]]
+            assert output["result"] in {"match", "explained_difference"}
+        else:
+            assert output["result"] == "pending", output["output"]
     assert all(
         provider[k]
         for k in (
@@ -182,7 +193,7 @@ def _provider_comparison(packet: dict[str, Any]) -> list[Any] | None:
 
 
 def test_hand_oracle_and_provider_gate() -> None:
-    """All eight independent figures match; empty provider covers nothing."""
+    """The hand oracle, the engine and the provider agree within tolerance."""
     packet = json.loads(_PACKET.read_text())
     assert packet["assumptions"]["inail_rate"]
     assert {o["output"] for o in packet["outputs"]} == set(TOTALS)
@@ -191,22 +202,25 @@ def test_hand_oracle_and_provider_gate() -> None:
     assert result.is_payable
     for output in packet["outputs"]:
         name = output["output"]
-        assert expected[name] == Decimal(output["value"]), (name, expected[name])
+        gap = abs(expected[name] - Decimal(output["value"]))
+        assert gap <= Decimal(output["tolerance"]), (name, expected[name])
         assert compare_totals(
             result, {name: expected[name]}, tolerance=Decimal(output["tolerance"])
         ).matches, name
-    assert _provider_comparison(packet) is None
+    assert _provider_comparison(packet)
 
 
 def test_provider_gate_rejects_incomplete_or_divergent_output() -> None:
     """A complete mock exercises the gate without posing as provider evidence."""
     packet = json.loads(_PACKET.read_text())
+    del packet["outputs"]
     packet["provider"] = {"totals": {}}
     with pytest.raises(AssertionError):
         _provider_comparison(packet)
     packet["provider_status"] = "reconciled"
     packet["provider"] = {
         "totals": {k: str(v) for k, v in _hand(packet["inputs"]).items()},
+        "pending": [],
         "progressivi": {
             "opening": "zero_balances_at_january",
             "jan_feb": "same ordinary inputs",
@@ -222,5 +236,8 @@ def test_provider_gate_rejects_incomplete_or_divergent_output() -> None:
     }
     assert _provider_comparison(packet)
     packet["provider"]["totals"]["net"] = "0.00"
+    with pytest.raises(AssertionError):
+        _provider_comparison(packet)
+    packet["provider"]["totals"].pop("net")
     with pytest.raises(AssertionError):
         _provider_comparison(packet)

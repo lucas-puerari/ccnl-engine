@@ -20,13 +20,8 @@
       "tfr"
     ],
     "metalmeccanico-federmeccanica": [
-      "employee_contributions",
       "employer_contributions",
-      "employer_cost",
-      "gross",
-      "net",
-      "tax",
-      "tfr"
+      "employer_cost"
     ],
     "pubblici-esercizi-fipe-angem": [
       "employee_contributions",
