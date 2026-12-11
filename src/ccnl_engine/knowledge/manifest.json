@@ -1938,7 +1938,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/scuole-private-agidae",
       "ruleset_version": "2026.2",
-      "source_hash": "e14017ada60148de1db042c20572e9e7e2f1786d5500a4833e7019079a7ff849",
+      "source_hash": "e5936bd49a9fe6ea93c8dcd2ed415a6091eca2f66641fcc1ce6c6d8e3f3461be",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/scuole-private-agidae.json.gz"
@@ -5593,7 +5593,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "6fe241317b94e3b804350f634b0ffa1686341a57606b9bdf37c45e6ad247dfec",
+      "source_hash": "6536262a6ac170fdedff18f25dde4dbbc4f791af46ffcb906787472fe3ed8c0e",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "limitation/engine.json.gz",

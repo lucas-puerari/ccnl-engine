@@ -488,7 +488,8 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "apprentice_level_amount": true
     },
     "accrual_rule": {
       "min_days": 15,
@@ -1708,7 +1709,7 @@
     "effective_until": null,
     "source": "https://www.terrazzini.it/wp-content/uploads/14bis-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "e14017ada60148de1db042c20572e9e7e2f1786d5500a4833e7019079a7ff849",
+    "source_hash": "e5936bd49a9fe6ea93c8dcd2ed415a6091eca2f66641fcc1ce6c6d8e3f3461be",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
