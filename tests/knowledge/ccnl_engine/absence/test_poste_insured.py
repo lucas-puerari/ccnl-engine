@@ -27,7 +27,12 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.events import InpsSicknessBase, MaternityLeaveEvent, WorkInjuryEvent
+from ccnl_engine.events import (
+    InpsSicknessBase,
+    MaternityLeaveEvent,
+    MaternityVariablePay,
+    WorkInjuryEvent,
+)
 from ccnl_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
@@ -82,6 +87,43 @@ def test_maternity_is_integrated_to_the_whole_pay() -> None:
         Decimal("572.72"),
         Decimal("64.51"),
     )
+
+
+def test_maternity_includes_only_unit_productivity_variable_pay() -> None:
+    """Nine of 26 quota units: 100 x 9/26 = 34.61538 more than 64.51.
+
+    The fixed deduction stays 637.23 and INPS stays 572.72. The included
+    variable raises the employer's top-up to 99.13; excluded 50 adds zero.
+    """
+    base = InpsSicknessBase(Decimal(1800), Decimal(0))
+    found = _decision(
+        MaternityLeaveEvent(
+            date(2026, 1, 12),
+            date(2026, 1, 21),
+            base,
+            (
+                MaternityVariablePay("unit_productivity", Decimal(100)),
+                MaternityVariablePay("individual_or_group_targets", Decimal(50)),
+                MaternityVariablePay("work_performed", Decimal(50)),
+            ),
+        ),
+        "maternity_leave",
+    )
+    excluded = _decision(
+        MaternityLeaveEvent(
+            date(2026, 1, 12),
+            date(2026, 1, 21),
+            base,
+            (MaternityVariablePay("individual_or_group_targets", Decimal(50)),),
+        ),
+        "maternity_leave",
+    )
+    assert (found["deduction"], found["indemnity"], found["integration"]) == (
+        Decimal("637.23"),
+        Decimal("572.72"),
+        Decimal("99.13"),
+    )
+    assert excluded["integration"] == Decimal("64.51")
 
 
 def test_injury_pays_the_carenza_and_tops_inail_up() -> None:

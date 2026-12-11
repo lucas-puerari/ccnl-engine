@@ -109,6 +109,11 @@ class SicknessCumulation(BaseModel):
             from its first day (Chimica art. 31 C, renewal of 2025:
             "ricomincia ex novo in caso di ricovero ospedaliero superiore a
             10 giorni"); ``None`` for no such rule.
+        reduced_uncovered_only: Whether a day past the full-pay days is paid
+            only when INPS pays nothing for it (Radiotelevisive art. 51: "non
+            può sommarsi all'indennità INPS e pertanto opererà esclusivamente
+            per i periodi [...] non coperti dall'intervento economico
+            dell'INPS"); ``False`` tops the INPS share up to the rate.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -140,6 +145,7 @@ class SicknessCumulation(BaseModel):
     disabled_comporto_increase: Decimal | None = Field(default=None, gt=0, le=1)
     therapy_cap_share: Decimal | None = Field(default=None, gt=0)
     exhausted_restart_stay_days: int | None = Field(default=None, ge=1)
+    reduced_uncovered_only: bool = False
 
     @model_validator(mode="after")
     def _ordered_term_bands(self) -> Self:

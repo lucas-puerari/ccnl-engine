@@ -6,6 +6,7 @@ from types import MappingProxyType
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.hours.inputs import LeaveHours
+from ccnl_engine.absence.insured.inputs import MaternityVariablePay
 from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveTaken
 from ccnl_engine.agreement.types import TaxSector
 from ccnl_engine.balance.serializers import STATE_TYPES
@@ -166,6 +167,7 @@ REQUEST_TYPES: Mapping[str, type] = MappingProxyType({
             IncomeEstimateQuality,
             IndividualElement,
             ParentalLeaveTaken,
+            MaternityVariablePay,
             NaspiCase,
             NaspiExclusion,
             NoPensionFund,

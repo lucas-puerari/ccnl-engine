@@ -36,6 +36,9 @@ from ccnl_engine.sickness.indemnity.loaders import load_sick_pay_rates
         ("industria", "impiegato", "cinema-audiovisivi-industria", True),
         ("lavoro-domestico", "operaio", "lavoro-domestico-non-convivente", False),
         ("pubblica-amministrazione", "impiegato", "funzioni-centrali-aran", False),
+        ("credito", "impiegato", "bancari-abi", False),
+        ("credito", "operaio", "bancari-abi", True),
+        ("agricoltura", "impiegato", "impiegati-tecnici-agricoli", False),
     ],
 )
 def test_cover(sector: str, category: str, ccnl: str, covered: bool) -> None:
@@ -53,7 +56,7 @@ def test_apprentices_follow_the_rule_of_their_sector(contract_type: str) -> None
 
 @pytest.mark.parametrize(
     ("sector", "category"),
-    [("credito", "impiegato"), ("agricoltura", "impiegato")],
+    [("spettacolo", "impiegato"), ("spettacolo", "operaio")],
 )
 def test_a_worker_the_page_does_not_place_is_unknown(
     sector: str, category: str

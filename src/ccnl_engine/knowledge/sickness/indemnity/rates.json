@@ -32,13 +32,13 @@
   },
   "ruleset": {
     "id": "inps/sick-pay-rates",
-    "version": "1.1",
+    "version": "1.2",
     "effective_from": "1980-01-01",
     "effective_until": null,
     "published_at": "2026-10-04",
     "source": "D.L. 30 dicembre 1979 n. 663, artt. 1-2 (conv. L. 29 febbraio 1980 n. 33) for the waiting period and the indemnity; rates, 180-day annual maximum and cover as summarised by Assolombarda, Lavoro a tempo indeterminato - Tutele previdenziali (secondary, read 2026-10-04); not checked against an INPS circular",
     "verification_status": "unverified",
-    "source_hash": "87ff95e3767ec5c768587d39c2c09126fd0d9882de6f3477acfa64161cffd491",
+    "source_hash": "4a95fe9e30d73589b86636a209052750ff0a1c84248a10260ed260d851950861",
     "source_type": "contracting_party"
   },
   "annual_max_days": 180,
@@ -190,6 +190,38 @@
       ],
       "covered": false,
       "source": "INPS circ. 136/2007 allegato 2 (https://servizi2.inps.it/circolarizip/circolare%20numero%20136%20del%2021-12-2007_allegato%20n%202.pdf, sha256 3067c8b32607eedf89a2d9703c60f797987775d4a0c1e85211522d5f6599f243), PDF p. 14, table ARTIGIANATO: operai 36,12 and impiegati 33,90, 'malattia 2,22' charged on the operai only: the impiegati of the artigianato pay no sickness contribution and INPS pays them no indemnity; the INPS page that lists 'quadri (industria e artigianato)' among the excluded is a non-exhaustive list ('elenco non esaustivo'). AI reading of 2026-12-07 (maintainer delegation of the INPS derivation, general criterion of 2026-12-06)."
+    },
+    {
+      "sectors": [
+        "credito"
+      ],
+      "categories": [
+        "operaio"
+      ],
+      "covered": true,
+      "source": "INPS circ. 136/2007 allegato 2 (https://servizi2.inps.it/circolarizip/circolare%20numero%20136%20del%2021-12-2007_allegato%20n%202.pdf, sha256 3067c8b32607eedf89a2d9703c60f797987775d4a0c1e85211522d5f6599f243), p. 23, CREDITO e ASSICURAZIONI, CSC 6.01.01, 6.01.02, 6.02.01: Operai, generalità dei lavoratori, Indennità economica di MALATTIA 2,55."
+    },
+    {
+      "sectors": [
+        "credito"
+      ],
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "covered": false,
+      "source": "INPS circ. 136/2007 allegato 2 (https://servizi2.inps.it/circolarizip/circolare%20numero%20136%20del%2021-12-2007_allegato%20n%202.pdf, sha256 3067c8b32607eedf89a2d9703c60f797987775d4a0c1e85211522d5f6599f243), p. 23, CREDITO e ASSICURAZIONI, CSC 6.01.01, 6.01.02, 6.02.01: Impiegati, generalità dei lavoratori, Indennità economica di MALATTIA \"-\" (no sickness contribution, no INPS indemnity). Quadri follow the impiegati: L. 13 maggio 1985 n. 190, art. 2 c. 2 (\"Salvo diversa espressa disposizione, ai lavoratori appartenenti alla categoria dei quadri si applicano le norme riguardanti la categoria degli impiegati\")."
+    },
+    {
+      "sectors": [
+        "agricoltura"
+      ],
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "covered": false,
+      "source": "INPS circ. 136/2007 allegato 2 (https://servizi2.inps.it/circolarizip/circolare%20numero%20136%20del%2021-12-2007_allegato%20n%202.pdf, sha256 3067c8b32607eedf89a2d9703c60f797987775d4a0c1e85211522d5f6599f243), p. 21, AGRICOLTURA, CSC 5.01.02: Impiegati, generalità dei lavoratori, Indennità economica di MALATTIA \"-\"; also Impiegati a termine. Quadri follow the impiegati: L. 13 maggio 1985 n. 190, art. 2 c. 2 (\"Salvo diversa espressa disposizione, ai lavoratori appartenenti alla categoria dei quadri si applicano le norme riguardanti la categoria degli impiegati\")."
     },
     {
       "sectors": [
