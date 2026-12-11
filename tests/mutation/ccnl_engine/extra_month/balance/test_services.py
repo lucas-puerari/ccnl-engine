@@ -113,7 +113,7 @@ def test_an_import_keeps_its_windows_as_matured_not_days() -> None:
         OpeningBalances(
             tax_year=2026,
             competence_runs=runs,
-            inps_bases=(InpsBaseYtd(2026, Decimal("6000"), Decimal(0)),),
+            inps_bases=(InpsBaseYtd(2026, Decimal(6000), Decimal(0)),),
             recoveries=(),
             surtax_obligations=(),
             extra_month_windows=(window,),
@@ -123,7 +123,7 @@ def test_an_import_keeps_its_windows_as_matured_not_days() -> None:
         OpeningBalances(
             tax_year=2026,
             competence_runs=runs,
-            inps_bases=(InpsBaseYtd(2026, Decimal("6000"), Decimal(0)),),
+            inps_bases=(InpsBaseYtd(2026, Decimal(6000), Decimal(0)),),
             recoveries=(),
             surtax_obligations=(),
         )
