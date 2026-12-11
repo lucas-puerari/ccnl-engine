@@ -2855,7 +2855,7 @@
     "effective_until": null,
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
     "verification_status": "unverified",
-    "source_hash": "0e20bf011bb8c8a3b59d86bcab9dc15fb602eec0934944c9aedf67dfe9580036",
+    "source_hash": "73e28ff03dc314f605a06d97b3848f46e66a70389278d6482604e8f789f365c5",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },
@@ -3994,6 +3994,44 @@
           "review_id": "2026-12-11-ai-federterme-notice"
         }
       }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_bands": [
+          {
+            "day_from": 4,
+            "rate": "1"
+          }
+        ],
+        "net_basis": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "federterme-ccnl-2024-2027",
+              "title": "CCNL Aziende termali 2024-2027",
+              "kind": "associazione",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+              "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+            },
+            "page": "55-56",
+            "section": "Art. 46 c. III and VI",
+            "quote": "La lavoratrice/il lavoratore infortunato avrà diritto all’intera retribuzione per la giornata nella quale è avvenuto l’infortunio. Inoltre l’Azienda, corrisponderà alla lavoratrice/al lavoratore una integrazione di quanto la lavoratrice/il lavoratore percepisce in forza di disposizioni legislative e/o di altre norme in modo da raggiungere il 100% del trattamento economico complessivo netto che la lavoratrice/il lavoratore avrebbe percepito se avesse lavorato, fino alla cessazione della indennità di invalidità erogata dall’Istituto assicuratore."
+          },
+          "transformation": "The day of the injury at full pay; from the day after it the employer integrates what the worker receives (nothing on the three days INAIL does not pay, the INAIL indemnity from the fourth) to 100% of the net pay of a worked day, until INAIL stops paying (c. VI deducts what the insurers pay).",
+          "note": "Scanned PDF: the quote is read from the OCR of the pages.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-11T20:06:45Z",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-11T20:06:45Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-11-ai-terme-injury"
+          }
+        }
+      }
     }
   },
   "verification": {
@@ -4334,6 +4372,27 @@
         "checked": [
           "meta.inps_sectors",
           "coverage.notes.terziario_inps_rates_unverified"
+        ]
+      },
+      {
+        "id": "2026-12-11-ai-terme-injury",
+        "date": "2026-12-11",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Workplace injury, art. 46 c. III-VI, PDF pp. 55-56.",
+        "checked": [
+          "work_rules.insured_absence.injury"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          }
+        ],
+        "findings": [
+          "Read on the OCR of the scanned pages: integration to 100% of the net pay from the day after the injury, the day of the injury at full pay."
         ]
       },
       {

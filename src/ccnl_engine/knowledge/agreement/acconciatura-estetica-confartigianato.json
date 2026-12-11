@@ -1241,7 +1241,7 @@
     "effective_until": null,
     "source": "https://www.confartigianatomarcatrevigiana.it/wp-content/uploads/2024/09/ccnl-benessere-app.prof-fino-30.9.24.pdf",
     "verification_status": "unverified",
-    "source_hash": "089699371326d861db91a75911a3f95754242b44cc43badaa0a942d509763828",
+    "source_hash": "74d908b14da878cca72e3ddcde2dc0ba3d7a5b86a1e3b4252a921f40897436ac",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -1779,6 +1779,61 @@
           }
         }
       }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 20,
+          "working_days": true
+        },
+        {
+          "levels": [
+            "4"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 15,
+          "working_days": true
+        }
+      ],
+      "starts": "day_after",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "acconciatura-verbale-2024",
+            "title": "CCNL Acconciatura ed Estetica, verbale integrativo 21 maggio 2024",
+            "kind": "associazione",
+            "url": "https://uiltucs.it/wp-content/uploads/2024/07/20240521_CCNL-Acconciatura-ed-Estetica-Confartigianato-e-verbale_integrativo.pdf",
+            "sha256": "87cb4b43c90a9fa85a029710bfd0fe7a6719eef837c5352698972f2d528331fd"
+          },
+          "page": "3",
+          "section": "Art. 38 - Preavviso",
+          "quote": "Il licenziamento del dipendente non in prova o le sue dimissioni devono essere formalizzati secondo le modalità previste dalla normativa vigente all'altra parte con un preavviso di: livello 1° 20 giorni lavorativi livello 2°: 20 giorni lavorativi livello 3°: 20 giorni lavorativi livello 4°: 15 giorni lavorativi I termini di preavviso decorrono da qualsiasi giorno del mese."
+        },
+        "transformation": "The days are working days of the worker (Monday to Friday on a five-day week, Monday to Saturday otherwise, holidays excluded), from the day after the act; the indemnity is the pay of the calendar period the notice covers.",
+        "note": "Scanned page: the quote is read from the OCR of the page.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-11T20:30:48Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-11T20:30:48Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-ai-acconciatura-notice"
+        }
+      }
     }
   },
   "verification": {
@@ -2007,6 +2062,27 @@
         "independence": "separate_model",
         "checked": [
           "coverage.notes.inps_sector_rates_unsourced"
+        ]
+      },
+      {
+        "id": "2026-12-11-ai-acconciatura-notice",
+        "date": "2026-12-11",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 38 notice, verbale integrativo of 21 May 2024, PDF p. 3.",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2024/07/20240521_CCNL-Acconciatura-ed-Estetica-Confartigianato-e-verbale_integrativo.pdf",
+            "sha256": "87cb4b43c90a9fa85a029710bfd0fe7a6719eef837c5352698972f2d528331fd"
+          }
+        ],
+        "findings": [
+          "Read on the OCR of the page: 20 working days for levels 1-3, 15 for level 4, from any day of the month, for a dismissal or a resignation."
         ]
       }
     ]

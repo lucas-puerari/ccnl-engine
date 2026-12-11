@@ -33,7 +33,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | **Core payroll path** | ✅ |
 | **Limits of this contract** | — |
 
-2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-07-03 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-12-11 |
 | **Latest salary tranche** | 2027-12-01 |
 
 ## Review history
@@ -66,6 +66,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: bands[0:holiday], bands[1:sunday], bands[2:holiday_compensatory_rest].<br>Left out: travel: kind quotas applied by hand; none.rest_day: skipped. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent). | corrected | Applied: work_rules.sunday_holidays. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Travel allowance of art. 36 and the salario di anzianità of arts. 29, 32-33, 43, 90: clauses read on the OCR of the signed PDF located by sha256. | corrected | Applied: work_rules.travel_allowance (EUR 50 a day, missions of several days only).<br>Resolved: the salario_di_anzianita limitation; the balance at 31/12/2005 is a worker fact (IndividualElement), re-sourced to the signed PDF. |
+| 2026-12-11 | claude-opus-5-5 (ai) | Apprenticeship source availability and destination-area classification, checked directly on page images of both agreements; superseded by the CNEL testo definitivo annex review below. | confirmed | The 56-page signed 2024 PDF refers to Annex 4 in Art. 25 but omits its economic text; the CNEL 84-page testo definitivo incorporates the 2018 agreement as Annex 4, verified and encoded in the subsequent review.<br>Only L1 is exclusively Area Prima ATA; L2-L5 have posts in other areas, requiring the post Area for eligibility. |
+| 2026-12-11 | claude-opus-5-5 (ai) | Annex 4 of the CNEL 2024 testo definitivo: 2018 agreement, scope, durations and tabular pay read directly from PDF pages 73-75 after checking its SHA-256. | corrected | The 2018 agreement is included as Annex 4 of the 2024 CNEL archive copy: L1 has 24 months and L2-L4 36 months, at 90% in the first year and 100% from month 13.<br>Only Area Prima ATA posts qualify; L2-L4 require the named track to prevent teaching posts being paid as apprentices. L5-L6 have no track. |
 
 ## Salary table
 
@@ -94,6 +96,16 @@ Latest effective values per level (monthly gross, EUR).
 | `L5` | € 0.00 |
 | `L6` | € 0.00 |
 
+## Apprenticeship
+
+**area_prima_ata_l1** (type: `percentage`)  
+Destination levels: `L1`  
+percentage: 1.00
+
+**area_prima_ata_36** (type: `percentage`)  
+Destination levels: `L2`, `L3`, `L4`  
+percentage: 1.00
+
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
@@ -104,6 +116,13 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
     **Remediation:** Resolved (2026-11-28): Art. 32 sets no CCNL amount, only the balance the worker accrued on 31/12/2005; that balance, and its restatement on a change of level (Art. 43), is a worker fact stated by Employment.individual_elements (IndividualElement, not absorbable, in the extra months and the TFR).
+
+!!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
+    Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
+
+    **Applies when:** `seniority` applies; the run takes the engine code path; contract type in apprentice.
+
+    **Remediation:** Resolved: the remaining CCNLs are tracked by their own apprentice_seniority limitation.
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
     The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, point 7.3 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
@@ -252,11 +271,6 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: the extra deduction is an input of the enrolment.
 
-### Without monetary impact
-
-!!! note ""
-    APPRENTICESHIP (Layer 2): apprendistato professionalizzante not modelled. Governed by Allegato 4 of the CCNL (Art. 25). Allegato 4 is not publicly accessible. Part-time and fixed-term (NASpI addizionale) function via generic engine rules without per-contract data. Layer 2 is therefore partial: apprenticeship gap is the only missing component.
-
 ## Sources
 
 | Document | Kind | Date | URL |
@@ -277,6 +291,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     INPS: reuses 2026-terziario.json (TERZIARIO sector). Private religious schools are private-sector employers; employer INPS classification follows the general terziario sector consistent with other private educational and social institutions (cf. UNEBA T141 which uses the same sector).
     
     HOURLY RATE — TEACHING STAFF: hourly_divisor=164 (38h/week) applies to ATA/non-teaching staff. L4 docenti (scuola infanzia/primaria) have 24h/week; L5 docenti (scuola secondaria) have 18–22h/week; L6 (presidi) differ. The engine derives no hourly base for this CCNL (no verified hourly base provenance): overtime and absences take the caller's hourly rate, so the single divisor reaches no amount; it must be split by profile before the hourly base is verified. Base monthly salary and all annual financial figures (gross, net, INPS, TFR, IRPEF) are unaffected. (review of 2026-10-30)
+    
+    APPRENTICESHIP (Layer 2): the 2018 agreement incorporated as Annex 4 in the CNEL 2024 testo definitivo (PDF pp. 73-75) restricts professional apprenticeships to Area Prima ATA. L1 is exclusively Area Prima ATA and has a default 24-month percentage track; L2-L4 include other posts and have a 36-month track only when Apprentice.track='area_prima_ata_36' confirms the post is Area Prima ATA. Without that named track L2-L4 are out of scope, as are L5-L6 (not listed among the Annex 4 destinations). Months 0-11 pay 90% and months 12 onward pay 100% of the destination level's tabellare (Annex 4 §8(1)-(2), p. 74; §13(1), p. 75). The maximum durations are contractual; the caller must supply elapsed apprenticeship months and the eligible post. Source: CNEL agreement 196245 https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/196245 (base64-decoded model.fileContent; sha256 ed5ddf286be20cec3dda922a7b1cbb5d4191027e846ce4459a452e65644e344c).
     
     COMPORTO OF SEVERAL ILLNESSES (Art. 62 A n. 2, CCNL 3 luglio 2024, PDF p. 36 (scanned), https://www.flcgil.it/files/pdf/20240703/ccnl-agidae-2024-2027-del-3-luglio-2024.pdf, sha256 2841728821ff41c4a41bc5c2253d02ae49844ca59407829858a787b89fc0babc): 'mantenimento del posto di lavoro per assenze, anche non continuative, fino ad un massimo di 12 mesi (365 gg.) nel periodo di 3 anni o meno, dovute anche ad eventi morbosi diversi.' Modelled as sickness_rules.comporto_windows (365 days within 36 months); n. 1 keeps 6 months of one continuous absence, and the life-saving therapy days the article leaves out are not modelled.
     

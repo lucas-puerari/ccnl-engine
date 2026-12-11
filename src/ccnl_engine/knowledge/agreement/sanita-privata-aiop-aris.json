@@ -3376,11 +3376,79 @@
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
     "verification_status": "unverified",
-    "source_hash": "0c59e623aa8db916a0abf896b524215488c7d079570d87215f10a81711a4124e",
+    "source_hash": "caff2d261895c4f45227ae069d6aa3ac16ad03851bdd194f5d4a60afbdee7d60",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
   "work_rules": {
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "A",
+            "A1",
+            "A2",
+            "A3",
+            "A4",
+            "B",
+            "B1",
+            "B2",
+            "B3",
+            "B4",
+            "C",
+            "C1",
+            "C2",
+            "C3",
+            "C4",
+            "D",
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "DS",
+            "DS1",
+            "DS2",
+            "DS3",
+            "DS4",
+            "E",
+            "E1",
+            "E2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 30
+        }
+      ],
+      "starts": "day_after",
+      "tfr_base": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "aiop-aris-case-cura-2020",
+            "title": "CCNL case di cura private 8 October 2020",
+            "kind": "associazione",
+            "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+            "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+          },
+          "page": "98-99",
+          "section": "Art. 72 (Preavviso); Art. 73 (Trattamento di fine rapporto)",
+          "quote": "Il preavviso di licenziamento o di dimissioni, per il personale assunto a tempo indeterminato e che abbia superato il periodo di prova nei casi in cui è dovuto ai sensi di legge, è fissato nella misura di giorni trenta di calendario per tutto il personale dipendente. [...] In caso di licenziamento, il periodo di preavviso, anche se sostituito dalla corrispondente indennità, è computato nell'anzianità di servizio agli effetti dell'indennità di anzianità. [...] - indennità sostitutiva del preavviso."
+        },
+        "transformation": "All 28 codes in the agreement's level list are covered by 'tutto il personale dipendente': 30 calendar days for either cause, without a service ceiling. Art. 73 includes the notice indemnity in the TFR base. The separate fixed-term formula in Art. 72 is outside the open-ended notice schema; no deferred start is stated.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-11T20:55:48Z",
+          "verified_at": "2026-12-11T20:55:48Z",
+          "verified_by": "claude-opus-5-5",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-ai-sanita-privata-notice"
+        }
+      }
+    },
     "time_supplements": {
       "hourly_base_method": "gross_incl_allowances",
       "hourly_base_excluded": [
@@ -4606,6 +4674,27 @@
           "levels.fixed_allowances",
           "work_rules.standby_rules",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-11-ai-sanita-privata-notice",
+        "date": "2026-12-11",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 72 permanent-employment notice and Art. 73 TFR base, against the 2020 full agreement",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+            "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+          }
+        ],
+        "findings": [
+          "Thirty calendar days for all permanent employees past probation; Art. 73 expressly lists substitute notice indemnity in the TFR base; fixed-term formula not represented."
         ]
       }
     ]
