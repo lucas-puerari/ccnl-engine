@@ -4333,7 +4333,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "d49e5c7eeacf997d7e07cebfe558f366805607add4b9203800b963955fb645f3",
+    "source_hash": "0f42ec6f5193134b445a3cd681ac184c7a0e8932e0ccca8f433f6366a954515c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4807,7 +4807,7 @@
         }
       },
       "ferie_accrual": {
-        "month_credit": null,
+        "month_credit": "cumulated",
         "provenance": {
           "status": "verified",
           "location": {
@@ -4833,7 +4833,7 @@
             "verification_status": "verified",
             "review_id": "2026-10-19-ai-leave"
           },
-          "note": "Twelfths of the 26 days. The cumulated month fractions are not modelled: a partial month accrues nothing and the balance is marked inexact."
+          "note": "Twelfths of the 26 days. The month fractions of the year are cumulated (MonthCredit.CUMULATED): one rateo for every thirty days and one for a residue of fifteen or more, the days summed kept on the balance."
         }
       },
       "permits": [
@@ -4844,7 +4844,7 @@
               "hours": "32"
             }
           ],
-          "month_credit": null,
+          "month_credit": "cumulated",
           "provenance": {
             "status": "verified",
             "location": {
@@ -4886,7 +4886,7 @@
               ]
             }
           ],
-          "month_credit": null,
+          "month_credit": "cumulated",
           "ramp": {
             "hired_after": "2018-01-01",
             "steps": [
@@ -4958,7 +4958,7 @@
               "verification_status": "verified",
               "review_id": "2026-12-06-ai-pubblici-esercizi-fipe-angem-balneari-seasonal"
             },
-            "transformation": "72 = 104 - 32 and, for the stabilimenti balneari (EmployerProfile.subsector), 76 = 108 - 32: the text states the totals holding the 32 hours of ex festività. Cumulated month fractions (c.13) not modelled."
+            "transformation": "72 = 104 - 32 and, for the stabilimenti balneari (EmployerProfile.subsector), 76 = 108 - 32: the text states the totals holding the 32 hours of ex festività. Art. 114 c.13 (PDF p. 95 of the 2018 text, read on the page image): 'ai fini della determinazione dei ratei di permessi di cui al comma 2, 3 e 8, le frazioni di mese saranno cumulate. La somma così ottenuta comporterà la corresponsione di un rateo mensile per ogni trenta giorni di calendario, nonché per la eventuale frazione residua pari o superiore a quindici giorni'; c.14: 'I permessi di cui sopra non maturano per i periodi di assenza del lavoratore senza diritto alla retribuzione' (an unpaid absence suspends the accrual). The month fractions of each bucket are cumulated on its own balance (MonthCredit.CUMULATED)."
           }
         }
       ],

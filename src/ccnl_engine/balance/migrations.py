@@ -158,6 +158,23 @@ def _extra_month_windows_unknown(tree: object) -> object:
     return migrated
 
 
+def _no_leave_fractions(tree: object) -> object:
+    """Add the fraction days of schema 22 to the leave balances of schema 21.
+
+    A state of schema 21 summed no fractions of month: every balance holds
+    none, as the months it credited were whole or under a rule that does
+    not cumulate.
+
+    Returns:
+        A copy of ``tree`` whose leave balances hold zero fraction days.
+    """
+    migrated: Any = copy.deepcopy(tree)
+    leave = migrated["fields"]["accrual"]["fields"]["leave"]["fields"]
+    for balance in leave["balances"]["$tuple"]:
+        balance["fields"]["fraction_days"] = 0
+    return migrated
+
+
 #: The step from each schema version to the next, keyed by the version it reads.
 #: A bump of :attr:`PeriodState.SCHEMA_VERSION` comes with the step from the previous
 #: one, so a stored state stays readable (a test holds every version from the first).
@@ -169,4 +186,5 @@ STATE_MIGRATIONS: Mapping[int, StateMigration] = MappingProxyType({
     18: _no_entry_absences,
     19: _no_uncomputed_runs,
     20: _extra_month_windows_unknown,
+    21: _no_leave_fractions,
 })

@@ -53,6 +53,7 @@ __all__ = [
     "DEFAULT_MONTH_ACCRUAL_RULE",
     "ExtraMonthAccrual",
     "MonthAccrualRule",
+    "cumulated_rateos",
     "partial_months",
 ]
 
@@ -224,7 +225,7 @@ class MonthAccrualRule:
                 cumulated += days if 0 < days < length else 0
                 continue
             total += rule._month_units(first, last, length, non_accruing_days)  # noqa: SLF001
-        return min(total + _cumulated(cumulated), Decimal(_MONTHS_PER_WINDOW))
+        return min(total + cumulated_rateos(cumulated), Decimal(_MONTHS_PER_WINDOW))
 
     def _month_units(
         self, first: date, last: date, length: int, excluded: frozenset[date]
@@ -256,7 +257,7 @@ class MonthAccrualRule:
         return min(days / _MONTH_DAYS_360, Decimal(1))
 
 
-def _cumulated(days: int) -> Decimal:
+def cumulated_rateos(days: int) -> Decimal:
     """Return the rateos the summed days of the partial months accrue.
 
     Returns:

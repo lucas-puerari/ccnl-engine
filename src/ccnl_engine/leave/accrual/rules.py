@@ -24,8 +24,9 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.extra_month.models import cumulated_rateos
 from ccnl_engine.leave.accrual.ramp import ramp_factor
-from ccnl_engine.leave.types import LeaveBucket
+from ccnl_engine.leave.types import LeaveBucket, MonthCredit
 
 if TYPE_CHECKING:
     from ccnl_engine.employment.period.inputs import EmploymentPeriod
@@ -33,7 +34,6 @@ if TYPE_CHECKING:
     from ccnl_engine.leave.balance.models import LeaveAccount
     from ccnl_engine.leave.models import LeaveRules
     from ccnl_engine.leave.permit.models import PermitRules
-    from ccnl_engine.leave.types import MonthCredit
 
 __all__ = ["AccrualFacts", "MonthService", "accrue_month", "month_service"]
 
@@ -161,23 +161,33 @@ def month_service(
     return MonthService(served=max(0, employed - off), days=days, known=known)
 
 
-def _credit(rule: MonthCredit | None, service: MonthService) -> tuple[bool, bool]:
-    """Return whether the month accrues, and whether that is exact.
+def _credit(
+    rule: MonthCredit | None, service: MonthService, before: int
+) -> tuple[int, bool, int]:
+    """Return the months the month credits, whether exact, and the days summed.
 
     Returns:
-        ``(credited, exact)``: a whole month always accrues; a month
-        fraction follows ``rule``, and accrues nothing, inexactly, without
-        one.
+        ``(months, exact, fraction_days)``: a whole month always credits
+        one; a month fraction follows ``rule``, nothing, inexactly, without
+        one; under a cumulating rule its days add to the ``before`` days of
+        the fractions of the year and credit the rateos the sum newly
+        reaches (:func:`~ccnl_engine.extra_month.models.cumulated_rateos`).
     """
     if service.whole:
-        return True, service.known
+        return 1, service.known, before
     if rule is None:
-        return False, False
-    return rule.credits(service.served, service.days), service.known
+        return 0, False, before
+    if rule is MonthCredit.CUMULATED:
+        after = before + service.served
+        new = cumulated_rateos(after) - cumulated_rateos(before)
+        return int(new), service.known, after
+    return int(rule.credits(service.served, service.days)), service.known, before
 
 
-def _ferie(rules: LeaveRules, facts: AccrualFacts) -> tuple[Decimal, bool] | None:
-    """Return the twelfths of ferie the month accrues, and whether exact.
+def _ferie(
+    rules: LeaveRules, facts: AccrualFacts, before: int
+) -> tuple[Decimal, bool, int] | None:
+    """Return the twelfths of ferie the month accrues, whether exact, days summed.
 
     Returns:
         ``None`` when the CCNL states no accrual of the ferie.
@@ -185,16 +195,18 @@ def _ferie(rules: LeaveRules, facts: AccrualFacts) -> tuple[Decimal, bool] | Non
     accrual = rules.ferie_accrual
     if accrual is None:
         return None
-    credited, exact = _credit(accrual.month_credit, facts.service)
+    credited, exact, summed = _credit(accrual.month_credit, facts.service, before)
     day = facts.last_day
     days = rules.annual_days(facts.seniority_months, day)
     known = facts.seniority_months is not None or not rules.days_depend_on_seniority(
         day
     )
-    return (days if credited else _ZERO), exact and known
+    return days * credited, exact and known, summed
 
 
-def _permit(permit: PermitRules, facts: AccrualFacts) -> tuple[Decimal, bool]:
+def _permit(
+    permit: PermitRules, facts: AccrualFacts, before: int
+) -> tuple[Decimal, bool, int]:
     """Return the twelfths of a permit bucket the month accrues, and whether exact.
 
     Returns:
@@ -204,8 +216,8 @@ def _permit(permit: PermitRules, facts: AccrualFacts) -> tuple[Decimal, bool]:
         a bucket accrued then.
     """
     if permit.patron_day:
-        return _patron(permit, facts)
-    credited, exact = _credit(permit.month_credit, facts.service)
+        return (*_patron(permit, facts), before)
+    credited, exact, summed = _credit(permit.month_credit, facts.service, before)
     hours = permit.hours_for(
         facts.headcount,
         facts.full_time_week,
@@ -234,7 +246,7 @@ def _permit(permit: PermitRules, facts: AccrualFacts) -> tuple[Decimal, bool]:
     exact = exact and known
     if facts.part_time_ratio is not None and permit.bucket.unit == "hours":
         hours *= facts.part_time_ratio
-    return (hours if credited else _ZERO), exact
+    return hours * credited, exact, summed
 
 
 def _patron(permit: PermitRules, facts: AccrualFacts) -> tuple[Decimal, bool]:
@@ -264,15 +276,21 @@ def accrue_month(
         a bucket left at zero when the month does not accrue; the bucket
         accrued on the patron day only for an employer that replaced it.
     """
-    credited: list[tuple[LeaveBucket, tuple[Decimal, bool]]] = []
-    ferie = _ferie(rules, facts)
+
+    def before(bucket: LeaveBucket) -> int:
+        return account.balance(bucket, facts.year).fraction_days
+
+    credited: list[tuple[LeaveBucket, tuple[Decimal, bool, int]]] = []
+    ferie = _ferie(rules, facts, before(LeaveBucket.FERIE))
     if ferie is not None:
         credited.append((LeaveBucket.FERIE, ferie))
     credited.extend(
-        (p.bucket, _permit(p, facts))
+        (p.bucket, _permit(p, facts, before(p.bucket)))
         for p in rules.permits
         if not p.patron_day or facts.patron is not None
     )
-    for bucket, (twelfths, exact) in credited:
-        account = account.credited(bucket, facts.year, twelfths, exact=exact)
+    for bucket, (twelfths, exact, summed) in credited:
+        account = account.credited(
+            bucket, facts.year, twelfths, exact=exact, fraction_days=summed
+        )
     return account
