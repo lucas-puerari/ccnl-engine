@@ -5,10 +5,8 @@
       "employee_contributions",
       "employer_contributions",
       "employer_cost",
-      "gross",
       "net",
-      "tax",
-      "tfr"
+      "tax"
     ],
     "edilizia-ance-impiegati": [
       "employee_contributions",

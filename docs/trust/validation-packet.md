@@ -87,7 +87,7 @@ verified hourly base for those CCNLs. A test keeps the packets on the
 `production` tier: a CCNL promoted to it gets its packets in the same
 change.
 
-Until a provider computes them they are `engine_provisional` (41 of the 42 today): valid, with
+Until a provider computes them they are `engine_provisional` (40 of the 42 today): valid, with
 `result` `pending`, covering nothing, and pinned to what the engine computes
 today by `tests/knowledge/ccnl_engine/period/validation_packet/test_packets.py`.
 After a change of the engine that is meant, rewrite their values with the

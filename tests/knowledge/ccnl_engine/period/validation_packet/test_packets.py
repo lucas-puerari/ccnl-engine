@@ -58,6 +58,7 @@ def test_every_production_ccnl_has_a_packet_for_every_scenario() -> None:
 
 
 _PROVIDED = {
+    "commercio-confcommercio_ordinary_month": ("gross", "tfr"),
     "metalmeccanico-federmeccanica_ordinary_month": (
         "base_salary",
         "employee_contributions",
@@ -160,7 +161,7 @@ def test_packet_rejects_invalid_inail_position(rate: object) -> None:
 
 def test_a_rewrite_needs_a_reason_and_records_it(tmp_path: Path) -> None:
     """A moved value is accepted only with a reason, dated in the review."""
-    name = "commercio-confcommercio_ordinary_month"
+    name = "edilizia-ance-impiegati_ordinary_month"
     packet = dict(_PACKETS[name])
     packet["outputs"] = [{**o, "value": "0.00"} for o in packet["outputs"]]
     (tmp_path / f"{name}.json").write_text(json.dumps(packet), encoding="utf-8")
