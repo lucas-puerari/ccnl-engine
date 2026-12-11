@@ -49,20 +49,25 @@ def in_force_on(timeline: Timeline, day: date) -> Employment:
     return current
 
 
-def terms_day(run: PayrollRun) -> date:
+def terms_day(run: PayrollRun, paid_on: date) -> date:
     """Return the day whose terms a run pays.
 
     A regular or termination run pays its month at the terms of its last
     day, whose promotion inside the month splits it
-    (:mod:`~ccnl_engine.compensation.change.rules`); an extra-month run at
-    the terms of the first day of its month.
+    (:mod:`~ccnl_engine.compensation.change.rules`).  An extra-month run
+    pays the retribuzione in atto when it is paid, but no later than the
+    last day of its month: the Commercio quattordicesima of June, paid on
+    1 July, takes the pay in force on 30 June (art. 221), and a tredicesima
+    paid on 18 December the pay of that day.
 
     Returns:
-        The last or the first day of the month of ``run``.
+        The last day of the month of ``run``, or ``paid_on`` for an extra
+        month paid before it.
     """
+    last = date(run.year, run.month, calendar.monthrange(run.year, run.month)[1])
     if run.run_kind in {RunKind.REGULAR, RunKind.TERMINATION}:
-        return date(run.year, run.month, calendar.monthrange(run.year, run.month)[1])
-    return date(run.year, run.month, 1)
+        return last
+    return min(last, paid_on)
 
 
 def hours_ratio(employment: Employment) -> Decimal:

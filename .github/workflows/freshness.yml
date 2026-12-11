@@ -28,7 +28,7 @@ jobs:
         run: python scripts/provenance/check.py --deadlines --within 60
 
   statutory:
-    name: Next year's statutory data sourced from 1 December
+    name: Statutory data of the year in force, and from 1 December of the next, sourced
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -36,7 +36,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
 
-      - name: Statutory data of the next payroll year
+      - name: Statutory data of the payroll years in sight
         id: statutory
         run: |
           set -o pipefail
@@ -47,7 +47,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          title="Statutory data of next year still assumed"
+          title="Statutory data still assumed"
           if ! gh issue list --state open --search "$title in:title" --json number --jq '.[0].number' | grep -q .; then
             gh issue create --title "$title" --body-file statutory.txt
           fi

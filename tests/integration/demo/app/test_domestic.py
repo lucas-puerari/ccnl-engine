@@ -74,7 +74,7 @@ def test_company_employer_withholds(demo_app: types.ModuleType) -> None:
 
 
 def test_domestic_part_time_states_the_hours(demo_app: types.ModuleType) -> None:
-    """A domestic worker at 63% of 40 hours works 25 hours a week."""
+    """A domestic worker at 63% of 40 hours works 25.2 hours a week."""
     code = json.loads(
         demo_app.scenario_snippet(
             json.dumps({
@@ -87,5 +87,5 @@ def test_domestic_part_time_states_the_hours(demo_app: types.ModuleType) -> None
         )
     )["code"]
 
-    assert "weekly_hours=WeeklyHours(Decimal(25))" in code
-    assert "full_time_weekly_hours=WeeklyHours(Decimal(40))" in code
+    assert 'weekly_hours=WeeklyHours(Decimal("25.2"))' in code
+    assert 'full_time_weekly_hours=WeeklyHours(Decimal("40"))' in code
