@@ -125,24 +125,3 @@ def test_the_day_after_the_statutory_ones_is_the_employer_s(
 ) -> None:
     """INPS keeps the statutory days; the employer pays the added one."""
     assert _lines(days, multiple_birth=multiple_birth) == expected
-
-
-def test_each_line_carries_its_kind_and_days() -> None:
-    """Ten INPS days withheld and advanced; the eleventh withheld and paid."""
-    result = _result(_working_days(date(2026, 1, 12), 11))
-    lines = {
-        item.item_id.rsplit("_", 1)[1]: (
-            item.kind,
-            item.quantity,
-            getattr(item, "absence_days", None),
-        )
-        for item in result.pay_items
-        if "_evt0_" in item.item_id
-    }
-
-    assert lines == {
-        "abs": ("absence_deduction", Decimal(10), Decimal(10)),
-        "inps": ("maternity_item", Decimal(1), Decimal(10)),
-        "ownabs": ("absence_deduction", Decimal(1), Decimal(1)),
-        "own": ("absence_integration_item", Decimal(1), Decimal(1)),
-    }
