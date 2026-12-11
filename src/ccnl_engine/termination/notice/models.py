@@ -32,11 +32,15 @@ class NoticeStart(StrEnum):
             is received.
         SAME_DAY: The day the act is received (OOSS: "decorre dal giorno
             in cui viene comunicata la volontà di recesso").
+        MONDAY: The first Monday after the act is received (Agenzie
+            marittime art. 40: "per il personale con mansioni non
+            impiegatizie dal lunedì").
     """
 
     DAY_AFTER = "day_after"
     FIRST_OR_SIXTEENTH = "first_or_sixteenth"
     SAME_DAY = "same_day"
+    MONDAY = "monday"
 
 
 class NoticeBand(BaseModel):
