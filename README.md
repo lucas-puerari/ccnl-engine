@@ -110,10 +110,11 @@ agrees with the amounts.
   shows as `provider output`. Elsewhere gross, contributions, tax, net, TFR
   and employer cost are checked against hand recomputations from the same
   sources only where the matrix shows `hand oracle`; most bundled CCNLs
-  have no check of these totals. The input packets of
-  the `production` CCNLs, ready for a payroll provider, are still
-  `engine_provisional`: they pin what the engine computes today and
-  validate nothing until a provider computes them
+  have no check of these totals. Of the input packets of the `production`
+  CCNLs, ready for a payroll provider, only those listed under
+  [Independent comparisons](#independent-comparisons) hold a provider
+  output; the others are `engine_provisional`: they pin what the engine
+  computes today and validate nothing until a provider computes them
   ([pilot packets](https://lucas-puerari.github.io/ccnl-engine/docs/trust/validation-packet/#the-packets-of-the-production-ccnls)).
   The reviews of the bundle are AI reviews.
 

@@ -14,7 +14,12 @@ from typing import Literal
 
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.sickness.base.inputs import InpsSicknessBase
-from ccnl_engine.validators import require_date, require_decimal, require_instance
+from ccnl_engine.validators import (
+    require_bool,
+    require_date,
+    require_decimal,
+    require_instance,
+)
 
 __all__ = [
     "MaternityLeaveEvent",
@@ -27,7 +32,8 @@ _MATERNITY = "maternity_leave"
 _INJURY = "workplace_injury"
 _PATERNITY = "paternity_leave"
 #: Most working days of a paternity leave: those of a multiple birth.
-_MAX_PATERNITY_DAYS = 20
+#: Twenty statutory days of a multiple birth and the days a CCNL adds.
+_MAX_PATERNITY_DAYS = 25
 
 
 def _clip(
@@ -162,15 +168,18 @@ class PaternityLeaveEvent:
         paternity_base_pay: Pay of the month before the leave, which the
             INPS indemnity is computed on (art. 23, which art. 29 applies);
             ``None`` when not stated.
+        multiple_birth: Whether the leave is for a multiple birth: INPS pays
+            twenty days instead of ten, and the days a CCNL adds follow them.
 
     Raises:
-        InvalidInputError: When ``days`` is empty, holds more than 20 days,
+        InvalidInputError: When ``days`` is empty, holds more than 25 days,
             a day that is not a date, a day twice or out of order, or
             ``paternity_base_pay`` is not an :class:`InpsSicknessBase`.
     """
 
     days: tuple[date, ...]
     paternity_base_pay: InpsSicknessBase | None = None
+    multiple_birth: bool = False
 
     def __post_init__(self) -> None:  # noqa: D105
         field = "PaternityLeaveEvent.days"
@@ -190,6 +199,11 @@ class PaternityLeaveEvent:
             "PaternityLeaveEvent.paternity_base_pay",
             feature=_PATERNITY,
             optional=True,
+        )
+        require_bool(
+            self.multiple_birth,
+            "PaternityLeaveEvent.multiple_birth",
+            feature=_PATERNITY,
         )
 
     @property

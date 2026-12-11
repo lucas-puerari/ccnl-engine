@@ -254,5 +254,7 @@
   "checks.total.tax": "taxes",
   "checks.total.net": "net",
   "checks.total.tfr": "TFR",
-  "checks.total.employer_cost": "employer cost"
+  "checks.total.employer_cost": "employer cost",
+  "form.subsector.label": "Sub-sector",
+  "form.subsector.tip": "The chosen level exists only in some sub-sectors of the agreement: state the employer's one."
 }
