@@ -5,12 +5,14 @@ gross tax of art. 11 TUIR less the art. 13 and art. 12 TUIR deductions and
 the ulteriore detrazione (L. 207/2024 art. 1 c. 6), floored at zero.
 
 The 440 EUR reduction of art. 16-ter c. 5-bis TUIR (inserted by L. 199/2025
-art. 1 c. 4) for a reddito complessivo above 200,000 EUR is not applied: it
-lowers only the deductions for the oneri detraibili al 19% (medical expenses
-excluded), the donations to political parties and the catastrophe insurance
-premiums, and the payroll computes none of them.  The art. 12 and art. 13
-deductions and the ulteriore detrazione are outside its scope.  An input
-that brings one of those oneri into the run must carry the reduction.
+art. 1 c. 4) for a reddito complessivo above 200,000 EUR lowers only the
+deductions for the oneri detraibili al 19% (medical expenses excluded), the
+donations to political parties and the catastrophe insurance premiums.  Of
+those the payroll takes in only the letter f) premiums, and
+:func:`~ccnl_engine.tax_credit.art15.rules.art15_deduction` applies the
+reduction to them.  The art. 12 and art. 13 deductions and the ulteriore
+detrazione are outside its scope.  An input that brings another of those
+oneri into the run must carry the reduction.
 
 :func:`run_withholding` returns the IRPEF of the run: before the last slot
 the tax of its pay period under art. 23 c. 2 DPR 600/1973
