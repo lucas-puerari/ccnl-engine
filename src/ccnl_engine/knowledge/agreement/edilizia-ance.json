@@ -73,6 +73,14 @@
     "notes": [
       {
         "kind": "info",
+        "text": "ART. 92 SALVAGUARDIA (2019 p. 8): apprenticeships signed before 1 April 2019 retain the pay tables agreed with the 18 July 2018 CCNL (effective 1 July 2018). Rare historical case outside the current percentage tracks: caller states the applicable 2018 treatment through the closest existing input, an individual pay element (general criterion 2, maintainer decision of 2026-12-06); no automatic reconstruction of historical tables."
+      },
+      {
+        "kind": "info",
+        "text": "ART. 92 RENEWALS: the publicly available 2025 coordinated CCNL (PDF p. 85-88) repeats the 2019 professionalising percentages and base and the pre-2019 safeguard; no amendment to that formula found in the 21 February 2025 signed renewal (scanned; text search alone inconclusive). The 3 March 2022 signed renewal and any separate 2024 national renewal were not independently verified; no claim of exhaustive absence of amendments."
+      },
+      {
+        "kind": "info",
         "text": "RENEWAL: verbale di accordo of 21 February 2025 (ANCE, Legacoop Produzione e Servizi, Confcooperative Lavoro e Servizi, AGCI Produzione e Lavoro, Feneal-Uil, Filca-Cisl, Fillea-Cgil) renewing the CCNL of 3 March 2022 to 30 June 2028; three tranches of the minimi from 1 February 2025, 1 March 2026 and 1 March 2027 (ANCE table of the new minimi, the same as Allegato 10 of the verbale). Normative text: CCNL of 19 April 2010 (FILLEA text), as amended by the verbali of 2014, 2018, 2022 and 2025. The testo coordinato signed on 24 March 2026 is in the ANCE members' area and was not read."
       },
       {
@@ -2436,7 +2444,8 @@
       ],
       "whole_elements": [
         "mensa",
-        "trasporto"
+        "trasporto",
+        "CAPOSQUADRA"
       ],
       "provenance": {
         "status": "verified",
@@ -2523,7 +2532,8 @@
       ],
       "whole_elements": [
         "mensa",
-        "trasporto"
+        "trasporto",
+        "CAPOSQUADRA"
       ],
       "provenance": {
         "status": "derived",
@@ -2558,7 +2568,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "863cf64ba89f0e83ea650826d5b1cc38c40d70b183137aca6ffede5ae29545c4",
+    "source_hash": "c581c57cd0ab3b50a4b800c1dafbcb8898515c06515fd1969484a3cf741791c1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5064,6 +5074,39 @@
         "independence": "separate_session",
         "checked": [
           "apprenticeship"
+        ]
+      },
+      {
+        "id": "2026-12-11-ai-edilizia-ance-apprentice-roles",
+        "date": "2026-12-11",
+        "reviewer": "openai-codex",
+        "reviewer_kind": "ai",
+        "scope": "Art. 92 p. 7-8 and caposquadra classification p. 103 (pdftotext); 2025 coordinated CCNL pp. 85-88.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/archive/37937-Art%20%2092%20Apprendistato-Nota%20a%20verbale.pdf",
+            "sha256": "2c1dd751b7a557e1d9bd1cea08af236bf2d24c51bc8089c698ca27d79e084c29"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          }
+        ],
+        "findings": [
+          "Art. 92 (2019) p. 7: 'percentuali della retribuzione calcolata su minimo di paga base o stipendio mensile, ex indennità di contingenza, indennità territoriale di settore per gli operai o premio di produzione per gli impiegati, EDR, eventuale elemento variabile della retribuzione'. Caposquadra is outside this enumerated base; worker-favourable reading pays the role allowance whole (maintainer decision of 2026-12-06, general criterion: worker-favourable reading).",
+          "2010 classification p. 103: 'è riconosciuta, per tale particolare incarico e limitatamente alla durata dello stesso, una maggiorazione del 10% da computarsi sugli elementi della retribuzione di cui al punto 3) dell’art. 24'. This defines the allowance base, not an additional apprentice discount.",
+          "2019 p. 8: 'per i contratti di apprendistato stipulati antecedentemente all’entrata in vigore della presente regolamentazione, resta fermo il trattamento economico per gli apprendisti così come definito dalle tabelle retributive condivise con il Ccnl 18 luglio 2018 e in vigore dal 1° luglio 2018'. See coverage note for caller-supplied historical case.",
+          "2025 coordinated CCNL PDF pp. 85-88 repeats Art. 92 including the p. 7 base and p. 8 safeguard; signed 2025 renewal is scanned, and 2022 signed text not independently located."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "apprenticeship",
+          "coverage.notes"
         ]
       }
     ],
