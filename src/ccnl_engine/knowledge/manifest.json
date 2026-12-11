@@ -6102,7 +6102,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "surtax/2027/regionale",
       "ruleset_version": "2026.2",
-      "source_hash": "96a1bf22e6f7adc3980b2b627ff840f096f492b846f067b239933c2efce6011a",
+      "source_hash": "e49f6b817b9e0405e138e2feab0777a381bd31e05337aca56170230076e6d73d",
       "source_type": "estimated",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "surtax/regional/2027.json.gz",
