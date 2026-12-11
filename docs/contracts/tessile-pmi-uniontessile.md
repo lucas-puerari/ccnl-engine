@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🧑 Manual | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 61 verified / 0 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 62 verified / 0 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🟡 Needs review | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-02-18 |
-| **Last review** | 2026-12-07 |
+| **Last review** | 2026-12-11 |
 | **Latest salary tranche** | 2027-01-01 |
 
 ## Review history
@@ -68,6 +68,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | Overtime, night, holiday, Sunday, rest-day and shift supplements against the signed text. | corrected | The file had no supplement or overtime band. |
 | 2026-12-05 | claude-opus-5-5 (ai) | The hourly base of the supplements against arts. 40, 43 and 48 of the signed text (CNEL 101877). | corrected | The file had no hourly base method: the supplements are on the retribuzione di fatto over 173. |
 | 2026-12-07 | claude-opus-5-5 (ai) | Art. 50 seniority of every sub-sector, art. 40 overtime, art. 11 quadri, art. 13 tredicesima, Fondapi, arts. 12 bis and 12 ter, the parental leave by the hour and the penne table of the verbale of 21 February 2025, read on the cited PDFs by sha256. | corrected | The overtime bands were coded TEX_OT_*: the engine reads only OT_* codes, so no overtime event was priced. Renamed OT_TEX_*.<br>The weekly overtime tier read 5 hours and a 10% delta: the threshold counts the hours of the week, 45, and the tier pays 45% in place of 35%.<br>Seniority re-sourced on art. 50 (tessile at four decimals) with its own tables for calzature, pelli e cuoio, occhiali, penne and giocattoli, level 4S included; matured amounts kept on promotion.<br>Added the penne, spazzole e pennarelli table of the verbale of 21 February 2025.<br>Quadri allowance, tredicesima and Fondapi rates re-sourced on the signed texts; EGR settled at a termination before June; parental leave by the hour regulated by the 2020 accordo.<br>Absences deducted at the monthly pay over the working hours of the month (art. 48); trasferta: no daily allowance (art. 52). |
+| 2026-12-11 | claude-opus-5-5 (ai) | Art. 64 and art. 14 Parte Operai (2013 coordinated text, CNEL 101877) and art. 63 of the 2025 renewal, OCR. | confirmed | Operai pay 50/100/50 by day; comporto 13 months over 30 by sector, 15 for documented serious illness; hospital stays out of the count in footwear, pens, eyewear and toys. |
 
 ## Salary table
 
