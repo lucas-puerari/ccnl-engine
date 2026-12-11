@@ -94,6 +94,11 @@
         "kind": "info",
         "capability": "seniority",
         "text": "APPRENTICE SENIORITY (Accordo apprendistato, Trattamento economico/normativo, punto 7, p. 133): no increment during the apprenticeship: 'La retribuzione degli apprendisti è composta da: retribuzione tabellare, indennità di contingenza ed EDR ex Accordo Interconfederale 31 luglio 1992.' seniority_increments.apprentice_amount 0. The apprentice pay lists no seniority element; the past service counts on confirmation for the last comma of art. 35 (the clerks' increments after 4 years)."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: full clause found in text-extractable signed CCNL; proposal from earlier pass (PDF pp. 57-58) differs from this PDF numbering: review before modeling. No extractable preavviso clause in checked documents. 57; OCR/text did not corroborate full quotation. OCR excerpt: CCNL PER IMPRESE ESERCENTI SERVIZI POSTALI IN APPALTO - 21 DICEMBRE 2023 gime di reperibilità; la mera conservazione delle chiavi del mezzo, necessaria per la ripresa dell’attività lavorativa, non costituisce di per sé richiesta di reperibilità. - Art. 42 - PREAVVISO DI LICENZIAMENTO E DI DIMISSIONI 1. 57; OCR/text did not corroborate full quotation. OCR excerpt: CCNL PER IMPRESE ESERCENTI SERVIZI POSTALI IN APPALTO - 21 DICEMBRE 2023 gime di reperibilità; la mera conservazione delle chiavi del mezzo, necessaria per la ripresa dell'attività lavorativa, non costituisce di per sé richiesta di reperibilità. - Art. 42 - PREAVVISO DI LICENZIAMENTO E DI DIMISSIONI 1. Il rapporto di lavoro a tempo indeterminato non può essere risolto da nessuna delle due parti senza un preavviso, i cui termini sono stabiliti come segue: OPERAI: Il licenziamento dell’operai;.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -2234,7 +2239,7 @@
     "effective_until": null,
     "source": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
     "verification_status": "unverified",
-    "source_hash": "4b6d438f6d3c4eb3dd05e53b09e2e7b1f422e509faae4da3a0baba4dc5c4f48e",
+    "source_hash": "4daf0a068a65e4e8e6cc9b5d9371892e92dc4463ca7e5a0404eff5bcd85290d1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

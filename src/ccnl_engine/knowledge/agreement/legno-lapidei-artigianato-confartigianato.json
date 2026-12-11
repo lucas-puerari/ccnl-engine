@@ -169,6 +169,11 @@
       {
         "kind": "source",
         "text": "TRAVEL DAILY PAY (arts. 48 B d and 48 bis): the 20% is of the \"retribuzione giornaliera\", which the CCNL does not define; the engine takes the monthly pay over 26. The retribuzione giornaliera is the monthly pay over 26 (maintainer decision of 2026-12-05)."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: the sector-specific art. 99 for lapidei operai states 10 *working* days, which cannot be encoded as calendar days. Cited 2014 text predates the 2022 and 2024 sources in JSON; their continuity was not established.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -4004,7 +4009,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "8a4823707946b0f417d7098c774cdb7befd690f7abaf528b88f1573502b9f86a",
+    "source_hash": "925c00d198de0520cbbb7bc60da979a487d8b8fc680994788fad0d7fe82b233b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

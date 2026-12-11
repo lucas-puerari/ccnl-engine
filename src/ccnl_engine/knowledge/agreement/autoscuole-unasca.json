@@ -99,6 +99,11 @@
       {
         "kind": "info",
         "text": "APPRENTICE SENIORITY (Apprendistato professionalizzante, punto 5 lett. h, p. 50 of the signed CCNL of 28 February 2023, read on the page image): 'L'intero periodo di apprendistato professionalizzante è utile ai fini della maturazione dell'anzianità aziendale, anche ai fini degli aumenti periodici di anzianità; tali aumenti saranno corrisposti nelle misure previste dal livello di appartenenza': the apprentice accrues the scatti of art. 17 at the amount of the level he is classified at (seniority_increments.apprentice_level_amount)."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: the clause read could not be verified against the text in force in 2026.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -1616,7 +1621,7 @@
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "5ed05370cc2253d9c823252509f211af4fbdeb5b4cf52e66fb6a5dbb6de1e28d",
+    "source_hash": "6173d21bc92b22455bc51bd36aa2c692329bba076bd192a09158360fc06ca4ac",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },

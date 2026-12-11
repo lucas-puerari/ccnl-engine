@@ -231,6 +231,11 @@
         "kind": "info",
         "capability": "base_salary",
         "text": "HARDSHIP ALLOWANCE (CNEL 105782 art. 24, p. 43): 15% of the daily tabellare for each day of cleaning with bilancino, ponte, scala aerea or romana (HARDSHIP, parameters.daily_presence_allowances). Maintainer decision of 2026-12-07: the day is the tabellare over the art. 19 divisor, 22 on five days a week and 26 on six. The worker states the role lavoro_disagiato and PeriodFacts.presence_days counts the qualifying days of the month (zero if none)."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: the 2021 full article halves the impiegati resignation notice; halving the 2-month-15-day and 1-month-15-day bands does not give a precisely representable integral calendar-day period. The agreement also cites 2025 renewal documents, whose effect on this older article was not confirmed.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -7774,7 +7779,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
     "verification_status": "unverified",
-    "source_hash": "b4d7816378b6ffbab592ee5a3189b980db4d4bb7623a9d0721756b1c4c72ecdb",
+    "source_hash": "71de4b88aff986895aeb20834c09d66abd21aec6d63beab4a11be1e7230587e3",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },

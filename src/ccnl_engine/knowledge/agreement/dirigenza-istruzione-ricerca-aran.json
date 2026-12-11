@@ -535,6 +535,11 @@
       {
         "kind": "info",
         "text": "PENSION FUND. Two funds: Fondo Scuola Espero for the dirigenti scolastici and Perseo Sirio for the dirigenti of universities and research bodies; PensionFundEnrolment.fund_code names the worker's."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: discipline of dismissal with/without notice and legislative references, but no verified term table for SECONDA_FASCIA.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -545,7 +550,7 @@
     "effective_until": "2024-12-31",
     "source": "https://quifinanza.it/lavoro/ccnl-istruzione-ricerca-2022-2024-tabelle-retributive/1011686/",
     "verification_status": "unverified",
-    "source_hash": "13e880e4ea04adcd36d998de86938285ae74e9f5dbb50c5c5ea0ff526b975869",
+    "source_hash": "ab0f9eee7d693c97dd7f36a68d6a4b66a49c500cabb4fa99e1e6cf62a2577097",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

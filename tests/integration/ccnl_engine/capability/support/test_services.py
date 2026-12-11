@@ -74,8 +74,8 @@ def test_bundled_missing_notes_and_limitations() -> None:
     }
     assert limited == {
         "assicurazioni-ania": [],
-        "ced-assoced": [],
-        "pulizia-artigianato-confartigianato": [],
+        "ced-assoced": ["termination_notice"],
+        "pulizia-artigianato-confartigianato": ["termination_notice"],
     }
 
 

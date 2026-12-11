@@ -94,6 +94,11 @@
         "kind": "source",
         "capability": "seniority",
         "text": "AGENZIE STAFF OF 1990: art. 408 c. 2 (CNEL 246905, p. 264) re-proportions the increments of the agenzie staff in service on 30 April 1990 matured before 1 July 1993 by art. 317 of the CCNL of 22 July 2003 (CNEL H058, agreement 715, plain text, sha256 18cd59a16ab6d5d5b5a152b0502cda95218d83faf50c5adb05032f314e856171). Art. 317 c. 3: at each new increment 'il numero degli scatti maturati così ragguagliato, compresa l'eventuale frazione, sommato al nuovo scatto maturato, moltiplicato per il valore fisso dello scatto' of art. 78 of the CCNL of 16 February 1987 or of art. 151 of 2003 'darà l'importo complessivo degli scatti spettante'. The caller states the matured amount of such a worker in SeniorityFact.earned and the engine pays it instead of the art. 407 amounts; art. 317 is not applied, because art. 78 of 1987 is available only as an untranscribed scan (CNEL 92818); every member of the cohort had matured all eight increments by about 2015 (288 months from 30 April 1990 at the latest, or from the eighteenth or twenty-first birthday of art. 151 c. 2), so no re-proportioning event falls in a run on the current tables; later increments, if any, add at the amounts of art. 407 up to the eight of art. 408 (maintainer decision of 2026-12-06)."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: no extractable preavviso clause in checked documents. source URLs: https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=257, https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=82, https://www.redigo.info/2024/07/24/ccnl-turismo-confesercenti-il-rinnovo-consolida-il-contratto-unico/, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/715, https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/715, https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194334, https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905;.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -7356,7 +7361,7 @@
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=257",
     "verification_status": "unverified",
-    "source_hash": "f6e2354ac6cb4b2515bda4c30491c2925b6d8c921e871115aabcfa1264a20e40",
+    "source_hash": "44cbe79b6d600957ab3dc89bdcffadad3e666ea8942746545d3903e79c7872fd",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

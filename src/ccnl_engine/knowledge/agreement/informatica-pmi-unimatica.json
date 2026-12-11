@@ -126,6 +126,11 @@
       {
         "kind": "info",
         "text": "EDR ROLL-UP: rolling EDR (EUR 10.33) into base_salary is safe for G029 because G029 uses under_classification apprenticeship, meaning the apprentice pay is determined by the classified level's base_salary directly. The EDR percentage-of-base exemption (Art. 3 L. 537/1993) does not apply to under_classification."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: art. 82 starts on the 1st or **15th**, not the data model's 1st or 16th. A further two months of actual work after recent training cannot be expressed; source is the agreement's cited 2021 text.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -1661,7 +1666,7 @@
     "effective_until": null,
     "source": "https://www.cdltorino.it/ccnl-informatica-piccola-industria-rettifica-tabelle-retributive/",
     "verification_status": "unverified",
-    "source_hash": "62d19ab241c1eb505cacc0866ebfd7b20c219f2d029aa120c9e2bc57c301c623",
+    "source_hash": "2a6a227160979b2e26eb2a169fac03d6edec353039f2c5bffaf10714a7931861",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

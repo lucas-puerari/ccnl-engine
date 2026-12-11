@@ -104,6 +104,11 @@
         "kind": "source",
         "capability": "absence",
         "text": "DAILY QUOTA (CNEL 605, operai art. 9 c. 5 and art. 10 c. 2, impiegati art. 6 c. 2, intermedi art. 8): a day is the monthly pay over 25, counted on the Mondays to Saturdays as the twenty-sixth is, never more than one monthly pay. The engine used to refuse a partly employed month, the sick days and an unpaid absence under this quota; they are now derived from the text: a hire or termination mid-month is paid in daily quotas, the operai deducting the absent days once the days present reach half the month; an unpaid absence of whole days is deducted at a 25th a day ('detrazione ... delle quote giornaliere corrispondenti alle assenze'), a fix of the earlier refusal; the sick days take the same quota."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: the notice is sourced from a locally converted 2004 text; the later renewal is scanned and its continued applicability could not be verified. The dated text is not an established 2026 notice source.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -1917,7 +1922,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/220713_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202022-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "41bf843a2e2efe03663a7c88750138ea5e2aeb76abb08a5d540ec2fe5b1e5d4e",
+    "source_hash": "1681ff183baa654479a5f2083fa2987b090fcbab490f2b2129d04a2838aef4b5",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },

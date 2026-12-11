@@ -88,6 +88,11 @@
       {
         "kind": "info",
         "text": "APPRENTICE SENIORITY (X e) Apprendistato, p. 14 of the CCNL 2021-2022): the seniority for the aumenti periodici runs from the conversion of the apprenticeship; no increment during it (seniority_increments.apprentice_amount 0.00)."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: the signed article starts notice on the first or **fifteenth** of the month, not the data model's first or sixteenth; using the latter would invent a different start.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -3176,7 +3181,7 @@
     "effective_until": null,
     "source": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
     "verification_status": "unverified",
-    "source_hash": "e1b2dbddbe20e2c07ed08bd3d01a49baf8f3be44fbd8f10ab1c9da2ddb39d0c7",
+    "source_hash": "43c4cb815f2b135883ff37b7463946de06a779886fd6b87ba04d031df251f540",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -156,6 +156,11 @@
         "kind": "info",
         "capability": "bilateral_funds",
         "text": "CASSA EDILE SUMS IN THE INPS BASE: no share (parameters.cassa_edile_inps_base_share unset). L. 153/1969 art. 12 c. 6 puts 15% of the sums paid to the Casse Edili in the INPS base; the impiegati are not enrolled with the Cassa Edile, which the CCNL ties to the operai (Art. 36, PDF p. 58: 'Con l’iscrizione alla Cassa Edile i datori di lavoro e gli operai sono vincolati al rispetto del presente contratto'; 'La quota di contribuzione a carico dell’operaio deve essere trattenuta dal datore di lavoro'), and every fund rate of the edilizia-industria tables applies to the operai only. Sanedil of the impiegati is a health fund with its 10% solidarity (parameters.health_funds), not a Cassa sum. Maintainer decision of 2026-12-08 (general criterion: statutory INPS derivation)."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: the older 2010 notice categories (including first-category super and fourth-category first employment) cannot reliably be mapped onto the JSON's 1–7 level codes; the cited 2025 renewal is later and its notice continuity is not established.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -4925,7 +4930,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "d1fe634131f0c0bb83b4d773692e03091182af58cd65ceaf45cc2693b02d9214",
+    "source_hash": "e2c8cd1a4fe130718071e150fefb9a2c091120a132641b3c8cb293e6110f2cfe",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

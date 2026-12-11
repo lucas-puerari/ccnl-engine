@@ -97,6 +97,11 @@
       {
         "kind": "info",
         "text": "COMPORTO OF SEVERAL ILLNESSES (Malattia - conservazione del posto, PDF p. 39, https://www.aiop.it/Portals/0/documenti/CCNL/ccnl_AiopRSA_v1_0.pdf, sha256 278e7c71b2b22f866dedd0aa4b89357df908966b3ce80d7c39fa58dc39744e4e): 'Il datore di lavoro può recedere dal rapporto allorquando il lavoratore si assenti oltre il limite dei dodici mesi complessivi (sommando tutti gli eventi) nell'arco di un quadriennio mobile.' Modelled as sickness_rules.comporto_windows: 365 days within the 48 months before the day; 12 months as 365 days; the 2 more months of a relapse with a long hospital stay are not modelled."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: a requires 15 days of actual work; model supports calendar days only. Levels A, B, C: both causes omitted because their 15 days are days of actual work, not calendar days; the model has no working-day unit. Remaining levels D1–H map verbatim to the repository level codes. Default day_after is a modelling fallback: art. 60 specifies no commencement day. extra_months_included=false is a fallback, not an explicit exclusion: art. 60 does not specify whether the indemnity includes the thirteenth-month accrual. Art. 61 expressly includes the indemnity in the TFR base. The 3 October 2023 bridge agreement references the 2012 CCNL and amends specified provisions but not art. 60; its rollover and later supersession should be verified before adoption. The downloaded FRG-hosted bridge PDF is a secondary reproduction of a primary agreement.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -2155,7 +2160,7 @@
     "effective_until": null,
     "source": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
     "verification_status": "unverified",
-    "source_hash": "c85dee5ede9f2be59f510f13019d81b5d6d74534e068669c8db4f5e1113899a1",
+    "source_hash": "447644ad3d6f0c4f8a622ffb7ee67459b4f51e176a38814659b34489c966964a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
