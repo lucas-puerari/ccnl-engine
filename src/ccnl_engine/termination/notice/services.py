@@ -16,7 +16,7 @@ if TYPE_CHECKING:
 
     from ccnl_engine.calendar.holiday.models import NationalHolidays
     from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.employment.period.inputs import TerminationCause
+    from ccnl_engine.employment.period.inputs import DismissalGround, TerminationCause
     from ccnl_engine.period.context.services import RunContext
     from ccnl_engine.provenance.source.models import SourceLocation
     from ccnl_engine.seniority.inputs import SeniorityFact
@@ -48,6 +48,7 @@ class NoticeTerms:
             working days.
         absences: The documented sickness and work injuries that suspend the
             notice, by a CCNL that says so (:mod:`.absences`).
+        ground: The ground of a dismissal, ``None`` when not stated.
         monthly: Monthly pay of art. 2121 c.c.: base salary, seniority and
             cash allowances of the worker's month.
         yearly_payments: Monthly payments of a year (13 with the 13th, 14
@@ -75,6 +76,7 @@ class NoticeTerms:
     week_days: int | None = None
     holidays: NationalHolidays | None = None
     absences: tuple[tuple[date, date], ...] = ()
+    ground: DismissalGround | None = None
 
 
 def notice_terms(ctx: RunContext) -> NoticeTerms:
@@ -115,4 +117,5 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
         week_days=request.full_time_week_days,
         holidays=ctx.repo.load_national_holidays(),
         absences=notice_absences(ctx, rules),
+        ground=None if period is None else period.dismissal_ground,
     )

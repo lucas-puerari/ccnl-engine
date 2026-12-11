@@ -64,6 +64,7 @@ from ccnl_engine.employment.inputs import Apprentice, Contract, Employment, Perm
 from ccnl_engine.employment.lodging.inputs import LodgingHeating, ServiceLodging
 from ccnl_engine.employment.period.inputs import (
     CollectiveDismissal,
+    DismissalGround,
     EmploymentPeriod,
     NaspiCase,
     TerminationCause,
@@ -275,6 +276,7 @@ def _employment(contract: Contract) -> Employment:
             CollectiveDismissal(False, True)
             if isinstance(contract, Permanent)
             else NaspiCase.CONTRACTOR_CHANGE,
+            dismissal_ground=DismissalGround.JUSTIFIED_REASON,
         ),
         weekly_hours=WeeklyHours(Decimal(30)),
         full_time_weekly_hours=WeeklyHours(Decimal(40)),
