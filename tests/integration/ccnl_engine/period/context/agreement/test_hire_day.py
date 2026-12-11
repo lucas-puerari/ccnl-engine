@@ -15,8 +15,11 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine import Employment, PeriodResult
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.employment.context.models import TemporalContext
 from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.inputs import EmploymentPeriod, NoPensionFund, Permanent
+from ccnl_engine.period.context.agreement.hire_day import from_the_hire_day
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 from tests.knowledge.ccnl_engine.support import regular_period
 
@@ -53,3 +56,13 @@ def test_a_month_before_any_table_is_still_refused() -> None:
     """Hired on 25 January: the CCNL has no Tecnologo table yet."""
     with pytest.raises(MissingRuleError, match="starts on 2026-02-25"):
         _first_month(date(2026, 1, 25))
+
+
+def test_a_hire_after_the_month_moves_nothing() -> None:
+    """A context of February and a hire in March: the first of February stays."""
+    level = load_ccnl(_CCNL).level_by_code("TECNOLOGO")
+    february = TemporalContext.from_period(2026, 2, date(2026, 2, 28))
+
+    moved = from_the_hire_day(february, level, EmploymentPeriod(date(2026, 3, 2)))
+
+    assert moved == february
