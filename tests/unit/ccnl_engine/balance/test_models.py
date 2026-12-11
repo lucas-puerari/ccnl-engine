@@ -38,7 +38,7 @@ class TestPeriodState:
 
     def test_schema_version(self) -> None:
         """SCHEMA_VERSION is 20 since the state records the uncomputed runs."""
-        assert PeriodState.SCHEMA_VERSION == 20
+        assert PeriodState.SCHEMA_VERSION == 21
 
     def test_tax_year_is_that_of_the_cash_state(self) -> None:
         """The tax year is read from the cash state."""
