@@ -133,6 +133,31 @@ def _no_uncomputed_runs(tree: object) -> object:
     return migrated
 
 
+def _extra_month_windows_unknown(tree: object) -> object:
+    """Add the extra-month windows of schema 21 to a schema 20 state: unknown.
+
+    A state of schema 20 recorded no ratei per window: the absences of its
+    closed runs that suspended the accrual are not known, so the windows are
+    known from the first day after the month of its last closed run.
+
+    Returns:
+        A copy of ``tree`` with no window, known from that day (or from the
+        start when it closed no run).
+    """
+    migrated: Any = copy.deepcopy(tree)
+    accrual = migrated["fields"]["accrual"]["fields"]
+    runs = accrual["competence_runs"]["$tuple"]
+    months = [(r["fields"]["year"], r["fields"]["month"]) for r in runs]
+    known_from = None
+    if months:
+        year, month = max(months)
+        year, month = (year + 1, 1) if month == 12 else (year, month + 1)
+        known_from = {"$date": f"{year:04d}-{month:02d}-01"}
+    accrual["extra_month_windows"] = {"$tuple": []}
+    accrual["extra_month_windows_known_from"] = known_from
+    return migrated
+
+
 #: The step from each schema version to the next, keyed by the version it reads.
 #: A bump of :attr:`PeriodState.SCHEMA_VERSION` comes with the step from the previous
 #: one, so a stored state stays readable (a test holds every version from the first).
@@ -143,4 +168,5 @@ STATE_MIGRATIONS: Mapping[int, StateMigration] = MappingProxyType({
     17: _no_form730,
     18: _no_entry_absences,
     19: _no_uncomputed_runs,
+    20: _extra_month_windows_unknown,
 })

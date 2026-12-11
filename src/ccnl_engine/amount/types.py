@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.contribution.additional_ivs.rules import AdditionalIvsPosition
 from ccnl_engine.fund.contractual.rules import ContractualRun
+from ccnl_engine.irpef.position.models import FiscalPosition
 from ccnl_engine.irpef.prior.rules import PriorTotals
 from ccnl_engine.irpef.rules import DAYS_IN_YEAR
 from ccnl_engine.run.models import RunKind
@@ -26,14 +27,12 @@ if TYPE_CHECKING:
     from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.employment.fact.inputs import PublicEndOfService
     from ccnl_engine.employment.inputs import Apprentice, FixedTerm, Permanent
-    from ccnl_engine.family.inputs import FamilyComposition
     from ccnl_engine.family.models import FamilyDeductionRules
     from ccnl_engine.fund.assistance.rules import (
         AssistanceContribution,
         AssistanceTerms,
     )
     from ccnl_engine.fund.solidarity.models import SolidarityFund
-    from ccnl_engine.irpef.other_income.inputs import CurrentYearTaxFacts
     from ccnl_engine.pension_fund.rules import (
         PensionContribution,
         PensionFundTerms,
@@ -112,8 +111,9 @@ class _AmountsInput:
     employment.  ``surtax_obligations`` is the surtax determined by an
     earlier conguaglio still to withhold; ``run_month`` and ``run_kind``
     place the run in the installment windows.
-    ``foreign_taxes`` are credited on the conguaglio only; ``impatriati``
-    is the regime of art. 5 D.Lgs. 209/2023 the worker requested.
+    ``foreign_taxes`` are credited on the conguaglio only; ``position`` is the
+    residence, family and income of the tax year of the worker.
+    ``impatriati`` is the regime of art. 5 D.Lgs. 209/2023 the worker requested.
     ``deferred_irpef`` is the IRPEF a conguaglio of this tax year deferred
     on written request: it counts as withheld when the balance is settled
     again.  ``additional_ivs`` is the position of the run toward the
@@ -147,12 +147,9 @@ class _AmountsInput:
     ivs_ceiling_applies: bool
     inps_minimum: Decimal | None = None
     surtax_rules: SurtaxRules | None = None
-    regione: str | None = None
-    comune_belfiore: str | None = None
-    family_composition: FamilyComposition | None = None
+    position: FiscalPosition = field(default_factory=FiscalPosition)
     family_deduction_rules: FamilyDeductionRules | None = None
     impatriati: ImpatriatiRegime | None = None
-    current_year: CurrentYearTaxFacts | None = None
     weekly_hours: Decimal | None = None
     contributable_hours: Decimal | None = None
     domestic_hourly_rate: Decimal | None = None

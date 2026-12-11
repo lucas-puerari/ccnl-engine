@@ -10,6 +10,7 @@ import pytest
 from ccnl_engine.provenance.ruleset.models import source_hash
 from ccnl_engine.surtax.models import ComunaleRaw
 from scripts.knowledge.build import (
+    TYPED_EXEMPTIONS,
     BuildOptions,
     RowError,
     Tally,
@@ -459,3 +460,40 @@ def test_main_fails_without_writing(tmp_path: Path) -> None:
 
     assert _main(tmp_path, out) == 1
     assert not out.exists()
+
+
+def _acerra(texts: list[str]) -> dict[str, dict[str, str]]:
+    slots = [(",8", "Aliquota unica")] + [("0", text) for text in texts]
+    return {"A024": _row("A024", "ACERRA", slots, flag="5")}
+
+
+def test_reviewed_category_exemptions_are_typed() -> None:
+    """Acerra 2025: the three clauses become typed, the others stay text."""
+    clauses = list(TYPED_EXEMPTIONS[2025, "A024"])
+    entry = build(
+        2026,
+        [
+            {"A024": _undeliberated("A024", "ACERRA")},
+            _acerra([*clauses, "Esenzione per altro reddito 1.000,00 euro"]),
+        ],
+        _OPTIONS,
+    ).payload["rates"]["A024"]
+
+    assert [e["category"] for e in entry["category_exemptions"]] == [
+        "employment",
+        "pension",
+        "assimilated",
+    ]
+    assert entry["category_exemptions"][0]["threshold"] == "8174.00"
+    assert entry["specific_exemptions"] == ["Esenzione per altro reddito 1.000,00 euro"]
+
+
+def test_a_reviewed_clause_gone_from_the_list_stops_the_build() -> None:
+    """The list changed: the review must be done again."""
+    clauses = list(TYPED_EXEMPTIONS[2025, "A024"])[:2]
+    result = build(
+        2026,
+        [{"A024": _undeliberated("A024", "ACERRA")}, _acerra(clauses)],
+        _OPTIONS,
+    )
+    assert any("reviewed category exemptions" in e for e in result.errors)

@@ -32,10 +32,11 @@ from ccnl_engine.contribution.rate.rules import category_rate_issue
 from ccnl_engine.decision.models import CalculationIssue
 from ccnl_engine.decision.rules import with_open_facts
 from ccnl_engine.employment.fact.services import fact_issues
+from ccnl_engine.extra_month.balance.services import run_windows
 from ccnl_engine.extra_month.decision.services import accrual_issue, run_accruals
 from ccnl_engine.extra_month.liquidation.services import settlement_issues
 from ccnl_engine.extra_month.progress.services import run_extra_month_progress
-from ccnl_engine.fund.health.services import contractual_funds
+from ccnl_engine.fund.health.run import run_funds
 from ccnl_engine.fund.solidarity.coverage import solidarity_coverage_issue
 from ccnl_engine.ledger.models import AccountKind
 from ccnl_engine.pay_item.services import _sum_ledger
@@ -122,6 +123,7 @@ def _closing(
             employment_spells=ctx.employment_spells,
             entry_absences=entry_absences(ctx),
             uncomputed=ctx.request.uncovered_runs,
+            windows=run_windows(ctx),
         ),
     )
 
@@ -132,10 +134,9 @@ def _chainable(ctx: RunContext) -> bool:
     It cannot when the run opened without the history of the employment,
     or when it is the conguaglio of a withholding agent and the request
     omits the residence: the surtax of the tax year is then undetermined,
-    so the conguaglio withholds no saldo, opens no installment and no
-    municipal acconto for the next year (D.Lgs. 446/1997 art. 50 c. 4,
-    D.Lgs. 360/1998 art. 1 cc. 4-5) and drops the acconto the year carried,
-    which the saldo would absorb.
+    so the conguaglio withholds no saldo, opens no installment and no municipal
+    acconto for the next year (D.Lgs. 446/1997 art. 50 c. 4, D.Lgs. 360/1998
+    art. 1 cc. 4-5) and drops the acconto carried, which the saldo absorbs.
 
     Returns:
         ``False`` when the closing state misses part of the history.
@@ -194,7 +195,7 @@ def _input_issues(
         + settlement_issues(ctx.request, ctx.contract.ccnl, ctx.settlements)
         + tfr_revaluation_issues(ctx)
         + (() if renewal is None else renewal.issues)
-        + contractual_funds(ctx).issues
+        + run_funds(ctx).issues
     )
 
 

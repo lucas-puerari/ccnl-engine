@@ -44,6 +44,8 @@ from ccnl_engine.codec.serializers import encode, loads, reject
 from ccnl_engine.codec.tree.serializers import read_tree
 from ccnl_engine.contribution.base.models import InpsBaseYtd
 from ccnl_engine.employment.spell.models import EmploymentSpell
+from ccnl_engine.extra_month.balance.models import ExtraMonthWindow
+from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
 from ccnl_engine.leave.balance.models import LeaveAccount, LeaveBalance
 from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.personal_withholding.models import WithheldToDate
@@ -90,6 +92,8 @@ STATE_TYPES: Mapping[str, type] = MappingProxyType({
         EmploymentAccrualState,
         EmploymentObligations,
         EmploymentSpell,
+        ExtraMonthKind,
+        ExtraMonthWindow,
         Form730Installment,
         Form730Kind,
         FringeYtd,
