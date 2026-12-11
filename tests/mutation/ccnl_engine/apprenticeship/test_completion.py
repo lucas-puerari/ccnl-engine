@@ -70,3 +70,29 @@ def test_unknown_end_blocks_before_repeating_apprentice_pay() -> None:
     with pytest.raises(MissingRequiredFactError, match="training end"):
         _base(Apprentice(37, programme_months=36))
     assert _base(Apprentice(35, programme_months=36)) == Decimal("1522.17")
+
+
+def test_without_the_start_the_completion_cannot_be_dated() -> None:
+    """Past the training months with no hire day nor stated end: a fact missing."""
+    with pytest.raises(MissingRequiredFactError, match="start date"):
+        completed_contract(
+            _CCNL,
+            _LEVEL,
+            Apprentice(37, programme_months=36, suspension_days=(30,)),
+            _JANUARY,
+            None,
+        )
+
+
+def test_a_suspension_extension_needs_the_training_months() -> None:
+    """The extension counts from the training end, which must be stated."""
+    track = next(
+        t
+        for t in _CCNL.apprenticeship
+        if getattr(t, "suspension_extension_over_days", None) is not None
+    )
+    data = track.model_dump()
+    data["training_months"] = None
+
+    with pytest.raises(ValueError, match="requires training_months"):
+        type(track).model_validate(data)
