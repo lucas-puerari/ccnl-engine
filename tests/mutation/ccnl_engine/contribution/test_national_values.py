@@ -62,14 +62,14 @@ def _records(node: object) -> Iterator[dict[str, Any]]:
             yield from _records(item)
 
 
-def test_every_year_has_nine_sectors() -> None:
-    """Each year ships the same nine sector files."""
+def test_every_year_has_ten_sectors() -> None:
+    """Each year ships the same ten sector files."""
     sectors = {
         year: {p.stem for p in _FILES if p.parent.name == year} for year in _YEARS
     }
     assert _YEARS == ["2026", "2027"]
     assert sectors["2026"] == sectors["2027"]
-    assert len(sectors["2026"]) == 9
+    assert len(sectors["2026"]) == 10
 
 
 @pytest.mark.parametrize("year", _YEARS)
@@ -80,7 +80,7 @@ def test_national_values_agree_across_sectors(year: str) -> None:
         for path in _FILES
         if path.parent.name == year and (inps := _load(path).get("inps")) is not None
     }
-    assert len(values) == 8
+    assert len(values) == 9
     assert len({json.dumps(v, sort_keys=True) for v in values.values()}) == 1
 
 

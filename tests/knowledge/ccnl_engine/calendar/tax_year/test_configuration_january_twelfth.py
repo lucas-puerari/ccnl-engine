@@ -24,8 +24,6 @@ from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 from functools import cache
 
-import pytest
-
 from ccnl_engine import CompetenceYearResult, PayrollEngine, PeriodResult
 from ccnl_engine.inputs import WorkerCategory
 from tests.knowledge.ccnl_engine.builders_configuration import (
@@ -115,20 +113,6 @@ def test_the_day_moves_the_conguaglio_not_the_pay() -> None:
     )
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason=(
-        "Engine bug: the surtax installments of a run are placed in their window "
-        "by the competence month, not by the month the run is cashed in. "
-        "period/step/input/services.py passes request.period_id.month (12) as "
-        "run_month; SurtaxObligation.post pairs it with the tax year of the "
-        "payment (2027), and month 12 is past the last month of every window, so "
-        "the December 2026 pay cashed on 13 January 2027 withholds the whole "
-        "2026 regional surtax, the whole municipal saldo and the whole 2027 "
-        "municipal acconto, which D.Lgs. 360/1998 art. 1 c. 5 withholds only "
-        "from March."
-    ),
-)
 def test_paid_on_13_january_the_december_pay_withholds_no_acconto() -> None:
     """The acconto of 2027 starts in March; the saldi run in installments.
 

@@ -19,10 +19,8 @@ from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
 from ccnl_engine.sickness.comporto.prolonged import ProlongedBand, ProlongedComporto
 from ccnl_engine.sickness.cumulation.rules import CumulativeTreatment, SicknessWorker
 from ccnl_engine.sickness.integration.band.models import SicknessSeniorityBand
-from ccnl_engine.sickness.integration.models import (
-    SicknessCumulation,
-    SicknessRules,
-)
+from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
+from ccnl_engine.sickness.integration.models import SicknessRules
 from ccnl_engine.sickness.models import SicknessEpisode
 
 _ONE = Decimal(1)

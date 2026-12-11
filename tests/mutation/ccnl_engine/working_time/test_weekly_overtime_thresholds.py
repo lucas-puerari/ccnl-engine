@@ -29,7 +29,9 @@ def _bands(slug: str, level: str | None = None) -> CCNLOvertimeBands:
     rules = load_ccnl(slug).work_rules
     assert rules is not None
     assert rules.time_supplements is not None
-    return CCNLOvertimeBands(rules.time_supplements.overtime_bands)
+    # The main sector, as a run stating no sub-sector.
+    bands = rules.time_supplements.overtime_bands
+    return CCNLOvertimeBands(tuple(b for b in bands if not b.subsectors))
 
 
 def _event(
@@ -171,6 +173,8 @@ def test_funzioni_centrali_night_or_holiday_bands(
 ) -> None:
     """Art. 71 c. 3: 30% night or holiday, 50% night holiday, at any hour."""
     event = _event("1", before, kind)
-    rate = resolve_overtime_rate(event, _bands("dirigenza-funzioni-centrali-aran"))
+    rate = resolve_overtime_rate(
+        event, _bands("dirigenza-funzioni-centrali-aran", "DIRIGENTE_SANITARIO")
+    )
     assert rate.multiplier == Decimal(multiplier)
     assert not overtime_issues(event, rate)

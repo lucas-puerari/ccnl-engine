@@ -1,0 +1,183 @@
+"""Sick pay and comporto counted over the sickness of several episodes."""
+
+import itertools
+from decimal import Decimal
+from typing import Self
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+from ccnl_engine.sickness.comporto.chain import ChainComporto
+from ccnl_engine.sickness.comporto.disability import DisabilityExtension
+from ccnl_engine.sickness.comporto.models import HospitalComportoRule
+from ccnl_engine.sickness.comporto.prolonged import ProlongedComporto
+from ccnl_engine.sickness.cumulation.exclusions import CountExclusions
+from ccnl_engine.sickness.cumulation.pay_count import PayCountRules
+from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
+from ccnl_engine.sickness.integration.band.models import (
+    SicknessSeniorityBand,
+    SicknessTermBand,
+)
+from ccnl_engine.sickness.integration.condition.models import (
+    HospitalStayRule,
+    SeriousIllnessRule,
+    ShortAbsenceReduction,
+)
+
+__all__ = ["SicknessCumulation"]
+
+
+class SicknessCumulation(BaseModel):
+    """Sick pay and comporto counted over the sickness of several episodes.
+
+    The treatment chain sums the sick days of consecutive episodes until one
+    starts at least :attr:`reset_after_days` calendar days after the return
+    to work; the comporto sums the sick days within the
+    :attr:`window_years` that end on the day considered.  Without
+    ``reset_after_days`` the full-pay days are counted over the same window
+    as the comporto (CCNL lavoro domestico Art. 27 c. 7: "per un massimo di
+    8, 10, 15 giorni complessivi nell'anno").
+
+    Attributes:
+        window_years: Years of sickness the comporto is counted over.
+        reset_after_days: Calendar days of work after which a new episode
+            starts a new treatment chain; ``None`` counts the full-pay days
+            over the window.
+        reduced_integration_rate: Rate of the days of the chain past the
+            full-pay days of the band.
+        bands: Seniority bands, in increasing seniority; the first starts
+            at ``0`` months.
+        short_absences: Reduction of repeated short absences, if any.
+        hospital_stay: Hospital stays paid in full within the reduced days,
+            if the CCNL says so.
+        serious_illness: Treatment of a particularly serious illness, if
+            the CCNL has one.
+        hospital_comporto: Hospital stays left out of the comporto, if the
+            CCNL says so.
+        hospital_excluded_from_counts: Whether hospital days are excluded
+            from both the rolling sick-pay count and the comporto count.
+        convalescence_max_days: Days of the certified continuous
+            convalescence after a hospital stay
+            (``SicknessEpisode.convalescence``) left out of both counts with
+            the stays, from the first day of each convalescence (Assaeroporti
+            G34 point 6: 120); ``None`` leaves none out.
+        disability_increase: Share by which the full-pay and comporto
+            limits grow for an episode of an attested disability
+            (``SeriousIllnessKind.ATTESTED_DISABILITY``; Assaeroporti G34
+            point 10: 0.30), the days rounded up; ``None`` for none.
+        excluded_from_counts: The other absences both counts leave out, if
+            the CCNL says so (Esercizi cinematografici art. 64).
+        fixed_term_comporto_days: Comporto of a fixed-term worker, when the
+            CCNL caps it below the band's (Alimentari art. 47: 4 months).
+        hospital_restart_day: Day of a hospital stay from which the
+            treatment starts anew (Concia art. 60 C: "Il trattamento
+            economico suindicato ricomincia ex novo [...] dal 16° giorno di
+            ricovero ospedaliero"); ``None`` when the CCNL has no such rule.
+        restart_after_full_pay_months: Months after the end of the full
+            pay from which a new episode starts the treatment anew (Concia
+            art. 60 C: "assenza per malattia iniziata dopo dodici mesi dal
+            giorno in cui è cessato il diritto al trattamento economico del
+            100%"); ``None`` without such a rule.
+        qualifying_kinds: Documented conditions eligible for extended limits;
+            when empty, the general serious-illness flag decides as before.
+        periodic_checks_outside_comporto: Whether the episodes of periodic
+            checks (``SicknessEpisode.periodic_check``) are left out of the
+            comporto (Concia art. 60 B).
+        prolonged: The comporto prolungato some sickness histories reach
+            in place of the band's comporto, if the CCNL has one.
+        chain_limits: What a comporto over the chain adds (ANIA artt. 44
+            and 46), if anything.
+        working_days: Whether the counts are of working days, not of
+            calendar days (Unionchimica art. 45: "giorni 215 lavorativi");
+            the window stays of calendar days.
+        pay_count: The days a pay count over the window (no
+            ``reset_after_days``) leaves out or counts twice, if any.
+        disability: The comporto a certified disability extends, if any.
+        term_bands: The bands of a fixed-term or apprenticeship contract by
+            its planned length (Chimica art. 40 B-C), in place of the
+            seniority bands for a contract the shortest of them holds.
+        disabled_comporto_increase: Share by which the comporto grows for a
+            worker with a certified disability (the role
+            ``certified_disability``; Chimica art. 31 B, renewal of 2025:
+            "estesi di un ulteriore 30%"), the days rounded up; the pay is
+            not extended.  ``None`` for none.
+        therapy_cap_share: The therapy days (``excluded_treatment_days``)
+            left out of the comporto at most, as a share of the comporto
+            (Chimica art. 31 B: "fino ad un massimo di un periodo pari al
+            100% del periodo di comporto spettante"); ``None`` for no cap.
+        exhausted_restart_stay_days: A hospital stay longer than these days,
+            in the episode that exhausted the treatment, starts it anew
+            from its first day (Chimica art. 31 C, renewal of 2025:
+            "ricomincia ex novo in caso di ricovero ospedaliero superiore a
+            10 giorni"); ``None`` for no such rule.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    window_years: int = Field(ge=1)
+    reset_after_days: int | None = Field(default=None, ge=1)
+    reduced_integration_rate: Decimal = Field(ge=Decimal(0), le=Decimal(1))
+    bands: tuple[SicknessSeniorityBand, ...] = Field(min_length=1)
+    short_absences: ShortAbsenceReduction | None = None
+    hospital_stay: HospitalStayRule | None = None
+    serious_illness: SeriousIllnessRule | None = None
+    hospital_comporto: HospitalComportoRule | None = None
+    hospital_excluded_from_counts: bool = False
+    convalescence_max_days: int | None = Field(default=None, ge=1)
+    disability_increase: Decimal | None = Field(default=None, gt=0, le=1)
+    excluded_from_counts: CountExclusions | None = None
+    hospital_restart_day: int | None = Field(default=None, ge=1)
+    fixed_term_comporto_days: int | None = Field(default=None, ge=1)
+    restart_after_full_pay_months: int | None = Field(default=None, ge=1)
+    periodic_checks_outside_comporto: bool = False
+    qualifying_kinds: frozenset[SeriousIllnessKind] = frozenset()
+    comporto_over_chain: bool = False
+    prolonged: ProlongedComporto | None = None
+    chain_limits: ChainComporto | None = None
+    working_days: bool = False
+    pay_count: PayCountRules | None = None
+    disability: DisabilityExtension | None = None
+    term_bands: tuple[SicknessTermBand, ...] = ()
+    disabled_comporto_increase: Decimal | None = Field(default=None, gt=0, le=1)
+    therapy_cap_share: Decimal | None = Field(default=None, gt=0)
+    exhausted_restart_stay_days: int | None = Field(default=None, ge=1)
+
+    @model_validator(mode="after")
+    def _ordered_term_bands(self) -> Self:
+        months = [b.term_months_until for b in self.term_bands]
+        if months != sorted(set(months)):
+            msg = f"term bands must increase in months; got {months}"
+            raise ValueError(msg)
+        return self
+
+    @model_validator(mode="after")
+    def _chain_needs_reset(self) -> Self:
+        if self.comporto_over_chain and self.reset_after_days is None:
+            msg = "comporto_over_chain needs reset_after_days"
+            raise ValueError(msg)
+        return self
+
+    @model_validator(mode="after")
+    def _ordered_bands(self) -> Self:
+        starts = [b.seniority_months_from for b in self.bands]
+        full = [b.full_pay_days for b in self.bands]
+        comporto = [b.comporto_days for b in self.bands]
+        increasing = all(b > a for a, b in itertools.pairwise(starts)) and all(
+            later >= earlier
+            for values in (full, comporto)
+            for earlier, later in itertools.pairwise(values)
+        )
+        if starts[0] != 0 or not increasing:
+            msg = (
+                "bands must start at 0 months, increase in seniority, never decrease"
+                f" in full-pay or comporto days; got {starts}, {full}, {comporto}"
+            )
+            raise ValueError(msg)
+        return self
+
+    def band_of(self, months: int) -> SicknessSeniorityBand:
+        """Return the band of a seniority of ``months`` completed months.
+
+        Returns:
+            The last band whose start is at most ``months``.
+        """
+        return [b for b in self.bands if b.seniority_months_from <= months][-1]

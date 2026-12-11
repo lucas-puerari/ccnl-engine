@@ -26,10 +26,8 @@ from ccnl_engine.sickness.cumulation.year.cap import year_capped
 from ccnl_engine.sickness.cumulation.year.rules import YearTreatment
 from ccnl_engine.sickness.day.models import SickPayRules
 from ccnl_engine.sickness.history import SicknessHistory
-from ccnl_engine.sickness.integration.models import (
-    SicknessCumulation,
-    SicknessRules,
-)
+from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
+from ccnl_engine.sickness.integration.models import SicknessRules
 from ccnl_engine.sickness.models import SicknessEpisode
 
 if TYPE_CHECKING:

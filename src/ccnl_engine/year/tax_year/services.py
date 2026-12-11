@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from dataclasses import replace
 from typing import TYPE_CHECKING
 
 from ccnl_engine.assurance.policies import EngineMode
 from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.year.payment.order import validate_competence_order
 from ccnl_engine.year.payment.sequence.services import Engine, compute_payments
 from ccnl_engine.year.payment.services import (
     check_opening,
@@ -17,11 +17,9 @@ from ccnl_engine.year.payment.services import (
 from ccnl_engine.year.results import TaxYearResult
 
 if TYPE_CHECKING:
-    from ccnl_engine.irpef.other_income.inputs import CurrentYearTaxFacts
     from ccnl_engine.pay_item.policies import PolicyResolver
     from ccnl_engine.period.ports import KnowledgeRepository
     from ccnl_engine.period.results import PeriodResult
-    from ccnl_engine.year.competence.inputs import CompetenceYearPlan
     from ccnl_engine.year.tax_year.inputs import TaxYearPlan
 
 __all__ = ["calculate_tax_year"]
@@ -37,14 +35,18 @@ def calculate_tax_year(
 ) -> TaxYearResult:
     """Compute every payment of a tax year, in payment order.
 
+    Payments must also close competence months in order, even across
+    competence years. Equal payment dates use run order. The whole pending
+    sequence is checked against the opening state before computation.
+
     The payments are the runs of ``plan.competence_years`` attributed to
     ``plan.tax_year`` by their payment date (TUIR art. 51 c. 1), after
     those already closed in ``plan.opening_state``.  Every payment is
     computed on the withholding schedule of all of them, so the IRPEF
     projection counts the payments actually made in the year and the
-    conguaglio falls on the last one, whether a late payment of an
-    earlier competence year comes before, among or after the runs of the
-    year.  A payment the opening state already closed is not computed
+    conguaglio falls on the last one. A late prior-year payment must
+    precede all later competence months, not be interleaved with them.
+    A payment the opening state already closed is not computed
     again: resuming an interrupted plan on the state it reached gives the
     same closing state as one uninterrupted pass.  A run of the tax year
     whose competence date has no base salary of its level is not computed
@@ -75,11 +77,9 @@ def calculate_tax_year(
     effective_repo = repo
     tax_year = plan.tax_year
     opening = check_opening(plan.opening_state, tax_year, "TaxYearPlan.opening_state")
-    years = tuple(
-        prepare_year(_with_current_year(p, plan.current_year), effective_repo)
-        for p in plan.competence_years
-    )
+    years = tuple(prepare_year(p, effective_repo) for p in plan.competence_years)
     pending = tax_year_payments(years, tax_year, opening)
+    validate_competence_order(pending, opening, "TaxYearPlan.competence_years")
     if not pending and not opening.cash.payments:
         msg = (
             f"no run of the competence years {[p.year for p in plan.competence_years]}"
@@ -93,6 +93,7 @@ def calculate_tax_year(
             tax_year_schedule(tax_year, opening, pending),
             opening,
             Engine(effective_repo, resolver, bundle_version, mode),
+            cash_year_facts=plan.current_year,
         )
     return TaxYearResult(
         results,
@@ -105,16 +106,3 @@ def calculate_tax_year(
             u for y in years for u in y.uncovered if u.payment.tax_year == tax_year
         ),
     )
-
-
-def _with_current_year(
-    plan: CompetenceYearPlan, current_year: CurrentYearTaxFacts | None
-) -> CompetenceYearPlan:
-    """Return ``plan`` reading the current-year facts of the tax year.
-
-    Returns:
-        ``plan`` unchanged when the tax year plan carries no facts.
-    """
-    if current_year is None:
-        return plan
-    return replace(plan, current_year=current_year)

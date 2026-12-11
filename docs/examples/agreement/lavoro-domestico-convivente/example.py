@@ -69,6 +69,8 @@ print(f"Net:           {result.period_net} EUR")
 print(f"Payable:       {result.is_payable}")
 print(f"Net payable:   {result.is_net_pay_payable}")
 print(f"Cost complete: {result.is_employer_cost_complete}")
+if any(b.detail == "inail_rate" for b in result.blockers):
+    print("INAIL: position unstated; supply the actual rate or documented exemption")
 print(f"Readiness:     {readiness}")
 print(f"Blockers:      {blockers}")
 print(f"Issues:        {issues}")
