@@ -15,6 +15,7 @@ from pydantic import BaseModel, ConfigDict, model_validator
 from ccnl_engine.agreement.facade import PublicPensionFund
 from ccnl_engine.contribution.additional_ivs.models import AdditionalIvsRule
 from ccnl_engine.contribution.cigs.models import CigsIndotto
+from ccnl_engine.contribution.cuaf.models import CuafExemption
 from ccnl_engine.contribution.exemption.models import ReliefExclusion
 from ccnl_engine.contribution.fis.models import FisReduction
 from ccnl_engine.contribution.fpls.models import FplsRules
@@ -145,14 +146,10 @@ class InpsRates(BaseModel):
     portions are capped at the massimale retributivo; the remainder is always
     applied to the full base.
 
-    **Uniform-IVS invariant**: ``employer_ivs_rate`` is a single scalar that
-    applies uniformly across all worker categories.  When a category-specific
-    rate is active, the IVS component is still taken from ``employer_ivs_rate``
-    and the category non-IVS residual is ``category_rate - employer_ivs_rate``.
-    This invariant is enforced by ``InpsEmployerTier._check_ivs_rate``, which
-    requires every category rate to be >= ``ivs_rate`` so the residual is
-    non-negative.  A sector where the IVS rate genuinely varies by category
-    would need a ``ivs_rate_by_category`` field.
+    **Uniform-IVS invariant**: ``employer_ivs_rate`` applies to every worker
+    category; a category rate's non-IVS residual is ``category_rate -
+    employer_ivs_rate``, non-negative by ``InpsEmployerTier._check_ivs_rate``.
+    A sector whose IVS rate varies by category needs ``ivs_rate_by_category``.
 
     ``employee_additional`` is the 1% IVS charged to the worker on the pay
     above the first pensionable band (art. 3-ter D.L. 384/1992), see
@@ -171,9 +168,10 @@ class InpsRates(BaseModel):
     ``cigs_indotto`` is the CIGS rate a craft firm of an indotto owes above
     fifteen employees, ``cigs_indotto_open`` flags rates resolved for one
     that may owe it without saying.
-    ``fis_reduction_open`` flags rates resolved for an employer it may
-    apply to that does not say whether it does.  ``base_whole_euro`` rounds
-    the INPS base of a run to the whole euro (INPS circ. 208/2001).
+    ``fis_reduction_open`` (``cuaf_exemption_open``) flags rates of an employer
+    the FIS cut (the CUAF exemption) may apply to that does not say whether it
+    does (:mod:`~ccnl_engine.contribution.cuaf.models`).  ``base_whole_euro``
+    rounds the INPS base of a run to the whole euro (INPS circ. 208/2001).
     ``employer_fixed_term_rate_by_category`` overrides the employer rate of
     a fixed-term worker of a category (the operai agricoli a tempo
     determinato owe no Fondo di garanzia TFR); ``zone_reduction`` is the cut
@@ -208,6 +206,8 @@ class InpsRates(BaseModel):
     ceiling_provenance: RuleProvenance | None = None
     fis_reduction: FisReduction | None = None
     fis_reduction_open: bool = False
+    cuaf_exemption: CuafExemption | None = None
+    cuaf_exemption_open: bool = False
     relief_excluded: ReliefExclusion | None = None
     cigs_indotto: CigsIndotto | None = None
     cigs_indotto_open: bool = False

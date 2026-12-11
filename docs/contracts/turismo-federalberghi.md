@@ -31,10 +31,10 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
-2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-07-05 |
-| **Last review** | 2026-12-07 |
+| **Last review** | 2026-12-11 |
 | **Latest salary tranche** | 2027-11-01 |
 
 ## Review history
@@ -79,6 +79,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-07 | claude-opus-5-5 (ai) | Art. 227 (premio di anzianità) against the 2010 text, page image. | confirmed | The prize is abolished from 31 May 1986 and survives only for the closed cohort then in service, whose Annex G no text prints: the caller states it.<br>LEGACY SENIORITY PRIZE (art. 227 of the CCNL of 20 February 2010, http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf, sha256 47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4, PDF p. 183, read on the page image): '(1) Il premio di anzianità di cui all'articolo 153 del CCNL 8 luglio 1982 con decorrenza dalla data del 31 maggio 1986 viene soppresso. (2) Vengono fatti salvi i diritti acquisiti dai lavoratori in servizio al 31 maggio 1986 per i quali l'istituto continua a produrre i suoi effetti (allegato G).' No new worker accrues it. Annex G, with the amounts of the closed cohort in service on 31 May 1986, is printed in none of the texts at hand (2010, 2014, 2024): a historical cohort whose preserved prize the caller states as an individual element of the worker (Employment.individual_elements) when it is paid monthly, or as a BonusEvent when it is a lump sum, maintainer criterion of 2026-12-07 on rare and historical cases. |
 | 2026-12-07 | claude-opus-5-5 (ai) | Art. 13 cc. 5-14 of the ipotesi of 5 July 2024 against the page images. | corrected | The element was prorated by months, absorbed by every individual element and paid without the welfare alternative or the crisis exemption: it is now prorated by the days worked, settled by the option guarantee_element and absorbed by the stated treatments granted after 1 July 2024.<br>GUARANTEE ELEMENT 2027 (art. 13 of the ipotesi of 5 July 2024, https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf, sha256 a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b, PDF pp. 10-12, read on the page images): c. 10 'Qualora, nonostante la presentazione di una piattaforma integrativa [...] non venga definito un accordo integrativo entro il 31 ottobre 2026, il datore di lavoro erogherà, con la retribuzione del mese di novembre 2027' A and B 186, 1-3 158, 4-5 140, 6S-7 112 (parameters.equalisation_element), with cc. 5-8: to the qualified worker in service in October 2027 with six months in the libro unico, 'in proporzione alle giornate di effettiva prestazione lavorativa' of 2026, in proportion to a part time, outside every institute and the TFR, absorbed 'sino a concorrenza' by the individual or collective treatments granted after 1 July 2024. The engine pays it when the employer states no second-level bargaining in 2026 (EmployerProfile.second_level_premium, second_level_elements): a collective treatment granted after 1 July 2024 is such bargaining. The days of 2026 are the days of employment less the unpaid absence days (PriorYearTaxFacts.unpaid_absence_days, a missing fact when not stated) over the 365 days of the year: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading), the paid absences count as days of work. The absorption reads PriorYearTaxFacts.pay_above_ccnl, which the caller states as the 2026 amount of the individual treatments granted after 1 July 2024 (the individual elements of the run when not stated, with a missing fact). How the employer settles it is the option guarantee_element (EmployerProfile.options): cash by default, with a non-blocking notice (maintainer criterion of 2026-12-07: pay by default with a notice), since the presentation of a platform is a fact of the firm; welfare, the 140 of c. 11 'a strumenti di welfare' after a company or territorial agreement, in proportion to a part time; not_due, without a platform or with the crisis exemption the signatories assessed (c. 13). Rare cases the caller states through the existing inputs (maintainer criterion of 2026-12-07 on rare cases): the worker's choice to send the sums to Fon.Te. (c. 12) and the higher amount owed by a firm that does not apply a territorial agreement in force (c. 14), the choice not_due and a BonusEvent with the amount; the fixed elements of collective agreements before 1 July 1993, which absorb nothing (c. 8), left out of pay_above_ccnl. |
 | 2026-12-07 | claude-opus-5-5 (ai) | Art. 160 c. 4 and art. 161 cc. 4-6 of the ipotesi of 5 July 2024 against the page images. | corrected | The quattordicesima accrued in full during a parental leave before 1 December 2027: its days now accrue none of it (parameters.parental_leave_accrual), and the limitation extra_months_during_leave is closed.<br>EXTRA MONTHS DURING LEAVE (artt. 160 and 161 as replaced by the ipotesi of 5 July 2024, https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf, sha256 a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b, PDF pp. 45-46, read on the page images): art. 160 c. 4 'I periodi di congedo di maternità e paternità ("alternativo" e "obbligatorio") nonché i periodi di congedo parentale saranno computati ai fini dell'integrale maturazione e corresponsione della tredicesima mensilità'; art. 161 c. 5 'Per quanto riguarda il computo dei ratei relativi ai periodi di assenza dal lavoro non retribuiti, valgono le disposizioni di cui al terzo comma del precedente articolo.' and c. 6 'A decorrere dal 1° luglio 2024 i periodi di congedo di maternità e paternità [...] saranno computati ai fini dell'integrale maturazione e corresponsione della quattordicesima mensilità. A decorrere dal 1° dicembre 2027, i periodi di congedo parentale saranno computati ai fini dell'integrale maturazione e corresponsione della quattordicesima mensilità.' (parameters.parental_leave_accrual). Maintainer decision of 2026-12-07: a parental leave taken before 1 December 2027 is a 'periodo di assenza dal lavoro non retribuito' for the quattordicesima (c. 5, which applies art. 160 c. 3): c. 6 counts maternity and paternity from 1 July 2024 and the parental leave only from 1 December 2027 in the same comma, and the old c. 6, struck through, left the employer no obligation. Its calendar days before that day accrue no quattordicesima, in twenty-sixths of the month like any unpaid absence (art. 161 c. 4); the tredicesima keeps every leave (art. 160 c. 4, with no start date: 'A decorrere dal 1° luglio 2024' is struck through) and so does the quattordicesima for maternity and paternity. An hourly parental leave leaves the day worked, as the ratei count days worked. |
+| 2026-12-11 | coding-assistant (ai) | 2012 professionalising apprenticeship maximum durations, Annex 4 profiles and 2014 art. 14 bis redetermination; both hotel sizes | corrected | Verified 2012 PDF page images 2, 7 and 42; art. 14 bis text layer pages 12-13; checked 2017, 2018 and 2024 texts. Ordinary maxima 36/24; artisan 48/42; conditional redetermination 34/22 and 46/40.<br>Closed the unsourced-duration run limitation; named tracks require explicit selection for artisan qualifications and the optional reduction. Individual shorter plans and other apprenticeship programmes have no modelled contractual maximum. |
 
 ## Salary table
 
@@ -118,19 +119,52 @@ Latest effective values per level (monthly gross, EUR).
 ## Apprenticeship
 
 **standard** (type: `percentage`)  
-Destination levels: `2`, `3`, `4`, `5`, `6s`, `6`  
+Destination levels: `2`, `3`, `4`, `5`, `6s`  
+percentage: 0.95
+
+**standard_livello_6** (type: `percentage`)  
+Destination levels: `6`  
+percentage: 0.95
+
+**artigiano_2** (type: `percentage`)  
+Destination levels: `2`  
+percentage: 0.95
+
+**artigiano_3** (type: `percentage`)  
+Destination levels: `3`  
+percentage: 0.95
+
+**artigiano_4** (type: `percentage`)  
+Destination levels: `4`  
+percentage: 0.95
+
+**professionalizzante_14bis_2_3** (type: `percentage`)  
+Destination levels: `2`, `3`  
+percentage: 0.95
+
+**professionalizzante_14bis_4_5_6s** (type: `percentage`)  
+Destination levels: `4`, `5`, `6s`  
+percentage: 0.95
+
+**professionalizzante_14bis_6** (type: `percentage`)  
+Destination levels: `6`  
+percentage: 0.95
+
+**professionalizzante_14bis_artigiano_2** (type: `percentage`)  
+Destination levels: `2`  
+percentage: 0.95
+
+**professionalizzante_14bis_artigiano_3** (type: `percentage`)  
+Destination levels: `3`  
+percentage: 0.95
+
+**professionalizzante_14bis_artigiano_4** (type: `percentage`)  
+Destination levels: `4`  
 percentage: 0.95
 
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! warning "turismo-federalberghi/apprenticeship_durations_unsourced · base_salary · impact yes · unsourced"
-    APPRENTICESHIP DURATIONS: the durations of the professionalizzante come from the accord of 17 April 2012 as amended in 2014, of which no signed or CNEL copy was found (only aggregator copies); the percentages of art. 58 are verified. Every apprentice run carries this limitation.
-
-    **Applies when:** `base_salary` applies; contract type in apprentice.
-
-    **Remediation:** Read a signed copy of the accord of 17 April 2012 and its 2014 amendment.
 
 !!! note "turismo-federalberghi/balneari_reduction_hours · leave · impact yes · resolved"
     LEAVE, STABILIMENTI BALNEARI (Art. 111 c.2, p. 114): 108 hours of reduction a year instead of the 104 of alberghi, pubblici esercizi, campeggi, alberghi diurni and agenzie di viaggi, for an employer whose EmployerProfile.subsector is 'stabilimenti_balneari'.
@@ -320,7 +354,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     SALARY TABLES: the 1 April 2016 values from art. 152 c.1 of the renewal of 18 January 2014 (p. 17); the five tranches lug 2024, giu 2025, mag 2026, apr 2027 and nov 2027 from art. 152 c.1 of the ipotesi of 5 July 2024 (p. 42).
     
-    APPRENTICESHIP: 80%, 85%, 90% and 95% from the fourth year (art. 58 c.1, 2010 text p. 90), to which art. 152 c.4 of the 2024 text still refers. Destination levels 2, 3, 4, 5, 6s and 6. The durations of art. 54 of the 2010 text were replaced by the accordo apprendistato of 17 April 2012 and its art. 14 bis (renewal of 18 January 2014, p. 12: 2 and 3 34 months, 6 22 months with prior learning); no signed copy of the 2012 accord was found, so its base durations are not sourced. The 95% band is open-ended.
+    APPRENTICESHIP: 80%, 85%, 90% and 95% from the fourth year (art. 58 c.1, 2010 text p. 90); the 95% pay band is open-ended. Contractual maximum is separately stated by the selected track; it is not a payroll termination date. Select the named art. 14 bis track only if at least one learning condition in its description holds and the parties apply redetermination. Artisan-like profiles must select the matching named artisan track (ordinary or art. 14 bis); the engine cannot infer a job profile from level alone. Other apprenticeship types and individual shorter or seasonal programmes are not assigned a professionalising maximum.
     
     HOURLY DIVISOR: 172 for the 40-hour week (art. 151 c.1, 2010 text p. 135); 190 and 192 for 44 and 45 hours in work_rules.time_supplements.week_divisors, read from Employment.full_time_weekly_hours.
     
@@ -339,6 +373,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     LEGACY SENIORITY PRIZE (art. 227 of the CCNL of 20 February 2010, http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf, sha256 47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4, PDF p. 183, read on the page image): '(1) Il premio di anzianità di cui all'articolo 153 del CCNL 8 luglio 1982 con decorrenza dalla data del 31 maggio 1986 viene soppresso. (2) Vengono fatti salvi i diritti acquisiti dai lavoratori in servizio al 31 maggio 1986 per i quali l'istituto continua a produrre i suoi effetti (allegato G).' No new worker accrues it. Annex G, with the amounts of the closed cohort in service on 31 May 1986, is printed in none of the texts at hand (2010, 2014, 2024): a historical cohort whose preserved prize the caller states as an individual element of the worker (Employment.individual_elements) when it is paid monthly, or as a BonusEvent when it is a lump sum, maintainer criterion of 2026-12-07 on rare and historical cases.
     
     QUADRI ALLOWANCE (art. 145 of the CCNL of 20 February 2010, http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf, sha256 47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4, PDF p. 133, read on the page image): 'Ai Quadri è riconosciuta una indennità di funzione mensile, assorbibile fino a concorrenza dai trattamenti economici individuali comunque denominati riconosciuti aziendalmente', A 75,00 and B 70,00 from January 2009 (absorbed_by_individual_excess; the caller states the treatments as Employment.individual_elements). Art. 145 does not say whether an element paid only in the twelve ordinary months (IndividualElement.extra_months false) absorbs the allowance in the 13th and 14th, where it is not paid: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading), it absorbs it only in the months it is paid. The extra months pay the allowance net of the elements paid in them; in an ordinary month the twelve-month element gives up the part it absorbs, so the month pays the same total. Example: quadro A with an element of 100 paid 12 times, an ordinary month pays 100 (allowance 75, element 25), each extra month the allowance of 75.
+    
+    APPRENTICESHIP DURATIONS: 2012 accordo art. 2 c. 1, PDF p. 2, 'da qualsiasi azienda del settore Turismo, di qualsiasi dimensione'; art. 13 c. 1 PDF p. 7, '2, 3, 4, 5, 6s  36' and '6  24'; annex 4 PDF p. 42, '2° livello – durata massima 48 mesi', '3° livello – durata massima 48 mesi', '4° livello – durata massima 42 mesi'. https://www.lavoro.gov.it/temi-e-priorita/orientamento-e-formazione/focus-on/Apprendistato/Documents/turismo-assoturismo.pdf sha256 9785d1f8ad113da809ed760ddb4339fbfbe61e368c77307c15bc8be18f8db4ac. 2014 renewal art. 14 bis cc. 1-2 PDF p. 12, '2*, 3*  46  60', '4*  40  45', '2, 3  34  60', '4, 5, 6s  34  45', '6  22  30'; 'I valori indicati al comma 1 sono applicabili qualora ricorra almeno una delle seguenti condizioni'. https://www.federalberghi.it/download/download.aspx?file=240a858d-9cdd-492d-b6d0-c88cdc96e524&listId=d04a4141-fcf1-42a7-a41e-a14861df68d4 sha256 c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356. Asterisk denotes artisan-like profiles only. The 2017, 2018 and 2024 texts inspected do not replace these tables.
     
 
 ## Raw data

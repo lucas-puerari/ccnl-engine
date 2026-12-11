@@ -46,7 +46,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 22 verified / 8 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 22 verified / 16 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 👁 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -248,7 +248,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     Seniority via DEP (Differenziali Economici di Professionalità) per Art. 60 Fondo incarichi: selective procedure, not automatic — maximum_count=0.
     
-    NURSING ALLOWANCE (Art. 104 CCNL 2.11.2022, Tabella H p. 170; Art. 65 CCNL 27.10.2025, Tabella 3 p. 108): the indennità di specificità infermieristica of the nursing profiles of each area, 12 months a year and out of the tredicesima (Art. 60 c. 2), allowance IND_SPECIFICITA_INFERMIERISTICA for the role infermiere. The ostetriche take the indennità tutela del malato of Tabella 4 instead, not modelled.
+    NURSING ALLOWANCE (Art. 104 CCNL 2.11.2022, Tabella H p. 170; Art. 65 CCNL 27.10.2025, Tabella 3 p. 108): the indennità di specificità infermieristica of the nursing profiles of each area, 12 months a year and out of the tredicesima (Art. 60 c. 2), allowance IND_SPECIFICITA_INFERMIERISTICA for the role infermiere. TUTELA DEL MALATO (Art. 105 CCNL 2.11.2022, Tabella I p. 170; Art. 66 CCNL 27.10.2025, Tabella 4 p. 108): IND_TUTELA_MALATO for the applicable profiles in PROFESSIONISTI (ostetrica includes ostetrica senior; fisioterapista includes senior; professionista_tutela_malato represents ONLY the other footnote (1) technical, rehabilitation, prevention and social-worker profiles, including senior), ASSISTENTI (oss_senior, massaggiatore_senior, assistente_infermiere from 2024 only) and OPERATORI (oss, massaggiatore); 12 monthly payments, excluded from the tredicesima (Art. 60 c. 2). The caller must attest the actual profile with exactly one qualifying role; the engine does not verify professional qualifications or prevent contradictory profile roles being supplied together. No tutela allowance for nursing roles.
     
     CNEL code S205 confirmed via multiple secondary sources: lavoro-economia.it lists 'CCNL Comparto Sanità [Cnel: S205]', kitech.it and ilccnl.it concur. Not stated in the official ipotesi PDF text; CNEL archive not separately verified.
     

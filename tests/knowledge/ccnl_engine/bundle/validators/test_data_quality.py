@@ -301,6 +301,7 @@ _REVIEWED_PATHS = {
     "contribution/2026/enti-pubblici-economici.json": {
         "inps",
         "inps.fis_reduction",
+        "inps.cuaf_exemption",
         "apprentice",
         *_CIRCULAR_6_REVIEWED,
     },
