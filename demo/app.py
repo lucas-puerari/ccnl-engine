@@ -194,11 +194,25 @@ def _months_in_force(ccnl_id: str, year: int) -> dict[str, list[int]]:
         The months 1-12 a run of each level accepts, by level code; a level
         in force in no month of the year is absent.
     """
-    months: dict[str, list[int]] = {}
-    for month in range(1, 13):
-        for level in _ENGINE.list_levels(ccnl_id, period=PeriodId(year, month)):
-            months.setdefault(level.code, []).append(month)
-    return months
+    months: dict[str, set[int]] = {}
+    for subsector in (None, *_subsectors(ccnl_id)):
+        for month in range(1, 13):
+            period = PeriodId(year, month)
+            for level in _ENGINE.list_levels(
+                ccnl_id, period=period, subsector=subsector
+            ):
+                months.setdefault(level.code, set()).add(month)
+    return {code: sorted(found) for code, found in months.items()}
+
+
+def _subsectors(ccnl_id: str) -> tuple[str, ...]:
+    """Return the employer sub-sectors some level of the CCNL is reserved to.
+
+    Returns:
+        The sub-sectors in the order the levels first name them.
+    """
+    found = dict.fromkeys(s for lv in load_ccnl(ccnl_id).levels for s in lv.subsectors)
+    return tuple(found)
 
 
 def _level_out_of_force(level: str, months: list[int]) -> dict[str, Any]:
@@ -227,18 +241,26 @@ def load_ccnl_levels(ccnl_id: str) -> str:
         ccnl_id: Slug of the CCNL (e.g. ``metalmeccanico-federmeccanica``).
 
     Returns:
-        JSON-encoded list of ``{code, description, months}`` dicts in the
-        order of the CCNL; ``months`` is ``null`` for a level in force in
-        every month of the year.
+        JSON-encoded list of ``{code, description, months, subsectors}``
+        dicts in the order of the CCNL; ``months`` is ``null`` for a level in
+        force in every month of the year; ``subsectors`` lists the employer
+        sub-sectors the level is reserved to, empty when any employer has it.
     """
     in_force = _months_in_force(ccnl_id, _DEFAULT_YEAR)
+    ccnl = load_ccnl(ccnl_id)
+    levels = {
+        level.code: level
+        for subsector in (None, *_subsectors(ccnl_id))
+        for level in _ENGINE.list_levels(ccnl_id, subsector=subsector)
+    }
     return json.dumps([
         {
             "code": level.code,
             "description": level.description,
             "months": None if len(in_force[level.code]) == 12 else in_force[level.code],
+            "subsectors": list(ccnl.level_by_code(level.code).subsectors),
         }
-        for level in _ENGINE.list_levels(ccnl_id)
+        for level in levels.values()
         if level.code in in_force
     ])
 
@@ -495,7 +517,8 @@ def compute_salary(params_json: str) -> str:
                 year=_DEFAULT_YEAR,
                 employment=employment,
                 employer=EmployerProfile(
-                    headcount=Headcount(int(params.get("headcount") or 1))
+                    headcount=Headcount(int(params.get("headcount") or 1)),
+                    subsector=str(params.get("subsector") or "") or None,
                 ),
                 default_facts=_facts(params, employment),
             )
@@ -660,6 +683,9 @@ def scenario_snippet(params_json: str) -> str:
         f"level_code={json.dumps(employment.level_code)}",
         f"contract_type={_contract_code(employment)}",
     ]
+    if employment.category is not None:
+        inputs.add("WorkerCategory")
+        fields.append(f"category=WorkerCategory.{employment.category.name}")
     if employment.seniority is not None:
         inputs |= {"SeniorityFact", "SenioritySource"}
         fields.append(
@@ -718,7 +744,13 @@ def scenario_snippet(params_json: str) -> str:
         "        ),",
         (
             "        employer=EmployerProfile("
-            f"headcount=Headcount({int(params.get('headcount') or 1)})),"
+            f"headcount=Headcount({int(params.get('headcount') or 1)})"
+            + (
+                f", subsector={json.dumps(params['subsector'])}"
+                if params.get("subsector")
+                else ""
+            )
+            + "),"
         ),
         f"        default_facts=PeriodFacts({', '.join(fact_fields)}),",
         "    )",

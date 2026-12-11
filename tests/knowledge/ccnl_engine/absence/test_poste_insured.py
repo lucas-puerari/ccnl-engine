@@ -1,0 +1,100 @@
+"""Poste Italiane: maternity and workplace injury at 100% of the pay.
+
+Level D, absent from Monday 12 to Wednesday 21 January 2026.
+
+Maternity (art. 43 c. IX, p. 119): the leave withholds 637.23 of the month;
+INPS pays 572.72 on December's 1,800.00 and the CCNL integrates the rest,
+64.51, to the whole pay.
+
+Injury (art. 50 c. V, pp. 127-128): the day of the injury is paid, the three
+days after it at 100% (carenza, 3 x 70.80 = 212.41), then INAIL (283.22) is
+integrated to 100% of the daily pay (70.79): with the carenza, the days
+withheld (566.44) are paid within a cent of rounding a day.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+from ccnl_engine import (
+    EmployerProfile,
+    Employment,
+    Headcount,
+    PayrollEngine,
+    PayrollRun,
+    PeriodFacts,
+    PeriodInput,
+)
+from ccnl_engine.events import InpsSicknessBase, MaternityLeaveEvent, WorkInjuryEvent
+from ccnl_engine.inputs import (
+    EmploymentPeriod,
+    NoPensionFund,
+    Permanent,
+    SeniorityFact,
+    SenioritySource,
+)
+
+if TYPE_CHECKING:
+    from ccnl_engine.events import WorkEvent
+
+_HIRED = date(2025, 1, 1)
+
+
+def _decision(event: WorkEvent, capability: str) -> dict[str, object]:
+    result = PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 1),
+            payment_date=date(2026, 1, 27),
+            employment=Employment(
+                ccnl_id="poste-italiane-k700",
+                level_code="D",
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(_HIRED, None),
+                seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
+                pension_fund=NoPensionFund(),
+                tfr_treasury_fund=False,
+            ),
+            employer=EmployerProfile(headcount=Headcount(1000)),
+            facts=PeriodFacts(events=(event,)),
+        )
+    )
+    assert "insured_absence_ccnl_not_modelled" not in {i.code for i in result.issues}
+    (decision,) = (d for d in result.decisions if d.capability == capability)
+    assert decision.reason_code == "ccnl_treatment_applied"
+    return dict(decision.inputs)
+
+
+def test_maternity_is_integrated_to_the_whole_pay() -> None:
+    """INPS 572.72 and the CCNL 64.51: the 637.23 withheld."""
+    found = _decision(
+        MaternityLeaveEvent(
+            date(2026, 1, 12),
+            date(2026, 1, 21),
+            InpsSicknessBase(Decimal(1800), Decimal(0)),
+        ),
+        "maternity_leave",
+    )
+
+    assert (found["deduction"], found["indemnity"], found["integration"]) == (
+        Decimal("637.23"),
+        Decimal("572.72"),
+        Decimal("64.51"),
+    )
+
+
+def test_injury_pays_the_carenza_and_tops_inail_up() -> None:
+    """Three days at 100%, then INAIL integrated to 100%."""
+    found = _decision(
+        WorkInjuryEvent(date(2026, 1, 12), date(2026, 1, 21)), "workplace_injury"
+    )
+
+    assert (found["carenza"], found["indemnity"], found["integration"]) == (
+        Decimal("212.41"),
+        Decimal("283.22"),
+        Decimal("70.79"),
+    )
+    amounts = {k: Decimal(str(v)) for k, v in found.items() if isinstance(v, Decimal)}
+    paid = amounts["carenza"] + amounts["indemnity"] + amounts["integration"]
+    assert abs(paid - amounts["deduction"]) <= Decimal("0.02")

@@ -9,6 +9,14 @@ linked requirement must have an exact collected scenario; unknown or unmapped
 clauses are gaps. `exclusions` records out-of-scope institutes with source
 clauses and specific reasons (not a substitute for missing implementation).
 
+An institute is keyed by `id` and `variant`: one institute may list several
+variants, each its own row. An institute or an exclusion may also give the
+`page` of its clause in the edition `text` (an index into `texts`, default
+0) and a verbatim `quote` of that page. `scripts/completeness/quotes.py`
+finds every quote again in the page texts (`<sha256>/<page>.txt`, from
+`pdftotext` or the OCR of a scanned page), so a reading can be repeated for
+the clauses the engine does not read yet.
+
 An empty census needs `perimeter_verified: true` and a nonempty
 `perimeter_reason` documenting the text review; this is never inferred from
 an empty list. A review of only part of a text must not claim verification.

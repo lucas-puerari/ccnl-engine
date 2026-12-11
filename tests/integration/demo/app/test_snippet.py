@@ -44,6 +44,29 @@ _SCENARIOS = [
         "headcount": 200,
     },
     {
+        "ccnl": "alimentari-pmi-unionalimentari",
+        "level": "P6",
+        "contract": "permanent",
+        "headcount": 50,
+        "subsector": "panificazione_industriale",
+    },
+    {
+        "ccnl": "metalmeccanico-federmeccanica",
+        "level": "C3",
+        "contract": "permanent",
+        "category": "impiegato",
+        "headcount": 50,
+        "regione": "IT-88",
+        "comune": "A192",
+    },
+    {
+        "ccnl": "lavanderie-industriali-assosistema",
+        "level": "B1",
+        "contract": "permanent",
+        "category": "impiegato",
+        "headcount": 50,
+    },
+    {
         "ccnl": "lavoro-domestico-non-convivente",
         "level": "B",
         "contract": "permanent",
@@ -69,7 +92,9 @@ def demo_app() -> types.ModuleType:
     return module
 
 
-@pytest.mark.parametrize("params", _SCENARIOS, ids=lambda p: str(p["contract"]))
+@pytest.mark.parametrize(
+    "params", _SCENARIOS, ids=lambda p: f"{p['ccnl']}-{p['level']}-{p['contract']}"
+)
 def test_snippet_prints_the_figures_of_the_demo(
     demo_app: types.ModuleType, params: dict[str, object]
 ) -> None:
@@ -91,9 +116,33 @@ def test_snippet_prints_the_figures_of_the_demo(
 
 def test_snippet_imports_the_public_api_only(demo_app: types.ModuleType) -> None:
     """The snippet is code a caller copies: no internal module."""
-    code = json.loads(demo_app.scenario_snippet(json.dumps(_SCENARIOS[3])))["code"]
+    code = json.loads(demo_app.scenario_snippet(json.dumps(_SCENARIOS[-1])))["code"]
     modules = {
         line.split()[1] for line in code.splitlines() if line.startswith("from ccnl")
     }
 
     assert modules == {"ccnl_engine", "ccnl_engine.inputs"}
+
+
+def test_a_level_reserved_to_a_subsector_names_it(demo_app: types.ModuleType) -> None:
+    """Alimentari PMI P6 exists in industrial bakery only: the form asks for it."""
+    levels = {
+        lv["code"]: lv["subsectors"]
+        for lv in json.loads(
+            demo_app.load_ccnl_levels("alimentari-pmi-unionalimentari")
+        )
+    }
+    params = {
+        "ccnl": "alimentari-pmi-unionalimentari",
+        "level": "P6",
+        "contract": "permanent",
+        "headcount": 50,
+    }
+
+    assert levels["P6"] == ["panificazione_industriale"]
+    assert "error" in json.loads(demo_app.compute_salary(json.dumps(params)))
+    assert "error" not in json.loads(
+        demo_app.compute_salary(
+            json.dumps({**params, "subsector": "panificazione_industriale"})
+        )
+    )
