@@ -1,23 +1,23 @@
 {
-  "_description": "metalmeccanico-federmeccanica level C3, 2026: Termination on 30 June 2026 with TFR and residual extra months. Input packet for a payroll provider.",
+  "_description": "metalmeccanico-federmeccanica level C3, 2026: Termination on 30 April 2026 with the extra-month rateo, the residual leave and the tax conguaglio, compared with an independent payroll program on synthetic data.",
   "artifact": {
-    "id": "engine-provisional/metalmeccanico-federmeccanica/termination",
-    "kind": "engine_provisional",
-    "sha256": null
+    "id": "pagheopen-02.80.34/metalmeccanico-federmeccanica/c3-2026-04-termination",
+    "kind": "provider_output",
+    "sha256": "cfb408184b966914f6bf689b98e3f432bd93648dff6ba98826890370277cf390"
   },
   "provenance": {
-    "source": "Input packet written for an independent payroll provider; the values are computed by ccnl-engine while no provider output exists.",
-    "obtained_on": "2026-10-24",
-    "independence": "None yet: the values are an output of this engine, so the packet covers no output until a provider computes the same inputs.",
+    "source": "April 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, after January, February and March with the same facts; termination date set on the worker, IRPEF conguaglio at the termination accepted; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables (sheets: month, thirteenth, TFR).",
+    "obtained_on": "2026-12-11",
+    "independence": "Independent software with its own CCNL, INPS and tax tables, not derived from ccnl-engine or its bundle. Same settings as the ordinary month packet (INPS employer rate 29.06%). It computes no INAIL premium per payslip and has no m\u00e8taSalute, so employer_contributions and employer_cost stay pending.",
     "anonymisation": "Synthetic worker and employer: no personal data.",
-    "retention": "Kept in the repository under its licence."
+    "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
   },
   "inputs": {
     "scenario": "termination",
     "ccnl_id": "metalmeccanico-federmeccanica",
     "level_code": "C3",
     "year": 2026,
-    "month": 6,
+    "month": 4,
     "headcount": 20,
     "contract_type": "permanent",
     "category": "impiegato",
@@ -30,9 +30,9 @@
     "current_year_employment_only_on": "2026-01-01",
     "tfr_treasury_fund": false,
     "pension_fund": "none",
-    "terminated_on": "2026-06-30",
-    "seniority_months": 17,
-    "seniority_as_of": "2026-06-01",
+    "terminated_on": "2026-04-30",
+    "seniority_months": 15,
+    "seniority_as_of": "2026-04-01",
     "family_composition": "none",
     "employment_sector": "private",
     "contractual_funds": [],
@@ -48,77 +48,158 @@
   "outputs": [
     {
       "output": "base_salary",
-      "value": "2211.43",
+      "value": "2158.26",
       "perimeter": "Paga base (minimo tabellare) of the month, before any other element",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "match",
+      "explanation": "26 days at the daily paga base 83.01 in both"
     },
     {
       "output": "gross",
-      "value": "3317.15",
+      "value": "2877.68",
       "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "explained_difference",
+      "explanation": "Provider 3863.85 = month 2158.26 + thirteenth rateo 719.42 (4/12, equal in both) + residual leave 986.17 (ferie 6.67 days 553.68, ROL 3.61 days 299.67, ex festivit\u00e0 1.60 days 132.82, each at 1/26 of the monthly pay). The engine pays no Federmeccanica residual leave: Art. 10 Sez. IV Tit. III pays it at the 'retribuzione giornaliera globale di fatto' and no clause sets that daily quota (blocker termination_residual_leave)"
     },
     {
       "output": "employee_contributions",
-      "value": "314.78",
+      "value": "273.12",
       "perimeter": "INPS contributions withheld from the worker in the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "explained_difference",
+      "explanation": "Provider 366.60 (298.37 on the month sheet, 68.23 on the thirteenth). The residual leave adds 93.59 (9.49% of 986.17); the remaining -0.11 is the provider rounding each sheet's base to the euro"
     },
     {
       "output": "employer_contributions",
-      "value": "965.22",
-      "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "value": "837.65",
+      "perimeter": "INPS contributions (836.35) and m\u00e8taSalute solidarity (1.30) due by the employer for the run (INAIL excluded)",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "pending",
+      "explanation": "Not compared: the provider has no m\u00e8taSalute (1.30 solidarity in the engine value) and INAIL is outside both. Provider INPS 1122.59 = engine INPS 836.35 + 286.58 on the residual leave (29.06% of 986.17) - 0.34 of rounding of the bases to the euro"
     },
     {
       "output": "tax",
-      "value": "676.69",
+      "value": "542.47",
       "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "explained_difference",
+      "explanation": "Provider 1069.07 withheld = IRPEF on the thirteenth 149.77 + conguaglio 804.20 (annual net IRPEF 1509.52 less 705.32 withheld) + regional surtax saldo 2026 115.10 (its element prints 125.03 but the net deducts 115.10, 1.23% of its annual taxable). Of the 526.60 gap, 216.30 is the tax on the residual leave the engine does not pay (IRPEF 205.32 at 23%, surtax 10.98) and 310.30 the January-March path: the engine plan knows the termination and withholds 865.85 on the 120-day work deduction, the provider 555.55 as an open-ended employment; the conguaglio takes the gap back. On the common income both settle net IRPEF 1304.20 (1946.94 gross less the work deduction 642.74 for 120 days) and trattamento integrativo 394.52"
     },
     {
       "output": "net",
-      "value": "2566.39",
+      "value": "2285.73",
       "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "explained_difference",
+      "explanation": "Provider 2822.70 (2321.28 month sheet + 501.42 thirteenth; the TFR sheet, net 602.79, is outside the run in both). Gap 536.97 = residual leave 986.17 - its INPS 93.48 - tax 526.60 + trattamento integrativo paid at the conguaglio by the provider (394.52) against 98.63 monthly in the engine (+295.89) - the somma esente 125.01 the engine grants (L. 207/2024 c. 4-5, AdE circ. 4/E/2025: 4.8% on the income annualised over 120 days) and the provider does not"
     },
     {
       "output": "tfr",
-      "value": "229.12",
+      "value": "198.77",
       "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "explained_difference",
+      "explanation": "Provider 244.70 against 198.77: the provider adds 664.92 of the 986.17 residual leave to the TFR base (3542.60 / 13.5 less 0.5%), the engine pays no leave. January to March accrue 149.08 a month in both"
     },
     {
       "output": "employer_cost",
-      "value": "4524.49",
-      "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
+      "value": "3927.10",
+      "perimeter": "Gross pay, employer INPS, m\u00e8taSalute solidarity and 13.00 fund premium and TFR accrual of the run (INAIL excluded)",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "pending",
+      "explanation": "Not compared: the provider has no m\u00e8taSalute (13.00 premium, 1.30 solidarity). Provider 5231.14 = gross 3863.85 + INPS 1122.59 + TFR 244.70; the gap of 1304.04 is the residual leave 986.17, its INPS 286.58 and TFR 45.93, less 0.34 of rounding and the 14.30 of m\u00e8taSalute"
     }
   ],
+  "assumptions": {
+    "residual_leave": "The engine pays no Federmeccanica residual leave until the CCNL sets the daily quota; the gaps it leaves are stated per output."
+  },
+  "provider_status": "reconciled",
+  "provider": {
+    "totals": {
+      "base_salary": "2158.26",
+      "gross": "3863.85",
+      "employee_contributions": "366.60",
+      "tax": "1069.07",
+      "net": "2822.70",
+      "tfr": "244.70"
+    },
+    "pending": [
+      "employer_contributions",
+      "employer_cost"
+    ],
+    "opening": {
+      "balances": "zero_balances_at_january: no INPS base of other employers, no recovery, no surtax of 2025, no leave carried from 2025",
+      "january_march": "computed in PagheOpen with the same inputs as open-ended months, before the termination was set",
+      "april": "compared run, last of the employment"
+    },
+    "payment_date": "Engine run paid on 2026-04-28 with the termination on 2026-04-30; the provider computes the April position of the termination month",
+    "liquidated": {
+      "thirteenth_rateo": {
+        "provider": "719.42",
+        "engine": "719.42",
+        "result": "match"
+      },
+      "residual_leave": {
+        "provider": "986.17",
+        "engine": "0.00",
+        "result": "explained_difference"
+      },
+      "tfr_settlement": {
+        "provider": "691.94",
+        "provider_net": "602.79",
+        "provider_substitute_tax": "89.15",
+        "engine": "not paid in the run",
+        "note": "The provider pays the 2026 accruals (447.24 + 244.70) without the 2025 fund of the inputs, which it does not hold"
+      }
+    },
+    "tax": {
+      "annual_net_irpef": {
+        "provider": "1509.52",
+        "engine": "1304.20",
+        "gap_from_leave": "205.32"
+      },
+      "trattamento_integrativo_annual": {
+        "provider": "394.52",
+        "engine": "394.52"
+      },
+      "regional_surtax_saldo_2026": {
+        "provider": "115.10",
+        "engine": "104.12",
+        "gap_from_leave": "10.98"
+      },
+      "municipal_surtax": {
+        "provider": "0.00",
+        "engine": "0.00"
+      }
+    },
+    "excluded_items": [
+      "INAIL premium and m\u00e8taSalute are not computed by the provider",
+      "The TFR settlement sheet is outside the run in both"
+    ],
+    "date": "2026-12-11",
+    "reason": "Same synthetic inputs computed by an independent payroll program",
+    "closure_evidence": "Base salary and thirteenth rateo within 0.01; every other gap decomposed into the residual leave, the withholding path before the conguaglio and the tax credits",
+    "artifact_sha256": "cfb408184b966914f6bf689b98e3f432bd93648dff6ba98826890370277cf390",
+    "provider_version": "PagheOpen 02.80.34"
+  },
   "review": {
     "reviewer": "claude-opus-5-5",
-    "date": "2026-10-24",
+    "date": "2026-12-11",
     "owner": "maintainer",
-    "review_by": "2027-04-24"
+    "review_by": "2027-06-11"
   },
   "versions": {
     "engine": "0.6.0",
-    "bundle": "bundled"
+    "bundle": "bundled",
+    "provider": "PagheOpen 02.80.34"
   }
 }
