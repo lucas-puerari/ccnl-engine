@@ -55,9 +55,9 @@ from ccnl_engine.decision.models import (
     CalculationStatus,
 )
 from ccnl_engine.irpef import rules as _irpef
-from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
 from ccnl_engine.surtax.jurisdiction.provinces import check_domicile
 from ccnl_engine.surtax.jurisdiction.types import region_table_name
+from ccnl_engine.surtax.stage.rates import rates_status
 from ccnl_engine.surtax.table.rules import (
     DEPENDENT_PROVISIONS_ISSUE,
     SPECIFIC_EXEMPTIONS_ISSUE,
@@ -155,9 +155,21 @@ def _municipal(
     if entry is None:
         decision = table.decide("table_unknown", None)
         return decision, table.issues_of(decision)
+    rates_year, provisional = rates_status(entry, surtax)
     threshold = entry.exemption_for("employment")
     if table.taxable_income <= threshold:
-        decision = table.decide("below_exemption_threshold", _ZERO)
+        # A threshold of a table still provisional leaves the zero provisional.
+        decision = (
+            table.decide(
+                "prior_year_rates_applied",
+                _ZERO,
+                CalculationStatus.PROVISIONAL,
+                rates_year=str(rates_year),
+                exemption="below_threshold",
+            )
+            if provisional
+            else table.decide("below_exemption_threshold", _ZERO)
+        )
         return decision, table.issues_of(decision)
     amount = _irpef.surtax_from_brackets(
         table.taxable_income, entry.brackets, threshold
@@ -171,15 +183,7 @@ def _municipal(
                 "cancel the surtax: " + "; ".join(entry.specific_exemptions),
             ),
         )
-    rates_year = entry.rates_year
-    in_force = (
-        rates_year is not None
-        and not surtax.comunale_rates_are_advance
-        and _carried_by_law(entry)
-    )
-    if surtax.comunale_rates_are_advance:
-        rates_year = surtax.year - 1
-    if rates_year is not None and rates_year < surtax.year and not in_force:
+    if provisional:
         decision = table.decide(
             "prior_year_rates_applied",
             amount,
@@ -197,17 +201,6 @@ def _municipal(
     else:
         decision = table.decide("table_applied", amount)
     return decision, table.issues_of(decision, *extra)
-
-
-def _carried_by_law(entry: ComunaleEntry) -> bool:
-    """Whether the earlier rates of ``entry`` are final for the tax year.
-
-    Returns:
-        True when the row has a record that is not ``assumed``: the list it
-        comes from was closed for the tax year.
-    """
-    record = entry.provenance
-    return record is not None and record.status is not ProvenanceStatus.ASSUMED
 
 
 def _deferred(
