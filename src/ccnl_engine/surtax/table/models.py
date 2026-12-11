@@ -267,7 +267,7 @@ class ComunaleEntry(BaseModel):
         typed = (
             e.threshold for e in self.category_exemptions if e.category == category
         )
-        return max(self.exemption_threshold, *typed)
+        return max((self.exemption_threshold, *typed))
 
     @model_validator(mode="after")
     def _check_brackets(self) -> Self:
