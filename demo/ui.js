@@ -439,7 +439,7 @@ function renderResult(r, example) {
 }
 
 function renderScenario(r) {
-  const pt = r.part_time_pct < 100 ? t("results.part_time", { pct: r.part_time_pct }) : "";
+  const pt = r.part_time_pct < 100 ? t("results.part_time", { pct: r.part_time_pct, hours: r.weekly_hours }) : "";
   const items = [
     r.ccnl_name,
     t("form.level.option", { code: r.level_code }),

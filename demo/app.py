@@ -214,8 +214,8 @@ def _hours(params: dict[str, Any]) -> tuple[WeeklyHours | None, WeeklyHours | No
     pct = int(params.get("part_time_pct") or 100)
     if pct >= 100 and not params.get("domestic"):
         return None, None
-    weekly = max(1, round(full_time * pct / 100))
-    return WeeklyHours(Decimal(weekly)), WeeklyHours(Decimal(full_time))
+    weekly = max(Decimal(1), Decimal(full_time * pct) / 100)
+    return WeeklyHours(weekly), WeeklyHours(Decimal(full_time))
 
 
 def _employment(params: dict[str, Any], ccnl_id: str) -> Employment:
@@ -428,6 +428,7 @@ def _payload(
         The JSON-ready result of :func:`compute_salary`.
     """
     month = _reference_month(year)
+    weekly, _ = _hours(params)
     runs = len(year.period_results)
     annual_net = float(year.annual_net)
     return {
@@ -436,6 +437,7 @@ def _payload(
         "level_code": params["level"],
         "contract": params.get("contract", "permanent"),
         "part_time_pct": int(params.get("part_time_pct") or 100),
+        "weekly_hours": None if weekly is None else str(weekly.value),
         "year": _DEFAULT_YEAR,
         "engine_version": engine_version,
         "bundle_version": year.bundle_version or "",
@@ -582,8 +584,8 @@ def scenario_snippet(params_json: str) -> str:
         weekly = employment.weekly_hours.value
         full_time = employment.full_time_weekly_hours.value
         fields.extend((
-            f"weekly_hours=WeeklyHours(Decimal({weekly}))",
-            f"full_time_weekly_hours=WeeklyHours(Decimal({full_time}))",
+            f'weekly_hours=WeeklyHours(Decimal("{weekly}"))',
+            f'full_time_weekly_hours=WeeklyHours(Decimal("{full_time}"))',
         ))
     fact_fields = []
     if facts.regione:
