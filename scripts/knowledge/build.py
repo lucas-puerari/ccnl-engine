@@ -23,7 +23,9 @@ December, means no surtax (rate 0).  A municipality missing from the list
 of the year before (created by a merger) and without a delibera of its own
 is left out and named in the notes: the engine reports its code as unknown.
 
-Each row becomes marginal brackets, an exemption threshold and, when the
+Each row keeps the province of the list of the year (``PR``, the sigla),
+which ties the comune to its region, and becomes marginal brackets, an
+exemption threshold and, when the
 delibera exempts only a category of income (``FLAG_NUOVA`` 5 and 6, or an
 exemption text of that kind), the published texts in
 ``specific_exemptions``, which the engine does not compute.  A row whose
@@ -102,12 +104,42 @@ CORRECTIONS: Final[dict[tuple[int, str], dict[str, str]]] = {
         "FASCIA_3": "Applicabile a scaglione di reddito da euro 28.000,01 fino a "
         "euro 50.000,00",
     },
+    (2026, "D510"): {
+        "FASCIA_2": "Applicabile a scaglione di reddito da euro 15.000,01 fino a "
+        "euro 28.000,00",
+        "FASCIA_3": "Applicabile a scaglione di reddito da euro 28.000,01 fino a "
+        "euro 50.000,00",
+    },
+    (2026, "H378"): {
+        "FASCIA": "Applicabile a scaglione di reddito fino a euro 15.000,00",
+    },
+    (2026, "H694"): {
+        "FASCIA": "Applicabile a scaglione di reddito fino a euro 15.000,00",
+    },
 }
 _CORRECTION_NOTE: Final = (
     "The MEF list repeats the band 15,000.01-28,000 for the third rate while "
     "the fourth starts over 50,000; the third band is read as "
     "28,000.01-50,000."
 )
+#: The note of a correction other than the repeated third band.
+_CORRECTION_NOTES: Final[dict[tuple[int, str], str]] = {
+    (2026, "D510"): (
+        "The MEF list prints the upper bounds of the second and third bands as "
+        "'28.000,00,00' and '50.000,00,00'; they are read as 28,000 and 50,000."
+    ),
+    (2026, "H378"): (
+        "The MEF list starts the first band 'da euro 8.001,00', the end of the "
+        "8,000 exemption the row also lists; an exemption threshold taxes the "
+        "whole income above it (D.L. 138/2011 art. 1 c. 11), so the first band "
+        "is read from zero to 15,000. The list notes a 'rilievo' of the "
+        "Dipartimento delle Finanze on this delibera."
+    ),
+    (2026, "H694"): (
+        "The MEF list prints the end of the first band as '15.000.00'; it is "
+        "read as 15,000."
+    ),
+}
 _CENT: Final = Decimal("0.01")
 _EURO: Final = Decimal(1)
 _HUNDRED: Final = Decimal(100)
@@ -472,7 +504,8 @@ def _entry(year: int, code: str, source: _Source, retrieved: str) -> dict[str, A
                 "transformation": note,
             }
     elif correction is not None:
-        entry["provenance"] = {"status": "assumed", "transformation": _CORRECTION_NOTE}
+        note = _CORRECTION_NOTES.get((source.year, code), _CORRECTION_NOTE)
+        entry["provenance"] = {"status": "assumed", "transformation": note}
     return entry
 
 
@@ -647,7 +680,9 @@ def build(year: int, lists: Sequence[MefList], options: BuildOptions) -> BuildRe
             errors.append(f"{code} {name}: {exc}")
         else:
             entry.pop("nome", None)
-            rates[code] = {"nome": _name(name), **entry}
+            province = current[code]["PR"].strip()
+            located = {"provincia": province} if province else {}
+            rates[code] = {"nome": _name(name), **located, **entry}
     tally = Tally(
         deliberated=sum(1 for e in rates.values() if "rates_year" not in e),
         carried=sum(1 for e in rates.values() if "rates_year" in e),
