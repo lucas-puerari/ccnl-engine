@@ -41,11 +41,7 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
         "CIGS, with an incomplete cigs_indotto_unknown issue",
     ),
     "EmployerProfile.cuaf_exemption": requires_fact(
-        "inps_employer",
-        "employer.cuaf_exemption",
-        _REPORTED,
-        "the CUAF is charged; a land reclamation consortium has a missing_fact "
-        "cuaf_exemption blocker",
+        "inps_employer", "employer.cuaf_exemption", _REPORTED, "CUAF charged, blocker"
     ),
     "EmployerProfile.fis_reduction": requires_fact(
         "inps_employee",
