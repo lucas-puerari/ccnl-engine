@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.element.indemnity import indemnity_allowances
+from ccnl_engine.employment.apprentice.inputs import Apprentice
 from ccnl_engine.employment.inputs import Permanent
 
 if TYPE_CHECKING:
@@ -34,7 +35,10 @@ class NoticeTerms:
         ended_on: Last day of the employment, ``None`` when not stated.
         ended_by: How the employment ends, ``None`` when not stated.
         just_cause: Whether a dismissal or resignation has a just cause.
-        permanent: Whether the contract is open-ended.
+        permanent: Whether the contract is open-ended: a permanent one, or
+            an apprenticeship without a term (D.Lgs. 81/2015 art. 41 c. 1).
+        probation_until: Last day of the probation, ``None`` when not stated:
+            an act received within it owes no notice.
         monthly: Monthly pay of art. 2121 c.c.: base salary, seniority and
             cash allowances of the worker's month.
         yearly_payments: Monthly payments of a year (13 with the 13th, 14
@@ -57,6 +61,7 @@ class NoticeTerms:
     rule_version: str
     source: SourceLocation | None = None
     category: WorkerCategory | None = None
+    probation_until: date | None = None
 
 
 def notice_terms(ctx: RunContext) -> NoticeTerms:
@@ -79,7 +84,11 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
         ended_on=None if period is None else period.ended_on,
         ended_by=None if period is None else period.ended_by,
         just_cause=None if period is None else period.just_cause,
-        permanent=isinstance(request.contract_type, Permanent),
+        permanent=isinstance(request.contract_type, Permanent)
+        or (
+            isinstance(request.contract_type, Apprentice)
+            and not request.contract_type.fixed_term
+        ),
         monthly=chain.base + chain.seniority + indemnity_allowances(chain),
         yearly_payments=ccnl.parameters.additional_months.value_at(
             ctx.contract.tctx.competence
@@ -88,4 +97,5 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
         rule_version=str(year) if ccnl.ruleset is None else ccnl.ruleset.version,
         source=None if rules is None else rules.provenance.location,
         category=ctx.worker_category,
+        probation_until=None if period is None else period.probation_until,
     )

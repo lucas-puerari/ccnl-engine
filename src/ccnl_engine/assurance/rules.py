@@ -248,7 +248,9 @@ def _one_per_cause(blockers: tuple[ResultBlocker, ...]) -> tuple[ResultBlocker, 
 
     Returns:
         ``blockers`` in order, without duplicates and without the ranked
-        blockers of a capability that has one of a more specific rank.
+        blockers of a capability that has one of a more specific rank; of
+        two ranked blockers of the same rank, capability and detail (an
+        issue and the provisional decision it leaves) the first is kept.
     """
     best: dict[str, int] = {}
     for b in blockers:
@@ -261,4 +263,9 @@ def _one_per_cause(blockers: tuple[ResultBlocker, ...]) -> tuple[ResultBlocker, 
         or b.code not in _CAUSE_RANK
         or _CAUSE_RANK[b.code] == best[b.feature]
     )
-    return tuple(dict.fromkeys(kept))
+    unique: dict[object, ResultBlocker] = {}
+    for b in kept:
+        rank = _CAUSE_RANK.get(b.code)
+        key = b if rank is None else (rank, b.feature, b.detail)
+        unique.setdefault(key, b)
+    return tuple(unique.values())

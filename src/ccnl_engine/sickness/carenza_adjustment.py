@@ -1,0 +1,92 @@
+"""Settle the waiting days of a closed month when a certificate is extended."""
+
+from __future__ import annotations
+
+from dataclasses import replace
+from datetime import timedelta
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
+from ccnl_engine.sickness.day.rules import SickDayKind
+from ccnl_engine.sickness.history import SicknessHistory
+from ccnl_engine.sickness.pay.handlers import episode_pay
+
+if TYPE_CHECKING:
+    from datetime import date
+
+    from ccnl_engine.sickness.models import SicknessEpisode
+    from ccnl_engine.sickness.term.rules import SicknessTerms
+
+
+def _owed(
+    episode: SicknessEpisode, last: date, terms: SicknessTerms
+) -> tuple[Decimal, Decimal]:
+    """Return the carenza and its payable units before this month's first day.
+
+    Returns:
+        The owed amount and the payable waiting units.
+    """
+    history = SicknessHistory(terms.history.earlier(episode))
+    prior_terms = replace(terms, history=history, counted=Decimal(0))
+    pay = episode_pay(episode, (episode.started_on, last), prior_terms)
+    assert pay is not None
+    return pay.carenza, pay.units_of(SickDayKind.CARENZA)
+
+
+def carenza_adjustment(
+    episode: SicknessEpisode, terms: SicknessTerms
+) -> tuple[Decimal, Decimal, CalculationDecision] | None:
+    """Pay only the increase in closed waiting-day entitlement at today's quota.
+
+    Returns:
+        The positive difference, waiting units and its decision, or ``None``
+        when the certificate has not increased entitlement.
+    """
+    employed = terms.employed
+    if (
+        employed is None
+        or terms.rules is None
+        or terms.quota is None
+        or terms.chain is None
+    ):
+        return None
+    recorded = next(
+        (e for e in terms.history.episodes if e.episode_id == episode.episode_id),
+        None,
+    )
+    if recorded is None or recorded.started_on >= employed[0]:
+        return None
+    last = min(recorded.ended_on, employed[0] - timedelta(days=1))
+    old_end = recorded.certified_until or recorded.ended_on
+    new_end = max(
+        old_end, episode.ended_on, episode.certified_until or episode.ended_on
+    )
+    if new_end <= old_end:
+        return None
+    # The treatment reads ended_on as the length known to each run. Keep
+    # closed days in the span but do not submit them to the monthly handler.
+    previous, _ = _owed(episode.through(old_end), last, terms)
+    current, units = _owed(episode.through(new_end), last, terms)
+    difference = current - previous
+    if difference <= 0:
+        return None
+    decision = CalculationDecision(
+        capability="sickness",
+        status=CalculationStatus.FINAL,
+        reason_code="sickness_carenza_extension",
+        rule=terms.rule,
+        rule_version=terms.rule_version,
+        inputs={
+            "episode_id": episode.episode_id,
+            "closed_from": recorded.started_on.isoformat(),
+            "closed_until": last.isoformat(),
+            "previous_certified_until": old_end.isoformat(),
+            "certified_until": new_end.isoformat(),
+            "previous_carenza": previous,
+            "current_carenza": current,
+        },
+        source=terms.source,
+        amount=difference,
+    )
+    return difference, units, decision

@@ -447,6 +447,28 @@
           "coverage.notes.edr_pre_privatization",
           "coverage.notes.legacy_individual_seniority"
         ]
+      },
+      {
+        "id": "2026-12-11-ai-poste-maternity-injury",
+        "date": "2026-12-11",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Maternity (art. 43 c. IX, p. 119) and workplace injury (art. 50 c. V, pp. 127-128).",
+        "checked": [
+          "work_rules.insured_absence.maternity",
+          "work_rules.insured_absence.injury"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://failp.it/wp-content/uploads/2024/09/CCNL-23-luglio-2024.pdf",
+            "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+          }
+        ],
+        "findings": [
+          "Both clauses read with pdftotext on the signed edition; the variable pay the maternity clause includes is left out of the integration base."
+        ]
       }
     ]
   },
@@ -2544,7 +2566,7 @@
     "effective_until": null,
     "source": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "ee328d766f51aa63aa86ad5ae7ff2923b96502bebaec5e63b13d34d228296054",
+    "source_hash": "f41947990e16f17261227c93b73908d9cea99f1d7743b18467148f42307718a1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3530,6 +3552,59 @@
           "months": 4,
           "days": 0,
           "categories": []
+        },
+        {
+          "levels": [
+            "F",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A2",
+            "A1"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 0,
+          "categories": []
+        },
+        {
+          "levels": [
+            "F",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A2",
+            "A1"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15,
+          "categories": []
+        },
+        {
+          "levels": [
+            "F",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A2",
+            "A1"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 2,
+          "days": 0,
+          "categories": []
         }
       ],
       "starts": "first_or_sixteenth",
@@ -3548,7 +3623,7 @@
           "section": "Art. 83 - Preavviso",
           "quote": "I termini di detto preavviso sono stabiliti come segue:\n anni di servizio   mesi di preavviso\n fino a 5    2\n oltre 5 e fino a 10   3\n oltre 10   4\nII. In caso di dimissioni i termini di preavviso sono ridotti alla metà.\nIII. I termini di preavviso decorrono dall’1 o dal 16 di ciascun mese."
         },
-        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. The resignation bands are left out where halving gives a fraction of a month (the engine computes only the indemnity the employer owes on a dismissal); a start day the text does not set is read as the day after the notice; the ratei of the extra months and the TFR treatment are set only where the text states them.",
+        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. The resignation bands halve the dismissal ones (c. II): one month, one month and 15 days (half of three months, the notice running from the 1st or the 16th, c. III), two months; they tell a resignation notice worked in full from one the worker owes. A start day the text does not set is read as the day after the notice; the ratei of the extra months and the TFR treatment are set only where the text states them.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -3694,6 +3769,71 @@
           "verified_at": "2026-12-05T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-05-ai-poste-italiane-k700-travel"
+        }
+      }
+    },
+    "insured_absence": {
+      "maternity": {
+        "integration_rate": "1",
+        "integration_days": 150,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-poste-2024",
+              "title": "CCNL Poste Italiane 23 luglio 2024",
+              "kind": "associazione",
+              "url": "https://failp.it/wp-content/uploads/2024/09/CCNL-23-luglio-2024.pdf",
+              "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+            },
+            "page": "119",
+            "section": "Art. 43 c. IX",
+            "quote": "Durante il periodo di congedo di maternità, di paternità alternativo e di paternità obbligatorio è corrisposta un’indennità giornaliera pari al 100% della retribuzione normalmente spettante, fissa e variabile, relativa alla professionalità ed alla produttività dell’unità produttiva di appartenenza, con esclusione di quella legata all’effettivo svolgimento dell’attività lavorativa ed al raggiungimento degli obiettivi di produttività di gruppo o individuali."
+          },
+          "transformation": "100% of the daily pay for every day of the maternity leave, the five months of D.Lgs. 151/2001 art. 16 (150 days): the employer integrates the INPS indemnity up to the pay of the month. The variable pay the clause includes (unit productivity) and excludes (pay tied to the work done and to group or individual targets) is not modelled: the integration is on the fixed pay.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-11T20:04:17Z",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-11T20:04:17Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-11-ai-poste-maternity-injury"
+          }
+        }
+      },
+      "injury": {
+        "carenza_rate": "1",
+        "integration_bands": [
+          {
+            "day_from": 4,
+            "rate": "1"
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-poste-2024",
+              "title": "CCNL Poste Italiane 23 luglio 2024",
+              "kind": "associazione",
+              "url": "https://failp.it/wp-content/uploads/2024/09/CCNL-23-luglio-2024.pdf",
+              "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+            },
+            "page": "127-128",
+            "section": "Art. 50 c. V",
+            "quote": "Il lavoratore ha diritto all’intera retribuzione in godimento per la giornata in cui si è verificato l’infortunio. In caso di inabilità temporanea assoluta derivante da infortunio sul lavoro, la Società corrisponde al lavoratore, il 100% della retribuzione anche per i successivi 3 giorni (carenza) a quello in cui si è verificato l’infortunio. Dal quarto giorno successivo a quello dell’infortunio corrisponde una integrazione dell’indennità corrisposta dall’INAIL fino al raggiungimento del 100% della retribuzione giornaliera normalmente spettante, per tutta la durata della inabilità"
+          },
+          "transformation": "Full pay on the day of the injury, 100% for the three days of carenza after it, then the INAIL indemnity integrated up to 100% of the daily pay for the whole incapacity.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-11T20:04:17Z",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-11T20:04:17Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-11-ai-poste-maternity-injury"
+          }
         }
       }
     }

@@ -11,6 +11,7 @@ from typing import Literal
 from ccnl_engine.validators import (
     parse_enum,
     require_bool,
+    require_date,
     require_decimal,
     require_instance,
     require_int,
@@ -143,6 +144,11 @@ class Apprentice:
             classifies the apprentice at, for a CCNL that leaves it to the
             contract within a limit (Gomma Plastica art. 2 c. 8: at most
             two); ``None`` when not stated.
+        months_as_of: Day whose month ``months_elapsed`` is counted at; each
+            later competence month adds one
+            (:func:`~ccnl_engine.employment.apprentice.rules.on_month`).
+            ``None``: a single run counts ``months_elapsed`` as stated, a
+            year plan at its first month.
 
     Raises:
         InvalidInputError: When a field has the wrong type or range.
@@ -163,6 +169,7 @@ class Apprentice:
     objective_one_area: bool | None = None
     prior_rate: Decimal | None = None
     levels_below: int | None = None
+    months_as_of: date | None = None
     type: Literal["apprentice"] = field(default="apprentice", init=False)
 
     def __post_init__(self) -> None:  # noqa: D105
@@ -171,6 +178,12 @@ class Apprentice:
             "Apprentice.months_elapsed",
             feature=_CONTRACT_FEATURE,
             minimum=0,
+        )
+        require_date(
+            self.months_as_of,
+            "Apprentice.months_as_of",
+            feature=_CONTRACT_FEATURE,
+            optional=True,
         )
         require_str(
             self.track,
