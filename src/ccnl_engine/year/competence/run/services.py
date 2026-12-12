@@ -246,7 +246,7 @@ def run_request(
             lambda outside: accrual(schedule, year, outside),
             plan.timeline,
             employment,
-            prior_weight(plan.opening_state, schedule.kind, year),
+            prior_weight(state, schedule.kind, year),
         )
         scaled_accrual = replace(accrual(schedule, year, frozenset()), scale=scale)
         return with_leave_share(
@@ -269,7 +269,7 @@ def run_request(
                 ),
             )
 
-        prior = prior_weight(plan.opening_state, s.kind, s.window.end.year)
+        prior = prior_weight(state, s.kind, s.window.end.year)
         scale = rateo_scale(counted, plan.timeline, employment, prior)
         return with_leave_share(
             replace(s, scale=scale),
