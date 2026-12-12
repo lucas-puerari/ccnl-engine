@@ -74,6 +74,7 @@ def _band(
         terms.category,
         terms.hired_on,
         terms.ground,
+        part_month=terms.seniority.part_month_on(event.received_on),
     )
     if band is None and terms.ground is None and terms.rules.grounded:
         return _issue(
