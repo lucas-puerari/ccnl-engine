@@ -46,9 +46,8 @@ from ccnl_engine.period.context.outcome.services import with_outcomes
 from ccnl_engine.period.context.request.chain import (
     base_chain,
     ratei_chain,
-    with_change,
-    with_segments,
 )
+from ccnl_engine.period.context.request.month.services import month_chains
 from ccnl_engine.period.context.services import RunContext
 from ccnl_engine.period.payslip.services import resolve_payment
 from ccnl_engine.withholding.plan.services import (
@@ -157,13 +156,11 @@ def build_context(
     full_time, _ = base_chain(request, contract, worker_category, part_time=False)
     settlements = run_settlements(request, contract.ccnl)
     payment = resolve_payment(request)
-    change = month_change(request, contract.ccnl, payment.run_id.kind)
-    if request.month_segments:
-        chain, full_time = with_segments(request, contract, worker_category)
-    elif change is not None:
-        chain, full_time = with_change(
-            request, contract, worker_category, change, (chain, full_time)
-        )
+    kind = payment.run_id.kind
+    change = month_change(request, contract.ccnl, kind)
+    chain, full_time = month_chains(
+        request, contract, worker_category, (change, kind), (chain, full_time)
+    )
     ratei = ratei_chain(
         request, contract, worker_category, change, (chain, settlements)
     )
