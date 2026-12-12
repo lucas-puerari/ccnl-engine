@@ -50,7 +50,7 @@ print(ruleset.id, ruleset.version, ruleset.readiness)
 
 The ruleset identity is propagated into every `Calculation` so a payroll
 figure can be reproduced exactly from any historical snapshot. See
-[Trust: Versioning](../trust/index.md#versioning).
+[Trust: Versioning](../trust/decisions.md#versioning).
 
 ## CCNL JSON schema
 
@@ -109,7 +109,7 @@ Individual payable rules (levels, salary periods, allowances, seniority,
 additional months) also carry a `provenance` record with a `status`
 (`verified`, `derived`, `assumed` or `missing`) that pins the exact
 `source_document`, `section`, and extraction metadata for that specific
-fact. See [Trust: Provenance](../trust/provenance.md).
+fact. See [Trust: Provenance](../trust/what-is-verified.md).
 
 ### `coverage.notes`
 
@@ -148,7 +148,7 @@ one unmapped does not load:
 the fact has no request field), `contract_types`, `levels`,
 `worker_categories`, `run_kinds`, `seniority_months_from`, `headcount_from`,
 `effective_from`, `effective_until`. The limitation id is `<ccnl id>/<variant>`; see
-[Model limitations](../trust/confidence.md#model-limitations). Every
+[Model limitations](../trust/reading-a-result.md#model-limitations). Every
 simplification appears on the contract's documentation page, under "Known
 simplifications".
 

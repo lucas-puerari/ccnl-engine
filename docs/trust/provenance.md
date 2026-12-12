@@ -6,7 +6,7 @@ machine-readable, so callers can inspect which article or table produced a
 figure, and the engine can refuse to present an amount as reliable when no
 source backs it.
 
-## Payable rules
+### Payable rules
 
 A payable rule is a bundled value that the payroll run reads to compute a
 posted amount.
@@ -61,7 +61,7 @@ art. 16-ter c. 5-bis TUIR (L. 199/2025 art. 1 c. 4), which lowers only the
 none of them, so the reduction never touches the Art. 12 and Art. 13
 deductions or the ulteriore detrazione.
 
-## The provenance record
+### The provenance record
 
 ```json
 {
@@ -109,7 +109,7 @@ Document kinds: `gazzetta`, `cnel`, `inps_circolare`, `legge`, `dpr`, `dl`,
 Authority is a separate axis from the status: a `derived` value may come
 from a secondary document.
 
-## Provenance status
+### Provenance status
 
 | Status | Meaning | Record requirements |
 |---|---|---|
@@ -148,7 +148,7 @@ Nothing becomes `verified` without a named reviewer and a date. The
 reviewer is a person, named by role (`maintainer`), or an AI model, named by
 its identifier (e.g. `claude-opus-5-5`) in `verified_by`. In a CCNL file the
 record also names the entry of the
-[review log](readiness.md#review-log) that records the review
+[review log](../contributing/quality-and-review.md#review-log) that records the review
 (`extraction.review_id`). The legacy `extraction.verification_status:
 "verified"` alone, or an entry of the review log, does not say which value
 was checked by whom, so such records are `derived`.
@@ -200,68 +200,7 @@ edilizia INPS proxy, the PA apprentice placeholder, the PA
 fixed-term exemption and the regional surtax table.
 `python scripts/provenance/check.py --rules` prints the same counts.
 
-## Enforcement
-
-- **Load time.** A schema-0.6 CCNL without a record on a level, salary
-  period, allowance, seniority block or additional-months period does not
-  load. No CCNL, tax, INPS or surtax file loads with a label that outruns
-  its evidence (see [above](#a-label-never-outruns-its-evidence)): the
-  loader raises `DataIntegrityError`.
-- **CI, schema gate.** `scripts/provenance/check.py --schema` fails when
-  any payable rule of the bundle has no record or an unknown status, and
-  lists every `missing` record. It also fails when a record lacks the
-  evidence its status or readiness claims (see below), when a label
-  outruns its evidence, when a `reviewed` or `production` CCNL has an
-  `assumed` or `missing` payable rule in its own file or a `confidence`
-  other than `verified`, or when a CCNL ruleset id is not `ccnl/<ccnl_id>`.
-  These errors have no baseline: the gate rejects every one.
-  `tests/knowledge/ccnl_engine/bundle/validators/test_data_quality.py` runs the same inventory.
-- **CI, evidence gate.** `scripts/provenance/check.py --evidence`
-  compares the bundle with the shrink-only baseline
-  `scripts/provenance/baseline.json`, which lists every `assumed` or
-  `missing` payable rule and every open model limitation. It judges each
-  rule, never the weakest status of a capability, and fails on a rule or a
-  limitation the baseline does not list, on a rule
-  weaker than its baseline status, and on a baseline entry that no longer
-  holds. The counts per capability and per CCNL therefore never grow; the
-  gate prints them, and the [capability matrix](../contracts/capability-matrix.md)
-  shows them for each capability and each CCNL.
-- **Run time.** A capability that executed and read a `missing` rule adds a
-  `rule_source_missing` issue naming the rule, and the result is
-  `incomplete`. `result.capability_report.rule_sources` holds, for each
-  executed capability, the weakest status among the rules it read; an
-  `assumed` or `missing` one is a `rule_source_weak` blocker and the result
-  is not payable. See [Assurance](confidence.md).
-
-## Evidence for promotion
-
-Promoting a rule to `verified`, or a CCNL to readiness `production`, is a
-human task: no script raises a status. The schema gate requires:
-
-| Claim | Fields |
-|---|---|
-| Rule `verified` | A citation, `extraction.verified_by`, `extraction.verified_at`, an exact location (`location.page` or `location.section`), and `location.source_document.sha256`, the sha256 of the document file the value was read from; in a CCNL file, an `extraction.review_id` that names an entry of `verification.reviews` |
-| CCNL readiness `reviewed` | `confidence` `verified`, an entry in `verification.reviews`, no `assumed` or `missing` payable rule in the CCNL file, `verification.owner` and `verification.review_due` after the last review |
-| CCNL readiness `production` | The `reviewed` evidence |
-
-## Updating the evidence baseline
-
-After sourcing a rule or resolving a limitation, shrink the baseline and commit it with the data change:
-
-```bash
-python scripts/provenance/check.py --update-baseline
-```
-
-The command refuses to add an entry. A new `assumed` or `missing` rule (for
-example a new CCNL without `parameters.accrual_rule`, which is listed as
-`missing`) is accepted only with an explicit flag, and the pull request
-must justify the baseline diff:
-
-```bash
-python scripts/provenance/check.py --update-baseline --allow-growth
-```
-
-## Reading provenance
+### Reading provenance
 
 ```python
 from ccnl_engine.catalog.loaders import load_ccnl

@@ -27,7 +27,7 @@ gennaio dell'anno cui si riferisce l'addizionale stessa"). Without the code
 the engine cannot tell which surtax, if any, is due: when the employer is a
 withholding agent, the run records a `residence_unknown` decision on that
 surtax (below) and has a `requirement_unresolved` blocker on it (see
-[Fail-closed payability](../trust/confidence.md#fail-closed-payability)).
+[Fail-closed payability](../trust/reading-a-result.md#fail-closed-payability)).
 
 ```python
 --8<-- "docs/examples/surtax/example.py"
@@ -167,7 +167,7 @@ Both articles take the IRPEF net of the deductions **and of the credit for
 taxes paid abroad**: art. 50 c. 2 D.Lgs. 446/1997 names the "crediti di cui
 agli articoli 14 e 15" of the TUIR in its former numbering (art. 15 is now
 art. 165), art. 1 c. 4 D.Lgs. 360/1998 the "credito di cui all'articolo 165".
-See [Foreign tax credit at the conguaglio](fiscal.md#foreign-tax-credit-at-the-conguaglio):
+See [Foreign tax credit at the conguaglio](fiscal-adjustments.md#foreign-tax-credit-at-the-conguaglio):
 when the credit brings the net IRPEF to zero, both surtax decisions are
 `no_irpef_due`.
 

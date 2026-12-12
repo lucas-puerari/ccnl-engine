@@ -1,4 +1,6 @@
-# Assurance
+# Reading a result
+
+Start with the [trust overview](index.md) for links to the evidence pages.
 
 A payroll result answers one question for an integration: can this amount be
 paid as it is? The answer is `result.is_payable`, and `result.blockers` says
@@ -20,6 +22,82 @@ its default is not the fact it stands for.
 `CompetenceYearResult` exposes the same four fields for the whole year: each axis is the
 worst of its runs, rulesets, blockers and limitations are listed once each, and the year is
 payable only when every run is.
+
+## Result signals
+
+Every result carries its own assurance:
+
+```
+PeriodResult
+ ├── is_payable           whether the amounts can be paid as computed
+ ├── blockers             every reason they cannot, machine-readable
+ ├── assurance            calculation, coverage, evidence, rulesets, payability
+ ├── rulesets             rulesets the executed rules came from
+ ├── issues               conditions that lowered the calculation axis
+ ├── decisions            what each capability decided, from which inputs
+ ├── capability_report    applicable capabilities the run did not cover
+ └── bundle_version       knowledge-base version of the calculation
+```
+
+`CompetenceYearResult` exposes the same assurance for the whole year (each axis the
+worst of its runs, rulesets and blockers listed once, payable only when every
+run is), the issues of its runs (each once) and their decisions in payment
+order.
+
+### 1. Payability
+
+`result.is_payable` answers "can these amounts be relied upon as they are?".
+A result is payable only when nothing blocks it; each `ResultBlocker` has a
+stable `code`, the `feature` it concerns, a machine-readable `detail`, a
+`remediation` and the `totals` it leaves unreliable. Each total has its own
+answer: `result.is_net_pay_payable` for the net pay of the worker and
+`result.is_employer_cost_complete` for `period_employer_cost`. An amount the
+CCNL owes for every worker and the engine does not compute (the mètaSalute
+health fund of the Metalmeccanico CCNL) leaves the employer cost short: the
+net pay can be paid, the cost cannot be reported as complete. So does an INAIL
+rate the employer does not state (`EmployerProfile.inail_rate`), unless it
+states `InailCoverage.NOT_APPLICABLE` or the sector sets the rate.
+
+```python
+if not result.is_payable:
+    for blocker in result.blockers:
+        print(blocker.code.value, blocker.feature, blocker.detail)
+```
+
+Known simplifications of the model are part of the answer:
+`result.assurance.limitations` lists the model limitations that apply to the
+run, and an open one that can move an amount is an `open_limitation` blocker
+(see [Model limitations](reading-a-result.md#model-limitations)).
+
+An unknown normative fact never yields a payable result: the rule it drives
+is not applied and an issue says why. See [Assurance](reading-a-result.md) for the
+payability rules, the axes and what the bundle gives today.
+
+### 2. Decisions
+
+`result.decisions` records every decision a capability took: its
+`reason_code`, the normalized `inputs` it read, the rule and rule version
+applied, the normative source and the amount. A capability that ran and found
+nothing due still records a decision with amount 0.
+Every posted amount rests on at least one decision: the base stages (pay
+chain, INPS, TFR, IRPEF) record one each, and a rate or amount the caller
+supplies in place of a rule is recorded with origin `caller_supplied`. See
+[Decisions](reading-a-result.md).
+
+### 3. Capability report
+
+`result.capability_report` compares what the run executed with the capability
+registry of the tax year, the single source of coverage (see the
+[capability matrix](../contracts/capability-matrix.md)). `scope` says, for
+every capability, whether it is `applicable` to the run, `not_applicable` or
+`outside_input` (the request has no field for the fact that would make it
+apply). Only an applicable capability can leave a gap: `unsupported` (the
+engine does not compute it), `unresolved`, `partial_result` or
+`partial_implementation`. Each gap blocks payability. Its `status` is the
+coverage axis of the assurance, and `rule_sources` gives the weakest
+provenance status of the rules each executed capability read; see
+[Assurance](reading-a-result.md).
+
 
 ## Fail-closed payability
 
@@ -80,7 +158,7 @@ does not report its gap as well.
 | `open_limitation` | capability | limitation id | An open [model limitation](#model-limitations) with monetary impact `yes` or `unknown` applies to the run |
 | `run_not_computed` | rule name (`base_salary`) | run id | Competence or tax year only: a run was left out because the bundle holds no base salary of its level on its competence date; see `ContractSummary.validity` |
 | `ruleset_conflict` | `None` | `id@version` | Competence or tax year only: two runs read the same ruleset version with a different hash, kind, readiness, confidence or review date (a custom repository whose data changed between runs); both contents stay in `rulesets` |
-| `ruleset_not_production` | `None` | ruleset id | `operational` mode only: a ruleset that tracks readiness (today, the CCNL) is not `production` with a `verified` confidence, or its `verification.review_due` is before the payment date of the run (see [Readiness](readiness.md#review-date-at-run-time)); `no_ruleset_tracks_readiness` when the CCNL has no ruleset identity |
+| `ruleset_not_production` | `None` | ruleset id | `operational` mode only: a ruleset that tracks readiness (today, the CCNL) is not `production` with a `verified` confidence, or its `verification.review_due` is before the payment date of the run (see [Readiness](reading-a-result.md#review-date-at-run-time)); `no_ruleset_tracks_readiness` when the CCNL has no ruleset identity |
 
 A `derived` rule (taken from a cited document location, with no recorded
 human check) lowers the evidence axis but does not block on its own. Only
@@ -133,7 +211,7 @@ Use an amount for payment only when its result says `is_payable`. In
 `operational` mode every run also carries a `ruleset_not_production` blocker
 unless its CCNL is `production` and its review is not overdue on the payment
 date (see
-[Readiness](readiness.md#simulation-and-operational-modes)).
+[Readiness](reading-a-result.md#simulation-and-operational-modes)).
 
 ## Defaults of the public inputs
 
@@ -382,3 +460,39 @@ print(assurance.calculation, assurance.coverage, assurance.evidence)
 for ruleset in result.rulesets:
     print(ruleset.id, ruleset.kind, ruleset.readiness, ruleset.source_hash[:12])
 ```
+
+## Simulation and operational modes
+
+`PayrollEngine.bundled(mode=...)` chooses how readiness acts on payability.
+Both modes compute the same amounts.
+
+| Mode | Readiness |
+|---|---|
+| `simulation` (default) | Reported in `result.rulesets`, not enforced. A result can be payable while its CCNL is `exploratory`: payability says every rule the run needed was known, sourced and applied, not that a person checked the values. |
+| `operational` | Enforced: each ruleset that tracks a tier and is not `is_production` adds a `ruleset_not_production` blocker naming its id. So does a `production` ruleset whose `verification.review_due` falls before the payment date of the run (see [Review date](#review-date-at-run-time)). A run whose CCNL has no ruleset identity fails closed. |
+
+An operational engine returns the result with its blockers instead of
+refusing before the calculation, so the amounts and every other blocker stay
+inspectable. With <!-- trust:readiness-production -->6<!-- /trust:readiness-production -->
+`production` rulesets, only those CCNLs are payable in operational mode: the
+gate opens one CCNL at a time, as each is promoted.
+
+### Review date at run time
+
+A `production` tier holds until the next review is due. Each CCNL records
+that day in `verification.review_due`, and `RulesetAssurance.review_due`
+carries it into every run. In `operational` mode a run whose payment date is
+later than `review_due` does not count the CCNL as production: it gets the
+same `ruleset_not_production` blocker (detail: the ruleset id), with a
+remediation that names the review date and the payment date. The due day
+itself is still in time. An installed wheel therefore stops paying a CCNL
+whose review lapsed, even though the deadline gate of CI and of the
+release (`scripts/provenance/check.py --deadlines`) no longer runs against
+it.
+
+`RulesetAssurance.is_production` stays a property of the file, so
+`inspect_ruleset` reports the tier before any run; use
+`RulesetAssurance.review_overdue(day)` to check a date yourself. `simulation`
+mode ignores the review date, as it ignores the tier.
+
+For line-level attribution and reproducibility, see [Decisions and versioning](decisions.md).

@@ -11,22 +11,8 @@ other public name lives in one of the four namespaces: see
 
 ## Modes
 
-`PayrollEngine.bundled(mode=...)` sets the payability policy of every result;
-both modes compute the same amounts. `EngineMode` is in
-[`ccnl_engine.inputs`](inputs.md).
-
-| Mode | Payable when |
-|---|---|
-| `simulation` (default) | No blocker. Ruleset readiness is reported in `result.rulesets`, not enforced. |
-| `operational` | No blocker, and every ruleset that tracks readiness is `production` with a `verified` confidence and a `review_due` not before the payment date. Otherwise the result carries one `ruleset_not_production` blocker per such ruleset (detail: the ruleset id), and the amounts stay inspectable. |
-
-An operational engine returns a result with blockers rather than refusing
-before the calculation: the amounts, the other blockers and the readiness of
-every ruleset remain visible, and a year aggregates its runs as in
-simulation. Readiness is tracked for CCNL rulesets only, so today the
-operational gate is the CCNL tier; tax, INPS and surtax rulesets report
-`readiness = None` and never raise it. A run whose CCNL has no ruleset
-identity fails closed with the detail `no_ruleset_tracks_readiness`.
+`PayrollEngine.bundled(mode=...)` selects `simulation` or `operational`; see
+[reading a result](../trust/reading-a-result.md#simulation-and-operational-modes).
 
 ## Requests and plans
 

@@ -16,6 +16,27 @@ verifiability layers: provenance, versioning, and the capability report.
 
 ## Basics
 
+### Find a CCNL and its levels
+
+Search by name or slug before choosing a level. The catalog example lists
+levels and their validity dates:
+
+```python
+--8<-- "docs/examples/catalog/example.py"
+```
+
+### Compare an example payslip
+
+Download the [serialized request](examples/compare-case/request.json) and
+[illustrative provider values](examples/compare-case/provider.json) into
+`docs/examples/compare-case/`, then run `python docs/examples/period/example.py`.
+The demo's **Compare an example payslip** uses these files too. These values
+are illustrative, derived from engine output plus labelled deltas, and do
+not provide independent evidence. The request uses an illustrative INAIL
+rate of 12 per mille, not the rate of any real employer. The period example
+shows deltas, tolerance, decisions and totals not compared; if facts are
+missing, inspect blockers before relying on the comparison.
+
 ### Quickstart
 
 Minimal call: build a `PeriodInput` and pass it to `PayrollEngine.calculate_period()`.
@@ -56,7 +77,7 @@ Percentage track: the apprentice's pay is a % of the destination level, increasi
 
 ### Family deductions
 
-A `FamilyComposition` with dependants raises the Art. 12 TUIR deductions and the net pay. The deductions read the reddito complessivo of the year: state the income beyond this employment with `CurrentYearTaxFacts` (zero included), or the result is not payable. See [Family deductions](engine/fiscal.md#family-deductions-art-12-tuir).
+A `FamilyComposition` with dependants raises the Art. 12 TUIR deductions and the net pay. The deductions read the reddito complessivo of the year: state the income beyond this employment with `CurrentYearTaxFacts` (zero included), or the result is not payable. See [Family deductions](engine/fiscal-adjustments.md#family-deductions-art-12-tuir).
 
 ```python
 --8<-- "docs/examples/family/example.py"
@@ -72,7 +93,7 @@ Pass the recognised seniority as `Employment.seniority`, a `SeniorityFact` dated
 
 ### Pension fund (previdenza complementare)
 
-Declare the enrolment in the CCNL fund as `Employment.pension_fund`; without it no fund contribution is posted. See [Pension funds](engine/pay-components.md#pension-funds-previdenza-complementare).
+Declare the enrolment in the CCNL fund as `Employment.pension_fund`; without it no fund contribution is posted. See [Pension funds](engine/pay-components-funds.md#pension-funds-previdenza-complementare).
 
 ```python
 --8<-- "docs/examples/pension_fund/example.py"

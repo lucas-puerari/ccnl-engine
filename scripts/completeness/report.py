@@ -733,7 +733,7 @@ A documentary survey of the signed text is also required: every applicable
 institute and variant must map to census rows with scenarios; exclusions need
 clauses and reasons. Its perimeter must be explicitly verified, including
 when the census is empty. The surveyed texts and clauses live in
-[surveys](../../scripts/completeness/surveys/README.md).
+[surveys](https://github.com/lucas-puerari/ccnl-engine/blob/main/scripts/completeness/surveys/README.md).
 The missing-survey baseline permits existing omissions in CI without ever
 making those contracts complete; it can only shrink.
 A CCNL whose only remaining limitations are declared residuals

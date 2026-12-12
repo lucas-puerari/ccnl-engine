@@ -98,9 +98,12 @@ keep selecting the contractual values (salary table, seniority, allowances):
 - There is no upper bound on the payment date. Separate taxation of arrears
   (TUIR art. 17) is not modelled.
 - The tax tables, INPS rates, surtax tables and year-to-date state are those
-  of the attributed tax year. A year the bundle does not ship (2027 today)
-  raises `UnsupportedTaxYearError` with the year, instead of computing the
-  run with the rules of another year.
+  of the attributed tax year. The bundle ships 2026 and provisional 2027
+  tables (`ccnl_engine.catalog.supported_tax_years()`). The 2027 sources
+  are not published yet: the bundle carries the 2026 values forward.
+  A run using them, including a December 2026 paid after 12 January 2027,
+  is not payable (`provisional_ruleset` or `provisional_inps_ruleset`).
+  Any other tax year raises `UnsupportedTaxYearError`.
 - A CCNL rule the run needs with no value on the competence date (the date
   precedes the first tranche of the bundle, or falls in a gap the data
   declares, such as the seniority amounts of `grafica-editoria-aieg` before
@@ -448,7 +451,7 @@ The events are part of the run: an overtime hour raises the gross, the
 contributions, the tax and the employer cost of the same result, and an
 unpaid absence lowers them, in the ledger entries and in the totals.
 Steps 3 and 6 are fiscal: see [Fiscal](fiscal.md) for the IRPEF flow and
-the [Art. 15 deductions](fiscal.md#art-15-deductions-at-the-conguaglio)
+the [Art. 15 deductions](fiscal-adjustments.md#art-15-deductions-at-the-conguaglio)
 the conguaglio takes (medical expenses and premiums of letter f). The
 events and their treatment are in [Work rules](work-rules.md).
 
@@ -527,17 +530,21 @@ suspend accrual as accrued: the request does not hold them.
 `blockers`, `rulesets`), the `issues` and `decisions` of their runs, the
 `closing_state` of the last run, the payments that settled a conguaglio
 (`conguagli`) and the `next_opening_state`. `TaxYearResult` also lists the
-`payments` of the tax year and its `conguaglio`. See [Trust: Assurance](../trust/confidence.md) for how the assurance is
+`payments` of the tax year and its `conguaglio`. See [Trust: Assurance](../trust/reading-a-result.md) for how the assurance is
 derived.
 
 ## Guides
 
 | Page | Contents |
 |---|---|
-| [Pay components](pay-components.md) | Part-time, seniority, RAL overrides |
+| [Pay components](pay-components.md) | Part-time, seniority and TFR |
+| [Employer funds](pay-components-funds.md) | Contribution exemptions and contractual funds |
 | [Second level](second-level.md) | Second-level agreements: elements declared by the caller |
-| [Fiscal](fiscal.md) | IRPEF, family and Art. 15 deductions |
+| [Fiscal](fiscal.md) | IRPEF flow and withholding |
+| [Fiscal adjustments](fiscal-adjustments.md) | Family and Art. 15 deductions, contribution bases |
 | [Surtax](surtax.md) | Regional and municipal surcharges, their tables and decisions |
 | [Tax credits](tax-credits.md) | Ulteriore detrazione and trattamento integrativo decisions |
 | [Domestic work](domestic-work.md) | Flat per-hour contributions, non-withholding employer |
-| [Work rules](work-rules.md) | L3: overtime, absence, leave, sickness, bonus, welfare |
+| [Work rules](work-rules.md) | Overtime, absence, leave and sickness |
+| [Other events](work-rules-events.md) | Maternity, termination, INAIL, bonus and welfare |
+| [Next-year state](payroll-state-next-year.md) | Carryovers, garnishments and ledger |

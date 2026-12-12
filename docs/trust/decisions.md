@@ -1,4 +1,8 @@
-# Decisions
+# Decisions and versioning
+
+Trace each posted amount to its decision and pin the package version to reproduce it.
+
+## Decisions and attribution
 
 `result.decisions` explains a payslip line by line. Every amount the run
 posts to the ledger rests on at least one `CalculationDecision`: the
@@ -17,7 +21,7 @@ normalized inputs and the amount. The reconciliation invariant
 | `amount` | Amount the decision produced, `None` when it yields none |
 | `origin` | `engine` (a bundled or statutory rule) or `caller_supplied` |
 
-## Base stages
+### Base stages
 
 Every run records one decision per base stage. The rule is the payable rule
 of the stage as the capability report lists it, and the source is its
@@ -62,7 +66,7 @@ grants (istruzioni CU 2026, punto 367; see
 withholding agent keeps its `not_withholding_agent` decision for `irpef`
 and records no other.
 
-## Caller-supplied values
+### Caller-supplied values
 
 Some events carry a rate or an amount the engine applies as given, where
 the bundle could hold a rule. Each such event records one decision with
@@ -110,7 +114,7 @@ the fields in `caller_supplied`, apart from `rule_sources`, and never
 reports such a capability as `verified` or `derived`. Each capability in
 `caller_supplied` is a `caller_supplied_rule` blocker: the result is not
 payable until the values are validated outside the engine (see
-[Assurance](confidence.md#payability-rules)). In the
+[Assurance](reading-a-result.md#payability-rules)). In the
 [capability matrix](../contracts/capability-matrix.md) these capabilities
 are labelled `caller-supplied`.
 
@@ -165,7 +169,7 @@ The overtime decision of this run records the caller's multiplier `1.25`
 `caller_multiplier_differs_from_ccnl` issue is raised; a multiplier of
 `1.40` would raise it.
 
-## Attribution invariant
+### Attribution invariant
 
 `amount_has_decision` maps each non-zero ledger entry to the capabilities
 that can post it and requires a decision of at least one of them in the
@@ -184,3 +188,20 @@ run.
 An entry whose kind or account maps to no capability is a violation too, so
 a new posting has to name the capability that decides it. The mapping is in
 `ccnl_engine.reconciliation.attribution.validators`.
+
+## Versioning {#versioning}
+
+Every payroll computation records exactly which ruleset versions it used:
+
+```python
+from ccnl_engine import engine_version
+
+print(result.bundle_version)  # knowledge-base version of the calculation
+print(engine_version)  # engine package version
+for decision in result.decisions:
+    print(decision.capability, decision.rule, decision.rule_version)
+```
+
+Each decision names the ruleset it applied (`rule`, `rule_version`), e.g.
+`tax/variable-pay-rules/2026` at `2026.1`. To reproduce a historical result,
+pin the same `ccnl-engine` package version: it ships the knowledge bundle.

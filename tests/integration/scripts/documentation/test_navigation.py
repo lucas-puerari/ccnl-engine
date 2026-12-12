@@ -34,12 +34,29 @@ def _manual_pages() -> set[str]:
         path.relative_to(_DOCS).as_posix()
         for path in _DOCS.rglob("*.md")
         if path.relative_to(_DOCS).parts[0] not in {"_build", "contracts"}
+        and path.relative_to(_DOCS).as_posix() != "trust/index.md"
     }
 
 
 def test_every_manual_page_is_in_the_navigation() -> None:
     """A page missing from the navigation is reachable only by search."""
     assert _manual_pages() - _nav_pages() == set()
+
+
+def test_manual_pages_stay_under_600_lines() -> None:
+    """Keep hand-written guides short; generated reports are not hand-edited."""
+    generated_only = {
+        # validation_matrix/generate.py writes the whole page
+        "trust/validation-matrix.md",
+        "trust/review-plan.md",  # review_plan/generate.py writes the whole page
+        "trust/completeness.md",  # completeness/report.py writes the whole page
+    }
+    over_limit = {
+        page: len((_DOCS / page).read_text(encoding="utf-8").splitlines())
+        for page in _manual_pages() - generated_only
+        if len((_DOCS / page).read_text(encoding="utf-8").splitlines()) > 600
+    }
+    assert over_limit == {}
 
 
 def test_the_navigation_lists_existing_pages_only() -> None:

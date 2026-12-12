@@ -397,7 +397,7 @@ def _assurance_lines(data: dict[str, Any], ccnl_id: str) -> list[str]:
         (
             f"| **Rule provenance** | {_provenance_cell(ccnl_id)}"
             " | Payable rules of the file by the evidence behind each value"
-            " ([statuses](../trust/provenance.md)) |"
+            " ([statuses](../trust/provenance.md#provenance-status)) |"
         ),
         (
             "| **Ruleset confidence** |"
@@ -407,7 +407,7 @@ def _assurance_lines(data: dict[str, Any], ccnl_id: str) -> list[str]:
         (
             f"| **Readiness** | {READINESS_BADGE.get(readiness, readiness)}"
             " | Whether runs of this contract can be paid in `operational` mode"
-            " ([tiers](../trust/readiness.md)) |"
+            " ([tiers](../trust/what-is-verified.md#the-three-tiers)) |"
         ),
         "",
     ]
