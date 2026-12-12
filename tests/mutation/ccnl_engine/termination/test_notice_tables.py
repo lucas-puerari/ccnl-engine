@@ -137,14 +137,35 @@ def test_the_dirigenti_grow_by_fifteen_days_a_year(
 def test_two_three_or_four_months_on_a_dismissal(
     ccnl_id: str, level: str, service: int, months: int
 ) -> None:
-    """The resignation, half of it, is left to the caller."""
+    """Two months up to five years, three up to ten, then four."""
     rules = _notice(ccnl_id)
     band = rules.band(level, _D, service)
 
     assert band is not None
     assert (band.months, band.days) == (months, 0)
-    assert rules.band(level, _R, service) is None
     assert rules.starts.value == "first_or_sixteenth"
+
+
+@pytest.mark.parametrize(
+    ("ccnl_id", "level"), [("anas", "B1"), ("universita-aran", "COLLABORATORE")]
+)
+def test_the_resignation_is_left_to_the_caller(ccnl_id: str, level: str) -> None:
+    """No resignation band: the caller states the notice the worker gave."""
+    assert _notice(ccnl_id).band(level, _R, 61) is None
+
+
+@pytest.mark.parametrize(
+    ("service", "months", "days"),
+    [(1, 1, 0), (60, 1, 0), (61, 1, 15), (120, 1, 15), (121, 2, 0)],
+)
+def test_poste_halves_the_notice_of_a_resignation(
+    service: int, months: int, days: int
+) -> None:
+    """Poste art. 83: half the dismissal notice, a month and a half for 3."""
+    band = _notice("poste-italiane-k700").band("D", _R, service)
+
+    assert band is not None
+    assert (band.months, band.days) == (months, days)
 
 
 @pytest.mark.parametrize(

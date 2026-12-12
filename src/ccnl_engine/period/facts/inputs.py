@@ -13,6 +13,7 @@ from ccnl_engine.event.facade import WORK_EVENT_TYPES
 from ccnl_engine.family.inputs import FamilyComposition
 from ccnl_engine.period.facts.holiday import PaidHolidayDays
 from ccnl_engine.surtax.jurisdiction.types import check_surtax_codes
+from ccnl_engine.termination.notice.inputs import single_notice
 from ccnl_engine.territorial.province import check_province_code
 from ccnl_engine.validators import (
     require_decimal,
@@ -184,5 +185,6 @@ class PeriodFacts:
             feature=feature,
         )
         object.__setattr__(self, "events", events)
+        single_notice(events)
         check_surtax_codes(self.regione, self.comune_belfiore)
         check_province_code(self.work_province)

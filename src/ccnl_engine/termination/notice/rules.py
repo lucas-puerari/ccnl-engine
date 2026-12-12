@@ -12,7 +12,7 @@ from ccnl_engine.termination.notice.models import NoticeStart
 if TYPE_CHECKING:
     from ccnl_engine.termination.notice.models import NoticeBand
 
-__all__ = ["NoticePeriod", "notice_period"]
+__all__ = ["NoticePeriod", "next_monday", "notice_period"]
 
 _DAY = timedelta(days=1)
 
@@ -31,16 +31,24 @@ class NoticePeriod:
         first_day: First day of notice, the day after the act is received.
         last_day: Last day of notice.
         band: The CCNL band it comes from.
+        absent_days: Days of documented absence within it, which the notice
+            does not count (:mod:`.absences`).
     """
 
     first_day: date
     last_day: date
     band: NoticeBand
+    absent_days: int = 0
 
     @property
     def days(self) -> int:
-        """Calendar days of notice."""
+        """Calendar days of notice, the absent ones included."""
         return (self.last_day - self.first_day).days + 1
+
+    @property
+    def counted(self) -> int:
+        """Days of notice counted: the calendar days less the absent ones."""
+        return self.days - self.absent_days
 
     def unworked_days(self, ended_on: date) -> int:
         """Return the days of notice after the last day of employment.
@@ -50,6 +58,15 @@ class NoticePeriod:
         """
         start = max(ended_on + _DAY, self.first_day)
         return max((self.last_day - start).days + 1, 0)
+
+
+def next_monday(received_on: date) -> date:
+    """Return the first Monday after ``received_on``.
+
+    Returns:
+        The Monday of the week after, for an act received on a Monday.
+    """
+    return received_on + timedelta(days=7 - received_on.weekday())
 
 
 def _first_or_sixteenth(received_on: date) -> date:
@@ -89,5 +106,9 @@ def notice_period(
     if starts is NoticeStart.SAME_DAY:
         last = _add_months(received_on, band.months) + timedelta(days=band.days)
         return NoticePeriod(received_on, last - _DAY, band)
+    if starts is NoticeStart.MONDAY:
+        first = next_monday(received_on)
+        last = _add_months(first, band.months) + timedelta(days=band.days) - _DAY
+        return NoticePeriod(first, last, band)
     last = _add_months(received_on, band.months) + timedelta(days=band.days)
     return NoticePeriod(received_on + _DAY, last, band)

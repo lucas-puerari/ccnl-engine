@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 17 verified / 66 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 18 verified / 66 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-10-08 |
-| **Last review** | 2026-12-05 |
+| **Last review** | 2026-12-11 |
 | **Latest salary tranche** | 2026-12-01 |
 
 ## Review history
@@ -72,6 +72,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_seniority. | corrected | The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount). |
 | 2026-12-05 | claude-opus-5-5 (ai) | Readings the signed text leaves open, settled by the maintainer decisions of 2026-12-05: ebiterme_fontur_funds. | corrected | No EBITERME contribution beyond the 0.20% Osservatorio levy: the signed text fixes no separate amount; the 15 euro first-enrolment fee is an enrolment event outside the ordinary payslip (maintainer decision of 2026-12-05). |
 | 2026-12-05 | claude-opus-5-5 (ai) | INPS sector of the employers of the CCNL against the INPS classification manual. | corrected | The stabilimenti termali (96.04.20) have CSC 11807 (industria) and 70708 (terziario) in the INPS manual (p. 283): the employer states its sector; terziario stays the default with a missing_fact blocker. |
+| 2026-12-11 | claude-opus-5-5 (ai) | Workplace injury, art. 46 c. III-VI, PDF pp. 55-56. | confirmed | Read on the OCR of the scanned pages: integration to 100% of the net pay from the day after the injury, the day of the injury at full pay. |
+| 2026-12-11 | claude-opus-5-5 (ai) | Sickness rules, OCR verification of art. 44 on scanned PDF pages 53-54. | confirmed | Verified 10-month rolling comporto, six-month integration and per-event waiting-day rates on the scan. |
+| 2026-12-11 | claude-opus-5-5 (ai) | Art. 42 notice, CCNL of 8 October 2024, PDF pp. 50-51. | confirmed | Read on the OCR of the pages: two bands by service up to and beyond five years for each level group, for a dismissal or a resignation, from the 15th or the end of each month. |
 
 ## Salary table
 
@@ -295,6 +298,8 @@ Each simplification below is a model limitation of the registry. An open limitat
 | https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=91 | tabella_retributiva | — | [↗](https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=91) |
 
 ??? note "Coverage notes"
+    Sickness, art. 44: On request, permanent employees hospitalised or requiring treatment for tuberculosis, or with oncological or cardiovascular illness, AIDS or vital-organ transplants, retain the job for an additional 120 days after comporto without any pay. The conditional unpaid retention extension is not modelled; no employer pay is inferred for it. The special carenza treatment for fixed-term contracts of at most four months and for life-saving treatment, hospital stays and pregnancy is not modelled. Ten months of comporto and six months of pay are approximated as 300 and 180 days respectively (30-day engine months).
+    
     Salary model: SPLIT. Paga base (minimo tabellare) is a time series with 5 tranches (Oct 2024, Jun 2025, Dec 2025, Jun 2026, Dec 2026). Contingenza and EDR are frozen fixed_allowances. Source: AziendeTermali_CCNL_2024_2027 PDF Art. 82 (minimi tabellari) and Art. 83 (contingenza). Cross-verified with filcams.cgil.it/page/aziende_termali and kitech CodiceCateg=91.
     
     hourly_divisor: 173.33 — confirmed from PDF Art. 35 (Modalità di corresponsione della retribuzione): 'il minimo di paga base oraria moltiplicato per 173,33' and 'dividendo per 173,33 la retribuzione mensile'. Also confirmed in Art. 37 (13a e 14a mensilità): 'una 13a mensilità pari alla retribuzione mensile di fatto percepita (173,33 ore)'. Source: CCNL PDF pages 45 and 47.

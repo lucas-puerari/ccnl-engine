@@ -381,6 +381,49 @@
         "findings": [
           "Art. 7 c. 4 admits the Primo, Secondo, Terzo and Quarto livello; Annex F prints the entry, intermediate and exit levels only for the Farmacista Collaboratore and the Quarto livello posts, read on the OCR of the scanned pages."
         ]
+      },
+      {
+        "id": "2026-12-11-ai-assofarm-training-completion",
+        "date": "2026-12-11",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 7 paragraphs 4, 6 and 9, signed CCNL PDF page 10, OCR checked against page image; training end and suspension threshold.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+            "sha256": "31dbf30a09f942830176634dff56320a55b830e07cee11f5629595192d852365"
+          }
+        ],
+        "findings": [
+          "Art. 7(4): 'La durata dell’apprendistato è fissata in quella massima prevista dalla legge di tre anni'; art. 7(6): 'In caso di mancato esercizio della facoltà di recesso, il rapporto prosegue come ordinario rapporto di lavoro subordinato a tempo indeterminato.'; art. 7(9): suspensions longer than 30 consecutive days extend the end by their full length and the employer communicates the new date."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "apprenticeship.professionalizzante.training_months",
+          "apprenticeship.professionalizzante.suspension_extension_over_days"
+        ]
+      },
+      {
+        "id": "2026-12-11-ai-assofarm-notice",
+        "date": "2026-12-11",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 43 notice and art. 44 c. 2, CCNL 2022-2024 signed text, PDF pp. 31-32.",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+            "sha256": "31dbf30a09f942830176634dff56320a55b830e07cee11f5629595192d852365"
+          }
+        ],
+        "findings": [
+          "Three service bands per level group, the same for a dismissal and a resignation; start on the 16th or the 1st; sickness and injury suspend the notice; indemnity out of the TFR."
+        ]
       }
     ]
   },
@@ -766,6 +809,33 @@
     {
       "type": "under_classification",
       "name": "professionalizzante",
+      "training_months": 36,
+      "suspension_extension_over_days": 30,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "farmacie-municipalizzate-assofarm-src-31dbf30a",
+            "title": "farmacie-municipalizzate-assofarm: signed-2022.pdf",
+            "kind": "associazione",
+            "url": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+            "sha256": "31dbf30a09f942830176634dff56320a55b830e07cee11f5629595192d852365"
+          },
+          "page": "10",
+          "section": "Art. 7 paragraphs 4, 6 and 9",
+          "quote": "La malattia, l'infortunio, o altre cause sospensive del rapporto di lavoro superiori a 30 giorni consecutivi comportano la proroga dei termini di scadenza del contratto di apprendistato, con il conseguente posticipo dei benefici contributivi. In tal caso, il datore di lavoro comunicherà al lavoratore la nuova scadenza del contratto di apprendistato."
+        },
+        "transformation": "Three years are 36 calendar months; each continuous suspension exceeding 30 days postpones the end by its full length. After the communicated end, a continuing relationship is paid at the destination level.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-11T20:01:22Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-11T20:01:22Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-ai-assofarm-training-completion"
+        }
+      },
       "destination_levels": [
         "4"
       ],
@@ -3733,10 +3803,9 @@
     "id": "ccnl/farmacie-municipalizzate-assofarm",
     "version": "2026.2",
     "effective_from": "2022-07-01",
-    "effective_until": null,
     "source": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
     "verification_status": "unverified",
-    "source_hash": "d87628ed6c8b6e31f8936abc35a89ece37dec4bb4065c815033da77f6d4b3412",
+    "source_hash": "09e9659823489f4619ea603990feadf166c5bebab06f2933bb8252391ff7aee5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4463,6 +4532,140 @@
           "verified_at": "2026-12-02T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-02-ai-farmacie-municipalizzate-assofarm-time-supplements"
+        }
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "1Q",
+            "1S",
+            "1C",
+            "1_12",
+            "1_2",
+            "1"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "days": 0
+        },
+        {
+          "levels": [
+            "2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 1,
+          "days": 0,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 0,
+          "days": 45,
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "days": 0
+        },
+        {
+          "levels": [
+            "3",
+            "4"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 0,
+          "days": 20,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "3",
+            "4"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 1,
+          "days": 0
+        },
+        {
+          "levels": [
+            "5",
+            "6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 0,
+          "days": 15,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "5",
+            "6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 0,
+          "days": 20
+        }
+      ],
+      "starts": "first_or_sixteenth",
+      "suspended_by_absence": true,
+      "tfr_base": false,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "CCNL2022.2024.signedcorrect.pdf",
+            "title": "CCNL Assofarm 2022-2024, testo firmato",
+            "kind": "associazione",
+            "url": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
+            "sha256": "31dbf30a09f942830176634dff56320a55b830e07cee11f5629595192d852365"
+          },
+          "page": "31-32",
+          "section": "Art. 43 - Preavviso di licenziamento e di dimissioni e indennità sostitutiva; art. 44 c. 2",
+          "quote": "1. In caso di cessazione del rapporto di lavoro a tempo indeterminato, ad eccezione dei casi in cui la vigente normativa non prevede il preavviso, al lavoratore compete il preavviso nelle seguenti misure: Fino a 5 anni di servizio effettivamente compiuto: 1°Q e 1° Super e 1° C e 1° 2 mesi 2° 1 mese 3° e 4° 20 giorni 5° e 6° 15 giorni Da oltre 5 anni fino a 10 anni di servizio effettivamente compiuto: 1°Q e 1° Super e 1° C e 1° 2 mesi 2° 45 giorni di calendario 3° e 4° 1 mese 5° e 6° 20 giorni di calendario Oltre i 10 anni di servizio effettivamente compiuto: 1°Q e 1° Super e 1° C e 1° 2 mesi 2° 2 mesi di calendario 3° e 4° 1 mese 5° e 6° 20 giorni di calendario 2. I periodi di preavviso sopra indicati dovranno essere osservati a favore dell'azienda anche dai lavoratori in caso di dimissioni. [...] 4. I termini di preavviso decorrono: dal 16 del mese, quando la disdetta venga data entro il giorno 15; dal primo giorno del mese successivo, quando la disdetta venga data dopo il giorno 15. [...] 6. Il periodo di preavviso non può avere inizio nel decorso di comprovata malattia od infortunio, e la malattia e l'infortunio inoltre interrompono il periodo di preavviso. [...] art. 44 c. 2: sono escluse dalla quota annua della retribuzione utile ai fini del calcolo del trattamento di fine rapporto [...] l'indennità sostitutiva del preavviso"
+        },
+        "transformation": "'Fino a 5 anni [...] compiuto' closes the first band at 60 months, 'fino a 10 anni' the second at 120; equal lengths of consecutive bands are merged. The act by the 15th starts the notice on the 16th, a later one on the 1st of the next month (first_or_sixteenth). Sickness and work injury keep the notice from starting and interrupt it (suspended_by_absence). Art. 44 c. 2 keeps the indemnity out of the TFR. The termination at the end of an apprenticeship's training is not this notice.",
+        "note": "Scanned signed PDF: the quote is read from the OCR of physical pages 31-32, identical to the text layer of the same text published by a municipal pharmacy (sha256 9f5a4695...).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-11T20:51:05Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-11T20:51:05Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-ai-assofarm-notice"
         }
       }
     }
