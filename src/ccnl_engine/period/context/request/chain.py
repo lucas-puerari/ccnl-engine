@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import replace
+from datetime import timedelta
 from typing import TYPE_CHECKING
 
 from ccnl_engine.apprenticeship.dual.settlement import ratei_apprentice
@@ -12,6 +13,7 @@ from ccnl_engine.compensation.change.rules import (
     segment_shares,
 )
 from ccnl_engine.compensation.element.services import _resolve_chain
+from ccnl_engine.employment.contract.types import Permanent
 from ccnl_engine.employment.lodging.chain import with_lodging
 from ccnl_engine.pay_item.services import _hours_value
 from ccnl_engine.pension_fund.conversion.services import (
@@ -27,7 +29,9 @@ from ccnl_engine.seniority.freeze.rules import (
 from ccnl_engine.seniority.services import seniority_months_at
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.change.rules import MonthChange
+    from datetime import date
+
+    from ccnl_engine.compensation.change.rules import MonthChange, MonthSegment
     from ccnl_engine.compensation.element.types import (
         ApprenticeshipScaling,
         MonthlyPayChain,
@@ -154,21 +158,36 @@ def with_segments(
     request: PeriodCalculationRequest,
     contract: RunContract,
     worker_category: WorkerCategory | None,
+    training_end: date | None = None,
 ) -> tuple[MonthlyPayChain, MonthlyPayChain]:
     """Return the chain and the full-time chain of a month paid by stretches.
 
     Each stretch of ``request.month_segments`` is priced at its level and
     weekly hours and weighs its share of the payable days of the month
-    (:func:`~ccnl_engine.compensation.change.rules.segment_shares`).
+    (:func:`~ccnl_engine.compensation.change.rules.segment_shares`).  An
+    apprenticeship whose training ends on ``training_end`` adds a stretch
+    from the next day, unless one starts on it, and every stretch from it
+    is priced as an ordinary employment (D.Lgs. 81/2015 art. 42 c. 4).
 
     Returns:
         The chains of the month.
     """
+    if training_end is not None:
+        request = replace(
+            request,
+            month_segments=_with_stretch(
+                request.month_segments, training_end + timedelta(days=1)
+            ),
+        )
     shares = segment_shares(request, contract.ccnl)
     parts, full = [], []
     for segment, share in zip(request.month_segments, shares, strict=True):
+        qualified = training_end is not None and segment.starts_on > training_end
         terms = replace(
-            request, level_code=segment.level_code, weekly_hours=segment.weekly_hours
+            request,
+            level_code=segment.level_code,
+            weekly_hours=segment.weekly_hours,
+            contract_type=Permanent() if qualified else request.contract_type,
         )
         level = replace(contract, level=contract.ccnl.level_by_code(segment.level_code))
         parts.append((base_chain(terms, level, worker_category)[0], share))
@@ -177,6 +196,25 @@ def with_segments(
             share,
         ))
     return blended_segments(tuple(parts)), blended_segments(tuple(full))
+
+
+def _with_stretch(
+    segments: tuple[MonthSegment, ...], day: date
+) -> tuple[MonthSegment, ...]:
+    """Return ``segments`` with one starting on ``day``, at the terms of that day.
+
+    Returns:
+        The segments in day order; unchanged when one already starts on
+        ``day``.
+    """
+    if any(s.starts_on == day for s in segments):
+        return segments
+    current = segments[0]
+    for segment in segments:
+        if segment.starts_on <= day:
+            current = segment
+    added = replace(current, starts_on=day)
+    return tuple(sorted((*segments, added), key=lambda s: s.starts_on))
 
 
 def ratei_chain(
