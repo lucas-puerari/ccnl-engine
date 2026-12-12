@@ -21,9 +21,13 @@ import pytest
 
 from ccnl_engine import PayrollEngine
 from ccnl_engine.events import AbsenceEvent
-from ccnl_engine.extra_month.balance.models import ExtraMonthWindow
-from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
-from ccnl_engine.inputs import InpsBaseYtd, OpeningBalances, PaymentId
+from ccnl_engine.inputs import (
+    ExtraMonthKind,
+    ImportedRatei,
+    InpsBaseYtd,
+    OpeningBalances,
+    PaymentId,
+)
 from tests.knowledge.ccnl_engine.builders_configuration import (
     RESIDENT_ALGHERO,
     commercio_l4,
@@ -41,7 +45,7 @@ _MAY = AbsenceEvent(
 
 
 def _imported(matured: int, weighted: Decimal | None) -> object:
-    window = ExtraMonthWindow(
+    window = ImportedRatei(
         ExtraMonthKind.FOURTEENTH,
         2026,
         date(2026, 3, 31),

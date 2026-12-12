@@ -7,7 +7,6 @@ and maps them here onto the competence and tax cash state.
 
 from __future__ import annotations
 
-from dataclasses import replace
 from datetime import date
 from typing import TYPE_CHECKING
 
@@ -106,10 +105,7 @@ def _accrual(balances: OpeningBalances) -> EmploymentAccrualState:
     windows = balances.extra_month_windows
     return EmploymentAccrualState(
         competence_runs=runs,
-        extra_month_windows=tuple(
-            replace(w, days_known=False, non_accruing_days=(), unknown_days=())
-            for w in windows or ()
-        ),
+        extra_month_windows=tuple(w.window() for w in windows or ()),
         extra_month_windows_known_from=(
             windows_known_from(runs) if windows is None else None
         ),
