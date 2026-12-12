@@ -453,12 +453,10 @@ function renderResult(r, example) {
     { year: r.year, runs: r.runs },
   );
 
-  renderReliability(r);
+  renderTrust(r);
   renderMonths(r);
   renderTrace(r);
-  renderChecks(r);
   renderSources(r);
-  renderBlockers(r);
   renderBreakdown(r);
   document.getElementById("snippet-code").textContent =
     py("scenario_snippet", JSON.stringify(_lastParams)).code;
@@ -477,89 +475,31 @@ function renderScenario(r) {
     items.map(v => `<span class="s-chip"><span class="val">${esc(v)}</span></span>`).join("");
 }
 
-// Missing facts that can change the amounts; the others stay in the
-// technical details.
-const MATERIAL_FACTS = {
-  seniority: "seniority",
-  "facts.regione": "residence",
-  "facts.comune_belfiore": "residence",
-  "facts.family_composition": "family",
-  provincial_pay_element: "provincial",
-  contribution_history: "contribution_history",
-  employment_income: "other_income",
-  other_employers: "other_income",
-  current_year: "other_income",
-};
-
-// Blockers a user clears by stating a fact; every other code is a limit of
-// the rules or the data that no input of the form can lift.
-const FACT_BLOCKERS = new Set(["missing_fact", "requirement_unresolved", "caller_supplied_rule"]);
-
-function blockerSentences(blockers) {
-  const facts = blockers.filter(b => FACT_BLOCKERS.has(b.code)).length;
-  const limits = blockers.length - facts;
-  return [
-    t("reliability.estimate"),
-    ...(facts ? [t("reliability.blockers.facts", { n: facts })] : []),
-    ...(limits ? [t("reliability.blockers.limits", { n: limits })] : []),
-  ];
-}
-
-function renderReliability(r) {
-  const readiness = r.ruleset.readiness || "untracked";
-  const box = document.getElementById("reliability");
-  box.className = `reliability reliability-${r.payability === "payable" ? "ok" : readiness}`;
-  document.getElementById("reliability-head").textContent = t(`reliability.head.${readiness}`);
-  document.getElementById("reliability-text").textContent = [
-    t(`reliability.ruleset.${readiness}`),
-    ...(r.payability === "payable" ? [t("reliability.payable")] : blockerSentences(r.blockers)),
-  ].join(" ");
-  const topics = new Set();
-  for (const b of r.blockers) {
-    if (b.code === "missing_fact" || b.code === "requirement_unresolved") {
-      const topic = MATERIAL_FACTS[b.detail];
-      if (topic) topics.add(topic);
-    }
-  }
-  if (!r.withholding_agent) topics.delete("other_income");
-  if (r.territorial_notice) topics.add("work_province");
-  const list = document.getElementById("reliability-omissions");
-  list.innerHTML = topics.size
-    ? `<li class="omissions-title">${esc(t("reliability.omissions"))}</li>` +
-      [...topics].map(k => `<li>${esc(t(`reliability.omission.${k}`))}</li>`).join("")
-    : "";
-}
-
 function totalNames(totals) {
-  return totals.map(k => t(`checks.total.${k}`)).join(", ") || "—";
+  return totals.map(k => t(`trust.total.${k}`)).join(", ");
 }
 
-// What an independent output verified for the CCNL of the result, and
-// what no external comparison covers, the employer cost first of all.
-function renderChecks(r) {
-  const rows = document.getElementById("checks-rows");
-  const list = document.getElementById("checks-summary");
-  if (_checks === null) {
-    show("checks-table", false);
-    list.innerHTML = `<li>${esc(t("checks.unavailable"))}</li>`;
-    return;
-  }
-  const entry = _checks.ccnl[r.ccnl_id];
-  const scenarios = entry ? entry.scenarios : [];
-  rows.innerHTML = scenarios.map(s =>
-    `<tr><td>${esc(t("checks.scenario", {
-      scenario: t(`checks.scenario.${s.scenario}`), level: s.level, period: s.period, provider: s.provider,
-    }))}</td><td>${esc(totalNames(s.matched))}</td>` +
-    `<td>${esc(totalNames(s.explained))}</td><td>${esc(totalNames(s.not_compared))}</td></tr>`,
+function renderTrust(r) {
+  document.getElementById("trust").classList.toggle("trust-payable", r.payability === "payable");
+  document.getElementById("trust-payability").textContent = t(
+    r.payability === "payable" ? "trust.payable" : "trust.not_payable",
+  );
+  show("trust-blockers", r.blockers.length > 0);
+  document.getElementById("trust-blocker-list").innerHTML = r.blockers.map(b =>
+    `<li><code>${esc(b.code)}</code>: ${esc(b.detail)}</li>`,
   ).join("");
-  show("checks-table", scenarios.length > 0);
-  const uncovered = entry ? entry.uncovered : _checks.totals;
-  const lines = entry
-    ? [t("checks.covered", { totals: totalNames(entry.covered) }),
-       t("checks.uncovered", { totals: totalNames(uncovered) })]
-    : [t("checks.none")];
-  if (uncovered.includes("employer_cost")) lines.push(t("checks.employer_cost"));
-  list.innerHTML = lines.map(l => `<li>${esc(l)}</li>`).join("");
+  document.getElementById("trust-readiness").textContent = t("trust.readiness", {
+    tier: t(`trust.tier.${r.ruleset.readiness || "untracked"}`),
+  });
+  const entry = _checks?.ccnl?.[r.ccnl_id];
+  document.getElementById("trust-comparisons").textContent = !_checks
+    ? t("trust.unavailable")
+    : entry?.covered?.length
+      ? t("trust.compared", {
+        compared: totalNames(entry.covered),
+        notCompared: totalNames(entry.uncovered) || t("trust.none"),
+      })
+      : t("trust.no_comparison");
 }
 
 async function loadChecks() {
@@ -600,17 +540,7 @@ function renderTrace(r) {
   }
 }
 
-function rulesetStatus(rs) {
-  const parts = [];
-  if (rs.readiness) parts.push(t(`readiness.${rs.readiness}`));
-  parts.push(t(`confidence.${rs.confidence}`));
-  return parts.join(" · ");
-}
-
 function renderSources(r) {
-  document.getElementById("ruleset-chips").innerHTML = r.rulesets.map(rs =>
-    `<span class="ruleset-chip"><span class="kind">${esc(rs.id)}</span>` +
-    `${esc(rs.version)} · ${esc(rulesetStatus(rs))}</span>`).join("");
   const list = document.getElementById("source-list");
   if (!r.sources.length) {
     list.innerHTML = `<p class="section-note">${esc(t("sources.none"))}</p>`;
@@ -624,17 +554,6 @@ function renderSources(r) {
     return `<div class="source-item"><div class="source-title">${title}</div>` +
       `<div class="source-meta">${meta}</div></div>`;
   }).join("");
-}
-
-function renderBlockers(r) {
-  document.getElementById("blocker-rows").innerHTML = r.blockers.length
-    ? r.blockers.map(b =>
-      `<tr><td><code>${esc(b.code)}</code></td><td>${esc(b.feature || "—")}</td>` +
-      `<td><code>${esc(b.detail)}</code></td></tr>`).join("")
-    : `<tr><td colspan="3">${esc(t("scope.none"))}</td></tr>`;
-  show("issues-area", r.issues.length > 0);
-  document.getElementById("issue-list").innerHTML =
-    r.issues.map(i => `<li><code>${esc(i.code)}</code> ${esc(i.message)}</li>`).join("");
 }
 
 function row(label, amount, cls = "") {
