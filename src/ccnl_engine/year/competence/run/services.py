@@ -228,10 +228,7 @@ def run_request(
         planned_payments=planned_payments,
     )
 
-    # A plan opened on a state reads the hours-weighted ratei from the state
-    # the run opens with: it holds the opening state's and those of the
-    # runs computed since, a December of the year before paid in the same
-    # call included.  A plan from scratch weighs its own timeline.
+    # Opened on a state: the weight of the ratei so far is in the run's state.
     history = None if plan.opening_state is None else state
 
     def accrual(
