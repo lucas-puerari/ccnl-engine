@@ -1,0 +1,73 @@
+"""What the payslip part of the demo sends, driven as a visitor would.
+
+``payslip_flow.mjs`` runs ``demo/payslip.js`` in Node with a stand-in page,
+Python and network, and reports each scenario: only the case shown can be
+sent, once, and the confirmation names the case that left.
+"""
+
+from __future__ import annotations
+
+import json
+import shutil
+import subprocess
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+_HERE = Path(__file__).resolve().parent
+_SCRIPT = _HERE.parents[3] / "demo" / "payslip.js"
+_NODE = shutil.which("node")
+
+
+@pytest.fixture(scope="module")
+def flow() -> dict[str, Any]:
+    """Run every scenario of the page once.
+
+    Returns:
+        The report of each scenario.
+    """
+    if _NODE is None:
+        pytest.fail("node is needed to drive demo/payslip.js")
+    completed = subprocess.run(
+        [_NODE, str(_HERE / "payslip_flow.mjs"), str(_SCRIPT)],
+        capture_output=True,
+        text=True,
+        check=True,
+        timeout=60,
+    )
+    report: dict[str, Any] = json.loads(completed.stdout)
+    return report
+
+
+def test_a_field_changed_after_consent_withdraws_the_case(
+    flow: dict[str, Any],
+) -> None:
+    """Consent on case A, then a part-time share of 0: nothing can leave."""
+    result = flow["invalid_after_consent"]
+    assert result["ready"]
+    assert result == {
+        "ready": True,
+        "consent": False,
+        "button_disabled": True,
+        "shown": "",
+        "posts": 0,
+    }
+
+
+def test_a_slow_send_confirms_the_case_it_sent(flow: dict[str, Any]) -> None:
+    """A double click sends once; another case compared meanwhile is not named."""
+    result = flow["slow_send"]
+    assert len(result["posts"]) == 1
+    assert result["sent_is_shown"]
+    assert result["status"] == "payslip.send.done:case-1"
+
+
+def test_a_new_file_withdraws_the_consent(flow: dict[str, Any]) -> None:
+    """The consent belongs to the case it was given to."""
+    assert flow["new_file"] == {"consent": False, "button_disabled": True, "posts": 0}
+
+
+def test_the_download_is_the_case_on_the_page(flow: dict[str, Any]) -> None:
+    """The file saved is the text shown, not a case built again."""
+    assert flow["download"]

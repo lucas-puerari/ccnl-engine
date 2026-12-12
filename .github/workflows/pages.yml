@@ -37,7 +37,9 @@ jobs:
         run: |
           npm install --no-save --prefix demo/release pyodide@0.27.0
           cp demo/smoke.mjs demo/release/smoke.mjs
-          node demo/release/smoke.mjs demo/release/packages/*.whl demo/app.py
+          node demo/release/smoke.mjs demo/release/packages/*.whl demo/app.py \
+            demo/payslip.py demo/payslip.js \
+            tests/integration/demo/payslip/fixtures/zucchetti_commercio.txt
 
       - name: "Demo: assemble"
         run: |

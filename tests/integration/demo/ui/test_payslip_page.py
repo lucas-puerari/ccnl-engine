@@ -93,7 +93,7 @@ def test_the_only_send_is_the_consented_one() -> None:
     send = _function("sendCase")
     assert 'credentials: "omit"' in send
     assert 'referrerPolicy: "no-referrer"' in send
-    assert "JSON.stringify(_case)" in send
+    assert "sending.text" in send
     assert "ps-consent" in _function("wirePayslip")
     assert 'id="ps-send-btn" class="btn btn-primary btn-sm" disabled' in _HTML
 
@@ -109,3 +109,39 @@ def test_nothing_is_stored_in_the_browser() -> None:
     """No storage, no URL carries the reading or the case."""
     for name in ("localStorage", "sessionStorage", "indexedDB", "history.", "location"):
         assert name not in _JS
+
+
+def test_payslip_py_does_not_replace_the_simulator(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Load app.py and then payslip.py as the page does.
+
+    The simulator still computes, and the reader answers through its module.
+    """
+    monkeypatch.chdir(tmp_path)
+    scope: dict[str, object] = {"__name__": "__main__"}
+    exec((_DEMO / "app.py").read_text(encoding="utf-8"), scope)
+    params = json.dumps({
+        "ccnl": "commercio-confcommercio",
+        "level": "4",
+        "contract": "permanent",
+        "headcount": 20,
+    })
+    compute = scope["compute_salary"]
+    assert callable(compute)
+    before = json.loads(compute(params))
+    loader = re.search(r"const LOAD_PAYSLIP = \[(.*?)\]\.join", _JS, re.DOTALL)
+    assert loader is not None
+    lines = re.findall(r'"((?:[^"\\]|\\.)*)"', loader.group(1))
+    scope["_payslip_source"] = (_DEMO / "payslip.py").read_text(encoding="utf-8")
+    try:
+        exec("\n".join(lines), scope)
+    finally:
+        sys.modules.pop("payslip", None)
+    after = json.loads(compute(params))
+    assert "error" not in after
+    assert after["annual_net"] == before["annual_net"]
+    module = scope["_payslip"]
+    assert json.loads(module.compare_payslip(json.dumps({"ccnl": "other"}))) == {  # type: ignore[attr-defined]
+        "error": "missing_facts"
+    }
