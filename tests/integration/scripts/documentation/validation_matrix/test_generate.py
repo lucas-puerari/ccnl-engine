@@ -7,7 +7,6 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from scripts.documentation.validation_matrix import generate
 from scripts.documentation.validation_matrix.demo import render
 from scripts.documentation.validation_matrix.generate import (
     PAGE,
@@ -164,17 +163,12 @@ def test_a_stale_page_fails_the_check(
 ) -> None:
     """``--check`` fails on a page that differs, and writing fixes it.
 
-    The page, the README and the demo view are written under ``tmp_path``:
-    the test passes on a read-only checkout and never rewrites its README.
+    The page and the demo view are written under ``tmp_path``: the test
+    passes on a read-only checkout.
     """
     page = tmp_path / "validation-matrix.md"
     page.write_text("stale", encoding="utf-8")
-    readme = tmp_path / "README.md"
-    readme.write_text(generate.README.read_text(encoding="utf-8"), encoding="utf-8")
     monkeypatch.setattr("scripts.documentation.validation_matrix.generate.PAGE", page)
-    monkeypatch.setattr(
-        "scripts.documentation.validation_matrix.generate.README", readme
-    )
     demo = tmp_path / "validation.json"
     monkeypatch.setattr("scripts.documentation.validation_matrix.generate.DEMO", demo)
 
@@ -185,7 +179,7 @@ def test_a_stale_page_fails_the_check(
     assert PAGE.name == page.name
 
 
-def test_the_readme_summary_lists_each_provider_comparison() -> None:
+def test_the_summary_lists_each_provider_comparison() -> None:
     """Federmeccanica C3: six totals matched by PagheOpen, two not compared."""
     block = summary(matrix())
 
@@ -206,15 +200,3 @@ def test_an_explained_difference_has_its_own_column() -> None:
         "| base_salary | gross, employee_contributions, tax, net, tfr "
         "| employer_contributions, employer_cost |"
     )
-
-
-def test_a_readme_without_the_markers_is_refused(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    """The summary goes between its two markers, never appended blindly."""
-    readme = tmp_path / "README.md"
-    readme.write_text("# ccnl-engine\n", encoding="utf-8")
-    monkeypatch.setattr(generate, "README", readme)
-
-    with pytest.raises(ValueError, match="markers"):
-        generate.main([])

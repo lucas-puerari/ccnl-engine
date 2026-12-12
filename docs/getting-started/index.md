@@ -2,13 +2,13 @@
 
 ## Install
 
-Install `main` for these examples (Python 3.12+); pin a commit for reproducible results:
+Python 3.12 or later:
 
 ```bash
-pip install "ccnl-engine @ git+https://github.com/lucas-puerari/ccnl-engine@main"
+pip install ccnl-engine
 ```
 
-PyPI 0.5.1 has a different API; use its [quickstart](https://pypi.org/project/ccnl-engine/0.5.1/).
+Pin the version for reproducible results: a ruleset update changes amounts.
 
 ## Calculate one month
 
