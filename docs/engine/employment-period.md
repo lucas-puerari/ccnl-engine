@@ -99,12 +99,9 @@ employment dates and never from the runs already closed:
   and is `incomplete`; a window of whole months does not read the rule.
   Each rateo paid records a `base_salary` decision `extra_month_ratei_counted`
   with the months, the partly accrued months, the threshold, the comparison
-  and whether the rule is the CCNL clause (`ccnl`), the default
-  (`engine_default`) or one the caller built (`request`). A caller building
-  the `ExtraMonthAccrual` of a `calculate_period` request can pass its own
-  `MonthAccrualRule(min_days=15, comparison=AccrualComparison.MORE_THAN)`
-  (from `ccnl_engine.extra_month.models` and
-  `ccnl_engine.compensation.models`);
+  and whether the rule is the CCNL clause (`ccnl`) or the default
+  (`engine_default`); a `PeriodInput` does not carry a rule of its own
+  (`request` is the origin of a rule an internal request carries);
 - an `AbsenceEvent` with `suspends_accrual=True` (for example aspettativa non
   retribuita) removes its calendar days from every window. The caller says
   which absences suspend accrual: `False` for an ordinary unpaid absence,
