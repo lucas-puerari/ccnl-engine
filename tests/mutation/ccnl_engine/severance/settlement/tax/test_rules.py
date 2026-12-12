@@ -1,0 +1,53 @@
+"""The deduction of D.M. 20 March 2008 on the separate tax of the TFR."""
+
+from __future__ import annotations
+
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine.severance.loaders import load_tfr_settlement_rules
+from ccnl_engine.severance.settlement.tax.rules import cessation_deduction
+
+_LOADED = load_tfr_settlement_rules(2026)
+assert _LOADED is not None
+_RULES = _LOADED
+
+
+@pytest.mark.parametrize(
+    ("reference", "deduction"),
+    [
+        (Decimal(0), Decimal(0)),
+        (Decimal(1), Decimal("70.00")),
+        (Decimal(7500), Decimal("70.00")),
+        # 50 + 20 * trunc4(20,499.99 / 20,500) = 50 + 20 * 0.9999
+        (Decimal("7500.01"), Decimal("70.00")),
+        # 50 + 20 * trunc4(10,250 / 20,500) = 60
+        (Decimal(17750), Decimal("60.00")),
+        (Decimal(28000), Decimal("50.00")),
+        # 50 * trunc4(1,000 / 2,000) = 25
+        (Decimal(29000), Decimal("25.00")),
+        # 50 * trunc4(1 / 2,000) = 50 * 0.0005 = 0.025, half up
+        (Decimal(29999), Decimal("0.03")),
+        (Decimal(30000), Decimal(0)),
+        (Decimal(45000), Decimal(0)),
+    ],
+)
+def test_the_deduction_follows_the_reference_income(
+    reference: Decimal, deduction: Decimal
+) -> None:
+    """70 up to 7,500, down to 50 at 28,000, down to zero at 30,000."""
+    assert cessation_deduction(_RULES, reference) == deduction
+
+
+def test_the_shares_take_four_decimals() -> None:
+    """20,500 - 1 over 20,500 is 0.99995..., taken as 0.9999: 69.998, 70.00."""
+    assert cessation_deduction(_RULES, Decimal(7501)) == Decimal("70.00")
+    # 50 + 20 * trunc4(20,000 / 20,500) = 50 + 20 * 0.9756 = 69.512
+    assert cessation_deduction(_RULES, Decimal(8000)) == Decimal("69.51")
+
+
+def test_a_year_without_the_rule_deducts_nothing() -> None:
+    """The deduction is a rule of the year, abrogated from 2027."""
+    rules = _RULES.model_copy(update={"cessation_deduction": None})
+    assert cessation_deduction(rules, Decimal(1000)) == Decimal(0)

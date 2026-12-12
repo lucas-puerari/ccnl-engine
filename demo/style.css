@@ -358,7 +358,6 @@ label {
 
 /* ── Error box ─────────────────────────────────────────────────────────────── */
 #error-box    { border-radius: var(--radius-box); }
-#compare-error { border-radius: var(--radius-box); margin-top: 8px; }
 [hidden] { display: none !important; }
 
 /* ── Results wrapper ───────────────────────────────────────────────────────── */
@@ -495,29 +494,6 @@ label {
 }
 .result-tab-panel[hidden] { display: none; }
 
-/* Compare tab panel */
-.compare-form { margin-bottom: 16px; }
-.compare-form-actions { display: flex; gap: 8px; margin-top: 12px; }
-.compare-kpis-label {
-  font-size: 11px; color: var(--c-faint); font-weight: 600;
-  text-transform: uppercase; letter-spacing: .05em;
-  margin-bottom: 8px;
-}
-
-/* Code tab panel */
-.code-header {
-  display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
-}
-.code-header .card-title { flex: 1; }
-
-/* ── Compare delta ─────────────────────────────────────────────────────────── */
-.kpi-delta {
-  font-size: 11px; font-family: "IBM Plex Mono", monospace;
-  margin-top: 3px; font-weight: 600;
-}
-.kpi-delta.pos { color: var(--color-success); }
-.kpi-delta.neg { color: var(--color-error); }
-.kpi-delta.neu { color: var(--c-faint); }
 
 /* ── Collapsible sections — internal sections inside results-card ──────────── */
 .collapsible-section {
@@ -615,14 +591,6 @@ label {
   text-transform: uppercase; color: var(--c-faint); margin-bottom: 10px;
 }
 
-.ruleset-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.ruleset-chip {
-  font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--c-muted);
-  background: var(--c-surface-alt); border: 1px solid var(--color-base-300);
-  border-radius: 4px; padding: 3px 9px;
-}
-.ruleset-chip .kind { color: var(--c-faint); font-weight: 400; margin-right: 4px; }
-
 .source-list { display: flex; flex-direction: column; gap: 12px; }
 .source-item { display: block; }
 
@@ -641,47 +609,6 @@ label {
 .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
 .dot-amber { background: var(--color-warning); }
 .dot-green { background: var(--color-success); }
-
-/* ── Scope & Confidence ────────────────────────────────────────────────────── */
-#scope-section {
-  /* inherits .collapsible-section card style */
-}
-.confidence-pill {
-  display: inline-flex; align-items: center; gap: 5px;
-  font-size: 11px; font-weight: 500;
-}
-.conf-high   { color: var(--color-success); }
-.conf-medium { color: var(--color-warning); }
-.conf-low    { color: var(--color-error); }
-
-.scope-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 18px; }
-.warnings-list { display: flex; flex-direction: column; gap: 6px; }
-.warning-item {
-  font-size: 13px; color: var(--color-warning);
-  display: flex; align-items: start; gap: 8px; line-height: 1.5;
-}
-.warning-icon { flex-shrink: 0; font-style: normal; margin-top: 1px; }
-
-.scope-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-@media (max-width: 520px) { .scope-grid { grid-template-columns: 1fr; } }
-
-.scope-col-title {
-  font-size: 10px; font-weight: 700; letter-spacing: .09em;
-  text-transform: uppercase; color: var(--c-faint); margin-bottom: 8px;
-}
-.feature-list { display: flex; flex-direction: column; gap: 4px; }
-.feature-item { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--color-base-content); line-height: 1.4; }
-.feature-item.excluded { color: var(--c-faint); }
-.f-icon { font-style: normal; flex-shrink: 0; font-size: 11px; }
-
-.simps-note {
-  font-size: 12px; color: var(--color-warning);
-  background: var(--c-warning-bg); border: 1px solid var(--color-warning);
-  border-radius: 6px; padding: 10px 14px; line-height: 1.6;
-}
-
-/* Compare tab panel — internal section */
-#panel-compare { padding: 20px 18px; gap: 20px; }
 
 /* ── Full breakdown — collapsible section ──────────────────────────────────── */
 #breakdown-section > table { margin: 0 18px; width: calc(100% - 36px); }
@@ -823,22 +750,16 @@ footer a:hover { color: var(--color-primary); }
 .check-row { display: flex; align-items: center; gap: 8px; }
 .check-row label { margin: 0; }
 
-/* ── Result explanation and reliability ───────────────────────────────────── */
-.scenario-why { margin: 0; font-size: 13px; color: var(--color-base-content); }
-.kpi-explain, .section-note { margin: 0; font-size: 13px; color: var(--c-muted); line-height: 1.5; }
-.reliability {
-  padding: 12px 14px; border-radius: var(--radius-box);
-  border: 1px solid var(--color-base-300); background: var(--c-warning-bg);
-}
-.reliability-ok, .reliability-production { background: var(--c-success-bg); }
-.reliability-head { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
-.reliability-text { margin: 0; font-size: 13px; line-height: 1.5; }
-.reliability-list { margin: 8px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.5; }
-.reliability-list .omissions-title { list-style: none; margin-left: -18px; font-weight: 600; }
-.result-sections { border-top: 1px solid var(--color-base-300); }
-.tech-table td, .tech-table th { text-align: left !important; }
+/* ── Trust summary ────────────────────────────────────────────────────────── */
+.trust { padding: 14px 18px; background: var(--c-warning-bg); font-size: 13px; line-height: 1.5; }
+.trust-payable { background: var(--c-success-bg); }
+.trust h3 { font-size: 14px; margin: 0 0 8px; }
+.trust p { margin: 6px 0; }
+.trust details { margin: 6px 0; }
+.trust summary { cursor: pointer; }
+.trust li { overflow-wrap: anywhere; }
+.trust a { display: inline-block; margin-top: 6px; }
 
-/* ── Integration ──────────────────────────────────────────────────────────── */
 .snippet-wrap { position: relative; margin-top: 10px; }
 .snippet {
   margin: 0; padding: 14px; overflow-x: auto; font-family: "IBM Plex Mono", monospace; font-size: 12px;

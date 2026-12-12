@@ -76,6 +76,10 @@ Domain modules perform no I/O: no `importlib.resources`, no `pathlib`, no
   the [glossary](../domain/glossary.md); right below the package root only a
   concept. A file is exactly a technical role, or a root module (`api`,
   `inputs`, `events`, `results`, `errors`, `version`). Depth is not limited.
+  `scripts/architecture/check.py` enforces the file names: the modules
+  named otherwise before the gate are listed in `scripts/architecture/names.json`,
+  a list that can only shrink (rename one to its role, then run
+  `--update-baseline`).
 - `knowledge/` holds data only: the JSON resources and their manifest.
 - Every directory holding Python sources has an `__init__.py`.
 

@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine.catalog import RulesetReadiness, VerificationStatus
+from ccnl_engine.catalog import RulesetReadiness
 from ccnl_engine.provenance.source.models import SourceKind
 from scripts.provenance.reference_case.check import AXES
 from scripts.provenance.validation_packet.check import SCENARIOS
@@ -36,7 +36,6 @@ _CREATED_IDS = {
     "sel-ccnl-input",
     "sel-regione-input",
     "sel-comune-input",
-    "cmp-ccnl-input",
 }
 
 
@@ -94,10 +93,6 @@ def _dynamic_keys() -> set[str]:
         The keys of examples, contract types, readiness, confidence, source
         kinds, trace categories and omission topics.
     """
-    topics = set(
-        re.findall(r':\s*"(\w+)",', _JS[_JS.index("MATERIAL_FACTS") :].split("};")[0])
-    )
-    readiness = [*(r.value for r in RulesetReadiness), "untracked"]
     return {
         *(
             f"example.{ex['key']}.{part}"
@@ -105,19 +100,17 @@ def _dynamic_keys() -> set[str]:
             for part in ("title", "sub", "why")
         ),
         *(f"contract.{c}" for c in ("permanent", "fixed_term", "apprentice")),
-        *(f"reliability.head.{r}" for r in readiness),
-        *(f"reliability.ruleset.{r}" for r in readiness),
-        *(f"readiness.{r.value}" for r in RulesetReadiness),
-        *(f"confidence.{v.value}" for v in VerificationStatus),
+        *(
+            f"trust.tier.{r}"
+            for r in [*(v.value for v in RulesetReadiness), "untracked"]
+        ),
         *(f"sources.kind.{k.value}" for k in SourceKind),
         *(
             f"trace.{part}.{c}"
             for part in ("cat", "label")
             for c in ("base_salary", "seniority", "allowance", "gross")
         ),
-        *(f"reliability.omission.{topic}" for topic in topics),
-        *(f"checks.scenario.{scenario}" for scenario in SCENARIOS),
-        *(f"checks.total.{total}" for total in AXES),
+        *(f"trust.total.{total}" for total in AXES),
     }
 
 
@@ -151,7 +144,11 @@ def test_the_independent_comparisons_reach_the_page() -> None:
     )
 
     assert 'fetch("./validation.json' in _JS
-    assert "renderChecks(r);" in _JS
+    assert "renderTrust(r);" in _JS
+    assert 'id="checks-section"' not in _HTML
+    assert 'id="scope-section"' not in _HTML
+    assert 'id="sources-section"' in _HTML
+    assert "https://lucas-puerari.github.io/ccnl-engine/docs/trust/" in _HTML
     assert "demo/validation.json" in pages
     assert set(view["totals"]) == set(AXES)
     assert {
@@ -189,9 +186,8 @@ def test_downloadable_comparison_and_missing_fact(demo_app: types.ModuleType) ->
     assert stopped["payable"] is False
     assert stopped["differences"] == []
     assert {b["detail"] for b in stopped["blockers"]} >= {"current_year"}
-    assert 'id="example-compare"' in _HTML
-    assert "./case/request.json" in _HTML
-    assert "./case/provider.json" in _HTML
+    assert 'id="example-compare"' not in _HTML
+    assert "compare_case" not in _JS
 
 
 def test_the_four_examples_compute(demo_app: types.ModuleType) -> None:
@@ -219,35 +215,41 @@ def test_do_compute_catches_pyodide_errors() -> None:
     assert "catch" in body
 
 
-def test_compare_errors_stay_in_the_compare_panel() -> None:
-    """A compare error must not hide the result it is compared with."""
-    assert "showCompareError(" in _function("initCompare")
-    assert "showError(" not in _function("initCompare")
-    assert "clearCompareError(" in _function("clearCompare")
-    compare = _HTML.index('id="compare"')
-    assert compare < _HTML.index('id="compare-error"')
-
-
-def test_readiness_shows_in_the_picker_and_the_compare_panel() -> None:
-    """A tier is visible before calculating and for the compared contract."""
+def test_readiness_shows_in_the_picker() -> None:
+    """A tier is visible before calculating."""
     assert "TIER_SYMBOL[c.readiness]" in _JS
-    compare = _function("initCompare")
-    assert 'getElementById("cmp-readiness")' in compare
-    assert "r.ruleset.readiness" in compare
-    assert 'id="cmp-readiness"' in _HTML
+    assert 'id="compare"' not in _HTML
     for strings in _LANGS.values():
-        assert {"form.ccnl.tiers", "compare.readiness"} <= strings.keys()
+        assert "form.ccnl.tiers" in strings
 
 
-def test_blocker_copy_separates_missing_facts_from_rule_limits() -> None:
-    """The page never blames the user for a limit no input can lift."""
-    sentences = _function("blockerSentences")
-    assert "reliability.blockers.facts" in sentences
-    assert "reliability.blockers.limits" in sentences
+def test_trust_panel_shows_blockers_and_external_coverage() -> None:
+    """One panel shows payability, tier and external comparison scope."""
+    body = _function("renderTrust")
+    assert "b.code" in body
+    assert "b.detail" in body
+    assert "entry?.covered" in body
+    assert "entry.uncovered" in body
     for strings in _LANGS.values():
-        assert "{n}" not in strings["reliability.estimate"]
-        assert "verificate" not in strings["reliability.ruleset.production"]
-        assert "are verified" not in strings["reliability.ruleset.production"]
+        assert "{compared}" in strings["trust.compared"]
+        assert "{notCompared}" in strings["trust.compared"]
+
+
+def test_unsupported_contract_uses_localized_error(demo_app: types.ModuleType) -> None:
+    """The engine returns a stable code, not untranslated Python copy."""
+    result = json.loads(
+        demo_app.compute_salary(
+            json.dumps({
+                "ccnl": "metalmeccanico-federmeccanica",
+                "level": "C1",
+                "contract": "unknown",
+            })
+        )
+    )
+    assert result == {"error_code": "unsupported_contract"}
+    assert "error.${r.error_code}" in _JS
+    for strings in _LANGS.values():
+        assert "{contract}" in strings["error.unsupported_contract"]
 
 
 def test_the_page_names_both_versions_and_a_per_deploy_wheel() -> None:
