@@ -21,9 +21,16 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine import PayrollEngine, PeriodInput
-from ccnl_engine.events import MaternityLeaveEvent
-from ccnl_engine.inputs import EmploymentChange, WeeklyHours
+from ccnl_engine.events import AbsenceEvent, MaternityLeaveEvent
+from ccnl_engine.inputs import (
+    EmploymentChange,
+    EmploymentPeriod,
+    NaspiCase,
+    TerminationCause,
+    WeeklyHours,
+)
 from tests.knowledge.ccnl_engine.builders_configuration import (
+    HIRED,
     RESIDENT_ALGHERO,
     commercio_l4,
     year,
@@ -113,3 +120,66 @@ def test_a_state_without_its_weight_pays_the_whole_rateo() -> None:
         )
     )
     assert alone.period_gross == Decimal("1602.10")
+
+
+def _resigning(day: date) -> object:
+    return replace(
+        _ANASTE,
+        employment_period=EmploymentPeriod(
+            HIRED,
+            day,
+            ended_by=TerminationCause.RESIGNATION,
+            just_cause=False,
+            naspi_case=NaspiCase.ORDINARY,
+        ),
+    )
+
+
+def test_the_ratei_settled_at_the_end_weigh_the_share() -> None:
+    """Resigning on 30 September after the leave from March to July.
+
+    Nine months: 4 + 5 x 0.20 = 5 at full rate, settled on September; the
+    same on the year paths and the run alone.
+    """
+    plan = year(_resigning(date(2026, 9, 30)), periods=_leave(3))  # type: ignore[arg-type]
+    paths = four_paths(plan, "2026-09-regular")
+    summaries = paths.summaries()
+    assert all(s == summaries["competence"] for s in summaries.values())
+    extras = [
+        i.amount for i in paths.competence.pay_items if i.kind == "extra_month_earning"
+    ]
+    assert extras
+
+
+def test_a_month_suspended_accrues_nothing_beside_the_share() -> None:
+    """September suspended as well: seven months, the leave at 20%."""
+    september = AbsenceEvent(
+        date(2026, 9, 1),
+        Decimal(168),
+        hourly_rate=Decimal(5),
+        end_date=date(2026, 9, 30),
+        suspends_accrual=True,
+    )
+    periods = {**_leave(3), 9: replace(RESIDENT_ALGHERO, events=(september,))}
+    plan = year(_ANASTE, periods=periods)  # type: ignore[arg-type]
+    paths = four_paths(plan, "2026-12-thirteenth")
+    full = four_paths(year(_ANASTE, periods=_leave(3)), "2026-12-thirteenth")  # type: ignore[arg-type]
+    assert paths.competence.period_gross < full.competence.period_gross
+    summaries = paths.summaries()
+    assert all(s == summaries["competence"] for s in summaries.values())
+
+
+def test_no_rateo_to_settle_is_paid_at_one() -> None:
+    """Resigning on 10 January during the leave: no rateo, nothing settled."""
+    leave = MaternityLeaveEvent(date(2026, 1, 1), date(2026, 1, 10))
+    plan = year(
+        _resigning(date(2026, 1, 10)),  # type: ignore[arg-type]
+        periods={1: replace(RESIDENT_ALGHERO, events=(leave,))},
+    )
+    result = PayrollEngine.bundled().calculate_competence_year(plan)
+    assert not [
+        i
+        for r in result.period_results
+        for i in r.pay_items
+        if i.kind == "extra_month_earning" and i.amount
+    ]

@@ -162,7 +162,9 @@ def rateo_scale(
     if prior is not None and prior[0] >= window.start:
         before = absence_days(window.start, prior[0])
         weighted = prior[1]
-    split = _split_months(timeline, (window.start, window.end), prior)
+    # A month the employment ends in counts its days up to the last one.
+    last = window.end if whole.ended_on is None else min(window.end, whole.ended_on)
+    split = _split_months(timeline, (window.start, last), prior)
     split_days = frozenset(
         d for first, last in split for d in absence_days(first, last)
     )

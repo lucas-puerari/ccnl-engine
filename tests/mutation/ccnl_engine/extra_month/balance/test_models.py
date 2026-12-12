@@ -189,11 +189,24 @@ def test_the_window_scale_pays_each_rateo_at_its_hours() -> None:
     """Six ratei weighing 3 at half time pay as six at half time; else one."""
     windows = (_weighted(Decimal(3)),)
     kind = ExtraMonthKind.FOURTEENTH
+    six = Decimal(6)
 
-    assert window_scale(windows, kind, 2027, Decimal("0.5")) == Decimal(1)
-    assert window_scale(windows, kind, 2027, Decimal(1)) == Decimal("0.5")
-    assert window_scale(windows, kind, 2026, Decimal(1)) == Decimal(1)
-    assert window_scale((_weighted(None),), kind, 2027, Decimal(1)) == Decimal(1)
+    assert window_scale(windows, kind, 2027, Decimal("0.5"), six) == Decimal(1)
+    assert window_scale(windows, kind, 2027, Decimal(1), six) == Decimal("0.5")
+    assert window_scale(windows, kind, 2026, Decimal(1), six) == Decimal(1)
+    assert window_scale((_weighted(None),), kind, 2027, Decimal(1), six) == 1
+    assert window_scale(windows, kind, 2027, Decimal(1), Decimal(0)) == 1
+    assert window_scale(windows, kind, 2027, Decimal(0), six) == 1
+
+
+def test_the_ratei_beyond_the_window_weigh_the_run_s_hours() -> None:
+    """Six ratei weighing 3, a seventh at half time: 3.5 over 7 x 0.5."""
+    windows = (_weighted(Decimal(3)),)
+    kind = ExtraMonthKind.FOURTEENTH
+
+    scale = window_scale(windows, kind, 2027, Decimal("0.5"), Decimal(7))
+    assert scale == Decimal("3.5") / (Decimal(7) * Decimal("0.5"))
+    assert window_scale(windows, kind, 2027, Decimal(1), Decimal(5)) == Decimal("0.6")
 
 
 def test_the_prior_weight_comes_from_the_opening_state() -> None:

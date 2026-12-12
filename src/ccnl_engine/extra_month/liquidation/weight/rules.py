@@ -102,12 +102,19 @@ def weighted_settlements(
     ratio = _ONE if hours is None or full is None else hours.value / full.value
     pattern = request.work_pattern
 
+    def idle(accrual: ExtraMonthAccrual) -> frozenset[date]:
+        window = accrual.window
+        if pattern is None:
+            return frozenset()
+        return pattern.idle_days(window.start, window.end)
+
     def scaled(accrual: ExtraMonthAccrual) -> ExtraMonthAccrual:
         state = request.opening_state
         prior = prior_weight(state, accrual.kind, accrual.window.end.year)
         if prior is None:
             return with_leave_share(accrual, days(accrual.kind), leave, pattern)
-        scale = hours_scale(accrual, days(accrual.kind), prior, ratio, (leave, pattern))
+        own = days(accrual.kind) | idle(accrual)
+        scale = hours_scale(accrual, own, prior, ratio, (leave, pattern))
         return replace(accrual, scale=scale)
 
     return tuple(scaled(accrual) for accrual in accruals)
