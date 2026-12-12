@@ -145,6 +145,12 @@ def list_levels(
                 t.name for t in tracks if level.code in t.destination_levels
             ),
             ladder=level.ladder,
+            named_tracks=tuple(
+                t.name
+                for t in tracks
+                if level.code in t.destination_levels
+                and getattr(t, "named_only", False)
+            ),
         )
         for level in levels
     )
