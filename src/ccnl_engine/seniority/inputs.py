@@ -277,6 +277,15 @@ class SeniorityFact:
             return None
         return max(0, self.career_months + self._aged(day) - self.months)
 
+    def part_month_on(self, day: date) -> bool:
+        """Return whether the service on ``day`` runs past its completed months.
+
+        Returns:
+            ``True`` unless ``day`` is the day a month of service completes
+            (the day of the month of ``as_of``).
+        """
+        return day.day != self.as_of.day
+
     def _aged(self, day: date) -> int:
         elapsed = (day.year - self.as_of.year) * 12 + day.month - self.as_of.month
         if day.day < self.as_of.day:

@@ -5,8 +5,10 @@ band in working days counts the days the worker works: Monday to Friday
 on a five-day week, Monday to Saturday otherwise (the "giorni lavorativi"
 of the law, every day but Sunday), national holidays excluded.  The
 indemnity of a notice not given is the pay of the period it covers: a band
-in working days pays the calendar days of its period, a thirtieth of a
-month each; any other band its months and days.
+in working days pays its working days over the working days of a month, 26
+on a six-day week and 22 on a five-day one (maintainer decision of 12
+December 2026: the same act pays the same amount whatever the weekday it
+arrives on); any other band its months and days, a day a thirtieth.
 """
 
 from __future__ import annotations
@@ -34,6 +36,8 @@ __all__ = ["band_months", "period_of"]
 
 _DAY = timedelta(days=1)
 _MONTH_DAYS = Decimal(30)
+#: Working days of a month on a six-day and on a five-day week.
+_MONTH_WORKING_DAYS = {6: Decimal(26), 5: Decimal(22)}
 
 
 def period_of(
@@ -73,16 +77,18 @@ def period_of(
     return suspended(NoticePeriod(first, day, band), absences)
 
 
-def band_months(band: NoticeBand, period: NoticePeriod) -> Decimal:
+def band_months(band: NoticeBand, week_days: int | None) -> Decimal:
     """Return the monthly pays a notice of ``band`` not given is worth.
 
     Returns:
-        ``indemnity_months`` when the band states it; the calendar days of
-        ``period`` over thirty for a band in working days; the months and
-        days of the band, a day a thirtieth, otherwise.
+        ``indemnity_months`` when the band states it; for a band in working
+        days, its days over the working days of a month of the week (22 on
+        a five-day week, else 26); the months and days of the band, a day a
+        thirtieth, otherwise.
     """
     if band.indemnity_months is not None:
         return band.indemnity_months
     if band.working_days:
-        return Decimal(period.counted) / _MONTH_DAYS
+        month = _MONTH_WORKING_DAYS[5 if week_days == 5 else 6]
+        return Decimal(band.days) / month
     return Decimal(band.months) + Decimal(band.days) / _MONTH_DAYS

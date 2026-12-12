@@ -184,7 +184,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/assicurazioni-ania",
       "ruleset_version": "2026.2",
-      "source_hash": "760acd9101c2837d4efb4591e7b41a8d2424fcf7cb13f5055dfdeeceb2ea812c",
+      "source_hash": "31f7f08d4567c57e078fd715adc9066fbfaecb712233ba581fc32a79dc9c5188",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/assicurazioni-ania.json.gz"
@@ -320,7 +320,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/bcc-credito-cooperativo",
       "ruleset_version": "2026.2",
-      "source_hash": "4987a306c89d35abda8d26772659ce33a1c225889108d60cb9c73031ae3edfed",
+      "source_hash": "634a1eae2bf168667c227680ae7727625ff5fe58d68024a514a8d92e54cdc000",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/bcc-credito-cooperativo.json.gz"
@@ -677,7 +677,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/dirigenza-sanitaria-area-sanita-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "6a98b48a75073ea0ba230e5fa0548c09dca1fe67d7d702dc79625e84ad6b8404",
+      "source_hash": "5f2a0114a9d251d5ca9fecd8f07b050ada1b7859da412e98ea29067647dc55f9",
       "source_type": "institutional_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/dirigenza-sanitaria-area-sanita-aran.json.gz"
@@ -694,7 +694,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/dirigenza-sanitaria-medico-veterinaria-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "2345d89e4f51ad04b1607c44f530b1b826ccc3d885ac665baf4ddcfafe85fef8",
+      "source_hash": "00015cb1fb6c2bf3723704c727f536dee0f825622c5a484388a839835428ddc3",
       "source_type": "institutional_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/dirigenza-sanitaria-medico-veterinaria-aran.json.gz"

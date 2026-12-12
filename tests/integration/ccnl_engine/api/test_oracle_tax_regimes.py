@@ -118,17 +118,17 @@ def test_addizionali_emilia_romagna_modena() -> None:
 def test_pdr_productivity_bonus_separate_from_ordinary_irpef() -> None:
     """PdR bonus uses substitute-tax regime; net differs from ordinary-IRPEF path.
 
-    The PdR of 1,000 pays INPS but stays out of the IRPEF base: the month
-    taxable is 2,158.26 - 299.69 (9.19% + 0.30% of the 3,158 of base, the
-    3,158.26 to the whole euro, each rounded) = 1,858.57, taxed 23% = 427.47
-    under art. 23 c. 2 lett. a) DPR 600/1973.  No opening state, so the year
-    projects 12 more slots at 2,158.26 less 9.49% INPS: 1,858.57 +
-    25,899.12 - 2,457.83 = 25,299.86.  Art. 13:
-    1,910 + 1,190 * 0.2077 + 65 = 2,222.16, times 31/365 = 188.73;
-    ulteriore detrazione 1,000 * 31/365 = 84.93; IRPEF 427.47 - 188.73 -
-    84.93 = 153.81.  Substitute tax 1% of 1,000 = 10.00 (L. 199/2025 art.
-    1 c. 9, the 2026 rate of the bundle's PdR rule).  Net 3,158.26 -
-    299.69 - 153.81 - 10.00 = 2,694.76.
+    The PdR of 1,000 pays INPS but stays out of the IRPEF base, its own
+    94.90 of INPS with it (AdE circ. 28/E/2016 par. 1.4): the month
+    taxable is 2,158.26 - (299.69 - 94.90) = 1,953.47, the 299.69 being
+    9.19% + 0.30% of the 3,158 of base, taxed 23% = 449.30 under art. 23
+    c. 2 lett. a) DPR 600/1973.  No opening state, so the year projects 12
+    more slots at 2,158.26 less 9.49% INPS: 1,953.47 + 25,899.12 -
+    2,457.83 = 25,394.76.  Art. 13: 1,910 + 1,190 * 0.2004 = 2,148.48, plus
+    65 = 2,213.48, times 31/365 = 187.99; ulteriore detrazione 1,000 *
+    31/365 = 84.93; IRPEF 449.30 - 187.99 - 84.93 = 176.38.  Substitute
+    tax 1% of the 905.10 net of INPS = 9.05 (L. 199/2025 art. 1 c. 9).
+    Net 3,158.26 - 299.69 - 176.38 - 9.05 = 2,673.14.
     """
     result_pdr = engine.calculate_period(
         PeriodInput(
@@ -174,7 +174,7 @@ def test_pdr_productivity_bonus_separate_from_ordinary_irpef() -> None:
         )
     )
     assert result_pdr.period_gross == Decimal("3158.26")
-    assert result_pdr.period_net == Decimal("2694.76")
+    assert result_pdr.period_net == Decimal("2673.14")
     assert result_pdr.period_net > result_ordinary.period_net
 
 

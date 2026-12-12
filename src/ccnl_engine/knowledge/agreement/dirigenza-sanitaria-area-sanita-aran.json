@@ -586,7 +586,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
     "verification_status": "unverified",
-    "source_hash": "6a98b48a75073ea0ba230e5fa0548c09dca1fe67d7d702dc79625e84ad6b8404",
+    "source_hash": "5f2a0114a9d251d5ca9fecd8f07b050ada1b7859da412e98ea29067647dc55f9",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -1130,7 +1130,8 @@
           ],
           "up_to_months": 29,
           "months": 8,
-          "indemnity_months": "8"
+          "indemnity_months": "8",
+          "completed_months": true
         },
         {
           "levels": [
@@ -1142,7 +1143,8 @@
           "up_to_months": 41,
           "months": 8,
           "days": 15,
-          "indemnity_months": "8.5"
+          "indemnity_months": "8.5",
+          "completed_months": true
         },
         {
           "levels": [
@@ -1154,7 +1156,8 @@
           "up_to_months": 53,
           "months": 8,
           "days": 30,
-          "indemnity_months": "9"
+          "indemnity_months": "9",
+          "completed_months": true
         },
         {
           "levels": [
@@ -1166,7 +1169,8 @@
           "up_to_months": 65,
           "months": 8,
           "days": 45,
-          "indemnity_months": "9.5"
+          "indemnity_months": "9.5",
+          "completed_months": true
         },
         {
           "levels": [
@@ -1178,7 +1182,8 @@
           "up_to_months": 77,
           "months": 8,
           "days": 60,
-          "indemnity_months": "10"
+          "indemnity_months": "10",
+          "completed_months": true
         },
         {
           "levels": [
@@ -1190,7 +1195,8 @@
           "up_to_months": 89,
           "months": 8,
           "days": 75,
-          "indemnity_months": "10.5"
+          "indemnity_months": "10.5",
+          "completed_months": true
         },
         {
           "levels": [
@@ -1202,7 +1208,8 @@
           "up_to_months": 101,
           "months": 8,
           "days": 90,
-          "indemnity_months": "11"
+          "indemnity_months": "11",
+          "completed_months": true
         },
         {
           "levels": [
@@ -1214,7 +1221,8 @@
           "up_to_months": 113,
           "months": 8,
           "days": 105,
-          "indemnity_months": "11.5"
+          "indemnity_months": "11.5",
+          "completed_months": true
         },
         {
           "levels": [

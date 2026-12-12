@@ -49,14 +49,41 @@ _NO_PDR = _PdrSplit(eligible=_D(0), excess=_D(0), substitute_tax=_D(0))
 
 
 def test_the_pdr_beyond_the_cap_left_is_its_excess() -> None:
-    """1,000 of a 3,000 cap already used: 2,500 of PdR leaves 500 beyond it."""
+    """1,000 of a 3,000 cap used: 2,500 of PdR, 229.75 INPS, 270.25 beyond it."""
     opening = SimpleNamespace(
         fringe=SimpleNamespace(pdr=_D(1000)), earnings=SimpleNamespace(taxable=_D(0))
     )
 
-    split = pdr_split(_inp(event_substitute_base=_D(2500), opening=opening))
+    split = pdr_split(_inp(event_substitute_base=_D(2500), opening=opening), _RATE)
 
-    assert split == _PdrSplit(eligible=_D(2000), excess=_D(500), substitute_tax=_D(100))
+    assert split == _PdrSplit(
+        eligible=_D(2000),
+        excess=_D("270.25"),
+        substitute_tax=_D(100),
+        inps=_D("229.75"),
+    )
+    assert split.net == _D("2270.25")
+
+
+def test_the_pdr_within_the_cap_is_taxed_net_of_its_inps() -> None:
+    """AdE circ. 28/E/2016 par. 1.4: 1,000 at 9.757% leaves 902.43 to the rate."""
+    split = pdr_split(_inp(event_substitute_base=_D(1000)), _D("0.09757"))
+
+    assert split == _PdrSplit(
+        eligible=_D("902.43"),
+        excess=_D(0),
+        substitute_tax=_D("45.12"),
+        inps=_D("97.57"),
+    )
+
+
+def test_the_inps_of_the_pdr_is_no_deduction_of_the_ordinary_taxable() -> None:
+    """The run: 2,000 gross with 1,000 of PdR and 275.70 INPS keeps 1,816.20."""
+    inp = _inp(event_substitute_base=_D(1000))
+    with_pdr = taxable_income(inp, _D("275.70"), _RATE, pdr_split(inp, _RATE))
+    plain = taxable_income(_inp(), _D("183.80"), _RATE, _NO_PDR)
+
+    assert with_pdr.period == plain.period == _D("1816.20")
 
 
 def test_the_excess_pdr_joins_the_irpef_base_and_the_run() -> None:
@@ -96,14 +123,14 @@ def test_a_pension_fund_changes_the_run_and_the_projection(
     ("separate_base", "excess", "expected"),
     [
         (_D(1000), _D(0), _D("908.10")),
-        (_D(600), _D(400), _D("908.10")),
+        (_D(600), _D("363.24"), _D("908.10")),
         (_D(5000), _D(0), _D("1816.20")),
     ],
 )
 def test_lett_b_withholds_the_premiums_net_of_the_inps_of_the_run(
     separate_base: Decimal, excess: Decimal, expected: Decimal
 ) -> None:
-    """Premiums and the PdR excess, less INPS at the run rate, capped by the run."""
+    """Premiums less INPS at the run rate, plus the net PdR excess, capped."""
     pdr = _PdrSplit(eligible=_D(0), excess=excess, substitute_tax=_D(0))
 
     taxable = taxable_income(
@@ -115,9 +142,10 @@ def test_lett_b_withholds_the_premiums_net_of_the_inps_of_the_run(
 
 def test_the_inps_of_the_pay_taxed_apart_is_no_ordinary_deduction() -> None:
     """Art. 19 c. 2 TUIR: 1000 taxed apart at 9.49% gives 94.90 back."""
-    plain = taxable_income(_inp(), _D("189.80"), _D("0.0949"), pdr_split(_inp()))
+    rate = _D("0.0949")
+    plain = taxable_income(_inp(), _D("189.80"), rate, pdr_split(_inp(), rate))
     inp = _inp(event_apart_inps_base=_D(1000))
-    apart = taxable_income(inp, _D("284.70"), _D("0.0949"), pdr_split(inp))
+    apart = taxable_income(inp, _D("284.70"), rate, pdr_split(inp, rate))
 
     assert (apart.period, apart.apart_inps) == (plain.period, _D("94.90"))
 

@@ -76,7 +76,7 @@ def _decisions(
         for d in (
             None if irpef.family is None else irpef.family.decision(),
             pdr_decision(
-                inp.event_substitute_base,
+                pdr.net,
                 pdr.eligible,
                 pdr.substitute_tax,
                 inp.pdr_rules,
@@ -174,7 +174,7 @@ def _compute_amounts(
     if not inp.withholding_agent:
         untaxed, no_tax = untaxed_amounts(inp, breakdown, employee_rate, tfr, pension)
         return replace(untaxed, assistance=assistance), breakdown, no_tax, None
-    pdr = pdr_split(inp)
+    pdr = pdr_split(inp, employee_rate)
     taxable = taxable_income(inp, breakdown.employee, employee_rate, pdr, pension)
     irpef = withhold_irpef(inp, taxable)
     tax_comp = irpef.tax.computation
