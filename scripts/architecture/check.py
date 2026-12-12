@@ -16,6 +16,10 @@ Two gates over ``src/ccnl_engine``:
   are listed in ``baseline.json`` with their length; a listed module that
   grows, a new module over the limit and a listed module that is gone or
   fits fail.
+- Name gate: a module is named by its technical role (``ROLES``), or at
+  the package root by a root module (``ROOT_MODULES``).  The modules named
+  otherwise are listed in ``names.json``; a new one fails, and so does a
+  listed one that is gone or now named by a role.
 
 The script uses the standard library only, so CI can run it without
 installing the project.
@@ -25,8 +29,9 @@ Usage::
     python scripts/architecture/check.py
     python scripts/architecture/check.py --update-baseline
 
-``--update-baseline`` rewrites the baseline from the tree, to record a
-module that shrank; it refuses a module that grew or is new.
+``--update-baseline`` rewrites both baselines from the tree, to record a
+module that shrank or was renamed; it refuses a module that grew, a new
+oversize module and a new module not named by a role.
 
 Exit codes:
     0   All checks pass.
@@ -51,10 +56,31 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "src" / "ccnl_engine"
 CONTRACT = ROOT / "docs" / "engine" / "architecture-contract.md"
 BASELINE = Path(__file__).resolve().with_name("baseline.json")
+NAMES = Path(__file__).resolve().with_name("names.json")
 
 PACKAGE = "ccnl_engine"
 MAX_LINES = 300
 TIERS = ("norms", "computation", "orchestration")
+#: The technical roles of docs/engine/architecture.md, "Layer" table.
+ROLES = frozenset({
+    "services",
+    "handlers",
+    "ports",
+    "repositories",
+    "loaders",
+    "serializers",
+    "models",
+    "types",
+    "inputs",
+    "requests",
+    "results",
+    "policies",
+    "rules",
+    "validators",
+    "facade",
+})
+#: The modules of the package root besides the roles.
+ROOT_MODULES = frozenset({"api", "events", "errors", "version"})
 _SECTION = "## Dependency tiers"
 _CODE = re.compile(r"`([^`]+)`")
 
@@ -310,6 +336,70 @@ def update_baseline(source: Path, path: Path) -> list[str]:
     return errors
 
 
+def misnamed(source: Path) -> list[str]:
+    """Return the modules of ``source`` not named by a role.
+
+    Returns:
+        Paths relative to the repository root, sorted; package
+        ``__init__.py`` files are not checked.
+    """
+    found: list[str] = []
+    for path in sorted(source.rglob("*.py")):
+        if path.name == "__init__.py":
+            continue
+        root = len(path.relative_to(source).parts) == 1
+        allowed = ROLES | ROOT_MODULES if root else ROLES
+        if path.stem not in allowed:
+            found.append(path.relative_to(source.parents[1]).as_posix())
+    return found
+
+
+def check_names(source: Path, listed: list[str]) -> list[str]:
+    """Return every module of ``source`` that breaks the name ratchet.
+
+    Returns:
+        One message per module not named by a role and not listed, and per
+        listed module that is gone or now named by a role.
+    """
+    current = set(misnamed(source))
+    return [
+        f"{module}: not named by a technical role ({', '.join(sorted(ROLES))})"
+        for module in sorted(current - set(listed))
+    ] + [
+        f"{module}: listed in names.json but gone or named by a role"
+        for module in sorted(set(listed) - current)
+    ]
+
+
+def load_names(path: Path) -> list[str]:
+    """Read the name baseline.
+
+    Returns:
+        The modules allowed a name that is not a role.
+    """
+    data: list[str] = json.loads(path.read_text(encoding="utf-8"))
+    return data
+
+
+def update_names(source: Path, path: Path) -> list[str]:
+    """Rewrite the name baseline from ``source`` unless a module is new.
+
+    Returns:
+        The new modules not named by a role; the baseline is left untouched
+        when there is any.
+    """
+    current = misnamed(source)
+    listed = set(load_names(path))
+    errors = [
+        f"{module}: not named by a technical role"
+        for module in current
+        if module not in listed
+    ]
+    if not errors:
+        path.write_text(json.dumps(current, indent=2) + "\n", encoding="utf-8")
+    return errors
+
+
 def main(argv: list[str] | None = None) -> int:
     """Run both gates, or rewrite the baseline.
 
@@ -320,15 +410,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--update-baseline", action="store_true")
     args = parser.parse_args(argv)
     if args.update_baseline:
-        errors = update_baseline(SOURCE, BASELINE)
+        errors = update_baseline(SOURCE, BASELINE) + update_names(SOURCE, NAMES)
     else:
         errors = check_imports(SOURCE, CONTRACT.read_text(encoding="utf-8"))
         errors += check_sizes(SOURCE, load_baseline(BASELINE))
+        errors += check_names(SOURCE, load_names(NAMES))
     for error in errors:
         print(error)
     if errors:
         return 1
-    print("Architecture check passed: dependency tiers and module sizes.")
+    print("Architecture check passed: dependency tiers, module sizes and names.")
     return 0
 
 

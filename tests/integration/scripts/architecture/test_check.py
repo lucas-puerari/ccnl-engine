@@ -11,13 +11,18 @@ from scripts.architecture.check import (
     BASELINE,
     CONTRACT,
     MAX_LINES,
+    NAMES,
     SOURCE,
     check_imports,
+    check_names,
     check_sizes,
     load_baseline,
+    load_names,
     main,
+    misnamed,
     read_contract,
     update_baseline,
+    update_names,
 )
 
 if TYPE_CHECKING:
@@ -244,7 +249,63 @@ def test_main_reports_the_errors_of_the_update(
     source = _tree(tmp_path, {"run/models.py": _lines(MAX_LINES + 1)})
     baseline = tmp_path / "baseline.json"
     baseline.write_text("{}", encoding="utf-8")
+    names = tmp_path / "names.json"
+    names.write_text("[]", encoding="utf-8")
     monkeypatch.setattr("scripts.architecture.check.SOURCE", source)
     monkeypatch.setattr("scripts.architecture.check.BASELINE", baseline)
+    monkeypatch.setattr("scripts.architecture.check.NAMES", names)
     assert main(["--update-baseline"]) == 1
     assert "over the limit" in capsys.readouterr().out
+
+
+def test_a_module_is_named_by_its_role(tmp_path: Path) -> None:
+    """Roles anywhere, root modules at the root only, packages unchecked."""
+    source = _tree(
+        tmp_path,
+        {
+            "run/models.py": "",
+            "run/__init__.py": "",
+            "run/helpers.py": "",
+            "run/api.py": "",
+            "api.py": "",
+            "events.py": "",
+        },
+    )
+    assert misnamed(source) == [
+        "src/ccnl_engine/run/api.py",
+        "src/ccnl_engine/run/helpers.py",
+    ]
+
+
+def test_a_new_misnamed_module_fails_and_a_listed_one_must_stay(
+    tmp_path: Path,
+) -> None:
+    """A new name fails; a listed module renamed to a role must leave the list."""
+    module = "src/ccnl_engine/run/helpers.py"
+    source = _tree(tmp_path, {"run/helpers.py": ""})
+    assert check_names(source, [module]) == []
+    (message,) = check_names(source, [])
+    assert message.startswith(f"{module}: not named by a technical role")
+    (source / "run" / "helpers.py").rename(source / "run" / "rules.py")
+    assert check_names(source, [module]) == [
+        f"{module}: listed in names.json but gone or named by a role"
+    ]
+
+
+def test_update_names_records_a_rename_and_refuses_a_new_name(tmp_path: Path) -> None:
+    """The update refuses a new name and drops a renamed module."""
+    source = _tree(tmp_path, {"run/helpers.py": "", "run/extra.py": ""})
+    names = tmp_path / "names.json"
+    names.write_text(json.dumps(["src/ccnl_engine/run/helpers.py"]), encoding="utf-8")
+    assert update_names(source, names) == [
+        "src/ccnl_engine/run/extra.py: not named by a technical role"
+    ]
+    (source / "run" / "extra.py").unlink()
+    (source / "run" / "helpers.py").rename(source / "run" / "rules.py")
+    assert update_names(source, names) == []
+    assert load_names(names) == []
+
+
+def test_the_name_baseline_matches_the_tree() -> None:
+    """The listed modules are exactly those of the tree not named by a role."""
+    assert load_names(NAMES) == misnamed(SOURCE)

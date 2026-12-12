@@ -186,7 +186,10 @@ class TestSecondPdRPartialPlafond:
     """second PdR with partially consumed plafond."""
 
     def test_first_pdr_fully_eligible(self) -> None:
-        """First 3,000 EUR PdR is fully eligible: sub_tax = 30.00."""
+        """First 3,000 EUR PdR, 284.70 INPS at 9.49%: 2,715.30 eligible, 27.15 tax.
+
+        AdE circ. 28/E/2016 par. 1.4: the PdR is taken net of its INPS.
+        """
         bonus = BonusEvent(
             event_date=date(_YEAR, 1, 15),
             amount=Decimal("3000.00"),
@@ -198,11 +201,11 @@ class TestSecondPdRPartialPlafond:
             resolver=bundled_policies(),
         )
         sub_tax = _sum_account(result, AccountKind.SUBSTITUTE_TAX)
-        assert sub_tax == Decimal("30.00")
-        assert result.closing_state.cash.fringe.pdr == Decimal("3000.00")
+        assert sub_tax == Decimal("27.15")
+        assert result.closing_state.cash.fringe.pdr == Decimal("2715.30")
 
     def test_second_pdr_only_headroom_eligible(self) -> None:
-        """Second 3,000 EUR PdR: only 2,000 EUR headroom left, sub_tax = 20.00."""
+        """Second 3,000 EUR PdR: 2,284.70 of headroom left, sub_tax = 22.85."""
         bonus1 = BonusEvent(
             event_date=date(_YEAR, 1, 15),
             amount=Decimal("3000.00"),
@@ -225,9 +228,9 @@ class TestSecondPdRPartialPlafond:
             resolver=bundled_policies(),
         )
         sub_tax = _sum_account(r2, AccountKind.SUBSTITUTE_TAX)
-        assert sub_tax == Decimal("20.00"), (
-            f"Expected 20.00 (2,000 EUR * 1%); got {sub_tax}. "
-            "Only 2,000 EUR headroom remains after first period."
+        assert sub_tax == Decimal("22.85"), (
+            f"Expected 22.85 (2,284.70 EUR * 1%); got {sub_tax}. "
+            "Only 2,284.70 EUR headroom remains after the first period."
         )
         assert r2.closing_state.cash.fringe.pdr == Decimal("5000.00")
 
@@ -374,10 +377,11 @@ class TestPdREligibilityFailClosed:
 
 
 def test_pdr_bonus_substitute_tax() -> None:
-    """A 1,000 EUR PdR bonus must post SUBSTITUTE_TAX = 10.00.
+    """A 1,000 EUR PdR bonus must post SUBSTITUTE_TAX = 9.05.
 
     Source: L. 199/2025 art. 1 co. 9 — tassazione sostitutiva 1% on PdR up
-    to 5,000 EUR.  Expected: SUBSTITUTE_TAX = Decimal("10.00").
+    to 5,000 EUR, on the 905.10 left after 9.49% of employee INPS (AdE circ.
+    28/E/2016 par. 1.4).
     """
     bonus = BonusEvent(
         event_date=date(_YEAR, 1, 15),
@@ -394,7 +398,7 @@ def test_pdr_bonus_substitute_tax() -> None:
     )
 
     sub_tax = account_total(result, AccountKind.SUBSTITUTE_TAX)
-    assert sub_tax == Decimal("10.00"), (
-        f"SUBSTITUTE_TAX for a 1,000 EUR PdR bonus must be 10.00 (1% flat); "
+    assert sub_tax == Decimal("9.05"), (
+        f"SUBSTITUTE_TAX for a 1,000 EUR PdR bonus must be 9.05 (1% of 905.10); "
         f"got {sub_tax}.  BonusEvent currently has no PdR classification."
     )
