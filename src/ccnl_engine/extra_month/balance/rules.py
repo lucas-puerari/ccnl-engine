@@ -16,7 +16,10 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.extra_month.balance.models import prior_weight
+
 if TYPE_CHECKING:
+    from ccnl_engine.balance.models import PeriodState
     from ccnl_engine.extra_month.balance.models import ExtraMonthWindow
     from ccnl_engine.extra_month.models import ExtraMonthAccrual
 
@@ -100,21 +103,22 @@ def with_window_balance(
 def with_weighted_balance(
     accrual: ExtraMonthAccrual,
     windows: tuple[ExtraMonthWindow, ...],
-    *,
-    weighted: bool,
+    history: PeriodState | None,
 ) -> ExtraMonthAccrual:
     """Return :func:`with_window_balance` of ``accrual``, its scale reconciled.
 
     Args:
         accrual: The ratei counted, scaled to their hours.
         windows: The windows of the state the run opens with.
-        weighted: Whether the scale holds the weight the state records,
-            a weight of the reconciled ratei (:func:`reconciled_scale`).
+        history: The state whose recorded weight the scale holds, a weight
+            of the reconciled ratei (:func:`reconciled_scale`); ``None``, or
+            no weight of the window in it, leaves the scale as it is.
 
     Returns:
         The ratei left to pay, at their hours.
     """
-    if weighted:
+    year = accrual.window.end.year
+    if prior_weight(history, accrual.kind, year) is not None:
         scale = reconciled_scale(accrual.scale, accrual, windows)
         accrual = replace(accrual, scale=scale)
     return with_window_balance(accrual, windows)

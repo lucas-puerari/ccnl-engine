@@ -6,6 +6,8 @@ from dataclasses import replace
 from datetime import date, timedelta
 from decimal import Decimal
 
+from ccnl_engine.balance.competence.models import EmploymentAccrualState
+from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.extra_month.balance.models import ExtraMonthWindow
 from ccnl_engine.extra_month.balance.rules import (
@@ -81,12 +83,17 @@ def test_a_weighted_scale_is_brought_to_the_reconciled_ratei() -> None:
 
 
 def test_the_balance_reconciles_only_a_weighted_scale() -> None:
-    """Weighted: 11 ratei at one; else the scale stays; less those paid."""
+    """A state with the window's weight: 11 ratei at one; else the scale stays."""
     scale = Decimal(11) / Decimal(12)
     accrual = replace(_accrual(), scale=scale)
-    window = (_window(liquidated=Decimal(2)),)
+    window = (_window(liquidated=Decimal(2), weighted=Decimal(8)),)
+    zero = PeriodState.zero()
+    history = PeriodState(
+        accrual=EmploymentAccrualState(extra_month_windows=window), cash=zero.cash
+    )
 
-    weighted = with_weighted_balance(accrual, window, weighted=True)
+    weighted = with_weighted_balance(accrual, window, history)
     assert (weighted.accrued, weighted.scale) == (Decimal(9), Decimal(1))
-    plain = with_weighted_balance(accrual, window, weighted=False)
-    assert (plain.accrued, plain.scale) == (Decimal(9), scale)
+    for unweighted in (None, zero):
+        plain = with_weighted_balance(accrual, window, unweighted)
+        assert (plain.accrued, plain.scale) == (Decimal(9), scale)

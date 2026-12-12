@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.calendar.schedule.models import PayrollSchedule
 from ccnl_engine.employment.change.services import month_segments
 from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.extra_month.balance.models import prior_weight, window_days
+from ccnl_engine.extra_month.balance.models import window_days
 from ccnl_engine.extra_month.balance.rules import with_weighted_balance
 from ccnl_engine.extra_month.days import PlanAccrualDays
 from ccnl_engine.extra_month.leave_share import (
@@ -237,9 +237,7 @@ def run_request(
     windows = state.accrual.extra_month_windows
 
     def balanced(accrual: ExtraMonthAccrual) -> ExtraMonthAccrual:
-        year = accrual.window.end.year
-        weighted = prior_weight(ratei.history, accrual.kind, year) is not None
-        return with_weighted_balance(accrual, windows, weighted=weighted)
+        return with_weighted_balance(accrual, windows, ratei.history)
 
     settlements = tuple(
         balanced(ratei.settlement(s)) for s in year_plan.settlements.get(run.run_id, ())

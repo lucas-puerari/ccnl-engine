@@ -80,7 +80,7 @@ def test_the_imported_ratei_are_paid_once(
     plan = year(
         commercio_l4(),
         opening_state=_imported(matured, weighted),  # type: ignore[arg-type]
-        **({"periods": periods} if periods else {}),
+        periods=periods,
     )
     paths = four_paths(plan, "2026-06-fourteenth")
 
