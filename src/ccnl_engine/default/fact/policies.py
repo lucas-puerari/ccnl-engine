@@ -228,6 +228,16 @@ FACT_DEFAULTS: Mapping[str, FieldDefault] = {
         "unknown TFR accrued by the imported runs: a termination whose TFR the "
         "engine computes has a missing_fact tfr_quotas blocker",
     ),
+    "ImportedRatei.liquidated": absence_is_fact(
+        "none of the imported ratei was paid by the previous provider"
+    ),
+    "ImportedRatei.weighted": requires_fact(
+        "base_salary",
+        "opening_balances.extra_month_windows.weighted",
+        FactEnforcement.PENDING,
+        "unknown hours of the imported ratei: they are paid at the hours of "
+        "the run that pays the extra month, without a blocker",
+    ),
     "TfrQuotaYtd.amount": absence_is_fact(
         "no TFR accrued with the employer in the competence year"
     ),
