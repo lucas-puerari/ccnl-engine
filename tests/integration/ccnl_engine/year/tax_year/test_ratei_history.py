@@ -159,3 +159,78 @@ def test_a_december_paid_in_january_counts_once() -> None:
         )
     )
     assert _fourteenth(tax).period_gross == _fourteenth(competence).period_gross
+
+
+def _signature(result: PeriodResult) -> tuple[object, ...]:
+    return (
+        result.period_gross,
+        sorted(
+            (d.capability, d.reason_code, d.status.value, str(dict(d.inputs)))
+            for d in result.decisions
+        ),
+        sorted((b.code.value, b.feature, b.detail) for b in result.blockers),
+    )
+
+
+@pytest.mark.parametrize(
+    ("suspends", "gross"),
+    [
+        (True, Decimal("1703.86")),
+        (False, Decimal("1858.75")),
+        (None, Decimal("1858.75")),
+    ],
+)
+def test_an_absence_of_a_december_paid_in_january_counts_on_every_path(
+    suspends: bool | None, gross: Decimal
+) -> None:
+    """December 2026 absent and paid on 13 January 2027.
+
+    The tax year 2027 runs it before the competence year 2027 its state
+    was prepared on: the absence it records counts as it does resuming
+    after it, and as in the competence year opened on 2026.  Eleven ratei
+    when it suspends, twelve when not, the missing fact when unstated.
+    """
+    absence = AbsenceEvent(
+        date(2026, 12, 1),
+        Decimal(140),
+        hourly_rate=Decimal(10),
+        end_date=date(2026, 12, 31),
+        suspends_accrual=suspends,
+    )
+    first = year(
+        _worker(40),
+        periods={12: replace(RESIDENT_ALGHERO, events=(absence,))},
+        payment_dates={"2026-12-regular": date(2027, 1, 13)},
+    )
+    plan = replace(
+        year(_worker(40)),
+        year=2027,
+        current_year=CurrentYearTaxFacts.employment_only(2027, HIRED),
+    )
+    tax_2026 = _ENGINE.calculate_tax_year(TaxYearPlan(2026, (first,)))
+    tax = _ENGINE.calculate_tax_year(
+        TaxYearPlan(
+            2027,
+            (first, plan),
+            opening_state=_ENGINE.close_tax_year(tax_2026.closing_state),
+        )
+    )
+    december = next(
+        r
+        for r in tax.period_results
+        if r.run is not None and (r.run.year, r.run.month) == (2026, 12)
+    )
+    resumed = _ENGINE.calculate_tax_year(
+        TaxYearPlan(2027, (plan,), opening_state=december.closing_state)
+    )
+    competence = _ENGINE.calculate_competence_year(
+        replace(
+            plan,
+            opening_state=_ENGINE.calculate_competence_year(first).next_opening_state,
+        )
+    )
+
+    signature = _signature(_fourteenth(tax))
+    assert signature[0] == gross
+    assert _signature(_fourteenth(resumed)) == signature
+    assert _signature(_fourteenth(competence)) == signature
