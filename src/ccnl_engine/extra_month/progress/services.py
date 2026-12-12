@@ -18,8 +18,7 @@ import calendar
 from datetime import date
 from typing import TYPE_CHECKING
 
-from ccnl_engine.calendar.services import standard_calendar
-from ccnl_engine.extra_month.balance.services import month_window
+from ccnl_engine.extra_month.balance.services import calendar_extras, month_window
 from ccnl_engine.extra_month.progress.models import ExtraMonthProgress
 from ccnl_engine.run.models import RunKind
 
@@ -43,7 +42,6 @@ def run_extra_month_progress(ctx: RunContext) -> tuple[ExtraMonthProgress, ...]:
     run = request.run
     if run is None or run.run_kind not in _PAYING:
         return ()
-    ccnl = ctx.contract.ccnl
     year, month = run.year, run.month
     month_end = date(year, month, calendar.monthrange(year, month)[1])
     period = request.employment_period
@@ -53,9 +51,8 @@ def run_extra_month_progress(ctx: RunContext) -> tuple[ExtraMonthProgress, ...]:
         (w.kind, w.payment_year): w
         for w in request.opening_state.accrual.extra_month_windows
     }
-    standard = standard_calendar(ccnl, year, ctx.contract.tctx.competence)
     progress = []
-    for extra in standard.extra_months:
+    for extra in calendar_extras(ctx, year):
         window = month_window(ctx, extra, month_end, previous)
         progress.append(
             ExtraMonthProgress(
