@@ -155,11 +155,9 @@ def plan_year(
         )
         reject_facts_of_unpaid_runs(plan, schedule.runs, paid, ended_on)
         schedule = PayrollSchedule(schedule.year, paid)
-    stated, unstated = window_days(
-        ()
-        if plan.opening_state is None
-        else plan.opening_state.accrual.extra_month_windows
-    )
+    opening = plan.opening_state
+    windows = () if opening is None else opening.accrual.extra_month_windows
+    stated, unstated = window_days(windows)
     non_accruing = non_accruing_days(events) | stated
     unknown_days = unknown_accrual_days(events) | unstated
     kind_days = kind_non_accruing(parental, events)
@@ -228,6 +226,9 @@ def run_request(
         planned_payments=planned_payments,
     )
 
+    # Opened on a state: the weight of the ratei so far is in the run's state.
+    history = None if plan.opening_state is None else state
+
     def accrual(
         schedule: ExtraMonthSchedule, year: int, outside: frozenset[date]
     ) -> ExtraMonthAccrual:
@@ -246,7 +247,7 @@ def run_request(
             lambda outside: accrual(schedule, year, outside),
             plan.timeline,
             employment,
-            prior_weight(plan.opening_state, schedule.kind, year),
+            prior_weight(history, schedule.kind, year),
         )
         scaled_accrual = replace(accrual(schedule, year, frozenset()), scale=scale)
         return with_leave_share(
@@ -269,7 +270,7 @@ def run_request(
                 ),
             )
 
-        prior = prior_weight(plan.opening_state, s.kind, s.window.end.year)
+        prior = prior_weight(history, s.kind, s.window.end.year)
         scale = rateo_scale(counted, plan.timeline, employment, prior)
         return with_leave_share(
             replace(s, scale=scale),
