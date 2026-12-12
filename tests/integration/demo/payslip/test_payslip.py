@@ -241,3 +241,18 @@ def test_the_software_is_shown_but_not_sent(payslip: types.ModuleType) -> None:
     reading = _read(payslip, "zucchetti_commercio")
     assert reading["fields"]["software"] == "zucchetti"
     assert "software" not in payslip.payload(reading["fields"], _LISTS)
+
+
+def test_the_spacing_of_pdfjs_and_the_whole_catalog(payslip: types.ModuleType) -> None:
+    """pdf.js joins words with runs of spaces; the rarest shared word decides."""
+    from ccnl_engine import PayrollEngine  # noqa: PLC0415
+
+    catalog = [
+        {"id": c.ccnl_id, "name": c.name}
+        for c in PayrollEngine.bundled().list_contracts()
+    ]
+    text = (_FIXTURES / "teamsystem_federmeccanica.txt").read_text(encoding="utf-8")
+    reading = payslip.read_payslip(text.replace(" ", "  "), catalog)
+    assert reading["fields"]["ccnl"] == "metalmeccanico-federmeccanica"
+    assert reading["fields"]["seniority_months"] == "14"
+    assert {"name", "employer", "vat_number", "hire_date"} <= set(reading["discarded"])

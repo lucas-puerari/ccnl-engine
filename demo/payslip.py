@@ -285,7 +285,9 @@ def read_payslip(text: str, catalog: list[dict[str, str]]) -> dict[str, Any]:
         ``discarded`` (kinds of personal data dropped) and ``missing``.
     """
     reading = Reading()
-    lines = [line for line in text.splitlines() if line.strip()]
+    # pdf.js joins the words of a row with runs of spaces: one space each.
+    text = "\n".join(re.sub(r"[ \t]+", " ", line).strip() for line in text.splitlines())
+    lines = [line for line in text.splitlines() if line]
     low = _normal(text)
     competence = _competence(text)
     if competence is not None:
@@ -337,8 +339,20 @@ def read_payslip(text: str, catalog: list[dict[str, str]]) -> dict[str, Any]:
 
 
 def _ccnl(lines: list[str], catalog: list[dict[str, str]], reading: Reading) -> None:
-    """Find the CCNL named on the payslip among the bundled ones."""
+    """Find the CCNL named on the payslip among the bundled ones.
+
+    Each word the line shares with a CCNL counts by how rare it is in the
+    catalog, so "Federmeccanica" decides over "Metalmeccanico".
+    """
     words = re.compile(r"[a-z]{4,}")
+    names = {
+        entry["id"]: set(words.findall(_normal(entry["name"] + " " + entry["id"])))
+        for entry in catalog
+    }
+    frequency: dict[str, int] = {}
+    for tokens in names.values():
+        for token in tokens:
+            frequency[token] = frequency.get(token, 0) + 1
     for line in lines:
         low = _normal(line)
         if "ccnl" not in low and "contratto" not in low:
@@ -349,13 +363,12 @@ def _ccnl(lines: list[str], catalog: list[dict[str, str]], reading: Reading) -> 
             "collettivo",
             "nazionale",
         }
-        best, score = None, 0
-        for entry in catalog:
-            names = set(words.findall(_normal(entry["name"] + " " + entry["id"])))
-            common = len(stated & names)
-            if common > score:
-                best, score = entry["id"], common
-        if best is not None:
+        scores = {
+            ccnl: sum(1 / frequency[token] for token in stated & tokens)
+            for ccnl, tokens in names.items()
+        }
+        best = max(scores, key=scores.__getitem__, default=None)
+        if best is not None and scores[best] > 0:
             reading.found("ccnl", best, line)
             return
 
