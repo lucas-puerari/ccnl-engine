@@ -259,23 +259,32 @@ def window_scale(
     kind: ExtraMonthKind,
     payment_year: int,
     ratio: Decimal,
+    accrued: Decimal,
 ) -> Decimal:
     """Return the factor that pays the ratei of a window at their own hours.
+
+    An extra month paid before the ordinary run of its month closes the
+    window counts that month too: the ratei beyond the window's ``through``
+    weigh the run's own hours.
 
     Args:
         windows: The windows of the state the extra-month run opens with.
         kind: The extra month the run pays.
         payment_year: The year it is paid in.
         ratio: The part-time ratio of the run.
+        accrued: The ratei the run counts, before the ones already paid
+            are taken out.
 
     Returns:
-        The hours-weighted ratei over the ratei matured times ``ratio``;
-        ``1`` without the window, its weight, a matured rateo or hours.
+        The hours-weighted ratei of the window, plus those beyond it at
+        ``ratio``, over ``accrued`` times ``ratio``; ``1`` without the
+        window, its weight, a rateo or hours.
     """
     for w in windows:
         if (w.kind, w.payment_year) != (kind, payment_year):
             continue
-        if w.weighted is None or not w.matured or not ratio:
+        if w.weighted is None or not accrued or not ratio:
             break
-        return w.weighted / (w.matured * ratio)
+        beyond = max(accrued - w.matured, Decimal(0))
+        return (w.weighted + beyond * ratio) / (accrued * ratio)
     return Decimal(1)
