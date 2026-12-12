@@ -78,7 +78,12 @@ def test_the_energia_rules(hours: str, facts: dict[str, object], quotas: str) ->
 def test_a_fact_the_rules_read_must_be_stated(
     facts: dict[str, object], named: str
 ) -> None:
-    """Each fact a rule of the CCNL reads is required."""
+    """Each fact a rule of the CCNL reads is required.
+
+    The facts are copied: the parameters are shared by every run of the
+    test in one process, as the mutation campaign runs it.
+    """
+    facts = dict(facts)
     hours = facts.pop("hours", None)
     with pytest.raises(MissingRuleError, match=named) as raised:
         mission_quotas(_event(hours, **facts), _ENERGIA)  # type: ignore[arg-type]
