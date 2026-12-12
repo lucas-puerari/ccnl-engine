@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import TYPE_CHECKING
 
 from ccnl_engine.calendar.schedule.models import PayrollSchedule
@@ -201,6 +201,14 @@ def run_request(
     """
     extra_sched = year_plan.extra_months.get((run.run_kind, run.month))
     employment = plan.employment_for(run, payment.payment_date)
+    # A run of the year before paid late (December in January) records its
+    # absences in the state after the plan was prepared: they count too.
+    stated, unstated = window_days(state.accrual.extra_month_windows)
+    year_plan = replace(
+        year_plan,
+        non_accruing=year_plan.non_accruing | stated,
+        unknown_accrual=year_plan.unknown_accrual | unstated,
+    )
     period_input = PeriodInput(
         run=run,
         payment_date=payment.payment_date,
