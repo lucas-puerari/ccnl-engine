@@ -76,7 +76,9 @@ def _summary(result: PeriodResult) -> tuple[object, ...]:
         (d.capability, d.reason_code, d.status.value, str(d.amount))
         for d in result.decisions
     )
-    blockers = sorted((b.code.value, b.feature, b.detail) for b in result.blockers)
+    blockers = sorted(
+        (b.code.value, str(b.feature), str(b.detail)) for b in result.blockers
+    )
     return (
         result.period_gross,
         result.period_net,

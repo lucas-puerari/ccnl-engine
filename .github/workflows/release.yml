@@ -120,13 +120,15 @@ jobs:
           GATES: ${{ needs.gates.result }}
           MUTATION: ${{ needs.mutation.result }}
         run: >-
-          python scripts/distribution/dossier/generate.py
+          uv run python scripts/distribution/dossier/generate.py
           --gate "gates=$GATES" --gate "mutation=$MUTATION"
           --mutation mutants/mutation-score.json --out dossier/
 
       - name: Export the runtime dependencies (PEP 751)
         run: uv export --locked --format pylock.toml --no-dev --no-emit-project --output-file pylock.toml
 
+      # The diff of the knowledge data can exceed the 125,000 characters a
+      # release page holds: it is attached as a file, the page links it.
       - name: Generate rules diff since previous release
         id: diff
         run: |
@@ -135,18 +137,21 @@ jobs:
             echo "## Rules diff since $PREV" > rules_diff.md
             echo "" >> rules_diff.md
             uv run python scripts/knowledge/diff.py --since "$PREV" >> rules_diff.md
+            echo "The diff of the knowledge data since $PREV is attached as rules_diff.md." > release_body.md
           else
             echo "" > rules_diff.md
+            echo "" > release_body.md
           fi
 
       - name: Create Release
         uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3  # v3.0.4
         with:
           generate_release_notes: true
-          body_path: rules_diff.md
+          body_path: release_body.md
           files: |
             dist/*
             dossier/dossier.json
             dossier/dossier.md
             pylock.toml
+            rules_diff.md
           fail_on_unmatched_files: true
