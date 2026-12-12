@@ -84,21 +84,19 @@ def run_accrual(
     schedule = run_schedule(kind, run.month, max_fraction)
     windows = request.opening_state.accrual.extra_month_windows
     stated, unstated = window_days(windows)
-    accrual = with_window_balance(
-        ExtraMonthAccrual.of(
-            schedule,
-            run.year,
-            request.employment_period,
-            non_accruing_days=stated,
-            rule=worker_accrual_rule(ccnl, request.level_code, request.category),
-            unknown_days=unstated,
-            pattern=request.work_pattern,
-        ),
-        windows,
+    counted = ExtraMonthAccrual.of(
+        schedule,
+        run.year,
+        request.employment_period,
+        non_accruing_days=stated,
+        rule=worker_accrual_rule(ccnl, request.level_code, request.category),
+        unknown_days=unstated,
+        pattern=request.work_pattern,
     )
     hours, full = request.weekly_hours, request.full_time_weekly_hours
     ratio = Decimal(1) if hours is None or full is None else hours.value / full.value
-    return replace(accrual, scale=window_scale(windows, kind, run.year, ratio))
+    scale = window_scale(windows, kind, run.year, ratio, counted.accrued)
+    return replace(with_window_balance(counted, windows), scale=scale)
 
 
 def _reject_folded(
