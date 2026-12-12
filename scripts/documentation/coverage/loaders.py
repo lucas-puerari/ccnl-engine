@@ -78,16 +78,16 @@ _SCOPE_TITLE = {
 _STATUSES = ("verified", "derived", "assumed", "missing")
 
 _VERIFICATION_EMOJI = {
-    "Machine extracted": "🤖",
-    "AI verified": "🤖✓",
+    "Machine extracted": "⚙️",
+    "AI verified": "🤖",
     "Human verified": "🧑",
-    "Needs review": "🔍",
+    "Needs review": "🟡",
 }
 
 _READINESS_SYMBOL = {
     RulesetReadiness.EXPLORATORY: "🧪",
-    RulesetReadiness.REVIEWED: "👁",
-    RulesetReadiness.PRODUCTION: "🏭",
+    RulesetReadiness.REVIEWED: "🔍",
+    RulesetReadiness.PRODUCTION: "🏁",
 }
 
 
@@ -329,12 +329,12 @@ on unverified sources, or be well sourced and not cleared for production.
 | | Readiness and extraction |
 |---|---|
 | 🧪 | Exploratory — demo, research, prototyping only |
-| 👁 | Reviewed — key values checked by a recorded review; use with disclaimer |
-| 🏭 | Production — full review, verified reference case, owner role |
-| 🤖 | Machine extracted |
-| 🤖✓ | AI verified: no human review records the values it checked |
+| 🔍 | Reviewed — key values checked by a recorded review; use with disclaimer |
+| 🏁 | Production — full review, verified reference case, owner role |
+| ⚙️ | Machine extracted |
+| 🤖 | AI verified: no human review records the values it checked |
 | 🧑 | Human verified: a human review records the values it checked |
-| 🔍 | Needs review |
+| 🟡 | Needs review |
 
 ## Matrix
 """

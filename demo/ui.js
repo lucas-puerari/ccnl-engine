@@ -629,7 +629,7 @@ async function copySnippet() {
 // ── Boot ────────────────────────────────────────────────────────────────────
 
 // Same symbols as the documentation catalogue.
-const TIER_SYMBOL = { production: "🏭", reviewed: "👁", exploratory: "🧪" };
+const TIER_SYMBOL = { production: "🏁", reviewed: "🔍", exploratory: "🧪" };
 
 // Region of each comune in the year of the demo: the domicilio fiscale is
 // one place, so a comune proposes its region and a region drops a comune

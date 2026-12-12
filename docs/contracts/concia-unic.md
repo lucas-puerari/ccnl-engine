@@ -9,7 +9,7 @@
 | **Last renewal** | 2024-03-07 |
 | **Workers (est.)** | ~22.6k |
 | **Ruleset version** | `2026.1` |
-| **Readiness** | 👁 Reviewed |
+| **Readiness** | 🔍 Reviewed |
 
 [← Contracts index](index.md)
 
@@ -43,7 +43,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | **Extraction review** | 🟢 Verified | Whether a person checked the extracted file against its sources |
 | **Rule provenance** | 68 verified / 1 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
-| **Readiness** | 👁 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
+| **Readiness** | 🔍 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
 ## Freshness
 
