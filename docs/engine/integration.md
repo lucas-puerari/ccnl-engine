@@ -24,6 +24,13 @@ context, so the caller's `decimal.getcontext()` changes no cent. The knowledge b
 its manifest hash once per process, and kept in process-wide caches of
 frozen models that no call mutates.
 
+## Adding the facts of a payslip
+
+`plan.with_events(3, absence)` returns the plan with the absence added to
+March: the run keeps its facts, or the plan's `default_facts`, and adds
+the events. An entry of `periods` replaces the default facts for its run,
+so a change of residence or family is stated there.
+
 ## Annual payment order
 
 `CompetenceYearPlan` and `TaxYearPlan` require payment dates to close

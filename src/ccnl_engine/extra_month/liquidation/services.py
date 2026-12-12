@@ -30,8 +30,8 @@ from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.extra_month.balance.models import (
     absences_unknown,
     window_days,
-    with_window_balance,
 )
+from ccnl_engine.extra_month.balance.rules import with_weighted_balance
 from ccnl_engine.extra_month.leave_share import (
     leave_share,
     maternity_share,
@@ -126,9 +126,10 @@ def run_settlements(
     if run_id.month != ended_on.month or not _pays_month(request, run_id, regular):
         return ()
     paid = _paid_early(request, ended_on.month, accruals)
-    windows = request.opening_state.accrual.extra_month_windows
+    state = request.opening_state
+    windows = state.accrual.extra_month_windows
     return tuple(
-        with_window_balance(accrual, windows)
+        with_weighted_balance(accrual, windows, state)
         for accrual in accruals
         if accrual.kind not in paid
     )
