@@ -15,9 +15,19 @@ import pytest
 
 from ccnl_engine import PayrollEngine
 from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import Apprentice, EmploymentPeriod, Permanent
+from ccnl_engine.inputs import (
+    Apprentice,
+    EmploymentChange,
+    EmploymentPeriod,
+    Permanent,
+    WeeklyHours,
+)
 from ccnl_engine.period.context.request.month import services
-from tests.knowledge.ccnl_engine.builders_configuration import commercio_l4, period
+from tests.knowledge.ccnl_engine.builders_configuration import (
+    commercio_l4,
+    period,
+    year,
+)
 
 _ENGINE = PayrollEngine.bundled()
 _WORKER = replace(
@@ -78,3 +88,79 @@ def test_a_month_that_cannot_be_split_stays_apprentice(
 
     monkeypatch.setattr(services, "segment_shares", _no_quota)
     assert _gross(_ending(date(2026, 1, 14))) == Decimal("1522.17")
+
+
+def _january_with_hours(end: date, hours_from: date) -> Decimal:
+    """Compute January in the year plan, with 20 hours from ``hours_from``.
+
+    Returns:
+        The gross of January, the training over on ``end``.
+    """
+    employment = replace(
+        _WORKER,
+        contract_type=_ending(end),
+        weekly_hours=WeeklyHours(Decimal(40)),
+        full_time_weekly_hours=WeeklyHours(Decimal(40)),
+    )
+    plan = year(
+        employment,
+        changes=(EmploymentChange(hours_from, weekly_hours=WeeklyHours(Decimal(20))),),
+    )
+    first = _ENGINE.calculate_competence_year(plan).period_results[0]
+    return first.period_gross
+
+
+def _alone(contract: Apprentice | Permanent, hours: int) -> Decimal:
+    worker = replace(
+        _WORKER,
+        contract_type=contract,
+        weekly_hours=WeeklyHours(Decimal(hours)),
+        full_time_weekly_hours=WeeklyHours(Decimal(40)),
+    )
+    return _ENGINE.calculate_period(period(worker, 1)).period_gross
+
+
+@pytest.mark.parametrize(
+    ("end", "hours_from", "apprentice_full", "qualified_full", "qualified_half"),
+    [
+        # Training over on the 14th, 20 hours from the 15th: 12 payable days
+        # as a full-time apprentice, 15 qualified at half time.
+        (date(2026, 1, 14), date(2026, 1, 15), 12, 0, 15),
+        # Over on the 1st: one day as an apprentice, 13 qualified full time.
+        (date(2026, 1, 1), date(2026, 1, 15), 1, 11, 15),
+        # Hours first, training later: 1-9 apprentice full, 10-19 apprentice
+        # half, then qualified at half time.
+        (date(2026, 1, 19), date(2026, 1, 10), 8, 0, 11),
+    ],
+    ids=["14th-and-15th", "1st", "hours-before-the-end"],
+)
+def test_the_end_of_training_holds_when_the_hours_change(
+    end: date,
+    hours_from: date,
+    apprentice_full: int,
+    qualified_full: int,
+    qualified_half: int,
+) -> None:
+    """Each stretch at the contract and the hours of its first day."""
+    days = {
+        "apprentice_full": (_alone(_ending(date(2026, 12, 31)), 40), apprentice_full),
+        "apprentice_half": (
+            _alone(_ending(date(2026, 12, 31)), 20),
+            27 - apprentice_full - qualified_full - qualified_half,
+        ),
+        "qualified_full": (_alone(Permanent(), 40), qualified_full),
+        "qualified_half": (_alone(Permanent(), 20), qualified_half),
+    }
+    expected = sum((gross * count / 27 for gross, count in days.values()), Decimal(0))
+    assert abs(_january_with_hours(end, hours_from) - expected) <= Decimal("0.03")
+
+
+def test_a_training_over_on_the_last_day_keeps_the_hours_split_only() -> None:
+    """Over on 31 January: the whole month as an apprentice, by its hours."""
+    assert abs(
+        _january_with_hours(date(2026, 1, 31), date(2026, 1, 15))
+        - (
+            _alone(_ending(date(2026, 12, 31)), 40) * 12 / 27
+            + _alone(_ending(date(2026, 12, 31)), 20) * 15 / 27
+        )
+    ) <= Decimal("0.03")
