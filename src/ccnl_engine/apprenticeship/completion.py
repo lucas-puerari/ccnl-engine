@@ -173,8 +173,7 @@ def contribution_contract_of(ctx: RunContext) -> Permanent | FixedTerm | Apprent
         The apprentice of the twelve months after the training, recorded
         when the context was built, else the contract of the request.
     """
-    benefit = ctx.memo.get("contribution_apprentice")
-    return benefit if isinstance(benefit, Apprentice) else ctx.request.contract_type
+    return ctx.contribution_apprentice or ctx.request.contract_type
 
 
 def benefit_hire_issue(ctx: RunContext) -> CalculationIssue | None:
@@ -184,10 +183,7 @@ def benefit_hire_issue(ctx: RunContext) -> CalculationIssue | None:
         :data:`BENEFIT_HIRE_UNKNOWN` when the run keeps the apprentice rates
         and the apprentice does not state whether art. 47 c. 4 applies.
     """
-    benefit = ctx.memo.get("contribution_apprentice")
-    if (
-        isinstance(benefit, Apprentice)
-        and benefit.hired_on_unemployment_benefit is None
-    ):
+    benefit = ctx.contribution_apprentice
+    if benefit is not None and benefit.hired_on_unemployment_benefit is None:
         return BENEFIT_HIRE_UNKNOWN
     return None

@@ -11,6 +11,7 @@ from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
 from ccnl_engine.sickness.day.rules import SickDayKind
 from ccnl_engine.sickness.history import SicknessHistory
 from ccnl_engine.sickness.pay.handlers import episode_pay
+from ccnl_engine.types import present
 
 if TYPE_CHECKING:
     from datetime import date
@@ -29,8 +30,7 @@ def _owed(
     """
     history = SicknessHistory(terms.history.earlier(episode))
     prior_terms = replace(terms, history=history, counted=Decimal(0))
-    pay = episode_pay(episode, (episode.started_on, last), prior_terms)
-    assert pay is not None
+    pay = present(episode_pay(episode, (episode.started_on, last), prior_terms))
     return pay.carenza, pay.units_of(SickDayKind.CARENZA)
 
 

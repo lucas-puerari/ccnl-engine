@@ -55,6 +55,7 @@ from ccnl_engine.compensation.proration.hourly_rules import (
 from ccnl_engine.compensation.proration.rules import MonthProration
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
 from ccnl_engine.run.models import PayrollRun, RunKind
+from ccnl_engine.types import present
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
@@ -376,8 +377,7 @@ def _hourly_basis(
     ratio = hourly_ratio(request.weekly_hours, request.full_time_weekly_hours)
     divisor *= ratio
     hours, minimum = service_hours(request, spec if selected else None, name)
-    period = None if selected is None else selected.rate.period_at(day)
-    assert selected is None or period is not None
+    period = None if selected is None else present(selected.rate.period_at(day))
     provenance = (
         spec.provenance
         if period is None or period.provenance is None

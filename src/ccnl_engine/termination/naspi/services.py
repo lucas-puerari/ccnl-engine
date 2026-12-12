@@ -40,6 +40,7 @@ from ccnl_engine.termination.naspi.rules import (
     is_due,
     service_months,
 )
+from ccnl_engine.types import present
 
 if TYPE_CHECKING:
     from datetime import date
@@ -275,10 +276,9 @@ def naspi_rules(ctx: RunContext) -> tuple[tuple[str, RuleProvenance], ...]:
         day, with the multiplier of a collective dismissal without union
         agreement; empty when the year has none.
     """
-    period = ctx.request.employment_period
-    assert period is not None, "decided on an end"  # pragma: no mutate
-    assert period.ended_on is not None, "decided on a last day"  # pragma: no mutate
-    rules = load_naspi_dismissal_rules(period.ended_on.year)
+    period = present(ctx.request.employment_period)  # decided on an end
+    ended_on = present(period.ended_on)
+    rules = load_naspi_dismissal_rules(ended_on.year)
     if rules is None:
         return ()
     name = (

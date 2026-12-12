@@ -39,6 +39,7 @@ from ccnl_engine.termination.notice.worker import (
     in_probation,
     resignation_unworked_days,
 )
+from ccnl_engine.types import present
 
 if TYPE_CHECKING:
     from datetime import date
@@ -161,8 +162,7 @@ def _handle_notice_indemnity(
     Returns:
         The item, entry, base deltas, decision, issues and limitations.
     """
-    terms = ctx.notice
-    assert terms is not None, "built by the run"  # pragma: no mutate
+    terms = present(ctx.notice)  # built by the run
     ended = _check(event, terms, ctx)
     stated = _cause(terms)
     if isinstance(stated, EventEffect):
@@ -185,8 +185,7 @@ def _handle_notice_indemnity(
     if isinstance(found, EventEffect):
         return found
     band, months = found
-    rules = terms.rules
-    assert rules is not None, "a band comes from the CCNL notice"  # pragma: no mutate
+    rules = present(terms.rules)  # a band comes from the CCNL notice
     starts = band.starts or rules.starts
     period = period_of(
         band, event.received_on, starts, terms.week_days, terms.holidays, terms.absences

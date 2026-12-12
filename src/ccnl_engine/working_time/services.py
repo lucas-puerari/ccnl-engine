@@ -40,6 +40,7 @@ from ccnl_engine.event.facade import (
     ShiftWorkEvent,
 )
 from ccnl_engine.event.standard.handlers import _standard_event_gross
+from ccnl_engine.types import present
 from ccnl_engine.working_time.overtime.hourly import HOURLY_RATE_DERIVED, hourly_paid
 from ccnl_engine.working_time.overtime.multiweek import with_multiweek_premium
 from ccnl_engine.working_time.overtime.policies import (
@@ -114,9 +115,8 @@ def _overtime(
         )
     paid, decisions = hourly_paid(event, rate, hourly)
     if event.banked:
-        assert bands.bank_share is not None
-        assert paid.multiplier is not None
-        paid = replace(paid, multiplier=(paid.multiplier - 1) * bands.bank_share)
+        share = present(bands.bank_share)
+        paid = replace(paid, multiplier=(present(paid.multiplier) - 1) * share)
         if decisions:
             decisions[0] = replace(decisions[0], amount=_standard_event_gross(paid))
         decisions.append(
@@ -126,7 +126,7 @@ def _overtime(
                 reason_code="overtime_bank_premium",
                 rule=f"{bands.ruleset}:work_rules.time_supplements.overtime_bank_share",
                 rule_version=bands.version,
-                inputs={"hours": event.hours, "premium_share": bands.bank_share},
+                inputs={"hours": event.hours, "premium_share": share},
                 source=None
                 if bands.bank_source is None
                 else bands.bank_source.location,
@@ -188,7 +188,7 @@ def _with_supplementary_excess(
             else "agreed_annual_hours"
         )
         return paid, None, missing_fact(SUPPLEMENTARY_UNKNOWN, fact)
-    assert bands.supplementary_excess is not None
+    rule = present(bands.supplementary_excess)
     base = paid.multiplier - 1
     multiplier = paid.multiplier + (excess.rate - base) * excess.hours / event.hours
     paid = replace(paid, multiplier=multiplier)
@@ -207,7 +207,7 @@ def _with_supplementary_excess(
                 "base_rate": base,
                 "excess_rate": excess.rate,
             },
-            source=bands.supplementary_excess.provenance.location,
+            source=rule.provenance.location,
             amount=_standard_event_gross(paid),
         ),
         None,
@@ -233,9 +233,8 @@ def _with_quota_premium(
     if premium.unknown:
         return paid, None, missing_fact(EXEMPT_QUOTA_UNKNOWN, "in_periodic_shift")
     before, quota = event.exempt_quota_hours_before, premium.quota
-    assert bands.exempt_quota is not None
-    assert before is not None
-    assert quota is not None
+    exempt = present(bands.exempt_quota)
+    before, quota = present(before), present(quota)
     paid = replace(paid, multiplier=paid.multiplier + premium.multiplier)
     return (
         paid,
@@ -252,7 +251,7 @@ def _with_quota_premium(
                 "hours_past_quota": premium.hours,
                 "rate": premium.rate,
             },
-            source=bands.exempt_quota.provenance.location,
+            source=exempt.provenance.location,
             amount=_standard_event_gross(paid),
         ),
         None,

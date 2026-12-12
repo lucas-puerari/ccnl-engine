@@ -34,6 +34,7 @@ from ccnl_engine.period.context.agreement.hire_day import from_the_hire_day
 from ccnl_engine.period.context.agreement.sector import with_employer_sector
 from ccnl_engine.sickness.counting.rules import with_window_counting
 from ccnl_engine.sickness.variant.rules import with_sickness_variant
+from ccnl_engine.types import present
 from ccnl_engine.working_time.flat_pay.rules import flat_pay_divisor
 from ccnl_engine.working_time.rota.rules import with_rota
 from ccnl_engine.working_time.subsector.rules import with_subsector
@@ -219,9 +220,8 @@ def load_contract(
         covered=fund_covers(ccnl.parameters.solidarity_fund, request),
     )
     if request.employer.activity in ccnl.meta.cigo_activities:
-        assert request.employer.activity is not None
         year_rules = with_activity_cigo(
-            year_rules, sector, request.employer.activity, headcount
+            year_rules, sector, present(request.employer.activity), headcount
         )
     year_rules = with_fixed_term_tfr(
         year_rules,
