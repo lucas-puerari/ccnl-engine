@@ -586,6 +586,12 @@ the last month corresponding to the day of receipt (one month on an act of
 28 February ends on 28 March; of 31 January, on 28 February), then the
 days of the band.
 
+The service is measured to the day on the day the act is received: a
+service of five years and ten days is beyond a band "up to 5 years"
+("oltre i cinque anni"). A band with `completed_months` counts completed
+months only, a part of a month dropped, for the ladders that grow by
+completed years (BCC art. 84, ANIA art. 69, the two ARAN dirigenza sanitaria
+texts).
 A band in working days (`working_days`, Acconciatura art. 38: "20 giorni
 lavorativi") ends on the day that completes them, Sundays and national
 holidays excluded (Saturdays too on a five-day week). Its indemnity is the
