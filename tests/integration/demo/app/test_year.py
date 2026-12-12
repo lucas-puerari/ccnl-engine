@@ -217,7 +217,11 @@ def test_apprentice_tracks_of_a_level(demo_app: types.ModuleType) -> None:
     )
     apprentice = {**_STANDARD, "contract": "apprentice", "apprentice_months": 18}
 
-    assert set(tracks) == {"professionalizzante_36", "professionalizzante_30"}
+    assert {t["name"] for t in tracks} == {
+        "professionalizzante_36",
+        "professionalizzante_30",
+    }
+    assert not any(t["named"] for t in tracks)
     assert "error" in json.loads(demo_app.compute_salary(json.dumps(apprentice)))
     assert _year(demo_app, **apprentice, track="professionalizzante_36")["runs"] == 13
 
@@ -299,3 +303,28 @@ def test_a_level_ceasing_in_the_year_names_its_months(
     assert 12 in payload["level_months_out_of_force"]
     assert 1 not in payload["level_months_out_of_force"]
     assert "not in force in months" in payload["error"]
+
+
+@pytest.mark.parametrize("level", ["L2", "L3", "L4"])
+def test_a_track_to_name_is_asked_for_even_alone(
+    demo_app: types.ModuleType, level: str
+) -> None:
+    """AGIDAE L2-L4: the only track must be named; once named, the year runs."""
+    tracks = json.loads(demo_app.load_level_tracks("scuole-private-agidae", level))
+    apprentice = {
+        **_STANDARD,
+        "ccnl": "scuole-private-agidae",
+        "level": level,
+        "contract": "apprentice",
+        "apprentice_months": 0,
+        "headcount": 50,
+    }
+
+    assert tracks == [{"name": "area_prima_ata_36", "named": True}]
+    assert "error" in json.loads(demo_app.compute_salary(json.dumps(apprentice)))
+    named = json.loads(
+        demo_app.compute_salary(
+            json.dumps({**apprentice, "track": "area_prima_ata_36"})
+        )
+    )
+    assert "error" not in named

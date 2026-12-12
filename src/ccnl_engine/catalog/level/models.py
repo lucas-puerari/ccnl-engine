@@ -30,6 +30,11 @@ class LevelSummary:
             to the level, the ``Apprentice.track`` a run may state.
         ladder: Career ladder of its own the level sits on (the operatori
             di vendita), ``None`` for the ordinary levels.
+        named_tracks: The tracks of :attr:`apprenticeship_tracks` a run
+            follows only when ``Apprentice.track`` names them: never chosen
+            on their own, even when they are the only track of the level,
+            because they depend on a fact of the worker the run does not
+            know.
     """
 
     code: str
@@ -38,3 +43,4 @@ class LevelSummary:
     valid_until: date | None
     apprenticeship_tracks: tuple[str, ...] = ()
     ladder: str | None = None
+    named_tracks: tuple[str, ...] = ()
