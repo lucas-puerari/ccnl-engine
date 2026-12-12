@@ -1,11 +1,14 @@
 // Load the demo in Pyodide as the browser does, before it is deployed:
-// the wheel, app.py and one calculation of the hero example.
-// Usage: node demo/smoke.mjs <path to the wheel> <path to app.py>
+// the wheel, app.py and one calculation of the hero example, then the
+// payslip reader as payslip.js loads it, a reading, a text-less PDF, and
+// the same calculation and its snippet again: the reader must leave the
+// simulator unchanged.
+// Usage: node demo/smoke.mjs <wheel> <app.py> <payslip.py> <payslip.js> <payslip text>
 import { readFileSync } from "node:fs";
 import { basename } from "node:path";
 import { loadPyodide } from "pyodide";
 
-const [wheel, app] = process.argv.slice(2);
+const [wheel, app, payslipPy, payslipJs, payslipText] = process.argv.slice(2);
 const pyodide = await loadPyodide();
 await pyodide.loadPackage(["pydantic", "micropip"]);
 const target = `/tmp/${basename(wheel)}`;
@@ -20,4 +23,21 @@ const params = JSON.stringify({
 const result = JSON.parse(pyodide.runPython(`compute_salary(${JSON.stringify(params)})`));
 if (result.error) throw new Error(result.error);
 if (!(result.annual_net > 0)) throw new Error("no net computed");
-console.log(`demo ok: ${contracts.length} CCNLs, net ${result.annual_net}`);
+
+const loader = readFileSync(payslipJs, "utf8").match(/const LOAD_PAYSLIP = (\[[\s\S]*?\])\.join/);
+if (!loader) throw new Error("payslip.js has no LOAD_PAYSLIP");
+pyodide.globals.set("_payslip_source", readFileSync(payslipPy, "utf8"));
+pyodide.runPython(JSON.parse(loader[1].replace(/,\s*\]$/, "]")).join("\n"));
+const reading = JSON.parse(pyodide.runPython(
+  `_payslip.read_payslip_json(${JSON.stringify(readFileSync(payslipText, "utf8"))}, ${JSON.stringify(JSON.stringify(contracts))})`,
+));
+if (!reading.fields.net) throw new Error("the payslip reader found no net");
+const blank = JSON.parse(pyodide.runPython(`_payslip.read_payslip_json("", "[]")`));
+if (blank.fields.net) throw new Error("a blank text gave a net");
+const again = JSON.parse(pyodide.runPython(`compute_salary(${JSON.stringify(params)})`));
+if (again.error || again.annual_net !== result.annual_net) {
+  throw new Error(`the simulator changed after the reader: ${again.error ?? again.annual_net}`);
+}
+const snippet = pyodide.runPython(`scenario_snippet(${JSON.stringify(params)})`);
+if (!snippet.includes("PayrollEngine")) throw new Error("no snippet");
+console.log(`demo ok: ${contracts.length} CCNLs, net ${result.annual_net}, reader and simulator together`);
