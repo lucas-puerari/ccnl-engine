@@ -22,6 +22,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ccnl_engine.apprenticeship.completion import benefit_hire_issue
 from ccnl_engine.compensation.equalisation.issues import equalisation_issues
 from ccnl_engine.compensation.option_element.issues import option_element_issues
 from ccnl_engine.compensation.presence.issues import presence_issues
@@ -258,6 +259,7 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         option and service lodging issues, each ``None`` when not raised.
     """
     return (
+        benefit_hire_issue(ctx),
         level_start_issue(ctx),
         level_service_issue(ctx),
         full_time_issue(ctx),

@@ -195,7 +195,8 @@ def test_a_premium_is_withheld_apart_from_the_pay_of_the_period() -> None:
 
 @pytest.mark.parametrize(
     ("income", "substitute"),
-    [(_PDR_CEILING, Decimal("10.00")), (_PDR_CEILING + Decimal("0.01"), Decimal(0))],
+    # 1% of the 1,000 net of its 9.49% INPS (AdE circ. 28/E/2016 par. 1.4).
+    [(_PDR_CEILING, Decimal("9.05")), (_PDR_CEILING + Decimal("0.01"), Decimal(0))],
     ids=["at_the_ceiling", "above_it"],
 )
 def test_the_pdr_rate_needs_an_income_not_above_80000(
