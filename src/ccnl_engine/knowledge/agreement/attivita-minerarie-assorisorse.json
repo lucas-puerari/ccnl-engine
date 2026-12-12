@@ -312,6 +312,27 @@
         "checked": [
           "work_rules.absence_rules"
         ]
+      },
+      {
+        "id": "2026-12-11-ai-minerarie-sickness",
+        "date": "2026-12-11",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 40 sickness, CCNL Attività minerarie 2004 coordinated text (CNEL 605); renewals 2008-2025 checked for changes.",
+        "checked": [
+          "work_rules.sickness_rules"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/605",
+            "sha256": "b532ac1e5e655c2024a1f27e717280e0670356c19d9274fdd143ea62b77afe25"
+          }
+        ],
+        "findings": [
+          "Full net pay then half, 8/10/12 months over 36 by service; pay restarts after 5 months without sickness, at day 21 of a hospital stay, 12 months after full pay ended."
+        ]
       }
     ]
   },
@@ -1922,7 +1943,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/220713_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202022-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "1681ff183baa654479a5f2083fa2987b090fcbab490f2b2129d04a2838aef4b5",
+    "source_hash": "f9a5ae7d4b7af62b768f4f7b0ad705fcb2e391327cd1c6f961d56764469f33f6",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -2639,6 +2660,60 @@
       "half_month_categories": [
         "operaio"
       ]
+    },
+    "sickness_rules": {
+      "carenza_integration_rate": "1",
+      "full_pay_integration_rate": "1",
+      "net_basis": true,
+      "cumulation": {
+        "window_years": 3,
+        "reset_after_days": 150,
+        "restart_after_full_pay_months": 12,
+        "hospital_restart_day": 21,
+        "reduced_integration_rate": "0.5",
+        "bands": [
+          {
+            "seniority_months_from": 0,
+            "full_pay_days": 90,
+            "comporto_days": 240
+          },
+          {
+            "seniority_months_from": 37,
+            "full_pay_days": 120,
+            "comporto_days": 300
+          },
+          {
+            "seniority_months_from": 73,
+            "full_pay_days": 150,
+            "comporto_days": 360
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-605-minerarie-2004",
+            "title": "CCNL Attività minerarie, testo coordinato 6 luglio 2004 (CNEL accordo 605, text file)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/605",
+            "sha256": "b532ac1e5e655c2024a1f27e717280e0670356c19d9274fdd143ea62b77afe25"
+          },
+          "page": "art. 40",
+          "section": "Art. 40 - Trattamento di malattia ed infortunio non sul lavoro, cc. 13-17",
+          "quote": "13 [...] il lavoratore non in prova ha diritto al seguente trattamento: a) per il lavoratore con anzianità di servizio fino a 3 anni: conservazione del posto per 8 mesi e corresponsione di una indennità pari all'intera retribuzione globale netta di fatto, per i primi 3 mesi e della metà della stessa, per i successivi 5 mesi; b) per il lavoratore con anzianità di servizio fino a 6 anni: conservazione del posto per 10 mesi e corresponsione di una indennità pari all'intera retribuzione globale netta di fatto per i primi 4 mesi e della metà della stessa, per i successivi 6 mesi; c) [...] oltre 6 anni: conservazione del posto per 12 mesi [...] per i primi 5 mesi e della metà della stessa, per i successivi 7 mesi [...] 15 Il trattamento economico di cui sopra verrà corrisposto dall'Azienda con deduzione di tutte le somme che il lavoratore ha diritto di riscuotere da parte dell'istituto assicuratore ed è subordinato al riconoscimento della malattia da parte dell'istituto stesso. 16 Cesseranno per l'Azienda gli obblighi di cui ai precedenti commi qualora il lavoratore raggiunga in complesso, durante l'arco di 36 mesi, il limite previsto alla lettera a), alla lettera b) ed alla lettera c), anche in caso di diverse malattie. 17 Per quanto concerne il summenzionato trattamento economico spettante al lavoratore assente per malattia, esso ricomincia ex novo in caso di malattia intervenuta dopo un periodo di 5 mesi senza alcuna assenza per malattia, dal 21° giorno di ricovero ospedaliero e comunque per le assenze per malattia iniziate dopo 12 mesi dal giorno in cui è cessato il diritto al trattamento economico del 100%."
+        },
+        "transformation": "Full net pay from the first day (no unpaid waiting days), the insurer's indemnity deducted, for 3, 4 or 5 months (90, 120, 150 days) by service up to 3 years, up to 6, beyond ('oltre' from the 37th and the 73rd completed month), then half to the comporto of 8, 10 or 12 months (240, 300, 360 days) summed over 36 months. The pay restarts after 5 months without sickness (150 days), from the 21st day of a hospital stay, and for sickness beginning 12 months after the full pay ended; the comporto does not restart. Months are 30 days. The renewals of 2008, 2010, 2013, 2017, 2019, 2022 and 2025 leave art. 40 unchanged for ordinary sickness (the 2017 renewal announces an oncology exclusion from the comporto, not modelled). Level 1S is a quadro (art. 12).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-11T21:28:32Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-11T21:28:32Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-ai-minerarie-sickness"
+        }
+      }
     }
   }
 }

@@ -19834,6 +19834,28 @@
           "work_rules.subsector_rules.lampade_display.absence_rules_by_category",
           "levels.LD_D.category"
         ]
+      },
+      {
+        "id": "2026-12-11-ai-vetro-sickness",
+        "date": "2026-12-11",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 52 sickness, coordinated CCNL Vetro (CNEL 135749), PDF pp. 121-123 (OCR).",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_category"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+            "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+          }
+        ],
+        "findings": [
+          "Comporto 9/12/16 months over 36 by service; full pay, 70% and 50% bands; operai on net pay with paid waiting days, impiegati and intermedi on gross global pay."
+        ]
       }
     ]
   },
@@ -19846,7 +19868,7 @@
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "28b4d024e464978c915efb4ef5da28d8f09ab399f3fff3c3fe1bc54c461b9109"
+    "source_hash": "6b8e26b4a3008836d15219c932e448d2b9841188713ce1fa219095751ebfc9a7"
   },
   "work_rules": {
     "parental_hourly": {
@@ -21230,6 +21252,209 @@
           "verified_at": "2026-12-06T13:12:33Z",
           "verification_status": "verified",
           "review_id": "2026-12-06-ai-vetro-meccanizzato-assovetro-absence-night-shift"
+        }
+      }
+    },
+    "sickness_rules": {
+      "carenza_integration_rate": "1",
+      "full_pay_integration_rate": "1",
+      "net_basis": true,
+      "after_probation": true,
+      "cumulation": {
+        "window_years": 3,
+        "reduced_integration_rate": "0.5",
+        "bands": [
+          {
+            "seniority_months_from": 0,
+            "full_pay_days": 105,
+            "comporto_days": 270,
+            "steps": [
+              {
+                "day_from": 106,
+                "day_until": 181,
+                "integration_rate": "0.7"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 37,
+            "full_pay_days": 150,
+            "comporto_days": 360,
+            "steps": [
+              {
+                "day_from": 151,
+                "day_until": 196,
+                "integration_rate": "0.7"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 73,
+            "full_pay_days": 240,
+            "comporto_days": 480
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "135749",
+            "title": "CCNL Vetro, testo coordinato (CNEL 135749)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+            "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+          },
+          "page": "121-123",
+          "section": "Art. 52 - Trattamento in caso di malattia o di infortunio non sul lavoro, B) e C)",
+          "quote": "B) In caso di interruzione del servizio per malattia, il lavoratore non in prova avrà diritto alla conservazione del posto per un periodo di: a) mesi 9 per anzianità di servizio fino a 3 anni compiuti; b) mesi 12 per anzianità di servizio oltre 3 anni e fino a 6 anni compiuti; c) mesi 16 per anzianità di servizio oltre 6 anni. Comunque il lavoratore decade dal diritto alla conservazione del posto, quando nell'arco temporale di trentasei mesi abbia cumulato più assenze complessivamente superiori ai limiti di conservazione del posto sopraindicati. Ai soli effetti del comporto di malattia, i mesi devono intendersi composti di 30 giorni di calendario. [...] C) Le Aziende corrisponderanno al lavoratore di cui al gruppo 3) assente per malattia, nell'ambito del periodo di conservazione del posto, una integrazione di quanto il lavoratore percepisce dagli Istituti ed Enti assicuratori [...] fino al raggiungimento delle seguenti misure della normale retribuzione globale netta che il lavoratore avrebbe percepito se avesse lavorato: a) per anzianità di servizio fino a 3 anni compiuti: intera retribuzione per i primi 3 mesi e mezzo, 70% della retribuzione per i 2 mesi e mezzo successivi e 50% della retribuzione per i tre mesi restanti; b) per anzianità di servizio oltre 3 anni e fino a 6 anni compiuti: intera retribuzione per i primi 5 mesi, 70% della retribuzione per il successivo mese e mezzo e 50% per i restanti 5 mesi e mezzo; c) per anzianità di servizio oltre 6 anni: intera retribuzione per i primi 8 mesi e 50% per i restanti 8 mesi. Per i giorni di carenza coincidenti con quelli lavorativi, l'Azienda corrisponderà la normale retribuzione globale netta che il lavoratore di cui al gruppo 3) avrebbe percepito se avesse lavorato [...] Il trattamento economico dei lavoratori di cui ai gruppi 1) e 2) è il seguente: a) per anzianità di servizio fino a 3 anni compiuti: intera retribuzione globale per i primi 3 mesi e mezzo, 70% della retribuzione globale per i 2 mesi e mezzo successivi e metà retribuzione globale per i 3 mesi restanti; [...] c) per anzianità di servizio oltre 6 anni: intera retribuzione globale per i primi 8 mesi e metà retribuzione globale per gli 8 mesi restanti."
+        },
+        "transformation": "Group 3 (operai): the integration tops the insurers' indemnity up to the net global pay, and the waiting days are paid in full. Comporto of 9, 12 or 16 months of 30 days (270, 360, 480) summed over 36 months, by service up to 3 years, up to 6, beyond ('oltre 3 anni' from the 37th completed month, 'oltre 6' from the 73rd); within it full pay for 3.5, 5 or 8 months (105, 150, 240 days), then 70% for 2.5 or 1.5 months (the first two bands), then 50% to the end of the comporto; the days of pay are counted over the same 36 months. Not modelled: the carenza only on the worker's working days, the hospital and life-saving-therapy suspensions of the comporto, the part-time quantification of art. 59. The text is the coordinated CCNL the agreement relies on; the 2026 renewal read (wage tables) does not touch it. Group 2 (qualifiche speciali) has no worker category of its own: a worker of it takes the default rule of group 3.",
+        "note": "Scanned PDF: the quote is read from the OCR of pages 121-123.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-11T21:20:20Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-11T21:20:20Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-ai-vetro-sickness"
+        }
+      }
+    },
+    "sickness_rules_by_category": {
+      "impiegato": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "net_basis": false,
+        "after_probation": true,
+        "cumulation": {
+          "window_years": 3,
+          "reduced_integration_rate": "0.5",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "full_pay_days": 105,
+              "comporto_days": 270,
+              "steps": [
+                {
+                  "day_from": 106,
+                  "day_until": 181,
+                  "integration_rate": "0.7"
+                }
+              ]
+            },
+            {
+              "seniority_months_from": 37,
+              "full_pay_days": 150,
+              "comporto_days": 360,
+              "steps": [
+                {
+                  "day_from": 151,
+                  "day_until": 196,
+                  "integration_rate": "0.7"
+                }
+              ]
+            },
+            {
+              "seniority_months_from": 73,
+              "full_pay_days": 240,
+              "comporto_days": 480
+            }
+          ]
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "135749",
+              "title": "CCNL Vetro, testo coordinato (CNEL 135749)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+              "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+            },
+            "page": "121-123",
+            "section": "Art. 52 - Trattamento in caso di malattia o di infortunio non sul lavoro, B) e C)",
+            "quote": "B) In caso di interruzione del servizio per malattia, il lavoratore non in prova avrà diritto alla conservazione del posto per un periodo di: a) mesi 9 per anzianità di servizio fino a 3 anni compiuti; b) mesi 12 per anzianità di servizio oltre 3 anni e fino a 6 anni compiuti; c) mesi 16 per anzianità di servizio oltre 6 anni. Comunque il lavoratore decade dal diritto alla conservazione del posto, quando nell'arco temporale di trentasei mesi abbia cumulato più assenze complessivamente superiori ai limiti di conservazione del posto sopraindicati. Ai soli effetti del comporto di malattia, i mesi devono intendersi composti di 30 giorni di calendario. [...] C) Le Aziende corrisponderanno al lavoratore di cui al gruppo 3) assente per malattia, nell'ambito del periodo di conservazione del posto, una integrazione di quanto il lavoratore percepisce dagli Istituti ed Enti assicuratori [...] fino al raggiungimento delle seguenti misure della normale retribuzione globale netta che il lavoratore avrebbe percepito se avesse lavorato: a) per anzianità di servizio fino a 3 anni compiuti: intera retribuzione per i primi 3 mesi e mezzo, 70% della retribuzione per i 2 mesi e mezzo successivi e 50% della retribuzione per i tre mesi restanti; b) per anzianità di servizio oltre 3 anni e fino a 6 anni compiuti: intera retribuzione per i primi 5 mesi, 70% della retribuzione per il successivo mese e mezzo e 50% per i restanti 5 mesi e mezzo; c) per anzianità di servizio oltre 6 anni: intera retribuzione per i primi 8 mesi e 50% per i restanti 8 mesi. Per i giorni di carenza coincidenti con quelli lavorativi, l'Azienda corrisponderà la normale retribuzione globale netta che il lavoratore di cui al gruppo 3) avrebbe percepito se avesse lavorato [...] Il trattamento economico dei lavoratori di cui ai gruppi 1) e 2) è il seguente: a) per anzianità di servizio fino a 3 anni compiuti: intera retribuzione globale per i primi 3 mesi e mezzo, 70% della retribuzione globale per i 2 mesi e mezzo successivi e metà retribuzione globale per i 3 mesi restanti; [...] c) per anzianità di servizio oltre 6 anni: intera retribuzione globale per i primi 8 mesi e metà retribuzione globale per gli 8 mesi restanti."
+          },
+          "transformation": "Group 1 (impiegati and quadri): the same bands on the gross global pay ('retribuzione globale'), the insurers' indemnity deducted. Comporto of 9, 12 or 16 months of 30 days (270, 360, 480) summed over 36 months, by service up to 3 years, up to 6, beyond ('oltre 3 anni' from the 37th completed month, 'oltre 6' from the 73rd); within it full pay for 3.5, 5 or 8 months (105, 150, 240 days), then 70% for 2.5 or 1.5 months (the first two bands), then 50% to the end of the comporto; the days of pay are counted over the same 36 months. Not modelled: the carenza only on the worker's working days, the hospital and life-saving-therapy suspensions of the comporto, the part-time quantification of art. 59. The text is the coordinated CCNL the agreement relies on; the 2026 renewal read (wage tables) does not touch it. Group 2 (qualifiche speciali) has no worker category of its own: a worker of it takes the default rule of group 3.",
+          "note": "Scanned PDF: the quote is read from the OCR of pages 121-123.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-11T21:20:20Z",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-11T21:20:20Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-11-ai-vetro-sickness"
+          }
+        }
+      },
+      "quadro": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "net_basis": false,
+        "after_probation": true,
+        "cumulation": {
+          "window_years": 3,
+          "reduced_integration_rate": "0.5",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "full_pay_days": 105,
+              "comporto_days": 270,
+              "steps": [
+                {
+                  "day_from": 106,
+                  "day_until": 181,
+                  "integration_rate": "0.7"
+                }
+              ]
+            },
+            {
+              "seniority_months_from": 37,
+              "full_pay_days": 150,
+              "comporto_days": 360,
+              "steps": [
+                {
+                  "day_from": 151,
+                  "day_until": 196,
+                  "integration_rate": "0.7"
+                }
+              ]
+            },
+            {
+              "seniority_months_from": 73,
+              "full_pay_days": 240,
+              "comporto_days": 480
+            }
+          ]
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "135749",
+              "title": "CCNL Vetro, testo coordinato (CNEL 135749)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+              "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+            },
+            "page": "121-123",
+            "section": "Art. 52 - Trattamento in caso di malattia o di infortunio non sul lavoro, B) e C)",
+            "quote": "B) In caso di interruzione del servizio per malattia, il lavoratore non in prova avrà diritto alla conservazione del posto per un periodo di: a) mesi 9 per anzianità di servizio fino a 3 anni compiuti; b) mesi 12 per anzianità di servizio oltre 3 anni e fino a 6 anni compiuti; c) mesi 16 per anzianità di servizio oltre 6 anni. Comunque il lavoratore decade dal diritto alla conservazione del posto, quando nell'arco temporale di trentasei mesi abbia cumulato più assenze complessivamente superiori ai limiti di conservazione del posto sopraindicati. Ai soli effetti del comporto di malattia, i mesi devono intendersi composti di 30 giorni di calendario. [...] C) Le Aziende corrisponderanno al lavoratore di cui al gruppo 3) assente per malattia, nell'ambito del periodo di conservazione del posto, una integrazione di quanto il lavoratore percepisce dagli Istituti ed Enti assicuratori [...] fino al raggiungimento delle seguenti misure della normale retribuzione globale netta che il lavoratore avrebbe percepito se avesse lavorato: a) per anzianità di servizio fino a 3 anni compiuti: intera retribuzione per i primi 3 mesi e mezzo, 70% della retribuzione per i 2 mesi e mezzo successivi e 50% della retribuzione per i tre mesi restanti; b) per anzianità di servizio oltre 3 anni e fino a 6 anni compiuti: intera retribuzione per i primi 5 mesi, 70% della retribuzione per il successivo mese e mezzo e 50% per i restanti 5 mesi e mezzo; c) per anzianità di servizio oltre 6 anni: intera retribuzione per i primi 8 mesi e 50% per i restanti 8 mesi. Per i giorni di carenza coincidenti con quelli lavorativi, l'Azienda corrisponderà la normale retribuzione globale netta che il lavoratore di cui al gruppo 3) avrebbe percepito se avesse lavorato [...] Il trattamento economico dei lavoratori di cui ai gruppi 1) e 2) è il seguente: a) per anzianità di servizio fino a 3 anni compiuti: intera retribuzione globale per i primi 3 mesi e mezzo, 70% della retribuzione globale per i 2 mesi e mezzo successivi e metà retribuzione globale per i 3 mesi restanti; [...] c) per anzianità di servizio oltre 6 anni: intera retribuzione globale per i primi 8 mesi e metà retribuzione globale per gli 8 mesi restanti."
+          },
+          "transformation": "Group 1 (impiegati and quadri): the same bands on the gross global pay ('retribuzione globale'), the insurers' indemnity deducted. Comporto of 9, 12 or 16 months of 30 days (270, 360, 480) summed over 36 months, by service up to 3 years, up to 6, beyond ('oltre 3 anni' from the 37th completed month, 'oltre 6' from the 73rd); within it full pay for 3.5, 5 or 8 months (105, 150, 240 days), then 70% for 2.5 or 1.5 months (the first two bands), then 50% to the end of the comporto; the days of pay are counted over the same 36 months. Not modelled: the carenza only on the worker's working days, the hospital and life-saving-therapy suspensions of the comporto, the part-time quantification of art. 59. The text is the coordinated CCNL the agreement relies on; the 2026 renewal read (wage tables) does not touch it. Group 2 (qualifiche speciali) has no worker category of its own: a worker of it takes the default rule of group 3.",
+          "note": "Scanned PDF: the quote is read from the OCR of pages 121-123.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-11T21:20:20Z",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-11T21:20:20Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-11-ai-vetro-sickness"
+          }
         }
       }
     }

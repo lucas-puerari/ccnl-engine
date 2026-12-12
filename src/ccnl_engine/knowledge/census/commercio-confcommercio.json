@@ -1,5 +1,1806 @@
 {
   "schema_version": 1,
   "ccnl_id": "commercio-confcommercio",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "absence_all",
+      "institute": "absence",
+      "variant": "all",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 181; Art. 182; Art. 206; Art. 232; Art. 239; Art. 240; Art. 242 (PDF p. 201)"
+      },
+      "discriminant": "",
+      "rule": "ccnl/commercio-confcommercio:absence",
+      "calculation": "absence",
+      "state": "unverified",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/absence/insured/parental/hourly/test_clause.py::test_a_silent_ccnl_applies_the_criterion",
+        "tests/mutation/ccnl_engine/absence/insured/parental/hourly/test_clause.py::test_no_hourly_leave_on_a_day_of_nursing_rest",
+        "tests/mutation/ccnl_engine/absence/insured/parental/hourly/test_clause.py::test_the_run_makes_the_days_with_the_ccnl_hours"
+      ],
+      "remediation": "Confirm the reading of Art. 181; Art. 182; Art. 206; Art. 232; Art. 239; Art. 240; Art. 242 against the linked scenarios for all"
+    },
+    {
+      "id": "absence_operatori_vendita",
+      "institute": "absence",
+      "variant": "operatori_vendita",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Protocollo aggiuntivo 1 – Operatori di vendita – Art. 7; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 22 (PDF p. 495)"
+      },
+      "discriminant": "the operatori vendita clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:absence",
+      "calculation": "absence",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Protocollo aggiuntivo 1 – Operatori di vendita – Art. 7; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 22 for operatori vendita and add its scenario"
+    },
+    {
+      "id": "assistance_contribution_all",
+      "institute": "assistance_contribution",
+      "variant": "all",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 259 (PDF p. 250)"
+      },
+      "discriminant": "",
+      "rule": "ccnl/commercio-confcommercio:assistance_contribution",
+      "calculation": "assistance_contribution",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 259 and confirm the reading for all"
+    },
+    {
+      "id": "assistance_contribution_apprentice",
+      "institute": "assistance_contribution",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 57 (PDF p. 76)"
+      },
+      "discriminant": "Employment.contract_type apprentice",
+      "rule": "ccnl/commercio-confcommercio:assistance_contribution",
+      "calculation": "assistance_contribution",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 57 and confirm the reading for apprentice"
+    },
+    {
+      "id": "assistance_contribution_est",
+      "institute": "assistance_contribution",
+      "variant": "est",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 106 (PDF p. 102)"
+      },
+      "discriminant": "the est clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:assistance_contribution",
+      "calculation": "assistance_contribution",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 106 for est and add its scenario"
+    },
+    {
+      "id": "assistance_contribution_lazio",
+      "institute": "assistance_contribution",
+      "variant": "lazio",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 108 (PDF p. 105)"
+      },
+      "discriminant": "the lazio clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:assistance_contribution",
+      "calculation": "assistance_contribution",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 108 for lazio and add its scenario"
+    },
+    {
+      "id": "assistance_contribution_quadri",
+      "institute": "assistance_contribution",
+      "variant": "quadri",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 107 (PDF p. 104)"
+      },
+      "discriminant": "Employment.category quadro",
+      "rule": "ccnl/commercio-confcommercio:assistance_contribution",
+      "calculation": "assistance_contribution",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 107 and confirm the reading for quadri"
+    },
+    {
+      "id": "base_salary_all",
+      "institute": "base_salary",
+      "variant": "all",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 24; Art. 119; Art. 120; Art. 121; Art. 124; Art. 201; Art. 202; Art. 203; Art. 210; Art. 211; Art. 212; Art. 213; Art. 214; Art. 215; Art. 216; Art. 217; Art. 220; Art. 221; Art. 224; Art. 225; Art. 252; Allegato 11; Allegato 12; Allegato 22; Allegato 23; Allegato 25; Tabelle retributive – Tab."
+      },
+      "discriminant": "",
+      "rule": "ccnl/commercio-confcommercio:base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [
+        "tests/integration/ccnl_engine/api/test_termination_payment_date.py::test_facts_of_an_extra_month_paid_after_the_termination_are_rejected",
+        "tests/integration/ccnl_engine/api/test_termination_payment_date.py::test_facts_of_an_extra_month_paid_before_the_termination_are_kept",
+        "tests/integration/ccnl_engine/extra_month/test_chain_matches_plan.py::test_the_chained_fourteenth_reads_the_suspended_month"
+      ],
+      "remediation": "Confirm the reading of Art. 24; Art. 119; Art. 120; Art. 121; Art. 124; Art. 201; Art. 202; Art. 203; Art. 210; Art. 211; Art. 212; Art. 213; A against the linked scenarios for all"
+    },
+    {
+      "id": "base_salary_apprentice",
+      "institute": "base_salary",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 54; Art. 70; Allegato apprendistato n. 1; Allegato apprendistato n. 4 – Protocollo agenzie di scommesse – Art. 4; Allegato apprendistato n. 5 – Protocollo revisione legale e contabile – Art. 5; Allegato apprendistato n. 6 – Protocollo consulenza aziendale – Art. 5 (PDF p. 75)"
+      },
+      "discriminant": "Employment.contract_type apprentice",
+      "rule": "ccnl/commercio-confcommercio:base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 54; Art. 70; Allegato apprendistato n. 1; Allegato apprendistato n. 4 – Protocollo agenzie di scommesse – Art. 4; A and confirm the reading for apprentice"
+    },
+    {
+      "id": "base_salary_lavoro_agile",
+      "institute": "base_salary",
+      "variant": "lavoro_agile",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Appendice 9 – Protocollo nazionale lavoro agile – Art. 9 (PDF p. 616)"
+      },
+      "discriminant": "the lavoro agile clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Appendice 9 – Protocollo nazionale lavoro agile – Art. 9 for lavoro agile and add its scenario"
+    },
+    {
+      "id": "base_salary_operatori_vendita",
+      "institute": "base_salary",
+      "variant": "operatori_vendita",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Protocollo aggiuntivo 1 – Operatori di vendita – Art. 11; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 15; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 16; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 17; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 29 (PDF p. 497"
+      },
+      "discriminant": "the operatori vendita clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Protocollo aggiuntivo 1 – Operatori di vendita – Art. 11; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 15; Prot for operatori vendita and add its scenario"
+    },
+    {
+      "id": "base_salary_part_time",
+      "institute": "base_salary",
+      "variant": "part_time",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 84; Art. 86; Art. 88; Art. 90; Art. 91; Art. 99 (PDF p. 93)"
+      },
+      "discriminant": "Employment.weekly_hours",
+      "rule": "ccnl/commercio-confcommercio:base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 84; Art. 86; Art. 88; Art. 90; Art. 91; Art. 99 and confirm the reading for part time"
+    },
+    {
+      "id": "base_salary_telework",
+      "institute": "base_salary",
+      "variant": "telework",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Allegato 8 / Art. 4; Allegato 8 / Art. 6 (PDF p. 301)"
+      },
+      "discriminant": "the telework clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Allegato 8 / Art. 4; Allegato 8 / Art. 6 for telework and add its scenario"
+    },
+    {
+      "id": "bilateral_funds_all",
+      "institute": "bilateral_funds",
+      "variant": "all",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 24 (PDF p. 49)"
+      },
+      "discriminant": "",
+      "rule": "ccnl/commercio-confcommercio:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 24 and confirm the reading for all"
+    },
+    {
+      "id": "board_lodging_all",
+      "institute": "board_lodging",
+      "variant": "all",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 183; Art. 186 (PDF p. 203)"
+      },
+      "discriminant": "",
+      "rule": "ccnl/commercio-confcommercio:board_lodging",
+      "calculation": "board_lodging",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 183; Art. 186 and confirm the reading for all"
+    },
+    {
+      "id": "board_lodging_conviventi",
+      "institute": "board_lodging",
+      "variant": "conviventi",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 233 (PDF p. 237)"
+      },
+      "discriminant": "the conviventi clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 233 for conviventi and add its scenario"
+    },
+    {
+      "id": "bonus_pdr_all",
+      "institute": "bonus_pdr",
+      "variant": "all",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 6; Art. 7; Art. 13 (PDF p. 27)"
+      },
+      "discriminant": "",
+      "rule": "ccnl/commercio-confcommercio:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/period/services/test_metamorphic_events.py::test_a_bonus_split_in_two_posts_what_it_posts_whole[commercio-confcommercio]",
+        "tests/knowledge/ccnl_engine/period/services/test_metamorphic_events.py::test_a_larger_bonus_never_lowers_the_gross_taxable_or_cost[commercio-confcommercio]"
+      ],
+      "remediation": "Confirm the reading of Art. 6; Art. 7; Art. 13 against the linked scenarios for all"
+    },
+    {
+      "id": "company_supplement_all",
+      "institute": "company_supplement",
+      "variant": "all",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 12 (PDF p. 33)"
+      },
+      "discriminant": "",
+      "rule": "ccnl/commercio-confcommercio:company_supplement",
+      "calculation": "company_supplement",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 12 and confirm the reading for all"
+    },
+    {
+      "id": "company_supplement_operatori_vendita",
+      "institute": "company_supplement",
+      "variant": "operatori_vendita",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Protocollo aggiuntivo 1 – Operatori di vendita – Art. 27 (PDF p. 510)"
+      },
+      "discriminant": "the operatori vendita clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:company_supplement",
+      "calculation": "company_supplement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Protocollo aggiuntivo 1 – Operatori di vendita – Art. 27 for operatori vendita and add its scenario"
+    },
+    {
+      "id": "contract_renewal_arrears_all",
+      "institute": "contract_renewal_arrears",
+      "variant": "all",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 4 (PDF p. 26)"
+      },
+      "discriminant": "",
+      "rule": "ccnl/commercio-confcommercio:contract_renewal_arrears",
+      "calculation": "contract_renewal_arrears",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 4 and confirm the reading for all"
+    },
+    {
+      "id": "contractual_funds_all",
+      "institute": "contractual_funds",
+      "variant": "all",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 110; Art. 178 (PDF p. 107)"
+      },
+      "discriminant": "",
+      "rule": "ccnl/commercio-confcommercio:contractual_funds",
+      "calculation": "contractual_funds",
+      "state": "unverified",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/fund/health/test_run.py::test_one_calculation_feeds_every_step",
+        "tests/mutation/ccnl_engine/fund/health/test_services_turismo_fipe.py::test_commercio_13th_pays_the_ebt_and_both_elements",
+        "tests/mutation/ccnl_engine/fund/health/test_services_turismo_fipe.py::test_commercio_fondo_est_carries_the_solidarity_contribution"
+      ],
+      "remediation": "Confirm the reading of Art. 110; Art. 178 against the linked scenarios for all"
+    },
+    {
+      "id": "contractual_funds_apprentice",
+      "institute": "contractual_funds",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 59 (PDF p. 77)"
+      },
+      "discriminant": "Employment.contract_type apprentice",
+      "rule": "ccnl/commercio-confcommercio:contractual_funds",
+      "calculation": "contractual_funds",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 59 and confirm the reading for apprentice"
+    },
+    {
+      "id": "contractual_funds_quadri",
+      "institute": "contractual_funds",
+      "variant": "quadri",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 111 (PDF p. 108)"
+      },
+      "discriminant": "Employment.category quadro",
+      "rule": "ccnl/commercio-confcommercio:contractual_funds",
+      "calculation": "contractual_funds",
+      "state": "unverified",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/fund/health/test_services_turismo_fipe.py::test_commercio_quadro_pays_quas_and_quadrifor_a_twelfth_a_month",
+        "tests/mutation/ccnl_engine/fund/health/test_services_turismo_fipe.py::test_commercio_quadro_without_quas_owes_37_eur"
+      ],
+      "remediation": "Confirm the reading of Art. 111 against the linked scenarios for quadri"
+    },
+    {
+      "id": "disability_permits_all",
+      "institute": "disability_permits",
+      "variant": "all",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 180 (PDF p. 199)"
+      },
+      "discriminant": "",
+      "rule": "ccnl/commercio-confcommercio:disability_permits",
+      "calculation": "disability_permits",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 180 and confirm the reading for all"
+    },
+    {
+      "id": "disability_permits_part_time",
+      "institute": "disability_permits",
+      "variant": "part_time",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 85 (PDF p. 94)"
+      },
+      "discriminant": "Employment.weekly_hours",
+      "rule": "ccnl/commercio-confcommercio:disability_permits",
+      "calculation": "disability_permits",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 85 and confirm the reading for part time"
+    },
+    {
+      "id": "extraordinary_leave_all",
+      "institute": "extraordinary_leave",
+      "variant": "all",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 17; Art. 169; Art. 170; Art. 171; Art. 172; Art. 173; Art. 174; Art. 175; Art. 176; Art. 177; Art. 179; Art. 205 (PDF p. 39)"
+      },
+      "discriminant": "",
+      "rule": "ccnl/commercio-confcommercio:extraordinary_leave",
+      "calculation": "extraordinary_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 17; Art. 169; Art. 170; Art. 171; Art. 172; Art. 173; Art. 174; Art. 175; Art. 176; Art. 177; Art. 179; Art. 205 and confirm the reading for all"
+    },
+    {
+      "id": "extraordinary_leave_part_time",
+      "institute": "extraordinary_leave",
+      "variant": "part_time",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 95 (PDF p. 96)"
+      },
+      "discriminant": "Employment.weekly_hours",
+      "rule": "ccnl/commercio-confcommercio:extraordinary_leave",
+      "calculation": "extraordinary_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 95 and confirm the reading for part time"
+    },
+    {
+      "id": "fringe_benefit_operatori_vendita",
+      "institute": "fringe_benefit",
+      "variant": "operatori_vendita",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Protocollo aggiuntivo 1 – Operatori di vendita – Art. 18 (PDF p. 504)"
+      },
+      "discriminant": "the operatori vendita clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:fringe_benefit",
+      "calculation": "fringe_benefit",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Protocollo aggiuntivo 1 – Operatori di vendita – Art. 18 for operatori vendita and add its scenario"
+    },
+    {
+      "id": "hardship_allowance_cassieri",
+      "institute": "hardship_allowance",
+      "variant": "cassieri",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 222 (PDF p. 232)"
+      },
+      "discriminant": "the cassieri clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:hardship_allowance",
+      "calculation": "hardship_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 222 for cassieri and add its scenario"
+    },
+    {
+      "id": "holiday_work_agenti_immobiliari",
+      "institute": "holiday_work",
+      "variant": "agenti_immobiliari",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Protocollo aggiuntivo 4 – Agenti immobiliari FIMAA – Art. 8 (PDF p. 530)"
+      },
+      "discriminant": "the agenti immobiliari clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:holiday_work",
+      "calculation": "holiday_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Protocollo aggiuntivo 4 – Agenti immobiliari FIMAA – Art. 8 for agenti immobiliari and add its scenario"
+    },
+    {
+      "id": "holiday_work_all",
+      "institute": "holiday_work",
+      "variant": "all",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 149; Art. 152; Art. 158 (PDF p. 179)"
+      },
+      "discriminant": "",
+      "rule": "ccnl/commercio-confcommercio:holiday_work",
+      "calculation": "holiday_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 149; Art. 152; Art. 158 and confirm the reading for all"
+    },
+    {
+      "id": "inail_lavoro_agile",
+      "institute": "inail",
+      "variant": "lavoro_agile",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Appendice 9 – Protocollo nazionale lavoro agile – Art. 7 (PDF p. 616)"
+      },
+      "discriminant": "the lavoro agile clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:inail",
+      "calculation": "inail",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Appendice 9 – Protocollo nazionale lavoro agile – Art. 7 for lavoro agile and add its scenario"
+    },
+    {
+      "id": "inps_employer_trieste_gorizia",
+      "institute": "inps_employer",
+      "variant": "trieste_gorizia",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Allegato 4 (PDF p. 289)"
+      },
+      "discriminant": "the trieste gorizia clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:inps_employer",
+      "calculation": "inps_employer",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Allegato 4 for trieste gorizia and add its scenario"
+    },
+    {
+      "id": "leave_agenti_immobiliari",
+      "institute": "leave",
+      "variant": "agenti_immobiliari",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Protocollo aggiuntivo 4 – Agenti immobiliari FIMAA – Art. 5 (PDF p. 528)"
+      },
+      "discriminant": "the agenti immobiliari clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:leave",
+      "calculation": "leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Protocollo aggiuntivo 4 – Agenti immobiliari FIMAA – Art. 5 for agenti immobiliari and add its scenario"
+    },
+    {
+      "id": "leave_agenzie_scommesse",
+      "institute": "leave",
+      "variant": "agenzie_scommesse",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 4; Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 5 (PDF p. 513)"
+      },
+      "discriminant": "the agenzie scommesse clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:leave",
+      "calculation": "leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 4; Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 5 for agenzie scommesse and add its scenario"
+    },
+    {
+      "id": "leave_all",
+      "institute": "leave",
+      "variant": "all",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 26; Art. 29; Art. 30; Art. 31; Art. 33; Art. 133; Art. 135; Art. 136; Art. 140; Art. 141; Art. 142; Art. 144; Art. 145; Art. 161; Art. 162; Art. 163; Art. 164; Art. 167; Art. 203; Allegato 9; Appendice 1 – Accordo interconfederale RSU – Art. 8; Appendice 3 – Avviso comune Società Europea – Art."
+      },
+      "discriminant": "",
+      "rule": "ccnl/commercio-confcommercio:leave",
+      "calculation": "leave",
+      "state": "unverified",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/leave/test_week_absorption.py::test_a_supermarket_absorbs_72_hours_of_rol[commercio-confcommercio]",
+        "tests/mutation/ccnl_engine/leave/test_week_absorption.py::test_another_shop_of_a_firm_of_20_follows_art_133",
+        "tests/mutation/ccnl_engine/leave/test_week_absorption.py::test_the_week_absorbs_its_permits[38-0-16-commercio-confcommercio]"
+      ],
+      "remediation": "Confirm the reading of Art. 26; Art. 29; Art. 30; Art. 31; Art. 33; Art. 133; Art. 135; Art. 136; Art. 140; Art. 141; Art. 142; Art. 144; Art.  against the linked scenarios for all"
+    },
+    {
+      "id": "leave_apprentice",
+      "institute": "leave",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 53 (PDF p. 75)"
+      },
+      "discriminant": "Employment.contract_type apprentice",
+      "rule": "ccnl/commercio-confcommercio:leave",
+      "calculation": "leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 53 and confirm the reading for apprentice"
+    },
+    {
+      "id": "leave_operatori_vendita",
+      "institute": "leave",
+      "variant": "operatori_vendita",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Protocollo aggiuntivo 1 – Operatori di vendita – Art. 5; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 6 (PDF p. 494)"
+      },
+      "discriminant": "the operatori vendita clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:leave",
+      "calculation": "leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Protocollo aggiuntivo 1 – Operatori di vendita – Art. 5; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 6 for operatori vendita and add its scenario"
+    },
+    {
+      "id": "leave_part_time",
+      "institute": "leave",
+      "variant": "part_time",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 93; Art. 94 (PDF p. 96)"
+      },
+      "discriminant": "Employment.weekly_hours",
+      "rule": "ccnl/commercio-confcommercio:leave",
+      "calculation": "leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 93; Art. 94 and confirm the reading for part time"
+    },
+    {
+      "id": "maternity_leave_all",
+      "institute": "maternity_leave",
+      "variant": "all",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 201 (PDF p. 215)"
+      },
+      "discriminant": "",
+      "rule": "ccnl/commercio-confcommercio:maternity_leave",
+      "calculation": "maternity_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 201 and confirm the reading for all"
+    },
+    {
+      "id": "maternity_leave_madri",
+      "institute": "maternity_leave",
+      "variant": "madri",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 201; Art. 204 (PDF p. 216)"
+      },
+      "discriminant": "the madri clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:maternity_leave",
+      "calculation": "maternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 201; Art. 204 for madri and add its scenario"
+    },
+    {
+      "id": "meal_indennity_all",
+      "institute": "meal_indennity",
+      "variant": "all",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 183 (PDF p. 203)"
+      },
+      "discriminant": "",
+      "rule": "ccnl/commercio-confcommercio:meal_indennity",
+      "calculation": "meal_indennity",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 183 and confirm the reading for all"
+    },
+    {
+      "id": "night_work_agenti_immobiliari",
+      "institute": "night_work",
+      "variant": "agenti_immobiliari",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Protocollo aggiuntivo 4 – Agenti immobiliari FIMAA – Art. 8 (PDF p. 530)"
+      },
+      "discriminant": "the agenti immobiliari clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:night_work",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Protocollo aggiuntivo 4 – Agenti immobiliari FIMAA – Art. 8 for agenti immobiliari and add its scenario"
+    },
+    {
+      "id": "night_work_all",
+      "institute": "night_work",
+      "variant": "all",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 149; Art. 152; Art. 154 (PDF p. 179)"
+      },
+      "discriminant": "",
+      "rule": "ccnl/commercio-confcommercio:night_work",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 149; Art. 152; Art. 154 and confirm the reading for all"
+    },
+    {
+      "id": "nursing_rests_genitori",
+      "institute": "nursing_rests",
+      "variant": "genitori",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 203 (PDF p. 219)"
+      },
+      "discriminant": "the genitori clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:nursing_rests",
+      "calculation": "nursing_rests",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 203 for genitori and add its scenario"
+    },
+    {
+      "id": "overtime_agenti_immobiliari",
+      "institute": "overtime",
+      "variant": "agenti_immobiliari",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Protocollo aggiuntivo 4 – Agenti immobiliari FIMAA – Art. 5; Protocollo aggiuntivo 4 – Agenti immobiliari FIMAA – Art. 7; Protocollo aggiuntivo 4 – Agenti immobiliari FIMAA – Art. 8 (PDF p. 529)"
+      },
+      "discriminant": "the agenti immobiliari clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Protocollo aggiuntivo 4 – Agenti immobiliari FIMAA – Art. 5; Protocollo aggiuntivo 4 – Agenti immobiliari FIMAA – Art. 7 for agenti immobiliari and add its scenario"
+    },
+    {
+      "id": "overtime_all",
+      "institute": "overtime",
+      "variant": "all",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 134; Art. 137; Art. 138; Art. 140; Art. 141; Art. 142; Art. 144; Art. 147; Art. 149; Art. 151; Art. 152; Art. 238 (PDF p. 171)"
+      },
+      "discriminant": "",
+      "rule": "ccnl/commercio-confcommercio:overtime",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/period/services/test_metamorphic_events.py::test_more_overtime_never_lowers_the_gross_taxable_or_cost[commercio-confcommercio]",
+        "tests/knowledge/ccnl_engine/period/services/test_metamorphic_events.py::test_overtime_split_in_two_posts_what_it_posts_whole[commercio-confcommercio]",
+        "tests/mutation/ccnl_engine/compensation/individual/test_overtime_pilots.py::test_overtime_counts_the_superminimo_as_the_ccnl_says[commercio-confcommercio-4-24.39-26.77]"
+      ],
+      "remediation": "Confirm the reading of Art. 134; Art. 137; Art. 138; Art. 140; Art. 141; Art. 142; Art. 144; Art. 147; Art. 149; Art. 151; Art. 152; Art. 238 against the linked scenarios for all"
+    },
+    {
+      "id": "overtime_lavoratori_discontinui",
+      "institute": "overtime",
+      "variant": "lavoratori_discontinui",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 150 (PDF p. 180)"
+      },
+      "discriminant": "the lavoratori discontinui clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 150 for lavoratori discontinui and add its scenario"
+    },
+    {
+      "id": "overtime_lavoro_agile",
+      "institute": "overtime",
+      "variant": "lavoro_agile",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Appendice 9 – Protocollo nazionale lavoro agile – Art. 3 (PDF p. 613)"
+      },
+      "discriminant": "the lavoro agile clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Appendice 9 – Protocollo nazionale lavoro agile – Art. 3 for lavoro agile and add its scenario"
+    },
+    {
+      "id": "overtime_part_time",
+      "institute": "overtime",
+      "variant": "part_time",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 96; Art. 97 (PDF p. 97)"
+      },
+      "discriminant": "Employment.weekly_hours",
+      "rule": "ccnl/commercio-confcommercio:overtime",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 96; Art. 97 and confirm the reading for part time"
+    },
+    {
+      "id": "overtime_quadri",
+      "institute": "overtime",
+      "variant": "quadri",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 129 (PDF p. 168)"
+      },
+      "discriminant": "Employment.category quadro",
+      "rule": "ccnl/commercio-confcommercio:overtime",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 129 and confirm the reading for quadri"
+    },
+    {
+      "id": "overtime_sosta_parcheggi",
+      "institute": "overtime",
+      "variant": "sosta_parcheggi",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Protocollo aggiuntivo 3 – Attività ausiliarie della sosta e parcheggi – Art. 2 (PDF p. 522)"
+      },
+      "discriminant": "the sosta parcheggi clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Protocollo aggiuntivo 3 – Attività ausiliarie della sosta e parcheggi – Art. 2 for sosta parcheggi and add its scenario"
+    },
+    {
+      "id": "parental_leave_all",
+      "institute": "parental_leave",
+      "variant": "all",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 180 (PDF p. 199)"
+      },
+      "discriminant": "",
+      "rule": "ccnl/commercio-confcommercio:parental_leave",
+      "calculation": "parental_leave",
+      "state": "unverified",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/absence/insured/parental/hourly/test_clause.py::test_a_silent_ccnl_applies_the_criterion",
+        "tests/mutation/ccnl_engine/absence/insured/parental/hourly/test_clause.py::test_no_hourly_leave_on_a_day_of_nursing_rest",
+        "tests/mutation/ccnl_engine/absence/insured/parental/hourly/test_clause.py::test_the_run_makes_the_days_with_the_ccnl_hours"
+      ],
+      "remediation": "Confirm the reading of Art. 180 against the linked scenarios for all"
+    },
+    {
+      "id": "parental_leave_genitori",
+      "institute": "parental_leave",
+      "variant": "genitori",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 202 (PDF p. 218)"
+      },
+      "discriminant": "the genitori clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 202 for genitori and add its scenario"
+    },
+    {
+      "id": "parental_leave_part_time",
+      "institute": "parental_leave",
+      "variant": "part_time",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 102 (PDF p. 100)"
+      },
+      "discriminant": "Employment.weekly_hours",
+      "rule": "ccnl/commercio-confcommercio:parental_leave",
+      "calculation": "parental_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 102 and confirm the reading for part time"
+    },
+    {
+      "id": "paternity_leave_all",
+      "institute": "paternity_leave",
+      "variant": "all",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 201 (PDF p. 215)"
+      },
+      "discriminant": "",
+      "rule": "ccnl/commercio-confcommercio:paternity_leave",
+      "calculation": "paternity_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 201 and confirm the reading for all"
+    },
+    {
+      "id": "pension_fund_contribution_aderenti_fondo",
+      "institute": "pension_fund_contribution",
+      "variant": "aderenti_fondo",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Allegato 10 (PDF p. 319)"
+      },
+      "discriminant": "the aderenti fondo clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:pension_fund_contribution",
+      "calculation": "pension_fund_contribution",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Allegato 10 for aderenti fondo and add its scenario"
+    },
+    {
+      "id": "pension_fund_contribution_all",
+      "institute": "pension_fund_contribution",
+      "variant": "all",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 109 (PDF p. 106)"
+      },
+      "discriminant": "",
+      "rule": "ccnl/commercio-confcommercio:pension_fund_contribution",
+      "calculation": "pension_fund_contribution",
+      "state": "unverified",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/pension_fund/services/test_enrolment.py::TestNotEnrolled::test_ccnl_without_fund_data_still_needs_the_enrolment",
+        "tests/mutation/ccnl_engine/pension_fund/services/test_tfr_only.py::test_half_the_tfr_to_the_fund",
+        "tests/mutation/ccnl_engine/pension_fund/services/test_tfr_only.py::test_no_contribution_and_the_tfr_paid"
+      ],
+      "remediation": "Confirm the reading of Art. 109 against the linked scenarios for all"
+    },
+    {
+      "id": "pension_fund_contribution_apprentice",
+      "institute": "pension_fund_contribution",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 58 (PDF p. 77)"
+      },
+      "discriminant": "Employment.contract_type apprentice",
+      "rule": "ccnl/commercio-confcommercio:pension_fund_contribution",
+      "calculation": "pension_fund_contribution",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 58 and confirm the reading for apprentice"
+    },
+    {
+      "id": "seniority_agenzie_scommesse",
+      "institute": "seniority",
+      "variant": "agenzie_scommesse",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 6 (PDF p. 514)"
+      },
+      "discriminant": "the agenzie scommesse clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 6 for agenzie scommesse and add its scenario"
+    },
+    {
+      "id": "seniority_all",
+      "institute": "seniority",
+      "variant": "all",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 207; Art. 208; Art. 209; Art. 210 (PDF p. 222)"
+      },
+      "discriminant": "",
+      "rule": "ccnl/commercio-confcommercio:seniority",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/seniority/promotion/test_pilots.py::test_the_earlier_increments_keep_the_old_level_until_the_next[commercio-confcommercio-4-3-kept2]"
+      ],
+      "remediation": "Confirm the reading of Art. 207; Art. 208; Art. 209; Art. 210 against the linked scenarios for all"
+    },
+    {
+      "id": "seniority_apprentice",
+      "institute": "seniority",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 60 (PDF p. 77)"
+      },
+      "discriminant": "Employment.contract_type apprentice",
+      "rule": "ccnl/commercio-confcommercio:seniority",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 60 and confirm the reading for apprentice"
+    },
+    {
+      "id": "seniority_operatori_vendita",
+      "institute": "seniority",
+      "variant": "operatori_vendita",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Protocollo aggiuntivo 1 – Operatori di vendita – Art. 14 (PDF p. 500)"
+      },
+      "discriminant": "the operatori vendita clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Protocollo aggiuntivo 1 – Operatori di vendita – Art. 14 for operatori vendita and add its scenario"
+    },
+    {
+      "id": "sickness_agenzie_scommesse",
+      "institute": "sickness",
+      "variant": "agenzie_scommesse",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 9 (PDF p. 515)"
+      },
+      "discriminant": "the agenzie scommesse clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 9 for agenzie scommesse and add its scenario"
+    },
+    {
+      "id": "sickness_all",
+      "institute": "sickness",
+      "variant": "all",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 190; Art. 191; Dichiarazione a verbale n. 1 (Art. 191); Art. 194; Art. 195; Art. 196; Art. 199 (PDF p. 208)"
+      },
+      "discriminant": "",
+      "rule": "ccnl/commercio-confcommercio:sickness",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_coverage.py::test_cover[terziario-dirigente-commercio-confcommercio-False]",
+        "tests/knowledge/ccnl_engine/sickness/test_coverage.py::test_cover[terziario-impiegato-commercio-confcommercio-True]",
+        "tests/knowledge/ccnl_engine/sickness/test_coverage.py::test_cover[terziario-operaio-commercio-confcommercio-True]"
+      ],
+      "remediation": "Confirm the reading of Art. 190; Art. 191; Dichiarazione a verbale n. 1 (Art. 191); Art. 194; Art. 195; Art. 196; Art. 199 against the linked scenarios for all"
+    },
+    {
+      "id": "sickness_apprentice",
+      "institute": "sickness",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 55; Allegato apprendistato n. 5 – Protocollo revisione legale e contabile – Art. 5 (PDF p. 76)"
+      },
+      "discriminant": "Employment.contract_type apprentice",
+      "rule": "ccnl/commercio-confcommercio:sickness",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 55; Allegato apprendistato n. 5 – Protocollo revisione legale e contabile – Art. 5 and confirm the reading for apprentice"
+    },
+    {
+      "id": "sickness_operatori_vendita",
+      "institute": "sickness",
+      "variant": "operatori_vendita",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Protocollo aggiuntivo 1 – Operatori di vendita – Art. 12 (PDF p. 498)"
+      },
+      "discriminant": "the operatori vendita clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Protocollo aggiuntivo 1 – Operatori di vendita – Art. 12 for operatori vendita and add its scenario"
+    },
+    {
+      "id": "sickness_part_time",
+      "institute": "sickness",
+      "variant": "part_time",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 89; Art. 103 (PDF p. 95)"
+      },
+      "discriminant": "Employment.weekly_hours",
+      "rule": "ccnl/commercio-confcommercio:sickness",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 89; Art. 103 and confirm the reading for part time"
+    },
+    {
+      "id": "sickness_patologie_gravi",
+      "institute": "sickness",
+      "variant": "patologie_gravi",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 197 (PDF p. 213)"
+      },
+      "discriminant": "the patologie gravi clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 197 for patologie gravi and add its scenario"
+    },
+    {
+      "id": "sickness_trieste_gorizia",
+      "institute": "sickness",
+      "variant": "trieste_gorizia",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Allegato 4 (PDF p. 289)"
+      },
+      "discriminant": "the trieste gorizia clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Allegato 4 for trieste gorizia and add its scenario"
+    },
+    {
+      "id": "special_supplement_agenzie_scommesse",
+      "institute": "special_supplement",
+      "variant": "agenzie_scommesse",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 4; Protocollo aggiuntivo 2 – Agenzie di scommesse – Nota a verbale art. 7 (PDF p. 513)"
+      },
+      "discriminant": "the agenzie scommesse clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:special_supplement",
+      "calculation": "special_supplement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 4; Protocollo aggiuntivo 2 – Agenzie di scommesse – Nota a verbale for agenzie scommesse and add its scenario"
+    },
+    {
+      "id": "special_supplement_operatori_vendita",
+      "institute": "special_supplement",
+      "variant": "operatori_vendita",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Protocollo aggiuntivo 1 – Operatori di vendita – Art. 28 (PDF p. 510)"
+      },
+      "discriminant": "the operatori vendita clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:special_supplement",
+      "calculation": "special_supplement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Protocollo aggiuntivo 1 – Operatori di vendita – Art. 28 for operatori vendita and add its scenario"
+    },
+    {
+      "id": "special_supplement_quadri",
+      "institute": "special_supplement",
+      "variant": "quadri",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 132 (PDF p. 169)"
+      },
+      "discriminant": "Employment.category quadro",
+      "rule": "ccnl/commercio-confcommercio:special_supplement",
+      "calculation": "special_supplement",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 132 and confirm the reading for quadri"
+    },
+    {
+      "id": "standby_sosta_parcheggi",
+      "institute": "standby",
+      "variant": "sosta_parcheggi",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Protocollo aggiuntivo 3 – Attività ausiliarie della sosta e parcheggi – Art. 2 (PDF p. 522)"
+      },
+      "discriminant": "the sosta parcheggi clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:standby",
+      "calculation": "standby",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Protocollo aggiuntivo 3 – Attività ausiliarie della sosta e parcheggi – Art. 2 for sosta parcheggi and add its scenario"
+    },
+    {
+      "id": "sunday_holiday_agenti_immobiliari",
+      "institute": "sunday_holiday",
+      "variant": "agenti_immobiliari",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Protocollo aggiuntivo 4 – Agenti immobiliari FIMAA – Art. 3 (PDF p. 527)"
+      },
+      "discriminant": "the agenti immobiliari clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Protocollo aggiuntivo 4 – Agenti immobiliari FIMAA – Art. 3 for agenti immobiliari and add its scenario"
+    },
+    {
+      "id": "sunday_holiday_agenzie_scommesse",
+      "institute": "sunday_holiday",
+      "variant": "agenzie_scommesse",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 8 (PDF p. 515)"
+      },
+      "discriminant": "the agenzie scommesse clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 8 for agenzie scommesse and add its scenario"
+    },
+    {
+      "id": "sunday_holiday_all",
+      "institute": "sunday_holiday",
+      "variant": "all",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 149; Art. 155; Art. 156; Art. 157; Art. 159 (PDF p. 179)"
+      },
+      "discriminant": "",
+      "rule": "ccnl/commercio-confcommercio:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_rest_day.py::test_a_sunday_clause_ignores_the_rest_day"
+      ],
+      "remediation": "Confirm the reading of Art. 149; Art. 155; Art. 156; Art. 157; Art. 159 against the linked scenarios for all"
+    },
+    {
+      "id": "sunday_holiday_distribuzione_carburanti",
+      "institute": "sunday_holiday",
+      "variant": "distribuzione_carburanti",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 160 (PDF p. 186)"
+      },
+      "discriminant": "the distribuzione carburanti clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 160 for distribuzione carburanti and add its scenario"
+    },
+    {
+      "id": "sunday_holiday_part_time",
+      "institute": "sunday_holiday",
+      "variant": "part_time",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 92 (PDF p. 96)"
+      },
+      "discriminant": "Employment.weekly_hours",
+      "rule": "ccnl/commercio-confcommercio:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 92 and confirm the reading for part time"
+    },
+    {
+      "id": "sunday_holiday_sosta_parcheggi",
+      "institute": "sunday_holiday",
+      "variant": "sosta_parcheggi",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Protocollo aggiuntivo 3 – Attività ausiliarie della sosta e parcheggi – Art. 3 (PDF p. 522)"
+      },
+      "discriminant": "the sosta parcheggi clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Protocollo aggiuntivo 3 – Attività ausiliarie della sosta e parcheggi – Art. 3 for sosta parcheggi and add its scenario"
+    },
+    {
+      "id": "termination_notice_all",
+      "institute": "termination_notice",
+      "variant": "all",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 190; Art. 204; Art. 245; Art. 246; Art. 251; Art. 252; Art. 254; Art. 256; Art. 257; Art. 258; Allegato 6 / Art. 108 (PDF p. 208)"
+      },
+      "discriminant": "",
+      "rule": "ccnl/commercio-confcommercio:termination_notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/test_handlers.py::test_commercio_pays_the_days_with_the_extra_months_out_of_the_tfr",
+        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_calendar_day_tables_of_the_terziario[commercio-confcommercio-1-61-90-60]",
+        "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_calendar_day_tables_of_the_terziario[commercio-confcommercio-2-121-60-45]"
+      ],
+      "remediation": "Confirm the reading of Art. 190; Art. 204; Art. 245; Art. 246; Art. 251; Art. 252; Art. 254; Art. 256; Art. 257; Art. 258; Allegato 6 / Art. 10 against the linked scenarios for all"
+    },
+    {
+      "id": "termination_notice_operatori_vendita",
+      "institute": "termination_notice",
+      "variant": "operatori_vendita",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Protocollo aggiuntivo 1 – Operatori di vendita – Art. 19; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 21 (PDF p. 505)"
+      },
+      "discriminant": "the operatori vendita clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Protocollo aggiuntivo 1 – Operatori di vendita – Art. 19; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 21 for operatori vendita and add its scenario"
+    },
+    {
+      "id": "termination_notice_part_time",
+      "institute": "termination_notice",
+      "variant": "part_time",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 100 (PDF p. 100)"
+      },
+      "discriminant": "Employment.weekly_hours",
+      "rule": "ccnl/commercio-confcommercio:termination_notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 100 and confirm the reading for part time"
+    },
+    {
+      "id": "termination_residual_leave_agenzie_scommesse",
+      "institute": "termination_residual_leave",
+      "variant": "agenzie_scommesse",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 5 (PDF p. 514)"
+      },
+      "discriminant": "the agenzie scommesse clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:termination_residual_leave",
+      "calculation": "termination_residual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 5 for agenzie scommesse and add its scenario"
+    },
+    {
+      "id": "termination_residual_leave_all",
+      "institute": "termination_residual_leave",
+      "variant": "all",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 165 (PDF p. 190)"
+      },
+      "discriminant": "",
+      "rule": "ccnl/commercio-confcommercio:termination_residual_leave",
+      "calculation": "termination_residual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 165 and confirm the reading for all"
+    },
+    {
+      "id": "termination_tfr_all",
+      "institute": "termination_tfr",
+      "variant": "all",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 253; Art. 254; Art. 255; Allegato 5 (PDF p. 246)"
+      },
+      "discriminant": "",
+      "rule": "ccnl/commercio-confcommercio:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "unverified",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/pension_fund/services/test_tfr_only.py::test_half_the_tfr_to_the_fund",
+        "tests/mutation/ccnl_engine/pension_fund/services/test_tfr_only.py::test_no_contribution_and_the_tfr_paid",
+        "tests/mutation/ccnl_engine/termination/notice/test_handlers.py::test_commercio_pays_the_days_with_the_extra_months_out_of_the_tfr"
+      ],
+      "remediation": "Confirm the reading of Art. 253; Art. 254; Art. 255; Allegato 5 against the linked scenarios for all"
+    },
+    {
+      "id": "termination_tfr_operatori_vendita",
+      "institute": "termination_tfr",
+      "variant": "operatori_vendita",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Protocollo aggiuntivo 1 – Operatori di vendita – Art. 9; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 20 (PDF p. 496)"
+      },
+      "discriminant": "the operatori vendita clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Protocollo aggiuntivo 1 – Operatori di vendita – Art. 9; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 20 for operatori vendita and add its scenario"
+    },
+    {
+      "id": "termination_tfr_pre_1982",
+      "institute": "termination_tfr",
+      "variant": "pre_1982",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Allegato 7 (PDF p. 296)"
+      },
+      "discriminant": "the pre 1982 clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Allegato 7 for pre 1982 and add its scenario"
+    },
+    {
+      "id": "territorial_supplement_all",
+      "institute": "territorial_supplement",
+      "variant": "all",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 8 (PDF p. 29)"
+      },
+      "discriminant": "",
+      "rule": "ccnl/commercio-confcommercio:territorial_supplement",
+      "calculation": "territorial_supplement",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 8 and confirm the reading for all"
+    },
+    {
+      "id": "territorial_supplement_province",
+      "institute": "territorial_supplement",
+      "variant": "province",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 210; Art. 218; Art. 219 (PDF p. 225)"
+      },
+      "discriminant": "the province clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:territorial_supplement",
+      "calculation": "territorial_supplement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 210; Art. 218; Art. 219 for province and add its scenario"
+    },
+    {
+      "id": "tfr_all",
+      "institute": "tfr",
+      "variant": "all",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 201; Art. 204 (PDF p. 216)"
+      },
+      "discriminant": "",
+      "rule": "ccnl/commercio-confcommercio:tfr",
+      "calculation": "tfr",
+      "state": "unverified",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/pension_fund/services/test_tfr_only.py::test_half_the_tfr_to_the_fund",
+        "tests/mutation/ccnl_engine/pension_fund/services/test_tfr_only.py::test_no_contribution_and_the_tfr_paid",
+        "tests/mutation/ccnl_engine/termination/notice/test_handlers.py::test_commercio_pays_the_days_with_the_extra_months_out_of_the_tfr"
+      ],
+      "remediation": "Confirm the reading of Art. 201; Art. 204 against the linked scenarios for all"
+    },
+    {
+      "id": "travel_allowance_agenti_immobiliari",
+      "institute": "travel_allowance",
+      "variant": "agenti_immobiliari",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Protocollo aggiuntivo 4 – Agenti immobiliari FIMAA – Art. 2 (PDF p. 527)"
+      },
+      "discriminant": "the agenti immobiliari clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Protocollo aggiuntivo 4 – Agenti immobiliari FIMAA – Art. 2 for agenti immobiliari and add its scenario"
+    },
+    {
+      "id": "travel_allowance_all",
+      "institute": "travel_allowance",
+      "variant": "all",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 146; Art. 166; Art. 183; Art. 186; Art. 187; Appendice 3 – Avviso comune Società Europea – Art. 10; Appendice 3 – Allegato disposizioni di riferimento Società Europea (PDF p. 178)"
+      },
+      "discriminant": "",
+      "rule": "ccnl/commercio-confcommercio:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 146; Art. 166; Art. 183; Art. 186; Art. 187; Appendice 3 – Avviso comune Società Europea – Art. 10; Appendice 3 – A and confirm the reading for all"
+    },
+    {
+      "id": "travel_allowance_lavoro_agile",
+      "institute": "travel_allowance",
+      "variant": "lavoro_agile",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Appendice 9 – Protocollo nazionale lavoro agile – Art. 5 (PDF p. 614)"
+      },
+      "discriminant": "the lavoro agile clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Appendice 9 – Protocollo nazionale lavoro agile – Art. 5 for lavoro agile and add its scenario"
+    },
+    {
+      "id": "travel_allowance_operatori_vendita",
+      "institute": "travel_allowance",
+      "variant": "operatori_vendita",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Protocollo aggiuntivo 1 – Operatori di vendita – Art. 5; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 10; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 11 (PDF p. 494)"
+      },
+      "discriminant": "the operatori vendita clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Protocollo aggiuntivo 1 – Operatori di vendita – Art. 5; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 10; Proto for operatori vendita and add its scenario"
+    },
+    {
+      "id": "travel_allowance_quadri",
+      "institute": "travel_allowance",
+      "variant": "quadri",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 130 (PDF p. 168)"
+      },
+      "discriminant": "Employment.category quadro",
+      "rule": "ccnl/commercio-confcommercio:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 130 and confirm the reading for quadri"
+    },
+    {
+      "id": "travel_allowance_telelavoro",
+      "institute": "travel_allowance",
+      "variant": "telelavoro",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Appendice 2 – Accordo interconfederale sul telelavoro – Art. 6 (PDF p. 550)"
+      },
+      "discriminant": "the telelavoro clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Appendice 2 – Accordo interconfederale sul telelavoro – Art. 6 for telelavoro and add its scenario"
+    },
+    {
+      "id": "travel_allowance_trasporto_merci",
+      "institute": "travel_allowance",
+      "variant": "trasporto_merci",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 184; Art. 185 (PDF p. 204)"
+      },
+      "discriminant": "the trasporto merci clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 184; Art. 185 for trasporto merci and add its scenario"
+    },
+    {
+      "id": "una_tantum_all",
+      "institute": "una_tantum",
+      "variant": "all",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 217; Allegato 23 (PDF p. 229)"
+      },
+      "discriminant": "",
+      "rule": "ccnl/commercio-confcommercio:una_tantum",
+      "calculation": "una_tantum",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 217; Allegato 23 and confirm the reading for all"
+    },
+    {
+      "id": "welfare_lavoro_agile",
+      "institute": "welfare",
+      "variant": "lavoro_agile",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Appendice 9 – Protocollo nazionale lavoro agile – Art. 9 (PDF p. 617)"
+      },
+      "discriminant": "the lavoro agile clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:welfare",
+      "calculation": "welfare",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Appendice 9 – Protocollo nazionale lavoro agile – Art. 9 for lavoro agile and add its scenario"
+    },
+    {
+      "id": "welfare_quadri",
+      "institute": "welfare",
+      "variant": "quadri",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 128 (PDF p. 168)"
+      },
+      "discriminant": "Employment.category quadro",
+      "rule": "ccnl/commercio-confcommercio:welfare",
+      "calculation": "welfare",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 128 and confirm the reading for quadri"
+    },
+    {
+      "id": "worker_category_agenti_immobiliari",
+      "institute": "worker_category",
+      "variant": "agenti_immobiliari",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Protocollo aggiuntivo 4 – Agenti immobiliari FIMAA – Art. 1 (PDF p. 525)"
+      },
+      "discriminant": "the agenti immobiliari clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Protocollo aggiuntivo 4 – Agenti immobiliari FIMAA – Art. 1 for agenti immobiliari and add its scenario"
+    },
+    {
+      "id": "worker_category_agenzie_scommesse",
+      "institute": "worker_category",
+      "variant": "agenzie_scommesse",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 1 (PDF p. 512)"
+      },
+      "discriminant": "the agenzie scommesse clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 1 for agenzie scommesse and add its scenario"
+    },
+    {
+      "id": "worker_category_all",
+      "institute": "worker_category",
+      "variant": "all",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 115; Art. 119; Art. 120; Art. 121 (PDF p. 110)"
+      },
+      "discriminant": "",
+      "rule": "ccnl/commercio-confcommercio:worker_category",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [
+        "tests/integration/ccnl_engine/period/services/test_execution_traces.py::TestWorkerCategoryDecision::test_category_fixed_by_level",
+        "tests/integration/ccnl_engine/period/services/test_execution_traces.py::TestWorkerCategoryDecision::test_no_category_used_takes_no_decision"
+      ],
+      "remediation": "Confirm the reading of Art. 115; Art. 119; Art. 120; Art. 121 against the linked scenarios for all"
+    },
+    {
+      "id": "worker_category_apprentice",
+      "institute": "worker_category",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 48; Art. 49; Art. 50; Art. 52; Art. 54; Art. 63; Art. 64; Art. 65; Art. 69; Art. 70; Allegato 25; Allegato apprendistato n. 1 (PDF p. 71)"
+      },
+      "discriminant": "Employment.contract_type apprentice",
+      "rule": "ccnl/commercio-confcommercio:worker_category",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 48; Art. 49; Art. 50; Art. 52; Art. 54; Art. 63; Art. 64; Art. 65; Art. 69; Art. 70; Allegato 25; Allegato apprendi and confirm the reading for apprentice"
+    },
+    {
+      "id": "worker_category_distribuzione_farmaco",
+      "institute": "worker_category",
+      "variant": "distribuzione_farmaco",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 116 (PDF p. 124)"
+      },
+      "discriminant": "the distribuzione farmaco clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 116 for distribuzione farmaco and add its scenario"
+    },
+    {
+      "id": "worker_category_fixed_term",
+      "institute": "worker_category",
+      "variant": "fixed_term",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 72; Art. 73; Art. 74; Art. 76; Art. 77; Art. 78; Art. 79; Art. 81 (PDF p. 86)"
+      },
+      "discriminant": "the fixed term clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 72; Art. 73; Art. 74; Art. 76; Art. 77; Art. 78; Art. 79; Art. 81 for fixed term and add its scenario"
+    },
+    {
+      "id": "worker_category_ict",
+      "institute": "worker_category",
+      "variant": "ict",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 118 (PDF p. 148)"
+      },
+      "discriminant": "the ict clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 118 for ict and add its scenario"
+    },
+    {
+      "id": "worker_category_operatori_vendita",
+      "institute": "worker_category",
+      "variant": "operatori_vendita",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Protocollo aggiuntivo 1 – Operatori di vendita – Art. 1 (PDF p. 492)"
+      },
+      "discriminant": "the operatori vendita clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Protocollo aggiuntivo 1 – Operatori di vendita – Art. 1 for operatori vendita and add its scenario"
+    },
+    {
+      "id": "worker_category_quadri",
+      "institute": "worker_category",
+      "variant": "quadri",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 127 (PDF p. 168)"
+      },
+      "discriminant": "Employment.category quadro",
+      "rule": "ccnl/commercio-confcommercio:worker_category",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 127 and confirm the reading for quadri"
+    },
+    {
+      "id": "worker_category_servizi_professionali_ict",
+      "institute": "worker_category",
+      "variant": "servizi_professionali_ict",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 117 (PDF p. 124)"
+      },
+      "discriminant": "the servizi professionali ict clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 117 for servizi professionali ict and add its scenario"
+    },
+    {
+      "id": "worker_category_sosta_parcheggi",
+      "institute": "worker_category",
+      "variant": "sosta_parcheggi",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Protocollo aggiuntivo 3 – Attività ausiliarie della sosta e parcheggi – Art. 1 (PDF p. 521)"
+      },
+      "discriminant": "the sosta parcheggi clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Protocollo aggiuntivo 3 – Attività ausiliarie della sosta e parcheggi – Art. 1 for sosta parcheggi and add its scenario"
+    },
+    {
+      "id": "workplace_injury_all",
+      "institute": "workplace_injury",
+      "variant": "all",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 192; Art. 193; Art. 194; Art. 195; Art. 198 (PDF p. 211)"
+      },
+      "discriminant": "",
+      "rule": "ccnl/commercio-confcommercio:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "unverified",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/absence/insured/test_injury_holiday.py::test_confcommercio_injury_holiday_reaches_gross_quota",
+        "tests/mutation/ccnl_engine/absence/insured/test_injury_holiday.py::test_confcommercio_march_injury_patron_requires_employer_date"
+      ],
+      "remediation": "Confirm the reading of Art. 192; Art. 193; Art. 194; Art. 195; Art. 198 against the linked scenarios for all"
+    },
+    {
+      "id": "workplace_injury_lavoro_agile",
+      "institute": "workplace_injury",
+      "variant": "lavoro_agile",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Appendice 9 – Protocollo nazionale lavoro agile – Art. 7 (PDF p. 616)"
+      },
+      "discriminant": "the lavoro agile clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Appendice 9 – Protocollo nazionale lavoro agile – Art. 7 for lavoro agile and add its scenario"
+    },
+    {
+      "id": "workplace_injury_operatori_vendita",
+      "institute": "workplace_injury",
+      "variant": "operatori_vendita",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Protocollo aggiuntivo 1 – Operatori di vendita – Art. 12 (PDF p. 499)"
+      },
+      "discriminant": "the operatori vendita clauses of the text",
+      "rule": "ccnl/commercio-confcommercio:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Protocollo aggiuntivo 1 – Operatori di vendita – Art. 12 for operatori vendita and add its scenario"
+    },
+    {
+      "id": "workplace_injury_part_time",
+      "institute": "workplace_injury",
+      "variant": "part_time",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 89 (PDF p. 95)"
+      },
+      "discriminant": "Employment.weekly_hours",
+      "rule": "ccnl/commercio-confcommercio:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Link an exact scenario that exercises Art. 89 and confirm the reading for part time"
+    }
+  ]
 }

@@ -201,7 +201,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/attivita-minerarie-assorisorse",
       "ruleset_version": "2026.1",
-      "source_hash": "1681ff183baa654479a5f2083fa2987b090fcbab490f2b2129d04a2838aef4b5",
+      "source_hash": "f9a5ae7d4b7af62b768f4f7b0ad705fcb2e391327cd1c6f961d56764469f33f6",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/attivita-minerarie-assorisorse.json.gz"
@@ -490,7 +490,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/commercio-confcommercio",
       "ruleset_version": "2026.2",
-      "source_hash": "000b526050607226e0a70d17dd20db29b5c25601d2c3b5b26fe311c626e41bda",
+      "source_hash": "37e2b6fd174656670d22eb0df2b7bd5d3feebee7ecd4182ad15663323e292e68",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/commercio-confcommercio.json.gz"
@@ -1139,7 +1139,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/igiene-ambientale-utilitalia",
       "ruleset_version": "2026.2",
-      "source_hash": "880548b7aaf91f3a3ea4fb4beb0e0c3be2bd65f856320c62cbd5e75618e876d3",
+      "source_hash": "4662c7841a304585c82c128b4f626b8c74045039a9b53ea2137fc35556dfa280",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/igiene-ambientale-utilitalia.json.gz"
@@ -2278,7 +2278,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/vetro-meccanizzato-assovetro",
       "ruleset_version": "2026.2",
-      "source_hash": "28b4d024e464978c915efb4ef5da28d8f09ab399f3fff3c3fe1bc54c461b9109",
+      "source_hash": "6b8e26b4a3008836d15219c932e448d2b9841188713ce1fa219095751ebfc9a7",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/vetro-meccanizzato-assovetro.json.gz"
@@ -2961,7 +2961,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "b4b7338bb58e46c9477384fa3bc7aa8189cdea8b356bb6046a1d1efa50b41481",
+      "source_hash": "46ba024bbd5555f0f432cb64a1fb1d4dc6fef7c8b661929347b9a1651f015e9b",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/commercio-confcommercio.json.gz",

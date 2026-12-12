@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 53 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
+| **Rule provenance** | 54 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/readiness.md)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2022-07-13 |
-| **Last review** | 2026-12-06 |
+| **Last review** | 2026-12-11 |
 | **Latest salary tranche** | 2025-01-01 |
 
 ## Review history
@@ -65,6 +65,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-29 | claude-opus-5-5 (ai) | Art. 24 (parte comune), artt. 10 and 14 (operai), artt. 6 and 10 (impiegati) of the testo coordinato of 6 July 2004; the 2017 renewal checked. | corrected | Hourly divisor 173.33 (not 173); overtime, night, holiday and shift premiums of art. 24; trasferta 15% of the daily pay over 25; absences over 25. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: accrual_fraction_silent. | corrected | A fraction of a month of more than 15 days counts as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule). |
 | 2026-12-06 | claude-opus-5-5 (ai) | The daily quota of 1/25 and the partial month of the operai (art. 9 c. 3-5, art. 10), impiegati (art. 6) and intermedi (art. 8) on the CNEL 605 text. | corrected | The engine had no 25-day rule: a partly employed month, the sick days and an unpaid absence were refused. The text counts daily quotas of presences and absences (art. 9 c. 5) at a 25th (art. 10 c. 2, art. 6 c. 2): now derived on the Mondays to Saturdays, capped at the monthly pay.<br>Operai: past half the month the absent days are deducted (half_month_categories operaio); impiegati and intermedi (art. 8 refers to art. 6 of the impiegati) are paid the days present.<br>The unpaid-absence deduction at a 25th per stated day is supported by art. 9 c. 5 and art. 10 c. 2: a fix, not a side effect. |
+| 2026-12-11 | claude-opus-5-5 (ai) | Art. 40 sickness, CCNL Attività minerarie 2004 coordinated text (CNEL 605); renewals 2008-2025 checked for changes. | confirmed | Full net pay then half, 8/10/12 months over 36 by service; pay restarts after 5 months without sickness, at day 21 of a hospital stay, 12 months after full pay ended. |
 
 ## Salary table
 
