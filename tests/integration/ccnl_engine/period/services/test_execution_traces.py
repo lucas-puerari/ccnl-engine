@@ -238,8 +238,9 @@ class TestPdrDecision:
             _run(events=(self._BONUS,), prior_year=self._PRIOR), "bonus_pdr"
         )
         assert decision.reason_code == "substitute_tax_applied"
-        assert decision.amount == _D(1000) * _PDR.flat_tax_rate
-        assert decision.inputs["eligible_amount"] == _D(1000)
+        # 1,000 less the 94.90 of employee INPS at 9.49% (AdE circ. 28/E/2016).
+        assert decision.inputs["eligible_amount"] == _D("905.10")
+        assert decision.amount == round(_D("905.10") * _PDR.flat_tax_rate, 2)
 
     def test_annual_limit_reached(self) -> None:
         """A bonus over an exhausted annual limit decides a zero tax."""

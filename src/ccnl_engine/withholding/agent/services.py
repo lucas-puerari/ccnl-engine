@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.amount.types import _PeriodAmounts
 from ccnl_engine.irpef.results import TaxComputation
-from ccnl_engine.irpef.taxable.services import _PdrSplit, taxable_income
+from ccnl_engine.irpef.taxable.services import _PdrSplit, pdr_inps, taxable_income
 from ccnl_engine.pay_item.services import _ZERO
 from ccnl_engine.withholding.agent.rules import (
     not_withholding_agent_decision,
@@ -70,8 +70,12 @@ def untaxed_amounts(
     Returns:
         The amounts, with nil taxes and credits, and an empty tax computation.
     """
+    inps = pdr_inps(inp, employee_rate)
     ordinary_pdr = _PdrSplit(
-        eligible=_ZERO, excess=inp.event_substitute_base, substitute_tax=_ZERO
+        eligible=_ZERO,
+        excess=inp.event_substitute_base - inps,
+        substitute_tax=_ZERO,
+        inps=inps,
     )
     taxable = taxable_income(
         inp, breakdown.employee, employee_rate, ordinary_pdr, pension
