@@ -30,7 +30,7 @@ if TYPE_CHECKING:
     from ccnl_engine.period.context.agreement.services import RunContract
     from ccnl_engine.period.requests import PeriodCalculationRequest
 
-__all__ = ["month_chains", "training_stretch"]
+__all__ = ["month_chains", "training_end_in_month", "training_stretch"]
 
 
 def training_stretch(
@@ -52,20 +52,10 @@ def training_stretch(
         not end inside the month of a regular or termination run, or the
         month already has stretches of its own.
     """
-    apprentice = request.contract_type
-    if (
-        not isinstance(apprentice, Apprentice)
-        or request.month_segments
-        or kind not in {RunKind.REGULAR, RunKind.TERMINATION}
-    ):
+    end = training_end_in_month(request, contract, kind)
+    if end is None or request.month_segments:
         return None
-    period = request.employment_period
-    hired = None if period is None else period.started_on
-    end = training_end(contract.ccnl, contract.level, apprentice, hired)
     first = contract.tctx.competence
-    last = date(first.year, first.month, monthrange(first.year, first.month)[1])
-    if end is None or not first <= end < last:
-        return None
     segments = (
         MonthSegment(first, request.level_code, request.weekly_hours),
         MonthSegment(end + timedelta(days=1), request.level_code, request.weekly_hours),
@@ -95,6 +85,29 @@ def training_stretch(
     return chains[0], chains[1]
 
 
+def training_end_in_month(
+    request: PeriodCalculationRequest, contract: RunContract, kind: RunKind
+) -> date | None:
+    """Return the last day of training of an apprentice when the month runs on.
+
+    Returns:
+        The day the training ends, when it ends inside the month of a
+        regular or termination run before its last day; ``None`` otherwise.
+    """
+    apprentice = request.contract_type
+    if not isinstance(apprentice, Apprentice) or kind not in {
+        RunKind.REGULAR,
+        RunKind.TERMINATION,
+    }:
+        return None
+    period = request.employment_period
+    hired = None if period is None else period.started_on
+    end = training_end(contract.ccnl, contract.level, apprentice, hired)
+    first = contract.tctx.competence
+    last = date(first.year, first.month, monthrange(first.year, first.month)[1])
+    return end if end is not None and first <= end < last else None
+
+
 def month_chains(
     request: PeriodCalculationRequest,
     contract: RunContract,
@@ -104,17 +117,19 @@ def month_chains(
 ) -> tuple[MonthlyPayChain, MonthlyPayChain]:
     """Return the chain and full-time chain of a month paid by stretches.
 
-    The stretches the request states, else a promotion inside the month,
-    else the end of the apprenticeship training inside it
-    (:func:`training_stretch`); ``chains`` when the terms hold the whole
-    month.
+    The stretches the request states, split again on the day after the
+    apprenticeship training ends inside the month, each priced at the
+    contract in force on its first day; else a promotion inside the month,
+    else the end of the training inside it (:func:`training_stretch`);
+    ``chains`` when the terms hold the whole month.
 
     Returns:
         The chain and the full-time chain of the month.
     """
     change, kind = month
     if request.month_segments:
-        return with_segments(request, contract, worker_category)
+        end = training_end_in_month(request, contract, kind)
+        return with_segments(request, contract, worker_category, end)
     if change is not None:
         return with_change(request, contract, worker_category, change, chains)
     stretch = training_stretch(request, contract, worker_category, kind)

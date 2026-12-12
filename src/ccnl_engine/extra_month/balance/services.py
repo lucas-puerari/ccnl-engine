@@ -12,11 +12,12 @@ liquidates.
 from __future__ import annotations
 
 import calendar
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.calendar.services import standard_calendar
+from ccnl_engine.employment.change.services import stretch_ratio
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.extra_month.balance.models import ExtraMonthWindow
 from ccnl_engine.extra_month.models import ExtraMonthAccrual
@@ -30,6 +31,7 @@ from ccnl_engine.extra_month.services import run_schedule
 from ccnl_engine.run.models import RunKind
 
 if TYPE_CHECKING:
+    from ccnl_engine.employment.fact.inputs import WeeklyHours
     from ccnl_engine.extra_month.schedule.models import ExtraMonthSchedule
     from ccnl_engine.period.context.services import RunContext
 
@@ -121,15 +123,24 @@ def _window(
         () if before is None else before.unknown_days,
         unknown_accrual_days(request.events),
     )
-    matured = ExtraMonthAccrual.of(
-        schedule,
-        payment_year,
-        EmploymentPeriod(window.start, month_end),
-        non_accruing_days=non_accruing,
-        rule=month_accrual_rule(ctx.contract.ccnl, ctx.worker_category),
-        unknown_days=unknown,
-        pattern=request.work_pattern,
-    ).accrued
+    # An imported window states its ratei up to its day, not the absences
+    # behind them: it keeps them, and adds only what the months after it
+    # mature, still marked as matured, not counted from days.
+    imported = None if before is None or before.days_known else before
+    first = window.start if imported is None else imported.through + timedelta(days=1)
+    matured = Decimal(0)
+    if first <= month_end:
+        matured = ExtraMonthAccrual.of(
+            schedule,
+            payment_year,
+            EmploymentPeriod(first, month_end),
+            non_accruing_days=non_accruing,
+            rule=month_accrual_rule(ctx.contract.ccnl, ctx.worker_category),
+            unknown_days=unknown,
+            pattern=request.work_pattern,
+        ).accrued
+    if imported is not None:
+        matured += imported.matured
     return ExtraMonthWindow(
         kind=extra.kind,
         payment_year=payment_year,
@@ -139,6 +150,7 @@ def _window(
         non_accruing_days=tuple(sorted(non_accruing)),
         unknown_days=tuple(sorted(unknown)),
         weighted=_weighted(before, matured, ctx),
+        days_known=imported is None,
     )
 
 
@@ -149,12 +161,11 @@ def _weighted(
 
     Returns:
         The weight recorded before plus the ratei the run matures at its
-        part-time ratio; the ratei at that ratio for a new window; ``None``
-        when the window before has no weight recorded.
+        part-time ratio, the one of each stretch of a month paid by
+        stretches over its days; the ratei at that ratio for a new window;
+        ``None`` when the window before has no weight recorded.
     """
-    request = ctx.request
-    hours, full = request.weekly_hours, request.full_time_weekly_hours
-    ratio = Decimal(1) if hours is None or full is None else hours.value / full.value
+    ratio = _month_ratio(ctx)
     if before is None:
         return matured * ratio
     if before.weighted is None:
@@ -162,3 +173,33 @@ def _weighted(
     return min(
         before.weighted + max(matured - before.matured, Decimal(0)) * ratio, matured
     )
+
+
+def _month_ratio(ctx: RunContext) -> Decimal:
+    """Return the part-time ratio the month of the run accrues at.
+
+    Returns:
+        The ratio of the run's hours; for a month paid by stretches, the
+        ratio of each stretch over its employed days
+        (:func:`~ccnl_engine.employment.change.services.stretch_ratio`).
+    """
+    request = ctx.request
+    full = request.full_time_weekly_hours
+
+    def ratio(hours: WeeklyHours | None) -> Decimal:
+        return Decimal(1) if hours is None or full is None else hours.value / full.value
+
+    if not request.month_segments:
+        return ratio(request.weekly_hours)
+    stretches = tuple(
+        (s.starts_on, ratio(s.weekly_hours)) for s in request.month_segments
+    )
+    first = stretches[0][0]
+    last = date(
+        first.year, first.month, calendar.monthrange(first.year, first.month)[1]
+    )
+    period = request.employment_period
+    span = None if period is None else period.span_in_month(first.year, first.month)
+    if span is not None:
+        first, last = span
+    return stretch_ratio(stretches, first, last)

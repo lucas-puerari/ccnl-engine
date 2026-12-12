@@ -12,6 +12,7 @@ from ccnl_engine.employment.change.services import (
     hours_ratio,
     in_force_on,
     rateo_scale,
+    stretch_ratio,
 )
 from ccnl_engine.employment.fact.inputs import WeeklyHours
 from ccnl_engine.employment.inputs import Employment, Permanent
@@ -85,3 +86,47 @@ def test_a_scale_must_be_above_zero() -> None:
     """A rateo paid at no hours is a defect, not a value."""
     with pytest.raises(ValueError, match="scale"):
         replace(_accrual(frozenset()), scale=Decimal(0))
+
+
+_HALF_RATIO = Decimal("0.5")
+
+
+@pytest.mark.parametrize(
+    ("first", "last", "full_days"),
+    [
+        (date(2026, 2, 1), date(2026, 2, 28), 14),
+        (date(2028, 2, 1), date(2028, 2, 29), 14),
+        (date(2026, 4, 1), date(2026, 4, 30), 15),
+        (date(2026, 3, 1), date(2026, 3, 31), 15),
+    ],
+    ids=["28 days", "29 days", "30 days", "31 days"],
+)
+def test_a_month_weighs_each_stretch_by_its_days(
+    first: date, last: date, full_days: int
+) -> None:
+    """Full time to half time after ``full_days`` days of the month."""
+    change = first.replace(day=full_days + 1)
+    days = (last - first).days + 1
+    ratio = stretch_ratio(((date.min, Decimal(1)), (change, _HALF_RATIO)), first, last)
+
+    assert ratio == (full_days + (days - full_days) * _HALF_RATIO) / days
+    assert _HALF_RATIO < ratio < 1
+
+
+def test_three_stretches_and_days_before_the_range() -> None:
+    """A stretch ending before the range counts nothing; the others by days."""
+    stretches = (
+        (date.min, Decimal(1)),
+        (date(2026, 3, 1), _HALF_RATIO),
+        (date(2026, 3, 11), Decimal("0.75")),
+        (date(2026, 3, 21), Decimal(1)),
+    )
+    ratio = stretch_ratio(stretches, date(2026, 3, 1), date(2026, 3, 30))
+
+    assert ratio == (10 * _HALF_RATIO + 10 * Decimal("0.75") + 10) / 30
+
+
+def test_an_empty_range_has_the_ratio_of_the_first_stretch() -> None:
+    """No day to weigh: the first stretch's ratio, never a division by zero."""
+    stretches = ((date.min, _HALF_RATIO), (date(2026, 3, 16), Decimal(1)))
+    assert stretch_ratio(stretches, date(2026, 3, 2), date(2026, 3, 1)) == _HALF_RATIO
