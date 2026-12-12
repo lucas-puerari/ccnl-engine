@@ -35,7 +35,7 @@ if TYPE_CHECKING:
     from ccnl_engine.extra_month.schedule.models import ExtraMonthSchedule
     from ccnl_engine.period.context.services import RunContext
 
-__all__ = ["month_window", "run_windows"]
+__all__ = ["calendar_extras", "month_window", "run_windows"]
 
 _PAYING = frozenset({RunKind.REGULAR, RunKind.TERMINATION})
 _EXTRA = frozenset({RunKind.THIRTEENTH, RunKind.FOURTEENTH})
@@ -75,9 +75,7 @@ def run_windows(ctx: RunContext) -> tuple[ExtraMonthWindow, ...] | None:
         return ()
     paid = {(r.kind.value, r.year) for r in accrual.competence_runs if r.kind in _EXTRA}
     previous = {(w.kind, w.payment_year): w for w in windows}
-    extras = standard_calendar(
-        ctx.contract.ccnl, run.year, ctx.contract.tctx.competence
-    ).extra_months
+    extras = calendar_extras(ctx, run.year)
     current = (month_window(ctx, extra, month_end, previous) for extra in extras)
     updated = {
         (w.kind, w.payment_year): w
@@ -87,6 +85,21 @@ def run_windows(ctx: RunContext) -> tuple[ExtraMonthWindow, ...] | None:
     kept = {k: w for k, w in previous.items() if (k[0].value, k[1]) not in paid}
     merged = {**kept, **updated}
     return tuple(merged[k] for k in sorted(merged, key=lambda k: (k[1], k[0].value)))
+
+
+def calendar_extras(ctx: RunContext, year: int) -> tuple[ExtraMonthSchedule, ...]:
+    """Return the extra months the run's windows follow.
+
+    Returns:
+        Those of the year plan's calendar, an override's payment months
+        included; else those of the CCNL standard calendar.
+    """
+    plan = ctx.request.plan_accrual_days
+    if plan is not None and plan.extra_months:
+        return plan.extra_months
+    return standard_calendar(
+        ctx.contract.ccnl, year, ctx.contract.tctx.competence
+    ).extra_months
 
 
 def month_window(
