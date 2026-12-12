@@ -14,6 +14,7 @@ from typing import Any
 
 import pytest
 
+from ccnl_engine.contribution.services import run_contributions
 from ccnl_engine.contribution.tfr.services import (
     TFR_TREASURY_FUND_CODE,
     TfrAccrual,
@@ -22,6 +23,7 @@ from ccnl_engine.contribution.tfr.services import (
 from ccnl_engine.decision.models import CalculationStatus
 from ccnl_engine.employment.fact.inputs import PublicEndOfService
 from ccnl_engine.employment.inputs import Permanent
+from ccnl_engine.errors import DataIntegrityError
 from ccnl_engine.ledger.models import AccountKind
 
 _QUOTA = Decimal("152.02")
@@ -154,3 +156,18 @@ def test_no_tfr_accrues_under_the_tfs() -> None:
     accrual = tfr_accrual(_tfr_inp(PublicEndOfService.TFS), _breakdown())
 
     assert accrual.quota == Decimal(0)
+
+
+@pytest.mark.parametrize(("gross", "events"), [(Decimal(100), Decimal(-200))])
+def test_a_negative_inps_base_is_an_integrity_error(
+    gross: Decimal, events: Decimal
+) -> None:
+    """No public input gives one: events are non-negative, absences capped."""
+    inp: Any = SimpleNamespace(
+        rules=SimpleNamespace(inps=SimpleNamespace(base_whole_euro=True)),
+        monthly_gross=gross,
+        event_inps_base=events,
+        inps_minimum=None,
+    )
+    with pytest.raises(DataIntegrityError, match="negative"):
+        run_contributions(inp)
