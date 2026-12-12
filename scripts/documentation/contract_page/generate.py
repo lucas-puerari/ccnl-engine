@@ -65,8 +65,8 @@ VERIFICATION_BADGE: dict[str, str] = {
 
 READINESS_BADGE: dict[str, str] = {
     "exploratory": "🧪 Exploratory",
-    "reviewed": "👁 Reviewed",
-    "production": "🏭 Production",
+    "reviewed": "🔍 Reviewed",
+    "production": "🏁 Production",
 }
 
 EXTRACTION_BADGE: dict[str, str] = {

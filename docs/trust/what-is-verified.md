@@ -60,7 +60,7 @@ clearly labelled as unverified estimates.
 **Not safe for:** any interface that shows a net salary to an end user as if
 it were authoritative; any decision that relies on the figure being correct.
 
-### `reviewed` 👁
+### `reviewed` 🔍
 
 At least the L1 values (base salary per level, seniority table, additional
 months, hourly divisor) have been cross-checked against the primary CCNL
@@ -80,7 +80,7 @@ verification scope and date; workforce-planning and offer-modelling tools.
 **Not safe for:** operational flows that present figures without a disclaimer;
 any context where the user cannot see the readiness tier.
 
-### `production` 🏭
+### `production` 🏁
 
 Full review: all L1 and L2 values verified, at least one `verified`
 reference case from an independent source (official payslip or regulatory

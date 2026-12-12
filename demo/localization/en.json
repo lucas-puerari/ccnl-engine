@@ -156,7 +156,7 @@
   "footer.contracts": "Covered agreements",
   "footer.disclaimer": "Estimates computed in the browser · Not tax or employment advice",
   "footer.privacy": "What you enter stays in your browser, and so does a payslip you read: only a case you choose to send leaves it. The page loads its fonts from Google Fonts and the Python runtime from jsDelivr.",
-  "form.ccnl.tiers": "🏭 production · 👁 reviewed · 🧪 exploratory",
+  "form.ccnl.tiers": "🏁 production · 🔍 reviewed · 🧪 exploratory",
   "months.title": "Month by month",
   "months.note": "Every payslip of the year, in the order it is paid.",
   "months.run": "Payslip",
