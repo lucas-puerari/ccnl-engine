@@ -107,9 +107,20 @@ employment dates and never from the runs already closed:
   which absences suspend accrual: `False` for an ordinary unpaid absence,
   which reduces pay, not the ratei. Left `None`, the days count as accruing
   and a rateo they could change is `provisional`, with a `missing_fact`
-  blocker for `suspends_accrual`. Absences of the previous year are not known, and a single
-  `calculate_period()` call on an extra-month run counts from the employment dates
-  only;
+  blocker for `suspends_accrual`. What a single `calculate_period()` call
+  on an extra-month run knows of the months before it depends on its
+  opening state:
+  - a state the engine closed (a `closing_state`, stored and read back or
+    not) records, for each window, the ratei matured, the days that accrue
+    nothing or are unknown, and the ratei weighted by their hours and
+    maternity share: the run counts them as the year plan does;
+  - a state imported with `OpeningBalances.extra_month_windows`
+    (`ImportedRatei`) states the ratei matured up to a day, not the days
+    behind them: they replace the months the rule counts up to that day,
+    and the months after it count from their own days;
+  - with no history (the zero state, or a state without windows) the run
+    counts from the employment dates only: the absences and hours of the
+    earlier months are not known;
 - when the employment ends before an extra month's payment month, the ratei
   accrued up to the termination are paid on the last regular run as
   `extra_month_earning` items (ordinary IRPEF, INPS and TFR base). A
