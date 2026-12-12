@@ -38,6 +38,8 @@ nav = [
   ]},
   { "Trust" = [
     { "Overview"          = "trust/index.md" },
+    { "Reading a result" = "trust/reading-a-result.md" },
+    { "What is verified" = "trust/what-is-verified.md" },
     { "Correctness layers" = "trust/correctness.md" },
     { "Readiness"         = "trust/readiness.md" },
     { "Provenance"        = "trust/provenance.md" },
