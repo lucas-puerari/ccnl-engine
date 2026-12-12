@@ -10,6 +10,7 @@ from ccnl_engine.agreement.facade import CCNL
 from ccnl_engine.compensation.models import Level
 from ccnl_engine.employment.change.inputs import EmploymentChange
 from ccnl_engine.period.repositories import BundledKnowledgeRepository
+from ccnl_engine.seniority.inputs import SeniorityPromotion
 from tests.knowledge.ccnl_engine.period.builders import competence_year
 
 
@@ -48,6 +49,7 @@ def _without_august(level: Level) -> Level:
     ("missing", "promotion_day", "august_uncovered"),
     [
         ("D1", 15, True),
+        ("D2", 15, True),
         ("D2", 1, False),
     ],
 )
@@ -73,3 +75,41 @@ def test_promotion_changes_coverage(
     uncovered = {u.payment.run_id.month for u in result.uncovered_runs}
     assert (8 in uncovered) is august_uncovered
     assert any(p.period_id.month == 9 for p in result.period_results)
+
+
+@pytest.mark.parametrize("api", ["competence", "tax"])
+def test_a_gap_in_the_middle_stretch_of_three_sets_the_month_aside(api: str) -> None:
+    """D2 to D1 on 10 August, back to D2 on 20 August, D1 missing in August."""
+    plan = replace(
+        competence_year(),
+        employment_changes=(
+            EmploymentChange(date(2026, 8, 10), level_code="D1"),
+            EmploymentChange(date(2026, 8, 20), level_code="D2"),
+        ),
+    )
+    engine = PayrollEngine(repository=_LevelGap("D1"))
+    result = (
+        engine.calculate_competence_year(plan)
+        if api == "competence"
+        else engine.calculate_tax_year(TaxYearPlan(2026, (plan,)))
+    )
+    assert {u.payment.run_id.month for u in result.uncovered_runs} == {8}
+    assert any(p.period_id.month == 9 for p in result.period_results)
+
+
+def test_a_promotion_stated_in_the_seniority_reads_both_levels() -> None:
+    """D2 to D1 on 15 August, stated as the worker's promotion, D2 missing."""
+    plan = competence_year()
+    seniority = plan.employment.seniority
+    assert seniority is not None
+    promoted = replace(
+        plan.employment,
+        seniority=replace(
+            seniority, promotion=SeniorityPromotion(date(2026, 8, 15), "D2")
+        ),
+        level_code="D1",
+    )
+    result = PayrollEngine(repository=_LevelGap("D2")).calculate_competence_year(
+        replace(plan, employment=promoted)
+    )
+    assert 8 in {u.payment.run_id.month for u in result.uncovered_runs}
