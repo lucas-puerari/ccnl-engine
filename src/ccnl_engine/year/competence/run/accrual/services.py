@@ -89,10 +89,19 @@ class PlanRatei:
             The accrual scaled to its hours and its leave share.
         """
         year_plan = self.year_plan
+        pattern = self.plan.employment.work_pattern
+        window = settled.window
+        # The months a vertical part time does not work accrue nothing, as
+        # in the count of the ratei settled: the weight divides by the same.
+        idle = (
+            frozenset()
+            if pattern is None
+            else pattern.idle_days(window.start, window.end)
+        )
 
         def counted(outside: frozenset[date]) -> ExtraMonthAccrual:
-            days = year_plan.without(settled.kind) | outside
-            rule, window = settled.rule, settled.window
+            days = year_plan.without(settled.kind) | outside | idle
+            rule = settled.rule
             return replace(
                 settled,
                 months=rule.qualifying_months(
