@@ -54,6 +54,7 @@ def resignation_unworked_days(
         months,
         terms.category,
         terms.hired_on,
+        part_month=seniority.part_month_on(event.received_on),
     )
     if band is None:
         return None
