@@ -258,3 +258,12 @@ def test_the_spacing_of_pdfjs_and_the_whole_catalog(payslip: types.ModuleType) -
     assert reading["fields"]["ccnl"] == "metalmeccanico-federmeccanica"
     assert reading["fields"]["seniority_months"] == "14"
     assert {"name", "employer", "vat_number", "hire_date"} <= set(reading["discarded"])
+
+
+def test_a_case_the_engine_refuses_is_an_answer(payslip: types.ModuleType) -> None:
+    """A part-time share of 0 names the error, it does not raise."""
+    reading = _read(payslip, "zucchetti_commercio")
+    case = payslip.payload({**reading["fields"], "part_time": "0"}, _LISTS)
+    result = json.loads(payslip.compare_payslip(json.dumps(case)))
+    assert result["error"] == "InvalidInputError"
+    assert result["detail"]
