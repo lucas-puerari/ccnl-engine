@@ -20,6 +20,11 @@ from ccnl_engine.calendar.services import standard_calendar
 from ccnl_engine.employment.change.services import stretch_ratio
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.extra_month.balance.models import ExtraMonthWindow
+from ccnl_engine.extra_month.leave_share import (
+    leave_share,
+    maternity_share,
+    with_leave_share,
+)
 from ccnl_engine.extra_month.models import ExtraMonthAccrual
 from ccnl_engine.extra_month.qualification.services import (
     month_accrual_rule,
@@ -148,6 +153,7 @@ def month_window(
         ).accrued
     if imported is not None:
         matured += imported.matured
+    leave = _leave_factor(ctx, (schedule, payment_year), month_end, non_accruing)
     return ExtraMonthWindow(
         kind=extra.kind,
         payment_year=payment_year,
@@ -156,23 +162,62 @@ def month_window(
         liquidated=Decimal(0) if before is None else before.liquidated,
         non_accruing_days=tuple(sorted(non_accruing)),
         unknown_days=tuple(sorted(unknown)),
-        weighted=_weighted(before, matured, ctx),
+        weighted=_weighted(before, matured, ctx, leave),
         days_known=imported is None,
     )
 
 
+def _leave_factor(
+    ctx: RunContext,
+    schedule: tuple[ExtraMonthSchedule, int],
+    month_end: date,
+    non_accruing: frozenset[date],
+) -> Decimal:
+    """Return the share of its rateo the month of the run is paid at.
+
+    A CCNL that pays only a share of the rateo of a month the compulsory
+    maternity leave alone makes accrue (ANASTE: 20%) records that share
+    in the weight, as the plan weighs it month by month.
+
+    Returns:
+        The share of the month's rateo, ``1`` without such a leave.
+    """
+    request = ctx.request
+    leave = leave_share(maternity_share(ctx.contract.ccnl), request.events)
+    first = date(month_end.year, month_end.month, 1)
+    period = request.employment_period
+    if period is not None:
+        first = max(first, period.started_on)
+    if leave is None or first > month_end:
+        return Decimal(1)
+    extra, payment_year = schedule
+    month = ExtraMonthAccrual.of(
+        extra,
+        payment_year,
+        EmploymentPeriod(first, month_end),
+        non_accruing_days=non_accruing,
+        rule=month_accrual_rule(ctx.contract.ccnl, ctx.worker_category),
+        pattern=request.work_pattern,
+    )
+    return with_leave_share(month, non_accruing, leave, request.work_pattern).scale
+
+
 def _weighted(
-    before: ExtraMonthWindow | None, matured: Decimal, ctx: RunContext
+    before: ExtraMonthWindow | None,
+    matured: Decimal,
+    ctx: RunContext,
+    leave: Decimal,
 ) -> Decimal | None:
     """Return the hours-weighted ratei after the run.
 
     Returns:
         The weight recorded before plus the ratei the run matures at its
         part-time ratio, the one of each stretch of a month paid by
-        stretches over its days; the ratei at that ratio for a new window;
+        stretches over its days, and at the share a compulsory leave is
+        paid at (``leave``); the ratei at that ratio for a new window;
         ``None`` when the window before has no weight recorded.
     """
-    ratio = _month_ratio(ctx)
+    ratio = _month_ratio(ctx) * leave
     if before is None:
         return matured * ratio
     if before.weighted is None:

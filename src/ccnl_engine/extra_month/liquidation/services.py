@@ -35,7 +35,6 @@ from ccnl_engine.extra_month.balance.models import (
 from ccnl_engine.extra_month.leave_share import (
     leave_share,
     maternity_share,
-    with_leave_share,
 )
 from ccnl_engine.extra_month.liquidation.weight.rules import weighted_settlements
 from ccnl_engine.extra_month.parental.services import kind_non_accruing
@@ -117,10 +116,7 @@ def run_settlements(
     def days(kind: ExtraMonthKind) -> frozenset[date]:
         return non_accruing | own.get(kind, frozenset())
 
-    accruals = tuple(
-        with_leave_share(a, days(a.kind), share, request.work_pattern)
-        for a in weighted_settlements(settled[str(regular)], request, days)
-    )
+    accruals = weighted_settlements(settled[str(regular)], request, days, share)
     if run_id.kind in _EXTRA_MONTHS:
         _check_not_settled(run_id, accruals, ended_on.month)
     if run_id.month != ended_on.month or not _pays_month(request, run_id, regular):
