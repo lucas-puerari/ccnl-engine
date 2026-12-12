@@ -7,6 +7,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.agreement.validity.rules import rule_scope
+from ccnl_engine.apprenticeship.completion import completed_contract
 from ccnl_engine.apprenticeship.dual.rules import dual_chain
 from ccnl_engine.apprenticeship.rules import _apprentice_chain
 from ccnl_engine.compensation.element.rules import _level_chain
@@ -127,6 +128,8 @@ def _resolve_chain(
     at_change = months_before_change(
         ccnl.parameters.seniority_increments.cadence_change, seniority
     )
+    if isinstance(contract_type, Apprentice):
+        contract_type = completed_contract(ccnl, level, contract_type, as_of, hired_on)
     with rule_scope(ruleset=ccnl.meta.ccnl_id):
         require_preserved_seniority(
             ccnl,

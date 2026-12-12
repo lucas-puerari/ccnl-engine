@@ -398,6 +398,27 @@
         "checked": [
           "coverage.notes.sickness_net_basis"
         ]
+      },
+      {
+        "id": "2026-12-11-ai-fism-notice",
+        "date": "2026-12-11",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 88 notice, CCNL FISM 2024-2027, PDF p. 54 (OCR).",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+            "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
+          }
+        ],
+        "findings": [
+          "One, two or three months by level group for both causes; four months on a total closure of the school or of one of its orders."
+        ]
       }
     ]
   },
@@ -3322,7 +3343,7 @@
     "effective_until": null,
     "source": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
     "verification_status": "verified",
-    "source_hash": "7b848b4b848bf00343bebbf6443d99af6949635489212f308fe5d63dfcfd1d68",
+    "source_hash": "cd1dc58bc813cd5ad3b70fa4a1aefd900882a8813f8f1b9753f18dc3d9ab71f3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3877,6 +3898,90 @@
           "verification_status": "verified",
           "review_id": "2026-11-28-ai-fism-travel",
           "effective_from": "2023-09-01"
+        }
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "I",
+            "II",
+            "III",
+            "IV",
+            "V",
+            "VI",
+            "VII",
+            "VIII"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 4,
+          "grounds": [
+            "closure"
+          ]
+        },
+        {
+          "levels": [
+            "I",
+            "II",
+            "III"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 1
+        },
+        {
+          "levels": [
+            "IV",
+            "V",
+            "VI"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2
+        },
+        {
+          "levels": [
+            "VII",
+            "VIII"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 3
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+            "title": "CCNL FISM 2024-2027, testo definitivo con firme",
+            "kind": "associazione",
+            "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+            "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
+          },
+          "page": "54",
+          "section": "Art. 88 - Preavviso di licenziamento e dimissioni",
+          "quote": "Le parti non possono recedere dal rapporto di lavoro a tempo indeterminato senza preavviso, salvo i casi previsti dalla legge e dal presente CCNL. [...] Il preavviso non può essere dato al lavoratore assente per malattia, né può coincidere con il periodo di ferie. [...] I termini del preavviso sia in caso di licenziamento come in quello di dimissioni sono: - dipendenti del 1°, 2° e 3° livello: 1 mese - dipendenti del 4°, 5° e 6° livello: 2 mesi - dipendenti del 7° e 8° livello: 3 mesi In caso di chiusura totale della scuola o di un ordine della stessa (nido, scuola dell'infanzia), l'ente è tenuto a darne comunicazione ai dipendenti con un preavviso di quattro mesi. [...] La parte che recede dal rapporto di lavoro senza l'osservanza dei suddetti termini di preavviso deve corrispondere all'altra una indennità pari all'importo della retribuzione lorda che sarebbe spettata per il periodo di mancato preavviso calcolata ai sensi dell'art. 2121 C.C."
+        },
+        "transformation": "Levels I-III one month, IV-VI two, VII-VIII three, for a dismissal or a resignation, from the day after the act. A dismissal on the total closure of the school or of one of its orders (DismissalGround.CLOSURE) has four months, whatever the level; an ordinary dismissal needs no ground. Not modelled: the bar on giving the notice to a worker absent for sickness or during the holidays (the act date is the caller's), and the one month a fixed-term worker owes on resigning.",
+        "note": "Scanned PDF: the quote is read from the OCR of page 54.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-11T21:17:59Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-11T21:17:59Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-ai-fism-notice"
         }
       }
     }

@@ -23,6 +23,27 @@ class TerminationCause(StrEnum):
 _JUST_CAUSE = frozenset({TerminationCause.DISMISSAL, TerminationCause.RESIGNATION})
 
 
+class DismissalGround(StrEnum):
+    """The ground of a dismissal, where a CCNL sets its notice apart by it.
+
+    Attributes:
+        JUSTIFIED_REASON: Giustificato motivo (L. 15 luglio 1966 n. 604 art.
+            3): ABI art. 86 lett. c), Federcasse art. 76.
+        INCAPACITY: The comporto exceeded or a lasting invalidity: ABI art.
+            86 lett. a), Federcasse art. 75 ("invalidità perdurante").
+        RETIREMENT: The worker meets the pension requirements: ABI art. 86
+            lett. b), Federcasse art. 81 ("collocamento a riposo").
+        CLOSURE: The total closure of the employer or of a unit of it: FISM
+            art. 88 ("chiusura totale della scuola o di un ordine della
+            stessa").
+    """
+
+    JUSTIFIED_REASON = "justified_reason"
+    INCAPACITY = "incapacity"
+    RETIREMENT = "retirement"
+    CLOSURE = "closure"
+
+
 class NaspiCase(StrEnum):
     """The case of an end of employment that changes the NASpI contribution.
 

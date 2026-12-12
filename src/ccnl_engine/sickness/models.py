@@ -37,6 +37,9 @@ class SicknessEpisode:
         started_on: First day of illness.
         ended_on: Last day of illness on the certificates known so far.  A
             later run may pass a later day when the illness is extended.
+        certified_until: Last day known when the episode was recorded; ``None``
+            for legacy states or caller events. May exceed ``ended_on`` when
+            the recorded episode was cut at the end of a run.
         relapse_of: Identifier of the episode this one continues, when the
             certificate marks it as a relapse (*ricaduta*): the days of both
             count as one episode, so no new waiting period applies.
@@ -107,7 +110,8 @@ class SicknessEpisode:
             ``prior_worked_days`` is not an int in [0, 366], ``inps_base``
             is not an :class:`InpsSicknessBase` or a
             :class:`SpettacoloSicknessBase`, ``agricultural_days`` is not an
-            :class:`AgriculturalDays`, the episode ends before it starts or
+            :class:`AgriculturalDays`, ``certified_until`` is not a date or
+            precedes ``ended_on``, the episode ends before it starts or
             continues itself.
     """
 
@@ -128,6 +132,7 @@ class SicknessEpisode:
     agricultural_days: AgriculturalDays | None = None
     inps_recognized: bool | None = None
     contractual_daily_wage_by_year: dict[int, Decimal] | None = None
+    certified_until: date | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         validate_episode(self)
@@ -174,16 +179,19 @@ class SicknessEpisode:
         """Return the episode cut at ``day``, the last day processed.
 
         Returns:
-            The episode ending on ``day`` when it lasts beyond it.
+            The episode ending on ``day`` when it lasts beyond it, retaining
+            the latest certificate end known before the cut.
         """
+        known = max(self.ended_on, self.certified_until or self.ended_on)
         if self.ended_on <= day:
-            return self
+            return replace(self, certified_until=known)
         excluded = self.excluded_comporto_days
         if excluded is not None:
             excluded = tuple(d for d in excluded if d <= day)
         return replace(
             self,
             ended_on=day,
+            certified_until=known,
             hospital_stays=_cut(self.hospital_stays, day),
             convalescence=_cut(self.convalescence, day),
             excluded_comporto_days=excluded,

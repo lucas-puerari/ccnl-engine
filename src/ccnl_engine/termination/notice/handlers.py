@@ -20,9 +20,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.decision.models import (
     CalculationDecision,
-    CalculationIssue,
     CalculationStatus,
-    IssueCause,
 )
 from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.errors import InvalidInputError
@@ -35,26 +33,26 @@ from ccnl_engine.pay_item.services import (
     _treatment_from_resolution,
 )
 from ccnl_engine.termination.notice.inputs import employer_owes
-from ccnl_engine.termination.notice.rules import notice_period
+from ccnl_engine.termination.notice.selection import NOTICE, _band, _issue
+from ccnl_engine.termination.notice.workdays import band_months, period_of
+from ccnl_engine.termination.notice.worker import (
+    in_probation,
+    resignation_unworked_days,
+)
 
 if TYPE_CHECKING:
     from datetime import date
 
     from ccnl_engine.event.handlers import _EventHandlerCtx
     from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
-    from ccnl_engine.termination.notice.models import NoticeBand
     from ccnl_engine.termination.notice.services import NoticeTerms
 
 __all__ = ["NOTICE", "_handle_notice_indemnity"]
 
-#: Capability of the notice of a termination.
-NOTICE = "termination_notice"
 _KIND = "notice_indemnity_item"
 _FEATURE = "termination_notice"
 _ZERO = Decimal(0)
-#: Limitations of the indemnity.
 _WITH_JUST_CAUSE = frozenset({TerminationCause.DISMISSAL, TerminationCause.RESIGNATION})
-_MONTH_DAYS = Decimal(30)
 _MONTHS = Decimal(12)
 type _Inputs = dict[str, Decimal | str]
 
@@ -95,21 +93,6 @@ def _check(
     return ended
 
 
-def _issue(code: str, message: str, *, fact: str | None = None) -> EventEffect:
-    return EventEffect(
-        issues=[
-            CalculationIssue(
-                code=code,
-                message=message,
-                status=CalculationStatus.INCOMPLETE,
-                capability=NOTICE,
-                fact=fact,
-                cause=IssueCause.RULE,
-            )
-        ]
-    )
-
-
 def _decision(
     terms: NoticeTerms, reason: str, amount: Decimal, inputs: _Inputs
 ) -> CalculationDecision:
@@ -123,40 +106,6 @@ def _decision(
         source=terms.source,
         amount=amount,
     )
-
-
-def _band(
-    event: NoticeIndemnityEvent, terms: NoticeTerms
-) -> tuple[NoticeBand, int] | EventEffect:
-    """Return the CCNL band of the worker and the months of service, or why not.
-
-    Returns:
-        The band and the months of service on the day of the act, or the
-        ``incomplete`` issue that leaves the indemnity out.
-    """
-    if terms.rules is None:
-        return _issue(
-            "notice_rule_missing",
-            f"the CCNL ({terms.rule}) states no notice: the indemnity is not computed",
-        )
-    if terms.seniority is None:
-        return _issue(
-            "notice_seniority_unknown",
-            "the notice band depends on the service of the worker, which "
-            "Employment.seniority does not state: the indemnity is not computed",
-            fact="seniority",
-        )
-    months = terms.seniority.months_at(event.received_on)
-    band = terms.rules.band(
-        terms.level, TerminationCause.DISMISSAL, months, terms.category
-    )
-    if band is None:
-        return _issue(
-            "notice_band_missing",
-            f"the CCNL notice has no band for level {terms.level}: the "
-            "indemnity is not computed",
-        )
-    return band, months
 
 
 def _cause(terms: NoticeTerms) -> tuple[TerminationCause, bool | None] | EventEffect:
@@ -185,21 +134,23 @@ def _cause(terms: NoticeTerms) -> tuple[TerminationCause, bool | None] | EventEf
 
 
 def _not_owed(
-    cause: TerminationCause, terms: NoticeTerms, inputs: _Inputs
+    cause: TerminationCause, terms: NoticeTerms, inputs: _Inputs, unworked: int | None
 ) -> EventEffect:
     """Return the effect of a termination whose notice the employer does not owe.
 
     Returns:
-        The issue of a resignation without just cause, or a nil decision.
+        A resignation without just cause not worked in full: the issue of the
+        indemnity the worker owes; else a nil decision.
     """
-    if cause is TerminationCause.RESIGNATION:
+    if cause is TerminationCause.RESIGNATION and unworked != 0:
+        days = "" if unworked is None else f" for {unworked} unworked days"
         return _issue(
             "notice_owed_by_worker",
-            "a resignation without just cause and without the notice makes "
-            "the worker owe the indemnity to the employer (art. 2118 c.c.), "
-            "which the engine does not compute",
+            f"a resignation without just cause and notice: the worker owes the "
+            f"indemnity{days} (art. 2118 c.c.), which the engine does not compute",
         )
-    return EventEffect(decisions=[_decision(terms, "notice_not_owed", _ZERO, inputs)])
+    reason = "notice_worked" if unworked == 0 else "notice_not_owed"
+    return EventEffect(decisions=[_decision(terms, reason, _ZERO, inputs)])
 
 
 def _handle_notice_indemnity(
@@ -223,19 +174,25 @@ def _handle_notice_indemnity(
         "received_on": event.received_on.isoformat(),
         "ended_on": ended.isoformat(),
     }
+    if in_probation(event, terms):
+        return EventEffect(
+            decisions=[_decision(terms, "notice_not_owed_in_probation", _ZERO, inputs)]
+        )
     if not employer_owes(cause, just_cause):
-        return _not_owed(cause, terms, inputs)
+        unworked = resignation_unworked_days(event, terms, ended)
+        return _not_owed(cause, terms, inputs, unworked)
     found = _band(event, terms)
     if isinstance(found, EventEffect):
         return found
     band, months = found
     rules = terms.rules
     assert rules is not None, "a band comes from the CCNL notice"  # pragma: no mutate
-    period = notice_period(band, event.received_on, band.starts or rules.starts)
+    starts = band.starts or rules.starts
+    period = period_of(
+        band, event.received_on, starts, terms.week_days, terms.holidays, terms.absences
+    )
     unworked = period.unworked_days(ended)
-    pays = band.indemnity_months
-    if pays is None:
-        pays = Decimal(period.days) / _MONTH_DAYS
+    pays = band_months(band, period)
     monthly = terms.monthly * terms.yearly_payments / _MONTHS
     inputs |= {
         "months_of_service": str(months),
@@ -248,7 +205,7 @@ def _handle_notice_indemnity(
     }
     if not unworked:
         return EventEffect(decisions=[_decision(terms, "notice_worked", _ZERO, inputs)])
-    amount = money(monthly * pays * unworked / Decimal(period.days))
+    amount = money(monthly * pays * unworked / Decimal(period.counted))
     return _post(amount, terms, inputs, ctx, (), tfr=rules.tfr_base is True)
 
 

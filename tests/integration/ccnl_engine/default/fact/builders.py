@@ -16,7 +16,7 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from ccnl_engine.employment.period.inputs import TerminationCause
+from ccnl_engine.employment.period.inputs import DismissalGround, TerminationCause
 from ccnl_engine.events import (
     ExtraordinaryLeaveEvent,
     HourlyParentalLeaveEvent,
@@ -875,6 +875,33 @@ def _notice(cause: TerminationCause | None, just: bool | None) -> PeriodInput:
     return replace(run, employment=employment, facts=PeriodFacts(events=events))
 
 
+def _bank_dismissal(ground: DismissalGround | None) -> PeriodInput:
+    """Return the March run of an ABI 3A1 dismissed on 31 March.
+
+    ABI sets the notice of a dismissal by its ground (allegato 6).
+
+    Returns:
+        The March run with the notice not given.
+    """
+    period = EmploymentPeriod(
+        date(2025, 1, 1),
+        date(2026, 3, 31),
+        TerminationCause.DISMISSAL,
+        False,
+        dismissal_ground=ground,
+    )
+    run = _march(PeriodState.zero())
+    employment = replace(
+        _EMPLOYMENT,
+        ccnl_id="bancari-abi",
+        level_code="3A1",
+        category=WorkerCategory.IMPIEGATO,
+        employment_period=period,
+    )
+    events = (NoticeIndemnityEvent(date(2026, 3, 20)),)
+    return replace(run, employment=employment, facts=PeriodFacts(events=events))
+
+
 def _loyalty_dismissal(disciplinary: bool | None) -> PeriodInput:
     """Return a vested clerical loyalty award in an October closing run.
 
@@ -1153,6 +1180,13 @@ def sickness_cases[C](
                 _loyalty_dismissal(False),
                 _loyalty_dismissal(None),
                 "disciplinary_dismissal",
+            ),
+        ),
+        "EmploymentPeriod.dismissal_ground": (
+            case(
+                _bank_dismissal(DismissalGround.JUSTIFIED_REASON),
+                _bank_dismissal(None),
+                "dismissal_ground",
             ),
         ),
         "EmploymentPeriod.permanent_incapacity": (
