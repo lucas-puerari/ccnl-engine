@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING, Final
 
+from ccnl_engine.amount.policies import in_engine_context
 from ccnl_engine.ledger.models import AccountKind
 
 if TYPE_CHECKING:
@@ -60,6 +61,7 @@ TOTALS: Final[dict[str, Callable[[PeriodResult], Decimal]]] = {
 }
 
 
+@in_engine_context
 def read_total(result: PeriodResult, total: str) -> Decimal:
     """Return one total of ``result``, by its name in :data:`TOTALS`.
 
