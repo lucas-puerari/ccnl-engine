@@ -77,10 +77,10 @@ same amounts but blocks payment unless the CCNL ruleset is `production`
 with `verified` confidence and its review date (`review_due`) is not before
 the payment date of the run: the [catalogue](../contracts/index.md) lists
 the `production` CCNLs. See
-[Readiness](../trust/readiness.md#simulation-and-operational-modes).
+[Readiness](../trust/reading-a-result.md#simulation-and-operational-modes).
 `Employment.employment_period` and `Employment.weekly_hours` still default
 to a full month and full time without a blocker: state them (see
-[Defaults of the public inputs](../trust/confidence.md#defaults-of-the-public-inputs)).
+[Defaults of the public inputs](../trust/reading-a-result.md#defaults-of-the-public-inputs)).
 `is_payable` is not an external validation: see the
 [validation matrix](../trust/validation-matrix.md) for the totals matched
 against a payroll provider.

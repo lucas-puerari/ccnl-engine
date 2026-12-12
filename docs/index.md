@@ -36,7 +36,7 @@ for payroll and HR teams that want to verify and explain a payslip.
 | [Engine](engine/index.md) | How to use `PayrollEngine` — pay components, fiscal, domestic work |
 | [Trust](trust/index.md) | Provenance, calculation status, capability report, versioning, quality gates |
 | [Data operations](trust/data-operations.md) | Update policy, release notes, error reporting, version compatibility |
-| [Correctness layers](trust/correctness.md) | Software, source, and case correctness — what each layer means and how to read them |
+| [Correctness layers](trust/what-is-verified.md) | Software, source, and case correctness — what each layer means and how to read them |
 | [Contracts](contracts/index.md) | Every bundled contract by readiness tier: salary tables, sources, coverage |
 | [API reference](api/index.md) | Full reference for every public type and function |
 

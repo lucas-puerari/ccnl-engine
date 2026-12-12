@@ -97,7 +97,7 @@ agrees with the amounts.
   (`review_due`) is not before the payment date of the run. Only the CCNL
   ruleset carries a readiness tier today: tax, INPS and surtax rulesets
   never raise this blocker. See
-  [Readiness](https://lucas-puerari.github.io/ccnl-engine/docs/trust/readiness/#simulation-and-operational-modes).
+  [Readiness](https://lucas-puerari.github.io/ccnl-engine/docs/trust/reading-a-result/#simulation-and-operational-modes).
 - **Two defaults still choose the calculation branch without a blocker**:
   `Employment.employment_period` (a full month and full ratei, even for a
   hire or a termination within the month) and `Employment.weekly_hours`
@@ -177,7 +177,7 @@ Employer cost has no independent comparison for `commercio-confcommercio`, `edil
   contribution exemptions, the una tantum a CCNL's data carry, personal
   withholdings, the 730-4 settlement, income from other withholding agents
   and the Art. 15 TUIR medical expenses and letter f) premiums at the
-  conguaglio (see [What the engine computes on a stated fact](https://lucas-puerari.github.io/ccnl-engine/docs/trust/perimeter/#what-the-engine-computes-on-a-stated-fact)).
+  conguaglio (see [What the engine computes on a stated fact](https://lucas-puerari.github.io/ccnl-engine/docs/trust/what-is-verified/#what-the-engine-computes-on-a-stated-fact)).
 - Not computed: other hiring incentives, supplementary health and
   bilateral funds of the CCNLs whose data do not model them, una tantum
   the data do not carry, other Art. 15 charges, and the rounding of the
@@ -194,7 +194,7 @@ Employer cost has no independent comparison for `commercio-confcommercio`, `edil
 - [Demo](https://lucas-puerari.github.io/ccnl-engine/demo/), in the browser
 - [CCNL catalog](https://lucas-puerari.github.io/ccnl-engine/docs/contracts/)
   and [capability matrix](https://lucas-puerari.github.io/ccnl-engine/docs/contracts/capability-matrix/)
-- [How reliable is a result](https://lucas-puerari.github.io/ccnl-engine/docs/trust/confidence/)
+- [How reliable is a result](https://lucas-puerari.github.io/ccnl-engine/docs/trust/reading-a-result/)
 
 ## License
 

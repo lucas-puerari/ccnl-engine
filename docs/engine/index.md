@@ -527,7 +527,7 @@ suspend accrual as accrued: the request does not hold them.
 `blockers`, `rulesets`), the `issues` and `decisions` of their runs, the
 `closing_state` of the last run, the payments that settled a conguaglio
 (`conguagli`) and the `next_opening_state`. `TaxYearResult` also lists the
-`payments` of the tax year and its `conguaglio`. See [Trust: Assurance](../trust/confidence.md) for how the assurance is
+`payments` of the tax year and its `conguaglio`. See [Trust: Assurance](../trust/reading-a-result.md) for how the assurance is
 derived.
 
 ## Guides

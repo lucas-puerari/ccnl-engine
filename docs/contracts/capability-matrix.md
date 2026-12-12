@@ -12,7 +12,7 @@ bundled CCNLs. The
 runtime capability report of every run, the [CCNL Coverage
 index](index.md) and this page all derive from the same registry.
 
-→ [Provenance statuses](../trust/provenance.md) ·
+→ [Provenance statuses](../trust/what-is-verified.md) ·
 [Assurance of a result](../trust/index.md)
 
 ## Capabilities

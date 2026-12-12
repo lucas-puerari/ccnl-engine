@@ -42,7 +42,7 @@ rule is `assumed` or `missing`
 no rule was supplied by the caller and no open model limitation with a
 monetary impact applies; in `operational` mode, also only
 when the CCNL ruleset is `production`. A `derived` rule lowers `evidence`
-but does not block. See [Assurance](../trust/confidence.md) for the rules.
+but does not block. See [Assurance](../trust/reading-a-result.md) for the rules.
 
 An issue with `blocks` false is a notice: it sets the calculation status
 (at most `provisional`) and is listed in `issues` and, on a period result,

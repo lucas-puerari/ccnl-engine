@@ -27,7 +27,7 @@ gennaio dell'anno cui si riferisce l'addizionale stessa"). Without the code
 the engine cannot tell which surtax, if any, is due: when the employer is a
 withholding agent, the run records a `residence_unknown` decision on that
 surtax (below) and has a `requirement_unresolved` blocker on it (see
-[Fail-closed payability](../trust/confidence.md#fail-closed-payability)).
+[Fail-closed payability](../trust/reading-a-result.md#fail-closed-payability)).
 
 ```python
 --8<-- "docs/examples/surtax/example.py"

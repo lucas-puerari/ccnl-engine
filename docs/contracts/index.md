@@ -5,7 +5,7 @@
 
 **6 production, 17 reviewed, 113 exploratory.**
 Only a `production` contract is paid in `operational` mode; the others
-are for simulation (see [Readiness](../trust/readiness.md)).
+are for simulation (see [Readiness](../trust/reading-a-result.md#simulation-and-operational-modes)).
 
 136 bundled contract configurations in all, private and public sector,
 including ARAN public-sector agreements and one Presidential Decree

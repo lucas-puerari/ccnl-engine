@@ -419,7 +419,7 @@ In addition to the `reviewed` criteria:
 2. At least one reference case must exist in `tests/knowledge/ccnl_engine/period/reference_case/`
    sourced from a real payslip (anonymised) or an official regulatory example,
    not a synthetic scenario: a `verified` case (see
-   [Reference case verification status](index.md#reference-case-verification-status)).
+   [Reference case verification status](what-is-verified.md#reference-case-verification-status)).
    The schema gate of `scripts/provenance/check.py` enforces it: a
    `production` CCNL without a valid reference case fails, and so does one
    without a `verified` case. No CCNL is exempt: the nine CCNLs promoted
@@ -544,7 +544,7 @@ Distribution across the
 generated from the data by `scripts/documentation/trust_count/generate.py` (CI fails when
 it drifts):
 
-
+<!-- trust:readiness-table -->
 
 | Readiness | CCNL rulesets |
 |---|---:|
@@ -552,7 +552,7 @@ it drifts):
 | `reviewed` | 17 |
 | `production` | 6 |
 
-
+<!-- /trust:readiness-table -->
 
 The <!-- trust:readiness-reviewed -->17<!-- /trust:readiness-reviewed -->
 `reviewed` rulesets: <!-- trust:readiness-reviewed-list -->`alimentari-federalimentare`, `chimica-farmaceutica-federchimica`, `concia-unic`, `cooperative-sociali`, `dmo-federdistribuzione`, `edilizia-ance`, `funzioni-centrali-aran`, `funzioni-locali-aran`, `lavoro-domestico-convivente`, `lavoro-domestico-convivente-orario-ridotto`, `lavoro-domestico-non-convivente`, `logistica-trasporto-confetra`, `logistica-trasporto-confetra-viaggiante`, `metalmeccanico-confapi`, `sanita-aran`, `studi-professionali-confprofessioni`, `terziario-confesercenti`<!-- /trust:readiness-reviewed-list -->.
@@ -1046,3 +1046,64 @@ compared only when the packet states it.
 
 Until it closes, a sick month is compared, if at all, only on the gross
 and the employer-paid integration, never on contributions or net.
+
+## Reference case verification status
+
+This is a hard rule:
+
+> Every new feature must ship with a `provenance` entry on the relevant JSON
+> rule and tests whose expected values come from a source independent of the
+> engine: a signed table, an official worked example or a hand calculation
+> formulated differently.
+
+Expected values copied from engine output detect regressions only, never a
+systematic error, so they are not accepted as proof of correctness.
+Reference cases live in `tests/knowledge/ccnl_engine/period/reference_case/` and
+`tests/integration/ccnl_engine/api/test_reference_cases.py` runs each one through
+`PayrollEngine`. They are reference table cases, not full payslips: a case
+asserts only the values its source states (base salary, fixed allowances and
+period gross from the cited table), to the cent, and never net pay,
+contributions, taxes or employer cost. Of the
+<!-- trust:reference-cases -->37<!-- /trust:reference-cases --> cases,
+<!-- trust:reference-cases-verified -->6<!-- /trust:reference-cases-verified -->
+are `verified` and
+<!-- trust:reference-cases-source-linked -->31<!-- /trust:reference-cases-source-linked -->
+are `source_linked`. Full-payslip oracles, computed by hand from primary
+sources for the whole payslip, are separate fixtures; see
+[Correctness](what-is-verified.md).
+
+
+Reference cases declare how far their expected values can be trusted with a
+top-level `verification` field:
+
+| Value | Meaning | `source` |
+|---|---|---|
+| `verified` | Expected values checked against an independent source (a real payslip or an official worked example) | Required, with `kind`, an immutable reference, `verified_by`, `verified_at` and `independence` |
+| `source_linked` | The case cites the primary source it models; expected values are not checked against a payslip | Required |
+
+Every case lists in `axes` the complete outputs it validates
+(`base_salary`, `gross`, `employee_contributions`, `employer_contributions`,
+`tax`, `net`, `tfr`, `employer_cost`) and in `elements` the components of a
+total (`fixed_allowances`, `contribution_base`, `taxable_income`,
+`gross_irpef`, `tax_deductions`, `tax_credits`, `tax_surcharges`) or the
+rates (`hourly_percentages`, `employee_inps_rate`, `employer_inps_rate`) it
+pins. Each expected value belongs to a declared axis or element, and each
+declared one is backed by an expected value: fixed allowances alone never
+claim the `gross` axis, an INPS rate never the contributions. A `verified` case names in `source` the
+`kind` of output (`observed_payslip` or `official_worked_example`), an
+immutable reference to it (the `sha256` of the document or the `path` of a
+file versioned in the repository), who checked it and when (`verified_by`,
+`verified_at`), how its expected values were produced without the engine
+(`independence`), and the `tolerance` its amounts are compared with. A case
+read from the signed table the bundle models is `source_linked`, never
+`verified`: it checks the transcription, not the engine.
+
+`tests/knowledge/ccnl_engine/bundle/validators/test_data_quality.py` rejects a missing or unknown
+value, a case without a `source` object, and a case whose inputs or expected
+values differ from what the runner executes. In CI,
+`scripts/provenance/check.py` validates every case, prints the count per
+status, and rejects a modified case that drops its `source`; the same script
+fails when a payable rule of the bundle has no provenance record. Expected values
+are never regenerated from the engine by a script: changing one is a reviewed
+edit to the JSON file.
+

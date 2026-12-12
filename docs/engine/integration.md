@@ -52,7 +52,7 @@ Amounts are `Decimal`, never `float`. A monetary result (a rate times a
 base, a bracket, a proportion) is rounded to the cent half up when it is
 computed; sums of rounded amounts are not rounded again. The net is not
 rounded to the euro: an arrotondamento netto in busta is outside the
-engine (see [Perimeter and tolerance](../trust/perimeter.md)).
+engine (see [Perimeter and tolerance](../trust/what-is-verified.md)).
 
 ## What to persist
 

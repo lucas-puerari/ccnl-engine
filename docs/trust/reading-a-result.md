@@ -679,3 +679,21 @@ run.
 An entry whose kind or account maps to no capability is a violation too, so
 a new posting has to name the capability that decides it. The mapping is in
 `ccnl_engine.reconciliation.attribution.validators`.
+
+## Versioning {#versioning}
+
+Every payroll computation records exactly which ruleset versions it used:
+
+```python
+from ccnl_engine import engine_version
+
+print(result.bundle_version)  # knowledge-base version of the calculation
+print(engine_version)  # engine package version
+for decision in result.decisions:
+    print(decision.capability, decision.rule, decision.rule_version)
+```
+
+Each decision names the ruleset it applied (`rule`, `rule_version`), e.g.
+`tax/variable-pay-rules/2026` at `2026.1`. To reproduce a historical result,
+pin the same `ccnl-engine` package version: it ships the knowledge bundle.
+
