@@ -41,6 +41,15 @@
         "published_on": "2019-07-30",
         "jurisdiction": "it",
         "sha256": "76420e3a21e002e2cb37b71db515356ee260a239c7cf38e7df94f68b8f730016"
+      },
+      {
+        "document_id": "confcommercio-tds-2026",
+        "title": "CCNL Terziario Distribuzione e Servizi, testo 2026 (Confcommercio)",
+        "kind": "associazione",
+        "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+        "pages": [],
+        "jurisdiction": "it",
+        "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
       }
     ],
     "extraction": {
@@ -4363,7 +4372,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "000b526050607226e0a70d17dd20db29b5c25601d2c3b5b26fe311c626e41bda",
+    "source_hash": "37e2b6fd174656670d22eb0df2b7bd5d3feebee7ecd4182ad15663323e292e68",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
