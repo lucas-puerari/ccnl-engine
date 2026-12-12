@@ -48,8 +48,9 @@ it in `PeriodState.uncomputed_runs`, and the same blocker applies:
 
 Every run that blocks closes with `history_known` `False`, and
 `close_tax_year()` keeps both fields, so the next tax year blocks too.
-The state carries the runs left out on its own: a state written with
-`period_state_to_json()` and read back blocks a single `calculate_period`
+The state carries the runs left out on its own: a state stored with
+`stored_state_to_json(stored_closing_state(result))` and read back with
+`stored_state_from_json(text).state` blocks a single `calculate_period`
 whose request names no run left out. A chain recomputed from its start
 once the bundle covers the date, or balances imported with
 `import_opening_balances()`, start with no uncomputed run.
