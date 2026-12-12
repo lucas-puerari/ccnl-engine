@@ -115,7 +115,7 @@
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "pending",
-      "explanation": "Not computed by the provider."
+      "explanation": "Provider total by components: gross 1805.10, INPS taxable base equal to the gross, employer INPS 543.545 (rate row entered from the INPS circular, not independent), employer funds 0.00 (EST and EBT paid as the alternative elements 16.00 and 5.35 inside the gross, no pension fund), TFR 124.686: 2473.331, 2473.33 to the cent. Engine 2473.32 = 1805.10 + 543.54 + 124.68 (each component rounded first): difference 0.01, the rounding of the INPS and TFR components; funds agree at zero."
     }
   ],
   "review": {
