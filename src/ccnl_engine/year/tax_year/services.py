@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import TYPE_CHECKING
 
 from ccnl_engine.assurance.policies import EngineMode
@@ -77,7 +78,12 @@ def calculate_tax_year(
     effective_repo = repo
     tax_year = plan.tax_year
     opening = check_opening(plan.opening_state, tax_year, "TaxYearPlan.opening_state")
-    years = tuple(prepare_year(p, effective_repo) for p in plan.competence_years)
+    # The ratei of each competence year count the absences and the hours the
+    # opening state records, as a competence year opened on it would.
+    years = tuple(
+        prepare_year(replace(p, opening_state=opening), effective_repo)
+        for p in plan.competence_years
+    )
     pending = tax_year_payments(years, tax_year, opening)
     validate_competence_order(pending, opening, "TaxYearPlan.competence_years")
     if not pending and not opening.cash.payments:
