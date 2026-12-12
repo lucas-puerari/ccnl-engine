@@ -44,6 +44,7 @@ def calculate_competence_year(
     resolver: PolicyResolver,
     bundle_version: str | None = None,
     mode: EngineMode = EngineMode.SIMULATION,
+    limit: int | None = None,
 ) -> CompetenceYearResult:
     """Compute every run of a competence year, in payment order.
 
@@ -98,6 +99,8 @@ def calculate_competence_year(
         resolver: Policy resolver of the pay-item treatments.
         bundle_version: Knowledge-bundle version propagated to each result.
         mode: Payability policy of every run.
+        limit: Compute at most this many runs, the first still open in the
+            opening state; ``None`` computes them all.
 
     Returns:
         One result per run computed, in payment order, and the state that
@@ -122,22 +125,9 @@ def calculate_competence_year(
         prepared.payments, opening, "CompetenceYearPlan.payment_dates"
     )
     engine = Engine(effective_repo, resolver, bundle_version, mode)
-    results: list[PeriodResult] = []
-    current = opening
-    for tax_year in tax_years:
-        current = _open_tax_year(current, tax_year, prepared)
-        if current.tax_year is not None and current.tax_year > tax_year:
-            continue
-        pending = tax_year_payments((prepared,), tax_year, current)
-        if not pending:
-            continue
-        projected = () if tax_year == plan.year else _projection(prepared, pending)
-        schedule = tax_year_schedule(tax_year, current, pending, projected)
-        computed = compute_payments(pending, schedule, current, engine)
-        results.extend(computed)
-        current = computed[-1].closing_state
+    results = _computed(prepared, tax_years, opening, engine, limit)
     return CompetenceYearResult(
-        tuple(results),
+        results,
         opening,
         mode=mode,
         bundle_version=bundle_version,
@@ -146,6 +136,41 @@ def calculate_competence_year(
         calendar_override=plan.calendar_override,
         uncovered_runs=prepared.uncovered,
     )
+
+
+def _computed(
+    prepared: PreparedYear,
+    tax_years: list[int],
+    opening: PeriodState,
+    engine: Engine,
+    limit: int | None,
+) -> tuple[PeriodResult, ...]:
+    """Compute the runs of each tax year still open, in payment order.
+
+    Returns:
+        The results, at most ``limit`` of them; each tax year is opened
+        only when a run of it is still to compute.
+    """
+    results: list[PeriodResult] = []
+    current = opening
+    for tax_year in tax_years:
+        if limit is not None and len(results) >= limit:
+            break
+        current = _open_tax_year(current, tax_year, prepared)
+        if current.tax_year is not None and current.tax_year > tax_year:
+            continue
+        pending = tax_year_payments((prepared,), tax_year, current)
+        if not pending:
+            continue
+        own = tax_year == prepared.plan.year
+        projected = () if own else _projection(prepared, pending)
+        schedule = tax_year_schedule(tax_year, current, pending, projected)
+        if limit is not None:
+            pending = pending[: limit - len(results)]
+        computed = compute_payments(pending, schedule, current, engine)
+        results.extend(computed)
+        current = computed[-1].closing_state
+    return tuple(results)
 
 
 def _open_tax_year(

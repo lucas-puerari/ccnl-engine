@@ -42,6 +42,14 @@ payslip is calculated. For a late December payment, close it before January
 of the next competence year. Out-of-order payment with separate competence
 and cash transitions is not supported.
 
+`engine.plan_payments(plan)` returns the payment of each run the plan
+computes, in payment order, with the date the CCNL fixes (Commercio: the
+quattordicesima on 1 July, the tredicesima on 24 December) or the plan
+names. `engine.calculate_next_period(plan, state)` computes the first run
+`state` has not closed exactly as the whole year computes it; feed its
+`closing_state` back for the run after it. Build a `PeriodInput` by hand
+only for a payslip outside a plan.
+
 ## Cost of a run
 
 The first calculation of a process loads the CCNL and the tax year it
