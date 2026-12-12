@@ -177,7 +177,9 @@ def test_chimica_d1_terminated_in_october_2026_against_a_hand_oracle() -> None:
     index, not published on 2026-10-19.  Taxable = 6,185.08 - 41.17 =
     6,143.91; 34 months of service; reference income = 6,143.91 x 12 /
     (34 / 12) = 26,021.27, all in the 23% bracket, so the average rate is
-    23% and the tax 6,143.91 x 23% = 1,413.10.
+    23% and the tax 6,143.91 x 23% = 1,413.10, less the 51.93 of D.M. 20
+    March 2008 at that reference income (50 + 20 x 0.0965, the share of
+    1,978.73 over 20,500 taken to four decimals) = 1,361.17.
     """
     fund = TfrFundBalance(2025, Decimal("4384.62"), Decimal("41.17"), Decimal(0))
     plan = year_plan(
@@ -206,7 +208,7 @@ def test_chimica_d1_terminated_in_october_2026_against_a_hand_oracle() -> None:
     taxable = payout - Decimal("41.17")
     reference = taxable * 12 / (Decimal(34) / 12)
     rate = _irpef_2026(reference) / reference
-    tax = _money(taxable * rate)
+    tax = _money(taxable * rate) - Decimal("51.93")
 
     result = calculate_competence_year(
         plan, repo=bundled_repository(), resolver=bundled_policies()
@@ -216,7 +218,7 @@ def test_chimica_d1_terminated_in_october_2026_against_a_hand_oracle() -> None:
     assert (quotas, payout, tax) == (
         Decimal("1800.46"),
         Decimal("6185.08"),
-        Decimal("1413.10"),
+        Decimal("1361.17"),
     )
     assert (due.status, due.reason_code, due.amount) == (
         CalculationStatus.INCOMPLETE,
