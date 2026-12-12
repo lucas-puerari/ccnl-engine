@@ -17,10 +17,15 @@ from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.inputs import (
     CalendarOverride,
     CalendarOverrideReason,
+    CurrentYearTaxFacts,
     PaymentId,
     WorkCalendar,
 )
-from tests.knowledge.ccnl_engine.builders_configuration import commercio_l4, year
+from tests.knowledge.ccnl_engine.builders_configuration import (
+    HIRED,
+    commercio_l4,
+    year,
+)
 
 _ENGINE = PayrollEngine.bundled()
 
@@ -100,3 +105,24 @@ def test_the_plan_opening_state_is_the_default() -> None:
         _ENGINE.calculate_next_period(plan, "may")  # type: ignore[arg-type]
     with pytest.raises(InvalidInputError, match="plan"):
         _ENGINE.plan_payments("2026")  # type: ignore[arg-type]
+
+
+def test_the_next_period_crosses_into_the_next_year() -> None:
+    """January 2027 from December 2026's state, as the 2027 year computes it."""
+    first = year(commercio_l4())
+    second = replace(
+        first,
+        year=2027,
+        current_year=CurrentYearTaxFacts.employment_only(2027, HIRED),
+    )
+    state = _ENGINE.calculate_competence_year(first).next_opening_state
+    january = _ENGINE.calculate_next_period(second, state)
+    expected = _ENGINE.calculate_competence_year(
+        replace(second, opening_state=state)
+    ).period_results[0]
+    assert january.run == expected.run
+    assert january.payment_date == date(2027, 1, 28)
+    assert (january.period_net, january.closing_state) == (
+        expected.period_net,
+        expected.closing_state,
+    )
