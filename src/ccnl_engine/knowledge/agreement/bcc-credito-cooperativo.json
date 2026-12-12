@@ -1798,7 +1798,7 @@
     "effective_until": null,
     "source": "https://www.fabi.it/wp-content/uploads/2025/01/CCNL-BCC-testo-coordinato-19-dicembre-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "030bfdb3c055da610169c082d58f02bbb387cf5a380b64c55e5dee5885330678",
+    "source_hash": "4987a306c89d35abda8d26772659ce33a1c225889108d60cb9c73031ae3edfed",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2450,6 +2450,952 @@
           "review_id": "2026-12-05-ai-bcc-credito-cooperativo-travel"
         }
       }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 5,
+          "days": 0,
+          "up_to_months": 83,
+          "grounds": [
+            "justified_reason"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 5,
+          "days": 15,
+          "up_to_months": 95,
+          "grounds": [
+            "justified_reason"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 6,
+          "days": 0,
+          "up_to_months": 107,
+          "grounds": [
+            "justified_reason"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 6,
+          "days": 15,
+          "up_to_months": 119,
+          "grounds": [
+            "justified_reason"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 7,
+          "days": 0,
+          "up_to_months": 131,
+          "grounds": [
+            "justified_reason"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 7,
+          "days": 15,
+          "up_to_months": 143,
+          "grounds": [
+            "justified_reason"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 8,
+          "days": 0,
+          "up_to_months": 155,
+          "grounds": [
+            "justified_reason"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 8,
+          "days": 15,
+          "up_to_months": 167,
+          "grounds": [
+            "justified_reason"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 9,
+          "days": 0,
+          "up_to_months": 179,
+          "grounds": [
+            "justified_reason"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 9,
+          "days": 15,
+          "up_to_months": 191,
+          "grounds": [
+            "justified_reason"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 10,
+          "days": 0,
+          "grounds": [
+            "justified_reason"
+          ]
+        },
+        {
+          "levels": [
+            "3AP4",
+            "3AP3",
+            "3AP2",
+            "3AP1",
+            "2AP2",
+            "2AP1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 4,
+          "days": 0,
+          "up_to_months": 60,
+          "grounds": [
+            "justified_reason"
+          ]
+        },
+        {
+          "levels": [
+            "3AP4",
+            "3AP3",
+            "3AP2",
+            "3AP1",
+            "2AP2",
+            "2AP1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 5,
+          "days": 0,
+          "up_to_months": 120,
+          "grounds": [
+            "justified_reason"
+          ]
+        },
+        {
+          "levels": [
+            "3AP4",
+            "3AP3",
+            "3AP2",
+            "3AP1",
+            "2AP2",
+            "2AP1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 7,
+          "days": 0,
+          "grounds": [
+            "justified_reason"
+          ]
+        },
+        {
+          "levels": [
+            "1AP"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 1,
+          "days": 15,
+          "up_to_months": 60,
+          "grounds": [
+            "justified_reason"
+          ]
+        },
+        {
+          "levels": [
+            "1AP"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2,
+          "days": 15,
+          "up_to_months": 180,
+          "grounds": [
+            "justified_reason"
+          ]
+        },
+        {
+          "levels": [
+            "1AP"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 3,
+          "days": 0,
+          "grounds": [
+            "justified_reason"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 5,
+          "days": 0,
+          "up_to_months": 83,
+          "grounds": [
+            "incapacity"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 5,
+          "days": 15,
+          "up_to_months": 95,
+          "grounds": [
+            "incapacity"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 6,
+          "days": 0,
+          "up_to_months": 107,
+          "grounds": [
+            "incapacity"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 6,
+          "days": 15,
+          "up_to_months": 119,
+          "grounds": [
+            "incapacity"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 7,
+          "days": 0,
+          "up_to_months": 131,
+          "grounds": [
+            "incapacity"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 7,
+          "days": 15,
+          "up_to_months": 143,
+          "grounds": [
+            "incapacity"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 8,
+          "days": 0,
+          "up_to_months": 155,
+          "grounds": [
+            "incapacity"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 8,
+          "days": 15,
+          "up_to_months": 167,
+          "grounds": [
+            "incapacity"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 9,
+          "days": 0,
+          "up_to_months": 179,
+          "grounds": [
+            "incapacity"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 9,
+          "days": 15,
+          "up_to_months": 191,
+          "grounds": [
+            "incapacity"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 10,
+          "days": 0,
+          "grounds": [
+            "incapacity"
+          ]
+        },
+        {
+          "levels": [
+            "3AP4",
+            "3AP3",
+            "3AP2",
+            "3AP1",
+            "2AP2",
+            "2AP1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 4,
+          "days": 0,
+          "up_to_months": 60,
+          "grounds": [
+            "incapacity"
+          ]
+        },
+        {
+          "levels": [
+            "3AP4",
+            "3AP3",
+            "3AP2",
+            "3AP1",
+            "2AP2",
+            "2AP1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 5,
+          "days": 0,
+          "up_to_months": 120,
+          "grounds": [
+            "incapacity"
+          ]
+        },
+        {
+          "levels": [
+            "3AP4",
+            "3AP3",
+            "3AP2",
+            "3AP1",
+            "2AP2",
+            "2AP1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 7,
+          "days": 0,
+          "up_to_months": 192,
+          "grounds": [
+            "incapacity"
+          ]
+        },
+        {
+          "levels": [
+            "3AP4",
+            "3AP3",
+            "3AP2",
+            "3AP1",
+            "2AP2",
+            "2AP1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 8,
+          "days": 0,
+          "grounds": [
+            "incapacity"
+          ]
+        },
+        {
+          "levels": [
+            "1AP"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 1,
+          "days": 0,
+          "up_to_months": 59,
+          "grounds": [
+            "incapacity"
+          ]
+        },
+        {
+          "levels": [
+            "1AP"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 1,
+          "days": 8,
+          "up_to_months": 71,
+          "indemnity_months": "1.25",
+          "grounds": [
+            "incapacity"
+          ]
+        },
+        {
+          "levels": [
+            "1AP"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 1,
+          "days": 15,
+          "up_to_months": 83,
+          "grounds": [
+            "incapacity"
+          ]
+        },
+        {
+          "levels": [
+            "1AP"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 1,
+          "days": 23,
+          "up_to_months": 95,
+          "indemnity_months": "1.75",
+          "grounds": [
+            "incapacity"
+          ]
+        },
+        {
+          "levels": [
+            "1AP"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2,
+          "days": 0,
+          "up_to_months": 107,
+          "grounds": [
+            "incapacity"
+          ]
+        },
+        {
+          "levels": [
+            "1AP"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2,
+          "days": 8,
+          "up_to_months": 119,
+          "indemnity_months": "2.25",
+          "grounds": [
+            "incapacity"
+          ]
+        },
+        {
+          "levels": [
+            "1AP"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2,
+          "days": 15,
+          "up_to_months": 131,
+          "grounds": [
+            "incapacity"
+          ]
+        },
+        {
+          "levels": [
+            "1AP"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2,
+          "days": 23,
+          "up_to_months": 143,
+          "indemnity_months": "2.75",
+          "grounds": [
+            "incapacity"
+          ]
+        },
+        {
+          "levels": [
+            "1AP"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 3,
+          "days": 0,
+          "up_to_months": 155,
+          "grounds": [
+            "incapacity"
+          ]
+        },
+        {
+          "levels": [
+            "1AP"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 3,
+          "days": 8,
+          "up_to_months": 167,
+          "indemnity_months": "3.25",
+          "grounds": [
+            "incapacity"
+          ]
+        },
+        {
+          "levels": [
+            "1AP"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 3,
+          "days": 15,
+          "up_to_months": 179,
+          "grounds": [
+            "incapacity"
+          ]
+        },
+        {
+          "levels": [
+            "1AP"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 3,
+          "days": 23,
+          "up_to_months": 191,
+          "indemnity_months": "3.75",
+          "grounds": [
+            "incapacity"
+          ]
+        },
+        {
+          "levels": [
+            "1AP"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 4,
+          "days": 0,
+          "grounds": [
+            "incapacity"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 4,
+          "days": 0,
+          "up_to_months": 60,
+          "grounds": [
+            "retirement"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 5,
+          "days": 0,
+          "up_to_months": 120,
+          "grounds": [
+            "retirement"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 6,
+          "days": 0,
+          "grounds": [
+            "retirement"
+          ]
+        },
+        {
+          "levels": [
+            "3AP4",
+            "3AP3",
+            "3AP2",
+            "3AP1",
+            "2AP2",
+            "2AP1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2,
+          "days": 0,
+          "up_to_months": 60,
+          "grounds": [
+            "retirement"
+          ]
+        },
+        {
+          "levels": [
+            "3AP4",
+            "3AP3",
+            "3AP2",
+            "3AP1",
+            "2AP2",
+            "2AP1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 3,
+          "days": 0,
+          "up_to_months": 120,
+          "grounds": [
+            "retirement"
+          ]
+        },
+        {
+          "levels": [
+            "3AP4",
+            "3AP3",
+            "3AP2",
+            "3AP1",
+            "2AP2",
+            "2AP1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 4,
+          "days": 0,
+          "grounds": [
+            "retirement"
+          ]
+        },
+        {
+          "levels": [
+            "1AP"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 1,
+          "days": 0,
+          "up_to_months": 60,
+          "grounds": [
+            "retirement"
+          ]
+        },
+        {
+          "levels": [
+            "1AP"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 1,
+          "days": 15,
+          "up_to_months": 120,
+          "grounds": [
+            "retirement"
+          ]
+        },
+        {
+          "levels": [
+            "1AP"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2,
+          "days": 0,
+          "grounds": [
+            "retirement"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 2,
+          "days": 0
+        },
+        {
+          "levels": [
+            "3AP4",
+            "3AP3",
+            "3AP2",
+            "3AP1",
+            "2AP2",
+            "2AP1"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1,
+          "days": 0
+        },
+        {
+          "levels": [
+            "1AP"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 0,
+          "days": 15
+        }
+      ],
+      "tfr_base": false,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "20241219-CCNL-Federcasse-Testo-coordinato-AP-QD.pdf",
+            "title": "CCNL Federcasse, testo coordinato 19 dicembre 2024",
+            "kind": "associazione",
+            "url": "https://www.firstcisl.it/creditocooperativo/wp-content/uploads/sites/18/2025/10/20241219-CCNL-Federcasse-Testo-coordinato-AP-QD.pdf",
+            "sha256": "3246e5ed065ca4a53d6369ff751e0b0314c86a8f7cdc685d588e8782dd01a429"
+          },
+          "page": "101-103",
+          "section": "Art. 83 chiarimenti a verbale; art. 84 - Preavviso di licenziamento; art. 85 - Preavviso di dimissioni",
+          "quote": "Voci previste dal presente contratto che restano escluse dal computo sono: [...] indennità sostitutiva di preavviso [...] Art. 84 Preavviso di licenziamento In caso di licenziamento per invalidità perdurante, a norma dell'art. 75 spetta indennità sostitutiva del preavviso nelle seguenti misure: ai quadri direttivi - se hanno fino a 6 anni di effettivo servizio mesi 5 - un ulteriore mezzo mese per ogni successivo anno di effettivo servizio con un massimo di altri 5 mesi (il termine complessivo non può superare i 10 mesi) alle lavoratrici e/o ai lavoratori della 2a e 3a area professionale - se hanno fino a 5 anni di effettivo servizio mesi 4 - se hanno oltre 5 e fino a 10 anni di effettivo servizio mesi 5 - se hanno oltre 10 e fino a 16 anni di effettivo servizio mesi 7 - se hanno oltre 16 anni di effettivo servizio mesi 8 alle lavoratrici e/o ai lavoratori della 1a area professionale - 1/4 di mese per ogni anno compiuto di effettivo servizio, con un minimo di 1 mese ed un massimo di 4 mesi. In caso di licenziamento per giustificato motivo, a norma dell'art. 76 spetta preavviso o indennità sostitutiva nelle seguenti misure: [quadri direttivi as above] [...] 2a e 3a area [...] mesi 4 [...] mesi 5 [...] oltre 10 anni di effettivo servizio mesi 7 [...] 1a area [...] mesi 1,5 [...] oltre 5 e fino a 15 anni [...] mesi 2,5 [...] oltre 15 anni [...] mesi 3 In caso di licenziamento per collocamento a riposo, a norma dell'art. 81 (ultimo comma) [...] quadri direttivi [...] mesi 4 [...] mesi 5 [...] più di 10 anni [...] mesi 6 [...] 2a e 3a area [...] mesi 2 [...] mesi 3 [...] mesi 4 [...] 1a area [...] mesi 1 [...] mesi 1,5 [...] mesi 2 Art. 85 Preavviso di dimissioni [...] da quadri direttivi mesi 2 - dalle lavoratrici e/o da lavoratori della 2a e 3a area professionale mesi 1 - dalle lavoratrici e/o da lavoratori della 1a area professionale giorni 15"
+        },
+        "transformation": "Three dismissal grounds (DismissalGround): justified reason (art. 76), incapacity (lasting invalidity, art. 75), retirement (art. 81). Quadri direttivi QD1-QD4, 2a-3a area 3AP1-3AP4 and 2AP1-2AP2, 1a area 1AP. 'Fino a 5 anni' closes a band at 60 months; the quadri ladder adds half a month per further completed year of service after six (83, 95, ... 191 months) up to 10 months; the 1a area invalidity ladder adds a quarter month per completed year after four (59, 71, ... 191 months) from 1 to 4 months, its indemnity_months exact and the length rounded up to a whole day (the art. 75 notice is an indemnity only). Half months are 15 days. The substitute indemnity is out of the TFR base (art. 83, chiarimenti a verbale).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-11T21:08:12Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-11T21:08:12Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-ai-federcasse-notice"
+        }
+      }
     }
   },
   "verification": {
@@ -2707,6 +3653,27 @@
         "checked": [
           "parameters.loyalty_premium",
           "coverage.notes.movement_loyalty_award"
+        ]
+      },
+      {
+        "id": "2026-12-11-ai-federcasse-notice",
+        "date": "2026-12-11",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 83-85, CCNL Federcasse coordinated text of 19 December 2024, PDF pp. 101-103.",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.firstcisl.it/creditocooperativo/wp-content/uploads/sites/18/2025/10/20241219-CCNL-Federcasse-Testo-coordinato-AP-QD.pdf",
+            "sha256": "3246e5ed065ca4a53d6369ff751e0b0314c86a8f7cdc685d588e8782dd01a429"
+          }
+        ],
+        "findings": [
+          "Art. 84 sets the dismissal notice by ground (invalidity, justified reason, retirement), area and service; art. 85 the resignation notice by area."
         ]
       }
     ],

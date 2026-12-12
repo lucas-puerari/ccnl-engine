@@ -86,6 +86,8 @@ state types.
 
 ::: ccnl_engine.inputs.TerminationCause
 
+::: ccnl_engine.inputs.DismissalGround
+
 ::: ccnl_engine.inputs.NaspiCase
 
 ::: ccnl_engine.inputs.CollectiveDismissal
