@@ -1,0 +1,220 @@
+"""The payslip reading of the demo: typed fields only, nothing personal sent.
+
+The fixtures are synthetic payslips of three layouts, with an invented
+name, tax code, IBAN and employer: the reading must find the contract
+facts and totals, and the anonymous case must hold none of the personal
+data, whatever the reading found.
+"""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+import re
+import sys
+from pathlib import Path
+from typing import TYPE_CHECKING, Any
+
+import pytest
+
+if TYPE_CHECKING:
+    import types
+
+_DEMO = Path(__file__).resolve().parents[4] / "demo"
+_FIXTURES = Path(__file__).resolve().parent / "fixtures"
+_CATALOG = [
+    {
+        "id": "commercio-confcommercio",
+        "name": "Terziario, distribuzione e servizi - Confcommercio",
+    },
+    {
+        "id": "metalmeccanico-federmeccanica",
+        "name": "Metalmeccanica industria Federmeccanica",
+    },
+    {"id": "terziario-confesercenti", "name": "Terziario Confesercenti"},
+]
+_LISTS = {
+    "ccnl": [c["id"] for c in _CATALOG],
+    "level": ["4", "5", "C3"],
+    "region": ["IT-25", "IT-88"],
+}
+#: The invented personal data of the fixtures.
+_PERSONAL = (
+    "ROSSI",
+    "MARIO",
+    "BIANCHI",
+    "LUCIA",
+    "VERDI",
+    "ANNA",
+    "RSSMRA80A01H501U",
+    "BNCLCU85M41F205Z",
+    "IT60X0542811101000000123456",
+    "ESEMPIO",
+    "01234567890",
+    "Garibaldi",
+    "Alghero",
+    "2024-09-15",
+    "01/01/2025",
+)
+#: A sent value is a number, a year-month, a code or an element code:amount.
+_TYPED = re.compile(
+    r"-?\d+\.\d{2}|20\d\d-\d\d|[a-z0-9_-]+|[A-Z0-9]{1,6}|IT-\d\d"
+    r"|[a-z_]+:-?\d+\.\d{2}|[0-9a-f]{32}"
+)
+
+
+@pytest.fixture(scope="module")
+def payslip() -> types.ModuleType:
+    """Load demo/payslip.py as the page does, outside sys.path.
+
+    Returns:
+        The module.
+    """
+    spec = importlib.util.spec_from_file_location(
+        "_test_demo_payslip", _DEMO / "payslip.py"
+    )
+    assert spec is not None
+    assert spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+def _read(payslip: types.ModuleType, name: str) -> dict[str, Any]:
+    text = (_FIXTURES / f"{name}.txt").read_text(encoding="utf-8")
+    reading: dict[str, Any] = payslip.read_payslip(text, _CATALOG)
+    return reading
+
+
+@pytest.mark.parametrize(
+    ("name", "expected"),
+    [
+        (
+            "zucchetti_commercio",
+            {
+                "ccnl": "commercio-confcommercio",
+                "level": "4",
+                "competence": "2026-01",
+                "category": "impiegato",
+                "contract": "permanent",
+                "gross": "1783.75",
+                "employee_contributions": "174.06",
+                "irpef": "73.88",
+                "net": "1532.92",
+                "software": "zucchetti",
+            },
+        ),
+        (
+            "teamsystem_federmeccanica",
+            {
+                "ccnl": "metalmeccanico-federmeccanica",
+                "level": "C3",
+                "competence": "2026-03",
+                "region": "IT-25",
+                "seniority_months": "14",
+                "regional_surtax": "12.00",
+                "net": "1756.59",
+            },
+        ),
+        (
+            "pagheopen_commercio_parttime",
+            {
+                "level": "5",
+                "contract": "apprentice",
+                "part_time": "0.5",
+                "seniority_months": "19",
+                "net": "569.76",
+            },
+        ),
+    ],
+)
+def test_the_reading_finds_the_facts_and_totals(
+    payslip: types.ModuleType, name: str, expected: dict[str, str]
+) -> None:
+    """Each layout gives the contract facts and the totals."""
+    fields = _read(payslip, name)["fields"]
+    assert {key: fields.get(key) for key in expected} == expected
+
+
+def test_the_reading_names_the_personal_data_it_drops(
+    payslip: types.ModuleType,
+) -> None:
+    """The summary lists the kinds dropped, never their values."""
+    reading = _read(payslip, "zucchetti_commercio")
+    assert {"tax_code", "iban", "name", "employer", "address", "hire_date"} <= set(
+        reading["discarded"]
+    )
+    assert not any(value in json.dumps(reading["discarded"]) for value in _PERSONAL)
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "zucchetti_commercio",
+        "teamsystem_federmeccanica",
+        "pagheopen_commercio_parttime",
+    ],
+)
+def test_the_case_holds_typed_values_only(payslip: types.ModuleType, name: str) -> None:
+    """No personal value, and every value a number, a year-month or a code."""
+    reading = _read(payslip, name)
+    fields = {**reading["fields"], "elements": reading["elements"]}
+    case = payslip.payload(fields, _LISTS)
+    sent = json.dumps(case)
+    assert not any(value in sent for value in _PERSONAL)
+    assert all(_TYPED.fullmatch(value) for value in case.values()), case
+
+
+def test_text_in_a_field_never_reaches_the_case(payslip: types.ModuleType) -> None:
+    """A misread field holding a name is sent as ``other`` or not at all."""
+    case = payslip.payload(
+        {
+            "ccnl": "ROSSI MARIO",
+            "level": "Via Roma 1",
+            "category": "MARIO",
+            "region": "Alghero",
+            "competence": "Rossi 2026",
+            "gross": "ROSSI",
+            "net": "1,5e3",
+            "elements": [{"code": "MARIO", "amount": "10"}],
+        },
+        _LISTS,
+    )
+    assert (
+        case["ccnl"] == case["level"] == case["category"] == case["region"] == "other"
+    )
+    assert "competence" not in case
+    assert "gross" not in case
+    assert "net" not in case
+    assert case["element_0"] == "other:10.00"
+
+
+def test_the_case_carries_a_version_and_a_random_id(payslip: types.ModuleType) -> None:
+    """Two sends of the same fields get two ids, so a retry is told apart."""
+    first = payslip.payload({}, _LISTS)
+    second = payslip.payload({}, _LISTS)
+    assert first["schema"] == "1"
+    assert first["case_id"] != second["case_id"]
+
+
+def test_the_engine_runs_on_the_case(payslip: types.ModuleType) -> None:
+    """Commercio level 4 of January 2026: the engine compares four totals.
+
+    The case lacks the funds the employer pays, its headcount and the
+    worker's family: the engine names them among its blockers, and its gross
+    differs by the 2.07 of an element those facts decide.
+    """
+    reading = _read(payslip, "zucchetti_commercio")
+    case = payslip.payload(reading["fields"], _LISTS)
+    result = json.loads(payslip.compare_payslip(json.dumps(case)))
+    totals = {row["total"]: row for row in result["totals"]}
+    assert {"gross", "employee_contributions", "net", "tax"} == set(totals)
+    assert abs(float(totals["gross"]["delta"])) < 5
+    assert result["blockers"]
+
+
+def test_a_case_without_its_facts_is_not_run(payslip: types.ModuleType) -> None:
+    """No CCNL, level or month: nothing to compare."""
+    result = json.loads(payslip.compare_payslip(json.dumps({"ccnl": "other"})))
+    assert result == {"error": "missing_facts"}
