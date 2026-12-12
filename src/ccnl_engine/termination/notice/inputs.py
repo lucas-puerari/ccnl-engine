@@ -7,8 +7,8 @@ ends is a fact of the employment (``EmploymentPeriod.ended_by`` and
 worked on a dismissal without just cause and on a death (art. 2118 c.c.),
 on a resignation for just cause (art. 2119 c. 1).  A dismissal for just
 cause and a mutual agreement owe none: the run records a nil decision.  No
-notice is owed during a trial period (art. 2096 c.c.), which the facts do
-not state: do not pass the event then.  A resignation without just cause
+notice is owed during a trial period (art. 2096 c.c.): an act received on or
+before ``EmploymentPeriod.probation_until`` records a nil decision.  A resignation without just cause
 makes the worker owe the indemnity, which the engine does not compute (an
 ``incomplete`` issue).
 """

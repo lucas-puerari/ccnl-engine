@@ -10,6 +10,8 @@ from typing import Annotated, Any
 
 from pydantic import Field
 
+from ccnl_engine.errors import DataIntegrityError
+
 #: Percentage rate bounded to [0, 1] — IRPEF, surtax, somma esente, etc.
 PercentageRate = Annotated[Decimal, Field(ge=Decimal(0), le=Decimal(1))]
 
@@ -234,3 +236,20 @@ def assert_ivs_le_total(
     if ivs_val > total_val:
         msg = f"{ivs_name} ({ivs_val}) must not exceed {total_name} ({total_val})"
         raise ValueError(msg)
+
+
+def present[T](value: T | None) -> T:
+    """Return ``value``, which the bundle or the run guarantees is set.
+
+    Unlike an ``assert``, the check survives ``python -O``.
+
+    Returns:
+        ``value``, narrowed to its type.
+
+    Raises:
+        DataIntegrityError: When ``value`` is ``None``.
+    """
+    if value is None:
+        msg = "a value the bundle or the run guarantees is missing"
+        raise DataIntegrityError(msg)
+    return value

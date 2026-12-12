@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.event.facade import AbsenceEvent
+from ccnl_engine.types import present
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
@@ -91,9 +92,9 @@ def paid_holiday_hours(
     holidays = getattr(request, "paid_holiday_days", None)
     if holidays is None or spec.holiday_hours is None:
         return None, ()
-    assert spec.holiday_provenance is not None
+    provenance = present(spec.holiday_provenance)
     hours = Decimal(holidays.value) * spec.holiday_hours * ratio
-    return hours, ((f"{name}:hourly_pay.holiday_hours", spec.holiday_provenance),)
+    return hours, ((f"{name}:hourly_pay.holiday_hours", provenance),)
 
 
 def service_hours(
@@ -112,7 +113,7 @@ def service_hours(
     minimum = None if spec is None else spec.minimum_service_hours
     if stated is None or minimum is None:
         return (None if stated is None else stated.value), ()
-    assert spec is not None
+    spec = present(spec)
     rule: Rule = (
         f"{name}:hourly_pay.minimum_service_hours",
         spec.minimum_service_provenance,

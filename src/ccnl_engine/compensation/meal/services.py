@@ -13,6 +13,7 @@ from ccnl_engine.decision.models import (
 from ccnl_engine.decision.rules import _ccnl_rule
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.run.types import RunKind
+from ccnl_engine.types import present
 from ccnl_engine.variable_pay.inputs import WelfareEvent
 
 if TYPE_CHECKING:
@@ -115,11 +116,8 @@ def meal_benefit_decisions(ctx: RunContext) -> tuple[CalculationDecision, ...]:
     if not benefits:
         return ()
     competence = ctx.contract.tctx.competence
-    series = ctx.contract.ccnl.parameters.meal_benefit_daily
-    assert series is not None
-    period = series.period_at(competence)
-    assert period is not None
-    assert period.provenance is not None
+    series = present(ctx.contract.ccnl.parameters.meal_benefit_daily)
+    period = present(series.period_at(competence))
     rule, version = _ccnl_rule(ctx.contract.ccnl, competence.year)
     return (
         CalculationDecision(
@@ -128,7 +126,7 @@ def meal_benefit_decisions(ctx: RunContext) -> tuple[CalculationDecision, ...]:
             reason_code="contractual_meal_benefit",
             rule=f"{rule}:parameters.meal_benefit_daily",
             rule_version=version,
-            source=period.provenance.location,
+            source=present(period.provenance).location,
             inputs={
                 "eligible_days": str(ctx.request.meal_benefit_days),
                 "daily_rate": str(period.value),

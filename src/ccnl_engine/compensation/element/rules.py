@@ -11,6 +11,7 @@ from ccnl_engine.seniority.rules import (
     APPRENTICE_SENIORITY_VARIANT,
     _seniority_amount,
 )
+from ccnl_engine.types import present
 
 if TYPE_CHECKING:
     from datetime import date
@@ -173,8 +174,7 @@ def _percentage_supplement(
     )
     if allowance.percentage_include_seniority:
         own_elements += seniority
-    assert allowance.percentage_rate is not None
-    return own_elements, money(own_elements * allowance.percentage_rate)
+    return own_elements, money(own_elements * present(allowance.percentage_rate))
 
 
 def _level_chain(
