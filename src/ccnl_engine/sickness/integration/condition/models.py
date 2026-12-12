@@ -59,6 +59,8 @@ class CarenzaByEvent(BaseModel):
         from_event: First event of the calendar year paid less.
         rates: Carenza rate of the ``from_event``-th event, then of each
             later one; the last rate applies to every event after it.
+        day_rates: Optional rates of waiting days for events after those in
+            ``rates``; the last event rate otherwise applies to every day.
         exemptions: Whether the CCNL exempts some events from the count
             (Commercio Art. 187 c. 3); ``False`` counts every event of the
             year (Commercio Art. 54 a: the apprentice carenza "limitatamente
@@ -69,17 +71,22 @@ class CarenzaByEvent(BaseModel):
 
     from_event: int = Field(ge=2)
     rates: tuple[Decimal, ...] = Field(min_length=1)
+    day_rates: tuple[Decimal, ...] | None = Field(default=None, min_length=1)
     exemptions: bool = True
 
-    def rate_of(self, ordinal: int) -> Decimal:
-        """Return the carenza rate of the ``ordinal``-th event of the year.
+    def rate_of(self, ordinal: int, waiting_day: int = 1) -> Decimal:
+        """Return the rate of a waiting day in the ``ordinal``-th event.
 
         Returns:
-            ``1`` before :attr:`from_event`, the matching rate after.
+            ``1`` before :attr:`from_event`, the matching event rate after;
+            after the listed events, the matching waiting-day rate if given.
         """
         if ordinal < self.from_event:
             return _ONE
-        return self.rates[min(ordinal - self.from_event, len(self.rates) - 1)]
+        event_index = ordinal - self.from_event
+        if event_index >= len(self.rates) and self.day_rates is not None:
+            return self.day_rates[min(waiting_day - 1, len(self.day_rates) - 1)]
+        return self.rates[min(event_index, len(self.rates) - 1)]
 
 
 class HospitalStayRule(BaseModel):

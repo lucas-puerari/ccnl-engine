@@ -385,6 +385,27 @@
         "checked": [
           "work_rules"
         ]
+      },
+      {
+        "id": "2026-12-11-ai-notice-c-istituzioni-servizi-socio-assistenziali-anaste",
+        "date": "2026-12-11",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Notice article and adjacent PDF pages compared against the agreement level codes and dated sources.",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.anaste.com/download/?wpdmdl=11171",
+            "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
+          }
+        ],
+        "findings": [
+          "The 2026 signed text supersedes the older source."
+        ]
       }
     ]
   },
@@ -2983,7 +3004,7 @@
     "effective_until": null,
     "source": "https://snalv.it/docs/anaste25/pdf6.pdf",
     "verification_status": "verified",
-    "source_hash": "20bf79d927f9d57194acb743bbdd5e9faa91f17133fefc14144ecf495bb1ef24",
+    "source_hash": "a0dd6d54a87802b710feb222f4d715ede9a2e96b27ec82ccfdb817f837d273b8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3646,6 +3667,115 @@
             "verification_status": "verified",
             "review_id": "2026-11-15-ai-istituzioni-servizi-socio-assistenziali-anaste-time-supplements"
           }
+        }
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "1"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": null,
+          "months": 0,
+          "days": 15
+        },
+        {
+          "levels": [
+            "2",
+            "3"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": null,
+          "months": 0,
+          "days": 25
+        },
+        {
+          "levels": [
+            "3S"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": null,
+          "months": 0,
+          "days": 30
+        },
+        {
+          "levels": [
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": null,
+          "months": 0,
+          "days": 40
+        },
+        {
+          "levels": [
+            "8",
+            "9"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": null,
+          "months": 0,
+          "days": 60
+        },
+        {
+          "levels": [
+            "10",
+            "Q"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": null,
+          "months": 0,
+          "days": 90
+        }
+      ],
+      "starts": "same_day",
+      "tfr_base": false,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "istituzioni-servizi-socio-assistenziali-anaste-notice-text",
+            "title": "Art. 98 - Notice periods — istituzioni servizi socio assistenziali anaste",
+            "kind": "altro",
+            "url": "https://www.anaste.com/download/?wpdmdl=11171",
+            "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
+          },
+          "page": "80",
+          "section": "Art. 98 - Notice periods",
+          "quote": "Art. 98 Termini del preavviso 1. Fatte salve le ipotesi di giusta causa, il recesso dal rapporto di lavoro per licenziamento o in ipotgsi di dimissioni <k 79 del lavoratore dovrà essere comunicato nel rispetto dei seguenti termini di preavviso: Livello 1 giorni 15 di calendario Livello 2 giorni 25 di calendario Livello 3 giorni 25 di calendario Livello 3s giorni 30 di calendario Livello 4 giorni40 di calendario Livello 5 giorni 40 di calendario Livello 6 giorni 40 di calendario Livello 7 giorni 40 di calendario Livello 8 giorni 60 di calendario Livello 9 giorni 60 di calendario Livello 10 giorni 90 di calendario Quadri giorni 90 di calendario 2.1 termini di preavviso decorrono dalla data di ricezione della comunicazione del recesso. 3. In ipotesi di mancato preavviso, ai lavoratori sarà corrisposta un’indennita equivalente corrispondente, calcolata sulla base delle disposizioni di cui all’art. 68 del CCNL, comprensiva dei ratei di 13° mensilità, tale ultima ove dovuta, avuto riguardo a quanto statuito dall’art. 74, comma 2, del CCNL. 4. Ove il dipendente receda dal contratto di lavoro senza preavviso, lo stesso sarà tenuto a corrispondere al datore di lavoro una somma corrispondente alla retribuzione dovuta per il periodo di preavviso omesso. [...] Art. 99: - l’indennità sostitutiva del preavviso, di cui agli artt. 98 del CCNL;"
+        },
+        "transformation": "Level 3s is the agreement level 3S and Quadri is Q; calendar-day bands cover both causes without service thresholds.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-11T20:57:21Z",
+          "verified_at": "2026-12-11T20:57:21Z",
+          "verified_by": "claude-opus-5-5",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-ai-notice-c-istituzioni-servizi-socio-assistenziali-anaste"
         }
       }
     }

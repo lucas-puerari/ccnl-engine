@@ -5,9 +5,10 @@ from decimal import Decimal
 
 import pytest
 
+from ccnl_engine.absence.insured.injury_pay import injury_pay
 from ccnl_engine.absence.insured.loaders import load_insured_absence_rates
 from ccnl_engine.absence.insured.paternity.rules import paternity_pay
-from ccnl_engine.absence.insured.rules import MonthPay, injury_pay, maternity_pay
+from ccnl_engine.absence.insured.rules import MonthPay, maternity_pay
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.calendar.holiday.loaders import load_national_holidays
 from ccnl_engine.catalog.loaders import load_ccnl

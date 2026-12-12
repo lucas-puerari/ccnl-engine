@@ -54,7 +54,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-12-04 |
-| **Last review** | 2026-12-10 |
+| **Last review** | 2026-12-11 |
 | **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
@@ -73,6 +73,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | Night, holiday, Sunday, rest-day and shift supplements against the signed text. | corrected | The file had no supplement band. |
 | 2026-12-06 | claude-opus-5-5 (ai) | Arts. 7, 14, 41, 50 and 52 of the signed text and the renewal of 4 December 2025: apprenticeship tracks, extra months, seniority, the hourly base and the overtime bands; closes apprenticeship_duration_mapping. | corrected | Art. 7 is common to operai and impiegati and its table is by level: O3, O4 and O5 confirmed; O2 added at O1 for its 20 months (maintainer decision of 2026-12-06, general criterion).<br>Art. 14 (p. 43): 13th and 14th, 14 payments. Art. 52 (p. 88): the operai have no scatti, art. 41 gives them to the impiegati.<br>Art. 50 (pp. 86-87): the maggiorazioni on the minimo conglobato plus the salario integrativo regionale, divisor 169: the hourly base was the minimo alone and unverified; the overtime bands cited a payroll site instead of the text. |
 | 2026-12-10 | claude-opus-5-5 (ai) | The INPS sector of the employers of the CCNL and the CISOA of its operai and apprentices, against the INPS classification manual of May 2021, circ. 1/2023, circ. 104/2023 and allegato 1 to circ. 43/2026. | corrected | Corrected: meta.inps_sectors agricoltura and edilizia with inps_sector_default; the manual assigns sistemazione e manutenzione agraria e forestale to the agricoltura CSC 50102 (PDF p. 47) and gives CSC 11303 to the costruzione di opere idrauliche (p. 159). CSC 20102 and 41303 not offered, recorded.<br>Corrected: the apprentice note states the agricultural CISOA once, conditional on the agricultural classification. |
+| 2026-12-11 | claude-opus-5-5 (ai) | Notice article and adjacent PDF pages compared against the agreement level codes and dated sources. | confirmed | The agreement already relies on the 2021-2024 terms; the 2023 PDF reproduces this article. |
 
 ## Salary table
 

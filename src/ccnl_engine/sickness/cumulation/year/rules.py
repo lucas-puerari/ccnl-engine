@@ -24,7 +24,9 @@ from ccnl_engine.sickness.comporto.models import window_of, window_of_illness
 from ccnl_engine.sickness.comporto.rules import excluded_days, for_worker, hospital_days
 from ccnl_engine.sickness.cumulation.rules import CcnlDay
 from ccnl_engine.sickness.cumulation.year.cap import year_capped
+from ccnl_engine.sickness.cumulation.year.count import count_day
 from ccnl_engine.sickness.cumulation.year.minimum import last_period
+from ccnl_engine.sickness.cumulation.year.serious import serious_rate
 from ccnl_engine.sickness.day.episode_extension import (
     disability_limit,
     disability_window,
@@ -183,8 +185,8 @@ class YearTreatment:
         )
 
     @cached_property
-    def _events(self) -> tuple[Decimal, Decimal]:
-        """Carenza rates of the lowest and of the highest rank of the episode.
+    def _events(self) -> tuple[int, int]:
+        """Lowest and highest possible carenza event ranks of the episode.
 
         The lowest rank follows every earlier event not known exempt, the
         highest only those known not exempt; a relapse takes the rank of the
@@ -192,7 +194,7 @@ class YearTreatment:
         """
         events, first = self.rules.carenza_by_event, self._chain[-1]
         if events is None or first.relapse_of is not None:
-            return _ONE, _ONE
+            return 1, 1
         end = first.started_on
         start = date(end.year, 1, 1)
         same = [
@@ -201,15 +203,24 @@ class YearTreatment:
         exempt = events.exemptions  # every event counts without exemptions
         stated = sum(not exempt or e.short_absence_exempt is False for e in same)
         possible = sum(not exempt or e.short_absence_exempt is not True for e in same)
-        return events.rate_of(1 + possible), events.rate_of(1 + stated)
+        return 1 + possible, 1 + stated
 
     @property
     def carenza_rate(self) -> Decimal:
         """Carenza rate of the episode: the higher one when the rank is unsure."""
+        return self._carenza_rate(1)
+
+    def _carenza_rate(self, waiting_day: int) -> Decimal:
+        """Carenza rate of a waiting day: higher when the rank is unsure.
+
+        Returns:
+            The applicable rate for this waiting day.
+        """
         events = self.rules.carenza_by_event
         if self.episode.short_absence_exempt and (not events or events.exemptions):
             return self.rules.carenza_integration_rate
-        return min(self.rules.carenza_integration_rate, self._events[1])
+        rate = _ONE if events is None else events.rate_of(self._events[1], waiting_day)
+        return min(self.rules.carenza_integration_rate, rate)
 
     @property
     def exemption_reach(self) -> bool:
@@ -217,9 +228,20 @@ class YearTreatment:
         low, high = self._events
         events = self.rules.carenza_by_event
         exempt = self.episode.short_absence_exempt is True
-        if exempt or high == _ONE == low or not events or not events.exemptions:
+        if exempt or not events or not events.exemptions:
             return False
-        return low != high or self.episode.short_absence_exempt is None
+        if all(
+            events.rate_of(high, day) == events.rate_of(low, day) == _ONE
+            for day in (1, 2, 3)
+        ):
+            return False
+        return (
+            any(
+                events.rate_of(low, day) != events.rate_of(high, day)
+                for day in (1, 2, 3)
+            )
+            or self.episode.short_absence_exempt is None
+        )
 
     @property
     def history_reach(self) -> bool:
@@ -243,34 +265,19 @@ class YearTreatment:
             window), and its rates, none past the integration cap of the year.
         """
         limit = self.limit
-        count = self._count(index, day)
+        count = count_day(self, index, day, self._chain)
         window = self.window
         summed = window is not None and self.window_days(window, day) > self._limit(
             window
         )
-        serious = self._serious_rate(day, count)
+        serious = serious_rate(self, day, count)
         treatment = CcnlDay(
             beyond_comporto=count > limit or summed,
             rate=self.target_rate(index) if serious is None else serious,
-            carenza_rate=self.carenza_rate if serious is None else serious,
+            carenza_rate=self._carenza_rate(index) if serious is None else serious,
         )
         last = last_period(self.rules, self._months, index, treatment)
         return year_capped(self.rules, lambda: self.year_days(day), last)
-
-    def _count(self, index: int, day: date) -> int:
-        """Count the day against one illness, excluding qualifying treatment.
-
-        Returns:
-            Days counted toward the episode or calendar-year limit.
-        """
-        count = self.year_days(day) if self.rules.comporto_calendar_year else index
-        if not self.rules.excluded_treatment_days or self.rules.comporto_calendar_year:
-            return count
-        return count - sum(
-            excluded <= day
-            for e in self._chain
-            for excluded in e.excluded_comporto_days or ()
-        )
 
     @cached_property
     def _chain(self) -> tuple[SicknessEpisode, ...]:
@@ -282,17 +289,3 @@ class YearTreatment:
                 break
             chain.append(found)
         return tuple(chain)
-
-    def _serious_rate(self, day: date, count: int) -> Decimal | None:
-        """Rate of the additional days (Studi art. 121), carenza days included.
-
-        Returns:
-            The rate of the serious-illness band holding on the day, if any.
-        """
-        if not self.episode.serious_illness:
-            return None
-        window = self.window
-        paid_count = self.window_days(window, day) if window is not None else count
-        bands = self.rules.serious_day_bands
-        band = next((b for b in bands if b.holds(paid_count)), None)
-        return None if band is None else band.integration_rate
