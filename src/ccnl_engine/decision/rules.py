@@ -246,7 +246,7 @@ def contract_decisions_for_run(
         The decisions taken for the run's contract.
     """
     request, contract = ctx.request, ctx.contract
-    original = ctx.memo.get("completed_apprentice", request.contract_type)
+    original = ctx.completed_apprentice or request.contract_type
     return contract_decisions(
         contract.ccnl,
         contract.level,

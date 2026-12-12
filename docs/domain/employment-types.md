@@ -103,7 +103,9 @@ without it the run raises an input error.
 ```
 
 At the end of a dated training (a track with `training_months`, or
-`Apprentice.training_ends_on`), the next whole month pays the level attained.
+`Apprentice.training_ends_on`), the days after it pay the level attained: a
+month the training ends inside is paid by stretches, as a promotion inside the
+month (the days up to the end as an apprentice, the rest at the level).
 The contributions keep the apprentice rates, for the employer and the worker,
 for twelve months from the end (D.Lgs. 81/2015 art. 47 c. 7; INPS circ.
 108/2018 par. 3.2-3.3), unless the apprentice was hired from mobility or an

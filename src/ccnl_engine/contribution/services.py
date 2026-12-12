@@ -26,6 +26,7 @@ from ccnl_engine.end_of_service.services import (
     with_life_insurance,
     with_public_credit,
 )
+from ccnl_engine.errors import DataIntegrityError
 from ccnl_engine.fund.solidarity.services import (
     with_solidarity_fund,
 )
@@ -142,9 +143,17 @@ def run_contributions(inp: _AmountsInput) -> tuple[ContributionBreakdown, Decima
 
     Returns:
         ``(breakdown, employee_rate)``.
+
+    Raises:
+        DataIntegrityError: When the INPS base of the run is negative.
     """
     if inp.rules.inps is not None:
         base = _raised(inp, inp.monthly_gross + inp.event_inps_base)
+        if base < _ZERO:
+            # Events are never negative and the absences of a run never
+            # deduct more than its pay (check_absences_within_pay).
+            msg = f"the INPS base of the run is negative ({base})"
+            raise DataIntegrityError(msg)
         breakdown = with_end_of_service(
             inp, with_minor_ceiling(inp, _ordinary_breakdown(inp, base), base)
         )

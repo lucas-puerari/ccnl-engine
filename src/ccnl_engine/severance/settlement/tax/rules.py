@@ -15,6 +15,7 @@ from ccnl_engine.employment.inputs import FixedTerm
 from ccnl_engine.irpef.rules import _exact_marginal_tax
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.termination.inputs import TerminationTFREvent
+from ccnl_engine.types import present
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -129,7 +130,7 @@ def separate_tax(
     ctx, rules, months = run
     if caller is not None or rules is None:
         return max(_ZERO, money(max(taxable, _ZERO) * (caller or _ZERO)))
-    assert months is not None, "the months come with the rules"  # pragma: no mutate
+    months = present(months)  # the months come with the rules
     advanced, withheld = fund.advances_taxable or _ZERO, fund.advances_tax or _ZERO
     base = taxable + advanced
     brackets = ctx.contract.year_rules.irpef_brackets

@@ -94,6 +94,12 @@ def test_eligible_worker_pays_5_percent_on_the_increment() -> None:
     assert "rinnovo_minimum_increment_unquantified" not in {
         b.detail for b in result.blockers
     }
+    (code,) = {
+        entry.remittance_code
+        for entry in result.ledger_entries
+        if entry.account.value == "substitute_tax"
+    }
+    assert code == "1075"
 
 
 def test_unknown_prior_income_names_the_income() -> None:
