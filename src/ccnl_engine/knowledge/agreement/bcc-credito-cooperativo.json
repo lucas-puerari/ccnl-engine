@@ -1798,7 +1798,7 @@
     "effective_until": null,
     "source": "https://www.fabi.it/wp-content/uploads/2025/01/CCNL-BCC-testo-coordinato-19-dicembre-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "4987a306c89d35abda8d26772659ce33a1c225889108d60cb9c73031ae3edfed",
+    "source_hash": "634a1eae2bf168667c227680ae7727625ff5fe58d68024a514a8d92e54cdc000",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2468,7 +2468,8 @@
           "up_to_months": 83,
           "grounds": [
             "justified_reason"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -2485,7 +2486,8 @@
           "up_to_months": 95,
           "grounds": [
             "justified_reason"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -2502,7 +2504,8 @@
           "up_to_months": 107,
           "grounds": [
             "justified_reason"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -2519,7 +2522,8 @@
           "up_to_months": 119,
           "grounds": [
             "justified_reason"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -2536,7 +2540,8 @@
           "up_to_months": 131,
           "grounds": [
             "justified_reason"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -2553,7 +2558,8 @@
           "up_to_months": 143,
           "grounds": [
             "justified_reason"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -2570,7 +2576,8 @@
           "up_to_months": 155,
           "grounds": [
             "justified_reason"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -2587,7 +2594,8 @@
           "up_to_months": 167,
           "grounds": [
             "justified_reason"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -2604,7 +2612,8 @@
           "up_to_months": 179,
           "grounds": [
             "justified_reason"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -2621,7 +2630,8 @@
           "up_to_months": 191,
           "grounds": [
             "justified_reason"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -2751,7 +2761,8 @@
           "up_to_months": 83,
           "grounds": [
             "incapacity"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -2768,7 +2779,8 @@
           "up_to_months": 95,
           "grounds": [
             "incapacity"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -2785,7 +2797,8 @@
           "up_to_months": 107,
           "grounds": [
             "incapacity"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -2802,7 +2815,8 @@
           "up_to_months": 119,
           "grounds": [
             "incapacity"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -2819,7 +2833,8 @@
           "up_to_months": 131,
           "grounds": [
             "incapacity"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -2836,7 +2851,8 @@
           "up_to_months": 143,
           "grounds": [
             "incapacity"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -2853,7 +2869,8 @@
           "up_to_months": 155,
           "grounds": [
             "incapacity"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -2870,7 +2887,8 @@
           "up_to_months": 167,
           "grounds": [
             "incapacity"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -2887,7 +2905,8 @@
           "up_to_months": 179,
           "grounds": [
             "incapacity"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -2904,7 +2923,8 @@
           "up_to_months": 191,
           "grounds": [
             "incapacity"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -3009,7 +3029,8 @@
           "up_to_months": 59,
           "grounds": [
             "incapacity"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -3024,7 +3045,8 @@
           "indemnity_months": "1.25",
           "grounds": [
             "incapacity"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -3038,7 +3060,8 @@
           "up_to_months": 83,
           "grounds": [
             "incapacity"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -3053,7 +3076,8 @@
           "indemnity_months": "1.75",
           "grounds": [
             "incapacity"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -3067,7 +3091,8 @@
           "up_to_months": 107,
           "grounds": [
             "incapacity"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -3082,7 +3107,8 @@
           "indemnity_months": "2.25",
           "grounds": [
             "incapacity"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -3096,7 +3122,8 @@
           "up_to_months": 131,
           "grounds": [
             "incapacity"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -3111,7 +3138,8 @@
           "indemnity_months": "2.75",
           "grounds": [
             "incapacity"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -3125,7 +3153,8 @@
           "up_to_months": 155,
           "grounds": [
             "incapacity"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -3140,7 +3169,8 @@
           "indemnity_months": "3.25",
           "grounds": [
             "incapacity"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -3154,7 +3184,8 @@
           "up_to_months": 179,
           "grounds": [
             "incapacity"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -3169,7 +3200,8 @@
           "indemnity_months": "3.75",
           "grounds": [
             "incapacity"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
