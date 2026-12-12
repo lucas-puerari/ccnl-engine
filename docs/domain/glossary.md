@@ -205,7 +205,7 @@ on: the employment income the run projects for the year plus
 less the main dwelling, c. 4-bis). Without `CurrentYearTaxFacts` of the tax
 year it is unknown, never zero: the `family_deductions` decision is
 `required_fact_missing` when a dependent gives right to a deduction. See
-[Family deductions](../engine/fiscal.md#family-deductions-art-12-tuir).
+[Family deductions](../engine/fiscal-adjustments.md#family-deductions-art-12-tuir).
 
 ### surtax decision (decisione sulle addizionali)
 

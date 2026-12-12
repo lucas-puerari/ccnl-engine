@@ -384,8 +384,8 @@ a payroll provider's own calculation.
 
 **Not certified:** production does not mean a person signed the values (the
 reviews are AI reviews), nor that every total was matched against an
-independent provider output (see criterion 3 below: today none is). Keep
-your own disclaimer and verify the amounts before paying them.
+independent provider output. Keep your own disclaimer and verify the amounts
+before paying them.
 
 ### Promotion criteria
 
@@ -953,12 +953,12 @@ named.
 | Item (capability) | Fact the request states | Totals it changes | Residual limit |
 |---|---|---|---|
 | INAIL premium (`inail`) | `EmployerProfile.inail_rate`, per mille; the operai agricoli take the rate the sector sets by law when none is stated | `employer_contributions`, `employer_cost` | Only the premium of the ordinary position, on the INPS base of the run, accrued month by month: the autoliquidazione is not computed |
-| Contribution exemptions (`contribution_exemption`) | `Employment.contribution_exemption` (`young`, `women`, `zes`, `mothers` hires), `Employment.mothers_exemption` (IVS share of a mother of three or more), `Employment.type_b_disadvantaged` or `type_b_detainee` (type-B social cooperative, L. 381/1991 art. 4) | The hiring exemptions: `employer_contributions`, `employer_cost`. The mothers' exemption: `employee_contributions`, `tax`, `net`. Type B: both sides of the contributions, `tax`, `net`, `employer_cost` | Other incentives and the measures listed under [Contribution exemptions](../engine/pay-components.md#contribution-exemptions) as not sourced or not modelled |
+| Contribution exemptions (`contribution_exemption`) | `Employment.contribution_exemption` (`young`, `women`, `zes`, `mothers` hires), `Employment.mothers_exemption` (IVS share of a mother of three or more), `Employment.type_b_disadvantaged` or `type_b_detainee` (type-B social cooperative, L. 381/1991 art. 4) | The hiring exemptions: `employer_contributions`, `employer_cost`. The mothers' exemption: `employee_contributions`, `tax`, `net`. Type B: both sides of the contributions, `tax`, `net`, `employer_cost` | Other incentives and the measures listed under [Contribution exemptions](../engine/pay-components-funds.md#contribution-exemptions) as not sourced or not modelled |
 | Contractual una tantum (`una_tantum`) | Nothing for the installments the CCNL data carry; `Employment.employment_period` settles the months owed, `Employment.una_tantum_reduced_months` where the clause reduces them, `PriorYearTaxFacts.net_income_biennio` for the rate of the share of earlier years | `gross`, both contributions, `tax`, `net`, `tfr`, `employer_cost` | Only the una tantum the data of a CCNL carry (`una_tantum` in its file); without the employment period or the reduced months the decision is incomplete |
-| Personal withholdings (`personal_withholdings`) | `Employment.personal_withholdings`: each garnishment, salary assignment or payment delegation notified | `net` only | Two deductions of the same kind share their measure under the open limitation `personal_withholding_same_kind`; nothing is withheld on the TFR of the last run (see [Garnishments and salary assignments](../engine/payroll-state.md#garnishments-and-salary-assignments)) |
-| 730-4 settlement (`fiscal_adjustment`) | `Employment.tax_returns`: the lines and installments of each statement, as the statement gives them | Withheld lines: `tax`, `net`. Refunds: `net` only (paid as a credit, outside the `tax` total) | The amounts are the statement's, not recomputed; a refund is paid whole on the first pay (see [Settlement of the 730-4 statement](../engine/fiscal.md#settlement-of-the-730-4-statement)) |
-| Income from other withholding agents (`additional_irpef_base`) | `CurrentYearTaxFacts.prior_employers`, one per CU, with the same income also in `other_employment_income` | `tax`, `net`, on the conguaglio run | Only the earlier employments of the year the worker hands the CU of (see [Earlier employments of the year](../engine/fiscal.md#earlier-employments-of-the-year-at-the-conguaglio)) |
-| Art. 15 TUIR deductions (`art15_deductions`) | `CurrentYearTaxFacts.art15_expenses`: each charge the employer withheld or paid under an agreement | `tax`, `net`, on the conguaglio run | Only medical expenses (letter c) and premiums (letter f); every other art. 15 charge, and any charge the employer did not withhold or pay, stays with the adopter (see [Art. 15 deductions at the conguaglio](../engine/fiscal.md#art-15-deductions-at-the-conguaglio)) |
+| Personal withholdings (`personal_withholdings`) | `Employment.personal_withholdings`: each garnishment, salary assignment or payment delegation notified | `net` only | Two deductions of the same kind share their measure under the open limitation `personal_withholding_same_kind`; nothing is withheld on the TFR of the last run (see [Garnishments and salary assignments](../engine/payroll-state-next-year.md#garnishments-and-salary-assignments)) |
+| 730-4 settlement (`fiscal_adjustment`) | `Employment.tax_returns`: the lines and installments of each statement, as the statement gives them | Withheld lines: `tax`, `net`. Refunds: `net` only (paid as a credit, outside the `tax` total) | The amounts are the statement's, not recomputed; a refund is paid whole on the first pay (see [Settlement of the 730-4 statement](../engine/fiscal-adjustments.md#settlement-of-the-730-4-statement)) |
+| Income from other withholding agents (`additional_irpef_base`) | `CurrentYearTaxFacts.prior_employers`, one per CU, with the same income also in `other_employment_income` | `tax`, `net`, on the conguaglio run | Only the earlier employments of the year the worker hands the CU of (see [Earlier employments of the year](../engine/fiscal-adjustments.md#earlier-employments-of-the-year-at-the-conguaglio)) |
+| Art. 15 TUIR deductions (`art15_deductions`) | `CurrentYearTaxFacts.art15_expenses`: each charge the employer withheld or paid under an agreement | `tax`, `net`, on the conguaglio run | Only medical expenses (letter c) and premiums (letter f); every other art. 15 charge, and any charge the employer did not withhold or pay, stays with the adopter (see [Art. 15 deductions at the conguaglio](../engine/fiscal-adjustments.md#art-15-deductions-at-the-conguaglio)) |
 
 A run without `inail_rate` (and without a sector rate) accrues no INAIL
 premium and carries a `missing_fact` blocker on the employer cost only:
@@ -1010,10 +1010,9 @@ matches; a variant out of scope is compared only after the evidence below
 exists, and a run that needs a missing fact or an open limitation is not
 payable anyway (`is_payable`, `blockers`).
 
-The evidence is the one the [validation matrix](validation-matrix.md)
-records. Independent evidence comes from public provider outputs (official
-worked examples and published payslips with a traceable source): no total
-but the base salary has one on a production CCNL yet.
+The [validation matrix](validation-matrix.md) records independent outputs
+from providers, published payslips and official worked examples by CCNL and
+total. A match for one scenario does not validate another.
 
 ### Variants
 
@@ -1107,3 +1106,46 @@ fails when a payable rule of the bundle has no provenance record. Expected value
 are never regenerated from the engine by a script: changing one is a reviewed
 edit to the JSON file.
 
+
+## Quality gates
+
+Every change to the codebase, including JSON data files, must pass these
+gates; the `CI` workflow runs all of them on every pull request:
+
+| Gate | Command | Standard |
+|---|---|---|
+| Tests | `uv run pytest` | 100% branch coverage of `src/ccnl_engine` |
+| Lint | `uv run ruff check src/ tests/ scripts/` | Zero errors |
+| Format | `uv run ruff format --check src/ tests/ scripts/` | No changes |
+| Types | `uv run mypy src/ tests/` and `uv run mypy scripts/ --explicit-package-bases` | Zero errors, strict mode |
+| Provenance schema | `python scripts/provenance/check.py --schema` | Every payable rule has a record with the evidence its status claims |
+| Provenance evidence | `python scripts/provenance/check.py --evidence` | No new `assumed` or `missing` rule, open limitation or readiness claim; the baseline only shrinks |
+| Reference cases | `python scripts/provenance/check.py tests/knowledge/ccnl_engine/period/reference_case/*.json` | Every reference case has a verification status and a source |
+| Contract pages | `uv run python scripts/documentation/contract_page/generate.py --check` | Every page matches its CCNL data |
+| Trust counts | `uv run python scripts/documentation/trust_count/generate.py --check` | Every count in `docs/trust/` matches the bundle |
+
+Other workflows check the capability matrix, the contracts index, the
+contract examples and the cognitive complexity of `src/`.
+
+JSON changes in `knowledge/` (listed in `knowledge/manifest.json`) are treated as code-level changes: they
+alter engine behaviour and carry the same gates as Python source.
+
+
+## Coverage notes and simplifications
+
+Each contract's documentation page lists its `coverage.notes`, the
+audit trail of modelling decisions. Notes marked `simplification` are the
+known errors: places where the model intentionally diverges from the literal
+contract text. Reading them before using a result in a sensitive context is
+strongly recommended.
+
+Example from CCNL Legno Arredamento Federlegno:
+
+!!! warning "Known simplification"
+    The third apprenticeship period pays an intermediate pay between the
+    current and the destination level. The CCNL text listed in the sources
+    is no longer reachable, so whether the intermediate pay covers
+    contingenza and EDR or the minimum table only is unverified. The engine
+    averages the whole monthly pay and records the open limitation
+    `legno-arredamento-federlegno/apprenticeship_midpoint_components`, so the
+    run is not payable.

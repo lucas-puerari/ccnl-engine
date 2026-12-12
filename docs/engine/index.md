@@ -451,7 +451,7 @@ The events are part of the run: an overtime hour raises the gross, the
 contributions, the tax and the employer cost of the same result, and an
 unpaid absence lowers them, in the ledger entries and in the totals.
 Steps 3 and 6 are fiscal: see [Fiscal](fiscal.md) for the IRPEF flow and
-the [Art. 15 deductions](fiscal.md#art-15-deductions-at-the-conguaglio)
+the [Art. 15 deductions](fiscal-adjustments.md#art-15-deductions-at-the-conguaglio)
 the conguaglio takes (medical expenses and premiums of letter f). The
 events and their treatment are in [Work rules](work-rules.md).
 
@@ -537,10 +537,14 @@ derived.
 
 | Page | Contents |
 |---|---|
-| [Pay components](pay-components.md) | Part-time, seniority, RAL overrides |
+| [Pay components](pay-components.md) | Part-time, seniority and TFR |
+| [Employer funds](pay-components-funds.md) | Contribution exemptions and contractual funds |
 | [Second level](second-level.md) | Second-level agreements: elements declared by the caller |
-| [Fiscal](fiscal.md) | IRPEF, family and Art. 15 deductions |
+| [Fiscal](fiscal.md) | IRPEF flow and withholding |
+| [Fiscal adjustments](fiscal-adjustments.md) | Family and Art. 15 deductions, contribution bases |
 | [Surtax](surtax.md) | Regional and municipal surcharges, their tables and decisions |
 | [Tax credits](tax-credits.md) | Ulteriore detrazione and trattamento integrativo decisions |
 | [Domestic work](domestic-work.md) | Flat per-hour contributions, non-withholding employer |
-| [Work rules](work-rules.md) | L3: overtime, absence, leave, sickness, bonus, welfare |
+| [Work rules](work-rules.md) | Overtime, absence, leave and sickness |
+| [Other events](work-rules-events.md) | Maternity, termination, INAIL, bonus and welfare |
+| [Next-year state](payroll-state-next-year.md) | Carryovers, garnishments and ledger |

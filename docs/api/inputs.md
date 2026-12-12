@@ -123,7 +123,7 @@ state types.
 ## Garnishments and salary assignments
 
 See [Payroll state: garnishments and salary
-assignments](../engine/payroll-state.md#garnishments-and-salary-assignments).
+assignments](../engine/payroll-state-next-year.md#garnishments-and-salary-assignments).
 
 ::: ccnl_engine.inputs.PersonalWithholding
 
