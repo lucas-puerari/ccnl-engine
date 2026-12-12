@@ -12,7 +12,7 @@ liquidates.
 from __future__ import annotations
 
 import calendar
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -121,15 +121,24 @@ def _window(
         () if before is None else before.unknown_days,
         unknown_accrual_days(request.events),
     )
-    matured = ExtraMonthAccrual.of(
-        schedule,
-        payment_year,
-        EmploymentPeriod(window.start, month_end),
-        non_accruing_days=non_accruing,
-        rule=month_accrual_rule(ctx.contract.ccnl, ctx.worker_category),
-        unknown_days=unknown,
-        pattern=request.work_pattern,
-    ).accrued
+    # An imported window states its ratei up to its day, not the absences
+    # behind them: it keeps them, and adds only what the months after it
+    # mature, still marked as matured, not counted from days.
+    imported = None if before is None or before.days_known else before
+    first = window.start if imported is None else imported.through + timedelta(days=1)
+    matured = Decimal(0)
+    if first <= month_end:
+        matured = ExtraMonthAccrual.of(
+            schedule,
+            payment_year,
+            EmploymentPeriod(first, month_end),
+            non_accruing_days=non_accruing,
+            rule=month_accrual_rule(ctx.contract.ccnl, ctx.worker_category),
+            unknown_days=unknown,
+            pattern=request.work_pattern,
+        ).accrued
+    if imported is not None:
+        matured += imported.matured
     return ExtraMonthWindow(
         kind=extra.kind,
         payment_year=payment_year,
@@ -139,6 +148,7 @@ def _window(
         non_accruing_days=tuple(sorted(non_accruing)),
         unknown_days=tuple(sorted(unknown)),
         weighted=_weighted(before, matured, ctx),
+        days_known=imported is None,
     )
 
 
