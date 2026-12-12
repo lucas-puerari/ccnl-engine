@@ -59,7 +59,7 @@ _PERSONAL = (
 #: A sent value is a number, a year-month, a code or an element code:amount.
 _TYPED = re.compile(
     r"-?\d+\.\d{2}|20\d\d-\d\d|[a-z0-9_-]+|[A-Z0-9]{1,6}|IT-\d\d"
-    r"|[a-z_]+:-?\d+\.\d{2}|[0-9a-f]{32}"
+    r"|([a-z_]+:-?\d+\.\d{2};?)+|[0-9a-f]{32}"
 )
 
 
@@ -186,7 +186,7 @@ def test_text_in_a_field_never_reaches_the_case(payslip: types.ModuleType) -> No
     assert "competence" not in case
     assert "gross" not in case
     assert "net" not in case
-    assert case["element_0"] == "other:10.00"
+    assert case["elements"] == "other:10.00"
 
 
 def test_the_case_carries_a_version_and_a_random_id(payslip: types.ModuleType) -> None:
@@ -233,7 +233,7 @@ def test_a_sensitive_element_is_dropped_not_sent(payslip: types.ModuleType) -> N
     case = payslip.payload(
         {**reading["fields"], "elements": reading["elements"]}, _LISTS
     )
-    assert not any(v.endswith((":120.00", ":12.00")) for v in case.values())
+    assert case["elements"] == "base_salary:1257.46"
 
 
 def test_the_software_is_shown_but_not_sent(payslip: types.ModuleType) -> None:

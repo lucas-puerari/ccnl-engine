@@ -410,13 +410,14 @@ def payload(fields: dict[str, Any], lists: dict[str, list[str]]) -> dict[str, st
         value = _number(fields.get(name))
         if value is not None:
             case[name] = value
-    for index, element in enumerate(fields.get("elements", [])[:20]):
+    elements = []
+    for element in fields.get("elements", [])[:20]:
         code = element.get("code")
         amount = _number(element.get("amount"))
         if amount is not None:
-            case[f"element_{index}"] = (
-                f"{code if code in ELEMENT_CODES else 'other'}:{amount}"
-            )
+            elements.append(f"{code if code in ELEMENT_CODES else 'other'}:{amount}")
+    if elements:
+        case["elements"] = ";".join(elements)
     return case
 
 
