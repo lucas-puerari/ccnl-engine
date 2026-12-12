@@ -134,6 +134,23 @@ _TOTALS: dict[str, tuple[str, ...]] = {
     ),
     "tfr": ("quota tfr", "tfr del mese", "tfr maturato"),
 }
+#: Labels of no total that share a row or a word with one: they end the
+#: amount of the label before them and are never read as a total.
+_OTHER_LABELS = (
+    "netto irpef",
+    "netto fiscale",
+    "progressivo",
+    "progressivi",
+    "progr.",
+    "anno precedente",
+)
+#: Words of the row that states the month the payslip pays.
+_PERIOD_WORDS = re.compile(r"\b(?:periodo|mese|competenza|retribuzione)\b")
+#: Words of a row whose month is not the one paid: a conguaglio, arrears,
+#: the progressives of the year, a hire or a due date.
+_OTHER_MONTH_WORDS = re.compile(
+    r"conguagl|arretrat|progressiv|assunzion|scadenz|nascita|cessazion"
+)
 #: Personal data the reading drops, by kind, with a pattern that finds it.
 _PERSONAL: dict[str, re.Pattern[str]] = {
     "tax_code": re.compile(r"\b[A-Z]{6}\d{2}[A-Z]\d{2}[A-Z]\d{3}[A-Z]\b"),
@@ -176,12 +193,15 @@ class Reading:
         sources: The line each field was read from, shown to the visitor only.
         elements: Pay elements, code and amount.
         discarded: Kinds of personal data seen and dropped.
+        unsure: Fields the text gives two different values of: left empty,
+            for the visitor to fill in.
     """
 
     fields: dict[str, Any] = field(default_factory=dict)
     sources: dict[str, str] = field(default_factory=dict)
     elements: list[dict[str, str]] = field(default_factory=list)
     discarded: list[str] = field(default_factory=list)
+    unsure: list[str] = field(default_factory=list)
 
     def found(self, name: str, value: object, line: str) -> None:
         """Record ``value`` for ``name`` unless already found."""
@@ -194,27 +214,99 @@ def _normal(text: str) -> str:
     return re.sub(r"\s+", " ", text.lower()).replace("à", "a").replace("è", "e")
 
 
+def _labels(low: str) -> list[tuple[int, int, str | None, int]]:
+    """Return the labels of a row, longest first where two overlap.
+
+    Returns:
+        ``(start, end, field, rank)`` of each label kept, by position:
+        ``field`` is ``None`` for a label of no total, ``rank`` the place of
+        the label in its field's list (0 the most specific).
+    """
+    found = [
+        (match.start(), match.end(), name, rank)
+        for name, labels in (
+            *_TOTALS.items(),
+            *((None, (label,)) for label in _OTHER_LABELS),
+        )
+        for rank, label in enumerate(labels)
+        for match in re.finditer(rf"(?<![a-z]){re.escape(label)}(?![a-z])", low)
+    ]
+    kept: list[tuple[int, int, str | None, int]] = []
+    for label in sorted(found, key=lambda f: (f[0], f[0] - f[1])):
+        if not kept or label[0] >= kept[-1][1]:
+            kept.append(label)
+    return kept
+
+
 def _totals(lines: list[str], reading: Reading) -> None:
-    for name, labels in _TOTALS.items():
-        for line in lines:
-            low = _normal(line)
-            if any(label in low for label in labels):
-                amounts = re.findall(_AMOUNT, line)
-                if amounts:
-                    reading.found(name, str(_amount(amounts[-1])), line)
-                    break
+    """Read each total from the amount that follows its label.
+
+    The amount of a label is the first one after it and before the next
+    label of the row, so two totals on one row (gross and net, the two
+    surtaxes, a total and its yearly progressive) keep their own.  The
+    most specific label of a field wins ("netto a pagare" over "netto");
+    two different amounts under labels of the same rank leave the field
+    for the visitor to fill in.
+    """
+    candidates: dict[str, list[tuple[int, Decimal, str]]] = {}
+    for line in lines:
+        low = _normal(line)
+        labels = _labels(low)
+        for index, (_, end, name, rank) in enumerate(labels):
+            if name is None:
+                continue
+            stop = labels[index + 1][0] if index + 1 < len(labels) else len(low)
+            amount = re.search(_AMOUNT, low[end:stop])
+            value = None if amount is None else _amount(amount.group(1))
+            if value is not None:
+                candidates.setdefault(name, []).append((rank, value, line))
+    for name, found in candidates.items():
+        best = min(rank for rank, _, _ in found)
+        values = {value: line for rank, value, line in found if rank == best}
+        if len(values) == 1:
+            ((value, line),) = values.items()
+            reading.found(name, str(value), line)
+        else:
+            reading.unsure.append(name)
 
 
-def _competence(text: str) -> tuple[int, int] | None:
-    low = _normal(text)
-    for index, name in enumerate(_MONTHS, start=1):
-        match = re.search(rf"\b{name}\s+(20\d\d)\b", low)
-        if match:
-            return int(match.group(1)), index
-    match = re.search(r"(?:periodo|mese|competenza)\D{0,20}(\d{1,2})[/-](20\d\d)", low)
-    if match:
-        return int(match.group(2)), int(match.group(1))
-    return None
+def _competence(lines: list[str]) -> tuple[tuple[int, int], str] | None:
+    """Return the month the payslip pays and the row that states it.
+
+    A row with "periodo", "mese", "competenza" or "retribuzione" outranks
+    one that only names a month; a row of a conguaglio, of arrears, of the
+    progressives, of a hire or a due date never states it.  Two different
+    months of the same rank leave it for the visitor.
+
+    Returns:
+        ``((year, month), row)``, ``None`` when no row or two rows of the
+        same rank with different months state it.
+    """
+    ranked: list[tuple[int, tuple[int, int], str]] = []
+    for line in lines:
+        low = _normal(line)
+        if _OTHER_MONTH_WORDS.search(low):
+            continue
+        labelled = bool(_PERIOD_WORDS.search(low))
+        months = [
+            (int(match.group(1)), index)
+            for index, name in enumerate(_MONTHS, start=1)
+            for match in re.finditer(rf"\b{name}\s+(20\d\d)\b", low)
+        ]
+        if labelled:
+            months += [
+                (int(match.group(2)), int(match.group(1)))
+                for match in re.finditer(r"\b(0?[1-9]|1[0-2])[/-](20\d\d)\b", low)
+            ]
+        ranked += [(0 if labelled else 1, month, line) for month in months]
+    if not ranked:
+        return None
+    best = min(rank for rank, _, _ in ranked)
+    months = {month: line for rank, month, line in ranked if rank == best}
+    if len(months) != 1:
+        return None
+    ((month, line),) = months.items()
+    return month, line
 
 
 def _hire(text: str) -> date | None:
@@ -289,10 +381,11 @@ def read_payslip(text: str, catalog: list[dict[str, str]]) -> dict[str, Any]:
     text = "\n".join(re.sub(r"[ \t]+", " ", line).strip() for line in text.splitlines())
     lines = [line for line in text.splitlines() if line]
     low = _normal(text)
-    competence = _competence(text)
-    if competence is not None:
-        line = next((ln for ln in lines if _competence(ln) == competence), "")
-        reading.found("competence", f"{competence[0]}-{competence[1]:02d}", line)
+    stated = _competence(lines)
+    competence = None if stated is None else stated[0]
+    if stated is not None:
+        (year, month), line = stated
+        reading.found("competence", f"{year}-{month:02d}", line)
     _ccnl(lines, catalog, reading)
     for line in lines:
         line_low = _normal(line)
@@ -335,7 +428,10 @@ def read_payslip(text: str, catalog: list[dict[str, str]]) -> dict[str, Any]:
         "sources": reading.sources,
         "elements": reading.elements,
         "discarded": reading.discarded,
-        "missing": [name for name in required if name not in reading.fields],
+        "missing": [
+            *(name for name in required if name not in reading.fields),
+            *(name for name in reading.unsure if name not in required),
+        ],
     }
 
 

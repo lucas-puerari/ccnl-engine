@@ -5,6 +5,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.amount.policies import in_engine_context
 from ccnl_engine.comparison.totals.items import ProviderItem, unreconciled_items
 from ccnl_engine.comparison.totals.models import (
     TOTALS,
@@ -26,6 +27,7 @@ _CENT = Decimal("0.01")
 _FEATURE = "compare_totals"
 
 
+@in_engine_context
 def compare_totals(
     result: PeriodResult,
     expected: Mapping[str, Decimal],

@@ -33,7 +33,10 @@ def stored_closing_state(result: PeriodResult | PaymentsResult) -> StoredState:
     The producer is this engine and the knowledge repository the result
     read (``result.bundle_version``): with an injected repository, its
     version, not the one of the installed bundle.  A year result stores the
-    state its last run closes with.
+    state its last run closes with; a year result that ran no payment (the
+    plan was repeated on the state its last payment closed with) produced
+    no state, and keeps the :class:`StoredState` it was opened from, with
+    its producer.
 
     Args:
         result: A result of :class:`~ccnl_engine.PayrollEngine`.
@@ -43,9 +46,10 @@ def stored_closing_state(result: PeriodResult | PaymentsResult) -> StoredState:
         :func:`~ccnl_engine.balance.persistence.serializers.stored_state_to_json`.
 
     Raises:
-        InvalidInputError: When ``result`` is not a result, or names no
+        InvalidInputError: When ``result`` is not a result, names no
             knowledge repository (it was not computed by
-            :class:`~ccnl_engine.PayrollEngine`).
+            :class:`~ccnl_engine.PayrollEngine`), or is a year result that
+            ran no payment.
     """
     require_instance(result, (PeriodResult, PaymentsResult), "result", feature=_FEATURE)
     if result.bundle_version is None:
@@ -54,6 +58,12 @@ def stored_closing_state(result: PeriodResult | PaymentsResult) -> StoredState:
             "of a result computed by PayrollEngine"
         )
         raise InvalidInputError(msg, field="result.bundle_version", feature=_FEATURE)
+    if isinstance(result, PaymentsResult) and not result.period_results:
+        msg = (
+            "the result ran no payment, so it produced no state: keep the "
+            "stored state the plan was opened from, with its producer"
+        )
+        raise InvalidInputError(msg, field="result.period_results", feature=_FEATURE)
     producer = StateProducer(StateOrigin.ENGINE, engine_version, result.bundle_version)
     return StoredState(result.closing_state, producer, ())
 
