@@ -13,11 +13,13 @@ from dataclasses import replace
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from datetime import date
+
     from ccnl_engine.compensation.models import Level
     from ccnl_engine.employment.context.models import TemporalContext
     from ccnl_engine.employment.period.inputs import EmploymentPeriod
 
-__all__ = ["from_the_hire_day"]
+__all__ = ["from_the_hire_day", "reading_day"]
 
 
 def from_the_hire_day(
@@ -31,13 +33,27 @@ def from_the_hire_day(
         the month and has one on the hire day; ``tctx`` otherwise, so a month
         without any table keeps its missing-rule error.
     """
-    first = tctx.competence
+    day = reading_day(tctx.competence, level, period)
+    return tctx if day == tctx.competence else replace(tctx, competence=day)
+
+
+def reading_day(first: date, level: Level, period: EmploymentPeriod | None) -> date:
+    """Return the day the run of the month of ``first`` reads the tables at.
+
+    The year plans check the tables of each run on this same day before
+    computing it.
+
+    Returns:
+        The hire day when the employment starts inside the month, the level
+        has no minimo on ``first`` and has one on the hire day; ``first``
+        otherwise.
+    """
     if period is None or not first < period.started_on:
-        return tctx
+        return first
     hired = period.started_on
     if (hired.year, hired.month) != (first.year, first.month):
-        return tctx
+        return first
     salary = level.base_salary
     if salary.period_at(first) is not None or salary.period_at(hired) is None:
-        return tctx
-    return replace(tctx, competence=hired)
+        return first
+    return hired

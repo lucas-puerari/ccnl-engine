@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from ccnl_engine import PayrollEngine
+from ccnl_engine import CompetenceYearPlan, PayrollEngine, TaxYearPlan
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.inputs import (
     InpsBaseYtd,
@@ -34,6 +34,9 @@ from tests.knowledge.ccnl_engine.period.builders import competence_year, regular
 
 if TYPE_CHECKING:
     from collections.abc import Callable
+
+    from ccnl_engine.inputs import PeriodState
+    from ccnl_engine.year.results import PaymentsResult
 
 _PRODUCING = "ccnl_engine.interchange.state.services.engine_version"
 _READING = "ccnl_engine.balance.persistence.serializers.engine_version"
@@ -199,3 +202,69 @@ def test_a_value_of_another_type_is_not_stored(
     with pytest.raises(InvalidInputError, match="must be") as exc:
         store(object())
     assert exc.value.field == field
+
+
+def _tax_year(plan: CompetenceYearPlan, state: PeriodState | None) -> TaxYearPlan:
+    return TaxYearPlan(2026, (plan,), opening_state=state)
+
+
+@pytest.mark.parametrize("api", ["competence", "tax"])
+def test_a_repeat_with_no_payment_keeps_the_stored_producer(api: str) -> None:
+    """A plan run again on its own closing state under B ran nothing.
+
+    B never becomes the producer of the state A computed.
+    """
+    plan = competence_year()
+    first: PaymentsResult
+    again: PaymentsResult
+    if api == "competence":
+        first = _engine(_REPO_A).calculate_competence_year(plan)
+        again = _engine(_REPO_B).calculate_competence_year(
+            replace(plan, opening_state=first.closing_state)
+        )
+    else:
+        first = _engine(_REPO_A).calculate_tax_year(_tax_year(plan, None))
+        again = _engine(_REPO_B).calculate_tax_year(
+            _tax_year(plan, first.closing_state)
+        )
+
+    assert again.period_results == ()
+    assert again.closing_state == first.closing_state
+    assert stored_closing_state(first).producer.bundle_version == _REPO_A
+    with pytest.raises(InvalidInputError, match="ran no payment") as exc:
+        stored_closing_state(again)
+    assert exc.value.field == "result.period_results"
+
+
+def test_a_resume_with_a_new_payment_stores_a_new_state() -> None:
+    """Resumed after May under repository B: the runs it pays name B."""
+    plan = competence_year()
+    first = _engine(_REPO_A).calculate_competence_year(plan)
+    may = first.period_results[4].closing_state
+    resumed = _engine(_REPO_B).calculate_competence_year(
+        replace(plan, opening_state=may)
+    )
+
+    assert resumed.period_results
+    assert stored_closing_state(resumed).producer.bundle_version == _REPO_B
+    assert resumed.closing_state == first.closing_state
+
+
+def test_a_year_opened_on_imported_balances_stores_its_own_state() -> None:
+    """Balances of another provider, then a year of payments under B."""
+    imported = PayrollEngine.import_opening_balances(
+        OpeningBalances(
+            tax_year=2026,
+            inps_bases=(InpsBaseYtd(2026, Decimal(0), Decimal(0)),),
+            surtax_obligations=(),
+            recoveries=(),
+        )
+    )
+    year = _engine(_REPO_B).calculate_competence_year(
+        replace(competence_year(), opening_state=imported)
+    )
+
+    assert year.period_results
+    assert stored_closing_state(year).producer == StateProducer(
+        StateOrigin.ENGINE, stored_closing_state(year).producer.engine_version, _REPO_B
+    )
