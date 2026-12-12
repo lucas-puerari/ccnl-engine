@@ -203,7 +203,11 @@ def test_an_invalid_scenario_returns_an_error(
     demo_app: types.ModuleType, params: dict[str, object]
 ) -> None:
     """compute_salary never raises across the Pyodide boundary."""
-    assert "error" in json.loads(demo_app.compute_salary(json.dumps(params)))
+    result = json.loads(demo_app.compute_salary(json.dumps(params)))
+    if params["contract"] == "freelance":
+        assert result == {"error_code": "unsupported_contract"}
+    else:
+        assert "error" in result
 
 
 def test_apprentice_tracks_of_a_level(demo_app: types.ModuleType) -> None:

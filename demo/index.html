@@ -247,12 +247,17 @@
         </div>
         <p class="kpi-explain" id="kpi-explain"></p>
 
-        <!-- 4. Reliability -->
-        <div class="reliability" id="reliability">
-          <div class="reliability-head" id="reliability-head"></div>
-          <p class="reliability-text" id="reliability-text"></p>
-          <ul class="reliability-list" id="reliability-omissions"></ul>
-        </div>
+        <section class="trust" id="trust" aria-labelledby="trust-title">
+          <h3 id="trust-title" data-i18n="trust.title">Can I use this estimate?</h3>
+          <p id="trust-payability"></p>
+          <details id="trust-blockers" hidden>
+            <summary data-i18n="trust.blockers">Show blockers</summary>
+            <ul id="trust-blocker-list"></ul>
+          </details>
+          <p id="trust-readiness"></p>
+          <p id="trust-comparisons"></p>
+          <a href="https://lucas-puerari.github.io/ccnl-engine/docs/trust/" target="_blank" rel="noopener" data-i18n="trust.details">How trust is assessed</a>
+        </section>
       </div>
 
       <div class="result-sections">
@@ -276,52 +281,12 @@
           <div class="trace-body" id="trace-body"></div>
         </details>
 
-        <details class="collapsible-section" id="checks-section">
-          <summary><span class="card-title" data-i18n="checks.title">Confronti indipendenti</span></summary>
-          <div class="sources-body">
-            <p class="section-note" data-i18n="checks.note">Totali confrontati con un programma paghe indipendente sugli stessi dati di prova. Un confronto vale solo per lo scenario documentato.</p>
-            <table class="breakdown-table tech-table" id="checks-table" hidden>
-              <thead><tr>
-                <th data-i18n="checks.col.scenario">Scenario</th>
-                <th data-i18n="checks.col.matched">Verificati</th>
-                <th data-i18n="checks.col.explained">Differenza spiegata</th>
-                <th data-i18n="checks.col.not_compared">Non confrontati</th>
-              </tr></thead>
-              <tbody id="checks-rows"></tbody>
-            </table>
-            <ul class="reliability-list" id="checks-summary"></ul>
-          </div>
-        </details>
-
         <details class="collapsible-section" id="sources-section">
           <summary><span class="card-title" data-i18n="sources.title">Fonti</span></summary>
           <div class="sources-body">
             <div>
-              <div class="sources-sub-title" data-i18n="sources.rulesets">Set di regole usati</div>
-              <div class="ruleset-chips" id="ruleset-chips"></div>
-            </div>
-            <div>
               <div class="sources-sub-title" data-i18n="sources.documents">Documenti citati dal CCNL</div>
               <div class="source-list" id="source-list"></div>
-            </div>
-          </div>
-        </details>
-
-        <details class="collapsible-section" id="scope-section">
-          <summary><span class="card-title" data-i18n="scope.title">Affidabilità: dettagli tecnici</span></summary>
-          <div class="scope-body">
-            <p class="section-note" data-i18n="scope.note">Ogni blocker ha un codice stabile, la funzionalità che riguarda e un dettaglio. Un risultato è pagabile solo senza blocker.</p>
-            <table class="breakdown-table tech-table">
-              <thead><tr>
-                <th data-i18n="scope.col.code">Codice</th>
-                <th data-i18n="scope.col.feature">Funzionalità</th>
-                <th data-i18n="scope.col.detail">Dettaglio</th>
-              </tr></thead>
-              <tbody id="blocker-rows"></tbody>
-            </table>
-            <div id="issues-area" hidden>
-              <div class="sources-sub-title" data-i18n="scope.issues">Segnalazioni del calcolo</div>
-              <ul class="reliability-list" id="issue-list"></ul>
             </div>
           </div>
         </details>
@@ -358,41 +323,6 @@
       </div>
     </div>
 
-    <!-- Comparison: secondary -->
-    <section class="app-card app-card-pad" id="example-compare">
-      <h2 data-i18n="case.title">Compare an example payslip</h2>
-      <p data-i18n="case.explain">Same serialized inputs as the quickstart. Values are illustrative provider values derived from engine output, not independent provider evidence.</p>
-      <p><a href="./case/request.json" download data-i18n="case.request">Download request.json</a> · <a href="./case/provider.json" download data-i18n="case.provider">Download provider.json</a></p>
-      <button class="btn btn-sm btn-primary" id="case-run" data-i18n="case.run">Compare example</button>
-      <button class="btn btn-sm" id="case-missing" data-i18n="case.missing">Remove current-year declaration</button>
-      <div id="case-output" role="status" aria-live="polite"></div>
-    </section>
-    <details class="app-card app-card-pad app-details" id="compare">
-      <summary data-i18n="compare.title">Confronta con un altro contratto</summary>
-      <div class="form-grid" style="margin-top:12px">
-        <div>
-          <label for="cmp-ccnl" data-i18n="compare.ccnl">CCNL</label>
-          <div class="combobox-wrap" id="combo-cmp-ccnl-wrap">
-            <select id="cmp-ccnl" hidden><option value=""></option></select>
-          </div>
-        </div>
-        <div>
-          <label for="cmp-level" data-i18n="compare.level">Livello</label>
-          <select id="cmp-level" class="select select-bordered select-sm" disabled></select>
-        </div>
-      </div>
-      <button class="btn btn-sm btn-primary" id="btn-cmp-run" style="margin-top:10px" data-i18n="compare.run">Confronta</button>
-      <div id="compare-error" class="alert alert-error" hidden></div>
-      <div id="compare-kpis" hidden>
-        <div class="compare-kpis-label" data-i18n="compare.delta">rispetto allo scenario</div>
-        <div class="compare-kpis-label" id="cmp-readiness"></div>
-        <div class="kpi-row">
-          <div class="kpi-tile"><div class="kpi-label" data-i18n="kpi.gross">Lordo mensile</div><div class="kpi-value" id="cmp-gross">—</div><div class="kpi-delta" id="cmp-gross-delta"></div></div>
-          <div class="kpi-tile kpi-net"><div class="kpi-label" data-i18n="kpi.net">Netto medio stimato</div><div class="kpi-value" id="cmp-net">—</div><div class="kpi-delta" id="cmp-net-delta"></div></div>
-          <div class="kpi-tile"><div class="kpi-label" data-i18n="kpi.cost">Costo azienda annuo</div><div class="kpi-value is-cost" id="cmp-cost">—</div><div class="kpi-delta" id="cmp-cost-delta"></div></div>
-        </div>
-      </div>
-    </details>
   </section>
 
 </main>

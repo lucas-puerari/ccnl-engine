@@ -114,6 +114,31 @@ def test_snippet_prints_the_figures_of_the_demo(
     assert lines["Payable"] == str(shown["payability"] == "payable")
 
 
+@pytest.mark.parametrize("params", _SCENARIOS[3:5])
+def test_shared_plan_reproduces_three_totals(
+    demo_app: types.ModuleType, params: dict[str, object]
+) -> None:
+    """The two CCNL-specific inputs survive the shared plan and snippet."""
+    encoded = json.dumps(params)
+    code = json.loads(demo_app.scenario_snippet(encoded))["code"]
+    result = json.loads(demo_app.compute_salary(encoded))
+    output = io.StringIO()
+    with contextlib.redirect_stdout(output):
+        exec(compile(code, "<snippet>", "exec"), {})
+    totals = dict(line.split(": ") for line in output.getvalue().splitlines())
+    assert float(totals["Gross"]) == pytest.approx(result["annual_gross"])
+    assert float(totals["Net"]) == pytest.approx(result["annual_net"])
+    assert float(totals["Employer cost"]) == pytest.approx(
+        result["annual_employer_cost"]
+    )
+    if params.get("subsector"):
+        assert 'subsector="panificazione_industriale"' in code
+    else:
+        assert "WorkerCategory.IMPIEGATO" in code
+        assert 'regione="IT-88"' in code
+        assert 'comune_belfiore="A192"' in code
+
+
 def test_snippet_imports_the_public_api_only(demo_app: types.ModuleType) -> None:
     """The snippet is code a caller copies: no internal module."""
     code = json.loads(demo_app.scenario_snippet(json.dumps(_SCENARIOS[-1])))["code"]

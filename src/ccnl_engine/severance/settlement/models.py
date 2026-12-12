@@ -10,6 +10,7 @@ from ccnl_engine.provenance.ruleset.models import RulesetIdentity
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = [
+    "TfrCessationDeduction",
     "TfrReferenceIncome",
     "TfrSeparateTaxation",
     "TfrServicePeriod",
@@ -71,6 +72,36 @@ class TfrFixedTermDeduction(BaseModel):
     provenance: RuleProvenance | None = None
 
 
+class TfrCessationDeduction(BaseModel):
+    """The deduction of the tax on a TFR paid at a cessation (D.M. 20 March 2008).
+
+    L. 244/2007 art. 2 c. 514, implemented by D.M. 20 March 2008 art. 1:
+    the tax is reduced by ``full`` up to a reference income of ``lower``;
+    ``floor`` plus ``span`` times the share of (``middle`` - income) over
+    (``middle`` - ``lower``) up to ``middle``; ``floor`` times the share of
+    (``upper`` - income) over (``upper`` - ``middle``) up to ``upper``;
+    nothing above.  The shares are taken to four decimals (c. 2).
+
+    Attributes:
+        full: Deduction up to ``lower`` (70 EUR).
+        floor: Deduction at ``middle`` (50 EUR).
+        span: What the deduction adds from ``middle`` down to ``lower``.
+        lower: Reference income of the full deduction.
+        middle: Reference income of the floor.
+        upper: Reference income above which nothing is due.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    full: Decimal = Field(gt=Decimal(0))
+    floor: Decimal = Field(gt=Decimal(0))
+    span: Decimal = Field(gt=Decimal(0))
+    lower: Decimal = Field(gt=Decimal(0))
+    middle: Decimal = Field(gt=Decimal(0))
+    upper: Decimal = Field(gt=Decimal(0))
+    provenance: RuleProvenance | None = None
+
+
 class TfrSettlementRules(BaseModel):
     """Separate taxation of the TFR of the employments ending in one year.
 
@@ -81,6 +112,8 @@ class TfrSettlementRules(BaseModel):
         reference_income: Multiplier of the reference income.
         service_period: Counting of the months of service.
         fixed_term_deduction: Deduction of a fixed term of up to two years.
+        cessation_deduction: Deduction of D.M. 20 March 2008, ``None`` in a
+            year it is not in force.
         ruleset: Identity of the data file.
     """
 
@@ -91,4 +124,5 @@ class TfrSettlementRules(BaseModel):
     reference_income: TfrReferenceIncome
     service_period: TfrServicePeriod
     fixed_term_deduction: TfrFixedTermDeduction
+    cessation_deduction: TfrCessationDeduction | None = None
     ruleset: RulesetIdentity | None = None

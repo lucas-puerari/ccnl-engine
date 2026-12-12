@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import calendar
 from datetime import date
-from decimal import Decimal
+from decimal import ROUND_DOWN, Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.decision.models import (
@@ -136,14 +136,16 @@ def separate_tax(
     brackets = ctx.contract.year_rules.irpef_brackets
     reference, rate = average_rate(base, months, brackets, rules)
     deduction = fixed_term_deduction(ctx, rules, months)
+    cessation = cessation_deduction(rules, reference)
     inputs["reference_income"] = money(reference)
     inputs["average_rate"] = rate
     inputs["brackets_year"] = str(ctx.contract.year_rules.year)
     inputs["fixed_term_deduction"] = deduction
+    inputs["cessation_deduction"] = cessation
     if advanced or withheld:
         inputs["advances_taxable"] = advanced
         inputs["advances_tax"] = withheld
-    whole = max(_ZERO, money(max(base, _ZERO) * rate) - deduction)
+    whole = max(_ZERO, money(max(base, _ZERO) * rate) - deduction - cessation)
     return _ADVANCES_OVERWITHHELD if whole < withheld else whole - withheld
 
 
@@ -167,6 +169,38 @@ def fixed_term_deduction(
     if weekly is not None and full is not None and weekly.value < full.value:
         share = Decimal(weekly.value) / Decimal(full.value)
     return money(deduction.per_year * months / _MONTHS * share)
+
+
+def cessation_deduction(rules: TfrSettlementRules, reference: Decimal) -> Decimal:
+    """Return the deduction of D.M. 20 March 2008 on the tax of the TFR.
+
+    Returns:
+        The deduction of :class:`~ccnl_engine.severance.settlement.models.\
+TfrCessationDeduction` at the reference income, to the cent; zero
+        without the rule of the year or a reference income.
+    """
+    rule = rules.cessation_deduction
+    if rule is None or reference <= _ZERO:
+        return _ZERO
+    if reference <= rule.lower:
+        return money(rule.full)
+    if reference <= rule.middle:
+        share = _trunc4((rule.middle - reference) / (rule.middle - rule.lower))
+        return money(rule.floor + rule.span * share)
+    if reference <= rule.upper:
+        return money(
+            rule.floor * _trunc4((rule.upper - reference) / (rule.upper - rule.middle))
+        )
+    return _ZERO
+
+
+def _trunc4(ratio: Decimal) -> Decimal:
+    """Return a positive share taken to four decimals (D.M. 20 March 2008 c. 2).
+
+    Returns:
+        ``ratio`` truncated toward zero to four decimal places.
+    """
+    return ratio.quantize(Decimal("0.0001"), rounding=ROUND_DOWN)
 
 
 def average_rate(
