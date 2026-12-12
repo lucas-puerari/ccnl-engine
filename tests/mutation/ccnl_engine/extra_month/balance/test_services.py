@@ -12,12 +12,20 @@ from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine import PayrollEngine, PayrollRun
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.contribution.base.models import InpsBaseYtd
 from ccnl_engine.extra_month.balance.models import ExtraMonthWindow
 from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
-from ccnl_engine.inputs import EmploymentPeriod, OpeningBalances
+from ccnl_engine.inputs import (
+    EmploymentPeriod,
+    OpeningBalances,
+    stored_closing_state,
+    stored_state_from_json,
+    stored_state_to_json,
+)
 from ccnl_engine.run.models import PayrollRunId, RunKind
 from tests.knowledge.ccnl_engine.builders_configuration import commercio_l4, period
 
@@ -158,3 +166,90 @@ def test_a_window_without_weight_stays_without() -> None:
 
     assert {w.weighted for w in april.accrual.extra_month_windows} == {None}
     assert {w.weighted for w in _chain(4).accrual.extra_month_windows} == {Decimal(4)}
+
+
+@pytest.mark.parametrize(
+    ("imported", "april", "paid"),
+    [
+        (Decimal(1), Decimal(2), Decimal("445.95")),
+        (Decimal(2), Decimal(3), Decimal("594.58")),
+        (Decimal(3), Decimal(4), Decimal("743.23")),
+    ],
+)
+def test_an_imported_window_adds_only_the_months_after_it(
+    imported: Decimal, april: Decimal, paid: Decimal
+) -> None:
+    """1, 2 or 3 ratei imported at 31 March, one already paid.
+
+    April adds one rateo to the imported ones, and the fourteenth of 1 July
+    pays them plus May and June less the one paid: 3, 4 or 5 ratei of
+    148.65.  The state stored after April and read back pays the same.
+    """
+    window = ExtraMonthWindow(
+        kind=_14,
+        payment_year=2026,
+        through=date(2026, 3, 31),
+        matured=imported,
+        liquidated=Decimal(1),
+    )
+    state = _ENGINE.import_opening_balances(
+        OpeningBalances(
+            tax_year=2026,
+            competence_runs=tuple(
+                PayrollRunId(2026, m, RunKind.REGULAR) for m in (1, 2, 3)
+            ),
+            inps_bases=(InpsBaseYtd(2026, Decimal(6000), Decimal(0)),),
+            recoveries=(),
+            surtax_obligations=(),
+            extra_month_windows=(window,),
+        )
+    )
+    employment = commercio_l4()
+    after = _ENGINE.calculate_period(
+        replace(period(employment, 4), opening_state=state)
+    )
+    (fourteenth,) = (
+        w for w in after.closing_state.accrual.extra_month_windows if w.kind is _14
+    )
+    assert (fourteenth.matured, fourteenth.days_known) == (april, False)
+
+    stored = stored_state_to_json(stored_closing_state(after))
+    state = stored_state_from_json(stored).state
+    for month in (5, 6):
+        state = _ENGINE.calculate_period(
+            replace(period(employment, month), opening_state=state)
+        ).closing_state
+    july = _ENGINE.calculate_period(
+        replace(
+            period(employment, 6, payment_date=date(2026, 7, 1)),
+            run=PayrollRun.fourteenth(2026, 6),
+            opening_state=state,
+        )
+    )
+    assert july.period_gross == paid
+
+
+def test_a_run_inside_the_imported_months_adds_nothing() -> None:
+    """A March run on ratei imported to 31 March keeps their count."""
+    window = ExtraMonthWindow(
+        kind=_14,
+        payment_year=2026,
+        through=date(2026, 3, 31),
+        matured=Decimal(2),
+        liquidated=Decimal(0),
+    )
+    state = _ENGINE.import_opening_balances(
+        OpeningBalances(
+            tax_year=2026,
+            inps_bases=(InpsBaseYtd(2026, Decimal(0), Decimal(0)),),
+            recoveries=(),
+            surtax_obligations=(),
+            extra_month_windows=(window,),
+        )
+    )
+    march = _ENGINE.calculate_period(
+        replace(period(commercio_l4(), 3), opening_state=state)
+    ).closing_state
+
+    (kept,) = (w for w in march.accrual.extra_month_windows if w.kind is _14)
+    assert (kept.matured, kept.days_known) == (Decimal(2), False)

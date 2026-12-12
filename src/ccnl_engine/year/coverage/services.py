@@ -8,6 +8,7 @@ from ccnl_engine.agreement.validity.rules import rule_scope
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.compensation.change.rules import month_change
 from ccnl_engine.errors import MissingRuleError, UnknownLevelError
+from ccnl_engine.period.context.agreement.hire_day import reading_day
 from ccnl_engine.year.competence.run.services import run_request
 from ccnl_engine.year.coverage.models import UncoveredRun
 
@@ -15,6 +16,7 @@ if TYPE_CHECKING:
     from datetime import date
 
     from ccnl_engine.agreement.facade import CCNL
+    from ccnl_engine.employment.period.inputs import EmploymentPeriod
     from ccnl_engine.year.payment.services import PlannedPayment
 
 __all__ = ["split_covered"]
@@ -65,7 +67,7 @@ def split_covered(
                     ccnl,
                     code,
                     request.seniority is not None,
-                    planned.payment.competence,
+                    (planned.payment.competence, request.employment_period),
                 )
         except MissingRuleError as error:
             uncovered.append(UncoveredRun.of(planned.payment, error))
@@ -76,8 +78,17 @@ def split_covered(
     return tuple(covered), tuple(uncovered)
 
 
-def _check_level(ccnl: CCNL, code: str, seniority_stated: bool, day: date) -> None:
+def _check_level(
+    ccnl: CCNL,
+    code: str,
+    seniority_stated: bool,
+    month: tuple[date, EmploymentPeriod | None],
+) -> None:
     """Check the same level and seniority series used by the payslip.
+
+    The series are read on the day the run reads them: the first of the
+    month, or the hire day of a level whose table starts inside it
+    (:func:`~ccnl_engine.period.context.agreement.hire_day.reading_day`).
 
     Raises:
         UnknownLevelError: When the level is absent.
@@ -86,6 +97,8 @@ def _check_level(ccnl: CCNL, code: str, seniority_stated: bool, day: date) -> No
         level = ccnl.level_by_code(code)
     except ValueError:
         raise UnknownLevelError(code, ccnl.meta.ccnl_id) from None
+    first, period = month
+    day = reading_day(first, level, period)
     series = [(_FEATURE, level.base_salary)]
     seniority = ccnl.parameters.seniority_increments.amount_by_level.get(code)
     if seniority_stated and seniority is not None:
