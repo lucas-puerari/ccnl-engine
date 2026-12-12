@@ -14,6 +14,7 @@ from ccnl_engine.ledger.models import AccountKind, PostingIntent
 from ccnl_engine.pay_item.facade import StandbyEarning
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.pay_item.services import _ZERO, _require_resolution
+from ccnl_engine.types import present
 from ccnl_engine.working_time.standby.inputs import StandbyKind
 
 if TYPE_CHECKING:
@@ -85,9 +86,9 @@ def _turn_pay(
                 "state a permitted on-call turn; report interventions separately"
             ),
         )
-    assert rules.turn_rate is not None
+    turn_rate = present(rules.turn_rate)
     with rule_scope(ruleset=ruleset, feature=_FEATURE):
-        complete_rate = rules.turn_rate.value_at(event.event_date)
+        complete_rate = turn_rate.value_at(event.event_date)
     rate = complete_rate / duration
     multiplier = 1 + rules.short_turn_premium if event.quantity < duration else 1
     return rate, money(rate * event.quantity * multiplier)
@@ -159,13 +160,12 @@ def _band_pay(
         The rate of the kind (per hour over the divisor), the standby pay
         and the fee of each call.
     """
-    assert rules.call_fee is not None
+    call_fee = present(rules.call_fee)
     with rule_scope(ruleset=ruleset, feature=_FEATURE):
         rate = _series(band.rates, event.kind).value_at(event.event_date)
-        fee = rules.call_fee.value_at(event.event_date)
+        fee = call_fee.value_at(event.event_date)
     if event.kind is StandbyKind.HOURS:
-        assert rules.hourly_divisor is not None
-        rate /= rules.hourly_divisor
+        rate /= present(rules.hourly_divisor)
     return rate, money(rate * event.quantity), fee
 
 
@@ -178,7 +178,7 @@ def _handle_standby(event: StandbyEvent, ctx: _EventHandlerCtx) -> EventEffect:
     """
     terms = ctx.standby
     rules, band = _rules_of(event, terms)
-    assert terms is not None
+    terms = present(terms)
     if event.kind is StandbyKind.NIGHT:
         rate, standby = _night_pay(event, rules, terms.ruleset)
         fee = _ZERO
