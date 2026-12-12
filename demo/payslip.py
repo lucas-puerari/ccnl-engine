@@ -291,7 +291,8 @@ def read_payslip(text: str, catalog: list[dict[str, str]]) -> dict[str, Any]:
     low = _normal(text)
     competence = _competence(text)
     if competence is not None:
-        reading.found("competence", f"{competence[0]}-{competence[1]:02d}", text[:80])
+        line = next((ln for ln in lines if _competence(ln) == competence), "")
+        reading.found("competence", f"{competence[0]}-{competence[1]:02d}", line)
     _ccnl(lines, catalog, reading)
     for line in lines:
         line_low = _normal(line)
