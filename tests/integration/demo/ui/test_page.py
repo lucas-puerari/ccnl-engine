@@ -235,6 +235,23 @@ def test_trust_panel_shows_blockers_and_external_coverage() -> None:
         assert "{notCompared}" in strings["trust.compared"]
 
 
+def test_unsupported_contract_uses_localized_error(demo_app: types.ModuleType) -> None:
+    """The engine returns a stable code, not untranslated Python copy."""
+    result = json.loads(
+        demo_app.compute_salary(
+            json.dumps({
+                "ccnl": "metalmeccanico-federmeccanica",
+                "level": "C1",
+                "contract": "unknown",
+            })
+        )
+    )
+    assert result == {"error_code": "unsupported_contract"}
+    assert "error.${r.error_code}" in _JS
+    for strings in _LANGS.values():
+        assert "{contract}" in strings["error.unsupported_contract"]
+
+
 def test_the_page_names_both_versions_and_a_per_deploy_wheel() -> None:
     """The scenario shows engine and data versions; a deploy never reuses a wheel."""
     assert "r.engine_version" in _JS

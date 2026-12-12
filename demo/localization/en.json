@@ -191,5 +191,6 @@
   "trust.total.tax": "taxes",
   "trust.total.net": "net",
   "trust.total.tfr": "TFR",
-  "trust.total.employer_cost": "employer cost"
+  "trust.total.employer_cost": "employer cost",
+  "error.unsupported_contract": "Unsupported contract type: {contract}."
 }

@@ -419,6 +419,7 @@ function compute(example) {
   if (invalid) return;
 
   const r = doCompute(params);
+  if (r.error_code) { showError(t(`error.${r.error_code}`, { contract: params.contract })); return; }
   if (r.error) { showError(t("results.error", { msg: r.error })); return; }
   _lastResult = r;
   _lastParams = params;

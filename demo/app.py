@@ -303,8 +303,8 @@ def _contract(params: dict[str, Any]) -> Permanent | FixedTerm | Apprentice:
             months_elapsed=int(params.get("apprentice_months") or 0),
             track=str(params.get("track") or "") or None,
         )
-    msg = f"Tipo di contratto non supportato: {kind!r}"
-    raise ValueError(msg)
+    code = "unsupported_contract"
+    raise ValueError(code)
 
 
 def _hours(params: dict[str, Any]) -> tuple[WeeklyHours | None, WeeklyHours | None]:
@@ -531,6 +531,10 @@ def compute_salary(params_json: str) -> str:
         if len(months) < 12:
             return json.dumps(_level_out_of_force(str(params["level"]), months))
         year = _ENGINE.calculate_competence_year(_scenario_plan(params))
+    except ValueError as exc:
+        if str(exc) == "unsupported_contract":
+            return json.dumps({"error_code": "unsupported_contract"})
+        return json.dumps({"error": str(exc)})
     except Exception as exc:  # noqa: BLE001
         return json.dumps({"error": str(exc)})
     return json.dumps(_payload(params, ccnl_id, get_ccnl(ccnl_id).name, year))

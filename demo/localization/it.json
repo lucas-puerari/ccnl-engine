@@ -191,5 +191,6 @@
   "trust.total.tax": "imposte",
   "trust.total.net": "netto",
   "trust.total.tfr": "TFR",
-  "trust.total.employer_cost": "costo aziendale"
+  "trust.total.employer_cost": "costo aziendale",
+  "error.unsupported_contract": "Tipo di contratto non supportato: {contract}."
 }
