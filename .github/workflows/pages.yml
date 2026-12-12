@@ -50,6 +50,14 @@ jobs:
           cp demo/style.css    docs/_build/demo/style.css
           cp demo/validation.json docs/_build/demo/validation.json
           sed -e "s/WHEEL_VERSION/${WHEEL_VERSION}/g" -e "s/WHEEL_BUILD/${WHEEL_BUILD}/g" demo/ui.js > docs/_build/demo/ui.js
+          sed -e "s/WHEEL_BUILD/${WHEEL_BUILD}/g" demo/payslip.js > docs/_build/demo/payslip.js
+          cp demo/payslip.py   docs/_build/demo/payslip.py
+          # pdf.js reads a payslip in the browser: served from the demo, pinned.
+          npm install --no-save --prefix demo/release pdfjs-dist@4.10.38
+          mkdir -p docs/_build/demo/vendor/pdfjs
+          cp demo/release/node_modules/pdfjs-dist/build/pdf.min.mjs \
+             demo/release/node_modules/pdfjs-dist/build/pdf.worker.min.mjs \
+             docs/_build/demo/vendor/pdfjs/
           cp demo/release/packages/*.whl "docs/_build/demo/wheels/${WHEEL_BUILD}/"
           cp demo/localization/*.json  docs/_build/demo/i18n/
           cp docs/_build/demo/index.html docs/_build/index.html  # root redirect placeholder replaced below

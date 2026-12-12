@@ -746,6 +746,7 @@ async function main() {
     populate("sel-comune", comuni, c => `${c.name} (${c.code})`);
     _provinces = py("list_provinces");
     wireForm();
+    wirePayslip();
     renderExamples();
     await loadChecks();
     document.getElementById("btn-hero").disabled = false;
