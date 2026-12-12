@@ -9,18 +9,31 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import date
+from decimal import Decimal
+from typing import Literal
 
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.sickness.base.inputs import InpsSicknessBase
-from ccnl_engine.validators import require_date, require_instance
+from ccnl_engine.validators import (
+    require_bool,
+    require_date,
+    require_decimal,
+    require_instance,
+)
 
-__all__ = ["MaternityLeaveEvent", "PaternityLeaveEvent", "WorkInjuryEvent"]
+__all__ = [
+    "MaternityLeaveEvent",
+    "MaternityVariablePay",
+    "PaternityLeaveEvent",
+    "WorkInjuryEvent",
+]
 
 _MATERNITY = "maternity_leave"
 _INJURY = "workplace_injury"
 _PATERNITY = "paternity_leave"
 #: Most working days of a paternity leave: those of a multiple birth.
-_MAX_PATERNITY_DAYS = 20
+#: Twenty statutory days of a multiple birth and the days a CCNL adds.
+_MAX_PATERNITY_DAYS = 25
 
 
 def _clip(
@@ -35,6 +48,39 @@ def _clip(
     return None if end < start else (start, end)
 
 
+type MaternityVariableKind = Literal[
+    "unit_productivity", "individual_or_group_targets", "work_performed"
+]
+_VARIABLE_KINDS = frozenset((
+    "unit_productivity",
+    "individual_or_group_targets",
+    "work_performed",
+))
+
+
+@dataclass(frozen=True, slots=True)
+class MaternityVariablePay:
+    """Normally earned monthly variable pay, classified by its source."""
+
+    kind: MaternityVariableKind
+    monthly_amount: Decimal
+
+    def __post_init__(self) -> None:  # noqa: D105
+        if self.kind not in _VARIABLE_KINDS:
+            msg = "unknown maternity variable pay kind"
+            raise InvalidInputError(
+                msg,
+                field="MaternityVariablePay.kind",
+                feature=_MATERNITY,
+            )
+        require_decimal(
+            self.monthly_amount,
+            "MaternityVariablePay.monthly_amount",
+            feature=_MATERNITY,
+            minimum=Decimal(0),
+        )
+
+
 @dataclass(frozen=True, slots=True)
 class MaternityLeaveEvent:
     """A compulsory maternity leave (congedo di maternità).
@@ -46,6 +92,8 @@ class MaternityLeaveEvent:
             indemnity is computed on (art. 23 D.Lgs. 151/2001: the pay of
             that month and the daily rateo of the 13th and of the other
             payments, over 30); ``None`` when not stated.
+        variable_pay: Normally earned monthly amounts by kind, used only in
+            the CCNL integration target, never in the INPS base.
 
     Raises:
         InvalidInputError: When a day is not a date, the leave ends before
@@ -55,6 +103,7 @@ class MaternityLeaveEvent:
     started_on: date
     ended_on: date
     maternity_base_pay: InpsSicknessBase | None = None
+    variable_pay: tuple[MaternityVariablePay, ...] = ()
 
     def __post_init__(self) -> None:  # noqa: D105
         for name in ("started_on", "ended_on"):
@@ -68,6 +117,22 @@ class MaternityLeaveEvent:
             feature=_MATERNITY,
             optional=True,
         )
+        if not isinstance(self.variable_pay, tuple) or any(
+            not isinstance(item, MaternityVariablePay) for item in self.variable_pay
+        ):
+            msg = "variable_pay must be a tuple of MaternityVariablePay"
+            raise InvalidInputError(
+                msg,
+                field="MaternityLeaveEvent.variable_pay",
+                feature=_MATERNITY,
+            )
+        if len({item.kind for item in self.variable_pay}) != len(self.variable_pay):
+            msg = "variable_pay kinds must be unique"
+            raise InvalidInputError(
+                msg,
+                field="MaternityLeaveEvent.variable_pay",
+                feature=_MATERNITY,
+            )
         if self.ended_on < self.started_on:
             msg = "MaternityLeaveEvent.ended_on must not precede started_on"
             raise InvalidInputError(
@@ -103,15 +168,18 @@ class PaternityLeaveEvent:
         paternity_base_pay: Pay of the month before the leave, which the
             INPS indemnity is computed on (art. 23, which art. 29 applies);
             ``None`` when not stated.
+        multiple_birth: Whether the leave is for a multiple birth: INPS pays
+            twenty days instead of ten, and the days a CCNL adds follow them.
 
     Raises:
-        InvalidInputError: When ``days`` is empty, holds more than 20 days,
+        InvalidInputError: When ``days`` is empty, holds more than 25 days,
             a day that is not a date, a day twice or out of order, or
             ``paternity_base_pay`` is not an :class:`InpsSicknessBase`.
     """
 
     days: tuple[date, ...]
     paternity_base_pay: InpsSicknessBase | None = None
+    multiple_birth: bool = False
 
     def __post_init__(self) -> None:  # noqa: D105
         field = "PaternityLeaveEvent.days"
@@ -131,6 +199,11 @@ class PaternityLeaveEvent:
             "PaternityLeaveEvent.paternity_base_pay",
             feature=_PATERNITY,
             optional=True,
+        )
+        require_bool(
+            self.multiple_birth,
+            "PaternityLeaveEvent.multiple_birth",
+            feature=_PATERNITY,
         )
 
     @property

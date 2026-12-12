@@ -1831,7 +1831,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "563a646e9a938a1885667534a8ea40937d618fd2cd1bc6a9594afdea45ecb239",
+    "source_hash": "aa2a2fff62fdb6938e6d6261efdc09a8914dc48e55b4ef6966abebe8d3bf8a51",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2682,6 +2682,225 @@
           "review_id": "2026-12-05-ai-bancari-abi-travel"
         }
       }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 5,
+          "days": 0,
+          "up_to_months": 60,
+          "grounds": [
+            "justified_reason"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 6,
+          "days": 0,
+          "up_to_months": 120,
+          "grounds": [
+            "justified_reason"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 7,
+          "days": 0,
+          "up_to_months": 180,
+          "grounds": [
+            "justified_reason"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 8,
+          "days": 0,
+          "grounds": [
+            "justified_reason"
+          ]
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 3,
+          "days": 0,
+          "up_to_months": 60,
+          "grounds": [
+            "justified_reason"
+          ]
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 4,
+          "days": 0,
+          "up_to_months": 120,
+          "grounds": [
+            "justified_reason"
+          ]
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 5,
+          "days": 0,
+          "up_to_months": 180,
+          "grounds": [
+            "justified_reason"
+          ]
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 6,
+          "days": 0,
+          "grounds": [
+            "justified_reason"
+          ]
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2,
+          "days": 0,
+          "up_to_months": 60,
+          "grounds": [
+            "justified_reason"
+          ]
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2,
+          "days": 8,
+          "up_to_months": 120,
+          "indemnity_months": "2.25",
+          "grounds": [
+            "justified_reason"
+          ]
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 3,
+          "days": 0,
+          "up_to_months": 180,
+          "grounds": [
+            "justified_reason"
+          ]
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 4,
+          "days": 0,
+          "grounds": [
+            "justified_reason"
+          ]
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-23-nov-2023_fabi.pdf",
+            "title": "CCNL ABI 23 novembre 2023, testo FABI",
+            "kind": "associazione",
+            "url": "https://www.fabi.it/wp-content/uploads/2025/07/ccnl-23-nov-2023_fabi.pdf",
+            "sha256": "4d92bc5226736682ddb1eedfaf7940df989fdc3cbbd99d0fa6347fd91979a933"
+          },
+          "page": "121, 171-172",
+          "section": "Art. 86 lett. c); art. 87 c. 4; Allegato 6 - Preavviso, punto 3",
+          "quote": "c) per risoluzione del rapporto da parte dell'impresa per giustificato motivo ai sensi dell'art. 3 della legge 15 luglio 1966, n. 604; [...] 4. In caso di risoluzione del rapporto ad iniziativa dell'impresa ai sensi delle lett. a), b) e c) dell'art. 86, spetta alla lavoratrice/lavoratore un preavviso secondo quanto previsto nell'allegato n. 6. [...] 3. In caso di risoluzione del rapporto di lavoro ai sensi della lett. c) dell'art. 86, il preavviso – o in difetto la corrispondente indennità – compete nelle seguenti misure: Quadri direttivi - con anzianità non superiore a 5 anni 5 mensilità - con anzianità da 5 a 10 anni 6 mensilità - con anzianità da 10 a 15 anni 7 mensilità - con anzianità superiore a 15 anni 8 mensilità 3ª area professionale [...] 3 mensilità [...] 4 mensilità [...] 5 mensilità [...] 6 mensilità Area unificata (ex 1ª e 2ª area professionale) - con anzianità non superiore a 5 anni 2 mensilità - con anzianità da 5 a 10 anni 2 ¼ mensilità - con anzianità da 10 a 15 anni 3 mensilità - con anzianità superiore a 15 anni 4 mensilità"
+        },
+        "transformation": "The bands apply to a dismissal for justified reason (art. 86 lett. c), DismissalGround.JUSTIFIED_REASON), by area: quadri direttivi QD1-QD4, 3ª area 3A1-3A4, area unificata 1e2A; 'non superiore a 5 anni' closes the first band at 60 months, then 120 and 180. '2 ¼ mensilità' is 2.25 monthly pays, its notice 2 months and 8 days (7.5 rounded up, for the worker). Not encoded: lett. a) and b), whose notice depends on the worker's supplementary pension treatment (maximum, lower, none), a fact the run does not have; such a dismissal finds no band. A resignation owes no notice under allegato 6.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-11T21:08:12Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-11T21:08:12Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-ai-abi-notice"
+        }
+      }
     }
   },
   "verification": {
@@ -3237,6 +3456,27 @@
         ],
         "findings": [
           "The sickness note called the 48-month counting of art. 66 c. 2 unmodelled (limitation sickness_cumulation_window, resolved); it is sickness_rules.window_alternative, chosen by EmployerProfile.sickness_window_counting."
+        ]
+      },
+      {
+        "id": "2026-12-11-ai-abi-notice",
+        "date": "2026-12-11",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 86-87 and allegato 6, CCNL 23 November 2023, PDF pp. 121, 171-172.",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.fabi.it/wp-content/uploads/2025/07/ccnl-23-nov-2023_fabi.pdf",
+            "sha256": "4d92bc5226736682ddb1eedfaf7940df989fdc3cbbd99d0fa6347fd91979a933"
+          }
+        ],
+        "findings": [
+          "Allegato 6 point 3 gives the notice of a dismissal for justified reason by area and four service bands; points 1-2 depend on the supplementary pension treatment and are left out."
         ]
       }
     ]

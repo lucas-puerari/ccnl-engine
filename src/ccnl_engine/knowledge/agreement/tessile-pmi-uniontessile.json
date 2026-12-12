@@ -373,6 +373,27 @@
           "work_rules.parental_hourly",
           "coverage.notes"
         ]
+      },
+      {
+        "id": "2026-12-11-ai-uniontessile-paternity-day",
+        "date": "2026-12-11",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 58 of the 2025 renewal, PDF p. 7.",
+        "checked": [
+          "work_rules.insured_absence.paternity"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/250331_UNIONTESSILE%20RINNOVO%20CCNL%202024-2027.pdf",
+            "sha256": "da80d84ce2fa95d35415eff5b7c612dd8f0382a15999c47621edd9c5f04c3b5e"
+          }
+        ],
+        "findings": [
+          "Read with pdftotext: one more day of compulsory paternity leave paid by the employer from 1 March 2025."
+        ]
       }
     ]
   },
@@ -8159,7 +8180,7 @@
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/250331_UNIONTESSILE%20RINNOVO%20CCNL%202024-2027.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "3be91805ef7a4e8fa83fc5887546a5e5e5e37ae9ef2e83027c4e5fc7edc20c96"
+    "source_hash": "f61da38b6e1c6c019dfba05dadc67f4b1f4dba3260ec92cf53cf7e6dd60286cc"
   },
   "work_rules": {
     "sunday_holidays": {
@@ -8807,6 +8828,37 @@
             "verified_at": "2026-12-07T16:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness"
+          }
+        }
+      }
+    },
+    "insured_absence": {
+      "paternity": {
+        "employer_days": 1,
+        "effective_from": "2025-03-01",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "uniontessile-rinnovo-2025",
+              "title": "Rinnovo CCNL Uniontessile 2024-2027",
+              "kind": "associazione",
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/250331_UNIONTESSILE%20RINNOVO%20CCNL%202024-2027.pdf",
+              "sha256": "da80d84ce2fa95d35415eff5b7c612dd8f0382a15999c47621edd9c5f04c3b5e"
+            },
+            "page": "7",
+            "section": "Art. 58",
+            "quote": "Il congedo di paternità obbligatorio di cui all'art. 27 bis del D.lgs. n.151/2001, della durata dieci giorni lavorativi, è incrementato, a far data dal 1° marzo 2025 di una giornata retribuita a carico azienda."
+          },
+          "transformation": "INPS pays the statutory days of the leave (ten, twenty for a multiple birth); the day after them is paid by the employer, for the days of leave from 1 March 2025.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-11T20:11:11Z",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-11T20:11:11Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-11-ai-uniontessile-paternity-day"
           }
         }
       }

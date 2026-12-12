@@ -19,12 +19,17 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from ccnl_engine.employment.period.inputs import TerminationCause
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.validators import require_date
 
 if TYPE_CHECKING:
     from datetime import date
 
-__all__ = ["NoticeIndemnityEvent", "employer_owes"]
+__all__ = [
+    "NoticeIndemnityEvent",
+    "employer_owes",
+    "single_notice",
+]
 
 _NOTICE = "termination_notice"
 
@@ -66,3 +71,21 @@ def employer_owes(cause: TerminationCause, just_cause: bool | None) -> bool:
     if cause is TerminationCause.RESIGNATION:
         return just_cause is True
     return cause is TerminationCause.DEATH
+
+
+def single_notice(events: tuple[object, ...]) -> None:
+    """Refuse a run that states the notice of its termination more than once.
+
+    One termination has one notice: two :class:`NoticeIndemnityEvent`, even
+    copies of the same act, would book the indemnity twice.
+
+    Raises:
+        InvalidInputError: When ``events`` holds more than one notice.
+    """
+    notices = [e for e in events if isinstance(e, NoticeIndemnityEvent)]
+    if len(notices) > 1:
+        msg = (
+            f"PeriodFacts.events holds {len(notices)} NoticeIndemnityEvent: a "
+            "termination has one notice, state it once"
+        )
+        raise InvalidInputError(msg, field="PeriodFacts.events", feature=_NOTICE)

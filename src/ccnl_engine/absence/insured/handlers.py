@@ -19,13 +19,14 @@ from typing import TYPE_CHECKING
 from ccnl_engine.absence.insured.base.rules import leave_base
 from ccnl_engine.absence.insured.injury_hourly import with_hourly_injury
 from ccnl_engine.absence.insured.injury_integration import worker_rules
+from ccnl_engine.absence.insured.injury_pay import injury_pay
 from ccnl_engine.absence.insured.inputs import (
     MaternityLeaveEvent,
     PaternityLeaveEvent,
     WorkInjuryEvent,
 )
 from ccnl_engine.absence.insured.posting.services import post_lines
-from ccnl_engine.absence.insured.rules import InsuredPay, injury_pay, maternity_pay
+from ccnl_engine.absence.insured.rules import InsuredPay, maternity_pay
 from ccnl_engine.calendar.holiday.loaders import load_national_holidays
 from ccnl_engine.compensation.hourly.absence.handlers import post_absence
 from ccnl_engine.compensation.hourly.absence.rules import span_days
@@ -196,8 +197,7 @@ def _handle_maternity_leave(
         limitation=MATERNITY_BASE_LIMITATION,
     )
     pay = maternity_pay(
-        span[0],
-        span[1],
+        *span,
         event.started_on,
         terms.pay,
         terms.rates.maternity,
@@ -211,6 +211,7 @@ def _handle_maternity_leave(
             if rules is not None and rules.holiday is not None
             else frozenset()
         ),
+        event.variable_pay,
     )
     effect = post_lines(
         (
