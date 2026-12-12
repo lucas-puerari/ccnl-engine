@@ -7,6 +7,12 @@ the whole rateo.  A change of hours does not: a worker who moved from full
 time to part time accrued the months before at full time, so the rateo of
 each stretch of the window is paid at its own hours (D.Lgs. 81/2015 art. 7
 c. 1, the part-time worker's pay proportional to the hours worked).
+
+A month the hours change inside accrues its rateo once, on the whole month
+and its own threshold, and weighs it by the hours of each stretch over its
+calendar days (:func:`stretch_ratio`): the year plans and the state record
+the same weight, so a plan resumed from the state pays what the plan run
+without a break pays.
 """
 
 from __future__ import annotations
@@ -27,7 +33,14 @@ if TYPE_CHECKING:
     from ccnl_engine.extra_month.models import ExtraMonthAccrual
     from ccnl_engine.run.models import PayrollRun
 
-__all__ = ["hours_ratio", "in_force_on", "month_segments", "rateo_scale", "terms_day"]
+__all__ = [
+    "hours_ratio",
+    "in_force_on",
+    "month_segments",
+    "rateo_scale",
+    "stretch_ratio",
+    "terms_day",
+]
 
 #: The employment from each date: the first entry is the employment of the
 #: plan, dated by the first day it can apply to.
@@ -86,6 +99,34 @@ def hours_ratio(employment: Employment) -> Decimal:
     return hours.value / full.value
 
 
+def stretch_ratio(
+    stretches: tuple[tuple[date, Decimal], ...], first: date, last: date
+) -> Decimal:
+    """Return the part-time ratio of the days ``first`` to ``last``.
+
+    Args:
+        stretches: The ratio in force from each date, in date order; the
+            first applies to every day before the second.
+        first: First day counted.
+        last: Last day counted.
+
+    Returns:
+        The ratio of each stretch times its days in the range, over the days
+        of the range; the ratio of the first stretch for an empty range.
+    """
+    days = (last - first).days + 1
+    if days <= 0:
+        return stretches[0][1]
+    weighted = Decimal(0)
+    for i, (start, ratio) in enumerate(stretches):
+        end = (
+            stretches[i + 1][0] - timedelta(days=1) if i + 1 < len(stretches) else last
+        )
+        overlap = (min(end, last) - max(start, first)).days + 1
+        weighted += Decimal(max(overlap, 0)) * ratio
+    return weighted / Decimal(days)
+
+
 def rateo_scale(
     accrual: Callable[[frozenset[date]], ExtraMonthAccrual],
     timeline: Timeline,
@@ -104,9 +145,10 @@ def rateo_scale(
             ``None`` counts those months at the hours of the first stretch.
 
     Returns:
-        The months accrued at each stretch, times its ratio, plus the prior
-        weight, over the months accrued times the ratio of ``paid_with``;
-        ``1`` when the hours do not change or nothing accrues.
+        The months accrued at each stretch, times its ratio, plus each month
+        split by a change times the ratio of its days (:func:`stretch_ratio`),
+        plus the prior weight, over the months accrued times the ratio of
+        ``paid_with``; ``1`` when the hours do not change or nothing accrues.
     """
     paid = hours_ratio(paid_with)
     if prior is None and all(hours_ratio(e) == paid for _, e in timeline):
@@ -120,6 +162,10 @@ def rateo_scale(
     if prior is not None and prior[0] >= window.start:
         before = absence_days(window.start, prior[0])
         weighted = prior[1]
+    split = _split_months(timeline, (window.start, window.end), prior)
+    split_days = frozenset(
+        d for first, last in split for d in absence_days(first, last)
+    )
     for i, (start, employment) in enumerate(timeline):
         end = timeline[i + 1][0] - timedelta(days=1) if i + 1 < len(timeline) else None
         outside: frozenset[date] = frozenset()
@@ -127,8 +173,41 @@ def rateo_scale(
             outside = absence_days(window.start, start - timedelta(days=1))
         if end is not None:
             outside |= absence_days(end + timedelta(days=1), window.end)
-        weighted += accrual(outside | before).accrued * hours_ratio(employment)
+        accrued = accrual(outside | before | split_days).accrued
+        weighted += accrued * hours_ratio(employment)
+    ratios = tuple((start, hours_ratio(e)) for start, e in timeline)
+    for first, last in split:
+        others = absence_days(window.start, first - timedelta(days=1))
+        others |= absence_days(last + timedelta(days=1), window.end)
+        accrued = accrual(others | before).accrued
+        weighted += accrued * stretch_ratio(ratios, first, last)
     return weighted / (whole.accrued * paid)
+
+
+def _split_months(
+    timeline: Timeline, window: tuple[date, date], prior: tuple[date, Decimal] | None
+) -> tuple[tuple[date, date], ...]:
+    """Return the days of the window of each month a change splits.
+
+    Returns:
+        The first and last day of the window in each month that a change
+        dated after its first day falls in, after the prior weight's last
+        day, in date order.
+    """
+    start, end = window
+    after = start if prior is None else max(start, prior[0] + timedelta(days=1))
+    months = sorted({
+        (day.year, day.month)
+        for day, _ in timeline[1:]
+        if day.day > 1 and after <= day <= end
+    })
+    return tuple(
+        (
+            max(date(year, month, 1), after),
+            min(date(year, month, calendar.monthrange(year, month)[1]), end),
+        )
+        for year, month in months
+    )
 
 
 def month_segments(timeline: Timeline, run: PayrollRun) -> tuple[MonthSegment, ...]:
