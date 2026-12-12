@@ -303,8 +303,8 @@ def _contract(params: dict[str, Any]) -> Permanent | FixedTerm | Apprentice:
             months_elapsed=int(params.get("apprentice_months") or 0),
             track=str(params.get("track") or "") or None,
         )
-    msg = f"Tipo di contratto non supportato: {kind!r}"
-    raise ValueError(msg)
+    code = "unsupported_contract"
+    raise ValueError(code)
 
 
 def _hours(params: dict[str, Any]) -> tuple[WeeklyHours | None, WeeklyHours | None]:
@@ -489,6 +489,26 @@ def _facts(params: dict[str, Any], employment: Employment) -> PeriodFacts:
     )
 
 
+def _scenario_plan(params: dict[str, Any]) -> CompetenceYearPlan:
+    """Build the exact engine inputs shared by calculation and snippet.
+
+    Returns:
+        The competence-year plan for the form parameters.
+    """
+    ccnl_id = str(params["ccnl"])
+    params["domestic"] = not get_ccnl(ccnl_id).withholding_agent
+    employment = _employment(params, ccnl_id)
+    return CompetenceYearPlan(
+        year=_DEFAULT_YEAR,
+        employment=employment,
+        employer=EmployerProfile(
+            headcount=Headcount(int(params.get("headcount") or 1)),
+            subsector=str(params.get("subsector") or "") or None,
+        ),
+        default_facts=_facts(params, employment),
+    )
+
+
 def compute_salary(params_json: str) -> str:
     """Compute the competence year of a scenario.
 
@@ -507,22 +527,14 @@ def compute_salary(params_json: str) -> str:
     try:
         params: dict[str, Any] = json.loads(params_json)
         ccnl_id = str(params["ccnl"])
-        params["domestic"] = not get_ccnl(ccnl_id).withholding_agent
         months = _months_in_force(ccnl_id, _DEFAULT_YEAR).get(str(params["level"]), [])
         if len(months) < 12:
             return json.dumps(_level_out_of_force(str(params["level"]), months))
-        employment = _employment(params, ccnl_id)
-        year = _ENGINE.calculate_competence_year(
-            CompetenceYearPlan(
-                year=_DEFAULT_YEAR,
-                employment=employment,
-                employer=EmployerProfile(
-                    headcount=Headcount(int(params.get("headcount") or 1)),
-                    subsector=str(params.get("subsector") or "") or None,
-                ),
-                default_facts=_facts(params, employment),
-            )
-        )
+        year = _ENGINE.calculate_competence_year(_scenario_plan(params))
+    except ValueError as exc:
+        if str(exc) == "unsupported_contract":
+            return json.dumps({"error_code": "unsupported_contract"})
+        return json.dumps({"error": str(exc)})
     except Exception as exc:  # noqa: BLE001
         return json.dumps({"error": str(exc)})
     return json.dumps(_payload(params, ccnl_id, get_ccnl(ccnl_id).name, year))
@@ -671,15 +683,14 @@ def scenario_snippet(params_json: str) -> str:
         gross, net and employer cost :func:`compute_salary` shows.
     """
     params: dict[str, Any] = json.loads(params_json)
-    ccnl_id = str(params["ccnl"])
-    params["domestic"] = not get_ccnl(ccnl_id).withholding_agent
-    employment = _employment(params, ccnl_id)
-    facts = _facts(params, employment)
+    plan = _scenario_plan(params)
+    employment = plan.employment
+    facts = plan.default_facts
     inputs = {"Permanent", "FixedTerm", "Apprentice"} & {
         type(employment.contract_type).__name__
     }
     fields = [
-        f"ccnl_id={json.dumps(ccnl_id)}",
+        f"ccnl_id={json.dumps(employment.ccnl_id)}",
         f"level_code={json.dumps(employment.level_code)}",
         f"contract_type={_contract_code(employment)}",
     ]
@@ -690,13 +701,14 @@ def scenario_snippet(params_json: str) -> str:
         inputs |= {"SeniorityFact", "SenioritySource"}
         fields.append(
             f"seniority=SeniorityFact({employment.seniority.months}, "
-            f"date({_DEFAULT_YEAR}, 1, 1), SenioritySource.EMPLOYER_RECORDS)"
+            f"date.fromisoformat({json.dumps(employment.seniority.as_of.isoformat())}), "
+            f"SenioritySource.{employment.seniority.source.name})"
         )
     if employment.contribution_history is not None:
         inputs.add("ContributionHistory")
         fields.append(
-            "contribution_history=ContributionHistory("
-            "first_enrolled_on=date(1996, 1, 1))"
+            "contribution_history=ContributionHistory(first_enrolled_on="
+            f"date.fromisoformat({json.dumps(employment.contribution_history.first_enrolled_on.isoformat())}))"
         )
     if employment.weekly_hours is not None and employment.full_time_weekly_hours:
         inputs.add("WeeklyHours")
@@ -711,6 +723,8 @@ def scenario_snippet(params_json: str) -> str:
         fact_fields.append(f"regione={json.dumps(facts.regione)}")
     if facts.comune_belfiore:
         fact_fields.append(f"comune_belfiore={json.dumps(facts.comune_belfiore)}")
+    if facts.work_province:
+        fact_fields.append(f"work_province={json.dumps(facts.work_province)}")
     if facts.contributable_hours is not None:
         inputs.add("ContributableHours")
         fact_fields.append(
@@ -718,7 +732,7 @@ def scenario_snippet(params_json: str) -> str:
             f"Decimal({json.dumps(str(facts.contributable_hours.value))}))"
         )
     lines = [
-        *(["from datetime import date"] if "date(" in "".join(fields) else []),
+        *(["from datetime import date"] if "date." in "".join(fields) else []),
         *(
             ["from decimal import Decimal"]
             if "Decimal(" in "".join(fields + fact_fields)
@@ -738,16 +752,16 @@ def scenario_snippet(params_json: str) -> str:
         "engine = PayrollEngine.bundled()  # simulation: readiness reported, not enforced",
         "year = engine.calculate_competence_year(",
         "    CompetenceYearPlan(",
-        f"        year={_DEFAULT_YEAR},",
+        f"        year={plan.year},",
         "        employment=Employment(",
         *(f"            {field}," for field in fields),
         "        ),",
         (
             "        employer=EmployerProfile("
-            f"headcount=Headcount({int(params.get('headcount') or 1)})"
+            f"headcount=Headcount({plan.employer.headcount.value})"
             + (
-                f", subsector={json.dumps(params['subsector'])}"
-                if params.get("subsector")
+                f", subsector={json.dumps(plan.employer.subsector)}"
+                if plan.employer.subsector
                 else ""
             )
             + "),"
