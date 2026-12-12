@@ -56,12 +56,17 @@ function scenario() {
       if (call === "_payslip.payload_json") {
         caseNumber += 1;
         const fields = JSON.parse(args[0]);
-        return { schema: "1", case_id: `case-${caseNumber}`, part_time: fields.part_time ?? "1" };
+        return { schema: "1", case_id: `case-${caseNumber}`, part_time: fields.part_time ?? "" };
       }
       if (call === "_payslip.compare_payslip") {
         const sent = JSON.parse(args[0]);
-        if (sent.part_time === "0") throw new Error("InvalidInputError: weekly hours must be positive");
-        return { totals: [], blockers: [] };
+        // As demo/payslip.py: a refusal of the engine is an answer, a
+        // missing fact leaves nothing to compare; "x" stands for a failure.
+        const assumptions = [{ field: "headcount", value: "15", source: "assumed" }];
+        if (sent.part_time === "0") return { error: "InvalidInputError", detail: "weekly hours must be positive", assumptions };
+        if (sent.part_time === "") return { error: "missing_facts" };
+        if (sent.part_time === "x") throw new Error("PythonError: broken");
+        return { totals: [], blockers: [], assumptions };
       }
       if (call === "_payslip.read_payslip_json") {
         const ccnl = args[0].trim()[0];
@@ -228,6 +233,23 @@ for (const outcome of ["success", "error", "scan"]) {
   results.levels = {
     new_reading: levels.includes("BLV") && !levels.includes("ALV"),
     manual_change: page.element("ps-level").outerHTML.includes("ALV"),
+  };
+}
+
+// Each way a comparison ends, after consent on a compared case: refused by
+// the engine (shown, sendable), incomplete and failed (nothing to send).
+// The consent given before is withdrawn every time.
+for (const [outcome, partTime] of [["refused", "0"], ["incomplete", ""], ["failed", "x"]]) {
+  const page = scenario();
+  await compare(page, "1");
+  await consent(page);
+  await compare(page, partTime);
+  results[`outcome_${outcome}`] = {
+    consent: page.element("ps-consent").checked,
+    compare_shown: !page.element("ps-compare").hidden,
+    send_shown: !page.element("ps-send").hidden,
+    case_shown: page.element("ps-case-json").textContent !== "",
+    assumptions: page.element("ps-compare-assumptions").innerHTML.includes("payslip.assumption.headcount"),
   };
 }
 

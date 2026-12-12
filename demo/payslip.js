@@ -54,6 +54,7 @@ function withdrawCase() {
   document.getElementById("ps-consent").checked = false;
   document.getElementById("ps-send-btn").disabled = true;
   document.getElementById("ps-case-json").textContent = "";
+  document.getElementById("ps-compare-assumptions").innerHTML = "";
   show("ps-compare", false);
   show("ps-send", false);
 }
@@ -154,6 +155,19 @@ function closedLists(fields) {
   };
 }
 
+// A comparison ends one of four ways.  Compared, or refused by the engine
+// (an answer worth collecting): the case is shown and can be sent.
+// Incomplete (no CCNL, level, month or totals): the reason is shown, there
+// is nothing to send.  Failed (an exception): only the status says why.
+// Each starts by withdrawing the consent given to the case before it.
+const UNSENDABLE = new Set(["missing_facts", "no_totals"]);
+
+function showAssumptions(assumptions) {
+  document.getElementById("ps-compare-assumptions").innerHTML = assumptions.map(a =>
+    `<li>${esc(t(`payslip.assumption.${a.field}`, { value: a.value }))}` +
+    ` <em>${esc(t(`payslip.assumption.source.${a.source}`))}</em></li>`).join("");
+}
+
 function comparePayslip() {
   withdrawCase();
   let candidate, result;
@@ -175,7 +189,9 @@ function comparePayslip() {
   }
   document.getElementById("ps-compare-blockers").textContent =
     result.blockers?.length ? t("payslip.compare.blockers", { n: result.blockers.length }) : "";
+  showAssumptions(result.assumptions ?? []);
   show("ps-compare", true);
+  if (UNSENDABLE.has(result.error)) return;
   const text = JSON.stringify(candidate, null, 2);
   document.getElementById("ps-case-json").textContent = text;
   _shown = { text, id: candidate.case_id };

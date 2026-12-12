@@ -19,10 +19,10 @@ from ccnl_engine import PayrollEngine, PayrollRun
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.contribution.base.models import InpsBaseYtd
 from ccnl_engine.decision.models import CalculationStatus
-from ccnl_engine.extra_month.balance.models import ExtraMonthWindow
 from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
 from ccnl_engine.inputs import (
     EmploymentPeriod,
+    ImportedRatei,
     OpeningBalances,
     stored_closing_state,
     stored_state_from_json,
@@ -114,7 +114,7 @@ def test_a_window_older_than_the_known_history_is_provisional() -> None:
 
 def test_an_import_keeps_its_windows_as_matured_not_days() -> None:
     """Imported windows count by their months; without them, from the month after."""
-    window = ExtraMonthWindow(
+    window = ImportedRatei(
         kind=_14,
         payment_year=2026,
         through=date(2026, 3, 31),
@@ -190,7 +190,7 @@ def test_an_imported_window_adds_only_the_months_after_it(
     pays them plus May and June less the one paid: 3, 4 or 5 ratei of
     148.65.  The state stored after April and read back pays the same.
     """
-    window = ExtraMonthWindow(
+    window = ImportedRatei(
         kind=_14,
         payment_year=2026,
         through=date(2026, 3, 31),
@@ -236,7 +236,7 @@ def test_an_imported_window_adds_only_the_months_after_it(
 
 def test_a_run_inside_the_imported_months_adds_nothing() -> None:
     """A March run on ratei imported to 31 March keeps their count."""
-    window = ExtraMonthWindow(
+    window = ImportedRatei(
         kind=_14,
         payment_year=2026,
         through=date(2026, 3, 31),

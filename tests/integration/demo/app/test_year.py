@@ -5,6 +5,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import sys
+from decimal import Decimal
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -328,3 +329,41 @@ def test_a_track_to_name_is_asked_for_even_alone(
         )
     )
     assert "error" not in named
+
+
+def test_a_level_names_the_category_it_fixes(demo_app: types.ModuleType) -> None:
+    """Acconciatura level 4 is operaio: the form shows it and offers no other."""
+    levels = {
+        lv["code"]: lv
+        for lv in json.loads(
+            demo_app.load_ccnl_levels("acconciatura-estetica-confartigianato")
+        )
+    }
+    assert levels["4"]["category"] == "operaio"
+    open_level = json.loads(demo_app.load_ccnl_levels("metalmeccanico-federmeccanica"))
+    assert {lv["code"]: lv["category"] for lv in open_level}["C1"] is None
+
+
+def test_the_tracks_of_a_level_reserved_to_a_subsector(
+    demo_app: types.ModuleType,
+) -> None:
+    """Tessile artigianato 5s is reserved to chimica and vetro.
+
+    Its tracks are read in the sub-sector chosen, not in the ordinary
+    classification, where the level is not.
+    """
+    ccnl = "tessile-moda-artigianato-confartigianato"
+    level = next(
+        lv for lv in json.loads(demo_app.load_ccnl_levels(ccnl)) if lv["code"] == "5s"
+    )
+    assert level["subsectors"] == ["chimica", "vetro"]
+    assert json.loads(demo_app.load_level_tracks(ccnl, "5s")) == []
+    tracks = json.loads(demo_app.load_level_tracks(ccnl, "5s", "chimica"))
+    assert {t["name"] for t in tracks} >= {"gruppo_1_chimica"}
+    assert any(t["named"] for t in tracks)
+
+
+def test_a_part_time_percentage_with_a_decimal(demo_app: types.ModuleType) -> None:
+    """62.5% of 40 hours is 25 hours, with no rounding to a whole percentage."""
+    result = _year(demo_app, **{**_STANDARD, "part_time_pct": 62.5})
+    assert Decimal(result["weekly_hours"]) == Decimal(25)

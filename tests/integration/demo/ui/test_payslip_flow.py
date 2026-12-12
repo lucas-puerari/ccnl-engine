@@ -43,14 +43,18 @@ def flow() -> dict[str, Any]:
 def test_a_field_changed_after_consent_withdraws_the_case(
     flow: dict[str, Any],
 ) -> None:
-    """Consent on case A, then a part-time share of 0: nothing can leave."""
+    """Consent on case A, then a part-time share of 0: nothing leaves.
+
+    The engine refuses the share; the refused case is shown, to be sent
+    only after a new consent.
+    """
     result = flow["invalid_after_consent"]
     assert result["ready"]
-    assert result == {
+    assert '"part_time": "0"' in result["shown"]
+    assert {k: v for k, v in result.items() if k != "shown"} == {
         "ready": True,
         "consent": False,
         "button_disabled": True,
-        "shown": "",
         "posts": 0,
     }
 
@@ -92,3 +96,32 @@ def test_a_reading_overtaken_by_a_later_file_changes_nothing(
 def test_the_levels_are_those_of_the_contract_read(flow: dict[str, Any]) -> None:
     """Not those of the previous document; a manual change lists its own."""
     assert flow["levels"] == {"new_reading": True, "manual_change": True}
+
+
+def test_each_outcome_of_a_comparison(flow: dict[str, Any]) -> None:
+    """Refused: shown and sendable; incomplete: shown, nothing to send; failed: none.
+
+    Every outcome withdraws the consent given to the case before; the
+    assumptions are listed whenever the run was attempted.
+    """
+    assert flow["outcome_refused"] == {
+        "consent": False,
+        "compare_shown": True,
+        "send_shown": True,
+        "case_shown": True,
+        "assumptions": True,
+    }
+    assert flow["outcome_incomplete"] == {
+        "consent": False,
+        "compare_shown": True,
+        "send_shown": False,
+        "case_shown": False,
+        "assumptions": False,
+    }
+    assert flow["outcome_failed"] == {
+        "consent": False,
+        "compare_shown": False,
+        "send_shown": False,
+        "case_shown": False,
+        "assumptions": False,
+    }
