@@ -24,21 +24,29 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
-from typing import TYPE_CHECKING
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
+from ccnl_engine.contribution.additional_ivs.services import (
+    UNKNOWN_CODE,
+    additional_ivs_rules,
+)
+from ccnl_engine.decision.models import CalculationStatus
 from ccnl_engine.events import BonusEvent
 from ccnl_engine.inputs import EmploymentPeriod
 from tests.knowledge.ccnl_engine.period.builders import (
     CONCIA_D2,
     FACTS,
     competence_year,
+    regular_run,
 )
 from tests.knowledge.ccnl_engine.support import ENGINE
 
 if TYPE_CHECKING:
     from ccnl_engine import CompetenceYearResult, PeriodFacts, PeriodResult
+    from ccnl_engine.contribution.rate.models import InpsRates
 
 pytestmark = pytest.mark.legal_scenario
 
@@ -161,3 +169,59 @@ def test_the_month_of_termination_settles_the_year() -> None:
         "-75.26"
     )
     assert sum((_additional(r) for r in runs), _ZERO) == _ZERO
+
+
+def _with_other_employers(month: int) -> PeriodResult:
+    """Return the run of ``month`` after 30,000 of base at another employer.
+
+    The 1% the other employer withheld on it is not stated.
+
+    Returns:
+        The run.
+    """
+    employment = replace(
+        CONCIA_D2,
+        category=None,
+        ccnl_id="metalmeccanico-federmeccanica",
+        level_code="C3",
+        employment_period=EmploymentPeriod(date(2026, 1, 1), None),
+    )
+    request = regular_run(month, employment=employment)
+    assert request.current_year is not None
+    facts = replace(request.current_year, other_employment_inps_base=Decimal(30000))
+    return ENGINE.calculate_period(replace(request, current_year=facts))
+
+
+def test_a_settlement_without_the_others_1pct_names_the_fact() -> None:
+    """December settles the year: the 1% of the other employer is missing."""
+    (issue,) = (i for i in _with_other_employers(12).issues if i.code == UNKNOWN_CODE)
+    assert issue.capability == "inps_employee"
+    assert issue.status is CalculationStatus.INCOMPLETE
+    assert issue.source is not None
+    assert issue.message == (
+        "the run settles the additional 1% IVS of 2026 (D.L. 384/1992 art. "
+        "3-ter) on a base of other employers of 30000, but the 1% they "
+        "withheld on it is not stated "
+        "(InpsBaseYtd.other_employers_additional_ivs); the settlement shown "
+        "deducts nothing for it"
+    )
+
+
+def test_a_month_that_settles_nothing_has_no_issue() -> None:
+    """November does not settle the year: nothing is missing yet."""
+    assert UNKNOWN_CODE not in {i.code for i in _with_other_employers(11).issues}
+
+
+def test_the_1pct_rule_is_listed_with_its_record() -> None:
+    """A sector with the 1% names it; one without lists nothing."""
+    record = object()
+    rates = cast(
+        "InpsRates",
+        SimpleNamespace(employee_additional=SimpleNamespace(provenance=record)),
+    )
+    assert additional_ivs_rules("inps", rates) == (
+        ("inps:inps.employee_additional", record),
+    )
+    assert additional_ivs_rules("inps", None) == ()
+    no_rule = cast("InpsRates", SimpleNamespace(employee_additional=None))
+    assert additional_ivs_rules("inps", no_rule) == ()

@@ -11,12 +11,14 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
 from ccnl_engine import PayrollEngine, PayrollRun
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.contribution.base.models import InpsBaseYtd
+from ccnl_engine.decision.models import CalculationStatus
 from ccnl_engine.extra_month.balance.models import ExtraMonthWindow
 from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
 from ccnl_engine.inputs import (
@@ -28,6 +30,9 @@ from ccnl_engine.inputs import (
 )
 from ccnl_engine.run.models import PayrollRunId, RunKind
 from tests.knowledge.ccnl_engine.builders_configuration import commercio_l4, period
+
+if TYPE_CHECKING:
+    from ccnl_engine.decision.models import CalculationDecision, CalculationIssue
 
 _ENGINE = PayrollEngine.bundled()
 _13, _14 = ExtraMonthKind.THIRTEENTH, ExtraMonthKind.FOURTEENTH
@@ -253,3 +258,79 @@ def test_a_run_inside_the_imported_months_adds_nothing() -> None:
 
     (kept,) = (w for w in march.accrual.extra_month_windows if w.kind is _14)
     assert (kept.matured, kept.days_known) == (Decimal(2), False)
+
+
+def _known_from(day: date) -> PeriodState:
+    state = _chain(3)
+    return replace(
+        state,
+        accrual=replace(
+            state.accrual,
+            extra_month_windows=(),
+            extra_month_windows_known_from=day,
+        ),
+    )
+
+
+def _june_issues(state: PeriodState) -> list[CalculationIssue]:
+    result = _ENGINE.calculate_period(
+        replace(
+            period(commercio_l4(), 6, payment_date=date(2026, 7, 1)),
+            run=PayrollRun.fourteenth(2026, 6),
+            opening_state=state,
+        )
+    )
+    return [i for i in result.issues if i.code == "extra_month_history_unknown"]
+
+
+def test_the_unknown_history_issue_names_the_ratei_and_the_way_out() -> None:
+    """Provisional, not blocking, on the base salary, with the import to do."""
+    (issue,) = _june_issues(_known_from(date(2026, 4, 1)))
+    assert issue.capability == "base_salary"
+    assert issue.blocks is False
+    assert issue.fact == "opening_state"
+    assert issue.message == (
+        "the ratei of fourteenth count as accruing the months before "
+        "2026-04-01, whose absences the state does not record (an earlier "
+        "schema or an import without its windows): import the window with "
+        "OpeningBalances.extra_month_windows"
+    )
+
+
+def test_a_window_that_starts_on_the_known_day_has_no_issue() -> None:
+    """Known from the hire on 1 January: the whole window is known."""
+    assert _june_issues(_known_from(date(2026, 1, 1))) == []
+
+
+def _rateo_decision(state: PeriodState) -> CalculationDecision:
+    result = _ENGINE.calculate_period(
+        replace(
+            period(commercio_l4(), 6, payment_date=date(2026, 7, 1)),
+            run=PayrollRun.fourteenth(2026, 6),
+            opening_state=state,
+        )
+    )
+    (decision,) = (d for d in result.decisions if d.inputs.get("kind") == "fourteenth")
+    return decision
+
+
+def test_the_rateo_decision_names_its_rule_and_source() -> None:
+    """Six ratei known: final, on the base salary, from the CCNL clause."""
+    decision = _rateo_decision(_chain(6))
+    assert decision.capability == "base_salary"
+    assert decision.status is CalculationStatus.FINAL
+    assert decision.source is not None
+    assert decision.rule_version not in {"", "None"}
+
+
+def test_a_rateo_of_unknown_absences_is_provisional() -> None:
+    """March of unknown effect on the window: the decision is provisional."""
+    june = _chain(6)
+    march = tuple(date(2026, 3, day) for day in range(1, 32))
+    windows = tuple(
+        replace(w, unknown_days=march)
+        for w in june.accrual.extra_month_windows
+    )
+    unknown = replace(june, accrual=replace(june.accrual, extra_month_windows=windows))
+    decision = _rateo_decision(unknown)
+    assert decision.status is CalculationStatus.PROVISIONAL

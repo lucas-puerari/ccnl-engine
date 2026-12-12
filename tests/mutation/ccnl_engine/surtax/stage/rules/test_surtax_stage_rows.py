@@ -92,6 +92,17 @@ def _rules() -> SurtaxRules:
                 specific_exemptions=("Esenzione per pensioni fino a 8.000",),
             ),
             "A005": ComunaleEntry(nome="Current", brackets=_FLAT, rates_year=2026),
+            "A007": ComunaleEntry(
+                nome="Carried exempt",
+                brackets=_FLAT,
+                rates_year=2025,
+                exemption_threshold=_D("40000"),
+            ),
+            "A008": ComunaleEntry(
+                nome="Two exemptions",
+                brackets=_FLAT,
+                specific_exemptions=("Esenzione A", "Esenzione B"),
+            ),
             "A006": ComunaleEntry(
                 nome="Closed",
                 brackets=_FLAT,
@@ -165,7 +176,10 @@ class TestDependentProvisions:
         (issue,) = outcome.issues
         assert issue.code == DEPENDENT_PROVISIONS_ISSUE
         assert issue.status is CalculationStatus.PROVISIONAL
-        assert "0.9% with a disabled member" in issue.message
+        assert issue.message.endswith(
+            "the regional provisions for dependents or disability are not "
+            "applied and may lower the surtax: 0.9% with a disabled member"
+        )
 
     def test_exempt_income_is_final_even_with_children(self) -> None:
         """Up to the exemption threshold nothing is due: nothing to lower."""
@@ -243,6 +257,29 @@ class TestMunicipalProvisions:
             PRIOR_YEAR_RATES_ISSUE,
             SPECIFIC_EXEMPTIONS_ISSUE,
         ]
+
+    def test_an_income_at_a_carried_threshold_is_exempt_provisionally(self) -> None:
+        """40,000 at a threshold of 40,000 of 2025: zero, provisional, said why."""
+        outcome = _compute(None, "A007")
+
+        (decision,) = outcome.decisions
+        assert (decision.reason_code, decision.amount) == (
+            "prior_year_rates_applied",
+            _D(0),
+        )
+        assert decision.status is CalculationStatus.PROVISIONAL
+        assert decision.inputs["rates_year"] == "2025"
+        assert decision.inputs["exemption"] == "below_threshold"
+
+    def test_every_specific_exemption_is_quoted(self) -> None:
+        """Both exemptions, after the reason they may cancel the surtax."""
+        outcome = _compute(None, "A008")
+
+        (issue,) = outcome.issues
+        assert issue.message.endswith(
+            "exemptions for a category of income are not applied and may "
+            "cancel the surtax: Esenzione A; Esenzione B"
+        )
 
     def test_zero_rate_needs_no_exemption(self) -> None:
         """A zero surtax cannot be lowered by an exemption: final."""
