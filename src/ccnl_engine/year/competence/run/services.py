@@ -2,22 +2,17 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
 from ccnl_engine.calendar.schedule.models import PayrollSchedule
-from ccnl_engine.employment.change.services import month_segments, rateo_scale
+from ccnl_engine.employment.change.services import month_segments
 from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.extra_month.balance.models import (
-    prior_weight,
-    window_days,
-    with_window_balance,
-)
+from ccnl_engine.extra_month.balance.models import window_days, with_window_balance
 from ccnl_engine.extra_month.days import PlanAccrualDays
 from ccnl_engine.extra_month.leave_share import (
     LeaveShare,
     leave_share,
-    with_leave_share,
 )
 from ccnl_engine.extra_month.models import (
     DEFAULT_MONTH_ACCRUAL_RULE,
@@ -32,6 +27,7 @@ from ccnl_engine.extra_month.qualification.services import (
 )
 from ccnl_engine.period.inputs import PeriodInput
 from ccnl_engine.period.request.opening_state import with_other_employers
+from ccnl_engine.year.competence.run.accrual.services import PlanRatei
 from ccnl_engine.year.competence.run.validators import (
     reject_facts_of_unpaid_runs,
     reject_unknown_runs,
@@ -203,7 +199,6 @@ def run_request(
         tax year or the payments planned after it, and the runs of the year
         left out as ``uncovered``.
     """
-    period = plan.employment.employment_period
     extra_sched = year_plan.extra_months.get((run.run_kind, run.month))
     employment = plan.employment_for(run, payment.payment_date)
     period_input = PeriodInput(
@@ -227,66 +222,17 @@ def run_request(
     )
 
     # Opened on a state: the weight of the ratei so far is in the run's state.
-    history = None if plan.opening_state is None else state
-
-    def accrual(
-        schedule: ExtraMonthSchedule, year: int, outside: frozenset[date]
-    ) -> ExtraMonthAccrual:
-        return ExtraMonthAccrual.of(
-            schedule,
-            year,
-            period,
-            non_accruing_days=year_plan.without(schedule.kind) | outside,
-            rule=year_plan.accrual_rule,
-            unknown_days=year_plan.unknown_accrual,
-            pattern=plan.employment.work_pattern,
-        )
-
-    def scaled(schedule: ExtraMonthSchedule, year: int) -> ExtraMonthAccrual:
-        scale = rateo_scale(
-            lambda outside: accrual(schedule, year, outside),
-            plan.timeline,
-            employment,
-            prior_weight(history, schedule.kind, year),
-        )
-        scaled_accrual = replace(accrual(schedule, year, frozenset()), scale=scale)
-        return with_leave_share(
-            scaled_accrual,
-            year_plan.without(schedule.kind),
-            year_plan.leave_share,
-            plan.employment.work_pattern,
-        )
-
-    def settled(s: ExtraMonthAccrual) -> ExtraMonthAccrual:
-        def counted(outside: frozenset[date]) -> ExtraMonthAccrual:
-            days = year_plan.without(s.kind) | outside
-            return replace(
-                s,
-                months=s.rule.qualifying_months(
-                    s.window, ended_on=s.ended_on, non_accruing_days=days
-                ),
-                day_units=s.rule.day_units(
-                    s.window, ended_on=s.ended_on, non_accruing_days=days
-                ),
-            )
-
-        prior = prior_weight(history, s.kind, s.window.end.year)
-        scale = rateo_scale(counted, plan.timeline, employment, prior)
-        return with_leave_share(
-            replace(s, scale=scale),
-            year_plan.without(s.kind),
-            year_plan.leave_share,
-            plan.employment.work_pattern,
-        )
-
+    ratei = PlanRatei(
+        plan, year_plan, employment, None if plan.opening_state is None else state
+    )
     windows = state.accrual.extra_month_windows
     settlements = tuple(
-        with_window_balance(settled(s), windows)
+        with_window_balance(ratei.settlement(s), windows)
         for s in year_plan.settlements.get(run.run_id, ())
     )
     return period_input.calculation_request(
         extra_month_accrual=(
-            with_window_balance(scaled(extra_sched, plan.year), windows)
+            with_window_balance(ratei.rateo(extra_sched, plan.year), windows)
             if extra_sched is not None
             else None
         ),
