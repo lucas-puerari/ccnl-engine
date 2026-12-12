@@ -14,7 +14,9 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine import PayrollEngine
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.inputs import Apprentice, EmploymentPeriod, Permanent
+from ccnl_engine.period.context.request.month import services
 from tests.knowledge.ccnl_engine.builders_configuration import commercio_l4, period
 
 _ENGINE = PayrollEngine.bundled()
@@ -63,3 +65,16 @@ def test_an_end_on_the_first_day_leaves_the_first_day_as_apprentice() -> None:
     """Training over on 1 January: that day as an apprentice, the rest qualified."""
     gross = _gross(_ending(date(2026, 1, 1)))
     assert Decimal("1522.17") < gross < Decimal("1652.61")
+
+
+def test_a_month_that_cannot_be_split_stays_apprentice(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """No daily quota to split the month by: the whole month as an apprentice."""
+
+    def _no_quota(*_: object) -> tuple[Decimal, ...]:
+        msg = "no daily quota"
+        raise InvalidInputError(msg)
+
+    monkeypatch.setattr(services, "segment_shares", _no_quota)
+    assert _gross(_ending(date(2026, 1, 14))) == Decimal("1522.17")
