@@ -251,7 +251,7 @@ class TestPdrDecision:
         )
         assert decision.reason_code == "annual_limit_reached"
         assert decision.amount == _D(0)
-        assert decision.inputs["ordinary_amount"] == _D(1000)
+        assert decision.inputs["ordinary_amount"] == _D("905.10")
 
     def test_no_bonus_takes_no_decision(self) -> None:
         """Without a bonus routed to the substitute tax nothing is decided."""

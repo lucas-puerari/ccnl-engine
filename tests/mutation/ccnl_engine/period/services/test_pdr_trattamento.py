@@ -377,10 +377,11 @@ class TestPdREligibilityFailClosed:
 
 
 def test_pdr_bonus_substitute_tax() -> None:
-    """A 1,000 EUR PdR bonus must post SUBSTITUTE_TAX = 10.00.
+    """A 1,000 EUR PdR bonus must post SUBSTITUTE_TAX = 9.05.
 
     Source: L. 199/2025 art. 1 co. 9 — tassazione sostitutiva 1% on PdR up
-    to 5,000 EUR.  Expected: SUBSTITUTE_TAX = Decimal("10.00").
+    to 5,000 EUR, on the 905.10 left after 9.49% of employee INPS (AdE circ.
+    28/E/2016 par. 1.4).
     """
     bonus = BonusEvent(
         event_date=date(_YEAR, 1, 15),
@@ -397,7 +398,7 @@ def test_pdr_bonus_substitute_tax() -> None:
     )
 
     sub_tax = account_total(result, AccountKind.SUBSTITUTE_TAX)
-    assert sub_tax == Decimal("10.00"), (
-        f"SUBSTITUTE_TAX for a 1,000 EUR PdR bonus must be 10.00 (1% flat); "
+    assert sub_tax == Decimal("9.05"), (
+        f"SUBSTITUTE_TAX for a 1,000 EUR PdR bonus must be 9.05 (1% of 905.10); "
         f"got {sub_tax}.  BonusEvent currently has no PdR classification."
     )
