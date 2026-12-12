@@ -21,15 +21,27 @@ if TYPE_CHECKING:
 class _PdrSplit:
     """PdR of the run within and beyond the annual cap.
 
+    The PdR enters both net of its employee INPS: the limit "deve essere
+    assunto al netto dei contributi previdenziali [...] al lordo della
+    ritenuta fiscale [...] e al netto delle trattenute previdenziali
+    obbligatorie" (AdE circ. 28/E/2016 par. 1.4, p. 17).
+
     Attributes:
         eligible: Part taxed at the substitute rate.
         excess: Part beyond the cap, taxed ordinarily.
         substitute_tax: Substitute tax on ``eligible``.
+        inps: Employee INPS of the PdR, out of ``eligible`` and ``excess``.
     """
 
     eligible: Decimal
     excess: Decimal
     substitute_tax: Decimal
+    inps: Decimal = _ZERO
+
+    @property
+    def net(self) -> Decimal:
+        """The PdR net of its employee INPS."""
+        return self.eligible + self.excess
 
 
 @dataclass(frozen=True)
@@ -54,22 +66,35 @@ class _Taxable:
     apart_inps: Decimal = _ZERO
 
 
-def pdr_split(inp: _AmountsInput) -> _PdrSplit:
-    """Split the PdR of the run at what is left of its annual cap.
+def pdr_inps(inp: _AmountsInput, employee_rate: Decimal) -> Decimal:
+    """Return the employee INPS of the PdR of the run, at the rate of the run.
+
+    Returns:
+        The PdR times the employee rate, rounded; zero without a PdR.
+    """
+    return money(inp.event_substitute_base * employee_rate)
+
+
+def pdr_split(inp: _AmountsInput, employee_rate: Decimal) -> _PdrSplit:
+    """Split the PdR of the run, net of its INPS, at what is left of its cap.
 
     PdR eligibility must be resolved before taxable, because any excess
     beyond the annual cap (L. 199/2025, comma 9) returns to the ordinary
-    IRPEF base.
+    IRPEF base.  Both the cap and the substitute tax take the PdR net of
+    the employee INPS (:class:`_PdrSplit`).
 
     Returns:
-        The eligible and excess parts and the substitute tax.
+        The eligible and excess parts, the substitute tax and the INPS.
     """
+    inps = pdr_inps(inp, employee_rate)
+    net = inp.event_substitute_base - inps
     headroom = max(_ZERO, inp.pdr_rules.max_amount - inp.opening.fringe.pdr)
-    eligible = min(inp.event_substitute_base, headroom)
+    eligible = min(net, headroom)
     return _PdrSplit(
         eligible=eligible,
-        excess=inp.event_substitute_base - eligible,
+        excess=net - eligible,
         substitute_tax=money(eligible * inp.pdr_rules.flat_tax_rate),
+        inps=inps,
     )
 
 
@@ -100,7 +125,10 @@ def taxable_income(
     # The employee INPS on what is taxed apart reduces that taxable instead;
     # at the rate of the run, without the 1% additional IVS or the ceiling.
     apart_inps = money(inp.event_apart_inps_base * employee_rate)
-    period_taxable = money(inp.monthly_gross - inps_employee + apart_inps + irpef_base)
+    # The employee INPS of the PdR is already out of the PdR split, net.
+    period_taxable = money(
+        inp.monthly_gross - inps_employee + apart_inps + pdr.inps + irpef_base
+    )
     if pension is not None:
         period_taxable += pension.taxable_adjustment
     upcoming = inp.upcoming_gross + inp.upcoming_elements
@@ -155,5 +183,5 @@ def _separate(
     """
     if inp.additional_month:
         return max(_ZERO, period_taxable)
-    premiums = money((inp.event_separate_base + pdr.excess) * (1 - employee_rate))
+    premiums = money(inp.event_separate_base * (1 - employee_rate)) + pdr.excess
     return max(_ZERO, min(period_taxable, premiums))
