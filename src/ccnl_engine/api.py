@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING, Literal
 from ccnl_engine.amount.policies import ENGINE_CONTEXT
 from ccnl_engine.balance.opening.services import opening_state
 from ccnl_engine.catalog import services as _catalog
+from ccnl_engine.default.facade import FactFacade
 from ccnl_engine.period.input.services import (
     competence_plan,
     next_tax_year,
@@ -18,9 +19,7 @@ from ccnl_engine.period.input.services import (
 )
 from ccnl_engine.period.services import bundled_policies, bundled_repository
 from ccnl_engine.period.services import calculate_period as _calculate_period
-from ccnl_engine.year.competence.services import (
-    calculate_competence_year as _calculate_competence_year,
-)
+from ccnl_engine.year.competence import services as _competence
 from ccnl_engine.year.tax_year.services import calculate_tax_year as _calculate_tax_year
 
 if TYPE_CHECKING:
@@ -48,7 +47,7 @@ __all__ = ["PayrollEngine"]
 type Mode = Literal["simulation", "operational"]
 
 
-class PayrollEngine:
+class PayrollEngine(FactFacade):
     """Unified entry point for Italian CCNL payroll computation.
 
     Pass explicit ``repository`` and ``policies`` arguments to inject custom
@@ -232,7 +231,7 @@ class PayrollEngine:
         :class:`~ccnl_engine.errors.InvalidInputError`.
         """
         with localcontext(ENGINE_CONTEXT):
-            return _calculate_competence_year(
+            return _competence.calculate_competence_year(
                 competence_plan(plan),
                 repo=self._repo,
                 resolver=self._resolver,
