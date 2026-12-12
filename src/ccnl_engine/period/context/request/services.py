@@ -42,6 +42,7 @@ from ccnl_engine.pay_item.services import (
     _apply_extra_month_policy,
 )
 from ccnl_engine.period.context.agreement.services import load_contract
+from ccnl_engine.period.context.outcome.services import with_outcomes
 from ccnl_engine.period.context.request.chain import (
     base_chain,
     ratei_chain,
@@ -101,16 +102,13 @@ def _remember_completion(ctx: RunContext, completed: Apprentice | None) -> RunCo
     """
     if completed is None:
         return ctx
-    ctx.memo["completed_apprentice"] = completed
     request = ctx.request
     hired_on = (
         request.employment_period.started_on if request.employment_period else None
     )
     end = training_end(ctx.contract.ccnl, ctx.contract.level, completed, hired_on)
     benefit = contribution_contract(completed, end, ctx.contract.tctx.competence)
-    if benefit is not None:
-        ctx.memo["contribution_apprentice"] = benefit
-    return ctx
+    return replace(ctx, completed_apprentice=completed, contribution_apprentice=benefit)
 
 
 def _with_equalisation(
@@ -234,38 +232,40 @@ def build_context(
             tabellare=full_time.base,
             week_days=request.full_time_week_days,
         )
-    return _remember_completion(
-        RunContext(
-            request=request,
-            repo=repo,
-            resolver=resolver,
-            contract=contract,
-            withholding_schedule=schedule,
-            withholding=withholding,
-            worker_category=worker_category,
-            chain=chain,
-            apprenticeship=apprenticeship,
-            payment=payment,
-            upcoming_gross=upcoming_gross,
-            accrual=accrual,
-            var_pay_rules=repo.load_variable_pay_rules(fiscal_year),
-            policy_context=PolicyContext(
-                year=fiscal_year,
-                as_of=competence,
-                ccnl_id=contract.ccnl.meta.ccnl_id,
-                sector=contract.ccnl.meta.tax_sector,
-                gross_ytd=opening.cash.earnings.gross,
+    return with_outcomes(
+        _remember_completion(
+            RunContext(
+                request=request,
+                repo=repo,
+                resolver=resolver,
+                contract=contract,
+                withholding_schedule=schedule,
+                withholding=withholding,
+                worker_category=worker_category,
+                chain=chain,
+                apprenticeship=apprenticeship,
+                payment=payment,
+                upcoming_gross=upcoming_gross,
+                accrual=accrual,
+                var_pay_rules=repo.load_variable_pay_rules(fiscal_year),
+                policy_context=PolicyContext(
+                    year=fiscal_year,
+                    as_of=competence,
+                    ccnl_id=contract.ccnl.meta.ccnl_id,
+                    sector=contract.ccnl.meta.tax_sector,
+                    gross_ytd=opening.cash.earnings.gross,
+                ),
+                cp=CompetencePeriod(
+                    year=request.period_id.year, month=request.period_id.month
+                ),
+                regular_chain=regular_chain,
+                ratei_chain=ratei,
+                proration=proration,
+                settlements=settlements,
+                full_time_chain=full_time,
             ),
-            cp=CompetencePeriod(
-                year=request.period_id.year, month=request.period_id.month
-            ),
-            regular_chain=regular_chain,
-            ratei_chain=ratei,
-            proration=proration,
-            settlements=settlements,
-            full_time_chain=full_time,
-        ),
-        completed,
+            completed,
+        )
     )
 
 

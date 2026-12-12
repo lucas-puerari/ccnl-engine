@@ -1,12 +1,8 @@
-"""Context of one run: the request normalised into rules, chain and schedule.
-
-The context is an immutable record; :mod:`._context_build` resolves it from
-the request and :mod:`._context_facts` derives the facts it exposes.
-"""
+"""Context of one run: the request normalised into rules, chain and schedule."""
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from ccnl_engine.balance.opening.rules import opening_state_issue
@@ -29,10 +25,13 @@ if TYPE_CHECKING:
         MonthlyPayChain,
     )
     from ccnl_engine.compensation.proration.services import RunProration
+    from ccnl_engine.compensation.renewal_minimum.rules import RenewalMinimumAssessment
     from ccnl_engine.decision.models import CalculationIssue
     from ccnl_engine.employment.category.models import WorkerCategory
+    from ccnl_engine.employment.inputs import Apprentice
     from ccnl_engine.employment.period.inputs import EmploymentPeriod
     from ccnl_engine.extra_month.models import ExtraMonthAccrual
+    from ccnl_engine.fund.health.services import FundOutcome
     from ccnl_engine.pay_item.facade import CompetencePeriod
     from ccnl_engine.pay_item.policies import PolicyContext, PolicyResolver
     from ccnl_engine.period.context.agreement.services import RunContract
@@ -45,11 +44,7 @@ if TYPE_CHECKING:
     )
 
 
-__all__ = [
-    "chain_gross",
-    "installment_run",
-    "settles_tax_year",
-]
+__all__ = ["chain_gross", "installment_run", "settles_tax_year"]
 
 
 @dataclass(frozen=True)
@@ -83,7 +78,9 @@ class RunContext:
             employment, paid as extra-month earnings.
         full_time_chain: Pay chain of a fully employed regular month at full
             time, which the CCNL hourly base divides by its full-time divisor.
-        memo: Outcomes computed once per run (funds, renewal minimum).
+        completed_apprentice: The apprentice of a run after the training;
+            ``contribution_apprentice`` the one whose rates the run charges.
+        funds: Contractual funds, then ``renewal`` regime on the minimo, of the run.
     """
 
     request: PeriodCalculationRequest
@@ -106,7 +103,10 @@ class RunContext:
     proration: RunProration
     settlements: tuple[ExtraMonthAccrual, ...]
     full_time_chain: MonthlyPayChain
-    memo: dict[str, object] = field(default_factory=dict, init=False, compare=False)
+    completed_apprentice: Apprentice | None = None
+    contribution_apprentice: Apprentice | None = None
+    funds: FundOutcome | None = None
+    renewal: RenewalMinimumAssessment | None = None
 
     @property
     def fiscal_year(self) -> int:
