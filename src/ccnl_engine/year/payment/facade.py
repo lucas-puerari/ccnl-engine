@@ -1,0 +1,99 @@
+"""The payments of a year plan and its next run, on the engine's facade.
+
+A plan resolves the date of each run with the CCNL: an extra month paid on
+its contractual day (Commercio: the quattordicesima on 1 July, the
+tredicesima on 24 December), a date the plan names, an alternative
+calendar.  :meth:`PlanFacade.plan_payments` returns those payments, and
+:meth:`PlanFacade.calculate_next_period` computes the next run of the plan
+from a state as the whole year computes it: stretches, ratei, suspensions
+and tax-year order included, without rebuilding a ``PeriodInput`` by hand.
+"""
+
+from __future__ import annotations
+
+from dataclasses import replace
+from decimal import localcontext
+from typing import TYPE_CHECKING
+
+from ccnl_engine.amount.policies import ENGINE_CONTEXT
+from ccnl_engine.balance.models import PeriodState
+from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.period.input.services import competence_plan
+from ccnl_engine.validators import require_instance
+from ccnl_engine.year.competence.services import calculate_competence_year
+from ccnl_engine.year.payment.services import prepare_year
+
+if TYPE_CHECKING:
+    from ccnl_engine.assurance.policies import EngineMode
+    from ccnl_engine.calendar.payment.models import PaymentId
+    from ccnl_engine.pay_item.policies import PolicyResolver
+    from ccnl_engine.period.ports import KnowledgeRepository
+    from ccnl_engine.period.results import PeriodResult
+    from ccnl_engine.year.competence.inputs import CompetenceYearPlan
+
+__all__ = ["PlanFacade"]
+
+
+class PlanFacade:
+    """The plan methods of :class:`~ccnl_engine.PayrollEngine`."""
+
+    _repo: KnowledgeRepository
+    _resolver: PolicyResolver
+    _mode: EngineMode
+
+    def plan_payments(self, plan: CompetenceYearPlan) -> tuple[PaymentId, ...]:
+        """Return the payment of each run the plan computes, as it pays it.
+
+        Args:
+            plan: The competence year.
+
+        Returns:
+            Each run with the day it is paid, in payment order as
+            :meth:`calculate_competence_year` computes them; a run the
+            bundle does not cover is left out (``uncovered_runs`` of the
+            year).
+        """
+        with localcontext(ENGINE_CONTEXT):
+            prepared = prepare_year(competence_plan(plan), self._repo)
+        payments = (p.payment for p in prepared.payments)
+        return tuple(sorted(payments, key=lambda p: p.payment_date))
+
+    def calculate_next_period(
+        self, plan: CompetenceYearPlan, state: PeriodState | None = None
+    ) -> PeriodResult:
+        """Compute the first run of the plan that ``state`` has not closed.
+
+        The run is computed as :meth:`calculate_competence_year` computes it
+        opened on ``state``: same payment, request and result.  Feed its
+        ``closing_state`` back to compute the run after it.
+
+        Args:
+            plan: The competence year.
+            state: The state the run opens with; ``None`` takes
+                ``plan.opening_state``.
+
+        Returns:
+            The result of the run.
+
+        Raises:
+            InvalidInputError: When ``state`` is not a state or has closed
+                every run of the plan.
+        """
+        require_instance(
+            state, PeriodState, "state", feature="competence_year", optional=True
+        )
+        plan = competence_plan(plan)
+        opening = plan.opening_state if state is None else state
+        with localcontext(ENGINE_CONTEXT):
+            year = calculate_competence_year(
+                replace(plan, opening_state=opening),
+                repo=self._repo,
+                resolver=self._resolver,
+                bundle_version=self._repo.bundle_version,
+                mode=self._mode,
+                limit=1,
+            )
+        if not year.period_results:
+            msg = f"the state has closed every run of the plan of {plan.year}"
+            raise InvalidInputError(msg, field="state", feature="competence_year")
+        return year.period_results[0]

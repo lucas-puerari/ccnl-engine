@@ -8,6 +8,8 @@ other public name lives in one of the four namespaces: see
 ## Entry point
 
 ::: ccnl_engine.PayrollEngine
+    options:
+      inherited_members: true
 
 ## Modes
 

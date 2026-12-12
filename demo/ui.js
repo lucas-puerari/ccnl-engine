@@ -298,8 +298,9 @@ function py(call, ...args) {
 
 function selectedCcnl() { return document.getElementById("sel-ccnl").value; }
 
+// A percentage with one decimal: 62.5% of 40 hours is 25.
 function setPartTime(pct) {
-  const v = Math.min(100, Math.max(10, parseInt(pct, 10) || 100));
+  const v = Math.min(100, Math.max(1, Math.round((parseFloat(pct) || 100) * 10) / 10));
   document.getElementById("inp-parttime").value = String(v);
   document.getElementById("inp-parttime-pct").value = String(v);
 }
@@ -318,15 +319,30 @@ function refreshLevels(levelSel, ccnlId) {
   levelSel.disabled = !ccnlId;
   if (!ccnlId) return;
   _levelSubsectors = {};
+  _levelCategory = {};
   for (const level of py("load_ccnl_levels", ccnlId)) {
     const opt = document.createElement("option");
     opt.value = level.code;
     opt.textContent = levelLabel(level);
     levelSel.appendChild(opt);
     _levelSubsectors[level.code] = level.subsectors || [];
+    _levelCategory[level.code] = level.category || "";
   }
   if (Array.from(levelSel.options).some(o => o.value === current)) levelSel.value = current;
   refreshSubsectors(levelSel.value);
+  refreshCategory(levelSel.value);
+}
+
+// The category a level fixes is shown and not offered: another one would
+// contradict the CCNL.  An open level keeps the choice.
+let _levelCategory = {};
+
+function refreshCategory(levelCode) {
+  const sel = document.getElementById("sel-category");
+  const fixed = _levelCategory[levelCode] || "";
+  if (fixed) sel.value = fixed;
+  else if (sel.disabled) sel.value = "";
+  sel.disabled = Boolean(fixed);
 }
 
 // Sub-sectors a level is reserved to, by level code, for the chosen CCNL.
@@ -337,7 +353,10 @@ let _levelSubsectors = {};
 function refreshSubsectors(levelCode) {
   const options = _levelSubsectors[levelCode] || [];
   const sel = document.getElementById("sel-subsector");
-  sel.innerHTML = options.map(s => `<option value="${esc(s)}">${esc(s.replaceAll("_", " "))}</option>`).join("");
+  // Several sub-sectors: none is chosen for the visitor, the first included.
+  const neutral = options.length > 1
+    ? `<option value="">${esc(t("form.subsector.placeholder"))}</option>` : "";
+  sel.innerHTML = neutral + options.map(s => `<option value="${esc(s)}">${esc(s.replaceAll("_", " "))}</option>`).join("");
   show("subsector-field", options.length > 0);
 }
 
@@ -346,7 +365,8 @@ function updateApprentice(track) {
   show("div-apprentice", isApprentice);
   const ccnl = selectedCcnl();
   const level = document.getElementById("sel-level").value;
-  const tracks = isApprentice && ccnl && level ? py("load_level_tracks", ccnl, level) : [];
+  const subsector = readForm().subsector;
+  const tracks = isApprentice && ccnl && level ? py("load_level_tracks", ccnl, level, subsector) : [];
   const trackSel = document.getElementById("sel-apprentice-track");
   trackSel.innerHTML = `<option value="">${esc(t("form.apprentice.track_auto"))}</option>`;
   for (const { name } of tracks) {
@@ -368,7 +388,7 @@ function readForm() {
     level: document.getElementById("sel-level").value,
     contract: document.getElementById("sel-contract").value,
     category: document.getElementById("sel-category").value,
-    part_time_pct: parseInt(document.getElementById("inp-parttime").value, 10),
+    part_time_pct: parseFloat(document.getElementById("inp-parttime-pct").value),
     apprentice_months: parseInt(document.getElementById("inp-apprentice-months").value, 10) || 0,
     track: document.getElementById("sel-apprentice-track").value,
     seniority_months: seniority === "" ? null : parseInt(seniority, 10),
@@ -386,6 +406,9 @@ function readForm() {
 
 function formError(params) {
   if (!params.ccnl || !params.level) return t("form.error.level");
+  if (!document.getElementById("subsector-field").hidden && !params.subsector) {
+    return t("form.error.subsector");
+  }
   if (!(params.headcount >= 1)) return t("form.error.headcount");
   if (params.seniority_months !== null && !(params.seniority_months >= 0)) return t("form.error.seniority");
   return "";
@@ -695,8 +718,10 @@ function wireForm() {
   document.getElementById("sel-level").addEventListener("change", e => {
     document.getElementById("calc-btn").disabled = !e.target.value;
     refreshSubsectors(e.target.value);
+    refreshCategory(e.target.value);
     updateApprentice("");
   });
+  document.getElementById("sel-subsector").addEventListener("change", () => updateApprentice(""));
   document.getElementById("sel-contract").addEventListener("change", () => updateApprentice(""));
   document.getElementById("calc-btn").addEventListener("click", () => compute(null));
   document.getElementById("btn-hero").addEventListener("click", () => runExample(0));
