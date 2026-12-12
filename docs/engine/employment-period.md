@@ -100,7 +100,11 @@ employment dates and never from the runs already closed:
   Each rateo paid records a `base_salary` decision `extra_month_ratei_counted`
   with the months, the partly accrued months, the threshold, the comparison
   and whether the rule is the CCNL clause (`ccnl`), the default
-  (`engine_default`) or one the caller built (`request`). A caller building
+  (`engine_default`) or one the caller built (`request`), and what scaled
+  it: `scale` (the factor of hours and maternity share the ratei are paid
+  at), `hours_ratio` of the run and the window of the state it opened with
+  (`state_through`, `state_matured`, `state_liquidated`, `state_weighted`,
+  `state_days_known`; `"none"` without a window). A caller building
   the `ExtraMonthAccrual` of a `calculate_period` request can pass its own
   `MonthAccrualRule(min_days=15, comparison=AccrualComparison.MORE_THAN)`
   (from `ccnl_engine.extra_month.models` and

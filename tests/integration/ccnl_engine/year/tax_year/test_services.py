@@ -156,7 +156,7 @@ class TestTaxYear:
 
         assert year.period_results == ()
         assert year.closing_state == closing
-        assert year.assessed_payments == ()
+        assert year.coverage.assessed == ()
         assert not year.is_payable
         assert [str(p) for p in year.payments] == ["2026-12-regular@2027-01-13"]
         assert year.conguaglio is None

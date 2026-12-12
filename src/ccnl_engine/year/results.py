@@ -10,6 +10,7 @@ from ccnl_engine.amount.policies import in_engine_context
 from ccnl_engine.assurance.models import ResultAssurance
 from ccnl_engine.assurance.rules import assess_nothing_computed
 from ccnl_engine.ledger.remittance.models import remittance_summary
+from ccnl_engine.year.coverage.models import PaymentsCoverage
 from ccnl_engine.year.tax_year.closing.rules import close_tax_year
 
 if TYPE_CHECKING:
@@ -39,7 +40,7 @@ class PaymentsResult:
 
     The result is incremental: :attr:`assurance`, :attr:`is_payable`,
     :attr:`blockers` and :attr:`rulesets` assess the payments computed by
-    this call, :attr:`assessed_payments`, and nothing else.  A payment the
+    this call, :attr:`coverage` (``assessed``), and nothing else.  A payment the
     opening state already closed (a resumed or retried plan, or a late
     December carried in from the previous competence year) is vouched for
     by the result of the call that computed it.  A call that computed no
@@ -84,9 +85,19 @@ class PaymentsResult:
         return sum((r.period_employer_cost for r in self.period_results), _ZERO)
 
     @property
-    def assessed_payments(self) -> tuple[PaymentId, ...]:
-        """Payments computed by this call, the only ones :attr:`assurance` covers."""
-        return tuple(r.closing_state.cash.payments[-1] for r in self.period_results)
+    def coverage(self) -> PaymentsCoverage:
+        """The payments the totals hold, those closed before and those left out.
+
+        Its ``is_partial`` tells a year whose totals miss runs: a plan
+        resumed after May sums June onwards.
+        """
+        return PaymentsCoverage(
+            assessed=tuple(
+                r.closing_state.cash.payments[-1] for r in self.period_results
+            ),
+            closed=self.opening_state.cash.payments,
+            uncovered=tuple(u.payment for u in self.uncovered_runs),
+        )
 
     @property
     def assurance(self) -> ResultAssurance:

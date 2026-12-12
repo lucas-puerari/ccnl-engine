@@ -118,8 +118,8 @@ def test_facts_of_a_run_of_the_calendar_are_accepted() -> None:
     )
 
     for runs in (
-        [str(p.run_id) for p in competence.assessed_payments],
-        [str(p.run_id) for p in tax_year.assessed_payments],
+        [str(p.run_id) for p in competence.coverage.assessed],
+        [str(p.run_id) for p in tax_year.coverage.assessed],
     ):
         assert runs[0] == "2026-04-regular"
         assert "2026-12-thirteenth" in runs
