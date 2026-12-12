@@ -50,7 +50,13 @@ class NoticeBand(BaseModel):
         levels: Level codes the band applies to.
         causes: The terminations the band applies to.
         up_to_months: Longest service in months the band covers,
-            inclusive; ``None`` for any longer service.
+            inclusive; ``None`` for any longer service.  The service is
+            measured to the day: a service of 60 months and 10 days is
+            beyond a ceiling of 60 months ("oltre i cinque anni").
+        completed_months: Whether the ceiling counts completed months
+            only, a part of a month dropped (BCC art. 84 "per ogni
+            successivo anno", ANIA art. 69 "non hanno ancora compiuto"):
+            then 59 months and 20 days is within a ceiling of 59.
         months: Calendar months of notice.
         days: Further days of notice.
         indemnity_months: Monthly pays owed for a notice not given;
@@ -86,11 +92,28 @@ class NoticeBand(BaseModel):
     hired_until: date | None = None
     working_days: bool = False
     grounds: tuple[DismissalGround, ...] = ()
+    completed_months: bool = False
 
     @property
     def cohort(self) -> tuple[date | None, date | None]:
         """The hire days of the band, ``(None, None)`` for any hire."""
         return self.hired_from, self.hired_until
+
+    def covers(self, months: int, *, part_month: bool = False) -> bool:
+        """Return whether the band covers a service of ``months`` months.
+
+        Args:
+            months: Completed months of service.
+            part_month: Whether the service runs some days past them.
+
+        Returns:
+            ``True`` without a ceiling, below it, and at it unless the
+            service runs past it and the band counts the service to the day.
+        """
+        ceiling = self.up_to_months
+        if ceiling is None or months < ceiling:
+            return True
+        return months == ceiling and (self.completed_months or not part_month)
 
     def applies(
         self,
@@ -187,8 +210,13 @@ class NoticeRules(BaseModel):
         category: WorkerCategory | None = None,
         hired_on: date | None = None,
         ground: DismissalGround | None = None,
+        *,
+        part_month: bool = False,
     ) -> NoticeBand | None:
         """Return the band of ``level``, ``cause`` and ``category`` for a service.
+
+        ``part_month`` tells whether the service runs some days past
+        ``months_of_service``.
 
         Returns:
             The first band whose ceiling the service does not exceed;
@@ -201,7 +229,7 @@ class NoticeRules(BaseModel):
                 b
                 for b in self.bands
                 if b.applies(level, cause, category, hired_on, ground)
-                and (b.up_to_months is None or months_of_service <= b.up_to_months)
+                and b.covers(months_of_service, part_month=part_month)
             ),
             None,
         )
