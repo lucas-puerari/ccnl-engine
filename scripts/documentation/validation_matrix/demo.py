@@ -5,7 +5,7 @@ output verified, in which documented scenario, and which totals no
 external comparison covers yet (the employer cost included).  This module
 renders that view from the validation packets and the validation matrix
 into ``demo/validation.json``; :func:`main` of the matrix writes and checks
-it with the page and the README summary.
+it with the page and its summary of the independent comparisons.
 
 Each scenario lists its totals in three groups: ``matched`` within the
 tolerance, ``explained`` (a difference the packet explains item by item)

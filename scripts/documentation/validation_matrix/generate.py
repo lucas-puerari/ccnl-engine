@@ -74,9 +74,8 @@ from scripts.provenance.validation_packet.check import (
 
 ROOT = Path(__file__).resolve().parents[3]
 PAGE = ROOT / "docs" / "trust" / "validation-matrix.md"
-README = ROOT / "README.md"
 DEMO = ROOT / "demo" / "validation.json"
-#: The README block the summary replaces, between these two lines.
+#: The markers around the summary of the independent comparisons.
 _START = "<!-- validation-summary:start -->"
 _END = "<!-- validation-summary:end -->"
 _PERIOD = ROOT / "tests" / "knowledge" / "ccnl_engine" / "period"
@@ -298,6 +297,12 @@ def build_page(rows: dict[str, Row]) -> str:
         "output, or list what it still misses at each level in",
         "`scripts/provenance/readiness/baseline.json`, a list that only shrinks.",
         "",
+        "## Independent comparisons",
+        "",
+        summary(rows),
+        "",
+        "## Evidence per CCNL",
+        "",
         header,
         "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
@@ -338,7 +343,7 @@ def _group(output: dict[str, Any]) -> str:
 
 
 def summary(rows: dict[str, Row]) -> str:
-    """Render the README summary of the comparisons with independent outputs.
+    """Render the summary of the comparisons with independent outputs.
 
     One row per valid packet compared with a payroll provider or an official
     example (its scenario, the totals it matched, those whose difference it
@@ -411,37 +416,19 @@ def summary(rows: dict[str, Row]) -> str:
     return "\n".join(lines)
 
 
-def _readme(rows: dict[str, Row]) -> str:
-    """Return the README with its summary block rendered from ``rows``.
-
-    Returns:
-        The README text.
-
-    Raises:
-        ValueError: When the README has not both markers.
-    """
-    text = README.read_text(encoding="utf-8")
-    start, end = text.find(_START), text.find(_END)
-    if start < 0 or end < start:
-        msg = "README.md lacks the validation-summary markers"
-        raise ValueError(msg)
-    return text[:start] + summary(rows) + text[end + len(_END) :]
-
-
 def main(argv: list[str]) -> int:
-    """Write the page, the README summary and the demo view, or check them.
+    """Write the page and the demo view, or check them.
 
     Returns:
         The exit code.
     """
     rows = matrix()
-    page, readme, demo = build_page(rows), _readme(rows), render(rows)
+    page, demo = build_page(rows), render(rows)
     if "--check" in argv:
         stale = [
             name
             for name, path, text in (
                 ("docs/trust/validation-matrix.md", PAGE, page),
-                ("README.md", README, readme),
                 ("demo/validation.json", DEMO, demo),
             )
             if not path.exists() or path.read_text(encoding="utf-8") != text
@@ -450,12 +437,11 @@ def main(argv: list[str]) -> int:
             print(f"{name} is out of date.", file=sys.stderr)
         if stale:
             return 1
-        print("OK: the validation matrix, the README and the demo are up to date.")
+        print("OK: the validation matrix and the demo are up to date.")
         return 0
     PAGE.write_text(page, encoding="utf-8")
-    README.write_text(readme, encoding="utf-8")
     DEMO.write_text(demo, encoding="utf-8")
-    print(f"Written {PAGE}, {DEMO} and the summary of {README}")
+    print(f"Written {PAGE} and {DEMO}")
     return 0
 
 
