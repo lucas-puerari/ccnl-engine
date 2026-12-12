@@ -46,7 +46,6 @@ jobs:
           mkdir -p "docs/_build/demo/wheels/${WHEEL_BUILD}" docs/_build/demo/i18n
           sed "s/WHEEL_VERSION/${WHEEL_VERSION}/g" demo/index.html > docs/_build/demo/index.html
           mkdir -p docs/_build/demo/case
-          cp docs/examples/compare-case/*.json docs/_build/demo/case/
           cp demo/app.py       docs/_build/demo/app.py
           cp demo/style.css    docs/_build/demo/style.css
           cp demo/validation.json docs/_build/demo/validation.json
