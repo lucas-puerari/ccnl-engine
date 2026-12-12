@@ -320,6 +320,11 @@
       {
         "kind": "info",
         "text": "TRAVEL (art. 25 of the 2006 text): 50% of the daily pay of art. 15 punto 1 (1/25) for each day of a trasferta of more than 12 hours, 35% after the first month and 20% after the second, 20% for a frequent trasferta; without an overnight stay the monthly pay counts net of 232.41 EUR; no TFR; costs refunded apart. The Operatori di Vendita state their diaria."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: historical base or OCR clause only: renewal in force in 2026 has not been checked for modifying this notice article; no verified 2026 proposal.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -12906,7 +12911,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "f02321e7df9303682eae23612a3b28de61f402e35219dc12b4663a51ea0cfcb6",
+    "source_hash": "a6060de514c3bd044b68b49789201abb997fc7222f42c815ca9300d577f6a9e5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

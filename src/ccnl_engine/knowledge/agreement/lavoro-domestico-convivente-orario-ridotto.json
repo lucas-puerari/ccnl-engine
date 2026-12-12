@@ -255,6 +255,11 @@
             "review_id": "2026-11-09-ai-domestic-role-audit"
           }
         }
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: art. 40 separates service by weekly hours, doubles dismissal notice after maternity leave and halves resignation notice (including 15 calendar days -> 7.5 days). Neither working-hours/maternity conditions nor half-calendar days fit the data model. Source is the 2025 agreement cited in JSON.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -1050,7 +1055,7 @@
     "effective_until": null,
     "source": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
     "verification_status": "unverified",
-    "source_hash": "2c7e5d1031b94141085737ee7108fa604d5eb76df6f3f86d42054b7360b6fc94",
+    "source_hash": "20b7a6f7fa0033669a6bb929cc141a6d67437749f76624f4262706f9f7ec5608",
     "published_at": "2026-10-08",
     "source_type": "commercial_secondary"
   },

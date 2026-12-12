@@ -129,6 +129,11 @@
         "kind": "source",
         "capability": "parental_leave",
         "text": "PARENTAL TOP-UP, DAILY QUOTA: art. 52 (PDF p. 151) tops up the 30% indemnity to 50%; the days of the leave are deducted and paid with the daily quota of the absences, the monthly pay over 26, by maintainer decision of 2026-12-06, following the decision of 2026-12-05 for Legno-lapidei artigianato (the daily pay is the monthly pay over 26)."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: lapidei art. 69 gives operai one week (40 hours), and impiegati resignations may be halved on explicit worker request, which the data model cannot represent. The quoted text is the 2025 agreement.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -2804,7 +2809,7 @@
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "92be0336b48cb3985d79f59e9d29e3d937164956f4cea60b4340f570f5e17350"
+    "source_hash": "4229dae74fa0dfd74622e06b31f25e9ee84e78d68d2c4612572145c20f773647"
   },
   "work_rules": {
     "insured_absence": {

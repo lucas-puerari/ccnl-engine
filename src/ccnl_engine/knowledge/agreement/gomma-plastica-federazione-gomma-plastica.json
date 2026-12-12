@@ -117,6 +117,11 @@
           "remediation": "Resolved: art. 39 bands by seniority and category (review of 2026-12-04).",
           "status": "resolved"
         }
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: art. 56 resignation notice is half of dismissal notice subject to level-specific floors; half of three weeks is 10.5 calendar days, which the integer-days data model cannot represent. The cited text is 2021, with later 2023 and 2026 renewals.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -3290,7 +3295,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "ce7d2289afe8b9c8b18b646c024d2ad7c5a2bd2d56eb5a34524691258ece1a08",
+    "source_hash": "47e7ad6c7bfc897694df016e092679359de53900e205f6738d3edd02d57c06ba",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

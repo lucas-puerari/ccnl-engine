@@ -7020,6 +7020,11 @@
       {
         "kind": "info",
         "text": "Sickness (aspettativa per infermità, D.P.R. 395/1995 art. 16 and D.P.R. 3/1957 artt. 68 and 70): the 30 months of aspettativa for health and family reasons in a quinquennio (art. 70 c. 3) and the service-related wounds left out of the maximum (art. 16 cc. 2-3) are not applied by the engine: it does not stop at the 30 months, and it counts the service-wound days in the 18 months unless the caller leaves them out of the episodes. Maintainer decision of 2026-12-07 (general criterion: rare cases through the closest existing input): the cap binds only after two separate 18-month chains or with family aspettativa, which the administration records by provvedimento; the caller states the episodes the administration counts."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: public-law service status: DPR collective agreement does not set an ordinary private-sector termination-notice table; inspect statutory retirement/resignation/discharge provisions.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -7030,7 +7035,7 @@
     "effective_until": null,
     "source": "https://www.normattiva.it/atto/caricaDettaglioAtto?atto.dataPubblicazioneGazzetta=2025-04-18&atto.codiceRedazionale=25G00046&atto.articolo.numero=0&atto.articolo.sottoArticolo=1&atto.articolo.sottoArticolo1=0&qId=1ede7c71-4666-4c74-b496-2391fce88e7f",
     "verification_status": "unverified",
-    "source_hash": "22d716ded6168e9ae75d53cbc7a5b5560167917065f64f95553a146e0a81ad89",
+    "source_hash": "08bdf3c67ad9f099ed81ece64f55bae5747e6d0e2c9d02dc5f8a6e479c0b09de",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },

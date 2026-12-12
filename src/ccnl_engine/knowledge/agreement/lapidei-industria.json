@@ -145,6 +145,11 @@
       {
         "kind": "source",
         "text": "Fraction of a month of the extra-month ratei: art. 77 (PDF p. 50) of the operai gives 'tanti dodicesimi [...] per quanti sono i mesi di servizio prestati' without saying when a fraction of a month counts, and the accordo interconfederale of 27 October 1946 it descends from (art. 17) is silent too; the intermedi have a clause (art. 88, more than 15 days) but the engine has no intermedio category. For the operai, the intermedi and an undeclared category the engine default (at least 15 days) applies with a missing source, so a run with a partial month is not payable. A fraction of a month of more than 15 days counts as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule)."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: art. 98 covers the impiegati categories AS/A/B/C/D/E but not all JSON codes; the other categories' clauses and conversion to JSON codes CS/F could not be established. The notice article is the older 2008 text and the 2025 renewal was not verified for continuity.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -3259,7 +3264,7 @@
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/Scadenziario/Scadenza/19851/lapidei-industria",
     "verification_status": "verified",
-    "source_hash": "966fcf593e9088b9570f754c63a16295b9eba02bae46310c4dd954e7110ac015",
+    "source_hash": "98ae466b144fd2b98de6bf4747211d20984d5cdbf9f87d497a5128b2f2e76d00",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

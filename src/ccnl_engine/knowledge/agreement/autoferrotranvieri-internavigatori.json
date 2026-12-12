@@ -146,6 +146,11 @@
       {
         "kind": "source",
         "text": "TIME SUPPLEMENTS: the overtime bands and the night, holiday and holiday-night bands are verified on the CNEL deposit 735 (Testo unico 1976-1989, art. 17 with the 1984 raise of the night rates), a typed consolidated text; the signed texts at hand (ipotesi 28 November 2015, accordo 10 May 2022, intesa 11 December 2024 and verbale 20 March 2025) confirm the base and the revaluation of 'lavoro straordinario, festivo e notturno' but do not restate the percentages. RIPOSO stays derived: its rate is the festivo of art. 11, but paying the rest-day hours apart comes from the Accordo nazionale 25 luglio 1997 art. 14, read only in the 2013 compilation. Missing: a signed scan of the CCNL 12 marzo 1980 art. 11, of the CCNL 17 giugno 1982 and of the AN 25 luglio 1997."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: a summary gives notice for auxiliary mobility areas 1a–4a, but does not map CCNL parameter 100 to these areas; applicability must be verified against a signed CCNL in force in 2026.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -11513,7 +11518,7 @@
     "effective_until": null,
     "source": "https://www.uiltrasporti.it/wp-content/uploads/2025/03/TABELLA-AUTOFERRO.pdf",
     "verification_status": "unverified",
-    "source_hash": "99e15ede908fc10d39c17284e9610e7d523a677be0c8c1f4cb19a72bf5c378b8",
+    "source_hash": "60995b9d71891104f7f9a78d3b24bb3b644bbf39452787659ae7242ac6bcbdeb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

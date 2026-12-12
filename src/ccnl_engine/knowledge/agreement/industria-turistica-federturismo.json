@@ -83,6 +83,11 @@
       {
         "kind": "info",
         "text": "COMPARTI (artt. 81, 83, 86 of the parte generale hand the night and holiday rates to each special part): state EmployerProfile.subsector. strutture_alberghiere (Titolo X) and porti_turistici (Titolo XIII, which takes the hotel rules): night 24-6 25%, 12% for the role qualifica_notturna (Employment.roles must be stated), festività 20% (artt. 174, 176); imprese_viaggi_turismo (Titolo XI): festività 40% (art. 194), no ordinary night rate, and the only comparto with a trasferta allowance (art. 196); stabilimenti_balneari (Titolo XIV): festività 20% (art. 237), no ordinary night rate; pubblici_esercizi (Titolo XVI): night 25% and festività 20% for the staff paid a fixed pay (artt. 263, 265), the staff paid by the service percentage is not modelled; aria_aperta (Titolo XVII): night 25%, festività 20% (artt. 337, 339). The parchi (Titolo XII) set no night or holiday rate, and the aziende di intrattenimento (Titolo XV, PDF p. 212) count the hours from 20 to 6 as normal hours paid inside their table: no band, so the caller states the amount; so does a run that states no sub-sector. The Sunday allowance of art. 85 (10% of the hourly paga base nazionale conglobata) is of every comparto. Shift work: no allowance in the CCNL."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: source is a 2016 agreement while the bundle references later data; 2026 continuity and start must be verified; dismissal notice cannot start during sickness.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -2000,7 +2005,7 @@
     "effective_until": null,
     "source": "https://www.federturismo.it/it/documenti/documenti/12210-circolare-tabelle-retributive-ccnl-news-16-gennaio-2025/file.html",
     "verification_status": "unverified",
-    "source_hash": "c04eb9ffeb788cc8d5126bca56c15c3d6d9ba41296bea13f5914b7076e11918c",
+    "source_hash": "e70d09d41b44a9c9c6b10a828c1bfff73d1987ae0db1f97946f0242b13a7ebf2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

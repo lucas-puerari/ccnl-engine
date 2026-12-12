@@ -424,6 +424,11 @@
       {
         "kind": "info",
         "text": "PENSION FUND. Perseo Sirio (1% + 1% of the retribuzione utile ai fini del TFR). Enrolment is a fact: the silenzio-assenso of the hires from 2 January 2019 (accordo ARAN 16/09/2021) is not inferred, nor the three months a fixed term needs to enrol. The TFR conferred stays a notional INPS accrual."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: the managerial notice grows by 15 days for each additional year of service; the formula cannot be represented without ungrounded band boundaries. The cited older text also has a later renewal.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -434,7 +439,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.truenumbers.it/ccnl-dirigenti-enti-locali-aumenti-arretrati/",
     "verification_status": "unverified",
-    "source_hash": "fb57cabecb97430c1a472554c1b74539c1a8975e265ac9c127104830456d73e4",
+    "source_hash": "bfaf759e0a3c5b8befd80bd1d24fe1fec73c0ce0fb18d660c9945181403578dd",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

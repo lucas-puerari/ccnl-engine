@@ -78,6 +78,11 @@
       {
         "kind": "source",
         "text": "EDR 10.33 a month on every level (the elemento distinto della retribuzione of the Protocollo of 31 July 1992, lire 20,000): kept as the salary tables in use show it, but no signed text of the CCNL, of its renewals or of the parties' tables quantifies it, and art. 23 lists only minimo, contingenza and scatti. The EDR is that of the Protocollo interconfederale of 31 July 1992 (lire 20,000, 10,33 euro), as the tables in use show it (maintainer decision of 2026-12-05)."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: 2021 article separates manual and clerical rules; level/category mapping and 2025 renewal not verified.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -2860,7 +2865,7 @@
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/Accordo-rinnovo-ccnl-nazionale-tabacco-sciolto-2025-2028-02-07-25.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "231aa60437521c3f58cdf9a5dbec0b0127bfb97743f1896cacc4728261f455f9"
+    "source_hash": "f061de3560b4ce56f9959bc7da47a40cd1fb266f41ebe2804fa64dba837db19f"
   },
   "work_rules": {
     "sunday_holidays": {

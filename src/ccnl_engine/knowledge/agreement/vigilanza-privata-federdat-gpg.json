@@ -79,6 +79,11 @@
         "text": "COMPORTO OF ONE ILLNESS: up to 300 days of the same illness in the calendar year when certified as such before the 240 days; the engine ends the comporto at 240 days. The days past 180 are unpaid either way.",
         "capability": "sickness",
         "monetary_impact": "no"
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: art. 135 contains a table but does not state the applicable VI period after ten years; no complete NoticeRules can be proposed. Text only specifies other levels through 10 years; no >10-year band for VI: incomplete ladder, cannot submit as NoticeRules. Preavviso found in signed-text extraction; full level/cause ladder not verified; NOT-FOUND refers to complete applicable rule, not missing clause. source URLs: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/167336, https://uiltucs.it/wp-content/uploads/2024/07/Tabelle-CCNL-16.2.2024_firmato-2023-2026.pdf, https://servizi2.inps.it/CircolariZIP/Circolare%20numero%20152%20del%2018-08-2015.pdf;.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -1266,7 +1271,7 @@
     "effective_until": null,
     "source": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848",
     "verification_status": "unverified",
-    "source_hash": "f69eee9cea1c8126efe5fae71d2319c8d092b8d44375a90cec72b71820f5a4ee",
+    "source_hash": "dfa08392a4303f76f1b472e0a8abf26a5916bbff9a2514adb97e6fc4d286f6b1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -131,6 +131,11 @@
       {
         "kind": "info",
         "text": "APPRENTICE SENIORITY (Art. 58 point 7-bis of the renewal of 17 December 2025, p. 5): from 1 January 2026 the apprentices mature the increments at 6 euro each, not scaled by the apprenticeship percentage (seniority_increments.apprentice_amount); none before. The service of the apprentices already employed counts from 1 January 2026 (caller's Employment.seniority); the repricing at qualification follows the level from then."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: operai in the 2025 Art. 50 map to repository levels 4/5/6 (operaio); older Art. 49 applies to impiegati and 3°S. 2014 Art. 49 (PDF p. 29) has 1½/2/2½ months for levels 1/2/3S and 1/1½/2 months for 3/4, so entire non-integer ladders are omitted; repo classifies level 4 as operaio, so do not also assign the impiegato table to level 4. 2025 Art. 50 note on PDF p. 5 makes the new operaio terms effective for terminations from 1 February 2026; pre-effective-date terms (2014 Art. 50: 6/8/10 days) are not encoded. Any weekday is allowed: day_after is only the closest available start and may differ from same-day commencement. The article does not specify whether days are working/calendar days or whether indemnity includes ratei, or whether indemnity itself enters the TFR base.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -5536,7 +5541,7 @@
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
     "verification_status": "unverified",
     "published_at": "2026-09-12",
-    "source_hash": "275f8acec9d207fd3bd9a34e466b3a66032a32cc8093594ce4f309a87187ba58",
+    "source_hash": "92b0bfab16e3f2ca9673398d71cbd93feaa58df4cd36159649d098bcb9bb7fe6",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
