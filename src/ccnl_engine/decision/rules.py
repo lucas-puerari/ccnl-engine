@@ -147,7 +147,8 @@ def pdr_decision(
     """Return the decision recording the PdR substitute tax of the run.
 
     Args:
-        substitute_base: Bonus amount routed to the PdR substitute tax.
+        substitute_base: Bonus routed to the PdR substitute tax, net of its
+            employee INPS.
         eligible: Part of it within the annual limit still available.
         substitute_tax: Substitute tax on ``eligible``.
         rules: PdR rules of the year.

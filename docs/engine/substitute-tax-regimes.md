@@ -256,4 +256,12 @@ substitute rate.
 
 The PdR regime (productivity bonus) still uses its dedicated rules
 (`PdRRules`) and reads the same `PriorYearTaxFacts.employment_income`; it
-fails closed to ordinary IRPEF when the income is not provided.
+fails closed to ordinary IRPEF when the income is not provided. Its cap
+and its 1% tax take the premium net of the employee INPS ("al lordo della
+ritenuta fiscale [...] e al netto delle trattenute previdenziali
+obbligatorie", AdE circ. 28/E/2016 par. 1.4): 1,000 EUR at a 9.757%
+employee rate leaves 902.43 EUR at the substitute rate (9.02 EUR), and that
+INPS is no deduction of the ordinary taxable. The renewal and the night,
+holiday and shift regimes tax the gross amount: AdE circ. 2/E and 3/E of
+2026 do not say whether their base and the 1,500 EUR cap are net of the
+employee INPS.
