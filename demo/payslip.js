@@ -6,9 +6,14 @@
 
 const PDFJS = "./vendor/pdfjs/pdf.min.mjs?build=WHEEL_BUILD";
 const PDFJS_WORKER = "./vendor/pdfjs/pdf.worker.min.mjs?build=WHEEL_BUILD";
-// The form the cases go to: its action URL and the entry id of its single
-// question.  Empty until the form exists: the send button stays hidden.
-const PAYSLIP_FORM = { action: "", entry: "", notice: "" };
+// The form the cases go to: its action URL, the entry id of its single
+// question, and its page, which holds the full privacy notice.  Empty
+// values hide the send button.
+const PAYSLIP_FORM = {
+  action: "https://docs.google.com/forms/d/e/1FAIpQLSdxeHy9QByCdHxao0VJimcUNH2g4f7bcBJayfcomJBkPk_dxw/formResponse",
+  entry: "entry.188293456",
+  notice: "https://docs.google.com/forms/d/e/1FAIpQLSdxeHy9QByCdHxao0VJimcUNH2g4f7bcBJayfcomJBkPk_dxw/viewform",
+};
 
 let _payslipReady = false;
 let _reading = null;
