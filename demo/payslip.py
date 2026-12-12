@@ -1,11 +1,11 @@
 # ruff: file-ignore[implicit-namespace-package]
-"""Read a payslip in the browser and keep only typed, anonymous fields.
+"""Read a payslip in the browser and keep only typed, minimal fields.
 
 The page extracts the text of a PDF with pdf.js and passes it here, in
 Pyodide: nothing leaves the browser.  :func:`read_payslip` returns what it
 found, each field with the text it was read from (shown to the visitor
 only), and the kinds of personal data it saw and dropped.  :func:`payload`
-turns the fields the visitor confirmed into the anonymous case that may be
+turns the fields the visitor confirmed into the minimal case that may be
 sent: numbers, a year-month and codes from closed lists, never text read
 from the payslip, so no name can reach it even when the reading is wrong.
 :func:`compare_payslip` runs the engine on the same facts.
@@ -37,13 +37,27 @@ ELEMENT_CODES: dict[str, tuple[str, ...]] = {
     "edr": ("e.d.r", "edr", "elemento distinto"),
     "overtime": ("straordinari", "lavoro straordinario"),
     "holiday": ("festivit",),
-    "sickness": ("malattia",),
     "leave": ("ferie", "permessi", "rol"),
     "thirteenth": ("tredicesima", "13a", "13^"),
     "fourteenth": ("quattordicesima", "14a", "14^"),
     "allowance": ("indennit",),
     "bonus": ("premio", "una tantum", "bonus"),
 }
+#: Words of a pay element that reveal health, union membership or a court
+#: order (GDPR art. 9; Garante, docweb 1063659 on "pignoramento"): the
+#: element is dropped, not even sent as ``other``.
+SENSITIVE = (
+    "malattia",
+    "infortun",
+    "maternit",
+    "paternit",
+    "parental",
+    "104",
+    "sindacal",
+    "pignorament",
+    "cessione del quinto",
+    "trattenuta giudiziaria",
+)
 #: Payroll software, by a name printed on the payslip.
 SOFTWARE = (
     "zucchetti",
@@ -241,6 +255,13 @@ def _elements(lines: list[str], reading: Reading) -> None:
         low = _normal(line)
         if any(label in low for label in totals):
             continue
+        if any(word in low for word in SENSITIVE):
+            if (
+                re.search(_AMOUNT, line)
+                and "sensitive_element" not in reading.discarded
+            ):
+                reading.discarded.append("sensitive_element")
+            continue
         amounts = re.findall(_AMOUNT, line)
         if not amounts:
             continue
@@ -300,7 +321,7 @@ def read_payslip(text: str, catalog: list[dict[str, str]]) -> dict[str, Any]:
     reading.found("software", next((s for s in SOFTWARE if s in low), None), "")
     _totals(lines, reading)
     _elements(lines, reading)
-    reading.discarded = [
+    reading.discarded += [
         kind for kind, pattern in _PERSONAL.items() if pattern.search(text)
     ]
     if hired is not None:
@@ -358,11 +379,11 @@ _NUMBERS = (
 
 
 def payload(fields: dict[str, Any], lists: dict[str, list[str]]) -> dict[str, str]:
-    """Return the anonymous case of the confirmed fields.
+    """Return the minimal case of the confirmed fields.
 
     Every value is a number, a year-month or a member of a closed list:
     ``lists`` gives the CCNL ids, the level codes of the CCNL, the region
-    codes; the categories, contracts, element codes and software are fixed
+    codes; the categories, contracts and element codes are fixed
     here.  A value outside its list is sent as ``other``; a number or a
     year-month that does not parse is left out.
 
@@ -376,7 +397,6 @@ def payload(fields: dict[str, Any], lists: dict[str, list[str]]) -> dict[str, st
         "region": lists.get("region", []),
         "category": ["operaio", "impiegato", "quadro"],
         "contract": ["permanent", "fixed_term", "apprentice"],
-        "software": list(SOFTWARE),
     }
     case = {"schema": SCHEMA_VERSION, "case_id": uuid.uuid4().hex}
     for name, allowed in closed.items():
@@ -430,7 +450,7 @@ def payload_json(fields_json: str, lists_json: str) -> str:
     """JSON glue of :func:`payload` for the page.
 
     Returns:
-        The anonymous case as JSON.
+        The case as JSON.
     """
     return json.dumps(payload(json.loads(fields_json), json.loads(lists_json)))
 

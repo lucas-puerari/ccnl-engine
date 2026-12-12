@@ -102,7 +102,6 @@ def _read(payslip: types.ModuleType, name: str) -> dict[str, Any]:
                 "employee_contributions": "174.06",
                 "irpef": "73.88",
                 "net": "1532.92",
-                "software": "zucchetti",
             },
         ),
         (
@@ -218,3 +217,27 @@ def test_a_case_without_its_facts_is_not_run(payslip: types.ModuleType) -> None:
     """No CCNL, level or month: nothing to compare."""
     result = json.loads(payslip.compare_payslip(json.dumps({"ccnl": "other"})))
     assert result == {"error": "missing_facts"}
+
+
+def test_a_sensitive_element_is_dropped_not_sent(payslip: types.ModuleType) -> None:
+    """Sickness, union dues and a garnishment reveal art. 9 data: dropped whole."""
+    text = (
+        "CCNL Terziario Confcommercio\nLivello 4\nGennaio 2026\n"
+        "Paga base 1.257,46\nIndennita malattia INPS 120,00\n"
+        "Trattenuta sindacale 12,00\nPignoramento 150,00\n"
+        "Totale competenze 1.377,46\nNetto del mese 1.000,00\n"
+    )
+    reading = payslip.read_payslip(text, _CATALOG)
+    assert reading["elements"] == [{"code": "base_salary", "amount": "1257.46"}]
+    assert "sensitive_element" in reading["discarded"]
+    case = payslip.payload(
+        {**reading["fields"], "elements": reading["elements"]}, _LISTS
+    )
+    assert not any(v.endswith((":120.00", ":12.00")) for v in case.values())
+
+
+def test_the_software_is_shown_but_not_sent(payslip: types.ModuleType) -> None:
+    """The payroll software helps the reading; it is not needed by a case."""
+    reading = _read(payslip, "zucchetti_commercio")
+    assert reading["fields"]["software"] == "zucchetti"
+    assert "software" not in payslip.payload(reading["fields"], _LISTS)
