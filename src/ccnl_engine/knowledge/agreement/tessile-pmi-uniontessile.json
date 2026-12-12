@@ -394,6 +394,32 @@
         "findings": [
           "Read with pdftotext: one more day of compulsory paternity leave paid by the employer from 1 March 2025."
         ]
+      },
+      {
+        "id": "2026-12-11-ai-uniontessile-sickness",
+        "date": "2026-12-11",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 64 and art. 14 Parte Operai (2013 coordinated text, CNEL 101877) and art. 63 of the 2025 renewal, OCR.",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.subsector_rules"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/101877",
+            "sha256": "008b8a6ab4d4cc2601aa44ec63d57e53b3dea43a43696de6f9254c20e53fac8f"
+          },
+          {
+            "url": "https://confapi.lecco.it/wp-content/uploads/2025/02/9930_IPOTESI_DI_ACCORDO_RINNOVO_CCNL_UNIONTESSILE-CONFAPI_E_FILCTEM-CGIL_FEMCA-CISL_UILTEC-UIL_compressed.pdf",
+            "sha256": "da80d84ce2fa95d35415eff5b7c612dd8f0382a15999c47621edd9c5f04c3b5e"
+          }
+        ],
+        "findings": [
+          "Operai pay 50/100/50 by day; comporto 13 months over 30 by sector, 15 for documented serious illness; hospital stays out of the count in footwear, pens, eyewear and toys."
+        ]
       }
     ]
   },
@@ -8180,7 +8206,7 @@
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/250331_UNIONTESSILE%20RINNOVO%20CCNL%202024-2027.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "f61da38b6e1c6c019dfba05dadc67f4b1f4dba3260ec92cf53cf7e6dd60286cc"
+    "source_hash": "b54d00a87a47a1703e4eaab0123c6e0c11c1bb7fa11390618d11a3b079d082aa"
   },
   "work_rules": {
     "sunday_holidays": {
@@ -8828,6 +8854,289 @@
             "verified_at": "2026-12-07T16:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness"
+          }
+        }
+      }
+    },
+    "sickness_rules": {
+      "after_probation": true,
+      "carenza_integration_rate": "0.5",
+      "full_pay_integration_rate": "1",
+      "net_basis": true,
+      "max_duration_days": 455,
+      "comporto_windows": [
+        {
+          "seniority_months_from": 0,
+          "comporto_days": 394,
+          "serious_comporto_days": 455,
+          "window_months": 30,
+          "window_days": 909
+        }
+      ],
+      "day_bands": [
+        {
+          "day_from": 4,
+          "day_until": 181,
+          "integration_rate": "1"
+        },
+        {
+          "day_from": 181,
+          "integration_rate": "0.5",
+          "gross_basis": true
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-101877-tessile-pmi",
+            "title": "CCNL Tessile PMI Uniontessile, testo coordinato 2013 (CNEL 101877)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/101877",
+            "sha256": "008b8a6ab4d4cc2601aa44ec63d57e53b3dea43a43696de6f9254c20e53fac8f"
+          },
+          "page": "91-95, 117-118",
+          "section": "Art. 64 (malattia, per settore) and art. 14 Parte Operai",
+          "quote": "Art. 14 Parte Operai: In caso di malattia, all'operaio non in prova saranno corrisposti trattamenti assistenziali ad integrazione dell'indennità di malattia a carico dell'INPS [...] fino al raggiungimento dei seguenti limiti massimi: Dal 1° al 3° giorno di malattia: il 50% della retribuzione normale di fatto. Dal 4° al 180° giorno di malattia: 100% della retribuzione netta normale di fatto. [...] In aggiunta a quanto sopra, all'operaio ammalato, ove venisse a cessare il trattamento a carico dell'INPS, l'azienda riconoscerà una indennità pari al 50% della retribuzione normale di fatto per i periodi di malattia eccedenti il 6° mese compiuto e fino al termine del periodo di conservazione del posto. Art. 64 (settore tessile-abbigliamento-moda): per 13 mesi [...] ove nell'arco di 30 mesi si raggiungano i limiti predetti anche con più malattie [...] periodo mobile [...] 909 giorni di calendario immediatamente precedenti [...] 13 mesi è pari a 394 giorni di calendario [...] elevato a 15 mesi per le seguenti gravi patologie debitamente documentate e accertate che richiedano terapie salvavita."
+        },
+        "transformation": "Tessile-abbigliamento-moda and pelli e cuoio (no sub-sector or pelli_cuoio). Operai: 50% of the gross pay on the first three days, the INPS indemnity topped up to the net pay from day 4 to day 180, then 50% of the gross pay to the end of the comporto (INPS having stopped). Comporto 13 months (394 days by the CCNL's own conversion) of one illness and summed over the 909 or 912 days the sector names (30 months); a documented serious illness needing life-saving therapy reaches 15 months, 455 days at the same ratio 394/13. The 2025 renewal (art. 63, scanned, its struck-through numbers read at 300 dpi) brings the footwear comporto to 13 months in 30 and extends the serious-illness limit to every certified life-saving therapy; it leaves the pay unchanged. Not modelled: impiegati and intermedi (their own articles), the unpaid leave after the comporto, the hospital stays left out of the single-illness limit in footwear, pens, eyewear and toys (only out of the window sum here), the fixed-term comporto. The episode runs to 455 days so that a serious illness reaches its limit; an ordinary one ends at the 394 of the comporto.",
+        "note": "Scanned PDFs: quotes from OCR (2013 text pp. 91-99, 117-118; 2025 renewal pp. 8-10).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-11T21:30:43Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-11T21:30:43Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-ai-uniontessile-sickness"
+        }
+      }
+    },
+    "subsector_rules": {
+      "calzature": {
+        "sickness_rules": {
+          "after_probation": true,
+          "carenza_integration_rate": "0.5",
+          "full_pay_integration_rate": "1",
+          "net_basis": true,
+          "max_duration_days": 455,
+          "comporto_windows": [
+            {
+              "seniority_months_from": 0,
+              "comporto_days": 394,
+              "serious_comporto_days": 455,
+              "window_months": 30,
+              "hospital_excluded": true
+            }
+          ],
+          "day_bands": [
+            {
+              "day_from": 4,
+              "day_until": 181,
+              "integration_rate": "1"
+            },
+            {
+              "day_from": 181,
+              "integration_rate": "0.5",
+              "gross_basis": true
+            }
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-101877-tessile-pmi",
+                "title": "CCNL Tessile PMI Uniontessile, testo coordinato 2013 (CNEL 101877)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/101877",
+                "sha256": "008b8a6ab4d4cc2601aa44ec63d57e53b3dea43a43696de6f9254c20e53fac8f"
+              },
+              "page": "92, 117-118",
+              "section": "Art. 64 (malattia, per settore) and art. 14 Parte Operai",
+              "quote": "Art. 14 Parte Operai: In caso di malattia, all'operaio non in prova saranno corrisposti trattamenti assistenziali ad integrazione dell'indennità di malattia a carico dell'INPS [...] fino al raggiungimento dei seguenti limiti massimi: Dal 1° al 3° giorno di malattia: il 50% della retribuzione normale di fatto. Dal 4° al 180° giorno di malattia: 100% della retribuzione netta normale di fatto. [...] In aggiunta a quanto sopra, all'operaio ammalato, ove venisse a cessare il trattamento a carico dell'INPS, l'azienda riconoscerà una indennità pari al 50% della retribuzione normale di fatto per i periodi di malattia eccedenti il 6° mese compiuto e fino al termine del periodo di conservazione del posto. Art. 64 (settore tessile-abbigliamento-moda): per 13 mesi [...] ove nell'arco di 30 mesi si raggiungano i limiti predetti anche con più malattie [...] periodo mobile [...] 909 giorni di calendario immediatamente precedenti [...] 13 mesi è pari a 394 giorni di calendario [...] elevato a 15 mesi per le seguenti gravi patologie debitamente documentate e accertate che richiedano terapie salvavita."
+            },
+            "transformation": "Calzature: hospital stays out of the window sum (art. 64, 2025 renewal art. 63: 13 months in 30). Operai: 50% of the gross pay on the first three days, the INPS indemnity topped up to the net pay from day 4 to day 180, then 50% of the gross pay to the end of the comporto (INPS having stopped). Comporto 13 months (394 days by the CCNL's own conversion) of one illness and summed over the 909 or 912 days the sector names (30 months); a documented serious illness needing life-saving therapy reaches 15 months, 455 days at the same ratio 394/13. The 2025 renewal (art. 63, scanned, its struck-through numbers read at 300 dpi) brings the footwear comporto to 13 months in 30 and extends the serious-illness limit to every certified life-saving therapy; it leaves the pay unchanged. Not modelled: impiegati and intermedi (their own articles), the unpaid leave after the comporto, the hospital stays left out of the single-illness limit in footwear, pens, eyewear and toys (only out of the window sum here), the fixed-term comporto. The episode runs to 455 days so that a serious illness reaches its limit; an ordinary one ends at the 394 of the comporto.",
+            "note": "Scanned PDFs: quotes from OCR (2013 text pp. 91-99, 117-118; 2025 renewal pp. 8-10).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-11T21:30:43Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-11T21:30:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-11-ai-uniontessile-sickness"
+            }
+          }
+        }
+      },
+      "penne": {
+        "sickness_rules": {
+          "after_probation": true,
+          "carenza_integration_rate": "0.5",
+          "full_pay_integration_rate": "1",
+          "net_basis": true,
+          "max_duration_days": 455,
+          "comporto_windows": [
+            {
+              "seniority_months_from": 0,
+              "comporto_days": 394,
+              "serious_comporto_days": 455,
+              "window_months": 30,
+              "window_days": 912,
+              "hospital_excluded": true
+            }
+          ],
+          "day_bands": [
+            {
+              "day_from": 4,
+              "day_until": 181,
+              "integration_rate": "1"
+            },
+            {
+              "day_from": 181,
+              "integration_rate": "0.5",
+              "gross_basis": true
+            }
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-101877-tessile-pmi",
+                "title": "CCNL Tessile PMI Uniontessile, testo coordinato 2013 (CNEL 101877)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/101877",
+                "sha256": "008b8a6ab4d4cc2601aa44ec63d57e53b3dea43a43696de6f9254c20e53fac8f"
+              },
+              "page": "95-96, 117-118",
+              "section": "Art. 64 (malattia, per settore) and art. 14 Parte Operai",
+              "quote": "Art. 14 Parte Operai: In caso di malattia, all'operaio non in prova saranno corrisposti trattamenti assistenziali ad integrazione dell'indennità di malattia a carico dell'INPS [...] fino al raggiungimento dei seguenti limiti massimi: Dal 1° al 3° giorno di malattia: il 50% della retribuzione normale di fatto. Dal 4° al 180° giorno di malattia: 100% della retribuzione netta normale di fatto. [...] In aggiunta a quanto sopra, all'operaio ammalato, ove venisse a cessare il trattamento a carico dell'INPS, l'azienda riconoscerà una indennità pari al 50% della retribuzione normale di fatto per i periodi di malattia eccedenti il 6° mese compiuto e fino al termine del periodo di conservazione del posto. Art. 64 (settore tessile-abbigliamento-moda): per 13 mesi [...] ove nell'arco di 30 mesi si raggiungano i limiti predetti anche con più malattie [...] periodo mobile [...] 909 giorni di calendario immediatamente precedenti [...] 13 mesi è pari a 394 giorni di calendario [...] elevato a 15 mesi per le seguenti gravi patologie debitamente documentate e accertate che richiedano terapie salvavita."
+            },
+            "transformation": "Penne: 912 days, hospital stays out of the window sum. Operai: 50% of the gross pay on the first three days, the INPS indemnity topped up to the net pay from day 4 to day 180, then 50% of the gross pay to the end of the comporto (INPS having stopped). Comporto 13 months (394 days by the CCNL's own conversion) of one illness and summed over the 909 or 912 days the sector names (30 months); a documented serious illness needing life-saving therapy reaches 15 months, 455 days at the same ratio 394/13. The 2025 renewal (art. 63, scanned, its struck-through numbers read at 300 dpi) brings the footwear comporto to 13 months in 30 and extends the serious-illness limit to every certified life-saving therapy; it leaves the pay unchanged. Not modelled: impiegati and intermedi (their own articles), the unpaid leave after the comporto, the hospital stays left out of the single-illness limit in footwear, pens, eyewear and toys (only out of the window sum here), the fixed-term comporto. The episode runs to 455 days so that a serious illness reaches its limit; an ordinary one ends at the 394 of the comporto.",
+            "note": "Scanned PDFs: quotes from OCR (2013 text pp. 91-99, 117-118; 2025 renewal pp. 8-10).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-11T21:30:43Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-11T21:30:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-11-ai-uniontessile-sickness"
+            }
+          }
+        }
+      },
+      "occhiali": {
+        "sickness_rules": {
+          "after_probation": true,
+          "carenza_integration_rate": "0.5",
+          "full_pay_integration_rate": "1",
+          "net_basis": true,
+          "max_duration_days": 455,
+          "comporto_windows": [
+            {
+              "seniority_months_from": 0,
+              "comporto_days": 394,
+              "serious_comporto_days": 455,
+              "window_months": 30,
+              "window_days": 912,
+              "hospital_excluded": true
+            }
+          ],
+          "day_bands": [
+            {
+              "day_from": 4,
+              "day_until": 181,
+              "integration_rate": "1"
+            },
+            {
+              "day_from": 181,
+              "integration_rate": "0.5",
+              "gross_basis": true
+            }
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-101877-tessile-pmi",
+                "title": "CCNL Tessile PMI Uniontessile, testo coordinato 2013 (CNEL 101877)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/101877",
+                "sha256": "008b8a6ab4d4cc2601aa44ec63d57e53b3dea43a43696de6f9254c20e53fac8f"
+              },
+              "page": "97-98, 117-118",
+              "section": "Art. 64 (malattia, per settore) and art. 14 Parte Operai",
+              "quote": "Art. 14 Parte Operai: In caso di malattia, all'operaio non in prova saranno corrisposti trattamenti assistenziali ad integrazione dell'indennità di malattia a carico dell'INPS [...] fino al raggiungimento dei seguenti limiti massimi: Dal 1° al 3° giorno di malattia: il 50% della retribuzione normale di fatto. Dal 4° al 180° giorno di malattia: 100% della retribuzione netta normale di fatto. [...] In aggiunta a quanto sopra, all'operaio ammalato, ove venisse a cessare il trattamento a carico dell'INPS, l'azienda riconoscerà una indennità pari al 50% della retribuzione normale di fatto per i periodi di malattia eccedenti il 6° mese compiuto e fino al termine del periodo di conservazione del posto. Art. 64 (settore tessile-abbigliamento-moda): per 13 mesi [...] ove nell'arco di 30 mesi si raggiungano i limiti predetti anche con più malattie [...] periodo mobile [...] 909 giorni di calendario immediatamente precedenti [...] 13 mesi è pari a 394 giorni di calendario [...] elevato a 15 mesi per le seguenti gravi patologie debitamente documentate e accertate che richiedano terapie salvavita."
+            },
+            "transformation": "Occhiali: 912 days, hospital stays out of the window sum. Operai: 50% of the gross pay on the first three days, the INPS indemnity topped up to the net pay from day 4 to day 180, then 50% of the gross pay to the end of the comporto (INPS having stopped). Comporto 13 months (394 days by the CCNL's own conversion) of one illness and summed over the 909 or 912 days the sector names (30 months); a documented serious illness needing life-saving therapy reaches 15 months, 455 days at the same ratio 394/13. The 2025 renewal (art. 63, scanned, its struck-through numbers read at 300 dpi) brings the footwear comporto to 13 months in 30 and extends the serious-illness limit to every certified life-saving therapy; it leaves the pay unchanged. Not modelled: impiegati and intermedi (their own articles), the unpaid leave after the comporto, the hospital stays left out of the single-illness limit in footwear, pens, eyewear and toys (only out of the window sum here), the fixed-term comporto. The episode runs to 455 days so that a serious illness reaches its limit; an ordinary one ends at the 394 of the comporto.",
+            "note": "Scanned PDFs: quotes from OCR (2013 text pp. 91-99, 117-118; 2025 renewal pp. 8-10).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-11T21:30:43Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-11T21:30:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-11-ai-uniontessile-sickness"
+            }
+          }
+        }
+      },
+      "giocattoli": {
+        "sickness_rules": {
+          "after_probation": true,
+          "carenza_integration_rate": "0.5",
+          "full_pay_integration_rate": "1",
+          "net_basis": true,
+          "max_duration_days": 455,
+          "comporto_windows": [
+            {
+              "seniority_months_from": 0,
+              "comporto_days": 394,
+              "serious_comporto_days": 455,
+              "window_months": 30,
+              "window_days": 912,
+              "hospital_excluded": true
+            }
+          ],
+          "day_bands": [
+            {
+              "day_from": 4,
+              "day_until": 181,
+              "integration_rate": "1"
+            },
+            {
+              "day_from": 181,
+              "integration_rate": "0.5",
+              "gross_basis": true
+            }
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-101877-tessile-pmi",
+                "title": "CCNL Tessile PMI Uniontessile, testo coordinato 2013 (CNEL 101877)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/101877",
+                "sha256": "008b8a6ab4d4cc2601aa44ec63d57e53b3dea43a43696de6f9254c20e53fac8f"
+              },
+              "page": "98-99, 117-118",
+              "section": "Art. 64 (malattia, per settore) and art. 14 Parte Operai",
+              "quote": "Art. 14 Parte Operai: In caso di malattia, all'operaio non in prova saranno corrisposti trattamenti assistenziali ad integrazione dell'indennità di malattia a carico dell'INPS [...] fino al raggiungimento dei seguenti limiti massimi: Dal 1° al 3° giorno di malattia: il 50% della retribuzione normale di fatto. Dal 4° al 180° giorno di malattia: 100% della retribuzione netta normale di fatto. [...] In aggiunta a quanto sopra, all'operaio ammalato, ove venisse a cessare il trattamento a carico dell'INPS, l'azienda riconoscerà una indennità pari al 50% della retribuzione normale di fatto per i periodi di malattia eccedenti il 6° mese compiuto e fino al termine del periodo di conservazione del posto. Art. 64 (settore tessile-abbigliamento-moda): per 13 mesi [...] ove nell'arco di 30 mesi si raggiungano i limiti predetti anche con più malattie [...] periodo mobile [...] 909 giorni di calendario immediatamente precedenti [...] 13 mesi è pari a 394 giorni di calendario [...] elevato a 15 mesi per le seguenti gravi patologie debitamente documentate e accertate che richiedano terapie salvavita."
+            },
+            "transformation": "Giocattoli: 912 days, hospital stays out of the window sum. Operai: 50% of the gross pay on the first three days, the INPS indemnity topped up to the net pay from day 4 to day 180, then 50% of the gross pay to the end of the comporto (INPS having stopped). Comporto 13 months (394 days by the CCNL's own conversion) of one illness and summed over the 909 or 912 days the sector names (30 months); a documented serious illness needing life-saving therapy reaches 15 months, 455 days at the same ratio 394/13. The 2025 renewal (art. 63, scanned, its struck-through numbers read at 300 dpi) brings the footwear comporto to 13 months in 30 and extends the serious-illness limit to every certified life-saving therapy; it leaves the pay unchanged. Not modelled: impiegati and intermedi (their own articles), the unpaid leave after the comporto, the hospital stays left out of the single-illness limit in footwear, pens, eyewear and toys (only out of the window sum here), the fixed-term comporto. The episode runs to 455 days so that a serious illness reaches its limit; an ordinary one ends at the 394 of the comporto.",
+            "note": "Scanned PDFs: quotes from OCR (2013 text pp. 91-99, 117-118; 2025 renewal pp. 8-10).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-11T21:30:43Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-11T21:30:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-11-ai-uniontessile-sickness"
+            }
           }
         }
       }
