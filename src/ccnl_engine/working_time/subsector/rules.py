@@ -267,8 +267,8 @@ def _own_work_rules(
     """Return the work rules with those the sub-sector sets in their place.
 
     Returns:
-        ``work`` with the sickness, Sunday-holiday, trasferta, time-supplement
-        and ``absence`` rules of ``rules`` that are set.
+        ``work`` with the sickness, Sunday-holiday, trasferta, time-supplement,
+        notice and ``absence`` rules of ``rules`` that are set.
     """
     own = {
         "sickness_rules": rules.sickness_rules,
@@ -276,6 +276,7 @@ def _own_work_rules(
         "sunday_holidays": rules.sunday_holidays,
         "travel_allowance": rules.travel_allowance,
         "time_supplements": rules.time_supplements,
+        "notice": rules.notice,
         "absence_rules": absence,
     }
     return work.model_copy(update={k: v for k, v in own.items() if v is not None})
