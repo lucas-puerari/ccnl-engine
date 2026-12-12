@@ -115,7 +115,8 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "addizionale_regionale",
         "facts.regione",
         _PERIOD_REQUIREMENT,
-        "unknown residence: the regional surtax is not ruled out",
+        "unknown residence: the regional surtax is not ruled out; a comune_belfiore "
+        "the MEF list places in a province names it",
     ),
     "PeriodFacts.comune_belfiore": requires_fact(
         "addizionale_comunale",

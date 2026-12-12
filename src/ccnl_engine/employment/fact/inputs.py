@@ -218,23 +218,26 @@ class WorkPattern:
 
 def check_pattern_hours(
     weekly_hours: WeeklyHours | None, pattern: WorkPattern | None
-) -> None:
-    """Reject a weekly pattern whose days do not sum to the weekly hours.
+) -> WeeklyHours | None:
+    """Return the weekly hours, from the pattern's days when not stated.
+
+    Returns:
+        ``weekly_hours``; when ``None``, the sum of ``weekday_hours``.
 
     Raises:
-        InvalidInputError: When ``pattern`` states ``weekday_hours`` and
-            ``weekly_hours`` is missing or differs from their sum.
+        InvalidInputError: When ``weekly_hours`` differs from that sum.
     """
     hours = None if pattern is None else pattern.weekly_hours
-    if hours is None:
-        return
-    stated = None if weekly_hours is None else weekly_hours.value
+    if hours is None or weekly_hours is None:
+        return weekly_hours if hours is None else WeeklyHours(hours)
+    stated = weekly_hours.value
     if stated != hours:
         msg = (
             f"WorkPattern.weekday_hours sum to {hours} hours a week; "
             f"weekly_hours must state the same hours, got {stated}"
         )
         raise InvalidInputError(msg, feature=FEATURE)
+    return weekly_hours
 
 
 @dataclass(frozen=True, slots=True)
