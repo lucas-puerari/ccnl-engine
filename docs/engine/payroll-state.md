@@ -98,8 +98,10 @@ A state is persisted between runs as JSON with
 `stored_state_from_json`, as a `StoredState`: the state, its producer and
 its migrations. The producer is bound when the state is first stored:
 `stored_closing_state(result)` names this engine and the `bundle_version` of
-the repository the result read (the injected one, not the installed bundle),
-and `stored_imported_state(state)` names the import of another provider's
+the repository the result read (the injected one, not the installed bundle);
+a year result that ran no payment, because the plan was repeated on the
+state its last payment closed with, produced no state and is refused: keep
+the `StoredState` it was opened from, with its producer. And `stored_imported_state(state)` names the import of another provider's
 totals (`StateOrigin.OPENING_BALANCES`, no bundle version). The JSON carries
 `PeriodState.SCHEMA_VERSION`, the producer and the migrations. Reading checks
 only the schema version: the producer stays as written, for audit, so a
