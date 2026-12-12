@@ -205,6 +205,9 @@ def _map(reader: _Reader, value: dict[str, Any], path: str) -> object:
             reader.fail(f"{path}[{i}]", "not an [int or str key, value] pair")
             continue
         key, item = pair
+        if key in entries:
+            reader.fail(f"{path}[{i}]", f"the key {key!r} a second time")
+            continue
         entries[key] = reader.read(item, f"{path}[{key!r}]")
     return _INVALID if len(reader.errors) > before else entries
 
