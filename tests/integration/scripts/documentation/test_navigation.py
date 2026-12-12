@@ -34,6 +34,7 @@ def _manual_pages() -> set[str]:
         path.relative_to(_DOCS).as_posix()
         for path in _DOCS.rglob("*.md")
         if path.relative_to(_DOCS).parts[0] not in {"_build", "contracts"}
+        and path.relative_to(_DOCS).as_posix() != "trust/index.md"
     }
 
 

@@ -1,5 +1,7 @@
 # Reading a result
 
+Start with the [trust overview](index.md) for links to the evidence pages.
+
 A payroll result answers one question for an integration: can this amount be
 paid as it is? The answer is `result.is_payable`, and `result.blockers` says
 why not. Both come from `result.assurance`, a `ResultAssurance` derived from

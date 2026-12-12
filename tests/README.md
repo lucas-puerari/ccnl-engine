@@ -1,7 +1,7 @@
 # Test suite
 
 The layout below follows the
-[Architecture contract](../docs/engine/architecture-contract-trees.md#test-tree):
+[Architecture contract](../docs/engine/architecture-contract.md#test-tree):
 four categories, directories that mirror the code, test files named after the
 role of the module they test, or kept in the directory of that module.
 
