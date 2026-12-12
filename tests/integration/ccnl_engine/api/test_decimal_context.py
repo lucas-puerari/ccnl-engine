@@ -35,6 +35,7 @@ from ccnl_engine import (
     PeriodFacts,
     TaxYearPlan,
 )
+from ccnl_engine.comparison.totals.models import read_total
 from ccnl_engine.inputs import (
     ContributableHours,
     EmploymentPeriod,
@@ -45,6 +46,7 @@ from ccnl_engine.inputs import (
     WeeklyHours,
 )
 from ccnl_engine.interchange.result.serializers import result_to_json
+from ccnl_engine.results import compare_totals
 
 if TYPE_CHECKING:
     from ccnl_engine import CompetenceYearResult, TaxYearResult
@@ -176,3 +178,40 @@ def test_every_quantize_states_its_rounding() -> None:
         and not any(keyword.arg == "rounding" for keyword in node.keywords)
     ]
     assert bare == []
+
+
+#: The caller contexts a comparison must ignore: the precision of the review
+#: case, the default one with another rounding, and a trap on every inexact
+#: operation.
+_COMPARISON_CONTEXTS = (
+    Context(prec=4),
+    Context(prec=28, rounding=ROUND_DOWN),
+    Context(prec=28, traps=[Inexact]),
+    *_HOSTILE,
+)
+
+
+@pytest.mark.parametrize("caller", _COMPARISON_CONTEXTS)
+def test_a_comparison_ignores_the_callers_context(caller: Context) -> None:
+    """46 cents off on the base salary stay 46 cents off, whatever the context.
+
+    A precision of 4 digits would round 1,257.46 to 1,257 and read a match.
+    """
+    run = _years()[0].period_results[0]
+    engine = read_total(run, "base_salary")
+    payslip = engine - Decimal("0.46")
+    ledger = read_total(run, "employee_contributions")
+    with localcontext(caller):
+        comparison = compare_totals(
+            run,
+            {"base_salary": payslip, "employee_contributions": ledger},
+            tolerance=Decimal("0.01"),
+        )
+        read = read_total(run, "base_salary")
+    assert read == engine
+    (base, contributions) = comparison.differences
+    assert base.engine == engine
+    assert base.difference == Decimal("0.46")
+    assert not base.within_tolerance
+    assert contributions.difference == 0
+    assert not comparison.matches

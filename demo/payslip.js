@@ -3,6 +3,11 @@
 // form.  The PDF and its text never leave the page; only the case built by
 // payslip.py::payload (numbers, a year-month, codes) is sent, with no
 // cookie and no referrer.  Relies on ui.js: py(), t(), esc(), _pyodide.
+//
+// What is sent is what is shown: a case becomes sendable only once its
+// JSON is on the page, the send, the download and the confirmation use
+// that same text and its id, and any change (a field, a new file, an
+// error) withdraws it with the consent.
 
 const PDFJS = "./vendor/pdfjs/pdf.min.mjs?build=WHEEL_BUILD";
 const PDFJS_WORKER = "./vendor/pdfjs/pdf.worker.min.mjs?build=WHEEL_BUILD";
@@ -15,16 +20,39 @@ const PAYSLIP_FORM = {
   notice: "https://docs.google.com/forms/d/e/1FAIpQLSeD96lpPcGn9E09PFR1sX5Fi5CBG8J0ZfQFqwAptKyuti3NuQ/viewform",
 };
 
+// payslip.py runs as its own module, so its helpers never replace those
+// of app.py in the globals the simulator uses.
+const LOAD_PAYSLIP = [
+  "import sys, types",
+  "_payslip = types.ModuleType('payslip')",
+  "sys.modules['payslip'] = _payslip",
+  "exec(_payslip_source, _payslip.__dict__)",
+  "del _payslip_source",
+].join("\n");
+
 let _payslipReady = false;
 let _reading = null;
-let _case = null;
+// The case on the page: { text, id }, null when none may be sent.
+let _shown = null;
+let _sending = false;
 
 async function payslipModule() {
   if (_payslipReady) return;
   const resp = await fetch("./payslip.py?build=WHEEL_BUILD");
   if (!resp.ok) throw new Error(`payslip.py: ${resp.status}`);
-  _pyodide.runPython(await resp.text());
+  _pyodide.globals.set("_payslip_source", await resp.text());
+  _pyodide.runPython(LOAD_PAYSLIP);
   _payslipReady = true;
+}
+
+// Withdraw the case on the page and the consent given to it.
+function withdrawCase() {
+  _shown = null;
+  document.getElementById("ps-consent").checked = false;
+  document.getElementById("ps-send-btn").disabled = true;
+  document.getElementById("ps-case-json").textContent = "";
+  show("ps-compare", false);
+  show("ps-send", false);
 }
 
 // The text of a PDF, one line per row of glyphs, page after page.
@@ -123,9 +151,16 @@ function closedLists(fields) {
 }
 
 function comparePayslip() {
-  const fields = confirmedFields();
-  _case = py("payload_json", JSON.stringify(fields), JSON.stringify(closedLists(fields)));
-  const result = py("compare_payslip", JSON.stringify(_case));
+  withdrawCase();
+  let candidate, result;
+  try {
+    const fields = confirmedFields();
+    candidate = py("_payslip.payload_json", JSON.stringify(fields), JSON.stringify(closedLists(fields)));
+    result = py("_payslip.compare_payslip", JSON.stringify(candidate));
+  } catch (err) {
+    document.getElementById("ps-status").textContent = t("payslip.failed", { detail: String(err) });
+    return;
+  }
   const body = document.getElementById("ps-compare-body");
   if (result.error) {
     body.innerHTML = `<tr><td colspan="4">${esc(t(`payslip.error.${result.error}`, { detail: result.detail ?? "" }))}</td></tr>`;
@@ -137,42 +172,52 @@ function comparePayslip() {
   document.getElementById("ps-compare-blockers").textContent =
     result.blockers?.length ? t("payslip.compare.blockers", { n: result.blockers.length }) : "";
   show("ps-compare", true);
+  const text = JSON.stringify(candidate, null, 2);
+  document.getElementById("ps-case-json").textContent = text;
+  _shown = { text, id: candidate.case_id };
   show("ps-send", true);
-  document.getElementById("ps-case-json").textContent = JSON.stringify(_case, null, 2);
   const configured = PAYSLIP_FORM.action && PAYSLIP_FORM.entry;
   show("ps-send-form", Boolean(configured));
   if (PAYSLIP_FORM.notice) document.getElementById("ps-notice-link").href = PAYSLIP_FORM.notice;
 }
 
 async function sendCase() {
+  const sending = _shown;
+  if (!sending || _sending || !document.getElementById("ps-consent").checked) return;
+  _sending = true;
+  const button = document.getElementById("ps-send-btn");
+  button.disabled = true;
   const status = document.getElementById("ps-send-status");
-  const body = new URLSearchParams({ [PAYSLIP_FORM.entry]: JSON.stringify(_case) });
+  const body = new URLSearchParams({ [PAYSLIP_FORM.entry]: sending.text });
   try {
     // An opaque reply: the page cannot tell a success from a failure.
     await fetch(PAYSLIP_FORM.action, {
       method: "POST", mode: "no-cors", credentials: "omit",
       referrerPolicy: "no-referrer", body,
     });
-    status.textContent = t("payslip.send.done", { id: _case.case_id });
+    status.textContent = t("payslip.send.done", { id: sending.id });
   } catch (err) {
     status.textContent = t("payslip.send.failed");
   }
+  _sending = false;
   document.getElementById("ps-consent").checked = false;
-  document.getElementById("ps-send-btn").disabled = true;
+  button.disabled = true;
 }
 
 function downloadCase() {
-  const blob = new Blob([JSON.stringify(_case, null, 2)], { type: "application/json" });
+  if (!_shown) return;
+  const blob = new Blob([_shown.text], { type: "application/json" });
   const link = document.createElement("a");
   link.href = URL.createObjectURL(blob);
-  link.download = `payslip-case-${_case.case_id.slice(0, 8)}.json`;
+  link.download = `payslip-case-${_shown.id.slice(0, 8)}.json`;
   link.click();
   URL.revokeObjectURL(link.href);
 }
 
 async function readPayslip(file) {
   const status = document.getElementById("ps-status");
-  show("ps-review", false); show("ps-compare", false); show("ps-send", false);
+  withdrawCase();
+  show("ps-review", false);
   status.textContent = t("payslip.reading");
   try {
     await payslipModule();
@@ -181,7 +226,7 @@ async function readPayslip(file) {
       status.textContent = t("payslip.scan");
       return;
     }
-    _reading = py("read_payslip_json", text, JSON.stringify(py("list_ccnls")));
+    _reading = py("_payslip.read_payslip_json", text, JSON.stringify(py("list_ccnls")));
     status.textContent = t("payslip.read");
     renderReading();
   } catch (err) {
@@ -195,8 +240,12 @@ function wirePayslip() {
     if (file) readPayslip(file);
   });
   document.getElementById("ps-compare-btn").addEventListener("click", comparePayslip);
+  // Any edit of a field withdraws the case compared before it.
+  for (const kind of ["input", "change"]) {
+    document.getElementById("ps-fields").addEventListener(kind, withdrawCase);
+  }
   document.getElementById("ps-consent").addEventListener("change", e => {
-    document.getElementById("ps-send-btn").disabled = !e.target.checked;
+    document.getElementById("ps-send-btn").disabled = !(e.target.checked && _shown && !_sending);
   });
   document.getElementById("ps-send-btn").addEventListener("click", sendCase);
   document.getElementById("ps-download-btn").addEventListener("click", downloadCase);
