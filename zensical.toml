@@ -29,6 +29,8 @@ nav = [
   { "Trust" = [
     { "Reading a result" = "trust/reading-a-result.md" },
     { "What is verified" = "trust/what-is-verified.md" },
+    { "Provenance" = "trust/provenance.md" },
+    { "Decisions and versioning" = "trust/decisions.md" },
     { "Validation matrix" = "trust/validation-matrix.md" },
     { "Validation packets" = "trust/validation-packet.md" },
   ]},
@@ -55,6 +57,7 @@ nav = [
     { "Architecture rules" = "engine/architecture.md" },
     { "Architecture contract" = "engine/architecture-contract.md" },
     { "Architecture production map" = "engine/architecture-contract-map.md" },
+    { "Quality and review" = "contributing/quality-and-review.md" },
     { "Data operations" = "trust/data-operations.md" },
     { "Review plan" = "trust/review-plan.md" },
     { "Model completeness" = "trust/completeness.md" },

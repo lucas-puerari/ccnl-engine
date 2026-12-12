@@ -397,7 +397,7 @@ def _assurance_lines(data: dict[str, Any], ccnl_id: str) -> list[str]:
         (
             f"| **Rule provenance** | {_provenance_cell(ccnl_id)}"
             " | Payable rules of the file by the evidence behind each value"
-            " ([statuses](../trust/what-is-verified.md#provenance-status)) |"
+            " ([statuses](../trust/provenance.md#provenance-status)) |"
         ),
         (
             "| **Ruleset confidence** |"

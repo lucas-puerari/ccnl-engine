@@ -43,6 +43,21 @@ def test_every_manual_page_is_in_the_navigation() -> None:
     assert _manual_pages() - _nav_pages() == set()
 
 
+def test_manual_pages_stay_under_600_lines() -> None:
+    """Keep hand-written guides short; generated reports are not hand-edited."""
+    generated_only = {
+        "trust/validation-matrix.md",  # validation_matrix/generate.py writes the whole page
+        "trust/review-plan.md",  # review_plan/generate.py writes the whole page
+        "trust/completeness.md",  # completeness/report.py writes the whole page
+    }
+    over_limit = {
+        page: len((_DOCS / page).read_text(encoding="utf-8").splitlines())
+        for page in _manual_pages() - generated_only
+        if len((_DOCS / page).read_text(encoding="utf-8").splitlines()) > 600
+    }
+    assert over_limit == {}
+
+
 def test_the_navigation_lists_existing_pages_only() -> None:
     """A navigation entry names a page of ``docs/``."""
     missing = {page for page in _nav_pages() if not (_DOCS / page).is_file()}

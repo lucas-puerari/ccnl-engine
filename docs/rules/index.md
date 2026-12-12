@@ -50,7 +50,7 @@ print(ruleset.id, ruleset.version, ruleset.readiness)
 
 The ruleset identity is propagated into every `Calculation` so a payroll
 figure can be reproduced exactly from any historical snapshot. See
-[Trust: Versioning](../trust/reading-a-result.md#versioning).
+[Trust: Versioning](../trust/decisions.md#versioning).
 
 ## CCNL JSON schema
 
