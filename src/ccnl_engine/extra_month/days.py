@@ -7,6 +7,8 @@ from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from decimal import Decimal
+
     from ccnl_engine.extra_month.schedule.models import ExtraMonthSchedule
 
 __all__ = ["PlanAccrualDays", "absence_days", "week_days"]
@@ -26,11 +28,16 @@ class PlanAccrualDays:
         extra_months: The extra months of the plan's calendar, with the
             month each is paid in (an override may move it); ``()`` reads
             the standard calendar of the CCNL.
+        hours: The part-time ratio of the plan from each date, in date
+            order: the months of a window before its first run (not
+            covered by the bundle) weigh at their own hours; ``()`` weighs
+            them at the run's.
     """
 
     non_accruing: frozenset[date]
     unknown: frozenset[date]
     extra_months: tuple[ExtraMonthSchedule, ...] = ()
+    hours: tuple[tuple[date, Decimal], ...] = ()
 
 
 def absence_days(first: date, last: date) -> frozenset[date]:
