@@ -51,7 +51,23 @@ def test_qualified_pay_after_communicated_end() -> None:
         decision.reason_code == "training_completed_qualified_level"
         for decision in result.decisions
     )
-    assert result.contribution_breakdown == qualified.contribution_breakdown
+    # The apprentice rates go on for twelve months (D.Lgs. 81/2015 art. 47
+    # c. 7), unless the apprentice was hired from an unemployment benefit.
+    assert result.contribution_breakdown != qualified.contribution_breakdown
+    from_benefit = calculate_period(
+        replace(
+            request,
+            contract_type=Apprentice(
+                37,
+                programme_months=36,
+                training_ends_on=date(2025, 12, 31),
+                hired_on_unemployment_benefit=True,
+            ),
+        ),
+        repo=bundled_repository(),
+        resolver=bundled_policies(),
+    )
+    assert from_benefit.contribution_breakdown == qualified.contribution_breakdown
     with pytest.raises(MissingRequiredFactError, match="training end"):
         calculate_period(
             replace(request, contract_type=Apprentice(37, programme_months=36)),
