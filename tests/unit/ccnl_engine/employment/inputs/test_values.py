@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -146,13 +147,20 @@ class TestCheckPatternHours:
             WeeklyHours(Decimal(24)), WorkPattern(weekday_hours=_MON_WED)
         )
 
-    @pytest.mark.parametrize("weekly", [None, WeeklyHours(Decimal(20))])
-    def test_rejects_missing_or_different_hours(
-        self, weekly: WeeklyHours | None
-    ) -> None:
+    def test_rejects_different_hours(self) -> None:
         """The weekly hours are the single source of the part-time ratio."""
         with pytest.raises(InvalidInputError, match="sum to 24 hours a week"):
-            check_pattern_hours(weekly, WorkPattern(weekday_hours=_MON_WED))
+            check_pattern_hours(
+                WeeklyHours(Decimal(20)), WorkPattern(weekday_hours=_MON_WED)
+            )
+
+    def test_the_days_state_omitted_hours(self) -> None:
+        """No weekly hours: the 24 hours of the days; stated ones are kept."""
+        pattern = WorkPattern(weekday_hours=_MON_WED)
+        assert check_pattern_hours(None, pattern) == WeeklyHours(Decimal(24))
+        stated = WeeklyHours(Decimal(24))
+        assert check_pattern_hours(stated, pattern) is stated
+        assert check_pattern_hours(None, None) is None
 
 
 class TestContributableHours:
@@ -390,3 +398,18 @@ class TestCcnlIdentifier:
         """A filename, mixed case, a leading hyphen or an empty id are not ids."""
         with pytest.raises(InvalidInputError, match="CCNL slug"):
             Employment(ccnl_id=ccnl_id, level_code="4", contract_type=Permanent())
+
+
+def test_an_employment_takes_its_hours_from_the_days() -> None:
+    """4, 4, 4, 4, 4, 0, 0 without weekly hours: 20 hours, against 40."""
+    days = (Decimal(4),) * 5 + (Decimal(0),) * 2
+    employment = Employment(
+        ccnl_id="commercio-confcommercio",
+        level_code="4",
+        contract_type=Permanent(),
+        full_time_weekly_hours=WeeklyHours(Decimal(40)),
+        work_pattern=WorkPattern(weekday_hours=days),
+    )
+    assert employment.weekly_hours == WeeklyHours(Decimal(20))
+    with pytest.raises(InvalidInputError, match="full"):
+        replace(employment, full_time_weekly_hours=WeeklyHours(Decimal(16)))

@@ -20,6 +20,9 @@ from ccnl_engine.errors import InvalidInputError, OutOfScopeError
 from ccnl_engine.extra_month.balance.models import (
     window_days,
     window_scale,
+)
+from ccnl_engine.extra_month.balance.rules import (
+    window_matured,
     with_window_balance,
 )
 from ccnl_engine.extra_month.models import ExtraMonthAccrual
@@ -95,7 +98,8 @@ def run_accrual(
     )
     hours, full = request.weekly_hours, request.full_time_weekly_hours
     ratio = Decimal(1) if hours is None or full is None else hours.value / full.value
-    scale = window_scale(windows, kind, run.year, ratio, counted.accrued)
+    matured = window_matured(counted, windows)
+    scale = window_scale(windows, kind, run.year, ratio, matured)
     return replace(with_window_balance(counted, windows), scale=scale)
 
 
