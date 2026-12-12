@@ -4,6 +4,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import date, timedelta
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from ccnl_engine.extra_month.schedule.models import ExtraMonthSchedule
 
 __all__ = ["PlanAccrualDays", "absence_days", "week_days"]
 
@@ -19,10 +23,14 @@ class PlanAccrualDays:
     Attributes:
         non_accruing: Days of the plan that accrue no ratei.
         unknown: Days of the plan whose effect on the ratei is not known.
+        extra_months: The extra months of the plan's calendar, with the
+            month each is paid in (an override may move it); ``()`` reads
+            the standard calendar of the CCNL.
     """
 
     non_accruing: frozenset[date]
     unknown: frozenset[date]
+    extra_months: tuple[ExtraMonthSchedule, ...] = ()
 
 
 def absence_days(first: date, last: date) -> frozenset[date]:
