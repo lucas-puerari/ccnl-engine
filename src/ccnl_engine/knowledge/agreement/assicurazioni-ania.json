@@ -19506,7 +19506,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/",
     "verification_status": "unverified",
-    "source_hash": "88a8ccea63c0c4346038d82db5a4a4adf89fe2359ba6122aaf76c31b95d465c2",
+    "source_hash": "760acd9101c2837d4efb4591e7b41a8d2424fcf7cb13f5055dfdeeceb2ea812c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -20033,6 +20033,98 @@
           }
         }
       }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "L6",
+            "L5",
+            "L4",
+            "L3",
+            "L2",
+            "L1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 299,
+          "months": 6
+        },
+        {
+          "levels": [
+            "L6",
+            "L5",
+            "L4",
+            "L3",
+            "L2",
+            "L1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 9
+        },
+        {
+          "levels": [
+            "L7"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 299,
+          "months": 7
+        },
+        {
+          "levels": [
+            "L7"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 10
+        },
+        {
+          "levels": [
+            "L6",
+            "L5",
+            "L4",
+            "L3",
+            "L2",
+            "L1",
+            "L7"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "224217",
+            "title": "CCNL ANIA 22 febbraio 2017, testo definitivo (CNEL)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224217",
+            "sha256": "09bd618a920174dbee96c526dc46095053f581779fb53ab0b7410794504a1d51"
+          },
+          "page": "49, 87",
+          "section": "Art. 68-69; art. 132 (Funzionari)",
+          "quote": "ART. 68 La risoluzione del rapporto di lavoro ha luogo: a) per dimissioni; b) per recesso da parte dell'impresa a norma dell'art. 2118 c.c. nei limiti consentiti dalla legge; c) per malattia o conseguenza di infortunio la cui durata abbia superato il periodo contrattuale di conservazione del posto [...]; d) per recesso per giusta causa [...]; e) per recesso per giustificato motivo a norma della l. n. 604/1966 [...]; f) per morte. ART. 69 Per tutti i lavoratori/trici, con esclusione dei Funzionari, nei casi di risoluzione del rapporto di lavoro previsti ai punti b), c) ed e) del precedente art. 68, i termini di preavviso sono così fissati*: 1. per i lavoratori/trici che hanno superato il periodo di prova e non hanno ancora compiuto 25 anni di servizio effettivo: mesi 6; 2. per i lavoratori/trici che hanno compiuto 25 anni di servizio effettivo: mesi 9. Nel caso di risoluzione del rapporto di lavoro previsto al punto a) del precedente art. 68 il preavviso è di un mese. [...] ART. 132 Nei casi di risoluzione del rapporto di lavoro previsti ai punti b), c), e) ed f) del precedente art. 68, i termini di preavviso sono così fissati: 1. per i Funzionari che hanno superato il periodo di prova e non hanno ancora compiuto 25 anni di servizio effettivo: mesi 7; 2. per i Funzionari che hanno compiuto 25 anni di servizio effettivo: mesi 10. Nel caso di risoluzione del rapporto di lavoro previsto al punto a) del precedente art. 68 il preavviso è di un mese."
+        },
+        "transformation": "Every dismissal but for just cause (art. 68 lett. b, c, e) has the same notice, so no dismissal ground is read; 'non hanno ancora compiuto 25 anni' closes the first band at 299 months. Funzionari are level L7 (art. 132), the other levels follow art. 69; a resignation is one month for all. The 2022 renewal (CNEL 161496, read on OCR) does not touch these articles, so this is the text of January 2026; the renewal of 13 May 2026 is not read here.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-11T21:16:23Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-11T21:16:23Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-11-ai-ania-notice"
+        }
+      }
     }
   },
   "verification": {
@@ -20300,6 +20392,27 @@
         "checked": [
           "work_rules.sickness_rules.cumulation",
           "coverage.notes.sickness_serious_extensions"
+        ]
+      },
+      {
+        "id": "2026-12-11-ai-ania-notice",
+        "date": "2026-12-11",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 68-69 and 132 notice, CCNL ANIA 2017 (CNEL 224217), PDF pp. 49 and 87; 2022 renewal OCR checked for changes.",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224217",
+            "sha256": "09bd618a920174dbee96c526dc46095053f581779fb53ab0b7410794504a1d51"
+          }
+        ],
+        "findings": [
+          "6 or 9 months (7 or 10 for Funzionari) by 25 years of service for every dismissal but just cause; one month for a resignation; the 2022 renewal leaves them unchanged."
         ]
       }
     ]

@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-05-28 |
-| **Last review** | 2026-12-05 |
+| **Last review** | 2026-12-11 |
 | **Latest salary tranche** | 2027-09-01 |
 
 ## Review history
@@ -76,6 +76,7 @@ Durata 24 mesi: QQ
 | 2026-11-28 | claude-opus-5-5 (ai) | Art. 46 (PDF pp. 35-36, OCR and page images) against the encoding of the salario di anzianità: the level held and the uninterrupted service with the same Ente on 1 September 2025. | corrected | Corrected: the amount follows the level held on 1 September 2025 ('in base al livello di inquadramento alla data del 1° settembre 2025'), not the level of the run; every level carries the 15 EUR and the 20 EUR allowance, each paid to the role that states the group of the level held on that day.<br>Corrected: the two years of 'servizio ininterrotto presso lo stesso Ente' are stated by the same role, not read from the start of the employment period; the hire by 1 September 2023 stays a condition.<br>Resolved the limitation salario_di_anzianita: the preserved balances of earlier renewals are worker facts (IndividualElement). |
 | 2026-11-28 | claude-opus-5-5 (ai) | Art. 50 (PDF p. 37) and Art. 93 (PDF p. 56), OCR and page images, for the mission allowance. | corrected | Added: EUR 10 a day for a mission over 8 and up to 24 hours, EUR 20 a day over 24 hours, read on the hours of the whole mission; no distinction between Italy and abroad.<br>Art. 50 states no TFR rule; Art. 93 excludes the refunds and includes the pay of a non-occasional title: the event states tfr_base. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: sickness_net_basis. | corrected | The net pay the sickness integration refers to is read as the gross daily quota with the INPS indemnity grossed up by the worker's INPS rate, IRPEF left out (maintainer decision of 2026-12-05). |
+| 2026-12-11 | claude-opus-5-5 (ai) | Art. 88 notice, CCNL FISM 2024-2027, PDF p. 54 (OCR). | confirmed | One, two or three months by level group for both causes; four months on a total closure of the school or of one of its orders. |
 
 ## Salary table
 

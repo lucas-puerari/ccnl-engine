@@ -82,7 +82,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/agenzie-marittime-i481",
       "ruleset_version": "2026.2",
-      "source_hash": "57cb7b57a4e90781a6679cfd6dafc73e9b7e5ec18cd9cc8adbbaf672d04e2462",
+      "source_hash": "879b1ba8b2583830beff03ccf465a8eb73ee002e9e3cb3b01e6f3dc5dcc8dfc1",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/agenzie-marittime-i481.json.gz"
@@ -184,7 +184,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/assicurazioni-ania",
       "ruleset_version": "2026.2",
-      "source_hash": "88a8ccea63c0c4346038d82db5a4a4adf89fe2359ba6122aaf76c31b95d465c2",
+      "source_hash": "760acd9101c2837d4efb4591e7b41a8d2424fcf7cb13f5055dfdeeceb2ea812c",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/assicurazioni-ania.json.gz"
@@ -1292,7 +1292,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavanderie-industriali-assosistema",
       "ruleset_version": "2026.2",
-      "source_hash": "548229995d86fcca10bbdea497174138bc1419e424d48defd513c6d3f39926d3",
+      "source_hash": "48231fbe1aa51848c4eae459bc01954947ba9636d9a7b6e02aff502f805c0bdb",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/lavanderie-industriali-assosistema.json.gz"
@@ -1921,7 +1921,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/scuole-materne-fism",
       "ruleset_version": "2026.2",
-      "source_hash": "7b848b4b848bf00343bebbf6443d99af6949635489212f308fe5d63dfcfd1d68",
+      "source_hash": "cd1dc58bc813cd5ad3b70fa4a1aefd900882a8813f8f1b9753f18dc3d9ab71f3",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/scuole-materne-fism.json.gz"
