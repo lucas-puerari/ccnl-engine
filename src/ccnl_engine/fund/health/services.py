@@ -32,6 +32,7 @@ from ccnl_engine.fund.health.default import (
     FACT,
     by_default,
     default_notice,
+    idle_notice,
     unknown_issue,
 )
 from ccnl_engine.fund.health.rules import (
@@ -110,7 +111,7 @@ def contractual_funds(ctx: RunContext) -> FundOutcome:
             f.code for f in funds if not _a_choice(f)
         )
         outcome = with_opt_ins(ctx, funds, paid, _post)
-    notice = default_notice(funds, stated)
+    notice = (*default_notice(funds, stated), *idle_notice(funds, ctx.proration.idle))
     return replace(outcome, issues=(*outcome.issues, *notice))
 
 
@@ -243,6 +244,8 @@ def _paid(ctx: RunContext, fund: ContractualFund) -> ExtraMonthSettlement:
     employee_share = fund.reduced_employee if reduced else None
     employer = _monthly(ctx, fund, employer_share or fund.employer, share=share)
     employee = _monthly(ctx, fund, employee_share or fund.employee, share=share)
+    if ctx.proration.idle:  # owed for the month, no pay to withhold the share
+        employee = _ZERO
     solidarity = money(employer * fund.solidarity_rate)
     if fund.welfare:
         return _welfare(ctx, fund, employer)

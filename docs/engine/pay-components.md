@@ -78,7 +78,9 @@ In a month outside `months` the regular or termination run posts no
 monthly pay: its `base_salary` decision has the reason
 `vertical_part_time_month_not_worked` and the input `month_worked=false`,
 the INPS minimum reason is `month_not_worked`, no contractual fund amount
-of the month is owed, and the engine computes no sick pay on the month (an
+of the month is owed (a health fund still is: see
+[Employer funds](pay-components-funds.md)), and the engine computes no sick
+pay on the month (an
 amount the caller states on a `SickLeaveEvent` is still paid). The months not worked accrue no
 extra-month rateo: a worker of January to June is paid half a tredicesima,
 on the pay of the payment month. The withholding projection of the
