@@ -149,6 +149,11 @@ class Apprentice:
             (:func:`~ccnl_engine.employment.apprentice.rules.on_month`).
             ``None``: a single run counts ``months_elapsed`` as stated, a
             year plan at its first month.
+        hired_on_unemployment_benefit: Whether the apprentice was hired
+            under D.Lgs. 81/2015 art. 47 c. 4, from mobility or an
+            unemployment benefit, which keeps no contribution benefit after
+            the training (c. 7); ``None`` when not stated, read only in the
+            twelve months after the training.
 
     Raises:
         InvalidInputError: When a field has the wrong type or range.
@@ -170,6 +175,7 @@ class Apprentice:
     prior_rate: Decimal | None = None
     levels_below: int | None = None
     months_as_of: date | None = None
+    hired_on_unemployment_benefit: bool | None = None
     type: Literal["apprentice"] = field(default="apprentice", init=False)
 
     def __post_init__(self) -> None:  # noqa: D105
@@ -265,9 +271,10 @@ class Apprentice:
             maximum=Decimal(1),
             optional=True,
         )
-        if self.objective_one_area is not None:
-            require_bool(
-                self.objective_one_area,
-                "Apprentice.objective_one_area",
-                feature=_CONTRACT_FEATURE,
-            )
+        for name in ("objective_one_area", "hired_on_unemployment_benefit"):
+            if getattr(self, name) is not None:
+                require_bool(
+                    getattr(self, name),
+                    f"Apprentice.{name}",
+                    feature=_CONTRACT_FEATURE,
+                )

@@ -209,3 +209,67 @@ def test_a_level_the_ccnl_notice_omits_has_no_indemnity() -> None:
     assert [(i.code, i.cause) for i in effect.issues] == [
         ("notice_band_missing", "rule")
     ]
+
+
+@pytest.mark.parametrize(
+    ("months", "part_month", "completed", "covered"),
+    [
+        (59, True, False, True),
+        (60, False, False, True),
+        (60, True, False, False),
+        (61, False, False, False),
+        (60, True, True, True),
+        (61, False, True, False),
+    ],
+)
+def test_a_ceiling_counts_the_service_to_the_day(
+    months: int, part_month: bool, completed: bool, covered: bool
+) -> None:
+    """60 months and some days is beyond 60, unless the band counts completed months."""
+    band = _band(60).model_copy(update={"completed_months": completed})
+    assert band.covers(months, part_month=part_month) is covered
+
+
+def test_an_open_band_covers_any_service() -> None:
+    """No ceiling: any length of service."""
+    assert _band(None).covers(600, part_month=True)
+
+
+@pytest.mark.parametrize(
+    ("received", "part_month"),
+    [(date(2026, 1, 20), False), (date(2026, 1, 21), True), (date(2026, 1, 19), True)],
+)
+def test_the_service_runs_past_its_months_off_the_anniversary(
+    received: date, part_month: bool
+) -> None:
+    """A month of service completes on the day of the month of ``as_of``."""
+    fact = SeniorityFact(
+        months=0, as_of=date(2021, 1, 20), source=SenioritySource.EMPLOYER_RECORDS
+    )
+    assert fact.part_month_on(received) is part_month
+
+
+def test_five_years_and_some_days_take_the_next_band() -> None:
+    """Commercio level 1: 'oltre i cinque anni' the day after the anniversary."""
+    work = load_ccnl("commercio-confcommercio").work_rules
+    assert work is not None
+    assert work.notice is not None
+    within = work.notice.band("1", _D, 60, part_month=False)
+    beyond = work.notice.band("1", _D, 60, part_month=True)
+    assert within is not None
+    assert beyond is not None
+    assert (within.days, beyond.days) == (60, 90)
+
+
+def test_a_bcc_ladder_counts_completed_years() -> None:
+    """BCC art. 84: a part of a year adds nothing to the half month per year."""
+    work = load_ccnl("bcc-credito-cooperativo").work_rules
+    assert work is not None
+    assert work.notice is not None
+    bands = [
+        b
+        for b in work.notice.bands
+        if b.up_to_months is not None and b.up_to_months % 12
+    ]
+    assert bands
+    assert all(b.completed_months for b in bands)

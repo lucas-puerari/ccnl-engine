@@ -19506,7 +19506,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/",
     "verification_status": "unverified",
-    "source_hash": "760acd9101c2837d4efb4591e7b41a8d2424fcf7cb13f5055dfdeeceb2ea812c",
+    "source_hash": "31f7f08d4567c57e078fd715adc9066fbfaecb712233ba581fc32a79dc9c5188",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -20049,7 +20049,8 @@
             "dismissal"
           ],
           "up_to_months": 299,
-          "months": 6
+          "months": 6,
+          "completed_months": true
         },
         {
           "levels": [
@@ -20073,7 +20074,8 @@
             "dismissal"
           ],
           "up_to_months": 299,
-          "months": 7
+          "months": 7,
+          "completed_months": true
         },
         {
           "levels": [
