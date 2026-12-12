@@ -98,7 +98,16 @@ an element or a group:
 | the fund is not named | the elemento distinto as an earning in the INPS and IRPEF bases (and the TFR base when the CCNL says so), on the extra months when it is due "per 14 mensilità" |
 
 The shares are per capita: a fixed share is due in full whatever the part
-time, a share in percent follows the minimo of the run. The element is pay:
+time, a share in percent follows the minimo of the run. A health fund is
+owed for every month of the employment, the months of a vertical part time
+not worked included (Fondo Est, FAQ "part time verticale": "sia per i mesi
+di effettivo svolgimento dell'attività lavorativa, sia per i mesi non
+lavorati"): such a month posts the employer share and its solidarity, and
+does not withhold the worker share from a payslip without pay; the
+non-blocking notice `contractual_fund_share_not_withheld` names the funds,
+whose worker share the employer recovers as agreed with the worker. The
+contractual contribution of a CCNL to its pension fund, the bilateral
+bodies and the elements are not owed in such a month. The element is pay:
 part time, a partial month and the ratei of an extra month scale it, unless
 the CCNL owes it in full (`alternative_scaled: false`). A yearly amount
 (`annual`, e.g. Qu.A.S.) is charged a twelfth a month. Funds that are
