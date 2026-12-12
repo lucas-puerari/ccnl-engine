@@ -10,9 +10,9 @@ const PDFJS_WORKER = "./vendor/pdfjs/pdf.worker.min.mjs?build=WHEEL_BUILD";
 // question, and its page, which holds the full privacy notice.  Empty
 // values hide the send button.
 const PAYSLIP_FORM = {
-  action: "https://docs.google.com/forms/d/e/1FAIpQLSdxeHy9QByCdHxao0VJimcUNH2g4f7bcBJayfcomJBkPk_dxw/formResponse",
-  entry: "entry.188293456",
-  notice: "https://docs.google.com/forms/d/e/1FAIpQLSdxeHy9QByCdHxao0VJimcUNH2g4f7bcBJayfcomJBkPk_dxw/viewform",
+  action: "https://docs.google.com/forms/d/e/1FAIpQLSeD96lpPcGn9E09PFR1sX5Fi5CBG8J0ZfQFqwAptKyuti3NuQ/formResponse",
+  entry: "entry.1002228569",
+  notice: "https://docs.google.com/forms/d/e/1FAIpQLSeD96lpPcGn9E09PFR1sX5Fi5CBG8J0ZfQFqwAptKyuti3NuQ/viewform",
 };
 
 let _payslipReady = false;
