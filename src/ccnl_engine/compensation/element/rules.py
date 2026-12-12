@@ -174,7 +174,9 @@ def _percentage_supplement(
     )
     if allowance.percentage_include_seniority:
         own_elements += seniority
-    return own_elements, money(own_elements * present(allowance.percentage_rate))
+    # A percentage allowance always states its rate: an integrity check only.
+    rate = present(allowance.percentage_rate)  # pragma: no mutate
+    return own_elements, money(own_elements * rate)
 
 
 def _level_chain(
