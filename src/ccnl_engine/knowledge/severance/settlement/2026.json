@@ -114,15 +114,49 @@
       }
     }
   },
+  "cessation_deduction": {
+    "full": "70.00",
+    "floor": "50.00",
+    "span": "20.00",
+    "lower": "7500.00",
+    "middle": "28000.00",
+    "upper": "30000.00",
+    "provenance": {
+      "status": "verified",
+      "location": {
+        "source_document": {
+          "document_id": "dm-mef-2008-03-20-tfr",
+          "title": "D.M. Economia e Finanze 20 marzo 2008, riduzione del prelievo fiscale sul TFR (G.U. n. 78 del 2 aprile 2008)",
+          "kind": "gazzetta",
+          "url": "https://www.gazzettaufficiale.it/eli/gu/2008/04/02/78/sg/pdf",
+          "sha256": "42ff4882b7410895e81b130d01b1c1d97a33bc99daeb81cce0cd2290cb0bf37d"
+        },
+        "section": "art. 1 c. 1-2, G.U. pp. 3-4",
+        "quote": "ridotta di un importo pari a: a) 70 euro se il reddito di riferimento non supera 7.500 euro; b) 50 euro, aumentato del prodotto fra 20 euro e l’importo corrispondente al rapporto tra 28.000 euro, diminuito del reddito di riferimento, e 20.500 euro, se l’ammontare del reddito di riferimento e' superiore a 7.500 euro ma non a 28.000 euro; c) 50 euro, se il reddito di riferimento e' superiore a 28.000 euro ma non a 30.000 euro. La detrazione spetta per la parte corrispondente al rapporto tra l’importo di 30.000 euro, diminuito del reddito di riferimento, e l’importo di 2.000 euro."
+      },
+      "transformation": "full 70 up to lower 7,500; floor 50 plus span 20 times (middle 28,000 - R) / 20,500 up to 28,000; floor 50 times (upper 30,000 - R) / 2,000 up to 30,000; the shares taken to four decimals (c. 2); R the reference income of art. 19 TUIR (c. 3). The deduction lowers the separate tax of the TFR, after the fixed-term deduction, down to zero at most.",
+      "note": "Legal basis L. 244/2007 art. 2 c. 514, in the Normattiva text in force on 1 January and 1 December 2026; abrogated from 1 January 2027 by D.Lgs. 19 giugno 2026 n. 117: do not copy this block to a later year. CU 2026 instructions, punto 902 (p. 66), still list it. The decree grants it for one cessation per tax year (c. 5) and on the acconti, not on the anticipazioni (c. 6). Verified on 2026-12-12 by an AI review against the Gazzetta PDF (sha256 above).",
+      "extraction": {
+        "method": "ai",
+        "model": "claude-opus-5-5",
+        "extraction_timestamp": "2026-12-12T09:00:00Z",
+        "effective_from": "2026-01-01",
+        "effective_until": "2026-12-31",
+        "verified_by": "claude-opus-5-5",
+        "verified_at": "2026-12-12T09:00:00Z",
+        "verification_status": "verified"
+      }
+    }
+  },
   "ruleset": {
     "id": "tax/2026/tfr-settlement",
-    "version": "2026.1",
+    "version": "2026.2",
     "effective_from": "2026-01-01",
     "effective_until": "2026-12-31",
     "published_at": "2026-10-19",
-    "source": "D.P.R. 917/1986 (TUIR) artt. 17 c. 1 lett. a and 19 c. 1; c.c. art. 2120 c. 1",
+    "source": "D.P.R. 917/1986 (TUIR) artt. 17 c. 1 lett. a and 19 c. 1; c.c. art. 2120 c. 1; L. 244/2007 art. 2 c. 514 and D.M. 20 March 2008",
     "source_type": "official_primary",
     "verification_status": "unverified",
-    "source_hash": "a72d0d735fc46d213bb54bce40fab7af62611bf02634a27f33bf10ba1508e6d3"
+    "source_hash": "5d6ed55e01b15a8b37e792017de88995d7b2d9a3d2e45b943bfd4d95c29ee825"
   }
 }
