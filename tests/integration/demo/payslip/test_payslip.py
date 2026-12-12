@@ -2,8 +2,10 @@
 
 The fixtures are synthetic payslips of three layouts, with an invented
 name, tax code, IBAN and employer: the reading must find the contract
-facts and totals, and the anonymous case must hold none of the personal
-data, whatever the reading found.
+facts and totals, and the case sent must hold none of the personal data,
+whatever the reading found.  The ``.pdf`` beside each ``.txt`` is the same
+text as a PDF (``cupsfilter -m application/pdf name.txt > name.pdf``), to
+try the page in a browser.
 """
 
 from __future__ import annotations

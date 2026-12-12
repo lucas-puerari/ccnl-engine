@@ -1,0 +1,32 @@
+name: Payslip form probe
+
+# The demo posts a confirmed payslip case to a Google Form whose address and
+# entry id are not a documented interface. Once a week, and on demand, post a
+# marked test row and fail when the form no longer accepts it. Never on a
+# pull request: every run writes one row to the form.
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+      - name: Post a marked test row
+        run: |
+          action=$(sed -nE 's/.*action: "([^"]*)".*/\1/p' demo/payslip.js | head -1)
+          entry=$(sed -nE 's/.*entry: "([^"]*)".*/\1/p' demo/payslip.js | head -1)
+          if [ -z "$action" ] || [ -z "$entry" ]; then
+            echo "The demo sends no case yet (PAYSLIP_FORM is empty): nothing to probe."
+            exit 0
+          fi
+          case_json='{"schema":"1","case_id":"ci-probe","ccnl":"other"}'
+          status=$(curl -s -o /dev/null -w "%{http_code}" -X POST "$action" \
+            --data-urlencode "${entry}=${case_json}")
+          echo "formResponse answered ${status}"
+          test "$status" = 200
