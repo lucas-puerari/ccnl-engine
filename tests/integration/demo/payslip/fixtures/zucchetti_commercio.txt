@@ -1,0 +1,26 @@
+ZUCCHETTI - Paghe Project                          CEDOLINO PAGA
+Azienda: ESEMPIO COMMERCIALE SRL      P.IVA 01234567890
+Via Garibaldi 10, 07041 Alghero (SS)
+Dipendente: ROSSI MARIO               Cod. fiscale RSSMRA80A01H501U
+Matricola INPS 1234567890
+Periodo di retribuzione: GENNAIO 2026
+CCNL: Commercio Terziario Distribuzione e Servizi - Confcommercio
+Livello 4   Qualifica: IMPIEGATO   Rapporto: tempo indeterminato
+Data assunzione 01/01/2026   Part-time 100%
+Giorni lavorati 26   Ore lavorate 172
+
+COD   DESCRIZIONE                                COMPETENZE    TRATTENUTE
+0001  Paga base                                    1.257,46
+0002  Contingenza                                    524,22
+0003  Terzo elemento nazionale                         2,07
+6000  Contributo IVS                                               174,06
+7000  Ritenute IRPEF                                                73,88
+
+TOTALE COMPETENZE                                  1.783,75
+Imponibile INPS                                    1.784,00
+Contributi INPS                                                    174,06
+Imponibile IRPEF                                   1.606,80
+IRPEF netta                                                         73,88
+NETTO DEL MESE                                                   1.532,92
+Quota TFR                                            123,21
+IBAN IT60X0542811101000000123456

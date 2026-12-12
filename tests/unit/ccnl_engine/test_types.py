@@ -5,7 +5,8 @@ import pickle
 
 import pytest
 
-from ccnl_engine.types import FrozenDict
+from ccnl_engine.errors import DataIntegrityError
+from ccnl_engine.types import FrozenDict, present
 
 
 class TestFrozenDictMutation:
@@ -158,3 +159,17 @@ def test_a_frozen_dict_hashes_by_its_items() -> None:
     assert hash(FrozenDict({"a": 1})) == hash(frozenset({("a", 1)}))
     with pytest.raises(TypeError):
         hash(FrozenDict({"a": [1]}))
+
+
+class TestPresent:
+    """A value the bundle guarantees is returned, a missing one is an error."""
+
+    def test_a_set_value_is_returned(self) -> None:
+        """Zero and False are set values."""
+        assert present(0) == 0
+        assert present(False) is False
+
+    def test_a_missing_value_is_an_integrity_error(self) -> None:
+        """``None`` raises, whatever ``python -O`` does to asserts."""
+        with pytest.raises(DataIntegrityError, match="guarantees is missing"):
+            present(None)

@@ -14,6 +14,7 @@ from ccnl_engine.ledger.models import AccountKind, PostingIntent
 from ccnl_engine.pay_item.facade import StandbyEarning
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.pay_item.services import _ZERO, _require_resolution
+from ccnl_engine.types import present
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.validity.rules import TimeSeries
@@ -60,8 +61,7 @@ def _base(event: IntermittentAvailabilityEvent, terms: AvailabilityTerms) -> Dec
         MissingRuleError: When the ratei are due and the CCNL states no
             number of monthly payments.
     """
-    assert terms.rule is not None
-    if not terms.rule.with_extra_months:
+    if not present(terms.rule).with_extra_months:
         return terms.monthly_pay
     if terms.months is None:
         msg = "the CCNL states no number of monthly payments for the ratei"

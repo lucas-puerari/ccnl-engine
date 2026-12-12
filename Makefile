@@ -85,7 +85,11 @@ demo:
 	mkdir -p $(SITE)/wheels/local $(SITE)/i18n
 	sed "s/WHEEL_VERSION/$$(uv version --short)/g" demo/index.html > $(SITE)/index.html
 	sed -e "s/WHEEL_VERSION/$$(uv version --short)/g" -e "s/WHEEL_BUILD/local/g" demo/ui.js > $(SITE)/ui.js
-	cp demo/app.py demo/style.css demo/validation.json $(SITE)/
+	cp demo/app.py demo/payslip.py demo/style.css demo/validation.json $(SITE)/
+	sed -e "s/WHEEL_BUILD/local/g" demo/payslip.js > $(SITE)/payslip.js
+	npm install --no-save --prefix demo/release pdfjs-dist@4.10.38
+	mkdir -p $(SITE)/vendor/pdfjs
+	cp demo/release/node_modules/pdfjs-dist/build/pdf.min.mjs demo/release/node_modules/pdfjs-dist/build/pdf.worker.min.mjs $(SITE)/vendor/pdfjs/
 	cp $(PACKAGES)/*.whl $(SITE)/wheels/local/
 	cp demo/localization/*.json $(SITE)/i18n/
 	python3 -m http.server 8080 --directory $(SITE) --bind 127.0.0.1

@@ -1,0 +1,20 @@
+TeamSystem HR - Libro Unico del Lavoro         Mese 03/2026
+Ragione sociale: OFFICINE ESEMPIO SPA   Partita IVA 09876543210
+Cognome e nome: BIANCHI LUCIA   CF BNCLCU85M41F205Z
+Contratto collettivo: Metalmeccanico Industria Federmeccanica
+Liv. C3   Impiegata   Assunta il 01/01/2025   tempo indeterminato
+Regione Lombardia
+Giorni retribuiti 26 / Ore ordinarie 168
+
+Voci retributive
+ Minimo contrattuale                              2.158,26
+ Elemento distinto della retribuzione                0,00
+Retribuzione lorda                                2.158,26
+Ritenute previdenziali                              204,79
+Imponibile fiscale                                1.953,47
+Ritenuta IRPEF                                      176,38
+Add.le reg. Lombardia                                12,00
+Add.le com. acconto                                   8,50
+Netto in busta                                    1.756,59
+TFR maturato                                        149,08
+Accredito su IT02L1234512345123456789012
