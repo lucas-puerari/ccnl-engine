@@ -593,6 +593,13 @@ months only, a part of a month dropped, for the ladders that grow by
 completed years (BCC art. 84, ANIA art. 69, the two ARAN dirigenza sanitaria
 texts).
 
+A band in working days (`working_days`, Acconciatura art. 38: "20 giorni
+lavorativi") ends on the day that completes them, Sundays and national
+holidays excluded (Saturdays too on a five-day week). Its indemnity is the
+working days over those of a month, 26 on a six-day week and 22 on a
+five-day one: the same act pays the same amount whatever the weekday it
+arrives on.
+
 | CCNL | Bands | Source |
 |---|---|---|
 | Metalmeccanico Federmeccanica | B2, B3, A1: 2, 3, 4 months; C2, C3, B1: 1 month 15 days, 2 months, 2 months 15 days; D1, D2, C1: 10 days, 20 days, 1 month; up to 5, 10, over 10 years of service; the same for dismissal and resignation | CCNL 5 February 2021, Sez. Quarta, Tit. VIII, Art. 1 |
