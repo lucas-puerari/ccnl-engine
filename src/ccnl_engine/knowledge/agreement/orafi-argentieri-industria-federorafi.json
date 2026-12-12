@@ -138,6 +138,11 @@
             "review_id": "2026-12-10-ai-orafi-argentieri-industria-federorafi-night-holiday-overtime"
           }
         }
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: the operative Parte Prima preavviso is six days of contractual weekly working hours, not six calendar days. The cited 2017 text predates the 2021 renewal in JSON.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -2494,7 +2499,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2022/01/20211223-CCNL-Orafi-ipotesi-di-rinnovo-apprendistato-firmato.pdf",
     "verification_status": "unverified",
-    "source_hash": "c6675f9395e31bdfdf66875401b0441588c41df382aa942c467b7b4fc7ea7202",
+    "source_hash": "1c9156e7c4805a370fcc67f95c9776ead850681d238796669287c2dc9b7a0a55",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

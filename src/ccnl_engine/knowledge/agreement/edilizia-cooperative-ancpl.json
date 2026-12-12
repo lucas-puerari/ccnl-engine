@@ -102,6 +102,11 @@
         "kind": "info",
         "capability": "bilateral_funds",
         "text": "CASSA EDILE SUMS IN THE INPS BASE (L. 153/1969 art. 12 c. 6, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1969-04-30;153, Normattiva HTML, sha256 d740720b62ce6a0dffe40f59b044a13a6f3516040cfe532e81436200cad84ca2: 'Le somme a carico del datore di lavoro e del lavoratore versate alle predette casse ad altro titolo sono soggette a contribuzione di previdenza e assistenza nella misura pari al 15 per cento del loro ammontare'): 15% of the employer and worker shares of every BilateralFundEvent of an operaio (the Cassa edile contributions the employer states) joins the INPS base, rounded to the cent on each event (parameters.cassa_edile_inps_base_share); it enters neither the IRPEF nor the TFR base, and the IRPEF base falls by the worker INPS on it. Only the operai are enrolled with the Cassa edile (Art. 73 (CCNL text 2000, PDF p. 80: 'La quota di contribuzione a carico dell'operaio deve essere trattenuta dall'impresa cooperativa sulla retribuzione di ogni singolo periodo di paga per il successivo versamento alla Cassa edile'), in the rules for the operai): an impiegato's BilateralFundEvent, or one of a run that states no category, takes no share. Maintainer decision of 2026-12-08 (general criterion: statutory INPS derivation), the literal reading of edilizia-ance; an event stated with in_cassa_edile_share false takes no share: the caller states so the quote di adesione contrattuale, which the Casse Edili leave out of their 15% (Alessandria, note alla tabella operai of March 2026, p. 1: 'nonché delle quote di adesione contrattuale'; Brescia, contributi of January 2026, p. 2: 'con esclusione di: - quote di adesione contrattuale'), and any line its own Cassa leaves out of its list (user decision of 2026-12-08: each Cassa Edile's own document governs its 15%). The worker's share of a sum in the 15%, withheld from a pay already in the INPS base in full, leaves it and enters at the 15% only (c. 6: 'Le somme a carico del datore di lavoro e del lavoratore versate alle predette casse ad altro titolo'; the Cassa Edile di Vicenza worked payslip of March 2026, p. 1, '( 2.598,58 - 7,89 + 19,84) 2.610,53', https://cevi.it/wp-content/uploads/2026/03/Esempio-di-busta-paga-operaio-dal-01.03.2026.pdf, sha256 848bc922b438de3d122d0a476077672a2309c19b4868fda203209a509d75975f); a sum out of the share keeps the worker's share in the base in full."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: multiple clerical/manual tables and apparently conflicting start statements (mid/end month and day after receipt); cannot encode the full rule without resolving them.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -3385,7 +3390,7 @@
     "effective_until": null,
     "source": "https://www.studiocani.com/ccnl-edilizia-industria-e-cooperative-aumento-dei-minimi-dal-1-marzo/",
     "verification_status": "unverified",
-    "source_hash": "7f0c8d2e13f3302241c6c7f5dd1168aedfe697139cf6cf061e510914f19ace9f",
+    "source_hash": "596eb67fd9942f50648ed023692d6b7812d0cc5d86f813a44353b13b85db83b5",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },

@@ -143,6 +143,11 @@
         "kind": "info",
         "capability": "travel_allowance",
         "text": "TRASFERTA (Art. 22, CCNL 2025-2027, PDF p. 49, https://www.filtcgil.it/images/Contratti/Contratto_Aniasa_a_stampa_2025-2027.pdf, sha256 af0c6b2555f502ab52fcedb82b5d138093ef49499cac97ac19ec241e696f686d): 'Gli importi di cui al precedente comma sono assorbiti dagli eventuali trattamenti aziendali più favorevoli in atto.' The engine pays the CCNL amounts; a more favourable company treatment is a daily_amount the event states. 'Nei casi in cui il personale venga comandato a prestare servizio fuori sede ai sensi del presente articolo, il ticket restaurant di cui all’articolo 45 non è dovuto.' The caller leaves those days out of meal_benefit_days. 'L’importo dell’indennità di trasferta di cui sopra viene aggiornato in base all’indice di inflazione programmata previsto, per l’anno di riferimento, indicato dal documento di programmazione economica finanziaria (d.p.e.f).' The text of 2025 restates the amounts of 1 January 2020 and no updated amount is published; the engine pays those. Art. 30 (PDF p. 60): 'Il lavoratore a tempo parziale ha diritto all’indennità di trasferta nella stessa misura dei lavoratori a tempo pieno.'"
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: resignation is half of dismissal; half of the 15-calendar-day band is 7.5 days, not expressible as whole days.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -4377,7 +4382,7 @@
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mobilita/ic35-verbale-accordo-09122025.pdf",
     "verification_status": "unverified",
-    "source_hash": "f01b930560a1bd00a9056a96a4ee588340918f98b87a03b4be7987e16999b11d",
+    "source_hash": "6f545fdb734f8685873049899fce0f96c39170fc97d13166d1f10dee141ded85",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

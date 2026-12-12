@@ -97,6 +97,11 @@
       {
         "kind": "source",
         "text": "INPS CLASSIFICATION: 'Con decreto del Ministero del lavoro 11.2.1952 è stata disposta l’aggregazione dell’Associazione provinciale allevatori al settore Agricoltura [...] L’aggregazione trova applicazione anche per le Associazioni regionali e nazionale. Alle associazioni suddette viene esteso quindi il regime contributivo previsto per le aziende agricole, compresa la CISOA (Messaggio n. 1591 del 11.4.2016)' (INPS Manuale di classificazione dei datori di lavoro, May 2021 (https://www.inps.it/content/dam/inps-site/pdf/allegati/3212KEY-manuale_di_classificazione_dei_datori_di_lavoro_maggio_2021.pdf, sha256 ad8704fbb47ccf22b7f3728a2537351294a12b2aa031a7bb2cce88121d884678), PDF p. 38). tax_sector agricoltura: an operaio a tempo indeterminato costs the employer 25.453% with the CISOA 1.50%, an apprentice 13.11% with it. The manual gives no CSC or CA of its own to A.P.A., A.R.A. and A.I.A., and message 1591/2016 was not read in its own text: the quote is the manual's."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: the article specifies reduced notice for a hiring cohort since November 2021; hire date is not a notice-band input.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -2276,7 +2281,7 @@
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
     "verification_status": "unverified",
-    "source_hash": "e8c7cccac5db2438f5dd00f04498c086e9ce78f47caf8da5918d372aec56bc53",
+    "source_hash": "63389a2851af05ee422cac00ee5d0a09a56d886cda308a528ae58bce0ced9e50",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

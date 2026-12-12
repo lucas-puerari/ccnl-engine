@@ -19495,6 +19495,11 @@
         "kind": "source",
         "capability": "absence",
         "text": "DAILY QUOTA OF AN ABSENCE AND NIGHT SHIFTS: the CCNL sets no daily quota of an absence for the general sectors (art. 28: hourly pay over 173; 1/25 in art. 23 and art. 40 for a day paid on top of the month): by maintainer decision of 2026-12-06, following the decisions for Legno-lapidei artigianato (2026-12-05) and Materiali da costruzione Confapi (2026-12-06): a day of absence is the monthly pay over 26. Art. 28 of the lampade e display prices a day of the stipendio of groups 1) and 2) (quadri, impiegati, qualifiche speciali) at 1/25, by maintainer decision of 2026-12-06 (the text is explicit, so the worker-favourable criterion does not apply): a 25th per Monday to Saturday, capped at the monthly pay, for a partial month, a sick day and an unpaid absence. Level D (impiegati and qualifiche speciali only, art. 11 p. 161) is impiegato in the bundle; the qualifiche speciali follow the impiegati where their rules are silent (p. 162). Art. 20 pays a fixed amount for each night shift of at least 6 hours, on top of the percentage: 5,50 / 6,50 (1.9.2022) / 7,50 (1.1.2025) in the general sectors, 3,50 / 4,50 / 5,50 on the same dates in the lampade e display (CNEL 192160 pp. 88 and 189; renewal of 10 February 2023)."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: no extractable preavviso clause in checked documents. source URLs: https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=215, https://esterinocafasso.it/rubrica-mensile/industrie-del-vetro-lampade-e-display-nuovo-ccnl-diffuse-le-tabelle-dei-minimi-retributivi/, https://ilccnl.it/ccnl/vetro---industria/vetro-meccanizzato---industria/tabelleretributive, https://confindustriatoscanacentroecosta.it/ccnl-vetro-industria-ipotesi-di-accordo-e-nuovi-minimi-tabellari/, https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749, https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/230224_VETRO_RINNOVO%20ACCORDO%20CCNL%20tabelle%20retributive%202023-2025.pdf, https://servizi2.inps.it/CircolariZIP/Circolare%20numero%20152%20del%2018-08-2015.pdf, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160;.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -19863,7 +19868,7 @@
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "5c411cf781c5d2a5234f665b82b512179782642c411eec4c3a95155ceed0de09"
+    "source_hash": "6b8e26b4a3008836d15219c932e448d2b9841188713ce1fa219095751ebfc9a7"
   },
   "work_rules": {
     "parental_hourly": {

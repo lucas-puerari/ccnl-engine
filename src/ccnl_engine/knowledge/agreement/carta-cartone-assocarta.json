@@ -111,6 +111,11 @@
       {
         "kind": "info",
         "text": "APPRENTICE SENIORITY (Art. 18 e), p. 13 of the CCNL 28 July 2021): the seniority for the aumenti periodici runs from the conversion of the apprenticeship; no increment during it (seniority_increments.apprentice_amount 0.00)."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: notice begins on the 1st or 15th, unlike the data model's 1st or 16th; later renewal also not verified.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -2955,7 +2960,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138131",
     "verification_status": "unverified",
-    "source_hash": "307ccc0a85ee15d6062dbf589849500c66c86b251fe7e2f2bf83bb4ef0e9d61f",
+    "source_hash": "28747ff05eb9dc3c1465ecb0e57668ff46bbdfc3089161dc9613541d1b00a639",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -158,6 +158,11 @@
       {
         "kind": "info",
         "text": "SICKNESS WINDOW (art. 162 c. 1 III, CCNL 2011 PDF p. 182, confirmed by the renewal of 29 March 2024, CNEL 183889 p. 61): 'il periodo eccedente i 180 giorni, per anno solare, sia considerato di aspettativa senza retribuzione'. The 180 paid days are counted over the calendar year across episodes (sickness_rules.comporto_calendar_year); beyond them the job is kept unpaid until recovery."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: 2011 notice table; the scanned 2024 renewal could not be checked for replacement or continuity, and the 4S/3S mapping is not established by that table.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -3494,7 +3499,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
     "verification_status": "unverified",
-    "source_hash": "e1b2425d66cc2c0909698473012749bcadc7d1a19a01411ebfee98ff767e2933",
+    "source_hash": "71871e250e789ce8835f7a1c67f62d1f1c6bf677f3e0c57715d971ba11f3d191",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

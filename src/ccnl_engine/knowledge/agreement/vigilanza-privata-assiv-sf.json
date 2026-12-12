@@ -77,6 +77,11 @@
       {
         "kind": "source",
         "text": "REST-DAY WORK (Sezione Servizi Fiduciari art. 14, PDF p. 113, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf, sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79): 10% of the daily quota of the normale retribuzione (paga conglobata and scatti, art. 23) for the rest day worked, 15% instead when the rest is recovered after seven consecutive days of work; the daily quota is the monthly pay over 26, or 22 on a five-day week (art. 10). Bands SF_RIPOSO_SETTIMANALE (service 'recovered') and SF_RIPOSO_SETTIMANALE_OLTRE_7 (service 'recovered_after_seven_days'), paid per day: the HolidayWorkEvent of kind rest_day states the service; without it the event is not derived. A part-time worker's day is not derived either: the caller states the amount."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: quoted table lists only quadro/first level for service over ten years; other levels and the 2024-2026 security-services section not verified.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -1788,7 +1793,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2024/07/Tabelle-CCNL-16.2.2024_firmato-2023-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "6cf47aabb36d9fe73deb34be655dfe76a8d06be1ac88af597f4adb117ccf4918",
+    "source_hash": "8d6f0538388efd238d461521aa2e7e09d0b8980eb1fca3bbc4210525b23dd398",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

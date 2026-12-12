@@ -86,6 +86,11 @@
       {
         "kind": "info",
         "text": "APPRENTICE INPS RATES (contribution/2026/agricoltura.json): employer 10% plus NASpI 1.61% (INPS circ. 108/2018 par. 3.2, applied to the agricultural contribution by circ. 116/2013 par. 1) plus CISOA 1.50% (circ. 1/2023; 'CIS operai agricoli 1,5000' of circ. 43/2026 allegato 1) = 13.11% (4.61% and 6.11% in the first two years up to nine employees); worker 5.84%."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: oCR table located, but scanned 2024 signed PDF page mapping and category (level 6 may be operaio) need checking; no safe proposal.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -2430,7 +2435,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/2024/07/02/ccnl-contoterzismo-in-agricoltura-rinnovato-il-quadriennio-2024-2027/",
     "verification_status": "unverified",
-    "source_hash": "4962da0a5dcdf01953684e94c7f9963365de5b93501ef58ee9682d14ea63ba7b",
+    "source_hash": "b60a1a93fdf3fc15c9db557825240439eb031f157922e767cebbf4229c9905a3",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

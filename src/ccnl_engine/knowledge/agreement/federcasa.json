@@ -103,6 +103,11 @@
       {
         "kind": "source",
         "text": "IVC (art. 4 B cc. 5-8, p. 10): the 50% of c. 7 is modelled from 2025-07-01, six months of vacanza after the expiry of 31/12/2024, as the allowance IVC of each level: stipendio x 2.0% (ISTAT forecast of 12/06/2025, the last available in July 2025) x 50%. One amount until the renewal: the clause has no yearly update, and c. 8 absorbs it from the renewal's effective date. 'Stipendi' is the tabellare only, so no seniority or individual element enters the base. The 30% of c. 6 runs from three months after the expiry or after the platform if later: the platform date is not documented, and UIL FPL (circular 542/25 of 10/07/2025) says the companies pay the IVC from July 2025, so the 30% window before July is not modelled. The IVC is paid from July 2025 at 50%, the practice of the companies the signatory UIL FPL attests (circular 542/25 of 10/07/2025); no 30% window before it (maintainer decision of 2026-12-05)."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: clause found; exact data model proposal withheld pending mapping of category, level, starts, or all page continuations.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -2365,7 +2370,7 @@
     "effective_until": null,
     "source": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "8a01e03bf79f0f837f43746f3308c13e98768d8371797b787f8709b4188a64a8",
+    "source_hash": "34eacc48850ee5333ef1e2562ec54ef5816f87907112f22f561e39912f54e0c6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

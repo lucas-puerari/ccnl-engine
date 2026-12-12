@@ -36,12 +36,16 @@ def test_ccnl_limits_and_sources() -> None:
     """A blocking limitation shows as a limit; sources count the file's rules."""
     year = latest_catalog_year()
     rows = {row.ccnl_id: row for row in build_coverage_report(year).ccnl_rows}
-    assert rows["pulizia-artigianato-confartigianato"].cells.limits == "—"
+    assert (
+        rows["pulizia-artigianato-confartigianato"].cells.limits == "termination_notice"
+    )
     logistica = rows["logistica-trasporto-confetra"].cells.limits
     assert logistica == "—"
     assert rows["sanita-aran"].cells.limits == "base_salary"
-    assert rows["autoferrotranvieri-internavigatori"].cells.limits == "—"
-    assert rows["gas-acqua-utilitalia"].cells.limits == "—"
+    assert (
+        rows["autoferrotranvieri-internavigatori"].cells.limits == "termination_notice"
+    )
+    assert rows["gas-acqua-utilitalia"].cells.limits == "termination_notice"
     assert len(rows["anas"].sources.split(" / ")) == 4
 
 

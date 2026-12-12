@@ -125,6 +125,11 @@
         "kind": "info",
         "capability": "sickness",
         "text": "COMPORTO PROLUNGATO (art. 48, CCNL 2021 PDF pp. 172-173, https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf, sha256 53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d; thresholds restated by the ipotesi 6 agosto 2026, PDF pp. 17-18): 'Il lavoratore ha diritto ad un periodo di conservazione del posto, definito comporto prolungato, nei seguenti casi: - evento morboso continuativo con assenza ininterrotta o interrotta da un'unica ripresa del lavoro per un periodo non superiore a 61 giorni di calendario; - quando si siano verificate almeno due malattie comportanti, ciascuna, una assenza continuativa pari o superiore a 91 giorni di calendario; - quando alla scadenza del periodo di comporto breve sia in corso una malattia con prognosi pari o superiore a 91 giorni di calendario.' 274/411/548 days by seniority, over the absences of the three years before the last episode (sickness_rules.cumulation.prolonged). The prognosis of the running illness is read as the days of its episode; the reduced pay (80%) runs to the end of the comporto reached."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: art. 68 expressly suspends notice when work is missed, a suspension the data model cannot say; the cited 2016 agreement predates the later renewals referenced in JSON.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -2323,7 +2328,7 @@
     "effective_until": null,
     "source": "https://www.fim-cisl.it/2025/10/29/metalmeccanica-piccola-industria-firmato-il-rinnovo-del-ccnl-confimi/",
     "verification_status": "unverified",
-    "source_hash": "de96adcbe7ab0d1945209baa84c6ce318d246ac0c6f2e4135b499f256ba27140",
+    "source_hash": "26809add50a58aa16494c49b2648bc1b9cbf5c9b8034da9c4bd58043e20fdece",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },

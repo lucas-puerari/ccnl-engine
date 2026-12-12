@@ -12816,6 +12816,11 @@
       {
         "kind": "info",
         "text": "FROM 1.1.2022 TO 31.1.2023: the tabellare dal 1.1.2021 of Tabella C1 of the CCNL 2019-2021 (column 1) and, apart, the elemento perequativo by fascia (column 2, 12 instalments assumed), conglobated in the tabellare from 1.2.2023."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: cited school notice dates to 2006-2009; continued force through the 2025-2027 renewal could not be verified.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -12826,7 +12831,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.notiziedellascuola.it/legislazione-e-dottrina/indice-cronologico/2025/dicembre/CCNL_ARAN_20251223_NIR-1/ann1",
     "verification_status": "unverified",
-    "source_hash": "bab0dd70bf9f602f7b2ced271b9082424208a0c942f419c45557414c1d0d42db",
+    "source_hash": "dac18d65bc86e6402790f0284141a12eaec6acc8465202214bd4641ca4473ca4",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

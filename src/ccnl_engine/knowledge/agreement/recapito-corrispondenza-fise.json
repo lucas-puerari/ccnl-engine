@@ -86,6 +86,11 @@
       {
         "kind": "info",
         "text": "COMPORTO OF SEVERAL ILLNESSES (Art. 46, Norme comuni c. 1, CCNL 8 febbraio 2011 (CNEL archive, PDF in base64), PDF p. 46, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/43, sha256 aaec9fe6e382a0a0c1ae7988384c34e66d6696bf2d79d21d157dbb133d8a70d5; the 2023 renewal leaves the article unchanged): 'Il diritto alla conservazione del posto viene a cessare qualora il lavoratore anche con più periodi di infermità superi in complesso i 12 mesi di assenza nell'arco di 36 mesi consecutivi. A tal fine si procede al cumulo dei periodi di assenza per malattie verificatesi nell'arco temporale degli ultimi 36 mesi che precedono l'ultimo giorno d'assenza per malattia.' Modelled as sickness_rules.comporto_windows (365 days within 36 months)."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: the recovered full table is from a 2010–2012 contract; the agreement cites a subsequent 2023 renewal and the applicable 2026 notice text was not verified. Also, the reproduced operaio and impiegato resignation clauses are not interchangeable.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -1732,7 +1737,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/2023/11/20/ccnl-recapito-corrispondenza-fise-nuove-tabelle-dal-rinnovo-di-novembre-2023/",
     "verification_status": "unverified",
-    "source_hash": "e0b48a60d3d0c214728ba7913c10014a42304c495664664249927c61367c3af3",
+    "source_hash": "0ec4313a71b6ec04b80cfed82532fffd5933a09ff5663abbb7ccf78cbb8d7e88",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

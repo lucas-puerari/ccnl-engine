@@ -108,6 +108,11 @@
       {
         "kind": "info",
         "text": "BAKERY PREMIUM CUMULATION (art. 29, PANIFICAZIONE, PDF p. 119): the premiums marked * are 'Cumulabile con le altre maggiorazioni in misura non superiore al 55%'. Read as each further premium adding at most 55 points (maintainer, 2026-11-16): night or holiday overtime 45% + 55% = 100%, night holiday overtime 155%, ordinary night holiday work 65% + 55% = 120%. The ** bread Sunday 90% cumulates with nothing. Night is 21.00-4.00 in this table: the caller states the night hours by it."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: no verified data model proposal: source URL, PDF page, category, notice start or full dismissal/resignation bands require additional checking.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -6175,7 +6180,7 @@
     "effective_until": null,
     "source": "https://www.unionalimentari.com/",
     "verification_status": "unverified",
-    "source_hash": "db6c659443ee9be619b826e1b911d529391a13ea042c076e0031aba18b3c9810",
+    "source_hash": "0162852ab8f5db95b2e0a173f293f165b95193949227e6c3164de94126724177",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

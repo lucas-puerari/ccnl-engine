@@ -562,7 +562,7 @@ def test_an_awaited_publication_past_its_date_is_open_work_again() -> None:
     assert minimi in after
     assert minimi in report.ccnl_awaiting(ccnl, engine, date(2027, 1, 31))
     assert not report.ccnl_awaiting(ccnl, engine, date(2027, 4, 1))
-    assert report.non_native(ccnl, (2026, 2027), date(2027, 1, 31)) == ()
+    assert "base_salary" not in report.non_native(ccnl, (2026, 2027), date(2027, 1, 31))
     assert "base_salary" in report.non_native(ccnl, (2026, 2027), date(2027, 2, 1))
 
 

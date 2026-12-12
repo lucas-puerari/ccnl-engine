@@ -104,6 +104,11 @@
       {
         "kind": "info",
         "text": "TREDICESIMA RATEI (arts. 83, 93 and 103, pp. 125, 131 and 138): 'La tredicesima mensilità matura in misura proporzionale alle ore di effettiva prestazione', with the week 'nei primi 5 giorni' (art. 29, p. 83). Modelled as weekdays_share: a month worked in part accrues its accruing days from Monday to Friday over those of the month, each weekday the same hours. A company schedule of unequal days or weeks (art. 29 lets the company distribute the hours otherwise) is not read."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: the 2024 article specifies two *working* weeks for operai/apprentices; calendar-day bands cannot encode this.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -1961,7 +1966,7 @@
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/News/news/9409/calzaturieri-industria-e-minimi-retributivi",
     "verification_status": "unverified",
-    "source_hash": "467b942913defe44cd7aaabe68fa789e986d8c34ceeadb36c33c75c2e13f9486",
+    "source_hash": "78151b25814ba8ac1ced3630f7e1d8bcbd9dfd3477a6eb0c3121fff4c1cf632f",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

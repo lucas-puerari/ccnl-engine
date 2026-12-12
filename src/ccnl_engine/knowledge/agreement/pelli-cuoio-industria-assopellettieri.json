@@ -92,6 +92,11 @@
           "remediation": "Resolved: ombrelli table as a sub-sector (review of 2026-12-04).",
           "status": "resolved"
         }
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: art. 82 separates operai, intermedi and impiegati; intermediary and impiegati tables state dismissal periods but do not establish an equivalent resignation length. Do not invent a resignation ladder. Its later source was not conclusively checked for replacement of the older quoted table.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -2215,7 +2220,7 @@
     "effective_until": null,
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
     "verification_status": "unverified",
-    "source_hash": "fc041254a9924e7bac5286540970ade50558f928d9fb83069c87f511580126c0",
+    "source_hash": "47d0fc3a7ae0015c827a9da37697103c5b0a51b8d8f0f71970d15d698c4ed771",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },

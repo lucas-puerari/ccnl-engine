@@ -103,6 +103,11 @@
       {
         "kind": "info",
         "text": "INPS SECTOR AND FONDO TLC: the employers of the filiera are in the CIGO and CIGS (industria) or were in the FIS and CIGS (terziario): INPS circ. 107/2023 (sha256 20865780…, p. 2) names both, so the CCNL does not settle it and EmployerProfile.inps_sector chooses (meta.inps_sectors). The Fondo di solidarietà bilaterale per la Filiera delle Telecomunicazioni (D.I. 4 agosto 2023) charges every employer 0.45% (0.75% from February 2027) and an employer outside the CIGO also 0.80% in place of the FIS and CIGS: parameters.solidarity_funds, by sector and date, on the permanent workers and apprentices, not the dirigenti."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: art. 50 uses numbered 1–7 levels but the JSON uses A1/A2/B1/B2/C1–C4/D1; no verified mapping of every source level to a JSON code. The notice is from a 2021 PDF, with a later 2023 source in JSON.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -2163,7 +2168,7 @@
     "effective_until": null,
     "source": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/",
     "verification_status": "unverified",
-    "source_hash": "4ff60738b71f161de2ed304b471269e0863517113865a1735d8f468622c2bd8d",
+    "source_hash": "13e7271741a0449c6b7ee1eceb6951589de754fa01a025316df959b945faf1b6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

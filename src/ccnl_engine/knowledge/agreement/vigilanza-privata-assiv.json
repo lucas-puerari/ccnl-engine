@@ -168,6 +168,11 @@
       {
         "kind": "info",
         "text": "REST-DAY WORK (GPG art. 73, ADAPT PDF p. 55, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79): 30% of normal daily pay when rest is recovered within seven days, or 40% in its place after seven consecutive days of work. Bands GPG_RIPOSO_SETTIMANALE and GPG_RIPOSO_SETTIMANALE_OLTRE_7 select by event service, once per day; monthly minimum and scatti /26 (arts. 105, 115). Third pay elements are not inferred."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: the old article explicitly specifies an over-ten-year band only for Q/level 1, leaving other levels' over-ten-year notice ambiguous; later 2023/2024 renewal texts could also affect applicability.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -2344,7 +2349,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "3fb79465fe38a5f3ab81a88bdd5b0fd422927860cad4192ba6d206a9ca244c33",
+    "source_hash": "200d032953acab6dba573b4d865f65016b68ea88e2ab1063ba11089a5c0ab575",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

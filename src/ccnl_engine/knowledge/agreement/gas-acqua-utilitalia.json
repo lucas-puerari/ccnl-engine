@@ -105,6 +105,11 @@
         "kind": "info",
         "capability": "holiday_work",
         "text": "HOLIDAY WORK (art. 24 c. 10, art. 26 lavoro festivo c. 1): the day holiday hours of a worker on shifts are paid 31% (band U_HOLIDAY_2, role 'turnista'), those of a worker not on shifts 35% within the normal daily work (GA_FESTIVO_ORDINARIO). State Employment.roles: 'turnista' for a shift worker, an empty set otherwise; without roles the holiday hours are blocked as a missing fact."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: the pension-eligibility override is eight calendar days, regardless of level and service; pension status is not in the data model. The article explicitly says sickness does *not* interrupt resignation notice.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -2369,7 +2374,7 @@
     "effective_until": null,
     "source": "https://sosvavsrl.it/media/attachments/2024/05/24/ccnl.pdf",
     "verification_status": "unverified",
-    "source_hash": "3b7492869f2ff1bea6f2771a2166af554e23eb0fc9a3096538fb36a7d29f14da",
+    "source_hash": "2c5d9fb41b923d2035842461b1300a2dbe903d94d94a0547514a9b19a214d365",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

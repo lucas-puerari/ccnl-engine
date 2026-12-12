@@ -81,6 +81,11 @@
         "kind": "info",
         "capability": "sickness",
         "text": "SICKNESS PAY BANDS (art. 21 c. 5): 100% for 183 days and 75% for 182 more (213 and 213 above 10 years of seniority), counted with the comporto over the 547 days before each last illness (sickness_rules.cumulation, bands with window_days 547)."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: resignation halves 2 months and 15 days (a half-day remainder the calendar-day data model cannot represent); the 2026 renewal is newer than the 2023 article and was not fully OCR-verified.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -5479,7 +5484,7 @@
     "effective_until": null,
     "source": "https://www.aiscat.it/contratto-collettivo-autostrade-trafori",
     "verification_status": "unverified",
-    "source_hash": "606ba085cf7591d53054083963c1b9388abf285090307c34ad25d3009d1c70f9",
+    "source_hash": "95250a0c0c0b5f07f95381d6ea9ecfd3a63574cf165ca239a337907b23e4dcd1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

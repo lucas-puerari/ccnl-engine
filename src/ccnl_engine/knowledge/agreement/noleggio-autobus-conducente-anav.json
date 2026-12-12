@@ -125,6 +125,11 @@
       {
         "kind": "source",
         "text": "HOURLY DIVISOR (art. 46 c. 2, https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf, sha256 d42285732f2b7918d8672b53ac57a50f46887c14c586b44d0f7fbcb97ba2bfa9, PDF p. 62, read on the page image): 'La retribuzione oraria si ottiene dividendo gli elementi mensili della retribuzione per: 191 per il personale di custodia - guardiani notturni; 182 per il personale conducente di auto; 173 per il personale a 40 ore settimanali.' The divisor follows the full-time week of art. 26 (PDF p. 42: 44 hours for custodians and night guards, 40 with promiscuous duties, 42 for car drivers), read from Employment.full_time_weekly_hours (time_supplements.week_divisors): 191 at 44 hours, 182 at 42, 173 otherwise. Maintainer decision of 2026-12-07 (general criteria: worker-favourable reading, ask the caller the least): a custodian with promiscuous duties works 40 hours and takes 173, and an employment that does not state its week takes 173, the divisor that pays more."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: oCR of 2022 signed text Art. 40: Q1 4 calendar months dismissal, 2 months resignation, from effective communication; PDF page 54. Image/OCR and exact signed PDF URL still require review.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -4495,7 +4500,7 @@
     "effective_until": "2026-12-31",
     "source": "https://anav.it/wp-content/uploads/2025/05/accordo-nazionale-di-rinnovo-del-ccnl-noleggio-autobus-con-conducente-e-le-relativie-attivita-correlate-23-maggio-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "02135a1cf4d52f5922ea8f699364f299de257e4c8a905630bf968b3a9a8cc2dc",
+    "source_hash": "be7ee9f46f8d33ef02fbc89b98511cd2ce3acaded1460b2c3bdbdd8b8ec337bb",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
