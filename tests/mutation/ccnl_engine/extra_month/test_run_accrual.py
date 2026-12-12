@@ -99,7 +99,7 @@ def test_the_months_count_from_the_hire() -> None:
     """Hired on 1 July: six ratei of twelve."""
     accrual = run_accrual(_request(hired=date(2026, 7, 1)), _COMMERCIO, _DECEMBER)
     assert accrual is not None
-    assert (accrual.accrued, accrual.window.end.year) == (6, 2026)
+    assert (accrual.accrued, accrual.window.end.year) == (Decimal(6), 2026)
 
 
 def test_the_days_the_state_records_accrue_nothing() -> None:
