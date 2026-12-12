@@ -70,7 +70,9 @@ print("Half time:", gross(WeeklyHours(Decimal(20))))
 - `weekday_hours`: the hours of the seven days of the week, Monday first,
   e.g. 8 hours Monday to Wednesday. They must sum to `weekly_hours`, which
   stays the single source of the part-time ratio: 24 hours on three days
-  pay the same month as 24 hours on five.
+  pay the same month as 24 hours on five. `weekly_hours` left `None` is
+  their sum (4, 4, 4, 4, 4, 0, 0: 20 hours); the months alone state no
+  hours.
 - `months`: the calendar months worked, e.g. `frozenset(range(1, 7))` for a
   vertical part time from January to June.
 
