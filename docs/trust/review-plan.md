@@ -9,14 +9,14 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | Group | CCNLs | Workers | Weak | Derived | Verified | Aggregator | Anchor |
 |---|---:|---:|---:|---:|---:|---:|---|
 | pubblica-amministrazione | 14 | 7 548 000 | 0 | 316 | 358 | 0 | `funzioni-centrali-aran` |
-| terziario | 44 | 5 131 055 | 0 | 775 | 2319 | 4 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
-| industria | 47 | 5 087 600 | 0 | 1350 | 3630 | 13 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
+| terziario | 44 | 5 131 055 | 0 | 775 | 2320 | 4 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
+| industria | 47 | 5 087 600 | 0 | 1350 | 3631 | 13 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 1 800 000 | 0 | 12 | 76 | 0 | `lavoro-domestico-non-convivente` |
 | artigianato | 8 | 1 244 505 | 0 | 164 | 460 | 2 | `metalmeccanico-artigianato` |
 | agricoltura | 8 | 748 860 | 0 | 82 | 287 | 5 | `operai-agricoli-florovivaisti` |
 | edilizia | 4 | 710 000 | 0 | 63 | 251 | 0 | `edilizia-ance` |
 | credito | 3 | 348 000 | 0 | 21 | 149 | 0 | `bancari-abi` |
-| spettacolo | 4 | 8 300 | 0 | 18 | 222 | 1 | none |
+| spettacolo | 4 | 8 300 | 0 | 18 | 224 | 1 | none |
 | enti-pubblici-economici | 1 | 4 000 | 0 | 9 | 61 | 0 | none |
 
 ## pubblica-amministrazione
@@ -83,7 +83,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | [`servizi-postali-appalto-fise`](../contracts/servizi-postali-appalto-fise.md) | 1 000 | exploratory | 0 | 28 | 30 | party or official | none | none |
 | [`agenti-immobiliari-fiaip`](../contracts/agenti-immobiliari-fiaip.md) | none | exploratory | 0 | 2 | 45 | party or official | none | none |
 | [`autoscuole-unasca`](../contracts/autoscuole-unasca.md) | none | exploratory | 0 | 41 | 6 | party or official | none | none |
-| [`aziende-termali-federterme`](../contracts/aziende-termali-federterme.md) | none | exploratory | 0 | 66 | 17 | party or official | none | none |
+| [`aziende-termali-federterme`](../contracts/aziende-termali-federterme.md) | none | exploratory | 0 | 66 | 18 | party or official | none | none |
 | [`turismo-confesercenti`](../contracts/turismo-confesercenti.md) | none | exploratory | 0 | 5 | 61 | aggregator | none | none |
 | [`vigilanza-privata-federdat-sf`](../contracts/vigilanza-privata-federdat-sf.md) | none | exploratory | 0 | 0 | 31 | party or official | none | none |
 
@@ -117,7 +117,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | [`alimentari-pmi-unionalimentari`](../contracts/alimentari-pmi-unionalimentari.md) | 35 000 | exploratory | 0 | 43 | 273 | party or official | none | none |
 | [`carta-cartone-assocarta`](../contracts/carta-cartone-assocarta.md) | 35 000 | exploratory | 0 | 62 | 21 | aggregator | none | none |
 | [`metalmeccanica-cooperative`](../contracts/metalmeccanica-cooperative.md) | 28 000 | exploratory | 0 | 10 | 52 | party or official | none | none |
-| [`vetro-meccanizzato-assovetro`](../contracts/vetro-meccanizzato-assovetro.md) | 28 000 | exploratory | 0 | 1 | 406 | aggregator | none | none |
+| [`vetro-meccanizzato-assovetro`](../contracts/vetro-meccanizzato-assovetro.md) | 28 000 | exploratory | 0 | 1 | 407 | aggregator | none | none |
 | [`cemento-calce-gesso-industria`](../contracts/cemento-calce-gesso-industria.md) | 25 000 | exploratory | 0 | 33 | 66 | party or official | none | none |
 | [`ceramica-industria-confindustria`](../contracts/ceramica-industria-confindustria.md) | 23 000 | exploratory | 0 | 9 | 64 | party or official | none | none |
 | [`ceramica-sanitaria-stoviglieria-confindustria`](../contracts/ceramica-sanitaria-stoviglieria-confindustria.md) | 23 000 | exploratory | 0 | 15 | 66 | party or official | none | none |
@@ -196,8 +196,8 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 |---|---:|---|---:|---:|---:|---|---|---|
 | [`esercizi-cinematografici-anec`](../contracts/esercizi-cinematografici-anec.md) | 6 000 | exploratory | 0 | 10 | 69 | party or official | none | none |
 | [`cinema-audiovisivi-industria`](../contracts/cinema-audiovisivi-industria.md) | 2 300 | exploratory | 0 | 7 | 68 | aggregator | none | none |
-| [`radiotelevisive-radiofonico`](../contracts/radiotelevisive-radiofonico.md) | none | exploratory | 0 | 0 | 34 | party or official | none | none |
-| [`radiotelevisive-televisivo`](../contracts/radiotelevisive-televisivo.md) | none | exploratory | 0 | 1 | 51 | party or official | none | none |
+| [`radiotelevisive-radiofonico`](../contracts/radiotelevisive-radiofonico.md) | none | exploratory | 0 | 0 | 35 | party or official | none | none |
+| [`radiotelevisive-televisivo`](../contracts/radiotelevisive-televisivo.md) | none | exploratory | 0 | 1 | 52 | party or official | none | none |
 
 ## enti-pubblici-economici
 

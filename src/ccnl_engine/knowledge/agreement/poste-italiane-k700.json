@@ -469,6 +469,27 @@
         "findings": [
           "Both clauses read with pdftotext on the signed edition; the variable pay the maternity clause includes is left out of the integration base."
         ]
+      },
+      {
+        "id": "2026-12-11-ai-poste-maternity-variable",
+        "date": "2026-12-11",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Variable pay in maternity integration, Art. 43 c. IX, p. 119.",
+        "checked": [
+          "work_rules.insured_absence.maternity.included_variable_kinds"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://failp.it/wp-content/uploads/2024/09/CCNL-23-luglio-2024.pdf",
+            "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
+          }
+        ],
+        "findings": [
+          "Unit productivity is included in normally earned variable pay; activity-dependent and group or individual target pay is excluded. Reviewed in the same process, not independently."
+        ]
       }
     ]
   },
@@ -2563,10 +2584,9 @@
     "id": "ccnl/poste-italiane-k700",
     "version": "2026.2",
     "effective_from": "2024-07-23",
-    "effective_until": null,
     "source": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "7f2d54a9d8d03788cba88ff467428b17f5fcdc62368d9df05813414097156600",
+    "source_hash": "5a33f63a162813ed2fdcce603baa142d439e1a306d5eba246e8970a0dc9a3f88",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3552,6 +3572,59 @@
           "months": 4,
           "days": 0,
           "categories": []
+        },
+        {
+          "levels": [
+            "F",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A2",
+            "A1"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 0,
+          "categories": []
+        },
+        {
+          "levels": [
+            "F",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A2",
+            "A1"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15,
+          "categories": []
+        },
+        {
+          "levels": [
+            "F",
+            "E",
+            "D",
+            "C",
+            "B",
+            "A2",
+            "A1"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 2,
+          "days": 0,
+          "categories": []
         }
       ],
       "starts": "first_or_sixteenth",
@@ -3570,7 +3643,7 @@
           "section": "Art. 83 - Preavviso",
           "quote": "I termini di detto preavviso sono stabiliti come segue:\n anni di servizio   mesi di preavviso\n fino a 5    2\n oltre 5 e fino a 10   3\n oltre 10   4\nII. In caso di dimissioni i termini di preavviso sono ridotti alla metà.\nIII. I termini di preavviso decorrono dall’1 o dal 16 di ciascun mese."
         },
-        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. The resignation bands are left out where halving gives a fraction of a month (the engine computes only the indemnity the employer owes on a dismissal); a start day the text does not set is read as the day after the notice; the ratei of the extra months and the TFR treatment are set only where the text states them.",
+        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. The resignation bands halve the dismissal ones (c. II): one month, one month and 15 days (half of three months, the notice running from the 1st or the 16th, c. III), two months; they tell a resignation notice worked in full from one the worker owes. A start day the text does not set is read as the day after the notice; the ratei of the extra months and the TFR treatment are set only where the text states them.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -3723,6 +3796,9 @@
       "maternity": {
         "integration_rate": "1",
         "integration_days": 150,
+        "included_variable_kinds": [
+          "unit_productivity"
+        ],
         "provenance": {
           "status": "verified",
           "location": {
@@ -3737,15 +3813,15 @@
             "section": "Art. 43 c. IX",
             "quote": "Durante il periodo di congedo di maternità, di paternità alternativo e di paternità obbligatorio è corrisposta un’indennità giornaliera pari al 100% della retribuzione normalmente spettante, fissa e variabile, relativa alla professionalità ed alla produttività dell’unità produttiva di appartenenza, con esclusione di quella legata all’effettivo svolgimento dell’attività lavorativa ed al raggiungimento degli obiettivi di produttività di gruppo o individuali."
           },
-          "transformation": "100% of the daily pay for every day of the maternity leave, the five months of D.Lgs. 151/2001 art. 16 (150 days): the employer integrates the INPS indemnity up to the pay of the month. The variable pay the clause includes (unit productivity) and excludes (pay tied to the work done and to group or individual targets) is not modelled: the integration is on the fixed pay.",
+          "transformation": "100% of the daily pay for every day of the maternity leave, the five months of D.Lgs. 151/2001 art. 16 (150 days): the employer integrates the INPS indemnity up to fixed pay plus normally earned unit productivity variable pay prorated by the same CCNL units and divisor as fixed pay. Pay tied to work performed or group or individual productivity targets is excluded. The INPS base is unchanged.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-11T20:04:17Z",
+            "extraction_timestamp": "2026-12-11T20:11:05Z",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-11T20:04:17Z",
+            "verified_at": "2026-12-11T20:11:05Z",
             "verification_status": "verified",
-            "review_id": "2026-12-11-ai-poste-maternity-injury"
+            "review_id": "2026-12-11-ai-poste-maternity-variable"
           }
         }
       },
