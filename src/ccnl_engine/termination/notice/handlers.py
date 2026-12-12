@@ -191,7 +191,7 @@ def _handle_notice_indemnity(
         band, event.received_on, starts, terms.week_days, terms.holidays, terms.absences
     )
     unworked = period.unworked_days(ended)
-    pays = band_months(band, period)
+    pays = band_months(band, terms.week_days)
     monthly = terms.monthly * terms.yearly_payments / _MONTHS
     inputs |= {
         "months_of_service": str(months),

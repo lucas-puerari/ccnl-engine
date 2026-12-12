@@ -12,15 +12,24 @@ days the notice covers; a band in months pays its months and days.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
 import pytest
 
+from ccnl_engine import PayrollEngine
 from ccnl_engine.calendar.holiday.loaders import load_national_holidays
 from ccnl_engine.employment.period.inputs import TerminationCause
+from ccnl_engine.events import NoticeIndemnityEvent
+from ccnl_engine.inputs import EmploymentPeriod, NaspiCase, WorkerCategory
 from ccnl_engine.termination.notice.models import NoticeBand, NoticeStart
 from ccnl_engine.termination.notice.workdays import band_months, period_of
+from tests.knowledge.ccnl_engine.builders_configuration import (
+    RESIDENT_ALGHERO,
+    commercio_l4,
+    period,
+)
 
 _TWENTY = NoticeBand(
     levels=("3",),
@@ -64,8 +73,7 @@ def test_the_start_of_a_band_in_working_days_follows_the_ccnl() -> None:
 
 
 def test_the_months_an_indemnity_pays() -> None:
-    """The calendar days of a working-day notice, else the months and days."""
-    period = period_of(_TWENTY, date(2026, 2, 1), NoticeStart.DAY_AFTER, 6, None)
+    """Working days over those of a month, else the months and days."""
     months = NoticeBand(
         levels=("3",), causes=(TerminationCause.DISMISSAL,), months=1, days=15
     )
@@ -76,6 +84,32 @@ def test_the_months_an_indemnity_pays() -> None:
         indemnity_months=Decimal(3),
     )
 
-    assert band_months(_TWENTY, period) == Decimal(23) / Decimal(30)
-    assert band_months(months, period) == Decimal(1) + Decimal(15) / Decimal(30)
-    assert band_months(stated, period) == Decimal(3)
+    assert band_months(_TWENTY, 6) == Decimal(20) / Decimal(26)
+    assert band_months(_TWENTY, None) == Decimal(20) / Decimal(26)
+    assert band_months(_TWENTY, 5) == Decimal(20) / Decimal(22)
+    assert band_months(months, 6) == Decimal(1) + Decimal(15) / Decimal(30)
+    assert band_months(stated, 5) == Decimal(3)
+
+
+@pytest.mark.parametrize("received", [date(2026, 2, 1), date(2026, 2, 4)])
+def test_the_weekday_of_the_act_does_not_change_the_indemnity(received: date) -> None:
+    """Acconciatura level 3: a Sunday or a Wednesday act pays 20/26 of 1,594.67."""
+    worker = replace(
+        commercio_l4(),
+        ccnl_id="acconciatura-estetica-confartigianato",
+        level_code="3",
+        category=WorkerCategory.OPERAIO,
+        employment_period=EmploymentPeriod(
+            date(2026, 1, 1),
+            received,
+            TerminationCause.DISMISSAL,
+            just_cause=False,
+            naspi_case=NaspiCase.ORDINARY,
+        ),
+    )
+    facts = replace(RESIDENT_ALGHERO, events=(NoticeIndemnityEvent(received),))
+    result = PayrollEngine.bundled().calculate_period(
+        period(worker, 2, facts=facts, payment_date=date(2026, 2, 28))
+    )
+    (due,) = (d for d in result.decisions if d.reason_code == "notice_indemnity_due")
+    assert due.amount == Decimal("1226.67")

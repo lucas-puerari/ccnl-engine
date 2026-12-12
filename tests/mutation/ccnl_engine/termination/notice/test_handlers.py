@@ -185,7 +185,11 @@ def test_a_notice_not_given_is_paid_and_taxed_at_the_tfr_rate() -> None:
 
 
 def test_the_tfr_rate_the_engine_computes_taxes_the_indemnity() -> None:
-    """Art. 19 c. 2 TUIR: the rate of the computed TFR settlement."""
+    """Art. 19 c. 2 TUIR: the rate of the computed TFR settlement.
+
+    Ten years and thirty days of service on 31 January are "oltre 10 anni":
+    two months and a half of notice.
+    """
     end = date(2026, 1, 31)
     result = _run(
         _notice(end),
@@ -196,8 +200,8 @@ def test_the_tfr_rate_the_engine_computes_taxes_the_indemnity() -> None:
     )
 
     assert _notice_decisions(result) == [
-        ("final", "notice_indemnity_due", Decimal("4997.33")),
-        ("final", "taxed_at_tfr_rate", Decimal("1040.31")),
+        ("final", "notice_indemnity_due", Decimal("6246.66")),
+        ("final", "taxed_at_tfr_rate", Decimal("1300.39")),
     ]
 
 

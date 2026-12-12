@@ -87,6 +87,13 @@ APPRENTICE_DEFAULTS: Mapping[str, FieldDefault] = {
         "extension; a failed-title extension is a fact the caller states, "
         "and only a sourced first-level track can pay its previous-year phase"
     ),
+    "Apprentice.hired_on_unemployment_benefit": requires_fact(
+        "inps_employer",
+        "employment.contract_type.hired_on_unemployment_benefit",
+        FactEnforcement.REPORTED,
+        "unknown hire: in the twelve months after the training the run keeps "
+        "the apprentice rates and raises a missing-fact issue",
+    ),
     "Apprentice.advancement_held": absence_is_fact(
         "the school objectives were met and the rate advances; objectives not "
         "met are a fact the caller states, and only a sourced dual track "
