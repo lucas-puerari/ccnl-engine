@@ -5,8 +5,11 @@ the months of the current accrual window the employment has accrued by the
 end of the month of the run, counted by the CCNL month rule as the
 extra-month run would count them
 (:func:`~ccnl_engine.extra_month.services.run_accrual`).
-The absences of the earlier runs that suspend accrual are not in the
-request: their months count as accrued.
+The count is the window the run leaves in the state
+(:func:`~ccnl_engine.extra_month.balance.services.month_window`), read
+before a payment or the termination takes it out: the absences of the run,
+of the earlier runs the state records and, in a year plan, of its other
+runs suspend accrual as they do for the extra-month run.
 """
 
 from __future__ import annotations
@@ -16,11 +19,8 @@ from datetime import date
 from typing import TYPE_CHECKING
 
 from ccnl_engine.calendar.services import standard_calendar
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.extra_month.models import ExtraMonthAccrual
+from ccnl_engine.extra_month.balance.services import month_window
 from ccnl_engine.extra_month.progress.models import ExtraMonthProgress
-from ccnl_engine.extra_month.qualification.services import month_accrual_rule
-from ccnl_engine.extra_month.services import run_schedule
 from ccnl_engine.run.models import RunKind
 
 if TYPE_CHECKING:
@@ -29,6 +29,7 @@ if TYPE_CHECKING:
 __all__ = ["run_extra_month_progress"]
 
 _PAYING = frozenset({RunKind.REGULAR, RunKind.TERMINATION})
+_MONTHS = 12
 
 
 def run_extra_month_progress(ctx: RunContext) -> tuple[ExtraMonthProgress, ...]:
@@ -46,24 +47,22 @@ def run_extra_month_progress(ctx: RunContext) -> tuple[ExtraMonthProgress, ...]:
     year, month = run.year, run.month
     month_end = date(year, month, calendar.monthrange(year, month)[1])
     period = request.employment_period
-    started = date.min if period is None else period.started_on
-    ended = month_end if period is None or period.ended_on is None else period.ended_on
-    to_date = EmploymentPeriod(started, min(ended, month_end))
+    if period is not None and period.ended_on is not None:
+        month_end = min(month_end, period.ended_on)
+    previous = {
+        (w.kind, w.payment_year): w
+        for w in request.opening_state.accrual.extra_month_windows
+    }
     standard = standard_calendar(ccnl, year, ctx.contract.tctx.competence)
-    rule = month_accrual_rule(ccnl, ctx.worker_category)
     progress = []
     for extra in standard.extra_months:
-        payment_year = year if month <= extra.payment_month else year + 1
-        schedule = run_schedule(extra.kind, extra.payment_month, extra.max_fraction)
-        accrual = ExtraMonthAccrual.of(
-            schedule, payment_year, to_date, rule=rule, pattern=request.work_pattern
-        )
+        window = month_window(ctx, extra, month_end, previous)
         progress.append(
             ExtraMonthProgress(
                 kind=extra.kind,
-                payment_year=payment_year,
-                months=accrual.accrued,
-                fraction=accrual.fraction,
+                payment_year=window.payment_year,
+                months=window.matured,
+                fraction=window.matured / _MONTHS * extra.max_fraction,
             )
         )
     return tuple(progress)
