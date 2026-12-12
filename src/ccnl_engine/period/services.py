@@ -35,6 +35,7 @@ from ccnl_engine.period.step.services import (
     run_events,
     run_tfr_settlement,
 )
+from ccnl_engine.surtax.jurisdiction.services import with_domicile_region
 
 if TYPE_CHECKING:
     from ccnl_engine.pay_item.policies import PolicyResolver
@@ -82,6 +83,7 @@ def calculate_period(
     A closing state or a reconciliation invariant that fails raises
     ``DataIntegrityError``: it indicates an internal consistency error.
     """
+    request = with_domicile_region(request, repo)
     ctx = build_context(request, repo, resolver)
     events = run_events(ctx)
     amounts = run_amounts(ctx, events.totals)

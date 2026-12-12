@@ -923,7 +923,11 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
     "PeriodFacts.regione": (
         DefaultCase(
             _january(),
-            replace(_january(), facts=replace(FACTS, regione=None)),
+            # A known comune names its region: only an unknown one leaves it out.
+            replace(
+                _january(),
+                facts=replace(FACTS, regione=None, comune_belfiore="Z999"),
+            ),
             "facts.regione",
         ),
     ),
