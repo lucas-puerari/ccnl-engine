@@ -37,10 +37,12 @@ from ccnl_engine.extra_month.leave_share import (
     maternity_share,
     with_leave_share,
 )
+from ccnl_engine.extra_month.liquidation.weight.rules import weighted_settlements
 from ccnl_engine.extra_month.parental.services import kind_non_accruing
 from ccnl_engine.extra_month.qualification.services import (
     non_accruing_days,
     termination_settlements,
+    unknown_accrual_days,
     worker_accrual_rule,
 )
 from ccnl_engine.extra_month.schedule.rules import extra_payment_date
@@ -96,7 +98,7 @@ def run_settlements(
     if ended_on is None or ended_on.year != run_id.year:
         return ()
     calendar = effective_calendar(ccnl, run_id.year, None)
-    stated, _ = window_days(request.opening_state.accrual.extra_month_windows)
+    stated, unstated = window_days(request.opening_state.accrual.extra_month_windows)
     non_accruing = non_accruing_days(request.events) | stated
     own = kind_non_accruing(ccnl.parameters.parental_leave_accrual, request.events)
     settled = termination_settlements(
@@ -104,20 +106,20 @@ def run_settlements(
         period,
         non_accruing,
         worker_accrual_rule(ccnl, request.level_code, request.category),
+        unknown_days=unknown_accrual_days(request.events) | unstated,
         pattern=request.work_pattern,
         kind_days=own,
         payment_dates=_extra_payment_dates(ccnl, calendar, request.payment_date.day),
     )
     regular = PayrollRun.regular(run_id.year, ended_on.month).identifier
     share = leave_share(maternity_share(ccnl), request.events)
+
+    def days(kind: ExtraMonthKind) -> frozenset[date]:
+        return non_accruing | own.get(kind, frozenset())
+
     accruals = tuple(
-        with_leave_share(
-            a,
-            non_accruing | own.get(a.kind, frozenset()),
-            share,
-            request.work_pattern,
-        )
-        for a in settled[str(regular)]
+        with_leave_share(a, days(a.kind), share, request.work_pattern)
+        for a in weighted_settlements(settled[str(regular)], request, days)
     )
     if run_id.kind in _EXTRA_MONTHS:
         _check_not_settled(run_id, accruals, ended_on.month)
