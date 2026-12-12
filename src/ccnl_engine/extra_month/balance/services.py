@@ -35,7 +35,7 @@ if TYPE_CHECKING:
     from ccnl_engine.extra_month.schedule.models import ExtraMonthSchedule
     from ccnl_engine.period.context.services import RunContext
 
-__all__ = ["run_windows"]
+__all__ = ["month_window", "run_windows"]
 
 _PAYING = frozenset({RunKind.REGULAR, RunKind.TERMINATION})
 _EXTRA = frozenset({RunKind.THIRTEENTH, RunKind.FOURTEENTH})
@@ -78,7 +78,7 @@ def run_windows(ctx: RunContext) -> tuple[ExtraMonthWindow, ...] | None:
     extras = standard_calendar(
         ctx.contract.ccnl, run.year, ctx.contract.tctx.competence
     ).extra_months
-    current = (_window(ctx, extra, month_end, previous) for extra in extras)
+    current = (month_window(ctx, extra, month_end, previous) for extra in extras)
     updated = {
         (w.kind, w.payment_year): w
         for w in current
@@ -89,7 +89,7 @@ def run_windows(ctx: RunContext) -> tuple[ExtraMonthWindow, ...] | None:
     return tuple(merged[k] for k in sorted(merged, key=lambda k: (k[1], k[0].value)))
 
 
-def _window(
+def month_window(
     ctx: RunContext,
     extra: ExtraMonthSchedule,
     month_end: date,
@@ -97,9 +97,14 @@ def _window(
 ) -> ExtraMonthWindow:
     """Return the window of ``extra`` the month of the run falls in.
 
+    The payslip prints its ratei maturati from the same window
+    (:mod:`~ccnl_engine.extra_month.progress.services`), before a payment
+    or the termination takes it out of the state.
+
     Returns:
         The ratei matured by ``month_end`` with the days of the window that
-        accrue nothing, the state's and the run's.
+        accrue nothing: the state's, the run's and, in a year plan, those
+        the plan states on its other runs.
     """
     request = ctx.request
     payment_year = (
@@ -115,13 +120,15 @@ def _window(
     def days(stated: tuple[date, ...], run: frozenset[date]) -> frozenset[date]:
         return frozenset(d for d in {*stated, *run} if window.start <= d <= month_end)
 
+    plan = request.plan_accrual_days
     non_accruing = days(
         () if before is None else before.non_accruing_days,
-        non_accruing_days(request.events),
+        non_accruing_days(request.events)
+        | (plan.non_accruing if plan else frozenset()),
     )
     unknown = days(
         () if before is None else before.unknown_days,
-        unknown_accrual_days(request.events),
+        unknown_accrual_days(request.events) | (plan.unknown if plan else frozenset()),
     )
     # An imported window states its ratei up to its day, not the absences
     # behind them: it keeps them, and adds only what the months after it

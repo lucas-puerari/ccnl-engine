@@ -346,8 +346,10 @@ runs of the competence year accrued with the employer (`tfr_accrued`) and,
 for a regular or termination run, the ratei maturati of each extra month by
 the end of its month (`extra_months`, one `ExtraMonthProgress` each: the
 months of the current window and the share of a monthly pay they are
-worth). The ratei count the absences of earlier runs that
-suspend accrual as accrued: the request does not hold them.
+worth). They are the ratei of the window the run leaves in its closing
+state, counted before a payment or the termination takes it out: the
+absences that suspend accrual count whether they are in the run, in the
+state's earlier runs or, in a year plan, on its other runs.
 
 `CompetenceYearResult` and `TaxYearResult` sum the runs (`annual_gross`,
 `annual_net`, `annual_employer_cost`), keep every `PeriodResult` in
