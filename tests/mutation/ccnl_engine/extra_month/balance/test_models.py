@@ -17,8 +17,8 @@ from ccnl_engine.extra_month.balance.models import (
     window_days,
     window_scale,
     windows_known_from,
-    with_window_balance,
 )
+from ccnl_engine.extra_month.balance.rules import with_window_balance
 from ccnl_engine.extra_month.models import ExtraMonthAccrual
 from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
 from ccnl_engine.extra_month.services import run_schedule
