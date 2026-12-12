@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
 from ccnl_engine.calendar.schedule.models import PayrollSchedule
-from ccnl_engine.employment.change.services import month_segments
+from ccnl_engine.employment.change.services import hours_ratio, month_segments
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.extra_month.balance.models import window_days, with_window_balance
 from ccnl_engine.extra_month.days import PlanAccrualDays
@@ -241,6 +241,7 @@ def run_request(
             year_plan.non_accruing,
             year_plan.unknown_accrual,
             tuple(year_plan.extra_months.values()),
+            tuple((day, hours_ratio(e)) for day, e in plan.timeline),
         ),
         month_segments=month_segments(plan.timeline, run),
         withholding_schedule=withholding_schedule,
