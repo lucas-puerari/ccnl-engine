@@ -21,6 +21,7 @@ from scripts.quality.mutation.check import (
     module_stats,
     mutant_glob,
     record,
+    shard_modules,
     source_paths,
 )
 
@@ -292,3 +293,18 @@ def test_the_versioned_record_covers_the_current_perimeter() -> None:
     assert set(entry["scores"]) == {"core"} | {
         m for m in source_paths() if entry["scores"].get(m, {}).get("total")
     }
+
+
+def test_the_shards_split_the_perimeter_without_overlap() -> None:
+    """Every module is mutated and scored by exactly one shard."""
+    perimeter = source_paths()[:6]
+    shards = [shard_modules(index, 3, perimeter) for index in (1, 2, 3)]
+
+    assert sorted(m for shard in shards for m in shard) == sorted(perimeter)
+    assert all(shards)
+
+
+def test_a_shard_out_of_range_is_refused() -> None:
+    """Shard 0, or a shard past the count, names no modules."""
+    with pytest.raises(ValueError, match="does not exist"):
+        shard_modules(0, 3, source_paths()[:2])

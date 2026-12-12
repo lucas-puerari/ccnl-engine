@@ -4,7 +4,11 @@ Two campaigns use it, both reading the per-mutant exit codes mutmut keeps in
 ``mutants/<path>.meta``:
 
 - the weekly campaign mutates every module of ``[tool.mutmut]
-  source_paths``;
+  source_paths``, split into parallel shards (a whole campaign no longer
+  fits the six hours of a CI job): ``--shard I/N --print-globs`` prints
+  the mutmut patterns of shard I and ``--shard I/N --print-meta`` the
+  result files it must hand over; the check then scores every module from
+  the results of all the shards together;
 - the pull request campaign mutates only the money-moving modules the pull
   request changed.  ``--changed-since REF --print-globs`` prints the mutmut
   name patterns of those modules that yield a mutant (nothing when none
@@ -46,6 +50,8 @@ Usage::
         [--min-score FLOAT]
     uv run python scripts/quality/mutation/check.py --modules GLOB [GLOB ...] \
         [--min-score FLOAT]
+    uv run python scripts/quality/mutation/check.py --shard I/N \
+        (--print-globs | --print-meta)
 
 Exit codes:
     0   Every score meets its minimum, or no module of the perimeter
@@ -142,6 +148,41 @@ def has_mutants(module: str, root: Path = ROOT) -> bool:
     """
     code = (root / module).read_text(encoding="utf-8")
     return bool(mutate_file_contents(module, code).mutant_names)
+
+
+def shard_modules(
+    index: int, count: int, perimeter: tuple[str, ...]
+) -> tuple[str, ...]:
+    """Return the modules of shard ``index`` of ``count``, in perimeter order.
+
+    The modules go, largest first, to the shard with the fewest mutants so
+    far, so the shards take about as long; a module without mutants goes
+    to a shard too, which hands over its empty results.
+
+    Returns:
+        The modules of the shard.
+
+    Raises:
+        ValueError: When ``index`` is not between 1 and ``count``.
+    """
+    if not 1 <= index <= count:
+        msg = f"shard {index} of {count} does not exist"
+        raise ValueError(msg)
+    sizes = {
+        module: len(
+            mutate_file_contents(
+                module, (ROOT / module).read_text(encoding="utf-8")
+            ).mutant_names
+        )
+        for module in perimeter
+    }
+    loads = [0] * count
+    owner: dict[str, int] = {}
+    for module in sorted(perimeter, key=lambda m: (-sizes[m], m)):
+        shard = loads.index(min(loads))
+        owner[module] = shard
+        loads[shard] += sizes[module]
+    return tuple(m for m in perimeter if owner[m] == index - 1)
 
 
 def matching_modules(
@@ -282,6 +323,11 @@ def _parser() -> argparse.ArgumentParser:
         help="Score only the modules of the perimeter changed since REF.",
     )
     scope.add_argument(
+        "--shard",
+        metavar="I/N",
+        help="Select shard I of N of the whole perimeter (with a --print option).",
+    )
+    scope.add_argument(
         "--modules",
         nargs="+",
         metavar="GLOB",
@@ -290,7 +336,12 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--print-globs",
         action="store_true",
-        help="With --changed-since, print the mutmut patterns and exit.",
+        help="With --changed-since or --shard, print the mutmut patterns and exit.",
+    )
+    parser.add_argument(
+        "--print-meta",
+        action="store_true",
+        help="With --shard, print the result files of its modules and exit.",
     )
     return parser
 
@@ -327,6 +378,14 @@ def _perimeter(args: argparse.Namespace) -> tuple[str, ...]:
             )
             raise SystemExit(1)
         return matched
+    if args.shard:
+        index, count = (int(part) for part in args.shard.split("/"))
+        modules = shard_modules(index, count, source_paths())
+        if args.print_meta:
+            print(" ".join(f"{_MUTANTS / m}.meta" for m in modules))
+        else:
+            print(" ".join(mutant_glob(m) for m in modules if has_mutants(m)))
+        raise SystemExit(0)
     if args.changed_since is None:
         return source_paths()
     modules = changed_modules(args.changed_since, source_paths())
