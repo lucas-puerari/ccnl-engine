@@ -298,7 +298,8 @@ _CONTRACTS_PREAMBLE_TEMPLATE = """\
 
 **{production} production, {reviewed} reviewed, {exploratory} exploratory.**
 Only a `production` contract is paid in `operational` mode; the others
-are for simulation (see [Readiness](../trust/reading-a-result.md#simulation-and-operational-modes)).
+are for simulation (see
+[Readiness](../trust/reading-a-result.md#simulation-and-operational-modes)).
 
 {count} bundled contract configurations in all, private and public sector,
 including ARAN public-sector agreements and one Presidential Decree

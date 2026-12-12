@@ -46,7 +46,8 @@ def test_every_manual_page_is_in_the_navigation() -> None:
 def test_manual_pages_stay_under_600_lines() -> None:
     """Keep hand-written guides short; generated reports are not hand-edited."""
     generated_only = {
-        "trust/validation-matrix.md",  # validation_matrix/generate.py writes the whole page
+        # validation_matrix/generate.py writes the whole page
+        "trust/validation-matrix.md",
         "trust/review-plan.md",  # review_plan/generate.py writes the whole page
         "trust/completeness.md",  # completeness/report.py writes the whole page
     }
