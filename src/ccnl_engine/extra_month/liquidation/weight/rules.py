@@ -87,12 +87,20 @@ def weighted_settlements(
     """
     hours, full = request.weekly_hours, request.full_time_weekly_hours
     ratio = _ONE if hours is None or full is None else hours.value / full.value
+    pattern = request.work_pattern
+
+    def idle(accrual: ExtraMonthAccrual) -> frozenset[date]:
+        window = accrual.window
+        if pattern is None:
+            return frozenset()
+        return pattern.idle_days(window.start, window.end)
+
     return tuple(
         replace(
             accrual,
             scale=hours_scale(
                 accrual,
-                days(accrual.kind),
+                days(accrual.kind) | idle(accrual),
                 prior_weight(
                     request.opening_state, accrual.kind, accrual.window.end.year
                 ),

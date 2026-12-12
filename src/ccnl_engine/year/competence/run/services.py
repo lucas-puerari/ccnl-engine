@@ -244,7 +244,9 @@ def run_request(
         ),
         extra_month_settlements=settlements,
         plan_accrual_days=PlanAccrualDays(
-            year_plan.non_accruing, year_plan.unknown_accrual
+            year_plan.non_accruing,
+            year_plan.unknown_accrual,
+            tuple(year_plan.extra_months.values()),
         ),
         month_segments=month_segments(plan.timeline, run),
         withholding_schedule=withholding_schedule,
