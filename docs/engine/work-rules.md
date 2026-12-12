@@ -592,6 +592,7 @@ service of five years and ten days is beyond a band "up to 5 years"
 months only, a part of a month dropped, for the ladders that grow by
 completed years (BCC art. 84, ANIA art. 69, the two ARAN dirigenza sanitaria
 texts).
+
 A band in working days (`working_days`, Acconciatura art. 38: "20 giorni
 lavorativi") ends on the day that completes them, Sundays and national
 holidays excluded (Saturdays too on a five-day week). Its indemnity is the
