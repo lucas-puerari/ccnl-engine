@@ -24,8 +24,10 @@ __all__ = [
     "BY_DEFAULT",
     "CAPABILITY",
     "FACT",
+    "IDLE_SHARE",
     "by_default",
     "default_notice",
+    "idle_notice",
     "unknown_issue",
 ]
 
@@ -35,6 +37,8 @@ CAPABILITY = "contractual_funds"
 FACT = "contractual_funds"
 #: Code of the notice of the funds paid by default.
 BY_DEFAULT = "contractual_funds_by_default"
+#: Code of the notice of a worker's share not withheld in a month not worked.
+IDLE_SHARE = "contractual_fund_share_not_withheld"
 
 _Funds = tuple["ContractualFund", ...]
 
@@ -75,6 +79,39 @@ def default_notice(
             status=CalculationStatus.PROVISIONAL,
             cause=IssueCause.RULE,
             fact=FACT,
+            capability=CAPABILITY,
+            blocks=False,
+        ),
+    )
+
+
+def idle_notice(funds: _Funds, idle: bool) -> tuple[CalculationIssue, ...]:
+    """Return the notice of the worker's shares a month not worked leaves.
+
+    A health fund is owed for every month of the employment, those of a
+    vertical part time not worked included (Fondo Est, FAQ "part time
+    verticale": "sia per i mesi di effettivo svolgimento dell'attività
+    lavorativa, sia per i mesi non lavorati"); the payslip of such a month
+    has no pay to withhold the worker's share from.
+
+    Returns:
+        A provisional, non-blocking notice naming the funds whose worker's
+        share is not withheld, on a month not worked; nothing otherwise.
+    """
+    named = [f.code for f in funds if f.employee is not None]
+    if not idle or not named:
+        return ()
+    return (
+        CalculationIssue(
+            code=IDLE_SHARE,
+            message=(
+                f"the month is not worked: the funds {', '.join(named)} are "
+                "owed by the employer, and the worker's share is not withheld "
+                "from a payslip without pay; recover it as agreed with the "
+                "worker"
+            ),
+            status=CalculationStatus.PROVISIONAL,
+            cause=IssueCause.RULE,
             capability=CAPABILITY,
             blocks=False,
         ),
