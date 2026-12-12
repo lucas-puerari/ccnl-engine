@@ -267,3 +267,84 @@ def test_a_case_the_engine_refuses_is_an_answer(payslip: types.ModuleType) -> No
     result = json.loads(payslip.compare_payslip(json.dumps(case)))
     assert result["error"] == "InvalidInputError"
     assert result["detail"]
+
+
+_HEAD = "CCNL Terziario Confcommercio\nLivello 4\nPeriodo di retribuzione: marzo 2026\n"
+
+
+@pytest.mark.parametrize(
+    ("rows", "expected"),
+    [
+        (
+            "Totale competenze 2.000,00   Netto a pagare 1.500,00",
+            {"gross": "2000.00", "net": "1500.00"},
+        ),
+        (
+            "Netto a pagare 1.500,00   Totale competenze 2.000,00",
+            {"gross": "2000.00", "net": "1500.00"},
+        ),
+        (
+            "Addizionale regionale 11,00   Addizionale comunale 3,50",
+            {"regional_surtax": "11.00", "municipal_surtax": "3.50"},
+        ),
+        (
+            "Totale competenze 2.000,00   Progressivo annuo 24.000,00",
+            {"gross": "2000.00"},
+        ),
+        (
+            "Netto IRPEF 250,00\nNetto a pagare 1.500,00",
+            {"net": "1500.00"},
+        ),
+    ],
+    ids=["same-row", "inverted", "surtaxes", "progressive", "generic-first"],
+)
+def test_each_total_takes_the_amount_after_its_own_label(
+    payslip: types.ModuleType, rows: str, expected: dict[str, str]
+) -> None:
+    """Two totals on one row keep their own amount; a full label wins."""
+    fields = payslip.read_payslip(_HEAD + rows, _CATALOG)["fields"]
+    assert {name: fields.get(name) for name in expected} == expected
+
+
+def test_two_amounts_for_one_total_are_left_to_the_visitor(
+    payslip: types.ModuleType,
+) -> None:
+    """Two rows of the same label with different amounts: nothing is guessed."""
+    reading = payslip.read_payslip(
+        _HEAD + "Netto a pagare 1.500,00\nNetto a pagare 1.450,00\n", _CATALOG
+    )
+    assert "net" not in reading["fields"]
+    assert "net" in reading["missing"]
+
+
+@pytest.mark.parametrize(
+    "rows",
+    [
+        "Periodo marzo 2026\nConguaglio gennaio 2026",
+        "Conguaglio gennaio 2026\nPeriodo marzo 2026",
+        "Arretrati dicembre 2025\nMese di competenza 03/2026",
+        "Periodo di paga: marzo 2026\nProgressivi gennaio 2026",
+    ],
+    ids=["period-first", "conguaglio-first", "arrears-numeric", "progressives"],
+)
+def test_the_competence_is_the_month_of_the_period_row(
+    payslip: types.ModuleType, rows: str
+) -> None:
+    """A conguaglio, arrears or the progressives never name the month paid."""
+    reading = payslip.read_payslip("Livello 4\n" + rows, _CATALOG)
+    assert reading["fields"]["competence"] == "2026-03"
+    assert "2026" in reading["sources"]["competence"]
+    assert "03" in reading["sources"]["competence"] or "marzo" in (
+        reading["sources"]["competence"].lower()
+    )
+
+
+def test_two_period_months_are_left_to_the_visitor(
+    payslip: types.ModuleType,
+) -> None:
+    """Two rows with the period label and different months: not guessed."""
+    reading = payslip.read_payslip(
+        "Periodo dicembre 2025\nPeriodo gennaio 2026\n", _CATALOG
+    )
+    assert "competence" not in reading["fields"]
+    assert "competence" in reading["missing"]
