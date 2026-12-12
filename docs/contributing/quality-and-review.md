@@ -28,7 +28,11 @@ Evidence:
   modules in `mutants/mutation-score.json`, kept as a workflow artifact: a
   score without its perimeter and its date is not quoted.  A campaign of
   the whole perimeter also writes `scripts/quality/mutation/record.json`,
-  versioned with the code, with the score of every module.  Each module
+  versioned with the code, with the score of every module.  The whole
+  campaign (about 23,400 mutants) takes longer than the six hours a CI job
+  may run, so it runs in ten parallel shards of about as many mutants
+  each (`check.py --shard I/N`), and one job scores every module from the
+  results of all of them together.  Each module
   must reach 93% on its own, or the floor `baseline.json` gives it: a
   strong module never hides a weak one in the core.  Scored alone on 24
   October 2026, the trattamento integrativo rules reached 77.4%, hidden
@@ -115,7 +119,8 @@ Evidence:
   3.12, 3.13 and 3.14). Pull requests and the release call the same
   workflow; the release publishes the distribution it built and tested,
   and only after the full mutation campaign passes on the tagged commit
-  (`.github/workflows/mutation.yml`, called by the release).
+  (`.github/workflows/mutation.yml`, called by the release: its ten shards
+  take about an hour).
 - Validation dossier: each GitHub release attaches `dossier.json` and
   `dossier.md` (`scripts/distribution/dossier/generate.py`), so the
   evidence outlives the CI artifacts: commit, version and the hashes of
