@@ -125,6 +125,32 @@ def calculate_competence_year(
         prepared.payments, opening, "CompetenceYearPlan.payment_dates"
     )
     engine = Engine(effective_repo, resolver, bundle_version, mode)
+    results = _computed(prepared, tax_years, opening, engine, limit)
+    return CompetenceYearResult(
+        results,
+        opening,
+        mode=mode,
+        bundle_version=bundle_version,
+        year=plan.year,
+        calendar=prepared.calendar,
+        calendar_override=plan.calendar_override,
+        uncovered_runs=prepared.uncovered,
+    )
+
+
+def _computed(
+    prepared: PreparedYear,
+    tax_years: list[int],
+    opening: PeriodState,
+    engine: Engine,
+    limit: int | None,
+) -> tuple[PeriodResult, ...]:
+    """Compute the runs of each tax year still open, in payment order.
+
+    Returns:
+        The results, at most ``limit`` of them; each tax year is opened
+        only when a run of it is still to compute.
+    """
     results: list[PeriodResult] = []
     current = opening
     for tax_year in tax_years:
@@ -136,23 +162,15 @@ def calculate_competence_year(
         pending = tax_year_payments((prepared,), tax_year, current)
         if not pending:
             continue
-        projected = () if tax_year == plan.year else _projection(prepared, pending)
+        own = tax_year == prepared.plan.year
+        projected = () if own else _projection(prepared, pending)
         schedule = tax_year_schedule(tax_year, current, pending, projected)
         if limit is not None:
             pending = pending[: limit - len(results)]
         computed = compute_payments(pending, schedule, current, engine)
         results.extend(computed)
         current = computed[-1].closing_state
-    return CompetenceYearResult(
-        tuple(results),
-        opening,
-        mode=mode,
-        bundle_version=bundle_version,
-        year=plan.year,
-        calendar=prepared.calendar,
-        calendar_override=plan.calendar_override,
-        uncovered_runs=prepared.uncovered,
-    )
+    return tuple(results)
 
 
 def _open_tax_year(
