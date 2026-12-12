@@ -42,6 +42,8 @@ if TYPE_CHECKING:
 _YEAR = 2026
 _OPENING = PeriodState.zero()
 _PLAFOND = "substitute_tax_plafond"
+#: The 1,000 EUR PdR of the scenario less its employee INPS at 9.757%.
+_NET_PDR = Decimal("902.43")
 _ELIGIBILITY = "substitute_tax_eligibility"
 
 
@@ -138,10 +140,13 @@ class TestPdrPlafond:
     """The PdR eligible YTD advances by the run and stays within its limit."""
 
     def test_real_pdr_run_passes(self) -> None:
-        """A real PdR bonus advances fringe.pdr by its eligible amount."""
+        """A real PdR bonus advances fringe.pdr by its eligible amount.
+
+        1,000 less its 97.57 of employee INPS (AdE circ. 28/E/2016 par. 1.4).
+        """
         result = _run(_PDR_BONUS, income=_PDR_INCOME)
         facts = RunFacts(pdr_cap=Decimal(5_000))
-        assert result.closing_state.cash.fringe.pdr == Decimal(1_000)
+        assert result.closing_state.cash.fringe.pdr == _NET_PDR
         assert check_substitute_tax_plafond(result, _OPENING, facts) == []
 
     def test_wrong_advance_is_reported(self) -> None:
@@ -156,7 +161,7 @@ class TestPdrPlafond:
 
         (violation,) = check_substitute_tax_plafond(bad, _OPENING, RunFacts())
         assert violation.invariant_id == _PLAFOND
-        assert violation.expected == Decimal(1_000)
+        assert violation.expected == _NET_PDR
 
     def test_ytd_above_limit_is_reported(self) -> None:
         """A PdR YTD above the annual limit is a violation."""
@@ -166,7 +171,7 @@ class TestPdrPlafond:
         (violation,) = check_substitute_tax_plafond(result, _OPENING, facts)
         assert violation.invariant_id == _PLAFOND
         assert violation.expected == Decimal(500)
-        assert violation.actual == Decimal(1_000)
+        assert violation.actual == _NET_PDR
 
     def test_opening_pdr_is_carried(self) -> None:
         """The advance starts from the opening PdR YTD."""
@@ -175,7 +180,7 @@ class TestPdrPlafond:
             cash=replace(_OPENING.cash, fringe=FringeYtd(pdr=Decimal(100)))
         )
         (violation,) = check_substitute_tax_plafond(result, opening, RunFacts())
-        assert violation.expected == Decimal(1_100)
+        assert violation.expected == _NET_PDR + 100
 
 
 class TestSubstituteTaxEligibility:
