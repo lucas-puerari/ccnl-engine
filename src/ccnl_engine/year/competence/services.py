@@ -44,6 +44,7 @@ def calculate_competence_year(
     resolver: PolicyResolver,
     bundle_version: str | None = None,
     mode: EngineMode = EngineMode.SIMULATION,
+    limit: int | None = None,
 ) -> CompetenceYearResult:
     """Compute every run of a competence year, in payment order.
 
@@ -98,6 +99,8 @@ def calculate_competence_year(
         resolver: Policy resolver of the pay-item treatments.
         bundle_version: Knowledge-bundle version propagated to each result.
         mode: Payability policy of every run.
+        limit: Compute at most this many runs, the first still open in the
+            opening state; ``None`` computes them all.
 
     Returns:
         One result per run computed, in payment order, and the state that
@@ -125,6 +128,8 @@ def calculate_competence_year(
     results: list[PeriodResult] = []
     current = opening
     for tax_year in tax_years:
+        if limit is not None and len(results) >= limit:
+            break
         current = _open_tax_year(current, tax_year, prepared)
         if current.tax_year is not None and current.tax_year > tax_year:
             continue
@@ -133,6 +138,8 @@ def calculate_competence_year(
             continue
         projected = () if tax_year == plan.year else _projection(prepared, pending)
         schedule = tax_year_schedule(tax_year, current, pending, projected)
+        if limit is not None:
+            pending = pending[: limit - len(results)]
         computed = compute_payments(pending, schedule, current, engine)
         results.extend(computed)
         current = computed[-1].closing_state
