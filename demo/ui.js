@@ -706,107 +706,6 @@ async function copySnippet() {
   setTimeout(() => { btn.textContent = t("integrate.copy"); }, 1500);
 }
 
-// ── Compare ─────────────────────────────────────────────────────────────────
-
-function showCompareError(msg) {
-  const box = document.getElementById("compare-error");
-  box.textContent = msg;
-  box.hidden = false;
-  show("compare-kpis", false);
-}
-function clearCompareError() { show("compare-error", false); }
-
-function clearCompare() {
-  clearCompareError();
-  show("compare-kpis", false);
-}
-
-function setDelta(id, val, base, digits) {
-  const el = document.getElementById(id);
-  const d = val - base;
-  el.textContent = Math.abs(d) < 0.005 ? "=" : (d > 0 ? "+" : "") + fmt(d, digits);
-  el.className = `kpi-delta ${Math.abs(d) < 0.005 ? "neu" : d > 0 ? "pos" : "neg"}`;
-}
-
-async function runExampleCompare(missing) {
-  const output = document.getElementById("case-output");
-  output.replaceChildren();
-  try {
-    const [request, provider] = await Promise.all(
-      ["request.json", "provider.json"].map(async name => {
-        const response = await fetch(`./case/${name}`);
-        if (!response.ok) throw new Error(`${name}: ${response.status}`);
-        return response.text();
-      })
-    );
-    const data = py("compare_case", request, provider, missing);
-    const line = text => {
-      const p = document.createElement("p");
-      p.textContent = text;
-      output.append(p);
-    };
-    if (!data.payable) {
-      line(t("case.stopped"));
-      for (const blocker of data.blockers) line(`${blocker.code}: ${blocker.detail}`);
-      return;
-    }
-    line(`${data.inputs.ccnl} · ${data.inputs.level} · ${data.inputs.run} · ${data.inputs.payment_date} · ${t("case.headcount")}: ${data.inputs.headcount}`);
-    line(`${t("case.shared")}: ${data.inputs.category}, ${data.inputs.weekly_hours} h/week, ${data.inputs.region}, ${data.inputs.municipality}; ${t("case.current_year")}: ${data.inputs.current_year_declared}`);
-    line(`${t("case.tolerance")}: €${data.tolerance}; ${t("case.not_compared")}: ${data.not_compared.join(", ")}`);
-    for (const row of data.differences) {
-      const id = `case-decision-${row.total}`;
-      const p = document.createElement("p");
-      p.textContent = `${row.total}: ${t("case.provider_amount")} €${row.provider} · ${t("case.engine")} €${row.engine} · Δ €${row.delta} · ${row.within_tolerance ? t("case.within") : t("case.outside")}`;
-      const link = document.createElement("a");
-      link.href = `#${id}`;
-      link.textContent = t("case.decisions");
-      p.append(" · ", link);
-      output.append(p);
-      const trace = document.createElement("p");
-      trace.id = id;
-      trace.textContent = row.decisions.map(d => `${d.code} (${d.status}): ${d.rule}`).join("; ");
-      output.append(trace);
-    }
-  } catch (error) {
-    output.textContent = String(error);
-  }
-}
-
-function initCompare() {
-  document.getElementById("case-run").addEventListener("click", () => runExampleCompare(false));
-  document.getElementById("case-missing").addEventListener("click", () => runExampleCompare(true));
-  const src = document.getElementById("sel-ccnl");
-  const dest = document.getElementById("cmp-ccnl");
-  dest.innerHTML = src.innerHTML;
-  makeCombobox("combo-cmp-ccnl-wrap", "cmp-ccnl", "form.ccnl.placeholder").enable();
-  dest.addEventListener("change", () => {
-    clearCompare();
-    refreshLevels(document.getElementById("cmp-level"), dest.value);
-  });
-  document.getElementById("btn-cmp-run").addEventListener("click", () => {
-    const ccnl = dest.value;
-    const level = document.getElementById("cmp-level").value;
-    if (!_lastParams || !ccnl || !level) { showCompareError(t("form.error.level")); return; }
-    // Track names belong to one CCNL: the engine picks the unique one.
-    const r = doCompute({ ..._lastParams, ccnl, level, track: "" });
-    if (r.error) { showCompareError(t("results.error", { msg: r.error })); return; }
-    clearCompareError();
-    const base = _lastResult;
-    document.getElementById("cmp-gross").textContent = fmt(r.monthly_gross);
-    document.getElementById("cmp-net").textContent = fmt(r.net_average);
-    document.getElementById("cmp-cost").textContent = fmt(r.annual_employer_cost, 0);
-    setDelta("cmp-gross-delta", r.monthly_gross, base.monthly_gross, 2);
-    setDelta("cmp-net-delta", r.net_average, base.net_average, 2);
-    setDelta("cmp-cost-delta", r.annual_employer_cost, base.annual_employer_cost, 0);
-    const tier = r.ruleset.readiness;
-    document.getElementById("cmp-readiness").textContent = t("compare.readiness", {
-      tier: tier ? t(`readiness.${tier}`) : t("readiness.untracked"),
-      payable: t(r.payability === "payable" ? "compare.payable" : "compare.not_payable"),
-    });
-    show("compare-kpis", true);
-  });
-}
-
 // ── Boot ────────────────────────────────────────────────────────────────────
 
 // Same symbols as the documentation catalogue.
@@ -927,7 +826,6 @@ async function main() {
     populate("sel-comune", comuni, c => `${c.name} (${c.code})`);
     _provinces = py("list_provinces");
     wireForm();
-    initCompare();
     renderExamples();
     await loadChecks();
     document.getElementById("btn-hero").disabled = false;

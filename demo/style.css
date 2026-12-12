@@ -358,7 +358,6 @@ label {
 
 /* ── Error box ─────────────────────────────────────────────────────────────── */
 #error-box    { border-radius: var(--radius-box); }
-#compare-error { border-radius: var(--radius-box); margin-top: 8px; }
 [hidden] { display: none !important; }
 
 /* ── Results wrapper ───────────────────────────────────────────────────────── */
@@ -496,28 +495,6 @@ label {
 .result-tab-panel[hidden] { display: none; }
 
 /* Compare tab panel */
-.compare-form { margin-bottom: 16px; }
-.compare-form-actions { display: flex; gap: 8px; margin-top: 12px; }
-.compare-kpis-label {
-  font-size: 11px; color: var(--c-faint); font-weight: 600;
-  text-transform: uppercase; letter-spacing: .05em;
-  margin-bottom: 8px;
-}
-
-/* Code tab panel */
-.code-header {
-  display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
-}
-.code-header .card-title { flex: 1; }
-
-/* ── Compare delta ─────────────────────────────────────────────────────────── */
-.kpi-delta {
-  font-size: 11px; font-family: "IBM Plex Mono", monospace;
-  margin-top: 3px; font-weight: 600;
-}
-.kpi-delta.pos { color: var(--color-success); }
-.kpi-delta.neg { color: var(--color-error); }
-.kpi-delta.neu { color: var(--c-faint); }
 
 /* ── Collapsible sections — internal sections inside results-card ──────────── */
 .collapsible-section {

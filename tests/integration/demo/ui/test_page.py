@@ -36,7 +36,6 @@ _CREATED_IDS = {
     "sel-ccnl-input",
     "sel-regione-input",
     "sel-comune-input",
-    "cmp-ccnl-input",
 }
 
 
@@ -189,9 +188,8 @@ def test_downloadable_comparison_and_missing_fact(demo_app: types.ModuleType) ->
     assert stopped["payable"] is False
     assert stopped["differences"] == []
     assert {b["detail"] for b in stopped["blockers"]} >= {"current_year"}
-    assert 'id="example-compare"' in _HTML
-    assert "./case/request.json" in _HTML
-    assert "./case/provider.json" in _HTML
+    assert 'id="example-compare"' not in _HTML
+    assert "compare_case" not in _JS
 
 
 def test_the_four_examples_compute(demo_app: types.ModuleType) -> None:
@@ -219,24 +217,12 @@ def test_do_compute_catches_pyodide_errors() -> None:
     assert "catch" in body
 
 
-def test_compare_errors_stay_in_the_compare_panel() -> None:
-    """A compare error must not hide the result it is compared with."""
-    assert "showCompareError(" in _function("initCompare")
-    assert "showError(" not in _function("initCompare")
-    assert "clearCompareError(" in _function("clearCompare")
-    compare = _HTML.index('id="compare"')
-    assert compare < _HTML.index('id="compare-error"')
-
-
-def test_readiness_shows_in_the_picker_and_the_compare_panel() -> None:
-    """A tier is visible before calculating and for the compared contract."""
+def test_readiness_shows_in_the_picker() -> None:
+    """A tier is visible before calculating."""
     assert "TIER_SYMBOL[c.readiness]" in _JS
-    compare = _function("initCompare")
-    assert 'getElementById("cmp-readiness")' in compare
-    assert "r.ruleset.readiness" in compare
-    assert 'id="cmp-readiness"' in _HTML
+    assert 'id="compare"' not in _HTML
     for strings in _LANGS.values():
-        assert {"form.ccnl.tiers", "compare.readiness"} <= strings.keys()
+        assert "form.ccnl.tiers" in strings
 
 
 def test_blocker_copy_separates_missing_facts_from_rule_limits() -> None:
