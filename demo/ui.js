@@ -349,14 +349,16 @@ function updateApprentice(track) {
   const tracks = isApprentice && ccnl && level ? py("load_level_tracks", ccnl, level) : [];
   const trackSel = document.getElementById("sel-apprentice-track");
   trackSel.innerHTML = `<option value="">${esc(t("form.apprentice.track_auto"))}</option>`;
-  for (const name of tracks) {
+  for (const { name } of tracks) {
     const opt = document.createElement("option");
     opt.value = name;
     opt.textContent = name;
     trackSel.appendChild(opt);
   }
-  trackSel.value = tracks.includes(track) ? track : "";
-  show("div-apprentice-track", tracks.length > 1);
+  trackSel.value = tracks.some(t => t.name === track) ? track : "";
+  // A track the engine follows only when named is asked for, even alone:
+  // choosing it states a fact of the worker the page must not assume.
+  show("div-apprentice-track", tracks.length > 1 || tracks.some(t => t.named));
 }
 
 function readForm() {

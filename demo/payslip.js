@@ -35,6 +35,9 @@ let _reading = null;
 // The case on the page: { text, id }, null when none may be sent.
 let _shown = null;
 let _sending = false;
+// Each file chosen gets the next number; a reading that finishes after a
+// later one started is discarded, its fields, errors and scans alike.
+let _readId = 0;
 
 async function payslipModule() {
   if (_payslipReady) return;
@@ -83,13 +86,15 @@ const NUMBER_FIELDS = [
   "seniority_months", "days_worked", "hours_worked",
 ];
 
-function payslipInput(name, value) {
+// ``ccnl`` names the contract whose levels the level list offers: the one of
+// the reading when the fields are first built, the one selected after.
+function payslipInput(name, value, ccnl) {
   const id = `ps-${name}`;
   if (name === "competence") {
     return `<input type="month" id="${id}" class="input input-bordered input-sm" value="${esc(value ?? "")}">`;
   }
   if (["ccnl", "level", "region", "category", "contract"].includes(name)) {
-    const options = payslipOptions(name);
+    const options = payslipOptions(name, ccnl);
     const opts = options.map(o =>
       `<option value="${esc(o.code)}"${o.code === value ? " selected" : ""}>${esc(o.label)}</option>`).join("");
     return `<select id="${id}" class="select select-bordered select-sm"><option value=""></option>${opts}</select>`;
@@ -97,11 +102,10 @@ function payslipInput(name, value) {
   return `<input type="number" step="0.01" id="${id}" class="input input-bordered input-sm" value="${esc(value ?? "")}">`;
 }
 
-function payslipOptions(name) {
+function payslipOptions(name, ccnl) {
   if (name === "ccnl") return py("list_ccnls").map(c => ({ code: c.id, label: c.name }));
   if (name === "region") return py("list_regioni").map(r => ({ code: r.code, label: r.name }));
   if (name === "level") {
-    const ccnl = document.getElementById("ps-ccnl")?.value || _reading?.fields.ccnl;
     if (!ccnl) return [];
     return py("load_ccnl_levels", ccnl).map(l => ({ code: l.code, label: l.code }));
   }
@@ -114,7 +118,7 @@ function renderReading() {
   const names = ["ccnl", "level", "category", "contract", "competence", "region", ...NUMBER_FIELDS];
   const rows = names.map(name => {
     const source = _reading.sources[name];
-    return `<tr><th>${esc(t(`payslip.field.${name}`))}</th><td>${payslipInput(name, fields[name])}</td>` +
+    return `<tr><th>${esc(t(`payslip.field.${name}`))}</th><td>${payslipInput(name, fields[name], fields.ccnl)}</td>` +
       `<td class="ps-source">${source ? esc(source) : ""}</td></tr>`;
   }).join("");
   document.getElementById("ps-fields").innerHTML = rows;
@@ -126,7 +130,7 @@ function renderReading() {
     _reading.missing.map(k => t(`payslip.field.${k}`)).join(", ") || t("payslip.none");
   const ccnl = document.getElementById("ps-ccnl");
   ccnl.addEventListener("change", () => {
-    document.getElementById("ps-level").outerHTML = payslipInput("level", "");
+    document.getElementById("ps-level").outerHTML = payslipInput("level", "", ccnl.value);
   });
   show("ps-review", true);
 }
@@ -215,6 +219,8 @@ function downloadCase() {
 }
 
 async function readPayslip(file) {
+  const id = ++_readId;
+  const current = () => id === _readId;
   const status = document.getElementById("ps-status");
   withdrawCase();
   show("ps-review", false);
@@ -222,6 +228,7 @@ async function readPayslip(file) {
   try {
     await payslipModule();
     const text = await pdfText(await file.arrayBuffer());
+    if (!current()) return;
     if (text.replace(/\s/g, "").length < 40) {
       status.textContent = t("payslip.scan");
       return;
@@ -230,7 +237,7 @@ async function readPayslip(file) {
     status.textContent = t("payslip.read");
     renderReading();
   } catch (err) {
-    status.textContent = t("payslip.failed", { detail: String(err) });
+    if (current()) status.textContent = t("payslip.failed", { detail: String(err) });
   }
 }
 

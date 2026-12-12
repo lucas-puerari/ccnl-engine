@@ -71,3 +71,24 @@ def test_a_new_file_withdraws_the_consent(flow: dict[str, Any]) -> None:
 def test_the_download_is_the_case_on_the_page(flow: dict[str, Any]) -> None:
     """The file saved is the text shown, not a case built again."""
     assert flow["download"]
+
+
+@pytest.mark.parametrize("outcome", ["success", "error", "scan"])
+def test_a_reading_overtaken_by_a_later_file_changes_nothing(
+    flow: dict[str, Any], outcome: str
+) -> None:
+    """A finishes after B was read, compared and consented to: B stays."""
+    assert flow[f"late_{outcome}"] == {
+        "fields_kept": True,
+        "fields_of_b": True,
+        "case_kept": True,
+        "download_is_case": True,
+        "consent": True,
+        "button_enabled": True,
+        "status": "payslip.read",
+    }
+
+
+def test_the_levels_are_those_of_the_contract_read(flow: dict[str, Any]) -> None:
+    """Not those of the previous document; a manual change lists its own."""
+    assert flow["levels"] == {"new_reading": True, "manual_change": True}

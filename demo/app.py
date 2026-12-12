@@ -273,15 +273,18 @@ def load_level_tracks(ccnl_id: str, level_code: str) -> str:
         level_code: Level code within the CCNL.
 
     Returns:
-        JSON-encoded list of track names, ``[]`` when none exist.
+        JSON list of ``{name, named}``, ``named`` true for a track the
+        engine follows only when the visitor chooses it; ``[]`` when none.
     """
-    levels = _ENGINE.list_levels(ccnl_id)
-    return json.dumps(
-        next(
-            (list(lv.apprenticeship_tracks) for lv in levels if lv.code == level_code),
-            [],
-        )
+    level = next(
+        (lv for lv in _ENGINE.list_levels(ccnl_id) if lv.code == level_code), None
     )
+    if level is None:
+        return json.dumps([])
+    return json.dumps([
+        {"name": name, "named": name in level.named_tracks}
+        for name in level.apprenticeship_tracks
+    ])
 
 
 def _contract(params: dict[str, Any]) -> Permanent | FixedTerm | Apprentice:
