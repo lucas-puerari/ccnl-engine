@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date, datetime
 from types import MappingProxyType
+from typing import TYPE_CHECKING
 
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.calendar.inputs import CalendarOverride
@@ -16,9 +17,7 @@ from ccnl_engine.calendar.tax_year.rules import (
     monthly_payment_date,
 )
 from ccnl_engine.collection.validators import (
-    Item,
     items_of_type,
-    mapping_of,
 )
 from ccnl_engine.employer.inputs import EmployerProfile
 from ccnl_engine.employment.change.inputs import EmploymentChange, timeline
@@ -28,7 +27,7 @@ from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.irpef.declaration.inputs import PriorYearTaxFacts
 from ccnl_engine.irpef.other_income.inputs import CurrentYearTaxFacts
 from ccnl_engine.period.inputs import PeriodFacts
-from ccnl_engine.run.models import PayrollRun, PayrollRunId, RunKind
+from ccnl_engine.run.models import PayrollRun, PayrollRunId
 from ccnl_engine.types import FrozenDict
 from ccnl_engine.validators import (
     reject,
@@ -36,6 +35,10 @@ from ccnl_engine.validators import (
     require_int,
 )
 from ccnl_engine.year.competence.apprentice import employment_on
+from ccnl_engine.year.competence.validators import run_key, runs_keyed
+
+if TYPE_CHECKING:
+    from ccnl_engine.event.facade import WorkEvent
 
 __all__ = ["CompetenceYearPlan"]
 
@@ -43,10 +46,6 @@ _FEATURE = "competence_year_plan"
 _OWNER = "CompetenceYearPlan"
 
 type RunKeyed[V] = Mapping[int, V] | Mapping[str, V] | Mapping[int | str, V]
-
-
-def _any_key(value: object, _path: str) -> object:
-    return value
 
 
 def _a_date(value: object, path: str) -> date:
@@ -186,9 +185,9 @@ class CompetenceYearPlan:
             if isinstance(value, Mapping):
                 object.__setattr__(self, name, FrozenDict(value))
         facts = items_of_type(PeriodFacts, feature=_FEATURE)
-        by_run = self._by_run(self.periods, "periods", facts)
+        by_run = runs_keyed(self.year, self.periods, "periods", facts)
         object.__setattr__(self, "_facts_by_run", FrozenDict(by_run))
-        dates = self._by_run(self.payment_dates, "payment_dates", _a_date)
+        dates = runs_keyed(self.year, self.payment_dates, "payment_dates", _a_date)
         for run_id, paid_on in dates.items():
             PaymentId(PayrollRunId.parse(run_id), paid_on)
         object.__setattr__(self, "_dates_by_run", FrozenDict(dates))
@@ -205,56 +204,6 @@ class CompetenceYearPlan:
             self.employment.check_seniority_in(self.year, 1)
         elif period.started_on.year == self.year:
             self.employment.check_seniority_in(self.year, period.started_on.month)
-
-    def _by_run[V](self, entries: object, name: str, item: Item[V]) -> dict[str, V]:
-        """Return ``entries`` keyed by run id.
-
-        Returns:
-            One entry per run, keyed by its run id.
-
-        Raises:
-            InvalidInputError: When ``entries`` is not a mapping, a key is
-                not a month or a run id of :attr:`year`, two keys name the
-                same run, or a value is rejected by ``item``.
-        """
-        path = f"{_OWNER}.{name}"
-        validated = mapping_of(entries, path, _any_key, item, feature=_FEATURE)
-        normalized: dict[str, V] = {}
-        for key, value in validated.items():
-            run_id = self._run_id(key, f"{path}[{key!r}]")
-            if run_id in normalized:
-                msg = (
-                    f"{name} names run {run_id!r} twice (by month and by run "
-                    "id); supply it once"
-                )
-                raise InvalidInputError(msg, field=f"{path}[{key!r}]", feature=_FEATURE)
-            normalized[run_id] = value
-        return normalized
-
-    def _run_id(self, key: object, path: str) -> str:
-        """Return the run id a key of :attr:`periods` names.
-
-        A key that is neither a month 1-12 nor a run id of :attr:`year` is
-        rejected with ``InvalidInputError``.
-
-        Returns:
-            The run id: the regular run of a month number, or the key itself.
-        """
-        if isinstance(key, int) and not isinstance(key, bool) and 1 <= key <= 12:
-            return str(PayrollRunId(year=self.year, month=key, kind=RunKind.REGULAR))
-        try:
-            run_id = PayrollRunId.parse(key) if isinstance(key, str) else None
-        except InvalidInputError:
-            run_id = None
-        if run_id is None or run_id.year != self.year:
-            reject(
-                path,
-                f"keyed by a month 1-12 or a run id of {self.year} such as "
-                f"'{self.year}-12-thirteenth'",
-                key,
-                feature=_FEATURE,
-            )
-        return str(run_id)
 
     @property
     def timeline(self) -> Timeline:  # noqa: D102 - the employment from each date
@@ -276,6 +225,24 @@ class CompetenceYearPlan:
             :attr:`default_facts`.
         """
         return self._facts_by_run.get(run.run_id, self.default_facts)
+
+    def with_events(self, run: int | str, *events: WorkEvent) -> CompetenceYearPlan:
+        """Return the plan with ``events`` added to the facts of ``run``.
+
+        The run keeps its facts, or :attr:`default_facts`, and adds the
+        events.  A change of residence or family is stated in :attr:`periods`.
+
+        Args:
+            run: A month 1-12 or a run id of :attr:`year`, as :attr:`periods`.
+            events: The events to add, after those the run has.
+
+        Returns:
+            A new plan; this one is unchanged.
+        """
+        run_id = run_key(self.year, run, f"{_OWNER}.with_events")
+        facts = self._facts_by_run.get(run_id, self.default_facts)
+        added = replace(facts, events=(*facts.events, *events))
+        return replace(self, periods={**self._facts_by_run, run_id: added})
 
     def payment_for(self, run: PayrollRun) -> PaymentId:
         """Return the payment of ``run``: the run and the day it is paid.
