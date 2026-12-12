@@ -86,9 +86,16 @@ extra-month rateo: a worker of January to June is paid half a tredicesima,
 on the pay of the payment month. The withholding projection of the
 upcoming runs counts those months at zero.
 
+A change of hours stated in a plan (`EmploymentChange`, also inside a
+month and with months not worked) pays each rateo at the hours of the
+month it accrued in, the ratei settled at a termination included; a month
+not worked owes a health fund its amount without withholding the
+worker's share (`contractual_fund_share_not_withheld`).
+
 Not modelled: a partial month (hire, termination, unpaid absence) is
 prorated on the CCNL daily quotas of the calendar, not on the days of
-`weekday_hours`; hours that change from month to month; the art. 13 TUIR
+`weekday_hours`; hours that vary from month to month without a stated
+change (an elastic clause); the art. 13 TUIR
 deduction days of the months not worked (the calendar days of the
 relationship are counted); the contractual fund amount on the extra-month
 ratei settled by a termination run that falls in a month not worked (it is
