@@ -169,25 +169,75 @@ def month_window(
         liquidated=Decimal(0) if before is None else before.liquidated,
         non_accruing_days=tuple(sorted(non_accruing)),
         unknown_days=tuple(sorted(unknown)),
-        weighted=_weighted(before, matured, ctx),
+        weighted=_weighted(
+            before, matured, ctx, _first_ratio(ctx, (schedule, payment_year), month_end)
+        ),
         days_known=imported is None,
     )
 
 
+def _first_ratio(
+    ctx: RunContext, schedule: tuple[ExtraMonthSchedule, int], end: date
+) -> Decimal | None:
+    """Return the ratio the ratei of a window opened by the run weigh at.
+
+    A year plan knows the hours of the months of the window before its
+    first run, also those it does not compute (no base salary of the level
+    yet): each month weighs at its own ratio, the run's month included.
+
+    Returns:
+        The weighted average ratio of the months of the window up to the
+        run, by their ratei; ``None`` without the plan's hours or a rateo.
+    """
+    request = ctx.request
+    plan = request.plan_accrual_days
+    period = request.employment_period
+    if plan is None or not plan.hours or period is None:
+        return None
+    extra, payment_year = schedule
+    window = extra.accrual_window(payment_year, period.started_on)
+    rule = month_accrual_rule(ctx.contract.ccnl, ctx.worker_category)
+    if period.ended_on is not None:
+        end = min(end, period.ended_on)
+    weighted = total = Decimal(0)
+    first = window.start
+    while first <= end:
+        last = min(
+            end, first.replace(day=calendar.monthrange(first.year, first.month)[1])
+        )
+        month = ExtraMonthAccrual.of(
+            extra,
+            payment_year,
+            EmploymentPeriod(first, last),
+            non_accruing_days=plan.non_accruing,
+            rule=rule,
+            unknown_days=plan.unknown,
+            pattern=request.work_pattern,
+        ).accrued
+        weighted += month * stretch_ratio(plan.hours, first, last)
+        total += month
+        first = last + timedelta(days=1)
+    return weighted / total if total else None
+
+
 def _weighted(
-    before: ExtraMonthWindow | None, matured: Decimal, ctx: RunContext
+    before: ExtraMonthWindow | None,
+    matured: Decimal,
+    ctx: RunContext,
+    first: Decimal | None,
 ) -> Decimal | None:
     """Return the hours-weighted ratei after the run.
 
     Returns:
         The weight recorded before plus the ratei the run matures at its
         part-time ratio, the one of each stretch of a month paid by
-        stretches over its days; the ratei at that ratio for a new window;
-        ``None`` when the window before has no weight recorded.
+        stretches over its days; for a new window the ratei at ``first``,
+        the plan's ratio of its months, else at the run's; ``None`` when
+        the window before has no weight recorded.
     """
     ratio = _month_ratio(ctx)
     if before is None:
-        return matured * ratio
+        return matured * (ratio if first is None else first)
     if before.weighted is None:
         return None
     return min(
