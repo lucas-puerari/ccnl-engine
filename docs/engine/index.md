@@ -98,9 +98,12 @@ keep selecting the contractual values (salary table, seniority, allowances):
 - There is no upper bound on the payment date. Separate taxation of arrears
   (TUIR art. 17) is not modelled.
 - The tax tables, INPS rates, surtax tables and year-to-date state are those
-  of the attributed tax year. A year the bundle does not ship (2027 today)
-  raises `UnsupportedTaxYearError` with the year, instead of computing the
-  run with the rules of another year.
+  of the attributed tax year. The bundle ships 2026 and provisional 2027
+  tables (`ccnl_engine.catalog.supported_tax_years()`). The 2027 sources
+  are not published yet: the bundle carries the 2026 values forward.
+  A run using them, including a December 2026 paid after 12 January 2027,
+  is not payable (`provisional_ruleset` or `provisional_inps_ruleset`).
+  Any other tax year raises `UnsupportedTaxYearError`.
 - A CCNL rule the run needs with no value on the competence date (the date
   precedes the first tranche of the bundle, or falls in a gap the data
   declares, such as the seniority amounts of `grafica-editoria-aieg` before

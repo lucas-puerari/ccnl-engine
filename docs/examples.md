@@ -16,6 +16,27 @@ verifiability layers: provenance, versioning, and the capability report.
 
 ## Basics
 
+### Find a CCNL and its levels
+
+Search by name or slug before choosing a level. The catalog example lists
+levels and their validity dates:
+
+```python
+--8<-- "docs/examples/catalog/example.py"
+```
+
+### Compare an example payslip
+
+Download the [serialized request](examples/compare-case/request.json) and
+[illustrative provider values](examples/compare-case/provider.json) into
+`docs/examples/compare-case/`, then run `python docs/examples/period/example.py`.
+The demo's **Compare an example payslip** uses these files too. These values
+are illustrative, derived from engine output plus labelled deltas, and do
+not provide independent evidence. The request uses an illustrative INAIL
+rate of 12 per mille, not the rate of any real employer. The period example
+shows deltas, tolerance, decisions and totals not compared; if facts are
+missing, inspect blockers before relying on the comparison.
+
 ### Quickstart
 
 Minimal call: build a `PeriodInput` and pass it to `PayrollEngine.calculate_period()`.

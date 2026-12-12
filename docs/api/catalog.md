@@ -2,7 +2,7 @@
 
 What the engine covers before any run: the bundled contracts and their
 discovery, ruleset identity and readiness, the capability catalog. See
-[Find a CCNL and its level](../getting-started/index.md#find-a-ccnl-and-its-level).
+[Find a CCNL and its level](../examples.md#find-a-ccnl-and-its-levels).
 
 ## Contracts and rulesets
 
