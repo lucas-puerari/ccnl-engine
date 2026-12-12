@@ -8,6 +8,7 @@ a case is the consented send, without cookie or referrer.
 
 from __future__ import annotations
 
+import ast
 import importlib.util
 import json
 import re
@@ -145,3 +146,25 @@ def test_payslip_py_does_not_replace_the_simulator(
     assert json.loads(module.compare_payslip(json.dumps({"ccnl": "other"}))) == {  # type: ignore[attr-defined]
         "error": "missing_facts"
     }
+
+
+def _defined(script: str) -> set[str]:
+    """Return the names a demo script defines at its top level.
+
+    Returns:
+        Functions, classes and assigned names.
+    """
+    names: set[str] = set()
+    for node in ast.parse((_DEMO / script).read_text(encoding="utf-8")).body:
+        if isinstance(node, ast.FunctionDef | ast.ClassDef):
+            names.add(node.name)
+        elif isinstance(node, ast.Assign):
+            names |= {t.id for t in node.targets if isinstance(t, ast.Name)}
+        elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
+            names.add(node.target.id)
+    return names
+
+
+def test_the_reader_and_the_simulator_define_no_name_twice() -> None:
+    """Even loaded in one namespace, neither replaces a name of the other."""
+    assert _defined("app.py") & _defined("payslip.py") <= {"__all__"}

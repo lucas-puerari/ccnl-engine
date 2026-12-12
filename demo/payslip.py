@@ -324,7 +324,7 @@ def _hire(text: str) -> date | None:
         return None
 
 
-def _contract(low: str) -> str | None:
+def _contract_named(low: str) -> str | None:
     if "apprendist" in low:
         return "apprentice"
     if "tempo determinato" in low or "t.d." in low:
@@ -408,7 +408,7 @@ def read_payslip(text: str, catalog: list[dict[str, str]]) -> dict[str, Any]:
         for name, code in REGIONS.items():
             if ("regionale" in line_low or "regione" in line_low) and name in line_low:
                 reading.found("region", code, line)
-    reading.found("contract", _contract(low), "")
+    reading.found("contract", _contract_named(low), "")
     reading.found("category", _category(low), "")
     hired = _hire(text)
     if hired is not None and competence is not None:
