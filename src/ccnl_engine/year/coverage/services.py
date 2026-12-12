@@ -17,6 +17,8 @@ if TYPE_CHECKING:
 
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.employment.period.inputs import EmploymentPeriod
+    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from ccnl_engine.run.models import RunKind
     from ccnl_engine.year.payment.services import PlannedPayment
 
 __all__ = ["split_covered"]
@@ -55,12 +57,7 @@ def split_covered(
             PeriodState.zero(),
             None,
         )
-        change = month_change(request, ccnl, planned.payment.run_id.kind)
-        codes = (
-            (request.level_code,)
-            if change is None
-            else (change.from_level, request.level_code)
-        )
+        codes = _levels(request, ccnl, planned.payment.run_id.kind)
         try:
             for code in codes:
                 _check_level(
@@ -76,6 +73,24 @@ def split_covered(
     if not covered:
         raise uncovered[0].error
     return tuple(covered), tuple(uncovered)
+
+
+def _levels(
+    request: PeriodCalculationRequest, ccnl: CCNL, kind: RunKind
+) -> tuple[str, ...]:
+    """Return the levels the run of ``request`` prices.
+
+    Returns:
+        The distinct levels of the stretches of a month paid by stretches;
+        else the level before a promotion inside the month and the level of
+        the run; else the level of the run.
+    """
+    if request.month_segments:
+        return tuple(dict.fromkeys(s.level_code for s in request.month_segments))
+    change = month_change(request, ccnl, kind)
+    if change is None:
+        return (request.level_code,)
+    return (change.from_level, request.level_code)
 
 
 def _check_level(
