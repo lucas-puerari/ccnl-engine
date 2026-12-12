@@ -183,3 +183,42 @@ def test_ytd_beyond_the_massimale_capped_run_has_no_ivs_or_addizionale() -> None
     assert names["ivs_employee"] == Decimal(0)
     assert "addizionale_1pct" not in names
     assert names["non_ivs_employee"] == Decimal("6.63")
+
+
+@pytest.mark.parametrize(
+    ("history", "first_enrolled_on", "option"),
+    [
+        pytest.param(None, "none", "none", id="no-history"),
+        pytest.param(
+            ContributionHistory(
+                first_enrolled_on=date(1990, 3, 1), contributory_option=True
+            ),
+            "1990-03-01",
+            "true",
+            id="opted-in",
+        ),
+    ],
+)
+def test_the_decision_lists_what_it_read(
+    history: ContributionHistory | None, first_enrolled_on: str, option: str
+) -> None:
+    """Every input of the eligibility, by name, with the run's bases."""
+    ytd = Decimal("130000.00")
+    decision = _eligibility(_june(ytd, history))
+    inputs = dict(decision.inputs)
+    for branch in ("employee_capped", "employee_uncapped"):
+        inputs.pop(branch, None)
+    for branch in ("employer_capped", "employer_uncapped"):
+        inputs.pop(branch, None)
+
+    assert inputs == {
+        "first_enrolled_on": first_enrolled_on,
+        "contributory_option": option,
+        "cohort_start": "1996-01-01",
+        "legal_basis": "L. 335/1995 art. 2 c. 18; art. 1 c. 23",
+        "ceiling": _CEILING,
+        "ytd_base": ytd,
+        "period_base": _BASE,
+        "ceiling_applies": "undetermined" if history is None else "true",
+    }
+    assert decision.rule_version != "2026"

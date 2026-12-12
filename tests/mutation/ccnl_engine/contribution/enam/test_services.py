@@ -13,13 +13,16 @@ Tabella 2: 6,384.11 / 12) = 1413.25; base 80% = 1130.60, 1% = 11.306 ->
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import Decimal
-from typing import TYPE_CHECKING
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
 from ccnl_engine import Employment
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.contribution.enam.services import enam_stipendio
 from ccnl_engine.inputs import (
     FixedTerm,
     NaspiExclusion,
@@ -35,6 +38,7 @@ from tests.knowledge.ccnl_engine.support import regular_period
 
 if TYPE_CHECKING:
     from ccnl_engine import PeriodResult
+    from ccnl_engine.period.context.services import RunContext
 
 pytestmark = pytest.mark.legal_scenario
 
@@ -93,3 +97,51 @@ def test_an_enam_level_needs_its_iis() -> None:
     data["enam_iis_monthly"] = {}
     with pytest.raises(ValueError, match="enam_iis_monthly"):
         type(params).model_validate(data)
+
+
+def _ctx(base: Decimal, full: Decimal, iis: Decimal) -> RunContext:
+    """Return the facts :func:`enam_stipendio` reads, for one teacher.
+
+    Returns:
+        A context of a permanent teacher on an ENAM level.
+    """
+    level = SimpleNamespace(
+        code="L", base_salary=SimpleNamespace(value_at=lambda _: full)
+    )
+    contract = SimpleNamespace(
+        year_rules=SimpleNamespace(inps=SimpleNamespace(public_enam=object())),
+        level=level,
+        ccnl=SimpleNamespace(
+            parameters=SimpleNamespace(
+                enam_levels=frozenset({"L"}),
+                enam_iis_monthly={"L": SimpleNamespace(value_at=lambda _: iis)},
+            )
+        ),
+        tctx=SimpleNamespace(competence=date(2026, 1, 1)),
+    )
+    return cast(
+        "RunContext",
+        SimpleNamespace(
+            contract=contract,
+            request=SimpleNamespace(contract_type=Permanent()),
+            chain=SimpleNamespace(base=base),
+        ),
+    )
+
+
+def test_a_part_time_minimum_takes_out_the_iis_in_proportion() -> None:
+    """Half the minimum: half the IIS out, (1945.26 - 532.01) / 2."""
+    stipendio = enam_stipendio(
+        _ctx(Decimal("972.63"), Decimal("1945.26"), Decimal("532.01"))
+    )
+    assert stipendio == Decimal("972.63") - Decimal("532.01") / 2
+
+
+def test_a_level_without_a_minimum_takes_out_nothing() -> None:
+    """No minimum to scale the IIS by: the stipendio is the base."""
+    assert enam_stipendio(_ctx(Decimal(5), Decimal(0), Decimal(3))) == 5
+
+
+def test_the_stipendio_is_never_below_zero() -> None:
+    """An IIS above the base: nothing, not a negative stipendio."""
+    assert enam_stipendio(_ctx(Decimal("0.5"), Decimal("0.5"), Decimal(2))) == 0
