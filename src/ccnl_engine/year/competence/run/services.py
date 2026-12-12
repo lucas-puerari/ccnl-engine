@@ -228,6 +228,12 @@ def run_request(
         planned_payments=planned_payments,
     )
 
+    # A plan opened on a state reads the hours-weighted ratei from the state
+    # the run opens with: it holds the opening state's and those of the
+    # runs computed since, a December of the year before paid in the same
+    # call included.  A plan from scratch weighs its own timeline.
+    history = None if plan.opening_state is None else state
+
     def accrual(
         schedule: ExtraMonthSchedule, year: int, outside: frozenset[date]
     ) -> ExtraMonthAccrual:
@@ -246,7 +252,7 @@ def run_request(
             lambda outside: accrual(schedule, year, outside),
             plan.timeline,
             employment,
-            prior_weight(state, schedule.kind, year),
+            prior_weight(history, schedule.kind, year),
         )
         scaled_accrual = replace(accrual(schedule, year, frozenset()), scale=scale)
         return with_leave_share(
@@ -269,7 +275,7 @@ def run_request(
                 ),
             )
 
-        prior = prior_weight(state, s.kind, s.window.end.year)
+        prior = prior_weight(history, s.kind, s.window.end.year)
         scale = rateo_scale(counted, plan.timeline, employment, prior)
         return with_leave_share(
             replace(s, scale=scale),
