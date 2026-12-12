@@ -102,6 +102,15 @@ without it the run raises an input error.
 --8<-- "docs/examples/apprenticeship/example.py"
 ```
 
+At the end of a dated training (a track with `training_months`, or
+`Apprentice.training_ends_on`), the next whole month pays the level attained.
+The contributions keep the apprentice rates, for the employer and the worker,
+for twelve months from the end (D.Lgs. 81/2015 art. 47 c. 7; INPS circ.
+108/2018 par. 3.2-3.3), unless the apprentice was hired from mobility or an
+unemployment benefit under art. 47 c. 4:
+`Apprentice.hired_on_unemployment_benefit=True`. Left unstated, those twelve
+months keep the apprentice rates and the result names the missing fact.
+
 ## Part time (*tempo parziale*)
 
 Part time is not a contract type: any of the three above can be part time

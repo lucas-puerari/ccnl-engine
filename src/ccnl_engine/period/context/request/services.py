@@ -10,7 +10,10 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.apprenticeship.completion import completed_contract
+from ccnl_engine.apprenticeship.completion import (
+    contribution_contract,
+    training_end,
+)
 from ccnl_engine.apprenticeship.net_cap.rules import capped_on_contributions
 from ccnl_engine.compensation.allowance.hourly import pay_hourly_allowances
 from ccnl_engine.compensation.change.rules import month_change
@@ -81,22 +84,32 @@ def _completed_request(
     hired_on = (
         request.employment_period.started_on if request.employment_period else None
     )
-    effective = completed_contract(
-        contract.ccnl, contract.level, apprentice, contract.tctx.competence, hired_on
-    )
-    if isinstance(effective, Permanent):
-        return replace(request, contract_type=effective), apprentice
+    end = training_end(contract.ccnl, contract.level, apprentice, hired_on)
+    if end is not None and contract.tctx.competence > end:
+        return replace(request, contract_type=Permanent()), apprentice
     return request, None
 
 
 def _remember_completion(ctx: RunContext, completed: Apprentice | None) -> RunContext:
-    """Keep the original contract for the qualified-pay decision.
+    """Keep the original contract for the decision and the contributions.
+
+    The apprentice rates continue for twelve months after the training
+    (:func:`~ccnl_engine.apprenticeship.completion.contribution_contract`).
 
     Returns:
         The context with the original apprentice when training has ended.
     """
-    if completed is not None:
-        ctx.memo["completed_apprentice"] = completed
+    if completed is None:
+        return ctx
+    ctx.memo["completed_apprentice"] = completed
+    request = ctx.request
+    hired_on = (
+        request.employment_period.started_on if request.employment_period else None
+    )
+    end = training_end(ctx.contract.ccnl, ctx.contract.level, completed, hired_on)
+    benefit = contribution_contract(completed, end, ctx.contract.tctx.competence)
+    if benefit is not None:
+        ctx.memo["contribution_apprentice"] = benefit
     return ctx
 
 

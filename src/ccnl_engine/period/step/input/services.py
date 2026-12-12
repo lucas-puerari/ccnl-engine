@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.services import insured_terms
 from ccnl_engine.amount.types import PublicTerms, _AmountsInput
+from ccnl_engine.apprenticeship.completion import contribution_contract_of
 from ccnl_engine.balance.obligation.models import (
     TRATTAMENTO_RECOVERY,
     ULTERIORE_RECOVERY,
@@ -232,7 +233,7 @@ def amounts_input(
         withholding=ctx.withholding,
         upcoming_gross=ctx.upcoming_gross,
         rules=contract.year_rules,
-        contract_type=request.contract_type,
+        contract_type=contribution_contract_of(ctx),
         category=ctx.worker_category,
         surtax_rules=surtax_rules,
         position=FiscalPosition(
