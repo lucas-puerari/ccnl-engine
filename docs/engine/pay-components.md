@@ -422,6 +422,12 @@ four decimals, recorded as `cessation_deduction`. The decree grants it for
 one cessation a tax year: a worker with a second cessation in the year has
 it from one employer only, a fact the run does not know.
 
+The average rate is applied unrounded. No source read prescribes rounding
+it: the Certificazione Unica 2026 field of the rate (punto 896, technical
+specifications p. 11, format "PC") holds at most three decimals of a
+percentage, a format of the data sent, not a rule of the withholding; the
+CU, 730 and Redditi 2026 instructions state none.
+
 A TFR at the Fondo Tesoreria INPS is no gap: "La liquidazione delle
 prestazioni viene effettuata integralmente dal datore di lavoro, anche per
 la quota parte di competenza del Fondo" (INPS circ. 70/2007 par. 7.1, PDF
