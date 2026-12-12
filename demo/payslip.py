@@ -535,38 +535,42 @@ def compare_payslip(case_json: str) -> str:
     ):
         return json.dumps({"error": "missing_facts"})
     year, month = (int(part) for part in case["competence"].split("-"))
-    months = int(Decimal(case.get("seniority_months", "0")))
-    kind = case.get("contract")
-    contract: Permanent | FixedTerm | Apprentice = Permanent()
-    if kind == "fixed_term":
-        contract = FixedTerm()
-    elif kind == "apprentice":
-        contract = Apprentice(months)
-    share = Decimal(case.get("part_time", "1"))
-    full = WeeklyHours(Decimal(40))
-    category = case.get("category")
-    request = PeriodInput(
-        run=PayrollRun.regular(year, month),
-        payment_date=date(year, month, 27),
-        employment=Employment(
-            ccnl_id=case["ccnl"],
-            level_code=case["level"],
-            contract_type=contract,
-            category=None if category in (None, "other") else WorkerCategory(category),
-            weekly_hours=WeeklyHours(Decimal(40) * share),
-            full_time_weekly_hours=full,
-            seniority=SeniorityFact(
-                months=months,
-                as_of=date(year, month, 1),
-                source=SenioritySource.PAYSLIP,
-            ),
-        ),
-        employer=EmployerProfile(headcount=Headcount(15)),
-        facts=PeriodFacts(
-            regione=case.get("region") if case.get("region") != "other" else None
-        ),
-    )
+    # A value the engine refuses (a part-time share of 0, a level of
+    # another CCNL) is an answer for the page, never an exception.
     try:
+        months = int(Decimal(case.get("seniority_months", "0")))
+        kind = case.get("contract")
+        contract: Permanent | FixedTerm | Apprentice = Permanent()
+        if kind == "fixed_term":
+            contract = FixedTerm()
+        elif kind == "apprentice":
+            contract = Apprentice(months)
+        share = Decimal(case.get("part_time", "1"))
+        full = WeeklyHours(Decimal(40))
+        category = case.get("category")
+        request = PeriodInput(
+            run=PayrollRun.regular(year, month),
+            payment_date=date(year, month, 27),
+            employment=Employment(
+                ccnl_id=case["ccnl"],
+                level_code=case["level"],
+                contract_type=contract,
+                category=None
+                if category in (None, "other")
+                else WorkerCategory(category),
+                weekly_hours=WeeklyHours(Decimal(40) * share),
+                full_time_weekly_hours=full,
+                seniority=SeniorityFact(
+                    months=months,
+                    as_of=date(year, month, 1),
+                    source=SenioritySource.PAYSLIP,
+                ),
+            ),
+            employer=EmployerProfile(headcount=Headcount(15)),
+            facts=PeriodFacts(
+                regione=case.get("region") if case.get("region") != "other" else None
+            ),
+        )
         result = PayrollEngine.bundled().calculate_period(request)
     except Exception as error:  # noqa: BLE001 - the page shows why the run stopped
         return json.dumps({"error": type(error).__name__, "detail": str(error)})
