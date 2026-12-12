@@ -415,6 +415,13 @@ is lowered by 61.97 EUR a year, by the month (lire 120,000, art. 19 c. 1-ter
 TUIR), in proportion to the hours of a part time, down to zero at most; the
 tax decision records it as `fixed_term_deduction`.
 
+Every settlement then takes the deduction of D.M. 20 March 2008 (L. 244/2007
+art. 2 c. 514, still in force in 2026): 70 EUR up to a reference income of
+7,500, falling to 50 at 28,000 and to zero at 30,000, the shares taken to
+four decimals, recorded as `cessation_deduction`. The decree grants it for
+one cessation a tax year: a worker with a second cessation in the year has
+it from one employer only, a fact the run does not know.
+
 A TFR at the Fondo Tesoreria INPS is no gap: "La liquidazione delle
 prestazioni viene effettuata integralmente dal datore di lavoro, anche per
 la quota parte di competenza del Fondo" (INPS circ. 70/2007 par. 7.1, PDF
