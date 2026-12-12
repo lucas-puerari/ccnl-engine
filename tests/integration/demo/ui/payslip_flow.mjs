@@ -63,7 +63,14 @@ function scenario() {
         if (sent.part_time === "0") throw new Error("InvalidInputError: weekly hours must be positive");
         return { totals: [], blockers: [] };
       }
-      if (call === "load_ccnl_levels" || call === "list_ccnls" || call === "list_regioni") return [];
+      if (call === "_payslip.read_payslip_json") {
+        const ccnl = args[0].trim()[0];
+        return { fields: { ccnl }, sources: {}, elements: [], discarded: [], missing: [] };
+      }
+      if (call === "load_ccnl_levels") {
+        return { A: [{ code: "ALV" }], B: [{ code: "BLV" }] }[args[0]] ?? [];
+      }
+      if (call === "list_ccnls" || call === "list_regioni") return [];
       throw new Error(`unexpected call ${call}`);
     },
     fetch: (url, options) => new Promise(resolve => {
@@ -161,6 +168,67 @@ const results = {};
   };
   vm.runInContext("downloadCase();", page.context);
   results.download = links[0].href === `blob:${page.element("ps-case-json").textContent}`;
+}
+
+// A reading that finishes after a later file was chosen changes nothing:
+// the fields, the case, its download and the consent stay those of B.
+for (const outcome of ["success", "error", "scan"]) {
+  const page = scenario();
+  const texts = new Map();
+  vm.runInContext("payslipModule = async () => {};", page.context);
+  page.context.pdfTextFor = buffer => new Promise((resolve, reject) => {
+    texts.set(buffer.name, { resolve, reject });
+  });
+  vm.runInContext("pdfText = buffer => pdfTextFor(buffer);", page.context);
+  const file = name => ({ arrayBuffer: async () => ({ name }) });
+  const first = vm.runInContext("readPayslip", page.context)(file("A"));
+  const second = vm.runInContext("readPayslip", page.context)(file("B"));
+  await new Promise(resolve => setImmediate(resolve));
+  texts.get("B").resolve("B".padEnd(200, " x"));
+  await second;
+  await compare(page, "1");
+  await consent(page);
+  const shown = page.element("ps-case-json").textContent;
+  const fields = page.element("ps-fields").innerHTML;
+  if (outcome === "success") texts.get("A").resolve("A".padEnd(200, " x"));
+  else if (outcome === "error") texts.get("A").reject(new Error("broken PDF"));
+  else texts.get("A").resolve("");
+  await first;
+  const links = [];
+  page.context.document.createElement = () => {
+    const link = new Element("a");
+    links.push(link);
+    return link;
+  };
+  vm.runInContext("downloadCase();", page.context);
+  results[`late_${outcome}`] = {
+    fields_kept: page.element("ps-fields").innerHTML === fields,
+    fields_of_b: fields.includes("BLV") && !fields.includes("ALV"),
+    case_kept: page.element("ps-case-json").textContent === shown && shown !== "",
+    download_is_case: links[0]?.href === `blob:${shown}`,
+    consent: page.element("ps-consent").checked,
+    button_enabled: !page.element("ps-send-btn").disabled,
+    status: page.element("ps-status").textContent,
+  };
+}
+
+// The levels of a new reading are those of its contract, whatever the
+// contract of the selector left by the previous document; a manual change
+// of contract then lists the levels of the one chosen.
+{
+  const page = scenario();
+  vm.runInContext("payslipModule = async () => {}; pdfText = async buffer => buffer.name.padEnd(200, ' x');", page.context);
+  const read = vm.runInContext("readPayslip", page.context);
+  await read({ arrayBuffer: async () => ({ name: "A" }) });
+  page.element("ps-ccnl").value = "A";
+  await read({ arrayBuffer: async () => ({ name: "B" }) });
+  const levels = page.element("ps-fields").innerHTML;
+  page.element("ps-ccnl").value = "A";
+  await page.element("ps-ccnl").fire("change");
+  results.levels = {
+    new_reading: levels.includes("BLV") && !levels.includes("ALV"),
+    manual_change: page.element("ps-level").outerHTML.includes("ALV"),
+  };
 }
 
 console.log(JSON.stringify(results));
