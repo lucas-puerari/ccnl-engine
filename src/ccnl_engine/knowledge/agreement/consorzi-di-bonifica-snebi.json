@@ -140,6 +140,11 @@
       {
         "kind": "info",
         "text": "HOLIDAY WORK OUTSIDE SHIFTS: art. 80 refers the work on the statutory holidays to L. 90/1954 and sets no premium of its own; the shift premiums of art. 83 (role turnista) and the overtime on holidays are modelled."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: the 2026 article has a transitional extra two months for a pre-1994 service cohort; hire-date cohorts cannot be represented.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -5261,7 +5266,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/2026/03/06/ccnl-consorzi-di-bonifica-le-tabelle-retributive-aggiornate/",
     "verification_status": "unverified",
-    "source_hash": "62dfd914901c15b07d785b6e6e7d016ef384a56111fd67603bbe5e7ad63e704b",
+    "source_hash": "ac375bd2663b6a4983f58f4733e150deb27d773d48edd6db7a703378c7dd10aa",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

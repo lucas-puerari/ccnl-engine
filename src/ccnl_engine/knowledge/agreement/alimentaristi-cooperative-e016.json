@@ -77,6 +77,11 @@
       {
         "kind": "info",
         "text": "QUADRI (art. 23, TU 2019-2023 p. 33): quadri are found within levels 1A and 1, not by the level alone; the indennità di funzione of at least EUR 120 (1A) and EUR 90 (1) is paid with the role 'quadro', on every monthly payment and in the TFR."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: the operai notice is in working hours (48/88/120 ore lavorative); data model permits calendar days only. The 2024 renewal is later than the 2023 cited text.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -3871,7 +3876,7 @@
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=E016",
     "verification_status": "unverified",
-    "source_hash": "0e05fbb569c07a0c2451695266ccd93a18ad94cdfa1ceb2726bbfd645d43953d",
+    "source_hash": "534910b507f7b3b7de258048b66eccf7dc0fbf9c9fafcf968d8784af32f0c71b",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

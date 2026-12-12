@@ -150,6 +150,11 @@
       {
         "kind": "info",
         "text": "TERZO ELEMENTO (art. 61, p. 86 of the consolidated text of 25 September 2025, sha256 99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24): a further element (EUR 17.52 at the 3rd level) is due only to workers with seniority up to 30 September 1981. A rare historical case, not modelled on the levels: the caller states it as an individual element (general criterion: rare cases through existing inputs)."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: the 2025 article includes six *working* days for operai alongside a different travelling-personnel table; the complete notice rule cannot be expressed as calendar days.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -3552,7 +3557,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "88eebadf0415869b37adba7cc17ab592070a7ae435022d67a8fa7bf79a57113e",
+    "source_hash": "de6e8d89666bf1f07cf7793e0ef3da7bae97ce8f114005aec28ce991f1616e65",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

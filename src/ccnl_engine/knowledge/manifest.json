@@ -99,7 +99,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/agenzie-viaggio-fiavet",
       "ruleset_version": "2026.2",
-      "source_hash": "bebdbd021648c10329b2f93040cf1a145ba329706e6ba611bc95c9db95b7894d",
+      "source_hash": "8d29ec31951cb5b7727931b39dc867b17f9eb3c937e28694c46474591ec7f0f5",
       "source_type": "institutional_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/agenzie-viaggio-fiavet.json.gz"
@@ -133,7 +133,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/alimentari-pmi-unionalimentari",
       "ruleset_version": "2026.2",
-      "source_hash": "db6c659443ee9be619b826e1b911d529391a13ea042c076e0031aba18b3c9810",
+      "source_hash": "0162852ab8f5db95b2e0a173f293f165b95193949227e6c3164de94126724177",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/alimentari-pmi-unionalimentari.json.gz"
@@ -150,7 +150,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/alimentaristi-cooperative-e016",
       "ruleset_version": "2026.2",
-      "source_hash": "0e05fbb569c07a0c2451695266ccd93a18ad94cdfa1ceb2726bbfd645d43953d",
+      "source_hash": "534910b507f7b3b7de258048b66eccf7dc0fbf9c9fafcf968d8784af32f0c71b",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/alimentaristi-cooperative-e016.json.gz"
@@ -201,7 +201,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/attivita-minerarie-assorisorse",
       "ruleset_version": "2026.1",
-      "source_hash": "52ea5c57d3fd6bb5792013d961636231ae03a4b0e5f36e6e7dbaa490230bdef1",
+      "source_hash": "f9a5ae7d4b7af62b768f4f7b0ad705fcb2e391327cd1c6f961d56764469f33f6",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/attivita-minerarie-assorisorse.json.gz"
@@ -218,7 +218,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/autoferrotranvieri-internavigatori",
       "ruleset_version": "2026.2",
-      "source_hash": "99e15ede908fc10d39c17284e9610e7d523a677be0c8c1f4cb19a72bf5c378b8",
+      "source_hash": "60995b9d71891104f7f9a78d3b24bb3b644bbf39452787659ae7242ac6bcbdeb",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/autoferrotranvieri-internavigatori.json.gz"
@@ -235,7 +235,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/autorimesse-ic35",
       "ruleset_version": "2026.2",
-      "source_hash": "f01b930560a1bd00a9056a96a4ee588340918f98b87a03b4be7987e16999b11d",
+      "source_hash": "6f545fdb734f8685873049899fce0f96c39170fc97d13166d1f10dee141ded85",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/autorimesse-ic35.json.gz"
@@ -252,7 +252,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/autoscuole-unasca",
       "ruleset_version": "2026.1",
-      "source_hash": "5ed05370cc2253d9c823252509f211af4fbdeb5b4cf52e66fb6a5dbb6de1e28d",
+      "source_hash": "6173d21bc92b22455bc51bd36aa2c692329bba076bd192a09158360fc06ca4ac",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/autoscuole-unasca.json.gz"
@@ -269,7 +269,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/autostrade-trafori",
       "ruleset_version": "2026.2",
-      "source_hash": "606ba085cf7591d53054083963c1b9388abf285090307c34ad25d3009d1c70f9",
+      "source_hash": "95250a0c0c0b5f07f95381d6ea9ecfd3a63574cf165ca239a337907b23e4dcd1",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/autostrade-trafori.json.gz"
@@ -337,7 +337,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/calzaturiero-assocalzaturifici",
       "ruleset_version": "2026.2",
-      "source_hash": "467b942913defe44cd7aaabe68fa789e986d8c34ceeadb36c33c75c2e13f9486",
+      "source_hash": "78151b25814ba8ac1ced3630f7e1d8bcbd9dfd3477a6eb0c3121fff4c1cf632f",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/calzaturiero-assocalzaturifici.json.gz"
@@ -354,7 +354,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/carta-cartone-assocarta",
       "ruleset_version": "2026.2",
-      "source_hash": "307ccc0a85ee15d6062dbf589849500c66c86b251fe7e2f2bf83bb4ef0e9d61f",
+      "source_hash": "28747ff05eb9dc3c1465ecb0e57668ff46bbdfc3089161dc9613541d1b00a639",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/carta-cartone-assocarta.json.gz"
@@ -371,7 +371,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/ced-assoced",
       "ruleset_version": "2026.2",
-      "source_hash": "d869eb273430a254fa137c447620d5d54f185d6f98770e5349ed5a9ceeab7cc5",
+      "source_hash": "4df2ec29d6ca4e317abdc7ac699ed636027c9f2da88a384813fb017746c2cbf9",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/ced-assoced.json.gz"
@@ -405,7 +405,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/ceramica-industria-confindustria",
       "ruleset_version": "2026.2",
-      "source_hash": "a538d55bb0341dbea3f1dff8d937fedcb8b5c617e7f91d84d6ff9e8b06cf85dd",
+      "source_hash": "653220db4038c84e0f1b749877dc3dbde678cd71597fb509794598c6802d8ab3",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/ceramica-industria-confindustria.json.gz"
@@ -422,7 +422,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/ceramica-sanitaria-stoviglieria-confindustria",
       "ruleset_version": "2026.2",
-      "source_hash": "83fbb3e47b219de21436c0367226ead4b5aee1891d776e264d0b7eea903310a3",
+      "source_hash": "5309fa474c1ba1b0e837f462696d36d48c7419b9379bb1ade27b9c6860f77fcd",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/ceramica-sanitaria-stoviglieria-confindustria.json.gz"
@@ -439,7 +439,7 @@
       "valid_to": "2028-12-31",
       "ruleset_id": "ccnl/chimica-affini-pmi-unionchimica",
       "ruleset_version": "2026.2",
-      "source_hash": "89d62bffc92307c33392f78ff4be58b821455a1a83d209c22fe31c2766f108a2",
+      "source_hash": "7c03ea724629f43aed05adaeeae492c8874696b80a87f4f3f4f3edce90a51553",
       "source_type": "institutional_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/chimica-affini-pmi-unionchimica.json.gz"
@@ -456,7 +456,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/chimica-farmaceutica-federchimica",
       "ruleset_version": "2026.2",
-      "source_hash": "f02321e7df9303682eae23612a3b28de61f402e35219dc12b4663a51ea0cfcb6",
+      "source_hash": "a6060de514c3bd044b68b49789201abb997fc7222f42c815ca9300d577f6a9e5",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/chimica-farmaceutica-federchimica.json.gz"
@@ -473,7 +473,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/cinema-audiovisivi-industria",
       "ruleset_version": "2025.1",
-      "source_hash": "4cd7b458040cafd611a4beb23702409cb4c1a0086fd9d853808df4c06f669b5c",
+      "source_hash": "4753c755a828d5af099387e179ccd32df74853cf28aae21133902bf36c0ccdb9",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/cinema-audiovisivi-industria.json.gz"
@@ -558,7 +558,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/consorzi-di-bonifica-snebi",
       "ruleset_version": "2026.2",
-      "source_hash": "62dfd914901c15b07d785b6e6e7d016ef384a56111fd67603bbe5e7ad63e704b",
+      "source_hash": "ac375bd2663b6a4983f58f4733e150deb27d773d48edd6db7a703378c7dd10aa",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/consorzi-di-bonifica-snebi.json.gz"
@@ -575,7 +575,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/contoterzismo-caiagromec",
       "ruleset_version": "2026.2",
-      "source_hash": "4962da0a5dcdf01953684e94c7f9963365de5b93501ef58ee9682d14ea63ba7b",
+      "source_hash": "b60a1a93fdf3fc15c9db557825240439eb031f157922e767cebbf4229c9905a3",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/contoterzismo-caiagromec.json.gz"
@@ -626,7 +626,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/dirigenza-funzioni-centrali-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "8d78cb09efc356d9141a6b5d5e363c20a105ccac6a4017ef116780cdabde136a",
+      "source_hash": "1d12dd8ce4b74d3db3a04bea4c27d499fd76bc27b76252c97b42b3e23547d7b8",
       "source_type": "official_primary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/dirigenza-funzioni-centrali-aran.json.gz"
@@ -643,7 +643,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/dirigenza-funzioni-locali-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "fb57cabecb97430c1a472554c1b74539c1a8975e265ac9c127104830456d73e4",
+      "source_hash": "bfaf759e0a3c5b8befd80bd1d24fe1fec73c0ce0fb18d660c9945181403578dd",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/dirigenza-funzioni-locali-aran.json.gz"
@@ -660,7 +660,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/dirigenza-istruzione-ricerca-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "13e880e4ea04adcd36d998de86938285ae74e9f5dbb50c5c5ea0ff526b975869",
+      "source_hash": "ab0f9eee7d693c97dd7f36a68d6a4b66a49c500cabb4fa99e1e6cf62a2577097",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/dirigenza-istruzione-ricerca-aran.json.gz"
@@ -711,7 +711,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/distribuzione-cooperativa-ancc",
       "ruleset_version": "2026.2",
-      "source_hash": "e1b2425d66cc2c0909698473012749bcadc7d1a19a01411ebfee98ff767e2933",
+      "source_hash": "71871e250e789ce8835f7a1c67f62d1f1c6bf677f3e0c57715d971ba11f3d191",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/distribuzione-cooperativa-ancc.json.gz"
@@ -745,7 +745,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/edilizia-ance-impiegati",
       "ruleset_version": "2026.2",
-      "source_hash": "d1fe634131f0c0bb83b4d773692e03091182af58cd65ceaf45cc2693b02d9214",
+      "source_hash": "e2c8cd1a4fe130718071e150fefb9a2c091120a132641b3c8cb293e6110f2cfe",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/edilizia-ance-impiegati.json.gz"
@@ -779,7 +779,7 @@
       "valid_to": "2028-09-30",
       "ruleset_id": "ccnl/edilizia-artigianato-cna",
       "ruleset_version": "2026.2",
-      "source_hash": "19bff20f18cdcddf715378111b97ec89fa64d2ea84d12eed152b836c9a6dd950",
+      "source_hash": "469943b071ba60c28c0c800a112c29fb8f42547128c89fc2a986a146ffeddf3c",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/edilizia-artigianato-cna.json.gz"
@@ -796,7 +796,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/edilizia-cooperative-ancpl",
       "ruleset_version": "2026.1",
-      "source_hash": "7f0c8d2e13f3302241c6c7f5dd1168aedfe697139cf6cf061e510914f19ace9f",
+      "source_hash": "596eb67fd9942f50648ed023692d6b7812d0cc5d86f813a44353b13b85db83b5",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/edilizia-cooperative-ancpl.json.gz"
@@ -813,7 +813,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/edilizia-pmi-confapi-aniem",
       "ruleset_version": "2025.1",
-      "source_hash": "0da103985662a37dae521daa53d6aa4aaf4c3ad4918b75fbdb334a509ec0a67d",
+      "source_hash": "79ddc4f9f9447c536a3b225681c8c7aaac96a0738ba7b4f393a25b22018b2220",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/edilizia-pmi-confapi-aniem.json.gz"
@@ -830,7 +830,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/elettrico-elettricita-futura",
       "ruleset_version": "2026.2",
-      "source_hash": "bd4cc13efcf8e04805ca31ef7cf38a2d2f0636c09bf78c75b859b104764c12c8",
+      "source_hash": "5bd2f6cd46f30f3fabe02b6d28c59e625cfcb9d4925c1683d0d5244e74aedbfa",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/elettrico-elettricita-futura.json.gz"
@@ -847,7 +847,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/energia-petrolio-confindustria",
       "ruleset_version": "2026.2",
-      "source_hash": "c439e51f93b64befcd463f6757fe8647303efcb2875572307afd5b7e7facdc0c",
+      "source_hash": "afefc915efe718383d5acac985440201ba1b05076d34a0e918766b64d518596b",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/energia-petrolio-confindustria.json.gz"
@@ -969,7 +969,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/federcasa",
       "ruleset_version": "2026.2",
-      "source_hash": "8a01e03bf79f0f837f43746f3308c13e98768d8371797b787f8709b4188a64a8",
+      "source_hash": "34eacc48850ee5333ef1e2562ec54ef5816f87907112f22f561e39912f54e0c6",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/federcasa.json.gz"
@@ -1020,7 +1020,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/forze-polizia-ordinamento-civile",
       "ruleset_version": "2026.2",
-      "source_hash": "22d716ded6168e9ae75d53cbc7a5b5560167917065f64f95553a146e0a81ad89",
+      "source_hash": "08bdf3c67ad9f099ed81ece64f55bae5747e6d0e2c9d02dc5f8a6e479c0b09de",
       "source_type": "official_primary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/forze-polizia-ordinamento-civile.json.gz"
@@ -1037,7 +1037,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/funivie-anef",
       "ruleset_version": "2026.2",
-      "source_hash": "1631e85723b0456ae799444a7c65810eb287b34c26878265cd369bb56c60ce67",
+      "source_hash": "6925b23182d32bb744d8222f3bd162235f6de1406ab5c720bb37575cf3f64b7e",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/funivie-anef.json.gz"
@@ -1088,7 +1088,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/gas-acqua-utilitalia",
       "ruleset_version": "2026.2",
-      "source_hash": "3b7492869f2ff1bea6f2771a2166af554e23eb0fc9a3096538fb36a7d29f14da",
+      "source_hash": "2c5d9fb41b923d2035842461b1300a2dbe903d94d94a0547514a9b19a214d365",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/gas-acqua-utilitalia.json.gz"
@@ -1105,7 +1105,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/gomma-plastica-federazione-gomma-plastica",
       "ruleset_version": "2026.2",
-      "source_hash": "ce7d2289afe8b9c8b18b646c024d2ad7c5a2bd2d56eb5a34524691258ece1a08",
+      "source_hash": "47e7ad6c7bfc897694df016e092679359de53900e205f6738d3edd02d57c06ba",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/gomma-plastica-federazione-gomma-plastica.json.gz"
@@ -1122,7 +1122,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/grafica-editoria-aieg",
       "ruleset_version": "2026.2",
-      "source_hash": "e1b2dbddbe20e2c07ed08bd3d01a49baf8f3be44fbd8f10ab1c9da2ddb39d0c7",
+      "source_hash": "43c4cb815f2b135883ff37b7463946de06a779886fd6b87ba04d031df251f540",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/grafica-editoria-aieg.json.gz"
@@ -1190,7 +1190,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/industria-turistica-federturismo",
       "ruleset_version": "2026.2",
-      "source_hash": "c04eb9ffeb788cc8d5126bca56c15c3d6d9ba41296bea13f5914b7076e11918c",
+      "source_hash": "e70d09d41b44a9c9c6b10a828c1bfff73d1987ae0db1f97946f0242b13a7ebf2",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/industria-turistica-federturismo.json.gz"
@@ -1207,7 +1207,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/informatica-pmi-unimatica",
       "ruleset_version": "2026.2",
-      "source_hash": "62d19ab241c1eb505cacc0866ebfd7b20c219f2d029aa120c9e2bc57c301c623",
+      "source_hash": "2a6a227160979b2e26eb2a169fac03d6edec353039f2c5bffaf10714a7931861",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/informatica-pmi-unimatica.json.gz"
@@ -1241,7 +1241,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/istruzione-ricerca-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "bab0dd70bf9f602f7b2ced271b9082424208a0c942f419c45557414c1d0d42db",
+      "source_hash": "dac18d65bc86e6402790f0284141a12eaec6acc8465202214bd4641ca4473ca4",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/istruzione-ricerca-aran.json.gz"
@@ -1258,7 +1258,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lapidei-industria",
       "ruleset_version": "2026.2",
-      "source_hash": "966fcf593e9088b9570f754c63a16295b9eba02bae46310c4dd954e7110ac015",
+      "source_hash": "98ae466b144fd2b98de6bf4747211d20984d5cdbf9f87d497a5128b2f2e76d00",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/lapidei-industria.json.gz"
@@ -1275,7 +1275,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/laterizi-industria-f021",
       "ruleset_version": "2026.2",
-      "source_hash": "d40d0a5a162dcd1a25e45e00f28d0fda94d51d3b47bb28bb35960e0f355bc57b",
+      "source_hash": "3e54a7aee5deaa775657b200153605c8b628a638d1865bd849bb7714ac34ec7c",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/laterizi-industria-f021.json.gz"
@@ -1309,7 +1309,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavoro-domestico-convivente-orario-ridotto",
       "ruleset_version": "2026.3",
-      "source_hash": "2c7e5d1031b94141085737ee7108fa604d5eb76df6f3f86d42054b7360b6fc94",
+      "source_hash": "20b7a6f7fa0033669a6bb929cc141a6d67437749f76624f4262706f9f7ec5608",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/lavoro-domestico-convivente-orario-ridotto.json.gz"
@@ -1326,7 +1326,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavoro-domestico-convivente",
       "ruleset_version": "2026.3",
-      "source_hash": "cafb97ebb316e51ed253eff9384c6242c808d07ba2ae63a8d589213797a9b3c4",
+      "source_hash": "3bdf3036bb37b18b8f98e482c9304b7fa31891cdefa22b2ab53a6011a98d61bb",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/lavoro-domestico-convivente.json.gz"
@@ -1343,7 +1343,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavoro-domestico-non-convivente",
       "ruleset_version": "2026.3",
-      "source_hash": "dc0c8e351da62aeb5bc9ccc037050c2fc22a6678505573b34306be634d8cd89a",
+      "source_hash": "87cf82a5d353f9e91ee7ffa236d3f82ea526dd44d5de2e24a956e35825f77e7a",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/lavoro-domestico-non-convivente.json.gz"
@@ -1360,7 +1360,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/legno-arredamento-federlegno",
       "ruleset_version": "2026.2",
-      "source_hash": "d2ff620917777bf3979507009f604bd280eb684a513840172971feeb04ebb3af",
+      "source_hash": "9931b2dead31c5f17b2a99d3d3d9e7a077c1e58c1ffd0bab40a5041e0ef45aa4",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/legno-arredamento-federlegno.json.gz"
@@ -1377,7 +1377,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/legno-lapidei-artigianato-confartigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "8a4823707946b0f417d7098c774cdb7befd690f7abaf528b88f1573502b9f86a",
+      "source_hash": "925c00d198de0520cbbb7bc60da979a487d8b8fc680994788fad0d7fe82b233b",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/legno-lapidei-artigianato-confartigianato.json.gz"
@@ -1394,7 +1394,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/logistica-trasporto-confetra-viaggiante",
       "ruleset_version": "2026.2",
-      "source_hash": "88eebadf0415869b37adba7cc17ab592070a7ae435022d67a8fa7bf79a57113e",
+      "source_hash": "de6e8d89666bf1f07cf7793e0ef3da7bae97ce8f114005aec28ce991f1616e65",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/logistica-trasporto-confetra-viaggiante.json.gz"
@@ -1445,7 +1445,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/materiali-costruzione-lapidei-confapi",
       "ruleset_version": "2026.2",
-      "source_hash": "92be0336b48cb3985d79f59e9d29e3d937164956f4cea60b4340f570f5e17350",
+      "source_hash": "4229dae74fa0dfd74622e06b31f25e9ee84e78d68d2c4612572145c20f773647",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/materiali-costruzione-lapidei-confapi.json.gz"
@@ -1479,7 +1479,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-artigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "9befa8f6d76a5405ccedd37bc7a87738a6be9ef638f38f5cca352582640b7b55",
+      "source_hash": "feceb96043c3d5f4fae02f282a5d95305ae261617ebf84f0e5034728278ff40b",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/metalmeccanico-artigianato.json.gz"
@@ -1513,7 +1513,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-confimi-pmi",
       "ruleset_version": "2025.1",
-      "source_hash": "de96adcbe7ab0d1945209baa84c6ce318d246ac0c6f2e4135b499f256ba27140",
+      "source_hash": "26809add50a58aa16494c49b2648bc1b9cbf5c9b8034da9c4bd58043e20fdece",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/metalmeccanico-confimi-pmi.json.gz"
@@ -1547,7 +1547,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/multiservizi-anip",
       "ruleset_version": "2026.2",
-      "source_hash": "b4d7816378b6ffbab592ee5a3189b980db4d4bb7623a9d0721756b1c4c72ecdb",
+      "source_hash": "71de4b88aff986895aeb20834c09d66abd21aec6d63beab4a11be1e7230587e3",
       "source_type": "official_primary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/multiservizi-anip.json.gz"
@@ -1564,7 +1564,7 @@
       "valid_to": "2026-12-31",
       "ruleset_id": "ccnl/noleggio-autobus-conducente-anav",
       "ruleset_version": "1.0.0",
-      "source_hash": "02135a1cf4d52f5922ea8f699364f299de257e4c8a905630bf968b3a9a8cc2dc",
+      "source_hash": "be7ee9f46f8d33ef02fbc89b98511cd2ce3acaded1460b2c3bdbdd8b8ec337bb",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/noleggio-autobus-conducente-anav.json.gz"
@@ -1581,7 +1581,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/occhiali-occhialeria-industria",
       "ruleset_version": "2026.2",
-      "source_hash": "fd77da83499879839d9fbdfc03489a09994f83587f88a7dae36d183f0d7ed059",
+      "source_hash": "71044e44584d218cb0550229a3840bb820dc1b4942245e4b2676310eec22a096",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/occhiali-occhialeria-industria.json.gz"
@@ -1632,7 +1632,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/orafi-argentieri-industria-federorafi",
       "ruleset_version": "2026.2",
-      "source_hash": "c6675f9395e31bdfdf66875401b0441588c41df382aa942c467b7b4fc7ea7202",
+      "source_hash": "1c9156e7c4805a370fcc67f95c9776ead850681d238796669287c2dc9b7a0a55",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/orafi-argentieri-industria-federorafi.json.gz"
@@ -1649,7 +1649,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/organizzazioni-allevatori-aia",
       "ruleset_version": "2026.2",
-      "source_hash": "e8c7cccac5db2438f5dd00f04498c086e9ce78f47caf8da5918d372aec56bc53",
+      "source_hash": "63389a2851af05ee422cac00ee5d0a09a56d886cda308a528ae58bce0ced9e50",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/organizzazioni-allevatori-aia.json.gz"
@@ -1683,7 +1683,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/panificazione-artigianato-confartigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "7dbdd6640cab2b8e505f15e58881b9714b45dcab4cc4d96a4de8aca09500f429",
+      "source_hash": "33ff175566b4bb0b1d9a3eba8e33ede96722f5ee512d68063cd471de3e84f0fe",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/panificazione-artigianato-confartigianato.json.gz"
@@ -1717,7 +1717,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pelli-cuoio-industria-assopellettieri",
       "ruleset_version": "2026.2",
-      "source_hash": "fc041254a9924e7bac5286540970ade50558f928d9fb83069c87f511580126c0",
+      "source_hash": "47d0fc3a7ae0015c827a9da37697103c5b0a51b8d8f0f71970d15d698c4ed771",
       "source_type": "institutional_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/pelli-cuoio-industria-assopellettieri.json.gz"
@@ -1734,7 +1734,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/portieri-fabbricati-confedilizia",
       "ruleset_version": "2026.2",
-      "source_hash": "b0d3ccd538f7089bbf2c1baf6150f662141033f8e78f4906b5b7e6b7892dbf3f",
+      "source_hash": "5f3c47c83461388100a2457e76988ac46455bbabe8525dfbd30272dd59976b3b",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/portieri-fabbricati-confedilizia.json.gz"
@@ -1802,7 +1802,7 @@
       "valid_to": "2029-12-31",
       "ruleset_id": "ccnl/pulizia-artigianato-confartigianato",
       "ruleset_version": "2025.1",
-      "source_hash": "275f8acec9d207fd3bd9a34e466b3a66032a32cc8093594ce4f309a87187ba58",
+      "source_hash": "92b0bfab16e3f2ca9673398d71cbd93feaa58df4cd36159649d098bcb9bb7fe6",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/pulizia-artigianato-confartigianato.json.gz"
@@ -1853,7 +1853,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/recapito-corrispondenza-fise",
       "ruleset_version": "2026.2",
-      "source_hash": "e0b48a60d3d0c214728ba7913c10014a42304c495664664249927c61367c3af3",
+      "source_hash": "0ec4313a71b6ec04b80cfed82532fffd5933a09ff5663abbb7ccf78cbb8d7e88",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/recapito-corrispondenza-fise.json.gz"
@@ -1870,7 +1870,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/rsa-aiop",
       "ruleset_version": "2026.2",
-      "source_hash": "c85dee5ede9f2be59f510f13019d81b5d6d74534e068669c8db4f5e1113899a1",
+      "source_hash": "447644ad3d6f0c4f8a622ffb7ee67459b4f51e176a38814659b34489c966964a",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/rsa-aiop.json.gz"
@@ -1938,7 +1938,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/scuole-private-agidae",
       "ruleset_version": "2026.2",
-      "source_hash": "e5936bd49a9fe6ea93c8dcd2ed415a6091eca2f66641fcc1ce6c6d8e3f3461be",
+      "source_hash": "4a98bf9998217afe55af84e85acd3d8d8bac383d873ac1292a5b0d62db8f6216",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/scuole-private-agidae.json.gz"
@@ -1972,7 +1972,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/servizi-postali-appalto-fise",
       "ruleset_version": "2026.2",
-      "source_hash": "4b6d438f6d3c4eb3dd05e53b09e2e7b1f422e509faae4da3a0baba4dc5c4f48e",
+      "source_hash": "4daf0a068a65e4e8e6cc9b5d9371892e92dc4463ca7e5a0404eff5bcd85290d1",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/servizi-postali-appalto-fise.json.gz"
@@ -1989,7 +1989,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/sistemazioni-idraulico-forestali-impiegati",
       "ruleset_version": "2026.1",
-      "source_hash": "52de3a763ba6c0a87a5096a5bd7503db29f74cf4bcef7b37af247a5b6892308d",
+      "source_hash": "c90a0a04f4caed619b764f832fdea49b283dd67ade88d9d82b8ac8a75b12500b",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/sistemazioni-idraulico-forestali-impiegati.json.gz"
@@ -2040,7 +2040,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tabacco-apti",
       "ruleset_version": "2026.2",
-      "source_hash": "231aa60437521c3f58cdf9a5dbec0b0127bfb97743f1896cacc4728261f455f9",
+      "source_hash": "f061de3560b4ce56f9959bc7da47a40cd1fb266f41ebe2804fa64dba837db19f",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/tabacco-apti.json.gz"
@@ -2057,7 +2057,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/telecomunicazioni-asstel",
       "ruleset_version": "2026.2",
-      "source_hash": "4ff60738b71f161de2ed304b471269e0863517113865a1735d8f468622c2bd8d",
+      "source_hash": "13e7271741a0449c6b7ee1eceb6951589de754fa01a025316df959b945faf1b6",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/telecomunicazioni-asstel.json.gz"
@@ -2091,7 +2091,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tessile-moda-artigianato-confartigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "1018eb5900e478db654bbfd7415354d42fc001cbe187c36a51f30723e5bb5329",
+      "source_hash": "533a6bdbaa3d8d6d28bb685e37f541620679ac54fe143a6620636891b9be29b4",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/tessile-moda-artigianato-confartigianato.json.gz"
@@ -2108,7 +2108,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tessile-pmi-uniontessile",
       "ruleset_version": "2026.2",
-      "source_hash": "8fe7bbbee687c5c656a30985472d91cfd48d99b4de23f98e914fb0746be6d5dd",
+      "source_hash": "b54d00a87a47a1703e4eaab0123c6e0c11c1bb7fa11390618d11a3b079d082aa",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/tessile-pmi-uniontessile.json.gz"
@@ -2125,7 +2125,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tessile-smi",
       "ruleset_version": "2026.2",
-      "source_hash": "03beed9ae0ad5179bb0ce56cc8aeef0e5925d183da3008ccd9d72dfcbf16d7c4",
+      "source_hash": "1e6aa91119d9aec3adb4d557cc82698c8fa571d68ecdf91f7250345205207226",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/tessile-smi.json.gz"
@@ -2142,7 +2142,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/trasporto-aereo-assaeroporti",
       "ruleset_version": "2026.2",
-      "source_hash": "29290423466eca45e05742cfc851447450315bf586220672efd5369a195944d1",
+      "source_hash": "ed8b9b8f66ba4e2849b88583c459e3c9e911c83c43595102b86248d5d2ec13e7",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/trasporto-aereo-assaeroporti.json.gz"
@@ -2176,7 +2176,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/turismo-confesercenti",
       "ruleset_version": "2026.2",
-      "source_hash": "f6e2354ac6cb4b2515bda4c30491c2925b6d8c921e871115aabcfa1264a20e40",
+      "source_hash": "44cbe79b6d600957ab3dc89bdcffadad3e666ea8942746545d3903e79c7872fd",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/turismo-confesercenti.json.gz"
@@ -2278,7 +2278,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/vetro-meccanizzato-assovetro",
       "ruleset_version": "2026.2",
-      "source_hash": "5c411cf781c5d2a5234f665b82b512179782642c411eec4c3a95155ceed0de09",
+      "source_hash": "6b8e26b4a3008836d15219c932e448d2b9841188713ce1fa219095751ebfc9a7",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/vetro-meccanizzato-assovetro.json.gz"
@@ -2295,7 +2295,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/vigilanza-privata-assiv-sf",
       "ruleset_version": "2026.2",
-      "source_hash": "6cf47aabb36d9fe73deb34be655dfe76a8d06be1ac88af597f4adb117ccf4918",
+      "source_hash": "8d6f0538388efd238d461521aa2e7e09d0b8980eb1fca3bbc4210525b23dd398",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/vigilanza-privata-assiv-sf.json.gz"
@@ -2312,7 +2312,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/vigilanza-privata-assiv",
       "ruleset_version": "2026.2",
-      "source_hash": "3fb79465fe38a5f3ab81a88bdd5b0fd422927860cad4192ba6d206a9ca244c33",
+      "source_hash": "200d032953acab6dba573b4d865f65016b68ea88e2ab1063ba11089a5c0ab575",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/vigilanza-privata-assiv.json.gz"
@@ -2329,7 +2329,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/vigilanza-privata-federdat-gpg",
       "ruleset_version": "2026.2",
-      "source_hash": "f69eee9cea1c8126efe5fae71d2319c8d092b8d44375a90cec72b71820f5a4ee",
+      "source_hash": "dfa08392a4303f76f1b472e0a8abf26a5916bbff9a2514adb97e6fc4d286f6b1",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/vigilanza-privata-federdat-gpg.json.gz"
@@ -2346,7 +2346,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/vigilanza-privata-federdat-sf",
       "ruleset_version": "2026.1",
-      "source_hash": "145e6088c95d5a3f8c5228aac539254cca24e43053bb5670b52e92b495bd1cd3",
+      "source_hash": "249c784f7a9367d04871aa1bca6747997706403238272ed18de98eb3d14d9cf0",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/vigilanza-privata-federdat-sf.json.gz"

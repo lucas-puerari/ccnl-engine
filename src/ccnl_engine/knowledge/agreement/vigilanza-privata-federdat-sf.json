@@ -110,6 +110,11 @@
         "text": "COMPORTO OF ONE ILLNESS: up to 300 days of the same illness in the calendar year when certified as such before the 240 days; the engine ends the comporto at 240 days. The days past 180 are unpaid either way.",
         "capability": "sickness",
         "monetary_impact": "no"
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: the source names levels C, D, E and F for 15 days, but the repository agreement contains only A, B, C, D and E. Mapping: A→A, B→B, C→C, D→D, E→E; F has no repository level code and is omitted. 'Dalla metà o dalla fine del mese' does not specify how notices received exactly on those dates are treated; first_or_sixteenth is a model approximation, not an explicit start-date formula. Art. 147 does not expressly settle whether 13th/14th-month accruals are part of the replacement indemnity. extra_months_included=false is a provisional model default, not a finding that they are excluded. Art. 147 does not expressly settle whether the indemnity enters the TFR base; tfr_base=null. The source prescribes no notice during probation (art. 124, PDF p. 71); this notice model has no probation exception.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -1184,7 +1189,7 @@
     "effective_until": null,
     "source": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848",
     "verification_status": "unverified",
-    "source_hash": "145e6088c95d5a3f8c5228aac539254cca24e43053bb5670b52e92b495bd1cd3",
+    "source_hash": "249c784f7a9367d04871aa1bca6747997706403238272ed18de98eb3d14d9cf0",
     "published_at": "2026-11-06",
     "source_type": "contracting_party"
   },

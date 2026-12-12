@@ -126,6 +126,11 @@
       {
         "kind": "info",
         "text": "COMPORTO OF SEVERAL ILLNESSES (Art. 62 A n. 2, CCNL 3 luglio 2024, PDF p. 36 (scanned), https://www.flcgil.it/files/pdf/20240703/ccnl-agidae-2024-2027-del-3-luglio-2024.pdf, sha256 2841728821ff41c4a41bc5c2253d02ae49844ca59407829858a787b89fc0babc): 'mantenimento del posto di lavoro per assenze, anche non continuative, fino ad un massimo di 12 mesi (365 gg.) nel periodo di 3 anni o meno, dovute anche ad eventi morbosi diversi.' Modelled as sickness_rules.comporto_windows (365 days within 36 months); n. 1 keeps 6 months of one continuous absence, and the life-saving therapy days the article leaves out are not modelled."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: text's levels 1°–6° map respectively to repository codes L1, L2, L3, L4, L5, L6. The one-month apprenticeship/fixed-term rule and four-month complete-closure rule cannot be represented by the ordinary indefinite level/cause bands. No express start day: day_after is a model fallback. Art. 87 invokes Civil Code art. 2121 without explicitly stating extra-month accruals in the indemnity; false is a fallback, not an exclusion. The article does not expressly put the indemnity in the TFR base.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -1709,7 +1714,7 @@
     "effective_until": null,
     "source": "https://www.terrazzini.it/wp-content/uploads/14bis-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "e5936bd49a9fe6ea93c8dcd2ed415a6091eca2f66641fcc1ce6c6d8e3f3461be",
+    "source_hash": "4a98bf9998217afe55af84e85acd3d8d8bac383d873ac1292a5b0d62db8f6216",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

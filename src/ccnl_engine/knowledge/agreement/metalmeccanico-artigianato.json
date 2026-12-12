@@ -137,6 +137,11 @@
       {
         "kind": "source",
         "text": "SCHOOL OBJECTIVES NOT MET (accordo interconfederale 1 febbraio 2018, point 9, PDF p. 95): 'nel caso di mancato raggiungimento degli obiettivi formativi scolastici, all'apprendista non spetta, per il successivo anno di apprendistato, l'avanzamento delle percentuali retributive, ma riceverà anche per il successivo anno di apprendistato la percentuale retributiva percepita durante l'anno precedente'. The caller states Apprentice.advancement_held and the engine pays the year at the rate of the year before (dual_apprenticeship.primo_livello.school_objectives_hold)."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: cited Art. 66 is for manual workers only, other categories have separate articles; later renewal not reconciled.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -3065,7 +3070,7 @@
     "effective_until": null,
     "source": "https://www.ebna.it/wp-content/uploads/2022/01/CCNL-artigianato-metalmeccanico-2021.pdf",
     "verification_status": "unverified",
-    "source_hash": "9befa8f6d76a5405ccedd37bc7a87738a6be9ef638f38f5cca352582640b7b55",
+    "source_hash": "feceb96043c3d5f4fae02f282a5d95305ae261617ebf84f0e5034728278ff40b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

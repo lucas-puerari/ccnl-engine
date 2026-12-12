@@ -190,6 +190,11 @@
       {
         "kind": "info",
         "text": "Art. 34 cc. 3, 4 and 7: the caller states the baby-sitter-under-six, multiple non-self-sufficient persons and valid UNI 11766:2019 certification roles. Hourly allowances use paid hours stated by the caller; certification is EUR 30.27 monthly, without hourly conversion. Individual superminimi or other better treatment must be stated net of any absorption."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: the 2025 article distinguishes weekly-hours bands, dwelling-related roles and a post-maternity dismissal condition; levels, service and cause alone cannot express these. Half of a fifteen-calendar-day resignation period is also not a whole day.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -1549,7 +1554,7 @@
     "effective_until": null,
     "source": "https://associazionedomina.it/wp-content/uploads/2026/02/TABELLA-minimi-retributivi-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "dc0c8e351da62aeb5bc9ccc037050c2fc22a6678505573b34306be634d8cd89a",
+    "source_hash": "87cf82a5d353f9e91ee7ffa236d3f82ea526dd44d5de2e24a956e35825f77e7a",
     "published_at": "2026-10-07",
     "source_type": "commercial_secondary"
   },

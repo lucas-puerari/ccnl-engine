@@ -125,6 +125,11 @@
       {
         "kind": "info",
         "text": "COMPORTO OF SEVERAL ILLNESSES (Art. 44, CCNL 2021-2024, PDF p. 75, https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf, sha256 fb09d06825c27a3abb8081bec9e1645f17e51920559a6406323225d26b549461; not changed by the 2025 renewal): 'Nei casi di infortunio o di malattia l'impiegato ha diritto alla conservazione del posto per un periodo massimo di 12 mesi, anche per più eventi, nell'arco degli ultimi 24 mesi.' Modelled as sickness_rules.comporto_windows (365 days within 24 months)."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: art. 27 overlaps the 5th impiegati level in the 6th/5th and 5th/4th paragraphs; the JSON instead uses I1–I6/I6Q, and the contradictory level mapping cannot be established. Its cited 2023 text predates the 2025 renewal.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -1542,7 +1547,7 @@
     "source": "https://www.lavoro-economia.it/?c=9",
     "verification_status": "unverified",
     "published_at": "2026-09-11",
-    "source_hash": "52de3a763ba6c0a87a5096a5bd7503db29f74cf4bcef7b37af247a5b6892308d",
+    "source_hash": "c90a0a04f4caed619b764f832fdea49b283dd67ade88d9d82b8ac8a75b12500b",
     "source_type": "commercial_secondary"
   },
   "work_rules": {

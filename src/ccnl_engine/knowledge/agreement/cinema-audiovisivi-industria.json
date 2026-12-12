@@ -87,6 +87,11 @@
       {
         "kind": "info",
         "text": "SICKNESS INPS REGIME: the employees insured with the Fondo pensioni lavoratori dello spettacolo, operai and impiegati alike, have their own INPS sickness indemnity (INPS circ. 132/2021): from the fourth day, 60% up to the 20th day and 80% from the 21st to the 180th (regime 'spettacolo'), with 40 daily contributions from 1 January of the year before (SicknessEpisode.daily_contributions)."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: no verified data model proposal: source URL, PDF page, category, notice start or full dismissal/resignation bands require additional checking.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -2601,7 +2606,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/contratti-collettivi/ccnl.aspx?c=153",
     "verification_status": "unverified",
-    "source_hash": "4cd7b458040cafd611a4beb23702409cb4c1a0086fd9d853808df4c06f669b5c",
+    "source_hash": "4753c755a828d5af099387e179ccd32df74853cf28aae21133902bf36c0ccdb9",
     "published_at": "2026-09-18",
     "source_type": "commercial_secondary"
   },

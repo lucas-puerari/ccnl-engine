@@ -204,6 +204,11 @@
           "remediation": "Resolved (review of 2026-12-07): the 15% bands of lett. a and the 25% role allowance of lett. b are modelled; the employer states the role of a worker assigned to a fixed night or holiday shift.",
           "status": "resolved"
         }
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: art. 194 adds resignation notice based on training in the previous 36 months and its duration; no training-condition input in the notice data model. Art. 193 has the normal table, but encoding it alone would misstate some resignations. Source is the signed 2025 text.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -2674,7 +2679,7 @@
     "effective_until": null,
     "source": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
     "verification_status": "unverified",
-    "source_hash": "d869eb273430a254fa137c447620d5d54f185d6f98770e5349ed5a9ceeab7cc5",
+    "source_hash": "4df2ec29d6ca4e317abdc7ac699ed636027c9f2da88a384813fb017746c2cbf9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

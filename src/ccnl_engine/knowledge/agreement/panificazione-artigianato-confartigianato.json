@@ -117,6 +117,11 @@
       {
         "kind": "info",
         "text": "COMPORTO OF SEVERAL ILLNESSES (Parte I, art. 46, PDF p. 59, https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf, sha256 8a29e01b3f000b1d1896f8303c015cdd3301538a99ea30e2397ce56da8b2724e): 'il lavoratore non in prova ha diritto alla conservazione del posto per un periodo pari a 12 mesi. In caso di più assenze i periodi di conservazione del posto su indicati si intendono riferiti ad un arco temporale pari a 24 mesi.' Modelled as sickness_rules.comporto_windows; 12 months as 365 days; the 'arco temporale' read as the 24 months before the day."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: pDF page 64 independently OCRed; A2 read AZ by OCR, check original image before any verified data model proposal. No extractable preavviso clause in checked documents. 64; OCR/text did not corroborate full quotation. OCR excerpt: Die titolare, i diritti acquisiti e gli obblighi derivanti dal presente CCNL e dalla contrattazione regionale. Nel caso di licenziamento per cessazione o liquidazione di azienda (escluso il fallimento e la liquidazione forzata) il periodo di preavviso di cui all'art. 56 sarà portato a quattro settimane. Art. 56 - Preavviso di licenziamento e dimissioni Il licenziamento del lavoratore non in prova nel rispetto delle vigenti norme di legge o le sue dimissioni dovranno aver luogo con un preavvis;.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -2143,7 +2148,7 @@
     "effective_until": null,
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "7dbdd6640cab2b8e505f15e58881b9714b45dcab4cc4d96a4de8aca09500f429",
+    "source_hash": "33ff175566b4bb0b1d9a3eba8e33ede96722f5ee512d68063cd471de3e84f0fe",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -115,6 +115,11 @@
       {
         "kind": "info",
         "text": "CREA CONSTANCY: CREA amounts assumed constant throughout 2025-2027 (no source indicates time variation). Values from kitech Jul 2026. CREA is a fixed contractual element (Compenso per Risultato Aziendale Aggiuntivo) set at contract-level; constancy is standard for this type of element."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: the 2025 article adds variable days to dismissal notice when the commencement is not the 15th or end of month; data model cannot express that calendar-date formula.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -6411,7 +6416,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/2025/08/06/tabelle-retributive-ccnl-energia-e-petrolio/",
     "verification_status": "unverified",
-    "source_hash": "c439e51f93b64befcd463f6757fe8647303efcb2875572307afd5b7e7facdc0c",
+    "source_hash": "afefc915efe718383d5acac985440201ba1b05076d34a0e918766b64d518596b",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

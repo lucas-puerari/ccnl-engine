@@ -86,6 +86,11 @@
       {
         "kind": "info",
         "text": "COMPORTO (Art. 21 cc. 1-2, CCNL 11 febbraio 2025 (CNEL K051), PDF p. 49, https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/K051/221685.pdf, sha256 6e317dea1b74d55618e655abc6477c5e006fbf960c2cacb8dc37ad61218ce8e3): 'il lavoratore, non in prova, ha diritto alla conservazione del posto per un periodo di 12 mesi. Si considera prosecuzione del periodo di malattia quella che intervenga non oltre 30 giorni dalla cessazione della malattia precedente'; 'raggiunga il limite di 18 mesi di assenza [...] entro l'arco massimo di 36 mesi consecutivi. Nel computo dei predetti limiti non si tiene conto dei periodi di degenza ospedaliera'. Modelled as max_duration_days 360 and sickness_rules.comporto_windows (540 days within 36 months, hospital stays left out); months of 30 days as the article states. The 32 months of the named serious illnesses and the apprentice and fixed-term limits are not modelled."
+      },
+      {
+        "kind": "missing",
+        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: a separate eight-day notice for old-age pension eligibility overrides service bands; the model has no pension-eligibility condition. The agreement has later renewal material.",
+        "capability": "termination_notice"
       }
     ]
   },
@@ -3537,7 +3542,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216334",
     "verification_status": "unverified",
-    "source_hash": "bd4cc13efcf8e04805ca31ef7cf38a2d2f0636c09bf78c75b859b104764c12c8",
+    "source_hash": "5bd2f6cd46f30f3fabe02b6d28c59e625cfcb9d4925c1683d0d5244e74aedbfa",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
