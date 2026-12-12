@@ -328,8 +328,7 @@ def test_a_rateo_of_unknown_absences_is_provisional() -> None:
     june = _chain(6)
     march = tuple(date(2026, 3, day) for day in range(1, 32))
     windows = tuple(
-        replace(w, unknown_days=march)
-        for w in june.accrual.extra_month_windows
+        replace(w, unknown_days=march) for w in june.accrual.extra_month_windows
     )
     unknown = replace(june, accrual=replace(june.accrual, extra_month_windows=windows))
     decision = _rateo_decision(unknown)
