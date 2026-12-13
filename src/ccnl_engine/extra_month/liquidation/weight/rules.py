@@ -17,11 +17,14 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.extra_month.balance.models import prior_weight
 from ccnl_engine.extra_month.days import absence_days
+from ccnl_engine.extra_month.leave_share import with_leave_share
 
 if TYPE_CHECKING:
     from collections.abc import Callable
     from datetime import date
 
+    from ccnl_engine.employment.fact.inputs import WorkPattern
+    from ccnl_engine.extra_month.leave_share import LeaveShare
     from ccnl_engine.extra_month.models import ExtraMonthAccrual
     from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
     from ccnl_engine.period.requests import PeriodCalculationRequest
@@ -36,6 +39,7 @@ def hours_scale(
     days: frozenset[date],
     prior: tuple[date, Decimal] | None,
     ratio: Decimal,
+    leave: tuple[LeaveShare | None, WorkPattern | None] = (None, None),
 ) -> Decimal:
     """Return the factor that pays the ratei of ``accrual`` at their hours.
 
@@ -46,10 +50,14 @@ def hours_scale(
             window up to it, from the state; ``None`` pays every rateo at
             ``ratio``.
         ratio: The part-time ratio of the run.
+        leave: The compulsory leave the CCNL pays a share of the ratei for,
+            and the work pattern; the prior weight already holds the share
+            of the months up to its day.
 
     Returns:
-        The prior weight plus the ratei after its day at ``ratio``, over the
-        ratei times ``ratio``; ``1`` without a weight, a rateo or hours.
+        The prior weight plus the ratei after its day at ``ratio`` and at
+        the leave share, over the ratei times ``ratio``; ``1`` without a
+        weight, a rateo or hours.
     """
     if prior is None or not accrual.accrued or not ratio:
         return _ONE
@@ -66,14 +74,17 @@ def hours_scale(
         day_units=rule.day_units(
             window, ended_on=accrual.ended_on, non_accruing_days=days | before
         ),
-    ).accrued
-    return (weighted + after * ratio) / (accrual.accrued * ratio)
+        scale=_ONE,
+    )
+    share = with_leave_share(after, days | before, *leave).scale
+    return (weighted + after.accrued * ratio * share) / (accrual.accrued * ratio)
 
 
 def weighted_settlements(
     accruals: tuple[ExtraMonthAccrual, ...],
     request: PeriodCalculationRequest,
     days: Callable[[ExtraMonthKind], frozenset[date]],
+    leave: LeaveShare | None = None,
 ) -> tuple[ExtraMonthAccrual, ...]:
     """Return ``accruals`` each scaled to the hours its ratei matured at.
 
@@ -81,9 +92,11 @@ def weighted_settlements(
         accruals: The ratei the run liquidates.
         request: The run, with the state it opens with and its hours.
         days: The days of each extra month that accrue nothing.
+        leave: The compulsory leave the CCNL pays a share of the ratei for.
 
     Returns:
-        Each accrual with the scale of :func:`hours_scale`.
+        Each accrual with the scale of :func:`hours_scale`; without a weight
+        in the state, at the run's hours and the leave share of the window.
     """
     hours, full = request.weekly_hours, request.full_time_weekly_hours
     ratio = _ONE if hours is None or full is None else hours.value / full.value
@@ -95,17 +108,13 @@ def weighted_settlements(
             return frozenset()
         return pattern.idle_days(window.start, window.end)
 
-    return tuple(
-        replace(
-            accrual,
-            scale=hours_scale(
-                accrual,
-                days(accrual.kind) | idle(accrual),
-                prior_weight(
-                    request.opening_state, accrual.kind, accrual.window.end.year
-                ),
-                ratio,
-            ),
-        )
-        for accrual in accruals
-    )
+    def scaled(accrual: ExtraMonthAccrual) -> ExtraMonthAccrual:
+        state = request.opening_state
+        prior = prior_weight(state, accrual.kind, accrual.window.end.year)
+        if prior is None:
+            return with_leave_share(accrual, days(accrual.kind), leave, pattern)
+        own = days(accrual.kind) | idle(accrual)
+        scale = hours_scale(accrual, own, prior, ratio, (leave, pattern))
+        return replace(accrual, scale=scale)
+
+    return tuple(scaled(accrual) for accrual in accruals)
