@@ -1,0 +1,40 @@
+{
+  "verification": "verified",
+  "axes": [
+    "base_salary"
+  ],
+  "elements": [
+    "fixed_allowances"
+  ],
+  "_description": "CCNL Edilizia Industria ANCE, operaio of level 4, January 2026 regular run, permanent, one ordinary hour worked, against the labour cost table of the Ministry of Labour (DD 40 of 13 May 2026, operai tables of May 2025).",
+  "_notes": [
+    "Page 1 (Agrigento, operai, maggio 2025), section 'A-Elementi retributivi orari', column '4° liv.': Minimo 8,64; Ind. contingenza 3,01; E.D.R. - ex prot.23/7/1993 0,06. Those amounts are national: the May 2025 minima stay in force until the tranche of 1 March 2026, so they are the amounts of a January 2026 hour.",
+    "The table states hourly amounts, the monthly ones over 173 (Allegato A), each to the cent: the case runs one ordinary hour, so the engine prices the same hour the table prints, with no rounding of its own between them.",
+    "Fixed allowances: contingenza 3,01 + EDR 0,06 = 3,07. The Elemento Variabile della Retribuzione and the Indennità di settore ITS of the table are provincial: the engine pays them from the edilizia-industria provincial table of PeriodFacts.work_province, which the case does not state (Agrigento has no bundled table), so they are not compared.",
+    "Not compared: section B (festività, riposi annui, Cassa Edile accrual) and C (INPS 34.28% for 15-50 employees, INAIL national average, Cassa Edile contributions), which are averages of the Ministry's own perimeter of hours worked and not worked."
+  ],
+  "source": {
+    "kind": "official_worked_example",
+    "document": "Ministero del Lavoro, D.D. n. 40 del 13 maggio 2026, costo medio orario per i dipendenti delle imprese edili ed affini, tabelle operai (maggio 2025)",
+    "url": "https://www.lavoro.gov.it/temi-e-priorita-rapporti-di-lavoro-e-relazioni-industriali/focus/tabelle-operai-0",
+    "sha256": "0e6a8b8da4217b9a1fe31f35924428c5c33ddcd726d05135b185b39149afed72",
+    "page": "1",
+    "section": "AGRIGENTO OPERAI MAGGIO 2025, A-Elementi retributivi orari, 4° liv.",
+    "verified_by": "claude-opus-5-5",
+    "verified_at": "2026-12-13",
+    "independence": "The cost table is computed and published by the Ministry of Labour under D.Lgs. 36/2023 art. 41 c. 13 from the CCNL, after hearing the signatories; this engine did not produce it."
+  },
+  "tolerance": "0.00",
+  "inputs": {
+    "ccnl_id": "edilizia-ance",
+    "level_code": "4",
+    "year": 2026,
+    "month": 1,
+    "headcount": 30,
+    "ordinary_hours_worked": "1"
+  },
+  "expected": {
+    "base_salary": "8.64",
+    "fixed_allowances": "3.07"
+  }
+}

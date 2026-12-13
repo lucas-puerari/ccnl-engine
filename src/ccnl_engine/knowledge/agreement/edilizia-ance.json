@@ -2568,7 +2568,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "c581c57cd0ab3b50a4b800c1dafbcb8898515c06515fd1969484a3cf741791c1",
+    "source_hash": "68fc8eb73d9f572c46ed316c1c68d7137a22aa459d66774d18404297da21ff07",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3783,7 +3783,7 @@
   "verification": {
     "confidence": "verified",
     "readiness": "reviewed",
-    "verified_cases": 0,
+    "verified_cases": 2,
     "reviews": [
       {
         "id": "2026-09-18-human",
@@ -5107,6 +5107,30 @@
         "checked": [
           "apprenticeship",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-13-ai-edilizia-ance-ministry-table",
+        "date": "2026-12-13",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The hourly minimo, ex contingenza and EDR of levels 1-4 of the operai against the labour cost table of the Ministry of Labour (DD 40 of 13 May 2026, operai tables of May 2025).",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.lavoro.gov.it/temi-e-priorita-rapporti-di-lavoro-e-relazioni-industriali/focus/tabelle-operai-0",
+            "sha256": "0e6a8b8da4217b9a1fe31f35924428c5c33ddcd726d05135b185b39149afed72"
+          }
+        ],
+        "findings": [
+          "Page 1 (Agrigento, operai, maggio 2025), section A: Minimo 6,17 / 7,22 / 8,02 / 8,64, Ind. contingenza 2,96 / 2,99 / 3,00 / 3,01, E.D.R. 0,06 for levels 1-4. One ordinary hour of a January 2026 run pays the same amounts to the cent at every level; levels 1 and 4 are verified reference cases (edilizia-ance_1_2026_ministry, edilizia-ance_4_2026_ministry).",
+          "The file went back to reviewed on 24 October 2026 (#1134) because its cases were only source_linked. It now has verified cases from an official worked example, and the hand oracles of a year and a termination (edilizia-year, edilizia-june) cover every total. It stays reviewed: entries of its review log dated from 24 October 2026 are same_process, which a production CCNL may not hold.",
+          "Not compared: the provincial ITS and EVR (paid from the edilizia-industria table of PeriodFacts.work_province), and the sections B and C of the table, averages of the Ministry's own perimeter."
+        ],
+        "independence": "separate_session",
+        "checked": [
+          "levels[1..4].base_salary 2025-05-01",
+          "fixed_allowances CONTINGENZA, EDR levels 1-4"
         ]
       }
     ],
