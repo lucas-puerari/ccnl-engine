@@ -609,7 +609,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/cooperative-sociali",
       "ruleset_version": "2026.2",
-      "source_hash": "3b50f827763018448cb606d40263a5614a37ab846d46fdde3dd4e75004b4e8ba",
+      "source_hash": "3eb3c50958535ffbe3ec5190116251a618fc1893eee42b2dc43ac0aad1452a61",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/cooperative-sociali.json.gz"
