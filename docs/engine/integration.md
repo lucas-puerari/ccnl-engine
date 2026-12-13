@@ -70,10 +70,14 @@ payslip is calculated. For a late December payment, close it before January
 of the next competence year. Out-of-order payment with separate competence
 and cash transitions is not supported.
 
-`engine.plan_payments(plan)` returns the payment of each run the plan
-computes, in payment order, with the date the CCNL fixes (Commercio: the
-quattordicesima on 1 July, the tredicesima on 24 December) or the plan
-names. `engine.calculate_next_period(plan, state)` computes the first run
+`engine.plan_payments(plan)` returns the calendar of the plan: every run
+with the date the CCNL fixes (Commercio: the quattordicesima on 1 July, the
+tredicesima on 24 December) or the plan names, in the order the year computes
+them (payment date, then run order on the same day), the runs a state already
+closed included. It checks the plan as the calculation does: payment dates
+out of competence order raise the same `InvalidInputError`.
+`engine.remaining_payments(plan, state)` returns only the runs `state` has
+not closed, empty once the year is done. `engine.calculate_next_period(plan, state)` computes the first run
 `state` has not closed exactly as the whole year computes it; feed its
 `closing_state` back for the run after it. Build a `PeriodInput` by hand
 only for a payslip outside a plan.
