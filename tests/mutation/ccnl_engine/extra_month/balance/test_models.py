@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -20,6 +21,7 @@ from ccnl_engine.extra_month.balance.models import (
     windows_known_from,
 )
 from ccnl_engine.extra_month.balance.rules import with_window_balance
+from ccnl_engine.extra_month.balance.weight.rules import liquidated_weight, net_scale
 from ccnl_engine.extra_month.models import ExtraMonthAccrual
 from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
 from ccnl_engine.extra_month.services import run_schedule
@@ -272,3 +274,28 @@ def test_the_unknown_ratei_weigh_the_hours_of_the_paying_run() -> None:
     )
     # One rateo beyond the window, June, at the run's half time too.
     assert scale == (Decimal("1.5") + (3 + 1) * Decimal("0.5")) / (6 * Decimal("0.5"))
+
+
+def test_the_liquidated_weight_comes_out_with_its_ratei() -> None:
+    """Six ratei weighing 5 at half time, one paid at weight 1: 4 over 5 left."""
+    window = replace(
+        _weights("5", "0"),
+        matured=Decimal(6),
+        liquidated=Decimal(1),
+        liquidated_weighted=Decimal(1),
+    )
+    half = Decimal("0.5")
+
+    assert liquidated_weight(window, half) == Decimal(1)
+    assert net_scale(Decimal(5) / 3, Decimal(6), window, half) == Decimal(4) / (
+        5 * half
+    )
+    unknown = replace(
+        window, weighted=Decimal(0), unweighted=Decimal(6), liquidated_weighted=None
+    )
+    assert liquidated_weight(unknown, half) == half
+    mixed = replace(window, liquidated_weighted=None)
+    assert liquidated_weight(mixed, half) is None
+    assert net_scale(Decimal(2), Decimal(6), mixed, half) == Decimal(2)
+    assert liquidated_weight(replace(window, liquidated=Decimal(0)), half) is None
+    assert net_scale(Decimal(2), Decimal(6), None, half) == Decimal(2)

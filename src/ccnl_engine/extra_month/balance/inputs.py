@@ -128,4 +128,9 @@ class ImportedRatei:
             days_known=False,
             weighted=_ZERO if self.weighted is None else self.weighted,
             unweighted=self.matured if self.weighted is None else _ZERO,
+            liquidated_weighted=(
+                None
+                if self.weighted is None or not self.matured
+                else self.liquidated * self.weighted / self.matured
+            ),
         )

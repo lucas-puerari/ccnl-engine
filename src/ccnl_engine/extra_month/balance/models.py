@@ -19,6 +19,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.collection.validators import items_of_type, tuple_of
 from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.extra_month.balance.weight.rules import net_scale
 from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.validators import require_date
@@ -66,6 +67,11 @@ class ExtraMonthWindow:
             such a leave pays each rateo at its own hours and share;
             ``None`` when not recorded (a state of an earlier schema): the
             ratei are then paid at the hours of the run.
+        liquidated_weighted: The weight of the ``liquidated`` ratei (each
+            times the ratio it matured at), so that the ratei left keep the
+            weight left; ``None`` when not recorded: a liquidated rateo of
+            unknown weight is valued at the hours of the paying run, any
+            other at the average weight of the window.
         unweighted: The ratei of ``matured`` whose weight is not known,
             imported without it (``ImportedRatei.weighted`` ``None``): they
             are paid at the hours of the run that pays the extra month,
@@ -86,6 +92,7 @@ class ExtraMonthWindow:
     days_known: bool = True
     weighted: Decimal | None = None
     unweighted: Decimal = _ZERO
+    liquidated_weighted: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         path = "ExtraMonthWindow"
@@ -276,5 +283,6 @@ def window_scale(
         if w.weighted is None or not accrued or not ratio:
             break
         beyond = max(accrued - w.matured, Decimal(0))
-        return (w.weighted + (w.unweighted + beyond) * ratio) / (accrued * ratio)
+        scale = (w.weighted + (w.unweighted + beyond) * ratio) / (accrued * ratio)
+        return net_scale(scale, accrued, w, ratio)
     return Decimal(1)

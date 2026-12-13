@@ -36,7 +36,10 @@ from ccnl_engine.extra_month.leave_share import (
     leave_share,
     maternity_share,
 )
-from ccnl_engine.extra_month.liquidation.weight.rules import weighted_settlements
+from ccnl_engine.extra_month.liquidation.weight.rules import (
+    run_ratio,
+    weighted_settlements,
+)
 from ccnl_engine.extra_month.parental.services import kind_non_accruing
 from ccnl_engine.extra_month.qualification.services import (
     non_accruing_days,
@@ -125,7 +128,7 @@ def run_settlements(
     state = request.opening_state
     windows = state.accrual.extra_month_windows
     return tuple(
-        with_weighted_balance(accrual, windows, state)
+        with_weighted_balance(accrual, windows, state, run_ratio(request))
         for accrual in accruals
         if accrual.kind not in paid
     )

@@ -101,8 +101,7 @@ def weighted_settlements(
         Each accrual with the scale of :func:`hours_scale`; without a weight
         in the state, at the run's hours and the leave share of the window.
     """
-    hours, full = request.weekly_hours, request.full_time_weekly_hours
-    ratio = _ONE if hours is None or full is None else hours.value / full.value
+    ratio = run_ratio(request)
     pattern = request.work_pattern
 
     def idle(accrual: ExtraMonthAccrual) -> frozenset[date]:
@@ -121,3 +120,13 @@ def weighted_settlements(
         return replace(accrual, scale=scale)
 
     return tuple(scaled(accrual) for accrual in accruals)
+
+
+def run_ratio(request: PeriodCalculationRequest) -> Decimal:
+    """Return the part-time ratio of the run.
+
+    Returns:
+        Weekly over full-time hours; ``1`` when either is not stated.
+    """
+    hours, full = request.weekly_hours, request.full_time_weekly_hours
+    return _ONE if hours is None or full is None else hours.value / full.value
