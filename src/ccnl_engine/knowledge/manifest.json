@@ -1768,7 +1768,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva",
       "ruleset_version": "2026.2",
-      "source_hash": "3077d8d0cc15385ff76e677f42f12ff30a8cfd8993ff807a83a7c56ea162ab66",
+      "source_hash": "67a1cd3d241d5d482e0ca35eb278ed9b29cdbc40109fe5fcce9b030cf5ea9e73",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json.gz"
@@ -1785,7 +1785,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pubblici-esercizi-fipe-angem",
       "ruleset_version": "2026.2",
-      "source_hash": "9c7e979630721b487e9819d45988d32e0d861c113c45cc3a9aebe7afcc89cd84",
+      "source_hash": "95bd4e54e05533d58bebb0854d0eff481c26ff680bc829005e6c21b963f6ef5d",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/pubblici-esercizi-fipe-angem.json.gz"
