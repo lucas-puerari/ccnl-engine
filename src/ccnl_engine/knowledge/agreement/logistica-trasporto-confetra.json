@@ -3041,7 +3041,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "ac5f7d61bc5aabf2e39ac346258114d3235699ab2fe18fa0d69210275ef21dc8",
+    "source_hash": "87222994cac80f4948333fe373232e25768e310b0d51b43a683a41fd8968b0e3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4351,7 +4351,7 @@
     "confidence": "verified",
     "readiness": "reviewed",
     "owner": "maintainer",
-    "verified_cases": 0,
+    "verified_cases": 2,
     "reviews": [
       {
         "id": "2026-09-18-human",
@@ -5102,6 +5102,28 @@
           "levels[6J].transition_apprentice_months",
           "apprenticeship[standard].destination_levels",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-13-ai-logistica-ministry-table",
+        "date": "2026-12-13",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The conglobated minimi and fixed allowances of the impiegati non viaggianti, January 2026, against the labour cost table of the Ministry of Labour (DD 135 of 19 December 2025).",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.lavoro.gov.it/temi-e-priorita-rapporti-di-lavoro-e-relazioni-industriali/focus/decreto-direttoriale-135-del-19",
+            "sha256": "91858281e9567597b56506c663222e985f2387b607e7e257e5cf23dc60b3b9b5"
+          }
+        ],
+        "findings": [
+          "PDF p. 9, January 2026: (Retribuzione base + EPA) / 12 equals the bundle's base_salary at levels 5 (1,761.64), 4 (1,850.23), 3S (2,000.37) and Q (2,574.98); EDR / 12 and the Q indennità di funzione / 12 equal its fixed allowances. Levels 3S and Q are verified reference cases."
+        ],
+        "independence": "separate_session",
+        "checked": [
+          "levels[5,4,3S,Q].base_salary 2026-01-01",
+          "levels[3S,Q].fixed_allowances 2026-01-01"
         ]
       }
     ],

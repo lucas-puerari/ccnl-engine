@@ -4763,6 +4763,274 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "IND_PROF_MEDICO",
+          "description": "Indennità professionale, medico (art. 78)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "258.23",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "legacoopsociali-ccnl-2025",
+                      "title": "CCNL Cooperative sociali, testo completo 2025 (Legacoopsociali)",
+                      "kind": "associazione",
+                      "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                      "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+                    },
+                    "page": "109-110",
+                    "section": "Art. 78 - Indennità professionali",
+                    "quote": "Al personale inquadrato nei seguenti profili professionali saranno corrisposte le seguenti indennità mensili lorde: - infermiera/e generica/o € 61,97 - infermiera/e € 154,94 - fisioterapista, psicomotricista, terapista occupazionale, logopedista € 154,94 - medico € 258,23 - direttrice e direttore aziendale € 232,41"
+                  },
+                  "transformation": "EUR 258.23 a month with the role 'medico' on level E2, the level of the profile in art. 47 (p. 79-80); in the extra months and the TFR (art. 79, the ministerial cost tables of p. 188 count it). Attested by the CCNL 2023-2025: the series starts with the pay table of the ruleset.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-08T09:00:00Z",
+                    "effective_from": "2024-02-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-11-08T09:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-11-08-ai-coop-sociali-allowances"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "medico",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "legacoopsociali-ccnl-2025",
+                "title": "CCNL Cooperative sociali, testo completo 2025 (Legacoopsociali)",
+                "kind": "associazione",
+                "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+              },
+              "page": "109-110",
+              "section": "Art. 78 - Indennità professionali",
+              "quote": "Al personale inquadrato nei seguenti profili professionali saranno corrisposte le seguenti indennità mensili lorde: - infermiera/e generica/o € 61,97 - infermiera/e € 154,94 - fisioterapista, psicomotricista, terapista occupazionale, logopedista € 154,94 - medico € 258,23 - direttrice e direttore aziendale € 232,41"
+            },
+            "transformation": "EUR 258.23 a month with the role 'medico' on level E2, the level of the profile in art. 47 (p. 79-80); in the extra months and the TFR (art. 79, the ministerial cost tables of p. 188 count it). Attested by the CCNL 2023-2025: the series starts with the pay table of the ruleset.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-08T09:00:00Z",
+              "effective_from": "2024-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-08T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-08-ai-coop-sociali-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "IND_REPERIBILITA_STRUTTURA",
+          "description": "Reperibilità in struttura, fixed monthly part (art. 57)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "77.47",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "legacoopsociali-ccnl-2025",
+                      "title": "CCNL Cooperative sociali, testo completo 2025 (Legacoopsociali)",
+                      "kind": "associazione",
+                      "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                      "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+                    },
+                    "page": "93-94",
+                    "section": "Art. 57 - Reperibilità",
+                    "quote": "Nei casi di servizi residenziali continuativi alle lavoratrici e ai lavoratori cui è richiesta la reperibilità con vincolo di permanenza nella struttura secondo un’apposita programmazione, oltre alla normale retribuzione, verrà riconosciuta un’indennità fissa mensile lorda di € 77,47."
+                  },
+                  "transformation": "EUR 77.47 a month with the role 'reperibilita_struttura' (residential services, reperibilità with the duty to stay in the structure). Not modelled: the 20 EUR for each night of 7 hours of reperibilità, which needs the nights.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-08T09:00:00Z",
+                    "effective_from": "2024-02-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-11-08T09:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-11-08-ai-coop-sociali-allowances"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "reperibilita_struttura",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "legacoopsociali-ccnl-2025",
+                "title": "CCNL Cooperative sociali, testo completo 2025 (Legacoopsociali)",
+                "kind": "associazione",
+                "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+              },
+              "page": "93-94",
+              "section": "Art. 57 - Reperibilità",
+              "quote": "Nei casi di servizi residenziali continuativi alle lavoratrici e ai lavoratori cui è richiesta la reperibilità con vincolo di permanenza nella struttura secondo un’apposita programmazione, oltre alla normale retribuzione, verrà riconosciuta un’indennità fissa mensile lorda di € 77,47."
+            },
+            "transformation": "EUR 77.47 a month with the role 'reperibilita_struttura' (residential services, reperibilità with the duty to stay in the structure). Not modelled: the 20 EUR for each night of 7 hours of reperibilità, which needs the nights.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-08T09:00:00Z",
+              "effective_from": "2024-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-08T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-08-ai-coop-sociali-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "IND_CASSA",
+          "description": "Indennità di maneggio denaro (art. 81)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "30.99",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "legacoopsociali-ccnl-2025",
+                      "title": "CCNL Cooperative sociali, testo completo 2025 (Legacoopsociali)",
+                      "kind": "associazione",
+                      "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                      "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+                    },
+                    "page": "111",
+                    "section": "Art. 81 - Indennità di cassa",
+                    "quote": "Alla lavoratrice e al lavoratore che effettua normalmente maneggio di denaro con onere per errori (ovvero con responsabilità finanziaria in caso di ammanchi) deve essere corrisposta un’indennità mensile lorda di € 30,99."
+                  },
+                  "transformation": "EUR 30.99 a month with the role 'maneggio_denaro' (handling money with the burden of the errors).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-08T09:00:00Z",
+                    "effective_from": "2024-02-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-11-08T09:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-11-08-gpt-coop-sociali-allowances"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "legacoopsociali-ccnl-2025",
+                "title": "CCNL Cooperative sociali, testo completo 2025 (Legacoopsociali)",
+                "kind": "associazione",
+                "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+              },
+              "page": "111",
+              "section": "Art. 81 - Indennità di cassa",
+              "quote": "Alla lavoratrice e al lavoratore che effettua normalmente maneggio di denaro con onere per errori (ovvero con responsabilità finanziaria in caso di ammanchi) deve essere corrisposta un’indennità mensile lorda di € 30,99."
+            },
+            "transformation": "EUR 30.99 a month with the role 'maneggio_denaro' (handling money with the burden of the errors).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-08T09:00:00Z",
+              "effective_from": "2024-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-08T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-08-gpt-coop-sociali-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "IND_AFFIANCAMENTO",
+          "description": "Indennità di funzione per l'affiancamento all'inserimento lavorativo (art. 78)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "50.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "legacoopsociali-ccnl-2025",
+                      "title": "CCNL Cooperative sociali, testo completo 2025 (Legacoopsociali)",
+                      "kind": "associazione",
+                      "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                      "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+                    },
+                    "page": "110",
+                    "section": "Art. 78 - Indennità di funzione per l'affiancamento",
+                    "quote": "La cooperativa riconoscerà al lavoratore che svolge tale funzione, limitatamente al tempo concordato e riferito ai progetti individuali dei colleghi svantaggiati, una indennità mensile pari a 50,00 €."
+                  },
+                  "transformation": "EUR 50 a month with the role 'affiancamento_inserimento', for the months of the function the cooperative assigns (the caller states the role only in those months).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-08T09:00:00Z",
+                    "effective_from": "2024-02-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-11-08T09:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-11-08-gpt-coop-sociali-allowances"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "affiancamento_inserimento",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "legacoopsociali-ccnl-2025",
+                "title": "CCNL Cooperative sociali, testo completo 2025 (Legacoopsociali)",
+                "kind": "associazione",
+                "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+              },
+              "page": "110",
+              "section": "Art. 78 - Indennità di funzione per l'affiancamento",
+              "quote": "La cooperativa riconoscerà al lavoratore che svolge tale funzione, limitatamente al tempo concordato e riferito ai progetti individuali dei colleghi svantaggiati, una indennità mensile pari a 50,00 €."
+            },
+            "transformation": "EUR 50 a month with the role 'affiancamento_inserimento', for the months of the function the cooperative assigns (the caller states the role only in those months).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-08T09:00:00Z",
+              "effective_from": "2024-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-08T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-08-gpt-coop-sociali-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
         }
       ],
       "category": "quadro",
@@ -5331,6 +5599,274 @@
               "verified_at": "2026-10-13T07:21:20Z",
               "verification_status": "verified",
               "review_id": "2026-10-13-ai-production"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "IND_PROF_MEDICO",
+          "description": "Indennità professionale, medico (5 anni nel settore cooperativo) (art. 78)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "258.23",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "legacoopsociali-ccnl-2025",
+                      "title": "CCNL Cooperative sociali, testo completo 2025 (Legacoopsociali)",
+                      "kind": "associazione",
+                      "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                      "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+                    },
+                    "page": "109-110",
+                    "section": "Art. 78 - Indennità professionali",
+                    "quote": "Al personale inquadrato nei seguenti profili professionali saranno corrisposte le seguenti indennità mensili lorde: - infermiera/e generica/o € 61,97 - infermiera/e € 154,94 - fisioterapista, psicomotricista, terapista occupazionale, logopedista € 154,94 - medico € 258,23 - direttrice e direttore aziendale € 232,41"
+                  },
+                  "transformation": "EUR 258.23 a month with the role 'medico' on level F1, the level of the profile in art. 47 (p. 79-80); in the extra months and the TFR (art. 79, the ministerial cost tables of p. 188 count it). Attested by the CCNL 2023-2025: the series starts with the pay table of the ruleset.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-08T09:00:00Z",
+                    "effective_from": "2024-02-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-11-08T09:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-11-08-ai-coop-sociali-allowances"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "medico",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "legacoopsociali-ccnl-2025",
+                "title": "CCNL Cooperative sociali, testo completo 2025 (Legacoopsociali)",
+                "kind": "associazione",
+                "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+              },
+              "page": "109-110",
+              "section": "Art. 78 - Indennità professionali",
+              "quote": "Al personale inquadrato nei seguenti profili professionali saranno corrisposte le seguenti indennità mensili lorde: - infermiera/e generica/o € 61,97 - infermiera/e € 154,94 - fisioterapista, psicomotricista, terapista occupazionale, logopedista € 154,94 - medico € 258,23 - direttrice e direttore aziendale € 232,41"
+            },
+            "transformation": "EUR 258.23 a month with the role 'medico' on level F1, the level of the profile in art. 47 (p. 79-80); in the extra months and the TFR (art. 79, the ministerial cost tables of p. 188 count it). Attested by the CCNL 2023-2025: the series starts with the pay table of the ruleset.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-08T09:00:00Z",
+              "effective_from": "2024-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-08T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-08-ai-coop-sociali-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "IND_REPERIBILITA_STRUTTURA",
+          "description": "Reperibilità in struttura, fixed monthly part (art. 57)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "77.47",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "legacoopsociali-ccnl-2025",
+                      "title": "CCNL Cooperative sociali, testo completo 2025 (Legacoopsociali)",
+                      "kind": "associazione",
+                      "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                      "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+                    },
+                    "page": "93-94",
+                    "section": "Art. 57 - Reperibilità",
+                    "quote": "Nei casi di servizi residenziali continuativi alle lavoratrici e ai lavoratori cui è richiesta la reperibilità con vincolo di permanenza nella struttura secondo un’apposita programmazione, oltre alla normale retribuzione, verrà riconosciuta un’indennità fissa mensile lorda di € 77,47."
+                  },
+                  "transformation": "EUR 77.47 a month with the role 'reperibilita_struttura' (residential services, reperibilità with the duty to stay in the structure). Not modelled: the 20 EUR for each night of 7 hours of reperibilità, which needs the nights.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-08T09:00:00Z",
+                    "effective_from": "2024-02-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-11-08T09:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-11-08-ai-coop-sociali-allowances"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "reperibilita_struttura",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "legacoopsociali-ccnl-2025",
+                "title": "CCNL Cooperative sociali, testo completo 2025 (Legacoopsociali)",
+                "kind": "associazione",
+                "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+              },
+              "page": "93-94",
+              "section": "Art. 57 - Reperibilità",
+              "quote": "Nei casi di servizi residenziali continuativi alle lavoratrici e ai lavoratori cui è richiesta la reperibilità con vincolo di permanenza nella struttura secondo un’apposita programmazione, oltre alla normale retribuzione, verrà riconosciuta un’indennità fissa mensile lorda di € 77,47."
+            },
+            "transformation": "EUR 77.47 a month with the role 'reperibilita_struttura' (residential services, reperibilità with the duty to stay in the structure). Not modelled: the 20 EUR for each night of 7 hours of reperibilità, which needs the nights.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-08T09:00:00Z",
+              "effective_from": "2024-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-08T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-08-ai-coop-sociali-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "IND_CASSA",
+          "description": "Indennità di maneggio denaro (art. 81)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "30.99",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "legacoopsociali-ccnl-2025",
+                      "title": "CCNL Cooperative sociali, testo completo 2025 (Legacoopsociali)",
+                      "kind": "associazione",
+                      "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                      "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+                    },
+                    "page": "111",
+                    "section": "Art. 81 - Indennità di cassa",
+                    "quote": "Alla lavoratrice e al lavoratore che effettua normalmente maneggio di denaro con onere per errori (ovvero con responsabilità finanziaria in caso di ammanchi) deve essere corrisposta un’indennità mensile lorda di € 30,99."
+                  },
+                  "transformation": "EUR 30.99 a month with the role 'maneggio_denaro' (handling money with the burden of the errors).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-08T09:00:00Z",
+                    "effective_from": "2024-02-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-11-08T09:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-11-08-gpt-coop-sociali-allowances"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "legacoopsociali-ccnl-2025",
+                "title": "CCNL Cooperative sociali, testo completo 2025 (Legacoopsociali)",
+                "kind": "associazione",
+                "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+              },
+              "page": "111",
+              "section": "Art. 81 - Indennità di cassa",
+              "quote": "Alla lavoratrice e al lavoratore che effettua normalmente maneggio di denaro con onere per errori (ovvero con responsabilità finanziaria in caso di ammanchi) deve essere corrisposta un’indennità mensile lorda di € 30,99."
+            },
+            "transformation": "EUR 30.99 a month with the role 'maneggio_denaro' (handling money with the burden of the errors).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-08T09:00:00Z",
+              "effective_from": "2024-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-08T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-08-gpt-coop-sociali-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "IND_AFFIANCAMENTO",
+          "description": "Indennità di funzione per l'affiancamento all'inserimento lavorativo (art. 78)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "50.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "legacoopsociali-ccnl-2025",
+                      "title": "CCNL Cooperative sociali, testo completo 2025 (Legacoopsociali)",
+                      "kind": "associazione",
+                      "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                      "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+                    },
+                    "page": "110",
+                    "section": "Art. 78 - Indennità di funzione per l'affiancamento",
+                    "quote": "La cooperativa riconoscerà al lavoratore che svolge tale funzione, limitatamente al tempo concordato e riferito ai progetti individuali dei colleghi svantaggiati, una indennità mensile pari a 50,00 €."
+                  },
+                  "transformation": "EUR 50 a month with the role 'affiancamento_inserimento', for the months of the function the cooperative assigns (the caller states the role only in those months).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-08T09:00:00Z",
+                    "effective_from": "2024-02-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-11-08T09:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-11-08-gpt-coop-sociali-allowances"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "affiancamento_inserimento",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "legacoopsociali-ccnl-2025",
+                "title": "CCNL Cooperative sociali, testo completo 2025 (Legacoopsociali)",
+                "kind": "associazione",
+                "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+              },
+              "page": "110",
+              "section": "Art. 78 - Indennità di funzione per l'affiancamento",
+              "quote": "La cooperativa riconoscerà al lavoratore che svolge tale funzione, limitatamente al tempo concordato e riferito ai progetti individuali dei colleghi svantaggiati, una indennità mensile pari a 50,00 €."
+            },
+            "transformation": "EUR 50 a month with the role 'affiancamento_inserimento', for the months of the function the cooperative assigns (the caller states the role only in those months).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-08T09:00:00Z",
+              "effective_from": "2024-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-08T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-08-gpt-coop-sociali-allowances"
             }
           },
           "apprenticeship_pct_relevant": false
@@ -5905,6 +6441,274 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "IND_PROF_DIRETTORE",
+          "description": "Indennità professionale, direttrice e direttore aziendale (art. 78)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "232.41",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "legacoopsociali-ccnl-2025",
+                      "title": "CCNL Cooperative sociali, testo completo 2025 (Legacoopsociali)",
+                      "kind": "associazione",
+                      "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                      "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+                    },
+                    "page": "109-110",
+                    "section": "Art. 78 - Indennità professionali",
+                    "quote": "Al personale inquadrato nei seguenti profili professionali saranno corrisposte le seguenti indennità mensili lorde: - infermiera/e generica/o € 61,97 - infermiera/e € 154,94 - fisioterapista, psicomotricista, terapista occupazionale, logopedista € 154,94 - medico € 258,23 - direttrice e direttore aziendale € 232,41"
+                  },
+                  "transformation": "EUR 232.41 a month with the role 'direttore' on level F2, the level of the profile in art. 47 (p. 79-80); in the extra months and the TFR (art. 79, the ministerial cost tables of p. 188 count it). Attested by the CCNL 2023-2025: the series starts with the pay table of the ruleset.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-08T09:00:00Z",
+                    "effective_from": "2024-02-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-11-08T09:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-11-08-ai-coop-sociali-allowances"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "direttore",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "legacoopsociali-ccnl-2025",
+                "title": "CCNL Cooperative sociali, testo completo 2025 (Legacoopsociali)",
+                "kind": "associazione",
+                "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+              },
+              "page": "109-110",
+              "section": "Art. 78 - Indennità professionali",
+              "quote": "Al personale inquadrato nei seguenti profili professionali saranno corrisposte le seguenti indennità mensili lorde: - infermiera/e generica/o € 61,97 - infermiera/e € 154,94 - fisioterapista, psicomotricista, terapista occupazionale, logopedista € 154,94 - medico € 258,23 - direttrice e direttore aziendale € 232,41"
+            },
+            "transformation": "EUR 232.41 a month with the role 'direttore' on level F2, the level of the profile in art. 47 (p. 79-80); in the extra months and the TFR (art. 79, the ministerial cost tables of p. 188 count it). Attested by the CCNL 2023-2025: the series starts with the pay table of the ruleset.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-08T09:00:00Z",
+              "effective_from": "2024-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-08T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-08-ai-coop-sociali-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "IND_REPERIBILITA_STRUTTURA",
+          "description": "Reperibilità in struttura, fixed monthly part (art. 57)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "77.47",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "legacoopsociali-ccnl-2025",
+                      "title": "CCNL Cooperative sociali, testo completo 2025 (Legacoopsociali)",
+                      "kind": "associazione",
+                      "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                      "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+                    },
+                    "page": "93-94",
+                    "section": "Art. 57 - Reperibilità",
+                    "quote": "Nei casi di servizi residenziali continuativi alle lavoratrici e ai lavoratori cui è richiesta la reperibilità con vincolo di permanenza nella struttura secondo un’apposita programmazione, oltre alla normale retribuzione, verrà riconosciuta un’indennità fissa mensile lorda di € 77,47."
+                  },
+                  "transformation": "EUR 77.47 a month with the role 'reperibilita_struttura' (residential services, reperibilità with the duty to stay in the structure). Not modelled: the 20 EUR for each night of 7 hours of reperibilità, which needs the nights.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-08T09:00:00Z",
+                    "effective_from": "2024-02-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-11-08T09:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-11-08-ai-coop-sociali-allowances"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "reperibilita_struttura",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "legacoopsociali-ccnl-2025",
+                "title": "CCNL Cooperative sociali, testo completo 2025 (Legacoopsociali)",
+                "kind": "associazione",
+                "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+              },
+              "page": "93-94",
+              "section": "Art. 57 - Reperibilità",
+              "quote": "Nei casi di servizi residenziali continuativi alle lavoratrici e ai lavoratori cui è richiesta la reperibilità con vincolo di permanenza nella struttura secondo un’apposita programmazione, oltre alla normale retribuzione, verrà riconosciuta un’indennità fissa mensile lorda di € 77,47."
+            },
+            "transformation": "EUR 77.47 a month with the role 'reperibilita_struttura' (residential services, reperibilità with the duty to stay in the structure). Not modelled: the 20 EUR for each night of 7 hours of reperibilità, which needs the nights.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-08T09:00:00Z",
+              "effective_from": "2024-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-08T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-08-ai-coop-sociali-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "IND_CASSA",
+          "description": "Indennità di maneggio denaro (art. 81)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "30.99",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "legacoopsociali-ccnl-2025",
+                      "title": "CCNL Cooperative sociali, testo completo 2025 (Legacoopsociali)",
+                      "kind": "associazione",
+                      "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                      "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+                    },
+                    "page": "111",
+                    "section": "Art. 81 - Indennità di cassa",
+                    "quote": "Alla lavoratrice e al lavoratore che effettua normalmente maneggio di denaro con onere per errori (ovvero con responsabilità finanziaria in caso di ammanchi) deve essere corrisposta un’indennità mensile lorda di € 30,99."
+                  },
+                  "transformation": "EUR 30.99 a month with the role 'maneggio_denaro' (handling money with the burden of the errors).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-08T09:00:00Z",
+                    "effective_from": "2024-02-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-11-08T09:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-11-08-gpt-coop-sociali-allowances"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "legacoopsociali-ccnl-2025",
+                "title": "CCNL Cooperative sociali, testo completo 2025 (Legacoopsociali)",
+                "kind": "associazione",
+                "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+              },
+              "page": "111",
+              "section": "Art. 81 - Indennità di cassa",
+              "quote": "Alla lavoratrice e al lavoratore che effettua normalmente maneggio di denaro con onere per errori (ovvero con responsabilità finanziaria in caso di ammanchi) deve essere corrisposta un’indennità mensile lorda di € 30,99."
+            },
+            "transformation": "EUR 30.99 a month with the role 'maneggio_denaro' (handling money with the burden of the errors).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-08T09:00:00Z",
+              "effective_from": "2024-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-08T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-08-gpt-coop-sociali-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "IND_AFFIANCAMENTO",
+          "description": "Indennità di funzione per l'affiancamento all'inserimento lavorativo (art. 78)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "50.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "legacoopsociali-ccnl-2025",
+                      "title": "CCNL Cooperative sociali, testo completo 2025 (Legacoopsociali)",
+                      "kind": "associazione",
+                      "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                      "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+                    },
+                    "page": "110",
+                    "section": "Art. 78 - Indennità di funzione per l'affiancamento",
+                    "quote": "La cooperativa riconoscerà al lavoratore che svolge tale funzione, limitatamente al tempo concordato e riferito ai progetti individuali dei colleghi svantaggiati, una indennità mensile pari a 50,00 €."
+                  },
+                  "transformation": "EUR 50 a month with the role 'affiancamento_inserimento', for the months of the function the cooperative assigns (the caller states the role only in those months).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-11-08T09:00:00Z",
+                    "effective_from": "2024-02-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-11-08T09:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-11-08-gpt-coop-sociali-allowances"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "affiancamento_inserimento",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "legacoopsociali-ccnl-2025",
+                "title": "CCNL Cooperative sociali, testo completo 2025 (Legacoopsociali)",
+                "kind": "associazione",
+                "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+                "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+              },
+              "page": "110",
+              "section": "Art. 78 - Indennità di funzione per l'affiancamento",
+              "quote": "La cooperativa riconoscerà al lavoratore che svolge tale funzione, limitatamente al tempo concordato e riferito ai progetti individuali dei colleghi svantaggiati, una indennità mensile pari a 50,00 €."
+            },
+            "transformation": "EUR 50 a month with the role 'affiancamento_inserimento', for the months of the function the cooperative assigns (the caller states the role only in those months).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-08T09:00:00Z",
+              "effective_from": "2024-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-08T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-08-gpt-coop-sociali-allowances"
+            }
+          },
+          "apprenticeship_pct_relevant": false
         }
       ],
       "category": "quadro",
@@ -6157,7 +6961,7 @@
     "effective_until": null,
     "source": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
     "verification_status": "unverified",
-    "source_hash": "3eb3c50958535ffbe3ec5190116251a618fc1893eee42b2dc43ac0aad1452a61",
+    "source_hash": "5b3dbee1539aa8f8184e7a6efba6645d61ff6f45156a350c5126f52ba4b92d7f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7782,6 +8586,27 @@
         "independence": "separate_session",
         "checked": [
           "levels[A1,C1,D2].base_salary 2026-01-01"
+        ]
+      },
+      {
+        "id": "2026-12-13-gpt-cooperative-sociali-quadri-allowances",
+        "date": "2026-12-13",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Fixed allowances of the quadro levels E2Q, F1Q and F2Q against Artt. 47, 57, 78 and 81 of the CCNL Cooperative sociali, testo completo 2025, read by a separate model.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+          }
+        ],
+        "findings": [
+          "Art. 47 (p. 86): the pay of a quadro is that of its category and position 'oltre che' the indennità di funzione, so the role allowances of E2, F1 and F2 apply to E2Q, F1Q and F2Q too: the professional indemnity of the medico (Art. 78, p. 109, E2 and F1) and of the direttore (F2), the reperibilità in struttura (Art. 57, p. 93), the cassa (Art. 81, p. 111) and the affiancamento (Art. 78, pp. 109-110). The quadro levels held the function allowance only; they now hold the same role-gated allowances as their base level, paid only for a stated role."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "levels[E2Q,F1Q,F2Q].fixed_allowances"
         ]
       }
     ],
