@@ -400,18 +400,80 @@ def _owner_errors(tier: str, verification: Json) -> Iterator[str]:
 REVIEW_RECORD_SINCE: Final = date(2026, 10, 24)
 
 
+#: Independence of an entry that can clear a ``same_process`` one.
+RECHECK_INDEPENDENCE: Final = frozenset({"separate_model", "human"})
+
+
+def _ids(value: object) -> frozenset[str]:
+    """Return the items of a JSON list as strings.
+
+    Returns:
+        The strings, empty when ``value`` is not a list.
+    """
+    return frozenset(map(str, value)) if isinstance(value, list) else frozenset()
+
+
+def _recheck_error(review: Json, earlier: Json | None, target: str) -> str | None:
+    """Return why ``review`` does not clear the entry ``target``.
+
+    Returns:
+        The reason, or ``None`` when the recheck clears it.
+    """
+    entry = f"review {review.get('id')}"
+    day = _date(review.get("date"))
+    then = None if earlier is None else _date(earlier.get("date"))
+    if earlier is None or day is None or then is None or then > day:
+        return f"{entry}: rechecks {target}, no earlier entry"
+    if not _ids(earlier.get("checked")) <= _ids(review.get("checked")):
+        return f"{entry}: rechecks {target} without all its checked"
+    return None
+
+
+def _rechecked(reviews: list[Json]) -> tuple[frozenset[str], list[str]]:
+    """Return the entries a later independent entry rechecked, and the errors.
+
+    An entry lists in ``rechecks`` the ids of earlier entries whose values
+    it compared with the sources again.  It clears one only when it is a
+    ``separate_model`` or ``human`` review, dated on or after it, and its
+    ``checked`` holds every value the earlier entry checked.
+
+    Returns:
+        The ids cleared, and one reason per recheck that clears nothing.
+    """
+    by_id = {str(r.get("id")): r for r in reviews}
+    cleared: set[str] = set()
+    errors: list[str] = []
+    for review in reviews:
+        targets = sorted(_ids(review.get("rechecks")))
+        if targets and review.get("independence") not in RECHECK_INDEPENDENCE:
+            entry = f"review {review.get('id')}"
+            errors.append(f"{entry}: rechecks need a separate_model or human review")
+            continue
+        for target in targets:
+            error = _recheck_error(review, by_id.get(target), target)
+            if error is None:
+                cleared.add(target)
+            else:
+                errors.append(error)
+    return frozenset(cleared), errors
+
+
 def _review_errors(tier: str, verification: Json) -> Iterator[str]:
     """Yield what a review entry of a cleared CCNL fails to record.
 
     From :data:`REVIEW_RECORD_SINCE`, an entry records the sources it read,
     the fields or values it checked and its ``independence``; for a
-    ``production`` CCNL it must not be the run that extracted the values.
+    ``production`` CCNL it must not be the run that extracted the values,
+    unless a later independent entry rechecked it (:func:`_rechecked`).
 
     Yields:
         One reason per incomplete entry.
     """
-    reviews = verification.get("reviews")
-    for review in map(_as_dict, reviews if isinstance(reviews, list) else []):
+    raw = verification.get("reviews")
+    reviews = list(map(_as_dict, raw if isinstance(raw, list) else []))
+    cleared, errors = _rechecked(reviews)
+    yield from errors
+    for review in reviews:
         day = _date(review.get("date"))
         if day is None or day < REVIEW_RECORD_SINCE:
             continue
@@ -419,7 +481,11 @@ def _review_errors(tier: str, verification: Json) -> Iterator[str]:
         for key in ("sources", "checked", "independence"):
             if not review.get(key):
                 yield f"{entry} without {key}"
-        if tier == "production" and review.get("independence") == "same_process":
+        if (
+            tier == "production"
+            and review.get("independence") == "same_process"
+            and str(review.get("id")) not in cleared
+        ):
             yield f"{entry}: production reviewed by the process that extracted it"
 
 

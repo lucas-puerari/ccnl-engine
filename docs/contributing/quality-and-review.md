@@ -328,6 +328,7 @@ fields:
 | `scope` | What the review checked: the whole file, or which rules |
 | `independence` | `same_process` (the run that extracted the values), `separate_session`, `separate_model` or `human` |
 | `checked` | The fields or values compared with the sources, e.g. `levels[C3].base_salary 2026-06-01` |
+| `rechecks` | Ids of earlier entries whose checked values this one compared with the sources again (optional) |
 | `outcome` | `confirmed`, `corrected`, `flagged` (values left to re-check) or `demoted` |
 | `sources` | URL and sha256 of each document the review read |
 | `findings` | The differences the review found, or notes on its scope |
@@ -389,7 +390,10 @@ So that the log says how far each review stands from the extraction, every
 entry of a `reviewed` or `production` CCNL dated from 24 October 2026 must
 record its `sources`, the fields or values it `checked` and its
 `independence`; for a `production` CCNL the independence cannot be
-`same_process`. Older entries predate the fields and do not state them:
+`same_process`, unless a later entry rechecked it: a `separate_model` or
+`human` review, dated on or after it, that names it in `rechecks` and
+lists in its `checked` every value the earlier entry checked. The log
+keeps both entries. Older entries predate the fields and do not state them:
 read their `scope` and `findings` instead.
 
 ## Enforcement
