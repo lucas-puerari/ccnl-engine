@@ -1,0 +1,118 @@
+"""The weight of the ratei of a window, month by month."""
+
+from __future__ import annotations
+
+from datetime import date, timedelta
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine.employment.period.inputs import EmploymentPeriod
+from ccnl_engine.extra_month.models import ExtraMonthAccrual
+from ccnl_engine.extra_month.schedule.models import ExtraMonthKind, ExtraMonthSchedule
+from ccnl_engine.extra_month.weight.rules import WindowWeight, window_weight
+
+_SCHEDULE = ExtraMonthSchedule(
+    kind=ExtraMonthKind.THIRTEENTH,
+    name="thirteenth",
+    payment_month=12,
+    accrual_window_start_month=1,
+)
+_FULL, _HALF = Decimal(1), Decimal("0.5")
+#: Full time to June, half time from July.
+_JULY = ((date.min, _FULL), (date(2026, 7, 1), _HALF))
+
+
+def _year(outside: frozenset[date]) -> ExtraMonthAccrual:
+    return ExtraMonthAccrual.of(_SCHEDULE, 2026, non_accruing_days=outside)
+
+
+def _days(first: date, last: date) -> frozenset[date]:
+    return frozenset(first + timedelta(days=n) for n in range((last - first).days + 1))
+
+
+def test_six_months_full_and_six_half() -> None:
+    """(6 x 1 + 6 x 0.5) = 9 over 12 ratei: 1.5 paid at half, 0.75 at full."""
+    weight = window_weight(_year, _JULY)
+    assert weight == WindowWeight(Decimal(12), Decimal(9))
+    assert weight.scale(_HALF) == Decimal("1.5")
+    assert weight.scale(_FULL) == Decimal("0.75")
+
+
+def test_nothing_accrued_or_no_hours_scale_one() -> None:
+    """A window with no rateo weighs nothing; a scale without hours is one."""
+    every_day = _days(date(2026, 1, 1), date(2026, 12, 31))
+
+    def nothing(outside: frozenset[date]) -> ExtraMonthAccrual:
+        return _year(every_day | outside)
+
+    assert window_weight(nothing, _JULY) == WindowWeight(Decimal(0), Decimal(0))
+    assert WindowWeight(Decimal(0), Decimal(0)).scale(_HALF) == 1
+    assert WindowWeight(Decimal(12), Decimal(9)).scale(Decimal(0)) == 1
+
+
+def test_the_months_up_to_the_prior_day_keep_its_weight() -> None:
+    """Six ratei weighing 6 to June, then six at half: 9."""
+    prior = (date(2026, 6, 30), Decimal(6))
+    assert window_weight(_year, ((date.min, _HALF),), prior).weighted == 9
+
+
+def test_a_prior_day_before_the_window_counts_nothing() -> None:
+    """A weight of the window before: every month at its own ratio."""
+    prior = (date(2025, 12, 31), Decimal(99))
+    assert window_weight(_year, _JULY, prior).weighted == 9
+
+
+def test_a_prior_day_inside_a_month_counts_the_rest_of_it() -> None:
+    """To 15 March weighs 2; 16-31 March (16 days) and April on at half."""
+    prior = (date(2026, 3, 15), Decimal(2))
+    weight = window_weight(_year, ((date.min, _HALF),), prior)
+    assert weight.weighted == Decimal(2) + Decimal(10) * _HALF
+
+
+def test_each_month_takes_its_share() -> None:
+    """July and August at a fifth: 10 whole months and 2 x 0.2."""
+    shared = {7, 8}
+
+    def share(month: ExtraMonthAccrual, others: frozenset[date]) -> Decimal:
+        counted = _days(date(2026, 1, 1), date(2026, 12, 31)) - others
+        months = {d.month for d in counted}
+        assert len(months) == 1
+        assert month.accrued == 1
+        return Decimal("0.2") if months <= shared else Decimal(1)
+
+    weight = window_weight(_year, ((date.min, _FULL),), share=share)
+    assert weight.weighted == Decimal(10) + Decimal("0.4")
+
+
+def test_a_month_that_accrues_nothing_is_not_shared() -> None:
+    """February suspended: eleven ratei, and its share is never asked."""
+    february = _days(date(2026, 2, 1), date(2026, 2, 28))
+
+    def suspended(outside: frozenset[date]) -> ExtraMonthAccrual:
+        return _year(february | outside)
+
+    def share(month: ExtraMonthAccrual, _others: frozenset[date]) -> Decimal:
+        if not month.accrued:
+            pytest.fail("a month without ratei has no share")
+        return Decimal(1)
+
+    weight = window_weight(suspended, ((date.min, _FULL),), share=share)
+    assert weight == WindowWeight(Decimal(11), Decimal(11))
+
+
+def test_the_end_of_the_employment_ends_the_months() -> None:
+    """Employed to 31 March, half time from 16 March: March by its days."""
+
+    def ended(outside: frozenset[date]) -> ExtraMonthAccrual:
+        return ExtraMonthAccrual.of(
+            _SCHEDULE,
+            2026,
+            EmploymentPeriod(date(2026, 1, 1), date(2026, 3, 31)),
+            non_accruing_days=outside,
+        )
+
+    ratios = ((date.min, _FULL), (date(2026, 3, 16), _HALF))
+    weight = window_weight(ended, ratios)
+    march = (Decimal(15) + Decimal(16) * _HALF) / Decimal(31)
+    assert weight == WindowWeight(Decimal(3), Decimal(2) + march)

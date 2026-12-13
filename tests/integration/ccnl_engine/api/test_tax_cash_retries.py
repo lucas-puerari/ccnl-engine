@@ -192,7 +192,7 @@ def test_a_plan_resumed_on_an_interrupted_state_gives_the_same_year(
     assert resumed.period_results == whole.period_results[stopped_after:]
     assert resumed.payments == whole.closing_state.cash.payments
     computed = whole.closing_state.cash.payments[stopped_after:]
-    assert resumed.assessed_payments == computed
+    assert resumed.coverage.assessed == computed
     assert (
         resumed.blockers
         == ResultAssurance.combine(
@@ -217,7 +217,7 @@ def test_a_plan_retried_on_its_closing_state_computes_nothing() -> None:
     assert retried.period_results == ()
     assert retried.closing_state == whole.closing_state
     assert retried.annual_gross == 0
-    assert retried.assessed_payments == ()
+    assert retried.coverage.assessed == ()
     assert not retried.is_payable
     assert retried.assurance.evidence is EvidenceStatus.MISSING
 

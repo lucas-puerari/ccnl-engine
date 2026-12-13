@@ -11,7 +11,6 @@ import pytest
 from ccnl_engine.employment.change.services import (
     hours_ratio,
     in_force_on,
-    rateo_scale,
     stretch_ratio,
 )
 from ccnl_engine.employment.fact.inputs import WeeklyHours
@@ -55,31 +54,6 @@ def test_the_hours_ratio() -> None:
     """Weekly over full-time hours, one when not stated."""
     assert hours_ratio(_HALF) == Decimal("0.5")
     assert hours_ratio(_employment(None)) == 1
-
-
-def test_six_months_full_and_six_half_paid_at_half() -> None:
-    """(6 x 1 + 6 x 0.5) / (12 x 0.5) = 1.5."""
-    assert rateo_scale(_accrual, _TIMELINE, _HALF) == Decimal("1.5")
-
-
-def test_the_same_months_paid_at_full() -> None:
-    """(6 x 1 + 6 x 0.5) / (12 x 1) = 0.75."""
-    assert rateo_scale(_accrual, _TIMELINE, _FULL) == Decimal("0.75")
-
-
-def test_no_change_of_hours_or_nothing_accrued_is_one() -> None:
-    """Same hours everywhere, or a window with nothing accrued."""
-    assert rateo_scale(_accrual, ((date.min, _FULL),), _FULL) == 1
-    window = _accrual(frozenset()).window
-    every_day = frozenset(
-        date.fromordinal(o)
-        for o in range(window.start.toordinal(), window.end.toordinal() + 1)
-    )
-
-    def nothing(outside: frozenset[date]) -> ExtraMonthAccrual:
-        return _accrual(every_day | outside)
-
-    assert rateo_scale(nothing, _TIMELINE, _HALF) == 1
 
 
 def test_a_scale_must_be_above_zero() -> None:
