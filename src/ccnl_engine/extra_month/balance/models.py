@@ -64,8 +64,12 @@ class ExtraMonthWindow:
             share the CCNL pays for a month a compulsory maternity leave
             alone makes accrue, so a window that spans a change of hours or
             such a leave pays each rateo at its own hours and share;
-            ``None`` when not recorded (an import, or a state of an earlier
-            schema): the ratei are then paid at the hours of the run.
+            ``None`` when not recorded (a state of an earlier schema): the
+            ratei are then paid at the hours of the run.
+        unweighted: The ratei of ``matured`` whose weight is not known,
+            imported without it (``ImportedRatei.weighted`` ``None``): they
+            are paid at the hours of the run that pays the extra month,
+            while ``weighted`` keeps the weight of the ratei matured after.
 
     Raises:
         InvalidInputError: When a value is out of range or a list of days is
@@ -81,6 +85,7 @@ class ExtraMonthWindow:
     unknown_days: tuple[date, ...] = ()
     days_known: bool = True
     weighted: Decimal | None = None
+    unweighted: Decimal = _ZERO
 
     def __post_init__(self) -> None:  # noqa: D105
         path = "ExtraMonthWindow"
@@ -88,6 +93,13 @@ class ExtraMonthWindow:
         if self.weighted is not None and not _ZERO <= self.weighted <= self.matured:
             msg = f"weighted ratei must be 0 to matured; got {self.weighted}"
             raise InvalidInputError(msg, field=f"{path}.weighted", feature=_FEATURE)
+        known = _ZERO if self.weighted is None else self.weighted
+        if not _ZERO <= self.unweighted <= self.matured - known:
+            msg = (
+                "unweighted ratei must be 0 to matured less weighted; "
+                f"got {self.unweighted}"
+            )
+            raise InvalidInputError(msg, field=f"{path}.unweighted", feature=_FEATURE)
         if not _ZERO <= self.liquidated <= self.matured <= Decimal(12):
             msg = (
                 "the ratei of a window must be 0 <= liquidated <= matured <= 12; "
@@ -206,19 +218,29 @@ def absences_unknown(
 
 
 def prior_weight(
-    state: PeriodState | None, kind: ExtraMonthKind, payment_year: int
+    state: PeriodState | None,
+    kind: ExtraMonthKind,
+    payment_year: int,
+    paid: Decimal = Decimal(1),
 ) -> tuple[date, Decimal] | None:
     """Return the last day recorded and the hours-weighted ratei of a window.
 
+    Args:
+        state: The state the run opens with.
+        kind: The extra month.
+        payment_year: The year it is paid in.
+        paid: The part-time ratio of the run that pays it, which the ratei
+            of unknown weight are paid at.
+
     Returns:
-        ``(through, weighted)`` of the window of ``kind`` paid in
-        ``payment_year`` that ``state`` (the opening state of a year plan)
-        holds; ``None`` without a state, a window or its weight.
+        ``(through, weighted + unweighted * paid)`` of the window of ``kind``
+        paid in ``payment_year`` that ``state`` holds; ``None`` without a
+        state, a window or its weight.
     """
     windows = () if state is None else state.accrual.extra_month_windows
     for w in windows:
         if (w.kind, w.payment_year) == (kind, payment_year) and w.weighted is not None:
-            return w.through, w.weighted
+            return w.through, w.weighted + w.unweighted * paid
     return None
 
 
@@ -244,9 +266,9 @@ def window_scale(
             are taken out.
 
     Returns:
-        The hours-weighted ratei of the window, plus those beyond it at
-        ``ratio``, over ``accrued`` times ``ratio``; ``1`` without the
-        window, its weight, a rateo or hours.
+        The hours-weighted ratei of the window, plus those of unknown weight
+        and those beyond it at ``ratio``, over ``accrued`` times ``ratio``;
+        ``1`` without the window, its weight, a rateo or hours.
     """
     for w in windows:
         if (w.kind, w.payment_year) != (kind, payment_year):
@@ -254,5 +276,5 @@ def window_scale(
         if w.weighted is None or not accrued or not ratio:
             break
         beyond = max(accrued - w.matured, Decimal(0))
-        return (w.weighted + beyond * ratio) / (accrued * ratio)
+        return (w.weighted + (w.unweighted + beyond) * ratio) / (accrued * ratio)
     return Decimal(1)

@@ -9,6 +9,7 @@ from ccnl_engine.absence.insured.base.rules import run_daily_base
 from ccnl_engine.absence.insured.days.rules import deducted_days
 from ccnl_engine.absence.insured.paternity.models import statutory_days
 from ccnl_engine.absence.insured.rules import InsuredPay
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
@@ -72,16 +73,35 @@ def employer_split(
     """Return the days of the run INPS pays and those the employer pays.
 
     The statutory days are the first ten of the leave, twenty for a multiple
-    birth; a CCNL that adds days (:class:`PaternityRules`) pays the next ones
-    from its ``effective_from``.  Days past both stay INPS days, as before.
+    birth, counted after ``days_taken_before``; a CCNL that adds days
+    (:class:`PaternityRules`) pays the next ones from its ``effective_from``.
 
     Returns:
         The INPS days and the employer days within ``span``, each in order.
+
+    Raises:
+        InvalidInputError: When a day of the leave is past both, or in the
+            CCNL's days before they take effect: no one pays it, and the
+            first run the leave touches refuses it.
     """
     days = event.days_within(*span)
-    if rules is None:
-        return days, ()
-    statutory = statutory_days(event.multiple_birth)
-    added = event.days[statutory : statutory + rules.employer_days]
-    own = tuple(d for d in added if d in days and d >= rules.effective_from)
-    return tuple(d for d in days if d not in own), own
+    law = statutory_days(event.multiple_birth)
+    before = event.days_taken_before
+    statutory = max(law - before, 0)
+    inps = event.days[:statutory]
+    added = 0 if rules is None else rules.employer_days
+    # The CCNL's days follow the law's, both counted after the days before.
+    slot = event.days[statutory : max(law + added - before, 0)]
+    own = () if rules is None else tuple(d for d in slot if d >= rules.effective_from)
+    # Every day of the leave, not only the run's: the first run refuses it.
+    untitled = [d for d in event.days if d not in inps and d not in own]
+    if untitled:
+        msg = (
+            f"PaternityLeaveEvent: {len(untitled)} day(s) from {untitled[0]} are past "
+            f"the {law} days INPS pays and the {added} the CCNL adds in force, "
+            f"counting {before} taken before: no one pays them"
+        )
+        raise InvalidInputError(
+            msg, field="PaternityLeaveEvent.days", feature="paternity_leave"
+        )
+    return tuple(d for d in days if d in inps), tuple(d for d in days if d in own)

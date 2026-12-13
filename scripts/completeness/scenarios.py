@@ -6,7 +6,11 @@ A scenario is one of two kinds:
   parameter id when it has them).  It exists only when pytest collects that
   exact node: a class, a parameter id or a function pytest does not collect
   is no scenario.  :func:`collect` runs ``pytest --collect-only`` once, over
-  the files the census names, and :func:`node_errors` compares strings.
+  the files the census names, and :func:`node_errors` compares strings.  A
+  collected node verifies the row only when it runs the CCNL of the census:
+  its parameter id names the CCNL, or the test, its class or its module
+  declares it with the marker ``census("<ccnl_id>")`` (``"*"`` for a test
+  across every CCNL), read from the source by :func:`declared_ccnls`.
 - a reference case link, ``reference_case:<name>#<output>``.  It names a
   case of :data:`scripts.provenance.reference_case.check.CASES_DIR` and the
   output of the case that verifies the row.  :func:`case_errors` requires
@@ -22,6 +26,7 @@ The module reads files and runs pytest; it imports nothing of the engine.
 
 from __future__ import annotations
 
+import ast
 import re
 import subprocess  # noqa: S404 - runs pytest of this repository only
 import sys
@@ -44,6 +49,7 @@ __all__ = [
     "case_errors",
     "case_variants",
     "collect",
+    "declared_ccnls",
     "node_errors",
     "scenario_files",
 ]
@@ -55,6 +61,8 @@ ALL: Final = "all"
 #: pytest exit status when it collects nothing.
 _NO_TESTS: Final = 5
 _NOT_SNAKE: Final = re.compile(r"[^a-z0-9]+")
+#: The CCNL files of the bundle, whose names are the CCNL ids.
+_AGREEMENTS: Final = "src/ccnl_engine/knowledge/agreement"
 
 
 def scenario_files(scenarios: Iterable[str], root: Path = ROOT) -> tuple[str, ...]:
@@ -116,16 +124,106 @@ def collect(files: Iterable[str], root: Path = ROOT) -> frozenset[str]:
     return frozenset(line.strip() for line in done.stdout.splitlines() if "::" in line)
 
 
-def node_errors(scenario: str, collected: frozenset[str]) -> tuple[str, ...]:
-    """Return why the pytest node id *scenario* verifies nothing.
+def node_errors(
+    scenario: str, collected: frozenset[str], ccnl_id: str, root: Path = ROOT
+) -> tuple[str, ...]:
+    """Return why the pytest node id *scenario* verifies nothing for *ccnl_id*.
 
     Returns:
-        One message when pytest does not collect that exact node; empty
-        otherwise.
+        One message when pytest does not collect that exact node, or when
+        the node does not run *ccnl_id*: neither its parameter id names it
+        nor the test declares it (:func:`declared_ccnls`); empty otherwise.
     """
-    if scenario in collected:
+    if scenario not in collected:
+        return (f"no collected test {scenario}",)
+    params = scenario.rpartition("[")[2] if scenario.endswith("]") else ""
+    if params and ccnl_id in _named_ccnls(params, root):
         return ()
-    return (f"no collected test {scenario}",)
+    declared = declared_ccnls(scenario, root)
+    if ccnl_id in declared or "*" in declared:
+        return ()
+    message = (
+        f"{scenario} does not run {ccnl_id}: its parameters do not name it and "
+        f'it declares no census("{ccnl_id}")'
+    )
+    return (message,)
+
+
+def _named_ccnls(params: str, root: Path) -> frozenset[str]:
+    """Return the CCNLs of the bundle a parameter id names.
+
+    A CCNL is named when its id stands between hyphens or the ends of the id;
+    one inside a longer id it names (``turismo-federalberghi`` in
+    ``turismo-federalberghi-alberghi-minori``) is not.
+
+    Returns:
+        The ids named.
+    """
+    known = {p.stem for p in (root / _AGREEMENTS).glob("*.json")}
+    found = {
+        c
+        for c in known
+        if re.search(rf"(^|-){re.escape(c)}(-|\]$)", params) is not None
+    }
+    return frozenset(c for c in found if not any(c != o and c in o for o in found))
+
+
+def _census_marks(node: ast.expr) -> set[str]:
+    """Return the CCNL ids of the ``pytest.mark.census`` calls in *node*.
+
+    Returns:
+        The string arguments of each call, for a decorator, a list of marks
+        or a single mark; empty for anything else.
+    """
+    found: set[str] = set()
+    for item in ast.walk(node):
+        if (
+            isinstance(item, ast.Call)
+            and isinstance(item.func, ast.Attribute)
+            and item.func.attr == "census"
+        ):
+            found.update(
+                a.value
+                for a in item.args
+                if isinstance(a, ast.Constant) and isinstance(a.value, str)
+            )
+    return found
+
+
+def declared_ccnls(scenario: str, root: Path = ROOT) -> frozenset[str]:
+    """Return the CCNLs the test of *scenario* declares with ``census``.
+
+    The marks of the module (``pytestmark``), of the class and of the
+    function named by the node id all count.
+
+    Returns:
+        The declared CCNL ids, ``*`` among them for a cross-CCNL test.
+    """
+    file, _, rest = scenario.partition("::")
+    names = [part.partition("[")[0] for part in rest.split("::")]
+    tree = ast.parse((root / file).read_text(encoding="utf-8"))
+    found: set[str] = set()
+    body: list[ast.stmt] = list(tree.body)
+    for statement in body:
+        if isinstance(statement, ast.Assign) and any(
+            isinstance(t, ast.Name) and t.id == "pytestmark" for t in statement.targets
+        ):
+            found |= _census_marks(statement.value)
+    for name in names:
+        match = next(
+            (
+                s
+                for s in body
+                if isinstance(s, ast.ClassDef | ast.FunctionDef) and s.name == name
+            ),
+            None,
+        )
+        if match is None:
+            break
+        for decorator in match.decorator_list:
+            found |= _census_marks(decorator)
+        body = list(match.body) if isinstance(match, ast.ClassDef) else []
+    return frozenset(found)
 
 
 def _snake(value: object) -> str:

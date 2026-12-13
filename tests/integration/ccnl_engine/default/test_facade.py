@@ -87,3 +87,39 @@ def test_the_fact_a_default_blocks_on_is_required(case: object) -> None:
     engine = _ENGINE if case.engine is None else case.engine  # type: ignore[attr-defined]
     found = engine.required_facts(case.default)  # type: ignore[attr-defined]
     assert case.names in _named(found)  # type: ignore[attr-defined]
+
+
+def test_a_period_asks_its_own_opening_state_once() -> None:
+    """February without January's history: one path, the period's own.
+
+    The same fact of the year plans (``CompetenceYearPlan.opening_state``,
+    ``TaxYearPlan.opening_state``) is not a field of a period request.
+    """
+    request = period(commercio_l4(), 2)
+    missing = [
+        f.field for f in _ENGINE.required_facts(request) if f.status == "missing"
+    ]
+
+    assert missing == ["PeriodInput.opening_state"]
+
+
+def test_filling_the_path_removes_the_fact() -> None:
+    """February opened on January's closing state: nothing is missing any more."""
+    january = _ENGINE.calculate_period(period(commercio_l4(), 1))
+    request = replace(period(commercio_l4(), 2), opening_state=january.closing_state)
+
+    assert not [f for f in _ENGINE.required_facts(request) if f.status == "missing"]
+
+
+def test_a_period_asks_its_own_current_year_once() -> None:
+    """January without the current-year facts: the period's path, once.
+
+    The base of other employers (``InpsBaseYtd.other_employers``) is the
+    detail the current-year facts carry, asked beside them.
+    """
+    request = replace(period(commercio_l4(), 1), current_year=None)
+    missing = [
+        f.field for f in _ENGINE.required_facts(request) if f.status == "missing"
+    ]
+
+    assert missing == ["PeriodInput.current_year", "InpsBaseYtd.other_employers"]
