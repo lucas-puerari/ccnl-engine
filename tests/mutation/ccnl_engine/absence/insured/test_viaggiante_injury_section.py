@@ -79,8 +79,9 @@ def test_the_first_three_months_are_topped_up_in_every_section(
 
 
 def test_section_one_tops_up_to_the_gross_section_two_to_the_net() -> None:
-    """March, days 51-81, INAIL at 60%: 100% of the gross (art. 63) tops up more
-    than 100% of the net (art. 77); an unstated section pays section one.
+    """March, INAIL at 60%: the gross of art. 63 tops up more than the net of art. 77.
+
+    Days 51-81; an unstated section pays section one.
     """
     one, unstated, two = (_top_up(3, legacy=v) for v in (False, None, True))
 
