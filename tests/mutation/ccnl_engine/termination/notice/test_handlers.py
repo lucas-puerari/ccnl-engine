@@ -587,3 +587,42 @@ def test_federturismo_notice_over_ten_years_from_the_day_after(
         "2026-03-11",
         last_day,
     )
+
+
+@pytest.mark.parametrize(
+    ("options", "months", "days", "last_day"),
+    [
+        ({}, 2, 0, "2026-05-10"),
+        ({"seasonal_business": "ordinary"}, 2, 0, "2026-05-10"),
+        ({"seasonal_business": "seasonal"}, 0, 15, "2026-03-25"),
+    ],
+)
+def test_a_seasonal_federturismo_business_gives_fifteen_days(
+    options: dict[str, str], months: int, days: int, last_day: str
+) -> None:
+    """Industria turistica art. 331: fifteen days in the Aziende Stagionali.
+
+    A C1 over ten years takes two months by art. 138; an employer that
+    chooses ``seasonal`` gives fifteen days, from the day after the act.
+    """
+    result = PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 3),
+            payment_date=date(2026, 3, 27),
+            employment=Employment(
+                ccnl_id="industria-turistica-federturismo",
+                level_code="C1",
+                category=WorkerCategory.IMPIEGATO,
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(_HIRED, _ACT, _D, False),
+                seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
+                pension_fund=NoPensionFund(),
+                tfr_treasury_fund=False,
+            ),
+            employer=EmployerProfile(headcount=Headcount(20), options=options),
+            facts=PeriodFacts(events=(_notice(_ACT),)),
+        )
+    )
+    (due,) = (d for d in result.decisions if d.reason_code == "notice_indemnity_due")
+    assert due.inputs["indemnity_months"] == Decimal(months) + Decimal(days) / 30
+    assert due.inputs["notice_last_day"] == last_day

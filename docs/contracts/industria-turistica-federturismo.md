@@ -31,7 +31,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | termination_notice |
+| **Limits of this contract** | — |
 
 2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
@@ -65,6 +65,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Parental leave by the hour (art. 32 c. 1-bis D.Lgs. 151/2001): the clause located in the cited file by sha256. | corrected | Applied: work_rules.parental_hourly. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Artt. 85, 106, 116-117, 174, 176, 182, 194, 196, 237, 263, 265, 337, 339, the porti catch-all and Allegato 9 of the testo definitivo of 14 November 2016 (text layer) by sha256; the renewal of 21 December 2024 (scanned, OCR) for what it amends. | corrected | Added the night and holiday supplement bands of each comparto by EmployerProfile.subsector, the Sunday allowance of art. 85 and the trasferta of the imprese di viaggi (art. 196, habitual travel 10% in every case).<br>Shift work: the CCNL organises shifts and pays no allowance (none_in_ccnl).<br>additional_months 14 sourced on artt. 116-117; the renewal replaces only their last comma.<br>Premio di anzianità (art. 182, Allegato 9): still in force for the cohort in service on 31 May 1986; left open for the input of a one-off termination sum. |
 | 2026-12-13 | claude-opus-5-5 (ai) | The notice of arts. 137-140 and 331, proposed by a separate model from the CCNL of 14 November 2016 and checked against it and the renewal of 21 December 2024. | corrected | Art. 138 (PDF pp. 103-104) read; the 2024 renewal (OCR of all 38 pages) amends no notice term. Encoded: 15 bands over the levels; art. 331 recorded as an outside_input limitation. |
+| 2026-12-13 | claude-opus-5-5 (ai) | Art. 331, the notice of the seasonal businesses. | corrected | PDF p. 202: fifteen days for the permanent staff of the Aziende Stagionali; encoded as seasonal_bands selected by the employer option seasonal_business, default ordinary. |
 
 ## Salary table
 
@@ -123,12 +124,12 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: six triennial increments (art. 114); read on 2026-11-06.
 
-!!! warning "industria-turistica-federturismo/seasonal_business_notice · termination_notice · impact yes · open"
-    SEASONAL BUSINESSES (art. 331, PDF p. 202): 'Il periodo di preavviso per il personale assunto a tempo indeterminato nelle Aziende Stagionali è di quindici giorni.' Whether the employer is a seasonal business is a fact the request does not state; the run applies the notice of art. 138.
+!!! note "industria-turistica-federturismo/seasonal_business_notice · termination_notice · impact yes · resolved"
+    SEASONAL BUSINESSES (art. 331, PDF p. 202): 'Il periodo di preavviso per il personale assunto a tempo indeterminato nelle Aziende Stagionali è di quindici giorni.' A seasonal employer states EmployerProfile.options['seasonal_business'] = 'seasonal'; otherwise the notice of art. 138 applies.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Add a fact for the seasonal business and its 15-day notice, or let the caller state it.
+    **Remediation:** Resolved: the employer option seasonal_business selects the 15 days of art. 331 (notice.seasonal_bands).
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
