@@ -626,3 +626,37 @@ def test_a_seasonal_federturismo_business_gives_fifteen_days(
     (due,) = (d for d in result.decisions if d.reason_code == "notice_indemnity_due")
     assert due.inputs["indemnity_months"] == Decimal(months) + Decimal(days) / 30
     assert due.inputs["notice_last_day"] == last_day
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "level", "months", "days", "first", "last"),
+    [
+        ("autorimesse-ic35", "C1", 2, 0, "2026-03-10", "2026-05-09"),
+        (
+            "gomma-plastica-federazione-gomma-plastica",
+            "E",
+            2,
+            0,
+            "2026-03-16",
+            "2026-05-15",
+        ),
+        ("autostrade-trafori", "B", 2, 15, "2026-03-16", "2026-05-30"),
+    ],
+)
+def test_notice_of_autorimesse_gomma_and_autostrade_over_ten_years(
+    ccnl: str, level: str, months: int, days: int, first: str, last: str
+) -> None:
+    """Dismissed on 10 March 2026 after 122 months.
+
+    Autorimesse art. 53: B2-C1 two months from the day of the act; Gomma
+    plastica art. 56: E-F two months beyond ten years, from the 16th;
+    Autostrade art. 45: B two months and 15 days beyond the tenth year, from
+    the 16th.
+    """
+    result = _run(_notice(_ACT), ccnl=ccnl, level=level, cause=_D)
+    (due,) = (d for d in result.decisions if d.reason_code == "notice_indemnity_due")
+    assert due.inputs["indemnity_months"] == Decimal(months) + Decimal(days) / 30
+    assert (due.inputs["notice_first_day"], due.inputs["notice_last_day"]) == (
+        first,
+        last,
+    )

@@ -235,7 +235,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/autorimesse-ic35",
       "ruleset_version": "2026.2",
-      "source_hash": "6f545fdb734f8685873049899fce0f96c39170fc97d13166d1f10dee141ded85",
+      "source_hash": "19c41a90b983192b900012f72699fa4817cd2980be026fce19877d606b354be3",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/autorimesse-ic35.json.gz"
@@ -269,7 +269,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/autostrade-trafori",
       "ruleset_version": "2026.2",
-      "source_hash": "95250a0c0c0b5f07f95381d6ea9ecfd3a63574cf165ca239a337907b23e4dcd1",
+      "source_hash": "407d234fd84e433dcf5a4fb4d528f083606ed1537fa5e91e4ed9bc8178459390",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/autostrade-trafori.json.gz"
@@ -1105,7 +1105,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/gomma-plastica-federazione-gomma-plastica",
       "ruleset_version": "2026.2",
-      "source_hash": "47e7ad6c7bfc897694df016e092679359de53900e205f6738d3edd02d57c06ba",
+      "source_hash": "3abb042b82fb495b75dffb6c9d464e896682eef9ebcd246e1bf910c0a3e0f434",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/gomma-plastica-federazione-gomma-plastica.json.gz"
