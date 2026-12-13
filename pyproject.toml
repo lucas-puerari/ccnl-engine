@@ -283,6 +283,7 @@ source_paths = [
     # and the NASpI contribution of the employer.
     "src/ccnl_engine/termination/notice/rules.py",
     "src/ccnl_engine/termination/notice/handlers.py",
+    "src/ccnl_engine/termination/notice/deferral/rules.py",
     "src/ccnl_engine/termination/notice/settlement/services.py",
     "src/ccnl_engine/termination/naspi/rules.py",
     "src/ccnl_engine/termination/naspi/services.py",

@@ -234,7 +234,8 @@ _EVENTS: dict[type, WorkEvent] = {
         ),
         StandbyEvent(_DAY, next(iter(StandbyKind)), Decimal(2), calls=1),
         IntermittentAvailabilityEvent(_DAY, Decimal("0.5")),
-        TerminationTFREvent(_DAY, _AMOUNT, Decimal("0.23")),
+        # Dated on the end of the employment, as every settlement is.
+        TerminationTFREvent(date(2030, 12, 31), _AMOUNT, Decimal("0.23")),
         TravelAllowanceEvent(
             _DAY, 2, True, "one", daily_amount=Decimal("46.48"), tfr_base="whole"
         ),

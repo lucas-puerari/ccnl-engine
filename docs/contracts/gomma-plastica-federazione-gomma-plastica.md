@@ -31,9 +31,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | termination_notice |
+| **Limits of this contract** | — |
 
-2 documented simplification(s) and 1 missing feature(s): see [Known simplifications](#known-simplifications).
+2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | — |
-| **Last review** | 2026-12-10 |
+| **Last review** | 2026-12-13 |
 | **Latest salary tranche** | 2028-12-01 |
 
 ## Review history
@@ -68,6 +68,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-04 | claude-opus-5-5 (ai) | Fixed amount per night shift of art. 12 c. 5 and art. 13 c. 2 of the signed stesura 2020 (CNEL 138012), read on the page image; the 2023 and 2025 renewals leave it unchanged. | corrected | The fixed amount per night shift was an open limitation; it is now an added band by level. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Apprenticeship classification and pay of art. 2 par. A of the signed stesura 2020 (CNEL 138012). | corrected | The file moved every apprentice 2 then 1 level below at 12 and 24 months, from a consulting site; art. 2 c. 8 leaves the level to the contract within two levels below, with a forced move to H after 12 months for the destinations H and G. |
 | 2026-12-10 | claude-opus-5-5 (ai) | The weekly hour thresholds of the overtime bands (total hours already worked in the week, OvertimeEvent.weekly_hours_before) against the signed text. | corrected | Art. 12 c. 4 (pp. 37-38): 'dalla 41a alla 48a ora settimanale 18% per la 49a ora 25% per le ore successive 35%', the same tiers for night overtime (A and B) and 'festivo e domenicale dalla 41a alla 48a ora settimanale 50% per le ore successive 70%'. The thresholds were 8 and 9 (overtime hours) where the engine reads total weekly hours already worked: now 48 for the 49th hour and the holiday second tier, 49 for the hours after. |
+| 2026-12-13 | claude-opus-5-5 (ai) | The notice, proposed by a separate model from the signed text in force in 2026 and checked on its pages. | corrected | Notice article read on PDF p. 86: every band of the table and the resignation rule checked against the proposal; 30 bands encoded. |
 
 ## Salary table
 
