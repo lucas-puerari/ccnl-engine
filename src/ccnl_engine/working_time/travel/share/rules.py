@@ -22,12 +22,14 @@ __all__ = [
     "day_rate",
     "day_trip_amount",
     "expense_amount",
+    "last_fraction",
     "meal_day_amount",
     "mission_quotas",
     "short_trip",
 ]
 
 _ZERO = Decimal(0)
+_DAY_HOURS = Decimal(24)
 
 
 def _require(event: TravelAllowanceEvent, field: str, what: str) -> None:
@@ -201,3 +203,20 @@ def day_rate(event: TravelAllowanceEvent, share: TravelDailyShare) -> Decimal | 
                 msg, field="TravelAllowanceEvent.days", feature="travel_allowance"
             )
     return rate
+
+
+def last_fraction(event: TravelAllowanceEvent, share: TravelDailyShare) -> bool:
+    """Return whether the day is the last fraction a long mission pays whole.
+
+    Returns:
+        ``True`` when the CCNL sets :attr:`~TravelDailyShare.last_fraction_from`,
+        the day reaches it and the mission lasts more than 24 hours; a day
+        reaching it without ``mission_hours`` is rejected by :func:`_require`.
+    """
+    hours = event.hours_away
+    if share.last_fraction_from is None or hours is None:
+        return False
+    if hours < share.last_fraction_from:
+        return False
+    _require(event, "mission_hours", "the hours of the whole mission")
+    return (event.mission_hours or _ZERO) > _DAY_HOURS

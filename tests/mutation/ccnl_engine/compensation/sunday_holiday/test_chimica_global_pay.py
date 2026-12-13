@@ -103,3 +103,30 @@ def test_the_15_august_leaves_out_the_ear() -> None:
 
     assert decision.inputs["monthly"] == Decimal("3428.48")
     assert decision.amount == Decimal("137.14")
+
+
+def test_the_abrasivi_have_no_easter_quota() -> None:
+    """Art. 12, specificità settoriali: 'non trova applicazione' in Abrasivi."""
+    result = calculate_period(
+        PeriodCalculationRequest(
+            employer=EmployerProfile(
+                headcount=Headcount(50),
+                second_level_premium=False,
+                subsector="abrasivi",
+            ),
+            period_id=PeriodId(year=2027, month=3),
+            payment_date=date(2027, 3, 27),
+            ccnl_id="chimica-farmaceutica-federchimica",
+            level_code="A1",
+            opening_state=PeriodState.zero(),
+            roles=frozenset(),
+        ),
+        repo=bundled_repository(),
+        resolver=bundled_policies(),
+    )
+    assert isinstance(result, PeriodResult)
+    assert not [
+        d
+        for d in result.decisions
+        if d.capability == CAPABILITY and d.reason_code == "ccnl_clause"
+    ]

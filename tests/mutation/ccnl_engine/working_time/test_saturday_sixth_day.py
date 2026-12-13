@@ -106,3 +106,16 @@ def test_the_day_shifts_of_the_zootecnici(subsector: str, rates: list[Decimal]) 
     alimenti zootecnici.
     """
     assert _day_shift_rates(subsector, WorkerCategory.OPERAIO) == rates
+
+
+def test_the_chimica_saturday_is_every_workers() -> None:
+    """Art. 9 point 10 names a week of 4 or 6 days, no shift pattern."""
+    ccnl = load_ccnl("chimica-farmaceutica-federchimica")
+    assert ccnl.work_rules is not None
+    assert ccnl.work_rules.time_supplements is not None
+    (band,) = (
+        b
+        for b in ccnl.work_rules.time_supplements.supplement_bands
+        if b.code == "CHIM_SABATO"
+    )
+    assert band.role is None
