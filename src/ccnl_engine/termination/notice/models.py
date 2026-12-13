@@ -166,6 +166,10 @@ class NoticeRules(BaseModel):
         tfr_base: Whether the indemnity is in the TFR base by the CCNL;
             ``None`` when the CCNL does not say, and then it is out of it
             (Cass. 19 January 2023 n. 1581).
+        seasonal_bands: The bands of a seasonal business, in place of
+            ``bands`` when the employer chooses ``seasonal`` for the option
+            ``seasonal_business`` (Industria turistica art. 331: fifteen
+            days); empty when the CCNL sets none.
         provenance: Source of the clause.
     """
 
@@ -175,10 +179,17 @@ class NoticeRules(BaseModel):
     starts: NoticeStart = NoticeStart.DAY_AFTER
     suspended_by_absence: bool = False
     tfr_base: bool | None = None
+    seasonal_bands: tuple[NoticeBand, ...] = ()
     provenance: RuleProvenance
 
     @model_validator(mode="after")
     def _ordered(self) -> Self:
+        if self.seasonal_bands:
+            type(self).model_validate({
+                **self.__dict__,
+                "bands": self.seasonal_bands,
+                "seasonal_bands": (),
+            })
         for level, cause, category, cohort, grounds in _ladders(self.bands):
             ceilings = [
                 b.up_to_months

@@ -6,6 +6,8 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.element.indemnity import indemnity_allowances
+from ccnl_engine.employer.option.models import SEASONAL, SEASONAL_SEASONAL
+from ccnl_engine.employer.option.rules import option_choice
 from ccnl_engine.employment.apprentice.inputs import Apprentice
 from ccnl_engine.employment.inputs import Permanent
 from ccnl_engine.termination.notice.absences import notice_absences
@@ -83,6 +85,23 @@ class NoticeTerms:
     regime_unknown: bool = False
 
 
+def _seasonal(ctx: RunContext, rules: NoticeRules | None) -> NoticeRules | None:
+    """Return the notice of the run, the seasonal bands for a seasonal business.
+
+    Returns:
+        ``rules`` with its ``seasonal_bands`` in place of its bands when the
+        employer chooses ``seasonal`` (or the CCNL defaults to it); else
+        ``rules``.
+    """
+    if rules is None or not rules.seasonal_bands:
+        return rules
+    declared = ctx.contract.ccnl.parameters.employer_options
+    choice = option_choice(declared, ctx.request.employer.options, SEASONAL)
+    if choice != SEASONAL_SEASONAL:
+        return rules
+    return rules.model_copy(update={"bands": rules.seasonal_bands})
+
+
 def notice_terms(ctx: RunContext) -> NoticeTerms:
     """Return the notice terms of the run.
 
@@ -91,7 +110,7 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
     """
     ccnl, request = ctx.contract.ccnl, ctx.request
     work = ccnl.work_rules
-    rules = None if work is None else work.notice
+    rules = _seasonal(ctx, None if work is None else work.notice)
     chain = ctx.regular_chain
     period = request.employment_period
     name = f"ccnl/{ccnl.meta.ccnl_id}" if ccnl.ruleset is None else ccnl.ruleset.id

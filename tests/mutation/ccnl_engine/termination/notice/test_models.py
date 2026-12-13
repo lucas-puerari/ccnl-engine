@@ -54,6 +54,20 @@ def test_the_bands_of_a_level_grow_to_an_open_end(
         NoticeRules(bands=bands, provenance=RULES.provenance)
 
 
+def test_the_seasonal_bands_grow_to_an_open_end_too() -> None:
+    """Seasonal bands are checked as a ladder of their own."""
+    valid = NoticeRules(
+        bands=(_band(None),), seasonal_bands=(_band(None),), provenance=RULES.provenance
+    )
+    assert valid.seasonal_bands == (_band(None),)
+    with pytest.raises(ValidationError, match="grow in service"):
+        NoticeRules(
+            bands=(_band(None),),
+            seasonal_bands=(_band(60),),
+            provenance=RULES.provenance,
+        )
+
+
 def test_a_band_has_a_length() -> None:
     """Zero months and zero days is no notice."""
     with pytest.raises(ValidationError, match="months or days"):
