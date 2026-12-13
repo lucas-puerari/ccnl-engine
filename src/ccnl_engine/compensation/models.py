@@ -47,7 +47,11 @@ class PaymentDay(BaseModel):
 
     Attributes:
         month: Month of the payment, 1-12.
-        day: Day of the month, 1-28 so that every month has it.
+        day: Day of the month, 1-28 so that every month has it; ``None``
+            pays the extra month with the ordinary pay of ``month``, on its
+            day (FIPE art. 184 c. 2: "con la retribuzione del mese di
+            luglio"), the competence and its base staying in the month of
+            the extra month.
         provenance: Source of the clause; ``missing`` is not allowed, a
             day without a source is left out of the data instead.
 
@@ -58,7 +62,7 @@ class PaymentDay(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     month: int = Field(ge=1, le=12)
-    day: int = Field(ge=1, le=28)
+    day: int | None = Field(default=None, ge=1, le=28)
     provenance: RuleProvenance
 
     @model_validator(mode="after")

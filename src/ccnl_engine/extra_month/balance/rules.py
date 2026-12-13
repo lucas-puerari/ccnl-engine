@@ -59,7 +59,8 @@ def window_matured(
     if window is None or window.days_known or window.through < accrual.window.start:
         return accrual.accrued
     span = replace(accrual.window, end=min(window.through, accrual.window.end))
-    days = frozenset(window.non_accruing_days)
+    # The days the count of the accrual left out, the idle months included.
+    days = frozenset(window.non_accruing_days) | accrual.idle_days
     rule = accrual.rule
     counted = rule.qualifying_months(span, non_accruing_days=days) + rule.day_units(
         span, non_accruing_days=days

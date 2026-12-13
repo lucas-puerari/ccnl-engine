@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from scripts.documentation.validation_matrix import generate
 from scripts.documentation.validation_matrix.demo import render
 from scripts.documentation.validation_matrix.generate import (
     PAGE,
@@ -200,3 +201,28 @@ def test_an_explained_difference_has_its_own_column() -> None:
         "| base_salary | gross, employee_contributions, tax, net, tfr "
         "| employer_contributions, employer_cost |"
     )
+
+
+def test_each_production_total_shows_its_strongest_proof() -> None:
+    """A provider match beats an explained difference, which beats a hand oracle."""
+    row = generate.Row(readiness="production", last_review="", review_due="")
+    row.pin(["base_salary", "net"], "provider output")
+    row.pin(["gross", "net", "tax"], "hand oracle")
+
+    lines = generate.production_coverage({"x": row}, {"x": {"gross"}})
+    table = next(line for line in lines if line.startswith("| `x`"))
+
+    assert table.split(" | ")[1:4] == ["independent", "explained", "—"]
+    assert table.rstrip(" |").split(" | ")[5] == "hand oracle"
+    assert lines[-1] == (
+        "Totals with an independent match: 2 of 8; net 1 of 1; employer cost 0 of 1."
+    )
+
+
+def test_an_exploratory_ccnl_is_not_counted() -> None:
+    """Only the production CCNLs enter the proof table and its counts."""
+    row = generate.Row(readiness="reviewed", last_review="", review_due="")
+    row.pin(["net"], "provider output")
+
+    lines = generate.production_coverage({"x": row}, {})
+    assert lines[-1].startswith("Totals with an independent match: 0 of 0")

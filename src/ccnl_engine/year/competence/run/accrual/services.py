@@ -73,7 +73,8 @@ class PlanRatei:
         Returns:
             The accrual of the year, scaled to its hours and its leave share.
         """
-        prior = prior_weight(self.history, schedule.kind, year)
+        paid = hours_ratio(self.employment)
+        prior = prior_weight(self.history, schedule.kind, year, paid)
         scale = self._scale(
             lambda outside: self._accrual(schedule, year, outside),
             self.year_plan.without(schedule.kind),
@@ -111,7 +112,8 @@ class PlanRatei:
                 ),
             )
 
-        prior = prior_weight(self.history, settled.kind, settled.window.end.year)
+        paid = hours_ratio(self.employment)
+        prior = prior_weight(self.history, settled.kind, settled.window.end.year, paid)
         scale = self._scale(counted, year_plan.without(settled.kind), prior)
         return replace(settled, scale=scale)
 

@@ -549,7 +549,7 @@ def scenario_errors(
     """
     if scenario.startswith(scenarios.REFERENCE_CASE):
         return scenarios.case_errors(scenario, ccnl_id, variant)
-    return scenarios.node_errors(scenario, evidence.collected)
+    return scenarios.node_errors(scenario, evidence.collected, ccnl_id)
 
 
 def census_state(

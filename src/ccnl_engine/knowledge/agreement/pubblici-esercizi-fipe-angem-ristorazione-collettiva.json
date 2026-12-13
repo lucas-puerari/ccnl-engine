@@ -554,6 +554,36 @@
           "review_id": "2026-12-13-gpt-pubblici-esercizi-fipe-angem-ristorazione-collettiva-parental-fourteenth"
         }
       }
+    },
+    "fourteenth_payment_day": {
+      "month": 7,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fipe-ccnl-2018-02-08",
+            "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "published_on": "2018-02-08",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          "page": "126",
+          "section": "Art. 184 cc. 1-2 - Quattordicesima mensilità",
+          "quote": "una mensilità della retribuzione in atto al 30 giugno di ciascun anno [...] (2) La quattordicesima mensilità dovrà essere corrisposta con la retribuzione del mese di luglio."
+        },
+        "transformation": "Paid with the ordinary pay of July, on the day of that payslip (day null); the extra month keeps June as its competence and the pay in force on 30 June as its base (c. 1). The renewal of 5 June 2024 replaces only c. 6.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-13T22:30:00Z",
+          "effective_from": "2018-02-08",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-13T22:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-13-gpt-pubblici-esercizi-fipe-angem-ristorazione-collettiva-fourteenth-july"
+        }
+      }
     }
   },
   "levels": [
@@ -2709,7 +2739,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "3077d8d0cc15385ff76e677f42f12ff30a8cfd8993ff807a83a7c56ea162ab66",
+    "source_hash": "67a1cd3d241d5d482e0ca35eb278ed9b29cdbc40109fe5fcce9b030cf5ea9e73",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4068,6 +4098,32 @@
         "findings": [
           "MATCH: art. 183 c. 4 counts the parental leave for the tredicesima; art. 184 c. 6 counts maternity and paternity for the quattordicesima from the signing and the parental leave from 1 December 2027; art. 199 c. 8 and art. 201 c. 5 agree; nothing sets the ristorazione collettiva apart (its Nota di raccordo concerns the timing of the pay increases).",
           "UNVERIFIABLE by the text: the proration of the quattordicesima for a parental leave before 1 December 2027; the engine counts its calendar days as an unpaid absence, as for Turismo."
+        ]
+      },
+      {
+        "id": "2026-12-13-gpt-pubblici-esercizi-fipe-angem-ristorazione-collettiva-fourteenth-july",
+        "date": "2026-12-13",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Independent check, by a separate model on the OCR of the signed CCNL of 8 February 2018 and the renewal of 5 June 2024, of the day the quattordicesima is paid (art. 184 cc. 1-2).",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.fourteenth_payment_day"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          {
+            "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+            "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+          }
+        ],
+        "findings": [
+          "MATCH: art. 184 c. 1 (p. 126) takes the pay 'in atto al 30 giugno'; c. 2 pays the quattordicesima 'con la retribuzione del mese di luglio'; the renewal of 5 June 2024 replaces only c. 6 (p. 17).",
+          "UNVERIFIABLE by the text: the competence month and the exact day; the engine keeps June as the competence and the base, and pays it on the day of the ordinary July payslip."
         ]
       }
     ],

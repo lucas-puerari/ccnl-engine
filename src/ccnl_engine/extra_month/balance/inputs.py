@@ -126,5 +126,6 @@ class ImportedRatei:
             matured=self.matured,
             liquidated=self.liquidated,
             days_known=False,
-            weighted=self.weighted,
+            weighted=_ZERO if self.weighted is None else self.weighted,
+            unweighted=self.matured if self.weighted is None else _ZERO,
         )

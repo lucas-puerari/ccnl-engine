@@ -21,6 +21,7 @@ from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.period.input.services import competence_plan
 from ccnl_engine.validators import require_instance
 from ccnl_engine.year.competence.services import calculate_competence_year
+from ccnl_engine.year.payment.order import validate_competence_order
 from ccnl_engine.year.payment.services import prepare_year
 
 if TYPE_CHECKING:
@@ -42,21 +43,64 @@ class PlanFacade:
     _mode: EngineMode
 
     def plan_payments(self, plan: CompetenceYearPlan) -> tuple[PaymentId, ...]:
-        """Return the payment of each run the plan computes, as it pays it.
+        """Return the calendar of the plan: every run with the day it is paid.
+
+        The calendar is the inventory of the year, the runs a state already
+        closed included; :meth:`remaining_payments` lists those still to
+        compute.  It is checked as the calculation checks it: a plan the
+        calculation refuses is refused here.
 
         Args:
             plan: The competence year.
 
         Returns:
-            Each run with the day it is paid, in payment order as
-            :meth:`calculate_competence_year` computes them; a run the
-            bundle does not cover is left out (``uncovered_runs`` of the
-            year).
+            Each run with the day it is paid, in the order
+            :meth:`calculate_competence_year` computes them (payment date,
+            then run order on the same day); a run the bundle does not cover
+            is left out (``uncovered_runs`` of the year).  Payment dates that
+            close an earlier month after a later one raise the
+            ``InvalidInputError`` of the calculation.
         """
+        return self._executable(plan, None, remaining=False)
+
+    def remaining_payments(
+        self, plan: CompetenceYearPlan, state: PeriodState | None = None
+    ) -> tuple[PaymentId, ...]:
+        """Return the runs of the plan ``state`` has not closed, as they are paid.
+
+        Args:
+            plan: The competence year.
+            state: The state to resume from; ``None`` takes
+                ``plan.opening_state``.
+
+        Returns:
+            The payments still to compute, in calculation order; empty once
+            ``state`` closed every run of the plan.  A ``state`` that is not a
+            state, or payment dates out of competence order, raise
+            ``InvalidInputError``.
+        """
+        require_instance(
+            state, PeriodState, "state", feature="competence_year", optional=True
+        )
+        return self._executable(plan, state, remaining=True)
+
+    def _executable(
+        self, plan: CompetenceYearPlan, state: PeriodState | None, *, remaining: bool
+    ) -> tuple[PaymentId, ...]:
+        plan = competence_plan(plan)
+        opening = state or plan.opening_state or PeriodState.zero()
         with localcontext(ENGINE_CONTEXT):
-            prepared = prepare_year(competence_plan(plan), self._repo)
-        payments = (p.payment for p in prepared.payments)
-        return tuple(sorted(payments, key=lambda p: p.payment_date))
+            prepared = prepare_year(plan, self._repo)
+        validate_competence_order(
+            prepared.payments, opening, "CompetenceYearPlan.payment_dates"
+        )
+        closed = set(opening.accrual.competence_runs) if remaining else set()
+        payments = (
+            p.payment for p in prepared.payments if p.payment.run_id not in closed
+        )
+        return tuple(
+            sorted(payments, key=lambda p: (p.payment_date, p.run_id.order_key))
+        )
 
     def calculate_next_period(
         self, plan: CompetenceYearPlan, state: PeriodState | None = None

@@ -80,6 +80,7 @@ def test_single_payslip_termination_liquidates_june_ratei() -> None:
     assert result.closing_state.cash.conguaglio is not None
 
 
+@pytest.mark.census("commercio-confcommercio")
 def test_facts_of_an_extra_month_paid_after_the_termination_are_rejected() -> None:
     """A bonus on the June fourteenth, paid on 1 July after a 30 June end.
 
@@ -102,6 +103,7 @@ def test_facts_of_an_extra_month_paid_after_the_termination_are_rejected() -> No
     assert "2026-06-30" in str(error.value)
 
 
+@pytest.mark.census("commercio-confcommercio")
 def test_facts_of_an_extra_month_paid_before_the_termination_are_kept() -> None:
     """Ending on 15 July, the 1 July fourteenth is paid with its bonus."""
     employment = commercio_l4(EmploymentPeriod(date(2026, 1, 1), date(2026, 7, 15)))

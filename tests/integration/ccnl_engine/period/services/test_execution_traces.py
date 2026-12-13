@@ -6,6 +6,8 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+import pytest
+
 from ccnl_engine.balance.cash.account.models import FringeYtd
 from ccnl_engine.balance.cash.models import TaxCashState
 from ccnl_engine.balance.models import PeriodState
@@ -172,6 +174,7 @@ class TestWorkerCategoryDecision:
         assert decision.inputs["category"] == "impiegato"
         assert decision.inputs["declared"] == "impiegato"
 
+    @pytest.mark.census("commercio-confcommercio")
     def test_category_fixed_by_level(self) -> None:
         """A single-category level fixes the category without a declaration."""
         (decision,) = _decisions(_run(_COMMERCIO, "Q"), "worker_category")
@@ -182,6 +185,7 @@ class TestWorkerCategoryDecision:
             "level": "Q",
         }
 
+    @pytest.mark.census("commercio-confcommercio")
     def test_no_category_used_takes_no_decision(self) -> None:
         """Without a category nothing is decided."""
         assert _decisions(_run(_COMMERCIO, "4"), "worker_category") == []

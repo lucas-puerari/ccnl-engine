@@ -136,6 +136,7 @@ def test_metal_only_letter_b_and_reduced_days() -> None:
     assert date(2026, 4, 25) not in days
 
 
+@pytest.mark.census("commercio-confcommercio")
 def test_confcommercio_march_injury_patron_requires_employer_date() -> None:
     """March 19: INAIL pays 60 of daily 100, ordinary CCNL pays 23.93.
 
@@ -254,6 +255,7 @@ def test_confetra_legacy_injury_holiday_reaches_daily_pay(name: str) -> None:
     assert (eligible.indemnity, eligible.integration) == (Decimal(60), Decimal(40))
 
 
+@pytest.mark.census("commercio-confcommercio")
 def test_confcommercio_injury_holiday_reaches_gross_quota() -> None:
     """Jan 6: 100 gross = 60 INAIL + 40 employer; 4 October covered by law."""
     paid = _paid(
