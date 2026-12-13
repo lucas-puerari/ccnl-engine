@@ -90,12 +90,13 @@ def segment_shares(
     Returns:
         One share per segment of ``request.month_segments``, in their order.
     """
-    method = _method(ccnl)
+    segments = request.month_segments
+    what = _changed(segments)
+    method = _method(ccnl, what)
     first, last = _span(request)
     total = payable_days(method, first, last)
     if not total:
-        _reject("the employment covers no payable day of the month")
-    segments = request.month_segments
+        _reject("the employment covers no payable day of the month", what)
     ends = [s.starts_on - timedelta(days=1) for s in segments[1:]] + [last]
     return tuple(
         Decimal(payable_days(method, max(first, s.starts_on), min(end, last)))
@@ -168,13 +169,35 @@ def month_change(
     return MonthChange(promotion.from_level, Decimal(after) / Decimal(total))
 
 
-def _method(ccnl: CCNL) -> DailyDivisorMethod:
+def _changed(segments: tuple[MonthSegment, ...]) -> tuple[str, str]:
+    """Return what the stretches of a month change, and the field stating it.
+
+    Returns:
+        ``("a change of hours", ...)``, of level, or of level and hours, with
+        the plan field of the changes.
+    """
+    parts = [
+        name
+        for name, values in (
+            ("level", {s.level_code for s in segments}),
+            ("hours", {s.weekly_hours for s in segments}),
+        )
+        if len(values) > 1
+    ]
+    change = f"a change of {' and '.join(parts) or 'terms'}"
+    return change, "CompetenceYearPlan.employment_changes"
+
+
+_PROMOTION = ("a change of level", "SeniorityFact.promotion")
+
+
+def _method(ccnl: CCNL, what: tuple[str, str] = _PROMOTION) -> DailyDivisorMethod:
     rules = None if ccnl.work_rules is None else ccnl.work_rules.absence_rules
     method = None if rules is None else rules.daily_divisor_method
     if ccnl.parameters.hourly_pay is not None:
-        _reject("a CCNL that pays a category by the hour has one monthly total")
+        _reject("a CCNL that pays a category by the hour has one monthly total", what)
     if method is None:
-        _reject("the CCNL sets no daily quota whose payable days split the month")
+        _reject("the CCNL sets no daily quota whose payable days split the month", what)
     return method
 
 
@@ -187,9 +210,10 @@ def _span(request: PeriodCalculationRequest) -> tuple[date, date]:
     return (first, last) if span is None else span
 
 
-def _reject(reason: str) -> NoReturn:
-    msg = f"a change of level inside the month of the run cannot be paid: {reason}"
-    raise InvalidInputError(msg, field="SeniorityFact.promotion", feature=_FEATURE)
+def _reject(reason: str, what: tuple[str, str] = _PROMOTION) -> NoReturn:
+    change, field = what
+    msg = f"{change} inside the month of the run cannot be paid: {reason}"
+    raise InvalidInputError(msg, field=field, feature=_FEATURE)
 
 
 def blended(

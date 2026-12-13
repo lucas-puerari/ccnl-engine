@@ -116,3 +116,7 @@ What a comparison does and does not say:
 ::: ccnl_engine.results.ProviderItem
 
 ::: ccnl_engine.results.UnreconciledItem
+
+::: ccnl_engine.results.RequiredFact
+
+::: ccnl_engine.results.FactEnforcement
