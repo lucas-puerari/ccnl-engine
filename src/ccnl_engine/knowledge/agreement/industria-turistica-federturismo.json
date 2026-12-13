@@ -86,7 +86,7 @@
       },
       {
         "kind": "simplification",
-        "text": "SEASONAL BUSINESSES (art. 331, PDF p. 202): 'Il periodo di preavviso per il personale assunto a tempo indeterminato nelle Aziende Stagionali è di quindici giorni.' Whether the employer is a seasonal business is a fact the request does not state; the run applies the notice of art. 138.",
+        "text": "SEASONAL BUSINESSES (art. 331, PDF p. 202): 'Il periodo di preavviso per il personale assunto a tempo indeterminato nelle Aziende Stagionali è di quindici giorni.' A seasonal employer states EmployerProfile.options['seasonal_business'] = 'seasonal'; otherwise the notice of art. 138 applies.",
         "capability": "termination_notice",
         "monetary_impact": "yes",
         "limitation": {
@@ -94,8 +94,8 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Add a fact for the seasonal business and its 15-day notice, or let the caller state it.",
-          "status": "open"
+          "remediation": "Resolved: the employer option seasonal_business selects the 15 days of art. 331 (notice.seasonal_bands).",
+          "status": "resolved"
         }
       }
     ]
@@ -287,6 +287,28 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.notice"
+        ]
+      },
+      {
+        "id": "2026-12-13-ai-federturismo-seasonal",
+        "date": "2026-12-13",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 331, the notice of the seasonal businesses.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filcams.cgil.it/media/ccnl_industriaturistica_14112016_pdf",
+            "sha256": "a7f019a2cdea2335ad438890d84daf0ec5f9f332b37790dcd9d3fe21f934ec54"
+          }
+        ],
+        "findings": [
+          "PDF p. 202: fifteen days for the permanent staff of the Aziende Stagionali; encoded as seasonal_bands selected by the employer option seasonal_business, default ordinary."
+        ],
+        "independence": "separate_session",
+        "checked": [
+          "work_rules.notice.seasonal_bands",
+          "parameters.employer_options.seasonal_business"
         ]
       }
     ]
@@ -1975,6 +1997,41 @@
         },
         "note": "CNEL archive API: the response is JSON with the file in base64; the sha256 is of the decoded file. The renewal of 21 December 2024 is not deposited at the CNEL and was not read."
       }
+    },
+    "employer_options": {
+      "seasonal_business": {
+        "choices": [
+          "ordinary",
+          "seasonal"
+        ],
+        "default": "ordinary",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-industria-turistica-2016-filcams",
+              "title": "CCNL Industria turistica, 14 novembre 2016 (FILCAMS CGIL)",
+              "kind": "associazione",
+              "url": "https://www.filcams.cgil.it/media/ccnl_industriaturistica_14112016_pdf",
+              "sha256": "a7f019a2cdea2335ad438890d84daf0ec5f9f332b37790dcd9d3fe21f934ec54"
+            },
+            "page": "202",
+            "section": "Art. 331 (aziende stagionali)",
+            "quote": "Il periodo di preavviso per il personale assunto a tempo indeterminato nelle Aziende Stagionali è di quindici giorni."
+          },
+          "transformation": "A seasonal business takes the 15 days of art. 331 in place of the schedule of art. 138; the ordinary schedule is the default, art. 331 being the exception for the Aziende Stagionali.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-13T14:00:00Z",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-13T14:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-13-ai-federturismo-seasonal",
+            "effective_from": "2016-11-14"
+          }
+        }
+      }
     }
   },
   "apprenticeship": [
@@ -2039,7 +2096,7 @@
     "effective_until": null,
     "source": "https://www.federturismo.it/it/documenti/documenti/12210-circolare-tabelle-retributive-ccnl-news-16-gennaio-2025/file.html",
     "verification_status": "unverified",
-    "source_hash": "cb0ac5f0c7e07e03438721a462151ae6fca39ad5ef8de40609a09564abb2e8e4",
+    "source_hash": "acd7f3c6c5d68a0cc7c0ddf9243d7d154b0699016bcd2c774e53b800c3188257",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3059,7 +3116,7 @@
           "section": "Art. 137-139 (recesso, preavviso, indennità sostitutiva); art. 331 (aziende stagionali)",
           "quote": "Tanto per il caso di licenziamento quanto per quello di dimissioni i termini di preavviso sono i seguenti: a) fino a cinque anni di servizio compiuti: A1 e A2 4 mesi B1 2 mesi B2 e C1 1 mese C2 e C3 20 giorni D1 e D2 15 giorni b) oltre i cinque anni e fino a dieci anni di servizio compiuti: A1 e A2 5 mesi B1 3 mesi B2 e C1 45 giorni C2 e C3 30 giorni D1 e D2 20 giorni c) oltre i dieci anni di servizio compiuti: A1 e A2 6 mesi B1 4 mesi B2 e C1 2 mesi C2 e C3 45 giorni D1 e D2 20 giorni"
         },
-        "transformation": "Art. 138 for dismissal and resignation alike, by service up to 5 years (60 months), up to 10 (120) and beyond, level groups A1-A2, B1, B2-C1, C2-C3, D1-D2. Arts. 137-140 fix no start day: the notice runs from the day after the act (the default of art. 2963 c.c.). The indemnity is the normal pay of the period (art. 139); for staff paid by percentage of service, art. 2121 c.c. (art. 286). The renewal of 21 December 2024 (ipotesi, in force 1 January 2025 to 31 December 2027) amends none of arts. 137-139 and 331. Art. 139: the notice of a dismissal does not start during sickness or ferie ('Nei casi di licenziamento il preavviso non può avere inizio né durante la malattia né durante le ferie'): it starts after them (start_deferred_on_dismissal), with no interruption once started. Art. 331: in the seasonal businesses the notice of permanent staff is 15 days, a fact the request does not state (limitation seasonal_business_notice).",
+        "transformation": "Art. 138 for dismissal and resignation alike, by service up to 5 years (60 months), up to 10 (120) and beyond, level groups A1-A2, B1, B2-C1, C2-C3, D1-D2. Arts. 137-140 fix no start day: the notice runs from the day after the act (the default of art. 2963 c.c.). The indemnity is the normal pay of the period (art. 139); for staff paid by percentage of service, art. 2121 c.c. (art. 286). The renewal of 21 December 2024 (ipotesi, in force 1 January 2025 to 31 December 2027) amends none of arts. 137-139 and 331. Art. 139: the notice of a dismissal does not start during sickness or ferie ('Nei casi di licenziamento il preavviso non può avere inizio né durante la malattia né durante le ferie'): it starts after them (start_deferred_on_dismissal), with no interruption once started. Art. 331: in the seasonal businesses the notice of permanent staff is 15 days for every level and service (seasonal_bands), for an employer that chooses 'seasonal' for the option seasonal_business; the default is the ordinary schedule of art. 138.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -3071,6 +3128,26 @@
           "effective_from": "2016-11-14"
         }
       },
+      "seasonal_bands": [
+        {
+          "levels": [
+            "D2",
+            "D1",
+            "C3",
+            "C2",
+            "C1",
+            "B2",
+            "B1",
+            "A2",
+            "A1"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 15
+        }
+      ],
       "start_deferred_on_dismissal": true
     }
   }

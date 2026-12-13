@@ -27,7 +27,7 @@ def _option(*choices: str, default: str | None = None) -> EmployerOption:
 
 
 def test_the_engine_knows_the_patron_permits_option() -> None:
-    """Art. 60 c. 7: the holiday, or permits in its place; art. 43 G; TPL 2024."""
+    """Art. 60 c. 7, art. 43 G, TPL 2024 and Industria turistica art. 331."""
     assert dict(KNOWN_OPTIONS) == {
         PATRON_PERMITS: frozenset({"holiday", "permits"}),
         "short_sickness_deductions": frozenset({"applied", "not_applied"}),
@@ -37,6 +37,7 @@ def test_the_engine_knows_the_patron_permits_option() -> None:
             "no_agreement",
             "paid_leave",
         }),
+        "seasonal_business": frozenset({"ordinary", "seasonal"}),
     }
     assert (PATRON_PERMITS, PATRON_HOLIDAY, PATRON_REPLACED) == (
         "patron_permits",
