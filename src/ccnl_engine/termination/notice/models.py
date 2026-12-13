@@ -19,6 +19,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.period.inputs import DismissalGround, TerminationCause
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from ccnl_engine.termination.notice.validators import grows, ladders
 
 __all__ = ["NoticeBand", "NoticeRules", "NoticeStart"]
 
@@ -76,6 +77,10 @@ class NoticeBand(BaseModel):
             Federcasse art. 84); empty for any.
         working_days: Whether :attr:`days` are working days of the worker
             (Acconciatura art. 38: "20 giorni lavorativi"), not calendar days.
+        roles: The worker roles the band is for (Alimentari art. 72: the
+            ``intermedio`` of level 2 and 3A); a worker with one of the roles
+            some band names takes only those bands, the others the bands
+            that name none.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -93,6 +98,7 @@ class NoticeBand(BaseModel):
     working_days: bool = False
     grounds: tuple[DismissalGround, ...] = ()
     completed_months: bool = False
+    roles: tuple[str, ...] = ()
 
     @property
     def cohort(self) -> tuple[date | None, date | None]:
@@ -194,16 +200,16 @@ class NoticeRules(BaseModel):
                 "bands": self.seasonal_bands,
                 "seasonal_bands": (),
             })
-        for level, cause, category, cohort, grounds in _ladders(self.bands):
+        for level, cause, category, cohort, grounds, roles in ladders(self.bands):
             ceilings = [
                 b.up_to_months
                 for b in self.bands
-                if (b.cohort, b.grounds) == (cohort, grounds)
+                if (b.cohort, b.grounds, b.roles) == (cohort, grounds, roles)
                 and b.applies(
                     level, cause, category, cohort[0] or cohort[1], *grounds[:1]
                 )
             ]
-            if not _grows(ceilings):
+            if not grows(ceilings):
                 msg = (
                     f"the notice bands of level {level} ({category}) on "
                     f"{cause.value} must grow in service, each ceiling once, "
@@ -211,6 +217,11 @@ class NoticeRules(BaseModel):
                 )
                 raise ValueError(msg)
         return self
+
+    @property
+    def roles(self) -> frozenset[str]:
+        """The worker roles some band is for."""
+        return frozenset(r for b in self.bands for r in b.roles)
 
     @property
     def grounded(self) -> bool:
@@ -227,11 +238,13 @@ class NoticeRules(BaseModel):
         ground: DismissalGround | None = None,
         *,
         part_month: bool = False,
+        roles: frozenset[str] = frozenset(),
     ) -> NoticeBand | None:
         """Return the band of ``level``, ``cause`` and ``category`` for a service.
 
         ``part_month`` tells whether the service runs some days past
-        ``months_of_service``.
+        ``months_of_service``; a worker with ``roles`` some band is for takes
+        only those bands.
 
         Returns:
             The first band whose ceiling the service does not exceed;
@@ -239,55 +252,14 @@ class NoticeRules(BaseModel):
             the category (an unknown category matches only the bands that
             name none).
         """
+        mine = roles & self.roles
         return next(
             (
                 b
                 for b in self.bands
                 if b.applies(level, cause, category, hired_on, ground)
+                and (bool(set(b.roles) & mine) if mine else not b.roles)
                 and b.covers(months_of_service, part_month=part_month)
             ),
             None,
         )
-
-
-def _ladders(
-    bands: tuple[NoticeBand, ...],
-) -> list[
-    tuple[
-        str,
-        TerminationCause,
-        WorkerCategory | None,
-        tuple[date | None, date | None],
-        tuple[DismissalGround, ...],
-    ]
-]:
-    """Return each level, cause, category, cohort and grounds of one ladder.
-
-    Returns:
-        The keys in a stable order; a band that names no category joins the
-        ladder of every category another band names; each cohort of hires and
-        each set of dismissal grounds is a ladder of its own.
-    """
-    named = {k for b in bands for k in b.categories}
-    keys = {
-        (level, cause, category, b.cohort, b.grounds)
-        for b in bands
-        for level in b.levels
-        for cause in b.causes
-        for category in (b.categories or named or (None,))
-    }
-    return sorted(keys, key=str)
-
-
-def _grows(ceilings: list[int | None]) -> bool:
-    """Return whether the ceilings grow, each once, to one open end.
-
-    Returns:
-        ``True`` for distinct growing ceilings closed by a single ``None``.
-    """
-    bounded = [c for c in ceilings if c is not None]
-    return (
-        bounded == sorted(set(bounded))
-        and ceilings[-1:] == [None]
-        and ceilings.count(None) == 1
-    )

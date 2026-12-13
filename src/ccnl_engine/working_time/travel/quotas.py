@@ -156,7 +156,7 @@ def _rate(event: TravelAllowanceEvent, share: TravelDailyShare) -> Decimal:
         ``abroad_rate`` abroad, else the rate of the day of the mission
         (:func:`share_rules.day_rate`) or ``rate``; for a day of fewer than 24
         hours away, ``partial_rate`` (``habitual_rate`` for habitual
-        travel) past ``partial_from_hours`` and zero at or below them.
+        travel) past ``partial_from_hours`` or a long mission's last fraction.
     """
     habitual = share.habitual_rate if event.habitual_travel else None
     rate = share_rules.day_rate(event, share) or share.rate
@@ -169,7 +169,9 @@ def _rate(event: TravelAllowanceEvent, share: TravelDailyShare) -> Decimal:
     hours = event.hours_away or _ZERO
     if hours >= _DAY_HOURS:
         return rate
-    if hours <= share.partial_from_hours:
+    if hours <= share.partial_from_hours and not share_rules.last_fraction(
+        event, share
+    ):
         return _ZERO
     return habitual or share.partial_rate
 

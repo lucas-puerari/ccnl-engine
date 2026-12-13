@@ -80,7 +80,7 @@
       },
       {
         "kind": "info",
-        "text": "FASA FAMILY MEMBERS (art. 74 quater): each dependent family member may be enrolled in FASA with EUR 2 a month from 1 January 2022, 'modalità attuative ... demandate al Cda del Fondo'. The FASA Regolamento 2024 (art. 9, p. 5) puts it 'a carico del lavoratore, per ciascun soggetto da iscrivere', and the notices of 2026 and 2027 collect EUR 24 a year per member 'con bollettino MAV ... Non sono ammessi altri metodi di versamento', the MAV 'intestato al lavoratore Iscritto' (https://www.fondofasa.it/wp-content/uploads/2024/05/REGOLAMENTO-2024.pdf sha256 a3a3d6186f46fc72f13ab282bf6ec9641ec756b40ca1fb395068c1c9f37118fa; https://www.fondofasa.it/wp-content/uploads/2025/11/INFORMATIVA-2026-DEFINITIVA.pdf sha256 1762a7112fb0b886d57122982da64a171e12df7a4508ae692f4e9cf95b1c0ea1, p. 2-3): the worker pays the fund directly, outside the payslip, so no payroll amount follows."
+        "text": "FASA FAMILY MEMBERS (art. 74 quater): each fiscally dependent family member may be enrolled in FASA with EUR 2 a month from 1 January 2022, 'modalità attuative ... demandate al Cda del Fondo'. The FASA Regolamento 2024 (art. 9, p. 5) puts it 'a carico del lavoratore, per ciascun soggetto da iscrivere', and the notice of 2026 opens it to the spouse or cohabitant not fiscally dependent too (the children must be dependent) and collects EUR 24 a year per member 'con bollettino MAV ... Non sono ammessi altri metodi di versamento', the MAV 'intestato al lavoratore Iscritto' (https://www.fondofasa.it/wp-content/uploads/2024/05/REGOLAMENTO-2024.pdf sha256 a3a3d6186f46fc72f13ab282bf6ec9641ec756b40ca1fb395068c1c9f37118fa; https://www.fondofasa.it/wp-content/uploads/2025/11/INFORMATIVA-2026-DEFINITIVA.pdf sha256 1762a7112fb0b886d57122982da64a171e12df7a4508ae692f4e9cf95b1c0ea1, p. 2-3): the worker pays the fund directly, outside the payslip, so no payroll amount follows."
       },
       {
         "kind": "info",
@@ -4226,7 +4226,7 @@
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "c70c7b8156e20e8d7ca8be282b15da5cdfa6715278e1b6e7161216f7b5a9328d",
+    "source_hash": "a1432edb338556c5acc8374bfb23c5b16555a9242f8105430ebf2d68dd4d742c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5405,7 +5405,8 @@
               "verification_status": "verified",
               "review_id": "2026-11-01-ai-overtime-subsectors"
             }
-          }
+          },
+          "shift_workers": false
         },
         {
           "code": "OT_NOTTURNO_DISTILLATORI_OPERAI",
@@ -5556,7 +5557,8 @@
               "verification_status": "verified",
               "review_id": "2026-11-01-ai-overtime-subsectors"
             }
-          }
+          },
+          "shift_workers": false
         },
         {
           "code": "OT_FESTIVO_DISTILLATORI_IMPIEGATI",
@@ -5859,7 +5861,8 @@
               "verification_status": "verified",
               "review_id": "2026-11-01-ai-overtime-subsectors"
             }
-          }
+          },
+          "shift_workers": false
         },
         {
           "code": "OT_FESTIVO_BIRRA_MALTO_IMPIEGATI",
@@ -7567,6 +7570,1268 @@
               "review_id": "2026-11-01-ai-overtime-subsectors"
             }
           }
+        },
+        {
+          "code": "OT_FESTIVO_NOTTURNO",
+          "description": "Straordinario festivo notturno (oltre 8 ore)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "87",
+              "section": "Art. 31 - Tabelle delle maggiorazioni, Carni-Dolciari-Alimenti Zootecnici-Lattiero-Caseari, item 3",
+              "quote": "3) Lavoro oltre le 40 ore settimanali festivo (oltre 8 ore) 60%. Art. 31: \"Le maggiorazioni non sono cumulabili, per cui quella maggiore assorbe la minore\"."
+            },
+            "transformation": "Night overtime on a holiday: the table has no row of its own for this column; the overtime on a holiday and at night (festivo 0.60, notturno 0.50) do not cumulate, the greater absorbing the lesser (Art. 31): 0.60. Base: the retribuzione mensile di fatto divided by 173.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "effective_from": "2023-12-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-13T19:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
+            }
+          },
+          "subsectors": [
+            "carni",
+            "dolciari",
+            "alimenti_zootecnici",
+            "lattiero_caseari"
+          ]
+        },
+        {
+          "code": "OT_FESTIVO_NOTTURNO_VINI_LIQUORI_OPERAI",
+          "description": "Straordinario festivo notturno, Industria dei vini-liquori, Operai",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "subsectors": [
+            "vini_liquori"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "87-90",
+              "section": "Art. 31 - Tabelle delle maggiorazioni, Industria dei vini-liquori, column Operai",
+              "quote": "Industria dei vini-liquori [...] 3) Lavoro oltre le 40 ore settimanali festivo (oltre 8 ore) 60%. Art. 31: \"Le maggiorazioni non sono cumulabili, per cui quella maggiore assorbe la minore\"."
+            },
+            "transformation": "Night overtime on a holiday: the table has no row of its own for this column; the overtime on a holiday and at night (festivo 0.60, notturno 0.50) do not cumulate, the greater absorbing the lesser (Art. 31): 0.60. Base: the retribuzione mensile di fatto divided by 173.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "effective_from": "2023-12-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-13T19:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_NOTTURNO_VINI_LIQUORI_IMPIEGATI",
+          "description": "Straordinario festivo notturno, Industria dei vini-liquori, Intermedi e Impiegati",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "1.00"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "subsectors": [
+            "vini_liquori"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "87-90",
+              "section": "Art. 31 - Tabelle delle maggiorazioni, Industria dei vini-liquori, column Intermedi e Impiegati",
+              "quote": "Industria dei vini-liquori [...] 9) Lavoro oltre le 40 ore settimanali festivo notturno - 100%. Art. 31: \"Le maggiorazioni non sono cumulabili, per cui quella maggiore assorbe la minore\"."
+            },
+            "transformation": "Night overtime on a holiday: the row 'oltre le 40 ore settimanali festivo (e) notturno' of the table and the overtime on a holiday and at night of the same column (festivo 0.90, notturno 0.70) do not cumulate, the greater absorbing the lesser (Art. 31): 1.00. Base: the retribuzione mensile di fatto divided by 173.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "effective_from": "2023-12-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-13T19:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_NOTTURNO_BEVANDE_GASSATE_OPERAI",
+          "description": "Straordinario festivo notturno, Industria delle bevande gassate, Operai e Intermedi",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0.45"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "subsectors": [
+            "bevande_gassate"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "87-90",
+              "section": "Art. 31 - Tabelle delle maggiorazioni, Industria delle bevande gassate, column Operai e Intermedi",
+              "quote": "Industria delle bevande gassate [...] 8) Lavoro oltre le 40 ore settimanali festivo notturno (oltre le 8 ore) 30%. Art. 31: \"Le maggiorazioni non sono cumulabili, per cui quella maggiore assorbe la minore\"."
+            },
+            "transformation": "Night overtime on a holiday: the row 'oltre le 40 ore settimanali festivo (e) notturno' of the table and the overtime on a holiday and at night of the same column (festivo 0.45, notturno 0.40) do not cumulate, the greater absorbing the lesser (Art. 31): 0.45. Base: the retribuzione mensile di fatto divided by 173.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "effective_from": "2023-12-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-13T19:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_NOTTURNO_BEVANDE_GASSATE_IMPIEGATI",
+          "description": "Straordinario festivo notturno, Industria delle bevande gassate, Impiegati",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0.85"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "subsectors": [
+            "bevande_gassate"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "87-90",
+              "section": "Art. 31 - Tabelle delle maggiorazioni, Industria delle bevande gassate, column Impiegati",
+              "quote": "Industria delle bevande gassate [...] 9) Lavoro oltre le 40 ore settimanali festivo notturno (oltre le 8 ore) - 85%. Art. 31: \"Le maggiorazioni non sono cumulabili, per cui quella maggiore assorbe la minore\"."
+            },
+            "transformation": "Night overtime on a holiday: the row 'oltre le 40 ore settimanali festivo (e) notturno' of the table and the overtime on a holiday and at night of the same column (festivo 0.80, notturno 0.60) do not cumulate, the greater absorbing the lesser (Art. 31): 0.85. Base: the retribuzione mensile di fatto divided by 173.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "effective_from": "2023-12-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-13T19:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_NOTTURNO_ACQUE_MINERALI_OPERAI",
+          "description": "Straordinario festivo notturno, Industria delle acque minerali e bibite in acque minerali, Operai e Intermedi",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "subsectors": [
+            "acque_minerali"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "87-90",
+              "section": "Art. 31 - Tabelle delle maggiorazioni, Industria delle acque minerali e bibite in acque minerali, column Operai e Intermedi",
+              "quote": "Industria delle acque minerali e bibite in acque minerali [...] 3) Lavoro oltre le 40 ore settimanali festivo (oltre 8 ore) 60%. Art. 31: \"Le maggiorazioni non sono cumulabili, per cui quella maggiore assorbe la minore\"."
+            },
+            "transformation": "Night overtime on a holiday: the table has no row of its own for this column; the overtime on a holiday and at night (festivo 0.60, notturno 0.48) do not cumulate, the greater absorbing the lesser (Art. 31): 0.60. Base: the retribuzione mensile di fatto divided by 173.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "effective_from": "2023-12-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-13T19:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_NOTTURNO_ACQUE_MINERALI_IMPIEGATI",
+          "description": "Straordinario festivo notturno, Industria delle acque minerali e bibite in acque minerali, Impiegati",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "1.00"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "subsectors": [
+            "acque_minerali"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "87-90",
+              "section": "Art. 31 - Tabelle delle maggiorazioni, Industria delle acque minerali e bibite in acque minerali, column Impiegati",
+              "quote": "Industria delle acque minerali e bibite in acque minerali [...] 9) Lavoro oltre le 40 ore settimanali festivo notturno (oltre le 8 ore) - 100%. Art. 31: \"Le maggiorazioni non sono cumulabili, per cui quella maggiore assorbe la minore\"."
+            },
+            "transformation": "Night overtime on a holiday: the row 'oltre le 40 ore settimanali festivo (e) notturno' of the table and the overtime on a holiday and at night of the same column (festivo 0.90, notturno 0.65) do not cumulate, the greater absorbing the lesser (Art. 31): 1.00. Base: the retribuzione mensile di fatto divided by 173.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "effective_from": "2023-12-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-13T19:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_NOTTURNO_DISTILLATORI_OPERAI",
+          "description": "Straordinario festivo notturno, Industria dei distillatori, Operai",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "subsectors": [
+            "distillatori"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "87-90",
+              "section": "Art. 31 - Tabelle delle maggiorazioni, Industria dei distillatori, column Operai",
+              "quote": "Industria dei distillatori [...] 8) Lavoro oltre le 40 ore settimanali festivo e notturno (oltre 8 ore) 60% 60%. Art. 31: \"Le maggiorazioni non sono cumulabili, per cui quella maggiore assorbe la minore\"."
+            },
+            "transformation": "Night overtime on a holiday: the row 'oltre le 40 ore settimanali festivo (e) notturno' of the table and the overtime on a holiday and at night of the same column (festivo 0.60, notturno 0.40) do not cumulate, the greater absorbing the lesser (Art. 31): 0.60. Base: the retribuzione mensile di fatto divided by 173.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "effective_from": "2023-12-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-13T19:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_NOTTURNO_DISTILLATORI_IMPIEGATI",
+          "description": "Straordinario festivo notturno, Industria dei distillatori, Impiegati",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "subsectors": [
+            "distillatori"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "87-90",
+              "section": "Art. 31 - Tabelle delle maggiorazioni, Industria dei distillatori, column Impiegati",
+              "quote": "Industria dei distillatori [...] 8) Lavoro oltre le 40 ore settimanali festivo e notturno (oltre 8 ore) 60% 60%. Art. 31: \"Le maggiorazioni non sono cumulabili, per cui quella maggiore assorbe la minore\"."
+            },
+            "transformation": "Night overtime on a holiday: the row 'oltre le 40 ore settimanali festivo (e) notturno' of the table and the overtime on a holiday and at night of the same column (festivo 0.60) do not cumulate, the greater absorbing the lesser (Art. 31): 0.60. Base: the retribuzione mensile di fatto divided by 173.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "effective_from": "2023-12-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-13T19:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_NOTTURNO_BIRRA_MALTO_OPERAI",
+          "description": "Straordinario festivo notturno, Industria della birra e del malto, Operai e Intermedi",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "subsectors": [
+            "birra_malto"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "87-90",
+              "section": "Art. 31 - Tabelle delle maggiorazioni, Industria della birra e del malto, column Operai e Intermedi",
+              "quote": "Industria della birra e del malto [...] 8) Lavoro oltre le 40 ore settimanali festivo e notturno (oltre le 8 ore) 45% 45%. Art. 31: \"Le maggiorazioni non sono cumulabili, per cui quella maggiore assorbe la minore\"."
+            },
+            "transformation": "Night overtime on a holiday: the row 'oltre le 40 ore settimanali festivo (e) notturno' of the table and the overtime on a holiday and at night of the same column (festivo 0.60, notturno 0.50) do not cumulate, the greater absorbing the lesser (Art. 31): 0.60. Base: the retribuzione mensile di fatto divided by 173.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "effective_from": "2023-12-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-13T19:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_NOTTURNO_BIRRA_MALTO_IMPIEGATI",
+          "description": "Straordinario festivo notturno, Industria della birra e del malto, Impiegati",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0.90"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "subsectors": [
+            "birra_malto"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "87-90",
+              "section": "Art. 31 - Tabelle delle maggiorazioni, Industria della birra e del malto, column Impiegati",
+              "quote": "Industria della birra e del malto [...] 8) Lavoro oltre le 40 ore settimanali festivo e notturno (oltre le 8 ore) 45% 45%. Art. 31: \"Le maggiorazioni non sono cumulabili, per cui quella maggiore assorbe la minore\"."
+            },
+            "transformation": "Night overtime on a holiday: the row 'oltre le 40 ore settimanali festivo (e) notturno' of the table and the overtime on a holiday and at night of the same column (festivo 0.90, notturno 0.65) do not cumulate, the greater absorbing the lesser (Art. 31): 0.90. Base: the retribuzione mensile di fatto divided by 173.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "effective_from": "2023-12-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-13T19:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_NOTTURNO_CONSERVE_VEGETALI_OPERAI",
+          "description": "Straordinario festivo notturno, Industria delle conserve vegetali, Operai",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "subsectors": [
+            "conserve_vegetali"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "87-90",
+              "section": "Art. 31 - Tabelle delle maggiorazioni, Industria delle conserve vegetali, column Operai",
+              "quote": "Industria delle conserve vegetali [...] 3) Lavoro oltre le 40 ore settimanali festivo (oltre 8 ore) 60%. Art. 31: \"Le maggiorazioni non sono cumulabili, per cui quella maggiore assorbe la minore\"."
+            },
+            "transformation": "Night overtime on a holiday: the table has no row of its own for this column; the overtime on a holiday and at night (festivo 0.60, notturno 0.50) do not cumulate, the greater absorbing the lesser (Art. 31): 0.60. Base: the retribuzione mensile di fatto divided by 173.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "effective_from": "2023-12-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-13T19:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_NOTTURNO_CONSERVE_VEGETALI_IMPIEGATI",
+          "description": "Straordinario festivo notturno, Industria delle conserve vegetali, Intermedi e Impiegati",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0.70"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "subsectors": [
+            "conserve_vegetali"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "87-90",
+              "section": "Art. 31 - Tabelle delle maggiorazioni, Industria delle conserve vegetali, column Intermedi e Impiegati",
+              "quote": "Industria delle conserve vegetali [...] 9) Lavoro oltre le 40 ore settimanali festivo e notturno (oltre le 8 ore) - 70%. Art. 31: \"Le maggiorazioni non sono cumulabili, per cui quella maggiore assorbe la minore\"."
+            },
+            "transformation": "Night overtime on a holiday: the row 'oltre le 40 ore settimanali festivo (e) notturno' of the table and the overtime on a holiday and at night of the same column (festivo 0.65, notturno 0.50) do not cumulate, the greater absorbing the lesser (Art. 31): 0.70. Base: the retribuzione mensile di fatto divided by 173.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "effective_from": "2023-12-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-13T19:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_NOTTURNO_ALIMENTARI_VARIE_OPERAI",
+          "description": "Straordinario festivo notturno, Industrie alimentari varie, Operai e Intermedi",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "subsectors": [
+            "alimentari_varie"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "87-90",
+              "section": "Art. 31 - Tabelle delle maggiorazioni, Industrie alimentari varie, column Operai e Intermedi",
+              "quote": "Industrie alimentari varie [...] 3) Lavoro oltre le 40 ore settimanali festivo (oltre 8 ore) 60%. Art. 31: \"Le maggiorazioni non sono cumulabili, per cui quella maggiore assorbe la minore\"."
+            },
+            "transformation": "Night overtime on a holiday: the table has no row of its own for this column; the overtime on a holiday and at night (festivo 0.60, notturno 0.60) do not cumulate, the greater absorbing the lesser (Art. 31): 0.60. Base: the retribuzione mensile di fatto divided by 173.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "effective_from": "2023-12-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-13T19:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_NOTTURNO_ALIMENTARI_VARIE_IMPIEGATI",
+          "description": "Straordinario festivo notturno, Industrie alimentari varie, Impiegati",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "1.00"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "subsectors": [
+            "alimentari_varie"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "87-90",
+              "section": "Art. 31 - Tabelle delle maggiorazioni, Industrie alimentari varie, column Impiegati",
+              "quote": "Industrie alimentari varie [...] 9) Lavoro oltre le 40 ore settimanali festivo notturno (oltre 2 ore) - 100%. Art. 31: \"Le maggiorazioni non sono cumulabili, per cui quella maggiore assorbe la minore\"."
+            },
+            "transformation": "Night overtime on a holiday: the row 'oltre le 40 ore settimanali festivo (e) notturno' of the table and the overtime on a holiday and at night of the same column (festivo 0.90, notturno 0.65) do not cumulate, the greater absorbing the lesser (Art. 31): 1.00. Base: the retribuzione mensile di fatto divided by 173.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "effective_from": "2023-12-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-13T19:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_NOTTURNO_RISIERA_OPERAI",
+          "description": "Straordinario festivo notturno, Industria risiera, Operai e Intermedi",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "subsectors": [
+            "risiera"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "87-90",
+              "section": "Art. 31 - Tabelle delle maggiorazioni, Industria risiera, column Operai e Intermedi",
+              "quote": "Industria risiera [...] 9) Lavoro oltre le 40 ore settimanali festivo notturno (oltre le 8 ore) 60% 100%. Art. 31: \"Le maggiorazioni non sono cumulabili, per cui quella maggiore assorbe la minore\"."
+            },
+            "transformation": "Night overtime on a holiday: the row 'oltre le 40 ore settimanali festivo (e) notturno' of the table and the overtime on a holiday and at night of the same column (festivo 0.60, notturno 0.55) do not cumulate, the greater absorbing the lesser (Art. 31): 0.60. Base: the retribuzione mensile di fatto divided by 173.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "effective_from": "2023-12-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-13T19:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_NOTTURNO_RISIERA_IMPIEGATI",
+          "description": "Straordinario festivo notturno, Industria risiera, Impiegati",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "1.00"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "subsectors": [
+            "risiera"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "87-90",
+              "section": "Art. 31 - Tabelle delle maggiorazioni, Industria risiera, column Impiegati",
+              "quote": "Industria risiera [...] 9) Lavoro oltre le 40 ore settimanali festivo notturno (oltre le 8 ore) 60% 100%. Art. 31: \"Le maggiorazioni non sono cumulabili, per cui quella maggiore assorbe la minore\"."
+            },
+            "transformation": "Night overtime on a holiday: the row 'oltre le 40 ore settimanali festivo (e) notturno' of the table and the overtime on a holiday and at night of the same column (festivo 0.90, notturno 0.65) do not cumulate, the greater absorbing the lesser (Art. 31): 1.00. Base: the retribuzione mensile di fatto divided by 173.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "effective_from": "2023-12-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-13T19:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_NOTTURNO_MOLITORIA_PASTIFICAZIONE_OPERAI",
+          "description": "Straordinario festivo notturno, Industria molitoria e della pastificazione, Operai e Intermedi",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0.55"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "subsectors": [
+            "molitoria_pastificazione"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "87-90",
+              "section": "Art. 31 - Tabelle delle maggiorazioni, Industria molitoria e della pastificazione, column Operai e Intermedi",
+              "quote": "Industria molitoria e della pastificazione [...] 3) Lavoro oltre le 40 ore settimanali festivo (oltre 8 ore) 55%. Art. 31: \"Le maggiorazioni non sono cumulabili, per cui quella maggiore assorbe la minore\"."
+            },
+            "transformation": "Night overtime on a holiday: the table has no row of its own for this column; the overtime on a holiday and at night (festivo 0.55, notturno 0.50) do not cumulate, the greater absorbing the lesser (Art. 31): 0.55. Base: the retribuzione mensile di fatto divided by 173.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "effective_from": "2023-12-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-13T19:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_NOTTURNO_MOLITORIA_PASTIFICAZIONE_IMPIEGATI",
+          "description": "Straordinario festivo notturno, Industria molitoria e della pastificazione, Impiegati",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "1.00"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "subsectors": [
+            "molitoria_pastificazione"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "87-90",
+              "section": "Art. 31 - Tabelle delle maggiorazioni, Industria molitoria e della pastificazione, column Impiegati",
+              "quote": "Industria molitoria e della pastificazione [...] 8) Lavoro oltre le 40 ore settimanali festivo notturno (oltre le 8 ore) - 100%. Art. 31: \"Le maggiorazioni non sono cumulabili, per cui quella maggiore assorbe la minore\"."
+            },
+            "transformation": "Night overtime on a holiday: the row 'oltre le 40 ore settimanali festivo (e) notturno' of the table and the overtime on a holiday and at night of the same column (festivo 0.90, notturno 0.65) do not cumulate, the greater absorbing the lesser (Art. 31): 1.00. Base: the retribuzione mensile di fatto divided by 173.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "effective_from": "2023-12-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-13T19:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_NOTTURNO_CONSERVE_ITTICHE_OPERAI",
+          "description": "Straordinario festivo notturno, Industria conserve ittiche, Operai e Intermedi",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "subsectors": [
+            "conserve_ittiche"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "87-90",
+              "section": "Art. 31 - Tabelle delle maggiorazioni, Industria conserve ittiche, column Operai e Intermedi",
+              "quote": "Industria conserve ittiche [...] 3) Lavoro oltre le 40 ore settimanali festivo (oltre 8 ore) 50%. Art. 31: \"Le maggiorazioni non sono cumulabili, per cui quella maggiore assorbe la minore\"."
+            },
+            "transformation": "Night overtime on a holiday: the table has no row of its own for this column; the overtime on a holiday and at night (festivo 0.50, notturno 0.45) do not cumulate, the greater absorbing the lesser (Art. 31): 0.50. Base: the retribuzione mensile di fatto divided by 173.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "effective_from": "2023-12-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-13T19:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_NOTTURNO_CONSERVE_ITTICHE_IMPIEGATI",
+          "description": "Straordinario festivo notturno, Industria conserve ittiche, Impiegati",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0.70"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "subsectors": [
+            "conserve_ittiche"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "87-90",
+              "section": "Art. 31 - Tabelle delle maggiorazioni, Industria conserve ittiche, column Impiegati",
+              "quote": "Industria conserve ittiche [...] 9) Lavoro oltre le 40 ore settimanali festivo notturno (oltre le 8 ore) - 70%. Art. 31: \"Le maggiorazioni non sono cumulabili, per cui quella maggiore assorbe la minore\"."
+            },
+            "transformation": "Night overtime on a holiday: the row 'oltre le 40 ore settimanali festivo (e) notturno' of the table and the overtime on a holiday and at night of the same column (festivo 0.65, notturno 0.50) do not cumulate, the greater absorbing the lesser (Art. 31): 0.70. Base: the retribuzione mensile di fatto divided by 173.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "effective_from": "2023-12-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-13T19:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_NOTTURNO_AVICOLI",
+          "description": "Straordinario festivo notturno, Industria della macellazione e lavorazione delle specie avicole",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "1.00"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "subsectors": [
+            "avicoli"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "87-90",
+              "section": "Art. 31 - Tabelle delle maggiorazioni, Industria della macellazione e lavorazione delle specie avicole",
+              "quote": "Industria della macellazione e lavorazione delle specie avicole [...] 8) Lavoro oltre le 40 ore settimanali festivo notturno 100%. Art. 31: \"Le maggiorazioni non sono cumulabili, per cui quella maggiore assorbe la minore\"."
+            },
+            "transformation": "Night overtime on a holiday: the row 'oltre le 40 ore settimanali festivo (e) notturno' of the table and the overtime on a holiday and at night of the same column (festivo 0.90, notturno 0.65) do not cumulate, the greater absorbing the lesser (Art. 31): 1.00. Base: the retribuzione mensile di fatto divided by 173.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "effective_from": "2023-12-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-13T19:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_BIRRA_MALTO_IMPIEGATI_TURNISTI",
+          "description": "Straordinario feriale notturno, Industria della birra e del malto, Impiegati, turnisti",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "1.00"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "subsectors": [
+            "birra_malto"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "87-90",
+              "section": "Art. 31 - Tabelle delle maggiorazioni, Industria della birra e del malto, column Impiegati",
+              "quote": "Industria della birra e del malto [...] 9) Lavoro oltre le 40 ore settimanali dei turnisti in aggiunta al lavoro notturno di 8 ore iniziato alle 22 - 100%"
+            },
+            "transformation": "Night overtime of a turnista (OvertimeEvent.in_periodic_shift) after a night shift, Impiegati column: 100%; the others keep the 65% of row 6. Base: the retribuzione mensile di fatto divided by 173.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "effective_from": "2023-12-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-13T19:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
+            }
+          },
+          "shift_workers": true
+        },
+        {
+          "code": "OT_DIURNO_DISTILLATORI_OPERAI_TURNI",
+          "description": "Straordinario diurno feriale, Industria dei distillatori, Operai, turnisti",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "subsectors": [
+            "distillatori"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "87-90",
+              "section": "Art. 31 - Tabelle delle maggiorazioni, Industria dei distillatori, column Operai",
+              "quote": "Industria dei distillatori [...] 7) Lavoro oltre le 40 ore settimanali feriali a turni 60% 60%"
+            },
+            "transformation": "Weekday overtime of a worker on shifts (OvertimeEvent.in_periodic_shift): 60% (row 7) in place of the 45% of row 1. Base: the retribuzione mensile di fatto divided by 173.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "effective_from": "2023-12-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-13T19:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
+            }
+          },
+          "shift_workers": true
+        },
+        {
+          "code": "OT_DIURNO_DISTILLATORI_IMPIEGATI_TURNI",
+          "description": "Straordinario diurno feriale, Industria dei distillatori, Impiegati, turnisti",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-12-01",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "subsectors": [
+            "distillatori"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "87-90",
+              "section": "Art. 31 - Tabelle delle maggiorazioni, Industria dei distillatori, column Impiegati",
+              "quote": "Industria dei distillatori [...] 7) Lavoro oltre le 40 ore settimanali feriali a turni 60% 60%"
+            },
+            "transformation": "Weekday overtime of a worker on shifts (OvertimeEvent.in_periodic_shift): 60% (row 7) in place of the 45% of row 1. Base: the retribuzione mensile di fatto divided by 173.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "effective_from": "2023-12-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-13T19:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
+            }
+          },
+          "shift_workers": true
         }
       ],
       "supplement_bands": [
@@ -13533,12 +14798,12 @@
           "causes": [
             "dismissal"
           ],
+          "up_to_months": 36,
+          "days": 90,
           "categories": [
             "impiegato",
             "quadro"
-          ],
-          "up_to_months": 36,
-          "days": 90
+          ]
         },
         {
           "levels": [
@@ -13548,12 +14813,12 @@
           "causes": [
             "dismissal"
           ],
+          "up_to_months": 84,
+          "days": 120,
           "categories": [
             "impiegato",
             "quadro"
-          ],
-          "up_to_months": 84,
-          "days": 120
+          ]
         },
         {
           "levels": [
@@ -13563,37 +14828,57 @@
           "causes": [
             "dismissal"
           ],
+          "up_to_months": null,
+          "days": 150,
           "categories": [
             "impiegato",
             "quadro"
-          ],
-          "days": 150
+          ]
         },
         {
           "levels": [
-            "2"
+            "1S",
+            "1"
           ],
           "causes": [
-            "dismissal"
-          ],
-          "categories": [
-            "impiegato"
+            "resignation"
           ],
           "up_to_months": 36,
-          "days": 40
+          "days": 45,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
         },
         {
           "levels": [
-            "2"
+            "1S",
+            "1"
           ],
           "causes": [
-            "dismissal"
-          ],
-          "categories": [
-            "impiegato"
+            "resignation"
           ],
           "up_to_months": 84,
-          "days": 60
+          "days": 60,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "levels": [
+            "1S",
+            "1"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": null,
+          "days": 75,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
         },
         {
           "levels": [
@@ -13601,39 +14886,77 @@
           ],
           "causes": [
             "dismissal"
-          ],
-          "categories": [
-            "impiegato"
-          ],
-          "days": 90
-        },
-        {
-          "levels": [
-            "3",
-            "3A"
-          ],
-          "causes": [
-            "dismissal"
-          ],
-          "categories": [
-            "impiegato"
           ],
           "up_to_months": 36,
-          "days": 30
+          "days": 40,
+          "categories": [
+            "impiegato"
+          ]
         },
         {
           "levels": [
-            "3",
-            "3A"
+            "2"
           ],
           "causes": [
             "dismissal"
-          ],
-          "categories": [
-            "impiegato"
           ],
           "up_to_months": 84,
-          "days": 45
+          "days": 60,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "2"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": null,
+          "days": 90,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "2"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 36,
+          "days": 20,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "2"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 84,
+          "days": 30,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "2"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": null,
+          "days": 45,
+          "categories": [
+            "impiegato"
+          ]
         },
         {
           "levels": [
@@ -13643,10 +14966,81 @@
           "causes": [
             "dismissal"
           ],
+          "up_to_months": 36,
+          "days": 30,
           "categories": [
             "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "3",
+            "3A"
           ],
-          "days": 60
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 84,
+          "days": 45,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "3",
+            "3A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": null,
+          "days": 60,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "3",
+            "3A"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 36,
+          "days": 15,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "3",
+            "3A"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 84,
+          "days": 22,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "3",
+            "3A"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": null,
+          "days": 30,
+          "categories": [
+            "impiegato"
+          ]
         },
         {
           "levels": [
@@ -13657,11 +15051,11 @@
           "causes": [
             "dismissal"
           ],
+          "up_to_months": 36,
+          "days": 20,
           "categories": [
             "impiegato"
-          ],
-          "up_to_months": 36,
-          "days": 20
+          ]
         },
         {
           "levels": [
@@ -13671,12 +15065,12 @@
           ],
           "causes": [
             "dismissal"
-          ],
-          "categories": [
-            "impiegato"
           ],
           "up_to_months": 84,
-          "days": 40
+          "days": 40,
+          "categories": [
+            "impiegato"
+          ]
         },
         {
           "levels": [
@@ -13687,10 +15081,140 @@
           "causes": [
             "dismissal"
           ],
+          "up_to_months": null,
+          "days": 50,
           "categories": [
             "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "4",
+            "5",
+            "6"
           ],
-          "days": 50
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 36,
+          "days": 10,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "4",
+            "5",
+            "6"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 84,
+          "days": 20,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "4",
+            "5",
+            "6"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": null,
+          "days": 25,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 48,
+          "days": 30,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 84,
+          "days": 55,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": null,
+          "days": 70,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "3A"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 48,
+          "days": 15,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "3A"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 84,
+          "days": 30,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "3A"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": null,
+          "days": 45,
+          "roles": [
+            "intermedio"
+          ]
         },
         {
           "levels": [
@@ -13727,6 +15251,7 @@
             "dismissal",
             "resignation"
           ],
+          "up_to_months": null,
           "days": 20,
           "categories": [
             "operaio"
@@ -13746,20 +15271,20 @@
             "published_on": "2024-03-01",
             "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
           },
-          "page": "149-150",
+          "page": "149-151",
           "section": "Art. 72 - Preavviso di licenziamento e di dimissioni",
           "quote": "Per gli impiegati che hanno superato il periodo di prova, i termini di preavviso per il caso di licenziamento sono stabiliti come segue [...] Giorni di calendario 1° Super e 1° 90 120 150 2° 40 60 90 3° e 3°A 30 45 60 Altri 20 40 50 Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [...] Il licenziamento dell'operaio non in prova o le sue dimissioni potranno aver luogo in qualunque giorno della settimana, con un preavviso di: - giorni 12 di calendario, per gli operai con anzianità ininterrotta fino a 4 anni compiuti; - giorni 20 di calendario, per gli operai con anzianità ininterrotta oltre i 4 anni compiuti."
         },
-        "transformation": "Calendar days. Impiegati (and the quadri of 1° Super) on dismissal by level and service, below 3 years, 3 to 7, over 7: the exact anniversary is read in the lower band (up_to_months 36 and 84), from the middle or the end of the month; their resignation (halved, down to 22.5 days) is not modelled, as the engine computes only the indemnity the employer owes. Operai of any level, 12 days up to 4 years and 20 beyond, from any day, dismissal and resignation alike. The intermedi (2° 30/55/70, 3°A 15/30/45 days) are not modelled: the engine has no intermedio category. The indemnity is the retribuzione of the period (no extra months); the TFR treatment is not stated. The tables for birra e malto and macellazione avicola (pp. 150-151) are not modelled.",
+        "transformation": "Impiegati (and quadri at 1S and 1): the calendar days of the table by service below 3 years, from 3 to 7, beyond 7; a resignation half of them ('Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà'), a half day rounded down (22.5 to 22: the shorter obligation of the worker, the general criterion of 2026-12-06). Intermedi of level 2 and 3A (role 'intermedio'): 30/55/70 and 15/30/45 days below 4 years, from 4 to 7, beyond 7, for dismissal and resignation alike, the table naming no cause. Operai: 12 days up to 4 years, 20 beyond, from any day. The notice runs from the middle or the end of the month ('I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese'); the operai from any day of the week. Birra e malto and avicoli have their own tables (subsector_rules).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-11-01T12:13:54Z",
           "effective_from": "2023-12-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-01T12:13:54Z",
+          "verified_at": "2026-12-13T18:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-11-01-ai-notice"
+          "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
         }
       }
     },
@@ -13951,6 +15476,686 @@
             "verified_at": "2026-11-15T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-11-15-ai-alimentari-federalimentare-time-supplements"
+          }
+        }
+      }
+    },
+    "subsector_rules": {
+      "birra_malto": {
+        "notice": {
+          "bands": [
+            {
+              "levels": [
+                "1S",
+                "1"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 36,
+              "days": 90,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
+            },
+            {
+              "levels": [
+                "1S",
+                "1"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 84,
+              "days": 120,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
+            },
+            {
+              "levels": [
+                "1S",
+                "1"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": null,
+              "days": 150,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
+            },
+            {
+              "levels": [
+                "1S",
+                "1"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 36,
+              "days": 45,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
+            },
+            {
+              "levels": [
+                "1S",
+                "1"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 84,
+              "days": 60,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
+            },
+            {
+              "levels": [
+                "1S",
+                "1"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": null,
+              "days": 75,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 36,
+              "days": 55,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 84,
+              "days": 75,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": null,
+              "days": 105,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 36,
+              "days": 27,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 84,
+              "days": 37,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": null,
+              "days": 52,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "3",
+                "3A"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 36,
+              "days": 40,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "3",
+                "3A"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 84,
+              "days": 50,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "3",
+                "3A"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": null,
+              "days": 75,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "3",
+                "3A"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 36,
+              "days": 20,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "3",
+                "3A"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 84,
+              "days": 25,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "3",
+                "3A"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": null,
+              "days": 37,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "4",
+                "5",
+                "6"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 36,
+              "days": 30,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "4",
+                "5",
+                "6"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 84,
+              "days": 45,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "4",
+                "5",
+                "6"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": null,
+              "days": 60,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "4",
+                "5",
+                "6"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 36,
+              "days": 15,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "4",
+                "5",
+                "6"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 84,
+              "days": 22,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "4",
+                "5",
+                "6"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": null,
+              "days": 30,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 36,
+              "days": 40,
+              "roles": [
+                "intermedio"
+              ]
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 72,
+              "days": 55,
+              "roles": [
+                "intermedio"
+              ]
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": null,
+              "days": 70,
+              "roles": [
+                "intermedio"
+              ]
+            },
+            {
+              "levels": [
+                "3A"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 36,
+              "days": 15,
+              "roles": [
+                "intermedio"
+              ]
+            },
+            {
+              "levels": [
+                "3A"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 72,
+              "days": 30,
+              "roles": [
+                "intermedio"
+              ]
+            },
+            {
+              "levels": [
+                "3A"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": null,
+              "days": 45,
+              "roles": [
+                "intermedio"
+              ]
+            },
+            {
+              "levels": [
+                "1",
+                "2",
+                "3",
+                "3A",
+                "4",
+                "5",
+                "6"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 48,
+              "days": 12,
+              "categories": [
+                "operaio"
+              ],
+              "starts": "day_after"
+            },
+            {
+              "levels": [
+                "1",
+                "2",
+                "3",
+                "3A",
+                "4",
+                "5",
+                "6"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": null,
+              "days": 20,
+              "categories": [
+                "operaio"
+              ],
+              "starts": "day_after"
+            }
+          ],
+          "starts": "first_or_sixteenth",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "150-151",
+              "section": "Art. 72 - Preavviso di licenziamento e di dimissioni",
+              "quote": "Per gli impiegati che hanno superato il periodo di prova, i termini di preavviso per il caso di licenziamento sono stabiliti come segue [...] Giorni di calendario 1° Super e 1° 90 120 150 2° 40 60 90 3° e 3°A 30 45 60 Altri 20 40 50 Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [...] Il licenziamento dell'operaio non in prova o le sue dimissioni potranno aver luogo in qualunque giorno della settimana, con un preavviso di: - giorni 12 di calendario, per gli operai con anzianità ininterrotta fino a 4 anni compiuti; - giorni 20 di calendario, per gli operai con anzianità ininterrotta oltre i 4 anni compiuti."
+            },
+            "transformation": "Nota a verbale per l'industria della birra e del malto: impiegati 90/120/150, 55/75/105, 40/50/75, 30/45/60 days below 3 years, from 3 to 7, beyond 7, a resignation half of them, a half day rounded down (27.5 to 27, 37.5 to 37, 52.5 to 52, 22.5 to 22); intermedi of level 2 and 3A 40/55/70 and 15/30/45 days below 3 years, from 3 to 6, beyond 6; operai 12 days (96 hours) up to 4 years, 20 (160 hours) beyond, from any day.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-01T12:13:54Z",
+              "effective_from": "2023-12-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-13T18:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
+            }
+          }
+        }
+      },
+      "avicoli": {
+        "notice": {
+          "bands": [
+            {
+              "levels": [
+                "1S",
+                "1"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 48,
+              "months": 2
+            },
+            {
+              "levels": [
+                "1S",
+                "1"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": null,
+              "months": 3
+            },
+            {
+              "levels": [
+                "1S",
+                "1"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 48,
+              "months": 1
+            },
+            {
+              "levels": [
+                "1S",
+                "1"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": null,
+              "months": 1,
+              "days": 15
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 48,
+              "months": 1
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": null,
+              "months": 1,
+              "days": 15
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 48,
+              "days": 15
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": null,
+              "days": 22
+            },
+            {
+              "levels": [
+                "3",
+                "3A",
+                "4",
+                "5",
+                "6"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 48,
+              "days": 15
+            },
+            {
+              "levels": [
+                "3",
+                "3A",
+                "4",
+                "5",
+                "6"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": null,
+              "months": 1
+            },
+            {
+              "levels": [
+                "3",
+                "3A",
+                "4",
+                "5",
+                "6"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 48,
+              "days": 7
+            },
+            {
+              "levels": [
+                "3",
+                "3A",
+                "4",
+                "5",
+                "6"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": null,
+              "days": 15
+            }
+          ],
+          "starts": "first_or_sixteenth",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "151",
+              "section": "Art. 72 - Preavviso di licenziamento e di dimissioni",
+              "quote": "Per gli impiegati che hanno superato il periodo di prova, i termini di preavviso per il caso di licenziamento sono stabiliti come segue [...] Giorni di calendario 1° Super e 1° 90 120 150 2° 40 60 90 3° e 3°A 30 45 60 Altri 20 40 50 Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [...] Il licenziamento dell'operaio non in prova o le sue dimissioni potranno aver luogo in qualunque giorno della settimana, con un preavviso di: - giorni 12 di calendario, per gli operai con anzianità ininterrotta fino a 4 anni compiuti; - giorni 20 di calendario, per gli operai con anzianità ininterrotta oltre i 4 anni compiuti."
+            },
+            "transformation": "Nota a verbale per la macellazione e lavorazione delle specie avicole: every worker past the probation, 1S and 1: 2 months below 4 years, 3 beyond; 2: 1 month, 1 month and a half (1 month 15 days); the other levels 15 days, 1 month. A resignation half of them: 1 month, 1 month 15 days; 15 days, 22 days (22.5 rounded down); 7 days (7.5 rounded down), 15 days.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-01T12:13:54Z",
+              "effective_from": "2023-12-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-13T18:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
+            }
           }
         }
       }
@@ -14473,6 +16678,68 @@
         "findings": [
           "The note named the engine limitation dual_apprenticeship_contributions, resolved: it now states the INPS contributions the engine applies to first- and third-level apprentices (INPS circ. 108/2018 par. 3.4).",
           "The overtime note said the night, shift and Sunday rows were not modelled; they are supplement_bands of the same sub-sector tables."
+        ]
+      },
+      {
+        "id": "2026-12-13-gpt-alimentari-federalimentare-recheck",
+        "date": "2026-12-13",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Independent recheck, by a separate model, of the values the same-process reviews from 24 October 2026 checked.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+            "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+          },
+          {
+            "url": "https://www.fondofasa.it/wp-content/uploads/2024/05/REGOLAMENTO-2024.pdf",
+            "sha256": "a3a3d6186f46fc72f13ab282bf6ec9641ec756b40ca1fb395068c1c9f37118fa"
+          },
+          {
+            "url": "https://www.fondofasa.it/wp-content/uploads/2025/11/INFORMATIVA-2026-DEFINITIVA.pdf",
+            "sha256": "1762a7112fb0b886d57122982da64a171e12df7a4508ae692f4e9cf95b1c0ea1"
+          }
+        ],
+        "findings": [
+          "R1 — MISMATCH: missing resignation/intermedi and beer/poultry-specific notice. R2 — MATCH: eight campaign amounts; employer agreement can override. R3 — MATCH: eight omission amounts commence January 2027, not 2026. R4 — MISMATCH: 65 generic overtime bands omit special night-holiday and turnist overtime. R5 — MISMATCH: four calendar months and contract-end cap are not simply 120 days. R6 — MISMATCH: basic rates/base match, but non-cumulation and special extra-work rule not explicit. R7 — MATCH: eight night-holiday ordinary-hour rates match. R8 — MISMATCH: six months per year is not invariably 180 calendar-year days. R9 — MATCH: 5%, restricted to two day shifts on continuous alternating three-shift schedule. R10 — MATCH: reduced €1.50 plus €0.50 = €2.00 in 2026. R11 — MATCH: dual work/training rates and phases; eligibility-level assumptions not source-verifiable. R12 — MATCH: FASA nine-month fixed-term threshold and €16 employer/month in 2026. R13 — MATCH: sugar 25 years, one month/200 hours and 7/8-hour ratei; historical transfer conditional. R14 — MISMATCH: 2026 nondependent partners may enroll; 2027 notice UNVERIFIABLE. R15 — MATCH for present amounts; sugar transfer note omits signing-date restriction, and historical wording-change claim UNVERIFIABLE.",
+          "Corrected: the notice of a resigning impiegato (half the dismissal term), of the intermedi and of the birra e malto and avicoli tables (art. 72); the night overtime on a holiday of every table, the greater of its rows absorbing the lesser (art. 31); the turnisti rows of the birra (impiegati 100%) and of the distillatori (60%); the FASA family note. Kept as engine conventions: the 30-day month of the 4-month fixed-term and 6-month apprentice sickness limits; the turnisti rows lower than the night overtime, which the greater premium absorbs; the extra 50% for unavoidable slaughter hours (fourth note), a caller-rated overtime."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.notice",
+          "levels[].fixed_allowances[PREMIO_CAMPAGNA]",
+          "levels[].fixed_allowances[MANCATA_CONTRATTAZIONE]",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.sickness_rules",
+          "work_rules.time_supplements",
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.apprentice_sickness_rules",
+          "work_rules.time_supplements.supplement_bands[ALIM_TURNO_DIURNO_ZOOTECNICI]",
+          "parameters.health_funds[bilateralita_aspettativa_sindacale]",
+          "dual_apprenticeship",
+          "parameters.health_funds",
+          "parameters.loyalty_premium",
+          "coverage.notes",
+          "coverage.notes.11.text",
+          "coverage.notes.8.text"
+        ],
+        "rechecks": [
+          "2026-11-01-ai-notice",
+          "2026-11-01-ai-campaign-premium",
+          "2026-11-01-ai-omission-element",
+          "2026-11-01-ai-overtime-subsectors",
+          "2026-11-01-ai-fixed-term-comporto",
+          "2026-11-02-ai-ordinary-premiums",
+          "2026-11-02-ai-night-holiday",
+          "2026-11-07-ai-alimentari-federalimentare-apprentice-sickness",
+          "2026-11-07-ai-alimentari-federalimentare-zootecnici-day-shifts",
+          "2026-11-07-ai-alimentari-federalimentare-bilateralita-ridotta",
+          "2026-11-07-ai-alimentari-federalimentare-dual-apprenticeship",
+          "2026-11-08-ai-alimentari-federalimentare-fasa-fixed-term",
+          "2026-11-09-ai-sugar-award",
+          "2026-11-14-ai-alimentari-federalimentare-fasa-family",
+          "2026-12-10-ai-alimentari-federalimentare-stale-notes"
         ]
       }
     ],

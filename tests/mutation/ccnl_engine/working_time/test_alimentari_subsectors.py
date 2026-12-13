@@ -39,6 +39,8 @@ def _rates(subsector: str, category: WorkerCategory) -> dict[WorkKind, Decimal]:
     for band in supplements.overtime_bands:
         value = band.rate.periods[-1].value
         assert value is not None
+        if band.shift_workers:
+            continue
         for kind in band.applies_to_kinds:
             assert kind not in found, band.code
             found[kind] = value
@@ -46,27 +48,59 @@ def _rates(subsector: str, category: WorkerCategory) -> dict[WorkKind, Decimal]:
 
 
 @pytest.mark.parametrize(
-    ("subsector", "category", "day", "night", "holiday"),
+    ("subsector", "category", "day", "night", "holiday", "night_holiday"),
     [
-        ("carni", _OPERAIO, "0.45", "0.50", "0.60"),
-        ("carni", _IMPIEGATO, "0.45", "0.50", "0.60"),
-        ("vini_liquori", _OPERAIO, "0.45", "0.50", "0.60"),
-        ("vini_liquori", _IMPIEGATO, "0.45", "0.70", "0.90"),
-        ("bevande_gassate", _OPERAIO, "0.45", "0.40", "0.45"),
-        ("molitoria_pastificazione", _IMPIEGATO, "0.45", "0.65", "0.90"),
-        ("conserve_ittiche", _OPERAIO, "0.45", "0.45", "0.50"),
-        ("avicoli", _IMPIEGATO, "0.45", "0.65", "0.90"),
+        # No festivo notturno row: the greater of holiday and night (Art. 31).
+        ("carni", _OPERAIO, "0.45", "0.50", "0.60", "0.60"),
+        ("carni", _IMPIEGATO, "0.45", "0.50", "0.60", "0.60"),
+        ("vini_liquori", _OPERAIO, "0.45", "0.50", "0.60", "0.60"),
+        # Row 9 of the impiegati column: 100%.
+        ("vini_liquori", _IMPIEGATO, "0.45", "0.70", "0.90", "1.00"),
+        # Row 8, 30%, absorbed by the 45% holiday overtime.
+        ("bevande_gassate", _OPERAIO, "0.45", "0.40", "0.45", "0.45"),
+        ("molitoria_pastificazione", _IMPIEGATO, "0.45", "0.65", "0.90", "1.00"),
+        ("conserve_ittiche", _OPERAIO, "0.45", "0.45", "0.50", "0.50"),
+        ("avicoli", _IMPIEGATO, "0.45", "0.65", "0.90", "1.00"),
     ],
 )
 def test_the_rates_of_the_table_and_column(
-    subsector: str, category: WorkerCategory, day: str, night: str, holiday: str
+    subsector: str,
+    category: WorkerCategory,
+    day: str,
+    night: str,
+    holiday: str,
+    night_holiday: str,
 ) -> None:
-    """One rate a kind: rows 1, 6 (or the night overtime row) and 3."""
+    """One rate a kind: rows 1, 6 (or the night overtime row), 3, festivo notturno."""
     assert _rates(subsector, category) == {
         WorkKind.WEEKDAY: Decimal(day),
         WorkKind.NIGHT: Decimal(night),
         WorkKind.HOLIDAY: Decimal(holiday),
+        WorkKind.NIGHT_HOLIDAY: Decimal(night_holiday),
     }
+
+
+@pytest.mark.parametrize(
+    ("subsector", "category", "kind", "rate"),
+    [
+        ("birra_malto", _IMPIEGATO, WorkKind.NIGHT, "1.00"),
+        ("distillatori", _OPERAIO, WorkKind.WEEKDAY, "0.60"),
+        ("distillatori", _IMPIEGATO, WorkKind.WEEKDAY, "0.60"),
+    ],
+)
+def test_the_turnisti_rows(
+    subsector: str, category: WorkerCategory, kind: WorkKind, rate: str
+) -> None:
+    """Birra row 9 (turnisti after a night shift), distillatori row 7 (a turni)."""
+    ccnl, _ = with_subsector(_CCNL, subsector, category)
+    assert ccnl.work_rules is not None
+    assert ccnl.work_rules.time_supplements is not None
+    (band,) = (
+        b
+        for b in ccnl.work_rules.time_supplements.overtime_bands
+        if b.shift_workers and kind in b.applies_to_kinds
+    )
+    assert band.rate.periods[-1].value == Decimal(rate)
 
 
 def test_a_dash_leaves_the_rate_to_the_caller() -> None:
@@ -82,7 +116,12 @@ def test_an_unstated_sub_sector_is_priced_with_the_first_table() -> None:
     assert ccnl.work_rules is not None
     assert ccnl.work_rules.time_supplements is not None
     bands = ccnl.work_rules.time_supplements.overtime_bands
-    assert {b.code for b in bands} == {"OT_DIURNO", "OT_NOTTURNO", "OT_FESTIVO"}
+    assert {b.code for b in bands} == {
+        "OT_DIURNO",
+        "OT_NOTTURNO",
+        "OT_FESTIVO",
+        "OT_FESTIVO_NOTTURNO",
+    }
 
 
 def test_a_sub_sector_of_another_ccnl_is_refused() -> None:
