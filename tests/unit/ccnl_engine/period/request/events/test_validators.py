@@ -1,4 +1,4 @@
-"""Events that do not fit the employment are refused (review M01-M03)."""
+"""Events that do not fit the employment are refused (review M01-M04)."""
 
 from __future__ import annotations
 
@@ -17,6 +17,7 @@ from ccnl_engine import (
     PeriodInput,
 )
 from ccnl_engine.absence.inputs import AbsenceEvent
+from ccnl_engine.absence.insured.inputs import PaternityLeaveEvent
 from ccnl_engine.events import ArrearsEvent, OvertimeEvent, OvertimeKind, WorkEvent
 from ccnl_engine.inputs import (
     EmploymentPeriod,
@@ -108,3 +109,31 @@ def test_arrears_may_be_dated_apart() -> None:
 def test_without_an_employment_nothing_is_checked() -> None:
     """A request that tracks no employment has nothing to check against."""
     assert event_errors((_overtime(date(2026, 1, 8)),), None) == ()
+
+
+def _paternity(*days: int, before: int = 0) -> PaternityLeaveEvent:
+    return PaternityLeaveEvent(
+        tuple(date(2026, 2, d) for d in days), days_taken_before=before
+    )
+
+
+def test_a_paternity_day_in_two_events_is_refused() -> None:
+    """M04: the same 10 February in two parts of the leave would pay it twice."""
+    assert event_errors((_paternity(9, 10), _paternity(11, 12, before=2)), None) == ()
+    (error,) = event_errors((_paternity(9, 10), _paternity(10, 11, before=2)), None)
+    assert "1 day(s) from 2026-02-10" in error
+    (error,) = event_errors((_paternity(9), _paternity(9, before=1)), None)
+    assert "2026-02-09" in error
+
+
+def test_a_later_part_counts_the_earlier_ones() -> None:
+    """M05: two parts of a run each starting from zero would pay 10 + 10 days."""
+    (error,) = event_errors((_paternity(9, 10), _paternity(11, 12)), None)
+    assert "holds 2 day(s), and days_taken_before states 0" in error
+    assert event_errors((_paternity(11, 12, before=2), _paternity(9, 10)), None) == ()
+
+
+def test_the_refusal_reaches_the_request() -> None:
+    """The input is refused on construction, before any item."""
+    with pytest.raises(InvalidInputError, match="paternity event"):
+        _input(_paternity(9, 10), _paternity(10, before=2), month=2)
