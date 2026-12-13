@@ -126,3 +126,39 @@ def test_the_next_period_crosses_into_the_next_year() -> None:
         expected.period_net,
         expected.closing_state,
     )
+
+
+def test_the_calendar_refuses_what_the_calculation_refuses() -> None:
+    """January paid on 7 March closes January after February: both refuse it."""
+    plan = replace(year(commercio_l4()), payment_dates={1: date(2026, 3, 7)})
+
+    with pytest.raises(InvalidInputError, match="competence order") as calendar:
+        _ENGINE.plan_payments(plan)
+    with pytest.raises(InvalidInputError, match="competence order") as calculation:
+        _ENGINE.calculate_competence_year(plan)
+    assert calendar.value.field == calculation.value.field
+
+
+def test_the_remaining_payments_follow_the_state() -> None:
+    """The calendar keeps every run; the remaining ones shrink as runs close."""
+    plan = year(commercio_l4())
+    calendar = _ENGINE.plan_payments(plan)
+    computed = _ENGINE.calculate_competence_year(plan).period_results
+    may, last = computed[4].closing_state, computed[-1].closing_state
+
+    assert _ENGINE.remaining_payments(plan) == calendar
+    assert _ENGINE.remaining_payments(plan, may) == calendar[5:]
+    assert _ENGINE.remaining_payments(plan, last) == ()
+    assert _ENGINE.plan_payments(replace(plan, opening_state=last)) == calendar
+
+
+def test_the_calendar_is_in_calculation_order() -> None:
+    """Runs paid on the same day keep the order the year computes them in."""
+    plan = year(commercio_l4())
+    computed = [
+        str(r.run.run_id)
+        for r in _ENGINE.calculate_competence_year(plan).period_results
+        if r.run is not None
+    ]
+
+    assert [str(p.run_id) for p in _ENGINE.plan_payments(plan)] == computed

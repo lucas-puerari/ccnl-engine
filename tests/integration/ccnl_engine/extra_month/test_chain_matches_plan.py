@@ -13,6 +13,8 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine import PayrollEngine, PeriodInput, PeriodResult
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
@@ -39,6 +41,7 @@ def _rateo(result: object) -> dict[str, object]:
     return {k: decision.inputs[k] for k in ("kind", "months", "fraction")}
 
 
+@pytest.mark.census("commercio-confcommercio")
 def test_the_chained_fourteenth_reads_the_suspended_month() -> None:
     """5/12 and 743.23 EUR both ways, with the same decision and windows."""
     plan = year_plan(

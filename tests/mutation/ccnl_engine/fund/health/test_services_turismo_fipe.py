@@ -263,6 +263,7 @@ def test_commercio_funds(
     )
 
 
+@pytest.mark.census("commercio-confcommercio")
 def test_commercio_fondo_est_carries_the_solidarity_contribution() -> None:
     """10% INPS solidarity on the 13 EUR of the employer, none on the EBT."""
     result = _run("commercio-confcommercio", "4", frozenset({"ebt", "fondo_est"}))
@@ -275,6 +276,7 @@ def test_commercio_fondo_est_carries_the_solidarity_contribution() -> None:
     assert "solidarity" not in _entries(result, "ebt_")
 
 
+@pytest.mark.census("commercio-confcommercio")
 def test_commercio_13th_pays_the_ebt_and_both_elements() -> None:
     """The EBT and the two elements are due on 14 months, Fondo Est on 12.
 
@@ -296,6 +298,7 @@ def test_commercio_13th_pays_the_ebt_and_both_elements() -> None:
     ) == sorted([_pct("0.003", december), Decimal("16.00")])
 
 
+@pytest.mark.census("commercio-confcommercio")
 def test_commercio_quadro_pays_quas_and_quadrifor_a_twelfth_a_month() -> None:
     """Qu.A.S. 390 + 56 EUR a year from 2026 (p. 18), Quadrifor 50 + 25 (p. 19).
 
@@ -320,6 +323,7 @@ def test_commercio_quadro_pays_quas_and_quadrifor_a_twelfth_a_month() -> None:
     assert not _entries(result, "fondo_est_")
 
 
+@pytest.mark.census("commercio-confcommercio")
 def test_commercio_quadro_without_quas_owes_37_eur() -> None:
     """Qu.A.S. not paid: an element of 37 EUR (p. 18); Quadrifor owes none."""
     result = _run("commercio-confcommercio", "Q", frozenset({"ebt", "quadrifor"}))

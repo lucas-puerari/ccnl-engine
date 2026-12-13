@@ -65,6 +65,7 @@ def _entry(result: PeriodResult, account: str) -> Decimal:
     )
 
 
+@pytest.mark.census("commercio-confcommercio")
 def test_no_contribution_and_the_tfr_paid() -> None:
     """Fon.Te.: no employer or employee part, the TFR goes to the fund."""
     result = _run("commercio-confcommercio", "4", "FONTE")
@@ -89,6 +90,7 @@ def test_public_employee_cannot_confer_the_tfr_alone() -> None:
         _run("funzioni-centrali-aran", "FUNZIONARI", "PERSEO_SIRIO")
 
 
+@pytest.mark.census("commercio-confcommercio")
 def test_half_the_tfr_to_the_fund() -> None:
     """Art. 8 c. 7 lett. c): half to Fon.Te., the rest kept in the company."""
     whole = _entry(_run("commercio-confcommercio", "4", "FONTE"), "pension_fund_tfr")

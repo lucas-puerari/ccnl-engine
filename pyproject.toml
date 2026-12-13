@@ -163,6 +163,7 @@ pythonpath = ["."]
 addopts = "--import-mode=importlib --cov=src/ccnl_engine --cov-report=term-missing --cov-report=xml --cov-fail-under=100 -q"
 markers = [
     "legal_scenario: end-to-end scenario checked against an independent legal oracle",
+    "census(*ccnl_ids): the CCNLs whose census rows the test verifies; '*' for a test across every CCNL",
 ]
 filterwarnings = [
     "error::DeprecationWarning",
