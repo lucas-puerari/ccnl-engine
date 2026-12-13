@@ -3,6 +3,8 @@
 Without ``calendar_override`` the engine runs the calendar the CCNL grants.  A custom
 calendar is accepted only as a ``CalendarOverride`` with a domain reason; an
 override that drops or lowers a CCNL extra month raises ``InvalidInputError``.
+``plan_payments`` lists the payments of a plan before computing them, and
+``calculate_next_period`` computes them one at a time from the last state.
 """
 
 from ccnl_engine import (
@@ -68,3 +70,16 @@ try:
     engine.calculate_competence_year(year_request(only_thirteenth))
 except InvalidInputError as exc:
     print(f"Rejected: {exc}")
+
+# The payments the plan makes, in payment order, before computing any.
+payments = engine.plan_payments(year_request())
+print(
+    "Payments:", ", ".join(f"{p.run_id}@{p.payment_date}" for p in payments[:3]), "..."
+)
+
+# One payslip at a time: each run opens on the state the previous one closed.
+first = engine.calculate_next_period(year_request())
+second = engine.calculate_next_period(year_request(), first.closing_state)
+assert [first.run, second.run] == [r.run for r in result.period_results[:2]]
+assert second.period_net == result.period_results[1].period_net
+print(f"Next payslips: {first.period_id}, then {second.period_id}")
