@@ -172,6 +172,7 @@ def month_window(
         non_accruing_days=tuple(sorted(non_accruing)),
         unknown_days=tuple(sorted(unknown)),
         weighted=_weighted(before, matured, ctx, (leave, opening)),
+        unweighted=Decimal(0) if before is None else before.unweighted,
         days_known=imported is None,
     )
 
@@ -263,7 +264,8 @@ def _weighted(
     if before.weighted is None:
         return None
     return min(
-        before.weighted + max(matured - before.matured, Decimal(0)) * ratio, matured
+        before.weighted + max(matured - before.matured, Decimal(0)) * ratio,
+        matured - before.unweighted,
     )
 
 
