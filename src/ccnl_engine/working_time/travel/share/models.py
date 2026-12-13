@@ -117,6 +117,11 @@ class TravelDailyShare(BaseModel):
             (Occhiali art. 96: not due "nel caso che l'assenza dalla sede per
             missione non superi le 24 ore").  ``None`` pays every day whole.
         partial_rate: Share of such a day.
+        last_fraction_from: Hours away from which, inclusive, the last
+            fraction of a mission longer than 24 hours is a day of trasferta
+            (Chimica art. 25: "la frazione ultima di tempo superiore o pari a
+            12 ore"), where a single day must exceed ``partial_from_hours``;
+            ``None`` applies the same threshold to both.
         excluded: Codes of the allowances the monthly pay of ``base`` leaves
             out (Logistica art. 79: the EDR of 2021, without effect on any
             institute); empty for none.
@@ -169,6 +174,9 @@ class TravelDailyShare(BaseModel):
         default=None, ge=Decimal(0), le=Decimal(24)
     )
     partial_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(5))
+    last_fraction_from: Decimal | None = Field(
+        default=None, gt=Decimal(0), lt=Decimal(24)
+    )
     excluded: tuple[str, ...] = ()
     mission_quotas: MissionQuotas | None = None
     habitual_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(5))

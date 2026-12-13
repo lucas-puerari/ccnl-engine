@@ -12911,7 +12911,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "a6060de514c3bd044b68b49789201abb997fc7222f42c815ca9300d577f6a9e5",
+    "source_hash": "e64e903a0943a0cf133b080faa313adcac61b939f22dd437e6bebe58aa70c71a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -13895,7 +13895,6 @@
             ]
           },
           "hours_paid_apart": false,
-          "role": "turno_3x7",
           "provenance": {
             "status": "verified",
             "location": {
@@ -13916,10 +13915,11 @@
               "extraction_timestamp": "2026-11-08T09:00:00Z",
               "effective_from": "2006-05-10",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-08T09:00:00Z",
+              "verified_at": "2026-12-13T20:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-11-08-ai-chimica-farmaceutica-federchimica-saturday"
-            }
+              "review_id": "2026-12-13-gpt-chimica-farmaceutica-federchimica-recheck"
+            },
+            "transformation": "10% on the ordinary hours worked on Saturday of a week spread over 4 or 6 days (art. 8 C 1): the clause names no shift pattern, so the band is every worker's; the Saturday hours of a five-day week are overtime, not this band."
           }
         },
         {
@@ -14655,7 +14655,8 @@
           "EDR",
           "ELEMENTO_PEREQUATIVO"
         ],
-        "no_overnight_deduction": "232.41"
+        "no_overnight_deduction": "232.41",
+        "last_fraction_from": "12"
       },
       "provenance": {
         "status": "verified",
@@ -14671,7 +14672,7 @@
           "section": "Art. 25 - Trasferta, punto 1",
           "quote": "d) un’indennità di trasferta pari al 50% della retribuzione giornaliera (1/25) di cui al punto 1) dell’articolo 15, se la trasferta dura oltre le 12 e sino alle 24 ore. Tale indennità viene ridotta al 20% quando l’invio in trasferta del lavoratore sia particolarmente frequente. Se la trasferta dura più di 24 ore, l’indennità di cui sopra viene calcolata moltiplicando la percentuale dovuta della retribuzione giornaliera per il numero dei giorni di trasferta, a tal fine si considera giorno di trasferta anche la frazione ultima di tempo superiore o pari a 12 ore. [...] l’indennità di cui al punto d) viene corrisposta, dopo il primo mese, nella misura del 35% e, dopo il secondo mese, nella misura del 20%. Qualora la trasferta non abbia comportato il pernottamento fuori sede, la retribuzione mensile di cui al punto 1) dell’art. 15, utile per calcolare le percentuali del 50% e del 20% di cui al punto d), dovrà essere considerata al netto della cifra di 232,41 euro. L’indennità di cui al punto d) non fa parte della retribuzione a nessun effetto del presente Contratto"
         },
-        "transformation": "50% of the daily pay, the art. 15 punto 1 pay (minimo, IPO, scatti, individual elements; the EAR, the EDR and the elemento perequativo out, as for the daily quota of art. 20) over 25, for each day of a trasferta of more than 12 hours, nothing at or below 12; after the first month 35% and after the second 20% (discounts 0.30 and 0.60 of the 50%), 20% for a frequent trasferta (habitual_discount 0.60). Without an overnight stay away the monthly pay drops by 232.41 EUR before the share (no_overnight_deduction). 'non fa parte della retribuzione a nessun effetto': no TFR. Travel, board and lodging and the other costs are refunded at cost (letters a-c), outside the allowance.",
+        "transformation": "50% of the daily pay, the art. 15 punto 1 pay (minimo, IPO, scatti, individual elements; the EAR, the EDR and the elemento perequativo out, as for the daily quota of art. 20) over 25, for each day of a trasferta of more than 12 hours, nothing at or below 12; after the first month 35% and after the second 20% (discounts 0.30 and 0.60 of the 50%), 20% for a frequent trasferta (habitual_discount 0.60). Without an overnight stay away the monthly pay drops by 232.41 EUR before the share (no_overnight_deduction). 'non fa parte della retribuzione a nessun effetto': no TFR. Travel, board and lodging and the other costs are refunded at cost (letters a-c), outside the allowance. A mission of more than 24 hours counts its last fraction of 12 hours or more as a day ('si considera giorno di trasferta anche la frazione ultima di tempo superiore o pari a 12 ore': last_fraction_from), where a single trip must last over 12.",
         "note": "CNEL n. 579 is a Word file: no page, the section locates the clause. No later renewal reprints art. 25 (renumbered art. 22 in the stesura of 2012, p. 35, which only cites it): the 2006 text and its 232,41 euro stand. The last fraction of a longer trasferta counts as a day from 12 hours ('superiore o pari'): the engine pays a day past 12 hours, so the caller states such a fraction of exactly 12 hours as more (rare case, general criterion of 2026-12-06). The fixed diaria of the Operatori di Vendita (art. 25 punto 2) is agreed individually: the caller states it on the event (daily_amount). The Lubrificanti e GPL rates (25%, 15%, 10%) belong to those sectors, outside this file.",
         "extraction": {
           "method": "ai",
@@ -14702,6 +14703,93 @@
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
         "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://w, sha256 00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee)."
+      }
+    },
+    "subsector_rules": {
+      "abrasivi": {
+        "sunday_holidays": {
+          "holidays": [
+            "04-25",
+            "05-01",
+            "06-02",
+            "01-01",
+            "01-06",
+            "08-15",
+            "11-01",
+            "12-08",
+            "12-25",
+            "12-26",
+            "easter_monday"
+          ],
+          "divisor": "25",
+          "ex_november_fourth": {
+            "month": 8,
+            "hours": "8",
+            "hourly_divisor": "173",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-579-ccnl-chimica-2006",
+                  "title": "CCNL industria chimica, chimico-farmaceutica, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo definitivo 10 maggio 2006 (CNEL n. 579, file Word)",
+                  "kind": "cnel",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/579",
+                  "published_on": "2006-05-10",
+                  "sha256": "a9926705b06590a6d8fbe2e6ab683c75d56dfd9e898e7b0f71fb377d7edef3d6"
+                },
+                "section": "Art. 13 - Riposi aggiuntivi e riduzione dell'orario di lavoro",
+                "quote": "Inoltre, in occasione del pagamento della retribuzione del mese di agosto, a fronte della ex festività del 4 novembre e in sostituzione del trattamento per detta festività previsto dal precitato Accordo interconfederale, verrà erogato un trattamento aggiuntivo complessivo pari a 8/173 della retribuzione di fatto. Quanto sopra compete in ragione annua."
+              },
+              "transformation": "8/173 of the retribuzione di fatto (minimo, IPO, scatti, individual elements and the EAR; the EDR out, art. 15 B 2) with the August pay, in place of the treatment of 4 November on the first Sunday of November.",
+              "note": "Paid 'in ragione annua': an employment that does not cover the whole year records the clause limitation (its share is not sourced).",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-11-03T09:59:08Z",
+                "effective_from": "2006-05-10",
+                "verification_status": "unverified"
+              }
+            }
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-579-ccnl-chimica-2006",
+                "title": "CCNL industria chimica, chimico-farmaceutica, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo definitivo 10 maggio 2006 (CNEL n. 579, file Word)",
+                "kind": "cnel",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/579",
+                "published_on": "2006-05-10",
+                "sha256": "a9926705b06590a6d8fbe2e6ab683c75d56dfd9e898e7b0f71fb377d7edef3d6"
+              },
+              "section": "Art. 11 - Riposo settimanale - Giorni festivi; art. 12 - Trattamento economico per la Pasqua, specificità settoriali",
+              "quote": "Nella ricorrenza pasquale [...] verrà corrisposto a tutti i lavoratori l’importo di una quota giornaliera della retribuzione globale di fatto (1/25). Specificità settoriali: Ceramica e Abrasivi. Il trattamento economico di cui sopra non trova applicazione."
+            },
+            "transformation": "The Sunday holidays of the CCNL without Easter: art. 12 does not apply to the Ceramica e Abrasivi sectors.",
+            "note": "The 3x shift workers take rest days instead (Art. 11 last paragraphs): not told apart. 4 October, a holiday from 2026 (L. 151/2025), is not in the 2006 list: its Sunday stays open. The ex 4 November of art. 13 ('8/173 della retribuzione di fatto') is on the same fixed pay as Easter, the EAR included (day_excluded 11-04: EDR). Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the 'retribuzione globale di fatto' of the Easter quota counts the night and shift supplements the month pays to a turnista (global_pay_days easter), the CHIM_TURNO_NOTTURNO_CIFRA indemnity included, since art. 12 names the global pay of fact and leaves out no element.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-07T10:00:00Z",
+              "effective_from": "2006-05-10",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-13T20:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-13-gpt-chimica-farmaceutica-federchimica-recheck"
+            }
+          },
+          "excluded": [
+            "EAR",
+            "EDR",
+            "ELEMENTO_PEREQUATIVO"
+          ],
+          "day_excluded": {
+            "11-04": [
+              "EDR"
+            ]
+          },
+          "global_pay_days": []
+        }
       }
     }
   },
@@ -15159,6 +15247,103 @@
         "findings": [
           "Fibre, Abrasivi and Lubrificanti/GPL TEM tables acquired for four effective dates; sector-specific non-monthly rules remain limited.",
           "2006 text, art. 20 specificità settoriali: Ceramica e Abrasivi divide actual pay by 173; art. 52: Lubrificanti/GPL receive a fourteenth month at end of June (1 July to 30 June accrual)."
+        ]
+      },
+      {
+        "id": "2026-12-13-gpt-chimica-farmaceutica-federchimica-recheck",
+        "date": "2026-12-13",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Independent recheck, by a separate model, of the values the same-process reviews from 24 October 2026 checked.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/579",
+            "sha256": "a9926705b06590a6d8fbe2e6ab683c75d56dfd9e898e7b0f71fb377d7edef3d6"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/091218_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202010-2012.pdf",
+            "sha256": "a0b24f309c05253dc46e57cba8b0635766270d5be4c28379d2525f0643d330be"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/180719_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%202019-GIUGNO%202022.pdf",
+            "sha256": "8f6f3e6a461bf49d66fed093750c2830ecca6d6efc26b929191fce0d267b2c9c"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+            "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/151015_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL%202016-2018.pdf",
+            "sha256": "e2b00ae64c50403e2352a78b14ed4859609ae4cb1b502d2e7f361ae8ffbea783"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/468",
+            "sha256": "8b39b932916762ab7a1b65bc40784bf30b530cf43096003aec3f566912e80f99"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/178786",
+            "sha256": "88d0b9af3d0bdb975a5c3316dafeacba36523d5444cb98726f3518905db63383"
+          },
+          {
+            "url": "https://wp-notiziario.confindustria.umbria.it/wp-content/uploads/2024/06/113.24-All.-Tabelle-minimi_ipo_edr_luglio-2024.pdf",
+            "sha256": "07bed9c1c018a150625bb85ab245e5fdfa5cde8130737b1defd964dce36c2408"
+          },
+          {
+            "url": "https://wp-notiziario.confindustria.umbria.it/wp-content/uploads/2025/06/134.25-All.-Tabelle-minimi_ipo_luglio-2025.pdf",
+            "sha256": "357209cdc188e2a9afb89039e43863c57f25397cb6937aaf5caa6450d9dad991"
+          },
+          {
+            "url": "https://www.confindustria.an.it/documenti/2025/11_novembre/225_25TabelleMinimi_ipo_dicembre2025.pdf",
+            "sha256": "8f30b6f9eaebe45c06988eb179bd5486e5002d707922be8f760be984722610e6"
+          },
+          {
+            "url": "https://confindustriatoscanacentroecosta.it/wp-content/uploads/2026/05/All.-Tabelle-minimi_ipo_luglio-2026.pdf",
+            "sha256": "cbdb7878f93eacd2ee9f5467cac157ebb7ca6ceaa1d1354871a6f75017aefef4"
+          }
+        ],
+        "findings": [
+          "R1 — MATCH: null termination formula/limitation; actual daily divisor unverified. R2 — MATCH: 50/34/46/33% ordinary premiums (also 4/50% bands). R3 — MISMATCH: Saturday 10% wrongly restricted to `turno_3x7` (EUR 10 lost per EUR 100 hourly base hour). R4 — MATCH: A/B TEM excludes separate EUR 190/100 EAR from art. 20 quota. R5 — MISMATCH: Abrasivi exempt from Easter 1/25, JSON pays it (at least EUR 68.5112 on July-2026 F TEM alone). R6 — MATCH numerical 5%/overtime tiers; UNVERIFIABLE complete 2012–2022 amendment survey. R7 — UNVERIFIABLE completeness: 30% art. 9(11) abolition and Easter numerator not proven; R5 mismatch persists. R8 — MISMATCH at exactly 12h last travel fraction (conditional on strict engine boundary); apprenticeship add-ons and injury interpretation UNVERIFIABLE. R9 — MATCH stale-note removal; Easter night/shift inclusion remains UNVERIFIABLE. R10 — UNVERIFIABLE four-PDF assertion (December HTTP 403); 162/162 direct dated row matches and 54/54 December indirect matches.",
+          "Corrected: the Saturday 10% of art. 9 point 10 is every worker's, not the 3x7 only; no Easter quota in the abrasivi (art. 12, specificità settoriali); the last fraction of 12 hours or more of a mission over 24 hours is a day of trasferta (art. 25). Kept: no daily divisor of the leave at termination (art. 20 limits 1/25 to the Sunday holiday)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.leave_rules.termination absent",
+          "coverage.notes[LEAVE AT TERMINATION]",
+          "work_rules.time_supplements.supplement_bands",
+          "levels.base_salary",
+          "levels.fixed_allowances[EAR]",
+          "work_rules.sunday_holidays.holidays",
+          "work_rules.time_supplements.overtime_bands",
+          "coverage.notes",
+          "work_rules.time_supplements",
+          "work_rules.absence_rules",
+          "work_rules.sunday_holidays",
+          "work_rules.leave_rules.permits",
+          "levels.fixed_allowances",
+          "levels.fixed_allowances",
+          "apprenticeship",
+          "work_rules.sickness_rules",
+          "work_rules.insured_absence.injury",
+          "work_rules.travel_allowance",
+          "levels.base_salary_by_subsector",
+          "work_rules.sunday_holidays.provenance.note",
+          "levels.base_salary_by_subsector.fibre",
+          "levels.base_salary_by_subsector.abrasivi",
+          "levels.base_salary_by_subsector.lubrificanti",
+          "levels.subsectors"
+        ],
+        "rechecks": [
+          "2026-10-31-ai-leave-termination",
+          "2026-11-02-ai-ordinary-premiums",
+          "2026-11-08-ai-chimica-farmaceutica-federchimica-saturday",
+          "2026-11-08-ai-federchimica-ear-hourly-quota",
+          "2026-11-08-ai-federchimica-easter",
+          "2026-11-10-ai-excess-hours",
+          "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness",
+          "2026-12-07-ai-chimica-farmaceutica-federchimica-closure",
+          "2026-12-10-ai-chimica-farmaceutica-federchimica-stale-notes",
+          "2026-12-11-federchimica-comparti"
         ]
       }
     ],
