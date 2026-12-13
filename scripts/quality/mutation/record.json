@@ -36,6 +36,7 @@
     "src/ccnl_engine/withholding/deferral/inputs.py",
     "src/ccnl_engine/termination/notice/rules.py",
     "src/ccnl_engine/termination/notice/handlers.py",
+    "src/ccnl_engine/termination/notice/deferral/rules.py",
     "src/ccnl_engine/termination/notice/settlement/services.py",
     "src/ccnl_engine/termination/naspi/rules.py",
     "src/ccnl_engine/termination/naspi/services.py",
@@ -161,12 +162,12 @@
   ],
   "scores": {
     "core": {
-      "killed": 10591,
+      "killed": 10650,
       "survived": 309,
       "other": 5,
       "not_checked": 71,
       "equivalent": 18,
-      "total": 10905,
+      "total": 10964,
       "score": 97.1,
       "minimum": 93.0
     },
@@ -1708,6 +1709,16 @@
       "equivalent": 0,
       "total": 115,
       "score": 98.3,
+      "minimum": 93.0
+    },
+    "src/ccnl_engine/termination/notice/deferral/rules.py": {
+      "killed": 59,
+      "survived": 0,
+      "other": 0,
+      "not_checked": 0,
+      "equivalent": 0,
+      "total": 59,
+      "score": 100.0,
       "minimum": 93.0
     }
   }

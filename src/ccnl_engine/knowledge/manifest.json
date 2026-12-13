@@ -99,7 +99,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/agenzie-viaggio-fiavet",
       "ruleset_version": "2026.2",
-      "source_hash": "666c04410626e2e037457c0115db79ed3baaa7226aef56935bdfea87b2669e8f",
+      "source_hash": "9a21875f5f1265403b9473ff4323037b2f03dae5af1a299a18bc7b8496e17754",
       "source_type": "institutional_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/agenzie-viaggio-fiavet.json.gz"
@@ -1190,7 +1190,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/industria-turistica-federturismo",
       "ruleset_version": "2026.2",
-      "source_hash": "0d46d404b0087adfb5ee9ca4f81d2bef72c6b5dc3c45354d906606f0e88ae3ef",
+      "source_hash": "acd7f3c6c5d68a0cc7c0ddf9243d7d154b0699016bcd2c774e53b800c3188257",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/industria-turistica-federturismo.json.gz"
