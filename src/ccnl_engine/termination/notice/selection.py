@@ -38,14 +38,12 @@ def _issue(code: str, message: str, *, fact: str | None = None) -> EventEffect:
     )
 
 
-def _band(
-    event: NoticeIndemnityEvent, terms: NoticeTerms
-) -> tuple[NoticeBand, int] | EventEffect:
-    """Return the CCNL band of the worker and the months of service, or why not.
+def _unstated(terms: NoticeTerms) -> EventEffect | None:
+    """Return the issue of a notice the run cannot select a band of, or ``None``.
 
     Returns:
-        The band and the months of service on the day of the act, or the
-        ``incomplete`` issue that leaves the indemnity out.
+        The ``incomplete`` issue of a CCNL without notice, or of an unstated
+        regime, service or role the bands depend on; ``None`` otherwise.
     """
     if terms.rules is None:
         return _issue(
@@ -66,6 +64,32 @@ def _band(
             "Employment.seniority does not state: the indemnity is not computed",
             fact="seniority",
         )
+    if terms.roles is None and any(
+        terms.level in b.levels for b in terms.rules.bands if b.roles
+    ):
+        return _issue(
+            "notice_roles_unknown",
+            "the CCNL sets the notice of the level by the role of the worker "
+            "(Employment.roles), which is not stated",
+            fact="roles",
+        )
+    return None
+
+
+def _band(
+    event: NoticeIndemnityEvent, terms: NoticeTerms
+) -> tuple[NoticeBand, int] | EventEffect:
+    """Return the CCNL band of the worker and the months of service, or why not.
+
+    Returns:
+        The band and the months of service on the day of the act, or the
+        ``incomplete`` issue that leaves the indemnity out.
+    """
+    missing = _unstated(terms)
+    if missing is not None:
+        return missing
+    assert terms.rules is not None
+    assert terms.seniority is not None
     months = terms.seniority.months_at(event.received_on)
     band = terms.rules.band(
         terms.level,
@@ -75,6 +99,7 @@ def _band(
         terms.hired_on,
         terms.ground,
         part_month=terms.seniority.part_month_on(event.received_on),
+        roles=terms.roles or frozenset(),
     )
     if band is None and terms.ground is None and terms.rules.grounded:
         return _issue(

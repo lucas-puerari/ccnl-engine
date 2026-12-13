@@ -4705,7 +4705,7 @@
       },
       {
         "kind": "info",
-        "text": "HOURLY RATE AND SUPPLEMENTS (Testo Unico 12 December 2019, unchanged by the 2024 renewal, artt. 149-157, 206-211): without a caller value the engine derives the hourly base (the normale retribuzione of art. 206 over 168), the 15% on ordinary night hours from 22 to 6 (art. 151), the 30% on festività hours paid as straordinario festivo (art. 155 with art. 149), the 30% on ordinary Sunday hours (art. 153; 10% at the motorway fuel stations of art. 157, role impianto_carburante_autostradale: Employment.roles must be stated) and the 30% on the hours of the weekly rest day (art. 156). Art. 155 also pays the festività hours themselves: the engine posts the 30% only and the run is provisional. Second-level agreements may replace the Sunday and night rules (art. 153). Not derived: the divisors 182 and 195 of the 42- and 45-hour weeks; shift work, left to second-level bargaining."
+        "text": "HOURLY RATE AND SUPPLEMENTS (Testo Unico 12 December 2019, unchanged by the 2024 renewal, artt. 149-157, 206-211): without a caller value the engine derives the hourly base (the normale retribuzione of art. 206 over 168), the 15% on ordinary night hours from 22 to 6 (art. 151), the 30% on festività hours paid as straordinario festivo (art. 155 with art. 149), the 30% on ordinary Sunday hours (art. 153; 10% at the motorway fuel stations of art. 157, role impianto_carburante_autostradale: Employment.roles must be stated) and the 30% on the hours of the weekly rest day (art. 156). Art. 155 also pays the festività hours themselves: the engine posts the 30% only and the run is provisional. Second-level agreements may replace the Sunday and night rules (art. 153). The divisors 182 and 195 of the 42- and 45-hour weeks are read from Employment.weekly_hours (week_divisors). Not derived: shift work, left to second-level bargaining."
       },
       {
         "kind": "info",
@@ -4746,7 +4746,7 @@
     "effective_until": "2027-03-31",
     "source": "https://www.confesercenti.it/wp-content/uploads/2023/01/CCNL_contratto-collettivo-nazionale.pdf",
     "verification_status": "unverified",
-    "source_hash": "22db4b6bf1e3f809132cf182a34ef87b2dcba884eb1ac6a88126531ec4b8999c",
+    "source_hash": "f5eddde7195851f752ca37e6e9291f87e3df5c8e78f7add2d13cc0664b04047a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6970,6 +6970,71 @@
           "The notice note named the resolved limitation notice_indemnity_day_measure.",
           "The sickness transformation called the exempt events of c. 3 unmodelled; they are an input (SicknessEpisode.short_absence_exempt).",
           "Source 1 called the 2024 una tantum unmodelled; it is parameters.una_tantum UT_2024_2025. The 2022 protocol una tantum (source 3) is still not modelled."
+        ]
+      },
+      {
+        "id": "2026-12-13-gpt-terziario-confesercenti-recheck",
+        "date": "2026-12-13",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Independent recheck, by a separate model, of the values the same-process reviews from 24 October 2026 checked.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confesercenti.it/wp-content/uploads/2023/01/CCNL_contratto-collettivo-nazionale.pdf",
+            "sha256": "18a2f10cf41209a56523473660321348214c1d8d54900257cf805ad8488f7ec0"
+          },
+          {
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2024//20279.pdf",
+            "sha256": "31788db6977a060829e19b5f4a6f2ed5528d774a62c14be677e55cf2076b7870"
+          },
+          {
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2024//20260.pdf",
+            "sha256": "3b40cf4b51935290efb18c1ff22b3d1a51f7cd09720dc204c0f4295d3cf26cd9"
+          }
+        ],
+        "findings": [
+          "- R1 — MATCH: 5% base-pay cash allowances; OV absence not proof of disqualification. - R2 — MATCH: 42h/182 and 45h/195. - R3 — UNVERIFIABLE in part: apprentice-level payment and promotion interpretation not explicit; other seniority values MATCH. - R4 — MATCH for 100% less INPS; weekday/Sunday and comporto restrictions UNVERIFIABLE. - R5 — MATCH for 100% less INAIL/ordinary payment; weekday/Sunday and 4 October extension UNVERIFIABLE. - R6 — MATCH for 60/90/100 and day offsets; injury-day pay and INAIL condition not encoded in checked fields. - R7 — MATCH: apprentice 80% from day 5, 90% from day 21. - R8 — MATCH: workplace patron is an art. 154 holiday under art. 191. - R9 — MATCH for patron; 4 October statutory and Sunday restrictions UNVERIFIABLE here. - R10 — MATCH for express apprentice sickness amounts, duration/probation; INPS stacking, year interpretation, holiday exclusion UNVERIFIABLE. - R11 — MATCH: both operator pay series and €15.50/€14.46 increments; model start not original effective date. - R12 — MATCH for provincial/national third-element rules; actual provincial figures UNVERIFIABLE. - R13 — MATCH: beyond weekly hour 48 → 20%, hours 41–48 → 15%. - R14 — MATCH for renewal's table/installments, contractual reductions and diaria; apprentice timing and separate-taxation legal claim UNVERIFIABLE. - R15 — MATCH for corrected provenance of renewal and sickness; INPS-l",
+          "Corrected: note 18 said the 182 and 195 divisors were not derived; they are (week_divisors). Unverifiable items concern statute details outside the CCNL, not its values."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "levels[*].fixed_allowances[IND_CASSA]",
+          "work_rules.time_supplements.week_divisors",
+          "parameters.seniority_increments",
+          "work_rules.sickness_rules.holiday",
+          "work_rules.insured_absence.injury.holiday",
+          "work_rules.insured_absence.injury",
+          "coverage.notes",
+          "work_rules.insured_absence.injury.apprentice_bands",
+          "work_rules.apprentice_sickness_rules",
+          "levels.OV1",
+          "levels.OV2",
+          "parameters.seniority_increments.amount_by_level",
+          "work_rules.time_supplements.overtime_bands",
+          "parameters.una_tantum",
+          "work_rules.travel_allowance",
+          "coverage.notes.21.text",
+          "meta.sources.1.title",
+          "work_rules.notice.provenance.note",
+          "work_rules.sickness_rules.provenance.transformation"
+        ],
+        "rechecks": [
+          "2026-11-01-ai-cashier-allowance",
+          "2026-11-01-ai-week-divisors",
+          "2026-11-06-ai-terziario-confesercenti-apprentice-seniority",
+          "2026-11-08-ai-terziario-confesercenti-holiday-in-sickness",
+          "2026-11-08-ai-terziario-confesercenti-injury-holiday",
+          "2026-11-08-ai-terziario-confesercenti-injury-integration",
+          "2026-11-08-ai-terziario-confesercenti-injury-apprentice-bands",
+          "2026-11-08-ai-terziario-confesercenti-patron-holiday",
+          "2026-11-09-ai-commerce-local-absence",
+          "2026-11-13-ai-terziario-confesercenti-apprentice-sickness",
+          "2026-11-13-ai-terziario-confesercenti-sales-operators",
+          "2026-11-14-ai-provincial-elements",
+          "2026-11-14-ai-48th-hour",
+          "2026-11-28-ai-confesercenti-close",
+          "2026-12-10-ai-terziario-confesercenti-stale-notes"
         ]
       }
     ],
