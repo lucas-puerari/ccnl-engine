@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 54 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 53 verified / 3 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🔍 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-02-16 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-12-13 |
 | **Latest salary tranche** | 2026-12-01 |
 
 ## Review history
@@ -93,6 +93,7 @@ come indicata nell’allegato B del presente CCNL, tenuto conto del monte ore
 formativo e dell’anzianità di servizio. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Arts. 93, 95, 97, 110 c. 8 and 124 of the texts of 16 February 2024 and 10 April 2026, by sha256, against L. 260/1949 as amended by L. 151/2025. | corrected | shift_work: none in the CCNL.<br>4 October covered from 2026 by the holiday clauses; Sunday holidays topped up during compulsory maternity. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Art. 58 of the text of 10 April 2026 (PDF p. 81) by sha256, against D.Lgs. 81/2015 art. 16. | corrected | Modelled the availability allowance of the lavoro intermittente: 30% of the normale retribuzione and the ratei. |
+| 2026-12-13 | gpt-6-sol (ai) | Independent recheck, by a separate model, of the values the same-process reviews from 24 October 2026 checked. | corrected | - R1 — **MISMATCH**: checked `permits_hourly=false` versus current JSON `true`; daily ex-festività and ferie /26 otherwise supported. - R2 — **MATCH**: 40h five-day ROL, ramp, 32h/4 days ex-festività, hourly ROL; month boundaries inferred. - R3 — **MATCH**: both notice tables, calendar starts, TFR exclusion. - R4 — **MATCH**: six-day 66h ROL and 26-day ferie. - R5 — **MATCH**: 100% sickness-holiday target. - R6 — **MATCH**: compulsory maternity/paternity holiday 100%; Sunday/patron inferred. - R7 — **MATCH**: injury-holiday 100% net of INAIL/ordinary integration; Sunday detail uncertain. - R8 — **MATCH**: ordinary/serious sickness bands and exclusions; conditional INPS entitlement matters. - R9 — **MATCH**: patron day is a covered holiday for sickness and injury. - R10 — **MATCH**: €15/€30 brackets and single 10% reduction. - R11 — **MATCH**: historical extra-month offset and merit exemption. - R12 — **MATCH** for patron top-ups; **UNVERIFIABLE** for separate Sunday maternity stacking. - R13 — **MATCH**: exact rolling 365-day lookback. - R14 — **MATCH**: ROL/ex-festività deadline 31 July following year. - R15 — **MATCH** against contract holiday clauses; full 2026 statutory calendar not established by CCNL. - R16 — **MATCH**: 44/48-hour bands, six-month deadline, 15% premium. - R17 — **UNVERIFIABLE** for rest-day 30% (no percentage in Art. 97(F)); festive 30% matches.<br>Corrected: STUDI_RIPOSO is a derived reading (art. 97 F gives no rate; read as the 30% of art. 95), no longer verified. permits_hourly is true in the data, as the hourly ROL needs; the label of the earlier entry was stale. |
 
 ## Salary table
 

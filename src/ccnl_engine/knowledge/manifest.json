@@ -2023,7 +2023,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/studi-professionali-confprofessioni",
       "ruleset_version": "2026.2",
-      "source_hash": "ad1e61dfd7369d9d349a1c844564f182beb6e804605022b1e1f79e6396357a40",
+      "source_hash": "aca39f5fb9221cdbb5c460d0f3ea6b9d0f5ae222242961b958d0cb9d67730120",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/studi-professionali-confprofessioni.json.gz"
@@ -2074,7 +2074,7 @@
       "valid_to": "2027-03-31",
       "ruleset_id": "ccnl/terziario-confesercenti",
       "ruleset_version": "2026.2",
-      "source_hash": "22db4b6bf1e3f809132cf182a34ef87b2dcba884eb1ac6a88126531ec4b8999c",
+      "source_hash": "f5eddde7195851f752ca37e6e9291f87e3df5c8e78f7add2d13cc0664b04047a",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/terziario-confesercenti.json.gz"
