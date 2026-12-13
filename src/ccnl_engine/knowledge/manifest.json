@@ -116,7 +116,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/alimentari-federalimentare",
       "ruleset_version": "2026.2",
-      "source_hash": "7e033b2536c45d91faf5bde876bec1003a264130160c552e9f5caf29cb5d5561",
+      "source_hash": "a1432edb338556c5acc8374bfb23c5b16555a9242f8105430ebf2d68dd4d742c",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/alimentari-federalimentare.json.gz"
@@ -456,7 +456,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/chimica-farmaceutica-federchimica",
       "ruleset_version": "2026.2",
-      "source_hash": "a6060de514c3bd044b68b49789201abb997fc7222f42c815ca9300d577f6a9e5",
+      "source_hash": "e64e903a0943a0cf133b080faa313adcac61b939f22dd437e6bebe58aa70c71a",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/chimica-farmaceutica-federchimica.json.gz"
@@ -1768,7 +1768,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva",
       "ruleset_version": "2026.2",
-      "source_hash": "8528f99684b8d8bd991e0789f0f6a36262c6523990739f88c86d5f3317273274",
+      "source_hash": "67a1cd3d241d5d482e0ca35eb278ed9b29cdbc40109fe5fcce9b030cf5ea9e73",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json.gz"
@@ -1785,7 +1785,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pubblici-esercizi-fipe-angem",
       "ruleset_version": "2026.2",
-      "source_hash": "0f42ec6f5193134b445a3cd681ac184c7a0e8932e0ccca8f433f6366a954515c",
+      "source_hash": "95bd4e54e05533d58bebb0854d0eff481c26ff680bc829005e6c21b963f6ef5d",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/pubblici-esercizi-fipe-angem.json.gz"

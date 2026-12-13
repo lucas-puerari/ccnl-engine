@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-06-26 |
-| **Last review** | 2026-12-10 |
+| **Last review** | 2026-12-13 |
 | **Latest salary tranche** | 2027-12-01 |
 
 ## Review history
@@ -78,6 +78,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | A reading the texts leave open, settled by the maintainer decision of 2026-12-05: guarantee_premium_2027. | corrected | The four readings of art. 13 (trigger, eligibility, proportion, absorption) are the rule; the welfare alternative, the Fon.Te. choice and the crisis exemption are facts of the employer and the worker the caller states (maintainer decision of 2026-12-05). |
 | 2026-12-06 | claude-opus-5-5 (ai) | Art. 114 cc. 4-6 (new-hire ramp, seasonal and peak contracts, sector seniority) read on the signed scan p. 94 by OCR. | corrected | The seasonal (art. 89) and peak (art. 90) fixed terms are spared the ramp; the ramp counts the recognised sector seniority of c. 6. |
 | 2026-12-10 | claude-opus-5-5 (ai) | Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed. | corrected | The guarantee element named the limitation guarantee_premium_2027, removed by the decision of 2026-12-05.<br>The holiday overtime bands left the 20% of art. 132 open; the decision of 2026-12-05 settled it (note HOLIDAY OVERTIME).<br>A separate session checked the reworded texts against the bundle data and the engine code on the same day: all true; its two precisions (the small-firm first-level rates, the note the net-basis decision points to) applied. |
+| 2026-12-13 | gpt-6-sol (ai) | Independent check, by a separate model on the OCR of the signed renewal of 5 June 2024, of the parental leave and the extra months (art. 183 c. 4, art. 184 c. 6, art. 199 c. 8, art. 201 c. 5). | confirmed | MATCH: art. 183 c. 4 counts the parental leave for the tredicesima; art. 184 c. 6 counts maternity and paternity for the quattordicesima from the signing and the parental leave from 1 December 2027; art. 199 c. 8 and art. 201 c. 5 agree; nothing sets the ristorazione collettiva apart (its Nota di raccordo concerns the timing of the pay increases).<br>UNVERIFIABLE by the text: the proration of the quattordicesima for a parental leave before 1 December 2027; the engine counts its calendar days as an unpaid absence, as for Turismo. |
+| 2026-12-13 | gpt-6-sol (ai) | Independent check, by a separate model on the OCR of the signed CCNL of 8 February 2018 and the renewal of 5 June 2024, of the day the quattordicesima is paid (art. 184 cc. 1-2). | confirmed | MATCH: art. 184 c. 1 (p. 126) takes the pay 'in atto al 30 giugno'; c. 2 pays the quattordicesima 'con la retribuzione del mese di luglio'; the renewal of 5 June 2024 replaces only c. 6 (p. 17).<br>UNVERIFIABLE by the text: the competence month and the exact day; the engine keeps June as the competence and the base, and pays it on the day of the ordinary July payslip. |
 
 ## Salary table
 

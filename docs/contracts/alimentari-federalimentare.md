@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 275 verified / 0 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 290 verified / 10 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🔍 Reviewed | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-03-01 |
-| **Last review** | 2026-12-10 |
+| **Last review** | 2026-12-13 |
 | **Latest salary tranche** | 2027-01-01 |
 
 ## Review history
@@ -81,6 +81,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Sugar-industry punto 25 (gratifica venticinquennale, PDF p. 230) and punto 14 (hourly normal pay over 174, PDF p. 212), read in the cited file by sha256. | corrected | The 200 hours of the operai were valued over the general divisor 173: punto 14 sets 174.<br>Applied: the ratei of 8 and 7 hours a whole year on death or permanent incapacity before 25 years. |
 | 2026-11-16 | claude-opus-5-5 (ai) | Art. 74 quater (FASA, PDF p. 157): the worker share and the opt-in from 1 June 2029, read in the cited file by sha256. | corrected | Applied: the EUR 2 worker share from 1 June 2029 and the end of the enrolment, employer share included, of a worker who does not opt in. |
 | 2026-12-10 | claude-opus-5-5 (ai) | Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed. | corrected | The note named the engine limitation dual_apprenticeship_contributions, resolved: it now states the INPS contributions the engine applies to first- and third-level apprentices (INPS circ. 108/2018 par. 3.4).<br>The overtime note said the night, shift and Sunday rows were not modelled; they are supplement_bands of the same sub-sector tables. |
+| 2026-12-13 | gpt-6-sol (ai) | Independent recheck, by a separate model, of the values the same-process reviews from 24 October 2026 checked. | corrected | R1 — MISMATCH: missing resignation/intermedi and beer/poultry-specific notice. R2 — MATCH: eight campaign amounts; employer agreement can override. R3 — MATCH: eight omission amounts commence January 2027, not 2026. R4 — MISMATCH: 65 generic overtime bands omit special night-holiday and turnist overtime. R5 — MISMATCH: four calendar months and contract-end cap are not simply 120 days. R6 — MISMATCH: basic rates/base match, but non-cumulation and special extra-work rule not explicit. R7 — MATCH: eight night-holiday ordinary-hour rates match. R8 — MISMATCH: six months per year is not invariably 180 calendar-year days. R9 — MATCH: 5%, restricted to two day shifts on continuous alternating three-shift schedule. R10 — MATCH: reduced €1.50 plus €0.50 = €2.00 in 2026. R11 — MATCH: dual work/training rates and phases; eligibility-level assumptions not source-verifiable. R12 — MATCH: FASA nine-month fixed-term threshold and €16 employer/month in 2026. R13 — MATCH: sugar 25 years, one month/200 hours and 7/8-hour ratei; historical transfer conditional. R14 — MISMATCH: 2026 nondependent partners may enroll; 2027 notice UNVERIFIABLE. R15 — MATCH for present amounts; sugar transfer note omits signing-date restriction, and historical wording-change claim UNVERIFIABLE.<br>Corrected: the notice of a resigning impiegato (half the dismissal term), of the intermedi and of the birra e malto and avicoli tables (art. 72); the night overtime on a holiday of every table, the greater of its rows absorbing the lesser (art. 31); the turnisti rows of the birra (impiegati 100%) and of the distillatori (60%); the FASA family note. Kept as engine conventions: the 30-day month of the 4-month fixed-term and 6-month apprentice sickness limits; the turnisti rows lower than the night overtime, which the greater premium absorbs; the extra 50% for unavoidable slaughter hours (fourth note), a caller-rated overtime. |
 
 ## Salary table
 

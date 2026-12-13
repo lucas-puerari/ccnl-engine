@@ -33,14 +33,16 @@ def extra_payment_date(
         day: Day the payslips of the month are paid on, without a clause.
 
     Returns:
-        The day of the clause, else ``day`` of ``payment_month``, the last
+        The day of the clause, else ``day`` of the month of the clause (with
+        the ordinary pay of that month) or of ``payment_month``, the last
         day of the month when it has no such day.
     """
     clause = {
         "thirteenth": ccnl.parameters.thirteenth_payment_day,
         "fourteenth": ccnl.parameters.fourteenth_payment_day,
     }.get(kind)
-    if clause is None:
-        last = calendar.monthrange(year, payment_month)[1]
-        return date(year, payment_month, min(day, last))
+    if clause is None or clause.day is None:
+        month = payment_month if clause is None else clause.month
+        last = calendar.monthrange(year, month)[1]
+        return date(year, month, min(day, last))
     return date(year, clause.month, clause.day)
