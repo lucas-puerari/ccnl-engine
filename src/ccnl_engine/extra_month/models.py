@@ -365,7 +365,7 @@ class ExtraMonthAccrual:
         scale: Factor of the hours of the months accrued over the hours of
             the run that pays them, ``1`` when the hours did not change in
             the window (see
-            :func:`~ccnl_engine.employment.change.services.rateo_scale`).
+            :func:`~ccnl_engine.extra_month.weight.rules.window_weight`).
 
     Raises:
         ValueError: When ``months`` is outside ``[0, 12]``,
