@@ -59,16 +59,12 @@ def percentage_supplement(
     Returns:
         The ordinary percentage base and its rounded role supplement.
     """
-    named = allowance.percentage_base_allowances
     as_of, hours = hourly
     own_elements = base + sum(
-        (
-            value if item.hourly is None else monthly_equivalent(item, as_of, hours)
-            for item, value in allowances
-            if item.code in named
-            or (allowance.percentage_include_individual and item.individual)
-        ),
-        start=base * 0,
+        value
+        + (Decimal(0) if item.hourly is None else item.hourly.value_at(as_of) * hours)
+        for item, value in allowances
+        if _counts(allowance, item)
     )
     if allowance.percentage_include_seniority:
         own_elements += seniority
@@ -77,16 +73,30 @@ def percentage_supplement(
     return own_elements, money(own_elements * rate)
 
 
+def _counts(allowance: Allowance, item: Allowance) -> bool:
+    """Return whether the percentage of ``allowance`` counts ``item``.
+
+    Returns:
+        ``True`` for a named element, and for an individual one unless the
+        percentage leaves individual elements out.
+    """
+    return item.code in allowance.percentage_base_allowances or (
+        allowance.percentage_include_individual and item.individual
+    )
+
+
 def _hours(
-    ccnl: CCNL, named: tuple[str, ...], allowances: Elements, as_of: date
+    ccnl: CCNL, allowance: Allowance, allowances: Elements, as_of: date
 ) -> Decimal:
     """Return the monthly hours an element paid by the hour is counted on.
 
     Returns:
-        The hourly divisor of the CCNL when a named element is paid by the
-        hour, else zero: no CCNL without one needs a divisor.
+        The hourly divisor of the CCNL when an element the percentage counts
+        is paid by the hour, else zero: no CCNL without one needs a divisor.
     """
-    if any(item.hourly is not None and item.code in named for item, _ in allowances):
+    if any(
+        item.hourly is not None and _counts(allowance, item) for item, _ in allowances
+    ):
         return ccnl.parameters.hourly_divisor.value_at(as_of)
     return Decimal(0)
 
@@ -120,7 +130,7 @@ def role_supplements(
         if allowance.percentage_rate is None:
             continue
         named = allowance.percentage_base_allowances
-        hours = _hours(ccnl, named, allowances, as_of)
+        hours = _hours(ccnl, allowance, allowances, as_of)
         own, supplement = percentage_supplement(
             allowance, base, seniority, allowances, (as_of, hours)
         )

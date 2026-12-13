@@ -192,3 +192,11 @@ def test_no_integration_when_the_own_elements_reach_the_floor() -> None:
         _ccnl(levels=(floor,)), allowances, Decimal(1000), Decimal(0), _DAY
     )
     assert len(priced) == 2
+
+
+def test_an_individual_element_paid_by_the_hour_counts_on_the_monthly_hours() -> None:
+    """A stated hourly utile di cottimo of 0.50 counts 86.50 a month (x 173)."""
+    cottimo = _allowance("COTTIMO", individual=True, hourly=_ts("0.50"))
+    allowances = ((_caposquadra(), Decimal(0)), (cottimo, Decimal(0)))
+    priced = role_supplements(_ccnl(), allowances, Decimal(1000), Decimal(0), _DAY)
+    assert priced[0][1] == Decimal("108.65")
