@@ -81,11 +81,6 @@
         "kind": "info",
         "capability": "sickness",
         "text": "SICKNESS PAY BANDS (art. 21 c. 5): 100% for 183 days and 75% for 182 more (213 and 213 above 10 years of seniority), counted with the comporto over the 547 days before each last illness (sickness_rules.cumulation, bands with window_days 547)."
-      },
-      {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: resignation halves 2 months and 15 days (a half-day remainder the calendar-day data model cannot represent); the 2026 renewal is newer than the 2023 article and was not fully OCR-verified.",
-        "capability": "termination_notice"
       }
     ]
   },
@@ -5484,7 +5479,7 @@
     "effective_until": null,
     "source": "https://www.aiscat.it/contratto-collettivo-autostrade-trafori",
     "verification_status": "unverified",
-    "source_hash": "95250a0c0c0b5f07f95381d6ea9ecfd3a63574cf165ca239a337907b23e4dcd1",
+    "source_hash": "407d234fd84e433dcf5a4fb4d528f083606ed1537fa5e91e4ed9bc8178459390",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6049,6 +6044,276 @@
         },
         "transformation": "30 EUR a day with an overnight stay in Italy (overnight), absorbing the band of more than 12 hours at 20 EUR from 1 January 2017; abroad 'concordato di volta in volta' (c. 11): no amount, the event states daily_amount. The CCNL says nothing on the TFR: the event states tfr_base."
       }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "A1",
+            "A",
+            "AQ"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 59,
+          "completed_months": true,
+          "months": 2,
+          "days": 15
+        },
+        {
+          "levels": [
+            "A1",
+            "A",
+            "AQ"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 3,
+          "days": 15
+        },
+        {
+          "levels": [
+            "A1",
+            "A",
+            "AQ"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 4,
+          "days": 15
+        },
+        {
+          "levels": [
+            "A1",
+            "A",
+            "AQ"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 59,
+          "completed_months": true,
+          "months": 1,
+          "days": 7
+        },
+        {
+          "levels": [
+            "A1",
+            "A",
+            "AQ"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 22
+        },
+        {
+          "levels": [
+            "A1",
+            "A",
+            "AQ"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 2,
+          "days": 7
+        },
+        {
+          "levels": [
+            "B1",
+            "B1+",
+            "B",
+            "B+"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 59,
+          "completed_months": true,
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "B1",
+            "B1+",
+            "B",
+            "B+"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 2
+        },
+        {
+          "levels": [
+            "B1",
+            "B1+",
+            "B",
+            "B+"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2,
+          "days": 15
+        },
+        {
+          "levels": [
+            "B1",
+            "B1+",
+            "B",
+            "B+"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 59,
+          "completed_months": true,
+          "days": 22
+        },
+        {
+          "levels": [
+            "B1",
+            "B1+",
+            "B",
+            "B+"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1
+        },
+        {
+          "levels": [
+            "B1",
+            "B1+",
+            "B",
+            "B+"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1,
+          "days": 7
+        },
+        {
+          "levels": [
+            "D",
+            "C1",
+            "C",
+            "C+"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 59,
+          "completed_months": true,
+          "months": 1
+        },
+        {
+          "levels": [
+            "D",
+            "C1",
+            "C",
+            "C+"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "D",
+            "C1",
+            "C",
+            "C+"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2
+        },
+        {
+          "levels": [
+            "D",
+            "C1",
+            "C",
+            "C+"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 59,
+          "completed_months": true,
+          "days": 15
+        },
+        {
+          "levels": [
+            "D",
+            "C1",
+            "C",
+            "C+"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "days": 22
+        },
+        {
+          "levels": [
+            "D",
+            "C1",
+            "C",
+            "C+"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1
+        }
+      ],
+      "starts": "first_or_sixteenth",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "autostrade-trafori-src-a15133d6",
+            "title": "CCNL Autostrade e trafori, stesura sottoscritta 5 luglio 2024",
+            "kind": "associazione",
+            "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_AUTOSTRADE_stesura_5luglio2024_firmato.pdf",
+            "sha256": "a15133d6a3db6a0dbc9d8b48934d607ec4f3fe56c96f2c8aaf207d3f7212c2d5",
+            "published_on": "2024-07-05"
+          },
+          "page": "64–65",
+          "section": "Articolo 45 - Preavviso, commi 1–8",
+          "quote": "In caso di dimissioni i termini di preavviso dovuti dal lavoratore sono ridotti alla metà delle misure suddette. I termini del preavviso decorrono dall’1 o dal 16 di ciascun mese."
+        },
+        "transformation": "Art. 45 for a dismissal by level group (A1, A and AQ; B1, B and their plus; D, C1, C and C+) and service: before the fifth year (completed months), up to the tenth, beyond; from the next 1st or 16th. A resignation takes half: the halves of 2 months 15 days, 3 months 15 days, 4 months 15 days and 1 month 15 days fall on half a day and are rounded down (worker-favourable reading). The renewal of 26 June 2026 (OCR of all 52 pages) does not change art. 45.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-13T15:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-13T15:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-13-ai-autostrade-trafori-notice",
+          "effective_from": "2025-01-01"
+        }
+      }
     }
   },
   "verification": {
@@ -6250,6 +6515,27 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-13-ai-autostrade-trafori-notice",
+        "date": "2026-12-13",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The notice, proposed by a separate model from the signed text in force in 2026 and checked on its pages.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_AUTOSTRADE_stesura_5luglio2024_firmato.pdf",
+            "sha256": "a15133d6a3db6a0dbc9d8b48934d607ec4f3fe56c96f2c8aaf207d3f7212c2d5"
+          }
+        ],
+        "findings": [
+          "Notice article read on PDF p. 64–65: every band of the table and the resignation rule checked against the proposal; 18 bands encoded."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.notice"
         ]
       }
     ]

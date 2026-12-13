@@ -163,6 +163,9 @@ class NoticeRules(BaseModel):
         suspended_by_absence: Whether a documented sickness or work injury
             keeps the notice from starting and interrupts it (Assofarm art.
             43 c. 6).
+        start_deferred_on_dismissal: Whether a dismissal notice may not
+            start during a documented sickness, work injury or ferie, and
+            starts after them instead (FIAVET art. 190 c. 4).
         tfr_base: Whether the indemnity is in the TFR base by the CCNL;
             ``None`` when the CCNL does not say, and then it is out of it
             (Cass. 19 January 2023 n. 1581).
@@ -178,6 +181,7 @@ class NoticeRules(BaseModel):
     bands: tuple[NoticeBand, ...] = Field(min_length=1)
     starts: NoticeStart = NoticeStart.DAY_AFTER
     suspended_by_absence: bool = False
+    start_deferred_on_dismissal: bool = False
     tfr_base: bool | None = None
     seasonal_bands: tuple[NoticeBand, ...] = ()
     provenance: RuleProvenance
