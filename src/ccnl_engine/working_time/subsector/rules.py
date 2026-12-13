@@ -251,6 +251,8 @@ def _with_sector_rules(
         changed["seniority_increments"] = own
     if rules is not None and category in rules.hourly_divisor_by_category:
         changed["hourly_divisor"] = rules.hourly_divisor_by_category[category]
+    if rules is not None and rules.additional_months is not None:
+        changed["additional_months"] = rules.additional_months
     update: dict[str, object] = {
         "apprenticeship": tracks,
         "parameters": parameters.model_copy(update=changed),
