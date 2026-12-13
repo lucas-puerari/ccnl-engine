@@ -62,6 +62,8 @@ from tests.knowledge.ccnl_engine.period.sector.oracles import (
     COMMERCIO_YEAR,
     CONFAPI_JUNE,
     CONFAPI_YEAR,
+    COOP_SOCIALI_JUNE,
+    COOP_SOCIALI_YEAR,
     DMO_JUNE,
     DMO_YEAR,
     EDILIZIA_IMPIEGATI_JUNE,
@@ -145,6 +147,7 @@ _ALIMENTARI = "alimentari-federalimentare"
 _CHIMICA = "chimica-farmaceutica-federchimica"
 _TURISMO = "turismo-federalberghi"
 _STUDI = "studi-professionali-confprofessioni"
+_COOP = "cooperative-sociali"
 #: mètaSalute and the flexible benefits of Federmeccanica are modelled, on
 #: the employer cost only; the scenarios state that the employer pays neither,
 #: as their oracles leave them out.
@@ -154,6 +157,9 @@ _TERZ_OWED = frozenset({"contractual_funds"})
 _COMMERCIO_OWED = frozenset({"contractual_funds"})
 #: Studi models CADIPROF and EBIPRO; the scenarios leave them unstated.
 _STUDI_OWED = frozenset({"contractual_funds"})
+#: The health fund of the Cooperative sociali (Art. 87) is owed for every
+#: permanent worker; the oracle pays it.
+_COOP_OWED: frozenset[str] = frozenset()
 #: The funds of Turismo, FIPE, ristorazione, DMO and Alimentari are modelled;
 #: the scenarios leave the employer's funds unstated, as their oracles leave
 #: the funds out: a missing fact, owed like an open limitation.
@@ -271,6 +277,25 @@ SCENARIOS = {
         STUDI_JUNE,
         _STUDI_OWED,
         net_pay_reliable=False,
+        terminated=True,
+    ),
+    "coop-sociali-year": Scenario(
+        _COOP,
+        "C1",
+        WorkerCategory.IMPIEGATO,
+        50,
+        COOP_SOCIALI_YEAR,
+        _COOP_OWED,
+        net_pay_reliable=True,
+    ),
+    "coop-sociali-june": Scenario(
+        _COOP,
+        "C1",
+        WorkerCategory.IMPIEGATO,
+        50,
+        COOP_SOCIALI_JUNE,
+        _COOP_OWED,
+        net_pay_reliable=True,
         terminated=True,
     ),
     "turismo-year": Scenario(
@@ -528,6 +553,7 @@ _RESIDUAL_LEAVE_UNPAID: dict[str, str | None] = {
     _TURISMO: None,
     _FIPE: None,
     _STUDI: None,
+    _COOP: None,
     _DMO: None,
     _RISTORAZIONE: None,
     _EDIL: "leave_accrual_not_modelled",
@@ -684,10 +710,16 @@ def test_owed_amounts_leave_the_totals_they_touch_short(name: str) -> None:
         else:
             features = {b.feature for b in result.blockers}
             # The unmodelled residual leave, the overtime supplement past the
-            # exempt quota and the unpaid Sunday holiday leave the employer
-            # cost short.
+            # exempt quota, the unpaid Sunday holiday and a NASpI contribution
+            # decided without its case leave the employer cost short.
             short = bool(
-                {"termination_residual_leave", "overtime", "sunday_holiday"} & features
+                {
+                    "termination_residual_leave",
+                    "overtime",
+                    "sunday_holiday",
+                    "naspi_dismissal",
+                }
+                & features
             )
             assert result.is_employer_cost_complete is not short
 

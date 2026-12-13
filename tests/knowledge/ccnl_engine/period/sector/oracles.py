@@ -26,6 +26,8 @@ and a 2025 income of 40,000 EUR (no renewal substitute tax):
   tranche of September;
 - confapi: Metalmeccanico Unionmeccanica Confapi 5th level impiegato, 50
   employees, the tranche of June;
+- coop sociali: Cooperative sociali C1, 50 employees, the quattordicesima
+  of half a month;
 - edilizia-impiegati: ANCE impiegato of the 3rd level, 30 employees,
   fourteen payments, the EDR outside the TFR and the Prevedi contributo
   contrattuale.
@@ -82,6 +84,9 @@ __all__ = [
     "COMMERCIO_YEAR",
     "CONFAPI_JUNE",
     "CONFAPI_YEAR",
+    "COOP_SANITA",
+    "COOP_SOCIALI_JUNE",
+    "COOP_SOCIALI_YEAR",
     "DMO_JUNE",
     "DMO_YEAR",
     "EDILIZIA_IMPIEGATI_JUNE",
@@ -837,6 +842,64 @@ STUDI_YEAR = sector_year(
     terminated=False,
 )
 STUDI_JUNE = sector_year(_studi_june(), _STUDI, _HALF_YEAR, terminated=True)
+
+
+# Cooperative sociali: C1, 50 employees.
+
+#: C1 minimo contrattuale conglobato: CCNL Cooperative sociali 2023-2025,
+#: testo completo Legacoopsociali 2025, Art. 76, PDF p. 106 (sha256
+#: 3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440):
+#: "C1 € 60,00 € 1.485,21 € 30,00 € 1.515,21 € 30,00 € 1.545,21", the
+#: tranche of 10/2025, the last of the renewal, in force through 2026.
+_COOP_C1 = Decimal("1545.21")
+#: Quattordicesima (Art. 79bis, p. 109): half "di una retribuzione mensile
+#: in vigore nel mese di corresponsione", paid with June, in twelfths of the
+#: months of service: six for a hire on 1 January.  Tredicesima of one
+#: monthly pay in December (Art. 79).  Both in the TFR base.
+_COOP_FOURTEENTH = _cents(_COOP_C1 / 2 * 6 / 12)
+#: Assistenza sanitaria integrativa (Art. 87, p. 114): 5 EUR a month from 1
+#: May 2013 for every permanent worker, 5 more from 1 January 2025.
+COOP_SANITA = HealthFund(Decimal(10))
+
+
+def _coop_year() -> tuple[Pay, ...]:
+    pays = [Pay(_run(m), _COOP_C1, _COOP_C1) for m in range(1, 13)]
+    pays.insert(6, Pay(_run(6, "fourteenth"), _COOP_FOURTEENTH, _COOP_FOURTEENTH))
+    pays.append(Pay(_run(12, "thirteenth"), _COOP_C1, _COOP_C1))
+    return tuple(pays)
+
+
+def _coop_june() -> tuple[Pay, ...]:
+    pays = [Pay(_run(m), _COOP_C1, _COOP_C1) for m in range(1, 6)]
+    #: Six twelfths of the tredicesima with the last month, and the residual
+    #: leave at the "retribuzione normale di fatto giornaliera (1/26)" of
+    #: Art. 59: six twelfths of the 26 days of ferie (Art. 60, p. 95: "per
+    #: ogni mese di servizio prestato a 1/12"), 13 days, and of the 4 days of
+    #: permesso for the abolished holidays, 2 days.
+    pay = _COOP_C1
+    leave = _cents(Decimal(13) * pay / 26) + _cents(Decimal(2) * pay / 26)
+    june = pay + _cents(pay * 6 / 12) + leave
+    return (
+        *pays,
+        Pay(_run(6), june, june),
+        Pay(_run(6, "fourteenth"), _COOP_FOURTEENTH, _COOP_FOURTEENTH),
+    )
+
+
+#: Art. 59 (p. 94): a listed holiday on the weekly rest day pays a further
+#: 1/26; Art. 60: the 4 November, moved to the first Sunday, by the same
+#: rule.  1 November 2026 is a Sunday: two quotas in November.  The
+#: terziario INPS shares apply (CSC 70704, tax_sector terziario).
+COOP_SOCIALI_YEAR = sector_year(
+    with_sunday_holidays(_coop_year(), 11, 2, 26),
+    _TERZIARIO,
+    _FULL_YEAR,
+    terminated=False,
+    health=COOP_SANITA,
+)
+COOP_SOCIALI_JUNE = sector_year(
+    _coop_june(), _TERZIARIO, _HALF_YEAR, terminated=True, health=COOP_SANITA
+)
 
 
 # Turismo: Turismo Federalberghi, 4th level, 10 employees.
