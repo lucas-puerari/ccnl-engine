@@ -60,10 +60,12 @@ class ExtraMonthWindow:
             imported from another payroll, whose ``matured`` stands for the
             months up to ``through`` and whose days are not known.
         weighted: The ratei of ``matured`` each times the part-time ratio of
-            the run that matured it (weekly over full-time hours), so a
-            window that spans a change of hours pays each rateo at its own
-            hours; ``None`` when not recorded (an import, or a state of an
-            earlier schema): the ratei are then paid at the hours of the run.
+            the run that matured it (weekly over full-time hours) and the
+            share the CCNL pays for a month a compulsory maternity leave
+            alone makes accrue, so a window that spans a change of hours or
+            such a leave pays each rateo at its own hours and share;
+            ``None`` when not recorded (an import, or a state of an earlier
+            schema): the ratei are then paid at the hours of the run.
 
     Raises:
         InvalidInputError: When a value is out of range or a list of days is

@@ -11,13 +11,20 @@ import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.change.rules import (
+    MonthSegment,
     blended,
     month_change,
+    segment_shares,
 )
 from ccnl_engine.compensation.element.types import MonthlyPayChain
 from ccnl_engine.compensation.models import Allowance
 from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.inputs import SeniorityFact, SeniorityPromotion, SenioritySource
+from ccnl_engine.inputs import (
+    SeniorityFact,
+    SeniorityPromotion,
+    SenioritySource,
+    WeeklyHours,
+)
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.run.types import PeriodId
 from tests.integration.ccnl_engine.period.degraded import (
@@ -142,3 +149,39 @@ def _loaded(ccnl_id: str) -> CCNL:
     """
     ccnl = load_ccnl(ccnl_id)
     return without_daily_quota(ccnl) if ccnl_id == DEGRADED else ccnl
+
+
+@pytest.mark.parametrize(
+    ("segments", "change"),
+    [
+        ((("5", None), ("5", Decimal(20))), "a change of hours"),
+        ((("5", None), ("4", None)), "a change of level"),
+        ((("5", None), ("4", Decimal(20))), "a change of level and hours"),
+        ((("5", None), ("5", None)), "a change of terms"),
+    ],
+    ids=["hours", "level", "both", "neither"],
+)
+def test_the_rejection_names_what_the_stretches_change(
+    segments: tuple[tuple[str, Decimal | None], ...], change: str
+) -> None:
+    """Edilizia pays by the hour: the message says what changes, and where."""
+    stretches = tuple(
+        MonthSegment(
+            date(2026, 3, 1 + 15 * i),
+            level,
+            None if hours is None else WeeklyHours(hours),
+        )
+        for i, (level, hours) in enumerate(segments)
+    )
+    request = cast(
+        "PeriodCalculationRequest",
+        SimpleNamespace(
+            month_segments=stretches,
+            period_id=PeriodId(year=2026, month=3),
+            employment_period=None,
+        ),
+    )
+    with pytest.raises(InvalidInputError) as error:
+        segment_shares(request, _loaded("edilizia-ance"))
+    assert str(error.value).startswith(f"{change} inside the month")
+    assert error.value.field == "CompetenceYearPlan.employment_changes"

@@ -83,3 +83,29 @@ class UncoveredRun:
             detail=str(self.payment.run_id),
             remediation=self.remediation or self.detail,
         )
+
+
+@dataclass(frozen=True)
+class PaymentsCoverage:
+    """Which payments of the year the totals of a result hold.
+
+    The totals (``annual_gross`` and the others) sum the payments this call
+    computed, never the totals of an opening state, imported or of an
+    earlier call: they differ in kind.
+
+    Attributes:
+        assessed: Payments computed by this call, in payment order: the
+            totals and the assurance cover them only.
+        closed: Payments of the tax year the opening state had closed: not
+            computed again, their amounts in the state's progressives.
+        uncovered: Runs left out because the bundle does not cover them.
+    """
+
+    assessed: tuple[PaymentId, ...]
+    closed: tuple[PaymentId, ...]
+    uncovered: tuple[PaymentId, ...]
+
+    @property
+    def is_partial(self) -> bool:
+        """Whether the totals leave out runs: closed, uncovered or none computed."""
+        return bool(self.closed or self.uncovered or not self.assessed)
