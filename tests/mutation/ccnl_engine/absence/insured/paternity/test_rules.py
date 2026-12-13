@@ -123,3 +123,10 @@ def test_the_days_taken_before_are_a_count_leaving_room(before: object) -> None:
     """From zero, at most 25 days with those of the event."""
     with pytest.raises(InvalidInputError, match="days_taken_before"):
         PaternityLeaveEvent(_DAYS[:2], days_taken_before=before)  # type: ignore[arg-type]
+
+
+def test_the_first_month_refuses_a_day_of_a_later_one() -> None:
+    """Ten days in March and an eleventh in April: March refuses the leave."""
+    event = PaternityLeaveEvent((*_DAYS[:10], date(2026, 4, 1)))
+    with pytest.raises(InvalidInputError, match="1 day"):
+        employer_split(event, None, _MONTH)

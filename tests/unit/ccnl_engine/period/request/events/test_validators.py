@@ -111,20 +111,29 @@ def test_without_an_employment_nothing_is_checked() -> None:
     assert event_errors((_overtime(date(2026, 1, 8)),), None) == ()
 
 
-def _paternity(*days: int) -> PaternityLeaveEvent:
-    return PaternityLeaveEvent(tuple(date(2026, 2, d) for d in days))
+def _paternity(*days: int, before: int = 0) -> PaternityLeaveEvent:
+    return PaternityLeaveEvent(
+        tuple(date(2026, 2, d) for d in days), days_taken_before=before
+    )
 
 
 def test_a_paternity_day_in_two_events_is_refused() -> None:
-    """M04: the same 9 February in two events would pay it twice."""
-    assert event_errors((_paternity(9, 10), _paternity(11, 12)), None) == ()
-    (error,) = event_errors((_paternity(9, 10), _paternity(10, 11)), None)
+    """M04: the same 10 February in two parts of the leave would pay it twice."""
+    assert event_errors((_paternity(9, 10), _paternity(11, 12, before=2)), None) == ()
+    (error,) = event_errors((_paternity(9, 10), _paternity(10, 11, before=2)), None)
     assert "1 day(s) from 2026-02-10" in error
-    (error,) = event_errors((_paternity(9), _paternity(9)), None)
+    (error,) = event_errors((_paternity(9), _paternity(9, before=1)), None)
     assert "2026-02-09" in error
+
+
+def test_a_later_part_counts_the_earlier_ones() -> None:
+    """M05: two parts of a run each starting from zero would pay 10 + 10 days."""
+    (error,) = event_errors((_paternity(9, 10), _paternity(11, 12)), None)
+    assert "holds 2 day(s), and days_taken_before states 0" in error
+    assert event_errors((_paternity(11, 12, before=2), _paternity(9, 10)), None) == ()
 
 
 def test_the_refusal_reaches_the_request() -> None:
     """The input is refused on construction, before any item."""
     with pytest.raises(InvalidInputError, match="paternity event"):
-        _input(_paternity(9, 10), _paternity(10), month=2)
+        _input(_paternity(9, 10), _paternity(10, before=2), month=2)

@@ -80,8 +80,9 @@ def employer_split(
         The INPS days and the employer days within ``span``, each in order.
 
     Raises:
-        InvalidInputError: When a day of the run is past both, or in the
-            CCNL's days before they take effect: no one pays it.
+        InvalidInputError: When a day of the leave is past both, or in the
+            CCNL's days before they take effect: no one pays it, and the
+            first run the leave touches refuses it.
     """
     days = event.days_within(*span)
     statutory = max(statutory_days(event.multiple_birth) - event.days_taken_before, 0)
@@ -92,7 +93,8 @@ def employer_split(
         for d in event.days[statutory : statutory + added]
         if rules is not None and d >= rules.effective_from
     )
-    untitled = [d for d in days if d not in inps and d not in own]
+    # Every day of the leave, not only the run's: the first run refuses it.
+    untitled = [d for d in event.days if d not in inps and d not in own]
     if untitled:
         msg = (
             f"PaternityLeaveEvent: {len(untitled)} day(s) from {untitled[0]} are past "

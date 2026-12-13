@@ -93,9 +93,20 @@ def _work_day_errors(
 
 def _paternity_errors(events: tuple[object, ...]) -> Iterator[str]:
     seen: set[date] = set()
-    for event in events:
-        if not isinstance(event, PaternityLeaveEvent):
-            continue
+    leaves = sorted(
+        (e for e in events if isinstance(e, PaternityLeaveEvent)),
+        key=lambda e: e.days[0],
+    )
+    counted = 0
+    for event in leaves:
+        # One birth a run: a later part of the leave counts the earlier ones.
+        if counted and event.days_taken_before < counted:
+            yield (
+                f"PaternityLeaveEvent of {event.event_date}: an earlier part of the "
+                f"leave in the run holds {counted} day(s), and days_taken_before "
+                f"states {event.days_taken_before}; a part counts the days before it"
+            )
+        counted = event.days_taken_before + len(event.days)
         twice = sorted(seen.intersection(event.days))
         if twice:
             yield (
