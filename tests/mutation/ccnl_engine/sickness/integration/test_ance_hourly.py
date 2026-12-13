@@ -255,3 +255,52 @@ def test_hourly_exclusion_leaves_inps_advance_unchanged() -> None:
         )
         == paid
     )
+
+
+@pytest.mark.parametrize(
+    ("hours", "waiting", "integration"),
+    [
+        (None, Decimal("103.56"), Decimal("143.05")),
+        (Decimal(0), Decimal("103.56"), Decimal("143.05")),
+        (Decimal(8), Decimal("98.77"), Decimal("136.43")),
+        (Decimal(173), Decimal(0), Decimal(0)),
+        (Decimal(200), Decimal(0), Decimal(0)),
+    ],
+)
+def test_unjustified_absence_of_the_month_before_reduces_the_treatment(
+    hours: Decimal | None, waiting: Decimal, integration: Decimal
+) -> None:
+    """Art. 26: 1/173 less for each hour of unjustified absence the month before.
+
+    Ten days from 2 March: 103.56 and 143.05 with none; eight hours leave
+    165/173 of each, 98.77 and 136.43; 173 hours or more leave nothing.
+    """
+    episode = replace(
+        sickness_episode("absent", date(2026, 3, 2), date(2026, 3, 11)),
+        unjustified_absence_hours_before=hours,
+    )
+    assert _employer_items(_march_request(episode)) == (waiting, integration)
+
+
+@pytest.mark.parametrize(
+    ("divisor", "hours", "share"),
+    [
+        (None, Decimal(8), Decimal(1)),
+        (Decimal(173), None, Decimal(1)),
+        (Decimal(173), Decimal(0), Decimal(1)),
+        (Decimal(208), Decimal(52), Decimal("0.75")),
+        (Decimal(173), Decimal(173), Decimal(0)),
+        (Decimal(173), Decimal(500), Decimal(0)),
+    ],
+)
+def test_the_reduction_share_of_the_treatment(
+    divisor: Decimal | None, hours: Decimal | None, share: Decimal
+) -> None:
+    """One less the hours over the divisor, never below zero."""
+    spec = _hourly_rule().model_copy(update={"absence_reduction_divisor": divisor})
+    assert spec.reduction(hours) == share
+
+
+def test_the_ance_operai_reduce_by_173() -> None:
+    """The bundle states the divisor of Art. 26 for the operai."""
+    assert _hourly_rule().absence_reduction_divisor == Decimal(173)

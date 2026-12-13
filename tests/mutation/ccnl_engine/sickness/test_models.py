@@ -28,6 +28,14 @@ class TestEpisode:
             ({"relapse_of": "a"}, "SicknessEpisode.relapse_of"),
             ({"relapse_of": ""}, "SicknessEpisode.relapse_of"),
             ({"short_absence_exempt": 1}, "SicknessEpisode.short_absence_exempt"),
+            (
+                {"unjustified_absence_hours_before": Decimal(-1)},
+                "SicknessEpisode.unjustified_absence_hours_before",
+            ),
+            (
+                {"unjustified_absence_hours_before": 8},
+                "SicknessEpisode.unjustified_absence_hours_before",
+            ),
         ],
     )
     def test_invalid_episode_is_rejected(

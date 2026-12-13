@@ -66,6 +66,11 @@ class HourlyEmployerIntegration(BaseModel):
         waiting_days: Number of waiting days with an episode-length tier.
         waiting_tiers: Coefficients conditional on the complete episode length.
         day_bands: Employer coefficients for subsequent days.
+        absence_reduction_divisor: The treatment is reduced by one part in
+            this many for each hour of unjustified absence in the calendar
+            month before the illness (Edilizia ANCE Art. 26: "ridotto di
+            1/173 per ogni ora di assenza ingiustificata"); ``None`` when
+            the CCNL sets no reduction.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -76,6 +81,18 @@ class HourlyEmployerIntegration(BaseModel):
     waiting_days: int = Field(ge=1)
     waiting_tiers: tuple[HourlyWaitingTier, ...] = ()
     day_bands: tuple[HourlySicknessBand, ...] = ()
+    absence_reduction_divisor: Decimal | None = Field(default=None, gt=0)
+
+    def reduction(self, hours: Decimal | None) -> Decimal:
+        """Return the share of the treatment left after the absence reduction.
+
+        Returns:
+            One less ``hours`` over the divisor, never below zero; one when
+            the CCNL sets no reduction or no hour is stated.
+        """
+        if self.absence_reduction_divisor is None or not hours:
+            return Decimal(1)
+        return max(Decimal(0), 1 - hours / self.absence_reduction_divisor)
 
     def coefficient(self, index: int, length: int, inps_rate: Decimal) -> Decimal:
         """Return the direct employer multiplier for this episode day.
@@ -114,8 +131,12 @@ def hourly_employer_pay(
     weekly_hours: Decimal,
     holidays: frozenset[date],
     episode_length: int,
+    absence_hours: Decimal | None = None,
 ) -> Decimal:
     """Pay qualifying days of a segment using the independent hourly base.
+
+    ``absence_hours`` are the hours of unjustified absence of the month
+    before the illness (:meth:`HourlyEmployerIntegration.reduction`).
 
     Returns:
         The employer's direct cash payment, rounded once for this segment.
@@ -146,4 +167,4 @@ def hourly_employer_pay(
                 * spec.coefficient(index, length, segment.inps_rate)
             )
         day += timedelta(days=1)
-    return money(total)
+    return money(total * spec.reduction(absence_hours))

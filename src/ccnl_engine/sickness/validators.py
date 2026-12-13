@@ -13,6 +13,7 @@ from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
 from ccnl_engine.validators import (
     require_bool,
     require_date,
+    require_decimal,
     require_instance,
     require_int,
     require_str,
@@ -70,6 +71,13 @@ def validate_episode(episode: SicknessEpisode) -> None:
             feature=_FEATURE,
         )
     _validate_reference_wages(episode)
+    require_decimal(
+        episode.unjustified_absence_hours_before,
+        f"{_OWNER}.unjustified_absence_hours_before",
+        feature=_FEATURE,
+        minimum=Decimal(0),
+        optional=True,
+    )
     if episode.short_absence_exempt is not None:
         require_bool(
             episode.short_absence_exempt,
