@@ -94,16 +94,30 @@ def window_weight(
     if prior is not None and prior[0] >= window.start:
         start, weighted = prior[0] + timedelta(days=1), prior[1]
     end = window.end if whole.ended_on is None else min(window.end, whole.ended_on)
-    first = date(start.year, start.month, 1)
+    first = date(window.start.year, window.start.month, 1)
+    counted, days, by_days = _ZERO, _ZERO, _ZERO
     while first <= end:
         last = date(first.year, first.month, monthrange(first.year, first.month)[1])
-        counted_from = max(first, start)
+        counted_from = max(first, window.start)
         others = absence_days(window.start, counted_from - timedelta(days=1))
         others |= absence_days(last + timedelta(days=1), window.end)
         month = accrual_of(others)
-        if month.accrued:
-            factor = _ONE if share is None else share(month, others)
-            ratio = stretch_ratio(ratios, counted_from, min(last, end))
+        factor = _ONE if share is None or not month.accrued else share(month, others)
+        ratio = stretch_ratio(ratios, counted_from, min(last, end))
+        if last >= start:
             weighted += month.accrued * ratio * factor
+            counted += month.accrued
+        length = Decimal((min(last, end) - counted_from).days + 1)
+        days += length
+        by_days += length * ratio * factor
         first = last + timedelta(days=1)
-    return WindowWeight(whole.accrued, weighted)
+    # The ratei up to the prior weight's day are in it, the cumulated ones too.
+    month_of_start = date(start.year, start.month, 1)
+    before = (
+        accrual_of(absence_days(month_of_start, window.end)).accrued
+        if month_of_start > window.start
+        else _ZERO
+    )
+    gap = whole.accrued - before - counted
+    cumulated = gap * by_days / days if gap and days else _ZERO
+    return WindowWeight(whole.accrued, weighted + cumulated)
