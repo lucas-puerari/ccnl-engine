@@ -89,6 +89,10 @@ class ExtraMonthWindow:
 
     def __post_init__(self) -> None:  # noqa: D105
         path = "ExtraMonthWindow"
+        require_date(self.through, f"{path}.through", feature=_FEATURE)
+        if self.weighted is not None and not _ZERO <= self.weighted <= self.matured:
+            msg = f"weighted ratei must be 0 to matured; got {self.weighted}"
+            raise InvalidInputError(msg, field=f"{path}.weighted", feature=_FEATURE)
         known = _ZERO if self.weighted is None else self.weighted
         if not _ZERO <= self.unweighted <= self.matured - known:
             msg = (
@@ -96,10 +100,6 @@ class ExtraMonthWindow:
                 f"got {self.unweighted}"
             )
             raise InvalidInputError(msg, field=f"{path}.unweighted", feature=_FEATURE)
-        require_date(self.through, f"{path}.through", feature=_FEATURE)
-        if self.weighted is not None and not _ZERO <= self.weighted <= self.matured:
-            msg = f"weighted ratei must be 0 to matured; got {self.weighted}"
-            raise InvalidInputError(msg, field=f"{path}.weighted", feature=_FEATURE)
         if not _ZERO <= self.liquidated <= self.matured <= Decimal(12):
             msg = (
                 "the ratei of a window must be 0 <= liquidated <= matured <= 12; "
