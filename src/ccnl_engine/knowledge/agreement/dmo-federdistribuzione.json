@@ -4557,7 +4557,7 @@
     "effective_until": null,
     "source": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
     "verification_status": "unverified",
-    "source_hash": "1af67c11099c0415adb67004142b792727a0dd6e1ce58b4ebb3f7c112e7217be",
+    "source_hash": "d0917d23a14d2d91c9e490d0457e40c037364cfc102c2f4105094099217249ab",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4937,7 +4937,7 @@
               "section": "Art. 134 - Lavoro ordinario notturno",
               "quote": "le ore di lavoro ordinario prestato di notte – intendendosi per tali quelle effettuate dalle ore 22 alle ore 6 del mattino – verranno retribuite con aliquota oraria della retribuzione di fatto di cui all’art. 191, maggiorata del 15%."
             },
-            "transformation": "15% on the hourly pay of the ordinary night hours; the hour itself is in the monthly pay.",
+            "transformation": "15% on the hourly pay of the ordinary night hours; the hour itself is in the monthly pay. Art. 134 puts the 15% on the hourly rate of the retribuzione di fatto of art. 191, the individual continuous elements included, unlike the other premiums on the normale retribuzione of art. 189 (premium_on_actual_pay).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -4945,10 +4945,11 @@
               "effective_from": "2023-04-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-02T15:24:11Z",
-              "review_id": "2026-11-02-ai-ordinary-premiums"
+              "verified_at": "2026-12-13T17:00:00Z",
+              "review_id": "2026-12-13-gpt-dmo-federdistribuzione-recheck"
             }
-          }
+          },
+          "premium_on_actual_pay": true
         },
         {
           "code": "DMO_FESTIVO",
@@ -5174,7 +5175,7 @@
         }
       },
       "ferie_accrual": {
-        "month_credit": null,
+        "month_credit": "half_or_more",
         "provenance": {
           "status": "verified",
           "location": {
@@ -5186,9 +5187,9 @@
               "published_on": "2025-09-29",
               "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
             },
-            "page": "45",
-            "section": "Art. 145 c.1 - Normativa per cessazione rapporto",
-            "quote": "In caso di licenziamento o di dimissioni, spetteranno al lavoratore tanti dodicesimi del periodo di ferie al quale ha diritto, quanti sono i mesi di effettivo servizio prestato per l’anno di competenza."
+            "page": "45, 56",
+            "section": "Art. 145 c. 1; art. 187 c. 1",
+            "quote": "tanti dodicesimi del periodo di ferie al quale ha diritto, quanti sono i mesi di effettivo servizio prestato [...] le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi, computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni."
           },
           "extraction": {
             "method": "ai",
@@ -5196,11 +5197,12 @@
             "extraction_timestamp": "2026-10-31T17:00:00Z",
             "effective_from": "2023-04-01",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-10-31T17:00:00Z",
+            "verified_at": "2026-12-13T17:00:00Z",
             "verification_status": "verified",
-            "review_id": "2026-10-31-ai-leave-accrual"
+            "review_id": "2026-12-13-gpt-dmo-federdistribuzione-recheck"
           },
-          "note": "Twelfths of the 26 days per month of effective service. The text does not say how a month served in part counts for the ferie: month_credit is left open, so a partial month accrues nothing and the balance is marked inexact."
+          "note": "Twelfths of the 26 days per month of effective service. The text does not say how a month served in part counts for the ferie: month_credit is left open, so a partial month accrues nothing and the balance is marked inexact.",
+          "transformation": "Twelfths of the 26 days of art. 142 for each month of service; a fraction of month of 15 days or more counts as a whole month (art. 187, 'a tutti gli effetti contrattuali')."
         }
       },
       "permits": [
@@ -6233,7 +6235,7 @@
           }
         ],
         "findings": [
-          "Art. 145 c.1 (p. 45): twelfths of the 26 days of Art. 142 per month of effective service, no month-fraction rule: work_rules.leave_rules.ferie_accrual.",
+          "Art. 145 c.1 (p. 45): twelfths of the 26 days of Art. 142 per month of effective service, a fraction of 15 days or more a whole month (art. 187): work_rules.leave_rules.ferie_accrual.",
           "Art. 141 cc.1, 3, 4, 7 (pp. 44-45): 32 hours of ex festività (4 festività in groups of 8 hours), 56 hours of permits up to 15 employees and 72 above, by whole months: work_rules.leave_rules.permits.",
           "Art. 141 c.8 (p. 45): the 56/72 hours of a hire after 1 March 2011 at 0%, 50% after two years, 100% after four: permits[rol].ramp."
         ],
@@ -6732,6 +6734,71 @@
         "findings": [
           "The operatori di vendita levels called commission pay and its guarantee unmodelled; work_rules.commission_guarantee holds them.",
           "The sickness transformation called the exempt events of c. 3 unmodelled; they are an input (SicknessEpisode.short_absence_exempt), as coverage note 9 says."
+        ]
+      },
+      {
+        "id": "2026-12-13-gpt-dmo-federdistribuzione-recheck",
+        "date": "2026-12-13",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Independent recheck, by a separate model, of the values the same-process reviews from 24 October 2026 checked.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+          },
+          {
+            "url": "https://www.federdistribuzione.it/wp-content/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
+            "sha256": "9bb56adb31c2f6aa2c65c48dbe60774701367658177dd544391ccf2da70fbbaf"
+          }
+        ],
+        "findings": [
+          "R1 — MATCH ferie / UNVERIFIABLE express hourly termination rule for permits. R2 — MISMATCH ferie part-month ≥15 days (missing 26/12 days); MATCH ex-festività/ROL figures and ramp. R3 — MISMATCH literal IV April 2023 printed base (+€0.50/month); source-internal arithmetic supports JSON; other rows MATCH. R4 — MATCH 42/182 and 45/195. R5 — MATCH 24 notice bands, start dates and TFR exclusion. R6 — MISMATCH ordinary-night 15% premium base for individual elements; other checked premiums/base MATCH. R7 — MATCH seniority values/count; UNVERIFIABLE express apprentice-level amount provision. R8 — MATCH apprentice sickness percentages, event cap and probation. R9 — MATCH OV1/OV2 tables and increments. R10 — MATCH provincial-elements note; provincial amounts not in national source. R11 — MATCH June optional carry limit; year-end payout is alternative. R12 — MATCH 48-hour threshold, 15%/20% weekday tiers. R13 — MATCH support-contract 1.05% and 24-month continuation. R14 — MATCH source-grounded corrected wording; runtime completeness UNVERIFIABLE from PDF.",
+          "Corrected: a fraction of month of 15 days or more accrues a twelfth of the ferie (art. 187: half_or_more); the night 15% is on the retribuzione di fatto, individual elements included (art. 134: premium_on_actual_pay). Kept: the IV base of April 2023 follows the total of the same row of Allegato 11 (1,646.68 less 524.22 = 1,122.46), the printed 1,112.46 being a misprint; it is before the window."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.leave_rules.termination.ferie_divisor 26",
+          "work_rules.leave_rules.termination.permits_hourly true",
+          "work_rules.leave_rules.ferie_accrual",
+          "work_rules.leave_rules.permits[ex_festivita] 32",
+          "work_rules.leave_rules.permits[rol] 56 / 72 above 15",
+          "work_rules.leave_rules.permits[rol].ramp",
+          "levels[*].fixed_allowances[IND_CASSA]",
+          "work_rules.time_supplements.week_divisors",
+          "work_rules.notice",
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.time_supplements.hourly_base_provenance",
+          "work_rules.time_supplements.individual_elements",
+          "parameters.seniority_increments",
+          "work_rules.apprentice_sickness_rules",
+          "levels.OV1",
+          "levels.OV2",
+          "parameters.seniority_increments.amount_by_level",
+          "coverage.notes",
+          "work_rules.leave_rules.permit_deadline",
+          "work_rules.time_supplements.overtime_bands",
+          "parameters.employer_funds",
+          "levels.8.provenance.transformation",
+          "levels.9.provenance.transformation",
+          "work_rules.sickness_rules.provenance.transformation"
+        ],
+        "rechecks": [
+          "2026-10-31-ai-leave-termination",
+          "2026-10-31-ai-leave-accrual",
+          "2026-11-01-ai-cashier-allowance",
+          "2026-11-01-ai-week-divisors",
+          "2026-11-01-ai-notice",
+          "2026-11-02-ai-ordinary-premiums",
+          "2026-11-06-ai-dmo-federdistribuzione-apprentice-seniority",
+          "2026-11-13-ai-dmo-federdistribuzione-apprentice-sickness",
+          "2026-11-13-ai-dmo-federdistribuzione-sales-operators",
+          "2026-11-14-ai-provincial-elements",
+          "2026-11-14-ai-permit-deadline",
+          "2026-11-14-ai-48th-hour",
+          "2026-11-29-ai-dmo-federdistribuzione-support-contract",
+          "2026-12-10-ai-dmo-federdistribuzione-stale-notes"
         ]
       }
     ],

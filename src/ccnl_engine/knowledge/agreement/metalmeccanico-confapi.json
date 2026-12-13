@@ -292,7 +292,7 @@
       },
       {
         "kind": "info",
-        "text": "LEAVE AT TERMINATION (Art. 33, p. 106 of the CCNL of 3 July 2017): 'Per ogni giornata di ferie la retribuzione dovuta al lavoratore è costituita dalla retribuzione giornaliera globale di fatto'. No clause of the 2017 text or of the 2025-2028 renewal (OCR) defines that daily pay as a fraction of the monthly pay: the 1/26 of the retribuzione mensile fissa (Art. 32, p. 104) is the pay of a festività falling on a Sunday, the 1/6 of the weekly pay (Art. 15, p. 87) is the ferie of the discontinuous workers only, and the divisor 173 gives the hourly pay. The engine pays no residual (termination_residual_leave incomplete, termination_basis_not_sourced)."
+        "text": "LEAVE AT TERMINATION (Art. 33, p. 106 of the CCNL of 3 July 2017): 'Per ogni giornata di ferie la retribuzione dovuta al lavoratore è costituita dalla retribuzione giornaliera globale di fatto'. No clause defines that daily pay as a fraction of the monthly pay (the 1/26 of Art. 32 is the festività on a Sunday, the 1/6 of Art. 15 the discontinuous workers); the engine pays a day at the hourly pay of Art. 38 (monthly over 173) times 8 hours, monthly over 21.625 (leave_rules.termination, derived), and the residual PAR by the hour."
       },
       {
         "kind": "info",
@@ -623,7 +623,7 @@
             "quote": "al 2,0% a decorrere dal 1° gennaio 2020 [...] 1,2% a decorrere dal 1°gennaio 2000."
           },
           "transformation": "Employer 2.0% (from 1 January 2020) and worker minimum 1.2% (from 1 January 2000) of the 'retribuzione FONDAPI', apprentices included; a worker rate above the minimum on the 'retribuzione TFR'. Both in force for the whole ruleset, from 2021-06-01. The 'retribuzione FONDAPI' counts the indennità di funzione of the quadri with the minimo (minimum_allowances).",
-          "note": "Corroborated by the Fondapi nota informativa deposited at COVIP on 29 July 2026 (https://www.fondapi.it/documenti/i-destinatari-e-i-contributi, sha256 7e9b29394505b6cd14125c88c6f0cc4ba78c14f026b546bb387636e40e42ee15, 'Contributo azienda dal 01/01/2020 2,00%'). The avviso comune of 26 May 2026 concerns the portability of the employer contribution, no rate change. The Fondapi base also counts the indennità di funzione of the quadri (Art. 98): minimum_allowances IND_FUNZIONE_QUADRO and IND_FUNZIONE_QUADRO_OREFICERIA.",
+          "note": "Corroborated by the Fondapi nota informativa deposited at COVIP on 29 July 2026 (https://www.fondapi.it/documenti/i-destinatari-e-i-contributi, sha256 7e9b29394505b6cd14125c88c6f0cc4ba78c14f026b546bb387636e40e42ee15; fetched again on 2026-12-13, sha256 9ebe01690c2934a5d60a456bd9f82d8577046fff9225804d37697029c6e5cf27, same 2.00% and the same base, 'Contributo azienda dal 01/01/2020 2,00%'). The avviso comune of 26 May 2026 concerns the portability of the employer contribution, no rate change. The Fondapi base also counts the indennità di funzione of the quadri (Art. 98): minimum_allowances IND_FUNZIONE_QUADRO and IND_FUNZIONE_QUADRO_OREFICERIA. The base is the minimi conglobati, the EDR and the indennità di funzione of the quadri (Art. 50 c. 2: 'minimi conglobati, EDR, indennità di funzione quadri'): minimum_allowances EDR added on 2026-12-13.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -637,6 +637,7 @@
         },
         "employee_base_above_minimum": "tfr_base",
         "minimum_allowances": [
+          "EDR",
           "IND_FUNZIONE_QUADRO",
           "IND_FUNZIONE_QUADRO_OREFICERIA"
         ]
@@ -3690,7 +3691,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "392b552fcf2ae089ebb9eab1225805738b0b4a31ce671510eaa5e7eca027fb34",
+    "source_hash": "9490dcbe19216c798d6b42a2b9a15dc2822c30c89152dca4701fcdbc9ef2bc08",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5105,7 +5106,7 @@
             "section": "Art. 38 - Mensilizzazione",
             "quote": "La retribuzione oraria dei lavoratori, ai fini dei vari istituti contrattuali, si determina dividendo per 173 i minimi tabellari conglobati della classificazione unica, gli aumenti periodici di anzianità, gli aumenti di merito nonché gli altri compensi già eventualmente fissati a mese ed aggiungendo a tali valori gli altri elementi orari della retribuzione quali cottimi, incentivi, indennità varie, ecc."
           },
-          "transformation": "The PAR of year Y left after 24 further months is valued at the pay of the expiry run: monthly remuneration divided by 173 plus caller-stated additional hourly remuneration elements (cottimo, incentives, hourly allowances). An absent hourly-elements fact blocks the expiry payout; zero confirms none. Art. 22 does not specify payment at termination before expiry, so it remains unpaid. The run is the engine's: the text names the expiry, not a payslip.",
+          "transformation": "The PAR of year Y left after 24 further months is valued at the pay of the expiry run: monthly remuneration divided by 173 plus caller-stated additional hourly remuneration elements (cottimo, incentives, hourly allowances). An absent hourly-elements fact blocks the expiry payout; zero confirms none. Art. 22 does not specify the payment at a termination before the expiry: the residual is paid with the termination at the hourly pay (leave_rules.termination, permits_hourly). The run is the engine's: the text names the expiry, not a payslip.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -8502,6 +8503,99 @@
           "levels.8.fixed_allowances.0"
         ],
         "independence": "same_process"
+      },
+      {
+        "id": "2026-12-13-gpt-metalmeccanico-confapi-recheck",
+        "date": "2026-12-13",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Independent recheck, by a separate model, of the values the same-process reviews from 24 October 2026 checked.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+            "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+          },
+          {
+            "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
+            "sha256": "ae59a64f408072c1438892143e2146eea350d7e2c3e5883fb8538f86ffc47f53"
+          },
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/Ipotesi-CCNL-TESTO-firme-accordo-26-maggio-2021.pdf",
+            "sha256": "01ce99791070d03e4c00e9c4dfd498c8036ad6f3555b8a32aaeab71574805a8a"
+          },
+          {
+            "url": "https://www.fondapi.it/documenti/i-destinatari-e-i-contributi",
+            "sha256": "7e9b29394505b6cd14125c88c6f0cc4ba78c14f026b546bb387636e40e42ee15"
+          },
+          {
+            "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F0%2F72e83d1e-c10a-4c08-99b6-5bddcf5a8a17%2F01944.doc",
+            "sha256": "647d387179053db2902463e80ef0a6501343038e387f9720073bdd638fc4cbb6"
+          },
+          {
+            "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2021%2F12d4241f-ff68-4fa6-977a-3c754c2857aa%2F20539.pdf",
+            "sha256": "2c8709c7267cb6b382b37ca7e77e2180f0d922bf18d140f9cc07dd19bc7be8a5"
+          }
+        ],
+        "findings": [
+          "R1 — **MISMATCH**: claimed absent termination rule actually includes unsourced 21.625 divisor; coverage note falsely says no payout. R2 — **MATCH**: night/holiday 60% non-shift, 55% shift. R3 — **MATCH**: before 22 25% both; after 22 35%/25%. R4 — **MATCH**: €485, June, >15-day fractional month. R5 — **MISMATCH**: category-9 is index 8, not 9; Fondapi base omits EDR €10.33/month (up to €0.2066 employer contribution). R6 — **MATCH**: Art. 32(b,c) injury top-up, including 2026 holiday addition. R7 — **UNVERIFIABLE overall (MATCH entitlement)**: 80-minute holiday and December 11h10m confirmed, exit treatment not specified. R8 — **UNVERIFIABLE overall (MATCH date/local holiday)**: 2009, patron/substitute and January Epiphany supported; no explicit pre-December exit disposition. R9 — **MATCH**: 104h plus conditional 8h and 2027–29 4h; steel shift hours monetized. R10 — **MATCH**: reduced-pay sickness/maternity/injury Art. 32(b,c) top-ups only. R11 — **MATCH**: bank pays 50% of overtime premium now; flexibility 15%/20%. R12 — **MATCH**: retained apprentice gets 65% seniority credit from November 2018. R13 — **MATCH expiry / stale provenance**: 24-month expiry hourly valuation; termination claim in provenance contradicts current JSON. R14 — **MATCH**: maternity letter b/c, local substit",
+          "Corrected: the EDR enters the Fondapi base (Art. 50 c. 2), as the coverage note already said; the notes on the leave and the PAR at termination describe what the engine pays; the Fondapi page hash refreshed (rate and base unchanged). Kept as engine conventions: the 30-day month of the comporto counts and the daily ferie pay of 8 hours at the Art. 38 hourly."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.leave_rules.termination absent",
+          "coverage.notes[LEAVE AT TERMINATION]",
+          "work_rules.time_supplements.supplement_bands",
+          "parameters.equalisation_element",
+          "levels[8].fixed_allowances",
+          "levels[9].fixed_allowances",
+          "parameters.employer_funds[0].minimum_allowances",
+          "coverage.notes.holiday_during_injury",
+          "work_rules.legacy_holiday_payment",
+          "work_rules.leave_rules.permits",
+          "work_rules.sickness_rules.holiday",
+          "work_rules.insured_absence.maternity.holiday",
+          "work_rules.insured_absence.injury.holiday",
+          "work_rules.time_supplements.overtime_bank_share",
+          "coverage.notes.flexibility_and_hours_bank",
+          "parameters.seniority_increments",
+          "coverage.notes",
+          "work_rules.leave_rules.permit_deadline",
+          "coverage.notes.holiday_outside_calendar",
+          "work_rules.sickness_rules",
+          "parameters.employer_funds.0.provenance.note",
+          "work_rules.sickness_rules.provenance.note",
+          "coverage.notes.0.text",
+          "levels.0.fixed_allowances.0",
+          "levels.1.fixed_allowances.0",
+          "levels.2.fixed_allowances.0",
+          "levels.3.fixed_allowances.0",
+          "levels.4.fixed_allowances.0",
+          "levels.5.fixed_allowances.0",
+          "levels.6.fixed_allowances.0",
+          "levels.7.fixed_allowances.0",
+          "levels.8.fixed_allowances.0"
+        ],
+        "rechecks": [
+          "2026-10-31-ai-leave-termination",
+          "2026-11-02-ai-night-holiday",
+          "2026-11-02-ai-night-before-22",
+          "2026-11-07-ai-elemento-perequativo",
+          "2026-11-08-ai-confapi-quadri-allowance",
+          "2026-11-08-ai-confapi-holiday-scope",
+          "2026-11-08-ai-confapi-legacy-holidays",
+          "2026-11-08-ai-confapi-legacy-followup",
+          "2026-11-09-ai-confapi-par-hours",
+          "2026-11-09-ai-confapi-absence-holidays",
+          "2026-11-09-confapi-bank-premium",
+          "2026-11-09-ai-confapi-apprentice-credit",
+          "2026-11-09-ai-par-hourly-elements",
+          "2026-11-10-confapi-maternity-local-holiday",
+          "2026-11-15-ai-metalmeccanico-confapi-sickness-cumulation",
+          "2026-12-10-ai-metalmeccanico-confapi-stale-notes",
+          "2026-12-11-ai-confapi-edr-note",
+          "2026-12-11-ai-confapi-edr"
+        ]
       }
     ],
     "owner": "maintainer",

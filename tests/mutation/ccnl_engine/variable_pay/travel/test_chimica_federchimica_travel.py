@@ -10,7 +10,9 @@ hours:
   18.884 -> 18.88;
 - without an overnight stay the pay counts net of 232.41: 0.5 x 2127.85 /
   25 = 42.557 -> 42.56;
-- 12 hours away or fewer: nothing.
+- 12 hours away or fewer: nothing, unless the 12 hours are the last
+  fraction of a mission over 24 hours, a day of trasferta ("superiore o
+  pari a 12 ore"): 47.21.
 """
 
 from __future__ import annotations
@@ -75,9 +77,20 @@ def _event(
         ("20", True, {"mission_over_two_months": True}, "18.88"),
         ("20", True, {"habitual_travel": True}, "18.88"),
         ("14", False, {}, "42.56"),
-        ("12", True, {}, "0"),
+        ("12", True, {"mission_hours": Decimal(12)}, "0"),
+        ("11.5", True, {}, "0"),
+        ("12", True, {"mission_hours": Decimal(36)}, "47.21"),
     ],
-    ids=["overnight", "month", "two-months", "frequent", "day-trip", "twelve"],
+    ids=[
+        "overnight",
+        "month",
+        "two-months",
+        "frequent",
+        "day-trip",
+        "twelve",
+        "below-twelve",
+        "last-fraction",
+    ],
 )
 def test_the_trasferta(
     hours: str, overnight: bool, facts: dict[str, object], amount: str
@@ -92,3 +105,9 @@ def test_the_night_must_be_stated() -> None:
     """Without the overnight fact the pay of the share is unknown."""
     with pytest.raises(MissingRuleError, match="overnight"):
         _daily(_event("20", overnight=None))
+
+
+def test_twelve_hours_need_the_mission() -> None:
+    """At 12 hours the diaria depends on whether the mission exceeds 24."""
+    with pytest.raises(MissingRuleError, match="whole mission"):
+        _daily(_event("12", overnight=True))

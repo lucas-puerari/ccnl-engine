@@ -33,16 +33,19 @@ the pay that enters the TFR, as their Scheda 'I destinatari e i contributi'
   44.3508 -> 44.35, the employer still 43.17 on the minimum.
 - Fondapi on the PMI CCNLs whose base is the minimum (Scheda, sections
   of the CCNL PMI metalmeccanica and tessile): metalmeccanico Confapi level
-  5, 2195.86, employer 2% = 43.9172 -> 43.92, employee 1.20% = 26.35032 ->
-  26.35; tessile Uniontessile level 4, 1962.56, employer 2% = 39.2512 ->
-  39.25, employee 1.60% = 31.40096 -> 31.40.  On the tessile the Fondapi
-  base also counts the EDR, which the bundle pay lacks: an open limitation
-  blocks the run.  On the metalmeccanico it counts the indennità di
-  funzione quadri (Art. 50): level 9 with the role 'quadro', 3054.74 +
-  69.72 = 3124.46, employer 62.4892 -> 62.49, employee 37.49352 -> 37.49
-  (without the role, 3054.74: 61.0948 -> 61.09, 36.65688 -> 36.66);
-  level 8 with the role 'quadro', 2746.82 + 49.06 = 2795.88, employer
-  55.9176 -> 55.92.
+  5, 2195.86 + 10.33 EDR = 2206.19, employer 2% = 44.1238 -> 44.12,
+  employee 1.20% = 26.47428 -> 26.47; tessile Uniontessile level 4,
+  1962.56, employer 2% = 39.2512 -> 39.25, employee 1.60% = 31.40096 ->
+  31.40.  On the tessile the Fondapi base also counts the EDR, which the
+  bundle pay lacks: an open limitation blocks the run.  On the
+  metalmeccanico it counts the EDR and the indennità di funzione quadri
+  (Art. 50 c. 2): level 9 with the role 'quadro', 3054.74 + 10.33 + 69.72
+  = 3134.79, employer 62.6958 -> 62.70, employee 37.61748 -> 37.62
+  (without the role, 3065.07: 61.3014 -> 61.30, 36.78084 -> 36.78);
+  level 8 with the role 'quadro', 2746.82 + 10.33 + 49.06 = 2806.21,
+  employer 56.1242 -> 56.12, employee 33.67452 -> 33.67; oreficeria,
+  + 32.75 = 2789.90, 55.798 -> 55.80, 33.4788 -> 33.48; no role, 2757.15,
+  55.143 -> 55.14, 33.0858 -> 33.09.
 - Fondapi on the chemical PMI (Unionchimica), level D in January 2026,
   2267.00, on the retribuzione TFR: an employee 1.06% takes employer 1.66%
   = 37.6322 -> 37.63 and employee 24.0302 -> 24.03; an employee 1.60%
@@ -222,7 +225,7 @@ def test_cometa_unknown_young_membership_is_a_missing_fact() -> None:
 @pytest.mark.parametrize(
     ("slug", "level", "rate", "employer", "employee"),
     [
-        ("metalmeccanico-confapi", "5", "0.012", "43.92", "26.35"),
+        ("metalmeccanico-confapi", "5", "0.012", "44.12", "26.47"),
         ("tessile-pmi-uniontessile", "4", "0.016", "39.25", "31.40"),
     ],
     ids=["metalmeccanico", "tessile"],
@@ -251,11 +254,11 @@ def test_fondapi_on_the_minimum(
 @pytest.mark.parametrize(
     ("level", "roles", "employer", "employee"),
     [
-        ("9", frozenset({"quadro"}), "62.49", "37.49"),
-        ("9", None, "61.09", "36.66"),
-        ("8", frozenset({"quadro"}), "55.92", "33.55"),
-        ("8", frozenset({"quadro_oreficeria"}), "55.59", "33.35"),
-        ("8", None, "54.94", "32.96"),
+        ("9", frozenset({"quadro"}), "62.70", "37.62"),
+        ("9", None, "61.30", "36.78"),
+        ("8", frozenset({"quadro"}), "56.12", "33.67"),
+        ("8", frozenset({"quadro_oreficeria"}), "55.80", "33.48"),
+        ("8", None, "55.14", "33.09"),
     ],
     ids=["quadro-a", "cat-9", "quadro-b", "oreficeria", "not-a-quadro"],
 )

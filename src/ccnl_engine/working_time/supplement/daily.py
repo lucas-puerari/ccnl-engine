@@ -125,7 +125,9 @@ def day_pay(
             f"the CCNL ({terms.ruleset}) sets the daily quota by {method.value}, "
             f"which the band {band.code} paid per day is not derived from",
         )
-    base = terms.base(day, field, feature, band.base, supplement=True)
+    base = terms.base(
+        day, field, feature, band.base, supplement=not band.premium_on_actual_pay
+    )
     if base.direct:
         reject_underived(
             field,
