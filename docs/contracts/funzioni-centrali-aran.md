@@ -57,7 +57,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-08-06 |
-| **Last review** | 2026-11-15 |
+| **Last review** | 2026-12-13 |
 | **Latest salary tranche** | 2027-01-01 |
 
 ## Review history
@@ -71,6 +71,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-01 | claude-opus-5-5 (ai) | The notice clause (Art. 28, commi 1–4 e 9, p. 44–45). | corrected | Notice bands by level, category and service checked against the PDF by a separate session (delegated search and independent verification): work_rules.notice. |
 | 2026-11-15 | claude-opus-5-5 (ai) | Tabella 4 of the CCNL Funzioni Centrali of 6 August 2026 (PDF p. 67), text layer, against the research of a separate model session. | corrected | Added the six agency positions of ENAC, ANSFISA and ANSV for 2025-2027 as sub-sector levels. |
 | 2026-11-15 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:night_holiday], bands[3:rest_day], bands[4:day_shift], bands[5:night_shift], bands[6:night_holiday_shift].<br>Left out: bands[7:holiday]: quote skipped; travel: kind bands applied by hand. |
+| 2026-12-13 | gpt-6-sol (ai) | Independent recheck, by a separate model, of the values the same-process reviews from 24 October 2026 checked: Tabella 4 of the CCNL Funzioni Centrali of 6 August 2026 (PDF p. 67), text layer, against the research of a separate model session. | confirmed | - `PII4S` — MATCH: 2025/2026/2027 monthly salary, dates, and agency scope; internal order not prescribed. - `PII4` — MATCH: 2025/2026/2027 monthly salary, dates, and agency scope; internal order not prescribed. - `PII3` — MATCH: 2025/2026/2027 monthly salary, dates, and agency scope; internal order not prescribed. - `PII2` — MATCH: 2025/2026/2027 monthly salary, dates, and agency scope; internal order not prescribed. - `PII1` — MATCH: 2025/2026/2027 monthly salary, dates, and agency scope; internal order not prescribed. - `ISPETTORE_SPECIALISTA` — MATCH: table-row salary, dates, and agency scope; new profile title applies only since 2025-10-01; internal ladder/order not prescribed. |
 
 ## Salary table
 

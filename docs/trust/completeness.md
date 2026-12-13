@@ -99,9 +99,9 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [assicurazioni-ania](../contracts/assicurazioni-ania.md) | `assicurazioni` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
 | [attivita-minerarie-assorisorse](../contracts/attivita-minerarie-assorisorse.md) | `materiali-estrattive` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
 | [autoferrotranvieri-internavigatori](../contracts/autoferrotranvieri-internavigatori.md) | `trasporti-logistica` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
-| [autorimesse-ic35](../contracts/autorimesse-ic35.md) | `servizi-automobilistici` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
+| [autorimesse-ic35](../contracts/autorimesse-ic35.md) | `servizi-automobilistici` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
 | [autoscuole-unasca](../contracts/autoscuole-unasca.md) | `servizi-automobilistici` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
-| [autostrade-trafori](../contracts/autostrade-trafori.md) | `trasporti-logistica` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
+| [autostrade-trafori](../contracts/autostrade-trafori.md) | `trasporti-logistica` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
 | [aziende-termali-federterme](../contracts/aziende-termali-federterme.md) | `turismo` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
 | [bancari-abi](../contracts/bancari-abi.md) | `credito` | exploratory | 2026-03-31 | 0 rows | survey missing; 3 limitations awaiting publication |
 | [bcc-credito-cooperativo](../contracts/bcc-credito-cooperativo.md) | `credito` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
@@ -149,7 +149,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [funzioni-centrali-aran](../contracts/funzioni-centrali-aran.md) | `pubblico-impiego` | reviewed | — | 0 rows | survey missing; 3 limitations awaiting publication |
 | [funzioni-locali-aran](../contracts/funzioni-locali-aran.md) | `pubblico-impiego` | reviewed | 2024-12-31 | 0 rows | survey missing; 3 limitations awaiting publication |
 | [gas-acqua-utilitalia](../contracts/gas-acqua-utilitalia.md) | `energia-utilities` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
-| [gomma-plastica-federazione-gomma-plastica](../contracts/gomma-plastica-federazione-gomma-plastica.md) | `chimica` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
+| [gomma-plastica-federazione-gomma-plastica](../contracts/gomma-plastica-federazione-gomma-plastica.md) | `chimica` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
 | [grafica-editoria-aieg](../contracts/grafica-editoria-aieg.md) | `carta-grafica` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
 | [igiene-ambientale-utilitalia](../contracts/igiene-ambientale-utilitalia.md) | `energia-utilities` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
 | [impianti-sportivi-sport](../contracts/impianti-sportivi-sport.md) | `sport` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |

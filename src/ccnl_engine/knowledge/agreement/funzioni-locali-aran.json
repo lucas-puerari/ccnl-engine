@@ -1359,7 +1359,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
     "verification_status": "unverified",
-    "source_hash": "be8c6561f68880cc4e90aa5963851c663ad809d6645d7c7731a60b8b35252442",
+    "source_hash": "4012d34a2891406b0042dfed0efca164fceb99818fdb6faf0f4b606776aeb64a",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2263,6 +2263,31 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-13-gpt-funzioni-locali-aran-recheck",
+        "date": "2026-12-13",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Independent recheck, by a separate model, of the values the same-process reviews from 24 October 2026 checked: CCNL Funzioni locali 2025-2027 of 28 October 2026: artt. 35, 36, 36-bis and Tabelle A-C (pp. 47-48, 55-56, text layer).",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf",
+            "sha256": "145dca441a06b77763fa7fe5915113bd71c0105b296ccae22a87a502b0db189e"
+          }
+        ],
+        "findings": [
+          "R1 `levels.base_salary`: **MATCH** — 12 reviewed monthly amounts across four levels, PDF pp. 48, 55, art. 35 and Tabelle A–B (art. 36 effects confirmed on p. 48). R1 `levels.fixed_allowances`: **MATCH** — four reviewed July 2027 amounts, plus four 2026 starting amounts checked for context, PDF pp. 49, 56, art. 36-bis and Tabella C."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "levels.base_salary",
+          "levels.fixed_allowances"
+        ],
+        "rechecks": [
+          "2026-11-07-ai-fl-2025-2027"
         ]
       }
     ],

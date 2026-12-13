@@ -235,7 +235,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/autorimesse-ic35",
       "ruleset_version": "2026.2",
-      "source_hash": "6f545fdb734f8685873049899fce0f96c39170fc97d13166d1f10dee141ded85",
+      "source_hash": "19c41a90b983192b900012f72699fa4817cd2980be026fce19877d606b354be3",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/autorimesse-ic35.json.gz"
@@ -269,7 +269,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/autostrade-trafori",
       "ruleset_version": "2026.2",
-      "source_hash": "95250a0c0c0b5f07f95381d6ea9ecfd3a63574cf165ca239a337907b23e4dcd1",
+      "source_hash": "407d234fd84e433dcf5a4fb4d528f083606ed1537fa5e91e4ed9bc8178459390",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/autostrade-trafori.json.gz"
@@ -524,7 +524,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/concia-unic",
       "ruleset_version": "2026.1",
-      "source_hash": "d0c699d411f3cf6b06157bc2b1ff0a1ec88093ba867d1d58265f1e862bfeb69b",
+      "source_hash": "4c70ca328f52e5bad14dd5052e8061c283a1d3619cbcda61ae2701e96ca40986",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/concia-unic.json.gz"
@@ -1054,7 +1054,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/funzioni-centrali-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "f129df2e914b68d7dbb73552497a6a96eee24df0890d912a5dae7d59d4b19dd2",
+      "source_hash": "38d8fe63c1f33d31afe3d80fbe2b948e58ca69ad3a66ee6085eeb47cde3918b6",
       "source_type": "institutional_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/funzioni-centrali-aran.json.gz"
@@ -1071,7 +1071,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/funzioni-locali-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "be8c6561f68880cc4e90aa5963851c663ad809d6645d7c7731a60b8b35252442",
+      "source_hash": "4012d34a2891406b0042dfed0efca164fceb99818fdb6faf0f4b606776aeb64a",
       "source_type": "institutional_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/funzioni-locali-aran.json.gz"
@@ -1105,7 +1105,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/gomma-plastica-federazione-gomma-plastica",
       "ruleset_version": "2026.2",
-      "source_hash": "47e7ad6c7bfc897694df016e092679359de53900e205f6738d3edd02d57c06ba",
+      "source_hash": "3abb042b82fb495b75dffb6c9d464e896682eef9ebcd246e1bf910c0a3e0f434",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/gomma-plastica-federazione-gomma-plastica.json.gz"
@@ -1309,7 +1309,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavoro-domestico-convivente-orario-ridotto",
       "ruleset_version": "2026.3",
-      "source_hash": "20b7a6f7fa0033669a6bb929cc141a6d67437749f76624f4262706f9f7ec5608",
+      "source_hash": "a387ac95f07f935d9f6fbc1a9f973a23f4a9a654411adb449332fb4973203507",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/lavoro-domestico-convivente-orario-ridotto.json.gz"
@@ -1326,7 +1326,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavoro-domestico-convivente",
       "ruleset_version": "2026.3",
-      "source_hash": "3bdf3036bb37b18b8f98e482c9304b7fa31891cdefa22b2ab53a6011a98d61bb",
+      "source_hash": "45cecbb2bc211cfcc74258580e2853b57e05962cf30b82cc089c0aa234aa0861",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/lavoro-domestico-convivente.json.gz"
@@ -1343,7 +1343,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavoro-domestico-non-convivente",
       "ruleset_version": "2026.3",
-      "source_hash": "87cf82a5d353f9e91ee7ffa236d3f82ea526dd44d5de2e24a956e35825f77e7a",
+      "source_hash": "5cee5ccb5ffe62224e9d6f3730820b9041bad2ffa3b1bdae25845070ff16ce9b",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/lavoro-domestico-non-convivente.json.gz"

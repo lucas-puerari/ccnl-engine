@@ -140,7 +140,7 @@
             "section": "2. Importo dei contributi, table A",
             "quote": "fino a € 9,61"
           },
-          "transformation": "The INPS bands and hourly rates match the existing bundled test of DOMINA's four published 2026 quarters; the worked examples are on associazionedomina.it/contributi-inps/ (sha256 0df958782e915bf7d997ea78d2ec8432536024436e434ef2b76264b356fe4ad9).",
+          "transformation": "The INPS bands and hourly rates match the existing bundled test of DOMINA's four published 2026 quarters; the worked examples are on associazionedomina.it/contributi-inps/ (sha256 5ef688048e013bbfb96a0c1df77043b9797c40eea4a010e8cbc292a2a73ca501, fetched again on 2026-12-13: the page changed, its four 2026 examples did not).",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -250,7 +250,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Art. 34 cc. 3, 4, 7: the engine pays the level-specific allowances only while the caller states the qualifying roles. It cannot independently verify a child's age, the number of persons assisted, or certification validity, written notice and delivery of its copy. Nor does it automatically offset the allowances of cc. 3 and 4 against an individual superminimo or that of c. 7 against better treatment received overall; the caller must state individual pay net of any offset.",
+        "text": "Art. 34 cc. 3, 4, 7: the engine pays the level-specific allowances only while the caller states the qualifying roles. It cannot independently verify a child's age, the number of persons assisted, or certification validity, written notice and delivery of its copy. When the caller states the individual elements (an absorbable superminimo, or the better treatment received overall), the engine offsets the allowances against them as art. 34 allows (cc. 3-4 against an absorbable individual superminimo, c. 7 against any individual element); it does not infer a better treatment the caller does not state.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -1906,7 +1906,7 @@
     "effective_until": null,
     "source": "https://associazionedomina.it/wp-content/uploads/2026/02/TABELLA-minimi-retributivi-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "3bdf3036bb37b18b8f98e482c9304b7fa31891cdefa22b2ab53a6011a98d61bb",
+    "source_hash": "45cecbb2bc211cfcc74258580e2853b57e05962cf30b82cc089c0aa234aa0861",
     "published_at": "2026-10-07",
     "source_type": "commercial_secondary"
   },
@@ -2524,7 +2524,7 @@
         "sources": [
           {
             "url": "https://associazionedomina.it/contributi-inps/",
-            "sha256": "0df958782e915bf7d997ea78d2ec8432536024436e434ef2b76264b356fe4ad9"
+            "sha256": "5ef688048e013bbfb96a0c1df77043b9797c40eea4a010e8cbc292a2a73ca501"
           },
           {
             "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/02/Circolare_15154/Allegati/16551_Circolare-numero-9-del-03-02-2026.pdf",
@@ -2637,7 +2637,7 @@
           },
           {
             "url": "https://associazionedomina.it/contributi-inps/",
-            "sha256": "0df958782e915bf7d997ea78d2ec8432536024436e434ef2b76264b356fe4ad9"
+            "sha256": "5ef688048e013bbfb96a0c1df77043b9797c40eea4a010e8cbc292a2a73ca501"
           }
         ],
         "findings": [
@@ -2723,6 +2723,57 @@
         "independence": "separate_model",
         "checked": [
           "coverage.notes.part_time_scaling"
+        ]
+      },
+      {
+        "id": "2026-12-13-gpt-lavoro-domestico-convivente-recheck",
+        "date": "2026-12-13",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Independent recheck, by a separate model, of the values the same-process reviews from 24 October 2026 checked.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/02/Circolare_15154/Allegati/16551_Circolare-numero-9-del-03-02-2026.pdf",
+            "sha256": "69025160fd599ca2c5ebde1c6c5643923157102a0c83c045ebf9d00ed5ccbfb3"
+          },
+          {
+            "url": "https://associazionedomina.it/contributi-inps/",
+            "sha256": "5ef688048e013bbfb96a0c1df77043b9797c40eea4a010e8cbc292a2a73ca501"
+          },
+          {
+            "url": "https://www.cassacolf.it/wp-content/uploads/2026/09/CCNL-sulla-disciplina-del-rapporto-di-lavoro-domestico-28ott25.pdf",
+            "sha256": "1c5868b1d9f78acb5e89c9a1c8757ff0dbda7af92dae02fd99036ec02ab11837"
+          },
+          {
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          }
+        ],
+        "findings": [
+          "- R1 — **MATCH**: 26 days, monthly twelfths, >=15 days, 1/26 daily valuation; termination valuation derived from linked clauses. - R2 — **MATCH**: 2026 H/I/L €138.54/€119.66/€30.27, gates and absorption flags; other fixed allowances also agree. - R3 — **MISMATCH**: `coverage.notes` incorrectly denies automatic offset and asks for already-net individual pay; engine now offsets supplied elements automatically; allowances match. - R4 — **MISMATCH**: recorded DOMINA HTML SHA differs (`0df958…` vs downloaded `5ef688…`); live 2026 band rates and all four quarter examples MATCH. - R5 — **UNVERIFIABLE** against Cas.Sa.Colf PDF (HTTP 526, zero bytes); Assindatcolf corroborates positive clauses but does not conclusively establish negative shift claim or an express travel-TFR rule.",
+          "Corrected: the note on the allowances of art. 34 now says the engine offsets them against the individual elements the caller states; the DOMINA page hash refreshed (its 2026 examples unchanged). Where the Cas.Sa.Colf PDF was unreachable (HTTP 526), the Assindatcolf edition of the same CCNL confirmed the rates, holidays and allowances."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.leave_rules",
+          "levels[].fixed_allowances",
+          "coverage.notes",
+          "work_rules.time_supplements",
+          "work_rules.sunday_holidays",
+          "work_rules.travel_allowance",
+          "work_rules.capability_basis"
+        ],
+        "rechecks": [
+          "2026-11-01-ai-leave-accrual",
+          "2026-11-08-ai-lavoro-domestico-convivente-art34-allowances",
+          "2026-11-09-ai-domestic-role-audit",
+          "2026-11-09-ai-domestic-band-audit",
+          "2026-11-15-ai-lavoro-domestico-supplements"
         ]
       }
     ],
