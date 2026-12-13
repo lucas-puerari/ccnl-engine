@@ -4,7 +4,9 @@ Section one, art. 63 B 5 bis: "il trattamento complessivo di cui comma 12
 della precedente lettera A)", 100% of the gross retribuzione globale for 3
 months and 50% for 5 more (5 and 7 beyond 5 years of service).  Section two,
 art. 77 c. 8, for an employer of the legacy section: INAIL topped up to 100%
-of the net pay until recovery.
+of the net pay until recovery.  An unstated section pays section one and
+reports the missing fact: neither treatment is the more favourable in every
+month (gross in full first, net to recovery after).
 """
 
 from __future__ import annotations
@@ -22,6 +24,7 @@ from ccnl_engine import (
     PayrollRun,
     PeriodFacts,
     PeriodInput,
+    PeriodResult,
 )
 from ccnl_engine.events import WorkInjuryEvent
 from ccnl_engine.inputs import (
@@ -35,8 +38,8 @@ from ccnl_engine.inputs import (
 _HIRED = date(2025, 1, 1)
 
 
-def _top_up(month: int, *, legacy: bool | None) -> Decimal:
-    result = PayrollEngine.bundled().calculate_period(
+def _run(month: int, *, legacy: bool | None) -> PeriodResult:
+    return PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, month),
             payment_date=date(2026, month, 27),
@@ -57,6 +60,10 @@ def _top_up(month: int, *, legacy: bool | None) -> Decimal:
             ),
         )
     )
+
+
+def _top_up(month: int, *, legacy: bool | None) -> Decimal:
+    result = _run(month, legacy=legacy)
     return sum(
         (i.amount for i in result.pay_items if i.item_id.endswith("_intg")),
         Decimal(0),
@@ -76,3 +83,14 @@ def test_after_three_months_only_section_two_tops_up() -> None:
     assert _top_up(5, legacy=False) == 0
     assert _top_up(5, legacy=None) == 0
     assert _top_up(5, legacy=True) > 0
+
+
+@pytest.mark.parametrize(
+    ("legacy", "missing"), [(None, True), (False, False), (True, False)]
+)
+def test_an_unstated_section_is_a_missing_fact(
+    legacy: bool | None, missing: bool
+) -> None:
+    """The run reports the section it could not tell, and only then."""
+    facts = {i.fact for i in _run(3, legacy=legacy).issues if i.code == "missing_fact"}
+    assert ("legacy_section_applicable" in facts) is missing
