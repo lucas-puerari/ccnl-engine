@@ -122,7 +122,7 @@ on unverified sources, or be well sourced and not cleared for production.
 |---|---|---|---|---:|:---:|:---:|---|---|:---:|:---:|
 | 1 | H515 | [CCNL Acconciatura ed Estetica — Confartigianato/CNA](acconciatura-estetica-confartigianato.md) | acconciatura ed estetica | ~95k | — | ✅ | — | 26 / 10 / 0 / 0 | 🧪 | ⚙️ |
 | 2 | I481 | [CCNL Agenzie Marittime Raccomandatarie, Agenzie Aeree e Mediatori Marittimi](agenzie-marittime-i481.md) | Agenzie marittime e aeree | ~5k | 2024 | ✅ | — | 9 / 36 / 0 / 0 | 🧪 | ⚙️ |
-| 3 | H052 | [CCNL Agenzie di Viaggio e Turismo — Fiavet/Confcommercio](agenzie-viaggio-fiavet.md) | Turismo (agenzie di viaggio) | ~25k | 2024 | ✅ | termination_notice | 63 / 10 / 0 / 0 | 🧪 | ⚙️ |
+| 3 | H052 | [CCNL Agenzie di Viaggio e Turismo — Fiavet/Confcommercio](agenzie-viaggio-fiavet.md) | Turismo (agenzie di viaggio) | ~25k | 2024 | ✅ | — | 63 / 10 / 0 / 0 | 🧪 | ⚙️ |
 | 4 | E016 | [CCNL Alimentaristi Cooperative (Fedagripesca/Legacoop Agroalimentare/AGCI-Agrital)](alimentaristi-cooperative-e016.md) | industria alimentare — cooperative di produzione e lavoro | ~15k | 2024 | ✅ | termination_notice | 55 / 28 / 0 / 0 | 🧪 | ⚙️ |
 | 5 | E015 | [CCNL Area Alimentazione e Panificazione — Artigianato (Confartigianato/CNA)](panificazione-artigianato-confartigianato.md) | panificazione e alimentazione artigianato | ~90k | — | ✅ | termination_notice | 6 / 47 / 0 / 0 | 🧪 | ⚙️ |
 | 6 | G016 | [CCNL Area Comunicazione — Artigianato](comunicazione-artigianato-confartigianato.md) | comunicazione grafica editoria stampa artigianato | ~60k | 2024 | ✅ | — | 42 / 9 / 0 / 0 | 🧪 | ⚙️ |
@@ -209,7 +209,7 @@ on unverified sources, or be well sourced and not cleared for production.
 | 87 | IC36 | [CCNL Noleggio Autobus con Conducente (ANAV)](noleggio-autobus-conducente-anav.md) | Trasporti - Noleggio autobus con conducente | ~5422 | 2025 | ✅ | termination_notice | 50 / 34 / 0 / 0 | 🧪 | ⚙️ |
 | 88 | D271 | [CCNL Occhiali e Occhialeria — Industria (ANFAO)](occhiali-occhialeria-industria.md) | industria occhialeria e ottica | ~20k | — | ✅ | termination_notice | 92 / 8 / 0 / 0 | 🧪 | ⚙️ |
 | 89 | A011 | [CCNL Operai Agricoli e Florovivaisti — Coldiretti/Confagricoltura/CIA](operai-agricoli-florovivaisti.md) | agricoltura | ~600k | 2026 | ✅ | — | 27 / 8 / 0 / 0 | 🧪 | ⚙️ |
-| 90 | A221 | [CCNL Organizzazioni Allevatori, Consorzi ed Enti Zootecnici (AIA-FLAI-FAI-UILA)](organizzazioni-allevatori-aia.md) | Agricoltura | ~2k | 2024 | ✅ | termination_notice | 48 / 8 / 0 / 0 | 🧪 | ⚙️ |
+| 90 | A221 | [CCNL Organizzazioni Allevatori, Consorzi ed Enti Zootecnici (AIA-FLAI-FAI-UILA)](organizzazioni-allevatori-aia.md) | Agricoltura | ~2k | 2024 | ✅ | — | 48 / 8 / 0 / 0 | 🧪 | ⚙️ |
 | 91 | H341 | [CCNL Ortofrutticoli ed Agrumari (Import-Export)](ortofrutticoli-agrumari.md) | ortofrutticoli ed agrumari import-export | ~60000 | 2024 | ✅ | — | 66 / 0 / 0 / 0 | 🧪 | ⚙️ |
 | 92 | E023 | [CCNL Panificazione e Settori Affini — Industria (Assipan/Fiesa)](panificazione-assipan.md) | alimentare | ~20k | 2025 | ✅ | — | 39 / 14 / 0 / 0 | 🧪 | ⚙️ |
 | 93 | K700 | [CCNL Poste Italiane S.p.A. (personale non dirigente)](poste-italiane-k700.md) | Servizi postali | ~117k | 2024 | ✅ | — | 17 / 54 / 0 / 0 | 🧪 | ⚙️ |

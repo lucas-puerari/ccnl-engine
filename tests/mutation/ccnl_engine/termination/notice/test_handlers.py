@@ -512,6 +512,56 @@ def test_a_misplaced_notice_is_rejected(
 
 
 @pytest.mark.parametrize(
+    ("level", "months", "last_day"),
+    [("1/2", 8, "2026-11-15"), ("2/3", 6, "2026-09-15"), ("3/1", 3, "2026-06-15")],
+)
+def test_aia_notice_by_area_from_the_middle_of_the_month(
+    level: str, months: int, last_day: str
+) -> None:
+    """Organizzazioni allevatori, art. 36: over ten years of service.
+
+    Dismissed on 10 March 2026 after 122 months: Area 1 eight months, Area 2
+    six, Area 3 three ("Oltre 10 anni e fino a 15", PDF p. 40), from the
+    middle of the month, 16 March. Hired in 2016, before the reduced terms
+    of the hires from 22 November 2021.
+    """
+    result = _run(
+        _notice(_ACT), ccnl="organizzazioni-allevatori-aia", level=level, cause=_D
+    )
+    (due,) = (d for d in result.decisions if d.reason_code == "notice_indemnity_due")
+    assert due.inputs["indemnity_months"] == Decimal(months)
+    assert (due.inputs["notice_first_day"], due.inputs["notice_last_day"]) == (
+        "2026-03-16",
+        last_day,
+    )
+
+
+@pytest.mark.parametrize(
+    ("level", "months", "days", "last_day"),
+    [
+        ("1", 4, 0, "2026-07-15"),
+        ("2", 2, 0, "2026-05-15"),
+        ("4", 0, 45, "2026-04-29"),
+    ],
+)
+def test_fiavet_notice_over_ten_years_from_the_sixteenth(
+    level: str, months: int, days: int, last_day: str
+) -> None:
+    """Agenzie di viaggio, art. 189: "oltre i 10 anni di servizio compiuti".
+
+    Dismissed on 10 March 2026 after 122 months: level 1 four months, 2 and 3
+    two months, 4 and 5 45 days, from the next 16th (PDF pp. 73-74).
+    """
+    result = _run(_notice(_ACT), ccnl="agenzie-viaggio-fiavet", level=level, cause=_D)
+    (due,) = (d for d in result.decisions if d.reason_code == "notice_indemnity_due")
+    assert due.inputs["indemnity_months"] == Decimal(months) + Decimal(days) / 30
+    assert (due.inputs["notice_first_day"], due.inputs["notice_last_day"]) == (
+        "2026-03-16",
+        last_day,
+    )
+
+
+@pytest.mark.parametrize(
     ("level", "months", "days", "last_day"),
     [
         ("B1", 4, 0, "2026-07-10"),

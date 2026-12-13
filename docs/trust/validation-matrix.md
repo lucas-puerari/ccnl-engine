@@ -41,6 +41,7 @@ Totals matched against any independent output (provider packets, real payslips, 
 - `edilizia-ance`: base_salary
 - `funzioni-locali-aran`: base_salary
 - `industria-turistica-federturismo`: base_salary
+- `logistica-trasporto-confetra`: base_salary
 - `metalmeccanico-federmeccanica`: base_salary, gross, employee_contributions, tax, net, tfr
 - `pubblici-esercizi-fipe-angem-ristorazione-collettiva`: base_salary
 - `pubblici-esercizi-fipe-angem`: base_salary
@@ -73,7 +74,7 @@ Employer cost has no independent comparison for `commercio-confcommercio`, `edil
 | `lavoro-domestico-convivente` | reviewed | primary | ordinary month | permanent, full time | — | — | base_salary (source-linked), gross (source-linked) | fixed_allowances (source-linked) | — | match | 2026-12-05 | 2027-01-31 |
 | `lavoro-domestico-non-convivente` | reviewed | primary | ordinary month | permanent, full time | — | — | base_salary (source-linked), gross (source-linked) | fixed_allowances (source-linked) | — | match | 2026-12-10 | 2027-01-31 |
 | `logistica-trasporto-confetra-viaggiante` | reviewed | primary | ordinary month | permanent, full time | — | — | base_salary (source-linked), gross (source-linked) | fixed_allowances (source-linked) | — | match | 2026-12-07 | 2027-06-01 |
-| `logistica-trasporto-confetra` | reviewed | primary | ordinary month | permanent, full time | — | — | base_salary (source-linked), gross (source-linked) | fixed_allowances (source-linked) | — | blocker, explained variance, match | 2026-11-28 | 2027-06-01 |
+| `logistica-trasporto-confetra` | reviewed | payslip or official example, primary | ordinary month | permanent, full time | — | — | base_salary (provider output), gross (source-linked) | fixed_allowances (provider output) | — | blocker, explained variance, match | 2026-12-13 | 2027-06-01 |
 | `metalmeccanico-confapi` | reviewed | primary | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount 16-50, minimo tranche of June, trattamento integrativo and somma esente bands | base_salary (source-linked), employee_contributions (hand oracle), employer_contributions (hand oracle), employer_cost (hand oracle), gross (hand oracle), net (hand oracle), tax (hand oracle), tfr (hand oracle) | — | — | match | 2026-12-11 | 2027-05-01 |
 | `metalmeccanico-federmeccanica` | production | payslip or official example, primary, real payslip, validation packet | conguaglio, extra month, ordinary month, partial month, termination | apprentice, full time, fixed term, full time, permanent, full time, permanent, hours not stated, permanent, part time | overtime, sickness | extra-month ratei above 15 days, headcount 16-50, headcount 50, minimo tranche of June, trattamento integrativo and somma esente bands | base_salary (provider output), employee_contributions (provider output), employer_contributions (hand oracle), employer_cost (hand oracle), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | — | employee_inps_rate (provider output) | match | 2026-12-10 | 2027-06-01 |
 | `multiservizi-anip` | exploratory | primary | ordinary month | permanent, full time | — | — | — | fixed_allowances (source-linked) | — | match | 2026-12-07 | — |
