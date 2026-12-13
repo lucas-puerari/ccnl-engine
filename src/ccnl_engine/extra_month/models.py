@@ -366,6 +366,10 @@ class ExtraMonthAccrual:
             the run that pays them, ``1`` when the hours did not change in
             the window (see
             :func:`~ccnl_engine.extra_month.weight.rules.window_weight`).
+        idle_days: The days of the window a vertical part time does not
+            work, which accrue nothing: a window imported up to a day is
+            reconciled on the same days
+            (:func:`~ccnl_engine.extra_month.balance.rules.window_matured`).
 
     Raises:
         ValueError: When ``months`` is outside ``[0, 12]``,
@@ -382,6 +386,7 @@ class ExtraMonthAccrual:
     partial_months: int = 0
     undetermined: bool = False
     scale: Decimal = field(default_factory=lambda: Decimal(1))
+    idle_days: frozenset[date] = field(default_factory=frozenset)
 
     def __post_init__(self) -> None:  # noqa: D105
         if not 0 <= self.months <= self.accrued <= _MONTHS_PER_WINDOW:
@@ -441,8 +446,12 @@ class ExtraMonthAccrual:
         window = schedule.accrual_window(payment_year, started_on)
         if ended_on is not None and ended_on >= window.end:
             ended_on = None
-        if pattern is not None:
-            non_accruing_days |= pattern.idle_days(window.start, window.end)
+        idle = (
+            frozenset()
+            if pattern is None
+            else frozenset(pattern.idle_days(window.start, window.end))
+        )
+        non_accruing_days |= idle
         months = rule.qualifying_months(
             window, ended_on=ended_on, non_accruing_days=non_accruing_days
         )
@@ -468,4 +477,5 @@ class ExtraMonthAccrual:
                 window, ended_on=ended_on, non_accruing_days=non_accruing_days
             ),
             undetermined=(suspended_months, suspended_units) != (months, units),
+            idle_days=idle,
         )
