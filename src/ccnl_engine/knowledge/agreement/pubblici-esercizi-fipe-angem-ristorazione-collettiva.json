@@ -522,6 +522,38 @@
           "review_id": "2026-11-08-gpt-pubblici-esercizi-fipe-angem-ristorazione-collettiva-guarantee-premium-2027"
         }
       }
+    },
+    "parental_leave_accrual": {
+      "kinds": [
+        "fourteenth"
+      ],
+      "accrues_from": "2027-12-01",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "pe2024",
+            "title": "CCNL Pubblici Esercizi FIPE, accordo di rinnovo 5 giugno 2024 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+            "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+          },
+          "page": "17",
+          "section": "Art. 184 c. 6 as replaced by the renewal of 5 June 2024; art. 183 c. 4; art. 201 c. 5",
+          "quote": "A far data dal 1° dicembre 2027 i periodi di congedo parentale saranno computati ai fini della integrale maturazione e corresponsione della quattordicesima mensilità."
+        },
+        "note": "Scan without text layer: quote read on the OCR of printed p. 17; art. 199 c. 8 (p. 21) and art. 201 c. 5 (p. 22) agree. Art. 184 c. 6 counts maternity and paternity for the quattordicesima from the signing and the parental leave only from 1 December 2027; art. 201 c. 5 says the same ('tredicesima e, a far data dal 1° dicembre 2027, della quattordicesima'). Before that day a parental leave is an absence without pay for the quattordicesima: its calendar days accrue no rateo, like any unpaid absence of art. 184; the tredicesima keeps every parental leave (art. 183 c. 4). The calendar-day count as an unpaid absence is the engine's convention: the text sets the dates, not the proration (maintainer decision of 2026-12-13, as for Turismo art. 161).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-13T22:00:00Z",
+          "effective_from": "2024-06-05",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-13T22:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-13-gpt-pubblici-esercizi-fipe-angem-ristorazione-collettiva-parental-fourteenth"
+        }
+      }
     }
   },
   "levels": [
@@ -2677,7 +2709,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "8528f99684b8d8bd991e0789f0f6a36262c6523990739f88c86d5f3317273274",
+    "source_hash": "3077d8d0cc15385ff76e677f42f12ff30a8cfd8993ff807a83a7c56ea162ab66",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4014,6 +4046,28 @@
           "The guarantee element named the limitation guarantee_premium_2027, removed by the decision of 2026-12-05.",
           "The holiday overtime bands left the 20% of art. 132 open; the decision of 2026-12-05 settled it (note HOLIDAY OVERTIME).",
           "A separate session checked the reworded texts against the bundle data and the engine code on the same day: all true; its two precisions (the small-firm first-level rates, the note the net-basis decision points to) applied."
+        ]
+      },
+      {
+        "id": "2026-12-13-gpt-pubblici-esercizi-fipe-angem-ristorazione-collettiva-parental-fourteenth",
+        "date": "2026-12-13",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Independent check, by a separate model on the OCR of the signed renewal of 5 June 2024, of the parental leave and the extra months (art. 183 c. 4, art. 184 c. 6, art. 199 c. 8, art. 201 c. 5).",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.parental_leave_accrual"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+            "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+          }
+        ],
+        "findings": [
+          "MATCH: art. 183 c. 4 counts the parental leave for the tredicesima; art. 184 c. 6 counts maternity and paternity for the quattordicesima from the signing and the parental leave from 1 December 2027; art. 199 c. 8 and art. 201 c. 5 agree; nothing sets the ristorazione collettiva apart (its Nota di raccordo concerns the timing of the pay increases).",
+          "UNVERIFIABLE by the text: the proration of the quattordicesima for a parental leave before 1 December 2027; the engine counts its calendar days as an unpaid absence, as for Turismo."
         ]
       }
     ],
