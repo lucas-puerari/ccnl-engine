@@ -21,6 +21,7 @@
     "src/ccnl_engine/variable_pay/arrears/handlers.py",
     "src/ccnl_engine/termination/handlers.py",
     "src/ccnl_engine/compensation/element/rules.py",
+    "src/ccnl_engine/compensation/element/supplement/rules.py",
     "src/ccnl_engine/compensation/proration/rules.py",
     "src/ccnl_engine/contribution/services.py",
     "src/ccnl_engine/irpef/taxable/services.py",
@@ -160,12 +161,12 @@
   ],
   "scores": {
     "core": {
-      "killed": 10478,
-      "survived": 307,
+      "killed": 10591,
+      "survived": 309,
       "other": 5,
       "not_checked": 71,
       "equivalent": 18,
-      "total": 10790,
+      "total": 10905,
       "score": 97.1,
       "minimum": 93.0
     },
@@ -1697,6 +1698,16 @@
       "equivalent": 0,
       "total": 138,
       "score": 100.0,
+      "minimum": 93.0
+    },
+    "src/ccnl_engine/compensation/element/supplement/rules.py": {
+      "killed": 113,
+      "survived": 2,
+      "other": 0,
+      "not_checked": 0,
+      "equivalent": 0,
+      "total": 115,
+      "score": 98.3,
       "minimum": 93.0
     }
   }

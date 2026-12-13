@@ -4930,7 +4930,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "e2c8cd1a4fe130718071e150fefb9a2c091120a132641b3c8cb293e6110f2cfe",
+    "source_hash": "760acde0ae0f972fc1dcc281cb606fec42195eedc399101cba68fff99d473c0a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5204,27 +5204,27 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-edilizia-industria-2010-fillea",
-                "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                "document_id": "ccnl-edilizia-industria-2025-coordinato",
+                "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
                 "kind": "associazione",
-                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
-                "published_on": "2010-04-19",
-                "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+                "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+                "published_on": "2026-04-01",
+                "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
               },
-              "page": "105",
-              "section": "Art. 78 Lavoro a tempo parziale",
-              "quote": "Per gli impiegati la maggiorazione del 20% per il lavoro supplementare sarà calcolata forfetariamente sugli elementi della retribuzione di cui ai punti 1,2,3,4,5,6,8 e 9 dell’art. 44 ed il relativo compenso deve intendersi omnicomprensivo dell’incidenza sugli istituti retributivi contrattuali e legali, indiretti e differiti, e non avrà incidenza sul TFR."
+              "page": "69",
+              "section": "Art. 78 (lavoro a tempo parziale), lavoro supplementare degli impiegati",
+              "quote": "Per gli impiegati la maggiorazione del 20% per il lavoro supplementare sarà calcolata forfetariamente sugli elementi della retribuzione di cui ai punti 1,2,3,4,5, 8 e 9 dell’art. 44"
             },
-            "transformation": "20% of the hourly quota of the Art. 44 elements 1-6, 8 and 9 (the base of the impiegati overtime) on each supplementary hour of a horizontal part-time impiegato up to 40 hours a week, on top of the hour; all-inclusive, out of the TFR as the overtime policy keeps it.",
+            "transformation": "20% of the hourly quota of the Art. 44 elements 1-5, 8 and 9 (element 6 is abrogated in the coordinated text of 2025, so the 2010 list with 6 pays the same) (the base of the impiegati overtime) on each supplementary hour of a horizontal part-time impiegato up to 40 hours a week, on top of the hour; all-inclusive, out of the TFR as the overtime policy keeps it.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-12-07T23:00:00Z",
               "verification_status": "verified",
               "effective_from": "2010-04-19",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T23:00:00Z",
-              "review_id": "2026-12-07-ai-edilizia-ance-impiegati-part-time"
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-13T12:00:00Z",
+              "review_id": "2026-12-13-gpt-edilizia-ance-impiegati-supplementary"
             }
           }
         },
@@ -6896,6 +6896,31 @@
         "checked": [
           "apprenticeship",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-13-gpt-edilizia-ance-impiegati-supplementary",
+        "date": "2026-12-13",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The base of the 20% on the supplementary hours of the impiegati (Art. 78), read again in the coordinated text of the CCNL of 21 February 2025 by a separate model.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+          }
+        ],
+        "findings": [
+          "The coordinated text (p. 69) lists the Art. 44 elements '1,2,3,4,5, 8 e 9' where the 2010 text (p. 105) lists '1,2,3,4,5,6,8 e 9'; Art. 44 of the coordinated text marks element 6 '[abrogato]'. Same amount; the band now cites the text in force."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands[OT_SUPPLEMENTARE]"
         ]
       }
     ],

@@ -109,9 +109,14 @@ def test_the_apprentice_takes_the_percentage_on_the_hourly_its_and_evr() -> None
 
 @pytest.mark.parametrize("track", ["standard", "lavorazioni_artistiche"])
 def test_caposquadra_is_not_discounted_by_apprenticeship(track: str) -> None:
-    """Milano level 2: 10% x (1212.72 + 501.50) = 171.42, not 123.42."""
+    """Milano level 2, 168 hours: 10% x (1212.72 + 501.50 + 226.80) = 194.10.
+
+    The 10% is on the Art. 24 point 3 elements of the level for the hours
+    worked, the provincial indennità territoriale di settore whole (1.35 an
+    hour x 168), not on the apprentice's reduced ones.
+    """
     pay = _run(Apprentice(0, track=track), roles=frozenset({"caposquadra"}))
-    assert pay["allowance_CAPOSQUADRA"] == Decimal("171.42")
+    assert pay["allowance_CAPOSQUADRA"] == Decimal("194.10")
     assert pay["allowance_its"] == Decimal("163.30")
 
 
