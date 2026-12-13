@@ -101,7 +101,11 @@ employment dates and never from the runs already closed:
   with the months, the partly accrued months, the threshold, the comparison
   and whether the rule is the CCNL clause (`ccnl`) or the default
   (`engine_default`); a `PeriodInput` does not carry a rule of its own
-  (`request` is the origin of a rule an internal request carries);
+  (`request` is the origin of a rule an internal request carries); and what
+  scaled it: `scale` (the factor of hours and maternity share the ratei are
+  paid at), `hours_ratio` of the run and the window of the state it opened
+  with (`state_through`, `state_matured`, `state_liquidated`,
+  `state_weighted`, `state_days_known`; `"none"` without a window);
 - an `AbsenceEvent` with `suspends_accrual=True` (for example aspettativa non
   retribuita) removes its calendar days from every window. The caller says
   which absences suspend accrual: `False` for an ordinary unpaid absence,

@@ -88,7 +88,7 @@ def test_a_full_resume_is_not_payable_and_does_not_raise() -> None:
         )
 
         assert resumed.period_results == ()
-        assert resumed.assessed_payments == ()
+        assert resumed.coverage.assessed == ()
         assert resumed.assurance.mode is mode
         assert not resumed.is_payable
         assert BlockerCode.RULE_SOURCE_WEAK in {b.code for b in resumed.blockers}
@@ -101,7 +101,7 @@ def test_a_year_assesses_exactly_the_payments_it_computed() -> None:
     )
 
     assert (
-        year.assessed_payments
-        == year.closing_state.cash.payments[-len(year.assessed_payments) :]
+        year.coverage.assessed
+        == year.closing_state.cash.payments[-len(year.coverage.assessed) :]
     )
-    assert len(year.assessed_payments) == len(year.period_results)
+    assert len(year.coverage.assessed) == len(year.period_results)

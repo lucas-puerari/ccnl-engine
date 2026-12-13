@@ -35,6 +35,8 @@ from ccnl_engine.decision.models import (
     DecisionOrigin,
     IssueCause,
 )
+from ccnl_engine.default.models import FactEnforcement
+from ccnl_engine.default.services import RequiredFact
 from ccnl_engine.extra_month.progress.models import ExtraMonthProgress
 from ccnl_engine.interchange.result.serializers import result_to_json
 from ccnl_engine.ledger.models import AccountKind
@@ -66,6 +68,7 @@ __all__ = [
     "DecisionOrigin",
     "EvidenceStatus",
     "ExtraMonthProgress",
+    "FactEnforcement",
     "IssueCause",
     "LimitationStatus",
     "ModelLimitation",
@@ -76,6 +79,7 @@ __all__ = [
     "ProviderItem",
     "RemittanceColumn",
     "RemittanceLine",
+    "RequiredFact",
     "ResultAssurance",
     "ResultBlocker",
     "ResultTotal",
