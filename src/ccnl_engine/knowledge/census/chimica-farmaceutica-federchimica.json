@@ -3,22 +3,6 @@
   "ccnl_id": "chimica-farmaceutica-federchimica",
   "requirements": [
     {
-      "id": "lubrificanti_fourteenth_month",
-      "institute": "base_salary",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = run",
-      "rule": "LUBRIFICANTI/GPL FOURTEENTH MONTH (2006 text, art. 52): 'alla fine del mese di giugno una quattordicesima mensilità', accrued from 1 July to 30 June. Only the 13th month is presently implemented for the bundle. A fourteenth-month run for this subsector is blocked until sector-specific additional months can be modelled.",
-      "calculation": "ccnl/chimica-farmaceutica-federchimica:coverage.notes",
-      "state": "absent",
-      "remediation": "Implement the fourteenth month for Lubrificanti/GPL only, then verify its source and payment date.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "chimica-farmaceutica-federchimica/lubrificanti_fourteenth_month"
-        ]
-      }
-    },
-    {
       "id": "other_sector_tables",
       "institute": "base_salary",
       "variant": "all",

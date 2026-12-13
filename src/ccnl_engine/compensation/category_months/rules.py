@@ -8,7 +8,7 @@ if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.employment.category.models import WorkerCategory
 
-__all__ = ["with_category_months"]
+__all__ = ["subsector_months", "with_category_months"]
 
 
 def with_category_months(ccnl: CCNL, category: WorkerCategory | None) -> CCNL:
@@ -25,4 +25,23 @@ def with_category_months(ccnl: CCNL, category: WorkerCategory | None) -> CCNL:
     if months is None:
         return ccnl
     parameters = ccnl.parameters.model_copy(update={"additional_months": months})
+    return ccnl.model_copy(update={"parameters": parameters})
+
+
+def subsector_months(ccnl: CCNL, subsector: str | None) -> CCNL:
+    """Return ``ccnl`` with the monthly payments of the sub-sector, if it has its own.
+
+    The year plan builds its calendar of extra months from them.
+
+    Returns:
+        ``ccnl`` unchanged, or a copy whose ``additional_months`` are the
+        sub-sector's.
+    """
+    work = ccnl.work_rules
+    rules = None if work is None else work.subsector_rules.get(subsector or "")
+    if rules is None or rules.additional_months is None:
+        return ccnl
+    parameters = ccnl.parameters.model_copy(
+        update={"additional_months": rules.additional_months}
+    )
     return ccnl.model_copy(update={"parameters": parameters})

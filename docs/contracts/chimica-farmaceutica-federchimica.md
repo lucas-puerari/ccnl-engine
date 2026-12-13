@@ -77,6 +77,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-10 | claude-opus-5-5 (ai) | Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed. | corrected | The Sunday-holiday note kept a sentence naming the resolved limitation easter_and_sunday_holiday, contradicted by the decision of 2026-12-07 that follows it; removed. |
 | 2026-12-11 | pi (ai) | All four published comparto tables, each row cross-checked against pdftotext -layout and PDF sha256. | corrected | Fibre, Abrasivi and Lubrificanti/GPL TEM tables acquired for four effective dates; sector-specific non-monthly rules remain limited.<br>2006 text, art. 20 specificità settoriali: Ceramica e Abrasivi divide actual pay by 173; art. 52: Lubrificanti/GPL receive a fourteenth month at end of June (1 July to 30 June accrual). |
 | 2026-12-13 | gpt-6-sol (ai) | Independent recheck, by a separate model, of the values the same-process reviews from 24 October 2026 checked. | corrected | R1 — MATCH: null termination formula/limitation; actual daily divisor unverified. R2 — MATCH: 50/34/46/33% ordinary premiums (also 4/50% bands). R3 — MISMATCH: Saturday 10% wrongly restricted to `turno_3x7` (EUR 10 lost per EUR 100 hourly base hour). R4 — MATCH: A/B TEM excludes separate EUR 190/100 EAR from art. 20 quota. R5 — MISMATCH: Abrasivi exempt from Easter 1/25, JSON pays it (at least EUR 68.5112 on July-2026 F TEM alone). R6 — MATCH numerical 5%/overtime tiers; UNVERIFIABLE complete 2012–2022 amendment survey. R7 — UNVERIFIABLE completeness: 30% art. 9(11) abolition and Easter numerator not proven; R5 mismatch persists. R8 — MISMATCH at exactly 12h last travel fraction (conditional on strict engine boundary); apprenticeship add-ons and injury interpretation UNVERIFIABLE. R9 — MATCH stale-note removal; Easter night/shift inclusion remains UNVERIFIABLE. R10 — UNVERIFIABLE four-PDF assertion (December HTTP 403); 162/162 direct dated row matches and 54/54 December indirect matches.<br>Corrected: the Saturday 10% of art. 9 point 10 is every worker's, not the 3x7 only; no Easter quota in the abrasivi (art. 12, specificità settoriali); the last fraction of 12 hours or more of a mission over 24 hours is a day of trasferta (art. 25). Kept: no daily divisor of the leave at termination (art. 20 limits 1/25 to the Sunday holiday). |
+| 2026-12-13 | claude-opus-5-5 (ai) | The quattordicesima of the Lubrificanti e GPL sector (Capitolo XIV, art. 21 of the CNEL 579 text). | corrected | Capitolo XIV art. 21 grants a quattordicesima at the end of June for the period 1 July to 30 June; the sub-sector lubrificanti now pays fourteen months, the limitation lubrificanti_fourteenth_month resolved. |
 
 ## Salary table
 
@@ -202,8 +203,8 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Source Ceramica and model the Abrasivi hourly divisor 173; review other sector-specific allowances and apprenticeship rules.
 
-!!! warning "chimica-farmaceutica-federchimica/lubrificanti_fourteenth_month · base_salary · impact yes · open"
-    LUBRIFICANTI/GPL FOURTEENTH MONTH (2006 text, art. 52): 'alla fine del mese di giugno una quattordicesima mensilità', accrued from 1 July to 30 June. Only the 13th month is presently implemented for the bundle. A fourteenth-month run for this subsector is blocked until sector-specific additional months can be modelled.
+!!! note "chimica-farmaceutica-federchimica/lubrificanti_fourteenth_month · base_salary · impact yes · resolved"
+    LUBRIFICANTI/GPL FOURTEENTH MONTH (Capitolo XIV, art. 21 of the 2006 text): 'alla fine del mese di giugno una quattordicesima mensilità', accrued from 1 July to 30 June: modelled as fourteen monthly payments for the sub-sector lubrificanti (work_rules.subsector_rules.lubrificanti.additional_months).
 
     **Applies when:** `base_salary` applies; run kind in fourteenth.
 
@@ -392,7 +393,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     HOURLY DIVISOR: 175 (art. 20 punto 4) for the general chemical table and Fibre; Ceramica and Abrasivi use 173 in the 2006 text, still unmodelled for Abrasivi.
     
-    ADDITIONAL MONTHS: 13, tredicesima paid on Christmas Eve (art. 21). Lubrificanti e GPL also require a quattordicesima: the engine currently pays only 13 for this sector (open limitation other_sector_tables).
+    ADDITIONAL MONTHS: 13, tredicesima paid on Christmas Eve (art. 21); the Lubrificanti e GPL sector 14, with a quattordicesima at the end of June (Capitolo XIV art. 21, subsector lubrificanti).
     
     INPS: tax_sector industria (CNEL B011, ATECO C20 and C21).
     
