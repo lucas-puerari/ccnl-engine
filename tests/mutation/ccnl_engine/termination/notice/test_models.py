@@ -287,3 +287,35 @@ def test_a_bcc_ladder_counts_completed_years() -> None:
     ]
     assert bands
     assert all(b.completed_months for b in bands)
+
+
+def _role_band(up: int | None, days: int, roles: tuple[str, ...] = ()) -> NoticeBand:
+    return NoticeBand(
+        levels=("A",), causes=(_D,), up_to_months=up, days=days, roles=roles
+    )
+
+
+def test_a_role_takes_its_own_bands() -> None:
+    """Alimentari art. 72: the intermedi apart from the impiegati of the level."""
+    bands = (
+        _role_band(36, 30),
+        _role_band(None, 60),
+        _role_band(48, 15, ("intermedio",)),
+        _role_band(None, 45, ("intermedio",)),
+    )
+    rules = NoticeRules(bands=bands, provenance=RULES.provenance)
+
+    assert rules.roles == frozenset({"intermedio"})
+    assert rules.band("A", _D, 40) is bands[1]
+    assert rules.band("A", _D, 40, roles=frozenset({"intermedio"})) is bands[2]
+    assert rules.band("A", _D, 49, roles=frozenset({"intermedio", "x"})) is bands[3]
+    assert rules.band("A", _D, 40, roles=frozenset({"x"})) is bands[1]
+
+
+def test_each_role_grows_to_an_open_end() -> None:
+    """The bands of a role are a ladder of their own."""
+    with pytest.raises(ValidationError, match="grow in service"):
+        NoticeRules(
+            bands=(_role_band(None, 60), _role_band(48, 15, ("intermedio",))),
+            provenance=RULES.provenance,
+        )

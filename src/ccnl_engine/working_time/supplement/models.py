@@ -172,6 +172,11 @@ class SupplementBand(BaseModel):
         periodic_shift_rate: Rate of the rotating-shift hours the band
             excludes (Edilizia ANCE art. 54: the holiday and the periodic
             night shift combined); ``None`` pays them nothing.
+        premium_on_actual_pay: Whether the maggiorazione is on the
+            retribuzione di fatto, the individual elements of the worker
+            included, where the CCNL keeps them out of the other premiums
+            (:attr:`IndividualInBase.HOUR_ONLY`; DMO art. 134: the night 15%
+            on the "retribuzione di fatto di cui all'art. 191").
         added: Whether the band is paid on top of the band of the same work
             the event takes, chosen apart from it (Gomma Plastica art. 12 c.
             5: a fixed amount by level for each night shift besides the 28%);
@@ -199,6 +204,7 @@ class SupplementBand(BaseModel):
     excludes_periodic_shift: bool = False
     periodic_shift_rate: Decimal | None = Field(default=None, ge=0, le=1)
     added: bool = False
+    premium_on_actual_pay: bool = False
     provenance: RuleProvenance
 
     @model_validator(mode="after")
