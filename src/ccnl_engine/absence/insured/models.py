@@ -19,11 +19,9 @@ from ccnl_engine.absence.insured.extraordinary.models import (
     ExtraordinaryLeaveRates,
     YearCeiling,
 )
-from ccnl_engine.absence.insured.injury_hourly import HourlyInjuryIntegration
 from ccnl_engine.absence.insured.injury_models import (
     InjuryIntegrationBand,
-    InjurySeniorityBands,
-    seniority_band,
+    InjuryRules,
 )
 from ccnl_engine.absence.insured.maternity_holiday import MaternityHoliday
 from ccnl_engine.absence.insured.maternity_rules import MaternityRules
@@ -32,7 +30,6 @@ from ccnl_engine.absence.insured.parental.top_up import ParentalTopUp
 from ccnl_engine.absence.insured.paternity.models import PaternityRules
 from ccnl_engine.provenance.ruleset.models import RulesetIdentity
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.sickness.holiday.models import SicknessHoliday
 
 __all__ = [
     "ExtraordinaryLeaveRates",
@@ -192,109 +189,20 @@ class InsuredAbsenceRates(BaseModel):
     ruleset: RulesetIdentity | None = None
 
 
-class InjuryRules(BaseModel):
-    """What a CCNL adds to the statutory pay of a work injury.
-
-    Attributes:
-        carenza_rate: Share of the pay the employer pays for the days of
-            the waiting period, ``None`` for the statutory 60%.
-        integration_rate: Share of the pay the employer tops the INAIL
-            indemnity up to, ``None`` for no top-up.
-        integration_bands: The top-up by day, in place of one
-            ``integration_rate`` (DMO art. 172: 90% to the 20th day, then 100%).
-        apprentice_bands: An apprentice's ``integration_bands`` (art. 189: 80%, 90%).
-        seniority_bands: The ``integration_bands`` by the seniority on the
-            injury day, in place of one set (Chimica art. 40 C: 3, 4 or 5
-            months in full, then 5, 6 or 7 at half).
-        net_basis: Whether the measures are of the net pay.
-        advanced: Whether the employer advances the INAIL indemnity on the
-            payslip (and claims it back from INAIL).
-        advanced_permanent_only: Whether it advances it to permanent
-            workers only.
-        holiday: Target of a covered holiday during the injury, if any.
-        hourly_integration: The daily treatment of an operaio paid by the
-            hour, by coefficients of the hourly base, beside the top-up.
-        inail_indemnity: Whether INAIL pays the temporary indemnity; ``False``
-            for the employees of the State it insures in the gestione per
-            conto dello Stato, whom the employer pays in full instead.
-        provenance: Source of the clause.
-    """
-
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    holiday: SicknessHoliday | None = None
-    inail_indemnity: bool = True
-    carenza_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
-    integration_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
-    integration_bands: tuple[InjuryIntegrationBand, ...] = ()
-    apprentice_bands: tuple[InjuryIntegrationBand, ...] = ()
-    seniority_bands: tuple[InjurySeniorityBands, ...] = ()
-    hourly_integration: HourlyInjuryIntegration | None = None
-    net_basis: bool = False
-    advanced: bool = False
-    advanced_permanent_only: bool = False
-    provenance: RuleProvenance
-
-    @model_validator(mode="after")
-    def _check_integration(self) -> Self:
-        if self.integration_bands and self.integration_rate is not None:
-            msg = "an injury top-up has an integration_rate or bands, not both"
-            raise ValueError(msg)
-        if self.apprentice_bands and not self.integration_bands:
-            msg = "apprentice injury bands replace integration bands"
-            raise ValueError(msg)
-        starts = [b.seniority_months_from for b in self.seniority_bands]
-        if starts and (
-            self.integration_rate is not None
-            or self.integration_bands
-            or starts != sorted(set(starts))
-            or starts[0] != 0
-        ):
-            msg = (
-                "injury seniority bands replace the top-up, from 0 months up; "
-                f"got {starts}"
-            )
-            raise ValueError(msg)
-        for bands in (
-            self.integration_bands,
-            self.apprentice_bands,
-            *(b.bands for b in self.seniority_bands),
-        ):
-            days = [b.day_from for b in bands]
-            if days != sorted(set(days)):
-                msg = f"injury integration bands must be in day order; got {days}"
-                raise ValueError(msg)
-        return self
-
-    def for_worker(
-        self, *, apprentice: bool, seniority_months: int | None = None
-    ) -> InjuryRules:
-        """Return the rules of the worker, with the apprentice bands if any.
-
-        Returns:
-            These rules, or a copy whose bands are the apprentice bands, or
-            the bands of the seniority band of ``seniority_months`` (the
-            first when unknown).
-        """
-        if self.seniority_bands:
-            bands = seniority_band(self.seniority_bands, seniority_months).bands
-            update = {"integration_bands": bands, "seniority_bands": ()}
-            return self.model_copy(update=update)
-        if not (apprentice and self.apprentice_bands):
-            return self
-        return self.model_copy(update={"integration_bands": self.apprentice_bands})
-
-
 class InsuredAbsenceRules(BaseModel):
     """The CCNL treatment of the absences an insurer pays.
 
     ``maternity``, ``injury`` and ``parental`` are the top-ups and the
     treatment the CCNL adds to INPS and INAIL; ``None`` when it adds nothing.
+    ``legacy_section_injury`` replaces ``injury`` for an employer of the legacy
+    section (``EmployerProfile.legacy_section_applicable``; Logistica
+    viaggianti: art. 77 of section two, art. 63 B 5 bis for the others).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     maternity: MaternityRules | None = None
     injury: InjuryRules | None = None
+    legacy_section_injury: InjuryRules | None = None
     parental: ParentalTopUp | None = None
     paternity: PaternityRules | None = None

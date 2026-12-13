@@ -105,13 +105,20 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
 
     Returns:
         The terms; without a CCNL daily quota their pay is ``None`` and an
-        absence posts nothing.
+        absence posts nothing.  An employer of the legacy section takes the
+        injury rules of its section, when the CCNL sets them apart.
     """
     sick = sickness_terms(ctx)
     ccnl = ctx.contract.ccnl
     competence = ctx.contract.tctx.competence
     work = ccnl.work_rules
     rules = None if work is None else work.insured_absence
+    if (
+        rules is not None
+        and rules.legacy_section_injury is not None
+        and ctx.request.employer.legacy_section_applicable
+    ):
+        rules = rules.model_copy(update={"injury": rules.legacy_section_injury})
     pay = None
     if sick.quota is not None and sick.chain is not None:
         months = ccnl.parameters.additional_months.value_at(competence)
