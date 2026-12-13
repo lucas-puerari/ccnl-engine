@@ -75,6 +75,7 @@ def test_the_weak_rules_of_a_provincial_table_belong_to_its_family() -> None:
     assert weak.common == 0
 
 
+@pytest.mark.census("*")
 def test_a_ccnl_with_nothing_open_is_complete() -> None:
     """A census and no open item: complete."""
     assert _COMPLETE.complete

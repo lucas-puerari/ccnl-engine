@@ -227,6 +227,7 @@ def test_a_notice_partly_worked_pays_its_days_left() -> None:
     )
 
 
+@pytest.mark.census("commercio-confcommercio")
 def test_commercio_pays_the_days_with_the_extra_months_out_of_the_tfr() -> None:
     """Terziario Confcommercio level 4, over ten years, dismissed on 10 March.
 
