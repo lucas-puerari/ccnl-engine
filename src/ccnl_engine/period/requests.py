@@ -24,7 +24,6 @@ from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.employment.rest_day.inputs import Weekday
 from ccnl_engine.employment.rota.inputs import Rota
 from ccnl_engine.employment.week_days.inputs import check_week_days
-from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.irpef.declaration.inputs import PriorYearTaxFacts
 from ccnl_engine.irpef.other_income.inputs import CurrentYearTaxFacts
 from ccnl_engine.period.facts.holiday import PaidHolidayDays
@@ -33,8 +32,8 @@ from ccnl_engine.period.request.fields import period_field_specs
 from ccnl_engine.period.request.opening_state import stated_opening
 from ccnl_engine.period.request.validators import (
     check_day_counts,
+    check_employment_fit,
     check_prior_extra_amount,
-    employment_gap,
 )
 from ccnl_engine.regime.impatriati.inputs import ImpatriatiRegime
 from ccnl_engine.regime.models import EmploymentSector
@@ -243,11 +242,10 @@ class PeriodCalculationRequest:
         """Guard dates, cross-year state or schedule and hours above full time.
 
         Payment date determines the tax year; the opening state must match.
-
-        Raises:
-            InvalidInputError: On malformed fields, absent employment in a
-                regular run, invalid level start, payment before competence,
-                conflicting tax years or malformed jurisdiction codes.
+        The checks refuse with ``InvalidInputError`` malformed fields, a
+        regular run or an event outside the employment, an invalid level
+        start, payment before competence, conflicting tax years and
+        malformed jurisdiction codes.
         """
         require_instances(
             "PeriodCalculationRequest", self._field_specs(), feature="period_request"
@@ -269,9 +267,7 @@ class PeriodCalculationRequest:
             self.employment_period,
             (self.period_id.year, self.period_id.month),
         )
-        gap = employment_gap(self.period_id, self.run, self.employment_period)
-        if gap is not None:
-            raise InvalidInputError(gap, feature="employment_facts")
+        check_employment_fit(self)
         check_within_full_time(self.weekly_hours, self.full_time_weekly_hours)
         check_week_days(self.full_time_week_days)
         check_pattern_hours(self.weekly_hours, self.work_pattern)

@@ -2096,7 +2096,7 @@
     "effective_until": null,
     "source": "https://www.federturismo.it/it/documenti/documenti/12210-circolare-tabelle-retributive-ccnl-news-16-gennaio-2025/file.html",
     "verification_status": "unverified",
-    "source_hash": "0d46d404b0087adfb5ee9ca4f81d2bef72c6b5dc3c45354d906606f0e88ae3ef",
+    "source_hash": "acd7f3c6c5d68a0cc7c0ddf9243d7d154b0699016bcd2c774e53b800c3188257",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3116,7 +3116,7 @@
           "section": "Art. 137-139 (recesso, preavviso, indennità sostitutiva); art. 331 (aziende stagionali)",
           "quote": "Tanto per il caso di licenziamento quanto per quello di dimissioni i termini di preavviso sono i seguenti: a) fino a cinque anni di servizio compiuti: A1 e A2 4 mesi B1 2 mesi B2 e C1 1 mese C2 e C3 20 giorni D1 e D2 15 giorni b) oltre i cinque anni e fino a dieci anni di servizio compiuti: A1 e A2 5 mesi B1 3 mesi B2 e C1 45 giorni C2 e C3 30 giorni D1 e D2 20 giorni c) oltre i dieci anni di servizio compiuti: A1 e A2 6 mesi B1 4 mesi B2 e C1 2 mesi C2 e C3 45 giorni D1 e D2 20 giorni"
         },
-        "transformation": "Art. 138 for dismissal and resignation alike, by service up to 5 years (60 months), up to 10 (120) and beyond, level groups A1-A2, B1, B2-C1, C2-C3, D1-D2. Arts. 137-140 fix no start day: the notice runs from the day after the act (the default of art. 2963 c.c.). The indemnity is the normal pay of the period (art. 139); for staff paid by percentage of service, art. 2121 c.c. (art. 286). The renewal of 21 December 2024 (ipotesi, in force 1 January 2025 to 31 December 2027) amends none of arts. 137-139 and 331. Art. 139: the notice of a dismissal does not start during sickness or ferie; the model cannot limit the suspension to dismissals, so the caller dates the act after them. Art. 331: in the seasonal businesses the notice of permanent staff is 15 days for every level and service (seasonal_bands), for an employer that chooses 'seasonal' for the option seasonal_business; the default is the ordinary schedule of art. 138.",
+        "transformation": "Art. 138 for dismissal and resignation alike, by service up to 5 years (60 months), up to 10 (120) and beyond, level groups A1-A2, B1, B2-C1, C2-C3, D1-D2. Arts. 137-140 fix no start day: the notice runs from the day after the act (the default of art. 2963 c.c.). The indemnity is the normal pay of the period (art. 139); for staff paid by percentage of service, art. 2121 c.c. (art. 286). The renewal of 21 December 2024 (ipotesi, in force 1 January 2025 to 31 December 2027) amends none of arts. 137-139 and 331. Art. 139: the notice of a dismissal does not start during sickness or ferie ('Nei casi di licenziamento il preavviso non può avere inizio né durante la malattia né durante le ferie'): it starts after them (start_deferred_on_dismissal), with no interruption once started. Art. 331: in the seasonal businesses the notice of permanent staff is 15 days for every level and service (seasonal_bands), for an employer that chooses 'seasonal' for the option seasonal_business; the default is the ordinary schedule of art. 138.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -3147,7 +3147,8 @@
           ],
           "days": 15
         }
-      ]
+      ],
+      "start_deferred_on_dismissal": true
     }
   }
 }

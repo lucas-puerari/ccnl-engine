@@ -188,7 +188,9 @@ def resolve_supplement(event: SupplementEvent, terms: HourlyTerms) -> Supplement
     base = (
         None
         if band.fixed_per_hour
-        else terms.base(day, field, feature, band.base, supplement=True)
+        else terms.base(
+            day, field, feature, band.base, supplement=not band.premium_on_actual_pay
+        )
     )
     # The event validation requires the hours when the amount is not stated.
     hours = event.hours or Decimal(0)

@@ -32,6 +32,7 @@ from ccnl_engine.pay_item.services import (
     _require_resolution,
     _treatment_from_resolution,
 )
+from ccnl_engine.termination.notice.deferral.rules import deferred
 from ccnl_engine.termination.notice.inputs import employer_owes
 from ccnl_engine.termination.notice.selection import NOTICE, _band, _issue
 from ccnl_engine.termination.notice.workdays import band_months, period_of
@@ -187,8 +188,12 @@ def _handle_notice_indemnity(
     band, months = found
     rules = present(terms.rules)  # a band comes from the CCNL notice
     starts = band.starts or rules.starts
-    period = period_of(
-        band, event.received_on, starts, terms.week_days, terms.holidays, terms.absences
+    period = deferred(
+        lambda day: period_of(
+            band, day, starts, terms.week_days, terms.holidays, terms.absences
+        ),
+        event.received_on,
+        terms.deferral if cause is TerminationCause.DISMISSAL else (),
     )
     unworked = period.unworked_days(ended)
     pays = band_months(band, terms.week_days)
