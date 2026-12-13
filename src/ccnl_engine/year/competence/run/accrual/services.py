@@ -11,16 +11,24 @@ run opens with.
 
 from __future__ import annotations
 
+from calendar import monthrange
 from dataclasses import dataclass, replace
+from datetime import date, timedelta
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.employment.change.services import rateo_scale
+from ccnl_engine.employment.change.services import (
+    hours_ratio,
+    rateo_scale,
+    stretch_ratio,
+)
 from ccnl_engine.extra_month.balance.models import prior_weight
+from ccnl_engine.extra_month.days import absence_days
 from ccnl_engine.extra_month.leave_share import with_leave_share
 from ccnl_engine.extra_month.models import ExtraMonthAccrual
 
 if TYPE_CHECKING:
-    from datetime import date
+    from collections.abc import Callable
 
     from ccnl_engine.balance.models import PeriodState
     from ccnl_engine.employment.inputs import Employment
@@ -68,13 +76,22 @@ class PlanRatei:
         Returns:
             The accrual of the year, scaled to its hours and its leave share.
         """
+        prior = prior_weight(self.history, schedule.kind, year)
+        accrual = self._accrual(schedule, year, frozenset())
+        if self.year_plan.leave_share is not None:
+            scale = self._by_month(
+                lambda outside: self._accrual(schedule, year, outside),
+                self.year_plan.without(schedule.kind),
+                prior,
+            )
+            return replace(accrual, scale=scale)
         scale = rateo_scale(
             lambda outside: self._accrual(schedule, year, outside),
             self.plan.timeline,
             self.employment,
-            prior_weight(self.history, schedule.kind, year),
+            prior,
         )
-        accrual = replace(self._accrual(schedule, year, frozenset()), scale=scale)
+        accrual = replace(accrual, scale=scale)
         return with_leave_share(
             accrual,
             self.year_plan.without(schedule.kind),
@@ -113,6 +130,9 @@ class PlanRatei:
             )
 
         prior = prior_weight(self.history, settled.kind, settled.window.end.year)
+        if year_plan.leave_share is not None:
+            scale = self._by_month(counted, year_plan.without(settled.kind), prior)
+            return replace(settled, scale=scale)
         scale = rateo_scale(counted, self.plan.timeline, self.employment, prior)
         return with_leave_share(
             replace(settled, scale=scale),
@@ -120,3 +140,52 @@ class PlanRatei:
             year_plan.leave_share,
             self.plan.employment.work_pattern,
         )
+
+    def _by_month(
+        self,
+        accrual_of: Callable[[frozenset[date]], ExtraMonthAccrual],
+        days: frozenset[date],
+        prior: tuple[date, Decimal] | None,
+    ) -> Decimal:
+        """Return the scale of ratei paid at a share for a compulsory leave.
+
+        Each month weighs its rateo by its hours and by the share the CCNL
+        pays for a month the leave alone makes accrue, together: averaging
+        the two over the window would weigh a leave at half time as one at
+        full time.  The months up to the prior weight's day keep it.
+
+        Args:
+            accrual_of: The ratei with the given days not accruing.
+            days: The days of the plan that accrue nothing.
+            prior: The last day and the weight the state records.
+
+        Returns:
+            The weight over the ratei times the hours of the paying run.
+        """
+        whole = accrual_of(frozenset())
+        if not whole.accrued:
+            return Decimal(1)
+        paid = hours_ratio(self.employment)
+        window = whole.window
+        start, weighted = window.start, Decimal(0)
+        if prior is not None and prior[0] >= window.start:
+            start, weighted = prior[0] + timedelta(days=1), prior[1]
+        end = window.end if whole.ended_on is None else min(window.end, whole.ended_on)
+        ratios = tuple((day, hours_ratio(e)) for day, e in self.plan.timeline)
+        first = date(start.year, start.month, 1)
+        while first <= end:
+            last = date(first.year, first.month, monthrange(first.year, first.month)[1])
+            others = absence_days(window.start, max(first, start) - timedelta(days=1))
+            others |= absence_days(last + timedelta(days=1), window.end)
+            month = accrual_of(others)
+            if month.accrued:
+                share = with_leave_share(
+                    month,
+                    days | others,
+                    self.year_plan.leave_share,
+                    self.plan.employment.work_pattern,
+                ).scale
+                ratio = stretch_ratio(ratios, max(first, start), min(last, end))
+                weighted += month.accrued * ratio * share
+            first = last + timedelta(days=1)
+        return weighted / (whole.accrued * paid)

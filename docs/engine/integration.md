@@ -24,6 +24,34 @@ context, so the caller's `decimal.getcontext()` changes no cent. The knowledge b
 its manifest hash once per process, and kept in process-wide caches of
 frozen models that no call mutates.
 
+## Facts a scenario needs
+
+`engine.required_facts(request)` computes the run of a `PeriodInput` and
+returns the facts it needs and was not given (`RequiredFact`): the public
+field, the fact, the capability it feeds, how the engine honours it, the
+consequence of leaving it out and, for an enumeration, the values to ask
+for. A fact is `missing` when a blocker of the run names it, and `assumed`
+when the run took the field's default for a fact the engine does not yet
+report on a capability it decided. Ask the caller for an `assumed` fact
+when it may apply rather than deducing it. The JSON shape of a request is
+checked apart, by `validate_request_json`.
+
+The registry of input defaults still honours ten facts by their default
+alone (`pending`). Each is surfaced as `assumed` when its capability is
+decided:
+
+| Field | What the default assumes | Ask when |
+|---|---|---|
+| `Employment.employment_period` | a full month and full ratei | the employment starts or ends in the year |
+| `Employment.weekly_hours` | full time | part time, unless the days of `WorkPattern` state it |
+| `Employment.qualifying_shifts`, `Employment.weekly_shifts` | no rotation of 15 or more shifts | a CCNL grants PAR hours by rotation (Federmeccanica art. 5) |
+| `SeniorityFact.birth_date` | an adult hire | a CCNL counts increments from an age |
+| `EmploymentPeriod.uninterrupted_service_started_on` | service uninterrupted since the hire | a conventional seniority or a break |
+| `SeniorityFact.career_months` | the service months | a career-gated allowance or loyalty award |
+| `EmployerProfile.patron_saint_day` | no local holiday | sickness or leave across the patron saint's day |
+| `EmployerProfile.flexibility_programme_month` | calendar-year permits | a programme of flexibility |
+| `FixedTerm.peak_period` | not a peak-period contract | a fixed term under a CCNL that spares them (Pubblici esercizi art. 114 c. 5) |
+
 ## Adding the facts of a payslip
 
 `plan.with_events(3, absence)` returns the plan with the absence added to
