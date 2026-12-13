@@ -1835,7 +1835,7 @@
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "f129df2e914b68d7dbb73552497a6a96eee24df0890d912a5dae7d59d4b19dd2",
+    "source_hash": "38d8fe63c1f33d31afe3d80fbe2b948e58ca69ad3a66ee6085eeb47cde3918b6",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2847,6 +2847,30 @@
         "checked": [
           "work_rules.time_supplements",
           "work_rules.capability_basis"
+        ]
+      },
+      {
+        "id": "2026-12-13-gpt-funzioni-centrali-aran-recheck",
+        "date": "2026-12-13",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Independent recheck, by a separate model, of the values the same-process reviews from 24 October 2026 checked: Tabella 4 of the CCNL Funzioni Centrali of 6 August 2026 (PDF p. 67), text layer, against the research of a separate model session.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf",
+            "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e"
+          }
+        ],
+        "findings": [
+          "- `PII4S` — MATCH: 2025/2026/2027 monthly salary, dates, and agency scope; internal order not prescribed. - `PII4` — MATCH: 2025/2026/2027 monthly salary, dates, and agency scope; internal order not prescribed. - `PII3` — MATCH: 2025/2026/2027 monthly salary, dates, and agency scope; internal order not prescribed. - `PII2` — MATCH: 2025/2026/2027 monthly salary, dates, and agency scope; internal order not prescribed. - `PII1` — MATCH: 2025/2026/2027 monthly salary, dates, and agency scope; internal order not prescribed. - `ISPETTORE_SPECIALISTA` — MATCH: table-row salary, dates, and agency scope; new profile title applies only since 2025-10-01; internal ladder/order not prescribed."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "levels"
+        ],
+        "rechecks": [
+          "2026-11-15-ai-funzioni-centrali-agencies"
         ]
       }
     ],
