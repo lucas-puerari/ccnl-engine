@@ -30,6 +30,7 @@ from ccnl_engine.extra_month.qualification.services import (
 )
 from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
 from ccnl_engine.extra_month.services import run_schedule
+from ccnl_engine.extra_month.weight.rules import window_weight
 from ccnl_engine.run.models import RunKind
 
 if TYPE_CHECKING:
@@ -223,29 +224,23 @@ def _first_ratio(
     if plan is None or not plan.hours or period is None:
         return None
     extra, payment_year = schedule
-    window = extra.accrual_window(payment_year, period.started_on)
     rule = month_accrual_rule(ctx.contract.ccnl, ctx.worker_category)
     if period.ended_on is not None:
         end = min(end, period.ended_on)
-    weighted = total = Decimal(0)
-    first = window.start
-    while first <= end:
-        last = min(
-            end, first.replace(day=calendar.monthrange(first.year, first.month)[1])
-        )
-        month = ExtraMonthAccrual.of(
+
+    def accrual_of(outside: frozenset[date]) -> ExtraMonthAccrual:
+        return ExtraMonthAccrual.of(
             extra,
             payment_year,
-            EmploymentPeriod(first, last),
-            non_accruing_days=plan.non_accruing,
+            EmploymentPeriod(period.started_on, end),
+            non_accruing_days=plan.non_accruing | outside,
             rule=rule,
             unknown_days=plan.unknown,
             pattern=request.work_pattern,
-        ).accrued
-        weighted += month * stretch_ratio(plan.hours, first, last)
-        total += month
-        first = last + timedelta(days=1)
-    return weighted / total if total else None
+        )
+
+    weight = window_weight(accrual_of, plan.hours)
+    return weight.weighted / weight.accrued if weight.accrued else None
 
 
 def _weighted(

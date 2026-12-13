@@ -1,7 +1,7 @@
 """The ratei a run computed on its own liquidates, at the hours they matured.
 
 A year plan pays each rateo of a window at the hours of the stretch it
-matured in (:func:`~ccnl_engine.employment.change.services.rateo_scale`).
+matured in (:func:`~ccnl_engine.extra_month.weight.rules.window_weight`).
 A run computed on its own finds those hours in the state it opens with:
 the hours-weighted ratei of each window up to its last day
 (:attr:`~ccnl_engine.extra_month.balance.models.ExtraMonthWindow.weighted`),
@@ -16,8 +16,8 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.extra_month.balance.models import prior_weight
-from ccnl_engine.extra_month.days import absence_days
 from ccnl_engine.extra_month.leave_share import with_leave_share
+from ccnl_engine.extra_month.weight.rules import window_weight
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -61,23 +61,26 @@ def hours_scale(
     """
     if prior is None or not accrual.accrued or not ratio:
         return _ONE
-    through, weighted = prior
-    before = absence_days(accrual.window.start, through)
-    if not before:
-        weighted = Decimal(0)
     rule, window = accrual.rule, accrual.window
-    after = replace(
-        accrual,
-        months=rule.qualifying_months(
-            window, ended_on=accrual.ended_on, non_accruing_days=days | before
-        ),
-        day_units=rule.day_units(
-            window, ended_on=accrual.ended_on, non_accruing_days=days | before
-        ),
-        scale=_ONE,
-    )
-    share = with_leave_share(after, days | before, *leave).scale
-    return (weighted + after.accrued * ratio * share) / (accrual.accrued * ratio)
+
+    def counted(outside: frozenset[date]) -> ExtraMonthAccrual:
+        own = days | outside
+        return replace(
+            accrual,
+            months=rule.qualifying_months(
+                window, ended_on=accrual.ended_on, non_accruing_days=own
+            ),
+            day_units=rule.day_units(
+                window, ended_on=accrual.ended_on, non_accruing_days=own
+            ),
+            scale=_ONE,
+        )
+
+    def share(month: ExtraMonthAccrual, others: frozenset[date]) -> Decimal:
+        return with_leave_share(month, days | others, *leave).scale
+
+    weight = window_weight(counted, ((window.start, ratio),), prior, share)
+    return weight.scale(ratio)
 
 
 def weighted_settlements(

@@ -23,21 +23,16 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.change.rules import MonthSegment
-from ccnl_engine.extra_month.days import absence_days
 from ccnl_engine.run.models import RunKind
 
 if TYPE_CHECKING:
-    from collections.abc import Callable
-
     from ccnl_engine.employment.inputs import Employment
-    from ccnl_engine.extra_month.models import ExtraMonthAccrual
     from ccnl_engine.run.models import PayrollRun
 
 __all__ = [
     "hours_ratio",
     "in_force_on",
     "month_segments",
-    "rateo_scale",
     "stretch_ratio",
     "terms_day",
 ]
@@ -125,91 +120,6 @@ def stretch_ratio(
         overlap = (min(end, last) - max(start, first)).days + 1
         weighted += Decimal(max(overlap, 0)) * ratio
     return weighted / Decimal(days)
-
-
-def rateo_scale(
-    accrual: Callable[[frozenset[date]], ExtraMonthAccrual],
-    timeline: Timeline,
-    paid_with: Employment,
-    prior: tuple[date, Decimal] | None = None,
-) -> Decimal:
-    """Return the factor that pays each stretch of a rateo at its own hours.
-
-    Args:
-        accrual: The rateo of the window with the given days not accruing.
-        timeline: The employment from each date.
-        paid_with: The employment of the run that pays the rateo.
-        prior: The last day before the year and the hours-weighted ratei of
-            the window up to it, recorded in the state
-            (:attr:`~ccnl_engine.extra_month.balance.models.ExtraMonthWindow.weighted`);
-            ``None`` counts those months at the hours of the first stretch.
-
-    Returns:
-        The months accrued at each stretch, times its ratio, plus each month
-        split by a change times the ratio of its days (:func:`stretch_ratio`),
-        plus the prior weight, over the months accrued times the ratio of
-        ``paid_with``; ``1`` when the hours do not change or nothing accrues.
-    """
-    paid = hours_ratio(paid_with)
-    if prior is None and all(hours_ratio(e) == paid for _, e in timeline):
-        return _ONE
-    whole = accrual(frozenset())
-    if not whole.accrued:
-        return _ONE
-    window = whole.window
-    weighted = Decimal(0)
-    before: frozenset[date] = frozenset()
-    if prior is not None and prior[0] >= window.start:
-        before = absence_days(window.start, prior[0])
-        weighted = prior[1]
-    # A month the employment ends in counts its days up to the last one.
-    last = window.end if whole.ended_on is None else min(window.end, whole.ended_on)
-    split = _split_months(timeline, (window.start, last), prior)
-    split_days = frozenset(
-        d for first, last in split for d in absence_days(first, last)
-    )
-    for i, (start, employment) in enumerate(timeline):
-        end = timeline[i + 1][0] - timedelta(days=1) if i + 1 < len(timeline) else None
-        outside: frozenset[date] = frozenset()
-        if start > window.start:
-            outside = absence_days(window.start, start - timedelta(days=1))
-        if end is not None:
-            outside |= absence_days(end + timedelta(days=1), window.end)
-        accrued = accrual(outside | before | split_days).accrued
-        weighted += accrued * hours_ratio(employment)
-    ratios = tuple((start, hours_ratio(e)) for start, e in timeline)
-    for first, last in split:
-        others = absence_days(window.start, first - timedelta(days=1))
-        others |= absence_days(last + timedelta(days=1), window.end)
-        accrued = accrual(others | before).accrued
-        weighted += accrued * stretch_ratio(ratios, first, last)
-    return weighted / (whole.accrued * paid)
-
-
-def _split_months(
-    timeline: Timeline, window: tuple[date, date], prior: tuple[date, Decimal] | None
-) -> tuple[tuple[date, date], ...]:
-    """Return the days of the window of each month a change splits.
-
-    Returns:
-        The first and last day of the window in each month that a change
-        dated after its first day falls in, after the prior weight's last
-        day, in date order.
-    """
-    start, end = window
-    after = start if prior is None else max(start, prior[0] + timedelta(days=1))
-    months = sorted({
-        (day.year, day.month)
-        for day, _ in timeline[1:]
-        if day.day > 1 and after <= day <= end
-    })
-    return tuple(
-        (
-            max(date(year, month, 1), after),
-            min(date(year, month, calendar.monthrange(year, month)[1]), end),
-        )
-        for year, month in months
-    )
 
 
 def month_segments(timeline: Timeline, run: PayrollRun) -> tuple[MonthSegment, ...]:
