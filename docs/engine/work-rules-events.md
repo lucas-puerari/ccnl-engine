@@ -182,7 +182,7 @@ absence that suspends the notice moves its end by the working days it takes.
 | Turismo Federalberghi | A and B: 4, 5, 6 months; 1: 2, 3, 4 months; 2 and 3: 1 month, 45 days, 2 months; 4 and 5: 20, 30, 45 days; 6S, 6 and 7: 15, 20, 20 days; up to 5, 10, over 10 years of service; the same for dismissal and resignation; the indemnity is the normal pay of the notice (art. 188) | CCNL Turismo 20 February 2010, Art. 187 |
 | Pubblici esercizi FIPE | the table of Turismo, A and B on the quadri Qa and Qb; the indemnity is the normal pay of the notice (art. 209) | CCNL Pubblici esercizi 8 February 2018, Art. 208 |
 
-The table shows examples, not the list: 66 CCNLs state a notice, each on
+The table shows examples, not the list: 67 CCNLs state a notice, each on
 its contract page. A CCNL that states none raises the `incomplete` rule
 issue `notice_rule_missing` on a `NoticeIndemnityEvent`.
 
