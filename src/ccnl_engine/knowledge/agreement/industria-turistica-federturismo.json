@@ -85,9 +85,18 @@
         "text": "COMPARTI (artt. 81, 83, 86 of the parte generale hand the night and holiday rates to each special part): state EmployerProfile.subsector. strutture_alberghiere (Titolo X) and porti_turistici (Titolo XIII, which takes the hotel rules): night 24-6 25%, 12% for the role qualifica_notturna (Employment.roles must be stated), festività 20% (artt. 174, 176); imprese_viaggi_turismo (Titolo XI): festività 40% (art. 194), no ordinary night rate, and the only comparto with a trasferta allowance (art. 196); stabilimenti_balneari (Titolo XIV): festività 20% (art. 237), no ordinary night rate; pubblici_esercizi (Titolo XVI): night 25% and festività 20% for the staff paid a fixed pay (artt. 263, 265), the staff paid by the service percentage is not modelled; aria_aperta (Titolo XVII): night 25%, festività 20% (artt. 337, 339). The parchi (Titolo XII) set no night or holiday rate, and the aziende di intrattenimento (Titolo XV, PDF p. 212) count the hours from 20 to 6 as normal hours paid inside their table: no band, so the caller states the amount; so does a run that states no sub-sector. The Sunday allowance of art. 85 (10% of the hourly paga base nazionale conglobata) is of every comparto. Shift work: no allowance in the CCNL."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: source is a 2016 agreement while the bundle references later data; 2026 continuity and start must be verified; dismissal notice cannot start during sickness.",
-        "capability": "termination_notice"
+        "kind": "simplification",
+        "text": "SEASONAL BUSINESSES (art. 331, PDF p. 202): 'Il periodo di preavviso per il personale assunto a tempo indeterminato nelle Aziende Stagionali è di quindici giorni.' Whether the employer is a seasonal business is a fact the request does not state; the run applies the notice of art. 138.",
+        "capability": "termination_notice",
+        "monetary_impact": "yes",
+        "limitation": {
+          "variant": "seasonal_business_notice",
+          "applies_when": {
+            "trigger": "outside_input"
+          },
+          "remediation": "Add a fact for the seasonal business and its 15-day notice, or let the caller state it.",
+          "status": "open"
+        }
       }
     ]
   },
@@ -253,6 +262,31 @@
           "work_rules.travel_allowance",
           "work_rules.capability_basis",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-13-ai-federturismo-notice",
+        "date": "2026-12-13",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The notice of arts. 137-140 and 331, proposed by a separate model from the CCNL of 14 November 2016 and checked against it and the renewal of 21 December 2024.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filcams.cgil.it/media/ccnl_industriaturistica_14112016_pdf",
+            "sha256": "a7f019a2cdea2335ad438890d84daf0ec5f9f332b37790dcd9d3fe21f934ec54"
+          },
+          {
+            "url": "https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html",
+            "sha256": "907e59b80a8244730f63f163caf9d382d32526baea6e184e43814905717e0696"
+          }
+        ],
+        "findings": [
+          "Art. 138 (PDF pp. 103-104) read; the 2024 renewal (OCR of all 38 pages) amends no notice term. Encoded: 15 bands over the levels; art. 331 recorded as an outside_input limitation."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.notice"
         ]
       }
     ]
@@ -2005,7 +2039,7 @@
     "effective_until": null,
     "source": "https://www.federturismo.it/it/documenti/documenti/12210-circolare-tabelle-retributive-ccnl-news-16-gennaio-2025/file.html",
     "verification_status": "unverified",
-    "source_hash": "e70d09d41b44a9c9c6b10a828c1bfff73d1987ae0db1f97946f0242b13a7ebf2",
+    "source_hash": "8cfeebe5c247561c6b08fc3c7f95622cbcb96bfd31d85ba5ee2888f8f445b7e1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2832,6 +2866,209 @@
             "verification_status": "verified",
             "review_id": "2026-11-28-ai-industria-turistica-federturismo-close"
           }
+        }
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "A1",
+            "A2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 4
+        },
+        {
+          "levels": [
+            "A1",
+            "A2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 5
+        },
+        {
+          "levels": [
+            "A1",
+            "A2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 6
+        },
+        {
+          "levels": [
+            "B1"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 2
+        },
+        {
+          "levels": [
+            "B1"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 3
+        },
+        {
+          "levels": [
+            "B1"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 4
+        },
+        {
+          "levels": [
+            "B2",
+            "C1"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1
+        },
+        {
+          "levels": [
+            "B2",
+            "C1"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "days": 45
+        },
+        {
+          "levels": [
+            "B2",
+            "C1"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2
+        },
+        {
+          "levels": [
+            "C2",
+            "C3"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 20
+        },
+        {
+          "levels": [
+            "C2",
+            "C3"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "days": 30
+        },
+        {
+          "levels": [
+            "C2",
+            "C3"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 45
+        },
+        {
+          "levels": [
+            "D1",
+            "D2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 15
+        },
+        {
+          "levels": [
+            "D1",
+            "D2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "days": 20
+        },
+        {
+          "levels": [
+            "D1",
+            "D2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 20
+        }
+      ],
+      "starts": "day_after",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-industria-turistica-2016-filcams",
+            "title": "CCNL Industria turistica, 14 novembre 2016 (FILCAMS CGIL)",
+            "kind": "associazione",
+            "url": "https://www.filcams.cgil.it/media/ccnl_industriaturistica_14112016_pdf",
+            "sha256": "a7f019a2cdea2335ad438890d84daf0ec5f9f332b37790dcd9d3fe21f934ec54"
+          },
+          "page": "103-104",
+          "section": "Art. 137-139 (recesso, preavviso, indennità sostitutiva); art. 331 (aziende stagionali)",
+          "quote": "Tanto per il caso di licenziamento quanto per quello di dimissioni i termini di preavviso sono i seguenti: a) fino a cinque anni di servizio compiuti: A1 e A2 4 mesi B1 2 mesi B2 e C1 1 mese C2 e C3 20 giorni D1 e D2 15 giorni b) oltre i cinque anni e fino a dieci anni di servizio compiuti: A1 e A2 5 mesi B1 3 mesi B2 e C1 45 giorni C2 e C3 30 giorni D1 e D2 20 giorni c) oltre i dieci anni di servizio compiuti: A1 e A2 6 mesi B1 4 mesi B2 e C1 2 mesi C2 e C3 45 giorni D1 e D2 20 giorni"
+        },
+        "transformation": "Art. 138 for dismissal and resignation alike, by service up to 5 years (60 months), up to 10 (120) and beyond, level groups A1-A2, B1, B2-C1, C2-C3, D1-D2. Arts. 137-140 fix no start day: the notice runs from the day after the act (the default of art. 2963 c.c.). The indemnity is the normal pay of the period (art. 139); for staff paid by percentage of service, art. 2121 c.c. (art. 286). The renewal of 21 December 2024 (ipotesi, in force 1 January 2025 to 31 December 2027) amends none of arts. 137-139 and 331. Art. 139: the notice of a dismissal does not start during sickness or ferie; the model cannot limit the suspension to dismissals, so the caller dates the act after them. Art. 331: in the seasonal businesses the notice of permanent staff is 15 days, a fact the request does not state (limitation seasonal_business_notice).",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-13T10:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-13T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-13-ai-federturismo-notice",
+          "effective_from": "2016-11-14"
         }
       }
     }
