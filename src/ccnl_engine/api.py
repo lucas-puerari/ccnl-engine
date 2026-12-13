@@ -20,6 +20,7 @@ from ccnl_engine.period.input.services import (
 from ccnl_engine.period.services import bundled_policies, bundled_repository
 from ccnl_engine.period.services import calculate_period as _calculate_period
 from ccnl_engine.year.competence import services as _competence
+from ccnl_engine.year.payment.facade import PlanFacade
 from ccnl_engine.year.tax_year.services import calculate_tax_year as _calculate_tax_year
 
 if TYPE_CHECKING:
@@ -47,7 +48,7 @@ __all__ = ["PayrollEngine"]
 type Mode = Literal["simulation", "operational"]
 
 
-class PayrollEngine(FactFacade):
+class PayrollEngine(FactFacade, PlanFacade):
     """Unified entry point for Italian CCNL payroll computation.
 
     Pass explicit ``repository`` and ``policies`` arguments to inject custom

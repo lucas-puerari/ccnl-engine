@@ -91,13 +91,14 @@ class Employment:
         full_time_week_days: Working days of the full-time week, 5 or 6; a CCNL
             that sets the daily pay by the week (Pulizia art. 34: 22 or 26) uses
             it.  ``None`` keeps the CCNL default divisor.
-        qualifying_shifts: Whether the worker is in a rotation of 15 or more
-            weekly shifts with nights (a day worker: ``False``); ``weekly_shifts``
-            how many, for PAR hours from 18 or 21 (Federmeccanica art. 5).
+        qualifying_shifts: Whether the worker is in a rotation of 15 or more weekly
+            shifts with nights (day worker: ``False``); ``weekly_shifts`` how many,
+            for PAR hours from 18 or 21 (Federmeccanica art. 5).
         rota: Rota of a security guard (``5+1``, ``6+1+1``, ``5+2``), for a CCNL that
             sets the ferie by rota (FEDERDAT art. 89); ``None`` the default days.
         work_pattern: Vertical or mixed part time: the hours of each day of the week,
-            summing to ``weekly_hours``, and the months of the year the worker works.
+            summing to ``weekly_hours`` (which they state when omitted), and the
+            months of the year the worker works.
             A month not worked pays no monthly pay and accrues no extra-month rateo.
             ``None`` for a horizontal part time or a full time worked every month.
         weekly_rest_day: Day of the week of the weekly rest, Sunday unless stated
@@ -123,9 +124,8 @@ class Employment:
             :class:`~ccnl_engine.pension_fund.inputs.NoPensionFund` to state that the
             worker is not enrolled: no fund contribution is computed, and on a CCNL that
             has funds the ``pension_fund_contribution`` capability records the reason
-            ``not_enrolled``.  ``None`` means not known: on every CCNL but domestic work
-            the contributions are undetermined and the run has a ``missing_fact``
-            blocker.
+            ``not_enrolled``.  ``None`` means not known: on every CCNL but domestic
+            work the contributions are undetermined, with a ``missing_fact`` blocker.
         tfr_fund: TFR fund at 31 December of the year before the run, the base of the
             revaluation at 31 December (art. 2120 c. 4 c.c.). ``None`` means not known:
             the December run then has a ``missing_fact`` blocker, unless the employment
@@ -171,9 +171,8 @@ class Employment:
             is not a non-blank string, ``weekly_hours`` exceeds
             ``full_time_weekly_hours`` or differs from the weekday hours of
             ``work_pattern``, ``category``, ``sector`` or ``weekly_rest_day`` names
-            no known value, the week days are not 5 or 6, the pattern states
-            hours on the rest day, or two individual elements or withholdings
-            share a code.
+            no known value, the week days are not 5 or 6, the pattern states hours
+            on the rest day, or two individual elements or withholdings share a code.
     """
 
     ccnl_id: str
@@ -246,8 +245,9 @@ class Employment:
                 feature=FEATURE,
             )
             object.__setattr__(self, "public_end_of_service", regime)
-        check_within_full_time(self.weekly_hours, self.full_time_weekly_hours)
-        check_pattern_hours(self.weekly_hours, self.work_pattern)
+        hours = check_pattern_hours(self.weekly_hours, self.work_pattern)
+        object.__setattr__(self, "weekly_hours", hours)
+        check_within_full_time(hours, self.full_time_weekly_hours)
         rest = check_rest_day(self.weekly_rest_day, self.work_pattern)
         object.__setattr__(self, "weekly_rest_day", rest)
         check_week_days(self.full_time_week_days)

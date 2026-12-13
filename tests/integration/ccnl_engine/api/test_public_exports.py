@@ -77,6 +77,8 @@ EXPECTED_PUBLIC: dict[str, frozenset[str]] = {
         "Apprentice",
         "ContributionExemption",
         "ExemptionMeasure",
+        "ExtraMonthKind",
+        "ImportedRatei",
         "MothersExemption",
         "CalendarOverride",
         "CalendarOverrideReason",

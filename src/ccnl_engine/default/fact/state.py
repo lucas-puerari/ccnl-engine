@@ -1,10 +1,14 @@
-"""Defaults of the fields of a state the caller builds."""
+"""Defaults of the fields of a state the caller builds or imports."""
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.default.models import absence_is_fact
+from ccnl_engine.default.models import (
+    FactEnforcement,
+    absence_is_fact,
+    requires_fact,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -14,6 +18,16 @@ if TYPE_CHECKING:
 __all__ = ["STATE_DEFAULTS"]
 
 STATE_DEFAULTS: Mapping[str, FieldDefault] = {
+    "ImportedRatei.liquidated": absence_is_fact(
+        "none of the imported ratei was paid by the previous provider"
+    ),
+    "ImportedRatei.weighted": requires_fact(
+        "base_salary",
+        "opening_balances.extra_month_windows.weighted",
+        FactEnforcement.PENDING,
+        "unknown hours of the imported ratei: they are paid at the hours of "
+        "the run that pays the extra month, without a blocker",
+    ),
     "PeriodState.accrual": absence_is_fact(
         "a state built by the caller starts from empty accrual accounts; the "
         "opening state of a run is classified on PeriodInput"

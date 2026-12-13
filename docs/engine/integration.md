@@ -52,6 +52,13 @@ decided:
 | `EmployerProfile.flexibility_programme_month` | calendar-year permits | a programme of flexibility |
 | `FixedTerm.peak_period` | not a peak-period contract | a fixed term under a CCNL that spares them (Pubblici esercizi art. 114 c. 5) |
 
+## Adding the facts of a payslip
+
+`plan.with_events(3, absence)` returns the plan with the absence added to
+March: the run keeps its facts, or the plan's `default_facts`, and adds
+the events. An entry of `periods` replaces the default facts for its run,
+so a change of residence or family is stated there.
+
 ## Annual payment order
 
 `CompetenceYearPlan` and `TaxYearPlan` require payment dates to close
@@ -62,6 +69,14 @@ is validated against the opening state's closed runs before the first
 payslip is calculated. For a late December payment, close it before January
 of the next competence year. Out-of-order payment with separate competence
 and cash transitions is not supported.
+
+`engine.plan_payments(plan)` returns the payment of each run the plan
+computes, in payment order, with the date the CCNL fixes (Commercio: the
+quattordicesima on 1 July, the tredicesima on 24 December) or the plan
+names. `engine.calculate_next_period(plan, state)` computes the first run
+`state` has not closed exactly as the whole year computes it; feed its
+`closing_state` back for the run after it. Build a `PeriodInput` by hand
+only for a payslip outside a plan.
 
 ## Cost of a run
 

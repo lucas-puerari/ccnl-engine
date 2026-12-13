@@ -5,8 +5,9 @@ namespace.
 
 ## Public namespaces
 
-The public API is the package root and four namespaces. Each public name has
-exactly one import path: there are no aliases.
+The public API is the package root, four namespaces and the knowledge port
+`ccnl_engine.repository`. Each public name has exactly one import path:
+there are no aliases.
 
 | Module | Holds |
 |---|---|
@@ -15,6 +16,7 @@ exactly one import path: there are no aliases.
 | [`ccnl_engine.events`](events.md) | Work events of a period and the `PeriodId` an arrears event refers to |
 | [`ccnl_engine.results`](results.md) | Assurance, blockers, decisions, issues, model limitations, capability gaps, runs a year left out, ledger account kinds and remittance lines |
 | [`ccnl_engine.catalog`](catalog.md) | Bundled contracts and their discovery, ruleset identity and readiness, the capability catalog |
+| [`ccnl_engine.repository`](repository.md) | The knowledge port, to extend the bundle with a repository of your own: `KnowledgeRepository`, `BundledKnowledgeRepository` and the models its loaders return. Not needed to compute with the bundled data |
 
 The errors are exported at the root and described together in
 [Errors](errors.md). [Data bundle](knowledge.md) describes the data the
