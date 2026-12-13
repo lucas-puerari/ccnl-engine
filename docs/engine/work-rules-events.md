@@ -166,7 +166,11 @@ lavorativi") ends on the day that completes them, Sundays and national
 holidays excluded (Saturdays too on a five-day week). Its indemnity is the
 working days over those of a month, 26 on a six-day week and 22 on a
 five-day one: the same act pays the same amount whatever the weekday it
-arrives on.
+arrives on. A notice partly worked pays the working days left over the
+working days of the notice, in the same unit: on ten working days of a
+five-day week from 11 March 2026, leaving on Friday 13 or on Sunday 15 leaves
+the same seven (16 to 24 March) and pays 7/10 of the indemnity. A documented
+absence that suspends the notice moves its end by the working days it takes.
 
 | CCNL | Bands | Source |
 |---|---|---|
@@ -178,8 +182,9 @@ arrives on.
 | Turismo Federalberghi | A and B: 4, 5, 6 months; 1: 2, 3, 4 months; 2 and 3: 1 month, 45 days, 2 months; 4 and 5: 20, 30, 45 days; 6S, 6 and 7: 15, 20, 20 days; up to 5, 10, over 10 years of service; the same for dismissal and resignation; the indemnity is the normal pay of the notice (art. 188) | CCNL Turismo 20 February 2010, Art. 187 |
 | Pubblici esercizi FIPE | the table of Turismo, A and B on the quadri Qa and Qb; the indemnity is the normal pay of the notice (art. 209) | CCNL Pubblici esercizi 8 February 2018, Art. 208 |
 
-The other CCNLs state no notice yet: a `NoticeIndemnityEvent` under them
-raises the `incomplete` rule issue `notice_rule_missing`.
+The table shows examples, not the list: 66 CCNLs state a notice, each on
+its contract page. A CCNL that states none raises the `incomplete` rule
+issue `notice_rule_missing` on a `NoticeIndemnityEvent`.
 
 `NoticeIndemnityEvent(received_on)`, passed to the run of the month of the
 last day of the employment, pays the indemnity of the notice not worked
@@ -191,14 +196,19 @@ A dismissal for just cause and a mutual agreement owe none; a resignation
 without just cause makes the worker owe it, which the engine does not
 compute (`notice_owed_by_worker`). The band is that of the service on the
 day of the act; the indemnity is its monthly pays on the monthly pay of
-art. 2121 c.c., times the share of the notice days not worked
-(`notice_indemnity_partial` when partly worked). It is in the INPS base
+art. 2121 c.c., times the share of the notice not worked, counted in the
+unit of the band (calendar days, or working days for a band in working
+days), with the decision `notice_indemnity_due` (inputs `notice_days`,
+`unworked_days`, `indemnity_months`, `monthly_pay`); a notice worked to its
+end gives `notice_worked` and no item. It is in the INPS base
 (art. 12 c. 4 lett. b L. 153/1969: "fatta salva l'imponibilità
 dell'indennità sostitutiva del preavviso") and out of the TFR base unless
 the CCNL puts it in (`tfr_base`): "L'indennità di mancato preavviso non
 rientra nella base di computo del T.f.r." (Cass. 19 January 2023 n. 1581,
-after Cass. 21216/2009 and 17248/2015); the 13th and 14th of the notice are not added
-(`notice_indemnity_extra_months`). It is taxed apart (art. 17 c. 1 lett. a
+after Cass. 21216/2009 and 17248/2015). The monthly pay counts the ratei of
+the extra months: the monthly pay of the run times the yearly payments over
+twelve (13 or 14 over 12), as art. 2121 c.c. includes every continuing
+element. It is taxed apart (art. 17 c. 1 lett. a
 TUIR), net of its employee INPS, at the rate of the TFR settlement of the
 run (art. 19 c. 2); its INPS is no deduction of the ordinary taxable.
 Without a TFR settlement taxed in the run, nothing is withheld on it and the
