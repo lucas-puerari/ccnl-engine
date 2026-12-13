@@ -3,7 +3,9 @@
 A run can be computed as part of its competence year, of its tax year, of
 the plan resumed from the state the run before it closed, or on its own
 from that state.  On the same facts and payments the four must agree:
-amounts, closing state, decisions and blockers.
+amounts, closing state, decisions and blockers.  The resumed and single
+paths open on the state as a caller keeps it: written as JSON and read
+back, which must give the same state.
 """
 
 from __future__ import annotations
@@ -13,6 +15,12 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine import PayrollEngine, PeriodInput, TaxYearPlan
 from ccnl_engine.balance.models import PeriodState
+from ccnl_engine.inputs import (
+    stored_closing_state,
+    stored_imported_state,
+    stored_state_from_json,
+    stored_state_to_json,
+)
 
 if TYPE_CHECKING:
     from decimal import Decimal
@@ -21,7 +29,7 @@ if TYPE_CHECKING:
 
 ENGINE = PayrollEngine.bundled()
 
-__all__ = ["ENGINE", "FourPaths", "four_paths"]
+__all__ = ["ENGINE", "FourPaths", "four_paths", "reloaded"]
 
 
 @dataclass(frozen=True)
@@ -89,6 +97,18 @@ def _summary(result: PeriodResult) -> tuple[object, ...]:
     )
 
 
+def reloaded(state: PeriodState) -> PeriodState:
+    """Return ``state`` written as JSON and read back, as a caller keeps it.
+
+    Returns:
+        The state read back, checked equal to ``state``.
+    """
+    text = stored_state_to_json(stored_imported_state(state))
+    read = stored_state_from_json(text).state
+    assert read == state, "the stored state reads back unchanged"
+    return read
+
+
 def four_paths(plan: CompetenceYearPlan, run_id: str) -> FourPaths:
     """Compute the run ``run_id`` of ``plan`` on the four paths.
 
@@ -110,11 +130,13 @@ def four_paths(plan: CompetenceYearPlan, run_id: str) -> FourPaths:
             opening_state=plan.opening_state,
         )
     ).period_results[index]
-    before = (
-        year.period_results[index - 1].closing_state
+    stored = (
+        stored_closing_state(year.period_results[index - 1])
         if index
-        else plan.opening_state or PeriodState.zero()
+        else stored_imported_state(plan.opening_state or PeriodState.zero())
     )
+    before = stored_state_from_json(stored_state_to_json(stored)).state
+    assert before == stored.state, "the stored state reads back unchanged"
     resumed = ENGINE.calculate_competence_year(
         replace(plan, opening_state=before)
     ).period_results[0]

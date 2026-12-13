@@ -33,6 +33,7 @@ from tests.knowledge.ccnl_engine.builders_configuration import (
     commercio_l4,
     year,
 )
+from tests.knowledge.ccnl_engine.paths import reloaded
 
 if TYPE_CHECKING:
     from ccnl_engine.employment.inputs import Employment
@@ -75,9 +76,11 @@ def _both(
         The two results.
     """
     periods = {8: replace(RESIDENT_ALGHERO, events=(_AUGUST,))} if absent else None
-    state = _ENGINE.calculate_competence_year(
-        year(_worker(first), periods=periods)
-    ).next_opening_state
+    state = reloaded(
+        _ENGINE.calculate_competence_year(
+            year(_worker(first), periods=periods)
+        ).next_opening_state
+    )
     plan = replace(
         year(_worker(second)),
         year=2027,
@@ -221,12 +224,14 @@ def test_an_absence_of_a_december_paid_in_january_counts_on_every_path(
         if r.run is not None and (r.run.year, r.run.month) == (2026, 12)
     )
     resumed = _ENGINE.calculate_tax_year(
-        TaxYearPlan(2027, (plan,), opening_state=december.closing_state)
+        TaxYearPlan(2027, (plan,), opening_state=reloaded(december.closing_state))
     )
     competence = _ENGINE.calculate_competence_year(
         replace(
             plan,
-            opening_state=_ENGINE.calculate_competence_year(first).next_opening_state,
+            opening_state=reloaded(
+                _ENGINE.calculate_competence_year(first).next_opening_state
+            ),
         )
     )
 
