@@ -97,11 +97,11 @@
       },
       {
         "kind": "info",
-        "text": "OPERAI: twelve monthly payments; paid by the hour worked (Allegato A, parameters.hourly_pay; state PeriodFacts.ordinary_hours_worked); ferie and gratifica natalizia are the 18.5% of the paga base and ex contingenza accrued with the Cassa Edile net of the withholdings (Art. 16 and 18, Allegato D: 14.2% withheld from the net pay), not extra months; the riposi annui are the 4.95% paid with the pay (Art. 5 B). No scatti di anzianità: the operai receive the APE through the Cassa Edile (Art. 29). The TFR is paid by the employer under L. 297/1982 (Art. 33). Prevedi: the contractual contribution of an operaio is an amount per ordinary hour worked (state PeriodFacts.ordinary_hours_worked)."
+        "text": "OPERAI: twelve payments a year, no extra month: the engine runs one payslip a month, one of the frequencies Art. 25 allows ('settimanalmente, quattordicinalmente, quindicinalmente, mensilmente'); paid by the hour worked (Allegato A, parameters.hourly_pay; state PeriodFacts.ordinary_hours_worked); ferie and gratifica natalizia are the 18.5% of the paga base and ex contingenza accrued with the Cassa Edile net of the withholdings (Art. 16 and 18, Allegato D: 14.2% withheld from the net pay), not extra months; the riposi annui are the 4.95% paid with the pay (Art. 5 B). No scatti di anzianità: the operai receive the APE through the Cassa Edile (Art. 29). The TFR is paid by the employer under L. 297/1982 (Art. 33). Prevedi: the contractual contribution of an operaio is an amount per ordinary hour worked (state PeriodFacts.ordinary_hours_worked)."
       },
       {
         "kind": "info",
-        "text": "FIRST- AND THIRD-LEVEL APPRENTICES (Art. 92, ANCE text of 4 April 2019): modelled in dual_apprenticeship (first level at the conventional level 2 or 1, 65-90% by semester; third level 70-90% by semester for six semesters; on minimo, ex contingenza and EDR; training at the employer 10% of the work pay, school hours unpaid). The provincial elements of the edilizia-industria table of the work province join the level of the run; whether the dual apprenticeship percentages reduce them is not stated by Art. 92 and not checked. The INPS contributions of these apprentices are those of D.Lgs. 81/2015 artt. 43 and 45: a third-level apprentice pays those of the professionalising one, a first-level one the employer rate of INPS circ. 108/2018 par. 3.4 (5%, or the 1.5% and 3% of a firm with up to nine employees in the first two years), without NASpI, the 0.30% and the dismissal contribution."
+        "text": "FIRST- AND THIRD-LEVEL APPRENTICES (Art. 92, ANCE text of 4 April 2019): modelled in dual_apprenticeship (first level at the conventional level 2 or 1, 65-90% by semester; third level 70-90% by semester for six semesters; on minimo, ex contingenza, EDR and the provincial indennità territoriale di settore and EVR of the edilizia-industria table of the work province, which Art. 92 names in the base ('indennità territoriale di settore per gli operai [...], EDR, eventuale elemento variabile della retribuzione', 2019 text pp. 5 and 8); training at the employer 10% of the work pay, school hours unpaid). The INPS contributions of these apprentices are those of D.Lgs. 81/2015 artt. 43 and 45: a third-level apprentice pays those of the professionalising one, a first-level one the employer rate of INPS circ. 108/2018 par. 3.4 (5%, or the 1.5% and 3% of a firm with up to nine employees in the first two years), without NASpI, the 0.30% and the dismissal contribution."
       },
       {
         "kind": "source",
@@ -206,7 +206,7 @@
       {
         "kind": "info",
         "capability": "overtime",
-        "text": "PART TIME (Art. 78, PDF pp. 105-106): the supplementary hours of a horizontal part-time worker up to 40 a week take 20% on top of the hour (OT_SUPPLEMENTARE, OvertimeKind.SUPPLEMENTARY). For the operai the compensation 'avrà incidenza su tutti gli istituti retributivi legali e contrattuali, indiretti e differiti, compresi le contribuzioni e gli accantonamenti in Cassa Edile': each supplementary hour counts 1.20 hours in the bases of the 4.95% riposi and of the 18.5% Cassa Edile accrual and its compensation enters the TFR (parameters.hourly_pay.supplementary_factor), the text prevailing on the normal hours of Art. 18. For the impiegati (edilizia-ance-impiegati) the 20% is on the Art. 44 elements 1-6, 8 and 9, all-inclusive and out of the TFR. Elastic clauses: 20% on the hours added (OT_ELASTICA_AUMENTO, elastica_aumento), flexible clauses 10% on the hours moved (OT_CLAUSOLA_FLESSIBILE, elastica_collocazione, premium only)."
+        "text": "PART TIME (Art. 78, PDF pp. 105-106): the supplementary hours of a horizontal part-time worker up to 40 a week take 20% on top of the hour (OT_SUPPLEMENTARE, OvertimeKind.SUPPLEMENTARY). For the operai the compensation 'avrà incidenza su tutti gli istituti retributivi legali e contrattuali, indiretti e differiti, compresi le contribuzioni e gli accantonamenti in Cassa Edile': each supplementary hour counts 1.20 hours in the bases of the 4.95% riposi and of the 18.5% Cassa Edile accrual and its compensation enters the TFR (parameters.hourly_pay.supplementary_factor), the text prevailing on the normal hours of Art. 18. For the impiegati (edilizia-ance-impiegati) the 20% is on the Art. 44 elements 1-5, 8 and 9 (coordinated text of 2025, p. 69: element 6 is abrogated, so the 2010 list '1,2,3,4,5,6,8 e 9' pays the same), all-inclusive and out of the TFR. Elastic clauses: 20% on the hours added (OT_ELASTICA_AUMENTO, elastica_aumento), flexible clauses 10% on the hours moved (OT_CLAUSOLA_FLESSIBILE, elastica_collocazione, premium only)."
       }
     ]
   },
@@ -1526,21 +1526,22 @@
               "section": "Classificazione, Caposquadra",
               "quote": "Al lavoratore (comunque denominato: caposquadra, capo operaio, capo sciolta, caporale, ecc.) che, a qualunque categoria o qualifica appartenga, sia espressamente preposto dall’impresa a sorvegliare ed a guidare l’attività esecutiva di un gruppo di cinque o più operai di qualsiasi categoria o qualifica, e partecipi egli stesso direttamente all’esecuzione dei lavori, è riconosciuta, per tale particolare incarico e limitatamente alla durata dello stesso, una maggiorazione del 10% da computarsi sugli elementi della retribuzione di cui al punto 3) dell’art. 24 (compreso l’utile minimo contrattuale di cottimo qualora lavori a cottimo). Al predetto lavoratore deve essere riconosciuta in ogni caso una retribuzione non inferiore a quella dell’operaio qualificato, oltre alla maggiorazione del 10% di cui sopra sugli elementi della retribuzione di cui al punto 3) dell’art. 24 (compreso l’utile minimo contrattuale di cottimo qualora lavori a cottimo)."
             },
-            "transformation": "For the assigned role, pay 10% of own base salary, contingency and stated individual elements. If these ordinary elements are less than the level-2 national base plus contingency, pay the shortfall as a separate qualified-worker integration, leaving contractual base pay and the special 10% supplement unchanged. Territorial EET/ITS and piecework are not available in this bundle. The role is supplied by the request; assignment duration is not independently verified.",
+            "transformation": "For the assigned role, pay 10% of own base salary, ex contingenza, the provincial indennità territoriale di settore of the edilizia-industria table of the work province (an hourly rate counted on the 173 monthly hours, Art. 24 point 3) and stated individual elements (superminimo, utile di cottimo). If these ordinary elements are less than those of level 2 (the operaio qualificato, its territorial indennità included), pay the shortfall as a separate qualified-worker integration, leaving contractual base pay and the special 10% supplement unchanged. The EET of Art. 24 point 3 ended on 31 December 2010. The role is supplied by the request (five or more operai led, taking part in the work, for the time of the assignment); those conditions are not verified by the engine.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-11-08T14:55:34Z",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-08T14:55:34Z",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-13T12:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-11-08-ai-capisquadra-integration"
+              "review_id": "2026-12-13-gpt-edilizia-ance-recheck-fixes"
             }
           },
           "apprenticeship_pct_relevant": true,
           "percentage_rate": "0.10",
           "percentage_base_allowances": [
-            "CONTINGENZA"
+            "CONTINGENZA",
+            "its"
           ],
           "floor_level": "2"
         }
@@ -1800,21 +1801,22 @@
               "section": "Classificazione, Caposquadra",
               "quote": "Al lavoratore (comunque denominato: caposquadra, capo operaio, capo sciolta, caporale, ecc.) che, a qualunque categoria o qualifica appartenga, sia espressamente preposto dall’impresa a sorvegliare ed a guidare l’attività esecutiva di un gruppo di cinque o più operai di qualsiasi categoria o qualifica, e partecipi egli stesso direttamente all’esecuzione dei lavori, è riconosciuta, per tale particolare incarico e limitatamente alla durata dello stesso, una maggiorazione del 10% da computarsi sugli elementi della retribuzione di cui al punto 3) dell’art. 24 (compreso l’utile minimo contrattuale di cottimo qualora lavori a cottimo). Al predetto lavoratore deve essere riconosciuta in ogni caso una retribuzione non inferiore a quella dell’operaio qualificato, oltre alla maggiorazione del 10% di cui sopra sugli elementi della retribuzione di cui al punto 3) dell’art. 24 (compreso l’utile minimo contrattuale di cottimo qualora lavori a cottimo)."
             },
-            "transformation": "For the assigned role, pay 10% of own base salary, contingency and stated individual elements. If these ordinary elements are less than the level-2 national base plus contingency, pay the shortfall as a separate qualified-worker integration, leaving contractual base pay and the special 10% supplement unchanged. Territorial EET/ITS and piecework are not available in this bundle. The role is supplied by the request; assignment duration is not independently verified.",
+            "transformation": "For the assigned role, pay 10% of own base salary, ex contingenza, the provincial indennità territoriale di settore of the edilizia-industria table of the work province (an hourly rate counted on the 173 monthly hours, Art. 24 point 3) and stated individual elements (superminimo, utile di cottimo). If these ordinary elements are less than those of level 2 (the operaio qualificato, its territorial indennità included), pay the shortfall as a separate qualified-worker integration, leaving contractual base pay and the special 10% supplement unchanged. The EET of Art. 24 point 3 ended on 31 December 2010. The role is supplied by the request (five or more operai led, taking part in the work, for the time of the assignment); those conditions are not verified by the engine.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-11-08T14:55:34Z",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-08T14:55:34Z",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-13T12:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-11-08-ai-capisquadra-integration"
+              "review_id": "2026-12-13-gpt-edilizia-ance-recheck-fixes"
             }
           },
           "apprenticeship_pct_relevant": true,
           "percentage_rate": "0.10",
           "percentage_base_allowances": [
-            "CONTINGENZA"
+            "CONTINGENZA",
+            "its"
           ],
           "floor_level": "2"
         }
@@ -2074,21 +2076,22 @@
               "section": "Classificazione, Caposquadra",
               "quote": "Al lavoratore (comunque denominato: caposquadra, capo operaio, capo sciolta, caporale, ecc.) che, a qualunque categoria o qualifica appartenga, sia espressamente preposto dall’impresa a sorvegliare ed a guidare l’attività esecutiva di un gruppo di cinque o più operai di qualsiasi categoria o qualifica, e partecipi egli stesso direttamente all’esecuzione dei lavori, è riconosciuta, per tale particolare incarico e limitatamente alla durata dello stesso, una maggiorazione del 10% da computarsi sugli elementi della retribuzione di cui al punto 3) dell’art. 24 (compreso l’utile minimo contrattuale di cottimo qualora lavori a cottimo). Al predetto lavoratore deve essere riconosciuta in ogni caso una retribuzione non inferiore a quella dell’operaio qualificato, oltre alla maggiorazione del 10% di cui sopra sugli elementi della retribuzione di cui al punto 3) dell’art. 24 (compreso l’utile minimo contrattuale di cottimo qualora lavori a cottimo)."
             },
-            "transformation": "For the assigned role, pay 10% of own base salary, contingency and stated individual elements. If these ordinary elements are less than the level-2 national base plus contingency, pay the shortfall as a separate qualified-worker integration, leaving contractual base pay and the special 10% supplement unchanged. Territorial EET/ITS and piecework are not available in this bundle. The role is supplied by the request; assignment duration is not independently verified.",
+            "transformation": "For the assigned role, pay 10% of own base salary, ex contingenza, the provincial indennità territoriale di settore of the edilizia-industria table of the work province (an hourly rate counted on the 173 monthly hours, Art. 24 point 3) and stated individual elements (superminimo, utile di cottimo). If these ordinary elements are less than those of level 2 (the operaio qualificato, its territorial indennità included), pay the shortfall as a separate qualified-worker integration, leaving contractual base pay and the special 10% supplement unchanged. The EET of Art. 24 point 3 ended on 31 December 2010. The role is supplied by the request (five or more operai led, taking part in the work, for the time of the assignment); those conditions are not verified by the engine.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-11-08T14:55:34Z",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-08T14:55:34Z",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-13T12:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-11-08-ai-capisquadra-integration"
+              "review_id": "2026-12-13-gpt-edilizia-ance-recheck-fixes"
             }
           },
           "apprenticeship_pct_relevant": true,
           "percentage_rate": "0.10",
           "percentage_base_allowances": [
-            "CONTINGENZA"
+            "CONTINGENZA",
+            "its"
           ],
           "floor_level": "2"
         }
@@ -2348,21 +2351,22 @@
               "section": "Classificazione, Caposquadra",
               "quote": "Al lavoratore (comunque denominato: caposquadra, capo operaio, capo sciolta, caporale, ecc.) che, a qualunque categoria o qualifica appartenga, sia espressamente preposto dall’impresa a sorvegliare ed a guidare l’attività esecutiva di un gruppo di cinque o più operai di qualsiasi categoria o qualifica, e partecipi egli stesso direttamente all’esecuzione dei lavori, è riconosciuta, per tale particolare incarico e limitatamente alla durata dello stesso, una maggiorazione del 10% da computarsi sugli elementi della retribuzione di cui al punto 3) dell’art. 24 (compreso l’utile minimo contrattuale di cottimo qualora lavori a cottimo). Al predetto lavoratore deve essere riconosciuta in ogni caso una retribuzione non inferiore a quella dell’operaio qualificato, oltre alla maggiorazione del 10% di cui sopra sugli elementi della retribuzione di cui al punto 3) dell’art. 24 (compreso l’utile minimo contrattuale di cottimo qualora lavori a cottimo)."
             },
-            "transformation": "For the assigned role, pay 10% of own base salary, contingency and stated individual elements. If these ordinary elements are less than the level-2 national base plus contingency, pay the shortfall as a separate qualified-worker integration, leaving contractual base pay and the special 10% supplement unchanged. Territorial EET/ITS and piecework are not available in this bundle. The role is supplied by the request; assignment duration is not independently verified.",
+            "transformation": "For the assigned role, pay 10% of own base salary, ex contingenza, the provincial indennità territoriale di settore of the edilizia-industria table of the work province (an hourly rate counted on the 173 monthly hours, Art. 24 point 3) and stated individual elements (superminimo, utile di cottimo). If these ordinary elements are less than those of level 2 (the operaio qualificato, its territorial indennità included), pay the shortfall as a separate qualified-worker integration, leaving contractual base pay and the special 10% supplement unchanged. The EET of Art. 24 point 3 ended on 31 December 2010. The role is supplied by the request (five or more operai led, taking part in the work, for the time of the assignment); those conditions are not verified by the engine.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-11-08T14:55:34Z",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-08T14:55:34Z",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-13T12:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-11-08-ai-capisquadra-integration"
+              "review_id": "2026-12-13-gpt-edilizia-ance-recheck-fixes"
             }
           },
           "apprenticeship_pct_relevant": true,
           "percentage_rate": "0.10",
           "percentage_base_allowances": [
-            "CONTINGENZA"
+            "CONTINGENZA",
+            "its"
           ],
           "floor_level": "2"
         }
@@ -2568,7 +2572,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "68fc8eb73d9f572c46ed316c1c68d7137a22aa459d66774d18404297da21ff07",
+    "source_hash": "30c621eac3f1669b51ad049d50589a3091e64e2250dcb0f41f6a3c5942a1c846",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3509,7 +3513,8 @@
             "resignation"
           ],
           "up_to_months": 36,
-          "days": 7
+          "days": 7,
+          "working_days": true
         },
         {
           "levels": [
@@ -3522,7 +3527,8 @@
             "dismissal",
             "resignation"
           ],
-          "days": 10
+          "days": 10,
+          "working_days": true
         }
       ],
       "starts": "day_after",
@@ -3530,27 +3536,27 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-edilizia-industria-2010-fillea",
-            "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+            "document_id": "ccnl-edilizia-industria-2025-coordinato",
+            "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
             "kind": "associazione",
-            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
-            "published_on": "2010-04-19",
-            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "published_on": "2026-04-01",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
           },
-          "page": "55",
-          "section": "Art. 32 (preavviso degli operai)",
-          "quote": "possono aver luogo in qualunque giorno con un preavviso che, in considerazione delle particolari caratteristiche dell'industria edilizia, è stabilito in sette giorni di calendario, per gli operai con anzianità ininterrotta fino a tre anni, e in giorni dieci di calendario, per gli operai con anzianità ininterrotta di oltre tre anni. In mancanza di preavviso, il recedente è tenuto a versare all'altra parte una indennità calcolata ai sensi dell'art. 2118 del codice civile, equivalente all'importo della retribuzione che sarebbe spettata per il periodo di preavviso."
+          "page": "35",
+          "section": "Art. 32 (preavviso di licenziamento e di dimissioni degli operai)",
+          "quote": "è stabilito in sette giorni lavorativi, per gli operai con anzianità ininterrotta fino a tre anni, e in giorni dieci lavorativi, per gli operai con anzianità ininterrotta di oltre tre anni."
         },
-        "transformation": "7 calendar days up to 36 months of uninterrupted seniority, 10 beyond, for every level and for dismissal and resignation alike, from any day; the indemnity is the pay of the period, without the ratei of the extra months, which the operai receive through the Cassa Edile.",
+        "transformation": "7 working days up to 36 months of uninterrupted seniority, 10 beyond, for every level and for dismissal and resignation alike, from any day. The CCNL of 19 April 2010 counted calendar days ('sette giorni di calendario', PDF p. 55); the coordinated text of the CCNL of 21 February 2025 counts working days. The indemnity is the pay of the period, without the ratei of the extra months, which the operai receive through the Cassa Edile.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-01T11:49:14Z",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-01T11:49:14Z",
+          "extraction_timestamp": "2026-12-13T12:00:00Z",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-13T12:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-11-01-ai-notice",
-          "effective_from": "2010-01-01"
+          "review_id": "2026-12-13-gpt-edilizia-ance-recheck-fixes",
+          "effective_from": "2025-02-21"
         }
       }
     },
@@ -5131,6 +5137,41 @@
         "checked": [
           "levels[1..4].base_salary 2025-05-01",
           "fixed_allowances CONTINGENZA, EDR levels 1-4"
+        ]
+      },
+      {
+        "id": "2026-12-13-gpt-edilizia-ance-recheck-fixes",
+        "date": "2026-12-13",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Corrections from an independent re-read, by a separate model, of the notice (Art. 32), the caposquadra supplement (classification p. 103, Art. 24 points 3-4), the apprenticeship notes (Art. 92) and the notes on part-time and pay frequency, against the CCNL of 19 April 2010 and the coordinated text of the CCNL of 21 February 2025.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/archive/37937-Art%20%2092%20Apprendistato-Nota%20a%20verbale.pdf",
+            "sha256": "2c1dd751b7a557e1d9bd1cea08af236bf2d24c51bc8089c698ca27d79e084c29"
+          }
+        ],
+        "findings": [
+          "Notice: the coordinated text (p. 35, Art. 32) counts 'sette giorni lavorativi' and 'giorni dieci lavorativi'; the 2010 text (p. 55) counted calendar days. Both bands are now in working days.",
+          "Caposquadra: the 10% is on the elements of Art. 24 point 3, which include the indennità territoriale di settore; the bundle left out the provincial ITS. It now counts its hourly rate on the 173 monthly hours, for the supplement and for the qualified-worker floor (compensation.element.supplement.rules). Superminimo and utile di cottimo enter as individual elements, as before.",
+          "Note 7: Art. 92 names the indennità territoriale di settore and the EVR in the base of the dual apprenticeship percentages (2019 text pp. 5 and 8); the data already reduced them, the note said otherwise.",
+          "Note 25: element 6 of Art. 44 is abrogated in the coordinated text, which lists '1,2,3,4,5, 8 e 9' (p. 69): same amount. Note 6: Art. 25 allows weekly to monthly payment; the engine runs monthly."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.notice",
+          "levels.fixed_allowances[CAPOSQUADRA]",
+          "compensation.element.rules",
+          "coverage.notes"
         ]
       }
     ],

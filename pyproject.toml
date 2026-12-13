@@ -265,6 +265,7 @@ source_paths = [
     # The money path of every run: pay chain and proration, contributions,
     # IRPEF, extra months and TFR.
     "src/ccnl_engine/compensation/element/rules.py",
+    "src/ccnl_engine/compensation/element/supplement/rules.py",
     "src/ccnl_engine/compensation/proration/rules.py",
     "src/ccnl_engine/contribution/services.py",
     "src/ccnl_engine/irpef/taxable/services.py",

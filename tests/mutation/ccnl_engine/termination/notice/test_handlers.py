@@ -296,12 +296,14 @@ def test_fipe_pays_the_normale_retribuzione_of_its_days() -> None:
     )
 
 
-def test_an_edilizia_operaio_has_ten_calendar_days() -> None:
+def test_an_edilizia_operaio_has_ten_working_days() -> None:
     """Edilizia ANCE operaio level 2, over three years, dismissed on 10 March.
 
-    Art. 32 (CCNL 2010, p. 55): 10 calendar days from any day, 11 to 20
-    March; the pay of those days: (1307.31 + 516.43 + 10.33) * 10 / 30 =
-    611.36.
+    Art. 32 (coordinated text of the CCNL of 21 February 2025, p. 35): "giorni
+    dieci lavorativi", from any day. With no weekly schedule stated the week
+    has six working days: 11 to 21 March (Sunday 15 out); the pay of those
+    days: (1307.31 + 516.43 + 10.33) * 10 / 26 = 705.41. The CCNL of 2010
+    counted ten calendar days (p. 55).
     """
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
@@ -325,11 +327,11 @@ def test_an_edilizia_operaio_has_ten_calendar_days() -> None:
         )
     )
 
-    assert _indemnity(result) == Decimal("611.36")
+    assert _indemnity(result) == Decimal("705.41")
     (due,) = (d for d in result.decisions if d.reason_code == "notice_indemnity_due")
     assert (due.inputs["notice_first_day"], due.inputs["notice_last_day"]) == (
         "2026-03-11",
-        "2026-03-20",
+        "2026-03-21",
     )
 
 

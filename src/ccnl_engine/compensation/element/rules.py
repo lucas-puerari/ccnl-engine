@@ -5,13 +5,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from ccnl_engine.agreement.validity.rules import SeriesGapError, rule_scope
+from ccnl_engine.compensation.element.supplement.rules import role_supplements
 from ccnl_engine.compensation.element.types import MonthlyPayChain
-from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.seniority.rules import (
     APPRENTICE_SENIORITY_VARIANT,
     _seniority_amount,
 )
-from ccnl_engine.types import present
 
 if TYPE_CHECKING:
     from datetime import date
@@ -151,34 +150,6 @@ def _level_seniority(
 _EXTRA_MONTH_THRESHOLD = {"thirteenth": 13, "fourteenth": 14}
 
 
-def _percentage_supplement(
-    allowance: Allowance,
-    base: Decimal,
-    seniority: Decimal,
-    allowances: tuple[tuple[Allowance, Decimal], ...],
-) -> tuple[Decimal, Decimal]:
-    """Calculate a role supplement from the selected pay elements.
-
-    Returns:
-        The ordinary percentage base and its rounded role supplement.
-    """
-    named = allowance.percentage_base_allowances
-    own_elements = base + sum(
-        (
-            value
-            for item, value in allowances
-            if item.code in named
-            or (allowance.percentage_include_individual and item.individual)
-        ),
-        start=base * 0,
-    )
-    if allowance.percentage_include_seniority:
-        own_elements += seniority
-    # A percentage allowance always states its rate: an integrity check only.
-    rate = present(allowance.percentage_rate)  # pragma: no mutate
-    return own_elements, money(own_elements * rate)
-
-
 def _level_chain(
     ccnl: CCNL,
     level: Level,
@@ -230,46 +201,7 @@ def _level_chain(
             )
         )
         base = level.base_salary.value_at(as_of)
-        # Keep the ordinary-pay integration separate from contractual base pay
-        # and the special supplement named in Art. 24(4) percentage bases.
-        for index, (allowance, _) in enumerate(allowances):
-            if allowance.percentage_rate is None:
-                continue
-            named = allowance.percentage_base_allowances
-            own_elements, supplement = _percentage_supplement(
-                allowance, base, seniority, allowances
-            )
-            allowances = (
-                *allowances[:index],
-                (allowance, supplement),
-                *allowances[index + 1 :],
-            )
-            if allowance.floor_level is not None:
-                floor = next(
-                    lv for lv in ccnl.levels if lv.code == allowance.floor_level
-                )
-                floor_elements = floor.base_salary.value_at(as_of) + sum(
-                    (
-                        item.monthly.value_at(as_of)
-                        for item in floor.fixed_allowances
-                        if item.code in named
-                    ),
-                    start=base * 0,
-                )
-                shortfall = max(base * 0, floor_elements - own_elements)
-                if shortfall:
-                    integration = allowance.model_copy(
-                        update={
-                            "code": f"{allowance.code}_QUALIFIED_INTEGRATION",
-                            "description": (
-                                "Qualified-worker ordinary remuneration integration"
-                            ),
-                            "percentage_rate": None,
-                            "percentage_base_allowances": (),
-                            "floor_level": None,
-                        }
-                    )
-                    allowances = (*allowances, (integration, shortfall))
+        allowances = role_supplements(ccnl, allowances, base, seniority, as_of)
     excluded = ccnl.parameters.seniority_increments.excluded_from_extra_months
     return MonthlyPayChain(
         base=base,
