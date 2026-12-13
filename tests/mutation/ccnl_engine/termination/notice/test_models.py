@@ -382,3 +382,30 @@ def test_a_calendar_notice_keeps_calendar_days() -> None:
     period = notice_period(_band(None, 0, 10), date(2026, 3, 10))
     assert period.week_days is None
     assert (period.counted, period.unworked_days(date(2026, 3, 13))) == (10, 7)
+
+
+@pytest.mark.parametrize(
+    ("level", "category", "roles", "service", "term"),
+    [
+        ("4", WorkerCategory.OPERAIO, frozenset(), 30, (0, 28)),
+        ("3", WorkerCategory.OPERAIO, frozenset(), 130, (0, 28)),
+        ("6", WorkerCategory.IMPIEGATO, frozenset(), 70, (3, 0)),
+        ("4", WorkerCategory.IMPIEGATO, frozenset(), 130, (3, 15)),
+        ("4", WorkerCategory.IMPIEGATO, frozenset({"intermedio"}), 130, (2, 15)),
+    ],
+)
+def test_the_pelletteria_notice(
+    level: str,
+    category: WorkerCategory,
+    roles: frozenset[str],
+    service: int,
+    term: tuple[int, int],
+) -> None:
+    """Pelli e cuoio artt. 81, 89, 98: operai in weeks, the others in months."""
+    work = load_ccnl("pelli-cuoio-industria-assopellettieri").work_rules
+    assert work is not None
+    assert work.notice is not None
+    band = work.notice.band(level, _D, service, category, roles=roles)
+    assert band is not None
+    assert (band.months, band.days) == term
+    assert work.notice.band("6", _R, service, WorkerCategory.IMPIEGATO) is None

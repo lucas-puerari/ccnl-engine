@@ -94,9 +94,8 @@
         }
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: art. 82 separates operai, intermedi and impiegati; intermediary and impiegati tables state dismissal periods but do not establish an equivalent resignation length. Do not invent a resignation ladder. Its later source was not conclusively checked for replacement of the older quoted table.",
-        "capability": "termination_notice"
+        "kind": "info",
+        "text": "TERMINATION NOTICE (artt. 81, 89, 98 of the CCNL of 26 May 2023, definitive text 22 December 2023): operai of levels 4 and 4S 4, 5, 6 weeks, of levels 2 and 3 2, 3, 4 weeks, up to 5, 10, over 10 years of service, from any day, for dismissal and resignation; intermedi (role 'intermedio') of levels 5, 4S, 4 one month and a half, 2, 2 and a half; impiegati of level 6 (and quadri) 2, 3, 4 months, of levels 5, 4S, 4 one month and a half, 2, 3 and a half, of levels 3 and 2 1, 1 and a half, 2, from the middle or the end of the month, dismissal only: their resignation is not stated."
       }
     ]
   },
@@ -2220,7 +2219,7 @@
     "effective_until": null,
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
     "verification_status": "unverified",
-    "source_hash": "47d0fc3a7ae0015c827a9da37697103c5b0a51b8d8f0f71970d15d698c4ed771",
+    "source_hash": "0932fd2717e140dc6b5270f048e28f61d3e6d599472b52c383719309ebfef0b6",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2991,6 +2990,335 @@
           "transformation": "Read from the signed text."
         }
       }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "4",
+            "4S"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 0,
+          "days": 28,
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "levels": [
+            "4",
+            "4S"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 0,
+          "days": 35,
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "levels": [
+            "4",
+            "4S"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": null,
+          "months": 0,
+          "days": 42,
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "levels": [
+            "2",
+            "3"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 0,
+          "days": 14,
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "levels": [
+            "2",
+            "3"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 0,
+          "days": 21,
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "levels": [
+            "2",
+            "3"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": null,
+          "months": 0,
+          "days": 28,
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "levels": [
+            "5",
+            "4S",
+            "4"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 15,
+          "roles": [
+            "intermedio"
+          ],
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "5",
+            "4S",
+            "4"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 2,
+          "days": 0,
+          "roles": [
+            "intermedio"
+          ],
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "5",
+            "4S",
+            "4"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": null,
+          "months": 2,
+          "days": 15,
+          "roles": [
+            "intermedio"
+          ],
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "6"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 2,
+          "days": 0,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "6"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 3,
+          "days": 0,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "6"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": null,
+          "months": 4,
+          "days": 0,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "5",
+            "4S",
+            "4"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 15,
+          "categories": [
+            "impiegato"
+          ],
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "5",
+            "4S",
+            "4"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 2,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ],
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "5",
+            "4S",
+            "4"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": null,
+          "months": 3,
+          "days": 15,
+          "categories": [
+            "impiegato"
+          ],
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "3",
+            "2"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ],
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "3",
+            "2"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15,
+          "categories": [
+            "impiegato"
+          ],
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "3",
+            "2"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": null,
+          "months": 2,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ],
+          "starts": "first_or_sixteenth"
+        }
+      ],
+      "starts": "day_after",
+      "suspended_by_absence": false,
+      "start_deferred_on_dismissal": false,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-d111-20201",
+            "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+            "kind": "cnel",
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+            "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954",
+            "published_on": "2023-12-22"
+          },
+          "page": "123–124, 128, 133–134",
+          "section": "Artt. 81, 89 e 98 — preavviso",
+          "quote": "La risoluzione del rapporto di lavoro dell’operaio e dell’apprendista non in prova, potrà avere luogo in qualunque giorno della settimana, mediante preavviso pari a:"
+        },
+        "transformation": "PARTIAL transcription only. Operai: same periods for dismissal and resignation, weeks read as calendar weeks (7 days); any weekday start is represented by day_after. Intermedi and impiegati/quadri: only expressly specified dismissal durations; resignation durations are not supplied by arts. 89/98 and are NOT inferred from the dismissal tables. Intermedi use role intermedio; half-months represented as 15 calendar days; half of 2 months as 1 month and 15 days. Half-month represents a conventional 15 days. Mid-month/end-month starts represented by starts first_or_sixteenth. Article 81 prohibits overlapping ferie; neither start_deferred_on_dismissal nor suspended_by_absence encodes that prohibition. No later renewal has been independently verified.",
+        "extraction": {
+          "method": "ai",
+          "extraction_timestamp": "2026-12-13T23:59:00Z",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-13T23:59:00Z",
+          "model": "claude-opus-5-5",
+          "effective_from": "2023-08-01",
+          "review_id": "2026-12-13-ai-pelli-cuoio-industria-assopellettieri-notice"
+        },
+        "note": "The impiegati and intermedi tables state the dismissal only (artt. 89 and 98: 'nel caso di licenziamento da parte dell'azienda'): their resignation has no band, so the indemnity the worker owes is not computed. Weeks of the operai are calendar weeks of seven days. No 2026 renewal changing artt. 81, 89 and 98 was found."
+      }
     }
   },
   "verification": {
@@ -3220,6 +3548,27 @@
         "independence": "separate_model",
         "checked": [
           "coverage.notes.level_1_apprentice_reference"
+        ]
+      },
+      {
+        "id": "2026-12-13-ai-pelli-cuoio-industria-assopellettieri-notice",
+        "date": "2026-12-13",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The termination notice of artt. 81, 89 and 98, from a proposal by gpt-6-sol on the OCR of the signed definitive text.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+            "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+          }
+        ],
+        "findings": [
+          "The quotes of the proposal match the OCR of the signed text (sha256 recorded); the operai tables apply to both causes, the impiegati and intermedi tables to the dismissal only."
         ]
       }
     ]
