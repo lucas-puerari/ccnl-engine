@@ -1,4 +1,6 @@
-"""FIPE art. 184 c. 4: cumulated fractions of month weigh the same on every path.
+"""The fractions and the exclusions of an extra month weigh the same on every path.
+
+FIPE art. 184 c. 4: cumulated fractions of month.
 
 "le frazioni di mese saranno cumulate [...] un rateo mensile per ogni
 trenta giorni di calendario, nonché per la eventuale frazione residua pari o
@@ -25,7 +27,7 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine import CompetenceYearPlan, PayrollEngine, TaxYearPlan
-from ccnl_engine.events import AbsenceEvent
+from ccnl_engine.events import AbsenceEvent, ParentalLeaveEvent, ParentalLeaveTaken
 from ccnl_engine.inputs import (
     EmploymentChange,
     EmploymentPeriod,
@@ -109,3 +111,46 @@ def test_ten_and_ten_days_settle_one_rateo_on_both_paths(
     for result in (competence, cash):
         extra = [i.amount for i in result.pay_items if i.kind == "extra_month_earning"]
         assert extra == [each, each]
+
+
+_MARCH_PARENTAL = replace(
+    RESIDENT_ALGHERO,
+    events=(
+        ParentalLeaveEvent(
+            date(2026, 3, 1),
+            date(2026, 3, 31),
+            date(2025, 6, 1),
+            ParentalLeaveTaken(0, 0, 0),
+        ),
+    ),
+)
+
+
+@pytest.mark.parametrize(
+    ("ccnl_id", "funds", "gross"),
+    [
+        ("turismo-federalberghi", {"fast", "ebnt", "quas"}, Decimal("706.54")),
+        (_FIPE, {"ebt", "quas", "fondo_est"}, Decimal("705.29")),
+        (
+            "pubblici-esercizi-fipe-angem-ristorazione-collettiva",
+            {"ebt", "quas", "fondo_est"},
+            Decimal("688.62"),
+        ),
+    ],
+)
+def test_a_parental_march_takes_its_rateo_of_the_fourteenth_on_every_path(
+    ccnl_id: str, funds: set[str], gross: Decimal
+) -> None:
+    """Five ratei of the quattordicesima on every path (review M08).
+
+    A parental leave before 1 December 2027 accrues no quattordicesima
+    (Turismo art. 161 c. 6, FIPE art. 184 c. 6): the state keeps those days
+    for the quattordicesima alone (``kind_non_accruing_days``), so the paths
+    that open on a state no longer count March back in (a scale of 1.2).
+    """
+    built = year(replace(commercio_l4(), ccnl_id=ccnl_id), periods={3: _MARCH_PARENTAL})
+    plan = replace(
+        built, employer=replace(built.employer, contractual_funds=frozenset(funds))
+    )
+
+    assert [r.period_gross for r in paths(plan)] == [gross] * 4

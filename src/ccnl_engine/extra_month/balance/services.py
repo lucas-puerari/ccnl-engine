@@ -23,6 +23,7 @@ from ccnl_engine.extra_month.leave_share import (
     with_leave_share,
 )
 from ccnl_engine.extra_month.models import ExtraMonthAccrual
+from ccnl_engine.extra_month.parental.services import own_days as _own
 from ccnl_engine.extra_month.qualification.services import (
     month_accrual_rule,
     non_accruing_days,
@@ -110,9 +111,8 @@ def month_window(
 ) -> ExtraMonthWindow:
     """Return the window of ``extra`` the month of the run falls in.
 
-    The payslip prints its ratei maturati from the same window
-    (:mod:`~ccnl_engine.extra_month.progress.services`), before a payment
-    or the termination takes it out of the state.
+    The payslip prints its ratei maturati from it
+    (:mod:`~ccnl_engine.extra_month.progress.services`).
 
     Returns:
         The ratei matured by ``month_end`` with the days of the window that
@@ -139,6 +139,7 @@ def month_window(
         non_accruing_days(request.events)
         | (plan.non_accruing if plan else frozenset()),
     )
+    own = days(before.kind_non_accruing_days if before else (), _own(ctx, extra))
     unknown = days(
         () if before is None else before.unknown_days,
         unknown_accrual_days(request.events) | (plan.unknown if plan else frozenset()),
@@ -154,7 +155,7 @@ def month_window(
             schedule,
             payment_year,
             EmploymentPeriod(first, month_end),
-            non_accruing_days=non_accruing,
+            non_accruing_days=non_accruing | own,
             rule=month_accrual_rule(ctx.contract.ccnl, ctx.worker_category),
             unknown_days=unknown,
             pattern=request.work_pattern,
@@ -172,6 +173,7 @@ def month_window(
         liquidated_weighted=None if before is None else before.liquidated_weighted,
         non_accruing_days=tuple(sorted(non_accruing)),
         unknown_days=tuple(sorted(unknown)),
+        kind_non_accruing_days=tuple(sorted(own)),
         weighted=_weighted(before, matured, ctx, (leave, opening)),
         unweighted=Decimal(0) if before is None else before.unweighted,
         days_known=imported is None,
