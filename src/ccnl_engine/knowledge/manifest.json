@@ -1496,7 +1496,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-confapi",
       "ruleset_version": "2026.2",
-      "source_hash": "392b552fcf2ae089ebb9eab1225805738b0b4a31ce671510eaa5e7eca027fb34",
+      "source_hash": "9490dcbe19216c798d6b42a2b9a15dc2822c30c89152dca4701fcdbc9ef2bc08",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/metalmeccanico-confapi.json.gz"
