@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-10-28 |
-| **Last review** | 2026-12-05 |
+| **Last review** | 2026-12-13 |
 | **Latest salary tranche** | 2026-01-01 |
 
 ## Review history
@@ -72,6 +72,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-09 | claude-opus-5-5 (ai) | INPS circolare 9/2026 table A (PDF p. 3) and published DOMINA quarters against the existing domestic rate test. | confirmed | The example-validation gap was already closed by four published DOMINA quarters in the bundled mutation test. |
 | 2026-11-15 | claude-opus-5-5 (ai) | Night, holiday, Sunday-holiday, travel and shift rules of the CCNL of 28 October 2025 (artt. 14 c. 6, 16, 33, 34 c. 2; chiarimenti a verbale 1 and 5) against the Cas.Sa.Colf text; text layer. | corrected | The hourly base of the supplements is the retribuzione globale di fatto, with the board and lodging value (chiarimento 5): verified, with the existing divisor of art. 14 and chiarimento 1.<br>Art. 14 c. 6 pays 20% on ordinary night hours; art. 16 c. 3 pays the holiday hours on top of the day's pay at +60%; art. 16 c. 4 pays 1/26 of the monthly global pay for a holiday on a Sunday, the ex holidays of L. 54/1977 being compensated (c. 5).<br>Art. 33 binds the live-in worker of art. 14 c. 1 only: a diaria of 20% of the daily minimum, none when the hiring letter provides for the travel. No article organises shift work. |
 | 2026-12-05 | claude-opus-5-5 (ai) | A reading the texts leave open, settled by the maintainer decision of 2026-12-05: students_other_levels. | corrected | The regime of art. 14 c. 2 exists only for the levels of Tabella B (C, B, B super): a student of another level follows the ordinary regime of the lavoro-domestico-convivente file (maintainer decision of 2026-12-05). |
+| 2026-12-13 | gpt-6-sol (ai) | Independent recheck, by a separate model, of the values the same-process reviews from 24 October 2026 checked. | corrected | - R1 — MATCH (termination 1/26 is an inference from the day-of-leave rate). - R2 — MATCH (physical PDF art. 34 pp. 42–43; Table F/H/I/L p. 59). - R3 — MATCH for allowances/declared limitations; student routing to ordinary regime UNVERIFIABLE as a contractual rule. - R4 — MATCH, assuming caller accurately classifies hours; unsupported night-holiday input remains an engine limitation. - R5 — MATCH on amounts, scope and disclosed caller-gated conditions/offsets. - R6 — MATCH for 2026 INPS table and four live DOMINA examples; HTML SHA differs and ≤24-hour live-in board/lodging example remains UNVERIFIABLE. - R7 — UNVERIFIABLE against requested Cas.Sa.Colf PDF (HTTP 526); Assindatcolf clauses provisionally support rates and scope, subject to transfer/shift caveats.<br>Corrected: the same note on the offsets of art. 34; the DOMINA page hash refreshed. Where the Cas.Sa.Colf PDF was unreachable (HTTP 526), the Assindatcolf edition of the same CCNL confirmed the rates and allowances. |
 
 ## Salary table
 
@@ -148,7 +149,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** Add the minimi of 2027 set by the Commissione nazionale with their source, then remove this note.
 
 !!! note "lavoro-domestico-convivente-orario-ridotto/art34_role_conditions · base_salary · impact yes · resolved"
-    Art. 34 cc. 3 and 7: the engine pays the level-specific allowances only while the caller states the qualifying roles. It cannot independently verify a child's age or certification validity, written notice and delivery of its copy. Nor does it automatically offset the allowance of c. 3 against an individual superminimo or that of c. 7 against better treatment received overall; the caller must state individual pay net of any offset. The c. 4 allowance is restricted to C super and D super, outside this reduced-hours file.
+    Art. 34 cc. 3 and 7: the engine pays the level-specific allowances only while the caller states the qualifying roles. It cannot independently verify a child's age or certification validity, written notice and delivery of its copy. When the caller states the individual elements (an absorbable superminimo, or the better treatment received overall), the engine offsets the allowances against them as art. 34 allows (cc. 3-4 against an absorbable individual superminimo, c. 7 against any individual element); it does not infer a better treatment the caller does not state. The c. 4 allowance is restricted to C super and D super, outside this reduced-hours file.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 

@@ -453,15 +453,20 @@ def test_any_period_gives_a_result_or_a_public_error(
         regione="IT-45",
         comune_belfiore="F257",
     )
-    request = PeriodInput(
-        run=PayrollRun.regular(_YEAR, month),
-        payment_date=date(_YEAR, month, 1) + timedelta(days=paid_after),
-        employment=_employment(contract, weekly_hours),
-        employer=_EMPLOYER,
-        facts=facts,
-        prior_year=PriorYearTaxFacts(employment_income=income),
-    )
-    _public_outcome(lambda: _ENGINE.calculate_period(request))
+
+    def run() -> None:
+        # The input checks its events on construction: a refusal is public too.
+        request = PeriodInput(
+            run=PayrollRun.regular(_YEAR, month),
+            payment_date=date(_YEAR, month, 1) + timedelta(days=paid_after),
+            employment=_employment(contract, weekly_hours),
+            employer=_EMPLOYER,
+            facts=facts,
+            prior_year=PriorYearTaxFacts(employment_income=income),
+        )
+        _ENGINE.calculate_period(request)
+
+    _public_outcome(run)
 
 
 @settings(max_examples=8, deadline=None)

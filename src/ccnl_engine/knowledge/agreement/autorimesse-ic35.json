@@ -143,11 +143,6 @@
         "kind": "info",
         "capability": "travel_allowance",
         "text": "TRASFERTA (Art. 22, CCNL 2025-2027, PDF p. 49, https://www.filtcgil.it/images/Contratti/Contratto_Aniasa_a_stampa_2025-2027.pdf, sha256 af0c6b2555f502ab52fcedb82b5d138093ef49499cac97ac19ec241e696f686d): 'Gli importi di cui al precedente comma sono assorbiti dagli eventuali trattamenti aziendali più favorevoli in atto.' The engine pays the CCNL amounts; a more favourable company treatment is a daily_amount the event states. 'Nei casi in cui il personale venga comandato a prestare servizio fuori sede ai sensi del presente articolo, il ticket restaurant di cui all’articolo 45 non è dovuto.' The caller leaves those days out of meal_benefit_days. 'L’importo dell’indennità di trasferta di cui sopra viene aggiornato in base all’indice di inflazione programmata previsto, per l’anno di riferimento, indicato dal documento di programmazione economica finanziaria (d.p.e.f).' The text of 2025 restates the amounts of 1 January 2020 and no updated amount is published; the engine pays those. Art. 30 (PDF p. 60): 'Il lavoratore a tempo parziale ha diritto all’indennità di trasferta nella stessa misura dei lavoratori a tempo pieno.'"
-      },
-      {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: resignation is half of dismissal; half of the 15-calendar-day band is 7.5 days, not expressible as whole days.",
-        "capability": "termination_notice"
       }
     ]
   },
@@ -4382,7 +4377,7 @@
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mobilita/ic35-verbale-accordo-09122025.pdf",
     "verification_status": "unverified",
-    "source_hash": "6f545fdb734f8685873049899fce0f96c39170fc97d13166d1f10dee141ded85",
+    "source_hash": "19c41a90b983192b900012f72699fa4817cd2980be026fce19877d606b354be3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5262,6 +5257,124 @@
           "review_id": "2026-11-28-ai-autorimesse-ic35-travel-parental"
         }
       }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "Q1",
+            "Q2",
+            "A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 4
+        },
+        {
+          "levels": [
+            "Q1",
+            "Q2",
+            "A1"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 2
+        },
+        {
+          "levels": [
+            "A2",
+            "B1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 3
+        },
+        {
+          "levels": [
+            "A2",
+            "B1"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "B2",
+            "B3",
+            "C1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2
+        },
+        {
+          "levels": [
+            "B2",
+            "B3",
+            "C1"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1
+        },
+        {
+          "levels": [
+            "C2",
+            "C3",
+            "C4"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "days": 15
+        },
+        {
+          "levels": [
+            "C2",
+            "C3",
+            "C4"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "days": 7
+        }
+      ],
+      "starts": "same_day",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-aniasa-2025-2027",
+            "title": "CCNL autonoleggio, autorimesse e servizi (ANIASA), testo 9 dicembre 2025, 2025–2027",
+            "kind": "associazione",
+            "url": "https://www.filtcgil.it/images/Contratti/Contratto_Aniasa_a_stampa_2025-2027.pdf",
+            "sha256": "af0c6b2555f502ab52fcedb82b5d138093ef49499cac97ac19ec241e696f686d"
+          },
+          "page": "99",
+          "section": "Art. 53 (preavviso di licenziamento e di dimissioni)",
+          "quote": "§ Livelli Q1, Q2 e A1: mesi 4; § Livelli A2 e B1: mesi 3; § Livelli B2, B3 e C1 mesi 2; § Livelli C2, C3 e C4: giorni 15. Nel caso di dimissioni da parte del lavoratore i termini di cui innanzi sono ridotti al 50%. I termini di disdetta decorreranno dalla data dell'effettiva comunicazione."
+        },
+        "transformation": "Art. 53 for a dismissal by level group, any service; a resignation takes half: 2 months, 1 month 15 days, 1 month, and 7 days for C2-C4 (half of 15 days rounded down: the shorter obligation of the worker, maintainer decision of 2026-12-13, general criterion: worker-favourable reading). The notice runs from the day the act is communicated. The indemnity is the pay of the period not given; the clause puts the worked notice in the TFR, not the indemnity.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-13T15:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-13T15:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-13-ai-autorimesse-ic35-notice",
+          "effective_from": "2025-01-01"
+        }
+      }
     }
   },
   "verification": {
@@ -5647,6 +5760,27 @@
         "checked": [
           "levels.fixed_allowances",
           "work_rules.time_supplements.hourly_base_method"
+        ]
+      },
+      {
+        "id": "2026-12-13-ai-autorimesse-ic35-notice",
+        "date": "2026-12-13",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The notice, proposed by a separate model from the signed text in force in 2026 and checked on its pages.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filtcgil.it/images/Contratti/Contratto_Aniasa_a_stampa_2025-2027.pdf",
+            "sha256": "af0c6b2555f502ab52fcedb82b5d138093ef49499cac97ac19ec241e696f686d"
+          }
+        ],
+        "findings": [
+          "Notice article read on PDF p. 99: every band of the table and the resignation rule checked against the proposal; 8 bands encoded."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.notice"
         ]
       }
     ]
