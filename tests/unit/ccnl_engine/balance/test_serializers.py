@@ -23,6 +23,8 @@ from ccnl_engine.balance.serializers import (
 )
 from ccnl_engine.contribution.base.models import InpsBaseYtd
 from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.extra_month.balance.models import ExtraMonthWindow
+from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
 from ccnl_engine.run.models import PayrollRunId, RunKind
 from ccnl_engine.sickness.models import SicknessEpisode
 from tests.unit.ccnl_engine import support
@@ -233,3 +235,30 @@ def test_the_registry_holds_every_type_of_a_state() -> None:
         f"{c.__module__}.{c.__qualname__}" for c in registered ^ reachable
     )
     assert registered == reachable, difference
+
+
+@pytest.mark.parametrize(
+    ("weighted", "days_known"),
+    [(None, True), (Decimal(0), True), (Decimal("4.5"), True), (Decimal(3), False)],
+    ids=["no-weight", "zero-weight", "weighted", "imported"],
+)
+def test_a_window_keeps_its_weight_and_its_origin(
+    weighted: Decimal | None, days_known: bool
+) -> None:
+    """No weight, a zero weight and an imported window read back apart."""
+    window = ExtraMonthWindow(
+        kind=ExtraMonthKind.FOURTEENTH,
+        payment_year=2026,
+        through=date(2026, 3, 31),
+        matured=Decimal(9),
+        weighted=weighted,
+        days_known=days_known,
+    )
+    state = PeriodState.zero()
+    state = dataclasses.replace(
+        state,
+        accrual=dataclasses.replace(state.accrual, extra_month_windows=(window,)),
+    )
+    (read,) = _read(_write(state)).accrual.extra_month_windows
+    assert (read.weighted, read.days_known) == (weighted, days_known)
+    assert read == window

@@ -4,7 +4,8 @@ Commercio level 4, full time, hired on 1 January 2026, with the
 quattordicesima paid in May, June or July in 2026 and 2027 by a calendar
 override.  On 31 December 2026 its window holds the months from the
 month after its payment: 7, 6 or 5.  The quattordicesima of 2027, opened
-on the closing state of 2026, pays twelve twelfths whatever the month.
+on the closing state of 2026, stored and read back, pays twelve twelfths
+whatever the month.
 """
 
 from __future__ import annotations
@@ -19,6 +20,7 @@ from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
 from ccnl_engine.inputs import CalendarOverride, CalendarOverrideReason, WorkCalendar
 from ccnl_engine.run.models import RunKind
 from tests.knowledge.ccnl_engine.builders_configuration import commercio_l4, year
+from tests.knowledge.ccnl_engine.paths import reloaded
 
 _ENGINE = PayrollEngine.bundled()
 
@@ -63,7 +65,7 @@ def test_the_window_follows_the_month_the_plan_pays_it(month: int, ratei: int) -
     assert progress.months == ratei
 
     second = _ENGINE.calculate_competence_year(
-        replace(_plan(2027, month), opening_state=first.next_opening_state)
+        replace(_plan(2027, month), opening_state=reloaded(first.next_opening_state))
     )
     paid = _fourteenth(second.period_results)
     decision = next(d for d in paid.decisions if d.inputs.get("kind") == "fourteenth")
