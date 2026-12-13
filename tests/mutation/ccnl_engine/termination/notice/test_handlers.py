@@ -52,6 +52,7 @@ from ccnl_engine.inputs import (
     TfrFundBalance,
 )
 from ccnl_engine.pay_item.facade import NoticeIndemnityItem
+from ccnl_engine.sickness.models import SicknessEpisode
 
 if TYPE_CHECKING:
     from ccnl_engine.period.results import PeriodResult
@@ -734,3 +735,25 @@ def test_an_alimentari_level_two_needs_the_role() -> None:
     assert ("notice_roles_unknown", "roles") in {
         (i.code, i.fact) for i in result.issues
     }
+
+
+def test_a_fiavet_dismissal_notice_starts_after_the_sickness() -> None:
+    """Art. 190 c. 4: a dismissal notice does not start during sickness.
+
+    Act of 10 March, sick from 12 to 20 March, employment ended on 31 March:
+    the notice of level 4 (45 days over ten years) starts on the 1st after
+    the illness, 1 April, not on 16 March.
+    """
+    sick = SicknessEpisode("s", date(2026, 3, 12), date(2026, 3, 20))
+    result = _run(
+        _notice(_ACT),
+        sick,
+        ended=date(2026, 3, 31),
+        ccnl="agenzie-viaggio-fiavet",
+        level="4",
+    )
+    (due,) = (d for d in result.decisions if d.reason_code == "notice_indemnity_due")
+    assert (due.inputs["notice_first_day"], due.inputs["notice_last_day"]) == (
+        "2026-04-01",
+        "2026-05-15",
+    )
