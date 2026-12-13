@@ -11,6 +11,7 @@ injuries of the run.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import timedelta
 from typing import TYPE_CHECKING
 
@@ -71,12 +72,14 @@ def suspended(
         for first, last in absences
     ):
         return period
+    target = period.counted
+    moved = replace(period, absences=absences)
     day, counted, start = period.first_day - _DAY, 0, None
-    while counted < period.days:
+    while counted < target:
         day += _DAY
         if not absent(day):
             start = start or day
-            counted += 1
+            counted += moved.counts(day)
     first = start or period.first_day
     gaps = sum(absent(first + timedelta(days=n)) for n in range((day - first).days + 1))
-    return NoticePeriod(first, day, period.band, absent_days=gaps)
+    return replace(moved, first_day=first, last_day=day, absent_days=gaps)

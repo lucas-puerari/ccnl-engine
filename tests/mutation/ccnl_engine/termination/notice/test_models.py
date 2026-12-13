@@ -8,6 +8,7 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
+from ccnl_engine.calendar.holiday.loaders import load_national_holidays
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.period.inputs import TerminationCause
@@ -18,6 +19,7 @@ from ccnl_engine.termination.notice.models import NoticeBand, NoticeRules, Notic
 from ccnl_engine.termination.notice.rules import notice_period
 from ccnl_engine.termination.notice.selection import _band as _band_of
 from ccnl_engine.termination.notice.services import NoticeTerms
+from ccnl_engine.termination.notice.workdays import period_of
 
 _D, _R = TerminationCause.DISMISSAL, TerminationCause.RESIGNATION
 _WORK = load_ccnl("metalmeccanico-federmeccanica").work_rules
@@ -319,3 +321,64 @@ def test_each_role_grows_to_an_open_end() -> None:
             bands=(_role_band(None, 60), _role_band(48, 15, ("intermedio",))),
             provenance=RULES.provenance,
         )
+
+
+def _working(days: int) -> NoticeBand:
+    return NoticeBand(levels=("A",), causes=(_D,), days=days, working_days=True)
+
+
+def test_a_working_day_notice_counts_and_pays_working_days() -> None:
+    """Ten working days of a five-day week from 11 March 2026: 11 to 24 March.
+
+    Leaving on Friday 13 or Sunday 15 leaves seven; the calendar days of
+    notice stay fourteen.
+    """
+    period = period_of(_working(10), date(2026, 3, 10), NoticeStart.DAY_AFTER, 5, None)
+
+    assert (period.first_day, period.last_day, period.days) == (
+        date(2026, 3, 11),
+        date(2026, 3, 24),
+        14,
+    )
+    assert period.counted == 10
+    assert period.unworked_days(date(2026, 3, 13)) == 7
+    assert period.unworked_days(date(2026, 3, 15)) == 7
+    assert period.unworked_days(date(2026, 3, 24)) == 0
+    assert not period.counts(date(2026, 3, 14))
+    assert period.counts(date(2026, 3, 16))
+
+
+def test_a_holiday_is_not_a_working_day_of_notice() -> None:
+    """Six-day week from 21 April 2026: Liberation Day (Saturday 25) is skipped."""
+    holidays = load_national_holidays()
+    period = period_of(
+        _working(6), date(2026, 4, 20), NoticeStart.DAY_AFTER, 6, holidays
+    )
+
+    assert period.last_day == date(2026, 4, 28)
+    assert not period.counts(date(2026, 4, 25))
+    assert period.counted == 6
+
+
+def test_an_absence_moves_a_working_day_notice() -> None:
+    """Sick 12-13 March: the ten working days end two working days later."""
+    period = period_of(
+        _working(10),
+        date(2026, 3, 10),
+        NoticeStart.DAY_AFTER,
+        5,
+        None,
+        ((date(2026, 3, 12), date(2026, 3, 13)),),
+    )
+
+    assert period.last_day == date(2026, 3, 26)
+    assert period.counted == 10
+    assert not period.counts(date(2026, 3, 12))
+    assert period.unworked_days(date(2026, 3, 13)) == 9
+
+
+def test_a_calendar_notice_keeps_calendar_days() -> None:
+    """Without a working week every day counts, as before."""
+    period = notice_period(_band(None, 0, 10), date(2026, 3, 10))
+    assert period.week_days is None
+    assert (period.counted, period.unworked_days(date(2026, 3, 13))) == (10, 7)
