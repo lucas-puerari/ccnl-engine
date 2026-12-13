@@ -212,14 +212,13 @@ class PaternityLeaveEvent:
             "PaternityLeaveEvent.multiple_birth",
             feature=_PATERNITY,
         )
-        if isinstance(self.days, tuple):
-            require_int(
-                self.days_taken_before,
-                "PaternityLeaveEvent.days_taken_before",
-                feature=_PATERNITY,
-                minimum=0,
-                maximum=_MAX_PATERNITY_DAYS - len(self.days),
-            )
+        require_int(
+            self.days_taken_before,
+            "PaternityLeaveEvent.days_taken_before",
+            feature=_PATERNITY,
+            minimum=0,
+            maximum=_MAX_PATERNITY_DAYS - len(self.days),
+        )
 
     @property
     def event_date(self) -> date:
