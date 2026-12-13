@@ -806,3 +806,43 @@ def test_a_notice_in_working_days_pays_its_working_days_left(
     )
 
     assert _indemnity(result) == amount
+
+
+@pytest.mark.parametrize(("week", "assumed"), [(None, True), (5, False), (6, False)])
+def test_an_unstated_week_is_noticed_for_working_days(
+    week: int | None, assumed: bool
+) -> None:
+    """ANCE art. 5 admits a week of five or six days: the run says which it took.
+
+    Unstated, the six-day week stands (705.41) with a provisional notice
+    naming ``Employment.full_time_week_days``; a stated week raises none.
+    """
+    result = PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 3),
+            payment_date=date(2026, 3, 27),
+            employment=Employment(
+                ccnl_id="edilizia-ance",
+                level_code="2",
+                category=WorkerCategory.OPERAIO,
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(_HIRED, _ACT, _D, False),
+                seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
+                pension_fund=NoPensionFund(),
+                tfr_treasury_fund=False,
+                full_time_week_days=week,
+            ),
+            employer=EmployerProfile(headcount=Headcount(20)),
+            facts=PeriodFacts(
+                ordinary_hours_worked=ContributableHours(Decimal(56)),
+                events=(_notice(_ACT),),
+            ),
+        )
+    )
+
+    found = [i for i in result.issues if i.code == "notice_week_days_assumed"]
+    assert bool(found) is assumed
+    if assumed:
+        (issue,) = found
+        assert issue.status.value == "provisional"
+        assert "Employment.full_time_week_days" in issue.message
