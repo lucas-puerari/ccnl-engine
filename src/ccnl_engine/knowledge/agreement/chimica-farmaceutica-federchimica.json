@@ -257,7 +257,7 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Source Ceramica and model the Abrasivi hourly divisor 173; review other sector-specific allowances and apprenticeship rules.",
+          "remediation": "Source Ceramica (sector outside the bundle) and review other sector-specific allowances and apprenticeship rules; the Abrasivi hourly divisor 173 is modelled (subsector_rules.abrasivi.hourly_divisor_by_category).",
           "status": "open"
         }
       },
@@ -12911,7 +12911,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "ff950f24a1ce65e6ba9f57ede2e2394bbbada657ab386befabed08e56f6f7e10",
+    "source_hash": "bcf0e91075310fb49f8bf9b724d55b691f08654e2b74ba7c511fbb10d848745c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -14789,6 +14789,116 @@
             ]
           },
           "global_pay_days": []
+        },
+        "hourly_divisor_by_category": {
+          "operaio": {
+            "periods": [
+              {
+                "valid_from": "2006-05-10",
+                "valid_until": null,
+                "value": "173",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "cnel-579-ccnl-chimica-2006",
+                      "title": "CCNL industria chimica, chimico-farmaceutica, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo definitivo 10 maggio 2006 (CNEL n. 579, file Word)",
+                      "kind": "cnel",
+                      "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/579",
+                      "published_on": "2006-05-10",
+                      "sha256": "a9926705b06590a6d8fbe2e6ab683c75d56dfd9e898e7b0f71fb377d7edef3d6"
+                    },
+                    "section": "Art. 20 punto 4, specificità settoriali Ceramica e Abrasivi",
+                    "quote": "Specificità settoriali: Ceramica e Abrasivi La retribuzione oraria si ottiene dividendo la retribuzione di fatto per 173."
+                  },
+                  "note": "CNEL n. 579 is a Word file (the archive API returns it in base64; the sha256 is of the decoded file): no page, the section locates the clause. Ceramica e Abrasivi divide by 173 (specificità settoriale), outside this file.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-10-13T07:29:08Z",
+                    "effective_from": "2006-05-10",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-13T23:45:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-13-ai-chimica-farmaceutica-federchimica-abrasivi-divisor"
+                  },
+                  "transformation": "The Abrasivi divide the monthly pay by 173 for the hourly pay, in place of the 175 of the other sectors (art. 20 punto 4)."
+                }
+              }
+            ]
+          },
+          "impiegato": {
+            "periods": [
+              {
+                "valid_from": "2006-05-10",
+                "valid_until": null,
+                "value": "173",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "cnel-579-ccnl-chimica-2006",
+                      "title": "CCNL industria chimica, chimico-farmaceutica, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo definitivo 10 maggio 2006 (CNEL n. 579, file Word)",
+                      "kind": "cnel",
+                      "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/579",
+                      "published_on": "2006-05-10",
+                      "sha256": "a9926705b06590a6d8fbe2e6ab683c75d56dfd9e898e7b0f71fb377d7edef3d6"
+                    },
+                    "section": "Art. 20 punto 4, specificità settoriali Ceramica e Abrasivi",
+                    "quote": "Specificità settoriali: Ceramica e Abrasivi La retribuzione oraria si ottiene dividendo la retribuzione di fatto per 173."
+                  },
+                  "note": "CNEL n. 579 is a Word file (the archive API returns it in base64; the sha256 is of the decoded file): no page, the section locates the clause. Ceramica e Abrasivi divide by 173 (specificità settoriale), outside this file.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-10-13T07:29:08Z",
+                    "effective_from": "2006-05-10",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-13T23:45:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-13-ai-chimica-farmaceutica-federchimica-abrasivi-divisor"
+                  },
+                  "transformation": "The Abrasivi divide the monthly pay by 173 for the hourly pay, in place of the 175 of the other sectors (art. 20 punto 4)."
+                }
+              }
+            ]
+          },
+          "quadro": {
+            "periods": [
+              {
+                "valid_from": "2006-05-10",
+                "valid_until": null,
+                "value": "173",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "cnel-579-ccnl-chimica-2006",
+                      "title": "CCNL industria chimica, chimico-farmaceutica, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo definitivo 10 maggio 2006 (CNEL n. 579, file Word)",
+                      "kind": "cnel",
+                      "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/579",
+                      "published_on": "2006-05-10",
+                      "sha256": "a9926705b06590a6d8fbe2e6ab683c75d56dfd9e898e7b0f71fb377d7edef3d6"
+                    },
+                    "section": "Art. 20 punto 4, specificità settoriali Ceramica e Abrasivi",
+                    "quote": "Specificità settoriali: Ceramica e Abrasivi La retribuzione oraria si ottiene dividendo la retribuzione di fatto per 173."
+                  },
+                  "note": "CNEL n. 579 is a Word file (the archive API returns it in base64; the sha256 is of the decoded file): no page, the section locates the clause. Ceramica e Abrasivi divide by 173 (specificità settoriale), outside this file.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-10-13T07:29:08Z",
+                    "effective_from": "2006-05-10",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-13T23:45:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-13-ai-chimica-farmaceutica-federchimica-abrasivi-divisor"
+                  },
+                  "transformation": "The Abrasivi divide the monthly pay by 173 for the hourly pay, in place of the 175 of the other sectors (art. 20 punto 4)."
+                }
+              }
+            ]
+          }
         }
       },
       "lubrificanti": {
@@ -15402,6 +15512,27 @@
         ],
         "findings": [
           "Capitolo XIV art. 21 grants a quattordicesima at the end of June for the period 1 July to 30 June; the sub-sector lubrificanti now pays fourteen months, the limitation lubrificanti_fourteenth_month resolved."
+        ]
+      },
+      {
+        "id": "2026-12-13-ai-chimica-farmaceutica-federchimica-abrasivi-divisor",
+        "date": "2026-12-13",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The hourly divisor of the Abrasivi (art. 20 punto 4 of the CNEL 579 text).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.subsector_rules.abrasivi.hourly_divisor_by_category"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/579",
+            "sha256": "a9926705b06590a6d8fbe2e6ab683c75d56dfd9e898e7b0f71fb377d7edef3d6"
+          }
+        ],
+        "findings": [
+          "Art. 20 punto 4, specificità settoriali Ceramica e Abrasivi: the hourly pay divides the monthly pay by 173; the Abrasivi now use 173 in place of 175."
         ]
       }
     ],

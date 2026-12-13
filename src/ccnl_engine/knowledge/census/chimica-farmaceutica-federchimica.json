@@ -10,7 +10,7 @@
       "rule": "OTHER SECTORS: published Federchimica TEM tables for Fibre (p. 1), Abrasivi (p. 2), Lubrificanti e GPL (p. 2): July 2024 available/acquired/validated; July 2025 available/acquired/validated; December 2025 available/acquired/validated; July 2026 available/acquired/validated. Fibre keeps its July 2024 historical row. Abrasivi has its own C3, no A2/A3/E4. Lubrificanti/GPL has Q1, Q2, A-I and no IPO. Ceramica remains without a sourced table. For Fibre the chimica EDR, apprenticeship minimo and elemento perequativo remain as previously modelled. Abrasivi hourly divisor 173 (2006 text) and Lubrificanti/GPL quattordicesima are NOT modelled; these sector-specific rules require further implementation and verification.",
       "calculation": "ccnl/chimica-farmaceutica-federchimica:coverage.notes",
       "state": "absent",
-      "remediation": "Source Ceramica and model the Abrasivi hourly divisor 173; review other sector-specific allowances and apprenticeship rules.",
+      "remediation": "Source Ceramica (sector outside the bundle) and review other sector-specific allowances and apprenticeship rules; the Abrasivi hourly divisor 173 is modelled (subsector_rules.abrasivi.hourly_divisor_by_category).",
       "origin": "seeded",
       "links": {
         "limitations": [

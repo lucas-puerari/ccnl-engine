@@ -1,0 +1,40 @@
+"""Chimica, the Abrasivi: the hourly pay over 173 (art. 20 punto 4).
+
+CNEL 579, art. 20 punto 4: "La retribuzione oraria si ottiene dividendo la
+retribuzione mensile per 175", and for the sector: "Specificità settoriali:
+Ceramica e Abrasivi La retribuzione oraria si ottiene dividendo la
+retribuzione di fatto per 173".
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.working_time.subsector.rules import with_subsector
+
+
+@pytest.mark.parametrize(
+    ("subsector", "category", "divisor"),
+    [
+        ("abrasivi", WorkerCategory.OPERAIO, "173"),
+        ("abrasivi", WorkerCategory.IMPIEGATO, "173"),
+        ("abrasivi", WorkerCategory.QUADRO, "173"),
+        (None, WorkerCategory.OPERAIO, "175"),
+    ],
+)
+def test_the_abrasivi_divide_by_173(
+    subsector: str | None, category: WorkerCategory, divisor: str
+) -> None:
+    """Every category of the Abrasivi; the other sectors keep 175."""
+    ccnl, _ = with_subsector(
+        load_ccnl("chimica-farmaceutica-federchimica"),
+        subsector,
+        category,
+        level_code="D1",
+    )
+    assert ccnl.parameters.hourly_divisor.value_at(date(2026, 3, 1)) == Decimal(divisor)
