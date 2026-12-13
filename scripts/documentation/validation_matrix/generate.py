@@ -368,6 +368,7 @@ def summary(rows: dict[str, Row]) -> str:
         ),
         "|---|---|---|---|---|---|---|",
     ]
+    explained: dict[str, set[str]] = {}
     for path in sorted(PACKETS_DIR.glob("*.json")):
         packet: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
         kind = packet["artifact"]["kind"]
@@ -382,6 +383,7 @@ def summary(rows: dict[str, Row]) -> str:
             group: [o["output"] for o in packet["outputs"] if _group(o) == group]
             for group in ("match", "explained", "rest")
         }
+        explained.setdefault(inputs["ccnl_id"], set()).update(by_result["explained"])
         lines.append(
             f"| `{inputs['ccnl_id']}` | {inputs['level_code']} | {scenario} "
             f"| {packet['versions']['provider']} | {_totals(by_result['match'])} "
@@ -411,9 +413,67 @@ def summary(rows: dict[str, Row]) -> str:
         + (", ".join(f"`{c}`" for c in uncovered) if uncovered else "no CCNL")
         + " among the `production` CCNLs.",
         "",
+        *production_coverage(rows, explained),
+        "",
         _END,
     ]
     return "\n".join(lines)
+
+
+def _evidence(row: Row, output: str, explained: set[str]) -> str:
+    """Return the strongest kind of proof of a total of a CCNL.
+
+    Returns:
+        ``independent`` (a provider output matched it), ``explained`` (a
+        provider packet explained its difference), ``hand oracle``,
+        ``source-linked`` or a dash.
+    """
+    if row.covered(output, "provider output"):
+        return "independent"
+    if output in explained:
+        return "explained"
+    kinds = row.outputs.get(output, set())
+    return max(kinds, key=INDEPENDENCE.index) if kinds else "—"
+
+
+def production_coverage(
+    rows: dict[str, Row], explained: dict[str, set[str]]
+) -> list[str]:
+    """Render the proof of each total of the ``production`` CCNLs.
+
+    A pair of CCNL and total counts once, whatever the examples behind it;
+    it says which outputs have an independent check, not the share of
+    payslips that are right: a match on the base salary of an ordinary month
+    proves no termination, leave, takeover or conguaglio.
+
+    Returns:
+        The lines of the table and of its counts.
+    """
+    production = sorted(c for c, row in rows.items() if row.readiness == "production")
+    lines = [
+        (
+            "Proof of each total of the `production` CCNLs: `independent` (a "
+            "provider output matched it), `explained` (a provider packet explained "
+            "the difference), `hand oracle`, `source-linked`, or a dash for none."
+        ),
+        "",
+        "| CCNL | " + " | ".join(AXES) + " |",
+        "|---|" + "---|" * len(AXES),
+    ]
+    independent = dict.fromkeys(AXES, 0)
+    for ccnl in production:
+        cells = [_evidence(rows[ccnl], a, explained.get(ccnl, set())) for a in AXES]
+        for axis, cell in zip(AXES, cells, strict=True):
+            independent[axis] += cell == "independent"
+        lines.append(f"| `{ccnl}` | " + " | ".join(cells) + " |")
+    total = len(production) * len(AXES)
+    lines += [
+        "",
+        f"Totals with an independent match: {sum(independent.values())} of {total}; "
+        f"net {independent['net']} of {len(production)}; employer cost "
+        f"{independent['employer_cost']} of {len(production)}.",
+    ]
+    return lines
 
 
 def main(argv: list[str]) -> int:

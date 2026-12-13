@@ -49,6 +49,20 @@ Totals matched against any independent output (provider packets, real payslips, 
 
 Employer cost has no independent comparison for `commercio-confcommercio`, `edilizia-ance`, `edilizia-ance-impiegati`, `metalmeccanico-federmeccanica`, `pubblici-esercizi-fipe-angem`, `pubblici-esercizi-fipe-angem-ristorazione-collettiva`, `turismo-federalberghi` among the `production` CCNLs.
 
+Proof of each total of the `production` CCNLs: `independent` (a provider output matched it), `explained` (a provider packet explained the difference), `hand oracle`, `source-linked`, or a dash for none.
+
+| CCNL | base_salary | gross | employee_contributions | employer_contributions | tax | net | tfr | employer_cost |
+|---|---|---|---|---|---|---|---|---|
+| `commercio-confcommercio` | independent | independent | hand oracle | hand oracle | hand oracle | hand oracle | independent | hand oracle |
+| `edilizia-ance` | independent | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle |
+| `edilizia-ance-impiegati` | independent | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle |
+| `metalmeccanico-federmeccanica` | independent | independent | independent | hand oracle | independent | independent | independent | hand oracle |
+| `pubblici-esercizi-fipe-angem` | independent | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle |
+| `pubblici-esercizi-fipe-angem-ristorazione-collettiva` | independent | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle |
+| `turismo-federalberghi` | independent | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle |
+
+Totals with an independent match: 14 of 56; net 1 of 7; employer cost 0 of 7.
+
 <!-- validation-summary:end -->
 
 ## Evidence per CCNL
