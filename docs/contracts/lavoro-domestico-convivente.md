@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-01-01 |
-| **Last review** | 2026-12-05 |
+| **Last review** | 2026-12-13 |
 | **Latest salary tranche** | 2026-01-01 |
 
 ## Review history
@@ -71,6 +71,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-14 | gpt-6-sol (ai) | Proposed proportional scaling of Tabella A for a convivente below 54 agreed hours, against art. 14 of the CCNL and art. 7 D.Lgs. 81/2015; text layer. | flagged | Art. 14 c. 1 makes the agreed hours the normal ones with 54 as a maximum; art. 7 c. 2 names no comparator, so linear scaling on 54 hours is not established: the note stays a declared residual. |
 | 2026-11-15 | claude-opus-5-5 (ai) | Night, holiday, Sunday-holiday, travel and shift rules of the CCNL of 28 October 2025 (artt. 14 c. 6, 16, 33, 34 c. 2; chiarimenti a verbale 1 and 5) against the Cas.Sa.Colf text; text layer. | corrected | The hourly base of the supplements is the retribuzione globale di fatto, with the board and lodging value (chiarimento 5): verified, with the existing divisor of art. 14 and chiarimento 1.<br>Art. 14 c. 6 pays 20% on ordinary night hours; art. 16 c. 3 pays the holiday hours on top of the day's pay at +60%; art. 16 c. 4 pays 1/26 of the monthly global pay for a holiday on a Sunday, the ex holidays of L. 54/1977 being compensated (c. 5).<br>Art. 33 binds the live-in worker of art. 14 c. 1 only: a diaria of 20% of the daily minimum, none when the hiring letter provides for the travel. No article organises shift work. |
 | 2026-12-05 | claude-opus-5-5 (ai) | The residual part_time_scaling, settled by the maintainer decision of 2026-12-05. | corrected | Fewer agreed weekly hours than 54 proportion Tabella A linearly on the hours, as a part time against the 54-hour full time (maintainer decision of 2026-12-05). |
+| 2026-12-13 | gpt-6-sol (ai) | Independent recheck, by a separate model, of the values the same-process reviews from 24 October 2026 checked. | corrected | - R1 — **MATCH**: 26 days, monthly twelfths, >=15 days, 1/26 daily valuation; termination valuation derived from linked clauses. - R2 — **MATCH**: 2026 H/I/L €138.54/€119.66/€30.27, gates and absorption flags; other fixed allowances also agree. - R3 — **MISMATCH**: `coverage.notes` incorrectly denies automatic offset and asks for already-net individual pay; engine now offsets supplied elements automatically; allowances match. - R4 — **MISMATCH**: recorded DOMINA HTML SHA differs (`0df958…` vs downloaded `5ef688…`); live 2026 band rates and all four quarter examples MATCH. - R5 — **UNVERIFIABLE** against Cas.Sa.Colf PDF (HTTP 526, zero bytes); Assindatcolf corroborates positive clauses but does not conclusively establish negative shift claim or an express travel-TFR rule.<br>Corrected: the note on the allowances of art. 34 now says the engine offsets them against the individual elements the caller states; the DOMINA page hash refreshed (its 2026 examples unchanged). Where the Cas.Sa.Colf PDF was unreachable (HTTP 526), the Assindatcolf edition of the same CCNL confirmed the rates, holidays and allowances. |
 
 ## Salary table
 
@@ -164,7 +165,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Remediation:** Add the minimi of 2027 set by the Commissione nazionale with their source, then remove this note.
 
 !!! note "lavoro-domestico-convivente/art34_role_conditions · base_salary · impact yes · resolved"
-    Art. 34 cc. 3, 4, 7: the engine pays the level-specific allowances only while the caller states the qualifying roles. It cannot independently verify a child's age, the number of persons assisted, or certification validity, written notice and delivery of its copy. Nor does it automatically offset the allowances of cc. 3 and 4 against an individual superminimo or that of c. 7 against better treatment received overall; the caller must state individual pay net of any offset.
+    Art. 34 cc. 3, 4, 7: the engine pays the level-specific allowances only while the caller states the qualifying roles. It cannot independently verify a child's age, the number of persons assisted, or certification validity, written notice and delivery of its copy. When the caller states the individual elements (an absorbable superminimo, or the better treatment received overall), the engine offsets the allowances against them as art. 34 allows (cc. 3-4 against an absorbable individual superminimo, c. 7 against any individual element); it does not infer a better treatment the caller does not state.
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
