@@ -237,7 +237,9 @@ def run_request(
     windows = state.accrual.extra_month_windows
 
     def balanced(accrual: ExtraMonthAccrual) -> ExtraMonthAccrual:
-        return with_weighted_balance(accrual, windows, ratei.history)
+        return with_weighted_balance(
+            accrual, windows, ratei.history, hours_ratio(employment)
+        )
 
     settlements = tuple(
         balanced(ratei.settlement(s)) for s in year_plan.settlements.get(run.run_id, ())

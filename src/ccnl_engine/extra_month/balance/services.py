@@ -169,6 +169,7 @@ def month_window(
         through=month_end,
         matured=matured,
         liquidated=Decimal(0) if before is None else before.liquidated,
+        liquidated_weighted=None if before is None else before.liquidated_weighted,
         non_accruing_days=tuple(sorted(non_accruing)),
         unknown_days=tuple(sorted(unknown)),
         weighted=_weighted(before, matured, ctx, (leave, opening)),

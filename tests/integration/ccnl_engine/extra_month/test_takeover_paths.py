@@ -156,3 +156,26 @@ def test_the_unknown_weight_of_the_import_keeps_what_follows(
 
     assert [r.period_gross for r in found] == [gross] * 4
     assert len({r.period_net for r in found}) == 1
+
+
+@pytest.mark.parametrize(
+    ("weight", "gross"),
+    [(3, Decimal("594.58")), (None, Decimal("445.95"))],
+    ids=["weight-known", "weight-unknown"],
+)
+def test_a_liquidated_rateo_takes_its_own_weight_with_it(
+    weight: int | None, gross: Decimal
+) -> None:
+    """Three ratei imported, one already paid, half time from May (review M14).
+
+    Known at full time: the paid rateo weighed 1, so the five left of 6 ratei
+    weighing 5 weigh 4, 594.58 (not 5 x 5/6 = 4.17 equivalents).  Unknown:
+    the two left of the import at the paying run's half time, 2 x 0.5 + 1 +
+    0.5 + 0.5 = 3 equivalents, 445.95.  Every path agrees.
+    """
+    plan = year(
+        commercio_l4(), opening_state=_opening(3, 1, weight), changes=_HALF_FROM_MAY
+    )
+
+    found = paths(plan)
+    assert [r.period_gross for r in found] == [gross] * 4
