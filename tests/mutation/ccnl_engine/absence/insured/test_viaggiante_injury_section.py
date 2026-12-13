@@ -78,11 +78,19 @@ def test_the_first_three_months_are_topped_up_in_every_section(
     assert _top_up(3, legacy=legacy) > 0
 
 
-def test_after_three_months_only_section_two_tops_up() -> None:
-    """May, days 113-143: section one pays half, below INAIL's 75%; art. 77 all."""
-    assert _top_up(5, legacy=False) == 0
-    assert _top_up(5, legacy=None) == 0
-    assert _top_up(5, legacy=True) > 0
+def test_section_one_tops_up_to_the_gross_section_two_to_the_net() -> None:
+    """March, days 51-81, INAIL at 60%: 100% of the gross (art. 63) tops up more
+    than 100% of the net (art. 77); an unstated section pays section one.
+    """
+    one, unstated, two = (_top_up(3, legacy=v) for v in (False, None, True))
+
+    assert one == unstated
+    assert one > two > 0
+
+
+def test_section_one_tops_up_half_after_three_months() -> None:
+    """July, days 174-204, no holiday: half the gross, below INAIL's 75%: none."""
+    assert _top_up(7, legacy=False) == 0
 
 
 @pytest.mark.parametrize(
