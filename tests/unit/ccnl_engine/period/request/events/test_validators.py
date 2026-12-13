@@ -1,0 +1,110 @@
+"""Events that do not fit the employment are refused (review M01-M03)."""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine import (
+    EmployerProfile,
+    Employment,
+    Headcount,
+    InvalidInputError,
+    PayrollRun,
+    PeriodFacts,
+    PeriodInput,
+)
+from ccnl_engine.absence.inputs import AbsenceEvent
+from ccnl_engine.events import ArrearsEvent, OvertimeEvent, OvertimeKind, WorkEvent
+from ccnl_engine.inputs import (
+    EmploymentPeriod,
+    Permanent,
+    TerminationCause,
+)
+from ccnl_engine.period.request.events.validators import WORK_DAY_EVENTS, event_errors
+from ccnl_engine.termination.inputs import TerminationTFREvent
+
+_HIRED = date(2026, 1, 16)
+
+
+def _input(
+    *events: WorkEvent, ended: date | None = None, month: int = 1
+) -> PeriodInput:
+    period = (
+        EmploymentPeriod(_HIRED)
+        if ended is None
+        else EmploymentPeriod(_HIRED, ended, TerminationCause.RESIGNATION, False)
+    )
+    return PeriodInput(
+        run=PayrollRun.regular(2026, month),
+        payment_date=date(2026, month, 27),
+        employment=Employment(
+            ccnl_id="commercio-confcommercio",
+            level_code="4",
+            contract_type=Permanent(),
+            employment_period=period,
+        ),
+        employer=EmployerProfile(headcount=Headcount(50)),
+        facts=PeriodFacts(events=events),
+    )
+
+
+def _overtime(day: date) -> OvertimeEvent:
+    return OvertimeEvent(day, Decimal(2), Decimal("12.00"), kind=OvertimeKind.WEEKDAY)
+
+
+def test_one_settlement_per_run() -> None:
+    """M01: a second copy of the settlement would pay the TFR twice."""
+    end = date(2026, 1, 31)
+    with pytest.raises(InvalidInputError, match="2 TerminationTFREvent in one run"):
+        _input(TerminationTFREvent(end), TerminationTFREvent(end), ended=end)
+
+
+def test_the_settlement_is_dated_on_the_end() -> None:
+    """M02: a settlement on 31 January for an end on 28 February is refused."""
+    with pytest.raises(InvalidInputError, match="ends on 2026-02-28"):
+        _input(TerminationTFREvent(date(2026, 1, 31)), ended=date(2026, 2, 28))
+    with pytest.raises(InvalidInputError, match="has no end"):
+        _input(TerminationTFREvent(date(2026, 1, 31)))
+    _input(TerminationTFREvent(date(2026, 1, 31)), ended=date(2026, 1, 31))
+
+
+@pytest.mark.parametrize(
+    ("event", "fits"),
+    [
+        (_overtime(date(2026, 1, 8)), False),
+        (_overtime(date(2026, 1, 15)), False),
+        (_overtime(date(2026, 1, 16)), True),
+        (AbsenceEvent(date(2026, 1, 8), Decimal(8)), False),
+        (AbsenceEvent(date(2026, 1, 20), Decimal(8)), True),
+    ],
+)
+def test_work_day_events_fall_in_the_employment(event: WorkEvent, fits: bool) -> None:
+    """M03: no overtime nor absence before the hire of 16 January."""
+    if fits:
+        _input(event)
+    else:
+        with pytest.raises(InvalidInputError, match="outside the employment"):
+            _input(event)
+
+
+def test_the_last_day_is_in_and_the_day_after_out() -> None:
+    """Both ends of the employment are days of work."""
+    end = date(2026, 1, 30)
+    _input(_overtime(end), ended=end)
+    with pytest.raises(InvalidInputError, match="outside the employment"):
+        _input(_overtime(date(2026, 1, 31)), ended=end)
+
+
+def test_arrears_may_be_dated_apart() -> None:
+    """Arrears are not work of a day: they are not checked."""
+    arrears = ArrearsEvent(date(2026, 1, 5), Decimal(100))
+    assert event_errors((arrears,), EmploymentPeriod(_HIRED)) == ()
+    assert OvertimeEvent in WORK_DAY_EVENTS
+
+
+def test_without_an_employment_nothing_is_checked() -> None:
+    """A request that tracks no employment has nothing to check against."""
+    assert event_errors((_overtime(date(2026, 1, 8)),), None) == ()
