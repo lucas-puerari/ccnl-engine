@@ -609,7 +609,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/cooperative-sociali",
       "ruleset_version": "2026.2",
-      "source_hash": "3eb3c50958535ffbe3ec5190116251a618fc1893eee42b2dc43ac0aad1452a61",
+      "source_hash": "5b3dbee1539aa8f8184e7a6efba6645d61ff6f45156a350c5126f52ba4b92d7f",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/cooperative-sociali.json.gz"
@@ -762,7 +762,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/edilizia-ance",
       "ruleset_version": "2026.2",
-      "source_hash": "76a9e7cfbc218f2d1f381b049101421d5d9bb6aba1897c6e95a9c279dd5713e4",
+      "source_hash": "a94408202ade0c1c13666f1db33051aa141a500eba6a202b0a9fa34b6c587f9f",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/edilizia-ance.json.gz"
@@ -1649,7 +1649,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/organizzazioni-allevatori-aia",
       "ruleset_version": "2026.2",
-      "source_hash": "63389a2851af05ee422cac00ee5d0a09a56d886cda308a528ae58bce0ced9e50",
+      "source_hash": "064a42e7dcb5b7273bbaa35af08a508e1c80ce9320037b44c68d34c66d6dd5aa",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/organizzazioni-allevatori-aia.json.gz"
