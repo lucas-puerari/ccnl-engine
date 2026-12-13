@@ -11,6 +11,7 @@ from ccnl_engine.balance.competence.models import EmploymentAccrualState
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.extra_month.balance.inputs import ImportedRatei
 from ccnl_engine.extra_month.balance.models import (
     ExtraMonthWindow,
     prior_weight,
@@ -219,3 +220,55 @@ def test_the_prior_weight_comes_from_the_opening_state() -> None:
     assert prior_weight(opened, kind, 2027) == (_DEC, Decimal(3))
     assert prior_weight(opened, kind, 2026) is None
     assert prior_weight(None, kind, 2027) is None
+
+
+def _weights(weighted: str | None, unweighted: str) -> ExtraMonthWindow:
+    return ExtraMonthWindow(
+        kind=ExtraMonthKind.FOURTEENTH,
+        payment_year=2026,
+        through=date(2026, 5, 31),
+        matured=Decimal(5),
+        weighted=None if weighted is None else Decimal(weighted),
+        unweighted=Decimal(unweighted),
+    )
+
+
+def test_the_ratei_of_unknown_weight_fit_beside_the_known_ones() -> None:
+    """``unweighted`` is 0 to ``matured`` less ``weighted``."""
+    assert _weights("1.5", "3").unweighted == Decimal(3)
+    assert _weights(None, "5").unweighted == Decimal(5)
+    for weighted, unweighted in (("2.5", "3"), (None, "6"), ("0", "-1")):
+        with pytest.raises(InvalidInputError, match="unweighted"):
+            _weights(weighted, unweighted)
+
+
+def test_an_import_without_a_weight_records_its_ratei_as_unweighted() -> None:
+    """``ImportedRatei.weighted`` ``None``: known weight 0, the ratei unweighted."""
+    kind = ExtraMonthKind.FOURTEENTH
+    unknown = ImportedRatei(kind, 2026, date(2026, 3, 31), Decimal(3)).window()
+    known = ImportedRatei(
+        kind, 2026, date(2026, 3, 31), Decimal(3), weighted=Decimal("1.5")
+    ).window()
+
+    assert (unknown.weighted, unknown.unweighted) == (Decimal(0), Decimal(3))
+    assert (known.weighted, known.unweighted) == (Decimal("1.5"), Decimal(0))
+
+
+def test_the_unknown_ratei_weigh_the_hours_of_the_paying_run() -> None:
+    """3 unknown and 2 known at 1.5: at half time 1.5 + 1.5 = 3 of 5 ratei."""
+    window = _weights("1.5", "3")
+    state = PeriodState(accrual=EmploymentAccrualState(extra_month_windows=(window,)))
+
+    assert prior_weight(state, ExtraMonthKind.FOURTEENTH, 2026, Decimal("0.5")) == (
+        date(2026, 5, 31),
+        Decimal(3),
+    )
+    assert prior_weight(state, ExtraMonthKind.FOURTEENTH, 2026) == (
+        date(2026, 5, 31),
+        Decimal("4.5"),
+    )
+    scale = window_scale(
+        (window,), ExtraMonthKind.FOURTEENTH, 2026, Decimal("0.5"), Decimal(6)
+    )
+    # One rateo beyond the window, June, at the run's half time too.
+    assert scale == (Decimal("1.5") + (3 + 1) * Decimal("0.5")) / (6 * Decimal("0.5"))

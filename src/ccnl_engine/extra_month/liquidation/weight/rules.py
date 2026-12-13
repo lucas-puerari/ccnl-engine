@@ -113,7 +113,7 @@ def weighted_settlements(
 
     def scaled(accrual: ExtraMonthAccrual) -> ExtraMonthAccrual:
         state = request.opening_state
-        prior = prior_weight(state, accrual.kind, accrual.window.end.year)
+        prior = prior_weight(state, accrual.kind, accrual.window.end.year, ratio)
         if prior is None:
             return with_leave_share(accrual, days(accrual.kind), leave, pattern)
         own = days(accrual.kind) | idle(accrual)
