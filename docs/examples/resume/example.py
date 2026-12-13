@@ -3,7 +3,8 @@
 Commercio level 4, 2026, hired on 1 January.  The year is computed once;
 then it is stopped after May, its state stored as JSON and read back, and
 resumed: June onwards are the same payments with the same amounts and
-states.  The tredicesima is paid on 24 December, before the ordinary
+states, and the coverage of the resumed totals says they leave out January
+to May.  The tredicesima is paid on 24 December, before the ordinary
 December run of the 28th.  December paid on 13 January 2027 belongs to the
 tax year 2027, which pays the same quattordicesima as the competence year
 2027 opened on 2026.
@@ -85,6 +86,12 @@ assert [r.payment_date for r in resumed.period_results] == [
 ]
 assert [r.period_net for r in resumed.period_results] == [r.period_net for r in tail]
 assert resumed.closing_state == whole[-1].closing_state
+# The resumed totals hold June onwards only: the coverage says so.
+assert not engine.calculate_competence_year(plan).coverage.is_partial
+assert resumed.coverage.is_partial
+assert [p.payment_date for p in resumed.coverage.assessed] == [
+    r.payment_date for r in tail
+]
 print(f"Resumed after May: {len(tail)} payments, net {sum(r.period_net for r in tail)}")
 
 # The tredicesima on 24 December, before the ordinary run of the 28th.
