@@ -51,6 +51,7 @@ class NoticeTerms:
         absences: The documented sickness and work injuries that suspend the
             notice, by a CCNL that says so (:mod:`.absences`).
         ground: The ground of a dismissal, ``None`` when not stated.
+        roles: Roles of the worker, ``None`` when not stated.
         regime_unknown: Whether the CCNL sets the notice by the employer's
             sub-sector (Servizi ambientali art. 69 c. 4) and the run states
             none.
@@ -82,6 +83,7 @@ class NoticeTerms:
     holidays: NationalHolidays | None = None
     absences: tuple[tuple[date, date], ...] = ()
     ground: DismissalGround | None = None
+    roles: frozenset[str] | None = None
     regime_unknown: bool = False
 
 
@@ -141,6 +143,7 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
         holidays=ctx.repo.load_national_holidays(),
         absences=notice_absences(ctx, rules),
         ground=None if period is None else period.dismissal_ground,
+        roles=request.roles,
         regime_unknown=request.employer.subsector is None
         and work is not None
         and any(r.notice is not None for r in work.subsector_rules.values()),

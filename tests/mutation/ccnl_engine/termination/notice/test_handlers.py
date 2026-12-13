@@ -36,6 +36,7 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
+from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.errors import InvalidInputError
@@ -391,7 +392,7 @@ def test_alimentari_sets_the_notice_by_category(
                 pension_fund=NoPensionFund(),
                 tfr_treasury_fund=False,
             ),
-            employer=EmployerProfile(headcount=Headcount(20)),
+            employer=EmployerProfile(headcount=Headcount(20), subsector="dolciari"),
             facts=PeriodFacts(events=(_notice(_ACT),)),
         )
     )
@@ -660,3 +661,76 @@ def test_notice_of_autorimesse_gomma_and_autostrade_over_ten_years(
         first,
         last,
     )
+
+
+def _alimentari_band(
+    level: str,
+    cause: TerminationCause,
+    months: int,
+    subsector: str | None = None,
+    roles: frozenset[str] = frozenset(),
+    category: WorkerCategory | None = WorkerCategory.IMPIEGATO,
+) -> tuple[int, int]:
+    work = load_ccnl("alimentari-federalimentare").work_rules
+    assert work is not None
+    rules = work.notice if subsector is None else work.subsector_rules[subsector].notice
+    assert rules is not None
+    band = rules.band(level, cause, months, category, roles=roles)
+    assert band is not None
+    return band.months, band.days
+
+
+@pytest.mark.parametrize(
+    ("level", "cause", "months", "subsector", "roles", "term"),
+    [
+        # Art. 72: a resignation half the dismissal, 22.5 days rounded down.
+        ("3", _R, 50, None, frozenset(), (0, 22)),
+        ("2", _R, 90, None, frozenset(), (0, 45)),
+        # The intermedi of level 2: 55 days from 4 to 7 years, either cause.
+        ("2", _D, 50, None, frozenset({"intermedio"}), (0, 55)),
+        ("2", _R, 50, None, frozenset({"intermedio"}), (0, 55)),
+        # Birra e malto: level 2 dismissal 75 days, intermedi 70 beyond 6 years.
+        ("2", _D, 50, "birra_malto", frozenset(), (0, 75)),
+        ("2", _D, 80, "birra_malto", frozenset({"intermedio"}), (0, 70)),
+        # Avicoli: 1 month and a half beyond 4 years, half of it on resignation.
+        ("2", _D, 60, "avicoli", frozenset(), (1, 15)),
+        ("2", _R, 60, "avicoli", frozenset(), (0, 22)),
+    ],
+)
+def test_the_alimentari_notice_tables(
+    level: str,
+    cause: TerminationCause,
+    months: int,
+    subsector: str | None,
+    roles: frozenset[str],
+    term: tuple[int, int],
+) -> None:
+    """Art. 72 and its notes for the birra e malto and the avicoli (pp. 149-151)."""
+    assert _alimentari_band(level, cause, months, subsector, roles) == term
+
+
+def test_an_alimentari_level_two_needs_the_role() -> None:
+    """Level 2 is impiegato or intermedio: unstated roles leave the indemnity out."""
+    result = PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 3),
+            payment_date=date(2026, 3, 27),
+            employment=Employment(
+                ccnl_id="alimentari-federalimentare",
+                level_code="2",
+                category=WorkerCategory.IMPIEGATO,
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(_HIRED, _ACT, _D, False),
+                seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
+                pension_fund=NoPensionFund(),
+                tfr_treasury_fund=False,
+            ),
+            employer=EmployerProfile(headcount=Headcount(20), subsector="dolciari"),
+            facts=PeriodFacts(events=(_notice(_ACT),)),
+        )
+    )
+
+    assert _indemnity(result) is None
+    assert ("notice_roles_unknown", "roles") in {
+        (i.code, i.fact) for i in result.issues
+    }
