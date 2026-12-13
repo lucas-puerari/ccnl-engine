@@ -45,6 +45,21 @@
         "employer_cost"
       ]
     },
+    "cooperative-sociali": {
+      "scenarios": [],
+      "covered": [
+        "base_salary"
+      ],
+      "uncovered": [
+        "gross",
+        "employee_contributions",
+        "employer_contributions",
+        "tax",
+        "net",
+        "tfr",
+        "employer_cost"
+      ]
+    },
     "edilizia-ance-impiegati": {
       "scenarios": [],
       "covered": [

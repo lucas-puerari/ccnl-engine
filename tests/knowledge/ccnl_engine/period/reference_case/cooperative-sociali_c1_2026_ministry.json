@@ -1,0 +1,34 @@
+{
+  "verification": "verified",
+  "axes": [
+    "base_salary"
+  ],
+  "_description": "CCNL Cooperative sociali, level C1, January 2026 regular run, permanent, full time, against the labour cost table of the Ministry of Labour (DD 30 of 14 June 2024, national table of January 2026).",
+  "_notes": [
+    "Table 'GENNAIO 2026' (PDF p. 9), column C1, section 'A-Elementi retributivi': 'Minimi contr.li conglobati 18.542,52' a year, over 12 = 1545,21, the minimo of the tranche of 1 January 2026; the tredicesima of the same column is that month.",
+    "Base salary only: row A also states three seniority increments ('Anzianità (tre scatti)'), an average the Ministry assumes for its cost, not a fact of one worker, and 'Altre indennità', 3.00% of the minimi at every level, a variable element the table does not name: the gross is not compared.",
+    "Not compared either: INPS 28.03%, INAIL 3.00%, TFR, its revaluation, complementary pension 1.50% and health assistance of sections C and D, averages of the Ministry's own perimeter, nor the shift allowance (11.70%) it adds only for shift work."
+  ],
+  "source": {
+    "kind": "official_worked_example",
+    "document": "Ministero del Lavoro, D.D. n. 30 del 14 giugno 2024, costo del lavoro per le lavoratrici e i lavoratori delle cooperative del settore socio-sanitario assistenziale-educativo e di inserimento lavorativo, tabella nazionale gennaio 2026",
+    "url": "https://www.lavoro.gov.it/temi-e-priorita-rapporti-di-lavoro-e-relazioni-industriali/focus/dd-30-del-14-giugno-2024",
+    "sha256": "08ef039b26108be2305deaf46c39f2d2b7580eca971bac7a336a25f27c55fd97",
+    "page": "9",
+    "section": "GENNAIO 2026, A-Elementi retributivi, Minimi contr.li conglobati, livello C1",
+    "verified_by": "claude-opus-5-5",
+    "verified_at": "2026-12-13",
+    "independence": "The cost table is computed and published by the Ministry of Labour under D.Lgs. 36/2023 art. 41 c. 13 from the CCNL, shared with its signatories (communication of 11 June 2024); this engine did not produce it."
+  },
+  "tolerance": "0.00",
+  "inputs": {
+    "ccnl_id": "cooperative-sociali",
+    "level_code": "C1",
+    "year": 2026,
+    "month": 1,
+    "headcount": 30
+  },
+  "expected": {
+    "base_salary": "1545.21"
+  }
+}

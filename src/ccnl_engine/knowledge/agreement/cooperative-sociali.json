@@ -6157,7 +6157,7 @@
     "effective_until": null,
     "source": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
     "verification_status": "unverified",
-    "source_hash": "3b50f827763018448cb606d40263a5614a37ab846d46fdde3dd4e75004b4e8ba",
+    "source_hash": "3eb3c50958535ffbe3ec5190116251a618fc1893eee42b2dc43ac0aad1452a61",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7335,7 +7335,7 @@
     "confidence": "verified",
     "readiness": "reviewed",
     "owner": "maintainer",
-    "verified_cases": 0,
+    "verified_cases": 2,
     "reviews": [
       {
         "id": "2026-09-18-human",
@@ -7760,6 +7760,28 @@
           "work_rules.leave_rules",
           "work_rules.sickness_rules",
           "apprenticeship"
+        ]
+      },
+      {
+        "id": "2026-12-13-ai-cooperative-sociali-ministry-table",
+        "date": "2026-12-13",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The minimi of levels A1-F2 of January 2026 against the labour cost table of the Ministry of Labour (DD 30 of 14 June 2024, national table of January 2026).",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.lavoro.gov.it/temi-e-priorita-rapporti-di-lavoro-e-relazioni-industriali/focus/dd-30-del-14-giugno-2024",
+            "sha256": "08ef039b26108be2305deaf46c39f2d2b7580eca971bac7a336a25f27c55fd97"
+          }
+        ],
+        "findings": [
+          "Table 'GENNAIO 2026' (PDF p. 9), 'Minimi contr.li conglobati' a year over 12: A1 1,359.85, C1 1,545.21, D2 1,727.83, the monthly minimi of the bundle from 1 January 2026. Levels C1 and D2 are verified reference cases (cooperative-sociali_c1_2026_ministry, cooperative-sociali_d2_2026_ministry).",
+          "Not compared: the three seniority increments and the 'Altre indennità' (3.00% of the minimi) the Ministry assumes for its cost, and its sections B, C and D."
+        ],
+        "independence": "separate_session",
+        "checked": [
+          "levels[A1,C1,D2].base_salary 2026-01-01"
         ]
       }
     ],
