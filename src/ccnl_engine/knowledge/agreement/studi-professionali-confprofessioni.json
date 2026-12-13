@@ -2383,7 +2383,7 @@
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
     "verification_status": "unverified",
-    "source_hash": "ad1e61dfd7369d9d349a1c844564f182beb6e804605022b1e1f79e6396357a40",
+    "source_hash": "aca39f5fb9221cdbb5c460d0f3ea6b9d0f5ae222242961b958d0cb9d67730120",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2729,7 +2729,7 @@
           },
           "hours_paid_apart": false,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-studi-professionali-2024-02-16",
@@ -2743,7 +2743,7 @@
               "section": "Art. 97 F - Festivita (riposo settimanale)",
               "quote": "Le ore di lavoro prestate nei giorni di riposo settimanale danno diritto ai lavoratori di godere il riposo compensativo nel giorno successivo, avuto riguardo alle disposizioni di legge in materia, e quindi per tali ore sarà corrisposta la relativa sola maggiorazione."
             },
-            "transformation": "Art. 95 (p. 49) pays the straordinario festivo with the hourly normale retribuzione and superminimi and 30% on the hourly normale retribuzione: the band is the 30%; the hour itself is paid apart.",
+            "transformation": "Art. 97 F pays the hours of the weekly rest day with compensatory rest and 'la relativa sola maggiorazione', with no rate of its own: read as the 30% of art. 95 for work on a non-working day (derived; worker-favourable reading, general criterion of 2026-12-06). The hours are in the monthly pay.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -2751,8 +2751,8 @@
               "verification_status": "verified",
               "effective_from": "2024-02-16",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-10-19T09:00:00Z",
-              "review_id": "2026-11-14-ai-rest-day"
+              "verified_at": "2026-12-13T16:30:00Z",
+              "review_id": "2026-12-13-gpt-studi-professionali-confprofessioni-recheck"
             }
           }
         }
@@ -4722,6 +4722,72 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.intermittent_availability"
+        ]
+      },
+      {
+        "id": "2026-12-13-gpt-studi-professionali-confprofessioni-recheck",
+        "date": "2026-12-13",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Independent recheck, by a separate model, of the values the same-process reviews from 24 October 2026 checked.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
+            "sha256": "89c22bb20be410166e3538e3cdc14b011e712ce93d00ed94b54dfb67a4e8b544"
+          },
+          {
+            "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+            "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
+          }
+        ],
+        "findings": [
+          "- R1 — **MISMATCH**: checked `permits_hourly=false` versus current JSON `true`; daily ex-festività and ferie /26 otherwise supported. - R2 — **MATCH**: 40h five-day ROL, ramp, 32h/4 days ex-festività, hourly ROL; month boundaries inferred. - R3 — **MATCH**: both notice tables, calendar starts, TFR exclusion. - R4 — **MATCH**: six-day 66h ROL and 26-day ferie. - R5 — **MATCH**: 100% sickness-holiday target. - R6 — **MATCH**: compulsory maternity/paternity holiday 100%; Sunday/patron inferred. - R7 — **MATCH**: injury-holiday 100% net of INAIL/ordinary integration; Sunday detail uncertain. - R8 — **MATCH**: ordinary/serious sickness bands and exclusions; conditional INPS entitlement matters. - R9 — **MATCH**: patron day is a covered holiday for sickness and injury. - R10 — **MATCH**: €15/€30 brackets and single 10% reduction. - R11 — **MATCH**: historical extra-month offset and merit exemption. - R12 — **MATCH** for patron top-ups; **UNVERIFIABLE** for separate Sunday maternity stacking. - R13 — **MATCH**: exact rolling 365-day lookback. - R14 — **MATCH**: ROL/ex-festività deadline 31 July following year. - R15 — **MATCH** against contract holiday clauses; full 2026 statutory calendar not established by CCNL. - R16 — **MATCH**: 44/48-hour bands, six-month deadline, 15% premium. - R17 — **UNVERIFIABLE** for rest-day 30% (no percentage in Art. 97(F)); festive 30% matches.",
+          "Corrected: STUDI_RIPOSO is a derived reading (art. 97 F gives no rate; read as the 30% of art. 95), no longer verified. permits_hourly is true in the data, as the hourly ROL needs; the label of the earlier entry was stale."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.leave_rules.termination.ferie_divisor 26",
+          "work_rules.leave_rules.termination.permits_hourly false",
+          "coverage.notes[LEAVE AT TERMINATION]",
+          "work_rules.leave_rules.permits[rol] 40",
+          "work_rules.leave_rules.permits[rol].ramp",
+          "work_rules.leave_rules.permits[ex_festivita].day_hours 8",
+          "work_rules.leave_rules.termination.permits_hourly true",
+          "work_rules.notice",
+          "work_rules.leave_rules.week_days_annual_days",
+          "work_rules.sickness_rules.holiday",
+          "work_rules.insured_absence.maternity.holiday",
+          "work_rules.insured_absence.maternity.paternity_holiday",
+          "work_rules.insured_absence.injury.holiday",
+          "work_rules.sickness_rules",
+          "work_rules.travel_allowance",
+          "parameters.fourteenth_prior_extra_offset",
+          "work_rules.sickness_rules.comporto_windows",
+          "coverage.notes",
+          "work_rules.leave_rules.permit_deadline",
+          "work_rules.sunday_holidays",
+          "work_rules.leave_rules.flexibility",
+          "work_rules.time_supplements.supplement_bands"
+        ],
+        "rechecks": [
+          "2026-10-31-ai-leave-termination",
+          "2026-10-31-ai-leave-accrual",
+          "2026-11-01-ai-notice",
+          "2026-11-05-ai-six-day-rol",
+          "2026-11-08-ai-studi-professionali-confprofessioni-holiday-in-sickness",
+          "2026-11-08-ai-studi-professionali-confprofessioni-maternity-holiday",
+          "2026-11-08-ai-studi-professionali-confprofessioni-injury-holiday",
+          "2026-11-08-ai-studi-serious-illness",
+          "2026-11-08-ai-studi-professionali-confprofessioni-patron-holiday",
+          "2026-11-08-ai-studi-travel",
+          "2026-11-08-ai-fourteenth-offset",
+          "2026-11-09-ai-studios-local-absence",
+          "2026-11-10-ai-studi-comporto-365-days",
+          "2026-11-14-ai-ex-festivita-deadline",
+          "2026-11-14-ai-sunday-holidays",
+          "2026-11-14-ai-flexibility",
+          "2026-11-14-ai-rest-day"
         ]
       }
     ],
