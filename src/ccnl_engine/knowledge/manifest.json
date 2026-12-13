@@ -99,7 +99,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/agenzie-viaggio-fiavet",
       "ruleset_version": "2026.2",
-      "source_hash": "8d29ec31951cb5b7727931b39dc867b17f9eb3c937e28694c46474591ec7f0f5",
+      "source_hash": "666c04410626e2e037457c0115db79ed3baaa7226aef56935bdfea87b2669e8f",
       "source_type": "institutional_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/agenzie-viaggio-fiavet.json.gz"
@@ -1190,7 +1190,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/industria-turistica-federturismo",
       "ruleset_version": "2026.2",
-      "source_hash": "e70d09d41b44a9c9c6b10a828c1bfff73d1987ae0db1f97946f0242b13a7ebf2",
+      "source_hash": "8cfeebe5c247561c6b08fc3c7f95622cbcb96bfd31d85ba5ee2888f8f445b7e1",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/industria-turistica-federturismo.json.gz"
@@ -1411,7 +1411,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/logistica-trasporto-confetra",
       "ruleset_version": "2026.2",
-      "source_hash": "ac5f7d61bc5aabf2e39ac346258114d3235699ab2fe18fa0d69210275ef21dc8",
+      "source_hash": "87222994cac80f4948333fe373232e25768e310b0d51b43a683a41fd8968b0e3",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/logistica-trasporto-confetra.json.gz"
@@ -3781,7 +3781,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "086c565694120b6c998a86eef1806422742596e280c84e73e49191d93bd09820",
+      "source_hash": "eb439740efaf88726e51aec43b13b43b723be25271a9c9ada3280c6a32ef013b",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/industria-turistica-federturismo.json.gz",
