@@ -20,7 +20,6 @@ import pytest
 
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.event.facade import HolidayWorkEvent, HolidayWorkKind, OvertimeEvent
 from ccnl_engine.period.requests import PeriodCalculationRequest
 from ccnl_engine.period.results import PeriodResult
@@ -103,16 +102,17 @@ def test_the_travelling_staff_take_half_on_sunday_and_holidays(
     )
 
 
-def test_the_sunday_of_the_other_workers_is_left_to_the_caller() -> None:
-    """20% by day, 50% by night: the hours of the Sunday are not known."""
-    with pytest.raises(MissingRuleError, match="no sunday supplement band"):
-        _run(
-            _LOGISTICA,
-            "3",
-            HolidayWorkEvent(
-                date(2026, 3, 15), hours=_HOURS, kind=HolidayWorkKind.SUNDAY
-            ),
-        )
+def test_the_sunday_of_the_other_workers_takes_its_band() -> None:
+    """Art. 12 c. 4: 20% by day; the event kind says day or night."""
+    result = _run(
+        _LOGISTICA,
+        "3",
+        HolidayWorkEvent(date(2026, 3, 15), hours=_HOURS, kind=HolidayWorkKind.SUNDAY),
+    )
+
+    assert (
+        _decision(result, "holiday_work", "ccnl_supplement_applied").amount is not None
+    )
 
 
 def test_the_travelling_staff_take_no_night_maggiorazione() -> None:
