@@ -54,6 +54,7 @@ class NoticeTerms:
         deferral: The sickness, work injuries and ferie a dismissal notice
             may not start in, by a CCNL that says so (:mod:`.deferral.rules`).
         ground: The ground of a dismissal, ``None`` when not stated.
+        roles: Roles of the worker, ``None`` when not stated.
         regime_unknown: Whether the CCNL sets the notice by the employer's
             sub-sector (Servizi ambientali art. 69 c. 4) and the run states
             none.
@@ -86,6 +87,7 @@ class NoticeTerms:
     absences: tuple[tuple[date, date], ...] = ()
     deferral: tuple[tuple[date, date], ...] = ()
     ground: DismissalGround | None = None
+    roles: frozenset[str] | None = None
     regime_unknown: bool = False
 
 
@@ -146,6 +148,7 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
         absences=notice_absences(ctx, rules),
         deferral=deferral_absences(ctx, rules),
         ground=None if period is None else period.dismissal_ground,
+        roles=request.roles,
         regime_unknown=request.employer.subsector is None
         and work is not None
         and any(r.notice is not None for r in work.subsector_rules.values()),
