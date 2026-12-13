@@ -80,7 +80,7 @@
       },
       {
         "kind": "info",
-        "text": "FASA FAMILY MEMBERS (art. 74 quater): each dependent family member may be enrolled in FASA with EUR 2 a month from 1 January 2022, 'modalità attuative ... demandate al Cda del Fondo'. The FASA Regolamento 2024 (art. 9, p. 5) puts it 'a carico del lavoratore, per ciascun soggetto da iscrivere', and the notices of 2026 and 2027 collect EUR 24 a year per member 'con bollettino MAV ... Non sono ammessi altri metodi di versamento', the MAV 'intestato al lavoratore Iscritto' (https://www.fondofasa.it/wp-content/uploads/2024/05/REGOLAMENTO-2024.pdf sha256 a3a3d6186f46fc72f13ab282bf6ec9641ec756b40ca1fb395068c1c9f37118fa; https://www.fondofasa.it/wp-content/uploads/2025/11/INFORMATIVA-2026-DEFINITIVA.pdf sha256 1762a7112fb0b886d57122982da64a171e12df7a4508ae692f4e9cf95b1c0ea1, p. 2-3): the worker pays the fund directly, outside the payslip, so no payroll amount follows."
+        "text": "FASA FAMILY MEMBERS (art. 74 quater): each fiscally dependent family member may be enrolled in FASA with EUR 2 a month from 1 January 2022, 'modalità attuative ... demandate al Cda del Fondo'. The FASA Regolamento 2024 (art. 9, p. 5) puts it 'a carico del lavoratore, per ciascun soggetto da iscrivere', and the notice of 2026 opens it to the spouse or cohabitant not fiscally dependent too (the children must be dependent) and collects EUR 24 a year per member 'con bollettino MAV ... Non sono ammessi altri metodi di versamento', the MAV 'intestato al lavoratore Iscritto' (https://www.fondofasa.it/wp-content/uploads/2024/05/REGOLAMENTO-2024.pdf sha256 a3a3d6186f46fc72f13ab282bf6ec9641ec756b40ca1fb395068c1c9f37118fa; https://www.fondofasa.it/wp-content/uploads/2025/11/INFORMATIVA-2026-DEFINITIVA.pdf sha256 1762a7112fb0b886d57122982da64a171e12df7a4508ae692f4e9cf95b1c0ea1, p. 2-3): the worker pays the fund directly, outside the payslip, so no payroll amount follows."
       },
       {
         "kind": "info",
@@ -4226,7 +4226,7 @@
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "127ccaf465e9556dcb0aca6d79f192ca698e8d616b3b3f524da7b508f56dfdd0",
+    "source_hash": "a1432edb338556c5acc8374bfb23c5b16555a9242f8105430ebf2d68dd4d742c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -14798,12 +14798,12 @@
           "causes": [
             "dismissal"
           ],
+          "up_to_months": 36,
+          "days": 90,
           "categories": [
             "impiegato",
             "quadro"
-          ],
-          "up_to_months": 36,
-          "days": 90
+          ]
         },
         {
           "levels": [
@@ -14813,12 +14813,12 @@
           "causes": [
             "dismissal"
           ],
+          "up_to_months": 84,
+          "days": 120,
           "categories": [
             "impiegato",
             "quadro"
-          ],
-          "up_to_months": 84,
-          "days": 120
+          ]
         },
         {
           "levels": [
@@ -14828,37 +14828,57 @@
           "causes": [
             "dismissal"
           ],
+          "up_to_months": null,
+          "days": 150,
           "categories": [
             "impiegato",
             "quadro"
-          ],
-          "days": 150
+          ]
         },
         {
           "levels": [
-            "2"
+            "1S",
+            "1"
           ],
           "causes": [
-            "dismissal"
-          ],
-          "categories": [
-            "impiegato"
+            "resignation"
           ],
           "up_to_months": 36,
-          "days": 40
+          "days": 45,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
         },
         {
           "levels": [
-            "2"
+            "1S",
+            "1"
           ],
           "causes": [
-            "dismissal"
-          ],
-          "categories": [
-            "impiegato"
+            "resignation"
           ],
           "up_to_months": 84,
-          "days": 60
+          "days": 60,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "levels": [
+            "1S",
+            "1"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": null,
+          "days": 75,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
         },
         {
           "levels": [
@@ -14866,39 +14886,77 @@
           ],
           "causes": [
             "dismissal"
-          ],
-          "categories": [
-            "impiegato"
-          ],
-          "days": 90
-        },
-        {
-          "levels": [
-            "3",
-            "3A"
-          ],
-          "causes": [
-            "dismissal"
-          ],
-          "categories": [
-            "impiegato"
           ],
           "up_to_months": 36,
-          "days": 30
+          "days": 40,
+          "categories": [
+            "impiegato"
+          ]
         },
         {
           "levels": [
-            "3",
-            "3A"
+            "2"
           ],
           "causes": [
             "dismissal"
-          ],
-          "categories": [
-            "impiegato"
           ],
           "up_to_months": 84,
-          "days": 45
+          "days": 60,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "2"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": null,
+          "days": 90,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "2"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 36,
+          "days": 20,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "2"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 84,
+          "days": 30,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "2"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": null,
+          "days": 45,
+          "categories": [
+            "impiegato"
+          ]
         },
         {
           "levels": [
@@ -14908,10 +14966,81 @@
           "causes": [
             "dismissal"
           ],
+          "up_to_months": 36,
+          "days": 30,
           "categories": [
             "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "3",
+            "3A"
           ],
-          "days": 60
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 84,
+          "days": 45,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "3",
+            "3A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": null,
+          "days": 60,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "3",
+            "3A"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 36,
+          "days": 15,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "3",
+            "3A"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 84,
+          "days": 22,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "3",
+            "3A"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": null,
+          "days": 30,
+          "categories": [
+            "impiegato"
+          ]
         },
         {
           "levels": [
@@ -14922,11 +15051,11 @@
           "causes": [
             "dismissal"
           ],
+          "up_to_months": 36,
+          "days": 20,
           "categories": [
             "impiegato"
-          ],
-          "up_to_months": 36,
-          "days": 20
+          ]
         },
         {
           "levels": [
@@ -14936,12 +15065,12 @@
           ],
           "causes": [
             "dismissal"
-          ],
-          "categories": [
-            "impiegato"
           ],
           "up_to_months": 84,
-          "days": 40
+          "days": 40,
+          "categories": [
+            "impiegato"
+          ]
         },
         {
           "levels": [
@@ -14952,10 +15081,140 @@
           "causes": [
             "dismissal"
           ],
+          "up_to_months": null,
+          "days": 50,
           "categories": [
             "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "4",
+            "5",
+            "6"
           ],
-          "days": 50
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 36,
+          "days": 10,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "4",
+            "5",
+            "6"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 84,
+          "days": 20,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "4",
+            "5",
+            "6"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": null,
+          "days": 25,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 48,
+          "days": 30,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 84,
+          "days": 55,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": null,
+          "days": 70,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "3A"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 48,
+          "days": 15,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "3A"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 84,
+          "days": 30,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "3A"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": null,
+          "days": 45,
+          "roles": [
+            "intermedio"
+          ]
         },
         {
           "levels": [
@@ -14992,6 +15251,7 @@
             "dismissal",
             "resignation"
           ],
+          "up_to_months": null,
           "days": 20,
           "categories": [
             "operaio"
@@ -15011,20 +15271,20 @@
             "published_on": "2024-03-01",
             "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
           },
-          "page": "149-150",
+          "page": "149-151",
           "section": "Art. 72 - Preavviso di licenziamento e di dimissioni",
           "quote": "Per gli impiegati che hanno superato il periodo di prova, i termini di preavviso per il caso di licenziamento sono stabiliti come segue [...] Giorni di calendario 1° Super e 1° 90 120 150 2° 40 60 90 3° e 3°A 30 45 60 Altri 20 40 50 Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [...] Il licenziamento dell'operaio non in prova o le sue dimissioni potranno aver luogo in qualunque giorno della settimana, con un preavviso di: - giorni 12 di calendario, per gli operai con anzianità ininterrotta fino a 4 anni compiuti; - giorni 20 di calendario, per gli operai con anzianità ininterrotta oltre i 4 anni compiuti."
         },
-        "transformation": "Calendar days. Impiegati (and the quadri of 1° Super) on dismissal by level and service, below 3 years, 3 to 7, over 7: the exact anniversary is read in the lower band (up_to_months 36 and 84), from the middle or the end of the month; their resignation (halved, down to 22.5 days) is not modelled, as the engine computes only the indemnity the employer owes. Operai of any level, 12 days up to 4 years and 20 beyond, from any day, dismissal and resignation alike. The intermedi (2° 30/55/70, 3°A 15/30/45 days) are not modelled: the engine has no intermedio category. The indemnity is the retribuzione of the period (no extra months); the TFR treatment is not stated. The tables for birra e malto and macellazione avicola (pp. 150-151) are not modelled.",
+        "transformation": "Impiegati (and quadri at 1S and 1): the calendar days of the table by service below 3 years, from 3 to 7, beyond 7; a resignation half of them ('Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà'), a half day rounded down (22.5 to 22: the shorter obligation of the worker, the general criterion of 2026-12-06). Intermedi of level 2 and 3A (role 'intermedio'): 30/55/70 and 15/30/45 days below 4 years, from 4 to 7, beyond 7, for dismissal and resignation alike, the table naming no cause. Operai: 12 days up to 4 years, 20 beyond, from any day. The notice runs from the middle or the end of the month ('I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese'); the operai from any day of the week. Birra e malto and avicoli have their own tables (subsector_rules).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-11-01T12:13:54Z",
           "effective_from": "2023-12-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-01T12:13:54Z",
+          "verified_at": "2026-12-13T18:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-11-01-ai-notice"
+          "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
         }
       }
     },
@@ -15216,6 +15476,686 @@
             "verified_at": "2026-11-15T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-11-15-ai-alimentari-federalimentare-time-supplements"
+          }
+        }
+      }
+    },
+    "subsector_rules": {
+      "birra_malto": {
+        "notice": {
+          "bands": [
+            {
+              "levels": [
+                "1S",
+                "1"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 36,
+              "days": 90,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
+            },
+            {
+              "levels": [
+                "1S",
+                "1"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 84,
+              "days": 120,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
+            },
+            {
+              "levels": [
+                "1S",
+                "1"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": null,
+              "days": 150,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
+            },
+            {
+              "levels": [
+                "1S",
+                "1"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 36,
+              "days": 45,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
+            },
+            {
+              "levels": [
+                "1S",
+                "1"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 84,
+              "days": 60,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
+            },
+            {
+              "levels": [
+                "1S",
+                "1"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": null,
+              "days": 75,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 36,
+              "days": 55,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 84,
+              "days": 75,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": null,
+              "days": 105,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 36,
+              "days": 27,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 84,
+              "days": 37,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": null,
+              "days": 52,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "3",
+                "3A"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 36,
+              "days": 40,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "3",
+                "3A"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 84,
+              "days": 50,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "3",
+                "3A"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": null,
+              "days": 75,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "3",
+                "3A"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 36,
+              "days": 20,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "3",
+                "3A"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 84,
+              "days": 25,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "3",
+                "3A"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": null,
+              "days": 37,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "4",
+                "5",
+                "6"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 36,
+              "days": 30,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "4",
+                "5",
+                "6"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 84,
+              "days": 45,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "4",
+                "5",
+                "6"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": null,
+              "days": 60,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "4",
+                "5",
+                "6"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 36,
+              "days": 15,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "4",
+                "5",
+                "6"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 84,
+              "days": 22,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "4",
+                "5",
+                "6"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": null,
+              "days": 30,
+              "categories": [
+                "impiegato"
+              ]
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 36,
+              "days": 40,
+              "roles": [
+                "intermedio"
+              ]
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 72,
+              "days": 55,
+              "roles": [
+                "intermedio"
+              ]
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": null,
+              "days": 70,
+              "roles": [
+                "intermedio"
+              ]
+            },
+            {
+              "levels": [
+                "3A"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 36,
+              "days": 15,
+              "roles": [
+                "intermedio"
+              ]
+            },
+            {
+              "levels": [
+                "3A"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 72,
+              "days": 30,
+              "roles": [
+                "intermedio"
+              ]
+            },
+            {
+              "levels": [
+                "3A"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": null,
+              "days": 45,
+              "roles": [
+                "intermedio"
+              ]
+            },
+            {
+              "levels": [
+                "1",
+                "2",
+                "3",
+                "3A",
+                "4",
+                "5",
+                "6"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": 48,
+              "days": 12,
+              "categories": [
+                "operaio"
+              ],
+              "starts": "day_after"
+            },
+            {
+              "levels": [
+                "1",
+                "2",
+                "3",
+                "3A",
+                "4",
+                "5",
+                "6"
+              ],
+              "causes": [
+                "dismissal",
+                "resignation"
+              ],
+              "up_to_months": null,
+              "days": 20,
+              "categories": [
+                "operaio"
+              ],
+              "starts": "day_after"
+            }
+          ],
+          "starts": "first_or_sixteenth",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "150-151",
+              "section": "Art. 72 - Preavviso di licenziamento e di dimissioni",
+              "quote": "Per gli impiegati che hanno superato il periodo di prova, i termini di preavviso per il caso di licenziamento sono stabiliti come segue [...] Giorni di calendario 1° Super e 1° 90 120 150 2° 40 60 90 3° e 3°A 30 45 60 Altri 20 40 50 Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [...] Il licenziamento dell'operaio non in prova o le sue dimissioni potranno aver luogo in qualunque giorno della settimana, con un preavviso di: - giorni 12 di calendario, per gli operai con anzianità ininterrotta fino a 4 anni compiuti; - giorni 20 di calendario, per gli operai con anzianità ininterrotta oltre i 4 anni compiuti."
+            },
+            "transformation": "Nota a verbale per l'industria della birra e del malto: impiegati 90/120/150, 55/75/105, 40/50/75, 30/45/60 days below 3 years, from 3 to 7, beyond 7, a resignation half of them, a half day rounded down (27.5 to 27, 37.5 to 37, 52.5 to 52, 22.5 to 22); intermedi of level 2 and 3A 40/55/70 and 15/30/45 days below 3 years, from 3 to 6, beyond 6; operai 12 days (96 hours) up to 4 years, 20 (160 hours) beyond, from any day.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-01T12:13:54Z",
+              "effective_from": "2023-12-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-13T18:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
+            }
+          }
+        }
+      },
+      "avicoli": {
+        "notice": {
+          "bands": [
+            {
+              "levels": [
+                "1S",
+                "1"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 48,
+              "months": 2
+            },
+            {
+              "levels": [
+                "1S",
+                "1"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": null,
+              "months": 3
+            },
+            {
+              "levels": [
+                "1S",
+                "1"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 48,
+              "months": 1
+            },
+            {
+              "levels": [
+                "1S",
+                "1"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": null,
+              "months": 1,
+              "days": 15
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 48,
+              "months": 1
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": null,
+              "months": 1,
+              "days": 15
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 48,
+              "days": 15
+            },
+            {
+              "levels": [
+                "2"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": null,
+              "days": 22
+            },
+            {
+              "levels": [
+                "3",
+                "3A",
+                "4",
+                "5",
+                "6"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 48,
+              "days": 15
+            },
+            {
+              "levels": [
+                "3",
+                "3A",
+                "4",
+                "5",
+                "6"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": null,
+              "months": 1
+            },
+            {
+              "levels": [
+                "3",
+                "3A",
+                "4",
+                "5",
+                "6"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 48,
+              "days": 7
+            },
+            {
+              "levels": [
+                "3",
+                "3A",
+                "4",
+                "5",
+                "6"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": null,
+              "days": 15
+            }
+          ],
+          "starts": "first_or_sixteenth",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-industria-alimentare-2024-03-01",
+                "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+                "published_on": "2024-03-01",
+                "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+              },
+              "page": "151",
+              "section": "Art. 72 - Preavviso di licenziamento e di dimissioni",
+              "quote": "Per gli impiegati che hanno superato il periodo di prova, i termini di preavviso per il caso di licenziamento sono stabiliti come segue [...] Giorni di calendario 1° Super e 1° 90 120 150 2° 40 60 90 3° e 3°A 30 45 60 Altri 20 40 50 Per il caso di dimissioni, i termini anzidetti sono ridotti alla metà. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [...] Il licenziamento dell'operaio non in prova o le sue dimissioni potranno aver luogo in qualunque giorno della settimana, con un preavviso di: - giorni 12 di calendario, per gli operai con anzianità ininterrotta fino a 4 anni compiuti; - giorni 20 di calendario, per gli operai con anzianità ininterrotta oltre i 4 anni compiuti."
+            },
+            "transformation": "Nota a verbale per la macellazione e lavorazione delle specie avicole: every worker past the probation, 1S and 1: 2 months below 4 years, 3 beyond; 2: 1 month, 1 month and a half (1 month 15 days); the other levels 15 days, 1 month. A resignation half of them: 1 month, 1 month 15 days; 15 days, 22 days (22.5 rounded down); 7 days (7.5 rounded down), 15 days.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-11-01T12:13:54Z",
+              "effective_from": "2023-12-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-13T18:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
+            }
           }
         }
       }
