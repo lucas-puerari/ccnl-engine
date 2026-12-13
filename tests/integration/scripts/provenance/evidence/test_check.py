@@ -397,6 +397,54 @@ def test_a_new_review_records_what_it_checked_and_its_independence(
     assert schema_errors((), root) == [f"agreement/x.json: {e}" for e in expected]
 
 
+_SAME = _RECORDED | {"independence": "same_process"}
+_RECHECK = _RECORDED | {
+    "id": "r3",
+    "date": "2026-12-13",
+    "independence": "separate_model",
+    "checked": [*_RECORDED["checked"], "levels[B].base_salary 2026-01-01"],  # type: ignore[misc]
+    "rechecks": ["r2"],
+}
+_SAME_FAILS = "review r2: production reviewed by the process that extracted it"
+
+
+@pytest.mark.parametrize(
+    ("recheck", "expected"),
+    [
+        (_RECHECK, []),
+        (_RECHECK | {"independence": "human"}, []),
+        (
+            _RECHECK | {"independence": "separate_session"},
+            ["review r3: rechecks need a separate_model or human review", _SAME_FAILS],
+        ),
+        (
+            _RECHECK | {"checked": ["levels[B].base_salary 2026-01-01"]},
+            ["review r3: rechecks r2 without all its checked", _SAME_FAILS],
+        ),
+        (
+            _RECHECK | {"date": "2026-10-23"},
+            ["review r3: rechecks r2, no earlier entry", _SAME_FAILS],
+        ),
+        (
+            _RECHECK | {"rechecks": ["r9"]},
+            ["review r3: rechecks r9, no earlier entry", _SAME_FAILS],
+        ),
+    ],
+)
+def test_an_independent_recheck_clears_a_same_process_review(
+    tmp_path: Path, recheck: dict[str, object], expected: list[str]
+) -> None:
+    """A later separate_model or human entry covering its checks clears it.
+
+    The log keeps the same_process entry; a production CCNL holds it only
+    when an independent review compared every value it checked again.
+    """
+    reviews = [*_PRODUCTION["reviews"], _SAME, recheck]  # type: ignore[misc]
+    verification = _PRODUCTION | {"reviews": reviews, "review_due": "2027-06-01"}
+    root = _knowledge(tmp_path, _ccnl(verification=verification))
+    assert schema_errors((), root) == [f"agreement/x.json: {e}" for e in expected]
+
+
 def test_ccnl_ruleset_id_carries_the_ccnl_prefix(tmp_path: Path) -> None:
     """A CCNL ruleset id is ``ccnl/<ccnl_id>``."""
     root = _knowledge(tmp_path, _ccnl(ruleset={"id": "x"}))
