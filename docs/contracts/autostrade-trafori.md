@@ -31,9 +31,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | termination_notice |
+| **Limits of this contract** | — |
 
-1 documented simplification(s) and 1 missing feature(s): see [Known simplifications](#known-simplifications).
+1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2023-01-01 |
-| **Last review** | 2026-11-29 |
+| **Last review** | 2026-12-13 |
 | **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
@@ -74,6 +74,7 @@ gata con le seguenti modalità:
 | 2026-11-28 | claude-opus-5-5 (ai) | The elements the apprenticeship percentage applies to. | corrected | The percentage applies to the retribuzione of art. 32 c. 1 (stipendio and contingenza; the elemento differenziato 1997 in the earlier art. 22, review of 2026-11-16); the EDR 1991 and the IDR 2021 are not in it: apprenticeship_pct_relevant false, paid in full. |
 | 2026-11-29 | claude-opus-5-5 (ai) | Art. 21 cc. 5 and 8 of the accordo of 26 June 2026 (PDF pp. 17-18, scan), as quoted in the sickness note. | corrected | Art. 21 c. 5: 100% for 183 (213) days and 75% for 182 (213) more within the comporto of 365 (426) days over 547 days: modelled as a cumulation with window_days, replacing the 180-day full pay. |
 | 2026-11-29 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: bands[0:holiday], bands[1:night_holiday], bands[2:night_shift], bands[3:night_holiday_shift]. |
+| 2026-12-13 | claude-opus-5-5 (ai) | The notice, proposed by a separate model from the signed text in force in 2026 and checked on its pages. | corrected | Notice article read on PDF p. 64–65: every band of the table and the resignation rule checked against the proposal; 18 bands encoded. |
 
 ## Salary table
 

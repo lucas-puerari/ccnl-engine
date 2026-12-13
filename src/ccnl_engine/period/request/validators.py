@@ -12,6 +12,8 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.presence.inputs import validate_presence_days
+from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.period.request.events.validators import event_errors
 from ccnl_engine.period.request.meal import validate_meal_days
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.validators import require_decimal
@@ -22,7 +24,12 @@ if TYPE_CHECKING:
     from ccnl_engine.run.models import PayrollRun
     from ccnl_engine.run.types import PeriodId
 
-__all__ = ["check_day_counts", "check_prior_extra_amount", "employment_gap"]
+__all__ = [
+    "check_day_counts",
+    "check_employment_fit",
+    "check_prior_extra_amount",
+    "employment_gap",
+]
 
 
 def employment_gap(
@@ -52,6 +59,25 @@ def employment_gap(
         f"regular run {period_id.year}-{period_id.month:02d} is outside the "
         f"employment ({employment.started_on} to {employment.ended_on})"
     )
+
+
+def check_employment_fit(request: PeriodCalculationRequest) -> None:
+    """Refuse a request whose run or events the employment does not hold.
+
+    Raises:
+        InvalidInputError: When the regular run has no day of employment
+            (:func:`employment_gap`) or an event does not fit the employment
+            (:func:`~ccnl_engine.period.request.events.validators.event_errors`).
+    """
+    period = request.employment_period
+    gap = employment_gap(request.period_id, request.run, period)
+    if gap is not None:
+        raise InvalidInputError(gap, feature="employment_facts")
+    errors = event_errors(request.events, period)
+    if errors:
+        raise InvalidInputError(
+            "; ".join(errors), field="PeriodFacts.events", feature="employment_facts"
+        )
 
 
 def check_prior_extra_amount(amount: Decimal | None) -> None:

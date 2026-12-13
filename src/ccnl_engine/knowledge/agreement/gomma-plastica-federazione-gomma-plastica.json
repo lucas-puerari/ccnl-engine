@@ -117,11 +117,6 @@
           "remediation": "Resolved: art. 39 bands by seniority and category (review of 2026-12-04).",
           "status": "resolved"
         }
-      },
-      {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: art. 56 resignation notice is half of dismissal notice subject to level-specific floors; half of three weeks is 10.5 calendar days, which the integer-days data model cannot represent. The cited text is 2021, with later 2023 and 2026 renewals.",
-        "capability": "termination_notice"
       }
     ]
   },
@@ -370,6 +365,27 @@
         ],
         "checked": [
           "work_rules.time_supplements.overtime_bands"
+        ]
+      },
+      {
+        "id": "2026-12-13-ai-gomma-plastica-federazione-gomma-plastica-notice",
+        "date": "2026-12-13",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The notice, proposed by a separate model from the signed text in force in 2026 and checked on its pages.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "Notice article read on PDF p. 86: every band of the table and the resignation rule checked against the proposal; 30 bands encoded."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.notice"
         ]
       }
     ]
@@ -3295,7 +3311,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "47e7ad6c7bfc897694df016e092679359de53900e205f6738d3edd02d57c06ba",
+    "source_hash": "3abb042b82fb495b75dffb6c9d464e896682eef9ebcd246e1bf910c0a3e0f434",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5242,6 +5258,364 @@
           "verification_status": "verified",
           "review_id": "2026-12-04-ai-gomma-plastica-time-supplements"
         }
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "Q",
+            "A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 2
+        },
+        {
+          "levels": [
+            "Q",
+            "A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 3
+        },
+        {
+          "levels": [
+            "Q",
+            "A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 4
+        },
+        {
+          "levels": [
+            "Q",
+            "A"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 2
+        },
+        {
+          "levels": [
+            "Q",
+            "A"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 2
+        },
+        {
+          "levels": [
+            "Q",
+            "A"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 2
+        },
+        {
+          "levels": [
+            "B",
+            "C",
+            "D"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "B",
+            "C",
+            "D"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 2
+        },
+        {
+          "levels": [
+            "B",
+            "C",
+            "D"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 3
+        },
+        {
+          "levels": [
+            "B",
+            "C",
+            "D"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "B",
+            "C",
+            "D"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "B",
+            "C",
+            "D"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "E",
+            "F"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 1
+        },
+        {
+          "levels": [
+            "E",
+            "F"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "E",
+            "F"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2
+        },
+        {
+          "levels": [
+            "E",
+            "F"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1
+        },
+        {
+          "levels": [
+            "E",
+            "F"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1
+        },
+        {
+          "levels": [
+            "E",
+            "F"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1
+        },
+        {
+          "levels": [
+            "G",
+            "H"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "days": 21
+        },
+        {
+          "levels": [
+            "G",
+            "H"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 1
+        },
+        {
+          "levels": [
+            "G",
+            "H"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "G",
+            "H"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 21
+        },
+        {
+          "levels": [
+            "G",
+            "H"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "days": 21
+        },
+        {
+          "levels": [
+            "G",
+            "H"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "days": 22
+        },
+        {
+          "levels": [
+            "I"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "days": 14
+        },
+        {
+          "levels": [
+            "I"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "days": 21
+        },
+        {
+          "levels": [
+            "I"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 1
+        },
+        {
+          "levels": [
+            "I"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 14
+        },
+        {
+          "levels": [
+            "I"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "days": 14
+        },
+        {
+          "levels": [
+            "I"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "days": 15
+        }
+      ],
+      "starts": "first_or_sixteenth",
+      "provenance": {
+        "status": "verified",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-13T15:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-13T15:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-13-ai-gomma-plastica-federazione-gomma-plastica-notice",
+          "effective_from": "2025-01-01"
+        },
+        "location": {
+          "source_document": {
+            "document_id": "cnel-b371-138012-stesura-2020",
+            "title": "CCNL gomma, cavi elettrici e materie plastiche (industria), stesura del 12 aprile 2021, CNEL B371 deposito 138012",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4",
+            "published_on": "2021-04-12"
+          },
+          "page": "86",
+          "section": "Art. 56 (preavviso), stesura of 12 April 2021",
+          "quote": "In caso di licenziamento, i termini di preavviso, con decorrenza dalla metà o dalla fine di ciascun mese, sono i seguenti: [...] fino a 5 anni compiuti 2 mesi 1 mese e 1/2 1 mese 3 settimane 2 settimane [...] oltre 5 anni e fino a 10 anni compiuti 3 mesi 2 mesi 1 mese e 1/2 1 mese 3 settimane [...] oltre 10 anni 4 mesi 3 mesi 2 mesi 1 mese e 1/2 1 mese. In caso di dimissioni, i termini di cui sopra sono ridotti alla metà, con un minimo di due mesi per il livello Q e A, di 1,5 mesi per i livelli B, C e D, di un mese per i livelli E e F, di tre settimane per i livelli G e H e di due settimane per il livello I."
+        },
+        "transformation": "Art. 56 c. 6 for a dismissal by level group (Q-A, B-C-D, E-F, G-H, I) and service up to 5, 10 years and beyond, from the middle or end of the month (the next 1st or 16th, as for the same words elsewhere). A resignation takes half, with the minimum of the first band for each group: half of 1 month and a half for G-H beyond ten years is 22.5 days, rounded down to 22 (above the 21-day minimum; worker-favourable reading). Weeks are 7 calendar days. The renewals of 2023 and of 10 December 2025 (1 January 2026 to 31 December 2028) do not replace art. 56. The indemnity enters the TFR only when the employer releases the worker, on the elements of art. 57: not expressible, left unset."
       }
     }
   }
