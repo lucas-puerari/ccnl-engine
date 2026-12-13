@@ -85,22 +85,21 @@ def employer_split(
             first run the leave touches refuses it.
     """
     days = event.days_within(*span)
-    statutory = max(statutory_days(event.multiple_birth) - event.days_taken_before, 0)
-    added = 0 if rules is None else rules.employer_days
+    law = statutory_days(event.multiple_birth)
+    before = event.days_taken_before
+    statutory = max(law - before, 0)
     inps = event.days[:statutory]
-    own = tuple(
-        d
-        for d in event.days[statutory : statutory + added]
-        if rules is not None and d >= rules.effective_from
-    )
+    added = 0 if rules is None else rules.employer_days
+    # The CCNL's days follow the law's, both counted after the days before.
+    slot = event.days[statutory : max(law + added - before, 0)]
+    own = () if rules is None else tuple(d for d in slot if d >= rules.effective_from)
     # Every day of the leave, not only the run's: the first run refuses it.
     untitled = [d for d in event.days if d not in inps and d not in own]
     if untitled:
         msg = (
             f"PaternityLeaveEvent: {len(untitled)} day(s) from {untitled[0]} are past "
-            f"the {statutory_days(event.multiple_birth)} days INPS pays and the "
-            f"{added} the CCNL adds in force, counting {event.days_taken_before} "
-            "taken before: no one pays them"
+            f"the {law} days INPS pays and the {added} the CCNL adds in force, "
+            f"counting {before} taken before: no one pays them"
         )
         raise InvalidInputError(
             msg, field="PaternityLeaveEvent.days", feature="paternity_leave"

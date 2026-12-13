@@ -130,3 +130,37 @@ def test_the_first_month_refuses_a_day_of_a_later_one() -> None:
     event = PaternityLeaveEvent((*_DAYS[:10], date(2026, 4, 1)))
     with pytest.raises(InvalidInputError, match="1 day"):
         employer_split(event, None, _MONTH)
+
+
+def test_the_refusal_names_the_days_and_the_field() -> None:
+    """The message says how many days, from when, and what pays the others."""
+    with pytest.raises(InvalidInputError) as raised:
+        employer_split(PaternityLeaveEvent(_DAYS, days_taken_before=1), None, _MONTH)
+
+    assert str(raised.value) == (
+        "PaternityLeaveEvent: 3 day(s) from 2026-03-13 are past the 10 days INPS "
+        "pays and the 0 the CCNL adds in force, counting 1 taken before: no one "
+        "pays them"
+    )
+    assert (raised.value.field, raised.value.feature) == (
+        "PaternityLeaveEvent.days",
+        "paternity_leave",
+    )
+
+
+def test_ten_days_taken_before_leave_only_the_ccnl_days() -> None:
+    """The statutory ten used up: the next days are the CCNL's, or no one's."""
+    event = PaternityLeaveEvent(_DAYS[:2], days_taken_before=10)
+
+    assert employer_split(event, _rules(2, date(2025, 3, 1)), _MONTH) == ((), _DAYS[:2])
+    with pytest.raises(InvalidInputError, match="2 day"):
+        employer_split(event, None, _MONTH)
+    over = PaternityLeaveEvent(_DAYS[:1], days_taken_before=11)
+    assert employer_split(over, _rules(2, date(2025, 3, 1)), _MONTH) == ((), _DAYS[:1])
+    # Eleven before: one CCNL day left, a second day is past both.
+    with pytest.raises(InvalidInputError, match="1 day"):
+        employer_split(
+            PaternityLeaveEvent(_DAYS[:2], days_taken_before=11),
+            _rules(2, date(2025, 3, 1)),
+            _MONTH,
+        )
