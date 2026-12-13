@@ -74,7 +74,10 @@ def period_of(
             holidays is not None and holidays.is_holiday(day)
         ):
             counted += 1
-    return suspended(NoticePeriod(first, day, band), absences)
+    return suspended(
+        NoticePeriod(first, day, band, week_days=weekdays, holidays=holidays),
+        absences,
+    )
 
 
 def band_months(band: NoticeBand, week_days: int | None) -> Decimal:

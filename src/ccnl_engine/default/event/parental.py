@@ -36,6 +36,10 @@ PARENTAL_DEFAULTS: Mapping[str, FieldDefault] = {
     "PaternityLeaveEvent.multiple_birth": absence_is_fact(
         "a single birth: INPS pays ten days (art. 27-bis D.Lgs. 151/2001)"
     ),
+    "PaternityLeaveEvent.days_taken_before": absence_is_fact(
+        "the event holds the whole leave: its days are the first of the birth, "
+        "INPS paying the first ten (twenty for a multiple birth)"
+    ),
     "ParentalLeaveEvent.entered_family_on": absence_is_fact(_ENTRY),
     "HourlyParentalLeaveEvent.entered_family_on": absence_is_fact(_ENTRY),
     "ParentalLeaveEvent.individual_income": requires_fact(
