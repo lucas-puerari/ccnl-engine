@@ -366,7 +366,12 @@ print(revaluation.reason_code)  # price_index_not_published until January 2027
 
 A `TerminationTFREvent(event_date)` on the run that ends the employment
 asks the engine for the TFR it pays and its separate tax (artt. 17 c. 1
-lett. a and 19 c. 1 TUIR, text in force until 31 December 2026):
+lett. a and 19 c. 1 TUIR, text in force until 31 December 2026). A run
+states it once, dated on `EmploymentPeriod.ended_on` even when it is paid
+later; a second copy, a date other than the end or an open employment are
+refused, so the same TFR is never paid twice. Overtime, absences and the
+other events of a day of work dated outside the employment are refused
+too:
 
 - **TFR due** = `tfr_fund` of the year before + the quotas the runs of the
   termination year accrued with the employer (counted per competence year

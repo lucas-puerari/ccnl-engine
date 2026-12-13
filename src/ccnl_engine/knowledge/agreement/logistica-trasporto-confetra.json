@@ -3041,7 +3041,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "87222994cac80f4948333fe373232e25768e310b0d51b43a683a41fd8968b0e3",
+    "source_hash": "0482db084e5479ac405a543573401b2509f03a49806eb93adc25d5cdfc86a099",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3336,7 +3336,7 @@
         },
         {
           "code": "OT_SUPPLEMENTARE",
-          "description": "Lavoro supplementare del part-time, maggiorazione del 18% (40% oltre il limite annuo, non modellato)",
+          "description": "Lavoro supplementare del part-time, maggiorazione del 18% (40% oltre il 30% annuo concordato: supplementary_excess)",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -3596,6 +3596,90 @@
               "review_id": "2026-11-28-ai-logistica-close"
             }
           }
+        },
+        {
+          "code": "DOMENICALE",
+          "description": "Lavoro domenicale diurno con riposo compensativo (art. 12 c. 4)",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "38",
+              "section": "Art. 12 cc. 3-4",
+              "quote": "– lavoro domenicale con riposo compensativo (escluso il personale viaggiante) a) diurno: maggiorazione 20% b) notturno: maggiorazione 50%"
+            },
+            "transformation": "Sunday work within the ordinary hours of a worker who rests on another day of the week (art. 12 c. 3): the premium on the hourly base, the hours already in the monthly pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-13T16:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-13T16:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-13-gpt-logistica-trasporto-confetra-recheck"
+            }
+          }
+        },
+        {
+          "code": "DOMENICALE_NOTTURNO",
+          "description": "Lavoro domenicale notturno con riposo compensativo (art. 12 c. 4)",
+          "work": "night_sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "38",
+              "section": "Art. 12 cc. 3-4",
+              "quote": "– lavoro domenicale con riposo compensativo (escluso il personale viaggiante) a) diurno: maggiorazione 20% b) notturno: maggiorazione 50%"
+            },
+            "transformation": "Sunday work within the ordinary hours of a worker who rests on another day of the week (art. 12 c. 3): the premium on the hourly base, the hours already in the monthly pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-13T16:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-13T16:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-13-gpt-logistica-trasporto-confetra-recheck"
+            }
+          }
         }
       ],
       "supplementary_excess": {
@@ -3766,7 +3850,7 @@
           "section": "Parte speciale, Sezione prima, Art. 62 cc. 1, 3, 7 and 8",
           "quote": "Ai lavoratori in missione di servizio ed a quelli chiamati quali testi in causa civile o penale per motivi inerenti al servizio - fatta eccezione per il personale di cui al comma 3 - l'azienda corrisponderà: a) il rimborso delle spese effettive di viaggio [...] Il personale viaggiante di cui agli articoli 11 e 11 bis, in coerenza con la declaratoria del medesimo personale, nonché il personale ad esso affiancato comandato a prestare servizio extra urbano, oltre alla normale retribuzione globale giornaliera, ha diritto ad una indennità di trasferta in relazione al tempo trascorso in territorio extra urbano. [...] A decorrere dal 1.1.2025 le misure dell'indennità di trasferta sono le seguenti: 1 – per i servizi in territorio nazionale EURO dalle 6 alle 12 ore 23,80 dalle 12 alle 18 ore 35,02 dalle 18 alle 24 ore 43,16 2 – per i servizi in territorio estero dalle 6 alle 12 ore 31,94 dalle 12 alle 18 ore 45,05 dalle 18 alle 24 ore 62,49 [...] 7. Le differenze in più rispetto ai valori esenti dall’IRPEF hanno natura retributiva e sono computabili esclusivamente nel T.F.R., sempre che l'indennità sia erogata in modo non occasionale. 8. Il personale che compie servizi extraurbani, anche saltuariamente, non avrà diritto al trattamento di trasferta qualora la durata del servizio non superi nel complesso le sei ore continuative."
         },
-        "transformation": "This ruleset is the non-travelling staff: on a mission (c. 1) it is refunded its costs and paid no allowance; only the staff sent beside the travelling staff on an extra-urban service (c. 3) has the allowance: role affiancato_viaggiante (Employment.roles), the others are paid none. Italy 23.80, 35.02, 43.16 and abroad 31.94, 45.05, 62.49 for more than 6 up to 12, 12 to 18 and 18 to 24 hours away; 6 hours or fewer pay nothing (c. 8: not due when the service 'non superi [...] le sei ore'). C. 7: the part above the IRPEF exemption enters the TFR base (above_exempt). An employer of the Sezione seconda pays art. 79 instead (legacy_section).",
+        "transformation": "This ruleset is the non-travelling staff: on a mission (c. 1) it is refunded its costs and paid no allowance; only the staff sent beside the travelling staff on an extra-urban service (c. 3) has the allowance: role affiancato_viaggiante (Employment.roles), the others are paid none. Italy 23.80, 35.02, 43.16 and abroad 31.94, 45.05, 62.49 for more than 6 up to 12, 12 to 18 and 18 to 24 hours away; 6 hours or fewer pay nothing (c. 8: not due when the service 'non superi [...] le sei ore'). C. 7: the part above the IRPEF exemption enters the TFR base (above_exempt). An employer of the Sezione seconda pays art. 79 instead (legacy_section). Art. 62 c. 7 puts in the TFR base only the allowances paid non-occasionally; whether the travels of the worker are occasional is not stated, so the share above the exemption enters the TFR (worker-favourable reading, general criterion of 2026-12-06).",
         "note": "Not modelled: the hours abroad and in Italy of one day cumulated (c. 5) and the sum of several short services (c. 9): the caller states the hours of the span. The night allowance of art. 16 is for the personale viaggiante only; by art. 62 c. 11 a worker on trasferta has no night maggiorazione of art. 12.",
         "extraction": {
           "method": "ai",
@@ -5124,6 +5208,67 @@
         "checked": [
           "levels[5,4,3S,Q].base_salary 2026-01-01",
           "levels[3S,Q].fixed_allowances 2026-01-01"
+        ]
+      },
+      {
+        "id": "2026-12-13-gpt-logistica-trasporto-confetra-recheck",
+        "date": "2026-12-13",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Independent recheck, by a separate model, of the values the same-process reviews from 24 October 2026 checked.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/136045",
+            "sha256": "0462ec99c68e13a4444203cfafba20142016ba20175c443fae43ccdeeb9feb39"
+          }
+        ],
+        "findings": [
+          "R1 — MISMATCH: ordinary Sunday 20%/50% bands absent; hourly base and present bands match. R2 — MATCH: six-day nontravelling daily pay = monthly / 26. R3 — MATCH for apprentice full level increments; historical pre-2000 exceptions to five-step maximum. R4 — MATCH for eligible legacy reduced-paid sickness; Oct 4 exclusion not independently evidenced. R5 — MATCH monthly targets 100% × 5 and 50% × 1; exact 150/30 calendar days UNVERIFIABLE. R6 — MATCH actual 2025 6J pay/EDR/step and cutoff; MISMATCH literal post-cutoff 6J salary mirrors. R7 — MATCH 2018–2020 cohorts and cutoff; MISMATCH omitted historic nonapprentice 30-month cohort. R8 — UNVERIFIABLE: sixth-month parental-leave eligibility not explicit in art. 64. R9 — MISMATCH stale “40% not modelled” description; 18%/40% and 30% threshold match. R10 — MATCH legacy 100% sickness/injury holiday top-up; Oct 4 exclusion unverified. R11 — MATCH legacy injury holiday top-up; Oct 4 exclusion unverified. R12 — MATCH 1/22 coincident-holiday quota; Oct 4 2026 statutory inclusion UNVERIFIABLE from supplied sources. R13 — MATCH EDR amounts, 13 months, absence exclusion; TFR expressly includes EDR. R14 — MATCH night/travel/apprentice rates; MISMATCH unconditional `above_exempt` TFR on occasional travel.",
+          "Corrected: the Sunday work with compensatory rest of art. 12 c. 4 (20% by day, 50% at night) was missing, now DOMENICALE and DOMENICALE_NOTTURNO; the OT_SUPPLEMENTARE description no longer says the 40% is not modelled; the trasferta TFR share is a worker-favourable reading of art. 62 c. 7. Kept: the 6J salaries after 31 December 2025 mirror level 6 and are never paid (every 6J moves to 6 on 1 January 2026), and the 30-month cohort of the 6J hired by 2017 ends before the window."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements.hourly_base_method",
+          "work_rules.time_supplements.individual_elements",
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.absence_rules.week_days_methods",
+          "parameters.seniority_increments",
+          "work_rules.sickness_rules.holiday",
+          "work_rules.insured_absence.maternity",
+          "levels[6J]",
+          "parameters.seniority_increments.amount_by_level[6J]",
+          "work_rules.insured_absence.maternity.parental_sixth_month",
+          "coverage.notes",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.insured_absence.injury.holiday",
+          "coverage.notes.holiday_during_injury",
+          "work_rules.sunday_holidays",
+          "coverage.notes.coincident_holiday_payment",
+          "levels.fixed_allowances.EDR_2021",
+          "work_rules.travel_allowance",
+          "levels[6J].transition_apprentice_months",
+          "apprenticeship[standard].destination_levels"
+        ],
+        "rechecks": [
+          "2026-11-01-ai-hourly-base",
+          "2026-11-05-ai",
+          "2026-11-06-ai-logistica-trasporto-confetra-apprentice-seniority",
+          "2026-11-08-ai-logistica-confetra-holiday",
+          "2026-11-08-ai-confetra-maternity-second-period",
+          "2026-11-08-ai-level-6j",
+          "2026-11-08-ai-level-6j-cohorts",
+          "2026-11-08-ai-confetra-parental-sixth-month",
+          "2026-11-09-ai-supplementary-boundary",
+          "2026-11-09-ai-legacy-holiday",
+          "2026-11-10-ai-legacy-injury-holiday-check",
+          "2026-11-10-ai-coincident-holiday-staff",
+          "2026-11-15-ai-logistica-trasporto-confetra-edr-2021",
+          "2026-11-28-ai-logistica-close"
         ]
       }
     ],
