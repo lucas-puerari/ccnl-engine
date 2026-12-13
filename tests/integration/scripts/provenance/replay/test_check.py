@@ -201,6 +201,9 @@ def test_only_valid_replayable_records_are_credited(tmp_path: Path) -> None:
             "'current_year_employment_only_on' must be an ISO date",
         ),
         ({"pension_fund": {"fund_code": "cometa"}}, "'pension_fund' is \"none\""),
+        ({"ordinary_hours_worked": "-1"}, "'ordinary_hours_worked' must be"),
+        ({"ordinary_hours_worked": 173}, "'ordinary_hours_worked' must be"),
+        ({"ordinary_hours_worked": "many"}, "'ordinary_hours_worked' must be"),
     ],
 )
 def test_typed_inputs_are_checked(changes: dict[str, object], error: str) -> None:
