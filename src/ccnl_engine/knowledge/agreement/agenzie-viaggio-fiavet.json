@@ -2495,7 +2495,7 @@
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
     "verification_status": "unverified",
-    "source_hash": "666c04410626e2e037457c0115db79ed3baaa7226aef56935bdfea87b2669e8f",
+    "source_hash": "9a21875f5f1265403b9473ff4323037b2f03dae5af1a299a18bc7b8496e17754",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -3141,7 +3141,7 @@
           "section": "Art. 189 (preavviso), art. 190 (indennità sostitutiva)",
           "quote": "I termini di preavviso, tanto per il caso di licenziamento quanto per quello di dimissioni, a decorrere dal primo o dal sedicesimo giorno di ciascun mese, sono i seguenti: a) fino a 5 anni di servizio compiuti: [...] AeB quattro mesi 1 due mesi 2e3 un mese 4e5 20 giorni 6S, 6 e 7 15 giorni b) oltre i 5 anni e fino a 10 anni di servizio compiuti: [...] cinque mesi [...] tre mesi [...] 45 giorni [...] 30 giorni [...] 20 giorni c) oltre i 10 anni di servizio compiuti: [...] sei mesi [...] quattro mesi [...] due mesi [...] 45 giorni [...] 20 giorni"
         },
-        "transformation": "Art. 189 for dismissal and resignation alike, from the next 1st or 16th, by service up to 5 years (60 months), up to 10 (120) and beyond; level groups A and B (QA, QB), 1, 2 and 3, 4 and 5, 6S, 6 and 7. The indemnity is the normal pay of the period (art. 190 c. 1). The renewal of 26 July 2024 (CNEL 194646) does not rewrite art. 189; its art. 174 refers to 'art. 209' for the notice of a resignation in maternity, a cross-reference read as the same notice. Art. 190 c. 4: the notice of a dismissal does not start during sickness or ferie; the model cannot limit the suspension to dismissals, so the caller dates the act after them.",
+        "transformation": "Art. 189 for dismissal and resignation alike, from the next 1st or 16th, by service up to 5 years (60 months), up to 10 (120) and beyond; level groups A and B (QA, QB), 1, 2 and 3, 4 and 5, 6S, 6 and 7. The indemnity is the normal pay of the period (art. 190 c. 1). The renewal of 26 July 2024 (CNEL 194646) does not rewrite art. 189; its art. 174 refers to 'art. 209' for the notice of a resignation in maternity, a cross-reference read as the same notice. Art. 190 c. 4: the notice of a dismissal does not start during sickness or ferie ('Nei casi di licenziamento il preavviso non può avere inizio né durante la malattia né durante le ferie'): it starts after them (start_deferred_on_dismissal), with no interruption once started.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -3152,7 +3152,8 @@
           "review_id": "2026-12-13-ai-fiavet-notice",
           "effective_from": "2019-07-24"
         }
-      }
+      },
+      "start_deferred_on_dismissal": true
     }
   },
   "verification": {

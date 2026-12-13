@@ -9,6 +9,7 @@ from ccnl_engine.compensation.element.indemnity import indemnity_allowances
 from ccnl_engine.employment.apprentice.inputs import Apprentice
 from ccnl_engine.employment.inputs import Permanent
 from ccnl_engine.termination.notice.absences import notice_absences
+from ccnl_engine.termination.notice.deferral.rules import deferral_absences
 
 if TYPE_CHECKING:
     from datetime import date
@@ -48,6 +49,8 @@ class NoticeTerms:
             working days.
         absences: The documented sickness and work injuries that suspend the
             notice, by a CCNL that says so (:mod:`.absences`).
+        deferral: The sickness, work injuries and ferie a dismissal notice
+            may not start in, by a CCNL that says so (:mod:`.deferral.rules`).
         ground: The ground of a dismissal, ``None`` when not stated.
         regime_unknown: Whether the CCNL sets the notice by the employer's
             sub-sector (Servizi ambientali art. 69 c. 4) and the run states
@@ -79,6 +82,7 @@ class NoticeTerms:
     week_days: int | None = None
     holidays: NationalHolidays | None = None
     absences: tuple[tuple[date, date], ...] = ()
+    deferral: tuple[tuple[date, date], ...] = ()
     ground: DismissalGround | None = None
     regime_unknown: bool = False
 
@@ -121,6 +125,7 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
         week_days=request.full_time_week_days,
         holidays=ctx.repo.load_national_holidays(),
         absences=notice_absences(ctx, rules),
+        deferral=deferral_absences(ctx, rules),
         ground=None if period is None else period.dismissal_ground,
         regime_unknown=request.employer.subsector is None
         and work is not None
