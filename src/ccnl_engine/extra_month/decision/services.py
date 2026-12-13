@@ -25,6 +25,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+if TYPE_CHECKING:
+    from decimal import Decimal
+
 from ccnl_engine.compensation.raccordo.services import erc_decisions, erc_rules
 from ccnl_engine.decision.models import (
     CalculationDecision,
@@ -118,6 +121,7 @@ def accrual_decisions(ctx: RunContext) -> tuple[CalculationDecision, ...]:
                 "comparison": accrual.rule.comparison.value,
                 "working_days": str(accrual.rule.working_days).lower(),
                 "rule_origin": _origin(accrual.rule),
+                **_weight_inputs(ctx, accrual),
             },
             source=(
                 None
@@ -127,6 +131,44 @@ def accrual_decisions(ctx: RunContext) -> tuple[CalculationDecision, ...]:
         )
         for accrual in run_accruals(ctx)
     ) + erc_decisions(ctx)
+
+
+def _weight_inputs(
+    ctx: RunContext, accrual: ExtraMonthAccrual
+) -> dict[str, Decimal | str]:
+    """Return what scales the ratei: the run's hours and the state's window.
+
+    Returns:
+        ``scale`` (the factor of hours and leave share the ratei are paid
+        at), ``hours_ratio`` of the run, and the window the run opens with:
+        its last day, the ratei matured, liquidated and weighted, and
+        whether its days are known (``"none"`` without a window).
+    """
+    request = ctx.request
+    hours, full = request.weekly_hours, request.full_time_weekly_hours
+    ratio = "none" if hours is None or full is None else hours.value / full.value
+    window = next(
+        (
+            w
+            for w in request.opening_state.accrual.extra_month_windows
+            if (w.kind, w.payment_year) == (accrual.kind, accrual.window.end.year)
+        ),
+        None,
+    )
+    state: dict[str, Decimal | str] = dict.fromkeys(
+        ("state_through", "state_matured", "state_liquidated", "state_weighted"),
+        "none",
+    )
+    state["state_days_known"] = "none"
+    if window is not None:
+        state = {
+            "state_through": window.through.isoformat(),
+            "state_matured": window.matured,
+            "state_liquidated": window.liquidated,
+            "state_weighted": "none" if window.weighted is None else window.weighted,
+            "state_days_known": str(window.days_known).lower(),
+        }
+    return {"scale": accrual.scale, "hours_ratio": ratio, **state}
 
 
 def accrual_issue(ctx: RunContext) -> CalculationIssue | None:
