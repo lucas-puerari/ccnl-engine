@@ -534,3 +534,56 @@ def test_aia_notice_by_area_from_the_middle_of_the_month(
         "2026-03-16",
         last_day,
     )
+
+
+@pytest.mark.parametrize(
+    ("level", "months", "days", "last_day"),
+    [
+        ("1", 4, 0, "2026-07-15"),
+        ("2", 2, 0, "2026-05-15"),
+        ("4", 0, 45, "2026-04-29"),
+    ],
+)
+def test_fiavet_notice_over_ten_years_from_the_sixteenth(
+    level: str, months: int, days: int, last_day: str
+) -> None:
+    """Agenzie di viaggio, art. 189: "oltre i 10 anni di servizio compiuti".
+
+    Dismissed on 10 March 2026 after 122 months: level 1 four months, 2 and 3
+    two months, 4 and 5 45 days, from the next 16th (PDF pp. 73-74).
+    """
+    result = _run(_notice(_ACT), ccnl="agenzie-viaggio-fiavet", level=level, cause=_D)
+    (due,) = (d for d in result.decisions if d.reason_code == "notice_indemnity_due")
+    assert due.inputs["indemnity_months"] == Decimal(months) + Decimal(days) / 30
+    assert (due.inputs["notice_first_day"], due.inputs["notice_last_day"]) == (
+        "2026-03-16",
+        last_day,
+    )
+
+
+@pytest.mark.parametrize(
+    ("level", "months", "days", "last_day"),
+    [
+        ("B1", 4, 0, "2026-07-10"),
+        ("C1", 2, 0, "2026-05-10"),
+        ("C3", 0, 45, "2026-04-24"),
+    ],
+)
+def test_federturismo_notice_over_ten_years_from_the_day_after(
+    level: str, months: int, days: int, last_day: str
+) -> None:
+    """Industria turistica, art. 138: "oltre i dieci anni di servizio compiuti".
+
+    Dismissed on 10 March 2026 after 122 months: B1 four months, B2 and C1
+    two, C2 and C3 45 days (PDF pp. 103-104); no start day is fixed, so the
+    notice runs from the day after the act.
+    """
+    result = _run(
+        _notice(_ACT), ccnl="industria-turistica-federturismo", level=level, cause=_D
+    )
+    (due,) = (d for d in result.decisions if d.reason_code == "notice_indemnity_due")
+    assert due.inputs["indemnity_months"] == Decimal(months) + Decimal(days) / 30
+    assert (due.inputs["notice_first_day"], due.inputs["notice_last_day"]) == (
+        "2026-03-11",
+        last_day,
+    )

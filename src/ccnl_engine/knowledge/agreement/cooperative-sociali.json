@@ -112,7 +112,7 @@
       },
       {
         "kind": "source",
-        "text": "EVENTS, LEAVE AND SECOND-LEVEL ITEMS (2026-12-07). Art. 54 night work: EUR 12.39 a night beyond four hours up to eight, EUR 6.20 beyond two up to four, nothing up to two (NightShiftEvent with shifts and service 'oltre_4_ore' or 'da_2_a_4_ore'); the night-only custody staff not on shifts take 10% of the gross hourly pay for each hour instead (service 'custodia_notturna'); not due with the Art. 56 shift allowance (ShiftWorkEvent). Art. 55: 15% of the minimi on Sunday and holiday hours (supplement bands). Art. 56: 10% of the quota oraria lorda on every shift hour, on the hourly quota of the whole monthly pay. Art. 57: EUR 77.47 a month by role, EUR 20 a night with 7 hours of standby 00-07 (StandbyEvent kind 'night'). Art. 58: pronta disponibilità EUR 1.55 an hour on turns of 4 to 12 hours (StandbyEvent hours), the calls as overtime of Art. 53. Art. 59: the 1/26 of a holiday on the rest day and the 4 November (sunday_holidays). Art. 60: ferie of 26 days by twelfths (a fraction above 15 days counts whole), paid at 1/26 at the end of the employment, and the 4 days of ex festività (giornate_permesso). Art. 54.2: the 26 hours a year of the night workers (ROL of the role 'lavoratore_notturno'). Art. 71 and Art. 28 M: no integration during the prova (EmploymentPeriod.probation_until), comporto of 12 months in 36 with the life-saving therapy days left out. Art. 28 N.2: the educatore professionale with the specific title on D2 takes the 24-month track (Apprentice.track 'professionalizzante_educatore_titolato_24m'). No national amount, closed by maintainer decision of 2026-12-07 (general criteria): the PTR of Art. 10 is set by the territorial agreement and stated by the caller as a BonusEvent, outside the TFR as the clause wants ('non è utile ai fini del calcolo di alcun istituto di legge o contrattuale'); the salari di primo ingresso of Art. 2 B.4 have no national rate, so the minimum is paid (worker-favourable reading); the territorial gradualità of Art. 77 can only delay a tranche, so the national dates apply (worker-favourable reading; the February 2024 tranche is excluded from any slip); the EUR 10 quota d'iscrizione of Previdenza Cooperativa (Art. 86) is a one-off employer fee to the fund, neither pay nor a contribution on pay, left out (rare case)."
+        "text": "EVENTS, LEAVE AND SECOND-LEVEL ITEMS (2026-12-07). Art. 54 night work: EUR 12.39 a night beyond four hours up to eight, EUR 6.20 beyond two up to four, nothing up to two (NightShiftEvent with shifts and service 'oltre_4_ore' or 'da_2_a_4_ore'); the night-only custody staff not on shifts take 10% of the gross hourly pay for each hour instead (service 'custodia_notturna'); not due with the Art. 56 shift allowance (ShiftWorkEvent). Art. 55: 15% of the minimi on Sunday and holiday hours (supplement bands). Art. 56: 10% of the quota oraria lorda on every shift hour, on the hourly quota of the whole monthly pay, owed only in services on rotating shifts over the 24 hours with at least 5 nights a month for the worker ('comprensivi di almeno 5 notti al mese', p. 93): the caller states ShiftWorkEvent only then. Art. 57: EUR 77.47 a month by role (residential services where the worker is on standby staying in the structure on a schedule, p. 93), EUR 20 a night with 7 hours of standby 00-07 (StandbyEvent kind 'night'). Art. 58: pronta disponibilità EUR 1.55 an hour on turns of 4 to 12 hours (StandbyEvent hours), the calls as overtime of Art. 53. Art. 59: the 1/26 of a holiday on the rest day and the 4 November (sunday_holidays). Art. 60: ferie of 26 days by twelfths (a fraction above 15 days counts whole), paid at 1/26 at the end of the employment, and the 4 days of ex festività (giornate_permesso). Art. 54.2: the 26 hours a year of the night workers (ROL of the role 'lavoratore_notturno'). Art. 71 and Art. 28 M: no integration during the prova (EmploymentPeriod.probation_until), comporto of 12 months in 36 with the life-saving therapy days left out. Art. 28 N.2: the educatore professionale with the specific title on D2 takes the 24-month track (Apprentice.track 'professionalizzante_educatore_titolato_24m'). No national amount, closed by maintainer decision of 2026-12-07 (general criteria): the PTR of Art. 10 is set by the territorial agreement and stated by the caller as a BonusEvent, outside the TFR as the clause wants ('non è utile ai fini del calcolo di alcun istituto di legge o contrattuale'); the salari di primo ingresso of Art. 2 B.4 have no national rate, so the minimum is paid (worker-favourable reading); the territorial gradualità of Art. 77 can only delay a tranche, so the national dates apply (worker-favourable reading; the February 2024 tranche is excluded from any slip); the EUR 10 quota d'iscrizione of Previdenza Cooperativa (Art. 86) is a one-off employer fee to the fund, neither pay nor a contribution on pay, left out (rare case)."
       },
       {
         "kind": "source",
@@ -6961,7 +6961,7 @@
     "effective_until": null,
     "source": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
     "verification_status": "unverified",
-    "source_hash": "5b3dbee1539aa8f8184e7a6efba6645d61ff6f45156a350c5126f52ba4b92d7f",
+    "source_hash": "a7e34a01cabfe8f02f22d76678630301570a17f5726ef39c5c2856d9ccbb8e97",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8607,6 +8607,37 @@
         "independence": "separate_model",
         "checked": [
           "levels[E2Q,F1Q,F2Q].fixed_allowances"
+        ]
+      },
+      {
+        "id": "2026-12-13-gpt-cooperative-sociali-recheck",
+        "date": "2026-12-13",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Independent recheck, by a separate model, of the health fund (Art. 87), every fixed allowance of every level (Artt. 47, 57, 78, 79, 81) and the coverage notes on allowances and events, against the CCNL Cooperative sociali, testo completo 2025.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+          }
+        ],
+        "findings": [
+          "Art. 87 (p. 114): EUR 5 a month from 1 May 2013, EUR 10 from 1 January 2025, employer, permanent staff: match. Apprentices are permanent staff by D.Lgs. 81/2015 art. 41 c. 1 ('contratto di lavoro a tempo indeterminato'); the 10% solidarity contribution on the fund is statutory (D.L. 103/1991 art. 9-bis, L. 166/1991).",
+          "Fixed allowances: rates and roles of R, C, A, the professional indemnities and the ETDR match; the quadro levels lacked the role allowances of their position, corrected in 2026-12-13-gpt-cooperative-sociali-quadri-allowances.",
+          "Coverage notes: the quadro and role notes match; the events note did not state the conditions of the shift allowance (Art. 56, at least 5 nights a month) and of the reperibilità in struttura (Art. 57), now stated."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds",
+          "levels[].fixed_allowances",
+          "coverage.notes",
+          "levels[E2Q,F1Q,F2Q].fixed_allowances"
+        ],
+        "rechecks": [
+          "2026-11-06-ai-coop-sociali-art87",
+          "2026-11-08-ai-coop-sociali-allowances",
+          "2026-11-08-ai-fixed-elements-audit"
         ]
       }
     ],

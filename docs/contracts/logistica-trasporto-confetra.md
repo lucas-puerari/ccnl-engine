@@ -58,7 +58,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-12-06 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-12-13 |
 | **Latest salary tranche** | 2027-06-01 |
 
 ## Review history
@@ -104,6 +104,7 @@ inquadramento, definendo altresì per ciascuno di essi il trattamento retributiv
 minimo contrattuale.
            9.       In deroga a quanto previsto dal |
 | 2026-11-28 | claude-opus-5-5 (ai) | Night and shift supplements (art. 12), the trasferta of the non-travelling staff by section (artt. 62 and 79) and the 6J apprentice (art. 6, art. 57 Table A), read in the cited file by sha256 (pdftotext -layout). | corrected | Added: night bands 25% (night), 15% (night_shift) and 20% for the role guardiano on both (art. 12 c. 4, p. 38); hours_paid_apart false, art. 12 c. 1 'nell'ambito del proprio orario normale'.<br>Added: travel_allowance with the art. 62 c. 3 bands for the role affiancato_viaggiante only, the first band above 6 hours (c. 8), TFR above the exemption (c. 7), and the art. 79 diaria of the Sezione seconda as legacy_section (50% of the daily retribuzione di fatto over 26, past 12 hours, without EDR_2021).<br>Corrected: the 6J apprentice was refused; art. 6 promotes it to level 6 after 24 months of apprenticeship (transition_apprentice_months) and Table A pays 6J 75% and 85% (standard track now covers 6J); the level_6j_apprenticeship limitation is resolved.<br>Corrected: the APPRENTICESHIP note cited art. 106; Table A belongs to art. 57 (p. 75). |
+| 2026-12-13 | claude-opus-5-5 (ai) | The conglobated minimi and fixed allowances of the impiegati non viaggianti, January 2026, against the labour cost table of the Ministry of Labour (DD 135 of 19 December 2025). | confirmed | PDF p. 9, January 2026: (Retribuzione base + EPA) / 12 equals the bundle's base_salary at levels 5 (1,761.64), 4 (1,850.23), 3S (2,000.37) and Q (2,574.98); EDR / 12 and the Q indennità di funzione / 12 equal its fixed allowances. Levels 3S and Q are verified reference cases. |
 
 ## Salary table
 
