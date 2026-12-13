@@ -90,7 +90,7 @@
       },
       {
         "kind": "info",
-        "text": "ADDITIONAL MONTHS: 13, tredicesima paid on Christmas Eve (art. 21). Lubrificanti e GPL also require a quattordicesima: the engine currently pays only 13 for this sector (open limitation other_sector_tables)."
+        "text": "ADDITIONAL MONTHS: 13, tredicesima paid on Christmas Eve (art. 21); the Lubrificanti e GPL sector 14, with a quattordicesima at the end of June (Capitolo XIV art. 21, subsector lubrificanti)."
       },
       {
         "kind": "info",
@@ -263,7 +263,7 @@
       },
       {
         "kind": "simplification",
-        "text": "LUBRIFICANTI/GPL FOURTEENTH MONTH (2006 text, art. 52): 'alla fine del mese di giugno una quattordicesima mensilità', accrued from 1 July to 30 June. Only the 13th month is presently implemented for the bundle. A fourteenth-month run for this subsector is blocked until sector-specific additional months can be modelled.",
+        "text": "LUBRIFICANTI/GPL FOURTEENTH MONTH (Capitolo XIV, art. 21 of the 2006 text): 'alla fine del mese di giugno una quattordicesima mensilità', accrued from 1 July to 30 June: modelled as fourteen monthly payments for the sub-sector lubrificanti (work_rules.subsector_rules.lubrificanti.additional_months).",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -278,7 +278,7 @@
             ]
           },
           "remediation": "Implement the fourteenth month for Lubrificanti/GPL only, then verify its source and payment date.",
-          "status": "open"
+          "status": "resolved"
         }
       },
       {
@@ -12911,7 +12911,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "6b6156dbd4664272310eee8a308ab5241c2e924ad485bd7ad1839f951baf9e3a",
+    "source_hash": "bcf0e91075310fb49f8bf9b724d55b691f08654e2b74ba7c511fbb10d848745c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -14900,6 +14900,43 @@
             ]
           }
         }
+      },
+      "lubrificanti": {
+        "additional_months": {
+          "periods": [
+            {
+              "valid_from": "2006-05-10",
+              "valid_until": null,
+              "value": "14",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-579-ccnl-chimica-2006",
+                    "title": "CCNL industria chimica, chimico-farmaceutica, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo definitivo 10 maggio 2006 (CNEL n. 579, file Word)",
+                    "kind": "cnel",
+                    "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/579",
+                    "published_on": "2006-05-10",
+                    "sha256": "a9926705b06590a6d8fbe2e6ab683c75d56dfd9e898e7b0f71fb377d7edef3d6"
+                  },
+                  "section": "Capitolo XIV, Settori Lubrificanti e GPL, Art. 21 - Mensilità aggiuntive (ex art. 19 CCNL petrolio, lubrificanti e GPL)",
+                  "quote": "Le aziende corrisponderanno a tutti i lavoratori in occasione del Santo Natale una tredicesima mensilità ed alla fine del mese di giugno una quattordicesima mensilità [...] la quattordicesima mensilità si intenderà riferita al periodo dal 1° luglio al 30 giugno."
+                },
+                "transformation": "Two additional months for the Lubrificanti e GPL sector: the tredicesima at Christmas and the quattordicesima at the end of June, accrued from 1 July to 30 June, a fraction of month of 15 days or more counted as a twelfth (the engine's default schedule of the quattordicesima).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-10-13T07:29:08Z",
+                  "effective_from": "2006-05-10",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-13T23:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-13-ai-chimica-farmaceutica-federchimica-lubrificanti-fourteenth"
+                }
+              }
+            }
+          ]
+        }
       }
     }
   },
@@ -15454,6 +15491,27 @@
           "2026-12-07-ai-chimica-farmaceutica-federchimica-closure",
           "2026-12-10-ai-chimica-farmaceutica-federchimica-stale-notes",
           "2026-12-11-federchimica-comparti"
+        ]
+      },
+      {
+        "id": "2026-12-13-ai-chimica-farmaceutica-federchimica-lubrificanti-fourteenth",
+        "date": "2026-12-13",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The quattordicesima of the Lubrificanti e GPL sector (Capitolo XIV, art. 21 of the CNEL 579 text).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.subsector_rules.lubrificanti.additional_months"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/579",
+            "sha256": "a9926705b06590a6d8fbe2e6ab683c75d56dfd9e898e7b0f71fb377d7edef3d6"
+          }
+        ],
+        "findings": [
+          "Capitolo XIV art. 21 grants a quattordicesima at the end of June for the period 1 July to 30 June; the sub-sector lubrificanti now pays fourteen months, the limitation lubrificanti_fourteenth_month resolved."
         ]
       },
       {

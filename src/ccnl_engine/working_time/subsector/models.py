@@ -53,6 +53,9 @@ class SubsectorRules(BaseModel):
         notice: The notice of the employers of the sub-sector, in place of
             the CCNL's (Servizi ambientali art. 69 c. 4: the companies that
             applied the CCNL of 10 July 2016 keep its notice).
+        additional_months: The monthly payments of the sub-sector, in place
+            of the CCNL's (Chimica, Lubrificanti e GPL art. 52: a
+            quattordicesima at the end of June).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -73,3 +76,4 @@ class SubsectorRules(BaseModel):
         default_factory=dict
     )
     notice: NoticeRules | None = None
+    additional_months: TimeSeries | None = None

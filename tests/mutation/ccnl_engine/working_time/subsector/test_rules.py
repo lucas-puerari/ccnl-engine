@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.compensation.category_months.rules import subsector_months
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.working_time.subsector.rules import subsectors_of, with_subsector
 
@@ -131,3 +134,23 @@ def test_without_a_main_sector_the_first_subsector_prices_the_run() -> None:
     )
     assert unknown
     assert ccnl.work_rules is not None
+
+
+@pytest.mark.parametrize(
+    ("subsector", "months"), [("lubrificanti", "14"), ("abrasivi", "13"), (None, "13")]
+)
+def test_a_sub_sector_pays_its_own_monthly_payments(
+    subsector: str | None, months: str
+) -> None:
+    """Chimica Capitolo XIV art. 21: the Lubrificanti e GPL pay fourteen months."""
+    ccnl = load_ccnl("chimica-farmaceutica-federchimica")
+    level = "D" if subsector == "lubrificanti" else "D1"
+    found, _ = with_subsector(
+        ccnl, subsector, WorkerCategory.IMPIEGATO, level_code=level
+    )
+    as_of = date(2026, 3, 1)
+
+    assert found.parameters.additional_months.value_at(as_of) == Decimal(months)
+    assert subsector_months(ccnl, subsector).parameters.additional_months.value_at(
+        as_of
+    ) == Decimal(months)

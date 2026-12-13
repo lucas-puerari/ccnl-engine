@@ -22,6 +22,7 @@ from ccnl_engine.balance.obligation.models import EmploymentObligations
 from ccnl_engine.calendar.payment.models import PaymentId
 from ccnl_engine.calendar.services import effective_calendar
 from ccnl_engine.catalog.services import resolve_ccnl
+from ccnl_engine.compensation.category_months.rules import subsector_months
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.extra_month.leave_share import maternity_share
 from ccnl_engine.extra_month.qualification.services import worker_accrual_rule
@@ -111,18 +112,18 @@ class PreparedYear:
 def prepare_year(plan: CompetenceYearPlan, repo: KnowledgeRepository) -> PreparedYear:
     """Resolve the runs of ``plan`` and the payment of each.
 
-    A rejected calendar override, an employment with no day in the year
-    or a payment date of a run the year does not compute raises
-    :class:`~ccnl_engine.errors.InvalidInputError`.  A run
-    whose competence date has no base salary of the level is set aside in
-    :attr:`PreparedYear.uncovered`; when every run is,
-    :class:`~ccnl_engine.errors.MissingRuleError` of the
-    first run is raised.
+    A rejected calendar override, an employment with no day in the year or
+    a payment date of a run the year does not compute raises
+    ``InvalidInputError``; a run whose competence date has no base salary is
+    set aside in :attr:`PreparedYear.uncovered`, and when every run is, the
+    ``MissingRuleError`` of the first is raised.
 
     Returns:
         The prepared year.
     """
-    ccnl = resolve_ccnl(repo, plan.employment.ccnl_id)
+    ccnl = subsector_months(
+        resolve_ccnl(repo, plan.employment.ccnl_id), plan.employer.subsector
+    )
     calendar = effective_calendar(ccnl, plan.year, plan.calendar_override)
     year_plan = plan_year(
         plan,
