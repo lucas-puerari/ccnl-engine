@@ -193,6 +193,15 @@ taken_over = engine.import_opening_balances(OpeningBalances(
 ))
 ```
 
+The whole takeover runs in `docs/examples/takeover/example.py`: the
+imported state is stored as JSON and read back unchanged, and the year
+resumed on it pays April onwards, the quattordicesima with four ratei (the
+imported one and April to June).
+
+```python
+--8<-- "docs/examples/takeover/example.py"
+```
+
 ```python
 from decimal import Decimal
 

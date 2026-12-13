@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING, Literal
 from ccnl_engine.amount.policies import ENGINE_CONTEXT
 from ccnl_engine.balance.opening.services import opening_state
 from ccnl_engine.catalog import services as _catalog
+from ccnl_engine.default.facade import FactFacade
 from ccnl_engine.period.input.services import (
     competence_plan,
     next_tax_year,
@@ -47,7 +48,7 @@ __all__ = ["PayrollEngine"]
 type Mode = Literal["simulation", "operational"]
 
 
-class PayrollEngine(PlanFacade):
+class PayrollEngine(FactFacade, PlanFacade):
     """Unified entry point for Italian CCNL payroll computation.
 
     Pass explicit ``repository`` and ``policies`` arguments to inject custom

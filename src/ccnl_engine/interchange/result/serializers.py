@@ -42,7 +42,13 @@ _ASSESSMENT = (
     "is_employer_cost_complete",
     "blockers",
 )
-_YEAR = ("annual_gross", "annual_net", "annual_employer_cost", *_ASSESSMENT)
+_YEAR = (
+    "annual_gross",
+    "annual_net",
+    "annual_employer_cost",
+    "coverage",
+    *_ASSESSMENT,
+)
 
 #: Properties written under ``derived``, by result type.
 _DERIVED: Mapping[type, tuple[str, ...]] = MappingProxyType({
@@ -81,8 +87,9 @@ def result_to_json(
     ``blockers`` and the totals: ``paid_gross``, ``notices`` (the issues
     that do not block), ``payslip_lines``, ``progressives`` and
     ``remittance_summary`` for a period,
-    ``annual_gross``, ``annual_net`` and ``annual_employer_cost`` for a
-    year.  It is output only: a stored result is read as JSON, and the
+    ``annual_gross``, ``annual_net``, ``annual_employer_cost``,
+    ``coverage`` (the payments assessed, closed before and left out) for
+    a year.  It is output only: a stored result is read as JSON, and the
     engine recomputes a result from its stored request.  The totals are
     derived in the engine's decimal context, whatever the caller's.
 
