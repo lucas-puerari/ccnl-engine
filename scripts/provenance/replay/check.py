@@ -74,6 +74,7 @@ INPUT_KEYS: Final = frozenset({
     "terminated_on",
     "weekly_hours",
     "full_time_weekly_hours",
+    "ordinary_hours_worked",
     "regione",
     "comune_belfiore",
     "prior_year_employment_income",
@@ -165,6 +166,10 @@ def _typed_inputs_errors(inputs: Mapping[str, object]) -> Iterator[str]:
             "'inail_rate' must be a non-negative decimal per mille "
             "string or 'not_applicable'"
         )
+    if "ordinary_hours_worked" in inputs and not _non_negative_decimal(
+        inputs["ordinary_hours_worked"]
+    ):
+        yield "'ordinary_hours_worked' must be a non-negative decimal string"
     yield from _events_errors(inputs.get("events", []))
     fund = inputs.get("pension_fund", "none")
     if fund != "none" and not (
@@ -181,12 +186,19 @@ def _valid_inail_rate(rate: object) -> bool:
     Returns:
         Whether the position states a valid rate or exemption.
     """
-    if rate == "not_applicable":
-        return True
-    if not isinstance(rate, str):
+    return rate == "not_applicable" or _non_negative_decimal(rate)
+
+
+def _non_negative_decimal(value: object) -> bool:
+    """Check a decimal string that is finite and not below zero.
+
+    Returns:
+        Whether ``value`` is such a string.
+    """
+    if not isinstance(value, str):
         return False
     try:
-        number = Decimal(rate)
+        number = Decimal(value)
     except InvalidOperation:
         return False
     return number.is_finite() and number >= 0
