@@ -35,8 +35,11 @@ def _paid(
     contract = load_ccnl(name)
     assert contract.work_rules is not None
     assert contract.work_rules.insured_absence is not None
-    rules = contract.work_rules.insured_absence.injury
+    insured = contract.work_rules.insured_absence
+    legacy = employer is not None and employer.legacy_section_applicable
+    rules = (insured.legacy_section_injury if legacy else None) or insured.injury
     assert rules is not None
+    rules = rules.for_worker(apprentice=False)
     holidays = covered_target_holidays(
         rules.holiday, load_national_holidays(), first.year, employer
     )
@@ -226,9 +229,11 @@ def test_confapi_april_injury_month_excludes_liberation_day() -> None:
 def test_confetra_legacy_injury_holiday_reaches_daily_pay(name: str) -> None:
     """Jan 6, 2026: INAIL 60; the holiday adds to reach daily 100.
 
-    Without eligibility non-travelling pays 60; with it pays 100.
-    Travelling ordinary net integration adds 33.93 (60 + 33.93 = 93.93),
-    then the covered holiday adds only 6.07, reaching 100, not 133.93.
+    Without eligibility non-travelling pays 60; with it pays 100.  The
+    travelling staff of section one take art. 63 A 12, 100% of the gross
+    daily pay in the first three months: 40 on top of INAIL, the holiday
+    adding nothing.  Section two (art. 77) tops up to the net pay, 33.93,
+    and the covered holiday adds only 6.07, reaching 100, not 133.93.
     """
     day = date(2026, 1, 6)
     ineligible = _paid(
@@ -245,7 +250,7 @@ def test_confetra_legacy_injury_holiday_reaches_daily_pay(name: str) -> None:
         date(2026, 1, 2),
         EmployerProfile(headcount=Headcount(50), legacy_section_applicable=True),
     )
-    ordinary = Decimal("33.93") if name.endswith("-viaggiante") else Decimal(0)
+    ordinary = Decimal(40) if name.endswith("-viaggiante") else Decimal(0)
     assert (ineligible.indemnity, ineligible.integration) == (Decimal(60), ordinary)
     assert (eligible.indemnity, eligible.integration) == (Decimal(60), Decimal(40))
 

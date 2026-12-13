@@ -100,18 +100,39 @@ class InsuredTerms:
     contract_hours: Decimal | None = None
 
 
+def _of_section(
+    rules: InsuredAbsenceRules | None, employer: EmployerProfile
+) -> InsuredAbsenceRules | None:
+    """Return ``rules`` with the injury rules of the employer's section.
+
+    Returns:
+        ``rules`` with ``legacy_section_injury`` in place of ``injury`` for an
+        employer of the legacy section, when the CCNL sets them apart.
+    """
+    if (
+        rules is None
+        or rules.legacy_section_injury is None
+        or not employer.legacy_section_applicable
+    ):
+        return rules
+    return rules.model_copy(update={"injury": rules.legacy_section_injury})
+
+
 def insured_terms(ctx: RunContext) -> InsuredTerms:
     """Return the terms of the run for the absences an insurer pays.
 
     Returns:
         The terms; without a CCNL daily quota their pay is ``None`` and an
-        absence posts nothing.
+        absence posts nothing.  An employer of the legacy section takes the
+        injury rules of its section, when the CCNL sets them apart.
     """
     sick = sickness_terms(ctx)
     ccnl = ctx.contract.ccnl
     competence = ctx.contract.tctx.competence
     work = ccnl.work_rules
-    rules = None if work is None else work.insured_absence
+    rules = _of_section(
+        None if work is None else work.insured_absence, ctx.request.employer
+    )
     pay = None
     if sick.quota is not None and sick.chain is not None:
         months = ccnl.parameters.additional_months.value_at(competence)

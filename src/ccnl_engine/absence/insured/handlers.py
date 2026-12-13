@@ -18,7 +18,10 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.base.rules import leave_base
 from ccnl_engine.absence.insured.injury_hourly import with_hourly_injury
-from ccnl_engine.absence.insured.injury_integration import worker_rules
+from ccnl_engine.absence.insured.injury_integration import (
+    section_issues,
+    worker_rules,
+)
 from ccnl_engine.absence.insured.injury_pay import injury_pay
 from ccnl_engine.absence.insured.inputs import (
     MaternityLeaveEvent,
@@ -44,7 +47,6 @@ from ccnl_engine.event.handlers import (
 from ccnl_engine.pay_item.services import _ZERO
 from ccnl_engine.sickness.holiday.rules import (
     covered_target_holidays,
-    legacy_section_issue,
 )
 
 if TYPE_CHECKING:
@@ -286,15 +288,7 @@ def _handle_work_injury(event: WorkInjuryEvent, ctx: _EventHandlerCtx) -> EventE
         )
     ]
     effect.issues = [] if rules is not None else [_not_modelled(INJURY)]
-    missing = legacy_section_issue(
-        None if rules is None else rules.holiday,
-        load_national_holidays(),
-        *span,
-        terms.employer,
-        INJURY,
-    )
-    if missing is not None:
-        effect.issues.append(missing)
+    effect.issues.extend(section_issues(rules, terms, span))
     days = span_days(span[0], span[1], event.injury_on, 0)
     post_absence(effect, terms.absence, "injury", days, None, ctx)
     return effect
