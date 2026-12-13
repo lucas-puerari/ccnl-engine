@@ -233,9 +233,8 @@
         "text": "HARDSHIP ALLOWANCE (CNEL 105782 art. 24, p. 43): 15% of the daily tabellare for each day of cleaning with bilancino, ponte, scala aerea or romana (HARDSHIP, parameters.daily_presence_allowances). Maintainer decision of 2026-12-07: the day is the tabellare over the art. 19 divisor, 22 on five days a week and 26 on six. The worker states the role lavoro_disagiato and PeriodFacts.presence_days counts the qualifying days of the month (zero if none)."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: the 2021 full article halves the impiegati resignation notice; halving the 2-month-15-day and 1-month-15-day bands does not give a precisely representable integral calendar-day period. The agreement also cites 2025 renewal documents, whose effect on this older article was not confirmed.",
-        "capability": "termination_notice"
+        "kind": "info",
+        "text": "TERMINATION NOTICE (art. 57 of the CCNL of 31 May 2011, CNEL 105782, kept by the ANIP renewal of 8 June 2021): operai 15 days on dismissal, 7 on resignation; impiegati and quadri by level and service (up to 5, up to 10, over 10 years), resignation half of the dismissal term, a half day rounded down (maintainer criterion of 2026-12-06); from the middle or the end of the month. The recipient's right to end the notice early, its counting in the seniority and the job-search leave are not modelled."
       }
     ]
   },
@@ -7779,7 +7778,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
     "verification_status": "unverified",
-    "source_hash": "71de4b88aff986895aeb20834c09d66abd21aec6d63beab4a11be1e7230587e3",
+    "source_hash": "85f111ca74a1bbf9d4620d3b232afdcf4152365c8931842fa99ff2ac9ea76e46",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -8899,6 +8898,414 @@
           "verification_status": "unverified"
         }
       }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "1",
+            "2",
+            "2par115",
+            "3",
+            "4par125",
+            "4",
+            "5",
+            "6"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "days": 15
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "2par115",
+            "3",
+            "4par125",
+            "4",
+            "5",
+            "6"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "days": 7
+        },
+        {
+          "levels": [
+            "7"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 2,
+          "days": 15
+        },
+        {
+          "levels": [
+            "7"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 3,
+          "days": 15
+        },
+        {
+          "levels": [
+            "7"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 4,
+          "days": 15
+        },
+        {
+          "levels": [
+            "7"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 7
+        },
+        {
+          "levels": [
+            "7"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 22
+        },
+        {
+          "levels": [
+            "7"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 2,
+          "days": 7
+        },
+        {
+          "levels": [
+            "Q"
+          ],
+          "categories": [
+            "quadro"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 2,
+          "days": 15
+        },
+        {
+          "levels": [
+            "Q"
+          ],
+          "categories": [
+            "quadro"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 3,
+          "days": 15
+        },
+        {
+          "levels": [
+            "Q"
+          ],
+          "categories": [
+            "quadro"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 4,
+          "days": 15
+        },
+        {
+          "levels": [
+            "Q"
+          ],
+          "categories": [
+            "quadro"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 7
+        },
+        {
+          "levels": [
+            "Q"
+          ],
+          "categories": [
+            "quadro"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 22
+        },
+        {
+          "levels": [
+            "Q"
+          ],
+          "categories": [
+            "quadro"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 2,
+          "days": 7
+        },
+        {
+          "levels": [
+            "6"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "6"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 2
+        },
+        {
+          "levels": [
+            "6"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2,
+          "days": 15
+        },
+        {
+          "levels": [
+            "6"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 22
+        },
+        {
+          "levels": [
+            "6"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1
+        },
+        {
+          "levels": [
+            "6"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1,
+          "days": 7
+        },
+        {
+          "levels": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 1
+        },
+        {
+          "levels": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2
+        },
+        {
+          "levels": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 15
+        },
+        {
+          "levels": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "days": 22
+        },
+        {
+          "levels": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1
+        }
+      ],
+      "starts": "first_or_sixteenth",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-k511-105782",
+            "title": "CCNL imprese esercenti servizi di pulizia e servizi integrati/multiservizi, testo definitivo 31 maggio 2011 (CNEL K511, deposito 105782)",
+            "kind": "cnel",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+            "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7",
+            "published_on": "2011-05-31"
+          },
+          "page": "71",
+          "section": "Articolo 57 - PREAVVISO (full text, CNEL 105782)",
+          "quote": "I termini di preavviso di cui al presente articolo sono ridotti rispettivamente al 50% per gli impiegati e a 7 giorni di calendario per gli operai qualora sia il lavoratore a dare il preavviso. I termini della disdetta decorrono dalla metà e dalla fine di ciascun mese."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-13T23:59:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-13T23:59:00Z",
+          "verification_status": "verified",
+          "effective_from": "2011-05-31",
+          "review_id": "2026-12-13-ai-multiservizi-anip-notice"
+        },
+        "transformation": "2011 Article 57 remains the governing ANIP-signed clause after the ANIP-signed 2021 renewal; 2025 renewal and August integrative agreement do not name ANIP and do not replace Article 57. 5 and 10 years are inclusive (60/120 months). Distinguish operaio and impiegato even at a shared numerical level using categories. 2par115 and 4par125 are respectively operai at levels II and IV. Quadri follow the express VII/Quadri table. Resignation is half the impiegati dismissal term; a month is 30 days when dividing a mixed month/day duration: fractional half-days (7.5 and 22.5) rounded DOWN to the whole day in the worker’s favour under the maintainer’s 2026-12-06 criterion. Thus half of 1 month 15 days is 22 days; half of 2 months 15 days is 1 month 7 days; half of 3 months 15 days is 1 month 22 days; half of 4 months 15 days is 2 months 7 days. Calendar days for operai; no working_days. No explicit TFR-base rule for the notice indemnity. Indemnity defaults to global pay for unserved notice."
+      }
     }
   },
   "verification": {
@@ -9395,6 +9802,27 @@
         "checked": [
           "parameters.daily_presence_allowances",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-13-ai-multiservizi-anip-notice",
+        "date": "2026-12-13",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The termination notice of art. 57, from a proposal by gpt-6-sol on the signed texts of the CNEL archive.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+            "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+          }
+        ],
+        "findings": [
+          "The quote of art. 57 matches the signed text (sha256 recorded); the 2021 renewal refers to art. 57 without replacing it, and the 2025 renewal and the August integrative text are not signed by ANIP."
         ]
       }
     ]
