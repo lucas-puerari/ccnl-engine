@@ -44,6 +44,11 @@ _CATALOG = load_capability_catalog(2026)
 
 #: ``requires_fact`` fields without a case, and why.
 _NOT_EXERCISED: dict[str, str] = {
+    "ImportedRatei.weighted": (
+        "honoured by its default alone (pending): no blocker to compare; a "
+        "takeover is paid in tests/integration/ccnl_engine/extra_month/"
+        "test_takeover.py"
+    ),
     "ImpatriatiRegime.minor_child": (
         "read only for a worker who requested the impatriati regime, which no "
         "registry pair states; tests/mutation/ccnl_engine/regime/impatriati/"

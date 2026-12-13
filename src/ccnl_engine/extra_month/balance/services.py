@@ -1,12 +1,9 @@
 """The extra-month windows a run leaves in the state.
 
-A regular or termination run records, for each extra month of the CCNL
-calendar, the window its month falls in: the ratei matured by the end of the
-month, counted by the CCNL month rule as the payslip prints them, and the
-days of the window that accrue nothing, those of the earlier runs (from the
-state) and those of the run.  An extra-month run pays its window, which
-leaves the state; so do the windows an employment ending in the month
-liquidates.
+A regular or termination run records, per extra month, the window its
+month falls in: the ratei matured by the month end (the CCNL month rule)
+and the days that accrue nothing, of the state and of the run.  A window
+leaves the state when an extra-month run or a termination pays it.
 """
 
 from __future__ import annotations
@@ -72,11 +69,8 @@ def run_windows(ctx: RunContext) -> tuple[ExtraMonthWindow, ...] | None:
         return None
     month_end = date(run.year, run.month, calendar.monthrange(run.year, run.month)[1])
     period = request.employment_period
-    if (
-        period is not None
-        and period.ended_on is not None
-        and period.ended_on <= month_end
-    ):
+    ended_on = None if period is None else period.ended_on
+    if ended_on is not None and ended_on <= month_end:
         return ()
     paid = {(r.kind.value, r.year) for r in accrual.competence_runs if r.kind in _EXTRA}
     previous = {(w.kind, w.payment_year): w for w in windows}
@@ -167,6 +161,7 @@ def month_window(
     if imported is not None:
         matured += imported.matured
     leave = _leave_factor(ctx, (schedule, payment_year), month_end, non_accruing)
+    opening = _first_ratio(ctx, (schedule, payment_year), month_end)
     return ExtraMonthWindow(
         kind=extra.kind,
         payment_year=payment_year,
@@ -175,7 +170,7 @@ def month_window(
         liquidated=Decimal(0) if before is None else before.liquidated,
         non_accruing_days=tuple(sorted(non_accruing)),
         unknown_days=tuple(sorted(unknown)),
-        weighted=_weighted(before, matured, ctx, leave),
+        weighted=_weighted(before, matured, ctx, (leave, opening)),
         days_known=imported is None,
     )
 
@@ -188,19 +183,16 @@ def _leave_factor(
 ) -> Decimal:
     """Return the share of its rateo the month of the run is paid at.
 
-    A CCNL that pays only a share of the rateo of a month the compulsory
-    maternity leave alone makes accrue (ANASTE: 20%) records that share
-    in the weight, as the plan weighs it month by month.
-
     Returns:
-        The share of the month's rateo, ``1`` without such a leave.
+        The share a CCNL pays of a month the compulsory maternity leave
+        alone makes accrue (ANASTE: 20%), as the plan weighs it month by
+        month; ``1`` without such a leave.
     """
     request = ctx.request
     leave = leave_share(maternity_share(ctx.contract.ccnl), request.events)
     first = date(month_end.year, month_end.month, 1)
     period = request.employment_period
-    if period is not None:
-        first = max(first, period.started_on)
+    first = first if period is None else max(first, period.started_on)
     if leave is None or first > month_end:
         return Decimal(1)
     extra, payment_year = schedule
@@ -215,24 +207,64 @@ def _leave_factor(
     return with_leave_share(month, non_accruing, leave, request.work_pattern).scale
 
 
+def _first_ratio(
+    ctx: RunContext, schedule: tuple[ExtraMonthSchedule, int], end: date
+) -> Decimal | None:
+    """Return the ratio the ratei of a window opened by the run weigh at.
+
+    Returns:
+        The average ratio of the window's months up to the run, by their
+        ratei, from the plan's hours (also of months it does not compute);
+        ``None`` without the plan's hours or a rateo.
+    """
+    request = ctx.request
+    plan = request.plan_accrual_days
+    period = request.employment_period
+    if plan is None or not plan.hours or period is None:
+        return None
+    extra, payment_year = schedule
+    window = extra.accrual_window(payment_year, period.started_on)
+    rule = month_accrual_rule(ctx.contract.ccnl, ctx.worker_category)
+    if period.ended_on is not None:
+        end = min(end, period.ended_on)
+    weighted = total = Decimal(0)
+    first = window.start
+    while first <= end:
+        last = min(
+            end, first.replace(day=calendar.monthrange(first.year, first.month)[1])
+        )
+        month = ExtraMonthAccrual.of(
+            extra,
+            payment_year,
+            EmploymentPeriod(first, last),
+            non_accruing_days=plan.non_accruing,
+            rule=rule,
+            unknown_days=plan.unknown,
+            pattern=request.work_pattern,
+        ).accrued
+        weighted += month * stretch_ratio(plan.hours, first, last)
+        total += month
+        first = last + timedelta(days=1)
+    return weighted / total if total else None
+
+
 def _weighted(
     before: ExtraMonthWindow | None,
     matured: Decimal,
     ctx: RunContext,
-    leave: Decimal,
+    factors: tuple[Decimal, Decimal | None],
 ) -> Decimal | None:
     """Return the hours-weighted ratei after the run.
 
     Returns:
-        The weight recorded before plus the ratei the run matures at its
-        part-time ratio, the one of each stretch of a month paid by
-        stretches over its days, and at the share a compulsory leave is
-        paid at (``leave``); the ratei at that ratio for a new window;
-        ``None`` when the window before has no weight recorded.
+        The weight before plus the ratei the run matures at its ratio (by
+        stretch for a split month) times the leave share; for a new window
+        at the plan's ratio, else the run's; ``None`` without a weight.
     """
+    leave, first = factors
     ratio = _month_ratio(ctx) * leave
     if before is None:
-        return matured * ratio
+        return matured * (ratio if first is None else first * leave)
     if before.weighted is None:
         return None
     return min(
@@ -260,9 +292,7 @@ def _month_ratio(ctx: RunContext) -> Decimal:
         (s.starts_on, ratio(s.weekly_hours)) for s in request.month_segments
     )
     first = stretches[0][0]
-    last = date(
-        first.year, first.month, calendar.monthrange(first.year, first.month)[1]
-    )
+    last = first.replace(day=calendar.monthrange(first.year, first.month)[1])
     period = request.employment_period
     span = None if period is None else period.span_in_month(first.year, first.month)
     if span is not None:

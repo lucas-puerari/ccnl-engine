@@ -165,6 +165,10 @@ assignments](../engine/payroll-state-next-year.md#garnishments-and-salary-assign
 
 ::: ccnl_engine.inputs.LeaveBalance
 
+::: ccnl_engine.inputs.ImportedRatei
+
+::: ccnl_engine.inputs.ExtraMonthKind
+
 ::: ccnl_engine.inputs.PaymentId
 
 ::: ccnl_engine.inputs.PayrollRunId

@@ -13,6 +13,13 @@ for the jurisdictions the request names:
   municipality, one upper-case letter and three digits, for example `F257`
   for Modena.
 
+A comune lies in one region: with `comune_belfiore` stated and `regione`
+left `None`, the run takes the region of the comune's province in the MEF
+list of the payment's year (then of the competence year), Trento and
+Bolzano apart, before anything reads it. `A192` alone (Alghero) is `IT-88`.
+A comune the list does not place in a province leaves the region unknown;
+a stated region the comune contradicts is still rejected.
+
 A malformed code (`ER`, `Lombardia`, `IT45`, `f257`) is rejected with
 `InvalidInputError`.  A well-formed code without a row in the tax year table
 is not an input error: see the decisions below.  A code left `None` is an

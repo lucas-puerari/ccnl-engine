@@ -241,10 +241,11 @@ def load_ccnl_levels(ccnl_id: str) -> str:
         ccnl_id: Slug of the CCNL (e.g. ``metalmeccanico-federmeccanica``).
 
     Returns:
-        JSON-encoded list of ``{code, description, months, subsectors}``
-        dicts in the order of the CCNL; ``months`` is ``null`` for a level in
-        force in every month of the year; ``subsectors`` lists the employer
-        sub-sectors the level is reserved to, empty when any employer has it.
+        JSON-encoded list of ``{code, description, months, subsectors,
+        category}`` dicts in the order of the CCNL; ``months`` is ``null`` for
+        a level in force in every month of the year; ``subsectors`` lists the
+        employer sub-sectors the level is reserved to, empty when any employer
+        has it; ``category`` is the one the level fixes, ``null`` when open.
     """
     in_force = _months_in_force(ccnl_id, _DEFAULT_YEAR)
     ccnl = load_ccnl(ccnl_id)
@@ -259,26 +260,30 @@ def load_ccnl_levels(ccnl_id: str) -> str:
             "description": level.description,
             "months": None if len(in_force[level.code]) == 12 else in_force[level.code],
             "subsectors": list(ccnl.level_by_code(level.code).subsectors),
+            "category": None if level.category is None else str(level.category),
         }
         for level in levels.values()
         if level.code in in_force
     ])
 
 
-def load_level_tracks(ccnl_id: str, level_code: str) -> str:
+def load_level_tracks(ccnl_id: str, level_code: str, subsector: str = "") -> str:
     """Return JSON list of apprenticeship tracks for a given level.
+
+    The level is read in the classification of ``subsector``, as the form
+    lists it: a level reserved to a sub-sector is not in the ordinary one.
 
     Args:
         ccnl_id: Slug of the CCNL.
         level_code: Level code within the CCNL.
+        subsector: The employer sub-sector chosen, ``""`` for the ordinary.
 
     Returns:
         JSON list of ``{name, named}``, ``named`` true for a track the
         engine follows only when the visitor chooses it; ``[]`` when none.
     """
-    level = next(
-        (lv for lv in _ENGINE.list_levels(ccnl_id) if lv.code == level_code), None
-    )
+    levels = _ENGINE.list_levels(ccnl_id, subsector=subsector or None)
+    level = next((lv for lv in levels if lv.code == level_code), None)
     if level is None:
         return json.dumps([])
     return json.dumps([
@@ -310,6 +315,9 @@ def _contract(params: dict[str, Any]) -> Permanent | FixedTerm | Apprentice:
     raise ValueError(code)
 
 
+_CENT = Decimal("0.01")
+
+
 def _hours(params: dict[str, Any]) -> tuple[WeeklyHours | None, WeeklyHours | None]:
     """Return the weekly and full-time weekly hours of the employment.
 
@@ -321,10 +329,12 @@ def _hours(params: dict[str, Any]) -> tuple[WeeklyHours | None, WeeklyHours | No
         full-time employment of a non-domestic CCNL.
     """
     full_time = int(params.get("full_time_hours") or 40)
-    pct = int(params.get("part_time_pct") or 100)
+    pct = Decimal(str(params.get("part_time_pct") or 100))
     if pct >= 100 and not params.get("domestic"):
         return None, None
-    weekly = max(Decimal(1), Decimal(full_time * pct) / 100)
+    weekly = Decimal(full_time) * pct / 100
+    if weekly != weekly.quantize(_CENT):
+        weekly = weekly.quantize(_CENT)
     return WeeklyHours(weekly), WeeklyHours(Decimal(full_time))
 
 
@@ -563,7 +573,7 @@ def _payload(
         "ccnl_name": ccnl_name,
         "level_code": params["level"],
         "contract": params.get("contract", "permanent"),
-        "part_time_pct": int(params.get("part_time_pct") or 100),
+        "part_time_pct": float(params.get("part_time_pct") or 100),
         "weekly_hours": None if weekly is None else str(weekly.value),
         "year": _DEFAULT_YEAR,
         "engine_version": engine_version,

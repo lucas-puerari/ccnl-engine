@@ -24,6 +24,10 @@ namespaces:
 - :mod:`ccnl_engine.catalog`: bundled contracts, ruleset readiness and the
   capability catalog.
 
+:mod:`ccnl_engine.repository` is the knowledge port, public to extend the
+bundle with a repository of one's own; computing on the bundled data does
+not need it.
+
 Usage::
 
     from datetime import date
