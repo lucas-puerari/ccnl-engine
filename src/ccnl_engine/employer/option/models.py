@@ -34,6 +34,9 @@ __all__ = [
     "PATRON_HOLIDAY",
     "PATRON_PERMITS",
     "PATRON_REPLACED",
+    "SEASONAL",
+    "SEASONAL_ORDINARY",
+    "SEASONAL_SEASONAL",
     "SHORT_APPLIED",
     "SHORT_NOT_APPLIED",
     "SHORT_SICKNESS",
@@ -83,6 +86,13 @@ INTEGRATIVE_NO_AGREEMENT = "no_agreement"
 #: paid days off, no cash is paid.
 INTEGRATIVE_LEAVE = "paid_leave"
 
+#: Whether the employer is a seasonal business, which a CCNL may give a
+#: notice of its own (Industria turistica art. 331).
+SEASONAL = "seasonal_business"
+#: Choice of :data:`SEASONAL`: a business open the whole year.
+SEASONAL_ORDINARY = "ordinary"
+#: Choice of :data:`SEASONAL`: a seasonal business.
+SEASONAL_SEASONAL = "seasonal"
 #: The options the engine applies, with the choices it knows for each.
 KNOWN_OPTIONS: Mapping[str, frozenset[str]] = MappingProxyType({
     PATRON_PERMITS: frozenset({PATRON_HOLIDAY, PATRON_REPLACED}),
@@ -93,6 +103,7 @@ KNOWN_OPTIONS: Mapping[str, frozenset[str]] = MappingProxyType({
         INTEGRATIVE_NO_AGREEMENT,
         INTEGRATIVE_LEAVE,
     }),
+    SEASONAL: frozenset({SEASONAL_ORDINARY, SEASONAL_SEASONAL}),
 })
 
 

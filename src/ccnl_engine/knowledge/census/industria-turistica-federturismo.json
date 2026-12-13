@@ -1,22 +1,5 @@
 {
   "schema_version": 1,
   "ccnl_id": "industria-turistica-federturismo",
-  "requirements": [
-    {
-      "id": "seasonal_business_notice",
-      "institute": "termination_notice",
-      "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
-      "rule": "SEASONAL BUSINESSES (art. 331, PDF p. 202): 'Il periodo di preavviso per il personale assunto a tempo indeterminato nelle Aziende Stagionali è di quindici giorni.' Whether the employer is a seasonal business is a fact the request does not state; the run applies the notice of art. 138.",
-      "calculation": "ccnl/industria-turistica-federturismo:coverage.notes",
-      "state": "absent",
-      "remediation": "Add a fact for the seasonal business and its 15-day notice, or let the caller state it.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "industria-turistica-federturismo/seasonal_business_notice"
-        ]
-      }
-    }
-  ]
+  "requirements": []
 }
