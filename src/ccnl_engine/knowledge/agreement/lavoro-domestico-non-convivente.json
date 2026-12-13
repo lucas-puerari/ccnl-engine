@@ -1554,7 +1554,7 @@
     "effective_until": null,
     "source": "https://associazionedomina.it/wp-content/uploads/2026/02/TABELLA-minimi-retributivi-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "87cf82a5d353f9e91ee7ffa236d3f82ea526dd44d5de2e24a956e35825f77e7a",
+    "source_hash": "5cee5ccb5ffe62224e9d6f3730820b9041bad2ffa3b1bdae25845070ff16ce9b",
     "published_at": "2026-10-07",
     "source_type": "commercial_secondary"
   },
@@ -1562,6 +1562,50 @@
     "time_supplements": {
       "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
+        {
+          "code": "OT_DIURNO_GIORNALIERO",
+          "description": "Straordinario diurno oltre la durata giornaliera, entro le 40 ore settimanali (6-22)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-11-01",
+                "value": "0.25",
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-lavoro-domestico-2025-10-28",
+                "title": "CCNL sulla disciplina del rapporto di lavoro domestico, 28 ottobre 2025 (testo Assindatcolf)",
+                "kind": "associazione",
+                "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+                "published_on": "2025-10-28",
+                "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+              },
+              "page": "26-27",
+              "section": "Art. 15 cc. 2-3",
+              "quote": "È considerato lavoro straordinario quello che eccede la durata giornaliera o settimanale massima fissata all’art. 14, comma 1 [...] Lo straordinario è compensato con la retribuzione globale di fatto oraria maggiorata: – del 25%, se prestato dalle ore 6.00 alle ore 22.00;"
+            },
+            "transformation": "Daytime overtime past the daily limit of art. 14 c. 1 (8 hours) while the week has not reached 40 hours takes the 25% of art. 15 c. 3; the 10% of c. 4 is only for the hours from the 41st to the 44th of the week, the 25% again past the 44th.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-13T15:00:00Z",
+              "effective_from": "2025-11-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-13T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-13-gpt-lavoro-domestico-non-convivente-recheck"
+            }
+          }
+        },
         {
           "code": "OT_DIURNO",
           "description": "Ore dalla 41a alla 44a settimanale (6-22)",
@@ -1599,11 +1643,12 @@
               "effective_from": "2025-11-01",
               "model": "claude-opus-5-5",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-10-12T07:00:31Z",
+              "verified_at": "2026-12-13T15:00:00Z",
               "verification_status": "verified",
-              "review_id": "2026-10-12-ai"
+              "review_id": "2026-12-13-gpt-lavoro-domestico-non-convivente-recheck"
             }
-          }
+          },
+          "hour_threshold_per_week": 40
         },
         {
           "code": "OT_DIURNO_EXTRA",
@@ -2037,7 +2082,7 @@
             "section": "Art. 33 c. 1",
             "quote": "Il lavoratore convivente di cui all’art. 14, comma 1, è tenuto, ove richiesto dal datore di lavoro, a recarsi in trasferta, ovvero a seguire il datore di lavoro o la persona alla cui cura egli è addetto, in soggiorni temporanei in altro comune e/o in residenze secondarie."
           },
-          "transformation": "The trasferta and its diaria of art. 33 are of the live-in worker of art. 14 c. 1 only: this worker (non live-in, or live-in with the reduced hours of art. 14 c. 2) has no CCNL travel allowance; travel expenses refunded are not pay.",
+          "transformation": "The trasferta and its diaria of art. 33 are of the live-in worker of art. 14 c. 1 only: this worker (non live-in, or live-in with the reduced hours of art. 14 c. 2) has no CCNL travel allowance; travel expenses refunded are not pay. The diaria of art. 32 c. 2 for a permanent transfer to another comune (20% for the first 15 days at the new site) is a different event, rare for a domestic worker: the caller states it as a TravelAllowanceEvent with its daily amount (general criterion of 2026-12-06 on rare cases).",
           "extraction": {
             "method": "ai",
             "extraction_timestamp": "2026-11-15T20:00:00Z",
@@ -2369,6 +2414,54 @@
         ],
         "checked": [
           "work_rules.time_supplements.overtime_bands"
+        ]
+      },
+      {
+        "id": "2026-12-13-gpt-lavoro-domestico-non-convivente-recheck",
+        "date": "2026-12-13",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Independent recheck, by a separate model, of the values the same-process reviews from 24 October 2026 checked.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/02/Circolare_15154/Allegati/16551_Circolare-numero-9-del-03-02-2026.pdf",
+            "sha256": "69025160fd599ca2c5ebde1c6c5643923157102a0c83c045ebf9d00ed5ccbfb3"
+          },
+          {
+            "url": "https://www.cassacolf.it/wp-content/uploads/2026/09/CCNL-sulla-disciplina-del-rapporto-di-lavoro-domestico-28ott25.pdf",
+            "sha256": "1c5868b1d9f78acb5e89c9a1c8757ff0dbda7af92dae02fd99036ec02ab11837"
+          },
+          {
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          }
+        ],
+        "findings": [
+          "- R1 — MATCH: 2026 role-gated €0.84/€0.70 hourly and €30.27 monthly; zero monthly placeholders are not CCNL amounts. - R2 — MATCH: INPS 2026 ≤24-hour wage bands and >24-hour flat band; CUAF-inclusive split totals agree. - R3 — MATCH: one unpaid qualifying meal = €2.33 per day. - R4 — MATCH for scoped supplements/holiday/temporary-trasferta/shift rules; **MISMATCH if** `none_in_ccnl` is intended to include art. 32's 20% permanent-transfer diaria. - R5 — MISMATCH: unconditional 10% daytime tier pays 10% instead of 25% for daily-limit overtime below weekly hour 40; boundary at 44 itself matches.",
+          "Corrected: daytime overtime past the daily limit below 40 weekly hours takes 25% (art. 15 cc. 2-3), the 10% of c. 4 only from the 41st to the 44th hour (OT_DIURNO_GIORNALIERO, OT_DIURNO from 40); the art. 32 transfer diaria is stated by the caller."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "levels[].fixed_allowances",
+          "coverage.notes",
+          "parameters.meal_indennity_daily",
+          "work_rules.time_supplements",
+          "work_rules.sunday_holidays",
+          "work_rules.travel_allowance",
+          "work_rules.capability_basis",
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "rechecks": [
+          "2026-11-10-ai-domestic-hourly-allowances",
+          "2026-11-14-ai-domestico-inps-band",
+          "2026-11-15-ai-lavoro-domestico-non-convivente-meal-indennity",
+          "2026-11-15-ai-lavoro-domestico-supplements",
+          "2026-12-10-ai-lavoro-domestico-non-convivente-overtime-weekly-thresholds"
         ]
       }
     ],
