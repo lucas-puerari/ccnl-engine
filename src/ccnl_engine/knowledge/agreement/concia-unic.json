@@ -7,7 +7,7 @@
     "effective_until": null,
     "published_at": "2026-09-11",
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/concia/240307_CONCIA_RINNOVO%20CCNL%202023-2026.pdf",
-    "source_hash": "d0c699d411f3cf6b06157bc2b1ff0a1ec88093ba867d1d58265f1e862bfeb69b",
+    "source_hash": "4c70ca328f52e5bad14dd5052e8061c283a1d3619cbcda61ae2701e96ca40986",
     "verification_status": "verified",
     "source_type": "contracting_party"
   },
@@ -4501,6 +4501,30 @@
         "independence": "separate_model",
         "checked": [
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-13-gpt-concia-unic-recheck",
+        "date": "2026-12-13",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Independent recheck, by a separate model, of the values the same-process reviews from 24 October 2026 checked: Art. 31 b) and Art. 35 weekly weekday overtime bands, CNEL B101 PDF physical pp. 56, 58.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+            "sha256": "e5f478479583edd9fd8614480cc5ee5d6dc130ad29271067522ed444c8bd9cde"
+          }
+        ],
+        "findings": [
+          "R1 (2026-11-10-ai-weekly-overtime) — **MATCH**: 15% weekly hours 41–48, 25% hour 49, 35% from hour 50; CNEL SHA-256 matches; 2024–2026 renewal does not modify these clauses. Night per-day interpretation in the same array is **UNVERIFIABLE** (outside R1's weekly scope)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "rechecks": [
+          "2026-11-10-ai-weekly-overtime"
         ]
       }
     ],

@@ -524,7 +524,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/concia-unic",
       "ruleset_version": "2026.1",
-      "source_hash": "d0c699d411f3cf6b06157bc2b1ff0a1ec88093ba867d1d58265f1e862bfeb69b",
+      "source_hash": "4c70ca328f52e5bad14dd5052e8061c283a1d3619cbcda61ae2701e96ca40986",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/concia-unic.json.gz"
@@ -1054,7 +1054,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/funzioni-centrali-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "f129df2e914b68d7dbb73552497a6a96eee24df0890d912a5dae7d59d4b19dd2",
+      "source_hash": "38d8fe63c1f33d31afe3d80fbe2b948e58ca69ad3a66ee6085eeb47cde3918b6",
       "source_type": "institutional_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/funzioni-centrali-aran.json.gz"
@@ -1071,7 +1071,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/funzioni-locali-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "be8c6561f68880cc4e90aa5963851c663ad809d6645d7c7731a60b8b35252442",
+      "source_hash": "4012d34a2891406b0042dfed0efca164fceb99818fdb6faf0f4b606776aeb64a",
       "source_type": "institutional_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/funzioni-locali-aran.json.gz"
@@ -1190,7 +1190,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/industria-turistica-federturismo",
       "ruleset_version": "2026.2",
-      "source_hash": "8cfeebe5c247561c6b08fc3c7f95622cbcb96bfd31d85ba5ee2888f8f445b7e1",
+      "source_hash": "0d46d404b0087adfb5ee9ca4f81d2bef72c6b5dc3c45354d906606f0e88ae3ef",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/industria-turistica-federturismo.json.gz"
@@ -3781,7 +3781,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "eb439740efaf88726e51aec43b13b43b723be25271a9c9ada3280c6a32ef013b",
+      "source_hash": "086c565694120b6c998a86eef1806422742596e280c84e73e49191d93bd09820",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/industria-turistica-federturismo.json.gz",
