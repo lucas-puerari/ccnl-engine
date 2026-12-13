@@ -60,6 +60,21 @@
         "employer_cost"
       ]
     },
+    "edilizia-ance": {
+      "scenarios": [],
+      "covered": [
+        "base_salary"
+      ],
+      "uncovered": [
+        "gross",
+        "employee_contributions",
+        "employer_contributions",
+        "tax",
+        "net",
+        "tfr",
+        "employer_cost"
+      ]
+    },
     "funzioni-locali-aran": {
       "scenarios": [],
       "covered": [
