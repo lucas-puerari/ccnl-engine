@@ -9,8 +9,8 @@
     "published_at": "2026-12-13",
     "source": "D.Lgs. 117/2026 (testo unico, from 2027-01-01) artt. 11, 13 and 18; D.L. 3/2020 art. 1; D.Lgs. 252/2005 artt. 8, 10 and 16; D.L. 203/2005 art. 8; L. 92/2012 art. 2 c. 28; L. 297/1982 art. 3; c.c. art. 2120",
     "verification_status": "unverified",
-    "source_hash": "d6058a071c1e3808d6cf856e71f464ed79dc9dd2ef1877d6efa25f24f5991667",
-    "source_type": "official_primary",
+    "source_hash": "e4859043d1056bbfee01dbd14db8095a5e9493149b2376f42dd43253ae8ba5fd",
+    "source_type": "estimated",
     "provisional": true
   },
   "irpef_brackets": [
@@ -32,7 +32,7 @@
   "tfr": {
     "accrual_divisor": "13.5",
     "provenance": {
-      "status": "verified",
+      "status": "assumed",
       "location": {
         "source_document": {
           "document_id": "codice-civile",
@@ -45,17 +45,7 @@
         "quote": "Tale trattamento si calcola sommando per ciascun anno di servizio una quota pari e comunque non superiore all'importo della retribuzione dovuta per l'anno stesso divisa per 13,5."
       },
       "transformation": "accrual_divisor = 13,5 = 13.5.",
-      "note": "Quote checked on 2026-12-13 against the text in force on 1 January 2027 at the url of the record (page sha256 recorded), whitespace normalised and the '((' '))' amendment markers removed; every stored value checked against it. Not checked by a named reviewer. Text of art. 2120 in force from 11-4-1991, unchanged on 2027-01-01; the page is the article as Normattiva loads it in the act's page of that date. 2026 record, same values: Normattiva snapshot of art. 2120 c.c. in force on 2026-10-10 (text in force from 11-4-1991); quote found in the page, whitespace normalised. Quote checked on 2026-10-10 against the text in force at the url of the record, whitespace normalised. Not checked by a named reviewer.",
-      "extraction": {
-        "method": "ai",
-        "model": "claude-opus-5-5",
-        "extraction_timestamp": "2026-12-13T01:00:00Z",
-        "effective_from": "2027-01-01",
-        "effective_until": "2027-12-31",
-        "verified_by": "claude-opus-5-5",
-        "verified_at": "2026-12-13T01:00:00Z",
-        "verification_status": "verified"
-      }
+      "note": "Quote checked on 2026-12-13 against the text in force on 1 January 2027 at the url of the record (page sha256 recorded), whitespace normalised and the '((' '))' amendment markers removed; every stored value checked against it. Not checked by a named reviewer. Stays assumed while the 2027 ruleset is provisional: the 2027 surtax, family deduction, variable pay and INPS files are not sourced yet. Text of art. 2120 in force from 11-4-1991, unchanged on 2027-01-01; the page is the article as Normattiva loads it in the act's page of that date. 2026 record, same values: Normattiva snapshot of art. 2120 c.c. in force on 2026-10-10 (text in force from 11-4-1991); quote found in the page, whitespace normalised. Quote checked on 2026-10-10 against the text in force at the url of the record, whitespace normalised. Not checked by a named reviewer."
     }
   },
   "trattamento_integrativo": {
@@ -63,7 +53,7 @@
     "threshold_upper": "28000",
     "max_amount": "1200",
     "provenance": {
-      "status": "verified",
+      "status": "assumed",
       "location": {
         "source_document": {
           "document_id": "dl-3-2020",
@@ -76,17 +66,7 @@
         "quote": "è riconosciuta una somma a titolo di trattamento integrativo, che non concorre alla formazione del reddito, di importo pari a 600 euro per l'anno 2020 e a 1.200 euro a decorrere dall'anno 2021, se il reddito complessivo non è superiore a 15.000 euro. Il trattamento integrativo è riconosciuto anche se il reddito complessivo è superiore a 15.000 euro ma non a 28.000 euro"
       },
       "transformation": "max_amount 1.200; threshold_mid 15.000; threshold_upper 28.000. The imposta lorda is compared with the art. 13 c. 1 deduction 'diminuita dell'importo di 75 euro rapportato al periodo di lavoro nell'anno' (work_deduction.seventy_five).",
-      "note": "Quote checked on 2026-12-13 against the text in force on 1 January 2027 at the url of the record (page sha256 recorded), whitespace normalised and the '((' '))' amendment markers removed; every stored value checked against it. Not checked by a named reviewer. D.L. 3/2020 art. 1 is not among the provisions D.Lgs. 117/2026 art. 376 repeals. 2026 record, same values: Quote checked on 2026-10-10 against the text in force at the url of the record, whitespace normalised. Not checked by a named reviewer. Verified on 2026-10-12 by an AI review: the page was fetched again (sha256 recorded), the quote found in it and every stored value checked against the text in force for 2026.",
-      "extraction": {
-        "method": "ai",
-        "model": "claude-opus-5-5",
-        "extraction_timestamp": "2026-12-13T01:00:00Z",
-        "effective_from": "2027-01-01",
-        "effective_until": "2027-12-31",
-        "verified_by": "claude-opus-5-5",
-        "verified_at": "2026-12-13T01:00:00Z",
-        "verification_status": "verified"
-      }
+      "note": "Quote checked on 2026-12-13 against the text in force on 1 January 2027 at the url of the record (page sha256 recorded), whitespace normalised and the '((' '))' amendment markers removed; every stored value checked against it. Not checked by a named reviewer. Stays assumed while the 2027 ruleset is provisional: the 2027 surtax, family deduction, variable pay and INPS files are not sourced yet. D.L. 3/2020 art. 1 is not among the provisions D.Lgs. 117/2026 art. 376 repeals. 2026 record, same values: Quote checked on 2026-10-10 against the text in force at the url of the record, whitespace normalised. Not checked by a named reviewer. Verified on 2026-10-12 by an AI review: the page was fetched again (sha256 recorded), the quote found in it and every stored value checked against the text in force for 2026."
     }
   },
   "ulteriore_detrazione": {
@@ -95,7 +75,7 @@
     "max_amount": "1000",
     "threshold_high": "40000",
     "provenance": {
-      "status": "verified",
+      "status": "assumed",
       "location": {
         "source_document": {
           "document_id": "dlgs-117-2026",
@@ -108,24 +88,14 @@
         "quote": "a) a euro 1.000, se l'ammontare del reddito complessivo e' superiore a euro 20.000 ma non a euro 32.000; b) al prodotto tra euro 1.000 e l'importo corrispondente al rapporto tra euro 40.000, diminuito del reddito complessivo, ed euro 8.000, se l'ammontare del reddito complessivo e' superiore a euro 32.000 ma non a euro 40.000."
       },
       "transformation": "threshold_low 20.000, threshold_mid 32.000, threshold_high 40.000, max_amount 1.000; the 8.000 span is threshold_high - threshold_mid.",
-      "note": "Quote checked on 2026-12-13 against the text in force on 1 January 2027 at the url of the record (page sha256 recorded), whitespace normalised and the '((' '))' amendment markers removed; every stored value checked against it. Not checked by a named reviewer. The page is the Akoma Ntoso export of the act in force on 2027-01-01 (https://www.normattiva.it/do/atto/caricaAKN?dataGU=20260703&codiceRedaz=26G00131&dataVigenza=20270101); it writes accented vowels as vowel and apostrophe (e' for è). L. 207/2024 art. 1 c. 6, its source until 2026, is repealed by art. 376 c. 1 lett. pppppp).",
-      "extraction": {
-        "method": "ai",
-        "model": "claude-opus-5-5",
-        "extraction_timestamp": "2026-12-13T01:00:00Z",
-        "effective_from": "2027-01-01",
-        "effective_until": "2027-12-31",
-        "verified_by": "claude-opus-5-5",
-        "verified_at": "2026-12-13T01:00:00Z",
-        "verification_status": "verified"
-      }
+      "note": "Quote checked on 2026-12-13 against the text in force on 1 January 2027 at the url of the record (page sha256 recorded), whitespace normalised and the '((' '))' amendment markers removed; every stored value checked against it. Not checked by a named reviewer. Stays assumed while the 2027 ruleset is provisional: the 2027 surtax, family deduction, variable pay and INPS files are not sourced yet. The page is the Akoma Ntoso export of the act in force on 2027-01-01 (https://www.normattiva.it/do/atto/caricaAKN?dataGU=20260703&codiceRedaz=26G00131&dataVigenza=20270101); it writes accented vowels as vowel and apostrophe (e' for è). L. 207/2024 art. 1 c. 6, its source until 2026, is repealed by art. 376 c. 1 lett. pppppp)."
     }
   },
   "sterilizzazione_detrazioni": {
     "threshold": "200000.00",
     "reduction": "440.00",
     "provenance": {
-      "status": "verified",
+      "status": "assumed",
       "location": {
         "source_document": {
           "document_id": "dlgs-117-2026",
@@ -138,17 +108,7 @@
         "quote": "Per i contribuenti titolari di un reddito complessivo superiore a euro 200.000 e' diminuito di un importo pari a euro 440 l'ammontare della detrazione dall'imposta lorda"
       },
       "transformation": "threshold 200,000 EUR and reduction 440 EUR as written in art. 18 c. 6 of the testo unico. The reduction lowers only the deduction for the oneri it lists (the 19% oneri except the spese sanitarie, the donations to political parties, the catastrophe insurance premiums). The payroll computes none of them, so it does not apply the block: the art. 12 and art. 13 deductions, the ulteriore detrazione included, are not reduced.",
-      "note": "Quote checked on 2026-12-13 against the text in force on 1 January 2027 at the url of the record (page sha256 recorded), whitespace normalised and the '((' '))' amendment markers removed; every stored value checked against it. Not checked by a named reviewer. The page is the Akoma Ntoso export of the act in force on 2027-01-01 (https://www.normattiva.it/do/atto/caricaAKN?dataGU=20260703&codiceRedaz=26G00131&dataVigenza=20270101); it writes accented vowels as vowel and apostrophe (e' for è). Until 2026 the rule was DPR 917/1986 art. 16-ter c. 5-bis (inserted by L. 199/2025 art. 1 c. 4); art. 376 c. 1 lett. e) repeals arts. 1-191 of DPR 917/1986.",
-      "extraction": {
-        "method": "ai",
-        "model": "claude-opus-5-5",
-        "extraction_timestamp": "2026-12-13T01:00:00Z",
-        "effective_from": "2027-01-01",
-        "effective_until": "2027-12-31",
-        "verified_by": "claude-opus-5-5",
-        "verified_at": "2026-12-13T01:00:00Z",
-        "verification_status": "verified"
-      }
+      "note": "Quote checked on 2026-12-13 against the text in force on 1 January 2027 at the url of the record (page sha256 recorded), whitespace normalised and the '((' '))' amendment markers removed; every stored value checked against it. Not checked by a named reviewer. Stays assumed while the 2027 ruleset is provisional: the 2027 surtax, family deduction, variable pay and INPS files are not sourced yet. The page is the Akoma Ntoso export of the act in force on 2027-01-01 (https://www.normattiva.it/do/atto/caricaAKN?dataGU=20260703&codiceRedaz=26G00131&dataVigenza=20270101); it writes accented vowels as vowel and apostrophe (e' for è). Until 2026 the rule was DPR 917/1986 art. 16-ter c. 5-bis (inserted by L. 199/2025 art. 1 c. 4); art. 376 c. 1 lett. e) repeals arts. 1-191 of DPR 917/1986."
     }
   },
   "notes": [
@@ -156,10 +116,10 @@
     "Work-income deduction: art. 13 cc. 1-2 of the testo unico of D.Lgs. 117/2026. Constants versioned in YearRules.work_deduction.",
     "fixed_term_additional_rate, fixed_term_renewal_increment: NASpI surcharge of fixed-term contracts, L. 92/2012 art. 2 c. 28-29; see fixed_term_additional_rate_provenance.",
     "Art. 18 c. 6 of the testo unico: for a reddito complessivo > EUR 200 000 the deduction for the 19% oneri (spese sanitarie excluded), the donations to political parties and the catastrophe insurance premiums is reduced by EUR 440. The art. 12 and art. 13 deductions and the ulteriore detrazione are outside its scope; the payroll computes none of the oneri in scope and does not apply the reduction.",
-    "provisional stays true: the family deductions and variable pay rulesets of 2027 are still estimated, and a run reads them as provisional only through this ruleset."
+    "The records cite the texts in force on 2027-01-01, each quote checked against its page (sha256 recorded); they stay assumed, and the ruleset provisional, until the 2027 surtax, family deduction, variable pay and INPS files are sourced too."
   ],
   "irpef_brackets_provenance": {
-    "status": "verified",
+    "status": "assumed",
     "location": {
       "source_document": {
         "document_id": "dlgs-117-2026",
@@ -172,20 +132,10 @@
       "quote": "a) fino a euro 28.000, 23 per cento; b) oltre euro 28.000 e fino a euro 50.000, 33 per cento; c) oltre euro 50.000, 43 per cento."
     },
     "transformation": "Three brackets: up to 28,000 EUR at 23%, 28,000-50,000 EUR at 33%, above 50,000 EUR at 43%.",
-    "note": "Quote checked on 2026-12-13 against the text in force on 1 January 2027 at the url of the record (page sha256 recorded), whitespace normalised and the '((' '))' amendment markers removed; every stored value checked against it. Not checked by a named reviewer. The page is the Akoma Ntoso export of the act in force on 2027-01-01 (https://www.normattiva.it/do/atto/caricaAKN?dataGU=20260703&codiceRedaz=26G00131&dataVigenza=20270101); it writes accented vowels as vowel and apostrophe (e' for è).",
-    "extraction": {
-      "method": "ai",
-      "model": "claude-opus-5-5",
-      "extraction_timestamp": "2026-12-13T01:00:00Z",
-      "effective_from": "2027-01-01",
-      "effective_until": "2027-12-31",
-      "verified_by": "claude-opus-5-5",
-      "verified_at": "2026-12-13T01:00:00Z",
-      "verification_status": "verified"
-    }
+    "note": "Quote checked on 2026-12-13 against the text in force on 1 January 2027 at the url of the record (page sha256 recorded), whitespace normalised and the '((' '))' amendment markers removed; every stored value checked against it. Not checked by a named reviewer. Stays assumed while the 2027 ruleset is provisional: the 2027 surtax, family deduction, variable pay and INPS files are not sourced yet. The page is the Akoma Ntoso export of the act in force on 2027-01-01 (https://www.normattiva.it/do/atto/caricaAKN?dataGU=20260703&codiceRedaz=26G00131&dataVigenza=20270101); it writes accented vowels as vowel and apostrophe (e' for è)."
   },
   "fixed_term_additional_rate_provenance": {
-    "status": "verified",
+    "status": "assumed",
     "location": {
       "source_document": {
         "document_id": "l-92-2012",
@@ -198,23 +148,13 @@
       "quote": "ai rapporti di lavoro subordinato non a tempo indeterminato si applica un contributo addizionale, a carico del datore di lavoro, pari all'1,4 per cento della retribuzione imponibile ai fini previdenziali. Il contributo addizionale è aumentato di 0,5 punti percentuali in occasione di ciascun rinnovo del contratto a tempo determinato, anche in regime di somministrazione. Le disposizioni del precedente periodo non si applicano ai contratti di lavoro domestico, nonché nelle ipotesi di cui al comma 29."
     },
     "transformation": "fixed_term_additional_rate: '1,4 per cento' = 0.014, already included in the fixed-term hourly rates of domestic_contributions; fixed_term_renewal_increment: 0, the increase 'non si applica ai contratti di lavoro domestico'.",
-    "note": "Quote checked on 2026-12-13 against the text in force on 1 January 2027 at the url of the record (page sha256 recorded), whitespace normalised and the '((' '))' amendment markers removed; every stored value checked against it. Not checked by a named reviewer. 2026 record, same values: Normattiva text of L. 92/2012 art. 2 read on 2026-10-07 (in force on that date, last amending act published 2026-03-23). Not checked by a named reviewer. Verified on 2026-10-12 by an AI review: the page was fetched again (sha256 recorded), the quote found in it and every stored value checked against the text in force for 2026.",
-    "extraction": {
-      "method": "ai",
-      "model": "claude-opus-5-5",
-      "extraction_timestamp": "2026-12-13T01:00:00Z",
-      "effective_from": "2027-01-01",
-      "effective_until": "2027-12-31",
-      "verified_by": "claude-opus-5-5",
-      "verified_at": "2026-12-13T01:00:00Z",
-      "verification_status": "verified"
-    }
+    "note": "Quote checked on 2026-12-13 against the text in force on 1 January 2027 at the url of the record (page sha256 recorded), whitespace normalised and the '((' '))' amendment markers removed; every stored value checked against it. Not checked by a named reviewer. Stays assumed while the 2027 ruleset is provisional: the 2027 surtax, family deduction, variable pay and INPS files are not sourced yet. 2026 record, same values: Normattiva text of L. 92/2012 art. 2 read on 2026-10-07 (in force on that date, last amending act published 2026-03-23). Not checked by a named reviewer. Verified on 2026-10-12 by an AI review: the page was fetched again (sha256 recorded), the quote found in it and every stored value checked against the text in force for 2026."
   },
   "complementary_pension": {
     "deduction_cap": "5300.00",
     "solidarity_rate": "0.10",
     "provenance": {
-      "status": "verified",
+      "status": "assumed",
       "location": {
         "source_document": {
           "document_id": "dlgs-252-2005",
@@ -226,17 +166,7 @@
         "section": "art. 8 c. 4, last period (added by L. 199/2025 art. 1 c. 201 lett. a) n. 1); art. 16 c. 1",
         "quote": "A decorrere dal periodo d'imposta 2026, il limite di cui al primo periodo è innalzato a euro 5.300."
       },
-      "note": "deduction_cap: art. 8 c. 4 D.Lgs. 252/2005, which the testo unico art. 10 c. 1 lett. h) refers to; the TFR paid to the fund does not count. solidarity_rate: art. 16 c. 1 D.Lgs. 252/2005 ('è applicato il contributo di solidarietà previsto nella misura del 10 per cento'; https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-12-05;252~art16!vig=2027-01-01, sha256 350275ebbd4a3bebe1fca5b78d98b9ac0284c6280a692275689227d166ce5f09), text in force from 1-1-2007. Neither article is among those D.Lgs. 117/2026 art. 376 c. 1 lett. lll) repeals. Quote checked on 2026-12-13 against the text in force on 1 January 2027 at the url of the record (page sha256 recorded), whitespace normalised and the '((' '))' amendment markers removed; every stored value checked against it. Not checked by a named reviewer.",
-      "extraction": {
-        "method": "ai",
-        "model": "claude-opus-5-5",
-        "extraction_timestamp": "2026-12-13T01:00:00Z",
-        "effective_from": "2027-01-01",
-        "effective_until": "2027-12-31",
-        "verified_by": "claude-opus-5-5",
-        "verified_at": "2026-12-13T01:00:00Z",
-        "verification_status": "verified"
-      }
+      "note": "deduction_cap: art. 8 c. 4 D.Lgs. 252/2005, which the testo unico art. 10 c. 1 lett. h) refers to; the TFR paid to the fund does not count. solidarity_rate: art. 16 c. 1 D.Lgs. 252/2005 ('è applicato il contributo di solidarietà previsto nella misura del 10 per cento'; https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-12-05;252~art16!vig=2027-01-01, sha256 350275ebbd4a3bebe1fca5b78d98b9ac0284c6280a692275689227d166ce5f09), text in force from 1-1-2007. Neither article is among those D.Lgs. 117/2026 art. 376 c. 1 lett. lll) repeals. Quote checked on 2026-12-13 against the text in force on 1 January 2027 at the url of the record (page sha256 recorded), whitespace normalised and the '((' '))' amendment markers removed; every stored value checked against it. Not checked by a named reviewer. Stays assumed while the 2027 ruleset is provisional: the 2027 surtax, family deduction, variable pay and INPS files are not sourced yet."
     }
   }
 }

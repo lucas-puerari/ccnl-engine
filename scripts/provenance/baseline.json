@@ -89,11 +89,108 @@
       "work_deduction": "assumed",
       "work_deduction.minimum": "assumed"
     },
+    "sector/2027/agricoltura.json": {
+      "complementary_pension": "assumed",
+      "fixed_term_additional_rate": "assumed",
+      "irpef_brackets": "assumed",
+      "tfr": "assumed",
+      "trattamento_integrativo": "assumed",
+      "ulteriore_detrazione": "assumed"
+    },
+    "sector/2027/artigianato.json": {
+      "complementary_pension": "assumed",
+      "fixed_term_additional_rate": "assumed",
+      "irpef_brackets": "assumed",
+      "tfr": "assumed",
+      "tfr.additional_ivs": "assumed",
+      "tfr.compensation": "assumed",
+      "trattamento_integrativo": "assumed",
+      "ulteriore_detrazione": "assumed"
+    },
+    "sector/2027/credito.json": {
+      "complementary_pension": "assumed",
+      "fixed_term_additional_rate": "assumed",
+      "irpef_brackets": "assumed",
+      "tfr": "assumed",
+      "tfr.additional_ivs": "assumed",
+      "tfr.compensation": "assumed",
+      "trattamento_integrativo": "assumed",
+      "ulteriore_detrazione": "assumed"
+    },
+    "sector/2027/edilizia.json": {
+      "complementary_pension": "assumed",
+      "fixed_term_additional_rate": "assumed",
+      "irpef_brackets": "assumed",
+      "tfr": "assumed",
+      "tfr.additional_ivs": "assumed",
+      "tfr.compensation": "assumed",
+      "trattamento_integrativo": "assumed",
+      "ulteriore_detrazione": "assumed"
+    },
+    "sector/2027/enti-pubblici-economici.json": {
+      "complementary_pension": "assumed",
+      "fixed_term_additional_rate": "assumed",
+      "irpef_brackets": "assumed",
+      "tfr": "assumed",
+      "tfr.additional_ivs": "assumed",
+      "tfr.compensation": "assumed",
+      "trattamento_integrativo": "assumed",
+      "ulteriore_detrazione": "assumed"
+    },
+    "sector/2027/industria.json": {
+      "complementary_pension": "assumed",
+      "fixed_term_additional_rate": "assumed",
+      "irpef_brackets": "assumed",
+      "tfr": "assumed",
+      "tfr.additional_ivs": "assumed",
+      "tfr.compensation": "assumed",
+      "trattamento_integrativo": "assumed",
+      "ulteriore_detrazione": "assumed"
+    },
+    "sector/2027/lavoro-domestico.json": {
+      "complementary_pension": "assumed",
+      "fixed_term_additional_rate": "assumed",
+      "irpef_brackets": "assumed",
+      "tfr": "assumed",
+      "trattamento_integrativo": "assumed",
+      "ulteriore_detrazione": "assumed"
+    },
+    "sector/2027/pubblica-amministrazione.json": {
+      "complementary_pension": "assumed",
+      "fixed_term_additional_rate": "assumed",
+      "irpef_brackets": "assumed",
+      "tfr": "assumed",
+      "trattamento_integrativo": "assumed",
+      "ulteriore_detrazione": "assumed"
+    },
+    "sector/2027/spettacolo.json": {
+      "complementary_pension": "assumed",
+      "fixed_term_additional_rate": "assumed",
+      "irpef_brackets": "assumed",
+      "tfr": "assumed",
+      "tfr.additional_ivs": "assumed",
+      "tfr.compensation": "assumed",
+      "trattamento_integrativo": "assumed",
+      "ulteriore_detrazione": "assumed"
+    },
+    "sector/2027/terziario.json": {
+      "complementary_pension": "assumed",
+      "fixed_term_additional_rate": "assumed",
+      "irpef_brackets": "assumed",
+      "tfr": "assumed",
+      "tfr.additional_ivs": "assumed",
+      "tfr.compensation": "assumed",
+      "trattamento_integrativo": "assumed",
+      "ulteriore_detrazione": "assumed"
+    },
     "surtax/municipal/2027.json": {
       "rates": "assumed"
     },
     "surtax/regional/2027.json": {
       "rates": "assumed"
+    },
+    "tax_credit/somma_esente/2027.json": {
+      "somma_esente": "assumed"
     },
     "variable_pay/2027.json": {
       "fringe_benefit": "assumed",

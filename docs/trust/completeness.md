@@ -46,8 +46,19 @@ Future data, registered apart from the gaps: a contract whose validity ends insi
 - `contribution/2027/terziario.json`
 - `family/2027.json`
 - `irpef/work_deduction/2027.json`
+- `sector/2027/agricoltura.json`
+- `sector/2027/artigianato.json`
+- `sector/2027/credito.json`
+- `sector/2027/edilizia.json`
+- `sector/2027/enti-pubblici-economici.json`
+- `sector/2027/industria.json`
+- `sector/2027/lavoro-domestico.json`
+- `sector/2027/pubblica-amministrazione.json`
+- `sector/2027/spettacolo.json`
+- `sector/2027/terziario.json`
 - `surtax/municipal/2027.json`
 - `surtax/regional/2027.json`
+- `tax_credit/somma_esente/2027.json`
 - `variable_pay/2027.json`
 
 Limitations awaiting a publication due by a known date (`awaiting_publication`): not counted as gaps until that date, open work again past it; the runs they concern stay not payable:
