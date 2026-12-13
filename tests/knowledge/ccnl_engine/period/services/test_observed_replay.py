@@ -36,6 +36,7 @@ from ccnl_engine import (
 from ccnl_engine.event import facade as event_facade
 from ccnl_engine.event.facade import OvertimeKind, StandbyKind
 from ccnl_engine.inputs import (
+    ContributableHours,
     CurrentYearTaxFacts,
     EmploymentPeriod,
     EmploymentSector,
@@ -328,6 +329,9 @@ def _request(inputs: dict[str, Any]) -> PeriodInput:
             regione=inputs.get("regione"),
             comune_belfiore=inputs.get("comune_belfiore"),
             events=tuple(_event(e) for e in inputs.get("events", [])),  # type: ignore[misc]
+            ordinary_hours_worked=None
+            if inputs.get("ordinary_hours_worked") is None
+            else ContributableHours(Decimal(inputs["ordinary_hours_worked"])),
             family_composition=None
             if inputs.get("family_composition") is None
             else FamilyComposition(),
@@ -359,6 +363,7 @@ _EVERY_INPUT: dict[str, Any] = {
     "terminated_on": "2026-12-31",
     "weekly_hours": 30,
     "full_time_weekly_hours": 40,
+    "ordinary_hours_worked": "120.5",
     "regione": "IT-34",
     "comune_belfiore": "L736",
     "prior_year_employment_income": "28000.00",
@@ -520,6 +525,7 @@ def test_every_input_of_the_checker_reaches_the_request() -> None:
         WeeklyHours(Decimal(30)),
         WeeklyHours(Decimal(40)),
     )
+    assert request.facts.ordinary_hours_worked == ContributableHours(Decimal("120.5"))
     assert employment.seniority == SeniorityFact(
         33, date(2026, 12, 1), SenioritySource.PAYSLIP
     )

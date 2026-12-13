@@ -552,7 +552,7 @@
           "section": "Art. 17(3) Festività; Art. 18 Accantonamenti; Art. 5 B Riposi annui; Art. 78 Lavoro a tempo parziale",
           "quote": "Per le festività di cui al punto 3), il trattamento economico è corrisposto dall’impresa all’operaio nella misura di otto ore degli elementi della retribuzione di cui al punto 4) dell’art. 24. [...] Il trattamento economico per le festività di cui al punto 3) è dovuto anche nel caso in cui tali festività coincidano con il sabato o la domenica. [p. 104] La retribuzione diretta ed indiretta, nonché tutti gli istituti contrattuali, saranno proporzionati all’orario di lavoro concordato, con riferimento al trattamento contrattuale dei lavoratori a tempo pieno."
         },
-        "transformation": "For each eligible holiday stated by the caller, pay eight hourly quotas of the ordinary pay chain separately from hours actually worked; include this treatment in the existing 4.95% riposi and 18.5% Cassa Edile bases under Arts. 5 B and 18. Under Art. 78, multiply the holiday hours by agreed weekly hours divided by full-time weekly hours, just as for the hourly divisor, so the resulting pay is proportional. An absent count is reported as missing, not interpreted as zero. The caller resolves eligibility and local holidays; no dates are inferred.",
+        "transformation": "For each eligible holiday stated by the caller, pay eight hourly quotas of the ordinary pay chain separately from hours actually worked; include this treatment in the existing 4.95% riposi and 18.5% Cassa Edile bases under Arts. 5 B and 18. Under Art. 78, multiply the holiday hours by agreed weekly hours divided by full-time weekly hours, just as for the hourly divisor, so the resulting pay is proportional. An absent count is reported as missing, not interpreted as zero. The caller resolves eligibility and local holidays; no dates are inferred. Eight hours is the measure of the ordinary operai (Art. 17 point 3); for the discontinuous operai it is 9.6 hours, the extra 1.6 hours stated by the caller with the hours of the month; the 4 November (8 hours) is one more stated holiday.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -842,7 +842,7 @@
           "quote": "contrattuali si determina dividendo per 173 i minimi tabellari della classificazione. L’ammontare così ottenuto verrà moltiplicato per le ore lavorate e per quelle"
         },
         "transformation": "The operai are paid by the hour: the monthly elements (minimo, ex contingenza, EDR) over the hourly divisor 173 times PeriodFacts.ordinary_hours_worked. The ferie and the riposi permits are not paid as days of the month: the 18.5% of Art. 18 and the 4.95% of Art. 5 cover them. Apprentices are paid their reduced hourly elements (Art. 92); a part-time operaio the hourly elements of the level on the hours worked.",
-        "note": "The hours 'dovute dal datore di lavoro a norma di legge e di contratto' (the festività of Art. 17 point 3, 8 hours of the point 4 elements) are paid as holiday_hours (holiday_provenance).",
+        "note": "The hours 'dovute dal datore di lavoro a norma di legge e di contratto' (the festività of Art. 17 point 3, 8 hours of the point 4 elements) are paid as holiday_hours (holiday_provenance). The 9.6 hours of the operai on discontinuous work or simple waiting and custody (Art. 17) and the 8 hours of the abolished 4 November are stated by the caller: the extra 1.6 hours added to the hours of the month, the 4 November as one more holiday in November (coverage note on holidays).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -2572,7 +2572,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "76a9e7cfbc218f2d1f381b049101421d5d9bb6aba1897c6e95a9c279dd5713e4",
+    "source_hash": "a94408202ade0c1c13666f1db33051aa141a500eba6a202b0a9fa34b6c587f9f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3789,7 +3789,7 @@
   },
   "verification": {
     "confidence": "verified",
-    "readiness": "reviewed",
+    "readiness": "production",
     "verified_cases": 2,
     "reviews": [
       {
@@ -5207,6 +5207,81 @@
           "work_rules.sickness_rules",
           "work_rules.sickness_rules.hourly_employer_integration",
           "sickness.pay.handlers"
+        ]
+      },
+      {
+        "id": "2026-12-13-gpt-edilizia-ance-recheck",
+        "date": "2026-12-13",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Independent recheck, by a separate model, of every value the same-process reviews from 24 October 2026 checked, against the CCNL of 19 April 2010, the coordinated text of the CCNL of 21 February 2025, the Art. 92 text of 2019, the ANCE table of March 2026 and L. 153/1969 art. 12; corrections in the entries 2026-12-13-gpt-edilizia-ance-recheck-fixes and 2026-12-13-gpt-edilizia-ance-sickness-recheck.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/archive/37937-Art%20%2092%20Apprendistato-Nota%20a%20verbale.pdf",
+            "sha256": "2c1dd751b7a557e1d9bd1cea08af236bf2d24c51bc8089c698ca27d79e084c29"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/2026-TABELLA_RETRIBUZIONI_MARZO_2026.pdf",
+            "sha256": "29959db0aa086d2ca10e59a0aca6b6cbf59d686a741582320ff5a69ba5e0c07e"
+          }
+        ],
+        "findings": [
+          "Time supplements (Art. 19): hourly base, ordinary night, holiday, Sunday and Saturday premiums with the shift-worker exclusion of n. 12, overtime 35/40/55/70%, part-time supplementary 20%, elastic 20% and flexible 10%: match. hours_paid_apart on the holiday bands is the engine's convention that holiday work is paid on top of the holiday treatment, which Art. 18 keeps apart ('la retribuzione e la maggiorazione per lavoro normale festivo'). The annual caps (250 hours of overtime, 150 with consent; elastic hours up to 30%) are not amounts.",
+          "Riposi annui 4.95% and Cassa Edile 18.5% / 14.2% with their bases (Art. 5 B, 18, 24 point 4, Allegato D): match. Holiday hours: 8 for the ordinary operai, also on a Saturday or Sunday, in both bases, proportional for part time; the 9.6 hours of the discontinuous operai and the 4 November are stated by the caller, now said in the provenance notes.",
+          "Dual apprenticeship failed-title extension (Art. 92, p. 6) for both first-level tracks: match. Apprenticeship percentages, durations, base and the 2018 safeguard: match; whether role allowances of an apprentice are reduced is not settled by Art. 92, and the worker-favourable reading of 2026-12-11 (paid whole) stands (general criterion of 2026-12-06).",
+          "Cassa Edile sums in the INPS base (L. 153/1969 art. 12 c. 6) and the coverage notes the rechecked entries concern (pay elements, part time, apprenticeship, stale-note wording): match after the corrections of 2026-12-13.",
+          "Notice, caposquadra, sickness and the absence reduction: corrected in the two entries of 2026-12-13 named in the scope; the 42-month comporto boundary kept as worker-favourable."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.notice",
+          "work_rules.time_supplements",
+          "work_rules.time_supplements.supplement_bands",
+          "levels.fixed_allowances[CAPOSQUADRA]",
+          "parameters.hourly_pay.percentages",
+          "compensation.element.rules",
+          "parameters.hourly_pay.holiday_hours",
+          "parameters.hourly_pay.holiday_provenance",
+          "work_rules.sickness_rules.hourly_employer_integration",
+          "sickness.pay.handlers",
+          "dual_apprenticeship[diploma_ifts].failed_title_extension",
+          "dual_apprenticeship[qualifica_altri].failed_title_extension",
+          "work_rules.time_supplements.supplement_bands[ANCE_DOMENICA_RIPOSO]",
+          "work_rules.time_supplements.overtime_bands",
+          "coverage.notes",
+          "coverage.notes.5.text",
+          "parameters.hourly_pay.provenance.note",
+          "parameters.cassa_edile_inps_base_share",
+          "apprenticeship"
+        ],
+        "rechecks": [
+          "2026-10-31-ai-sickness-comporto",
+          "2026-11-01-ai-notice",
+          "2026-11-02-ai-ordinary-premiums",
+          "2026-11-02-ai-night-holiday",
+          "2026-11-08-ai-edilizia-ance-saturday",
+          "2026-11-08-ai-edilizia-ance-capisquadra",
+          "2026-11-08-ai-capisquadra-floor",
+          "2026-11-08-ai-capisquadra-integration",
+          "2026-11-09-ai-holiday-hours",
+          "2026-11-09-ai-holiday-hours-part-time",
+          "2026-11-09-ai-hourly-sickness",
+          "2026-11-09-ai-ance-failed-title-extension",
+          "2026-11-09-ai-ance-shift-exclusion",
+          "2026-11-09-ai-supplementary-scope",
+          "2026-12-10-ai-edilizia-ance-stale-notes",
+          "2026-12-10-ai-edilizia-ance-cassa-worker-share",
+          "2026-12-11-ai-edilizia-ance-apprentice-roles"
         ]
       }
     ],
