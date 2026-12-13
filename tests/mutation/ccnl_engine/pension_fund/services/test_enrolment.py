@@ -364,6 +364,7 @@ class TestNotEnrolled:
         assert facts == {"pension_fund"}
         assert not result.is_payable
 
+    @pytest.mark.census("commercio-confcommercio")
     def test_ccnl_without_fund_data_still_needs_the_enrolment(self) -> None:
         """Commercio has a negotiated fund the bundle does not hold.
 

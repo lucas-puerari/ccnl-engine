@@ -258,6 +258,7 @@ def test_bcc_does_not_pay_the_fourth_of_november() -> None:
     assert _paid(result) is None
 
 
+@pytest.mark.census("commercio-confcommercio")
 def test_a_sunday_clause_ignores_the_rest_day() -> None:
     """Commercio art. 154 pays 1 November 2026 on the Sunday, rest or not."""
     sunday = _run(_COMMERCIO, 2026, 11)

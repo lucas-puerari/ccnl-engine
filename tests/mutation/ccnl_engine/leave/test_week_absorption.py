@@ -91,6 +91,7 @@ def test_a_supermarket_absorbs_72_hours_of_rol(slug: str) -> None:
     }
 
 
+@pytest.mark.census("commercio-confcommercio")
 def test_another_shop_of_a_firm_of_20_follows_art_133() -> None:
     """Art. 133 c): 56 of ROL and 16 of ex festività, 16 of ROL left."""
     assert _permits("commercio-confcommercio", 38, None, 20) == {

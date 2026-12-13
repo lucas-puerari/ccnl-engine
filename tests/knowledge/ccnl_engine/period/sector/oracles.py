@@ -1273,14 +1273,11 @@ def _fipe_june(tranche: int) -> tuple[Pay, ...]:
     pays = [Pay(_run(m), _fipe(m, tranche), _fipe(m, tranche)) for m in range(1, 6)]
     last = _fipe(6, tranche)
     #: Six twelfths of the tredicesima are paid with the last month, with the
-    #: residual leave.
-    june = last + _cents(last * 6 / 12) + _fipe_leave(last)
-    fourteenth = _cents(last * 6 / 12)
-    return (
-        *pays,
-        Pay(_run(6), june, june),
-        Pay(_run(6, "fourteenth"), fourteenth, fourteenth),
-    )
+    #: residual leave; so is the quattordicesima, due with the pay of July
+    #: (art. 184 c. 2) after the employment ends: six twelfths of the pay in
+    #: force on 30 June.
+    june = last + _cents(last * 6 / 12) + _fipe_leave(last) + _cents(last * 6 / 12)
+    return (*pays, Pay(_run(6), june, june))
 
 
 #: 1 November 2026, a Sunday and the default rest day, pays one twenty-sixth
