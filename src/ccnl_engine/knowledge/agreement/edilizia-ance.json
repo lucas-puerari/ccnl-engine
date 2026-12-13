@@ -2572,7 +2572,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "a94408202ade0c1c13666f1db33051aa141a500eba6a202b0a9fa34b6c587f9f",
+    "source_hash": "c43c82974a8b117a6ce026fb8e5fc2def536b7a2504d65a69533a4af4c5fe970",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5281,6 +5281,31 @@
           "2026-11-09-ai-supplementary-scope",
           "2026-12-10-ai-edilizia-ance-stale-notes",
           "2026-12-10-ai-edilizia-ance-cassa-worker-share",
+          "2026-12-11-ai-edilizia-ance-apprentice-roles"
+        ]
+      },
+      {
+        "id": "2026-12-13-ai-edilizia-ance-apprentice-recheck",
+        "date": "2026-12-13",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The apprenticeship of the operai (Art. 92, ANCE text of 4 April 2019, pp. 7-8), read again by a model of another family than the one of the entry 2026-12-11-ai-edilizia-ance-apprentice-roles (openai-codex) and of its first recheck (gpt-6-sol).",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/archive/37937-Art%20%2092%20Apprendistato-Nota%20a%20verbale.pdf",
+            "sha256": "2c1dd751b7a557e1d9bd1cea08af236bf2d24c51bc8089c698ca27d79e084c29"
+          }
+        ],
+        "findings": [
+          "p. 7: 72%, 72%, 78%, 78%, 85%, 90% by semester for levels 2 to 7 on 'minimo di paga base o stipendio mensile, ex indennità di contingenza, indennità territoriale di settore [...], EDR, eventuale elemento variabile della retribuzione': match with apprenticeship[standard] and its base. The caposquadra maggiorazione is outside that base and the percentages are a floor ('non può essere inferiore'): paying it whole stands (worker-favourable reading). p. 8: the 2018 tables of the contracts signed before 1 April 2019 stay: match with the coverage note."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "apprenticeship",
+          "coverage.notes"
+        ],
+        "rechecks": [
           "2026-12-11-ai-edilizia-ance-apprentice-roles"
         ]
       }
