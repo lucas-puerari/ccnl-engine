@@ -8,6 +8,7 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine import (
+    CompetenceYearPlan,
     EmployerProfile,
     Employment,
     Headcount,
@@ -22,6 +23,7 @@ from ccnl_engine.events import ArrearsEvent, OvertimeEvent, OvertimeKind, WorkEv
 from ccnl_engine.inputs import (
     EmploymentPeriod,
     Permanent,
+    PriorYearTaxFacts,
     TerminationCause,
 )
 from ccnl_engine.period.request.events.validators import WORK_DAY_EVENTS, event_errors
@@ -137,3 +139,49 @@ def test_the_refusal_reaches_the_request() -> None:
     """The input is refused on construction, before any item."""
     with pytest.raises(InvalidInputError, match="paternity event"):
         _input(_paternity(9, 10), _paternity(10, before=2), month=2)
+
+
+def _year_with(**periods: tuple[PaternityLeaveEvent, ...]) -> CompetenceYearPlan:
+    return CompetenceYearPlan(
+        year=2026,
+        employment=Employment(
+            ccnl_id="commercio-confcommercio",
+            level_code="4",
+            contract_type=Permanent(),
+            employment_period=EmploymentPeriod(date(2026, 1, 1)),
+        ),
+        employer=EmployerProfile(headcount=Headcount(50)),
+        prior_year=PriorYearTaxFacts(employment_income=Decimal(20000)),
+        periods={int(m): PeriodFacts(events=e) for m, e in periods.items()},
+    )
+
+
+def _leave(month: int, *days: int, before: int = 0) -> PaternityLeaveEvent:
+    return PaternityLeaveEvent(
+        tuple(date(2026, month, d) for d in days), days_taken_before=before
+    )
+
+
+def test_a_plan_chains_the_parts_of_a_leave_across_months() -> None:
+    """M05: six days in March and five in April are one leave of eleven days.
+
+    The April part must count the six before it; the same event passed to the
+    runs of both its months counts once; a leave nine months later is
+    another birth.
+    """
+    with pytest.raises(InvalidInputError, match="holds 6 day"):
+        _year_with(**{
+            "3": (_leave(3, 2, 3, 4, 5, 6, 9),),
+            "4": (_leave(4, 1, 2, 3, 6, 7),),
+        })
+    _year_with(**{
+        "3": (_leave(3, 2, 3, 4, 5, 6, 9),),
+        "4": (_leave(4, 1, 2, 3, 6, 7, before=6),),
+    })
+    spanning = PaternityLeaveEvent((
+        date(2026, 3, 30),
+        date(2026, 3, 31),
+        date(2026, 4, 1),
+    ))
+    _year_with(**{"3": (spanning,), "4": (spanning,)})
+    _year_with(**{"1": (_leave(1, 5, 6),), "11": (_leave(11, 2, 3),)})

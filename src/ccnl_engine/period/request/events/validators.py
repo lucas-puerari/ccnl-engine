@@ -26,12 +26,12 @@ from ccnl_engine.working_time.inputs import (
 from ccnl_engine.working_time.standby.inputs import StandbyEvent
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator
+    from collections.abc import Iterable, Iterator
     from datetime import date
 
     from ccnl_engine.employment.period.inputs import EmploymentPeriod
 
-__all__ = ["WORK_DAY_EVENTS", "event_errors"]
+__all__ = ["WORK_DAY_EVENTS", "event_errors", "paternity_errors"]
 
 #: Events of work done or not done on a day: a day outside the employment
 #: has no work.  Arrears, bonuses, a notice act and the like may be dated
@@ -91,30 +91,49 @@ def _work_day_errors(
             )
 
 
-def _paternity_errors(events: tuple[object, ...]) -> Iterator[str]:
-    seen: set[date] = set()
+#: The span of one paternity leave: two months before the birth to five after
+#: (art. 27-bis c. 1 D.Lgs. 151/2001); two births cannot fall in it.
+_LEAVE_SPAN_DAYS = 214
+
+
+def paternity_errors(events: Iterable[object]) -> tuple[str, ...]:
+    """Return why the paternity events of a run or a plan do not chain.
+
+    The same event repeated in the runs of its months counts once.  Events
+    whose first days fall within one leave span are parts of one leave: a
+    later part counts the days of the earlier ones in ``days_taken_before``,
+    and no day is in two parts.
+
+    Returns:
+        One reason per part that does not count the parts before it or
+        shares a day with them; empty when they chain.
+    """
     leaves = sorted(
-        (e for e in events if isinstance(e, PaternityLeaveEvent)),
-        key=lambda e: e.days[0],
+        {e for e in events if isinstance(e, PaternityLeaveEvent)},
+        key=lambda e: (e.days[0], e.days_taken_before),
     )
-    counted = 0
+    errors: list[str] = []
+    seen: set[date] = set()
+    counted, first = 0, None
     for event in leaves:
-        # One birth a run: a later part of the leave counts the earlier ones.
+        if first is None or (event.days[0] - first).days > _LEAVE_SPAN_DAYS:
+            seen, counted, first = set(), 0, event.days[0]
         if counted and event.days_taken_before < counted:
-            yield (
+            errors.append(
                 f"PaternityLeaveEvent of {event.event_date}: an earlier part of the "
-                f"leave in the run holds {counted} day(s), and days_taken_before "
+                f"leave holds {counted} day(s), and days_taken_before "
                 f"states {event.days_taken_before}; a part counts the days before it"
             )
         counted = event.days_taken_before + len(event.days)
         twice = sorted(seen.intersection(event.days))
         if twice:
-            yield (
+            errors.append(
                 f"PaternityLeaveEvent of {event.event_date}: {len(twice)} day(s) "
-                f"from {twice[0]} are in another paternity event of the run; a "
-                "day of leave is paid once"
+                f"from {twice[0]} are in another paternity event; a day of leave "
+                "is paid once"
             )
         seen.update(event.days)
+    return tuple(errors)
 
 
 def event_errors(
@@ -132,5 +151,5 @@ def event_errors(
     return (
         *_settlement_errors(events, employment),
         *_work_day_errors(events, employment),
-        *_paternity_errors(events),
+        *paternity_errors(events),
     )
