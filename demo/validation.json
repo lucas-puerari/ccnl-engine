@@ -120,6 +120,21 @@
         "employer_cost"
       ]
     },
+    "logistica-trasporto-confetra": {
+      "scenarios": [],
+      "covered": [
+        "base_salary"
+      ],
+      "uncovered": [
+        "gross",
+        "employee_contributions",
+        "employer_contributions",
+        "tax",
+        "net",
+        "tfr",
+        "employer_cost"
+      ]
+    },
     "metalmeccanico-federmeccanica": {
       "scenarios": [
         {
