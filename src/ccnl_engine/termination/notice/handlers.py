@@ -20,7 +20,9 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.decision.models import (
     CalculationDecision,
+    CalculationIssue,
     CalculationStatus,
+    IssueCause,
 )
 from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.errors import InvalidInputError
@@ -210,7 +212,31 @@ def _handle_notice_indemnity(
     if not unworked:
         return EventEffect(decisions=[_decision(terms, "notice_worked", _ZERO, inputs)])
     amount = money(monthly * pays * unworked / Decimal(period.counted))
-    return _post(amount, terms, inputs, ctx, (), tfr=rules.tfr_base is True)
+    effect = _post(amount, terms, inputs, ctx, (), tfr=rules.tfr_base is True)
+    if band.working_days and terms.week_days is None:
+        effect.issues = [*effect.issues, _week_assumed()]
+    return effect
+
+
+def _week_assumed() -> CalculationIssue:
+    """Return the notice that a six-day week was assumed for working days.
+
+    Returns:
+        A provisional issue whose message names
+        ``Employment.full_time_week_days``: the amount stands, and a five-day
+        week would pay the working days over 22, not 26.
+    """
+    return CalculationIssue(
+        code="notice_week_days_assumed",
+        message=(
+            "the notice is in working days and the week is not stated "
+            "(Employment.full_time_week_days): a six-day week is assumed; a "
+            "five-day week pays the working days over 22, not 26"
+        ),
+        status=CalculationStatus.PROVISIONAL,
+        capability=NOTICE,
+        cause=IssueCause.CONDITION,
+    )
 
 
 def _post(
