@@ -115,6 +115,10 @@ def _options(request: PeriodInput, owner: str, name: str) -> tuple[str, ...]:
     return ()
 
 
+#: The requests of the facade: a field of one is not a field of another.
+_REQUESTS = frozenset({"PeriodInput", "CompetenceYearPlan", "TaxYearPlan"})
+
+
 def required_facts(
     request: PeriodInput, result: PeriodResult
 ) -> tuple[RequiredFact, ...]:
@@ -122,8 +126,11 @@ def required_facts(
 
     Returns:
         One entry per field of the registry the run needs and was not
-        given, in registry order.
+        given, in registry order; a field of another request (a year plan
+        when the request is a period) is not one the caller can fill, and
+        is left out, so a fact appears once, on the path of ``request``.
     """
+    others = _REQUESTS - {type(request).__name__}
     named = {b.detail for b in result.blockers}
     decided = {d.capability for d in result.decisions}
     found: list[RequiredFact] = []
@@ -133,6 +140,8 @@ def required_facts(
         fact, capability = default.fact or "", default.capability or ""
         enforcement = default.enforcement or FactEnforcement.PENDING
         owner, _, name = path.partition(".")
+        if owner in others:
+            continue
         # A blocker names the fact, or its last part (``category``).
         if {fact, fact.rpartition(".")[2], name} & named:
             status = "missing"
