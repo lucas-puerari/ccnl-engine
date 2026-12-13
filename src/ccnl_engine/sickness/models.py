@@ -103,6 +103,11 @@ class SicknessEpisode:
         agricultural_days: Days of registration in the elenchi of an operaio
             agricolo a tempo determinato, the year before and the current
             one; ``None`` when not stated (INPS then pays up to 180 a year).
+        unjustified_absence_hours_before: Hours of unjustified absence,
+            subject to disciplinary measures, in the calendar month before
+            the illness started; ``None`` when there were none.  Read only by
+            a CCNL that reduces its treatment by them (Edilizia ANCE Art. 26:
+            1/173 of the treatment for each hour).
 
     Raises:
         InvalidInputError: When the identifier is blank, a day is not a
@@ -110,7 +115,9 @@ class SicknessEpisode:
             ``prior_worked_days`` is not an int in [0, 366], ``inps_base``
             is not an :class:`InpsSicknessBase` or a
             :class:`SpettacoloSicknessBase`, ``agricultural_days`` is not an
-            :class:`AgriculturalDays`, ``certified_until`` is not a date or
+            :class:`AgriculturalDays`,
+            ``unjustified_absence_hours_before`` is not a non-negative
+            :class:`~decimal.Decimal`, ``certified_until`` is not a date or
             precedes ``ended_on``, the episode ends before it starts or
             continues itself.
     """
@@ -133,6 +140,7 @@ class SicknessEpisode:
     inps_recognized: bool | None = None
     contractual_daily_wage_by_year: dict[int, Decimal] | None = None
     certified_until: date | None = None
+    unjustified_absence_hours_before: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         validate_episode(self)

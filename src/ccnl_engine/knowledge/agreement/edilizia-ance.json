@@ -2572,7 +2572,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "30c621eac3f1669b51ad049d50589a3091e64e2250dcb0f41f6a3c5942a1c846",
+    "source_hash": "76a9e7cfbc218f2d1f381b049101421d5d9bb6aba1897c6e95a9c279dd5713e4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3457,7 +3457,8 @@
             "day_until": 366,
             "coefficient": "0.5495"
           }
-        ]
+        ],
+        "absence_reduction_divisor": "173"
       },
       "day_bands": [
         {
@@ -3486,16 +3487,16 @@
           "section": "Art. 26 Trattamento in caso di malattia (operai)",
           "quote": "In caso di malattia, l’operaio non in prova ha diritto alla conservazione del posto per un periodo di nove mesi consecutivi (pari a 270 giorni di calendario), senza interruzione dell’anzianità. L’operaio con un’anzianità superiore a tre anni e mezzo ha diritto alla conservazione del posto per un periodo di dodici mesi consecutivi (pari a 365 giorni di calendario), senza interruzione dell’anzianità. Nel caso di più malattie o ricadute nella stessa malattia, l’operaio ha diritto alla conservazione del posto per un periodo massimo complessivo di nove mesi nell’arco di 20 mesi consecutivi. L’operaio con un’anzianità superiore a tre anni e mezzo ha diritto alla conservazione del posto per un periodo massimo complessivo di 12 mesi nell’arco di 24 mesi consecutivi. [...] Durante l’assenza dal lavoro per malattia l’impresa, entro i limiti della conservazione del posto di cui al presente articolo, è tenuta ad erogare mensilmente all’operaio e all’apprendista non in prova un trattamento economico giornaliero pari all’importo che risulta moltiplicando le quote orarie sottoindicate della retribuzione costituita dal minimo di paga base, dall’elemento economico territoriale (in vigore fino al 31 dicembre 2010), dalla indennità territoriale di settore e dall’ex indennità di contingenza, per il numero di ore corrispondente alla divisione per sei dell’orario contrattuale settimanale in vigore nella circoscrizione durante l’assenza per malattia. [...] a) per il 1°, 2° e 3° giorno nel caso la malattia superi 6 giorni: 0,5495; b) per il 1°, 2° e 3° giorno nel caso la malattia superi 12 giorni: 1,0495; c) dal 4° al 20° giorno, per le giornate indennizzate dall’INPS: 0,3795; d) dal 21° al 180° giorno, per le giornate indennizzate dall’INPS: 0,1565; e) dal 181° giorno al compimento del 365° giorno, per le sole giornate non indennizzate dall’INPS: 0,5495. [...] Il trattamento economico giornaliero come sopra determinato è corrisposto dall’impresa all’operaio per sei giorni la settimana escluse le festività. [...] Durante l’assenza dal lavoro per malattia l’impresa, entro i limiti della conservazione del posto di cui al presente articolo, è tenuta ad erogare mensilmente all’operaio e all’apprendista non in prova un trattamento economico giornaliero pari all’importo che risulta moltiplicando le quote orarie sottoindicate della retribuzione costituita dal minimo di paga base, dall’elemento economico territoriale (in vigore fino al 31 dicembre 2010), dalla indennità territoriale di settore e dall’ex indennità di contingenza"
         },
-        "transformation": "Direct employer coefficients on the hourly minimum, ex contingenza and the indennità territoriale di settore of the provincial table (its, paid by the hour), excluding EDR, times one sixth of contracted weekly hours. Art. 5 (PDF p. 26) sets the standard 40-hour week. Waiting days 1-3: 0 up to 6 days, 0.5495 above 6, 1.0495 above 12; INPS-covered days 4-20: 0.3795, days 21-180: 0.1565; days 181-365 without INPS: 0.5495. Six payable days weekly excluding holidays; direct employer payment independent of the INPS indemnity; zero target rates retain day segmentation without treating the employer coefficients as combined INPS targets. Comporto: the sick days of every illness within the 20 months that end on the day, at most 270 (nine months, the CCNL's own 270 calendar days), and within 24 months at most 365 past three and a half years of seniority; the band from 42 completed months reads 'superiore a tre anni e mezzo' as three and a half completed years. The comporto of one illness (270 and 365 days) is held by the same windows. Read on 2026-10-31.",
+        "transformation": "Direct employer coefficients on the hourly minimum, ex contingenza and the indennità territoriale di settore of the provincial table (its, paid by the hour), excluding EDR, times one sixth of contracted weekly hours. Art. 5 (PDF p. 26) sets the standard 40-hour week. Waiting days 1-3: 0 up to 6 days, 0.5495 above 6, 1.0495 above 12; INPS-covered days 4-20: 0.3795, days 21-180: 0.1565; days 181-365 without INPS: 0.5495. Six payable days weekly excluding holidays; direct employer payment independent of the INPS indemnity; zero target rates retain day segmentation without treating the employer coefficients as combined INPS targets. Comporto: the sick days of every illness within the 20 months that end on the day, at most 270 (nine months, the CCNL's own 270 calendar days), and within 24 months at most 365 past three and a half years of seniority; the band from 42 completed months reads 'superiore a tre anni e mezzo' as three and a half completed years. The comporto of one illness (270 and 365 days) is held by the same windows. Read on 2026-10-31. The treatment is reduced by 1/173 for each hour of unjustified absence, subject to the disciplinary measures of Art. 99, in the calendar month before the illness (Art. 26, PDF p. 51; coordinated text of 2025, pp. 31-32: 'ridotto di 1/173 per ogni ora di assenza ingiustificata'): SicknessEpisode.unjustified_absence_hours_before. The 1/208 of the discontinuous operai concerns a category the bundle does not pay apart. The higher comporto applies from 42 completed months of seniority: 'superiore a tre anni e mezzo' is one day past 42 months, a day the completed months of the request cannot tell apart (maintainer decision of 2026-12-13, general criterion: worker-favourable reading).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-11-09T17:08:28Z",
           "effective_from": "2025-02-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-09T17:08:28Z",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-13T12:00:00Z",
           "verification_status": "verified",
-          "review_id": "2026-12-07-ai-edilizia-ance-operai-sickness"
+          "review_id": "2026-12-13-gpt-edilizia-ance-sickness-recheck"
         }
       }
     },
@@ -5172,6 +5173,40 @@
           "levels.fixed_allowances[CAPOSQUADRA]",
           "compensation.element.rules",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-13-gpt-edilizia-ance-sickness-recheck",
+        "date": "2026-12-13",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The sickness rules of the operai (Art. 26) and the engine that pays the hourly integration (sickness.pay.handlers, sickness.integration.hourly), read again by a separate model against the CCNL of 19 April 2010 and the coordinated text of 2025.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/2026-TABELLA_RETRIBUZIONI_MARZO_2026.pdf",
+            "sha256": "29959db0aa086d2ca10e59a0aca6b6cbf59d686a741582320ff5a69ba5e0c07e"
+          }
+        ],
+        "findings": [
+          "Base (minimo, ex contingenza, indennità territoriale di settore, no EDR), one sixth of the weekly hours, six days a week without holidays, coefficients 0.5495 / 1.0495 / 0.3795 / 0.1565 / 0.5495 with their thresholds and INPS conditions: match.",
+          "Missing: the reduction of 1/173 for each hour of unjustified absence in the calendar month before the illness (p. 51). Added as HourlyEmployerIntegration.absence_reduction_divisor and SicknessEpisode.unjustified_absence_hours_before; none stated is none.",
+          "Comporto 270 days in 20 months and 365 in 24 above three and a half years: match. The band starts at 42 completed months: worker-favourable by one day, kept (general criterion of 2026-12-06).",
+          "Not modelled by these rules and paid elsewhere: the 4.95% on short carenza and the 18.5% Cassa Edile accrual during sickness (hourly percentages). Relapses follow the episode the caller marks."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules.hourly_employer_integration",
+          "sickness.pay.handlers"
         ]
       }
     ],

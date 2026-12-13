@@ -48,6 +48,7 @@ def hourly_segment_pay(
         terms.history.offset(episode)
         + (episode.ended_on - episode.started_on).days
         + 1,
+        episode.unjustified_absence_hours_before,
     )
     return (
         paid[0],
