@@ -35,9 +35,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, termination_notice |
+| **Limits of this contract** | base_salary |
 
-2 documented simplification(s) and 1 missing feature(s): see [Known simplifications](#known-simplifications).
+2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -54,7 +54,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2021-06-08 |
-| **Last review** | 2026-12-07 |
+| **Last review** | 2026-12-13 |
 | **Latest salary tranche** | 2025-07-01 |
 
 ## Review history
@@ -82,6 +82,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-15 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: travel. |
 | 2026-12-07 | claude-opus-5-5 (ai) | Arts. 22, 24, 33, 38, 51 and 54 and the apprenticeship annex, read on the cited PDFs by sha256, against the open limitations of the file. | corrected | Impiegati scatti priced at the month they matured and kept on promotion (art. 22 p. 41); the 50% ceiling cannot bind.<br>Apprenticeship tracks scale to a stated shorter term (Allegato 8 p. 120).<br>Added the collection allowance (5% of base pay) and the four hourly duty allowances (art. 24 pp. 43-44); EDAR is an individual element of a closed cohort.<br>Added the elastic-clause placement (10% global) and increase (28% + 1.5% base) bands (art. 33, CNEL 139292 p. 16); the 28% already holds the deferred incidence.<br>Impiegati sickness after the probation; 'intera retribuzione (stipendio e contingenza)' read as the whole pay (worker-favourable).<br>Continuous night premium stated as an individual element entering the institutes of art. 38 p. 57.<br>Hardship allowance (art. 24 p. 43) left open: the base of the day is not settled. |
 | 2026-12-07 | claude-opus-5-5 (ai) | Art. 24 hardship allowance and art. 19 daily divisor, CNEL 105782 pp. 40, 43. | corrected | Hardship allowance modelled as a daily presence allowance at 15% of the daily tabellare, per the maintainer decision on its base. |
+| 2026-12-13 | claude-opus-5-5 (ai) | The termination notice of art. 57, from a proposal by gpt-6-sol on the signed texts of the CNEL archive. | corrected | The quote of art. 57 matches the signed text (sha256 recorded); the 2021 renewal refers to art. 57 without replacing it, and the 2025 renewal and the August integrative text are not signed by ANIP. |
 
 ## Salary table
 
@@ -350,6 +351,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     VARIABLE ALLOWANCES (CNEL 105782 arts. 22 and 24, pp. 42-44): cash handling 3% of the tabellare (role maneggio_denaro); collection 5% of the retribuzione base, tabellare plus contingenza (role riscossione, COLLECTION); the hourly duties of a worker assigned to them as monthly amounts on 173 hours: slag removal EUR 0.05 (rimozione_scorie), industrial departments EUR 0.036 (reparti_industriali), controlled radioactive areas EUR 0.12 (zone_radioattive), underground or covered metro EUR 0.03 (sottosuolo, not cumulative). The EDAR of the 2007 CCNL kept ad personam by the workers in service on 31 May 2011 is a historical cohort: the caller states it as IndividualElement(code='edar', absorbable=False, extra_months=True, tfr_relevant=True) and drops it from the month of the first scatto after 31 May 2011 (impiegati) or of the four years of sector seniority (operai). The mezzi di locomozione, alta montagna, lontananza and aeroportuale allowances are set by territorial agreements.
     
     HARDSHIP ALLOWANCE (CNEL 105782 art. 24, p. 43): 15% of the daily tabellare for each day of cleaning with bilancino, ponte, scala aerea or romana (HARDSHIP, parameters.daily_presence_allowances). Maintainer decision of 2026-12-07: the day is the tabellare over the art. 19 divisor, 22 on five days a week and 26 on six. The worker states the role lavoro_disagiato and PeriodFacts.presence_days counts the qualifying days of the month (zero if none).
+    
+    TERMINATION NOTICE (art. 57 of the CCNL of 31 May 2011, CNEL 105782, kept by the ANIP renewal of 8 June 2021): operai 15 days on dismissal, 7 on resignation; impiegati and quadri by level and service (up to 5, up to 10, over 10 years), resignation half of the dismissal term, a half day rounded down (maintainer criterion of 2026-12-06); from the middle or the end of the month. The recipient's right to end the notice early, its counting in the seniority and the job-search leave are not modelled.
     
 
 ## Raw data
