@@ -56,7 +56,7 @@
     },
     {
       "output": "gross",
-      "value": "2495.04",
+      "value": "4147.73",
       "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -64,7 +64,7 @@
     },
     {
       "output": "employee_contributions",
-      "value": "243.43",
+      "value": "404.71",
       "perimeter": "INPS contributions withheld from the worker in the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -72,7 +72,7 @@
     },
     {
       "output": "employer_contributions",
-      "value": "770.54",
+      "value": "1281.04",
       "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -80,7 +80,7 @@
     },
     {
       "output": "tax",
-      "value": "357.18",
+      "value": "838.83",
       "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -88,7 +88,7 @@
     },
     {
       "output": "net",
-      "value": "2087.52",
+      "value": "3183.03",
       "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -96,7 +96,7 @@
     },
     {
       "output": "tfr",
-      "value": "172.34",
+      "value": "286.50",
       "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -104,7 +104,7 @@
     },
     {
       "output": "employer_cost",
-      "value": "3437.92",
+      "value": "5715.27",
       "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -113,10 +113,10 @@
   ],
   "review": {
     "reviewer": "claude-opus-5-5",
-    "date": "2026-11-05",
+    "date": "2026-12-13",
     "owner": "maintainer",
-    "review_by": "2027-05-06",
-    "rewritten_because": "Art. 186 Fondo Est now covers ristorazione collettiva: an employer that states no fund owes the EUR 16 element on 14 months"
+    "review_by": "2027-06-13",
+    "rewritten_because": "FIPE art. 184 c. 2: the quattordicesima is paid with the July pay, so a termination on 30 June settles it in the June payslip"
   },
   "versions": {
     "engine": "0.6.0",

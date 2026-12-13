@@ -169,8 +169,9 @@ def _payment_of(plan: CompetenceYearPlan, run: PayrollRun, ccnl: CCNL) -> Paymen
     An extra month the plan gives no date is paid on the day
     :func:`~ccnl_engine.extra_month.schedule.rules.extra_payment_date`
     resolves (the CCNL day, e.g. Christmas Eve and 1 July for the CCNL
-    Terziario art. 220 and 221, else the plan's day of its month), unless
-    the plan overrides the calendar.
+    Terziario art. 220 and 221, else the plan's day of its month), or with
+    the ordinary pay of the month the CCNL names, on the day the plan pays
+    it (FIPE art. 184 c. 2: July), unless the plan overrides the calendar.
 
     Returns:
         The payment of the run.
@@ -182,6 +183,16 @@ def _payment_of(plan: CompetenceYearPlan, run: PayrollRun, ccnl: CCNL) -> Paymen
         or run.run_id in plan.dated_runs
     ):
         return planned
+    params = ccnl.parameters
+    clause = (
+        params.thirteenth_payment_day
+        if run.run_kind is RunKind.THIRTEENTH
+        else params.fourteenth_payment_day
+    )
+    if clause is not None and clause.day is None:
+        # With the ordinary pay of the month: its day, the plan's own included.
+        regular = plan.payment_for(PayrollRun.regular(run.year, clause.month))
+        return PaymentId(run.identifier, regular.payment_date)
     return PaymentId(
         run.identifier,
         extra_payment_date(

@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.termination.notice.models import NoticeStart
 
 if TYPE_CHECKING:
+    from ccnl_engine.calendar.holiday.models import NationalHolidays
     from ccnl_engine.termination.notice.models import NoticeBand
 
 __all__ = ["NoticePeriod", "next_monday", "notice_period"]
@@ -33,31 +34,66 @@ class NoticePeriod:
         band: The CCNL band it comes from.
         absent_days: Days of documented absence within it, which the notice
             does not count (:mod:`.absences`).
+        week_days: Working days of the week of a band in working days (5 or
+            6), ``None`` for a band in calendar time: the days the notice
+            counts, and pays in proportion, are then the working ones.
+        holidays: National holidays, which a band in working days skips.
+        absences: The documented absences the notice is moved past.
     """
 
     first_day: date
     last_day: date
     band: NoticeBand
     absent_days: int = 0
+    week_days: int | None = None
+    holidays: NationalHolidays | None = None
+    absences: tuple[tuple[date, date], ...] = ()
 
     @property
     def days(self) -> int:
         """Calendar days of notice, the absent ones included."""
         return (self.last_day - self.first_day).days + 1
 
+    def counts(self, day: date) -> bool:
+        """Return whether the notice counts ``day``.
+
+        Returns:
+            Every day of a band in calendar time; a working day, not a
+            national holiday, of a band in working days; never an absent day.
+        """
+        if any(first <= day <= last for first, last in self.absences):
+            return False
+        if self.week_days is None:
+            return True
+        return day.weekday() < self.week_days and not (
+            self.holidays is not None and self.holidays.is_holiday(day)
+        )
+
+    def _counted_from(self, start: date) -> int:
+        return sum(
+            self.counts(start + timedelta(days=n))
+            for n in range(max((self.last_day - start).days + 1, 0))
+        )
+
     @property
     def counted(self) -> int:
-        """Days of notice counted: the calendar days less the absent ones."""
-        return self.days - self.absent_days
+        """Days of notice counted, in the unit of the band, less the absent ones."""
+        if self.week_days is None and not self.absences:
+            return self.days - self.absent_days
+        return self._counted_from(self.first_day)
 
     def unworked_days(self, ended_on: date) -> int:
         """Return the days of notice after the last day of employment.
 
         Returns:
-            Zero when the employment lasts the whole notice.
+            The days counted after it, in the unit of the band (working days
+            for a band in working days, so that a Friday and the Sunday after
+            leave the same notice); zero when the employment lasts it all.
         """
         start = max(ended_on + _DAY, self.first_day)
-        return max((self.last_day - start).days + 1, 0)
+        if self.week_days is None:
+            return max((self.last_day - start).days + 1, 0)
+        return self._counted_from(start)
 
 
 def next_monday(received_on: date) -> date:

@@ -227,6 +227,7 @@ def test_a_notice_partly_worked_pays_its_days_left() -> None:
     )
 
 
+@pytest.mark.census("commercio-confcommercio")
 def test_commercio_pays_the_days_with_the_extra_months_out_of_the_tfr() -> None:
     """Terziario Confcommercio level 4, over ten years, dismissed on 10 March.
 
@@ -757,3 +758,51 @@ def test_a_fiavet_dismissal_notice_starts_after_the_sickness() -> None:
         "2026-04-01",
         "2026-05-15",
     )
+
+
+@pytest.mark.parametrize(
+    ("ended", "amount"),
+    [
+        (date(2026, 3, 10), Decimal("833.67")),
+        (date(2026, 3, 13), Decimal("583.57")),
+        (date(2026, 3, 15), Decimal("583.57")),
+        (date(2026, 3, 23), Decimal("83.37")),
+        (date(2026, 3, 24), None),
+    ],
+    ids=["none-worked", "friday", "sunday", "one-left", "all-worked"],
+)
+def test_a_notice_in_working_days_pays_its_working_days_left(
+    ended: date, amount: Decimal | None
+) -> None:
+    """Edilizia ANCE operaio, five-day week: ten working days, 11 to 24 March.
+
+    Full: (1307.31 + 516.43 + 10.33) * 10 / 22 = 833.67.  Leaving on Friday
+    13 or Sunday 15 leaves the same seven working days (16-20, 23, 24):
+    833.67 * 7 / 10 on the unrounded value, 583.57; on Monday 23, one day,
+    83.37.  The days left are counted in the unit of the band, not in
+    calendar days (11/14 and 9/14 before).
+    """
+    result = PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 3),
+            payment_date=date(2026, 3, 27),
+            employment=Employment(
+                ccnl_id="edilizia-ance",
+                level_code="2",
+                category=WorkerCategory.OPERAIO,
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(_HIRED, ended, _D, False),
+                seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
+                pension_fund=NoPensionFund(),
+                tfr_treasury_fund=False,
+                full_time_week_days=5,
+            ),
+            employer=EmployerProfile(headcount=Headcount(20)),
+            facts=PeriodFacts(
+                ordinary_hours_worked=ContributableHours(Decimal(56)),
+                events=(_notice(_ACT),),
+            ),
+        )
+    )
+
+    assert _indemnity(result) == amount

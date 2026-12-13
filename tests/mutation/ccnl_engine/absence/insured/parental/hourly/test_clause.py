@@ -86,6 +86,7 @@ def test_the_hours_of_the_ccnl_apply_from_their_date(
     assert clause.sets_hours_on(day) is own
 
 
+@pytest.mark.census("commercio-confcommercio")
 def test_a_silent_ccnl_applies_the_criterion() -> None:
     """Commercio sets no hourly rule: the limitation does not concern it."""
     work = load_ccnl("commercio-confcommercio").work_rules
@@ -104,6 +105,7 @@ def test_an_unrecorded_ccnl_keeps_the_limitation() -> None:
     assert _limitations((), recorded, unpublished=False) == ()
 
 
+@pytest.mark.census("commercio-confcommercio")
 def test_no_hourly_leave_on_a_day_of_nursing_rest() -> None:
     """Under the criterion a day holding both is rejected."""
     leave = replace(_leave(2, 3), local_hourly_agreement=False)
@@ -183,6 +185,7 @@ def test_the_hours_of_a_day_of_leave(
     assert _day_hours(_leave(2, 3), cast("InsuredTerms", terms)) == hours
 
 
+@pytest.mark.census("commercio-confcommercio")
 def test_the_run_makes_the_days_with_the_ccnl_hours(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
