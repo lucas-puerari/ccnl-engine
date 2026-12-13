@@ -152,6 +152,10 @@ class CCNLReview(BaseModel):
         findings: Differences the review found, or notes on its scope.
         divergences: Differences from an independent output, each closed
             by a decision.
+        rechecks: Ids of earlier entries whose checked values this one
+            compared with the sources again; a ``separate_model`` or
+            ``human`` recheck covering all of them clears a ``same_process``
+            entry on a ``production`` CCNL.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -167,3 +171,4 @@ class CCNLReview(BaseModel):
     sources: tuple[ReviewSource, ...] = ()
     findings: tuple[str, ...] = ()
     divergences: tuple[Divergence, ...] = ()
+    rechecks: tuple[str, ...] = ()
