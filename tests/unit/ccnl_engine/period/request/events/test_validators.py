@@ -1,4 +1,4 @@
-"""Events that do not fit the employment are refused (review M01-M03)."""
+"""Events that do not fit the employment are refused (review M01-M04)."""
 
 from __future__ import annotations
 
@@ -17,6 +17,7 @@ from ccnl_engine import (
     PeriodInput,
 )
 from ccnl_engine.absence.inputs import AbsenceEvent
+from ccnl_engine.absence.insured.inputs import PaternityLeaveEvent
 from ccnl_engine.events import ArrearsEvent, OvertimeEvent, OvertimeKind, WorkEvent
 from ccnl_engine.inputs import (
     EmploymentPeriod,
@@ -108,3 +109,22 @@ def test_arrears_may_be_dated_apart() -> None:
 def test_without_an_employment_nothing_is_checked() -> None:
     """A request that tracks no employment has nothing to check against."""
     assert event_errors((_overtime(date(2026, 1, 8)),), None) == ()
+
+
+def _paternity(*days: int) -> PaternityLeaveEvent:
+    return PaternityLeaveEvent(tuple(date(2026, 2, d) for d in days))
+
+
+def test_a_paternity_day_in_two_events_is_refused() -> None:
+    """M04: the same 9 February in two events would pay it twice."""
+    assert event_errors((_paternity(9, 10), _paternity(11, 12)), None) == ()
+    (error,) = event_errors((_paternity(9, 10), _paternity(10, 11)), None)
+    assert "1 day(s) from 2026-02-10" in error
+    (error,) = event_errors((_paternity(9), _paternity(9)), None)
+    assert "2026-02-09" in error
+
+
+def test_the_refusal_reaches_the_request() -> None:
+    """The input is refused on construction, before any item."""
+    with pytest.raises(InvalidInputError, match="paternity event"):
+        _input(_paternity(9, 10), _paternity(10), month=2)

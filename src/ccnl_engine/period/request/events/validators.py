@@ -3,7 +3,8 @@
 An event the employment does not hold would book pay the worker is not
 owed: two settlements of the same TFR, a settlement before the termination
 it settles, overtime or an absence on a day before the hire or after the
-end.  The request refuses them at construction.
+end, a day of paternity leave in two events.  The request refuses them at
+construction.
 """
 
 from __future__ import annotations
@@ -11,6 +12,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.inputs import AbsenceEvent
+from ccnl_engine.absence.insured.inputs import PaternityLeaveEvent
 from ccnl_engine.compensation.hardship.inputs import HardshipWorkEvent
 from ccnl_engine.leave.inputs import LeaveTakenEvent
 from ccnl_engine.termination.inputs import TerminationTFREvent
@@ -25,6 +27,7 @@ from ccnl_engine.working_time.standby.inputs import StandbyEvent
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
+    from datetime import date
 
     from ccnl_engine.employment.period.inputs import EmploymentPeriod
 
@@ -88,6 +91,21 @@ def _work_day_errors(
             )
 
 
+def _paternity_errors(events: tuple[object, ...]) -> Iterator[str]:
+    seen: set[date] = set()
+    for event in events:
+        if not isinstance(event, PaternityLeaveEvent):
+            continue
+        twice = sorted(seen.intersection(event.days))
+        if twice:
+            yield (
+                f"PaternityLeaveEvent of {event.event_date}: {len(twice)} day(s) "
+                f"from {twice[0]} are in another paternity event of the run; a "
+                "day of leave is paid once"
+            )
+        seen.update(event.days)
+
+
 def event_errors(
     events: tuple[object, ...], employment: EmploymentPeriod | None
 ) -> tuple[str, ...]:
@@ -103,4 +121,5 @@ def event_errors(
     return (
         *_settlement_errors(events, employment),
         *_work_day_errors(events, employment),
+        *_paternity_errors(events),
     )

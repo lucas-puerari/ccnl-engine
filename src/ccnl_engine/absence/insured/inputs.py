@@ -19,6 +19,7 @@ from ccnl_engine.validators import (
     require_date,
     require_decimal,
     require_instance,
+    require_int,
 )
 
 __all__ = [
@@ -170,16 +171,22 @@ class PaternityLeaveEvent:
             ``None`` when not stated.
         multiple_birth: Whether the leave is for a multiple birth: INPS pays
             twenty days instead of ten, and the days a CCNL adds follow them.
+        days_taken_before: Days of the same leave, for the same birth,
+            taken in earlier events: ``days`` follow them in the count of
+            the days INPS and the CCNL pay.  One event should hold every day
+            of a leave; a leave asked in parts states the days before.
 
     Raises:
         InvalidInputError: When ``days`` is empty, holds more than 25 days,
-            a day that is not a date, a day twice or out of order, or
-            ``paternity_base_pay`` is not an :class:`InpsSicknessBase`.
+            a day that is not a date, a day twice or out of order,
+            ``paternity_base_pay`` is not an :class:`InpsSicknessBase`, or
+            ``days_taken_before`` is not a count leaving room for ``days``.
     """
 
     days: tuple[date, ...]
     paternity_base_pay: InpsSicknessBase | None = None
     multiple_birth: bool = False
+    days_taken_before: int = 0
 
     def __post_init__(self) -> None:  # noqa: D105
         field = "PaternityLeaveEvent.days"
@@ -205,6 +212,14 @@ class PaternityLeaveEvent:
             "PaternityLeaveEvent.multiple_birth",
             feature=_PATERNITY,
         )
+        if isinstance(self.days, tuple):
+            require_int(
+                self.days_taken_before,
+                "PaternityLeaveEvent.days_taken_before",
+                feature=_PATERNITY,
+                minimum=0,
+                maximum=_MAX_PATERNITY_DAYS - len(self.days),
+            )
 
     @property
     def event_date(self) -> date:
