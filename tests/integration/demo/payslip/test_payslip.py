@@ -213,6 +213,7 @@ def test_the_engine_runs_on_the_case(payslip: types.ModuleType) -> None:
     assert {"gross", "employee_contributions", "net", "tax"} == set(totals)
     assert abs(float(totals["gross"]["delta"])) < 5
     assert result["blockers"]
+    assert {a["field"] for a in result["assumptions"]} >= {"headcount", "payment_day"}
 
 
 def test_a_case_without_its_facts_is_not_run(payslip: types.ModuleType) -> None:
@@ -348,3 +349,24 @@ def test_two_period_months_are_left_to_the_visitor(
     )
     assert "competence" not in reading["fields"]
     assert "competence" in reading["missing"]
+
+
+def test_the_comparison_names_what_it_assumes(payslip: types.ModuleType) -> None:
+    """Read facts are ``payslip``, a zero included; the others ``assumed``."""
+    case = {"contract": "apprentice", "seniority_months": "0"}
+    facts = {f["field"]: f for f in payslip._assumptions(case)}
+    assert facts["headcount"] == {
+        "field": "headcount",
+        "value": "15",
+        "source": "assumed",
+    }
+    assert facts["seniority_months"]["source"] == "payslip"
+    assert facts["part_time"] == {
+        "field": "part_time",
+        "value": "1",
+        "source": "assumed",
+    }
+    assert facts["apprentice_months"]["source"] == "seniority_months"
+    assert "apprentice_months" not in {
+        f["field"] for f in payslip._assumptions({"contract": "permanent"})
+    }

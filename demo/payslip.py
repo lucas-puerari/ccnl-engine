@@ -592,17 +592,54 @@ def _provider_totals(case: dict[str, str]) -> dict[str, Decimal]:
     return totals
 
 
+def _assumptions(case: dict[str, Any]) -> list[dict[str, str]]:
+    """Return what the run of a case takes from the payslip and what it assumes.
+
+    Returns:
+        One ``{field, value, source}`` per fact, ``source`` ``payslip`` or
+        ``assumed``.
+    """
+
+    def fact(field: str, key: str, default: str) -> dict[str, str]:
+        stated = case.get(key)
+        source = "assumed" if stated in (None, "") else "payslip"
+        return {"field": field, "value": str(stated or default), "source": source}
+
+    facts = [
+        {"field": "headcount", "value": "15", "source": "assumed"},
+        {"field": "full_time_hours", "value": "40", "source": "assumed"},
+        {"field": "payment_day", "value": "27", "source": "assumed"},
+        fact("contract", "contract", "permanent"),
+        fact("part_time", "part_time", "1"),
+        fact("seniority_months", "seniority_months", "0"),
+    ]
+    if case.get("contract") == "apprentice":
+        months = case.get("seniority_months") or "0"
+        facts.append({
+            "field": "apprentice_months",
+            "value": str(months),
+            "source": "seniority_months",
+        })
+    return facts
+
+
 def compare_payslip(case_json: str) -> str:
     """Run the engine on the facts of a case and compare its totals.
 
-    The engine gets only the facts of the case: the headcount of the
-    employer, the comune, the family and the history before the month are
-    not on it, so the run carries their blockers and the comparison is an
-    indication, not a check.
+    The payslip does not state everything a run needs.  The run assumes an
+    employer of 15, a full time of 40 hours, payment on the 27th and, when
+    the payslip does not say, a permanent contract, full time and zero
+    months of seniority; an apprentice's months of training are the months
+    of seniority read.  ``assumptions`` lists each, with ``source``
+    ``payslip`` (read, a zero included) or ``assumed``.  The comune, the
+    family and the months before are not on it: the run carries their
+    blockers, and the comparison is an indication, not a check.
 
     Returns:
-        JSON ``{totals: [{total, payslip, engine, delta}], blockers}`` or
-        ``{error}`` when the case lacks a CCNL, a level or a month.
+        JSON ``{totals: [{total, payslip, engine, delta}], blockers,
+        assumptions}``; ``{error, detail, assumptions}`` when the engine
+        refuses the facts (``error`` names its exception); ``{error}`` alone,
+        ``missing_facts`` or ``no_totals``, when there is nothing to compare.
     """
     from ccnl_engine import (  # noqa: PLC0415
         EmployerProfile,
@@ -631,6 +668,7 @@ def compare_payslip(case_json: str) -> str:
     ):
         return json.dumps({"error": "missing_facts"})
     year, month = (int(part) for part in case["competence"].split("-"))
+    assumptions = _assumptions(case)
     # A value the engine refuses (a part-time share of 0, a level of
     # another CCNL) is an answer for the page, never an exception.
     try:
@@ -669,7 +707,11 @@ def compare_payslip(case_json: str) -> str:
         )
         result = PayrollEngine.bundled().calculate_period(request)
     except Exception as error:  # noqa: BLE001 - the page shows why the run stopped
-        return json.dumps({"error": type(error).__name__, "detail": str(error)})
+        return json.dumps({
+            "error": type(error).__name__,
+            "detail": str(error),
+            "assumptions": assumptions,
+        })
     totals = _provider_totals(case)
     if not totals:
         return json.dumps({"error": "no_totals"})
@@ -687,4 +729,5 @@ def compare_payslip(case_json: str) -> str:
         "blockers": [
             {"code": str(b.code), "detail": b.detail} for b in result.blockers
         ],
+        "assumptions": assumptions,
     })

@@ -248,6 +248,17 @@ payment (another date, or in another tax year) is rejected
 YTD totals but no payments is rejected: its payments are needed to tell
 which runs not to compute again.
 
+The example below runs as written and checks what it states: the plan
+stopped after May, its state stored as JSON and read back, pays June to
+December as the whole year does, with the same closing state; the
+tredicesima is paid on 24 December, before the ordinary run of the 28th;
+a December paid on 13 January 2027 belongs to the tax year 2027, which
+pays the same quattordicesima as the competence year 2027 opened on 2026.
+
+```python
+--8<-- "docs/examples/resume/example.py"
+```
+
 ## INPS base by competence
 
 INPS contributions follow competence: the pay of a month is declared in the

@@ -70,7 +70,9 @@ print("Half time:", gross(WeeklyHours(Decimal(20))))
 - `weekday_hours`: the hours of the seven days of the week, Monday first,
   e.g. 8 hours Monday to Wednesday. They must sum to `weekly_hours`, which
   stays the single source of the part-time ratio: 24 hours on three days
-  pay the same month as 24 hours on five.
+  pay the same month as 24 hours on five. `weekly_hours` left `None` is
+  their sum (4, 4, 4, 4, 4, 0, 0: 20 hours); the months alone state no
+  hours.
 - `months`: the calendar months worked, e.g. `frozenset(range(1, 7))` for a
   vertical part time from January to June.
 
@@ -86,9 +88,16 @@ extra-month rateo: a worker of January to June is paid half a tredicesima,
 on the pay of the payment month. The withholding projection of the
 upcoming runs counts those months at zero.
 
+A change of hours stated in a plan (`EmploymentChange`, also inside a
+month and with months not worked) pays each rateo at the hours of the
+month it accrued in, the ratei settled at a termination included; a month
+not worked owes a health fund its amount without withholding the
+worker's share (`contractual_fund_share_not_withheld`).
+
 Not modelled: a partial month (hire, termination, unpaid absence) is
 prorated on the CCNL daily quotas of the calendar, not on the days of
-`weekday_hours`; hours that change from month to month; the art. 13 TUIR
+`weekday_hours`; hours that vary from month to month without a stated
+change (an elastic clause); the art. 13 TUIR
 deduction days of the months not worked (the calendar days of the
 relationship are counted); the contractual fund amount on the extra-month
 ratei settled by a termination run that falls in a month not worked (it is

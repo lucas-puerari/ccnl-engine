@@ -48,8 +48,9 @@ it in `PeriodState.uncomputed_runs`, and the same blocker applies:
 
 Every run that blocks closes with `history_known` `False`, and
 `close_tax_year()` keeps both fields, so the next tax year blocks too.
-The state carries the runs left out on its own: a state written with
-`period_state_to_json()` and read back blocks a single `calculate_period`
+The state carries the runs left out on its own: a state stored with
+`stored_state_to_json(stored_closing_state(result))` and read back with
+`stored_state_from_json(text).state` blocks a single `calculate_period`
 whose request names no run left out. A chain recomputed from its start
 once the bundle covers the date, or balances imported with
 `import_opening_balances()`, start with no uncomputed run.
@@ -150,6 +151,47 @@ employer (a rehire), state its days in `employment_spells`, one
 art. 13 deduction of the next runs counts the days of the income they
 project (see [Fiscal rules](fiscal.md)). `()` states none, and the next run
 adds the spell of its own employment.
+
+The ratei of the extra months the previous provider matured go in
+`extra_month_windows`, one `ImportedRatei` per extra month still to pay:
+`kind` (`ExtraMonthKind`, or `"thirteenth"` / `"fourteenth"`), the
+`payment_year`, the last day counted (`through`, in that year or the one
+before), the ratei `matured` by then, the part already `liquidated` and,
+when known, the `weighted` ratei (each times the part-time ratio it
+matured at). The engine replaces the months its rule counts up to
+`through` with them; `None` leaves the windows unknown up to the last
+month imported.
+
+```python
+from datetime import date
+from decimal import Decimal
+
+from ccnl_engine.inputs import (
+    ExtraMonthKind,
+    ImportedRatei,
+    InpsBaseYtd,
+    OpeningBalances,
+    PaymentId,
+)
+
+taken_over = engine.import_opening_balances(OpeningBalances(
+    tax_year=2026,
+    payments=tuple(
+        PaymentId.parse(f"2026-0{m}-regular@2026-0{m}-28") for m in (1, 2, 3)
+    ),
+    inps_bases=(InpsBaseYtd(2026, Decimal(6000), Decimal(0)),),
+    recoveries=(),
+    surtax_obligations=(),
+    extra_month_windows=(
+        ImportedRatei(
+            kind=ExtraMonthKind.FOURTEENTH,
+            payment_year=2026,
+            through=date(2026, 3, 31),
+            matured=Decimal(1),
+        ),
+    ),
+))
+```
 
 ```python
 from decimal import Decimal

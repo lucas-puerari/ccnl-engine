@@ -1,0 +1,83 @@
+"""The ratei of an extra month imported from another payroll, validated."""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.extra_month.balance.inputs import ImportedRatei
+from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
+
+_FIELDS: dict[str, object] = {
+    "kind": "fourteenth",
+    "payment_year": 2026,
+    "through": date(2026, 3, 31),
+    "matured": Decimal(9),
+}
+
+
+def _ratei(**changes: object) -> ImportedRatei:
+    return ImportedRatei(**{**_FIELDS, **changes})  # type: ignore[arg-type]
+
+
+def test_the_kind_is_a_member_or_its_value() -> None:
+    """``"fourteenth"`` reads as the member; the member stays."""
+    assert _ratei().kind is ExtraMonthKind.FOURTEENTH
+    assert _ratei(kind=ExtraMonthKind.THIRTEENTH).kind is ExtraMonthKind.THIRTEENTH
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("kind", "fifteenth"),
+        ("kind", 14),
+        ("payment_year", True),
+        ("payment_year", 1899),
+        ("payment_year", 3000),
+        ("through", "2026-03-31"),
+        ("through", date(2024, 12, 31)),
+        ("through", date(2027, 1, 1)),
+        ("matured", Decimal(-1)),
+        ("matured", Decimal(13)),
+        ("matured", 9),
+        ("liquidated", Decimal(10)),
+        ("liquidated", Decimal(-1)),
+        ("weighted", Decimal(10)),
+        ("weighted", Decimal(-1)),
+    ],
+)
+def test_each_field_is_checked_by_name(field: str, value: object) -> None:
+    """The error names the field it is about."""
+    with pytest.raises(InvalidInputError) as raised:
+        _ratei(**{field: value})
+    assert raised.value.field == f"ImportedRatei.{field}"
+
+
+def test_the_bounds_are_valid() -> None:
+    """Twelve all paid and weighing twelve; none; the year before."""
+    full = _ratei(matured=Decimal(12), liquidated=Decimal(12), weighted=Decimal(12))
+    assert full.liquidated == full.weighted == Decimal(12)
+    assert _ratei(matured=Decimal(0)).weighted is None
+    assert _ratei(through=date(2025, 1, 1), payment_year=2026).through.year == 2025
+    assert _ratei(payment_year=1900, through=date(1900, 1, 1)).payment_year == 1900
+    assert _ratei(payment_year=2999, through=date(2999, 1, 1)).payment_year == 2999
+
+
+def test_the_engine_records_a_window_whose_days_it_does_not_know() -> None:
+    """Every field carried, the days left to the engine."""
+    window = _ratei(liquidated=Decimal(2), weighted=Decimal(4)).window()
+    assert (window.kind, window.payment_year, window.through) == (
+        ExtraMonthKind.FOURTEENTH,
+        2026,
+        date(2026, 3, 31),
+    )
+    assert (window.matured, window.liquidated, window.weighted) == (
+        Decimal(9),
+        Decimal(2),
+        Decimal(4),
+    )
+    assert not window.days_known
+    assert window.non_accruing_days == window.unknown_days == ()
