@@ -87,11 +87,14 @@ def run_accrual(
     schedule = run_schedule(kind, run.month, max_fraction)
     windows = request.opening_state.accrual.extra_month_windows
     stated, unstated = window_days(windows)
+    own = frozenset(
+        d for w in windows if w.kind is kind for d in w.kind_non_accruing_days
+    )
     counted = ExtraMonthAccrual.of(
         schedule,
         run.year,
         request.employment_period,
-        non_accruing_days=stated,
+        non_accruing_days=stated | own,
         rule=worker_accrual_rule(ccnl, request.level_code, request.category),
         unknown_days=unstated,
         pattern=request.work_pattern,

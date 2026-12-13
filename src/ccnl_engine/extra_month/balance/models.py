@@ -72,6 +72,11 @@ class ExtraMonthWindow:
             weight left; ``None`` when not recorded: a liquidated rateo of
             unknown weight is valued at the hours of the paying run, any
             other at the average weight of the window.
+        kind_non_accruing_days: Days that accrue no rateo of this extra month
+            only, in day order (Turismo art. 161 c. 6, FIPE art. 184 c. 6: a
+            parental leave before 1 December 2027 for the quattordicesima);
+            kept apart from ``non_accruing_days``, which every extra month
+            reads.
         unweighted: The ratei of ``matured`` whose weight is not known,
             imported without it (``ImportedRatei.weighted`` ``None``): they
             are paid at the hours of the run that pays the extra month,
@@ -93,6 +98,7 @@ class ExtraMonthWindow:
     weighted: Decimal | None = None
     unweighted: Decimal = _ZERO
     liquidated_weighted: Decimal | None = None
+    kind_non_accruing_days: tuple[date, ...] = ()
 
     def __post_init__(self) -> None:  # noqa: D105
         path = "ExtraMonthWindow"
@@ -113,7 +119,7 @@ class ExtraMonthWindow:
                 f"got {self.liquidated} and {self.matured}"
             )
             raise InvalidInputError(msg, field=path, feature=_FEATURE)
-        for name in ("non_accruing_days", "unknown_days"):
+        for name in ("non_accruing_days", "unknown_days", "kind_non_accruing_days"):
             days = tuple_of(
                 getattr(self, name),
                 f"{path}.{name}",

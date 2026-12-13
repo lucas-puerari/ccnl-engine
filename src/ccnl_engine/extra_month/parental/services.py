@@ -13,9 +13,13 @@ if TYPE_CHECKING:
 
     from ccnl_engine.event.facade import WorkEvent
     from ccnl_engine.extra_month.parental.models import ParentalLeaveAccrual
-    from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
+    from ccnl_engine.extra_month.schedule.models import (
+        ExtraMonthKind,
+        ExtraMonthSchedule,
+    )
+    from ccnl_engine.period.context.services import RunContext
 
-__all__ = ["KindDays", "kind_non_accruing"]
+__all__ = ["KindDays", "kind_non_accruing", "own_days"]
 
 #: Days that accrue no rateo of one extra month only, by extra month.
 type KindDays = Mapping[ExtraMonthKind, frozenset[date]]
@@ -45,3 +49,14 @@ def kind_non_accruing(
     if not days:
         return {}
     return dict.fromkeys(clause.kinds, days)
+
+
+def own_days(ctx: RunContext, extra: ExtraMonthSchedule) -> frozenset[date]:
+    """Return the days of the run that accrue no rateo of ``extra`` alone.
+
+    Returns:
+        :func:`kind_non_accruing` of the CCNL clause and the run's events,
+        for the extra month of ``extra``.
+    """
+    clause = ctx.contract.ccnl.parameters.parental_leave_accrual
+    return kind_non_accruing(clause, ctx.request.events).get(extra.kind, frozenset())
