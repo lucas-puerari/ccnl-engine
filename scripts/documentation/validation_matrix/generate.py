@@ -469,9 +469,11 @@ def production_coverage(
     total = len(production) * len(AXES)
     lines += [
         "",
-        f"Totals with an independent match: {sum(independent.values())} of {total}; "
-        f"net {independent['net']} of {len(production)}; employer cost "
-        f"{independent['employer_cost']} of {len(production)}.",
+        (
+            f"Totals with an independent match: {sum(independent.values())} of "
+            f"{total}; net {independent['net']} of {len(production)}; employer "
+            f"cost {independent['employer_cost']} of {len(production)}."
+        ),
     ]
     return lines
 
