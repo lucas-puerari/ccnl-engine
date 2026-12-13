@@ -15,6 +15,7 @@ if TYPE_CHECKING:
 _TEST = "tests/integration/scripts/completeness/test_scenarios.py"
 _REAL = f"{_TEST}::test_a_real_node_id_is_collected"
 _CASE = "concia-unic_b1_2026"
+_COMMERCIO = "commercio-confcommercio"
 
 
 class HiddenFromPytest:
@@ -24,7 +25,9 @@ class HiddenFromPytest:
         """Defined in the file, never collected."""
 
 
-@pytest.mark.parametrize("label", ["one", "two"])
+@pytest.mark.parametrize(
+    "label", ["commercio-confcommercio", "two", "turismo-federalberghi-alberghi-minori"]
+)
 def test_a_parametrized_node(label: str) -> None:
     """The node ids of this test carry their parameter id."""
     assert label
@@ -40,10 +43,43 @@ def collected() -> frozenset[str]:
     return scenarios.collect((_TEST,))
 
 
+@pytest.mark.census("commercio-confcommercio")
 def test_a_real_node_id_is_collected(collected: frozenset[str]) -> None:
     """A function, and a parameter id as pytest prints it, are scenarios."""
-    for node in (_REAL, f"{_TEST}::test_a_parametrized_node[one]"):
-        assert scenarios.node_errors(node, collected) == ()
+    for node in (_REAL, f"{_TEST}::test_a_parametrized_node[commercio-confcommercio]"):
+        assert scenarios.node_errors(node, collected, _COMMERCIO) == ()
+
+
+def test_a_node_of_another_ccnl_verifies_nothing(collected: frozenset[str]) -> None:
+    """A collected node that neither names nor declares the CCNL is an error.
+
+    The Commercio test certifies no row of Edilizia ANCE, nor does the
+    parameter of another CCNL.
+    """
+    for node in (_REAL, f"{_TEST}::test_a_parametrized_node[two]"):
+        (error,) = scenarios.node_errors(node, collected, "edilizia-ance")
+        assert 'declares no census("edilizia-ance")' in error
+
+
+def test_a_parameter_id_must_name_the_whole_ccnl(collected: frozenset[str]) -> None:
+    """The alberghi minori are not Turismo Federalberghi, which they contain."""
+    node = f"{_TEST}::test_a_parametrized_node[turismo-federalberghi-alberghi-minori]"
+    assert scenarios.node_errors(node, collected, "turismo-federalberghi") != ()
+    assert (
+        scenarios.node_errors(node, collected, "turismo-federalberghi-alberghi-minori")
+        == ()
+    )
+
+
+@pytest.mark.census("*")
+class TestAcrossCcnls:
+    """A cross-CCNL test declares ``*`` and verifies the rows of any CCNL."""
+
+    def test_any(self, collected: frozenset[str]) -> None:
+        """Declared on the class: every CCNL."""
+        node = f"{_TEST}::TestAcrossCcnls::test_any"
+        assert scenarios.node_errors(node, collected, "edilizia-ance") == ()
+        assert scenarios.declared_ccnls(node) == frozenset({"*"})
 
 
 @pytest.mark.parametrize(
@@ -63,14 +99,16 @@ def test_a_node_pytest_does_not_collect_is_an_error(
     node: str, collected: frozenset[str]
 ) -> None:
     """A class, parameter or function pytest does not collect verifies nothing."""
-    assert scenarios.node_errors(node, collected) == (f"no collected test {node}",)
+    assert scenarios.node_errors(node, collected, _COMMERCIO) == (
+        f"no collected test {node}",
+    )
 
 
 def test_only_existing_python_files_inside_the_repository_are_collected() -> None:
     """Reference cases, missing files and paths outside the root are left out."""
     named = (
         _REAL,
-        f"{_TEST}::test_a_parametrized_node[one]",
+        f"{_TEST}::test_a_parametrized_node[two]",
         "reference_case:x#base_salary",
         "tests/none.py::test_x",
         "../outside.py::test_x",

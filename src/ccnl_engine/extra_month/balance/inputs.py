@@ -58,8 +58,9 @@ class ImportedRatei:
         matured: Ratei matured by ``through``, 0 to 12.
         liquidated: Ratei of the window already paid, 0 to ``matured``.
         weighted: The ratei of ``matured`` each times the part-time ratio
-            it matured at, 0 to ``matured``; ``None`` pays them at the hours
-            of the run that pays the extra month.
+            it matured at, above 0 and up to ``matured`` (0 with nothing
+            matured); ``None`` pays them at the hours of the run that pays
+            the extra month.
 
     Raises:
         InvalidInputError: When a field is not of its type or out of range,
@@ -105,6 +106,12 @@ class ImportedRatei:
                 maximum=self.matured,
                 optional=name == "weighted",
             )
+        if self.weighted == _ZERO and self.matured > _ZERO:
+            msg = (
+                f"weighted is 0 for {self.matured} matured ratei: a rateo matures "
+                "at hours above zero; state their weight or None for unknown"
+            )
+            raise InvalidInputError(msg, field=f"{_PATH}.weighted", feature=_FEATURE)
 
     def window(self) -> ExtraMonthWindow:
         """Return the window the engine records for these ratei.

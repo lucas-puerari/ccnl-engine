@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.presence.inputs import validate_presence_days
 from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.extra_month.balance.validators import imported_window_errors
 from ccnl_engine.period.request.events.validators import event_errors
 from ccnl_engine.period.request.meal import validate_meal_days
 from ccnl_engine.run.models import RunKind
@@ -66,8 +67,10 @@ def check_employment_fit(request: PeriodCalculationRequest) -> None:
 
     Raises:
         InvalidInputError: When the regular run has no day of employment
-            (:func:`employment_gap`) or an event does not fit the employment
-            (:func:`~ccnl_engine.period.request.events.validators.event_errors`).
+            (:func:`employment_gap`), an event does not fit the employment
+            (:func:`~ccnl_engine.period.request.events.validators.event_errors`)
+            or an imported extra-month window holds more than it could
+            (:func:`~ccnl_engine.extra_month.balance.validators.imported_window_errors`).
     """
     period = request.employment_period
     gap = employment_gap(request.period_id, request.run, period)
@@ -77,6 +80,16 @@ def check_employment_fit(request: PeriodCalculationRequest) -> None:
     if errors:
         raise InvalidInputError(
             "; ".join(errors), field="PeriodFacts.events", feature="employment_facts"
+        )
+    state = request.opening_state
+    imported = imported_window_errors(
+        () if state is None else state.accrual.extra_month_windows, period
+    )
+    if imported:
+        raise InvalidInputError(
+            "; ".join(imported),
+            field="OpeningBalances.extra_month_windows",
+            feature="opening_balances",
         )
 
 
