@@ -60,15 +60,21 @@ def test_the_notice_runs_from_the_day_after_to_the_band_from_the_half_month(
     )
 
 
-def _indemnity(received: date) -> tuple[Decimal | None, dict[str, object]]:
+def _indemnity(
+    received: date,
+    ccnl_id: str = "edilizia-pmi-confapi-aniem",
+    level: str = "6",
+    category: WorkerCategory | None = None,
+) -> tuple[Decimal | None, dict[str, object]]:
     hired = date(2025, 1, 1)
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, 3),
             payment_date=date(2026, 3, 27),
             employment=Employment(
-                ccnl_id="edilizia-pmi-confapi-aniem",
-                level_code="6",
+                ccnl_id=ccnl_id,
+                level_code=level,
+                category=category,
                 contract_type=Permanent(),
                 employment_period=EmploymentPeriod(
                     hired, received, TerminationCause.DISMISSAL, False
@@ -119,3 +125,21 @@ def test_level_4_needs_the_category() -> None:
     assert (operaio.days, operaio.starts) == (7, NoticeStart.DAY_AFTER)
     assert impiegato is not None
     assert (impiegato.months, impiegato.days) == (0, 22)
+
+
+def test_ancpl_adds_the_days_too() -> None:
+    """ANCPL art. 101, level 5, act of 2 March: 1 1/2 months and 13 days."""
+    amount, inputs = _indemnity(date(2026, 3, 2), "edilizia-cooperative-ancpl", "5")
+
+    assert amount == Decimal("5122.82")
+    assert inputs["notice_days"] == "59"
+
+
+def test_an_ancpl_operaio_has_a_week_from_the_day_after() -> None:
+    """ANCPL art. 72: one calendar week up to three years."""
+    amount, inputs = _indemnity(
+        date(2026, 3, 2), "edilizia-cooperative-ancpl", "2", WorkerCategory.OPERAIO
+    )
+
+    assert amount == Decimal("425.76")
+    assert inputs["notice_days"] == "7"
