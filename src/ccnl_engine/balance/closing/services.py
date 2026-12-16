@@ -14,6 +14,7 @@ from ccnl_engine.balance.cash.account.models import (
     WithholdingShortfall,
 )
 from ccnl_engine.balance.cash.models import TaxCashState
+from ccnl_engine.balance.closing.rules import held_tfr
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.balance.obligation.models import (
     ULTERIORE_RECOVERY,
@@ -29,7 +30,7 @@ if TYPE_CHECKING:
     from datetime import date
 
     from ccnl_engine.amount.types import _PeriodAmounts
-    from ccnl_engine.balance.competence.spans import Span
+    from ccnl_engine.balance.competence.validators import Span
     from ccnl_engine.calendar.payment.models import PaymentId
     from ccnl_engine.decision.models import CalculationDecision
     from ccnl_engine.employment.spell.models import EmploymentSpell
@@ -187,7 +188,7 @@ def _advance(opening: PeriodState, outcome: RunOutcome) -> PeriodState:
         outcome.period_inps_base,
         outcome.events.sickness_episodes,
         outcome.additional_ivs,
-        tfr_quota=_held_tfr(outcome.entries),
+        tfr_quota=held_tfr(outcome.entries),
         leave=outcome.events.leave,
         entry_absences=outcome.entry_absences,
         windows=outcome.windows,
@@ -199,20 +200,6 @@ def _advance(opening: PeriodState, outcome: RunOutcome) -> PeriodState:
         cash=_closing_cash(opening.cash, outcome, obligations),
         history_known=outcome.history_known,
         uncomputed_runs=tuple(uncomputed - set(accrual.competence_runs)),
-    )
-
-
-def _held_tfr(entries: tuple[LedgerEntry, ...]) -> Decimal:
-    """Return the TFR the run accrued with the employer.
-
-    Returns:
-        The quota posted to the company accrual and to the Fondo Tesoreria
-        INPS, the two parts of the fund
-        (:class:`~ccnl_engine.severance.provision.models.TfrFundBalance`);
-        the TFR paid to a pension fund is left out.
-    """
-    return _sum_ledger(entries, AccountKind.TFR_ACCRUAL) + _sum_ledger(
-        entries, AccountKind.TFR_TREASURY_FUND
     )
 
 

@@ -20,7 +20,7 @@ from ccnl_engine.sickness.models import SicknessEpisode
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from ccnl_engine.balance.competence.spans import Span
+    from ccnl_engine.balance.competence.validators import Span
     from ccnl_engine.calendar.holiday.models import NationalHolidays
     from ccnl_engine.period.context.services import RunContext
     from ccnl_engine.termination.notice.models import NoticeRules

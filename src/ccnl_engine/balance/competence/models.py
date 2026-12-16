@@ -29,8 +29,12 @@ from typing import final
 
 from ccnl_engine.balance.competence.hours import checked_hours
 from ccnl_engine.balance.competence.order import check_next
-from ccnl_engine.balance.competence.spans import Span, checked_spans
-from ccnl_engine.collection.validators import items_of_type, tuple_of
+from ccnl_engine.balance.competence.validators import (
+    Span,
+    checked_episodes,
+    checked_spans,
+    items,
+)
 from ccnl_engine.contribution.base.models import InpsBaseYtd
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.extra_month.balance.models import ExtraMonthWindow, checked_windows
@@ -50,10 +54,6 @@ _SICKNESS = "EmploymentAccrualState.sickness_episodes"
 _TFR = "EmploymentAccrualState.tfr_quotas"
 _ZERO = Decimal(0)
 _EXTRA_MONTHS = frozenset({RunKind.THIRTEENTH, RunKind.FOURTEENTH})
-
-
-def _items[T](value: object, path: str, cls: type[T]) -> tuple[T, ...]:
-    return tuple_of(value, path, items_of_type(cls, feature=_FEATURE), feature=_FEATURE)
 
 
 @final
@@ -129,17 +129,17 @@ class EmploymentAccrualState:
     injury_spans: tuple[Span, ...] = ()
 
     def __post_init__(self) -> None:  # noqa: D105
-        runs = _items(self.competence_runs, _FIELD, PayrollRunId)
+        runs = items(self.competence_runs, _FIELD, PayrollRunId)
         object.__setattr__(self, "competence_runs", runs)
         for index, run_id in enumerate(runs):
             check_next(runs[:index], run_id)
-        bases = _items(self.inps_bases, _BASES, InpsBaseYtd)
+        bases = items(self.inps_bases, _BASES, InpsBaseYtd)
         object.__setattr__(self, "inps_bases", bases)
         years = [b.year for b in bases]
         if years != sorted(set(years)):
             msg = f"inps_bases must hold one base per year, in year order; got {years}"
             raise InvalidInputError(msg, field=_BASES, feature=_FEATURE)
-        object.__setattr__(self, "sickness_episodes", _episodes(self, _SICKNESS))
+        object.__setattr__(self, "sickness_episodes", checked_episodes(self, _SICKNESS))
         quotas = tfr.checked_quotas(self.tfr_quotas, _TFR, self.tfr_quotas_known_from)
         object.__setattr__(self, "tfr_quotas", quotas)
         require_date(
@@ -151,7 +151,7 @@ class EmploymentAccrualState:
         require_instance(self.leave, LeaveAccount, f"{_STATE}.leave", feature=_FEATURE)
         windows = checked_windows(self, f"{_STATE}.extra_month_windows")
         object.__setattr__(self, "extra_month_windows", windows)
-        days = _items(self.entry_absence_days, f"{_STATE}.entry_absence_days", date)
+        days = items(self.entry_absence_days, f"{_STATE}.entry_absence_days", date)
         if list(days) != sorted(set(days)):
             msg = "entry_absence_days must be distinct days, in day order"
             raise InvalidInputError(
@@ -294,27 +294,3 @@ class EmploymentAccrualState:
             liquidati.
         """
         return tuple(r for r in self.runs_of(year) if r.kind in _EXTRA_MONTHS)
-
-
-def _episodes(state: EmploymentAccrualState, path: str) -> tuple[SicknessEpisode, ...]:
-    """Return the validated sickness episodes of ``state``.
-
-    Returns:
-        The episodes as a tuple.
-
-    Raises:
-        InvalidInputError: When an item is not a sickness episode, two share
-            an id or they are out of start order.
-    """
-    episodes = tuple_of(
-        state.sickness_episodes,
-        path,
-        items_of_type(SicknessEpisode, feature=_FEATURE),
-        feature=_FEATURE,
-    )
-    ids = [e.episode_id for e in episodes]
-    starts = [e.started_on for e in episodes]
-    if len(set(ids)) != len(ids) or starts != sorted(starts):
-        msg = f"sickness episodes must have distinct ids, in start order; got {ids}"
-        raise InvalidInputError(msg, field=path, feature=_FEATURE)
-    return episodes
