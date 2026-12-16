@@ -484,15 +484,25 @@ def test_any_year_and_its_closing_give_a_result_or_a_public_error(
 ) -> None:
     """A year with events in any month, then the opening of the next one."""
     periods = {month: data.draw(_events(month)) for month in sorted(months)}
-    request = CompetenceYearPlan(
-        year=_YEAR,
-        employment=_employment(contract, weekly_hours),
-        employer=_EMPLOYER,
-        periods={
-            month: PeriodFacts(events=tuple(events))  # type: ignore[arg-type]
-            for month, events in periods.items()
-        },
+    plans: list[CompetenceYearPlan] = []
+    # The plan refuses some events at construction (a TFR stated in two
+    # runs): that refusal is a public error too.
+    error = _public_outcome(
+        lambda: plans.append(
+            CompetenceYearPlan(
+                year=_YEAR,
+                employment=_employment(contract, weekly_hours),
+                employer=_EMPLOYER,
+                periods={
+                    month: PeriodFacts(events=tuple(events))  # type: ignore[arg-type]
+                    for month, events in periods.items()
+                },
+            )
+        )
     )
+    if error is not None:
+        return
+    request = plans[0]
     results: list[CompetenceYearResult] = []
     error = _public_outcome(
         lambda: results.append(_ENGINE.calculate_competence_year(request))
