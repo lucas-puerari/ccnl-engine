@@ -33,9 +33,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | termination_notice |
+| **Limits of this contract** | — |
 
-0 documented simplification(s) and 1 missing feature(s): see [Known simplifications](#known-simplifications).
+0 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-03-29 |
-| **Last review** | 2026-12-05 |
+| **Last review** | 2026-12-16 |
 | **Latest salary tranche** | 2027-03-01 |
 
 ## Review history
@@ -79,6 +79,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | The window the paid sick days are counted over, and the number of monthly payments. | corrected | Art. 162 c. 1 III: the 180 paid days are per calendar year; the renewal of 2024 (scanned, p. 61) restates the article and adds a further month for oncological illness past the comporto (c. 3, not modelled here).<br>Art. 190 cc. 1 and 4 (PDF pp. 202-203): a 13th at Christmas and a 14th by 30 June: additional_months 14 verified. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_seniority. | corrected | The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount). |
 | 2026-12-05 | claude-opus-5-5 (ai) | The residual seniority_super_levels, settled by the maintainer decision of 2026-12-05. | corrected | Levels 3S and 4S are sub-levels of III and IV and take the increments of their row of art. 182 (maintainer decision of 2026-12-05). |
+| 2026-12-16 | claude-opus-5-5 (ai) | The termination notice of art. 200, from a proposal by gpt-6-sol on the 2011 text and the renewals of 2019 and 2024. | confirmed | The table, the calendar days and the 1st or 16th start match the text layer of PDF pp. 207-208; art. 202 c. 3 IV excludes the indemnity from the TFR base. The OCR of the 2024 renewal holds no replacement of arts. 197-202 (its new 30-day notice is the end of the apprenticeship). |
 
 ## Salary table
 
@@ -328,6 +329,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     FUNDS: Coopersalute (renewal 2024, art. 16): 14 EUR a month paid by the employer from January 2025 for the permanent workers, full or part time, and the apprentices, quadri excluded, with the 10% INPS solidarity contribution (the 30 EUR one-off enrolment fee is not modelled as a monthly charge); quadri (art. 58): 1,000 EUR a year by the employer and 100 EUR by the quadro; Previcooper: employer 1,55% and worker at least 0,55% of the TFR base for the enrolled worker (Employment.pension_fund). The employer names the health funds it pays (EmployerProfile.contractual_funds); none has an element in its place (Coopersalute is compulsory).
     
     SICKNESS WINDOW (art. 162 c. 1 III, CCNL 2011 PDF p. 182, confirmed by the renewal of 29 March 2024, CNEL 183889 p. 61): 'il periodo eccedente i 180 giorni, per anno solare, sia considerato di aspettativa senza retribuzione'. The 180 paid days are counted over the calendar year across episodes (sickness_rules.comporto_calendar_year); beyond them the job is kept unpaid until recovery.
+    
+    TERMINATION NOTICE (art. 200 of the 2011 text, unchanged by the renewals of 2019 and 2024): calendar days, the same for resignation; Quadri and I 60, 90, 120; II and III 30, 45, 60; IV and V 20, 30, 45; VI 15, 20, 20; up to 5, up to 10, over 10 years; from the next 1st or 16th; indemnity out of the TFR base (art. 202).
     
     SENIORITY OF LEVELS 3S AND 4S: the Art. 182 table has rows III and IV only, while the minimum table of the 2024 renewal (art. 185, p. 70) prints 3S and 4S apart; the file pays 3S the III amount (21,79) and 4S the IV amount (19,93), a reading the text does not state. Levels 3S and 4S are sub-levels of III and IV and take the increments of their row of art. 182 (maintainer decision of 2026-12-05).
     

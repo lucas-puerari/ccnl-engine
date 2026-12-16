@@ -684,3 +684,28 @@ def test_the_ceramica_industria_notice(
     assert band is not None
     assert (band.months, band.days) == term
     assert work.notice.band("E1", _D, 10, WorkerCategory.IMPIEGATO) is None
+
+
+@pytest.mark.parametrize(
+    ("level", "cause", "service", "days"),
+    [
+        ("Q", _D, 60, 60),
+        ("1", _R, 61, 90),
+        ("3S", _D, 121, 60),
+        ("4S", _R, 100, 30),
+        ("5", _D, 10, 20),
+        ("6", _R, 200, 20),
+        ("6", _D, 30, 15),
+    ],
+)
+def test_the_distribuzione_cooperativa_notice(
+    level: str, cause: TerminationCause, service: int, days: int
+) -> None:
+    """ANCC art. 200: calendar days by level group, the same for resignation."""
+    work = load_ccnl("distribuzione-cooperativa-ancc").work_rules
+    assert work is not None
+    assert work.notice is not None
+    assert work.notice.tfr_base is False
+    band = work.notice.band(level, cause, service)
+    assert band is not None
+    assert (band.months, band.days) == (0, days)
