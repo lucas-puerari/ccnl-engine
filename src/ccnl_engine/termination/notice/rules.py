@@ -7,18 +7,23 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
-from ccnl_engine.termination.notice.models import NoticeStart
+from ccnl_engine.termination.notice.types import NoticeStart
 
 if TYPE_CHECKING:
     from ccnl_engine.calendar.holiday.models import NationalHolidays
     from ccnl_engine.termination.notice.models import NoticeBand
 
-__all__ = ["NoticePeriod", "first_day", "next_monday", "notice_period"]
+__all__ = ["NoticePeriod", "add_months", "first_day", "next_monday", "notice_period"]
 
 _DAY = timedelta(days=1)
 
 
-def _add_months(day: date, months: int) -> date:
+def add_months(day: date, months: int) -> date:
+    """Return ``day`` moved by ``months``, on the last day of a shorter month.
+
+    Returns:
+        The same day of the month ``months`` later, or the month's last day.
+    """
     year, month = divmod(day.month - 1 + months, 12)
     year, month = day.year + year, month + 1
     return date(year, month, min(day.day, calendar.monthrange(year, month)[1]))
@@ -155,8 +160,8 @@ def notice_period(
         The first and last day of notice.
     """
     if starts is NoticeStart.DAY_AFTER:
-        last = _add_months(received_on, band.months) + timedelta(days=band.days)
+        last = add_months(received_on, band.months) + timedelta(days=band.days)
         return NoticePeriod(received_on + _DAY, last, band)
     first = first_day(starts, received_on)
-    last = _add_months(first, band.months) + timedelta(days=band.days) - _DAY
+    last = add_months(first, band.months) + timedelta(days=band.days) - _DAY
     return NoticePeriod(first, last, band)

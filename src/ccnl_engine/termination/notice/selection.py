@@ -11,6 +11,7 @@ from ccnl_engine.decision.models import (
 )
 from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.event.handlers import EventEffect
+from ccnl_engine.termination.notice.service.rules import service_band
 
 if TYPE_CHECKING:
     from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
@@ -43,7 +44,8 @@ def _unstated(
 ) -> EventEffect | None:
     """Return the issue of a notice the run cannot select a band of, or ``None``.
 
-    The role is asked when a band of the level for ``cause`` is for roles.
+    The role is asked when a band of the level for ``cause`` is for roles;
+    the weekly hours when some band is for some hours.
 
     Returns:
         The ``incomplete`` issue of a CCNL without notice, or of an unstated
@@ -67,6 +69,13 @@ def _unstated(
             "the notice band depends on the service of the worker, which "
             "Employment.seniority does not state: the indemnity is not computed",
             fact="seniority",
+        )
+    if terms.weekly_hours is None and terms.rules.by_hours:
+        return _issue(
+            "notice_weekly_hours_unknown",
+            "the CCNL sets the notice by the weekly hours of the worker "
+            "(Employment.weekly_hours), which are not stated",
+            fact="weekly_hours",
         )
     if terms.roles is None and any(
         terms.level in b.levels and cause in b.causes
@@ -95,17 +104,8 @@ def _band(
     if missing is not None:
         return missing
     assert terms.rules is not None
-    assert terms.seniority is not None
-    months = terms.seniority.months_at(event.received_on)
-    band = terms.rules.band(
-        terms.level,
-        TerminationCause.DISMISSAL,
-        months,
-        terms.category,
-        terms.hired_on,
-        terms.ground,
-        part_month=terms.seniority.part_month_on(event.received_on),
-        roles=terms.roles or frozenset(),
+    band, months = service_band(
+        terms, TerminationCause.DISMISSAL, event.received_on, terms.ground
     )
     if band is None and terms.ground is None and terms.rules.grounded:
         return _issue(
