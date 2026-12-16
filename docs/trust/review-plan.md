@@ -10,7 +10,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 |---|---:|---:|---:|---:|---:|---:|---|
 | pubblica-amministrazione | 14 | 7 548 000 | 0 | 316 | 358 | 0 | `funzioni-centrali-aran` |
 | terziario | 44 | 5 131 055 | 0 | 788 | 2343 | 4 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
-| industria | 47 | 5 087 600 | 0 | 1360 | 3650 | 13 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
+| industria | 47 | 5 087 600 | 0 | 1360 | 3654 | 13 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 1 800 000 | 0 | 12 | 76 | 0 | `lavoro-domestico-non-convivente` |
 | artigianato | 8 | 1 244 505 | 0 | 164 | 460 | 2 | `metalmeccanico-artigianato` |
 | agricoltura | 8 | 748 860 | 0 | 82 | 287 | 5 | `operai-agricoli-florovivaisti` |
@@ -92,7 +92,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | CCNL | Workers | Readiness | Weak | Derived | Verified | Source | Owner | Next review |
 |---|---:|---|---:|---:|---:|---|---|---|
 | [`metalmeccanico-federmeccanica`](../contracts/metalmeccanico-federmeccanica.md) (anchor) | 1 700 000 | production | 0 | 18 | 92 | party or official | maintainer | 2027-06-01 |
-| [`logistica-trasporto-confetra`](../contracts/logistica-trasporto-confetra.md) (anchor) | 430 000 | reviewed | 0 | 3 | 77 | party or official | maintainer | 2027-06-01 |
+| [`logistica-trasporto-confetra`](../contracts/logistica-trasporto-confetra.md) (anchor) | 430 000 | reviewed | 0 | 3 | 81 | party or official | maintainer | 2027-06-01 |
 | [`logistica-trasporto-confetra-viaggiante`](../contracts/logistica-trasporto-confetra-viaggiante.md) | 430 000 | reviewed | 0 | 30 | 62 | party or official | maintainer | 2027-06-01 |
 | [`metalmeccanico-confapi`](../contracts/metalmeccanico-confapi.md) | 350 000 | reviewed | 0 | 15 | 81 | party or official | maintainer | 2027-05-01 |
 | [`chimica-farmaceutica-federchimica`](../contracts/chimica-farmaceutica-federchimica.md) | 210 000 | reviewed | 0 | 5 | 189 | party or official | maintainer | 2027-04-30 |
