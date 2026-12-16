@@ -18,10 +18,12 @@ from typing import TYPE_CHECKING
 from ccnl_engine.sickness.models import SicknessEpisode
 from ccnl_engine.termination.notice.deferral.rules import notice_spans
 from ccnl_engine.termination.notice.rules import NoticePeriod
+from ccnl_engine.termination.notice.types import NoticeAbsence
 
 if TYPE_CHECKING:
     from datetime import date
 
+    from ccnl_engine.employment.period.inputs import TerminationCause
     from ccnl_engine.period.context.services import RunContext
     from ccnl_engine.termination.notice.models import NoticeRules
 
@@ -31,23 +33,28 @@ _DAY = timedelta(days=1)
 
 
 def notice_absences(
-    ctx: RunContext, rules: NoticeRules | None
+    ctx: RunContext, rules: NoticeRules | None, ended_by: TerminationCause | None
 ) -> tuple[tuple[date, date], ...]:
     """Return the absences that suspend the notice of the run.
 
     Returns:
-        The first and last day of each documented sickness and work injury,
-        for a CCNL whose notice they suspend; none otherwise.
+        The first and last day of each documented sickness and work injury
+        the CCNL says suspends the notice of ``ended_by``; none otherwise.
     """
-    if rules is None or not rules.suspended_by_absence:
+    if rules is None or ended_by not in rules.suspended_on:
         return ()
-    episodes = {e.episode_id: e for e in ctx.opening.accrual.sickness_episodes}
-    episodes.update(
-        (e.episode_id, e) for e in ctx.request.events if isinstance(e, SicknessEpisode)
-    )
-    _, injuries = notice_spans(ctx)
-    sick = tuple((e.started_on, e.ended_on) for e in episodes.values())
-    return tuple(sorted({*sick, *injuries}))
+    spans: set[tuple[date, date]] = set()
+    if NoticeAbsence.SICKNESS in rules.suspended_by:
+        episodes = {e.episode_id: e for e in ctx.opening.accrual.sickness_episodes}
+        episodes.update(
+            (e.episode_id, e)
+            for e in ctx.request.events
+            if isinstance(e, SicknessEpisode)
+        )
+        spans.update((e.started_on, e.ended_on) for e in episodes.values())
+    if NoticeAbsence.INJURY in rules.suspended_by:
+        spans.update(notice_spans(ctx)[1])
+    return tuple(sorted(spans))
 
 
 def suspended(

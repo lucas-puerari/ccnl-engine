@@ -31,7 +31,7 @@ if TYPE_CHECKING:
     from ccnl_engine.calendar.holiday.models import NationalHolidays
     from ccnl_engine.termination.notice.models import NoticeBand
 
-__all__ = ["band_months", "period_of"]
+__all__ = ["band_months", "period_months", "period_of"]
 
 _DAY = timedelta(days=1)
 _MONTH_DAYS = Decimal(30)
@@ -95,3 +95,14 @@ def band_months(band: NoticeBand, week_days: int | None) -> Decimal:
         month = _MONTH_WORKING_DAYS[6 if six else 5]
         return Decimal(band.days) / month
     return Decimal(band.months) + Decimal(band.days) / _MONTH_DAYS
+
+
+def period_months(period: NoticePeriod, week_days: int | None) -> Decimal:
+    """Return the monthly pays the whole notice of ``period`` is worth.
+
+    Returns:
+        The pays of its band (:func:`band_months`) and of the days the CCNL
+        adds before the band starts, a day a thirtieth.
+    """
+    added = Decimal(period.added_days) / _MONTH_DAYS
+    return band_months(period.band, week_days) + added

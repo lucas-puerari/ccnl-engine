@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-import calendar
 from dataclasses import dataclass
 from datetime import date
+from decimal import Decimal
 
 from ccnl_engine.employment.period.causes import (
     _CASE_CAUSE,
@@ -14,8 +14,14 @@ from ccnl_engine.employment.period.causes import (
     TerminationCause,
 )
 from ccnl_engine.employment.period.collective import CollectiveDismissal
+from ccnl_engine.employment.period.rules import month_bounds
 from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.validators import parse_enum, require_bool, require_date
+from ccnl_engine.validators import (
+    parse_enum,
+    require_bool,
+    require_date,
+    require_decimal,
+)
 
 __all__ = [
     "CollectiveDismissal",
@@ -63,16 +69,20 @@ class EmploymentPeriod:
         dismissal_ground: The ground of a dismissal, read by a CCNL whose
             notice depends on it (ABI allegato 6, Federcasse art. 84);
             ``None`` when not stated.
+        training_hours: Hours of the training a CCNL lengthens a resignation
+            notice for, in the 36 months before the resignation (CED art.
+            194: given by the employer at no cost to the worker; Chimica PMI
+            art. 62: certified and paid by the employer); 0 for none or when
+            the employer waives the longer notice; ``None`` when not stated.
 
     Raises:
         InvalidInputError: When a date is not a ``date``, ``ended_on`` or
             ``probation_until`` is before ``started_on``, the service start
-            is after ``ended_on``, ``ended_by``
-            comes without ``ended_on``,
-            ``just_cause`` with a cause other than a dismissal or a
-            resignation, ``disciplinary_dismissal`` without a dismissal,
-            ``naspi_case`` without its own cause, or ``dismissal_ground``
-            without a dismissal.
+            is after ``ended_on``, ``ended_by`` comes without ``ended_on``,
+            ``just_cause`` comes with neither a dismissal nor a resignation,
+            ``disciplinary_dismissal`` or ``dismissal_ground`` without a
+            dismissal, ``naspi_case`` without its own cause, or
+            ``training_hours`` below zero.
     """
 
     started_on: date
@@ -85,6 +95,7 @@ class EmploymentPeriod:
     disciplinary_dismissal: bool | None = None
     permanent_incapacity: bool | None = None
     dismissal_ground: DismissalGround | None = None
+    training_hours: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         require_date(self.started_on, "EmploymentPeriod.started_on", feature=FEATURE)
@@ -147,6 +158,13 @@ class EmploymentPeriod:
             path = "EmploymentPeriod.permanent_incapacity"
             require_bool(self.permanent_incapacity, path, feature=FEATURE)
         object.__setattr__(self, "dismissal_ground", self._ground())
+        require_decimal(
+            self.training_hours,
+            "EmploymentPeriod.training_hours",
+            feature=FEATURE,
+            minimum=Decimal(0),
+            optional=True,
+        )
 
     def _naspi_case(self) -> NaspiCase | CollectiveDismissal:
         path = "EmploymentPeriod.naspi_case"
@@ -227,7 +245,7 @@ class EmploymentPeriod:
         Returns:
             ``True`` when the month has at least one employed day.
         """
-        first, last = _month_bounds(year, month)
+        first, last = month_bounds(year, month)
         return self.started_on <= last and (
             self.ended_on is None or self.ended_on >= first
         )
@@ -243,7 +261,7 @@ class EmploymentPeriod:
             ``True`` when the employment starts on or before the first day
             and does not end before the last day of the month.
         """
-        first, last = _month_bounds(year, month)
+        first, last = month_bounds(year, month)
         return self.started_on <= first and (
             self.ended_on is None or self.ended_on >= last
         )
@@ -259,7 +277,7 @@ class EmploymentPeriod:
             ``(first, last)`` employed days of the month, inclusive; ``None``
             when the employment has no day in it.
         """
-        first, last = _month_bounds(year, month)
+        first, last = month_bounds(year, month)
         first = max(first, self.started_on)
         if self.ended_on is not None:
             last = min(last, self.ended_on)
@@ -275,14 +293,3 @@ class EmploymentPeriod:
             ``max(day, started_on)``.
         """
         return max(day, self.started_on)
-
-
-def _month_bounds(year: int, month: int) -> tuple[date, date]:
-    """Return the first and last day of a calendar month.
-
-    Returns:
-        ``(first, last)`` dates of ``month`` in ``year``.
-    """
-    first = date(year, month, 1)
-    last = date(year, month, calendar.monthrange(year, month)[1])
-    return first, last
