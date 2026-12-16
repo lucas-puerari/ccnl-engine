@@ -1,7 +1,13 @@
-"""Florence ANCE monthly production premium (February 2026 table, p. 1)."""
+"""Florence ANCE impiegati (February 2026 table, p. 1).
+
+Premio di produzione by level, trasporto 60 and mensa 120 a month; the EVR
+is frozen ("al momento fermo") and stays a missing value.
+"""
 
 from datetime import date
 from decimal import Decimal
+
+import pytest
 
 from ccnl_engine import (
     EmployerProfile,
@@ -12,7 +18,11 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
+from ccnl_engine.agreement.validity.rules import SeriesGapError
 from ccnl_engine.inputs import Permanent, WorkerCategory
+from ccnl_engine.territorial.loaders import load_territorial_tables
+from ccnl_engine.territorial.models import TerritorialElement
+from ccnl_engine.types import present
 
 
 def test_firenze_february_fixed_pay() -> None:
@@ -46,8 +56,40 @@ def test_firenze_february_fixed_pay() -> None:
     codes = {issue.code for issue in result.issues}
     assert "territorial_table_missing" not in codes
     assert "territorial_value_missing" in codes
-    assert "evr, mensa, trasporto" in next(
+    assert items["allowance_mensa_2026-02-regular"] == Decimal("120.00")
+    assert items["allowance_trasporto_2026-02-regular"] == Decimal("60.00")
+    assert "no value of evr for" in next(
         issue.message
         for issue in result.issues
         if issue.code == "territorial_value_missing"
     )
+
+
+def _operai(code: str) -> TerritorialElement:
+    (table,) = (
+        t
+        for t in load_territorial_tables("edilizia-industria")
+        if "IT-FI" in t.provinces
+    )
+    (element,) = (
+        e
+        for e in table.elements
+        if e.code == code and e.categories == frozenset({WorkerCategory("operaio")})
+    )
+    return element
+
+
+def test_firenze_september_operai_hourly_elements() -> None:
+    """September 2026 table, p. 2: ITS 1.13-1.57, trasporto 0.41, mensa 1.00."""
+    day = date(2026, 9, 1)
+    its = _operai("its")
+    assert [present(its.amount_for(level)).value_at(day) for level in "1234"] == [
+        Decimal("1.13"),
+        Decimal("1.31"),
+        Decimal("1.46"),
+        Decimal("1.57"),
+    ]
+    assert present(_operai("trasporto").value).value_at(day) == Decimal("0.41")
+    assert present(_operai("mensa").value).value_at(day) == Decimal("1.00")
+    with pytest.raises(SeriesGapError):
+        present(its.amount_for("1")).value_at(date(2026, 8, 31))
