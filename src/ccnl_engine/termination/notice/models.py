@@ -19,7 +19,8 @@ from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.period.inputs import DismissalGround, TerminationCause
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.termination.notice.band.rules import applies, covers, fits
-from ccnl_engine.termination.notice.types import NoticeStart
+from ccnl_engine.termination.notice.training.models import TrainingExtension
+from ccnl_engine.termination.notice.types import NoticeAbsence, NoticeStart
 from ccnl_engine.termination.notice.validators import grows, ladders
 
 __all__ = ["NoticeBand", "NoticeRules"]
@@ -136,9 +137,11 @@ class NoticeRules(BaseModel):
             after, under the text the CCNL replaced (RSA AIOP art. 66: the
             1st or the 16th only from the effect of the CCNL of 10 December
             2026); ``None`` for any act.
-        suspended_by_absence: Whether a documented sickness or work injury
-            keeps the notice from starting and interrupts it (Assofarm art.
-            43 c. 6).
+        suspended_by: The documented absences that keep the notice from
+            starting and interrupt it (Assofarm art. 43 c. 6: sickness and
+            injury); empty when none does.
+        suspended_on: The causes whose notice those absences suspend
+            (Orafi: "nel caso di licenziamento"); both by default.
         start_deferred_on_dismissal: Whether a dismissal notice may not
             start during a documented sickness, work injury or ferie, and
             starts after them instead (FIAVET art. 190 c. 4).
@@ -154,6 +157,9 @@ class NoticeRules(BaseModel):
             year (Assaeroporti art. G38: "computandosi come mese intero la
             frazione di mese pari o superiore ai 15 giorni"); ``None``
             counts the service to the day.
+        training_extensions: What a resignation notice gains after the
+            training the employer gave (CED art. 194), in order: for a
+            level, the most hours first, then by service.
         provenance: Source of the clause.
     """
 
@@ -162,11 +168,16 @@ class NoticeRules(BaseModel):
     bands: tuple[NoticeBand, ...] = Field(min_length=1)
     starts: NoticeStart = NoticeStart.DAY_AFTER
     starts_from: date | None = None
-    suspended_by_absence: bool = False
+    suspended_by: tuple[NoticeAbsence, ...] = ()
+    suspended_on: tuple[TerminationCause, ...] = (
+        TerminationCause.DISMISSAL,
+        TerminationCause.RESIGNATION,
+    )
     start_deferred_on_dismissal: bool = False
     tfr_base: bool | None = None
     seasonal_bands: tuple[NoticeBand, ...] = ()
     part_month_from_days: int | None = Field(default=None, ge=1, le=30)
+    training_extensions: tuple[TrainingExtension, ...] = ()
     provenance: RuleProvenance
 
     @model_validator(mode="after")

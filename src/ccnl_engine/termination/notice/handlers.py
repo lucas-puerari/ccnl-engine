@@ -41,7 +41,7 @@ from ccnl_engine.termination.notice.selection import (
     _unstated,
     _week_issues,
 )
-from ccnl_engine.termination.notice.workdays import band_months, period_of
+from ccnl_engine.termination.notice.workdays import period_months, period_of
 from ccnl_engine.termination.notice.worker import in_probation, resignation_period
 from ccnl_engine.types import present
 
@@ -235,7 +235,7 @@ def _handle_notice_indemnity(
         terms.deferral if cause is TerminationCause.DISMISSAL else (),
     )
     unworked = period.unworked_days(ended)
-    pays = band_months(band, terms.week_days)
+    pays = period_months(period, terms.week_days)
     monthly = terms.monthly * terms.yearly_payments / _MONTHS
     inputs |= {
         "months_of_service": str(months),

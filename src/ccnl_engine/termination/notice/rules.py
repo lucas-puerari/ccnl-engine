@@ -44,6 +44,8 @@ class NoticePeriod:
             counts, and pays in proportion, are then the working ones.
         holidays: National holidays, which a band in working days skips.
         absences: The documented absences the notice is moved past.
+        added_days: Days before the start of the band that the CCNL adds to
+            the notice (:attr:`.NoticeStart.FIRST_OR_SIXTEENTH_WITH_GAP`).
     """
 
     first_day: date
@@ -53,6 +55,7 @@ class NoticePeriod:
     week_days: int | None = None
     holidays: NationalHolidays | None = None
     absences: tuple[tuple[date, date], ...] = ()
+    added_days: int = 0
 
     @property
     def days(self) -> int:
@@ -152,6 +155,9 @@ def notice_period(
     A CCNL whose notice starts on the 1st or the 16th (or the 15th) of a
     month runs it from the first such day after the act, for its months and
     days: 60 days on an act of 10 March run from 16 March to 14 May.  A
+    CCNL that adds the days up to the 1st or the 16th runs the notice from
+    the day after the act to the end of the band counted from that day: 2
+    months on an act of 10 March run from 11 March to 15 May.  A
     CCNL whose notice starts on the day the act is received counts that day,
     departing from art. 2963: 2 months on an act of 10 March run from 10
     March to 9 May.
@@ -162,6 +168,11 @@ def notice_period(
     if starts is NoticeStart.DAY_AFTER:
         last = add_months(received_on, band.months) + timedelta(days=band.days)
         return NoticePeriod(received_on + _DAY, last, band)
+    if starts is NoticeStart.FIRST_OR_SIXTEENTH_WITH_GAP:
+        anchor = first_day(NoticeStart.FIRST_OR_SIXTEENTH, received_on)
+        last = add_months(anchor, band.months) + timedelta(days=band.days) - _DAY
+        first = received_on + _DAY
+        return NoticePeriod(first, last, band, added_days=(anchor - first).days)
     first = first_day(starts, received_on)
     last = add_months(first, band.months) + timedelta(days=band.days) - _DAY
     return NoticePeriod(first, last, band)
