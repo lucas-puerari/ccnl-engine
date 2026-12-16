@@ -22,7 +22,7 @@ from ccnl_engine.period.input.services import competence_plan
 from ccnl_engine.validators import require_instance
 from ccnl_engine.year.competence.services import calculate_competence_year
 from ccnl_engine.year.payment.order import validate_competence_order
-from ccnl_engine.year.payment.services import prepare_year
+from ccnl_engine.year.payment.services import check_closed_payments, prepare_year
 
 if TYPE_CHECKING:
     from ccnl_engine.assurance.policies import EngineMode
@@ -58,7 +58,8 @@ class PlanFacade:
             :meth:`calculate_competence_year` computes them (payment date,
             then run order on the same day); a run the bundle does not cover
             is left out (``uncovered_runs`` of the year).  Payment dates that
-            close an earlier month after a later one raise the
+            close an earlier month after a later one, or move a run the
+            opening state closed with another payment, raise the
             ``InvalidInputError`` of the calculation.
         """
         return self._executable(plan, None, remaining=False)
@@ -76,8 +77,8 @@ class PlanFacade:
         Returns:
             The payments still to compute, in calculation order; empty once
             ``state`` closed every run of the plan.  A ``state`` that is not a
-            state, or payment dates out of competence order, raise
-            ``InvalidInputError``.
+            state, payment dates out of competence order, or a run ``state``
+            closed with another payment raise ``InvalidInputError``.
         """
         require_instance(
             state, PeriodState, "state", feature="competence_year", optional=True
@@ -94,6 +95,7 @@ class PlanFacade:
         validate_competence_order(
             prepared.payments, opening, "CompetenceYearPlan.payment_dates"
         )
+        check_closed_payments(prepared.payments, opening)
         closed = set(opening.accrual.competence_runs) if remaining else set()
         payments = (
             p.payment for p in prepared.payments if p.payment.run_id not in closed
