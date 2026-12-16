@@ -918,7 +918,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/farmacie-municipalizzate-assofarm",
       "ruleset_version": "2026.2",
-      "source_hash": "09e9659823489f4619ea603990feadf166c5bebab06f2933bb8252391ff7aee5",
+      "source_hash": "451540a889817300179d473973b858d748c80764eddd8325917bcafab8b31db2",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/farmacie-municipalizzate-assofarm.json.gz"
@@ -1309,7 +1309,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavoro-domestico-convivente-orario-ridotto",
       "ruleset_version": "2026.3",
-      "source_hash": "e63fab9f6a5b362e6caee4446a1658b91085f8262b664f291bc94d69844efe4d",
+      "source_hash": "c8055768350d94cc690e9df8517bc0bb09aac83b721a50066882eaf0baa520ab",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/lavoro-domestico-convivente-orario-ridotto.json.gz"
@@ -1326,7 +1326,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavoro-domestico-convivente",
       "ruleset_version": "2026.3",
-      "source_hash": "b9ffecb8ecb6df2c9a29c46ff2779caf28717e331c57c1feabaf4c6f45cb9a93",
+      "source_hash": "cb1845d1ba4b867da93bb3ce15ac3563e807912b75c21210466bbea46b680084",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/lavoro-domestico-convivente.json.gz"
@@ -1343,7 +1343,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavoro-domestico-non-convivente",
       "ruleset_version": "2026.3",
-      "source_hash": "a887a01cb62b680252b55b107ae037b0f150c0eedc972007a3c1c6c2a731784c",
+      "source_hash": "d3be4cc9e76fc7c05188a4e3325b97e6a7c770367cb6e98fa18f01fe2a258b67",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/lavoro-domestico-non-convivente.json.gz"
@@ -1717,7 +1717,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pelli-cuoio-industria-assopellettieri",
       "ruleset_version": "2026.2",
-      "source_hash": "0932fd2717e140dc6b5270f048e28f61d3e6d599472b52c383719309ebfef0b6",
+      "source_hash": "901e1554361cbe3e3ee6bf2a09037d28075dafb162da575b08ec9e5ce7f4f86f",
       "source_type": "institutional_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/pelli-cuoio-industria-assopellettieri.json.gz"
@@ -1938,7 +1938,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/scuole-private-agidae",
       "ruleset_version": "2026.2",
-      "source_hash": "4a98bf9998217afe55af84e85acd3d8d8bac383d873ac1292a5b0d62db8f6216",
+      "source_hash": "49ae8d0bc7662eca9b3e0fec12004007c4bcc2e3418811ca4121c96549c26961",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/scuole-private-agidae.json.gz"

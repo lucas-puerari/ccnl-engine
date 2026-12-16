@@ -149,7 +149,9 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
         hired_on=None if period is None else period.started_on,
         week_days=request.full_time_week_days,
         holidays=ctx.repo.load_national_holidays(),
-        absences=notice_absences(ctx, rules),
+        absences=notice_absences(
+            ctx, rules, None if period is None else period.ended_by
+        ),
         deferral=deferral_absences(ctx, rules),
         ground=None if period is None else period.dismissal_ground,
         roles=request.roles,

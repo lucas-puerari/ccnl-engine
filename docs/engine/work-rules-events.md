@@ -174,6 +174,12 @@ five-day week from 11 March 2026, leaving on Friday 13 or on Sunday 15 leaves
 the same seven (16 to 24 March) and pays 7/10 of the indemnity. A documented
 absence that suspends the notice moves its end by the working days it takes.
 
+The absences that suspend a notice are the CCNL's `suspended_by`: `sickness`
+(the documented sickness episodes) and `injury` (the work injuries), for the
+causes in `suspended_on` (both by default). AGIDAE art. 87 c. 2 names
+sickness alone, so a work injury does not move its notice; a clause "nel caso
+di licenziamento" leaves a resignation notice alone.
+
 A band may be for some contractual weekly hours (`weekly_hours_from`,
 `weekly_hours_below`; Lavoro domestico art. 40: 15 and 30 days from 25
 weekly hours, 8 and 15 below them): it applies to the worker whose

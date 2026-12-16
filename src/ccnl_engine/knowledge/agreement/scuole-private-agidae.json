@@ -128,8 +128,8 @@
         "text": "COMPORTO OF SEVERAL ILLNESSES (Art. 62 A n. 2, CCNL 3 luglio 2024, PDF p. 36 (scanned), https://www.flcgil.it/files/pdf/20240703/ccnl-agidae-2024-2027-del-3-luglio-2024.pdf, sha256 2841728821ff41c4a41bc5c2253d02ae49844ca59407829858a787b89fc0babc): 'mantenimento del posto di lavoro per assenze, anche non continuative, fino ad un massimo di 12 mesi (365 gg.) nel periodo di 3 anni o meno, dovute anche ad eventi morbosi diversi.' Modelled as sickness_rules.comporto_windows (365 days within 36 months); n. 1 keeps 6 months of one continuous absence, and the life-saving therapy days the article leaves out are not modelled."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: text's levels 1°–6° map respectively to repository codes L1, L2, L3, L4, L5, L6. The one-month apprenticeship/fixed-term rule and four-month complete-closure rule cannot be represented by the ordinary indefinite level/cause bands. No express start day: day_after is a model fallback. Art. 87 invokes Civil Code art. 2121 without explicitly stating extra-month accruals in the indemnity; false is a fallback, not an exclusion. The article does not expressly put the indemnity in the TFR base.",
+        "kind": "info",
+        "text": "TERMINATION NOTICE: art. 87, 1 month for levels 1 to 3 and 2 months for levels 4 to 6, 4 months on a dismissal for the total closure of the school (DismissalGround closure); a documented sickness interrupts it. The one month of art. 87 c. 3 for apprentices is not distinguished: an apprentice on an open-ended contract takes the notice of the level.",
         "capability": "termination_notice"
       }
     ]
@@ -377,6 +377,27 @@
         "checked": [
           "apprenticeship",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-agidae-notice",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The notice of arts. 86 and 87 of the CCNL 2024-2027.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.agidae.it/wp-content/uploads/2024/07/2024-CCNL_Scuola_2024_2027_Firmato.pdf",
+            "sha256": "f16a8e86e3195aa48878ec280de975c8c3dbd0067c52f379ab28fcccf722bc7a"
+          }
+        ],
+        "findings": [
+          "Art. 87 (pp. 46-47): the notice was not encoded; sickness alone interrupts it, and the total closure of the school brings it to 4 months."
         ]
       }
     ]
@@ -1714,7 +1735,7 @@
     "effective_until": null,
     "source": "https://www.terrazzini.it/wp-content/uploads/14bis-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "4a98bf9998217afe55af84e85acd3d8d8bac383d873ac1292a5b0d62db8f6216",
+    "source_hash": "49ae8d0bc7662eca9b3e0fec12004007c4bcc2e3418811ca4121c96549c26961",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2263,6 +2284,80 @@
           "verification_status": "verified",
           "review_id": "2026-11-28-ai-agidae-close",
           "effective_from": "2024-01-01"
+        }
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 4,
+          "grounds": [
+            "closure"
+          ]
+        },
+        {
+          "levels": [
+            "L1",
+            "L2",
+            "L3"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 1
+        },
+        {
+          "levels": [
+            "L4",
+            "L5",
+            "L6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2
+        }
+      ],
+      "suspended_by": [
+        "sickness"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "agidae-scuola-2024-2027-firmato",
+            "title": "CCNL AGIDAE Scuola 2024-2027 firmato il 3 luglio 2024",
+            "kind": "associazione",
+            "url": "https://www.agidae.it/wp-content/uploads/2024/07/2024-CCNL_Scuola_2024_2027_Firmato.pdf",
+            "sha256": "f16a8e86e3195aa48878ec280de975c8c3dbd0067c52f379ab28fcccf722bc7a",
+            "published_on": "2024-07-03"
+          },
+          "page": "46-47",
+          "section": "Art. 87 - Preavviso; art. 86 - Chiusura dell'Istituto",
+          "quote": "I termini del preavviso sia in caso di licenziamento come in quello di dimissioni sono: - dipendenti del 1°, 2° e 3° livello: 1 mese - dipendenti del 4°, 5° e 6° livello: 2 mesi;"
+        },
+        "transformation": "Art. 87 c. 3: 1 month for levels 1 to 3 and 2 months for levels 4 to 6, for either cause, whatever the service; 4 months on the total closure of the school (art. 86 and art. 87 c. 3: 'è portato a 4 mesi in caso di chiusura totale dell'Istituto'), a dismissal on the ground closure. Art. 87 c. 2: 'La sopravvenuta malattia interrompe il preavviso che può essere completato allo scadere dell'evento o indennizzato': sickness alone suspends the notice, the work injury is not named. Art. 87 c. 4: the indemnity is the pay of the notice not given (art. 2121 c.c.). The renewal of May 2026 is economic only.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-16T18:50:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T18:50:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-agidae-notice"
         }
       }
     }
