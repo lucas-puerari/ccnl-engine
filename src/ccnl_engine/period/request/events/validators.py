@@ -16,6 +16,7 @@ from ccnl_engine.absence.insured.inputs import PaternityLeaveEvent
 from ccnl_engine.compensation.hardship.inputs import HardshipWorkEvent
 from ccnl_engine.leave.inputs import LeaveTakenEvent
 from ccnl_engine.termination.inputs import TerminationTFREvent
+from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
 from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 from ccnl_engine.working_time.inputs import (
     HolidayWorkEvent,
@@ -31,7 +32,13 @@ if TYPE_CHECKING:
 
     from ccnl_engine.employment.period.inputs import EmploymentPeriod
 
-__all__ = ["WORK_DAY_EVENTS", "event_errors", "paternity_errors"]
+__all__ = [
+    "WORK_DAY_EVENTS",
+    "event_errors",
+    "once_per_employment_errors",
+    "paternity_errors",
+    "repeated_paternity_errors",
+]
 
 #: Events of work done or not done on a day: a day outside the employment
 #: has no work.  Arrears, bonuses, a notice act and the like may be dated
@@ -136,6 +143,54 @@ def paternity_errors(events: Iterable[object]) -> tuple[str, ...]:
     return tuple(errors)
 
 
+#: Events an employment holds once: its TFR is settled once and its
+#: termination has one notice, whichever run states them.
+_ONCE_PER_EMPLOYMENT = (
+    (TerminationTFREvent, "an employment is settled once"),
+    (NoticeIndemnityEvent, "a termination has one notice"),
+)
+
+
+def once_per_employment_errors(events: Iterable[object]) -> tuple[str, ...]:
+    """Return why the runs of a plan state a settlement or a notice twice.
+
+    Counted as listed, not as a set: two equal copies stated in two runs
+    are the double payment this refuses.
+
+    Returns:
+        One reason per kind of event stated more than once; empty otherwise.
+    """
+    stated = tuple(events)
+    errors: list[str] = []
+    for kind, why in _ONCE_PER_EMPLOYMENT:
+        count = sum(isinstance(e, kind) for e in stated)
+        if count > 1:
+            errors.append(
+                f"{count} {kind.__name__} in the runs of the plan: {why}, "
+                "state it in one run"
+            )
+    return tuple(errors)
+
+
+def repeated_paternity_errors(events: Iterable[object]) -> tuple[str, ...]:
+    """Return why one run states the same paternity event more than once.
+
+    Every event of a run is paid, so two equal copies pay the days twice.
+    Across runs, the same event repeated in the months of one leave is
+    legitimate and checked by :func:`paternity_errors`.
+
+    Returns:
+        One reason per event stated more than once in the run.
+    """
+    leaves = [e for e in events if isinstance(e, PaternityLeaveEvent)]
+    repeated = [e for i, e in enumerate(leaves) if e in leaves[:i]]
+    return tuple(
+        f"PaternityLeaveEvent of {e.event_date} is stated twice in one run: "
+        "a day of leave is paid once"
+        for e in dict.fromkeys(repeated)
+    )
+
+
 def event_errors(
     events: tuple[object, ...], employment: EmploymentPeriod | None
 ) -> tuple[str, ...]:
@@ -151,5 +206,6 @@ def event_errors(
     return (
         *_settlement_errors(events, employment),
         *_work_day_errors(events, employment),
+        *repeated_paternity_errors(events),
         *paternity_errors(events),
     )
