@@ -22,7 +22,10 @@ from ccnl_engine.balance.obligation.models import EmploymentObligations
 from ccnl_engine.calendar.payment.models import PaymentId
 from ccnl_engine.calendar.services import effective_calendar
 from ccnl_engine.catalog.services import resolve_ccnl
-from ccnl_engine.compensation.category_months.rules import subsector_months
+from ccnl_engine.compensation.category_months.rules import (
+    subsector_months,
+    with_category_months,
+)
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.extra_month.leave_share import maternity_share
 from ccnl_engine.extra_month.qualification.services import worker_accrual_rule
@@ -40,6 +43,8 @@ if TYPE_CHECKING:
 
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.calendar.models import WorkCalendar
+    from ccnl_engine.employment.category.models import WorkerCategory
+    from ccnl_engine.employment.inputs import Employment
     from ccnl_engine.period.ports import KnowledgeRepository
     from ccnl_engine.run.models import PayrollRunId
     from ccnl_engine.year.competence.inputs import CompetenceYearPlan
@@ -109,6 +114,51 @@ class PreparedYear:
     uncovered: tuple[UncoveredRun, ...] = ()
 
 
+def _category(ccnl: CCNL, employment: Employment) -> WorkerCategory | None:
+    """Return the category of ``employment``: stated, else fixed by its level.
+
+    Returns:
+        The category, ``None`` when neither states one or no level matches.
+    """
+    if employment.category is not None:
+        return employment.category
+    level = next((lv for lv in ccnl.levels if lv.code == employment.level_code), None)
+    return None if level is None else level.category
+
+
+def _category_months(ccnl: CCNL, plan: CompetenceYearPlan) -> CCNL:
+    """Return ``ccnl`` with the monthly payments of the worker's category.
+
+    The calendar of the year is built from them, with the precedence of the
+    period (stated category, else the level's), so an operaio of a CCNL
+    that pays its operai 12 months has no extra-month run.
+
+    Returns:
+        ``ccnl`` with the ``additional_months`` of the worker's category.
+
+    Raises:
+        InvalidInputError: When the employment changes, during the year,
+            between categories paid a different number of months: one
+            calendar cannot price both.
+    """
+    employment = plan.employment
+    categories = [_category(ccnl, employment)]
+    for change in plan.employment_changes:
+        employment = change.applied_to(employment)
+        categories.append(_category(ccnl, employment))
+    priced = [with_category_months(ccnl, category) for category in categories]
+    months = {c.parameters.additional_months.model_dump_json() for c in priced}
+    if len(months) > 1:
+        msg = (
+            f"{ccnl.meta.ccnl_id}: the employment changes during {plan.year} "
+            "between categories paid a different number of months "
+            f"({', '.join(str(c) for c in dict.fromkeys(categories))}): "
+            "one year calendar cannot price both"
+        )
+        raise InvalidInputError(msg, feature=_FEATURE)
+    return priced[0]
+
+
 def prepare_year(plan: CompetenceYearPlan, repo: KnowledgeRepository) -> PreparedYear:
     """Resolve the runs of ``plan`` and the payment of each.
 
@@ -121,8 +171,11 @@ def prepare_year(plan: CompetenceYearPlan, repo: KnowledgeRepository) -> Prepare
     Returns:
         The prepared year.
     """
-    ccnl = subsector_months(
-        resolve_ccnl(repo, plan.employment.ccnl_id), plan.employer.subsector
+    ccnl = _category_months(
+        subsector_months(
+            resolve_ccnl(repo, plan.employment.ccnl_id), plan.employer.subsector
+        ),
+        plan,
     )
     calendar = effective_calendar(ccnl, plan.year, plan.calendar_override)
     year_plan = plan_year(
