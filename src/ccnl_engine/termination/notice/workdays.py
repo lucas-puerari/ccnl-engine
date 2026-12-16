@@ -18,12 +18,12 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.termination.notice.absences import suspended
-from ccnl_engine.termination.notice.models import NoticeStart
 from ccnl_engine.termination.notice.rules import (
     NoticePeriod,
     first_day,
     notice_period,
 )
+from ccnl_engine.termination.notice.types import NoticeStart
 
 if TYPE_CHECKING:
     from datetime import date

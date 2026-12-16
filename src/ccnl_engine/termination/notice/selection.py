@@ -11,6 +11,7 @@ from ccnl_engine.decision.models import (
 )
 from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.event.handlers import EventEffect
+from ccnl_engine.termination.notice.service.rules import service_band
 
 if TYPE_CHECKING:
     from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
@@ -95,17 +96,8 @@ def _band(
     if missing is not None:
         return missing
     assert terms.rules is not None
-    assert terms.seniority is not None
-    months = terms.seniority.months_at(event.received_on)
-    band = terms.rules.band(
-        terms.level,
-        TerminationCause.DISMISSAL,
-        months,
-        terms.category,
-        terms.hired_on,
-        terms.ground,
-        part_month=terms.seniority.part_month_on(event.received_on),
-        roles=terms.roles or frozenset(),
+    band, months = service_band(
+        terms, TerminationCause.DISMISSAL, event.received_on, terms.ground
     )
     if band is None and terms.ground is None and terms.rules.grounded:
         return _issue(

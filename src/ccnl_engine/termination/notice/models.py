@@ -11,7 +11,6 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
-from enum import StrEnum
 from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -19,33 +18,10 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.period.inputs import DismissalGround, TerminationCause
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from ccnl_engine.termination.notice.types import NoticeStart
 from ccnl_engine.termination.notice.validators import grows, ladders
 
-__all__ = ["NoticeBand", "NoticeRules", "NoticeStart"]
-
-
-class NoticeStart(StrEnum):
-    """The day the notice of a CCNL starts from.
-
-    Attributes:
-        DAY_AFTER: The day after the act is received.
-        FIRST_OR_SIXTEENTH: The first 1st or 16th of a month after the act
-            is received.
-        FIRST_OR_FIFTEENTH: The first 1st or 15th of a month after the act
-            is received (Grafica editoria Parte III art. 13: "I termini di
-            disdetta decorrono dal 1° o dal 15° di ciascun mese").
-        SAME_DAY: The day the act is received (OOSS: "decorre dal giorno
-            in cui viene comunicata la volontà di recesso").
-        MONDAY: The first Monday after the act is received (Agenzie
-            marittime art. 40: "per il personale con mansioni non
-            impiegatizie dal lunedì").
-    """
-
-    DAY_AFTER = "day_after"
-    FIRST_OR_SIXTEENTH = "first_or_sixteenth"
-    FIRST_OR_FIFTEENTH = "first_or_fifteenth"
-    SAME_DAY = "same_day"
-    MONDAY = "monday"
+__all__ = ["NoticeBand", "NoticeRules"]
 
 
 class NoticeBand(BaseModel):
@@ -85,6 +61,12 @@ class NoticeBand(BaseModel):
             ``intermedio`` of level 2 and 3A); a worker with one of the roles
             some band names takes only those bands, the others the bands
             that name none.
+        days_per_year: The notice is these days for each year of service,
+            a year counted in twelfths (Assaeroporti art. G38: "giorni 20
+            per ogni anno di anzianità"; :mod:`.service.rules`).
+        minimum_days: With :attr:`days_per_year`, the shortest notice in
+            days, a month counting 30 (art. G38: "un minimo di 2 mesi", 60).
+        maximum_days: With :attr:`days_per_year`, the longest notice in days.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -103,6 +85,9 @@ class NoticeBand(BaseModel):
     grounds: tuple[DismissalGround, ...] = ()
     completed_months: bool = False
     roles: tuple[str, ...] = ()
+    days_per_year: int | None = Field(default=None, ge=1)
+    minimum_days: int | None = Field(default=None, ge=1)
+    maximum_days: int | None = Field(default=None, ge=1)
 
     @property
     def cohort(self) -> tuple[date | None, date | None]:
@@ -157,8 +142,8 @@ class NoticeBand(BaseModel):
 
     @model_validator(mode="after")
     def _has_length(self) -> Self:
-        if not self.months and not self.days:
-            msg = "a notice band needs months or days of notice"
+        if not self.months and not self.days and self.days_per_year is None:
+            msg = "a notice band needs months, days or days per year of notice"
             raise ValueError(msg)
         return self
 
@@ -188,6 +173,11 @@ class NoticeRules(BaseModel):
             ``bands`` when the employer chooses ``seasonal`` for the option
             ``seasonal_business`` (Industria turistica art. 331: fifteen
             days); empty when the CCNL sets none.
+        part_month_from_days: A part of a month of service of at least these
+            days counts as a whole month, for the band and for the days per
+            year (Assaeroporti art. G38: "computandosi come mese intero la
+            frazione di mese pari o superiore ai 15 giorni"); ``None``
+            counts the service to the day.
         provenance: Source of the clause.
     """
 
@@ -200,6 +190,7 @@ class NoticeRules(BaseModel):
     start_deferred_on_dismissal: bool = False
     tfr_base: bool | None = None
     seasonal_bands: tuple[NoticeBand, ...] = ()
+    part_month_from_days: int | None = Field(default=None, ge=1, le=30)
     provenance: RuleProvenance
 
     @model_validator(mode="after")
