@@ -38,6 +38,13 @@ verbale 1): level CS, €8.30 an hour, is €1,438.67 a month.  The hourly divis
 of the file is 173.33, so the hourly rate the INPS bracket reads is the table
 rate to the cent.
 
+The full time of a non convivente is therefore the 40 hours of the CCNL, not a
+fact of the household: the file states it as `hourly_divisor_weekly_hours`,
+and a run whose `full_time_weekly_hours` is not stated takes it.  B at 20
+weekly hours is €1,215.07 × 20 / 40 = €607.54, without a missing fact.  A
+stated full time is kept; more than 40 weekly hours keep the missing
+`full_time_weekly_hours`, since the excess is overtime or another agreement.
+
 A convivente under art. 14 c. 2 is paid the Tabella B minimum "qualunque sia
 l'orario di lavoro osservato nel limite massimo delle 30 ore settimanali",
 board and lodging in full: level B super is €737.39 a month at 20 or at 30
