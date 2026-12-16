@@ -161,9 +161,9 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [lapidei-industria](../contracts/lapidei-industria.md) | `materiali-estrattive` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
 | [laterizi-industria-f021](../contracts/laterizi-industria-f021.md) | `materiali-estrattive` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
 | [lavanderie-industriali-assosistema](../contracts/lavanderie-industriali-assosistema.md) | `pulizia-multiservizi` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
-| [lavoro-domestico-convivente](../contracts/lavoro-domestico-convivente.md) | `lavoro-domestico` | reviewed | — | 0 rows | survey missing; 1 non-native capability; 5 limitations awaiting publication |
-| [lavoro-domestico-convivente-orario-ridotto](../contracts/lavoro-domestico-convivente-orario-ridotto.md) | `lavoro-domestico` | reviewed | — | 0 rows | survey missing; 1 non-native capability; 4 limitations awaiting publication |
-| [lavoro-domestico-non-convivente](../contracts/lavoro-domestico-non-convivente.md) | `lavoro-domestico` | reviewed | — | 0 rows | survey missing; 1 non-native capability; 5 limitations awaiting publication |
+| [lavoro-domestico-convivente](../contracts/lavoro-domestico-convivente.md) | `lavoro-domestico` | reviewed | — | 0 rows | survey missing; 5 limitations awaiting publication |
+| [lavoro-domestico-convivente-orario-ridotto](../contracts/lavoro-domestico-convivente-orario-ridotto.md) | `lavoro-domestico` | reviewed | — | 0 rows | survey missing; 4 limitations awaiting publication |
+| [lavoro-domestico-non-convivente](../contracts/lavoro-domestico-non-convivente.md) | `lavoro-domestico` | reviewed | — | 0 rows | survey missing; 5 limitations awaiting publication |
 | [legno-arredamento-federlegno](../contracts/legno-arredamento-federlegno.md) | `legno-arredamento` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 4 limitations awaiting publication |
 | [legno-lapidei-artigianato-confartigianato](../contracts/legno-lapidei-artigianato-confartigianato.md) | `legno-arredamento` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
 | [logistica-trasporto-confetra](../contracts/logistica-trasporto-confetra.md) | `trasporti-logistica` | reviewed | — | 0 rows | survey missing; 3 limitations awaiting publication |
@@ -210,7 +210,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [tessile-moda-artigianato-confartigianato](../contracts/tessile-moda-artigianato-confartigianato.md) | `tessile-moda` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
 | [tessile-pmi-uniontessile](../contracts/tessile-pmi-uniontessile.md) | `tessile-moda` | exploratory | 2027-03-31 | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
 | [tessile-smi](../contracts/tessile-smi.md) | `tessile-moda` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
-| [trasporto-aereo-assaeroporti](../contracts/trasporto-aereo-assaeroporti.md) | `trasporti-logistica` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
+| [trasporto-aereo-assaeroporti](../contracts/trasporto-aereo-assaeroporti.md) | `trasporti-logistica` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
 | [trasporto-ferroviario-agens](../contracts/trasporto-ferroviario-agens.md) | `trasporti-logistica` | exploratory | 2026-12-31 | 0 rows | survey missing; 3 limitations awaiting publication |
 | [turismo-confesercenti](../contracts/turismo-confesercenti.md) | `turismo` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
 | [turismo-federalberghi](../contracts/turismo-federalberghi.md) | `turismo` | production | — | 0 rows | survey missing; 3 limitations awaiting publication |

@@ -24,18 +24,20 @@ def ladders(
         tuple[date | None, date | None],
         tuple[DismissalGround, ...],
         tuple[str, ...],
+        tuple[int | None, int | None],
     ]
 ]:
-    """Return each level, cause, category, cohort, grounds and roles of a ladder.
+    """Return each level, cause, category, cohort, grounds, roles and hours of a ladder.
 
     Returns:
         The keys in a stable order; a band that names no category joins the
-        ladder of every category another band names; each cohort of hires and
-        each set of dismissal grounds and of roles is a ladder of its own.
+        ladder of every category another band names; each cohort of hires,
+        each set of dismissal grounds and of roles and each range of weekly
+        hours is a ladder of its own.
     """
     named = {k for b in bands for k in b.categories}
     keys = {
-        (level, cause, category, b.cohort, b.grounds, b.roles)
+        (level, cause, category, b.cohort, b.grounds, b.roles, b.hours)
         for b in bands
         for level in b.levels
         for cause in b.causes

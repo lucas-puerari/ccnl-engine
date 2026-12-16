@@ -17,7 +17,8 @@ from pydantic import ValidationError
 
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.termination.notice.models import NoticeBand, NoticeStart
+from ccnl_engine.termination.notice.models import NoticeBand
+from ccnl_engine.termination.notice.types import NoticeStart
 from ccnl_engine.termination.notice.workdays import band_months, period_of
 from tests.mutation.ccnl_engine.termination.notice.test_handlers import _march
 

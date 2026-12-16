@@ -1309,7 +1309,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavoro-domestico-convivente-orario-ridotto",
       "ruleset_version": "2026.3",
-      "source_hash": "a387ac95f07f935d9f6fbc1a9f973a23f4a9a654411adb449332fb4973203507",
+      "source_hash": "e63fab9f6a5b362e6caee4446a1658b91085f8262b664f291bc94d69844efe4d",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/lavoro-domestico-convivente-orario-ridotto.json.gz"
@@ -1326,7 +1326,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavoro-domestico-convivente",
       "ruleset_version": "2026.3",
-      "source_hash": "45cecbb2bc211cfcc74258580e2853b57e05962cf30b82cc089c0aa234aa0861",
+      "source_hash": "b9ffecb8ecb6df2c9a29c46ff2779caf28717e331c57c1feabaf4c6f45cb9a93",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/lavoro-domestico-convivente.json.gz"
@@ -1343,7 +1343,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavoro-domestico-non-convivente",
       "ruleset_version": "2026.3",
-      "source_hash": "7ff9a30ddadf108a899123ed812e95a98787e163a5d1a43d96798786ac966582",
+      "source_hash": "624388ca9b13b13b8e258e2706a84c62e665c518a23b2f40597e07dd613374a1",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/lavoro-domestico-non-convivente.json.gz"
@@ -2142,7 +2142,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/trasporto-aereo-assaeroporti",
       "ruleset_version": "2026.2",
-      "source_hash": "ed8b9b8f66ba4e2849b88583c459e3c9e911c83c43595102b86248d5d2ec13e7",
+      "source_hash": "446eb938b41e608bdc94631b82e44e8e760af8397bbecde8d109511ad45dd46e",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/trasporto-aereo-assaeroporti.json.gz"
