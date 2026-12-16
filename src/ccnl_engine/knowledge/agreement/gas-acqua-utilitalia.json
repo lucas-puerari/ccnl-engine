@@ -107,8 +107,8 @@
         "text": "HOLIDAY WORK (art. 24 c. 10, art. 26 lavoro festivo c. 1): the day holiday hours of a worker on shifts are paid 31% (band U_HOLIDAY_2, role 'turnista'), those of a worker not on shifts 35% within the normal daily work (GA_FESTIVO_ORDINARIO). State Employment.roles: 'turnista' for a shift worker, an empty set otherwise; without roles the holiday hours are blocked as a missing fact."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: the pension-eligibility override is eight calendar days, regardless of level and service; pension status is not in the data model. The article explicitly says sickness does *not* interrupt resignation notice.",
+        "kind": "info",
+        "text": "TERMINATION NOTICE (art. 43 of the CCNL of 8 May 2025): levels 1-8 1, 2, 3, 4 months up to 2, 5, 15, over 15 years; Quadro 4 months; resignation at half; 8 calendar days (4 on resignation) for a worker meeting the old-age pension requirements (role old_age_pension_eligible); from the next 16th or 1st; indemnity in the TFR base.",
         "capability": "termination_notice"
       }
     ]
@@ -2374,7 +2374,7 @@
     "effective_until": null,
     "source": "https://sosvavsrl.it/media/attachments/2024/05/24/ccnl.pdf",
     "verification_status": "unverified",
-    "source_hash": "2c5d9fb41b923d2035842461b1300a2dbe903d94d94a0547514a9b19a214d365",
+    "source_hash": "80919db233e386489b3cf4b9ad0afcc8ff9023d89db7b451f627f634db60fd64",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2990,6 +2990,233 @@
           "review_id": "2026-11-28-ai-gas-acqua-utilitalia-inps-sector"
         }
       }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "Q"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "days": 8,
+          "roles": [
+            "old_age_pension_eligible"
+          ]
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "Q"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "days": 4,
+          "roles": [
+            "old_age_pension_eligible"
+          ]
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 1,
+          "up_to_months": 24
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 3,
+          "up_to_months": 180
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 4
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "days": 15,
+          "up_to_months": 24
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1,
+          "days": 15,
+          "up_to_months": 180
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 2
+        },
+        {
+          "levels": [
+            "Q"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 4
+        },
+        {
+          "levels": [
+            "Q"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 2
+        }
+      ],
+      "starts": "first_or_sixteenth",
+      "tfr_base": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-gas-acqua-2025-integrale",
+            "title": "CCNL Gas-Acqua 8 maggio 2025, testo integrale (pubblicato da SMA Torino)",
+            "kind": "associazione",
+            "url": "https://www.smatorino.it/wp-content/uploads/2026/08/CCNL-GAS-ACQUA-2025.pdf",
+            "sha256": "a9bfe082f2d84f22b016c2423c6c041179ca9494b8f5d8dd57449d04b01c3292",
+            "published_on": "2025-05-08"
+          },
+          "page": "123-124",
+          "section": "Art. 43 (preavviso), art. 44 c. 2 n. 8",
+          "quote": "Mesi 1 fino a 2 anni di anzianità; - Mesi 2 fino a 5 anni di anzianità; - Mesi 3 fino a 15 anni di anzianità; - Mesi 4 oltre i 15 anni di anzianità. [...] 2. Il preavviso nei confronti dei lavoratori in possesso dei requisiti previsti dalla legge per il pensionamento di vecchiaia è pari a 8 giorni di calendario. 3. In caso di dimissioni del lavoratore i termini suddetti sono ridotti alla metà. I termini decorrono dalla metà o dalla fine di ciascun mese."
+        },
+        "transformation": "Art. 43: levels 1-8 1, 2, 3, 4 months up to 2 years (24 months), 5 (60), 15 (180), beyond; Quadro 4 months at any service; resignation at half (15 days, 1 month, 1 month and 15 days, 2 months). A worker meeting the legal requirements of the old-age pension (role old_age_pension_eligible) takes 8 calendar days, 4 on resignation, at every level. From the next 16th or 1st. Art. 44 c. 2 n. 8 lists the 'indennità per mancato preavviso' in the TFR base. The renewal of 8 May 2025 leaves chapter X unchanged.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-16T09:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T21:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-gas-acqua-notice",
+          "effective_from": "2025-01-01"
+        },
+        "note": "The caller states the role old_age_pension_eligible, or an empty set of roles, for the notice to be computed. Not modelled: the recipient's early end without indemnity (c. 6), the employer's exemption from service (c. 9); sickness does not interrupt a resignation notice (c. 8), as the default."
+      }
     }
   },
   "verification": {
@@ -3274,6 +3501,27 @@
         "independence": "same_process",
         "checked": [
           "work_rules.time_supplements"
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-gas-acqua-notice",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The termination notice of art. 43, from a proposal by gpt-6-sol on the integral text of 8 May 2025 and the signed renewal.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.smatorino.it/wp-content/uploads/2026/08/CCNL-GAS-ACQUA-2025.pdf",
+            "sha256": "a9bfe082f2d84f22b016c2423c6c041179ca9494b8f5d8dd57449d04b01c3292"
+          }
+        ],
+        "findings": [
+          "The bands, the Quadro term, the 8-day term of the pension-eligible worker, the halving and the start match the text layer of PDF p. 123; art. 44 c. 2 n. 8 puts the indemnity in the TFR base."
         ]
       }
     ]
