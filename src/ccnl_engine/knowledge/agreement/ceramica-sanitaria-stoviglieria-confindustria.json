@@ -97,9 +97,9 @@
         "text": "ANNUAL HOURS PREMIUM (art. 21 as amended by the renewal of 22 July 2024, p. 4, https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027.pdf, sha256 b3ba1b4418666d8e2dfb9e98787a93006734fb1b887feba2159f0058cdb5593d): at the end of each calendar year, or at the termination, 'un importo pari al 30% della retribuzione relativa alle sole prime 120 ore prestate oltre il limite globale annuo convenzionalmente stabilito in 2024 ore (2530 per i lavoratori discontinui di cui all'art. 22)', the 2024 hours counting ferie, holidays on working days, paid assemblies and union permits, bereavement, the rest days and annual reduction of art. 35, blood and marrow donation, the birth permits of art. 39 and the conto ore permits. Art. 21 c. 32: the 2024 hours and the 120 are reproportioned for a hire, a termination or a zero-hour CIG within the year; the special part of the ex-chimici workers (PDF p. 99) reads 2,429 for the discontinui, the renewal 2,530. Not computed: the engine keeps no annual count of the hours worked and credited. The caller pays it as a BonusEvent (kind 'bonus') of December or of the termination month: 30% x the hourly pay x min(120, hours over the limit); ordinary IRPEF and INPS, out of the TFR base, which art. 67 (PDF p. 83) limits to the elements it lists."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: historical base or OCR clause only: renewal in force in 2026 has not been checked for modifying this notice article; no verified 2026 proposal. OCR page/source PDF correspondence is not independently verified.",
-        "capability": "termination_notice"
+        "kind": "info",
+        "capability": "termination_notice",
+        "text": "TERMINATION NOTICE (art. 49 of the coordinated text of 2014, as amended in 2020): operai 15 days; qualifiche speciali (role qualifica_speciale) C-D 1, 1.5, 2 months, E 1, 1, 1.5; impiegati and quadri A-B 2, 3, 4 months, C-D 1.5, 2, 3, up to 5, 10, over 10 years; resignation at half (22.5 days rounded down to 22); from the next 16th or 1st; indemnity in the TFR base. Impiegati of E and F have no band in the text."
       }
     ]
   },
@@ -4225,7 +4225,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf",
     "verification_status": "unverified",
-    "source_hash": "5309fa474c1ba1b0e837f462696d36d48c7419b9379bb1ade27b9c6860f77fcd",
+    "source_hash": "1fa09c3609799b586c4dbf52f1215e04636ee0cc85a5de0f43beebf4524fcc79",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -5181,6 +5181,489 @@
         }
       },
       "travel_hours_share": "0.5"
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "F",
+            "E3",
+            "E2",
+            "E1",
+            "D3",
+            "D2",
+            "D1",
+            "C3",
+            "C2",
+            "C1",
+            "B2",
+            "B1",
+            "A"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "days": 15
+        },
+        {
+          "levels": [
+            "C1",
+            "C2",
+            "C3",
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "roles": [
+            "qualifica_speciale"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 0
+        },
+        {
+          "levels": [
+            "C1",
+            "C2",
+            "C3",
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "roles": [
+            "qualifica_speciale"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "C1",
+            "C2",
+            "C3",
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "roles": [
+            "qualifica_speciale"
+          ],
+          "months": 2,
+          "days": 0
+        },
+        {
+          "levels": [
+            "C1",
+            "C2",
+            "C3",
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "roles": [
+            "qualifica_speciale"
+          ],
+          "up_to_months": 60,
+          "months": 0,
+          "days": 15
+        },
+        {
+          "levels": [
+            "C1",
+            "C2",
+            "C3",
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "roles": [
+            "qualifica_speciale"
+          ],
+          "up_to_months": 120,
+          "months": 0,
+          "days": 22
+        },
+        {
+          "levels": [
+            "C1",
+            "C2",
+            "C3",
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "roles": [
+            "qualifica_speciale"
+          ],
+          "months": 1,
+          "days": 0
+        },
+        {
+          "levels": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "roles": [
+            "qualifica_speciale"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 0
+        },
+        {
+          "levels": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "roles": [
+            "qualifica_speciale"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 0
+        },
+        {
+          "levels": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "roles": [
+            "qualifica_speciale"
+          ],
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "roles": [
+            "qualifica_speciale"
+          ],
+          "up_to_months": 60,
+          "months": 0,
+          "days": 15
+        },
+        {
+          "levels": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "roles": [
+            "qualifica_speciale"
+          ],
+          "up_to_months": 120,
+          "months": 0,
+          "days": 15
+        },
+        {
+          "levels": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "roles": [
+            "qualifica_speciale"
+          ],
+          "months": 0,
+          "days": 22
+        },
+        {
+          "levels": [
+            "A",
+            "B1",
+            "B2"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "up_to_months": 60,
+          "months": 2,
+          "days": 0
+        },
+        {
+          "levels": [
+            "A",
+            "B1",
+            "B2"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "up_to_months": 120,
+          "months": 3,
+          "days": 0
+        },
+        {
+          "levels": [
+            "A",
+            "B1",
+            "B2"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "months": 4,
+          "days": 0
+        },
+        {
+          "levels": [
+            "A",
+            "B1",
+            "B2"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 0
+        },
+        {
+          "levels": [
+            "A",
+            "B1",
+            "B2"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "A",
+            "B1",
+            "B2"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "months": 2,
+          "days": 0
+        },
+        {
+          "levels": [
+            "C1",
+            "C2",
+            "C3",
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "C1",
+            "C2",
+            "C3",
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "up_to_months": 120,
+          "months": 2,
+          "days": 0
+        },
+        {
+          "levels": [
+            "C1",
+            "C2",
+            "C3",
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "months": 3,
+          "days": 0
+        },
+        {
+          "levels": [
+            "C1",
+            "C2",
+            "C3",
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "up_to_months": 60,
+          "months": 0,
+          "days": 22
+        },
+        {
+          "levels": [
+            "C1",
+            "C2",
+            "C3",
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 0
+        },
+        {
+          "levels": [
+            "C1",
+            "C2",
+            "C3",
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "months": 1,
+          "days": 15
+        }
+      ],
+      "starts": "first_or_sixteenth",
+      "tfr_base": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-68-ceramica-2014",
+            "title": "CCNL piastrelle di ceramica, materiali refrattari, ceramica sanitaria, porcellana e ceramica per uso domestico e ornamentale, ceramica tecnica, tubi in gres (Confindustria Ceramica), testo coordinato 28 luglio 2014 (CNEL)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+            "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154",
+            "published_on": "2014-07-28"
+          },
+          "page": "104-105",
+          "section": "Art. 49 (preavviso di licenziamento e di dimissioni)",
+          "quote": "a) Lavoratori con qualifica \"operaio\" Per il licenziamento o le dimissioni è previsto il termine di preavviso di 15 giorni con decorrenza dalla metà o dalla fine di ciascun mese. [...] In caso di dimissioni i termini di cui sopra sono ridotti alla metà."
+        },
+        "transformation": "Art. 49 (OCR of the scanned CNEL text): operai 15 days for both causes; qualifiche speciali (role qualifica_speciale) of categories C-D 1, 1 and a half, 2 months, of category E 1, 1, 1 and a half; impiegati and quadri of categories A-B 2, 3, 4 months, C-D 1 and a half, 2, 3; up to 5 years (60 months), 10 (120), beyond. Resignation at half for the qualifiche speciali, impiegati and quadri, a half day rounded down (worker-favourable reading, general criterion of 2026-12-06): half of a month and a half is 22 days. From the middle or the end of the month (the next 16th or 1st). The indemnity, through the elements of art. 67, is in the TFR base. The renewal of 26 November 2020 abrogates from 1 January 2022 only the extra indemnity on retirement or the end of the sickness comporto; the renewal of 2024 refers back to the CCNL of 2020.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-16T10:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T17:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-ceramica-sanitaria-notice",
+          "effective_from": "2014-07-28"
+        },
+        "note": "Impiegati of categories E and F have no band: art. 49 lists impiegati and quadri of A-B and C-D only. Not modelled: no overlap with ferie."
+      }
     }
   },
   "verification": {
@@ -5368,6 +5851,31 @@
           "parameters.additional_months",
           "work_rules.travel_allowance",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-ceramica-sanitaria-notice",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The termination notice of art. 49, from a proposal by gpt-6-sol on the OCR of the CNEL text of 2014 and the renewals of 2016, 2020 and 2024.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+            "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/201126_CERAMICA_RINNOVO%20CCNL%202020-2023.pdf",
+            "sha256": "6f931d1fe75ba974637eb4e3c6f2a4571864c56e05aff913f3c417e7b3b4d820"
+          }
+        ],
+        "findings": [
+          "The two tables and the clauses match the OCR of pp. 104-105 (sha256 of the PDF recorded); the 2020 abrogation (OCR of p. 5) removes the extra indemnity on retirement or comporto, not the notice terms."
         ]
       }
     ]

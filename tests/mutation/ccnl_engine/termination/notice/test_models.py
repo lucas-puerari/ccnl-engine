@@ -597,3 +597,31 @@ def test_the_minerarie_notice(
     band = work.notice.band(level, cause, service, category, roles=roles)
     assert band is not None
     assert (band.months, band.days) == term
+
+
+@pytest.mark.parametrize(
+    ("level", "cause", "category", "roles", "service", "term"),
+    [
+        ("F", _R, WorkerCategory.OPERAIO, frozenset(), 300, (0, 15)),
+        ("D1", _R, None, frozenset({"qualifica_speciale"}), 70, (0, 22)),
+        ("E2", _D, None, frozenset({"qualifica_speciale"}), 130, (1, 15)),
+        ("A", _D, WorkerCategory.QUADRO, frozenset(), 130, (4, 0)),
+        ("C2", _R, WorkerCategory.IMPIEGATO, frozenset(), 30, (0, 22)),
+    ],
+)
+def test_the_ceramica_sanitaria_notice(
+    level: str,
+    cause: TerminationCause,
+    category: WorkerCategory | None,
+    roles: frozenset[str],
+    service: int,
+    term: tuple[int, int],
+) -> None:
+    """Ceramica art. 49: operai, qualifiche speciali, impiegati and quadri."""
+    work = load_ccnl("ceramica-sanitaria-stoviglieria-confindustria").work_rules
+    assert work is not None
+    assert work.notice is not None
+    band = work.notice.band(level, cause, service, category, roles=roles)
+    assert band is not None
+    assert (band.months, band.days) == term
+    assert work.notice.band("E1", _D, 10, WorkerCategory.IMPIEGATO) is None
