@@ -324,6 +324,23 @@ def _hire(text: str) -> date | None:
         return None
 
 
+def _months_on_first(hired: date, competence: tuple[int, int]) -> int:
+    """Return the months of service completed on the first of the month.
+
+    The convention of ``SeniorityFact.months_in_month``: a month is complete
+    on the day of the month the service started on, so a hire on 15 March
+    2024 has 23 months on 1 March 2026 and 24 on 1 April.
+
+    Returns:
+        The completed months, at least 0.
+    """
+    year, month = competence
+    months = (year - hired.year) * 12 + month - hired.month
+    if hired.day > 1:
+        months -= 1
+    return max(months, 0)
+
+
 def _contract_named(low: str) -> str | None:
     if "apprendist" in low:
         return "apprentice"
@@ -394,9 +411,12 @@ def read_payslip(text: str, catalog: list[dict[str, str]]) -> dict[str, Any]:
         )
         if level:
             reading.found("level", level.group(1).upper(), line)
-        part = re.search(r"part[- ]?time\D{0,10}(\d{1,3})\s*%", line_low)
+        part = re.search(
+            r"part[- ]?time\D{0,10}(\d{1,3}(?:[.,]\d{1,4})?)\s*%", line_low
+        )
         if part:
-            reading.found("part_time", str(Decimal(part.group(1)) / 100), line)
+            percent = Decimal(part.group(1).replace(",", "."))
+            reading.found("part_time", str((percent / 100).normalize()), line)
         days = re.search(r"giorni (?:lavorati|retribuiti)\D{0,5}(\d{1,2})\b", line_low)
         if days:
             reading.found("days_worked", days.group(1), line)
@@ -412,8 +432,7 @@ def read_payslip(text: str, catalog: list[dict[str, str]]) -> dict[str, Any]:
     reading.found("category", _category(low), "")
     hired = _hire(text)
     if hired is not None and competence is not None:
-        months = (competence[0] - hired.year) * 12 + competence[1] - hired.month
-        reading.found("seniority_months", str(max(months, 0)), "")
+        reading.found("seniority_months", str(_months_on_first(hired, competence)), "")
     reading.found("software", next((s for s in SOFTWARE if s in low), None), "")
     _totals(lines, reading)
     _elements(lines, reading)
@@ -450,6 +469,7 @@ def _ccnl(lines: list[str], catalog: list[dict[str, str]], reading: Reading) -> 
     for tokens in names.values():
         for token in tokens:
             frequency[token] = frequency.get(token, 0) + 1
+    best: dict[str, tuple[float, str]] = {}
     for line in lines:
         low = _normal(line)
         if "ccnl" not in low and "contratto" not in low:
@@ -460,14 +480,18 @@ def _ccnl(lines: list[str], catalog: list[dict[str, str]], reading: Reading) -> 
             "collettivo",
             "nazionale",
         }
-        scores = {
-            ccnl: sum(1 / frequency[token] for token in stated & tokens)
-            for ccnl, tokens in names.items()
-        }
-        best = max(scores, key=scores.__getitem__, default=None)
-        if best is not None and scores[best] > 0:
-            reading.found("ccnl", best, line)
-            return
+        for ccnl, tokens in names.items():
+            score = round(sum(1 / frequency[token] for token in stated & tokens), 9)
+            if score > 0 and score > best.get(ccnl, (0.0, ""))[0]:
+                best[ccnl] = (score, line)
+    if not best:
+        return
+    top = max(score for score, _ in best.values())
+    leaders = sorted(ccnl for ccnl, (score, _) in best.items() if score == top)
+    if len(leaders) > 1:
+        reading.unsure.append("ccnl")
+        return
+    reading.found("ccnl", leaders[0], best[leaders[0]][1])
 
 
 #: The typed fields of a case and how each is checked.
@@ -517,7 +541,7 @@ def payload(fields: dict[str, Any], lists: dict[str, list[str]]) -> dict[str, st
     if re.fullmatch(r"20\d\d-(0[1-9]|1[0-2])", competence):
         case["competence"] = competence
     for name in _NUMBERS:
-        value = _number(fields.get(name))
+        value = (_share if name == "part_time" else _number)(fields.get(name))
         if value is not None:
             case[name] = value
     elements = []
@@ -546,6 +570,26 @@ def _number(value: object) -> str | None:
     if not number.is_finite() or abs(number) >= Decimal(1_000_000):
         return None
     return str(number.quantize(Decimal("0.01")))
+
+
+def _share(value: object) -> str | None:
+    """Return ``value`` as a part-time share, a decimal text of 4 places.
+
+    A comma reads as the decimal point: ``0,625`` is ``0.625``.  A share the
+    engine refuses (0, above 1) is kept: the refusal is the answer.
+
+    Returns:
+        The share, ``None`` when it is not a number or out of range.
+    """
+    if value is None:
+        return None
+    try:
+        share = Decimal(str(value).replace(",", "."))
+    except InvalidOperation:
+        return None
+    if not share.is_finite() or abs(share) >= Decimal(1_000_000):
+        return None
+    return str(share.quantize(Decimal("0.0001")))
 
 
 def read_payslip_json(text: str, catalog_json: str) -> str:
@@ -667,6 +711,9 @@ def compare_payslip(case_json: str) -> str:
         case["level"],
     ):
         return json.dumps({"error": "missing_facts"})
+    totals = _provider_totals(case)
+    if not totals:
+        return json.dumps({"error": "no_totals"})
     year, month = (int(part) for part in case["competence"].split("-"))
     assumptions = _assumptions(case)
     # A value the engine refuses (a part-time share of 0, a level of
@@ -712,9 +759,6 @@ def compare_payslip(case_json: str) -> str:
             "detail": str(error),
             "assumptions": assumptions,
         })
-    totals = _provider_totals(case)
-    if not totals:
-        return json.dumps({"error": "no_totals"})
     comparison = compare_totals(result, totals, tolerance=Decimal("0.01"))
     return json.dumps({
         "totals": [
