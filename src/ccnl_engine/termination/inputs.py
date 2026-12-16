@@ -37,6 +37,9 @@ class TerminationTFREvent:
     so the rate applies to the whole ``amount``.  Every value the caller
     states is reported as a ``caller_supplied`` decision.
 
+    An employment is settled once: a run whose opening state names the run
+    that settled it (``PeriodState.termination``) refuses the event.
+
     Attributes:
         event_date: Date of cessazione.
         amount: Total TFR payout in EUR, ``None`` for the engine to compute
