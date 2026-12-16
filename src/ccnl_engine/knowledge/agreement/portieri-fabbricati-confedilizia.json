@@ -122,8 +122,8 @@
         "text": "SERVICE LODGING (maintainer decision of 2026-12-06): A2, A4, A7 and A9 carry the conventional TFR values of Tables A to A-quater (alloggio 19.34, energia 1.72, riscaldamento 1.72 a month; PDF pp. 3, 5, 7, 9) as in-kind allowances with Allowance.lodging: in the TFR base only (art. 134 c. 3, PDF p. 80), never in pay, INPS or tax, and dropped from the tredicesima, so the TFR counts them twelve times a year. Employment.service_lodging states the heating: central keeps the heating value; substitute (art. 119 c. 2) and autonomous (c. 3) drop it, the substitute being counted by the TFR in its place (art. 134 c. 4) when the caller pays it. The tax and INPS value is the fringe benefit of art. 51 c. 4 lett. c TUIR: 30% of the annual rendita catastale plus the employer's expenses and utilities less the rent paid, over 12 (Min. Finanze circ. 326/E/1997 par. 2.3.2.3 names the porter), added on each regular run as a FringeEvent in proportion to the days employed, so it goes through the threshold of art. 51 c. 3 into the tax and the harmonised INPS base (art. 6 D.Lgs. 314/1997). Without the rendita or the expenses the run carries the non-blocking notice service_lodging_fringe_unstated and nothing blocks."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: no commencement date expressed in Art. 135; day_after is data model default. No extractable preavviso clause in checked documents. source URLs: https://www.confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati/, https://lexplain.it/ccnl-dipendenti-portieri-fabbricati-aumenti-stipendio/, https://www.filcams.cgil.it/GetMedia.aspx?id=083b6a734fb3483192e28150f9c9ad99&s=0, https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf;.",
+        "kind": "info",
+        "text": "TERMINATION NOTICE: arts. 132, 135, 137 and 139 by profile, lodging and service, for either cause, from the next day (the start on the 1st or 16th is optional). The elimination of the porterage (art. 133, 12 months for profile A) is the dismissal ground closure. Not modelled: the doubled notice within one year of a transfer of the building or the formation of a condominium (art. 143 c. 4), and the employer's need of the worker's consent to pay the notice in lieu.",
         "capability": "termination_notice"
       }
     ]
@@ -5131,7 +5131,7 @@
     "effective_until": null,
     "source": "https://www.confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati/",
     "verification_status": "verified",
-    "source_hash": "5f3c47c83461388100a2457e76988ac46455bbabe8525dfbd30272dd59976b3b",
+    "source_hash": "1e71bfeb958d0b337898d1cf6b8e33e26a9f925d4612ac626506a05ad65fc855",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5800,6 +5800,204 @@
           "note": "Scanned PDF: the quote is read from the OCR of the page."
         }
       }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "A1",
+            "A2",
+            "A3",
+            "A4",
+            "A5",
+            "A6",
+            "A7",
+            "A8",
+            "A9"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "closure"
+          ],
+          "months": 12
+        },
+        {
+          "levels": [
+            "A2",
+            "A4",
+            "A7",
+            "A9"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 3
+        },
+        {
+          "levels": [
+            "A1",
+            "A3",
+            "A5",
+            "A6",
+            "A8"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 45
+        },
+        {
+          "levels": [
+            "B5"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 14
+        },
+        {
+          "levels": [
+            "B1",
+            "B2",
+            "B3",
+            "B4"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 20
+        },
+        {
+          "levels": [
+            "C1"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 60
+        },
+        {
+          "levels": [
+            "C1"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 90
+        },
+        {
+          "levels": [
+            "C2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 45
+        },
+        {
+          "levels": [
+            "C2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 60
+        },
+        {
+          "levels": [
+            "C3"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 30
+        },
+        {
+          "levels": [
+            "C3"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 45
+        },
+        {
+          "levels": [
+            "C4",
+            "C4_PRIMO_IMPIEGO"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 20
+        },
+        {
+          "levels": [
+            "C4",
+            "C4_PRIMO_IMPIEGO"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 30
+        },
+        {
+          "levels": [
+            "D1",
+            "D2",
+            "D3",
+            "D4"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 45
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-238224-portieri-2025",
+            "title": "CCNL dipendenti da proprietari di fabbricati, rinnovo del 30 ottobre 2025 (CNEL)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/238224",
+            "sha256": "8e06dc0540dce0b2e2d06329ea732f7ae5e0eabc1df519ba1eac6e1d6d16d2b6"
+          },
+          "page": "67-70",
+          "section": "Artt. 132, 133, 135, 137 e 139 - Preavviso",
+          "quote": "lavoratori che usufruiscono dell'alloggio di servizio: tre mesi; lavoratori che non usufruiscono dell'alloggio di servizio: 45 giorni di calendario."
+        },
+        "transformation": "Renewal of 30 October 2025, CNEL scan pp. 67-70, for either cause: art. 132, portieri of profile A, 3 months with the service lodging (A2, A4, A7, A9), 45 calendar days without (A1, A3, A5, A6, A8); art. 133, elimination of the porterage, 12 months on the dismissal of every A profile, read as the closure ground; art. 135, B5 two weeks (14 days), B1 to B4 20 days; art. 137, C1 60/90, C2 45/60, C3 30/45, C4 (and its first employment) 20/30 calendar days up to 5 years of service and beyond; art. 139, D 45 days. The notice 'potrà avere decorrenza dal 1° o dal 16° giorno del mese': an option, so it runs from the next day.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-16T23:30:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T23:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-portieri-notice"
+        }
+      }
     }
   },
   "verification": {
@@ -6171,6 +6369,31 @@
         ],
         "checked": [
           "work_rules.time_supplements.overtime_bands"
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-portieri-notice",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The notice of arts. 132 to 139 of the renewal of 30 October 2025.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/238224",
+            "sha256": "8e06dc0540dce0b2e2d06329ea732f7ae5e0eabc1df519ba1eac6e1d6d16d2b6"
+          },
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+            "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+          }
+        ],
+        "findings": [
+          "Arts. 132 to 139: the notice was not encoded; the start on the 1st or 16th is an option of the clause, so the notice runs from the next day."
         ]
       }
     ]
