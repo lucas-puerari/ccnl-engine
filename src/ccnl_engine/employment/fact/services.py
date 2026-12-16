@@ -5,10 +5,10 @@
   della ridotta entità della prestazione lavorativa").  Contracted hours
   without the full time of the contract give no fraction: the run computes
   the full-time pay and names the missing full time, never takes the
-  contracted hours as full time.  The same holds on a domestic CCNL,
-  whose weekly hours also select the INPS bracket: its monthly minimum is
-  the pay of a full-time week (the bundle derives the non-convivente one
-  from 40 hours, the convivente one from 54).
+  contracted hours as full time.  The non-convivente domestic CCNL, paid
+  by the hour, has its 40 hours as full time when the caller states none
+  (:mod:`ccnl_engine.employment.full_time.rules`); the convivente one, whose
+  monthly table the CCNL gives no rule to proportion, keeps the fact.
 - A national element a provincial element replaces is paid only when the
   employer states that none is in force (:mod:`._provincial`); unknown,
   the run leaves it out and names the missing fact.

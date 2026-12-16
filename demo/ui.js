@@ -268,6 +268,12 @@ function fillForm(p) {
   const levelSel = document.getElementById("sel-level");
   refreshLevels(levelSel, p.ccnl);
   levelSel.value = p.level;
+  // A programmatic value fires no change event: the fields that hang on the
+  // level follow the example, never the choice of the case before it.
+  document.getElementById("sel-category").value = p.category ?? "";
+  refreshSubsectors(levelSel.value);
+  refreshCategory(levelSel.value);
+  if (p.subsector !== undefined) document.getElementById("sel-subsector").value = p.subsector;
   document.getElementById("sel-contract").value = p.contract;
   setPartTime(p.part_time_pct ?? 100);
   document.getElementById("inp-apprentice-months").value = String(p.apprentice_months ?? 0);

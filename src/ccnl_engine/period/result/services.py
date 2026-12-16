@@ -42,10 +42,12 @@ from ccnl_engine.ledger.models import AccountKind
 from ccnl_engine.pay_item.services import _sum_ledger
 from ccnl_engine.pension_fund.decision.services import pension_fund_issue
 from ccnl_engine.period.payslip.services import check_net_covered, run_facts
+from ccnl_engine.period.result.rules import employer_cost
 from ccnl_engine.period.results import PeriodResult
 from ccnl_engine.reconciliation.validators import check_period
 from ccnl_engine.seniority.services import run_seniority
 from ccnl_engine.severance.revaluation.services import tfr_revaluation_issues
+from ccnl_engine.termination.notice.deferral.rules import notice_spans
 from ccnl_engine.variable_pay.benefit.results import BenefitBreakdown
 from ccnl_engine.withholding.cap.services import run_net
 
@@ -63,26 +65,6 @@ if TYPE_CHECKING:
 _ZERO = Decimal(0)
 #: Components of the additional 1% IVS the competence year accumulates.
 _ADDITIONAL_IVS = frozenset({MONTHLY_COMPONENT, SETTLEMENT_COMPONENT})
-
-#: Accounts added to the gross, net of unpaid absences, for the employer cost.
-_EMPLOYER_COST_ACCOUNTS = (
-    AccountKind.NON_CASH_BENEFITS,
-    AccountKind.EMPLOYER_CONTRIBUTIONS,
-    AccountKind.BILATERAL_FUND_EMPLOYER,
-    AccountKind.TFR_ACCRUAL,
-    AccountKind.PENSION_FUND_EMPLOYER,
-    AccountKind.PENSION_FUND_TFR,
-    AccountKind.TFR_TREASURY_FUND,
-)
-
-
-def _employer_cost(entries: tuple[LedgerEntry, ...]) -> Decimal:
-    cost = _sum_ledger(entries, AccountKind.CASH_EARNINGS) - _sum_ledger(
-        entries, AccountKind.EMPLOYEE_DEDUCTIONS
-    )
-    for account in _EMPLOYER_COST_ACCOUNTS:
-        cost += _sum_ledger(entries, account)
-    return cost
 
 
 def _closing(
@@ -124,6 +106,7 @@ def _closing(
             entry_absences=entry_absences(ctx),
             uncomputed=ctx.request.uncovered_runs,
             windows=run_windows(ctx),
+            notice_spans=notice_spans(ctx),
         ),
     )
 
@@ -247,7 +230,7 @@ def _result(
         payment_date=ctx.request.payment_date,
         period_gross=_sum_ledger(entries, AccountKind.CASH_EARNINGS),
         period_net=run_net(entries),
-        period_employer_cost=_employer_cost(entries),
+        period_employer_cost=employer_cost(entries),
         unpaid_absence_deduction=_sum_ledger(entries, AccountKind.EMPLOYEE_DEDUCTIONS),
         closing_state=closing,
         pay_items=posted.pay_items + events.items + somma.items + carried.items,
