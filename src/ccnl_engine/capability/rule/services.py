@@ -33,7 +33,7 @@ from ccnl_engine.severance.services import (
 )
 from ccnl_engine.sickness.services import sickness_rules
 from ccnl_engine.surtax.jurisdiction.types import region_table_name
-from ccnl_engine.termination.naspi.services import naspi_rules
+from ccnl_engine.termination.naspi.rules import naspi_rules
 
 if TYPE_CHECKING:
     from collections.abc import Callable

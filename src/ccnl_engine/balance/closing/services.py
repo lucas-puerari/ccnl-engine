@@ -14,7 +14,7 @@ from ccnl_engine.balance.cash.account.models import (
     WithholdingShortfall,
 )
 from ccnl_engine.balance.cash.models import TaxCashState
-from ccnl_engine.balance.closing.rules import held_tfr
+from ccnl_engine.balance.closing.rules import held_tfr, settled
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.balance.obligation.models import (
     ULTERIORE_RECOVERY,
@@ -200,6 +200,9 @@ def _advance(opening: PeriodState, outcome: RunOutcome) -> PeriodState:
         cash=_closing_cash(opening.cash, outcome, obligations),
         history_known=outcome.history_known,
         uncomputed_runs=tuple(uncomputed - set(accrual.competence_runs)),
+        termination=settled(
+            opening.termination, outcome.payment.run_id, outcome.entries
+        ),
     )
 
 

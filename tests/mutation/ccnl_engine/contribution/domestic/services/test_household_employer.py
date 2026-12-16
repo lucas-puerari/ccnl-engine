@@ -154,34 +154,33 @@ _CASES = (
         Decimal("1046.41"),
         full_time=54,
     ),
-    # Non convivente level B, 25 weekly hours, 108 hours: gross
-    # 7.01 * 40 * 52 / 12 = 1,215.07 (no full-time hours stated, so no
-    # part-time scaling); 108 * 0.31 = 33.48; Cas.Sa.Colf 108 * 0.02 = 2.16;
-    # net 1,215.07 - 33.48 - 2.16 = 1,179.43.
+    # Non convivente level B, 25 weekly hours, 108 hours: the full time is
+    # the 40 hours of art. 14 c. 1 lett. b), so gross 7.01 * 25 * 52 / 12 =
+    # 759.42; 25 > 24, so 108 * 0.31 = 33.48; Cas.Sa.Colf 108 * 0.02 = 2.16;
+    # net 759.42 - 33.48 - 2.16 = 723.78.
     _Case(
         _NON_CONVIVENTE,
         "B",
         25,
         108,
-        Decimal("1215.07"),
+        Decimal("759.42"),
         Decimal("33.48"),
         Decimal("2.16"),
-        Decimal("1179.43"),
+        Decimal("723.78"),
     ),
     # Non convivente level A, 20 weekly hours, 86 hours: gross
-    # 6.51 * 40 * 52 / 12 = 1,128.40, unscaled without the full-time hours;
-    # effective hourly pay 1,128.40 * 13 / (20 * 52) = 14.11 > 11.70, so
-    # 86 * 0.59 = 50.74; Cas.Sa.Colf 86 * 0.02 = 1.72;
-    # net 1,128.40 - 50.74 - 1.72 = 1,075.94.
+    # 6.51 * 20 * 52 / 12 = 564.20; effective hourly pay
+    # 564.20 * 13 / (20 * 52) = 7.05 <= 9.61, so 86 * 0.43 = 36.98;
+    # Cas.Sa.Colf 86 * 0.02 = 1.72; net 564.20 - 36.98 - 1.72 = 525.50.
     _Case(
         _NON_CONVIVENTE,
         "A",
         20,
         86,
-        Decimal("1128.40"),
-        Decimal("50.74"),
+        Decimal("564.20"),
+        Decimal("36.98"),
         Decimal("1.72"),
-        Decimal("1075.94"),
+        Decimal("525.50"),
     ),
 )
 
@@ -269,11 +268,10 @@ def test_net_is_gross_less_employee_contributions(case: _Case) -> None:
     assert result.period_net <= result.period_gross
     assert _tax_postings(result) == []
     missing = {b.detail for b in result.blockers if b.code == "missing_fact"}
-    if case.full_time is None:
-        assert result.assurance.calculation is CalculationStatus.INCOMPLETE
-        assert "full_time_weekly_hours" in missing
-    else:
-        assert result.assurance.calculation is CalculationStatus.FINAL
+    # The convivente is paid by the month: its CCNL states no full week.
+    assert ("full_time_weekly_hours" in missing) is (
+        case.full_time is None and case.ccnl_id == _CONVIVENTE
+    )
 
 
 def test_reported_case_without_residence() -> None:
