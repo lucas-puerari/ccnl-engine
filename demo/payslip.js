@@ -100,7 +100,9 @@ function payslipInput(name, value, ccnl) {
       `<option value="${esc(o.code)}"${o.code === value ? " selected" : ""}>${esc(o.label)}</option>`).join("");
     return `<select id="${id}" class="select select-bordered select-sm"><option value=""></option>${opts}</select>`;
   }
-  return `<input type="number" step="0.01" id="${id}" class="input input-bordered input-sm" value="${esc(value ?? "")}">`;
+  // A part-time share keeps four places (62.50% is 0.625), an amount two.
+  const step = name === "part_time" ? "0.0001" : "0.01";
+  return `<input type="number" step="${step}" id="${id}" class="input input-bordered input-sm" value="${esc(value ?? "")}">`;
 }
 
 function payslipOptions(name, ccnl) {

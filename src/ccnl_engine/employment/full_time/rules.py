@@ -1,0 +1,53 @@
+"""The full-time week of an hourly-paid domestic employment, when not stated.
+
+The non-convivente is paid by the hour (table C of the CCNL of 28 October
+2025, "valori orari"); the bundle states the minimum as the pay of its full
+week, "8 ore giornaliere [...] per un totale di 40 ore settimanali" (art. 14
+c. 1 lett. b), with the hourly divisor of that week times 52 over 12
+(chiarimento a verbale 1).  The full time is therefore a rule of the CCNL, not
+a fact of the household: unstated, the run takes the week of the divisor
+(``time_supplements.hourly_divisor_weekly_hours``), so a worker of 20 hours is
+paid 20 hours of the table without a further input.  The convivente has monthly
+values (table A) and no rule to proportion them, so its CCNL states no such
+week and keeps the fact.  A stated full
+time is kept; contracted hours above the CCNL week keep the missing full time
+(the excess is overtime or another regime, the caller states which).
+"""
+
+from __future__ import annotations
+
+from dataclasses import replace
+from typing import TYPE_CHECKING
+
+from ccnl_engine.employment.fact.inputs import WeeklyHours
+
+if TYPE_CHECKING:
+    from ccnl_engine.period.context.agreement.services import RunContract
+    from ccnl_engine.period.requests import PeriodCalculationRequest
+
+__all__ = ["with_contract_full_time"]
+
+
+def with_contract_full_time(
+    request: PeriodCalculationRequest, contract: RunContract
+) -> PeriodCalculationRequest:
+    """Return ``request`` with the full-time week of its domestic CCNL.
+
+    Returns:
+        ``request`` whose ``full_time_weekly_hours`` is the week of the CCNL
+        divisor, when the CCNL is domestic, the weekly hours are stated and
+        within that week, and the full time is not stated; else ``request``.
+    """
+    hours = request.weekly_hours
+    rules = contract.ccnl.work_rules
+    supplements = None if rules is None else rules.time_supplements
+    week = None if supplements is None else supplements.hourly_divisor_weekly_hours
+    if (
+        hours is None
+        or week is None
+        or request.full_time_weekly_hours is not None
+        or contract.year_rules.domestic_contributions is None
+        or hours.value > week
+    ):
+        return request
+    return replace(request, full_time_weekly_hours=WeeklyHours(week))

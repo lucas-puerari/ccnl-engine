@@ -1,4 +1,4 @@
-"""The TFR a run leaves with the employer, for the closing state."""
+"""The TFR a run leaves with the employer and what it settled, for the closing."""
 
 from __future__ import annotations
 
@@ -10,9 +10,16 @@ from ccnl_engine.pay_item.services import _sum_ledger
 if TYPE_CHECKING:
     from decimal import Decimal
 
+    from ccnl_engine.balance.termination.models import TerminationState
     from ccnl_engine.ledger.models import LedgerEntry
+    from ccnl_engine.run.models import PayrollRunId
 
-__all__ = ["held_tfr"]
+__all__ = ["held_tfr", "settled"]
+
+#: Pay item of the TFR settlement.
+TFR_SETTLEMENT = "tfr_settlement_item"
+#: Pay item of the indemnity of a notice not given.
+NOTICE_INDEMNITY = "notice_indemnity_item"
 
 
 def held_tfr(entries: tuple[LedgerEntry, ...]) -> Decimal:
@@ -26,4 +33,24 @@ def held_tfr(entries: tuple[LedgerEntry, ...]) -> Decimal:
     """
     return _sum_ledger(entries, AccountKind.TFR_ACCRUAL) + _sum_ledger(
         entries, AccountKind.TFR_TREASURY_FUND
+    )
+
+
+def settled(
+    state: TerminationState, run_id: PayrollRunId, entries: tuple[LedgerEntry, ...]
+) -> TerminationState:
+    """Return the termination state after ``run_id`` posted ``entries``.
+
+    Returns:
+        ``state`` with ``run_id`` as the run that settled the TFR or paid the
+        notice indemnity when it posted an amount of either.
+    """
+
+    def posted(kind: str) -> bool:
+        return any(e.pay_item_kind == kind and e.amount for e in entries)
+
+    return state.after(
+        run_id,
+        settles_tfr=posted(TFR_SETTLEMENT),
+        pays_notice=posted(NOTICE_INDEMNITY),
     )

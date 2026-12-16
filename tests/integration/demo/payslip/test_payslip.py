@@ -60,7 +60,7 @@ _PERSONAL = (
 )
 #: A sent value is a number, a year-month, a code or an element code:amount.
 _TYPED = re.compile(
-    r"-?\d+\.\d{2}|20\d\d-\d\d|[a-z0-9_-]+|[A-Z0-9]{1,6}|IT-\d\d"
+    r"-?\d+\.\d{2}|-?\d+\.\d{4}|20\d\d-\d\d|[a-z0-9_-]+|[A-Z0-9]{1,6}|IT-\d\d"
     r"|([a-z_]+:-?\d+\.\d{2};?)+|[0-9a-f]{32}"
 )
 
@@ -124,7 +124,7 @@ def _read(payslip: types.ModuleType, name: str) -> dict[str, Any]:
                 "level": "5",
                 "contract": "apprentice",
                 "part_time": "0.5",
-                "seniority_months": "19",
+                "seniority_months": "18",
                 "net": "569.76",
             },
         ),
@@ -370,3 +370,66 @@ def test_the_comparison_names_what_it_assumes(payslip: types.ModuleType) -> None
     assert "apprentice_months" not in {
         f["field"] for f in payslip._assumptions({"contract": "permanent"})
     }
+
+
+def test_a_fractional_part_time_keeps_its_four_places(
+    payslip: types.ModuleType,
+) -> None:
+    """M29: 62,50% reads as 0.625 and reaches the engine as 25 hours of 40."""
+    reading = payslip.read_payslip("Part-time 62,50%", [])
+    assert reading["fields"]["part_time"] == "0.625"
+    assert payslip.payload({"part_time": "0,625"}, _LISTS)["part_time"] == "0.6250"
+    assert payslip.payload({"part_time": "0.625"}, _LISTS)["part_time"] == "0.6250"
+
+
+@pytest.mark.parametrize(
+    ("hired", "months"),
+    [
+        ("01/03/2024", "24"),
+        ("15/03/2024", "23"),
+        ("31/03/2024", "23"),
+        ("15/03/2026", "0"),
+    ],
+)
+def test_the_months_of_service_are_those_on_the_first_of_the_month(
+    payslip: types.ModuleType, hired: str, months: str
+) -> None:
+    """M30: a March 2026 payslip counts the months completed on 1 March."""
+    reading = payslip.read_payslip(f"Mese 03/2026\nAssunzione {hired}", [])
+    assert reading["fields"]["seniority_months"] == months
+    assert "hire_date" in reading["discarded"]
+    assert hired not in json.dumps(payslip.payload(reading["fields"], _LISTS))
+
+
+def test_an_ambiguous_ccnl_is_left_to_confirm(payslip: types.ModuleType) -> None:
+    """M31: a generic name is a tie whatever the catalog order; a specific line wins."""
+    catalog = [
+        {
+            "id": "metalmeccanico-federmeccanica",
+            "name": "Metalmeccanico Federmeccanica",
+        },
+        {"id": "metalmeccanico-artigianato", "name": "Metalmeccanico Artigianato"},
+    ]
+    for entries in (catalog, catalog[::-1]):
+        generic = payslip.read_payslip("CCNL Metalmeccanico", entries)
+        assert "ccnl" not in generic["fields"]
+        assert "ccnl" in generic["missing"]
+        specific = payslip.read_payslip(
+            "CCNL Metalmeccanico\nContratto Federmeccanica", entries
+        )
+        assert specific["fields"]["ccnl"] == "metalmeccanico-federmeccanica"
+
+
+@pytest.mark.parametrize("share", ["1.00", "0.00"])
+def test_a_case_without_totals_is_incomplete_before_the_engine(
+    payslip: types.ModuleType, share: str
+) -> None:
+    """M32: no totals is ``no_totals`` even when the engine would refuse the share."""
+    case = {
+        "ccnl": "metalmeccanico-federmeccanica",
+        "level": "C3",
+        "competence": "2026-03",
+        "part_time": share,
+    }
+    result = json.loads(payslip.compare_payslip(json.dumps(case)))
+    assert result == {"error": "no_totals"}

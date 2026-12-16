@@ -203,6 +203,68 @@
         }
       ]
     },
+    "thirteenth_payment_day": {
+      "month": 12,
+      "day": 16,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-logistica-testo-unico-2025",
+            "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+            "kind": "associazione",
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "published_on": "2025-09-25",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          },
+          "page": "41",
+          "section": "Art. 18 c. 1 - Tredicesima mensilità",
+          "quote": "L'azienda corrisponderà una tredicesima mensilità pari alla retribuzione globale mensile del lavoratore del mese di novembre, determinata in base alle voci previste dagli articoli 61 e 74 del presente CCNL. La corresponsione di tale mensilità avverrà normalmente il 16 dicembre."
+        },
+        "transformation": "Paid on 16 December, apart from the ordinary pay of the month.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-16T13:00:00Z",
+          "effective_from": "2025-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T13:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-logistica-viaggiante-extra-month-days"
+        }
+      }
+    },
+    "fourteenth_payment_day": {
+      "month": 7,
+      "day": 10,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-logistica-testo-unico-2025",
+            "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+            "kind": "associazione",
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "published_on": "2025-09-25",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          },
+          "page": "42",
+          "section": "Art. 19 c. 2 - Quattordicesima mensilità",
+          "quote": "La corresponsione della suddetta quattordicesima mensilità avverrà entro la prima decade di luglio nella misura della retribuzione globale risultante in vigore al 30 giugno."
+        },
+        "transformation": "Paid on 10 July, the last day of the first decade the clause allows; the base is the pay in force on 30 June.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-16T13:00:00Z",
+          "effective_from": "2025-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T13:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-logistica-viaggiante-extra-month-days"
+        }
+      }
+    },
     "seniority_increments": {
       "cadence_months": 24,
       "maximum_count": 5,
@@ -3557,7 +3619,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "82b1425a900e1d6e46372b0dae946fb210e798ef6fedb9cce1ae2f4c74780f50",
+    "source_hash": "0dc6dee52d47f2f000a54d206a24208cbfe62d3d24aac3c3814918391af98db9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5336,6 +5398,28 @@
         ],
         "findings": [
           "The quotes match the text layer of the signed PDF (sha256 recorded), pp. 53-54. The proposal left the TFR base unset: c. 4 counts the notice paid in lieu for the TFR."
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-logistica-viaggiante-extra-month-days",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 18 and 19 of the signed consolidated text of 25 September 2025, common to the travelling staff.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.thirteenth_payment_day",
+          "parameters.fourteenth_payment_day"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The quattordicesima was paid in June and the tredicesima with the December pay: art. 19 c. 2 pays it by 10 July, art. 18 c. 1 on 16 December."
         ]
       }
     ],
