@@ -39,6 +39,7 @@ from ccnl_engine.balance.obligation.models import (
     EmploymentObligations,
     RecoveryObligation,
 )
+from ccnl_engine.balance.termination.models import TerminationState
 from ccnl_engine.calendar.payment.models import PaymentId
 from ccnl_engine.codec.serializers import encode, loads, reject
 from ccnl_engine.codec.tree.serializers import read_tree
@@ -117,6 +118,7 @@ STATE_TYPES: Mapping[str, type] = MappingProxyType({
         SurtaxObligation,
         TaxCashState,
         TaxYtd,
+        TerminationState,
         TfrQuotaYtd,
         TrattamentoAccount,
         UlterioreDetrazioneAccount,

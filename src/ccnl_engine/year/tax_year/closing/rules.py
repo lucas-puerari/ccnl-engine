@@ -72,4 +72,5 @@ def close_tax_year(closing: PeriodState) -> PeriodState:
         cash=TaxCashState(tax_year=cash.tax_year + 1, obligations=cash.obligations),
         history_known=closing.history_known,
         uncomputed_runs=closing.uncomputed_runs,
+        termination=closing.termination,
     )

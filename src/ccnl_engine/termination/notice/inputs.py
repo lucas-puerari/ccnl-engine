@@ -38,6 +38,9 @@ _NOTICE = "termination_notice"
 class NoticeIndemnityEvent:
     """The act that ends the employment, for the notice it opens.
 
+    The indemnity of a notice is paid once: a run whose opening state names
+    the run that paid it (``PeriodState.termination``) refuses the event.
+
     Attributes:
         received_on: Day the act of dismissal or resignation was received,
             or the day of death; the notice runs from the day after.
