@@ -69,13 +69,13 @@ def test_bundled_missing_notes_and_limitations() -> None:
         for ccnl_id in (
             "assicurazioni-ania",
             "tessile-smi",
-            "pulizia-artigianato-confartigianato",
+            "funivie-anef",
         )
     }
     assert limited == {
         "assicurazioni-ania": [],
         "tessile-smi": ["termination_notice"],
-        "pulizia-artigianato-confartigianato": ["termination_notice"],
+        "funivie-anef": ["termination_notice"],
     }
 
 
