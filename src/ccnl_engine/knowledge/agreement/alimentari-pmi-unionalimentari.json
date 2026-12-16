@@ -111,7 +111,7 @@
       },
       {
         "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: no verified data model proposal: source URL, PDF page, category, notice start or full dismissal/resignation bands require additional checking.",
+        "text": "TERMINATION NOTICE (art. 58 of the CCNL of 18 March 2026): quadri, impiegati and intermedi (role intermedio, levels 3 and 4) in calendar months by level group and service (4 and 10 years), operai 6, 9 or 12 working days of a six-day week (5, 7.5, 10 on five days, the hours unchanged), dismissal and resignation alike, from the day after the act. Not modelled: the cap of a fixed-term resignation at the end of the term.",
         "capability": "termination_notice"
       }
     ]
@@ -364,6 +364,28 @@
         ],
         "findings": [
           "Six panificazione transformations called the cumulation of the premiums marked * unmodelled (limitation bakery_premium_cumulation, removed on 2026-11-16); they now name the combined bands that apply it."
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-alimentari-pmi-notice",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 58 of the signed CCNL of 18 March 2026: notice of quadri, impiegati, intermedi and operai.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-piccola-e-media-industria-alimentare-28-05-2025q.pdf",
+            "sha256": "1cec66bff121aef674237795a22e01653d3ca8fe7cd17297061e627a80c86dae"
+          }
+        ],
+        "findings": [
+          "The notice was not modelled.",
+          "The coefficient 1.2 of a five-day week divides the days: the text keeps the hours fixed ('fermi restando i valori orari'), so 6 days of 40 hours are 5 days of 8 hours; the research report multiplied them."
         ]
       }
     ]
@@ -6180,7 +6202,7 @@
     "effective_until": null,
     "source": "https://www.unionalimentari.com/",
     "verification_status": "unverified",
-    "source_hash": "0162852ab8f5db95b2e0a173f293f165b95193949227e6c3164de94126724177",
+    "source_hash": "ed99a5b017d770d7d53b4142e69511aa5ea7e3135053cad2a9590416e898020f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -16200,6 +16222,387 @@
             "verification_status": "verified",
             "review_id": "2026-11-16-ai-alimentari-pmi-unionalimentari-time-supplements"
           }
+        }
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "Q",
+            "1",
+            "2",
+            "P1",
+            "P2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 48,
+          "months": 2,
+          "categories": [
+            "quadro",
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "Q",
+            "1",
+            "2",
+            "P1",
+            "P2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 3,
+          "categories": [
+            "quadro",
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "Q",
+            "1",
+            "2",
+            "P1",
+            "P2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 4,
+          "categories": [
+            "quadro",
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "3",
+            "P3A"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 48,
+          "months": 1,
+          "categories": [
+            "quadro",
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "3",
+            "P3A"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15,
+          "categories": [
+            "quadro",
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "3",
+            "P3A"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "categories": [
+            "quadro",
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "3"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 48,
+          "months": 1,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "3"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "3"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "P3B",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 48,
+          "days": 15,
+          "categories": [
+            "quadro",
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "P3B",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "categories": [
+            "quadro",
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "P3B",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 1,
+          "days": 15,
+          "categories": [
+            "quadro",
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "4"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 48,
+          "days": 15,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "4"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "4"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 1,
+          "days": 15,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "Q",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "P1",
+            "P2",
+            "P3A",
+            "P3B",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 6,
+          "working_days": true,
+          "six_day_week": true,
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "levels": [
+            "Q",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "P1",
+            "P2",
+            "P3A",
+            "P3B",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "days": 9,
+          "working_days": true,
+          "six_day_week": true,
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "levels": [
+            "Q",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "P1",
+            "P2",
+            "P3A",
+            "P3B",
+            "P4",
+            "P5",
+            "P6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 12,
+          "working_days": true,
+          "six_day_week": true,
+          "categories": [
+            "operaio"
+          ]
+        }
+      ],
+      "starts": "day_after",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "uila-ccnl-alimentari-pmi-unionalimentari-2026",
+            "title": "CCNL piccola e media industria alimentare Unionalimentari-Confapi, testo coordinato 2024-2028 firmato (Roma, 18 marzo 2026)",
+            "kind": "associazione",
+            "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-piccola-e-media-industria-alimentare-28-05-2025q.pdf",
+            "sha256": "1cec66bff121aef674237795a22e01653d3ca8fe7cd17297061e627a80c86dae",
+            "published_on": "2026-03-18"
+          },
+          "page": "159-160",
+          "section": "Art. 58 - Preavviso",
+          "quote": "- 6 giorni (40 ore) fino al 5° anno di anzianità di servizio compiuto; - 9 giorni (60 ore) oltre il 5° e fino al 10° anno compiuto di servizio; - 12 giorni (80 ore) oltre il 10° anno compiuto di anzianità di servizio."
+        },
+        "transformation": "Art. 58, one table for dismissal and resignation. Quadri, impiegati and intermedi (role intermedio, on levels 3 and 4, the only ones art. 18 opens to the 'ex intermedi', pp. 91-92): Quadri, 1° and 2° (and P1, P2 of the industrial bakery) 2, 3, 4 months up to 4 years, up to 10, beyond; 3° (and P3A) 1 month, 1 month 15 days, 2 months; the other levels 15 days, 1 month, 1 month 15 days; calendar periods ('I periodi indicati si intendono di calendario'). Operai: 6 days (40 hours) up to 5 completed years, 9 (60 hours) up to 10, 12 (80 hours) beyond, working days of a six-day week; on five days 'riproporzionati in ragione del coefficiente 1,2 fermi restando i valori orari': the days over 1.2 (5, 7.5, 10), the hours and so the indemnity unchanged (six_day_week). No start is stated: the day after the act. Not modelled: the cap of a fixed-term resignation at the end of the term.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-16T19:00:00Z",
+          "effective_from": "2026-03-18",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T19:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-alimentari-pmi-notice"
         }
       }
     }

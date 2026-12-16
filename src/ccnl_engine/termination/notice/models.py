@@ -18,6 +18,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.period.inputs import DismissalGround, TerminationCause
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from ccnl_engine.termination.notice.band.rules import applies, covers, fits
 from ccnl_engine.termination.notice.types import NoticeStart
 from ccnl_engine.termination.notice.validators import grows, ladders
 
@@ -57,6 +58,11 @@ class NoticeBand(BaseModel):
             Federcasse art. 84); empty for any.
         working_days: Whether :attr:`days` are working days of the worker
             (Acconciatura art. 38: "20 giorni lavorativi"), not calendar days.
+        six_day_week: With :attr:`working_days`, the days are those of a
+            six-day week of fixed hours (Alimentari PMI art. 58: "6 giorni
+            (40 ore)"; on five days they are "riproporzionati in ragione del
+            coefficiente 1,2 fermi restando i valori orari"): a five-day week
+            counts the days over 1.2, and the indemnity is the six-day one.
         roles: The worker roles the band is for (Alimentari art. 72: the
             ``intermedio`` of level 2 and 3A); a worker with one of the roles
             some band names takes only those bands, the others the bands
@@ -66,6 +72,12 @@ class NoticeBand(BaseModel):
             25 ore settimanali"); ``None`` for any.
         weekly_hours_below: The weekly hours the worker's stay below ("per i
             rapporti inferiori alle 25 ore settimanali"); ``None`` for any.
+        days_per_year: The notice is these days for each year of service,
+            a year counted in twelfths (Assaeroporti art. G38: "giorni 20
+            per ogni anno di anzianità"; :mod:`.service.rules`).
+        minimum_days: With :attr:`days_per_year`, the shortest notice in
+            days, a month counting 30 (art. G38: "un minimo di 2 mesi", 60).
+        maximum_days: With :attr:`days_per_year`, the longest notice in days.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -81,87 +93,33 @@ class NoticeBand(BaseModel):
     hired_from: date | None = None
     hired_until: date | None = None
     working_days: bool = False
+    six_day_week: bool = False
     grounds: tuple[DismissalGround, ...] = ()
     completed_months: bool = False
     roles: tuple[str, ...] = ()
     weekly_hours_from: int | None = Field(default=None, ge=1)
     weekly_hours_below: int | None = Field(default=None, ge=1)
+    days_per_year: int | None = Field(default=None, ge=1)
+    minimum_days: int | None = Field(default=None, ge=1)
+    maximum_days: int | None = Field(default=None, ge=1)
 
     @property
     def hours(self) -> tuple[int | None, int | None]:
         """The weekly hours of the band, ``(None, None)`` for any."""
         return self.weekly_hours_from, self.weekly_hours_below
 
-    def fits(self, weekly_hours: Decimal | None) -> bool:
-        """Return whether the band is for a worker of ``weekly_hours``.
-
-        Returns:
-            ``True`` for a band of any hours; else for hours stated within it.
-        """
-        low, below = self.hours
-        if low is None and below is None:
-            return True
-        return (
-            weekly_hours is not None
-            and (low is None or weekly_hours >= low)
-            and (below is None or weekly_hours < below)
-        )
-
     @property
     def cohort(self) -> tuple[date | None, date | None]:
         """The hire days of the band, ``(None, None)`` for any hire."""
         return self.hired_from, self.hired_until
 
-    def covers(self, months: int, *, part_month: bool = False) -> bool:
-        """Return whether the band covers a service of ``months`` months.
-
-        Args:
-            months: Completed months of service.
-            part_month: Whether the service runs some days past them.
-
-        Returns:
-            ``True`` without a ceiling, below it, and at it unless the
-            service runs past it and the band counts the service to the day.
-        """
-        ceiling = self.up_to_months
-        if ceiling is None or months < ceiling:
-            return True
-        return months == ceiling and (self.completed_months or not part_month)
-
-    def applies(
-        self,
-        level: str,
-        cause: TerminationCause,
-        category: WorkerCategory | None,
-        hired_on: date | None = None,
-        ground: DismissalGround | None = None,
-    ) -> bool:
-        """Return whether the band covers ``level``, ``cause`` and ``category``.
-
-        Returns:
-            ``True`` for its levels and causes, for its categories or any
-            category when it names none, for a hire within its cohort
-            (any hire, a known one or not, when it states none), and for
-            its dismissal grounds (any, when it names none).
-        """
-        first, last = self.cohort
-        within = (first is None and last is None) or (
-            hired_on is not None
-            and (first is None or first <= hired_on)
-            and (last is None or hired_on <= last)
-        )
-        return (
-            level in self.levels
-            and cause in self.causes
-            and (not self.categories or category in self.categories)
-            and within
-            and (not self.grounds or ground in self.grounds)
-        )
-
     @model_validator(mode="after")
     def _has_length(self) -> Self:
-        if not self.months and not self.days:
-            msg = "a notice band needs months or days of notice"
+        if not self.months and not self.days and self.days_per_year is None:
+            msg = "a notice band needs months, days or days per year of notice"
+            raise ValueError(msg)
+        if self.six_day_week and not self.working_days:
+            msg = "six_day_week is a count of working days"
             raise ValueError(msg)
         return self
 
@@ -191,6 +149,11 @@ class NoticeRules(BaseModel):
             ``bands`` when the employer chooses ``seasonal`` for the option
             ``seasonal_business`` (Industria turistica art. 331: fifteen
             days); empty when the CCNL sets none.
+        part_month_from_days: A part of a month of service of at least these
+            days counts as a whole month, for the band and for the days per
+            year (Assaeroporti art. G38: "computandosi come mese intero la
+            frazione di mese pari o superiore ai 15 giorni"); ``None``
+            counts the service to the day.
         provenance: Source of the clause.
     """
 
@@ -203,6 +166,7 @@ class NoticeRules(BaseModel):
     start_deferred_on_dismissal: bool = False
     tfr_base: bool | None = None
     seasonal_bands: tuple[NoticeBand, ...] = ()
+    part_month_from_days: int | None = Field(default=None, ge=1, le=30)
     provenance: RuleProvenance
 
     @model_validator(mode="after")
@@ -221,8 +185,8 @@ class NoticeRules(BaseModel):
                 for b in self.bands
                 if (b.cohort, b.grounds, b.roles, b.hours)
                 == (cohort, grounds, roles, hours)
-                and b.applies(
-                    level, cause, category, cohort[0] or cohort[1], *grounds[:1]
+                and applies(
+                    b, level, cause, category, cohort[0] or cohort[1], *grounds[:1]
                 )
             ]
             if not grows(ceilings):
@@ -291,10 +255,10 @@ class NoticeRules(BaseModel):
             (
                 b
                 for b in self.bands
-                if b.applies(level, cause, category, hired_on, ground)
+                if applies(b, level, cause, category, hired_on, ground)
                 and (bool(set(b.roles) & mine) if mine else not b.roles)
-                and b.fits(weekly_hours)
-                and b.covers(months_of_service, part_month=part_month)
+                and fits(b, weekly_hours)
+                and covers(b, months_of_service, part_month=part_month)
             ),
             None,
         )

@@ -210,7 +210,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [tessile-moda-artigianato-confartigianato](../contracts/tessile-moda-artigianato-confartigianato.md) | `tessile-moda` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
 | [tessile-pmi-uniontessile](../contracts/tessile-pmi-uniontessile.md) | `tessile-moda` | exploratory | 2027-03-31 | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
 | [tessile-smi](../contracts/tessile-smi.md) | `tessile-moda` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
-| [trasporto-aereo-assaeroporti](../contracts/trasporto-aereo-assaeroporti.md) | `trasporti-logistica` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
+| [trasporto-aereo-assaeroporti](../contracts/trasporto-aereo-assaeroporti.md) | `trasporti-logistica` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
 | [trasporto-ferroviario-agens](../contracts/trasporto-ferroviario-agens.md) | `trasporti-logistica` | exploratory | 2026-12-31 | 0 rows | survey missing; 3 limitations awaiting publication |
 | [turismo-confesercenti](../contracts/turismo-confesercenti.md) | `turismo` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
 | [turismo-federalberghi](../contracts/turismo-federalberghi.md) | `turismo` | production | — | 0 rows | survey missing; 3 limitations awaiting publication |

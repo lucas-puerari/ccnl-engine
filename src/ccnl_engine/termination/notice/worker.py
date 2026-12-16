@@ -13,6 +13,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from ccnl_engine.employment.period.inputs import TerminationCause
+from ccnl_engine.termination.notice.service.rules import service_band
 from ccnl_engine.termination.notice.workdays import period_of
 
 if TYPE_CHECKING:
@@ -50,16 +51,7 @@ def resignation_period(
     rules, seniority = terms.rules, terms.seniority
     if rules is None or seniority is None:
         return None
-    band = rules.band(
-        terms.level,
-        TerminationCause.RESIGNATION,
-        seniority.months_at(event.received_on),
-        terms.category,
-        terms.hired_on,
-        part_month=seniority.part_month_on(event.received_on),
-        roles=terms.roles or frozenset(),
-        weekly_hours=terms.weekly_hours,
-    )
+    band, _ = service_band(terms, TerminationCause.RESIGNATION, event.received_on)
     if band is None:
         return None
     starts = rules.start_of(band, event.received_on)
