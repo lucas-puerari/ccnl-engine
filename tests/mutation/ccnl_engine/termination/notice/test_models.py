@@ -569,3 +569,31 @@ def test_the_logistica_resignation(
     assert rules.tfr_base is True
     if category is WorkerCategory.OPERAIO:
         assert rules.start_of(band, date(2026, 3, 3)) is NoticeStart.DAY_AFTER
+
+
+@pytest.mark.parametrize(
+    ("level", "cause", "category", "roles", "service", "term"),
+    [
+        ("7", _R, WorkerCategory.OPERAIO, frozenset(), 300, (0, 6)),
+        ("6", _R, None, frozenset({"intermedio"}), 30, (0, 7)),
+        ("4", _D, None, frozenset({"intermedio"}), 130, (2, 0)),
+        ("1S", _R, WorkerCategory.QUADRO, frozenset(), 70, (1, 15)),
+        ("3", _R, WorkerCategory.IMPIEGATO, frozenset(), 30, (0, 22)),
+        ("8", _D, WorkerCategory.IMPIEGATO, frozenset(), 130, (2, 0)),
+    ],
+)
+def test_the_minerarie_notice(
+    level: str,
+    cause: TerminationCause,
+    category: WorkerCategory | None,
+    roles: frozenset[str],
+    service: int,
+    term: tuple[int, int],
+) -> None:
+    """Attività minerarie: operai, intermedi, quadri and impiegati."""
+    work = load_ccnl("attivita-minerarie-assorisorse").work_rules
+    assert work is not None
+    assert work.notice is not None
+    band = work.notice.band(level, cause, service, category, roles=roles)
+    assert band is not None
+    assert (band.months, band.days) == term

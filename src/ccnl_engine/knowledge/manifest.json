@@ -201,7 +201,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/attivita-minerarie-assorisorse",
       "ruleset_version": "2026.1",
-      "source_hash": "f9a5ae7d4b7af62b768f4f7b0ad705fcb2e391327cd1c6f961d56764469f33f6",
+      "source_hash": "27271289488506df5c400ee39c2ccf09fe9bb97858bc509c8067a859a34f884f",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/attivita-minerarie-assorisorse.json.gz"
