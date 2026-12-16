@@ -193,7 +193,7 @@
       },
       {
         "kind": "info",
-        "text": "TERMINATION NOTICE: art. 40 c. 1 by weekly hours (25 and more, or fewer) and service. Not modelled: the doubled terms of a dismissal before the 31st day after the maternity leave (c. 2), the 30/60 days of a worker housed with the family in a dwelling of the employer (c. 3), and the resignation without notice in the protected period (art. 24 c. 5). The fraction of a month of 15 days or more counted as a whole month (chiarimento a verbale 4) is not applied to the service: a service of 60 months and some days is beyond 5 years.",
+        "text": "TERMINATION NOTICE: art. 40 c. 1 by weekly hours (25 and more, or fewer) and service. Not modelled: the doubled terms of a dismissal before the 31st day after the maternity leave (c. 2), the 30/60 days of a worker housed with the family in a dwelling of the employer (c. 3), and the resignation without notice in the protected period (art. 24 c. 5). The service counts a fraction of a month of 15 days or more as a whole month and drops a shorter one (chiarimento a verbale 4): 60 months and 10 days is 5 years, 60 months and 20 days is beyond.",
         "capability": "termination_notice"
       }
     ]
@@ -1554,7 +1554,7 @@
     "effective_until": null,
     "source": "https://associazionedomina.it/wp-content/uploads/2026/02/TABELLA-minimi-retributivi-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "84daf94fa203ad9933b1faf37c0061d1e52531621f970ec4ed233acee113f3ff",
+    "source_hash": "a887a01cb62b680252b55b107ae037b0f150c0eedc972007a3c1c6c2a731784c",
     "published_at": "2026-10-07",
     "source_type": "commercial_secondary"
   },
@@ -2267,7 +2267,7 @@
           "section": "Art. 40 - Risoluzione del rapporto di lavoro e preavviso",
           "quote": "per i rapporti non inferiori a 25 ore settimanali: – fino a 5 anni di anzianità presso lo stesso datore di lavoro: 15 giorni di calendario; – oltre i 5 anni di anzianità presso lo stesso datore di lavoro: 30 giorni di calendario. I suddetti termini saranno ridotti del 50% nel caso di dimissioni da parte del lavoratore. Per i rapporti inferiori alle 25 ore settimanali: – fino a 2 anni di anzianità presso lo stesso datore di lavoro: 8 giorni di calendario; – oltre i 2 anni di anzianità presso lo stesso datore di lavoro: 15 giorni di calendario."
         },
-        "transformation": "Art. 40 c. 1 by the contractual weekly hours (Employment.weekly_hours, already required for these CCNLs): from 25 hours, 15 calendar days up to 60 months of service and 30 beyond on a dismissal; the resignation halves them, 7.5 days rounded down to 7 (maintainer decision of 13 December 2026) and 15. Below 25 hours, 8 days up to 24 months and 15 beyond, for either cause: the halving follows the table of 25 hours and more and is read as limited to it. A day is a thirtieth of the month (chiarimento a verbale 2: 'giorni di calendario' are thirtieths). Art. 27 c. 10 and art. 29 c. 8: sickness, work injury and occupational disease suspend the notice (suspended_by_absence). No start day is set: the day after the act. Art. 41 does not say whether the indemnity is in the TFR base.",
+        "transformation": "Art. 40 c. 1 by the contractual weekly hours (Employment.weekly_hours, already required for these CCNLs): from 25 hours, 15 calendar days up to 60 months of service and 30 beyond on a dismissal; the resignation halves them, 7.5 days rounded down to 7 (maintainer decision of 13 December 2026) and 15. Below 25 hours, 8 days up to 24 months and 15 beyond, for either cause: the halving follows the table of 25 hours and more and is read as limited to it. A day is a thirtieth of the month (chiarimento a verbale 2: 'giorni di calendario' are thirtieths). Art. 27 c. 10 and art. 29 c. 8: sickness, work injury and occupational disease suspend the notice (suspended_by_absence). No start day is set: the day after the act. Art. 41 does not say whether the indemnity is in the TFR base. Chiarimento a verbale 4 (PDF p. 56): 'le frazioni di mese, quando raggiungono o superano i 15 giorni di calendario, si computano a mese intero', so the service counts a part month of 15 days or more as a whole month and drops a shorter one (part_month_from_days 15).",
         "note": "Not modelled: the doubled terms of a dismissal before the 31st day after the maternity leave (c. 2), the 30/60 days of a worker housed with the family in a dwelling of the employer (c. 3), and the resignation without notice in the protected period (art. 24 c. 5). The fraction of a month of 15 days or more counted as a whole month (chiarimento a verbale 4) is not applied to the service: a service of 60 months and some days is beyond 5 years.",
         "extraction": {
           "method": "ai",
@@ -2278,7 +2278,8 @@
           "verification_status": "verified",
           "review_id": "2026-12-16-ai-domestic-notice"
         }
-      }
+      },
+      "part_month_from_days": 15
     }
   },
   "verification": {
@@ -2618,7 +2619,8 @@
         ],
         "findings": [
           "Art. 40 c. 1 (PDF pp. 45-46): 15/30 days from 25 weekly hours, halved on resignation; 8/15 days below 25 hours.",
-          "Art. 27 c. 10: 'La malattia in periodo di prova o di preavviso sospende la decorrenza degli stessi'; art. 29 c. 8: 'L'infortunio e la malattia professionale in periodo di prova o di preavviso sospendono la decorrenza degli stessi'."
+          "Art. 27 c. 10: 'La malattia in periodo di prova o di preavviso sospende la decorrenza degli stessi'; art. 29 c. 8: 'L'infortunio e la malattia professionale in periodo di prova o di preavviso sospendono la decorrenza degli stessi'.",
+          "Chiarimento a verbale 4 (PDF p. 56): a part month of 15 calendar days or more counts as a whole month in the service that selects the band."
         ],
         "independence": "same_process",
         "checked": [

@@ -92,6 +92,8 @@ def _notice(result: PeriodResult) -> dict[str, object]:
         (20, date(2023, 1, 1), "15"),  # below 25 hours, beyond 2 years
         (25, date(2025, 1, 1), "15"),  # 25 hours, up to 5 years
         (30, date(2020, 1, 1), "30"),  # beyond 5 years
+        (25, date(2021, 2, 20), "15"),  # 60 months and 10 days: 5 years
+        (25, date(2021, 2, 10), "30"),  # 60 months and 20 days: a 61st month
     ],
 )
 def test_the_dismissal_notice_by_weekly_hours_and_service(
