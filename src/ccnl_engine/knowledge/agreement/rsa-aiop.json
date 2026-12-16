@@ -66,11 +66,11 @@
     "notes": [
       {
         "kind": "info",
-        "text": "CCNL T091 — AIOP RSA. Conglobated. 12 levels: A-B-C-D1-D2-D3-E1-E2-E3-F-G-H. Divisor 173 (art. 51), 13 months. Original 2012 contract, updated by accordo ponte Oct 2023."
+        "text": "CCNL T091 — AIOP RSA. Conglobated. 12 levels: A-B-C-D1-D2-D3-E1-E2-E3-F-G-H. Divisor 173 (art. 51 of 2012) until 10 December 2026, 165 from 11 December 2026 (art. 56 of the CCNL of 10 December 2026), 13 months. Original 2012 contract, updated by the accordo ponte of October 2023 and renewed on 10 December 2026."
       },
       {
         "kind": "info",
-        "text": "Accordo ponte (Oct 2023) expired June 2024. Contract applied in ultrattività pending renewal. Oct 2023 table modeled as current (valid_until null)."
+        "text": "Accordo ponte (Oct 2023) table in force until 31 December 2026: the CCNL of 10 December 2026 (effects from 11 December, art. 4) gives no 2026 table; its art. 54 sets the minimo totale from 1 January 2027 and 1 January 2028. Not modelled from the 2026 CCNL yet: level D4 (assistente infermiere, classification of p. 33, no minimum in art. 54); the indennità di posizione of art. 53 (40 EUR after 5 years in the same company and level, 20 more after 10 and after 20, levels A-E3), which replaces the single 40 EUR of 2012; the collective superminimo of art. 54 (individual, for holders of the 2012 one); the holiday shift allowance of 17.82 or 8.91 EUR (art. 60) instead of 15%; weekday overtime at 20% (art. 57); the sickness top-up at 90% for days 1-17 and 100% for days 18-180 (art. 43); pronta disponibilità and reperibilità; meal, lodging and split-shift amounts. (review of 2026-12-16)"
       },
       {
         "kind": "simplification",
@@ -135,8 +135,40 @@
       "periods": [
         {
           "valid_from": "2012-04-01",
-          "valid_until": null,
+          "valid_until": "2026-12-11",
           "value": "173"
+        },
+        {
+          "valid_from": "2026-12-11",
+          "valid_until": null,
+          "value": "165",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                "kind": "associazione",
+                "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                "published_on": "2026-12-10"
+              },
+              "page": "37",
+              "section": "Art. 56 - Paga giornaliera e oraria",
+              "quote": "L'importo della paga oraria è determinato dividendo la somma delle sopra elencate competenze per 165."
+            },
+            "transformation": "The hourly pay is the monthly pay over 165 from the effect of the CCNL, the day after its signature (art. 4).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-16T15:00:00Z",
+              "effective_from": "2026-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-16T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-16-ai-rsa-aiop-2026-tables"
+            }
+          }
         }
       ]
     },
@@ -441,7 +473,7 @@
           },
           {
             "valid_from": "2023-10-01",
-            "valid_until": null,
+            "valid_until": "2027-01-01",
             "value": "1223.57",
             "provenance": {
               "status": "verified",
@@ -466,6 +498,70 @@
                 "verified_at": "2026-11-08T05:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-rsa-aiop-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": "2028-01-01",
+            "value": "1321.46",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                  "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                  "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                  "published_on": "2026-12-10"
+                },
+                "page": "37",
+                "section": "Art. 54 - Retribuzione tabellare, Minimo Totale al 1/1/27",
+                "quote": "A 1.321,46"
+              },
+              "transformation": "Minimo totale of the level from 1 January 2027, the contingenza included.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T15:00:00Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T15:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-rsa-aiop-2026-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-01-01",
+            "valid_until": null,
+            "value": "1345.93",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                  "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                  "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                  "published_on": "2026-12-10"
+                },
+                "page": "37",
+                "section": "Art. 54 - Retribuzione tabellare, Minimo Totale al 1/1/28",
+                "quote": "A 1.345,93"
+              },
+              "transformation": "Minimo totale of the level from 1 January 2028, the contingenza included.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T15:00:00Z",
+                "effective_from": "2028-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T15:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-rsa-aiop-2026-tables"
               }
             }
           }
@@ -606,7 +702,7 @@
           },
           {
             "valid_from": "2023-10-01",
-            "valid_until": null,
+            "valid_until": "2027-01-01",
             "value": "1311.68",
             "provenance": {
               "status": "verified",
@@ -631,6 +727,70 @@
                 "verified_at": "2026-11-08T05:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-rsa-aiop-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": "2028-01-01",
+            "value": "1416.61",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                  "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                  "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                  "published_on": "2026-12-10"
+                },
+                "page": "36",
+                "section": "Art. 54 - Retribuzione tabellare, Minimo Totale al 1/1/27",
+                "quote": "B 1.416,61"
+              },
+              "transformation": "Minimo totale of the level from 1 January 2027, the contingenza included.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T15:00:00Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T15:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-rsa-aiop-2026-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-01-01",
+            "valid_until": null,
+            "value": "1442.85",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                  "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                  "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                  "published_on": "2026-12-10"
+                },
+                "page": "37",
+                "section": "Art. 54 - Retribuzione tabellare, Minimo Totale al 1/1/28",
+                "quote": "B 1.442,85"
+              },
+              "transformation": "Minimo totale of the level from 1 January 2028, the contingenza included.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T15:00:00Z",
+                "effective_from": "2028-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T15:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-rsa-aiop-2026-tables"
               }
             }
           }
@@ -771,7 +931,7 @@
           },
           {
             "valid_from": "2023-10-01",
-            "valid_until": null,
+            "valid_until": "2027-01-01",
             "value": "1419.80",
             "provenance": {
               "status": "verified",
@@ -796,6 +956,70 @@
                 "verified_at": "2026-11-08T05:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-rsa-aiop-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": "2028-01-01",
+            "value": "1533.38",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                  "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                  "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                  "published_on": "2026-12-10"
+                },
+                "page": "36",
+                "section": "Art. 54 - Retribuzione tabellare, Minimo Totale al 1/1/27",
+                "quote": "C 1.533,38"
+              },
+              "transformation": "Minimo totale of the level from 1 January 2027, the contingenza included.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T15:00:00Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T15:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-rsa-aiop-2026-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-01-01",
+            "valid_until": null,
+            "value": "1561.78",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                  "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                  "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                  "published_on": "2026-12-10"
+                },
+                "page": "37",
+                "section": "Art. 54 - Retribuzione tabellare, Minimo Totale al 1/1/28",
+                "quote": "C 1 1.561,78"
+              },
+              "transformation": "Minimo totale of the level from 1 January 2028, the contingenza included.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T15:00:00Z",
+                "effective_from": "2028-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T15:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-rsa-aiop-2026-tables"
               }
             }
           }
@@ -936,7 +1160,7 @@
           },
           {
             "valid_from": "2023-10-01",
-            "valid_until": null,
+            "valid_until": "2027-01-01",
             "value": "1419.80",
             "provenance": {
               "status": "verified",
@@ -961,6 +1185,70 @@
                 "verified_at": "2026-11-08T05:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-rsa-aiop-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": "2028-01-01",
+            "value": "1533.38",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                  "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                  "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                  "published_on": "2026-12-10"
+                },
+                "page": "36",
+                "section": "Art. 54 - Retribuzione tabellare, Minimo Totale al 1/1/27",
+                "quote": "DI 1.533,38"
+              },
+              "transformation": "Minimo totale of the level from 1 January 2027, the contingenza included.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T15:00:00Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T15:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-rsa-aiop-2026-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-01-01",
+            "valid_until": null,
+            "value": "1561.78",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                  "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                  "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                  "published_on": "2026-12-10"
+                },
+                "page": "37",
+                "section": "Art. 54 - Retribuzione tabellare, Minimo Totale al 1/1/28",
+                "quote": "DI 1.561,78"
+              },
+              "transformation": "Minimo totale of the level from 1 January 2028, the contingenza included.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T15:00:00Z",
+                "effective_from": "2028-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T15:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-rsa-aiop-2026-tables"
               }
             }
           }
@@ -1101,7 +1389,7 @@
           },
           {
             "valid_from": "2023-10-01",
-            "valid_until": null,
+            "valid_until": "2027-01-01",
             "value": "1463.33",
             "provenance": {
               "status": "verified",
@@ -1126,6 +1414,70 @@
                 "verified_at": "2026-11-08T05:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-rsa-aiop-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": "2028-01-01",
+            "value": "1580.40",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                  "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                  "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                  "published_on": "2026-12-10"
+                },
+                "page": "36",
+                "section": "Art. 54 - Retribuzione tabellare, Minimo Totale al 1/1/27",
+                "quote": "D2 1.580,40"
+              },
+              "transformation": "Minimo totale of the level from 1 January 2027, the contingenza included.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T15:00:00Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T15:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-rsa-aiop-2026-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-01-01",
+            "valid_until": null,
+            "value": "1609.66",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                  "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                  "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                  "published_on": "2026-12-10"
+                },
+                "page": "37",
+                "section": "Art. 54 - Retribuzione tabellare, Minimo Totale al 1/1/28",
+                "quote": "D2 1.609,66"
+              },
+              "transformation": "Minimo totale of the level from 1 January 2028, the contingenza included.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T15:00:00Z",
+                "effective_from": "2028-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T15:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-rsa-aiop-2026-tables"
               }
             }
           }
@@ -1266,7 +1618,7 @@
           },
           {
             "valid_from": "2023-10-01",
-            "valid_until": null,
+            "valid_until": "2027-01-01",
             "value": "1496.06",
             "provenance": {
               "status": "verified",
@@ -1291,6 +1643,70 @@
                 "verified_at": "2026-11-08T05:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-rsa-aiop-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": "2028-01-01",
+            "value": "1615.74",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                  "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                  "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                  "published_on": "2026-12-10"
+                },
+                "page": "36",
+                "section": "Art. 54 - Retribuzione tabellare, Minimo Totale al 1/1/27",
+                "quote": "D3 1.615,74"
+              },
+              "transformation": "Minimo totale of the level from 1 January 2027, the contingenza included.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T15:00:00Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T15:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-rsa-aiop-2026-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-01-01",
+            "valid_until": null,
+            "value": "1645.67",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                  "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                  "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                  "published_on": "2026-12-10"
+                },
+                "page": "37",
+                "section": "Art. 54 - Retribuzione tabellare, Minimo Totale al 1/1/28",
+                "quote": "D3 1.645,67"
+              },
+              "transformation": "Minimo totale of the level from 1 January 2028, the contingenza included.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T15:00:00Z",
+                "effective_from": "2028-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T15:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-rsa-aiop-2026-tables"
               }
             }
           }
@@ -1431,7 +1847,7 @@
           },
           {
             "valid_from": "2023-10-01",
-            "valid_until": null,
+            "valid_until": "2027-01-01",
             "value": "1550.56",
             "provenance": {
               "status": "verified",
@@ -1456,6 +1872,70 @@
                 "verified_at": "2026-11-08T05:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-rsa-aiop-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": "2028-01-01",
+            "value": "1674.60",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                  "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                  "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                  "published_on": "2026-12-10"
+                },
+                "page": "36",
+                "section": "Art. 54 - Retribuzione tabellare, Minimo Totale al 1/1/27",
+                "quote": "E l 1.674,60"
+              },
+              "transformation": "Minimo totale of the level from 1 January 2027, the contingenza included.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T15:00:00Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T15:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-rsa-aiop-2026-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-01-01",
+            "valid_until": null,
+            "value": "1705.62",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                  "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                  "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                  "published_on": "2026-12-10"
+                },
+                "page": "37",
+                "section": "Art. 54 - Retribuzione tabellare, Minimo Totale al 1/1/28",
+                "quote": "E 1 1.705,62"
+              },
+              "transformation": "Minimo totale of the level from 1 January 2028, the contingenza included.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T15:00:00Z",
+                "effective_from": "2028-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T15:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-rsa-aiop-2026-tables"
               }
             }
           }
@@ -1596,7 +2076,7 @@
           },
           {
             "valid_from": "2023-10-01",
-            "valid_until": null,
+            "valid_until": "2027-01-01",
             "value": "1746.00",
             "provenance": {
               "status": "verified",
@@ -1621,6 +2101,70 @@
                 "verified_at": "2026-11-08T05:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-rsa-aiop-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": "2028-01-01",
+            "value": "1885.68",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                  "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                  "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                  "published_on": "2026-12-10"
+                },
+                "page": "36",
+                "section": "Art. 54 - Retribuzione tabellare, Minimo Totale al 1/1/27",
+                "quote": "E2 1.885,68"
+              },
+              "transformation": "Minimo totale of the level from 1 January 2027, the contingenza included.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T15:00:00Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T15:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-rsa-aiop-2026-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-01-01",
+            "valid_until": null,
+            "value": "1920.60",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                  "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                  "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                  "published_on": "2026-12-10"
+                },
+                "page": "37",
+                "section": "Art. 54 - Retribuzione tabellare, Minimo Totale al 1/1/28",
+                "quote": "E2 1.920,60"
+              },
+              "transformation": "Minimo totale of the level from 1 January 2028, the contingenza included.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T15:00:00Z",
+                "effective_from": "2028-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T15:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-rsa-aiop-2026-tables"
               }
             }
           }
@@ -1761,7 +2305,7 @@
           },
           {
             "valid_from": "2023-10-01",
-            "valid_until": null,
+            "valid_until": "2027-01-01",
             "value": "1806.00",
             "provenance": {
               "status": "verified",
@@ -1786,6 +2330,70 @@
                 "verified_at": "2026-11-08T05:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-rsa-aiop-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": "2028-01-01",
+            "value": "1950.48",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                  "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                  "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                  "published_on": "2026-12-10"
+                },
+                "page": "36",
+                "section": "Art. 54 - Retribuzione tabellare, Minimo Totale al 1/1/27",
+                "quote": "E3 1.950,48"
+              },
+              "transformation": "Minimo totale of the level from 1 January 2027, the contingenza included.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T15:00:00Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T15:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-rsa-aiop-2026-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-01-01",
+            "valid_until": null,
+            "value": "1986.60",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                  "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                  "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                  "published_on": "2026-12-10"
+                },
+                "page": "37",
+                "section": "Art. 54 - Retribuzione tabellare, Minimo Totale al 1/1/28",
+                "quote": "E3 1.986,60"
+              },
+              "transformation": "Minimo totale of the level from 1 January 2028, the contingenza included.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T15:00:00Z",
+                "effective_from": "2028-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T15:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-rsa-aiop-2026-tables"
               }
             }
           }
@@ -1926,7 +2534,7 @@
           },
           {
             "valid_from": "2023-10-01",
-            "valid_until": null,
+            "valid_until": "2027-01-01",
             "value": "2095.50",
             "provenance": {
               "status": "verified",
@@ -1951,6 +2559,70 @@
                 "verified_at": "2026-11-08T05:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-rsa-aiop-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": "2028-01-01",
+            "value": "2263.14",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                  "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                  "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                  "published_on": "2026-12-10"
+                },
+                "page": "36",
+                "section": "Art. 54 - Retribuzione tabellare, Minimo Totale al 1/1/27",
+                "quote": "F 2.263,14"
+              },
+              "transformation": "Minimo totale of the level from 1 January 2027, the contingenza included.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T15:00:00Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T15:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-rsa-aiop-2026-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-01-01",
+            "valid_until": null,
+            "value": "2305.05",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                  "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                  "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                  "published_on": "2026-12-10"
+                },
+                "page": "37",
+                "section": "Art. 54 - Retribuzione tabellare, Minimo Totale al 1/1/28",
+                "quote": "F 2.305,05"
+              },
+              "transformation": "Minimo totale of the level from 1 January 2028, the contingenza included.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T15:00:00Z",
+                "effective_from": "2028-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T15:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-rsa-aiop-2026-tables"
               }
             }
           }
@@ -2014,7 +2686,7 @@
           },
           {
             "valid_from": "2023-10-01",
-            "valid_until": null,
+            "valid_until": "2027-01-01",
             "value": "2749.49",
             "provenance": {
               "status": "verified",
@@ -2039,6 +2711,70 @@
                 "verified_at": "2026-11-08T05:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-rsa-aiop-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": "2028-01-01",
+            "value": "2969.45",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                  "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                  "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                  "published_on": "2026-12-10"
+                },
+                "page": "36",
+                "section": "Art. 54 - Retribuzione tabellare, Minimo Totale al 1/1/27",
+                "quote": "G 2.969,45"
+              },
+              "transformation": "Minimo totale of the level from 1 January 2027, the contingenza included.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T15:00:00Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T15:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-rsa-aiop-2026-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-01-01",
+            "valid_until": null,
+            "value": "3024.44",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                  "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                  "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                  "published_on": "2026-12-10"
+                },
+                "page": "37",
+                "section": "Art. 54 - Retribuzione tabellare, Minimo Totale al 1/1/28",
+                "quote": "G 3.024,44"
+              },
+              "transformation": "Minimo totale of the level from 1 January 2028, the contingenza included.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T15:00:00Z",
+                "effective_from": "2028-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T15:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-rsa-aiop-2026-tables"
               }
             }
           }
@@ -2102,7 +2838,7 @@
           },
           {
             "valid_from": "2023-10-01",
-            "valid_until": null,
+            "valid_until": "2027-01-01",
             "value": "3294.68",
             "provenance": {
               "status": "verified",
@@ -2127,6 +2863,70 @@
                 "verified_at": "2026-11-08T05:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-rsa-aiop-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": "2028-01-01",
+            "value": "3558.25",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                  "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                  "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                  "published_on": "2026-12-10"
+                },
+                "page": "36",
+                "section": "Art. 54 - Retribuzione tabellare, Minimo Totale al 1/1/27",
+                "quote": "H 3.558,25"
+              },
+              "transformation": "Minimo totale of the level from 1 January 2027, the contingenza included.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T15:00:00Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T15:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-rsa-aiop-2026-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-01-01",
+            "valid_until": null,
+            "value": "3624.15",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                  "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                  "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                  "published_on": "2026-12-10"
+                },
+                "page": "37",
+                "section": "Art. 54 - Retribuzione tabellare, Minimo Totale al 1/1/28",
+                "quote": "H 3.624,15"
+              },
+              "transformation": "Minimo totale of the level from 1 January 2028, the contingenza included.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T15:00:00Z",
+                "effective_from": "2028-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T15:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-rsa-aiop-2026-tables"
               }
             }
           }
@@ -2160,7 +2960,7 @@
     "effective_until": null,
     "source": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
     "verification_status": "unverified",
-    "source_hash": "3c5bca041600a25794d3ffe80d384bbb01611fbdea4263aac8d13ea99969073d",
+    "source_hash": "e4e49e26f3dd43771c8ac2e2dfd55d8bacd76876a3be97b38e97fdf4912c9735",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2924,6 +3724,29 @@
         ],
         "findings": [
           "The quotes match the text layer of the signed PDF (sha256 recorded), p. 40 and p. 5. The proposal applied the new start to every act and listed level D4: the start now applies from 11 December 2026 (starts_from), and D4 is left out because the bundle has no such level and art. 54 gives it no pay."
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-rsa-aiop-2026-tables",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 4, 54 and 56 of the signed CCNL of 10 December 2026: the pay tables of 1 January 2027 and 2028 and the hourly divisor.",
+        "independence": "same_process",
+        "checked": [
+          "levels[].base_salary",
+          "parameters.hourly_divisor"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+            "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9"
+          }
+        ],
+        "findings": [
+          "The bundle stopped at the 2023 bridge tables, open-ended: art. 54 sets the minimo totale of every level from 1 January 2027 and 1 January 2028 (pp. 36-37); no table applies before 2027.",
+          "The hourly divisor was 173 of the 2012 CCNL: art. 56 sets 165, in force from 11 December 2026 (art. 4: effects from the day after the signature)."
         ]
       }
     ]
