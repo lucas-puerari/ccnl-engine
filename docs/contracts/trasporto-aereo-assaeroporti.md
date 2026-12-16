@@ -32,9 +32,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | termination_notice |
+| **Limits of this contract** | — |
 
-1 documented simplification(s) and 1 missing feature(s): see [Known simplifications](#known-simplifications).
+1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-06-04 |
-| **Last review** | 2026-12-07 |
+| **Last review** | 2026-12-16 |
 | **Latest salary tranche** | 2027-07-01 |
 
 ## Review history
@@ -70,6 +70,7 @@ alla tabella sotto riportata ai seguenti istituti: minimi tabellari in vigore, i
 livello inquadramentale tempo per tempo previsto sulla base della legge e degli iter p |
 | 2026-12-05 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night_shift], bands[1:night], bands[2:night_holiday_shift], bands[3:sunday], bands[4:holiday], bands[5:rest_day], bands[6:day_shift].<br>Left out: travel: kind share applied by hand. |
 | 2026-12-07 | claude-opus-5-5 (ai) | Art. G34 points 6, 9, 10 and 12, Artt. G18, G24 and G25 of the Parte specifica of 4 June 2025, and the verbale of 23 March 2026 with the new Art. G6 and the G20 table of the 2025-2027 text, text layer. | corrected | G34 point 9 triples the limits 'aventi effetti sia sulla conservazione del posto di lavoro che sul relativo trattamento economico': the full pay of a qualifying illness is 549 days, not 183.<br>G34 point 6 leaves the certified continuous convalescence after a stay out of both counts up to 120 days: modelled per convalescence, the days past 120 counted (worker-favourable reading of 2026-12-07).<br>G34 point 10 raises both limits by 30% for absences attributable to a disability attested beforehand: 238 and 475 days, rounded up.<br>G24 c. 4 adds the daily allowance to the pay of each day of ferie taken from 1 July 2025 and to each residual day paid at the end of the employment; G25 is absorbed at SEA and Aeroporto FVG by a company allowance the caller states.<br>The verbale of 23 March 2026 renames the profiles and shortens the attestazione paths; levels and the G20 amounts are unchanged.<br>G31 c. 4 pays 10% of the hourly quota of minimo and contingenza for each hour of travel outside the working hours; no diaria, the costs refunded by company rules; not in the TFR (G19 c. 4). |
+| 2026-12-16 | claude-opus-5-5 (ai) | The notice of art. G38 (days per year of service, minimum, maximum, halves on resignation, start) against the 2025-2027 Parte specifica of March 2026. | confirmed | Art. G38 (p. 48): "giorni 20 per ogni anno di anzianità, con un minimo di 2 mesi ed un massimo di 8 mesi per i livelli 1S, 1, 2A e 2B" and "un minimo di 1 mese ed un massimo di 7 mesi per gli altri livelli"; the part year in twelfths, a part month of 15 days a whole month; resignation halved; terms from the middle or the end of the month. |
 
 ## Salary table
 
@@ -303,6 +304,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     SENIORITY CAP: maximum_count=8, as per 2025 rinnovo (signed 04/06/2025, FILT-CGIL comunicato) which recognized the 8th scatto from 01/01/2026 for all workers with ≥16 years seniority. Pre-1993 employees with 16+ years already captured under this rule. The engine ages the recognised seniority of the worker (Employment.seniority, a SeniorityFact as of a date), so the 8th biennial scatto matures after 16 years like the others. (review of 2026-10-30)
     
     APPRENTICE SENIORITY (Art. G14 c. 7, p. 31 of the Parte specifica): half of the apprenticeship counts for the aumenti periodici of the confirmed apprentice; no increment during it (seniority_increments.apprentice_amount 0.00).
+    
+    TERMINATION NOTICE: art. G38 is twenty days for each year of service within a minimum and a maximum in months, counted as 30 days each; a part of a day is rounded up on a dismissal and down on a resignation, an assumption the text does not settle.
     
     DAILY PRESENCE ALLOWANCES (Artt. G24-G26, Parte specifica of 4 June 2025, https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf, sha256 a9ea5e4a0d7c90bd3566c2858e2bdec2561f31824fa1710aadb996dd219465de, PDF pp. 41-42): the sourced rates are paid per stated presence day in regular runs, selected by shift, airport-distance and company-absorption role facts. G24 c. 4: 'A decorrere dal 1° luglio 2025 le indennità di cui ai commi 1 e 2 concorrono alla determinazione della retribuzione dei giorni di ferie': from that date the G24 rate of the worker is also paid on each working day of ferie taken in the month (LeaveTakenEvent of the ferie bucket, counted on the worker's own week as G18 counts the ferie: 20 days on five, coefficient 1.2 on six), never on a day already counted as presence; excluded from the TFR (c. 3). The indemnity of the ferie not taken at the end of the employment takes it too, the rate added to each residual day (SettlementTerms.ferie_day_extra): c. 3 makes the allowance 'omnicomprensiva' of the indirect institutes and c. 4 lifts that for 'la retribuzione dei giorni di ferie' 'nel rispetto dei principi europei e nazionali di riferimento', under which the indemnity in lieu equals the pay of the ferie (maintainer decision of 2026-12-07, general criterion: worker-favourable reading). The indemnity enters the TFR base whole, as the CCNL treats it; its G24 share, at most 23 x 6.97 = 160.31, is not taken out of it. G25 Nota a verbale: 'Per le Società SEA e Aeroporto Friuli Venezia Giulia S.p.A., l'indennità di cui al presente articolo si intende assorbita nella corrispondente indennità aziendale già in atto': the national 0.26 is not paid there (role shift_allowance_absorbed) and the company allowance, set by the company agreement and not by this CCNL, is stated by the caller as an individual element (Employment.individual_elements), the closest existing input (maintainer criterion of 2026-12-07 on rare cases). The G20 one-off of July 2025 precedes the engine window; G27 cash handling and G37 ter DPI are role allowances.
     
