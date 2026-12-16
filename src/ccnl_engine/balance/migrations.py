@@ -204,6 +204,22 @@ def _certificate_length_unknown(tree: object) -> object:
     return migrated
 
 
+def _no_notice_spans(tree: object) -> object:
+    """Add the ferie and injury spans of schema 25 to a schema 24 state: none.
+
+    A state of schema 24 kept no ferie or work injury of its closed runs: a
+    notice of a later run sees only those of its own run, as before.
+
+    Returns:
+        A copy of ``tree`` whose accrual state keeps no span.
+    """
+    migrated: Any = copy.deepcopy(tree)
+    accrual = migrated["fields"]["accrual"]["fields"]
+    accrual["ferie_spans"] = {"$tuple": []}
+    accrual["injury_spans"] = {"$tuple": []}
+    return migrated
+
+
 #: The step from each schema version to the next, keyed by the version it reads.
 #: A bump of :attr:`PeriodState.SCHEMA_VERSION` comes with the step from the previous
 #: one, so a stored state stays readable (a test holds every version from the first).
@@ -218,4 +234,5 @@ STATE_MIGRATIONS: Mapping[int, StateMigration] = MappingProxyType({
     21: _no_leave_fractions,
     22: _windows_unweighted,
     23: _certificate_length_unknown,
+    24: _no_notice_spans,
 })
