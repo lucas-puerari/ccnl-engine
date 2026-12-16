@@ -276,6 +276,12 @@ _NOT_EXERCISED: dict[str, str] = {
 #: ``reported`` or ``requirement`` fields whose cases show no blocker naming
 #: the fact, and why.
 _NAMES_NOT_SHOWN: dict[str, str] = {
+    "Employment.weekly_hours": (
+        "every CCNL whose notice is set by the weekly hours is domestic, and a "
+        "domestic run without them raises MissingRequiredFactError before the "
+        "notice asks; tests/mutation/ccnl_engine/termination/notice/"
+        "test_domestic.py exercises the notice question"
+    ),
     **dict.fromkeys(
         (
             "Employment.service_lodging",

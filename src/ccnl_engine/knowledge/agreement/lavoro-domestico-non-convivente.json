@@ -1554,7 +1554,7 @@
     "effective_until": null,
     "source": "https://associazionedomina.it/wp-content/uploads/2026/02/TABELLA-minimi-retributivi-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "d3be4cc9e76fc7c05188a4e3325b97e6a7c770367cb6e98fa18f01fe2a258b67",
+    "source_hash": "87e81760ee69f24197b711e516802db95a52998904446ba023c1c400a95ae09c",
     "published_at": "2026-10-07",
     "source_type": "commercial_secondary"
   },
@@ -1894,7 +1894,8 @@
           "verification_status": "verified",
           "review_id": "2026-11-15-ai-lavoro-domestico-supplements"
         }
-      }
+      },
+      "hourly_divisor_weekly_hours": 40
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",

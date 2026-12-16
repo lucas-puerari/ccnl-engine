@@ -15,7 +15,7 @@ from ccnl_engine.employment.period.inputs import (
     TerminationCause,
 )
 from ccnl_engine.termination.naspi.loaders import load_naspi_dismissal_rules
-from ccnl_engine.termination.naspi.services import naspi_rules
+from ccnl_engine.termination.naspi.rules import naspi_rules
 
 if TYPE_CHECKING:
     from ccnl_engine.provenance.source.rule.models import RuleProvenance
