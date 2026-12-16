@@ -371,7 +371,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/ced-assoced",
       "ruleset_version": "2026.2",
-      "source_hash": "4df2ec29d6ca4e317abdc7ac699ed636027c9f2da88a384813fb017746c2cbf9",
+      "source_hash": "e19f9093edf7ff33bfed0b5743dd47c71f1fc3ef4630affbe8d23bebce89681e",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/ced-assoced.json.gz"

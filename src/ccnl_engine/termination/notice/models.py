@@ -19,6 +19,7 @@ from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.period.inputs import DismissalGround, TerminationCause
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.termination.notice.band.rules import applies, covers, fits
+from ccnl_engine.termination.notice.training.models import TrainingExtension
 from ccnl_engine.termination.notice.types import NoticeAbsence, NoticeStart
 from ccnl_engine.termination.notice.validators import grows, ladders
 
@@ -156,6 +157,9 @@ class NoticeRules(BaseModel):
             year (Assaeroporti art. G38: "computandosi come mese intero la
             frazione di mese pari o superiore ai 15 giorni"); ``None``
             counts the service to the day.
+        training_extensions: What a resignation notice gains after the
+            training the employer gave (CED art. 194), in order: for a
+            level, the most hours first, then by service.
         provenance: Source of the clause.
     """
 
@@ -173,6 +177,7 @@ class NoticeRules(BaseModel):
     tfr_base: bool | None = None
     seasonal_bands: tuple[NoticeBand, ...] = ()
     part_month_from_days: int | None = Field(default=None, ge=1, le=30)
+    training_extensions: tuple[TrainingExtension, ...] = ()
     provenance: RuleProvenance
 
     @model_validator(mode="after")

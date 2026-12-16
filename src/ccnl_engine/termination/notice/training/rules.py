@@ -1,0 +1,57 @@
+"""The resignation band lengthened by the training of the worker."""
+
+from __future__ import annotations
+
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from ccnl_engine.termination.notice.models import NoticeBand
+    from ccnl_engine.termination.notice.training.models import TrainingExtension
+
+__all__ = ["extended", "extension"]
+
+_MONTH_DAYS = Decimal(30)
+
+
+def extension(
+    extensions: tuple[TrainingExtension, ...],
+    level: str,
+    hours: Decimal,
+    months_of_service: int,
+) -> TrainingExtension | None:
+    """Return the extension of ``level`` for ``hours`` of training and a service.
+
+    Returns:
+        The first extension of the level whose hours ``hours`` exceed and
+        whose ceiling the service does not exceed; ``None`` without one.
+    """
+    return next(
+        (
+            e
+            for e in extensions
+            if level in e.levels
+            and hours > e.more_than_hours
+            and (e.up_to_months is None or months_of_service <= e.up_to_months)
+        ),
+        None,
+    )
+
+
+def extended(band: NoticeBand, added: TrainingExtension) -> NoticeBand:
+    """Return ``band`` with the months and days of ``added``.
+
+    Returns:
+        The band, its stated indemnity grown by the same months, a day a
+        thirtieth.
+    """
+    indemnity = band.indemnity_months
+    if indemnity is not None:
+        indemnity += added.months + Decimal(added.days) / _MONTH_DAYS
+    return band.model_copy(
+        update={
+            "months": band.months + added.months,
+            "days": band.days + added.days,
+            "indemnity_months": indemnity,
+        }
+    )
