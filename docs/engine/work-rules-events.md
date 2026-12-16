@@ -149,7 +149,7 @@ level, cause (`dismissal`, `resignation`) and the longest service in months
 each covers, with the months and days of notice and the indemnity owed in
 its place, in monthly pays. The notice runs from the day after the act is
 received (or, where the CCNL says so, from the next 1st or 16th of a month,
-`starts: first_or_sixteenth`, or the next 1st or 15th, `first_or_fifteenth`) and ends as art. 1187 c.c. reads art. 2963 c.c.: on the day of
+`starts: first_or_sixteenth`, or the next 1st or 15th, `first_or_fifteenth`; with `first_or_sixteenth_with_gap` it runs from the day after the act and the days up to the next 1st or 16th add to the band, and to the indemnity, as ANIEM art. 71 says) and ends as art. 1187 c.c. reads art. 2963 c.c.: on the day of
 the last month corresponding to the day of receipt (one month on an act of
 28 February ends on 28 March; of 31 January, on 28 February), then the
 days of the band. A start a renewal introduced applies from `starts_from`:

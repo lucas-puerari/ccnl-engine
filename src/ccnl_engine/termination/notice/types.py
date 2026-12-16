@@ -22,6 +22,12 @@ class NoticeStart(StrEnum):
         MONDAY: The first Monday after the act is received (Agenzie
             marittime art. 40: "per il personale con mansioni non
             impiegatizie dal lunedì").
+        FIRST_OR_SIXTEENTH_WITH_GAP: The day after the act is received; the
+            months and days of the band run from the first 1st or 16th of a
+            month after it, the days before it adding to the notice (ANIEM
+            art. 71: "considerandosi come maggior termine di preavviso i
+            giorni eventualmente intercorrenti tra la effettiva
+            comunicazione e la metà o la fine del mese").
     """
 
     DAY_AFTER = "day_after"
@@ -29,3 +35,4 @@ class NoticeStart(StrEnum):
     FIRST_OR_FIFTEENTH = "first_or_fifteenth"
     SAME_DAY = "same_day"
     MONDAY = "monday"
+    FIRST_OR_SIXTEENTH_WITH_GAP = "first_or_sixteenth_with_gap"
