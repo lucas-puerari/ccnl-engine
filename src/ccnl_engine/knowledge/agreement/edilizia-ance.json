@@ -125,7 +125,7 @@
       {
         "kind": "info",
         "capability": "base_salary",
-        "text": "PREMIO DI INGRESSO (verbale of 3 March 2022, Allegato 5): a one-off 100 EUR to the operai under 29 hired in the window of the verbale, a closed historical cohort: the caller states it with a BonusEvent in the month it is due (general criterion of 2026-12-06: rare or historical cases through the closest existing input)."
+        "text": "PREMIO DI INGRESSO NEL SETTORE (verbale of 3 March 2022, Allegato 5, p. 10; art. 39-bis of the testo coordinato 2025, p. 40): from 1 March 2022, 100 EUR una tantum to an operaio under 29 at his first entry into the sector, paid at the end of 12 months with the same firm, outside every pay institute and the TFR ('Il suddetto premio, pari a 100 euro, sarà erogato una tantum, al termine dei predetti 12 mesi'). It is in force with no closing date. The run does not know the first entry into the sector: the caller states the prize with a BonusEvent in the month the 12 months end (general criterion of 2026-12-06: rare cases through the closest existing input)."
       },
       {
         "kind": "info",
@@ -144,7 +144,7 @@
       {
         "kind": "info",
         "capability": "territorial_supplement",
-        "text": "PROVINCIAL MEAL, TRANSPORT AND TRASFERTA CONDITIONS (Art. 38 lett. j, PDF p. 60): the mensa and the trasporto of the table are paid in full with a non-blocking territorial_condition_unstated notice of their conditions (parameters.territorial_conditions). The employer states the share it owes as EmployerProfile.territorial_shares: mensa 0 with a company canteen, a ticket or the Bologna buono pasto in its place, trasporto 0 with free company transport or on a trasferta (Bari agreement 10 January 2024, p. 9: 'non è comunque dovuta nel caso in cui l’impresa ritenga di provvedere al trasporto degli operai con mezzi propri'), and the share of the month when a provincial agreement does not count every day in full (Bologna, Brescia, Ancona: no mensa for a day of less than 4 hours; Lecce: the mensa divisible by the hour; Varese: not the staff working 4 hours a day or less off the site), by the general criterion of 2026-12-06. The indennità sostitutiva di mensa is exempt from IRPEF and INPS up to 5.29 EUR a day at the site (TUIR art. 51 c. 2 lett. c, parameters.site_meal_codes): the run takes the paid mensa, up to 5.29 times PeriodFacts.site_presence_days (else presence_days), out of both bases, and notices a month without the days. A provincial trasferta allowance (the kilometric diaria of Alessandria, accordo 2026 p. 16: 0.19 EUR a km) is stated through TravelAllowanceEvent.daily_amount; the reimbursement of the worker's own car (0.40 EUR a km) is a reimbursement of expenses, not pay. A mensa or trasporto set by distance band or whose agreement gives no amount (Palermo, Brescia, Catania, Cagliari, Venezia, Udine) is an element the employer states (caller_stated, with a notice), and one of an expired agreement with no later amount (Torino from 2026, Reggio Emilia from June to December 2026) a missing gap the run names unpriced: never a guessed amount. The Bari mensa less 1/173 an hour of absence belongs to the agreement that ended on 31 December 2025, before the supported years."
+        "text": "PROVINCIAL MEAL, TRANSPORT AND TRASFERTA CONDITIONS (Art. 38 lett. j, PDF p. 60): the mensa and the trasporto of the table are paid in full with a non-blocking territorial_condition_unstated notice of their conditions (parameters.territorial_conditions). The employer states the share it owes as EmployerProfile.territorial_shares: mensa 0 with a company canteen, a ticket or the Bologna buono pasto in its place, trasporto 0 with free company transport or on a trasferta (Bari agreement 10 January 2024, p. 9: 'non è comunque dovuta nel caso in cui l’impresa ritenga di provvedere al trasporto degli operai con mezzi propri'), and the share of the month when a provincial agreement does not count every day in full (Bologna, Ancona: no mensa for a day of less than 4 hours; Brescia: in full from 4 hours, 1/8 of the daily amount for each hour below, 'altrimenti 1/8 per ogni ora lavorata', March 2026 schedule p. 1; Lecce: the mensa divisible by the hour; Varese: not the staff working 4 hours a day or less off the site), by the general criterion of 2026-12-06. The indennità sostitutiva di mensa is exempt from IRPEF and INPS up to 5.29 EUR a day at the site (TUIR art. 51 c. 2 lett. c, parameters.site_meal_codes): the run takes the paid mensa, up to 5.29 times PeriodFacts.site_presence_days (else presence_days), out of both bases, and notices a month without the days. A provincial trasferta allowance (the kilometric diaria of Alessandria, accordo 2026 p. 16: 0.19 EUR a km) is stated through TravelAllowanceEvent.daily_amount; the reimbursement of the worker's own car (0.40 EUR a km) is a reimbursement of expenses, not pay. A mensa or trasporto set by distance band or whose agreement gives no amount (Palermo, Brescia, Catania, Cagliari, Venezia, Udine) is an element the employer states (caller_stated, with a notice), and one of an expired agreement with no later amount (Torino from 2026, Reggio Emilia from June to December 2026) a missing gap the run names unpriced: never a guessed amount. The Bari mensa less 1/173 an hour of absence belongs to the agreement that ended on 31 December 2025, before the supported years."
       },
       {
         "kind": "simplification",
@@ -2572,7 +2572,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "701798912b3ed2d0349f78120bfaf36476aa2c98b575c554aae30c74d5674320",
+    "source_hash": "554039c7929be78e92e8009aadab288bff1d5486b3db7f7f43680402e05c8cb5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5387,6 +5387,39 @@
         ],
         "rechecks": [
           "2026-12-16-ai-edilizia-ance-annual-limits"
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-edilizia-ance-provincial-recheck",
+        "date": "2026-12-16",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The provincial tables of the edilizia-industria family (30 provinces) and the separately sourced national items (premio di ingresso, riduzione contributiva, APE, EVR company verification, hardship, meal and transport conditions), read again against the provincial agreements and Cassa Edile tables by a model of another family than the one that extracted them.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Verbale_di_Accordo_CCNL_Edilizia_industria_2022_firmato.pdf",
+            "sha256": "8842aac0e23bd7060d5d9f81f7ab79ceaee2c5591b879daf0f8acfbcac2438d5"
+          },
+          {
+            "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2026/07/2026-03.pdf",
+            "sha256": "f38a6155158a79bdd3bfc6f0acd4d8abbd2cde6f4f257627f50956e3b9e73722"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          }
+        ],
+        "findings": [
+          "Premio di ingresso: an open-ended entitlement from 1 March 2022 (first entry into the sector, 12 months with the same firm, paid at their end), kept in art. 39-bis of 2025; the note called it a closed cohort hired in a window.",
+          "Brescia mensa: 1/8 of the daily amount for each hour below 4, not zero; the Brescia table description was already right, the note was not.",
+          "Firenze: mensa and trasporto of the 2026 tables and the operai ITS from September 2026, encoded in the territorial table.",
+          "Udine and Parma EVR: paid as arrears in June or in instalments, already carried as not_applicable and missing gaps (note 8); no amount to change."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes[12]",
+          "coverage.notes[16]"
         ]
       }
     ],
