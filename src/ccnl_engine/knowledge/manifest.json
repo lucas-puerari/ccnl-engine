@@ -1513,7 +1513,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-confimi-pmi",
       "ruleset_version": "2025.1",
-      "source_hash": "26809add50a58aa16494c49b2648bc1b9cbf5c9b8034da9c4bd58043e20fdece",
+      "source_hash": "d5aefbdbb8ed21e97d5d6c49312c499e7a1727219205383d3d00b717987bd2a5",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/metalmeccanico-confimi-pmi.json.gz"

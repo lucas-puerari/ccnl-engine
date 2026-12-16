@@ -47,7 +47,13 @@ class NoticeAbsence(StrEnum):
             malattia interrompe il preavviso").
         INJURY: A work injury (Orafi: "L'infortunio sul lavoro sospende il
             decorso del preavviso nel caso di licenziamento").
+        FERIE: The ferie taken, of the closed runs and of the run.
+        UNPAID: An unpaid absence of the run (``AbsenceEvent``); those of
+            the closed runs are not kept.  With the ferie they make the
+            "giornate di mancata prestazione" of Confimi art. 68.
     """
 
     SICKNESS = "sickness"
     INJURY = "injury"
+    FERIE = "ferie"
+    UNPAID = "unpaid"
