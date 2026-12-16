@@ -444,3 +444,54 @@ def test_a_band_start_prevails_from_the_day_only() -> None:
     assert rules.start_of(band, date(2026, 6, 1)) is NoticeStart.MONDAY
     plain = rules.model_copy(update={"starts_from": None})
     assert plain.start_of(band, date(2020, 1, 1)) is NoticeStart.MONDAY
+
+
+_QS = frozenset({"qualifica_speciale"})
+
+
+@pytest.mark.parametrize(
+    ("level", "cause", "category", "roles", "service", "term"),
+    [
+        ("E2", _R, WorkerCategory.OPERAIO, frozenset(), 200, (0, 15)),
+        ("D2", _D, None, _QS, 70, (1, 15)),
+        ("D2", _R, None, _QS, 70, (0, 22)),
+        ("E1", _D, None, _QS, 130, (1, 15)),
+        ("A1", _D, WorkerCategory.QUADRO, frozenset(), 130, (4, 0)),
+        ("C1", _R, WorkerCategory.IMPIEGATO, frozenset(), 30, (0, 22)),
+        ("F", _R, WorkerCategory.IMPIEGATO, frozenset(), 130, (1, 0)),
+    ],
+)
+def test_the_chimica_notice(
+    level: str,
+    cause: TerminationCause,
+    category: WorkerCategory | None,
+    roles: frozenset[str],
+    service: int,
+    term: tuple[int, int],
+) -> None:
+    """Chimica art. 41: operai, qualifiche speciali, quadri and impiegati."""
+    work = load_ccnl("chimica-farmaceutica-federchimica").work_rules
+    assert work is not None
+    assert work.notice is not None
+    band = work.notice.band(level, cause, service, category, roles=roles)
+    assert band is not None
+    assert (band.months, band.days) == term
+    assert work.notice.starts is NoticeStart.FIRST_OR_SIXTEENTH
+    assert work.notice.band("F", _D, 10, roles=_QS) is None
+
+
+def test_the_lubrificanti_notice() -> None:
+    """Chimica chapter XVII: Lubrificanti e GPL, four service bands."""
+    work = load_ccnl("chimica-farmaceutica-federchimica").work_rules
+    assert work is not None
+    rules = work.subsector_rules["lubrificanti"].notice
+    assert rules is not None
+    top = rules.band("Q1", _D, 200, WorkerCategory.QUADRO)
+    assert top is not None
+    assert top.months == 8
+    half = rules.band("C", _R, 30, WorkerCategory.IMPIEGATO)
+    assert half is not None
+    assert (half.months, half.days) == (1, 15)
+    worker = rules.band("I", _D, 300, WorkerCategory.OPERAIO)
+    assert worker is not None
+    assert worker.months == 2

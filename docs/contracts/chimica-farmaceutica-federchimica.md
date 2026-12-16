@@ -33,9 +33,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, termination_notice |
+| **Limits of this contract** | base_salary |
 
-14 documented simplification(s) and 1 missing feature(s): see [Known simplifications](#known-simplifications).
+14 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-04-15 |
-| **Last review** | 2026-12-13 |
+| **Last review** | 2026-12-16 |
 | **Latest salary tranche** | 2028-06-01 |
 
 ## Review history
@@ -79,6 +79,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-13 | gpt-6-sol (ai) | Independent recheck, by a separate model, of the values the same-process reviews from 24 October 2026 checked. | corrected | R1 — MATCH: null termination formula/limitation; actual daily divisor unverified. R2 — MATCH: 50/34/46/33% ordinary premiums (also 4/50% bands). R3 — MISMATCH: Saturday 10% wrongly restricted to `turno_3x7` (EUR 10 lost per EUR 100 hourly base hour). R4 — MATCH: A/B TEM excludes separate EUR 190/100 EAR from art. 20 quota. R5 — MISMATCH: Abrasivi exempt from Easter 1/25, JSON pays it (at least EUR 68.5112 on July-2026 F TEM alone). R6 — MATCH numerical 5%/overtime tiers; UNVERIFIABLE complete 2012–2022 amendment survey. R7 — UNVERIFIABLE completeness: 30% art. 9(11) abolition and Easter numerator not proven; R5 mismatch persists. R8 — MISMATCH at exactly 12h last travel fraction (conditional on strict engine boundary); apprenticeship add-ons and injury interpretation UNVERIFIABLE. R9 — MATCH stale-note removal; Easter night/shift inclusion remains UNVERIFIABLE. R10 — UNVERIFIABLE four-PDF assertion (December HTTP 403); 162/162 direct dated row matches and 54/54 December indirect matches.<br>Corrected: the Saturday 10% of art. 9 point 10 is every worker's, not the 3x7 only; no Easter quota in the abrasivi (art. 12, specificità settoriali); the last fraction of 12 hours or more of a mission over 24 hours is a day of trasferta (art. 25). Kept: no daily divisor of the leave at termination (art. 20 limits 1/25 to the Sunday holiday). |
 | 2026-12-13 | claude-opus-5-5 (ai) | The quattordicesima of the Lubrificanti e GPL sector (Capitolo XIV, art. 21 of the CNEL 579 text). | corrected | Capitolo XIV art. 21 grants a quattordicesima at the end of June for the period 1 July to 30 June; the sub-sector lubrificanti now pays fourteen months, the limitation lubrificanti_fourteenth_month resolved. |
 | 2026-12-13 | claude-opus-5-5 (ai) | The hourly divisor of the Abrasivi (art. 20 punto 4 of the CNEL 579 text). | corrected | Art. 20 punto 4, specificità settoriali Ceramica e Abrasivi: the hourly pay divides the monthly pay by 173; the Abrasivi now use 173 in place of 175. |
+| 2026-12-16 | claude-opus-5-5 (ai) | The termination notice of art. 41 and of the Lubrificanti e GPL chapter XVII, from a proposal by gpt-6-sol on the coordinated signed text and the renewals of 2022 and 2025. | corrected | The tables match the text layer of the coordinated PDF (sha256 recorded), pp. 97-98 and 270-271; the 15 days of the operai apply to the resignation too, the halving only to the other groups.<br>The proposal gave the operai one band for both causes; split by cause, and the indemnity of the Lubrificanti noted as larger than the monthly pay. |
 
 ## Salary table
 
@@ -407,6 +408,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     LEAVE AT TERMINATION (Art. 14 of the testo definitivo of 10 May 2006): the ferie not taken are paid with 'un’indennità sostitutiva corrispondente alla retribuzione dovuta per le giornate di ferie non godute, da calcolare nella misura della retribuzione globale di fatto in atto al momento della liquidazione'. Art. 20 point 4 states a daily pay of 1/25 of the monthly pay, but its chiarimento a verbale limits it: 'Il coefficiente giornaliero (1/25) deve essere adottato esclusivamente per la corresponsione del trattamento economico per festività coincidente con la domenica e per i casi in cui il Contratto fa ad esso espresso riferimento', and Art. 14 makes no such reference; the renewals of 2010, 2019 and 2025 (OCR) do not change either article. The engine pays no residual (termination_residual_leave incomplete, termination_basis_not_sourced). The ferie taken in excess are repaid (not modelled); Art. 13 sets no deadline for the residual ROL and ex festività.
     
     TRAVEL (art. 25 of the 2006 text): 50% of the daily pay of art. 15 punto 1 (1/25) for each day of a trasferta of more than 12 hours, 35% after the first month and 20% after the second, 20% for a frequent trasferta; without an overnight stay the monthly pay counts net of 232.41 EUR; no TFR; costs refunded apart. The Operatori di Vendita state their diaria.
+    
+    TERMINATION NOTICE (art. 41 of the coordinated text of 19 July 2018, unchanged by the renewals of 2022 and 2025): operai 15 days; qualifiche speciali (role qualifica_speciale) of category D (C in the Abrasivi) 1, 1.5, 2 months and of category E 1, 1, 1.5; quadri and impiegati A-B 2, 3, 4 months, C-D 1.5, 2, 3, E-F 1, 1.5, 2, up to 5, 10, over 10 years; resignation at half (22.5 days rounded down to 22); from the next 16th or 1st; indemnity in the TFR base. Lubrificanti e GPL: their own chapter XVII table (subsector lubrificanti), 4 service bands up to over 15 years, operai 3 or 2 months.
     
 
 ## Raw data
