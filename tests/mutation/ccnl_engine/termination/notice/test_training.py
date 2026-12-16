@@ -33,7 +33,7 @@ from ccnl_engine.inputs import (
 )
 from ccnl_engine.termination.notice.models import NoticeBand
 from ccnl_engine.termination.notice.service.rules import service_band
-from ccnl_engine.termination.notice.services import NoticeTerms
+from ccnl_engine.termination.notice.services import NoticeTerms, _period_terms
 from ccnl_engine.termination.notice.training.models import TrainingExtension
 from ccnl_engine.termination.notice.training.rules import extended
 
@@ -151,3 +151,11 @@ def test_negative_hours_are_refused() -> None:
             just_cause=False,
             training_hours=Decimal(-1),
         )
+
+
+def test_without_a_period_the_terms_state_nothing() -> None:
+    """No employment period: no end, cause, ground or training."""
+    terms = _period_terms(None)
+
+    assert set(terms.values()) == {None}
+    assert "training_hours" in terms
