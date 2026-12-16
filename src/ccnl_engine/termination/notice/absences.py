@@ -5,8 +5,8 @@ decorso di comprovata malattia od infortunio, e la malattia e l'infortunio
 inoltre interrompono il periodo di preavviso."  A CCNL that says so counts
 the days of notice outside the documented absences: an absence on the first
 day delays it, one within it moves its end by as many days.  The absences
-are the sickness episodes of the state and of the run, and the work
-injuries of the run.
+are the sickness episodes and the work injuries of the state and of the
+run.
 """
 
 from __future__ import annotations
@@ -15,8 +15,8 @@ from dataclasses import replace
 from datetime import timedelta
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.inputs import WorkInjuryEvent
 from ccnl_engine.sickness.models import SicknessEpisode
+from ccnl_engine.termination.notice.deferral.rules import notice_spans
 from ccnl_engine.termination.notice.rules import NoticePeriod
 
 if TYPE_CHECKING:
@@ -45,13 +45,9 @@ def notice_absences(
     episodes.update(
         (e.episode_id, e) for e in ctx.request.events if isinstance(e, SicknessEpisode)
     )
-    injuries = tuple(
-        (e.injury_on, e.ended_on)
-        for e in ctx.request.events
-        if isinstance(e, WorkInjuryEvent)
-    )
+    _, injuries = notice_spans(ctx)
     sick = tuple((e.started_on, e.ended_on) for e in episodes.values())
-    return tuple(sorted(sick + injuries))
+    return tuple(sorted({*sick, *injuries}))
 
 
 def suspended(

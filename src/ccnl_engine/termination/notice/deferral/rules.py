@@ -9,7 +9,7 @@ the last day of the absence, and runs on from there.
 
 from __future__ import annotations
 
-from datetime import timedelta
+from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.inputs import WorkInjuryEvent
@@ -19,16 +19,19 @@ from ccnl_engine.sickness.models import SicknessEpisode
 
 if TYPE_CHECKING:
     from collections.abc import Callable
-    from datetime import date
 
+    from ccnl_engine.balance.competence.validators import Span
     from ccnl_engine.calendar.holiday.models import NationalHolidays
     from ccnl_engine.period.context.services import RunContext
     from ccnl_engine.termination.notice.models import NoticeRules
     from ccnl_engine.termination.notice.rules import NoticePeriod
 
-__all__ = ["deferral_absences", "deferred", "ferie_span"]
+__all__ = ["deferral_absences", "deferred", "ferie_span", "notice_spans"]
 
 _DAY = timedelta(days=1)
+#: How long the state keeps the absences of the closed runs: a notice runs
+#: for months, not years.
+_KEPT = timedelta(days=366)
 
 
 def ferie_span(
@@ -53,33 +56,58 @@ def ferie_span(
     return event.event_date, day
 
 
+def notice_spans(ctx: RunContext) -> tuple[tuple[Span, ...], tuple[Span, ...]]:
+    """Return the ferie and work injury spans known after the run.
+
+    Those of the closed runs (the opening state) and those of the run, kept
+    for a year before its month: a notice received or running in an earlier
+    month still sees them, and the ferie are not taken again.
+
+    Returns:
+        The ferie spans and the injury spans, each distinct and in day order.
+    """
+    accrual = ctx.opening.accrual
+    events = ctx.request.events
+    holidays = ctx.repo.load_national_holidays()
+    week = ctx.request.full_time_week_days
+    ferie = {
+        *accrual.ferie_spans,
+        *(
+            ferie_span(e, week, holidays)
+            for e in events
+            if isinstance(e, LeaveTakenEvent) and e.bucket is LeaveBucket.FERIE
+        ),
+    }
+    injuries = {
+        *accrual.injury_spans,
+        *((e.injury_on, e.ended_on) for e in events if isinstance(e, WorkInjuryEvent)),
+    }
+    period = ctx.request.period_id
+    kept = date(period.year, period.month, 1) - _KEPT
+    return (
+        tuple(sorted(s for s in ferie if s[1] >= kept)),
+        tuple(sorted(s for s in injuries if s[1] >= kept)),
+    )
+
+
 def deferral_absences(
     ctx: RunContext, rules: NoticeRules | None
 ) -> tuple[tuple[date, date], ...]:
     """Return the absences a dismissal notice of the run may not start in.
 
     Returns:
-        The sickness episodes of the state and of the run, the work injuries
-        and the ferie of the run, for a CCNL that defers the start; none
-        otherwise.
+        The sickness episodes, the work injuries and the ferie of the state
+        and of the run, for a CCNL that defers the start; none otherwise.
     """
     if rules is None or not rules.start_deferred_on_dismissal:
         return ()
     episodes = {e.episode_id: e for e in ctx.opening.accrual.sickness_episodes}
-    events = ctx.request.events
-    episodes.update((e.episode_id, e) for e in events if isinstance(e, SicknessEpisode))
-    holidays = ctx.repo.load_national_holidays()
-    week = ctx.request.full_time_week_days
+    episodes.update(
+        (e.episode_id, e) for e in ctx.request.events if isinstance(e, SicknessEpisode)
+    )
+    ferie, injuries = notice_spans(ctx)
     spans = [(e.started_on, e.ended_on) for e in episodes.values()]
-    spans += [
-        (e.injury_on, e.ended_on) for e in events if isinstance(e, WorkInjuryEvent)
-    ]
-    spans += [
-        ferie_span(e, week, holidays)
-        for e in events
-        if isinstance(e, LeaveTakenEvent) and e.bucket is LeaveBucket.FERIE
-    ]
-    return tuple(sorted(spans))
+    return tuple(sorted({*spans, *injuries, *ferie}))
 
 
 def deferred(
