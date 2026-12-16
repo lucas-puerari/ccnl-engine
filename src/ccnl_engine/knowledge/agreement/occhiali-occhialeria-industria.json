@@ -75,8 +75,8 @@
         "text": "COMPORTO OF SEVERAL ILLNESSES (Art. 52, rinnovo 28 aprile 2023, PDF p. 16 (scanned), https://www.filctemcgil.it/images/download/CONTRATTI/occhiali/230428_OCCHIALI_RINNOVO%20CCNL%202023%202025.pdf, sha256 dc5d33a21e61b0801df70a2d22363a842fcf5dc7264634daf1ae5cce1e67749c): 'L'obbligo di conservazione del posto per l'azienda cesserà comunque ove nell'arco di 30 mesi si superino i predetti limiti di 13 e 18 mesi, anche con più malattie, con esclusione, per entrambi i limiti, dei periodi di ricovero ospedaliero e di ricovero in day hospital'. Modelled as sickness_rules.comporto_windows: 395 days (13 months x 365/12), 548 for a serious illness, within 30 months, hospital stays left out; the 2-month extension for oncological therapies is not modelled."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: cited Art. 82 is manual workers only; separate intermediate, clerical and quadro articles and 2026 renewal not reconciled.",
+        "kind": "info",
+        "text": "TERMINATION NOTICE (arts. 82, 89, 99 of the 2023 text, unchanged in 2026): operai 12 or 18 calendar days (4S, 4) from any day; intermedi (role intermedio) 5: 1, 1.5, 2 months, 4S and 4: 0.5, 1, 1.5, resignation at half; impiegati Quadro and 6 2, 3, 4 months, 5S and 5 1.5, 2, 2.5, the others 1, 1.5, 2, the same for resignation; up to 5, 10, over 10 years; intermedi and impiegati from the next 16th or 1st.",
         "capability": "termination_notice"
       }
     ]
@@ -288,6 +288,31 @@
           "work_rules.time_supplements",
           "work_rules.travel_allowance",
           "work_rules.sunday_holidays"
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-occhiali-notice",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The termination notice of arts. 82, 89 and 99, from a proposal by gpt-6-sol on the 2023 definitive text and the 2026 renewal.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/176781",
+            "sha256": "f32ae476b175e22d8b918c7f3e07f5472d91852505dc29e3ab022547f3b139c1"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/occhiali/260130_OCCHIALI_RINNOVO%20CCNL%202026_2028.pdf",
+            "sha256": "d89575d27ada28b26a5397b086ce9ca472aca6dfc66f28f70f2654e0fb82d79c"
+          }
+        ],
+        "findings": [
+          "The three tables and the starts match the page images of PDF pp. 94, 98-99 and 103; the 2026 renewal only refers to them for fixed-term contracts."
         ]
       }
     ]
@@ -3440,7 +3465,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/occhiali/260130_OCCHIALI_RINNOVO%20CCNL%202026_2028.pdf",
     "verification_status": "verified",
-    "source_hash": "71044e44584d218cb0550229a3840bb820dc1b4942245e4b2676310eec22a096",
+    "source_hash": "d26ef38b3adbea9e8c668788a9d98465049869c76de062f2e6c892d74caad11c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4234,6 +4259,398 @@
           "verification_status": "verified",
           "review_id": "2026-11-28-ai-occhiali"
         }
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "3S"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 12,
+          "categories": [
+            "operaio"
+          ],
+          "starts": "day_after"
+        },
+        {
+          "levels": [
+            "4",
+            "4S"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 18,
+          "categories": [
+            "operaio"
+          ],
+          "starts": "day_after"
+        },
+        {
+          "levels": [
+            "5"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "5"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "5"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "5"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 15,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "5"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "days": 22,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "5"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "4",
+            "4S"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "days": 15,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "4",
+            "4S"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "4",
+            "4S"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 1,
+          "days": 15,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "4",
+            "4S"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 7,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "4",
+            "4S"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "days": 15,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "4",
+            "4S"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "days": 22,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "Q"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 2
+        },
+        {
+          "levels": [
+            "Q"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 3
+        },
+        {
+          "levels": [
+            "Q"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 4
+        },
+        {
+          "levels": [
+            "6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 2
+        },
+        {
+          "levels": [
+            "6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 3
+        },
+        {
+          "levels": [
+            "6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 4
+        },
+        {
+          "levels": [
+            "5S",
+            "5"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 15,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "5S",
+            "5"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 2,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "5S",
+            "5"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "days": 15,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "3S",
+            "4",
+            "4S"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "3S",
+            "4",
+            "4S"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "3S",
+            "4",
+            "4S"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "categories": [
+            "impiegato"
+          ]
+        }
+      ],
+      "starts": "first_or_sixteenth",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-176781-occhiali-2023",
+            "title": "CCNL Occhiali e Occhialeria, testo definitivo 4 dicembre 2023 (CNEL 176781)",
+            "kind": "cnel",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/176781",
+            "sha256": "f32ae476b175e22d8b918c7f3e07f5472d91852505dc29e3ab022547f3b139c1",
+            "published_on": "2023-12-04"
+          },
+          "page": "94-95, 98-99, 103-104",
+          "section": "Art. 82 (operai), art. 89 (intermedi), art. 99 (impiegati e quadri)",
+          "quote": "Il licenziamento dell'operaio non in prova [...] e le dimissioni dell'operaio stesso, possono aver luogo in qualunque giorno della settimana con un preavviso di 12 giorni di calendario [...] 18 giorni di calendario per l'Area Qualificata - Consolidato e Centrato (4°S, 4° livello)"
+        },
+        "transformation": "Read on the page images of the scanned 2023 text. Art. 82: operai 12 calendar days (levels 1, 2, 3, 3S) or 18 (4S, 4), both causes, from any day (day_after), no service tiers. Art. 89 (role intermedio): dismissal for 5 1, 1 and a half, 2 months, for 4S and 4 half a month, 1, 1 and a half, up to 5 completed years (60 months), up to 10 (120), over; resignation 'ridotti del 50%': 15, 22, 30 days and 7, 15, 22 days, a half day rounded down (general criterion of 2026-12-06). Art. 99, both causes: Quadro and 6 2, 3, 4 months; 5S and 5 1 and a half, 2, 2 and a half; the other levels 1, 1 and a half, 2. Intermedi and impiegati from the middle or end of the month (next 16th or 1st). The tables are in force from 1 July 2017; the renewal of 30 January 2026 refers to arts. 82, 89 and 99 for the fixed-term contracts and does not replace them.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-16T09:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T19:45:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-occhiali-notice",
+          "effective_from": "2017-07-01"
+        },
+        "note": "Not modelled: no overlap with ferie (arts. 82 and 89); the early resignation of a fixed-term contract of the 2026 art. 23. The CCNL does not say whether the indemnity is in the TFR base."
       }
     }
   }
