@@ -31,9 +31,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | termination_notice |
+| **Limits of this contract** | — |
 
-2 documented simplification(s) and 1 missing feature(s): see [Known simplifications](#known-simplifications).
+2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-05-21 |
-| **Last review** | 2026-12-10 |
+| **Last review** | 2026-12-16 |
 | **Latest salary tranche** | 2026-01-01 |
 
 ## Review history
@@ -70,6 +70,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | Readings the signed texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_inps_rates_unsourced. | corrected | The apprentice rates are sourced: employer 10% (L. 296/2006 art. 1 c. 773; INPS circ. 108/2018 p. 11), NASpI 1.31% 'dovuto per gli apprendisti, artigiani e non artigiani' (circ. 140/2012 p. 6) plus 0.30% (art. 25 L. 845/1978), CISOA 1.50% (circ. 1/2023 p. 3), the general apprentice regime applying to the agricultural contribution too (circ. 116/2013 p. 2). The disoccupazione agricola of 2.75% is not due: the apprentices are insured by the NASpI since 2013 (maintainer decision of 2026-12-05). The cooperatives of L. 240/1984 follow another regime (circ. 43/2026 p. 3) not used by this CCNL. |
 | 2026-12-10 | claude-opus-5-5 (ai) | The INPS sector of the employers of the CCNL and the CISOA of its operai and apprentices, against the INPS classification manual of May 2021, circ. 1/2023, circ. 104/2023 and allegato 1 to circ. 43/2026. | corrected | Deviation recorded, not modelled: circ. 104/2023 classifies the consorzi di bonifica CSC 20201 (enti pubblici economici) with FIS and CIGS 0.90% and no CISOA (pp. 3, 6-8); no sector file holds that set, so tax_sector agricoltura stays with the CISOA 1.50% in the operaio and apprentice rates. Gap above 15 employees: employer 3.98 points, worker 0.92, computed in the INPS CLASSIFICATION note.<br>Corrected: the apprentice note says what the engine charges and what the circular requires instead of the self-contradictory text. |
 | 2026-12-10 | gpt-6-sol (ai) | FPLD INPS classification, contribution tiers and sickness coverage against INPS circular 104/2023, pp. 5-8 | corrected | Switched FPLD employees from agricultural to economic-public-entity contributions; CUAF charged unless exemption is demonstrable; CPDEL and CA 1D remain out of scope. |
+| 2026-12-16 | claude-opus-5-5 (ai) | The notice of art. 115, its halving on resignation (art. 109) and the norma transitoria, against the coordinated CCNL 2023-2026. | confirmed | Art. 115 (PDF pp. 106-107): the three ladders by area and function; norma transitoria of two further months for 10 to 20 years of service on 31 July 1994.<br>Art. 109 (PDF p. 104): 'rispettando i termini di preavviso di cui al successivo art. 115, ridotti a metà'. |
 
 ## Salary table
 
@@ -301,6 +302,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     SICKNESS (Art. 98, CCNL 2023-2026, PDF pp. 93-94): 'l'intera retribuzione per i primi dieci mesi di assenza e la metà di essa per i successivi cinque mesi'; 'Qualora entro tre mesi dalla fine di un periodo di malattia se ne verifichi un'altra, l'assenza relativa a quest'ultima malattia viene considerata come prosieguo della prima a tutti gli effetti.' Modelled as sickness_rules.cumulation over the chain; the 12 further unpaid months on request and the 70 days of the apprenticeship form are not modelled. Source: https://www.faicisl.it/attachments/article/2356/FAI%20CISL%20-%20CCNL%20BONIFICA%202023%20-%202026.pdf, sha256 8f09770620642bc2d3179029ddacf84f7f5530831c5d5d5d6f854f2fb955c83a.
     
     HOLIDAY WORK OUTSIDE SHIFTS: art. 80 refers the work on the statutory holidays to L. 90/1954 and sets no premium of its own; the shift premiums of art. 83 (role turnista) and the overtime on holidays are modelled.
+    
+    TERMINATION NOTICE: art. 115 by area, function and service, halved on resignation; the norma transitoria by the hire cohort of 31 July 1974 to 30 July 1984. The cohort assumes a continuous service from the hire: a worker with credited or interrupted service has the transitional months only if the hire date falls in the cohort. The extension is for a dismissal under art. 107 l); one under art. 107 e) (dispensa nell'interesse del servizio) takes it too in the model, a reading in favour of the worker.
     
     APPRENTICE INPS RATES: the enti pubblici economici sector uses FPLD apprenticeship IVS (10% employer, 5.84% worker, reduced employer IVS in the first two years for employers up to nine), NASpI 1.31% plus 0.30%, FIS at every size and CIGS over fifteen employees. INPS circular 104/2023 p. 6 explicitly includes apprentices of every type in FIS; there is no agricultural CISOA.
     
