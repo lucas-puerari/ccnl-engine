@@ -101,9 +101,10 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
     "Employment.weekly_hours": requires_fact(
         "base_salary",
         "employment.weekly_hours",
-        _PENDING,
+        _REPORTED,
         "full time, without a blocker; a domestic CCNL raises "
-        "MissingRequiredFactError without it",
+        "MissingRequiredFactError without it, and a notice set by the "
+        "weekly hours has a missing_fact weekly_hours blocker",
     ),
     "Employment.full_time_weekly_hours": requires_fact(
         "base_salary",
