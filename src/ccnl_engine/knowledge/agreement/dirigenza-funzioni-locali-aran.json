@@ -427,7 +427,7 @@
       },
       {
         "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: the managerial notice grows by 15 days for each additional year of service; the formula cannot be represented without ungrounded band boundaries. The cited older text also has a later renewal.",
+        "text": "TERMINATION NOTICE (art. 16 of the CCNL of 23 February 2026): RAL and PTA dirigenti 8 months up to two years, 15 days more each further year (half a year or more counts as a year) up to 12 months; RAL resignation a quarter, the fraction of a day dropped (maintainer decision of 2026-12-13, worker-favourable reading); PTA resignation 3 months; secretaries 2/3/4 months up to 5 years/10 years/beyond, half on resignation. Employment.roles ral, pta or segretario selects the ladder of a DIRIGENTE; unstated, the run asks it. Not modelled: the indemnity base of art. 16 c. 8 (art. 31 c. 9 CCNL 10.04.1996 for RAL, Allegato 3 CCNL 3.11.2005 for PTA, art. 54 c. 9 CCNL 16.05.2001 for secretaries), which the run takes as the monthly pay.",
         "capability": "termination_notice"
       }
     ]
@@ -439,7 +439,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.truenumbers.it/ccnl-dirigenti-enti-locali-aumenti-arretrati/",
     "verification_status": "unverified",
-    "source_hash": "bfaf759e0a3c5b8befd80bd1d24fe1fec73c0ce0fb18d660c9945181403578dd",
+    "source_hash": "b3ffc70d10dbd63195951b2a8788b9f92ca9e9c0bbd45b137d80addc396d885c",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -709,6 +709,711 @@
           "transformation": "Since 1 January 2006 the public employees of the comparto have no daily travel allowance for the missions in Italy: the law suppressed it and the analogous clauses of the CCNLs. What is left is the refund of the documented expenses of the mission, a fact of the employer, which the caller states (maintainer decision of 2026-11-15)."
         }
       }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "roles": [
+            "ral"
+          ],
+          "up_to_months": 29,
+          "completed_months": true,
+          "months": 8
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "roles": [
+            "ral"
+          ],
+          "up_to_months": 41,
+          "completed_months": true,
+          "months": 8,
+          "days": 15
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "roles": [
+            "ral"
+          ],
+          "up_to_months": 53,
+          "completed_months": true,
+          "months": 9
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "roles": [
+            "ral"
+          ],
+          "up_to_months": 65,
+          "completed_months": true,
+          "months": 9,
+          "days": 15
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "roles": [
+            "ral"
+          ],
+          "up_to_months": 77,
+          "completed_months": true,
+          "months": 10
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "roles": [
+            "ral"
+          ],
+          "up_to_months": 89,
+          "completed_months": true,
+          "months": 10,
+          "days": 15
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "roles": [
+            "ral"
+          ],
+          "up_to_months": 101,
+          "completed_months": true,
+          "months": 11
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "roles": [
+            "ral"
+          ],
+          "up_to_months": 113,
+          "completed_months": true,
+          "months": 11,
+          "days": 15
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "roles": [
+            "ral"
+          ],
+          "months": 12
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "roles": [
+            "ral"
+          ],
+          "up_to_months": 29,
+          "completed_months": true,
+          "months": 2
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "roles": [
+            "ral"
+          ],
+          "up_to_months": 41,
+          "completed_months": true,
+          "months": 2,
+          "days": 3
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "roles": [
+            "ral"
+          ],
+          "up_to_months": 53,
+          "completed_months": true,
+          "months": 2,
+          "days": 7
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "roles": [
+            "ral"
+          ],
+          "up_to_months": 65,
+          "completed_months": true,
+          "months": 2,
+          "days": 11
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "roles": [
+            "ral"
+          ],
+          "up_to_months": 77,
+          "completed_months": true,
+          "months": 2,
+          "days": 15
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "roles": [
+            "ral"
+          ],
+          "up_to_months": 89,
+          "completed_months": true,
+          "months": 2,
+          "days": 18
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "roles": [
+            "ral"
+          ],
+          "up_to_months": 101,
+          "completed_months": true,
+          "months": 2,
+          "days": 22
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "roles": [
+            "ral"
+          ],
+          "up_to_months": 113,
+          "completed_months": true,
+          "months": 2,
+          "days": 26
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "roles": [
+            "ral"
+          ],
+          "months": 3
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "roles": [
+            "pta"
+          ],
+          "up_to_months": 29,
+          "completed_months": true,
+          "months": 8
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "roles": [
+            "pta"
+          ],
+          "up_to_months": 41,
+          "completed_months": true,
+          "months": 8,
+          "days": 15
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "roles": [
+            "pta"
+          ],
+          "up_to_months": 53,
+          "completed_months": true,
+          "months": 9
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "roles": [
+            "pta"
+          ],
+          "up_to_months": 65,
+          "completed_months": true,
+          "months": 9,
+          "days": 15
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "roles": [
+            "pta"
+          ],
+          "up_to_months": 77,
+          "completed_months": true,
+          "months": 10
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "roles": [
+            "pta"
+          ],
+          "up_to_months": 89,
+          "completed_months": true,
+          "months": 10,
+          "days": 15
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "roles": [
+            "pta"
+          ],
+          "up_to_months": 101,
+          "completed_months": true,
+          "months": 11
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "roles": [
+            "pta"
+          ],
+          "up_to_months": 113,
+          "completed_months": true,
+          "months": 11,
+          "days": 15
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "roles": [
+            "pta"
+          ],
+          "months": 12
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "roles": [
+            "pta"
+          ],
+          "up_to_months": 29,
+          "completed_months": true,
+          "months": 3
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "roles": [
+            "pta"
+          ],
+          "up_to_months": 41,
+          "completed_months": true,
+          "months": 3
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "roles": [
+            "pta"
+          ],
+          "up_to_months": 53,
+          "completed_months": true,
+          "months": 3
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "roles": [
+            "pta"
+          ],
+          "up_to_months": 65,
+          "completed_months": true,
+          "months": 3
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "roles": [
+            "pta"
+          ],
+          "up_to_months": 77,
+          "completed_months": true,
+          "months": 3
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "roles": [
+            "pta"
+          ],
+          "up_to_months": 89,
+          "completed_months": true,
+          "months": 3
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "roles": [
+            "pta"
+          ],
+          "up_to_months": 101,
+          "completed_months": true,
+          "months": 3
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "roles": [
+            "pta"
+          ],
+          "up_to_months": 113,
+          "completed_months": true,
+          "months": 3
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "roles": [
+            "pta"
+          ],
+          "months": 3
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "roles": [
+            "segretario"
+          ],
+          "up_to_months": 60,
+          "months": 2
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "roles": [
+            "segretario"
+          ],
+          "up_to_months": 120,
+          "months": 3
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "roles": [
+            "segretario"
+          ],
+          "months": 4
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "roles": [
+            "segretario"
+          ],
+          "up_to_months": 60,
+          "months": 1
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "roles": [
+            "segretario"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "DIRIGENTE"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "roles": [
+            "segretario"
+          ],
+          "months": 2
+        },
+        {
+          "levels": [
+            "SEGRETARIO_C"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 2
+        },
+        {
+          "levels": [
+            "SEGRETARIO_C"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 3
+        },
+        {
+          "levels": [
+            "SEGRETARIO_C"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 4
+        },
+        {
+          "levels": [
+            "SEGRETARIO_C"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1
+        },
+        {
+          "levels": [
+            "SEGRETARIO_C"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "SEGRETARIO_C"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 2
+        }
+      ],
+      "starts": "day_after",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "aran-ccnl-area-funzioni-locali-2022-2024",
+            "title": "CCNL dell’Area Funzioni Locali, triennio 2022–2024, sottoscritto il 23 febbraio 2026",
+            "kind": "associazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026_02_23_AREA-FL-2022-2024.pdf",
+            "sha256": "2f2980b58b803cb535dc8f86c895a491049c7cc835021100e07341dabfa407bd",
+            "published_on": "2026-02-23"
+          },
+          "page": "26-28",
+          "section": "Art. 16, commi 1–10 — Termini del Preavviso",
+          "quote": "Dirigenti Ral: a) otto mesi per dirigenti con anzianità di servizio fino a due anni; b) ulteriori 15 giorni per ogni successivo anno di anzianità fino a un massimo di altri 4 mesi di preavviso."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-16T18:00:00Z",
+          "effective_from": "2026-02-23",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T18:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-funzioni-locali-notice"
+        },
+        "transformation": "Art. 16 c. 1 of the CCNL of 23 February 2026, which replaces the earlier notice articles (c. 10). RAL and PTA dirigenti (roles ral, pta): 8 months up to two years of service, 15 more days for each further year, a fraction of a year of six months or more counting as a year, up to 4 more months: 8 months up to 29 completed months, then 15 days more at 30, 42, ..., 114 months, 12 months beyond. RAL resignation: a quarter of those terms, the fraction of a day dropped (the shorter obligation of the worker, maintainer decision of 2026-12-13 on the halves, general criterion: worker-favourable reading): 2 months, then 2 months 3, 7, 11, 15, 18, 22, 26 days, 3 months. PTA resignation: 3 months. Secretaries (role segretario, and level SEGRETARIO_C): 2, 3, 4 months up to 5 years, up to 10 years, beyond; resignation half. From the day after the communication (c. 2)."
+      }
     }
+  },
+  "verification": {
+    "reviews": [
+      {
+        "id": "2026-12-16-ai-funzioni-locali-notice",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 16 of the CCNL Area Funzioni Locali of 23 February 2026: notice of RAL and PTA dirigenti and of secretaries.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026_02_23_AREA-FL-2022-2024.pdf",
+            "sha256": "2f2980b58b803cb535dc8f86c895a491049c7cc835021100e07341dabfa407bd"
+          }
+        ],
+        "findings": [
+          "The notice was not modelled: the yearly 15-day increment is a finite ladder of nine bands (semester rounding, 4-month cap).",
+          "The RAL resignation quarter drops the fraction of a day, as the halves of the other CCNL do; the last band is 3 months, not 2 months 30 days."
+        ]
+      }
+    ]
   }
 }
