@@ -3,7 +3,7 @@
 
 # CCNL Coverage
 
-**8 production, 15 reviewed, 113 exploratory.**
+**9 production, 14 reviewed, 113 exploratory.**
 Only a `production` contract is paid in `operational` mode; the others
 are for simulation (see
 [Readiness](../trust/reading-a-result.md#simulation-and-operational-modes)).
@@ -133,7 +133,7 @@ on unverified sources, or be well sourced and not cleared for production.
 | 11 | S225 | [CCNL Area Sanità 2022-2024 — ARAN (Dirigenti Medici e Veterinari SSN)](dirigenza-sanitaria-medico-veterinaria-aran.md) | Pubblica Amministrazione | ~100k | 2026 | ✅ | — | 37 / 8 / 0 / 0 | 🧪 | ⚙️ |
 | 12 | S225 | [CCNL Area Sanità 2022-2024 — ARAN (Dirigenti Sanitari: psicologi, farmacisti, biologi, fisici, chimici)](dirigenza-sanitaria-area-sanita-aran.md) | Pubblica Amministrazione | ~37k | 2026 | ✅ | — | 3 / 11 / 0 / 0 | 🧪 | ⚙️ |
 | 13 | V751 | [CCNL Area Tessile-Moda e Chimica-Ceramica — Artigianato](tessile-moda-artigianato-confartigianato.md) | tessile moda chimica ceramica artigianato | ~120k | 2024 | ✅ | termination_notice | 89 / 8 / 0 / 0 | 🧪 | ⚙️ |
-| 14 | A051 | [CCNL Attivita Agromeccaniche (Contoterzismo) CAI Agromec-FAI-FLAI-UILA](contoterzismo-caiagromec.md) | Agricoltura | ~4k | 2024 | ✅ | termination_notice | 31 / 24 / 0 / 0 | 🧪 | ⚙️ |
+| 14 | A051 | [CCNL Attivita Agromeccaniche (Contoterzismo) CAI Agromec-FAI-FLAI-UILA](contoterzismo-caiagromec.md) | Agricoltura | ~4k | 2024 | ✅ | — | 31 / 24 / 0 / 0 | 🧪 | ⚙️ |
 | 15 | B282 | [CCNL Attivita Minerarie (ASSORISORSE)](attivita-minerarie-assorisorse.md) | Industria estrattiva - Miniere, cave, saline, metallurgia estrattiva | ~3000 | 2022 | ✅ | — | 54 / 2 / 0 / 0 | 🧪 | ⚙️ |
 | 16 | I320 | [CCNL Attività Ferroviarie — AGENS](trasporto-ferroviario-agens.md) | trasporto | ~75k | 2025 | ✅ | — | 55 / 29 / 0 / 0 | 🧪 | ⚙️ |
 | 17 | I022 | [CCNL Autoferrotranvieri e Internavigatori (Mobilita/TPL)](autoferrotranvieri-internavigatori.md) | trasporti | ~120k | 2024 | ✅ | termination_notice | 115 / 138 / 0 / 0 | 🧪 | ⚙️ |
@@ -197,7 +197,7 @@ on unverified sources, or be well sourced and not cleared for production.
 | 75 | H501 | [CCNL Lavoro Domestico — DOMINA/FIDALDO/ASSINDATCOLF (conviventi a orario ridotto, art. 14 c. 2)](lavoro-domestico-convivente-orario-ridotto.md) | lavoro domestico | — | — | ⚠️ | base_salary | 19 / 5 / 0 / 0 | 🔍 | 🤖 |
 | 76 | H501 | [CCNL Lavoro Domestico — DOMINA/FIDALDO/ASSINDATCOLF (conviventi)](lavoro-domestico-convivente.md) | lavoro domestico | ~900k | — | ⚠️ | base_salary | 31 / 7 / 0 / 0 | 🔍 | 🤖 |
 | 77 | H501 | [CCNL Lavoro Domestico — DOMINA/FIDALDO/ASSINDATCOLF (non conviventi)](lavoro-domestico-non-convivente.md) | lavoro domestico | ~900k | 2025 | ⚠️ | base_salary | 26 / 0 / 0 / 0 | 🔍 | 🤖 |
-| 78 | I100 | [CCNL Logistica, Trasporto Merci e Spedizione (Confetra)](logistica-trasporto-confetra.md) | logistica | ~430k | 2024 | ✅ | — | 81 / 3 / 0 / 0 | 🔍 | 🤖 |
+| 78 | I100 | [CCNL Logistica, Trasporto Merci e Spedizione (Confetra)](logistica-trasporto-confetra.md) | logistica | ~430k | 2024 | ✅ | — | 81 / 3 / 0 / 0 | 🏁 | 🤖 |
 | 79 | I100 | [CCNL Logistica, Trasporto Merci e Spedizione (Confetra) - Personale viaggiante](logistica-trasporto-confetra-viaggiante.md) | logistica | ~430k | 2024 | ✅ | — | 62 / 30 / 0 / 0 | 🔍 | 🤖 |
 | 80 | I391 | [CCNL Marittimi — Industria Armatoriale (CONFITARMA)](marittimi-industria-armatoriale.md) | navigazione marittima — personale di terra | ~15k | — | ⚠️ | una_tantum | 34 / 16 / 0 / 0 | 🧪 | ⚙️ |
 | 81 | F020 | [CCNL Materiali da Costruzione PMI — Lapidei (CONFAPI ANIEM)](materiali-costruzione-lapidei-confapi.md) | Industria materiali da costruzione — Lapidei piccola industria | ~5000 | 2025 | ✅ | termination_notice | 74 / 10 / 0 / 0 | 🧪 | ⚙️ |
@@ -236,10 +236,10 @@ on unverified sources, or be well sourced and not cleared for production.
 | 114 | HV51 | [CCNL Vigilanza Privata e Servizi Fiduciari FEDERDAT — GPG](vigilanza-privata-federdat-gpg.md) | vigilanza privata — guardie particolari giurate (GPG) | ~45k | 2026 | ✅ | termination_notice | 30 / 6 / 0 / 0 | 🧪 | ⚙️ |
 | 115 | HV51 | [CCNL Vigilanza Privata e Servizi Fiduciari FEDERDAT — SF](vigilanza-privata-federdat-sf.md) | vigilanza privata — servizi fiduciari (SF) | — | 2026 | ✅ | termination_notice | 31 / 0 / 0 / 0 | 🧪 | ⚙️ |
 | 116 | H0B1 | [CCNL per i dipendenti da agenti immobiliari professionali e mandatari a titolo oneroso](agenti-immobiliari-fiaip.md) | agenzie immobiliari | — | 2025 | ✅ | — | 45 / 2 / 0 / 0 | 🧪 | ⚙️ |
-| 117 | IC91 | [CCNL per i dipendenti da autoscuole, scuole nautiche e studi di consulenza automobilistica](autoscuole-unasca.md) | autoscuole e consulenza automobilistica | — | 2023 | ✅ | termination_notice | 6 / 41 / 0 / 0 | 🧪 | ⚙️ |
+| 117 | IC91 | [CCNL per i dipendenti da autoscuole, scuole nautiche e studi di consulenza automobilistica](autoscuole-unasca.md) | autoscuole e consulenza automobilistica | — | 2023 | ✅ | — | 6 / 41 / 0 / 0 | 🧪 | ⚙️ |
 | 118 | H05Y | [CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo](pubblici-esercizi-fipe-angem.md) | turismo | ~350k | — | ✅ | — | 72 / 0 / 0 / 0 | 🏁 | 🤖 |
 | 119 | H05Y | [CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo - Ristorazione collettiva (aziende dell'art. 1 c. 1 par. II)](pubblici-esercizi-fipe-angem-ristorazione-collettiva.md) | turismo | ~350k | — | ✅ | — | 66 / 5 / 0 / 0 | 🏁 | 🤖 |
-| 120 | E042 | [CCNL per i dipendenti dalle aziende di lavorazione della foglia di tabacco secco allo stato sciolto](tabacco-apti.md) | lavorazione foglia di tabacco | ~2k | 2025 | ✅ | termination_notice | 44 / 29 / 0 / 0 | 🧪 | 🟡 |
+| 120 | E042 | [CCNL per i dipendenti dalle aziende di lavorazione della foglia di tabacco secco allo stato sciolto](tabacco-apti.md) | lavorazione foglia di tabacco | ~2k | 2025 | ✅ | — | 44 / 29 / 0 / 0 | 🧪 | 🟡 |
 | 121 | H442 | [CCNL per i dipendenti degli studi e delle attività professionali (Confprofessioni)](studi-professionali-confprofessioni.md) | terziario | ~350k | — | ✅ | — | 53 / 3 / 0 / 0 | 🔍 | 🤖 |
 | 122 | K521 | [CCNL per i dipendenti delle imprese artigiane esercenti servizi di pulizia, disinfezione, disinfestazione, derattizzazione e sanificazione](pulizia-artigianato-confartigianato.md) | pulizia artigianato | ~84505 | 2025 | ✅ | termination_notice | 93 / 33 / 0 / 0 | 🧪 | ⚙️ |
 | 123 | D121 | [CCNL per i lavoratori addetti all'industria delle calzature](calzaturiero-assocalzaturifici.md) | industria | ~75k | — | ✅ | termination_notice | 50 / 3 / 0 / 0 | 🧪 | ⚙️ |
@@ -247,7 +247,7 @@ on unverified sources, or be well sourced and not cleared for production.
 | 125 | D111 | [CCNL per i lavoratori addetti alle industrie delle pelli e dei succedanei della pelle (Assopellettieri)](pelli-cuoio-industria-assopellettieri.md) | industria | ~17k | — | ✅ | — | 41 / 2 / 0 / 0 | 🧪 | ⚙️ |
 | 126 | E012 | [CCNL per i lavoratori dell'industria alimentare (Federalimentare)](alimentari-federalimentare.md) | industria | ~145k | — | ✅ | — | 290 / 10 / 0 / 0 | 🔍 | 🤖 |
 | 127 | B101 | [CCNL per i lavoratori dell'industria conciaria (UNIC)](concia-unic.md) | industria | ~22.6k | — | ✅ | — | 68 / 1 / 0 / 0 | 🔍 | 🤖 |
-| 128 | F051 | [CCNL per i lavoratori dell'industria del legno, del sughero, del mobile, dell'arredamento e delle industrie affini (Federlegno-Arredo)](legno-arredamento-federlegno.md) | industria | ~90k | — | ⚠️ | base_salary, termination_notice | 31 / 99 / 0 / 0 | 🧪 | ⚙️ |
+| 128 | F051 | [CCNL per i lavoratori dell'industria del legno, del sughero, del mobile, dell'arredamento e delle industrie affini (Federlegno-Arredo)](legno-arredamento-federlegno.md) | industria | ~90k | — | ⚠️ | base_salary | 31 / 99 / 0 / 0 | 🧪 | ⚙️ |
 | 129 | D014 | [CCNL per i lavoratori dell'industria tessile, abbigliamento, moda (SMI)](tessile-smi.md) | industria | ~160k | — | ✅ | termination_notice | 53 / 5 / 0 / 0 | 🧪 | ⚙️ |
 | 130 | J271 | [CCNL per i lavoratori delle Banche di Credito Cooperativo, Casse Rurali ed Artigiane](bcc-credito-cooperativo.md) | credito | ~33k | — | ✅ | — | 39 / 8 / 0 / 0 | 🧪 | ⚙️ |
 | 131 | K051 | [CCNL per i lavoratori delle imprese produttrici, distributrici di energia elettrica (Elettricita Futura)](elettrico-elettricita-futura.md) | industria | ~60k | — | ✅ | — | 85 / 1 / 0 / 0 | 🧪 | ⚙️ |

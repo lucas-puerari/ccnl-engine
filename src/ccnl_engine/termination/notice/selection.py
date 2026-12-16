@@ -15,7 +15,7 @@ from ccnl_engine.termination.notice.service.rules import service_band
 
 if TYPE_CHECKING:
     from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
-    from ccnl_engine.termination.notice.models import NoticeBand
+    from ccnl_engine.termination.notice.models import NoticeBand, NoticeRules
     from ccnl_engine.termination.notice.services import NoticeTerms
 
 __all__ = ["NOTICE", "_band", "_issue", "_unstated", "_week_issues"]
@@ -45,7 +45,8 @@ def _unstated(
     """Return the issue of a notice the run cannot select a band of, or ``None``.
 
     The role is asked when a band of the level for ``cause`` is for roles;
-    the weekly hours when some band is for some hours.
+    the weekly hours when some band is for some hours; the category when
+    every band of the level for ``cause`` is for some.
 
     Returns:
         The ``incomplete`` issue of a CCNL without notice, or of an unstated
@@ -56,39 +57,78 @@ def _unstated(
             "notice_rule_missing",
             f"the CCNL ({terms.rule}) states no notice: the indemnity is not computed",
         )
-    if terms.regime_unknown:
-        return _issue(
+    rules = terms.rules
+    questions = (
+        (
+            terms.regime_unknown,
             "notice_regime_unknown",
-            "the CCNL sets the notice by the regime the employer applies "
-            "(EmployerProfile.subsector), which is not stated",
-            fact="subsector",
-        )
-    if terms.seniority is None:
-        return _issue(
+            (
+                "the CCNL sets the notice by the regime the employer applies "
+                "(EmployerProfile.subsector), which is not stated"
+            ),
+            "subsector",
+        ),
+        (
+            terms.seniority is None,
             "notice_seniority_unknown",
-            "the notice band depends on the service of the worker, which "
-            "Employment.seniority does not state: the indemnity is not computed",
-            fact="seniority",
-        )
-    if terms.weekly_hours is None and terms.rules.by_hours:
-        return _issue(
+            (
+                "the notice band depends on the service of the worker, which "
+                "Employment.seniority does not state: the indemnity is not computed"
+            ),
+            "seniority",
+        ),
+        (
+            terms.weekly_hours is None and rules.by_hours,
             "notice_weekly_hours_unknown",
-            "the CCNL sets the notice by the weekly hours of the worker "
-            "(Employment.weekly_hours), which are not stated",
-            fact="weekly_hours",
-        )
-    if terms.roles is None and any(
-        terms.level in b.levels and cause in b.causes
-        for b in terms.rules.bands
-        if b.roles
-    ):
-        return _issue(
+            (
+                "the CCNL sets the notice by the weekly hours of the worker "
+                "(Employment.weekly_hours), which are not stated"
+            ),
+            "weekly_hours",
+        ),
+        (
+            terms.roles is None
+            and any(
+                terms.level in b.levels and cause in b.causes
+                for b in rules.bands
+                if b.roles
+            ),
             "notice_roles_unknown",
-            "the CCNL sets the notice of the level by the role of the worker "
-            "(Employment.roles), which is not stated",
-            fact="roles",
-        )
-    return None
+            (
+                "the CCNL sets the notice of the level by the role of the worker "
+                "(Employment.roles), which is not stated"
+            ),
+            "roles",
+        ),
+        (
+            terms.category is None and _by_category(rules, terms.level, cause),
+            "notice_category_unknown",
+            (
+                "the CCNL sets the notice of the level by the category of the "
+                "worker (Employment.category), which is not stated"
+            ),
+            "category",
+        ),
+    )
+    return next(
+        (
+            _issue(code, message, fact=fact)
+            for asked, code, message, fact in questions
+            if asked
+        ),
+        None,
+    )
+
+
+def _by_category(rules: NoticeRules, level: str, cause: TerminationCause) -> bool:
+    """Return whether every band of ``level`` for ``cause`` names categories.
+
+    Returns:
+        ``True`` when the level has bands for ``cause`` and each is for some
+        categories (Tabacco art. 39: level 3B holds impiegati and operai).
+    """
+    mine = [b for b in rules.bands if level in b.levels and cause in b.causes]
+    return bool(mine) and all(b.categories for b in mine)
 
 
 def _band(
