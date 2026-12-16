@@ -495,3 +495,77 @@ def test_the_lubrificanti_notice() -> None:
     worker = rules.band("I", _D, 300, WorkerCategory.OPERAIO)
     assert worker is not None
     assert worker.months == 2
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "level", "category", "service", "term", "working"),
+    [
+        (
+            "logistica-trasporto-confetra",
+            "1",
+            WorkerCategory.IMPIEGATO,
+            30,
+            (1, 7),
+            False,
+        ),
+        (
+            "logistica-trasporto-confetra",
+            "2",
+            WorkerCategory.IMPIEGATO,
+            70,
+            (1, 0),
+            False,
+        ),
+        (
+            "logistica-trasporto-confetra",
+            "6",
+            WorkerCategory.OPERAIO,
+            300,
+            (0, 6),
+            True,
+        ),
+        (
+            "logistica-trasporto-confetra-viaggiante",
+            "A3",
+            WorkerCategory.OPERAIO,
+            30,
+            (0, 20),
+            False,
+        ),
+        (
+            "logistica-trasporto-confetra-viaggiante",
+            "E2",
+            WorkerCategory.OPERAIO,
+            30,
+            (0, 15),
+            False,
+        ),
+        (
+            "logistica-trasporto-confetra-viaggiante",
+            "L119",
+            WorkerCategory.OPERAIO,
+            30,
+            (0, 6),
+            True,
+        ),
+    ],
+)
+def test_the_logistica_resignation(
+    ccnl: str,
+    level: str,
+    category: WorkerCategory,
+    service: int,
+    term: tuple[int, int],
+    working: bool,
+) -> None:
+    """Logistica art. 36: impiegati resign at half, operai as they are dismissed."""
+    work = load_ccnl(ccnl).work_rules
+    assert work is not None
+    rules = work.notice
+    assert rules is not None
+    band = rules.band(level, _R, service, category)
+    assert band is not None
+    assert (band.months, band.days, band.working_days) == (*term, working)
+    assert rules.tfr_base is True
+    if category is WorkerCategory.OPERAIO:
+        assert rules.start_of(band, date(2026, 3, 3)) is NoticeStart.DAY_AFTER
