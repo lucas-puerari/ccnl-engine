@@ -207,6 +207,21 @@ def test_the_four_examples_compute(demo_app: types.ModuleType) -> None:
     assert examples[0]["params"]["ccnl"] == "metalmeccanico-federmeccanica"
 
 
+def test_an_example_resets_the_fields_its_level_decides() -> None:
+    """M33: the category and sub-sector follow the example, not the case before.
+
+    A programmatic level fires no change event, so ``fillForm`` sets the
+    category of the example before the level refreshes it.
+    """
+    body = _function("fillForm")
+
+    level = body.index("levelSel.value = p.level")
+    category = body.index('getElementById("sel-category").value = p.category ?? ""')
+    refresh = body.index("refreshCategory(levelSel.value)")
+    assert level < category < refresh
+    assert "refreshSubsectors(levelSel.value)" in body
+
+
 def test_do_compute_catches_pyodide_errors() -> None:
     """An exception from the Python bridge becomes an error result."""
     body = _function("doCompute")
