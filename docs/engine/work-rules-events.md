@@ -195,8 +195,13 @@ when the employer owes it, by how the employment ends
 not stated): a dismissal without just cause
 or a death (art. 2118 c.c.), a resignation for just cause (art. 2119 c. 1).
 A dismissal for just cause and a mutual agreement owe none; a resignation
-without just cause makes the worker owe it, which the engine does not
-compute (`notice_owed_by_worker`). The band is that of the service on the
+without just cause makes the worker owe the unworked days, which the engine
+does not compute (`notice_owed_by_worker`); its resignation band needs the
+same facts as a dismissal (a CCNL notice, the service, the role when a band
+of the level is for roles), else the issue of the missing fact and no debt
+stated. A band in working days on an unstated week
+(`Employment.full_time_week_days`) counts six days and adds
+`notice_week_days_assumed` to every outcome, `notice_worked` included. The band is that of the service on the
 day of the act; the indemnity is its monthly pays on the monthly pay of
 art. 2121 c.c., times the share of the notice not worked, counted in the
 unit of the band (calendar days, or working days for a band in working
