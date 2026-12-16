@@ -25,6 +25,7 @@ from ccnl_engine.compensation.una_tantum.rules import una_tantum_events
 from ccnl_engine.contribution.rate.rules import resolve_rates
 from ccnl_engine.employment.category.rules import resolve_worker_category
 from ccnl_engine.employment.contract.types import Permanent
+from ccnl_engine.employment.full_time.rules import with_contract_full_time
 from ccnl_engine.employment.inputs import Apprentice
 from ccnl_engine.employment.lodging.rules import lodging_fringe
 from ccnl_engine.extra_month.liquidation.services import run_settlements
@@ -143,6 +144,7 @@ def build_context(
         The run context.
     """
     contract = load_contract(request, repo)
+    request = with_contract_full_time(request, contract)
     competence, fiscal_year = contract.tctx.competence, contract.tctx.fiscal_year
     worker_category = resolve_worker_category(
         contract.ccnl, contract.level, request.category, seniority=request.seniority
