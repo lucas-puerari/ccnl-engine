@@ -830,7 +830,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/elettrico-elettricita-futura",
       "ruleset_version": "2026.2",
-      "source_hash": "5bd2f6cd46f30f3fabe02b6d28c59e625cfcb9d4925c1683d0d5244e74aedbfa",
+      "source_hash": "4c1c6451003c24e1b2f98bbdcf7dee930bab609fbc9eddcf2c39b33c6adc0d7a",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/elettrico-elettricita-futura.json.gz"
@@ -1088,7 +1088,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/gas-acqua-utilitalia",
       "ruleset_version": "2026.2",
-      "source_hash": "2c5d9fb41b923d2035842461b1300a2dbe903d94d94a0547514a9b19a214d365",
+      "source_hash": "80919db233e386489b3cf4b9ad0afcc8ff9023d89db7b451f627f634db60fd64",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/gas-acqua-utilitalia.json.gz"

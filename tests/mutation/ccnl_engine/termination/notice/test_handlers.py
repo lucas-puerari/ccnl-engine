@@ -905,3 +905,79 @@ def test_a_seasonal_turismo_confesercenti_hotel_gives_fifteen_days(
     )
     (due,) = (d for d in result.decisions if d.reason_code == "notice_indemnity_due")
     assert due.inputs["notice_last_day"] == last_day
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "level", "roles", "code", "last_day"),
+    [
+        ("gas-acqua-utilitalia", "5", None, "notice_roles_unknown", None),
+        (
+            "gas-acqua-utilitalia",
+            "5",
+            frozenset(),
+            "notice_indemnity_due",
+            "2026-06-15",
+        ),
+        (
+            "gas-acqua-utilitalia",
+            "5",
+            frozenset({"old_age_pension_eligible"}),
+            "notice_indemnity_due",
+            "2026-03-23",
+        ),
+        (
+            "elettrico-elettricita-futura",
+            "B1",
+            frozenset(),
+            "notice_indemnity_due",
+            "2026-07-15",
+        ),
+        (
+            "elettrico-elettricita-futura",
+            "B1",
+            frozenset({"old_age_pension_eligible"}),
+            "notice_indemnity_due",
+            "2026-03-23",
+        ),
+    ],
+)
+def test_a_worker_with_the_old_age_pension_requirements_gets_eight_days(
+    ccnl: str,
+    level: str,
+    roles: frozenset[str] | None,
+    code: str,
+    last_day: str | None,
+) -> None:
+    """Gas-acqua art. 43 c. 2, Elettrico art. 26 c. 2: eight calendar days.
+
+    Dismissed on 10 March 2026 after 122 months: from the 16th, three months
+    (Gas-acqua, up to 15 years) or four (Elettrico, over 10 years), or eight
+    days for a worker meeting the old-age pension requirements; unstated
+    roles leave the indemnity out.
+    """
+    result = PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 3),
+            payment_date=date(2026, 3, 27),
+            employment=Employment(
+                ccnl_id=ccnl,
+                level_code=level,
+                category=WorkerCategory.IMPIEGATO,
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(_HIRED, _ACT, _D, False),
+                seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
+                roles=roles,
+                pension_fund=NoPensionFund(),
+                tfr_treasury_fund=False,
+            ),
+            employer=EmployerProfile(headcount=Headcount(20)),
+            facts=PeriodFacts(events=(_notice(_ACT),)),
+        )
+    )
+    codes = {d.reason_code for d in result.decisions} | {i.code for i in result.issues}
+    assert code in codes
+    if last_day is not None:
+        (due,) = (
+            d for d in result.decisions if d.reason_code == "notice_indemnity_due"
+        )
+        assert due.inputs["notice_last_day"] == last_day
