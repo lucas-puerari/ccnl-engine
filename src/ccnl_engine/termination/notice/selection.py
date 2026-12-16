@@ -14,7 +14,7 @@ from ccnl_engine.event.handlers import EventEffect
 
 if TYPE_CHECKING:
     from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
-    from ccnl_engine.termination.notice.models import NoticeBand
+    from ccnl_engine.termination.notice.models import NoticeBand, NoticeRules
     from ccnl_engine.termination.notice.services import NoticeTerms
 
 __all__ = ["NOTICE", "_band", "_issue", "_unstated", "_week_issues"]
@@ -43,7 +43,8 @@ def _unstated(
 ) -> EventEffect | None:
     """Return the issue of a notice the run cannot select a band of, or ``None``.
 
-    The role is asked when a band of the level for ``cause`` is for roles.
+    The role is asked when a band of the level for ``cause`` is for roles;
+    the category when every band of the level for ``cause`` is for some.
 
     Returns:
         The ``incomplete`` issue of a CCNL without notice, or of an unstated
@@ -79,7 +80,25 @@ def _unstated(
             "(Employment.roles), which is not stated",
             fact="roles",
         )
+    if terms.category is None and _by_category(terms.rules, terms.level, cause):
+        return _issue(
+            "notice_category_unknown",
+            "the CCNL sets the notice of the level by the category of the "
+            "worker (Employment.category), which is not stated",
+            fact="category",
+        )
     return None
+
+
+def _by_category(rules: NoticeRules, level: str, cause: TerminationCause) -> bool:
+    """Return whether every band of ``level`` for ``cause`` names categories.
+
+    Returns:
+        ``True`` when the level has bands for ``cause`` and each is for some
+        categories (Tabacco art. 39: level 3B holds impiegati and operai).
+    """
+    mine = [b for b in rules.bands if level in b.levels and cause in b.causes]
+    return bool(mine) and all(b.categories for b in mine)
 
 
 def _band(

@@ -2040,7 +2040,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tabacco-apti",
       "ruleset_version": "2026.2",
-      "source_hash": "f061de3560b4ce56f9959bc7da47a40cd1fb266f41ebe2804fa64dba837db19f",
+      "source_hash": "d136ef0bbc5aafcbfdc66c77fbe864abfc19d9ac042fe0b27c9de550f8468cf2",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/tabacco-apti.json.gz"
