@@ -28,6 +28,7 @@ from ccnl_engine.extra_month.leave_share import maternity_share
 from ccnl_engine.extra_month.qualification.services import worker_accrual_rule
 from ccnl_engine.extra_month.schedule.rules import extra_payment_date
 from ccnl_engine.run.models import PayrollRun, RunKind
+from ccnl_engine.termination.inputs import TerminationTFREvent
 from ccnl_engine.withholding.schedule.models import (
     WithholdingSchedule,
     WithholdingSlot,
@@ -154,6 +155,7 @@ def prepare_year(plan: CompetenceYearPlan, repo: KnowledgeRepository) -> Prepare
         for run in year_plan.schedule.runs
     )
     payments, uncovered = split_covered(ccnl, planned)
+    _check_settlement_last(plan, payments)
     left_out = tuple(u.payment.run_id for u in uncovered)
     return PreparedYear(
         plan=plan,
@@ -162,6 +164,38 @@ def prepare_year(plan: CompetenceYearPlan, repo: KnowledgeRepository) -> Prepare
         payments=tuple(replace(p, uncovered=left_out) for p in payments),
         uncovered=uncovered,
     )
+
+
+def _check_settlement_last(
+    plan: CompetenceYearPlan, payments: tuple[PlannedPayment, ...]
+) -> None:
+    """Refuse a computed TFR settlement before the last payment of the plan.
+
+    The settlement the engine computes takes the TFR accrued so far; a run
+    paid after it (the thirteenth paid on the same day after the ordinary
+    run, ties in run order) still adds a quota, which the final settlement
+    would leave out.  A settlement with a stated amount is the caller's.
+
+    Raises:
+        InvalidInputError: When a ``TerminationTFREvent`` without an amount
+            is in a run that another run of the plan is paid after.
+    """
+    ordered = sorted(
+        payments, key=lambda p: (p.payment.payment_date, p.payment.run_id.order_key)
+    )
+    for planned in ordered[:-1]:
+        events = plan.facts_for(planned.run).events
+        if any(isinstance(e, TerminationTFREvent) and e.amount is None for e in events):
+            last = ordered[-1].payment
+            msg = (
+                f"TerminationTFREvent in run '{planned.payment.run_id}': run "
+                f"'{last.run_id}' is paid after it ({last.payment_date}) and adds "
+                "a TFR quota the settlement would leave out; state the settlement "
+                f"in run '{last.run_id}'"
+            )
+            raise InvalidInputError(
+                msg, field="CompetenceYearPlan.periods", feature=_FEATURE
+            )
 
 
 def _payment_of(plan: CompetenceYearPlan, run: PayrollRun, ccnl: CCNL) -> PaymentId:
