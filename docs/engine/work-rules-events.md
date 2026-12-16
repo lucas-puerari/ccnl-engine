@@ -195,6 +195,11 @@ weekly hours, 8 and 15 below them): it applies to the worker whose
 `Employment.weekly_hours` fall within them, and without the hours the run
 raises `notice_weekly_hours_unknown`.
 
+A band may be for the acts received within some days (`acts_from`,
+`acts_until`, both inclusive; Pulizia artigianato art. 50: the operai days
+of the 2025 renewal apply to acts from 1 February 2026, the earlier ones
+before): a renewal that changes the notice from a date keeps both ladders.
+
 | CCNL | Bands | Source |
 |---|---|---|
 | Metalmeccanico Federmeccanica | B2, B3, A1: 2, 3, 4 months; C2, C3, B1: 1 month 15 days, 2 months, 2 months 15 days; D1, D2, C1: 10 days, 20 days, 1 month; up to 5, 10, over 10 years of service; the same for dismissal and resignation | CCNL 5 February 2021, Sez. Quarta, Tit. VIII, Art. 1 |

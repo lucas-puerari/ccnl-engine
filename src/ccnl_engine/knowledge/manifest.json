@@ -507,7 +507,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/comunicazione-artigianato-confartigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "ddf84219273848da612cd63123e3cedd4c136947aae2c3dc09de72336b9d8205",
+      "source_hash": "6ae2c9f33eef4d032cce29e020c0abe3190560dc9bd4244314213795b44f1596",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/comunicazione-artigianato-confartigianato.json.gz"
@@ -1445,7 +1445,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/materiali-costruzione-lapidei-confapi",
       "ruleset_version": "2026.2",
-      "source_hash": "4229dae74fa0dfd74622e06b31f25e9ee84e78d68d2c4612572145c20f773647",
+      "source_hash": "fb5f5a3246ad278e1eb82ab55e4eef9b5865ba22d261fba3044eb3686a0539f2",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/materiali-costruzione-lapidei-confapi.json.gz"
@@ -1683,7 +1683,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/panificazione-artigianato-confartigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "33ff175566b4bb0b1d9a3eba8e33ede96722f5ee512d68063cd471de3e84f0fe",
+      "source_hash": "2ee2cd0a551eb841c86040c5dfa8cbe02bab091e85ea3a08ac2d4ba6883f3749",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/panificazione-artigianato-confartigianato.json.gz"
@@ -1734,7 +1734,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/portieri-fabbricati-confedilizia",
       "ruleset_version": "2026.2",
-      "source_hash": "5f3c47c83461388100a2457e76988ac46455bbabe8525dfbd30272dd59976b3b",
+      "source_hash": "1e71bfeb958d0b337898d1cf6b8e33e26a9f925d4612ac626506a05ad65fc855",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/portieri-fabbricati-confedilizia.json.gz"
@@ -1802,7 +1802,7 @@
       "valid_to": "2029-12-31",
       "ruleset_id": "ccnl/pulizia-artigianato-confartigianato",
       "ruleset_version": "2025.1",
-      "source_hash": "92b0bfab16e3f2ca9673398d71cbd93feaa58df4cd36159649d098bcb9bb7fe6",
+      "source_hash": "8f15a5488802da47278706a20a01aef1a1815912138b873c3e85035121f51af6",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/pulizia-artigianato-confartigianato.json.gz"
@@ -1870,7 +1870,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/rsa-aiop",
       "ruleset_version": "2026.2",
-      "source_hash": "8fbb7edaf31a54c4acd8e3787003dfade2617ae258bcbd98a3ec4c4db5b42c41",
+      "source_hash": "5e6821a50031846850b9a255869ea284c3a45928e29d47dc6b1adead4c5e8306",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/rsa-aiop.json.gz"

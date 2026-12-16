@@ -131,8 +131,8 @@
         "text": "PARENTAL TOP-UP, DAILY QUOTA: art. 52 (PDF p. 151) tops up the 30% indemnity to 50%; the days of the leave are deducted and paid with the daily quota of the absences, the monthly pay over 26, by maintainer decision of 2026-12-06, following the decision of 2026-12-05 for Legno-lapidei artigianato (the daily pay is the monthly pay over 26)."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: lapidei art. 69 gives operai one week (40 hours), and impiegati resignations may be halved on explicit worker request, which the data model cannot represent. The quoted text is the 2025 agreement.",
+        "kind": "info",
+        "text": "TERMINATION NOTICE: art. 69, Disciplina Lapidei. Operai 7 calendar days; intermedi (Employment.roles intermedio, asked at levels 3 to 6) by level and service, from the middle or the end of the month, halved on resignation; impiegati and quadri by level and service, for either cause. The levels hold every category, so Employment.category is asked. Service before the intermedio qualification counts 50%: state the seniority start that weighting gives. The impiegato may ask to halve a resignation notice: the engine keeps the full term.",
         "capability": "termination_notice"
       }
     ]
@@ -441,6 +441,27 @@
           "work_rules.travel_allowance",
           "coverage.notes",
           "work_rules.sickness_rules"
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-materiali-confapi-notice",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The notice of art. 69, Disciplina Lapidei, of the CCNL text signed on 9 September 2025.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+            "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
+          }
+        ],
+        "findings": [
+          "Art. 69: the notice was not encoded; operai, intermedi and impiegati share the levels, so the bands name the category or the intermedio role."
         ]
       }
     ]
@@ -2809,7 +2830,7 @@
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "4229dae74fa0dfd74622e06b31f25e9ee84e78d68d2c4612572145c20f773647"
+    "source_hash": "fb5f5a3246ad278e1eb82ab55e4eef9b5865ba22d261fba3044eb3686a0539f2"
   },
   "work_rules": {
     "insured_absence": {
@@ -3531,6 +3552,382 @@
           "verified_at": "2026-12-06T12:45:56Z",
           "verification_status": "verified",
           "review_id": "2026-12-06-ai-materiali-costruzione-lapidei-confapi-work-rules"
+        }
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "3"
+          ],
+          "roles": [
+            "intermedio"
+          ],
+          "starts": "first_or_sixteenth",
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 1
+        },
+        {
+          "levels": [
+            "3"
+          ],
+          "roles": [
+            "intermedio"
+          ],
+          "starts": "first_or_sixteenth",
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "3"
+          ],
+          "roles": [
+            "intermedio"
+          ],
+          "starts": "first_or_sixteenth",
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2
+        },
+        {
+          "levels": [
+            "3"
+          ],
+          "roles": [
+            "intermedio"
+          ],
+          "starts": "first_or_sixteenth",
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 15
+        },
+        {
+          "levels": [
+            "3"
+          ],
+          "roles": [
+            "intermedio"
+          ],
+          "starts": "first_or_sixteenth",
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "days": 22
+        },
+        {
+          "levels": [
+            "3"
+          ],
+          "roles": [
+            "intermedio"
+          ],
+          "starts": "first_or_sixteenth",
+          "causes": [
+            "resignation"
+          ],
+          "months": 1
+        },
+        {
+          "levels": [
+            "4",
+            "5",
+            "6"
+          ],
+          "roles": [
+            "intermedio"
+          ],
+          "starts": "first_or_sixteenth",
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "days": 15
+        },
+        {
+          "levels": [
+            "4",
+            "5",
+            "6"
+          ],
+          "roles": [
+            "intermedio"
+          ],
+          "starts": "first_or_sixteenth",
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 1
+        },
+        {
+          "levels": [
+            "4",
+            "5",
+            "6"
+          ],
+          "roles": [
+            "intermedio"
+          ],
+          "starts": "first_or_sixteenth",
+          "causes": [
+            "dismissal"
+          ],
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "4",
+            "5",
+            "6"
+          ],
+          "roles": [
+            "intermedio"
+          ],
+          "starts": "first_or_sixteenth",
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 7
+        },
+        {
+          "levels": [
+            "4",
+            "5",
+            "6"
+          ],
+          "roles": [
+            "intermedio"
+          ],
+          "starts": "first_or_sixteenth",
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "days": 15
+        },
+        {
+          "levels": [
+            "4",
+            "5",
+            "6"
+          ],
+          "roles": [
+            "intermedio"
+          ],
+          "starts": "first_or_sixteenth",
+          "causes": [
+            "resignation"
+          ],
+          "days": 22
+        },
+        {
+          "levels": [
+            "1",
+            "2"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 2
+        },
+        {
+          "levels": [
+            "1",
+            "2"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 3
+        },
+        {
+          "levels": [
+            "1",
+            "2"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 4
+        },
+        {
+          "levels": [
+            "3",
+            "4",
+            "5"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1
+        },
+        {
+          "levels": [
+            "3",
+            "4",
+            "5"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "3",
+            "4",
+            "5"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2
+        },
+        {
+          "levels": [
+            "6",
+            "7",
+            "8"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 20
+        },
+        {
+          "levels": [
+            "6",
+            "7",
+            "8"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1
+        },
+        {
+          "levels": [
+            "6",
+            "7",
+            "8"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 7
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-materiali-costruzione-confapi-2025",
+            "title": "CCNL Materiali da costruzione Confapi, testo completo",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+            "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
+          },
+          "page": "169-170",
+          "section": "Art. 69 - Preavviso di licenziamento e di dimissioni, Disciplina Lapidei",
+          "quote": "Il rapporto di lavoro a tempo indeterminato non può essere risolto da nessuna delle due Parti senza previa disdetta che decorre dalla metà o dalla fine di ciascun mese e deve essere comunicata per iscritto."
+        },
+        "transformation": "Art. 69, Disciplina Lapidei (PDF pp. 169-170, printed 167-168): a) operai one week (40 hours), 7 calendar days, on any day, for either cause; b) intermedi (role intermedio), on dismissal by service up to 5 years, up to 10 and beyond: level 3 1, 1 1/2, 2 months, levels 4 to 6 15 days, 1, 1 1/2 months, from the middle or the end of the month; on resignation half, a half day rounded down; c) impiegati, either cause: levels 1 and 2 2, 3, 4 months; 3 to 5 1, 1 1/2, 2; 6 to 8 20 calendar days, 1, 1 1/2. The quadri take the impiegati terms. The impiegato's halving on resignation applies only on the worker's express request, so the full term stands.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-16T23:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T23:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-materiali-confapi-notice"
         }
       }
     }

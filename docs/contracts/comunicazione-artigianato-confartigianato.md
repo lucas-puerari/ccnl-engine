@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-11-18 |
-| **Last review** | 2026-12-07 |
+| **Last review** | 2026-12-16 |
 | **Latest salary tranche** | 2026-11-01 |
 
 ## Review history
@@ -78,6 +78,7 @@ termine del periodo di apprendistato al lordo delle ritenute previdenziali. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Minimi of the imprese artigiane from December 2024 against the signed tables of the renewal of 18 November 2024, read on the page image. | corrected | 32 minimi cited on the signed table (p. 2).<br>Corrected: 1A 2024-12-01: 2363.59 -> 2415.24; 1A 2025-07-01: 2426.83 -> 2478.48; 1A 2026-03-01: 2490.07 -> 2541.72; 1A 2026-11-01: 2546.29 -> 2597.94; 1B 2024-12-01: 2105.23 -> 2105.03 |
 | 2026-12-05 | claude-opus-5-5 (ai) | The INPS rates of the artigianato employees against the INPS tables of 2007 and 2013 and circ. 70/2023. | corrected | The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json). |
 | 2026-12-07 | claude-opus-5-5 (ai) | The PMI tables, the category of level 1A, the absorption of the quadri allowance and the monthly cap of the trasferta. | corrected | The PMI table of the verbale (p. 3, read on the page image) was missing: now the levels' table of sub-sector 'pmi', micro non artigiane included.<br>Level 1A is the quadri (Art. 24, p. 19: 'Profili: quadri').<br>The quadri allowance of Art. 71 was paid whole whatever the superminimo: it now absorbs the absorbable superminimo up to half its amount.<br>The 10.00 a day of Art. 53 was paid past the tenth day of the month: now capped at ten. |
+| 2026-12-16 | claude-opus-5-5 (ai) | The notice of arts. 49, 63, 69, 70 and 70 bis of the consolidated text and the renewal of 18 November 2024. | corrected | The notice was not encoded; the ICT companies have their own impiegati table (art. 70 bis), now the ict subsector. |
 
 ## Salary table
 
@@ -385,6 +386,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     COMPORTO OF SEVERAL ILLNESSES (Art. 43 (parte I, text of 27 February 2018, not changed by the renewal of 18 November 2024), PDF p. 43, https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf, sha256 0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513): 'L'obbligo di conservazione del posto cesserà per l'azienda ove nell'arco di 21 mesi si raggiungerà il limite predetto anche con più malattie.' Modelled as sickness_rules.comporto_windows; 12 months as 365 days, within the 21 months before the day.
     
     TRAVEL CAP (Art. 53, PDF p. 47): the 10.00 a day is due 'per un massimo di 10 giornate lavorative al mese': the run pays the first ten trasferta days of the month, in the order of its events, and none after (max_days_per_month).
+    
+    TERMINATION NOTICE: operai art. 63 in working days from the next Monday; impiegati art. 70 by level and service from the next 1st or 15th, the ICT companies art. 70 bis (Employer.subsector ict, asked of every employer); sickness and injury suspend the notice. Levels 2 to 6 hold operai and impiegati: Employment.category is asked. A closure gives the operai of 5 and 6 four weeks; a closure in bankruptcy, which art. 49 excludes, is not told apart. The apprentice's notice, which sickness does not suspend, is not distinguished.
     
     INPS RATES: the employer and worker INPS rates of the sector (artigianato) are totals no 2026 INPS or association table confirms: the only component split found is the INPS guide of 2012 and the 2026 totals come from a software house page that does not prove its year. The contributions of every run rest on them. The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json).
     

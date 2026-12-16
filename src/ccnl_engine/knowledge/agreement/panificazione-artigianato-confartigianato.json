@@ -119,8 +119,8 @@
         "text": "COMPORTO OF SEVERAL ILLNESSES (Parte I, art. 46, PDF p. 59, https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf, sha256 8a29e01b3f000b1d1896f8303c015cdd3301538a99ea30e2397ce56da8b2724e): 'il lavoratore non in prova ha diritto alla conservazione del posto per un periodo pari a 12 mesi. In caso di più assenze i periodi di conservazione del posto su indicati si intendono riferiti ad un arco temporale pari a 24 mesi.' Modelled as sickness_rules.comporto_windows; 12 months as 365 days; the 'arco temporale' read as the 24 months before the day."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: pDF page 64 independently OCRed; A2 read AZ by OCR, check original image before any verified data model proposal. No extractable preavviso clause in checked documents. 64; OCR/text did not corroborate full quotation. OCR excerpt: Die titolare, i diritti acquisiti e gli obblighi derivanti dal presente CCNL e dalla contrattazione regionale. Nel caso di licenziamento per cessazione o liquidazione di azienda (escluso il fallimento e la liquidazione forzata) il periodo di preavviso di cui all'art. 56 sarà portato a quattro settimane. Art. 56 - Preavviso di licenziamento e dimissioni Il licenziamento del lavoratore non in prova nel rispetto delle vigenti norme di legge o le sue dimissioni dovranno aver luogo con un preavvis;.",
+        "kind": "info",
+        "text": "TERMINATION NOTICE: art. 56, Panificazione table, for either cause; the impiegati from the middle or the end of the month, so the levels other than A1S ask Employment.category. Art. 55: a dismissal for closure takes the longer of the ordinary term and four weeks, since the closure ground does not tell a voluntary closure (four weeks) from a bankruptcy or compulsory liquidation (the ordinary term): a voluntary closure of an A level or of B1, B2, B3S pays up to 17 days above the four weeks.",
         "capability": "termination_notice"
       }
     ]
@@ -2148,7 +2148,7 @@
     "effective_until": null,
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "33ff175566b4bb0b1d9a3eba8e33ede96722f5ee512d68063cd471de3e84f0fe",
+    "source_hash": "2ee2cd0a551eb841c86040c5dfa8cbe02bab091e85ea3a08ac2d4ba6883f3749",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2581,6 +2581,172 @@
           }
         }
       }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "B3",
+            "B4"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "closure"
+          ],
+          "days": 28,
+          "starts": "day_after"
+        },
+        {
+          "levels": [
+            "A1S",
+            "A1"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 45,
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "A1"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 45
+        },
+        {
+          "levels": [
+            "A2",
+            "A3",
+            "A4"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 30,
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "A2",
+            "A3",
+            "A4"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 30
+        },
+        {
+          "levels": [
+            "B1",
+            "B2",
+            "B3S"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 45,
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "B1",
+            "B2",
+            "B3S"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 45
+        },
+        {
+          "levels": [
+            "B3",
+            "B4"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 15,
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "B3",
+            "B4"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 15
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-alimentazione-panificazione-artigianato-2024",
+            "title": "CCNL Area alimentazione-panificazione artigianato, 6 giugno 2024",
+            "kind": "associazione",
+            "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
+            "sha256": "8a29e01b3f000b1d1896f8303c015cdd3301538a99ea30e2397ce56da8b2724e"
+          },
+          "page": "63-64",
+          "section": "Art. 55 (cessazione) e art. 56 (preavviso), Panificazione",
+          "quote": "Nel caso di licenziamento per cessazione o liquidazione di azienda (escluso il fallimento e la liquidazione forzata) il periodo di preavviso di cui all'art. 56 sarà portato a quattro settimane."
+        },
+        "transformation": "Art. 56 (p. 64, checked on the page image), Panificazione table, for either cause: A1S and A1 45 days, A2, A3 and A4 30, B1, B2 and B3S 45, B3 and B4 15; for the impiegati from the middle or the end of the month. Art. 55 (pp. 63-64): a dismissal on the cessation or voluntary liquidation of the company has four weeks (28 days), not on bankruptcy or compulsory liquidation. The closure ground does not tell them apart, so it takes the longer term: 28 days for B3 and B4, the ordinary 30 or 45 days for the other levels.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-16T23:45:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T23:45:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-panificazione-notice"
+        }
+      }
     }
   },
   "verification": {
@@ -2876,6 +3042,31 @@
           "coverage.notes.ert_veneto",
           "coverage.notes.ert_worked_hours",
           "territorial/panificazione-artigianato/veneto.json"
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-panificazione-notice",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The notice of arts. 55 and 56 of the CCNL of 6 June 2024, Panificazione.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
+            "sha256": "8a29e01b3f000b1d1896f8303c015cdd3301538a99ea30e2397ce56da8b2724e"
+          },
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_AREA-ALIMENTAZIONE-PANIFICAZIONE_2024.pdf",
+            "sha256": "5c0aa439b903f81d197cdda41896d100c195ea5c95b031949bf64399e105c2a2"
+          }
+        ],
+        "findings": [
+          "Arts. 55 and 56: the notice was not encoded; on a closure the longer of the ordinary term and the four weeks of art. 55 applies, since the ground does not tell a voluntary closure from a bankruptcy."
         ]
       }
     ],
