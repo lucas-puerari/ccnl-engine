@@ -14,6 +14,7 @@ if TYPE_CHECKING:
     from ccnl_engine.provenance.source.rule.models import RuleProvenance
     from ccnl_engine.working_time.inputs import OvertimeEvent
     from ccnl_engine.working_time.models import OvertimeBand
+    from ccnl_engine.working_time.overtime.limit.models import AnnualLimits
     from ccnl_engine.working_time.overtime.multiweek import MultiweekExcess
     from ccnl_engine.working_time.overtime.quota import OvertimeExemptQuota
     from ccnl_engine.working_time.overtime.supplementary import (
@@ -47,6 +48,7 @@ class CCNLOvertimeBands:
             threshold of hours, if any.
         unstated_role_kinds: Work kinds a band of a role pays apart, when the
             worker's roles are not stated: an event of them is blocked.
+        annual_limits: Yearly limits of the overtime and elastic hours.
     """
 
     bands: tuple[OvertimeBand, ...] = ()
@@ -60,6 +62,7 @@ class CCNLOvertimeBands:
     supplementary_excess: SupplementaryExcess | None = None
     multiweek_excess: MultiweekExcess | None = None
     unstated_role_kinds: frozenset[str] = frozenset()
+    annual_limits: AnnualLimits | None = None
 
     @classmethod
     def of(
@@ -91,6 +94,7 @@ class CCNLOvertimeBands:
         quota = None if supplements is None else supplements.overtime_exempt_quota
         excess = None if supplements is None else supplements.supplementary_excess
         multiweek = None if supplements is None else supplements.multiweek_excess
+        limits = None if supplements is None else supplements.annual_limits
         if ccnl.ruleset is not None:
             ruleset, version = ccnl.ruleset.id, ccnl.ruleset.version
         else:
@@ -107,6 +111,7 @@ class CCNLOvertimeBands:
             excess,
             multiweek,
             unstated,
+            limits,
         )
 
     @classmethod

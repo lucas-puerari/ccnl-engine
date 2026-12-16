@@ -32,6 +32,10 @@ OVERTIME_DEFAULTS: Mapping[str, FieldDefault] = {
         "rate rises past yearly thresholds pays the first tier, with the "
         "provisional issue overtime_tier_not_applied"
     ),
+    "OvertimeEvent.annual_overtime_hours_before": absence_is_fact(
+        "unknown overtime hours earlier in the year: the yearly overtime limit "
+        "of the CCNL (ANCE art. 19) is not checked; it changes no amount"
+    ),
     "OvertimeEvent.in_periodic_shift": requires_fact(
         "overtime",
         "event.in_periodic_shift",
