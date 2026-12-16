@@ -159,13 +159,13 @@ on unverified sources, or be well sourced and not cleared for production.
 | 37 | A131 | [CCNL Consorzi di Bonifica (SNEBI-FLAI-FAI-FILBI)](consorzi-di-bonifica-snebi.md) | Agricoltura | ~4k | 2025 | ✅ | termination_notice | 61 / 9 / 0 / 0 | 🧪 | ⚙️ |
 | 38 | T151 | [CCNL Cooperative Sociali (Confcooperative/Legacoop/AGCI)](cooperative-sociali.md) | servizi socio-assistenziali | ~380k | — | ✅ | — | 73 / 60 / 0 / 0 | 🔍 | 🤖 |
 | 39 | A016 | [CCNL Cooperative e Consorzi Agricoli](cooperative-consorzi-agricoli.md) | cooperative e consorzi agricoli — impiegati e operai agricoli | ~60k | 2024 | ✅ | — | 52 / 5 / 0 / 0 | 🧪 | ⚙️ |
-| 40 | T611 | [CCNL Dipendenti Aziende Enti Pubblici Economici Federcasa](federcasa.md) | Case popolari | ~6k | 2024 | ✅ | termination_notice | 2 / 40 / 0 / 0 | 🧪 | ⚙️ |
+| 40 | T611 | [CCNL Dipendenti Aziende Enti Pubblici Economici Federcasa](federcasa.md) | Case popolari | ~6k | 2024 | ✅ | — | 2 / 40 / 0 / 0 | 🧪 | ⚙️ |
 | 41 | E018 | [CCNL Dipendenti Piccola e Media Industria Alimentare (Unionalimentari-Confapi)](alimentari-pmi-unionalimentari.md) | Alimentare | ~35k | 2025 | ✅ | termination_notice | 273 / 43 / 0 / 0 | 🧪 | ⚙️ |
 | 42 | H401 | [CCNL Dipendenti da Proprietari di Fabbricati (Confedilizia)](portieri-fabbricati-confedilizia.md) | portieri e custodi di condominio | ~40k | 2025 | ✅ | termination_notice | 104 / 5 / 0 / 0 | 🧪 | ⚙️ |
 | 43 | H124 | [CCNL Dipendenti delle Farmacie Municipalizzate (ASSOFARM)](farmacie-municipalizzate-assofarm.md) | Farmacie municipalizzate e partecipate da enti locali | ~6k | 2022 | ✅ | — | 82 / 17 / 0 / 0 | 🧪 | ⚙️ |
 | 44 | H121 | [CCNL Dipendenti delle Farmacie Private](farmacie-private-h121.md) | Farmacie private | ~60k | 2021 | ✅ | — | 13 / 42 / 0 / 0 | 🧪 | ⚙️ |
 | 45 | H121 | [CCNL Dipendenti delle Farmacie Private - Farmacie rurali sussidiate](farmacie-rurali-sussidiate-h121.md) | Farmacie private | ~60k | 2021 | ✅ | — | 13 / 42 / 0 / 0 | 🧪 | ⚙️ |
-| 46 | H016 | [CCNL Distribuzione Cooperativa (ANCC-Coop / Confcooperative Consumo)](distribuzione-cooperativa-ancc.md) | distribuzione-cooperativa | ~63k | — | ✅ | termination_notice | 27 / 48 / 0 / 0 | 🧪 | ⚙️ |
+| 46 | H016 | [CCNL Distribuzione Cooperativa (ANCC-Coop / Confcooperative Consumo)](distribuzione-cooperativa-ancc.md) | distribuzione-cooperativa | ~63k | — | ✅ | — | 27 / 48 / 0 / 0 | 🧪 | ⚙️ |
 | 47 | F018 | [CCNL Edilizia PMI CONFAPI ANIEM](edilizia-pmi-confapi-aniem.md) | Edilizia | ~70000 | 2025 | ✅ | termination_notice | 39 / 28 / 0 / 0 | 🧪 | ⚙️ |
 | 48 | F015 | [CCNL Edilizia e Affini Artigianato](edilizia-artigianato-cna.md) | edilizia | ~350k | — | ✅ | termination_notice | 53 / 40 / 0 / 0 | 🧪 | ⚙️ |
 | 49 | F016 | [CCNL Edilizia — Cooperative (ANCPL/Legacoop/Confcooperative/AGCI)](edilizia-cooperative-ancpl.md) | Edilizia | ~90000 | 2025 | ✅ | termination_notice | 73 / 5 / 0 / 0 | 🧪 | ⚙️ |
@@ -206,8 +206,8 @@ on unverified sources, or be well sourced and not cleared for production.
 | 84 | C01A | [CCNL Metalmeccanici Piccola Industria (CONFIMI IMPRESA MECCANICA)](metalmeccanico-confimi-pmi.md) | metalmeccanico | ~100k | — | ✅ | termination_notice | 45 / 22 / 0 / 0 | 🧪 | ⚙️ |
 | 85 | C018 | [CCNL Metalmeccanici Piccola Industria (Unionmeccanica-Confapi)](metalmeccanico-confapi.md) | metalmeccanico | ~350k | — | ⚠️ | base_salary | 81 / 15 / 0 / 0 | 🔍 | 🤖 |
 | 86 | C011 | [CCNL Metalmeccanici e Installatori di Impianti (Federmeccanica-Assistal)](metalmeccanico-federmeccanica.md) | metalmeccanico | ~1,7M | 2025 | ✅ | — | 92 / 18 / 0 / 0 | 🏁 | 🤖 |
-| 87 | IC36 | [CCNL Noleggio Autobus con Conducente (ANAV)](noleggio-autobus-conducente-anav.md) | Trasporti - Noleggio autobus con conducente | ~5422 | 2025 | ✅ | termination_notice | 50 / 34 / 0 / 0 | 🧪 | ⚙️ |
-| 88 | D271 | [CCNL Occhiali e Occhialeria — Industria (ANFAO)](occhiali-occhialeria-industria.md) | industria occhialeria e ottica | ~20k | — | ✅ | termination_notice | 92 / 8 / 0 / 0 | 🧪 | ⚙️ |
+| 87 | IC36 | [CCNL Noleggio Autobus con Conducente (ANAV)](noleggio-autobus-conducente-anav.md) | Trasporti - Noleggio autobus con conducente | ~5422 | 2025 | ✅ | — | 50 / 34 / 0 / 0 | 🧪 | ⚙️ |
+| 88 | D271 | [CCNL Occhiali e Occhialeria — Industria (ANFAO)](occhiali-occhialeria-industria.md) | industria occhialeria e ottica | ~20k | — | ✅ | — | 92 / 8 / 0 / 0 | 🧪 | ⚙️ |
 | 89 | A011 | [CCNL Operai Agricoli e Florovivaisti — Coldiretti/Confagricoltura/CIA](operai-agricoli-florovivaisti.md) | agricoltura | ~600k | 2026 | ✅ | — | 27 / 8 / 0 / 0 | 🧪 | ⚙️ |
 | 90 | A221 | [CCNL Organizzazioni Allevatori, Consorzi ed Enti Zootecnici (AIA-FLAI-FAI-UILA)](organizzazioni-allevatori-aia.md) | Agricoltura | ~2k | 2024 | ✅ | — | 48 / 8 / 0 / 0 | 🧪 | ⚙️ |
 | 91 | H341 | [CCNL Ortofrutticoli ed Agrumari (Import-Export)](ortofrutticoli-agrumari.md) | ortofrutticoli ed agrumari import-export | ~60000 | 2024 | ✅ | — | 66 / 0 / 0 / 0 | 🧪 | ⚙️ |
@@ -229,7 +229,7 @@ on unverified sources, or be well sourced and not cleared for production.
 | 107 | D018 | [CCNL Tessile-Abbigliamento-Moda PMI (Uniontessile-Confapi)](tessile-pmi-uniontessile.md) | tessile abbigliamento moda PMI | ~48k | 2025 | ✅ | termination_notice | 62 / 0 / 0 / 0 | 🧪 | 🟡 |
 | 108 | I810 | [CCNL Trasporto Aereo — Gestori Aeroportuali](trasporto-aereo-assaeroporti.md) | trasporto aereo | ~40k | 2025 | ✅ | termination_notice | 54 / 50 / 0 / 0 | 🧪 | ⚙️ |
 | 109 | I911 | [CCNL Trasporto a Fune (Funivie Terrestri ed Aeree) - ANEF](funivie-anef.md) | Trasporto a fune | ~15k | 2025 | ✅ | termination_notice | 39 / 16 / 0 / 0 | 🧪 | ⚙️ |
-| 110 | H058 | [CCNL Turismo (Assoturismo-Confesercenti)](turismo-confesercenti.md) | turismo — alberghi, campeggi, pubblici esercizi, agenzie di viaggi | — | 2024 | ✅ | termination_notice | 61 / 5 / 0 / 0 | 🧪 | ⚙️ |
+| 110 | H058 | [CCNL Turismo (Assoturismo-Confesercenti)](turismo-confesercenti.md) | turismo — alberghi, campeggi, pubblici esercizi, agenzie di viaggi | — | 2024 | ✅ | — | 61 / 5 / 0 / 0 | 🧪 | ⚙️ |
 | 111 | H052 | [CCNL Turismo — Federalberghi/Faita](turismo-federalberghi.md) | Turismo | ~220k | 2024 | ✅ | — | 79 / 1 / 0 / 0 | 🏁 | 🤖 |
 | 112 | H052 | [CCNL Turismo — Federalberghi/Faita - Alberghi a una e due stelle e campeggi minori](turismo-federalberghi-alberghi-minori.md) | Turismo | ~220k | 2024 | ⚠️ | base_salary | 69 / 1 / 0 / 0 | 🧪 | ⚙️ |
 | 113 | B132 | [CCNL Vetro (Industrie) — Settori Meccanizzati (Prime Lavorazioni)](vetro-meccanizzato-assovetro.md) | vetro industria — settori meccanizzati | ~28k | 2026 | ✅ | termination_notice | 407 / 1 / 0 / 0 | 🧪 | 🟡 |

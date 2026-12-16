@@ -849,6 +849,65 @@ def test_an_unstated_week_is_noticed_for_working_days(
 
 
 @pytest.mark.parametrize(
+    ("ccnl", "level", "months", "days", "first", "last"),
+    [
+        ("federcasa", "B1", 3, 0, "2026-03-16", "2026-06-15"),
+        ("noleggio-autobus-conducente-anav", "A2", 3, 0, "2026-03-10", "2026-06-09"),
+        ("occhiali-occhialeria-industria", "5S", 2, 15, "2026-03-16", "2026-05-30"),
+        ("universita-tecnologi-aran", "TECNOLOGO", 4, 0, "2026-03-16", "2026-07-15"),
+        ("turismo-confesercenti", "2", 2, 0, "2026-03-11", "2026-05-10"),
+    ],
+)
+def test_notice_of_five_ccnls_over_ten_years(
+    ccnl: str, level: str, months: int, days: int, first: str, last: str
+) -> None:
+    """An impiegato dismissed on 10 March 2026 after 122 months.
+
+    Federcasa art. 68: area B three months from the 16th; ANAV art. 40: A2
+    three months from the day of the act; Occhiali art. 99: 5S two months
+    and a half from the 16th; University art. 43: four months from the 16th;
+    Turismo Confesercenti art. 193: 2nd level two months from the day after.
+    """
+    result = _run(_notice(_ACT), ccnl=ccnl, level=level, cause=_D)
+    (due,) = (d for d in result.decisions if d.reason_code == "notice_indemnity_due")
+    assert due.inputs["indemnity_months"] == Decimal(months) + Decimal(days) / 30
+    assert (due.inputs["notice_first_day"], due.inputs["notice_last_day"]) == (
+        first,
+        last,
+    )
+
+
+@pytest.mark.parametrize(
+    ("options", "last_day"),
+    [({}, "2026-05-10"), ({"seasonal_business": "seasonal"}, "2026-03-25")],
+)
+def test_a_seasonal_turismo_confesercenti_hotel_gives_fifteen_days(
+    options: dict[str, str], last_day: str
+) -> None:
+    """Turismo Confesercenti arts. 217 and 263: fifteen days when seasonal."""
+    result = PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 3),
+            payment_date=date(2026, 3, 27),
+            employment=Employment(
+                ccnl_id="turismo-confesercenti",
+                level_code="2",
+                category=WorkerCategory.IMPIEGATO,
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(_HIRED, _ACT, _D, False),
+                seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
+                pension_fund=NoPensionFund(),
+                tfr_treasury_fund=False,
+            ),
+            employer=EmployerProfile(headcount=Headcount(20), options=options),
+            facts=PeriodFacts(events=(_notice(_ACT),)),
+        )
+    )
+    (due,) = (d for d in result.decisions if d.reason_code == "notice_indemnity_due")
+    assert due.inputs["notice_last_day"] == last_day
+
+
+@pytest.mark.parametrize(
     ("ccnl", "level", "roles", "code", "last_day"),
     [
         ("gas-acqua-utilitalia", "5", None, "notice_roles_unknown", None),

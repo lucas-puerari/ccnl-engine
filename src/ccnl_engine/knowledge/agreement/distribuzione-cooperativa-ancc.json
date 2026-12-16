@@ -160,8 +160,8 @@
         "text": "SICKNESS WINDOW (art. 162 c. 1 III, CCNL 2011 PDF p. 182, confirmed by the renewal of 29 March 2024, CNEL 183889 p. 61): 'il periodo eccedente i 180 giorni, per anno solare, sia considerato di aspettativa senza retribuzione'. The 180 paid days are counted over the calendar year across episodes (sickness_rules.comporto_calendar_year); beyond them the job is kept unpaid until recovery."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: 2011 notice table; the scanned 2024 renewal could not be checked for replacement or continuity, and the 4S/3S mapping is not established by that table.",
+        "kind": "info",
+        "text": "TERMINATION NOTICE (art. 200 of the 2011 text, unchanged by the renewals of 2019 and 2024): calendar days, the same for resignation; Quadri and I 60, 90, 120; II and III 30, 45, 60; IV and V 20, 30, 45; VI 15, 20, 20; up to 5, up to 10, over 10 years; from the next 1st or 16th; indemnity out of the TFR base (art. 202).",
         "capability": "termination_notice"
       }
     ]
@@ -627,6 +627,31 @@
         "independence": "separate_model",
         "checked": [
           "coverage.notes.seniority_super_levels"
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-ancc-notice",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The termination notice of art. 200, from a proposal by gpt-6-sol on the 2011 text and the renewals of 2019 and 2024.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2018/12/CCNL_Cooperazione_2011.pdf",
+            "sha256": "8ecf93f628ae223f3fc7b3b0d39d89e58bf85fa8f067a698ccf93189a09329f0"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
+            "sha256": "ac95bdd705f26d693bf3b466325794990791c7b6712097e620a12b041318f7f8"
+          }
+        ],
+        "findings": [
+          "The table, the calendar days and the 1st or 16th start match the text layer of PDF pp. 207-208; art. 202 c. 3 IV excludes the indemnity from the TFR base. The OCR of the 2024 renewal holds no replacement of arts. 197-202 (its new 30-day notice is the end of the apprenticeship)."
         ]
       }
     ]
@@ -3499,7 +3524,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
     "verification_status": "unverified",
-    "source_hash": "71871e250e789ce8835f7a1c67f62d1f1c6bf677f3e0c57715d971ba11f3d191",
+    "source_hash": "fe75f460593c9b58e0e1e8ac2db4b3d30373db64bcf0c26d384f31a85739d2da",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4611,6 +4636,183 @@
             "review_id": "2026-11-28-ai-distribuzione-cooperativa-ancc-shift-travel"
           }
         }
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "Q",
+            "1"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 60,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "Q",
+            "1"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 90,
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "Q",
+            "1"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 120
+        },
+        {
+          "levels": [
+            "2",
+            "3S",
+            "3"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 30,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "2",
+            "3S",
+            "3"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 45,
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "2",
+            "3S",
+            "3"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 60
+        },
+        {
+          "levels": [
+            "4S",
+            "4",
+            "5"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 20,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "4S",
+            "4",
+            "5"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 30,
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "4S",
+            "4",
+            "5"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 45
+        },
+        {
+          "levels": [
+            "6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 15,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 20,
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 20
+        }
+      ],
+      "starts": "first_or_sixteenth",
+      "tfr_base": false,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "uiltucs-ccnl-distribuzione-cooperativa-2011",
+            "title": "CCNL per i dipendenti da imprese della distribuzione cooperativa, testo 2011 (UILTuCS)",
+            "kind": "associazione",
+            "url": "https://uiltucs.it/wp-content/uploads/2018/12/CCNL_Cooperazione_2011.pdf",
+            "sha256": "8ecf93f628ae223f3fc7b3b0d39d89e58bf85fa8f067a698ccf93189a09329f0",
+            "published_on": "2011-01-01"
+          },
+          "page": "207-208",
+          "section": "Art. 200 (termini del preavviso), art. 201, art. 202 c. 3",
+          "quote": "I. fino a cinque anni di servizio compiuti: Quadri e I livello 60 giorni; II e III livello 30 giorni; IV e V livello 20 giorni; VI livello 15 giorni [...] I giorni di cui ai punti I), II) e III) del primo comma si intendono di calendario. 3. I termini di preavviso di cui sopra decorrono dal primo o dal sedicesimo giorno di ciascun mese."
+        },
+        "transformation": "Art. 200: calendar days, the same for dismissal and resignation (art. 197 c. 1 refers resignation to art. 200). Quadri and I (Q, 1) 60, 90, 120; II and III (2, 3S, 3) 30, 45, 60; IV and V (4S, 4, 5) 20, 30, 45; VI (6) 15, 20, 20; up to 5 completed years (60 months), over 5 up to 10 (120), over 10. The super parameters 3S and 4S are profiles within the III and IV levels (classification, PDF pp. 95-96 and 99-101). From the next 1st or 16th (c. 3). Art. 202 c. 3 IV excludes 'le indennità sostitutive di preavviso' from the TFR base: tfr_base false. The renewals of 2019 (art. 185 only) and 29 March 2024 (in force to 31 March 2027, art. 226) leave arts. 197-202 unchanged.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-16T08:55:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T19:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-ancc-notice",
+          "effective_from": "2011-01-01"
+        },
+        "note": "Art. 201: the indemnity is the retribuzione di fatto of the period including the ratei of 13th and 14th; the engine pays the pay of the period. Not modelled: the employer's waiver of a resignation notice (art. 197 c. 3-4)."
       }
     }
   }

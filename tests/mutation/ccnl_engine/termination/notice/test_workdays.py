@@ -65,11 +65,18 @@ def test_the_working_days_of_the_worker_end_the_notice(
 
 
 def test_the_start_of_a_band_in_working_days_follows_the_ccnl() -> None:
-    """The same day, or the 1st or the 16th of a month."""
+    """The same day, the 1st or the 16th, or the 1st or the 15th of a month."""
     same = period_of(_TWENTY, date(2026, 2, 2), NoticeStart.SAME_DAY, 5, None)
     mid = period_of(_TWENTY, date(2026, 2, 2), NoticeStart.FIRST_OR_SIXTEENTH, 5, None)
+    ides = period_of(_TWENTY, date(2026, 2, 2), NoticeStart.FIRST_OR_FIFTEENTH, 5, None)
+    monday = period_of(_TWENTY, date(2026, 2, 4), NoticeStart.MONDAY, 5, None)
 
-    assert (same.first_day, mid.first_day) == (date(2026, 2, 2), date(2026, 2, 16))
+    assert (same.first_day, mid.first_day, ides.first_day, monday.first_day) == (
+        date(2026, 2, 2),
+        date(2026, 2, 16),
+        date(2026, 2, 15),
+        date(2026, 2, 9),
+    )
 
 
 def test_the_months_an_indemnity_pays() -> None:
