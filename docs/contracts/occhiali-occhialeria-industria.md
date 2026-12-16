@@ -31,9 +31,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | termination_notice |
+| **Limits of this contract** | — |
 
-0 documented simplification(s) and 1 missing feature(s): see [Known simplifications](#known-simplifications).
+0 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2023-12-04 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-12-16 |
 | **Latest salary tranche** | 2028-11-01 |
 
 ## Review history
@@ -65,6 +65,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | The clause on the fraction of a month of the extra-month ratei, located in the cited file by sha256. | corrected | Sourced: parameters.accrual_rule. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:sunday], bands[3:rest_day], bands[4:night_holiday], bands[5:night_holiday_compensatory_rest], bands[6:day_shift], bands[7:night_shift]. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Arts. 35, 38 and 96 of the testo definitivo of 10 June 2021 (CNEL 152279, text layer) by sha256; the renewal of 28 April 2023 does not amend them. | corrected | Replaced the unsourced overtime rates (night 50%, night holiday 65%) with art. 35 (45%, 70%) and added Saturday 35%; a Sunday with the rest on another day is not holiday work; added the impiegati trasferta and the holidays on a Sunday. |
+| 2026-12-16 | claude-opus-5-5 (ai) | The termination notice of arts. 82, 89 and 99, from a proposal by gpt-6-sol on the 2023 definitive text and the 2026 renewal. | confirmed | The three tables and the starts match the page images of PDF pp. 94, 98-99 and 103; the 2026 renewal only refers to them for fixed-term contracts. |
 
 ## Salary table
 
@@ -288,6 +289,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     APPRENTICE SENIORITY (Art. 24, p. 40 of the CCNL testo definitivo 2023, CNEL deposit 176781, https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2023%2Fe5a59528-7634-4026-b087-0c21d247f1c7%2F20175.pdf, sha256 f32ae476b175e22d8b918c7f3e07f5472d91852505dc29e3ab022547f3b139c1, read on the OCR of the scan and on the 2021 text, same page): 'L’intero periodo di apprendistato professionalizzante è utile ai fini della maturazione dell’anzianità aziendale, anche ai fini degli aumenti periodici di anzianità; tali aumenti saranno corrisposti nelle misure previste dal livello/area-step di appartenenza': seniority_increments.apprentice_level_amount.
     
     COMPORTO OF SEVERAL ILLNESSES (Art. 52, rinnovo 28 aprile 2023, PDF p. 16 (scanned), https://www.filctemcgil.it/images/download/CONTRATTI/occhiali/230428_OCCHIALI_RINNOVO%20CCNL%202023%202025.pdf, sha256 dc5d33a21e61b0801df70a2d22363a842fcf5dc7264634daf1ae5cce1e67749c): 'L'obbligo di conservazione del posto per l'azienda cesserà comunque ove nell'arco di 30 mesi si superino i predetti limiti di 13 e 18 mesi, anche con più malattie, con esclusione, per entrambi i limiti, dei periodi di ricovero ospedaliero e di ricovero in day hospital'. Modelled as sickness_rules.comporto_windows: 395 days (13 months x 365/12), 548 for a serious illness, within 30 months, hospital stays left out; the 2-month extension for oncological therapies is not modelled.
+    
+    TERMINATION NOTICE (arts. 82, 89, 99 of the 2023 text, unchanged in 2026): operai 12 or 18 calendar days (4S, 4) from any day; intermedi (role intermedio) 5: 1, 1.5, 2 months, 4S and 4: 0.5, 1, 1.5, resignation at half; impiegati Quadro and 6 2, 3, 4 months, 5S and 5 1.5, 2, 2.5, the others 1, 1.5, 2, the same for resignation; up to 5, 10, over 10 years; intermedi and impiegati from the next 16th or 1st.
     
 
 ## Raw data

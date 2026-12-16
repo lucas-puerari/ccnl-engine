@@ -96,8 +96,8 @@
         "text": "AGENZIE STAFF OF 1990: art. 408 c. 2 (CNEL 246905, p. 264) re-proportions the increments of the agenzie staff in service on 30 April 1990 matured before 1 July 1993 by art. 317 of the CCNL of 22 July 2003 (CNEL H058, agreement 715, plain text, sha256 18cd59a16ab6d5d5b5a152b0502cda95218d83faf50c5adb05032f314e856171). Art. 317 c. 3: at each new increment 'il numero degli scatti maturati così ragguagliato, compresa l'eventuale frazione, sommato al nuovo scatto maturato, moltiplicato per il valore fisso dello scatto' of art. 78 of the CCNL of 16 February 1987 or of art. 151 of 2003 'darà l'importo complessivo degli scatti spettante'. The caller states the matured amount of such a worker in SeniorityFact.earned and the engine pays it instead of the art. 407 amounts; art. 317 is not applied, because art. 78 of 1987 is available only as an untranscribed scan (CNEL 92818); every member of the cohort had matured all eight increments by about 2015 (288 months from 30 April 1990 at the latest, or from the eighteenth or twenty-first birthday of art. 151 c. 2), so no re-proportioning event falls in a run on the current tables; later increments, if any, add at the amounts of art. 407 up to the eight of art. 408 (maintainer decision of 2026-12-06)."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: no extractable preavviso clause in checked documents. source URLs: https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=257, https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=82, https://www.redigo.info/2024/07/24/ccnl-turismo-confesercenti-il-rinnovo-consolida-il-contratto-unico/, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/715, https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/715, https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194334, https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905;.",
+        "kind": "info",
+        "text": "TERMINATION NOTICE (art. 193 of the text of 22 July 2024): the same for resignation; Quadri 4, 5, 6 months; 1st 2, 3, 4; 2nd-3rd 1 month, 45 days, 2 months; 4th-5th 20, 30, 45 days; 6S-7th 15, 20, 20 days; up to 5, 10, over 10 years; a dismissal notice starts after sickness or ferie (art. 194); seasonal hotels and campsites 15 days (option seasonal_business, arts. 217 and 263).",
         "capability": "termination_notice"
       }
     ]
@@ -892,6 +892,42 @@
         "in_service_cohort": {
           "in_service_on": "1990-04-30",
           "maximum_count": 8
+        }
+      }
+    },
+    "employer_options": {
+      "seasonal_business": {
+        "choices": [
+          "ordinary",
+          "seasonal"
+        ],
+        "default": "ordinary",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-246905-turismo-confesercenti-2024",
+              "title": "CCNL Turismo Assoturismo-Confesercenti, testo firmato 22 luglio 2024 (CNEL 246905)",
+              "kind": "cnel",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+              "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180",
+              "published_on": "2024-07-22"
+            },
+            "page": "161, 185",
+            "section": "Art. 217 (aziende alberghiere) and art. 263 (complessi turistico-ricettivi dell'aria aperta)",
+            "quote": "Il periodo di preavviso per il personale assunto a tempo indeterminato nelle aziende stagionali è di quindici giorni."
+          },
+          "transformation": "A seasonal hotel (art. 217) or campsite (art. 263) takes 15 days in place of the schedule of art. 193; the ordinary schedule is the default. Only those two sections set it: a seasonal business of another section keeps the ordinary schedule and chooses 'ordinary'.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-16T08:32:57Z",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-16T20:30:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-16-ai-turismo-confesercenti-notice",
+            "effective_from": "2024-07-22"
+          }
         }
       }
     }
@@ -7361,7 +7397,7 @@
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=257",
     "verification_status": "unverified",
-    "source_hash": "44cbe79b6d600957ab3dc89bdcffadad3e666ea8942746545d3903e79c7872fd",
+    "source_hash": "29b4c887321a0db5dd2520616476f284908b2e49fb88a98acd6b6edc4c7eeb0e",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -8094,6 +8130,235 @@
           }
         }
       }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "QA",
+            "QB"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 4,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "QA",
+            "QB"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 5,
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "QA",
+            "QB"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 6
+        },
+        {
+          "levels": [
+            "1"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "1"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 3,
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "1"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 4
+        },
+        {
+          "levels": [
+            "2",
+            "3"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 1,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "2",
+            "3"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 45,
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "2",
+            "3"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2
+        },
+        {
+          "levels": [
+            "4",
+            "5"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 20,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "4",
+            "5"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 30,
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "4",
+            "5"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 45
+        },
+        {
+          "levels": [
+            "6S",
+            "6",
+            "7"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 15,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "6S",
+            "6",
+            "7"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 20,
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "6S",
+            "6",
+            "7"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 20
+        }
+      ],
+      "start_deferred_on_dismissal": true,
+      "seasonal_bands": [
+        {
+          "levels": [
+            "7",
+            "6",
+            "6S",
+            "5",
+            "4",
+            "3",
+            "2",
+            "1",
+            "QB",
+            "QA"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 15
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-246905-turismo-confesercenti-2024",
+            "title": "CCNL Turismo Assoturismo-Confesercenti, testo firmato 22 luglio 2024 (CNEL 246905)",
+            "kind": "cnel",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+            "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180",
+            "published_on": "2024-07-22"
+          },
+          "page": "139-140",
+          "section": "Artt. 193-195 (preavviso, indennità sostitutiva, dimissioni)",
+          "quote": "Tanto per il caso di licenziamento quanto per quello di dimissioni i termini di preavviso sono i seguenti: a) fino a 5 anni di servizio compiuti: Quadri A e B quattro mesi; 1° livello due mesi; 2° e 3° livello un mese; 4° e 5° livello 20 giorni; 6°S, 6° e 7° livello 15 giorni"
+        },
+        "transformation": "Art. 193, read on the page images of pp. 139-140: the same terms for dismissal and resignation; Quadri A and B 4, 5, 6 months; 1st level 2, 3, 4 months; 2nd and 3rd 1 month, 45 days, 2 months; 4th and 5th 20, 30, 45 days; 6S, 6th and 7th 15, 20, 20 days; up to 5 completed years (60 months), up to 10 (120), over 10. The CCNL sets no start day: the day after. Art. 194 c. 4: 'Nei casi di licenziamento il preavviso non può avere inizio né durante la malattia né durante le ferie': start_deferred_on_dismissal, as for Federturismo art. 139. Arts. 217 and 263: 15 days for the seasonal hotels and campsites (option seasonal_business). The renewal of 22 July 2024 (CNEL 194334) does not amend these articles.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-16T08:32:57Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T20:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-turismo-confesercenti-notice",
+          "effective_from": "2024-07-22"
+        },
+        "note": "Not modelled: the indemnity of the percentage-paid staff of the pubblici esercizi by art. 2121 c.c. (art. 319); the employer's waiver of a resignation notice (art. 195 c. 3). The CCNL does not say whether the indemnity is in the TFR base."
+      }
     }
   },
   "verification": {
@@ -8431,6 +8696,28 @@
         "checked": [
           "coverage.notes",
           "parameters.seniority_increments_by_subsector"
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-turismo-confesercenti-notice",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The termination notice of arts. 193-195, 217 and 263, from a proposal by gpt-6-sol on the signed text of 22 July 2024.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice",
+          "parameters.employer_options.seasonal_business"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246905",
+            "sha256": "38061d11d7b5e582597082787cde42e0f7d4d0878a80a68cb140cea033cbd180"
+          }
+        ],
+        "findings": [
+          "The three tables and art. 194 c. 4 match the page images of pp. 139-140; arts. 217 and 263 (OCR of pp. 161 and 185) set 15 days for the seasonal hotels and campsites."
         ]
       }
     ]
