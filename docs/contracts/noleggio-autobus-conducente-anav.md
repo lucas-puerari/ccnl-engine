@@ -31,9 +31,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | termination_notice |
+| **Limits of this contract** | — |
 
-1 documented simplification(s) and 1 missing feature(s): see [Known simplifications](#known-simplifications).
+1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-05-23 |
-| **Last review** | 2026-12-11 |
+| **Last review** | 2026-12-16 |
 | **Latest salary tranche** | 2026-08-01 |
 
 ## Review history
@@ -75,6 +75,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-07 | claude-opus-5-5 (ai) | Art. 46 c. 2 and art. 26 against the page images. | corrected | Every worker was divided by 173: custodians and car drivers take 191 and 182.<br>HOURLY DIVISOR (art. 46 c. 2, https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf, sha256 d42285732f2b7918d8672b53ac57a50f46887c14c586b44d0f7fbcb97ba2bfa9, PDF p. 62, read on the page image): 'La retribuzione oraria si ottiene dividendo gli elementi mensili della retribuzione per: 191 per il personale di custodia - guardiani notturni; 182 per il personale conducente di auto; 173 per il personale a 40 ore settimanali.' The divisor follows the full-time week of art. 26 (PDF p. 42: 44 hours for custodians and night guards, 40 with promiscuous duties, 42 for car drivers), read from Employment.full_time_weekly_hours (time_supplements.week_divisors): 191 at 44 hours, 182 at 42, 173 otherwise. Maintainer decision of 2026-12-07 (general criteria: worker-favourable reading, ask the caller the least): a custodian with promiscuous duties works 40 hours and takes 173, and an employment that does not state its week takes 173, the divisor that pays more. |
 | 2026-12-07 | claude-opus-5-5 (ai) | Art. 47 against the page image. | corrected | The increment ran from the month after the biennium and a promotion repriced the matured increments.<br>SENIORITY (art. 47, https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf, sha256 d42285732f2b7918d8672b53ac57a50f46887c14c586b44d0f7fbcb97ba2bfa9, PDF p. 63, read on the page image): nine biennial increments (c. 1, 4), from the first day of the month after the biennium (c. 2), or of its own month when 'i giorni nel mese in cui si compie il biennio di servizio - oltre il termine di compimento del biennio stesso - siano superiori a 15' (c. 3, seniority_increments.mid_month_days); on a promotion 'il dipendente mantiene l'importo in cifra fissa degli aumenti maturati nel livello di provenienza' and the fraction of biennium in progress counts (c. 5): the engine keeps the matured increments at the amounts of the level of origin (SeniorityFact.promotion) and prices the later ones at the new level (on_promotion.kept_fixed). |
 | 2026-12-11 | claude-opus-5-5 (ai) | Ordinary INPS-recognised sickness, art. 39, signed PDF pp. 52-54; 2025 renewal checked for changes. | confirmed | Independently OCRed the signed scan and checked the extracted text via pdftotext: twelve months in 36, full net pay for six months then half for six for all employees, INPS deducted. Requested post-comporto unpaid leave is not encodable as ordinary pay. |
+| 2026-12-16 | claude-opus-5-5 (ai) | The termination notice of art. 40, from a proposal by gpt-6-sol on the signed CCNL of 2022 and the renewal of 2025. | confirmed | The four level groups, the halving and the start match the page image of p. 54; the 2025 renewal keeps art. 40. |
 
 ## Salary table
 
@@ -306,6 +307,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     SALARY TABLES: the minimums of October 2023 are those of the signed CCNL of 6 October 2022 (allegato 5, PDF p. 83; the same column of ANAV's Allegato n. 2 of 7 October 2022); the renewal of 23 May 2025 (ANAV, signed, pp. 1-2) adds 60 EUR at C2 from July 2025 and 100 EUR from August 2026, re-proportioned by the parameters (100/134 for C4 and so on). The agreement does not state the rounding of the re-proportioned amounts: the file rounds the whole increase once, as the 2022 Allegato n. 2 adds the aumento a regime to the old tabellare (a cent may differ from rounding each tranche, e.g. C4 915,65 against 915,66).
     
     APPRENTICE SENIORITY (Art. 21 c. 9-10, p. 37): the apprentice pay lists 'la retribuzione tabellare, l'ex indennità di contingenza + e.d.r.' and named allowances, no increment; on continuation 'l'intero periodo di apprendistato professionalizzante è utile [...] ai fini degli aumenti periodici di anzianità'. apprentice_amount 0 during the apprenticeship and apprenticeship_credit_share 1 after it.
+    
+    TERMINATION NOTICE (art. 40 of the CCNL of 6 October 2022, unchanged by the 2025 renewal): Q1, Q2, A1 4 months; A2, B1 3; B2, B3, C1 2; C2, C3, C4 15 days; at any service; resignation at half (7.5 days rounded down to 7); from the day of the communication.
     
     SENIORITY (art. 47, https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf, sha256 d42285732f2b7918d8672b53ac57a50f46887c14c586b44d0f7fbcb97ba2bfa9, PDF p. 63, read on the page image): nine biennial increments (c. 1, 4), from the first day of the month after the biennium (c. 2), or of its own month when 'i giorni nel mese in cui si compie il biennio di servizio - oltre il termine di compimento del biennio stesso - siano superiori a 15' (c. 3, seniority_increments.mid_month_days); on a promotion 'il dipendente mantiene l'importo in cifra fissa degli aumenti maturati nel livello di provenienza' and the fraction of biennium in progress counts (c. 5): the engine keeps the matured increments at the amounts of the level of origin (SeniorityFact.promotion) and prices the later ones at the new level (on_promotion.kept_fixed).
     

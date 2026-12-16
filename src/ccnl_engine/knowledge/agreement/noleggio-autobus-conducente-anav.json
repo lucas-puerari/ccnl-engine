@@ -127,8 +127,8 @@
         "text": "HOURLY DIVISOR (art. 46 c. 2, https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf, sha256 d42285732f2b7918d8672b53ac57a50f46887c14c586b44d0f7fbcb97ba2bfa9, PDF p. 62, read on the page image): 'La retribuzione oraria si ottiene dividendo gli elementi mensili della retribuzione per: 191 per il personale di custodia - guardiani notturni; 182 per il personale conducente di auto; 173 per il personale a 40 ore settimanali.' The divisor follows the full-time week of art. 26 (PDF p. 42: 44 hours for custodians and night guards, 40 with promiscuous duties, 42 for car drivers), read from Employment.full_time_weekly_hours (time_supplements.week_divisors): 191 at 44 hours, 182 at 42, 173 otherwise. Maintainer decision of 2026-12-07 (general criteria: worker-favourable reading, ask the caller the least): a custodian with promiscuous duties works 40 hours and takes 173, and an employment that does not state its week takes 173, the divisor that pays more."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: oCR of 2022 signed text Art. 40: Q1 4 calendar months dismissal, 2 months resignation, from effective communication; PDF page 54. Image/OCR and exact signed PDF URL still require review.",
+        "kind": "info",
+        "text": "TERMINATION NOTICE (art. 40 of the CCNL of 6 October 2022, unchanged by the 2025 renewal): Q1, Q2, A1 4 months; A2, B1 3; B2, B3, C1 2; C2, C3, C4 15 days; at any service; resignation at half (7.5 days rounded down to 7); from the day of the communication.",
         "capability": "termination_notice"
       }
     ]
@@ -534,6 +534,31 @@
         ],
         "findings": [
           "Independently OCRed the signed scan and checked the extracted text via pdftotext: twelve months in 36, full net pay for six months then half for six for all employees, INPS deducted. Requested post-comporto unpaid leave is not encodable as ordinary pay."
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-anav-notice",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The termination notice of art. 40, from a proposal by gpt-6-sol on the signed CCNL of 2022 and the renewal of 2025.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf",
+            "sha256": "d42285732f2b7918d8672b53ac57a50f46887c14c586b44d0f7fbcb97ba2bfa9"
+          },
+          {
+            "url": "https://anav.it/wp-content/uploads/2025/05/accordo-nazionale-di-rinnovo-del-ccnl-noleggio-autobus-con-conducente-e-le-relativie-attivita-correlate-23-maggio-2025.pdf",
+            "sha256": "a66db54eb020e05893f2685b5beb4b279fde605e0213ca48b7aa0b9c590cc093"
+          }
+        ],
+        "findings": [
+          "The four level groups, the halving and the start match the page image of p. 54; the 2025 renewal keeps art. 40."
         ]
       }
     ]
@@ -4500,7 +4525,7 @@
     "effective_until": "2026-12-31",
     "source": "https://anav.it/wp-content/uploads/2025/05/accordo-nazionale-di-rinnovo-del-ccnl-noleggio-autobus-con-conducente-e-le-relativie-attivita-correlate-23-maggio-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "be7ee9f46f8d33ef02fbc89b98511cd2ce3acaded1460b2c3bdbdd8b8ec337bb",
+    "source_hash": "ae9a7e5af0511f3aaa3e254cd4419b9c3fb8426a91b53e5b913f20f22357e950",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -5299,6 +5324,126 @@
           "effective_from": "2022-10-06",
           "verification_status": "unverified"
         }
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "Q1",
+            "Q2",
+            "A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 4
+        },
+        {
+          "levels": [
+            "Q1",
+            "Q2",
+            "A1"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 2
+        },
+        {
+          "levels": [
+            "A2",
+            "B1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 3
+        },
+        {
+          "levels": [
+            "A2",
+            "B1"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "B2",
+            "B3",
+            "C1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2
+        },
+        {
+          "levels": [
+            "B2",
+            "B3",
+            "C1"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1
+        },
+        {
+          "levels": [
+            "C2",
+            "C3",
+            "C4"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "days": 15
+        },
+        {
+          "levels": [
+            "C2",
+            "C3",
+            "C4"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "days": 7
+        }
+      ],
+      "starts": "same_day",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "anav-ccnl-noleggio-autobus-2022",
+            "title": "CCNL noleggio autobus con conducente e relative attività correlate, 6 ottobre 2022 (testo firmato, ANAV)",
+            "kind": "associazione",
+            "url": "https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf",
+            "sha256": "d42285732f2b7918d8672b53ac57a50f46887c14c586b44d0f7fbcb97ba2bfa9",
+            "published_on": "2022-10-06"
+          },
+          "page": "54",
+          "section": "Articolo 40 (preavviso di licenziamento e di dimissioni)",
+          "quote": "Livelli Q1, Q2 e A1: mesi 4; Livelli A2 e B1: mesi 3; Livelli B2, B3 e C1: mesi 2; Livelli C2, C3 e C4: giorni 15. 2. Nel caso di dimissioni da parte del lavoratore i termini di cui innanzi sono ridotti al 50%. 3. I termini di disdetta decorreranno dalla data dell'effettiva comunicazione."
+        },
+        "transformation": "Art. 40 (scanned signed text, read on the page image of p. 54): Q1, Q2, A1 4 months; A2, B1 3; B2, B3, C1 2; C2, C3, C4 15 days; at any service and for every category. Resignation at half: 2 months, 1 month and 15 days, 1 month, 7 days (7.5 rounded down, general criterion of 2026-12-06). The notice runs from the day the act is communicated (same_day). The renewal of 23 May 2025 (in force to 31 December 2026) keeps the provisions of the 2022 CCNL it does not amend, and does not amend art. 40.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-16T10:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T20:10:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-anav-notice",
+          "effective_from": "2022-10-06"
+        },
+        "note": "Art. 40 c. 6 counts the worked notice in the TFR and is silent on the indemnity: tfr_base unset. Not modelled: the recipient's early end without indemnity (c. 7)."
       }
     }
   }
