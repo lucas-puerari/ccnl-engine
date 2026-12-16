@@ -405,7 +405,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/ceramica-industria-confindustria",
       "ruleset_version": "2026.2",
-      "source_hash": "653220db4038c84e0f1b749877dc3dbde678cd71597fb509794598c6802d8ab3",
+      "source_hash": "9f9cb64dbba5fd0e8a4c52c9b73f9b7aa0144d4623b2dae92a452c314dabb245",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/ceramica-industria-confindustria.json.gz"
