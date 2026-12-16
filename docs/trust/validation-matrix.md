@@ -47,13 +47,14 @@ Totals matched against any independent output (provider packets, real payslips, 
 - `pubblici-esercizi-fipe-angem`: base_salary
 - `turismo-federalberghi`: base_salary
 
-Employer cost has no independent comparison for `commercio-confcommercio`, `edilizia-ance`, `edilizia-ance-impiegati`, `metalmeccanico-federmeccanica`, `pubblici-esercizi-fipe-angem`, `pubblici-esercizi-fipe-angem-ristorazione-collettiva`, `turismo-federalberghi` among the `production` CCNLs.
+Employer cost has no independent comparison for `commercio-confcommercio`, `cooperative-sociali`, `edilizia-ance`, `edilizia-ance-impiegati`, `metalmeccanico-federmeccanica`, `pubblici-esercizi-fipe-angem`, `pubblici-esercizi-fipe-angem-ristorazione-collettiva`, `turismo-federalberghi` among the `production` CCNLs.
 
 Proof of each total of the `production` CCNLs: `independent` (a provider output matched it), `explained` (a provider packet explained the difference), `hand oracle`, `source-linked`, or a dash for none.
 
 | CCNL | base_salary | gross | employee_contributions | employer_contributions | tax | net | tfr | employer_cost |
 |---|---|---|---|---|---|---|---|---|
 | `commercio-confcommercio` | independent | independent | hand oracle | hand oracle | hand oracle | hand oracle | independent | hand oracle |
+| `cooperative-sociali` | independent | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle |
 | `edilizia-ance` | independent | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle |
 | `edilizia-ance-impiegati` | independent | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle |
 | `metalmeccanico-federmeccanica` | independent | independent | independent | hand oracle | independent | independent | independent | hand oracle |
@@ -61,7 +62,7 @@ Proof of each total of the `production` CCNLs: `independent` (a provider output 
 | `pubblici-esercizi-fipe-angem-ristorazione-collettiva` | independent | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle |
 | `turismo-federalberghi` | independent | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle |
 
-Totals with an independent match: 14 of 56; net 1 of 7; employer cost 0 of 7.
+Totals with an independent match: 15 of 64; net 1 of 8; employer cost 0 of 8.
 
 <!-- validation-summary:end -->
 
@@ -75,7 +76,7 @@ Totals with an independent match: 14 of 56; net 1 of 7; employer cost 0 of 7.
 | `chimica-farmaceutica-federchimica` | reviewed | primary | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount 16-50, minimo tranche of July, trattamento integrativo and somma esente bands | base_salary (source-linked), employee_contributions (hand oracle), employer_contributions (hand oracle), employer_cost (hand oracle), gross (hand oracle), net (hand oracle), tax (hand oracle), tfr (hand oracle) | — | — | match | 2026-12-16 | 2027-04-30 |
 | `commercio-confcommercio` | production | payslip or official example, primary, real payslip, validation packet | conguaglio, extra month, ordinary month, termination | permanent, full time, permanent, hours not stated | — | headcount 10, headcount 50, headcount 60, headcount above 15, provincial element in force, tranche of November, trattamento integrativo and somma esente bands | base_salary (provider output), employee_contributions (hand oracle), employer_contributions (hand oracle), employer_cost (hand oracle), gross (provider output), net (hand oracle), tax (hand oracle), tfr (provider output) | fixed_allowances (provider output) | employee_inps_rate (provider output) | engine bug fixed, explained variance, match | 2026-12-10 | 2027-03-31 |
 | `concia-unic` | reviewed | primary | ordinary month | permanent, full time | — | — | base_salary (source-linked) | — | — | match | 2026-12-13 | 2027-01-31 |
-| `cooperative-sociali` | reviewed | payslip or official example, primary | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount above 15, quattordicesima of half a month, trattamento integrativo and somma esente bands | base_salary (provider output), employee_contributions (hand oracle), employer_contributions (hand oracle), employer_cost (hand oracle), gross (hand oracle), net (hand oracle), tax (hand oracle), tfr (hand oracle) | — | — | match | 2026-12-13 | 2027-01-31 |
+| `cooperative-sociali` | production | payslip or official example, primary | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount above 15, quattordicesima of half a month, trattamento integrativo and somma esente bands | base_salary (provider output), employee_contributions (hand oracle), employer_contributions (hand oracle), employer_cost (hand oracle), gross (hand oracle), net (hand oracle), tax (hand oracle), tfr (hand oracle) | — | — | match | 2026-12-13 | 2027-01-31 |
 | `dmo-federdistribuzione` | reviewed | primary | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount above 15, tranche of November, trattamento integrativo and somma esente bands | base_salary (source-linked), employee_contributions (hand oracle), employer_contributions (hand oracle), employer_cost (hand oracle), gross (hand oracle), net (hand oracle), tax (hand oracle), tfr (hand oracle) | fixed_allowances (source-linked) | — | match | 2026-12-13 | 2027-04-01 |
 | `edilizia-ance-impiegati` | production | payslip or official example, primary | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount 16-50, minimo tranche of March, trattamento integrativo and somma esente bands | base_salary (provider output), employee_contributions (hand oracle), employer_contributions (hand oracle), employer_cost (hand oracle), gross (hand oracle), net (hand oracle), tax (hand oracle), tfr (hand oracle) | fixed_allowances (provider output) | — | match | 2026-12-13 | 2027-02-28 |
 | `edilizia-ance` | production | payslip or official example, primary, real payslip | conguaglio, ordinary month, termination | permanent, full time, permanent, hours not stated, permanent, paid by the hour | pension fund | headcount 16-50, headcount 50, minimo tranche of March, trattamento integrativo and somma esente bands | base_salary (provider output), employee_contributions (hand oracle), employer_contributions (hand oracle), employer_cost (hand oracle), gross (hand oracle), net (hand oracle), tax (hand oracle), tfr (hand oracle) | fixed_allowances (provider output) | employee_inps_rate (provider output), hourly_percentages (source-linked) | match | 2026-12-13 | 2027-02-28 |
