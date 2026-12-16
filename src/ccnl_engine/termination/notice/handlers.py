@@ -189,7 +189,7 @@ def _handle_notice_indemnity(
         return found
     band, months = found
     rules = present(terms.rules)  # a band comes from the CCNL notice
-    starts = band.starts or rules.starts
+    starts = rules.start_of(band, event.received_on)
     period = deferred(
         lambda day: period_of(
             band, day, starts, terms.week_days, terms.holidays, terms.absences

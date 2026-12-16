@@ -166,6 +166,11 @@ class NoticeRules(BaseModel):
         bands: The bands; for a level and a cause, ordered by
             ``up_to_months`` with the open-ended band last.
         starts: The day the notice starts from.
+        starts_from: The first day an act must be received on for
+            :attr:`starts` to apply; an act received earlier starts the day
+            after, under the text the CCNL replaced (RSA AIOP art. 66: the
+            1st or the 16th only from the effect of the CCNL of 10 December
+            2026); ``None`` for any act.
         suspended_by_absence: Whether a documented sickness or work injury
             keeps the notice from starting and interrupts it (Assofarm art.
             43 c. 6).
@@ -186,6 +191,7 @@ class NoticeRules(BaseModel):
 
     bands: tuple[NoticeBand, ...] = Field(min_length=1)
     starts: NoticeStart = NoticeStart.DAY_AFTER
+    starts_from: date | None = None
     suspended_by_absence: bool = False
     start_deferred_on_dismissal: bool = False
     tfr_base: bool | None = None
@@ -217,6 +223,17 @@ class NoticeRules(BaseModel):
                 )
                 raise ValueError(msg)
         return self
+
+    def start_of(self, band: NoticeBand, received_on: date) -> NoticeStart:
+        """Return the day the notice of ``band`` starts from, for an act.
+
+        Returns:
+            The start of the band or of the CCNL; the day after for an act
+            received before :attr:`starts_from`.
+        """
+        if self.starts_from is not None and received_on < self.starts_from:
+            return NoticeStart.DAY_AFTER
+        return band.starts or self.starts
 
     @property
     def roles(self) -> frozenset[str]:
