@@ -101,8 +101,8 @@
         "text": "APPRENTICE SENIORITY (Apprendistato professionalizzante, punto 5 lett. h, p. 50 of the signed CCNL of 28 February 2023, read on the page image): 'L'intero periodo di apprendistato professionalizzante è utile ai fini della maturazione dell'anzianità aziendale, anche ai fini degli aumenti periodici di anzianità; tali aumenti saranno corrisposti nelle misure previste dal livello di appartenenza': the apprentice accrues the scatti of art. 17 at the amount of the level he is classified at (seniority_increments.apprentice_level_amount)."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: the clause read could not be verified against the text in force in 2026.",
+        "kind": "info",
+        "text": "TERMINATION NOTICE: art. 32, quadri 4 months and the other workers 2, halved on the resignation of an impiegato. Level 1 holds operai and impiegati: on resignation the worker's category (Employment.category) sets its notice. The quadro who resigns gives half, 2 months: L. 190/1985 art. 2 c. 2 applies to quadri the rules of the impiegati.",
         "capability": "termination_notice"
       }
     ]
@@ -236,6 +236,28 @@
         ],
         "findings": [
           "Checked the source scan through its searchable OCR PDF with pdftotext: seniority bands, 24/30-month rolling windows and full/half-pay blocks; month-to-day conversion uses the engine's 30-day convention. T.B.C. exclusion and requested unpaid leave remain outside the ordinary rule."
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-autoscuole-notice",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The notice of art. 32 of the signed CCNL 2023 and the classification of the renewal of 18 November 2026 for level 1.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          },
+          {
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL%20AUT-STU%20IPOTESI%20DI%20ACCORDO%2018-11-2026.pdf",
+            "sha256": "d71199d26a8c1fb4f847a6a4ee980ce9fa59b110ab5a60efd7319366b3dc16de"
+          }
+        ],
+        "findings": [
+          "Art. 32 (p. 34): quadri 4 months, every other worker 2, halved on the resignation of an impiegato, from the 1st or the 16th; the renewal does not replace it.",
+          "Corrected: level 1 named only impiegato; its profiles are fattorino, addetto alle pulizie and usciere, and the apprenticeship clause names operai of levels 5 to 1, so level 1 names no category."
         ]
       }
     ]
@@ -1486,7 +1508,7 @@
           }
         }
       ],
-      "category": "impiegato",
+      "category": null,
       "provenance": {
         "status": "derived",
         "location": {
@@ -1621,7 +1643,7 @@
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "6173d21bc92b22455bc51bd36aa2c692329bba076bd192a09158360fc06ca4ac",
+    "source_hash": "442b7a28420e2ce4ca626f8cd28138169b7ee1647cc0ec8beb381186ce313c3f",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },
@@ -2308,6 +2330,124 @@
         },
         "transformation": "The daily pay is the monthly pay over 22 on a five-day week, over 26 on a six-day week (Employment.full_time_week_days).",
         "note": "Scanned PDF: the quote is read from the OCR of the page."
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "Q"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 4,
+          "categories": [
+            "quadro"
+          ]
+        },
+        {
+          "levels": [
+            "Q"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 2,
+          "categories": [
+            "quadro"
+          ]
+        },
+        {
+          "levels": [
+            "5",
+            "4",
+            "3",
+            "2"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "5",
+            "4",
+            "3",
+            "2"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2
+        },
+        {
+          "levels": [
+            "1"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "1"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 2,
+          "categories": [
+            "operaio"
+          ]
+        }
+      ],
+      "starts": "first_or_sixteenth",
+      "tfr_base": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "autoscuole-unasca-ccnl-2023",
+            "title": "CCNL Autoscuole, scuole nautiche e studi di consulenza automobilistica firmato il 28 febbraio 2023",
+            "kind": "associazione",
+            "url": "https://www.unasca.it/PDF/ccnl/CCNL_AUTOSCUOLE_-_SCUOLE_NAUTICHE_-_STUDI_DI_CONSULENZA_AUTOMOBILISTICA_FIRMATO_IL_28-02-2023.pdf",
+            "sha256": "e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4"
+          },
+          "page": "34",
+          "section": "Art. 32 - Preavviso; art. 6 classificazione del rinnovo del 18 novembre 2026 (pp. 5-7)",
+          "quote": "a) mesi 4 (quattro) per i quadri intermedi; b) mesi 2 (due) per tutti gli altri lavoratori. Il periodo di preavviso decorre dal giorno 1 o dal giorno 16 di ciascun mese. Nel caso di dimissioni da parte dell'impiegato i termini di preavviso sono ridotti alla metà."
+        },
+        "transformation": "Art. 32 (scanned, read by OCR and checked on the page image), not replaced by the renewal of 18 November 2026: quadri 4 months and every other worker 2 months, from the 1st or the 16th; the impiegato who resigns gives half, and so does the quadro (L. 190/1985 art. 2 c. 2: the rules of the impiegati apply to the quadri unless the CCNL says otherwise), the operaio the whole. The notice counts for the TFR (tfr_base). Art. 6 of the renewal calls levels 5 to 2 impiegati and level 1 'lavoratori' (fattorino, addetto alle pulizie, usciere), and the apprenticeship clause names 'operai e impiegati, dei livelli dal 5° al 1°': level 1 names no category, and the worker's category sets its notice on resignation.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-16T15:55:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T15:55:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-autoscuole-notice"
+        }
       }
     }
   }
