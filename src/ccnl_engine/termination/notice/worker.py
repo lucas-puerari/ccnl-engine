@@ -19,9 +19,10 @@ if TYPE_CHECKING:
     from datetime import date
 
     from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
+    from ccnl_engine.termination.notice.rules import NoticePeriod
     from ccnl_engine.termination.notice.services import NoticeTerms
 
-__all__ = ["in_probation", "resignation_unworked_days"]
+__all__ = ["in_probation", "resignation_period", "resignation_unworked_days"]
 
 
 def in_probation(event: NoticeIndemnityEvent, terms: NoticeTerms) -> bool:
@@ -35,23 +36,24 @@ def in_probation(event: NoticeIndemnityEvent, terms: NoticeTerms) -> bool:
     return until is not None and event.received_on <= until
 
 
-def resignation_unworked_days(
-    event: NoticeIndemnityEvent, terms: NoticeTerms, ended: date
-) -> int | None:
-    """Return the days of the resignation notice the worker did not work.
+def resignation_period(
+    event: NoticeIndemnityEvent, terms: NoticeTerms
+) -> NoticePeriod | None:
+    """Return the notice period of the CCNL band for a resignation.
+
+    The caller has checked that the bands do not depend on an unstated role.
 
     Returns:
-        The unworked days of the notice of the CCNL band for a resignation,
-        ``None`` when the CCNL or the seniority does not give the band.
+        The period, ``None`` when the CCNL or the seniority does not give
+        the band.
     """
     rules, seniority = terms.rules, terms.seniority
     if rules is None or seniority is None:
         return None
-    months = seniority.months_at(event.received_on)
     band = rules.band(
         terms.level,
         TerminationCause.RESIGNATION,
-        months,
+        seniority.months_at(event.received_on),
         terms.category,
         terms.hired_on,
         part_month=seniority.part_month_on(event.received_on),
@@ -60,7 +62,18 @@ def resignation_unworked_days(
     if band is None:
         return None
     starts = rules.start_of(band, event.received_on)
-    period = period_of(
+    return period_of(
         band, event.received_on, starts, terms.week_days, terms.holidays, terms.absences
     )
-    return period.unworked_days(ended)
+
+
+def resignation_unworked_days(
+    event: NoticeIndemnityEvent, terms: NoticeTerms, ended: date
+) -> int | None:
+    """Return the days of the resignation notice the worker did not work.
+
+    Returns:
+        The unworked days of :func:`resignation_period`, ``None`` without it.
+    """
+    period = resignation_period(event, terms)
+    return None if period is None else period.unworked_days(ended)

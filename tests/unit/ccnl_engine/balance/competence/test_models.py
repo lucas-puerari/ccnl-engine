@@ -305,3 +305,35 @@ class TestEntryAbsenceDays:
             entry_absence_hours=([date(2026, 1, 5), Decimal(2)],)  # type: ignore[arg-type]
         )
         assert state.entry_absence_hours == ((date(2026, 1, 5), Decimal(2)),)
+
+
+_MARCH = (date(2026, 3, 2), date(2026, 3, 6))
+_APRIL = (date(2026, 4, 1), date(2026, 4, 3))
+
+
+@pytest.mark.parametrize(
+    "spans",
+    [
+        ((date(2026, 3, 6), date(2026, 3, 2)),),
+        ((date(2026, 3, 2),),),
+        (("2026-03-02", "2026-03-06"),),
+        (_APRIL, _MARCH),
+        (_MARCH, _MARCH),
+    ],
+)
+@pytest.mark.parametrize("field", ["ferie_spans", "injury_spans"])
+def test_the_absence_spans_are_valid_and_in_order(
+    field: str, spans: tuple[tuple[object, ...], ...]
+) -> None:
+    """A span is two days in order; the spans are distinct, in day order."""
+    with pytest.raises(InvalidInputError) as info:
+        EmploymentAccrualState(**{field: spans})  # type: ignore[arg-type]
+
+    assert str(info.value.field).startswith(f"EmploymentAccrualState.{field}")
+
+
+def test_valid_absence_spans_are_kept() -> None:
+    """Two distinct spans in day order stay as stated."""
+    state = EmploymentAccrualState(ferie_spans=(_MARCH, _APRIL))
+
+    assert state.ferie_spans == (_MARCH, _APRIL)
