@@ -218,6 +218,11 @@
       {
         "kind": "info",
         "text": "TERZO ELEMENTO (art. 61, p. 86 of the consolidated text of 25 September 2025, sha256 99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24): a further element (EUR 17.52 at the 3rd level) is due only to workers with seniority up to 30 September 1981. A rare historical case, not modelled on the levels: the caller states it as an individual element (general criterion: rare cases through existing inputs)."
+      },
+      {
+        "kind": "info",
+        "text": "PERMITS AT THE DEADLINE: art. 9 c. 14 and art. 14 c. 3 pay the ROL and ex festività not taken in their year 'con la retribuzione in atto al momento della scadenza entro il mese di aprile successivo'. The engine pays them with the April pay of the next year at the hourly quota of that month: when the minimum rises on 1 January the amount is a few cents an hour above the December rate.",
+        "capability": "leave"
       }
     ]
   },
@@ -3113,7 +3118,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "20cd40bed7a380c68a9ac03cc433a39c15bd915b0a607ec72f64efdb3fe02080",
+    "source_hash": "4c829a8040ac2ec0480f36a4c343474c50dd2da5eee0f15d6d1951e65145077c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5789,6 +5794,38 @@
           "The leave accrual was not encoded: the residual ferie, ROL and ex festività were not paid at a termination. Added from arts. 24, 9 c. 14 and 14, with the 1/22 and 1/168 basis of art. 61 c. 3 and the deadline of April of the next year.",
           "The quattordicesima was paid in June and the tredicesima with the December pay: art. 19 c. 2 pays it by 10 July, art. 18 c. 1 on 16 December.",
           "The EDR of 18 May 2021 entered the leave and notice indemnities, against \"non avrà incidenza su alcun istituto contrattuale\" (pp. 82-83)."
+        ]
+      },
+      {
+        "id": "2026-12-16-gpt-logistica-recheck",
+        "date": "2026-12-16",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Independent recheck, by a separate model, of every value the same-process reviews of 16 December 2026 checked (notice, payment days of the extra months, leave and permit rules, EDR of 18 May 2021) against the signed consolidated text of 25 September 2025.",
+        "independence": "separate_model",
+        "rechecks": [
+          "2026-12-16-ai-logistica-notice-resignation-operai",
+          "2026-12-16-ai-logistica-leave-and-extra-month-days"
+        ],
+        "checked": [
+          "levels[].fixed_allowances[EDR_2021]",
+          "parameters.fourteenth_payment_day",
+          "parameters.thirteenth_payment_day",
+          "work_rules.leave_rules",
+          "work_rules.notice"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Art. 36 (pp. 53-54): every dismissal band, the halved resignation of the impiegati, the six working days of the operai, the start on the 1st or the 16th and the TFR count confirmed; the half of 15 days and of a month and 15 days is rounded down to 7 and 22 days, by the decision of 13 December on fractions of a day; the quadri take the rules of the impiegati (L. 190/1985 art. 2 c. 2).",
+          "Arts. 18 c. 1 and 19 c. 2 (pp. 41-42): the tredicesima on 16 December and the quattordicesima by 10 July confirmed.",
+          "Arts. 24, 9 c. 14, 14 and 61 c. 3 (pp. 28, 40, 45, 86): 22 days of ferie (26 on six days), the month credited over 15 days, the half-day rounding, 40 hours of ROL, four ex festività, the 1/22, 1/26 and 1/168 bases confirmed. The permits lapse at the end of their year and are paid 'con la retribuzione in atto al momento della scadenza entro il mese di aprile successivo': the engine pays them with the April pay at its rate, which exceeds the December rate when the minimum rises in January (coverage note).",
+          "EDR of 18 May 2021 (pp. 82-83): the amount of every level, 13 months and no incidence on the contractual institutes confirmed; it stays in the TFR base (art. 37 c. 2, p. 54). Level 6J ends on 1 January 2026 (art. 10, 'passerà al 6° livello'), so its EDR ends with it."
         ]
       }
     ],

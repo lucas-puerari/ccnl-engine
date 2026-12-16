@@ -1411,7 +1411,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/logistica-trasporto-confetra",
       "ruleset_version": "2026.2",
-      "source_hash": "20cd40bed7a380c68a9ac03cc433a39c15bd915b0a607ec72f64efdb3fe02080",
+      "source_hash": "4c829a8040ac2ec0480f36a4c343474c50dd2da5eee0f15d6d1951e65145077c",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/logistica-trasporto-confetra.json.gz"
