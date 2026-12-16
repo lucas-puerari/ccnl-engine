@@ -72,6 +72,14 @@ class StandbyRules(BaseModel):
             per ciascuna notte con 7 ore di reperibilità"); ``None`` when
             the CCNL has none.
         night_provenance: Source of :attr:`night_rate`.
+        residential_day_rate: Flat amount for each day of occasional standby
+            with the duty to reside in the facility (RSA AIOP art. 60:
+            "un'indennità lorda giornaliera di euro 6,16"); ``None`` when the
+            CCNL has none.
+        residential_month_rate: Flat amount for each month of programmed
+            standby with the duty to reside in the facility (RSA AIOP art.
+            60: 79.47); ``None`` when the CCNL has none.
+        residential_provenance: Source of the residential rates.
         provenance: Source and status of the rules.
     """
 
@@ -88,6 +96,9 @@ class StandbyRules(BaseModel):
     short_turn_premium_from: date | None = None
     night_rate: TimeSeries | None = None
     night_provenance: RuleProvenance | None = None
+    residential_day_rate: TimeSeries | None = None
+    residential_month_rate: TimeSeries | None = None
+    residential_provenance: RuleProvenance | None = None
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")
