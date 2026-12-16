@@ -32,8 +32,8 @@ from ccnl_engine.withholding.schedule.models import (
     WithholdingSlot,
 )
 from ccnl_engine.year.competence.run.services import plan_year
-from ccnl_engine.year.coverage.services import split_covered
 from ccnl_engine.year.payment.category.rules import year_ccnl
+from ccnl_engine.year.payment.settlement.rules import covered_payments
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -151,7 +151,7 @@ def prepare_year(plan: CompetenceYearPlan, repo: KnowledgeRepository) -> Prepare
         )
         for run in year_plan.schedule.runs
     )
-    payments, uncovered = split_covered(ccnl, planned)
+    payments, uncovered = covered_payments(ccnl, planned, plan)
     left_out = tuple(u.payment.run_id for u in uncovered)
     return PreparedYear(
         plan=plan,
