@@ -121,9 +121,6 @@ class NoticeBand(BaseModel):
         if self.six_day_week and not self.working_days:
             msg = "six_day_week is a count of working days"
             raise ValueError(msg)
-        if self.six_day_week and not self.working_days:
-            msg = "six_day_week is a count of working days"
-            raise ValueError(msg)
         return self
 
 
