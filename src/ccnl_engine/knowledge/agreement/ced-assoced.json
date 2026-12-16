@@ -206,8 +206,8 @@
         }
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: art. 194 adds resignation notice based on training in the previous 36 months and its duration; no training-condition input in the notice data model. Art. 193 has the normal table, but encoding it alone would misstate some resignations. Source is the signed 2025 text.",
+        "kind": "info",
+        "text": "TERMINATION NOTICE: arts. 188 and 193, calendar days by level group and service from the 1st or the 16th; art. 194 adds days to a resignation after the training the employer gave in the 36 months before it (EmploymentPeriod.training_hours: 0 for none, unstated asks it). 'A partire dal 5° anno' of art. 194 is read as beyond five years; the Quadri and level 6, not named in art. 194, gain nothing.",
         "capability": "termination_notice"
       }
     ]
@@ -2679,7 +2679,7 @@
     "effective_until": null,
     "source": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
     "verification_status": "unverified",
-    "source_hash": "4df2ec29d6ca4e317abdc7ac699ed636027c9f2da88a384813fb017746c2cbf9",
+    "source_hash": "e19f9093edf7ff33bfed0b5743dd47c71f1fc3ef4630affbe8d23bebce89681e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3702,6 +3702,337 @@
           "review_id": "2026-12-04-ai-ced-assoced-time-supplements"
         }
       }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "Q",
+            "QDIR",
+            "1"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 60
+        },
+        {
+          "levels": [
+            "Q",
+            "QDIR",
+            "1"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "days": 90
+        },
+        {
+          "levels": [
+            "Q",
+            "QDIR",
+            "1"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 120
+        },
+        {
+          "levels": [
+            "2",
+            "3S"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 45
+        },
+        {
+          "levels": [
+            "2",
+            "3S"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "days": 60
+        },
+        {
+          "levels": [
+            "2",
+            "3S"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 90
+        },
+        {
+          "levels": [
+            "3",
+            "4"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 30
+        },
+        {
+          "levels": [
+            "3",
+            "4"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "days": 45
+        },
+        {
+          "levels": [
+            "3",
+            "4"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 60
+        },
+        {
+          "levels": [
+            "5",
+            "6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 20
+        },
+        {
+          "levels": [
+            "5",
+            "6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "days": 30
+        },
+        {
+          "levels": [
+            "5",
+            "6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 45
+        }
+      ],
+      "starts": "first_or_sixteenth",
+      "training_extensions": [
+        {
+          "levels": [
+            "1",
+            "2"
+          ],
+          "more_than_hours": "16",
+          "up_to_months": 60,
+          "days": 30
+        },
+        {
+          "levels": [
+            "1",
+            "2"
+          ],
+          "more_than_hours": "16",
+          "up_to_months": 120,
+          "days": 35
+        },
+        {
+          "levels": [
+            "1",
+            "2"
+          ],
+          "more_than_hours": "16",
+          "days": 45
+        },
+        {
+          "levels": [
+            "1",
+            "2"
+          ],
+          "more_than_hours": "0",
+          "up_to_months": 60,
+          "days": 20
+        },
+        {
+          "levels": [
+            "1",
+            "2"
+          ],
+          "more_than_hours": "0",
+          "up_to_months": 120,
+          "days": 25
+        },
+        {
+          "levels": [
+            "1",
+            "2"
+          ],
+          "more_than_hours": "0",
+          "days": 30
+        },
+        {
+          "levels": [
+            "3S",
+            "3"
+          ],
+          "more_than_hours": "16",
+          "up_to_months": 60,
+          "days": 25
+        },
+        {
+          "levels": [
+            "3S",
+            "3"
+          ],
+          "more_than_hours": "16",
+          "up_to_months": 120,
+          "days": 30
+        },
+        {
+          "levels": [
+            "3S",
+            "3"
+          ],
+          "more_than_hours": "16",
+          "days": 35
+        },
+        {
+          "levels": [
+            "3S",
+            "3"
+          ],
+          "more_than_hours": "0",
+          "up_to_months": 60,
+          "days": 15
+        },
+        {
+          "levels": [
+            "3S",
+            "3"
+          ],
+          "more_than_hours": "0",
+          "up_to_months": 120,
+          "days": 20
+        },
+        {
+          "levels": [
+            "3S",
+            "3"
+          ],
+          "more_than_hours": "0",
+          "days": 25
+        },
+        {
+          "levels": [
+            "4",
+            "5"
+          ],
+          "more_than_hours": "16",
+          "up_to_months": 60,
+          "days": 20
+        },
+        {
+          "levels": [
+            "4",
+            "5"
+          ],
+          "more_than_hours": "16",
+          "up_to_months": 120,
+          "days": 20
+        },
+        {
+          "levels": [
+            "4",
+            "5"
+          ],
+          "more_than_hours": "16",
+          "days": 25
+        },
+        {
+          "levels": [
+            "4",
+            "5"
+          ],
+          "more_than_hours": "0",
+          "up_to_months": 60,
+          "days": 10
+        },
+        {
+          "levels": [
+            "4",
+            "5"
+          ],
+          "more_than_hours": "0",
+          "up_to_months": 120,
+          "days": 15
+        },
+        {
+          "levels": [
+            "4",
+            "5"
+          ],
+          "more_than_hours": "0",
+          "days": 20
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-ced-rinnovo-2025",
+            "title": "Accordo di rinnovo CCNL CED, ICT, Professioni Digitali e STP, 28 luglio 2025",
+            "kind": "associazione",
+            "url": "https://www.ccnlced.it/ccnl-ced-ict-professioni-digitali-stp/ccnlced-ict-professioni-digitali-stp/accordo-ccnlced-versione-con-indice-e-testo-ricercabile-del-28-luglio-2025.pdf",
+            "sha256": "e197c24e9028d8f0924893d9bab708107b1ffb015d963ee06c8c2ddbe87a772e"
+          },
+          "page": "33-34",
+          "section": "Art. 188 (Preavviso) e art. 193 (Dimissioni), articoli modificati; art. 194 invariato",
+          "quote": "I termini di preavviso, intesi in giorni di calendario, in caso di licenziamento, a decorrere dal primo o dal sedicesimo giorno di ciascun mese, sono i seguenti:"
+        },
+        "transformation": "Arts. 188 and 193 of the renewal of 28 July 2025 (pp. 33-34), the same table for either cause: Quadri and level 1 60, 90, 120 calendar days up to five years of service, up to ten and beyond; levels 2 and 3S 45, 60, 90; levels 3 and 4 30, 45, 60; levels 5 and 6 20, 30, 45 (art. 193 with the levels its note corrects). From the 1st or the 16th of the month. Art. 194 of the text of 9 March 2022 (pp. 116-117), unchanged: a resignation after training the employer gave in the 36 months before it, at no cost to the worker, adds for levels I/II 20, 25, 30 days (up to 16 hours) or 30, 35, 45 (beyond 16), for IIIS/III 15, 20, 25 or 25, 30, 35, for IV/V 10, 15, 20 or 20, 20, 25, below the 5th year of service, from it and from the 10th. 'A partire dal 5° anno' is read as beyond five years, the thresholds of art. 188 (the reading that favours the worker); the Quadri and level 6, which art. 194 does not name, gain nothing.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-16T19:30:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T19:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-ced-notice"
+        }
+      }
     }
   },
   "verification": {
@@ -4193,6 +4524,31 @@
           "levels.fixed_allowances",
           "meta.inps_sectors",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-ced-notice",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The notice of arts. 188, 193 and 194 of the CCNL CED as renewed on 28 July 2025.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ccnlced.it/ccnl-ced-ict-professioni-digitali-stp/ccnlced-ict-professioni-digitali-stp/accordo-ccnlced-versione-con-indice-e-testo-ricercabile-del-28-luglio-2025.pdf",
+            "sha256": "e197c24e9028d8f0924893d9bab708107b1ffb015d963ee06c8c2ddbe87a772e"
+          },
+          {
+            "url": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
+            "sha256": "1ee460e786c76ced31b09153adf30a99ccb59c8587b4080b5cfb7045d150661e"
+          }
+        ],
+        "findings": [
+          "Arts. 188, 193 and 194: the notice was not encoded; the resignation notice grows after the training the employer gave, now EmploymentPeriod.training_hours."
         ]
       }
     ]

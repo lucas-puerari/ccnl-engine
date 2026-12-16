@@ -31,9 +31,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | termination_notice |
+| **Limits of this contract** | — |
 
-1 documented simplification(s) and 1 missing feature(s): see [Known simplifications](#known-simplifications).
+1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-07-03 |
-| **Last review** | 2026-12-11 |
+| **Last review** | 2026-12-16 |
 | **Latest salary tranche** | 2027-12-01 |
 
 ## Review history
@@ -68,6 +68,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | Travel allowance of art. 36 and the salario di anzianità of arts. 29, 32-33, 43, 90: clauses read on the OCR of the signed PDF located by sha256. | corrected | Applied: work_rules.travel_allowance (EUR 50 a day, missions of several days only).<br>Resolved: the salario_di_anzianita limitation; the balance at 31/12/2005 is a worker fact (IndividualElement), re-sourced to the signed PDF. |
 | 2026-12-11 | claude-opus-5-5 (ai) | Apprenticeship source availability and destination-area classification, checked directly on page images of both agreements; superseded by the CNEL testo definitivo annex review below. | confirmed | The 56-page signed 2024 PDF refers to Annex 4 in Art. 25 but omits its economic text; the CNEL 84-page testo definitivo incorporates the 2018 agreement as Annex 4, verified and encoded in the subsequent review.<br>Only L1 is exclusively Area Prima ATA; L2-L5 have posts in other areas, requiring the post Area for eligibility. |
 | 2026-12-11 | claude-opus-5-5 (ai) | Annex 4 of the CNEL 2024 testo definitivo: 2018 agreement, scope, durations and tabular pay read directly from PDF pages 73-75 after checking its SHA-256. | corrected | The 2018 agreement is included as Annex 4 of the 2024 CNEL archive copy: L1 has 24 months and L2-L4 36 months, at 90% in the first year and 100% from month 13.<br>Only Area Prima ATA posts qualify; L2-L4 require the named track to prevent teaching posts being paid as apprentices. L5-L6 have no track. |
+| 2026-12-16 | claude-opus-5-5 (ai) | The notice of arts. 86 and 87 of the CCNL 2024-2027. | corrected | Art. 87 (pp. 46-47): the notice was not encoded; sickness alone interrupts it, and the total closure of the school brings it to 4 months. |
 
 ## Salary table
 
@@ -295,6 +296,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     APPRENTICESHIP (Layer 2): the 2018 agreement incorporated as Annex 4 in the CNEL 2024 testo definitivo (PDF pp. 73-75) restricts professional apprenticeships to Area Prima ATA. L1 is exclusively Area Prima ATA and has a default 24-month percentage track; L2-L4 include other posts and have a 36-month track only when Apprentice.track='area_prima_ata_36' confirms the post is Area Prima ATA. Without that named track L2-L4 are out of scope, as are L5-L6 (not listed among the Annex 4 destinations). Months 0-11 pay 90% and months 12 onward pay 100% of the destination level's tabellare (Annex 4 §8(1)-(2), p. 74; §13(1), p. 75). The maximum durations are contractual; the caller must supply elapsed apprenticeship months and the eligible post. Source: CNEL agreement 196245 https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/196245 (base64-decoded model.fileContent; sha256 ed5ddf286be20cec3dda922a7b1cbb5d4191027e846ce4459a452e65644e344c).
     
     COMPORTO OF SEVERAL ILLNESSES (Art. 62 A n. 2, CCNL 3 luglio 2024, PDF p. 36 (scanned), https://www.flcgil.it/files/pdf/20240703/ccnl-agidae-2024-2027-del-3-luglio-2024.pdf, sha256 2841728821ff41c4a41bc5c2253d02ae49844ca59407829858a787b89fc0babc): 'mantenimento del posto di lavoro per assenze, anche non continuative, fino ad un massimo di 12 mesi (365 gg.) nel periodo di 3 anni o meno, dovute anche ad eventi morbosi diversi.' Modelled as sickness_rules.comporto_windows (365 days within 36 months); n. 1 keeps 6 months of one continuous absence, and the life-saving therapy days the article leaves out are not modelled.
+    
+    TERMINATION NOTICE: art. 87, 1 month for levels 1 to 3 and 2 months for levels 4 to 6, 4 months on a dismissal for the total closure of the school (DismissalGround closure); a documented sickness interrupts it. The one month of art. 87 c. 3 for apprentices is not distinguished: an apprentice on an open-ended contract takes the notice of the level.
     
 
 ## Raw data

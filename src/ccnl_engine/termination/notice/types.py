@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from enum import StrEnum
 
-__all__ = ["NoticeStart"]
+__all__ = ["NoticeAbsence", "NoticeStart"]
 
 
 class NoticeStart(StrEnum):
@@ -36,3 +36,18 @@ class NoticeStart(StrEnum):
     SAME_DAY = "same_day"
     MONDAY = "monday"
     FIRST_OR_SIXTEENTH_WITH_GAP = "first_or_sixteenth_with_gap"
+
+
+class NoticeAbsence(StrEnum):
+    """An absence that suspends the notice by the CCNL.
+
+    Attributes:
+        SICKNESS: A documented sickness, and a non-work injury the
+            sickness rules cover (AGIDAE art. 87 c. 2: "La sopravvenuta
+            malattia interrompe il preavviso").
+        INJURY: A work injury (Orafi: "L'infortunio sul lavoro sospende il
+            decorso del preavviso nel caso di licenziamento").
+    """
+
+    SICKNESS = "sickness"
+    INJURY = "injury"

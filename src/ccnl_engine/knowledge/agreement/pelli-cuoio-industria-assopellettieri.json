@@ -2219,7 +2219,7 @@
     "effective_until": null,
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
     "verification_status": "unverified",
-    "source_hash": "0932fd2717e140dc6b5270f048e28f61d3e6d599472b52c383719309ebfef0b6",
+    "source_hash": "901e1554361cbe3e3ee6bf2a09037d28075dafb162da575b08ec9e5ce7f4f86f",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -3289,7 +3289,6 @@
         }
       ],
       "starts": "day_after",
-      "suspended_by_absence": false,
       "start_deferred_on_dismissal": false,
       "provenance": {
         "status": "verified",
@@ -3306,7 +3305,7 @@
           "section": "Artt. 81, 89 e 98 — preavviso",
           "quote": "La risoluzione del rapporto di lavoro dell’operaio e dell’apprendista non in prova, potrà avere luogo in qualunque giorno della settimana, mediante preavviso pari a:"
         },
-        "transformation": "PARTIAL transcription only. Operai: same periods for dismissal and resignation, weeks read as calendar weeks (7 days); any weekday start is represented by day_after. Intermedi and impiegati/quadri: only expressly specified dismissal durations; resignation durations are not supplied by arts. 89/98 and are NOT inferred from the dismissal tables. Intermedi use role intermedio; half-months represented as 15 calendar days; half of 2 months as 1 month and 15 days. Half-month represents a conventional 15 days. Mid-month/end-month starts represented by starts first_or_sixteenth. Article 81 prohibits overlapping ferie; neither start_deferred_on_dismissal nor suspended_by_absence encodes that prohibition. No later renewal has been independently verified.",
+        "transformation": "PARTIAL transcription only. Operai: same periods for dismissal and resignation, weeks read as calendar weeks (7 days); any weekday start is represented by day_after. Intermedi and impiegati/quadri: only expressly specified dismissal durations; resignation durations are not supplied by arts. 89/98 and are NOT inferred from the dismissal tables. Intermedi use role intermedio; half-months represented as 15 calendar days; half of 2 months as 1 month and 15 days. Half-month represents a conventional 15 days. Mid-month/end-month starts represented by starts first_or_sixteenth. Article 81 prohibits overlapping ferie; neither start_deferred_on_dismissal nor suspended_by encodes that prohibition. No later renewal has been independently verified.",
         "extraction": {
           "method": "ai",
           "extraction_timestamp": "2026-12-13T23:59:00Z",
