@@ -121,7 +121,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [consorzi-di-bonifica-snebi](../contracts/consorzi-di-bonifica-snebi.md) | `bonifica-forestazione` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
 | [contoterzismo-caiagromec](../contracts/contoterzismo-caiagromec.md) | `agricoltura` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
 | [cooperative-consorzi-agricoli](../contracts/cooperative-consorzi-agricoli.md) | `agricoltura` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
-| [cooperative-sociali](../contracts/cooperative-sociali.md) | `socio-sanitario` | reviewed | — | 0 rows | survey missing; 3 limitations awaiting publication |
+| [cooperative-sociali](../contracts/cooperative-sociali.md) | `socio-sanitario` | production | — | 0 rows | survey missing; 3 limitations awaiting publication |
 | [dirigenza-funzioni-centrali-aran](../contracts/dirigenza-funzioni-centrali-aran.md) | `dirigenza-pubblica` | exploratory | 2024-12-31 | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
 | [dirigenza-funzioni-locali-aran](../contracts/dirigenza-funzioni-locali-aran.md) | `dirigenza-pubblica` | exploratory | 2024-12-31 | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
 | [dirigenza-istruzione-ricerca-aran](../contracts/dirigenza-istruzione-ricerca-aran.md) | `dirigenza-pubblica` | exploratory | 2024-12-31 | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
@@ -134,21 +134,21 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [edilizia-artigianato-cna](../contracts/edilizia-artigianato-cna.md) | `edilizia` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
 | [edilizia-cooperative-ancpl](../contracts/edilizia-cooperative-ancpl.md) | `edilizia` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
 | [edilizia-pmi-confapi-aniem](../contracts/edilizia-pmi-confapi-aniem.md) | `edilizia` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
-| [elettrico-elettricita-futura](../contracts/elettrico-elettricita-futura.md) | `energia-utilities` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
+| [elettrico-elettricita-futura](../contracts/elettrico-elettricita-futura.md) | `energia-utilities` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
 | [energia-petrolio-confindustria](../contracts/energia-petrolio-confindustria.md) | `energia-utilities` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
 | [enti-ricerca-aran](../contracts/enti-ricerca-aran.md) | `pubblico-impiego` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
 | [esercizi-cinematografici-anec](../contracts/esercizi-cinematografici-anec.md) | `spettacolo-media` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
 | [farmacie-municipalizzate-assofarm](../contracts/farmacie-municipalizzate-assofarm.md) | `farmacie` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
 | [farmacie-private-h121](../contracts/farmacie-private-h121.md) | `farmacie` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
 | [farmacie-rurali-sussidiate-h121](../contracts/farmacie-rurali-sussidiate-h121.md) | `farmacie` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
-| [federcasa](../contracts/federcasa.md) | `servizi-immobiliari` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
+| [federcasa](../contracts/federcasa.md) | `servizi-immobiliari` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
 | [fiori-recisi-ancef](../contracts/fiori-recisi-ancef.md) | `commercio` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
 | [formazione-professionale](../contracts/formazione-professionale.md) | `istruzione-formazione` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
 | [forze-polizia-ordinamento-civile](../contracts/forze-polizia-ordinamento-civile.md) | `forze-polizia` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
 | [funivie-anef](../contracts/funivie-anef.md) | `trasporti-logistica` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
 | [funzioni-centrali-aran](../contracts/funzioni-centrali-aran.md) | `pubblico-impiego` | reviewed | — | 0 rows | survey missing; 3 limitations awaiting publication |
 | [funzioni-locali-aran](../contracts/funzioni-locali-aran.md) | `pubblico-impiego` | reviewed | 2024-12-31 | 0 rows | survey missing; 3 limitations awaiting publication |
-| [gas-acqua-utilitalia](../contracts/gas-acqua-utilitalia.md) | `energia-utilities` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
+| [gas-acqua-utilitalia](../contracts/gas-acqua-utilitalia.md) | `energia-utilities` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
 | [gomma-plastica-federazione-gomma-plastica](../contracts/gomma-plastica-federazione-gomma-plastica.md) | `chimica` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
 | [grafica-editoria-aieg](../contracts/grafica-editoria-aieg.md) | `carta-grafica` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
 | [igiene-ambientale-utilitalia](../contracts/igiene-ambientale-utilitalia.md) | `energia-utilities` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
@@ -176,8 +176,8 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [metalmeccanico-confimi-pmi](../contracts/metalmeccanico-confimi-pmi.md) | `metalmeccanica` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
 | [metalmeccanico-federmeccanica](../contracts/metalmeccanico-federmeccanica.md) | `metalmeccanica` | production | — | 1 rows | 1 open requirement; survey overtime: no scenario overtime_exempt_quota; survey perimeter not verified; 3 limitations awaiting publication |
 | [multiservizi-anip](../contracts/multiservizi-anip.md) | `pulizia-multiservizi` | exploratory | — | 0 rows | survey missing; 2 declared residuals; 3 limitations awaiting publication |
-| [noleggio-autobus-conducente-anav](../contracts/noleggio-autobus-conducente-anav.md) | `trasporti-logistica` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
-| [occhiali-occhialeria-industria](../contracts/occhiali-occhialeria-industria.md) | `tessile-moda` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
+| [noleggio-autobus-conducente-anav](../contracts/noleggio-autobus-conducente-anav.md) | `trasporti-logistica` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
+| [occhiali-occhialeria-industria](../contracts/occhiali-occhialeria-industria.md) | `tessile-moda` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
 | [ooss-unsic-confsal](../contracts/ooss-unsic-confsal.md) | `organizzazioni-associative` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
 | [operai-agricoli-florovivaisti](../contracts/operai-agricoli-florovivaisti.md) | `agricoltura` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
 | [orafi-argentieri-industria-federorafi](../contracts/orafi-argentieri-industria-federorafi.md) | `metalmeccanica` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
@@ -212,7 +212,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [tessile-smi](../contracts/tessile-smi.md) | `tessile-moda` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
 | [trasporto-aereo-assaeroporti](../contracts/trasporto-aereo-assaeroporti.md) | `trasporti-logistica` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
 | [trasporto-ferroviario-agens](../contracts/trasporto-ferroviario-agens.md) | `trasporti-logistica` | exploratory | 2026-12-31 | 0 rows | survey missing; 3 limitations awaiting publication |
-| [turismo-confesercenti](../contracts/turismo-confesercenti.md) | `turismo` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
+| [turismo-confesercenti](../contracts/turismo-confesercenti.md) | `turismo` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
 | [turismo-federalberghi](../contracts/turismo-federalberghi.md) | `turismo` | production | — | 0 rows | survey missing; 3 limitations awaiting publication |
 | [turismo-federalberghi-alberghi-minori](../contracts/turismo-federalberghi-alberghi-minori.md) | `turismo` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
 | [uneba-uneba](../contracts/uneba-uneba.md) | `socio-sanitario` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |

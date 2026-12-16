@@ -36,9 +36,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | termination_notice |
+| **Limits of this contract** | — |
 
-0 documented simplification(s) and 1 missing feature(s): see [Known simplifications](#known-simplifications).
+0 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -55,7 +55,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-02-11 |
-| **Last review** | 2026-12-04 |
+| **Last review** | 2026-12-16 |
 | **Latest salary tranche** | 2027-10-01 |
 
 ## Review history
@@ -76,6 +76,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base.<br>Left out: bands[0:night]: quote skipped; bands[1:holiday]: quote skipped; bands[2:rest_day]: quote skipped; bands[3:night_holiday_compensatory_rest]: quote skipped; bands[4:sunday]: quote skipped; bands[5:sunday]: quote skipped; bands[6:night_shift]: quote skipped; bands[7:day_shift]: quote skipped; bands[8:day_shift]: quote skipped; bands[9:day_shift]: quote skipped.<br>The hourly divisor is 168.60 (art. 38 c. 2), not the unsourced 173.33; the holidays on a Sunday follow art. 27 c. 36. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Rules cited from consulting sites moved to signed texts or official tables of the signatories; quotes located by sha256 and page by a pi job. | corrected | Corrected: festivo overtime 60% (was 50%); leave 20 days up to 3 years then +1 a year up to 24 on a five-day week (was 26 for everyone).<br>34 provenance blocks moved to signed sources.<br>Left as they were (2): /work_rules/time_supplements/overtime_bands[2]/provenance, /work_rules/leave_rules/provenance |
 | 2026-12-04 | claude-opus-5-5 (ai) | Leave on a six-day week, art. 31 and dichiarazione a verbale n. 3 (CNEL 221685, pp. 76-77). | corrected | Six-day week: 24 days up to 3 years, up to 26; the leave_six_day_week limitation is removed. |
+| 2026-12-16 | claude-opus-5-5 (ai) | The termination notice of art. 26, from a proposal by gpt-6-sol on the 2025-2027 integral text and the signed CCNL of 11 February 2025. | confirmed | The bands, the 8-day term of the pension-eligible worker, the halving and the start match the text layer of PDF pp. 83-84. |
 
 ## Salary table
 
@@ -315,6 +316,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     INPS rates from 2026-industria.json (industria sector, 50 employees tier). IRPEF 2026 brackets applied (L. 199/2025).
     
     COMPORTO (Art. 21 cc. 1-2, CCNL 11 febbraio 2025 (CNEL K051), PDF p. 49, https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/K051/221685.pdf, sha256 6e317dea1b74d55618e655abc6477c5e006fbf960c2cacb8dc37ad61218ce8e3): 'il lavoratore, non in prova, ha diritto alla conservazione del posto per un periodo di 12 mesi. Si considera prosecuzione del periodo di malattia quella che intervenga non oltre 30 giorni dalla cessazione della malattia precedente'; 'raggiunga il limite di 18 mesi di assenza [...] entro l'arco massimo di 36 mesi consecutivi. Nel computo dei predetti limiti non si tiene conto dei periodi di degenza ospedaliera'. Modelled as max_duration_days 360 and sickness_rules.comporto_windows (540 days within 36 months, hospital stays left out); months of 30 days as the article states. The 32 months of the named serious illnesses and the apprentice and fixed-term limits are not modelled.
+    
+    TERMINATION NOTICE (art. 26 of the CCNL 2025-2027): 1, 3, 4 months up to 2, 10, over 10 years; resignation at half; 8 calendar days (4 on resignation) for a worker meeting the old-age pension requirements (role old_age_pension_eligible); from the next 16th or 1st.
     
     contratticcnl.it shows data alignment errors for BSS, BS, B1 in the April 2026 and April 2027 columns; kitech.it April 2026 values used as authoritative for all 14 levels.
     

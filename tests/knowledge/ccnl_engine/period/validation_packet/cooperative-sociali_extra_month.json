@@ -1,0 +1,117 @@
+{
+  "_description": "cooperative-sociali impiegato level C1, 2026: Thirteenth month paid in December. Input packet for a payroll provider.",
+  "artifact": {
+    "id": "engine-provisional/cooperative-sociali/extra_month",
+    "kind": "engine_provisional",
+    "sha256": null
+  },
+  "provenance": {
+    "source": "Input packet written for an independent payroll provider; the values are computed by ccnl-engine while no provider output exists.",
+    "obtained_on": "2026-12-13",
+    "independence": "None yet: the values are an output of this engine, so the packet covers no output until a provider computes the same inputs.",
+    "anonymisation": "Synthetic worker and employer: no personal data.",
+    "retention": "Kept in the repository under its licence."
+  },
+  "inputs": {
+    "scenario": "extra_month",
+    "ccnl_id": "cooperative-sociali",
+    "level_code": "C1",
+    "year": 2026,
+    "month": 12,
+    "headcount": 20,
+    "contract_type": "permanent",
+    "category": "impiegato",
+    "hired_on": "2025-01-01",
+    "weekly_hours": 38,
+    "full_time_weekly_hours": 38,
+    "regione": "IT-25",
+    "comune_belfiore": "A005",
+    "prior_year_employment_income": "30000.00",
+    "current_year_employment_only_on": "2026-01-01",
+    "tfr_treasury_fund": false,
+    "pension_fund": "none",
+    "run_kind": "thirteenth",
+    "seniority_months": 23,
+    "seniority_as_of": "2026-12-01",
+    "family_composition": "none",
+    "employment_sector": "private",
+    "contractual_funds": [],
+    "provincial_pay_element": false,
+    "tfr_fund": {
+      "year": 2025,
+      "amount": "2000.00",
+      "revaluations": "0.00",
+      "advances": "0.00"
+    },
+    "opening": "zero_balances_at_january"
+  },
+  "outputs": [
+    {
+      "output": "gross",
+      "value": "1545.21",
+      "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    },
+    {
+      "output": "employee_contributions",
+      "value": "150.74",
+      "perimeter": "INPS contributions withheld from the worker in the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    },
+    {
+      "output": "employer_contributions",
+      "value": "465.25",
+      "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    },
+    {
+      "output": "tax",
+      "value": "328.91",
+      "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    },
+    {
+      "output": "net",
+      "value": "1132.54",
+      "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    },
+    {
+      "output": "tfr",
+      "value": "106.73",
+      "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    },
+    {
+      "output": "employer_cost",
+      "value": "2117.19",
+      "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    }
+  ],
+  "review": {
+    "reviewer": "claude-opus-5-5",
+    "date": "2026-12-16",
+    "owner": "maintainer",
+    "review_by": "2027-06-16",
+    "rewritten_because": "first engine values of the cooperative-sociali packets, on its promotion to production"
+  },
+  "versions": {
+    "engine": "0.6.0",
+    "bundle": "bundled"
+  }
+}

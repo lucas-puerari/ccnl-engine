@@ -32,9 +32,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | termination_notice |
+| **Limits of this contract** | — |
 
-0 documented simplification(s) and 1 missing feature(s): see [Known simplifications](#known-simplifications).
+0 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-11-06 |
-| **Last review** | 2026-12-05 |
+| **Last review** | 2026-12-16 |
 | **Latest salary tranche** | 2024-12-01 |
 
 ## Review history
@@ -65,6 +65,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, none.shift_work.<br>Left out: travel: kind delegated applied by hand; none.night_work: skipped; none.ordinary_holiday_and_sunday_work: skipped. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Night, holiday and shift work and the travel allowance: whether the national CCNL pays them. | corrected | Art. 44 (PDF pp. 41-42, scanned): night and holiday work are priced only as overtime (c. 5); the shifts and their allowances are left to the company (c. 12).<br>Art. 77 c. 1 (PDF p. 68): travel costs refunded or compensated as the company agreement sets.<br>INPS classification: the CCNL states none and the research of 13 November 2026 found no public source; terziario_rates_proxy declared an unsourced residual. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Readings the texts leave open, settled by the maintainer decisions of 2026-12-05: terziario_rates_proxy, ivc_renewal_gap. | corrected | The IVC is paid from July 2025 at 50%, the practice of the companies the signatory UIL FPL attests (circular 542/25 of 10/07/2025); no 30% window before it (maintainer decision of 2026-12-05).<br>The terziario rates are the default for the ex-IACP economic entities (maintainer decision of 2026-12-05). |
+| 2026-12-16 | claude-opus-5-5 (ai) | The termination notice of art. 68, from a proposal by gpt-6-sol on the signed CCNL of 6 November 2024. | confirmed | The three terms, the halving and the 1st or 16th start match the page image of p. 56; the area codes follow art. 69. |
 
 ## Salary table
 
@@ -292,6 +293,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     Apprenticeship: Art. 19 defers terms to accordo interconfederale 18/05/2016 and a CCNL-specific agreement within 6 months of signing. No public text of that agreement found.
     
     Headcount: not verified. No CNEL/ADAPT figure located for T611 Federcasa.
+    
+    TERMINATION NOTICE (art. 68 of the CCNL of 6 November 2024): areas C and D 2 months, B 3, A and Q 4, at any service; resignation at half; from the next 1st or 16th.
     
     tax_sector=terziario: Federcasa entities (ex-IACP/ATER/ATC) left the public-sector comparto (Art. 1.2 CCNL Federcasa). Actual INPS classification not publicly documented; terziario is the best available proxy (commercial/housing entities without industria-style CIG). Same approach as other para-public entities in the engine. The terziario rates are the default for the ex-IACP economic entities (maintainer decision of 2026-12-05).
     
