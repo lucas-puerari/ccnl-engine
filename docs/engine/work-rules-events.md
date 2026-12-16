@@ -174,6 +174,12 @@ five-day week from 11 March 2026, leaving on Friday 13 or on Sunday 15 leaves
 the same seven (16 to 24 March) and pays 7/10 of the indemnity. A documented
 absence that suspends the notice moves its end by the working days it takes.
 
+A band may be for some contractual weekly hours (`weekly_hours_from`,
+`weekly_hours_below`; Lavoro domestico art. 40: 15 and 30 days from 25
+weekly hours, 8 and 15 below them): it applies to the worker whose
+`Employment.weekly_hours` fall within them, and without the hours the run
+raises `notice_weekly_hours_unknown`.
+
 | CCNL | Bands | Source |
 |---|---|---|
 | Metalmeccanico Federmeccanica | B2, B3, A1: 2, 3, 4 months; C2, C3, B1: 1 month 15 days, 2 months, 2 months 15 days; D1, D2, C1: 10 days, 20 days, 1 month; up to 5, 10, over 10 years of service; the same for dismissal and resignation | CCNL 5 February 2021, Sez. Quarta, Tit. VIII, Art. 1 |
@@ -199,7 +205,10 @@ without just cause makes the worker owe the unworked days, which the engine
 does not compute (`notice_owed_by_worker`); its resignation band needs the
 same facts as a dismissal (a CCNL notice, the service, the role when a band
 of the level is for roles), else the issue of the missing fact and no debt
-stated. A band in working days on an unstated week
+stated. A level whose every band is for some categories (Tabacco art. 39:
+level 3B holds impiegati and operai) needs the worker's category
+(`Employment.category`); without it the run raises
+`notice_category_unknown`. A band in working days on an unstated week
 (`Employment.full_time_week_days`) counts six days and adds
 `notice_week_days_assumed` to every outcome, `notice_worked` included. The band is that of the service on the
 day of the act; the indemnity is its monthly pays on the monthly pay of
@@ -219,7 +228,9 @@ element. It is taxed apart (art. 17 c. 1 lett. a
 TUIR), net of its employee INPS, at the rate of the TFR settlement of the
 run (art. 19 c. 2); its INPS is no deduction of the ordinary taxable.
 Without a TFR settlement taxed in the run, nothing is withheld on it and the
-run raises `notice_indemnity_tax_rate_unknown`.
+run raises `notice_indemnity_tax_rate_unknown`. An employer that is not a
+withholding agent (a household, for the domestic CCNLs) withholds nothing on
+it: the decision is `not_withholding_agent` and no rate is asked.
 
 ### NASpI contribution on the end of the employment
 
@@ -234,7 +245,9 @@ multiplied by the months, the cent cut off (INPS circ. 44/2013 par. 2 and
 note 6): 1949.19 EUR for 36 months in 2026. It is owed on a dismissal and
 on a resignation for just cause; a resignation without just cause, a mutual
 agreement, a death and the end of a fixed-term contract owe none (circ.
-44/2013 par. 1). An unstated `ended_by`, or `just_cause` of a resignation,
+44/2013 par. 1). A domestic employment never owes it (INPS circ. 25/2013 p.
+3: "non sia applicabile al rapporto di lavoro domestico"); the household
+funds the NASpI within its hourly contributions. An unstated `ended_by`, or `just_cause` of a resignation,
 is a `missing_fact`; a year without a maximum in the bundle raises
 `naspi_dismissal_rule_missing`. A run of the same employment that closed it
 before keeps the contribution. The cases the request cannot state (the

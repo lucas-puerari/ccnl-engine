@@ -21,8 +21,9 @@ import pytest
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.inputs import TerminationCause
-from ccnl_engine.termination.notice.models import NoticeBand, NoticeRules, NoticeStart
+from ccnl_engine.termination.notice.models import NoticeBand, NoticeRules
 from ccnl_engine.termination.notice.rules import next_monday, notice_period
+from ccnl_engine.termination.notice.types import NoticeStart
 from ccnl_engine.termination.notice.workdays import period_of
 
 _D, _R = TerminationCause.DISMISSAL, TerminationCause.RESIGNATION

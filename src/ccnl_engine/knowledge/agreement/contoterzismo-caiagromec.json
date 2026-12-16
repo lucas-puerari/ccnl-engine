@@ -88,8 +88,8 @@
         "text": "APPRENTICE INPS RATES (contribution/2026/agricoltura.json): employer 10% plus NASpI 1.61% (INPS circ. 108/2018 par. 3.2, applied to the agricultural contribution by circ. 116/2013 par. 1) plus CISOA 1.50% (circ. 1/2023; 'CIS operai agricoli 1,5000' of circ. 43/2026 allegato 1) = 13.11% (4.61% and 6.11% in the first two years up to nine employees); worker 5.84%."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: oCR table located, but scanned 2024 signed PDF page mapping and category (level 6 may be operaio) need checking; no safe proposal.",
+        "kind": "info",
+        "text": "TERMINATION NOTICE: art. 38 for open-ended contracts, operai 2 months on dismissal and 1 on resignation, impiegati 1 to 4 months by level group and service. Levels 2 to 5 hold operai and impiegati: the worker's category (Employment.category) selects the ladder. The notice of fixed-term and seasonal contracts is not encoded.",
         "capability": "termination_notice"
       }
     ]
@@ -247,6 +247,24 @@
         "checked": [
           "work_rules.sickness_rules_by_category",
           "work_rules.travel_allowance"
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-contoterzismo-notice",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The notice of art. 38 and the categories of levels 2 to 5 (art. 8) against the signed CCNL 2024-2027.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.faicisl.it/attachments/article/2347/CCNL%20CONTOTERZISMO%202024-2027.pdf",
+            "sha256": "5c5e88717c711c94159a8104f5d6217ded8efb3e75dc3361952687e476175022"
+          }
+        ],
+        "findings": [
+          "Art. 38 (p. 37): operai 2 months on dismissal and 1 on resignation; impiegati by level group and service, the same on resignation, from the day of receipt.",
+          "Corrected: levels 5, 4 and 3 named only operaio and level 2 only impiegato; art. 8 lists both categories in each, so those levels name no category."
         ]
       }
     ]
@@ -696,7 +714,7 @@
       "code": "5",
       "order": 2,
       "description": "5° livello",
-      "category": "operaio",
+      "category": null,
       "base_salary": {
         "periods": [
           {
@@ -1043,7 +1061,7 @@
       "code": "4",
       "order": 3,
       "description": "4° livello",
-      "category": "operaio",
+      "category": null,
       "base_salary": {
         "periods": [
           {
@@ -1390,7 +1408,7 @@
       "code": "3",
       "order": 4,
       "description": "3° livello",
-      "category": "operaio",
+      "category": null,
       "base_salary": {
         "periods": [
           {
@@ -1737,7 +1755,7 @@
       "code": "2",
       "order": 5,
       "description": "2° livello",
-      "category": "impiegato",
+      "category": null,
       "base_salary": {
         "periods": [
           {
@@ -2435,7 +2453,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/2024/07/02/ccnl-contoterzismo-in-agricoltura-rinnovato-il-quadriennio-2024-2027/",
     "verification_status": "unverified",
-    "source_hash": "b60a1a93fdf3fc15c9db557825240439eb031f157922e767cebbf4229c9905a3",
+    "source_hash": "9d5453569259fc7c391a875ce4395a5df6901b7876852d36f74a288302ad3d88",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3164,6 +3182,238 @@
           "verified_at": "2026-11-28T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-28-ai-contoterzismo-caiagromec-sickness"
+        }
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "6",
+            "5",
+            "4",
+            "3",
+            "2"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2
+        },
+        {
+          "levels": [
+            "6",
+            "5",
+            "4",
+            "3",
+            "2"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1
+        },
+        {
+          "levels": [
+            "5",
+            "4"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 1
+        },
+        {
+          "levels": [
+            "5",
+            "4"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 2
+        },
+        {
+          "levels": [
+            "5",
+            "4"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 3
+        },
+        {
+          "levels": [
+            "5",
+            "4"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1
+        },
+        {
+          "levels": [
+            "5",
+            "4"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 2
+        },
+        {
+          "levels": [
+            "5",
+            "4"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 3
+        },
+        {
+          "levels": [
+            "3",
+            "2",
+            "1"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 2
+        },
+        {
+          "levels": [
+            "3",
+            "2",
+            "1"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 3
+        },
+        {
+          "levels": [
+            "3",
+            "2",
+            "1"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 4
+        },
+        {
+          "levels": [
+            "3",
+            "2",
+            "1"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 2
+        },
+        {
+          "levels": [
+            "3",
+            "2",
+            "1"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 3
+        },
+        {
+          "levels": [
+            "3",
+            "2",
+            "1"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 4
+        }
+      ],
+      "starts": "same_day",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "contoterzismo-caiagromec-ccnl-2024-2027",
+            "title": "CCNL Contoterzismo in agricoltura 2024-2027 (testo FAI-CISL)",
+            "kind": "associazione",
+            "url": "https://www.faicisl.it/attachments/article/2347/CCNL%20CONTOTERZISMO%202024-2027.pdf",
+            "sha256": "5c5e88717c711c94159a8104f5d6217ded8efb3e75dc3361952687e476175022"
+          },
+          "page": "37",
+          "section": "Art. 38 - Preavviso; art. 8 classificazione (pp. 14-15)",
+          "quote": "I termini di preavviso, che decorrono dalla data di ricevimento della comunicazione, sono così stabiliti: a) operai: 2 mesi in caso di licenziamento ed 1 mese in caso di dimissioni b) impiegati: Anni di servizio Liv.5° e 4° Liv.3°, 2° e 1° fino a 5 anni 1 mese 2 mesi oltre 5 fino a 10 anni 2 mesi 3 mesi oltre i 10 anni 3 mesi 4 mesi"
+        },
+        "transformation": "Art. 38 (scanned text, read by OCR against the page image): operai of levels 6 to 2 two months on dismissal and one on resignation; impiegati of levels 5 and 4 1, 2, 3 months and of levels 3, 2 and 1 2, 3, 4 months up to 5 years, up to 10 and beyond, the same on resignation; from the day the act is received (same_day). Art. 8 (pp. 14-15) lists operai and impiegati in levels 5, 4, 3 and 2, so those levels name no category and the worker's category selects the ladder. The notice of fixed-term and seasonal workers (5 or 8 working days, 20 for impiegati) is outside the notice of an open-ended contract and is not encoded.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-16T15:40:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T15:40:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-contoterzismo-notice"
         }
       }
     }

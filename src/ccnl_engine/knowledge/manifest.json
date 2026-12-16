@@ -133,7 +133,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/alimentari-pmi-unionalimentari",
       "ruleset_version": "2026.2",
-      "source_hash": "0162852ab8f5db95b2e0a173f293f165b95193949227e6c3164de94126724177",
+      "source_hash": "ed99a5b017d770d7d53b4142e69511aa5ea7e3135053cad2a9590416e898020f",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/alimentari-pmi-unionalimentari.json.gz"
@@ -252,7 +252,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/autoscuole-unasca",
       "ruleset_version": "2026.1",
-      "source_hash": "6173d21bc92b22455bc51bd36aa2c692329bba076bd192a09158360fc06ca4ac",
+      "source_hash": "442b7a28420e2ce4ca626f8cd28138169b7ee1647cc0ec8beb381186ce313c3f",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/autoscuole-unasca.json.gz"
@@ -575,7 +575,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/contoterzismo-caiagromec",
       "ruleset_version": "2026.2",
-      "source_hash": "b60a1a93fdf3fc15c9db557825240439eb031f157922e767cebbf4229c9905a3",
+      "source_hash": "9d5453569259fc7c391a875ce4395a5df6901b7876852d36f74a288302ad3d88",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/contoterzismo-caiagromec.json.gz"
@@ -643,7 +643,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/dirigenza-funzioni-locali-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "bfaf759e0a3c5b8befd80bd1d24fe1fec73c0ce0fb18d660c9945181403578dd",
+      "source_hash": "b3ffc70d10dbd63195951b2a8788b9f92ca9e9c0bbd45b137d80addc396d885c",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/dirigenza-funzioni-locali-aran.json.gz"
@@ -1309,7 +1309,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavoro-domestico-convivente-orario-ridotto",
       "ruleset_version": "2026.3",
-      "source_hash": "a387ac95f07f935d9f6fbc1a9f973a23f4a9a654411adb449332fb4973203507",
+      "source_hash": "e63fab9f6a5b362e6caee4446a1658b91085f8262b664f291bc94d69844efe4d",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/lavoro-domestico-convivente-orario-ridotto.json.gz"
@@ -1326,7 +1326,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavoro-domestico-convivente",
       "ruleset_version": "2026.3",
-      "source_hash": "45cecbb2bc211cfcc74258580e2853b57e05962cf30b82cc089c0aa234aa0861",
+      "source_hash": "b9ffecb8ecb6df2c9a29c46ff2779caf28717e331c57c1feabaf4c6f45cb9a93",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/lavoro-domestico-convivente.json.gz"
@@ -1343,7 +1343,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavoro-domestico-non-convivente",
       "ruleset_version": "2026.3",
-      "source_hash": "5cee5ccb5ffe62224e9d6f3730820b9041bad2ffa3b1bdae25845070ff16ce9b",
+      "source_hash": "624388ca9b13b13b8e258e2706a84c62e665c518a23b2f40597e07dd613374a1",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/lavoro-domestico-non-convivente.json.gz"
@@ -1360,7 +1360,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/legno-arredamento-federlegno",
       "ruleset_version": "2026.2",
-      "source_hash": "9931b2dead31c5f17b2a99d3d3d9e7a077c1e58c1ffd0bab40a5041e0ef45aa4",
+      "source_hash": "43affaf4fc1843ea56216d810f1daba116332da1f3eda5817c12633aa93f69ea",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/legno-arredamento-federlegno.json.gz"
@@ -1411,7 +1411,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/logistica-trasporto-confetra",
       "ruleset_version": "2026.2",
-      "source_hash": "1fd81b79ceca581ed4c16c10e4c16abab5a616555746a2004ac889a324411ac5",
+      "source_hash": "4c829a8040ac2ec0480f36a4c343474c50dd2da5eee0f15d6d1951e65145077c",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/logistica-trasporto-confetra.json.gz"
@@ -1870,7 +1870,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/rsa-aiop",
       "ruleset_version": "2026.2",
-      "source_hash": "14cc7fdf3ac1fd36df95640bf3f7b536372229449533b1ce19250c78ec098c1f",
+      "source_hash": "8fbb7edaf31a54c4acd8e3787003dfade2617ae258bcbd98a3ec4c4db5b42c41",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/rsa-aiop.json.gz"
@@ -2040,7 +2040,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tabacco-apti",
       "ruleset_version": "2026.2",
-      "source_hash": "f061de3560b4ce56f9959bc7da47a40cd1fb266f41ebe2804fa64dba837db19f",
+      "source_hash": "d136ef0bbc5aafcbfdc66c77fbe864abfc19d9ac042fe0b27c9de550f8468cf2",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/tabacco-apti.json.gz"
@@ -2142,7 +2142,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/trasporto-aereo-assaeroporti",
       "ruleset_version": "2026.2",
-      "source_hash": "ed8b9b8f66ba4e2849b88583c459e3c9e911c83c43595102b86248d5d2ec13e7",
+      "source_hash": "446eb938b41e608bdc94631b82e44e8e760af8397bbecde8d109511ad45dd46e",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/trasporto-aereo-assaeroporti.json.gz"
