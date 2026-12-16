@@ -79,6 +79,9 @@ class OvertimeEvent:
             for a CCNL whose premiums rise past a threshold of hours.
         yearly_overtime_hours_before: Overtime hours of the event's kind
             worked earlier in the calendar year, for yearly tiers.
+        annual_overtime_hours_before: Overtime hours of every kind worked
+            earlier in the calendar year, for a CCNL yearly limit (ANCE
+            art. 19: 250 hours); ``None`` checks no limit.
     """
 
     event_date: date
@@ -95,6 +98,7 @@ class OvertimeEvent:
     agreed_annual_hours: Decimal | None = None
     multiweek_hours_before: Decimal | None = None
     yearly_overtime_hours_before: Decimal | None = None
+    annual_overtime_hours_before: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "overtime"
@@ -121,6 +125,7 @@ class OvertimeEvent:
             "agreed_annual_hours",
             "multiweek_hours_before",
             "yearly_overtime_hours_before",
+            "annual_overtime_hours_before",
         ):
             require_decimal(
                 getattr(self, name),
@@ -129,16 +134,10 @@ class OvertimeEvent:
                 minimum=_ZERO,
                 optional=True,
             )
-        if self.in_periodic_shift is not None:
-            require_bool(
-                self.in_periodic_shift,
-                "OvertimeEvent.in_periodic_shift",
-                feature=feature,
-            )
-        require_bool(
-            self.non_occasional, "OvertimeEvent.non_occasional", feature=feature
-        )
-        require_bool(self.banked, "OvertimeEvent.banked", feature=feature)
+        for name in ("in_periodic_shift", "non_occasional", "banked"):
+            value = getattr(self, name)
+            if value is not None:
+                require_bool(value, f"OvertimeEvent.{name}", feature=feature)
         kind = parse_enum(
             self.kind, OvertimeKind, "OvertimeEvent.kind", feature=feature
         )

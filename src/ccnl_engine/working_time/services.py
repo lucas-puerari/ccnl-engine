@@ -42,6 +42,7 @@ from ccnl_engine.event.facade import (
 from ccnl_engine.event.standard.handlers import _standard_event_gross
 from ccnl_engine.types import present
 from ccnl_engine.working_time.overtime.hourly import HOURLY_RATE_DERIVED, hourly_paid
+from ccnl_engine.working_time.overtime.limit.rules import limit_notices
 from ccnl_engine.working_time.overtime.multiweek import with_multiweek_premium
 from ccnl_engine.working_time.overtime.policies import (
     band_decision,
@@ -133,14 +134,14 @@ def _overtime(
                 amount=_standard_event_gross(paid),
             )
         )
-    else:
+    missing: tuple[CalculationIssue, ...] = ()
+    if not event.banked:
         band = band_decision(paid, rate, bands, _standard_event_gross(paid))
         decisions.extend(() if band is None else (band,))
         paid, missing = _with_yearly_rules(event, paid, bands, decisions)
-        return WorkResolution(
-            paid, tuple(decisions), overtime_issues(event, rate) + missing
-        )
-    return WorkResolution(paid, tuple(decisions), overtime_issues(event, rate))
+    issues = overtime_issues(event, rate) + missing
+    notices = limit_notices(event, bands.annual_limits)
+    return WorkResolution(paid, tuple(decisions), issues + notices)
 
 
 def _with_yearly_rules(

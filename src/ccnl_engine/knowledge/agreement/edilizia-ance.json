@@ -206,7 +206,7 @@
       {
         "kind": "info",
         "capability": "overtime",
-        "text": "PART TIME (Art. 78, PDF pp. 105-106): the supplementary hours of a horizontal part-time worker up to 40 a week take 20% on top of the hour (OT_SUPPLEMENTARE, OvertimeKind.SUPPLEMENTARY). For the operai the compensation 'avrà incidenza su tutti gli istituti retributivi legali e contrattuali, indiretti e differiti, compresi le contribuzioni e gli accantonamenti in Cassa Edile': each supplementary hour counts 1.20 hours in the bases of the 4.95% riposi and of the 18.5% Cassa Edile accrual and its compensation enters the TFR (parameters.hourly_pay.supplementary_factor), the text prevailing on the normal hours of Art. 18. For the impiegati (edilizia-ance-impiegati) the 20% is on the Art. 44 elements 1-5, 8 and 9 (coordinated text of 2025, p. 69: element 6 is abrogated, so the 2010 list '1,2,3,4,5,6,8 e 9' pays the same), all-inclusive and out of the TFR. Elastic clauses: 20% on the hours added (OT_ELASTICA_AUMENTO, elastica_aumento), flexible clauses 10% on the hours moved (OT_CLAUSOLA_FLESSIBILE, elastica_collocazione, premium only)."
+        "text": "PART TIME (Art. 78, PDF pp. 105-106): the supplementary hours of a horizontal part-time worker up to 40 a week take 20% on top of the hour (OT_SUPPLEMENTARE, OvertimeKind.SUPPLEMENTARY). For the operai the compensation 'avrà incidenza su tutti gli istituti retributivi legali e contrattuali, indiretti e differiti, compresi le contribuzioni e gli accantonamenti in Cassa Edile': each supplementary hour counts 1.20 hours in the bases of the 4.95% riposi and of the 18.5% Cassa Edile accrual and its compensation enters the TFR (parameters.hourly_pay.supplementary_factor), the text prevailing on the normal hours of Art. 18. For the impiegati (edilizia-ance-impiegati) the 20% is on the Art. 44 elements 1-5, 8 and 9 (coordinated text of 2025, p. 69: element 6 is abrogated, so the 2010 list '1,2,3,4,5,6,8 e 9' pays the same), all-inclusive and out of the TFR. Elastic clauses: 20% on the hours added (OT_ELASTICA_AUMENTO, elastica_aumento), flexible clauses 10% on the hours moved (OT_CLAUSOLA_FLESSIBILE, elastica_collocazione, premium only). Yearly limits (work_rules.time_supplements.annual_limits, testo coordinato 2025): overtime up to 250 hours a year, the 150 past the first 100 with the worker's consent (art. 19, p. 20), and elastic hours up to 30% of the normal annual part-time hours (art. 78, p. 70). The hours are paid as worked; given OvertimeEvent.annual_overtime_hours_before, or for elastic hours yearly_overtime_hours_before and agreed_annual_hours, a run past a limit carries a final non-blocking notice (overtime_worker_consent_needed, overtime_annual_limit_passed, elastic_annual_limit_passed)."
       }
     ]
   },
@@ -2572,7 +2572,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "c43c82974a8b117a6ce026fb8e5fc2def536b7a2504d65a69533a4af4c5fe970",
+    "source_hash": "701798912b3ed2d0349f78120bfaf36476aa2c98b575c554aae30c74d5674320",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3338,7 +3338,39 @@
             }
           }
         }
-      ]
+      ],
+      "annual_limits": {
+        "overtime_hours": "250",
+        "consent_hours": "150",
+        "elastic_share": "0.30",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-edilizia-industria-2025-coordinato",
+              "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
+              "kind": "associazione",
+              "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+              "published_on": "2026-04-01",
+              "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+            },
+            "page": "20, 70",
+            "section": "Art. 19 Lavoro straordinario, notturno e festivo; Art. 78 Lavoro a tempo parziale",
+            "quote": "Il lavoro straordinario è ammesso nei limiti di 250 ore annuali, di cui 150 con il consenso del lavoratore. [...] La variazione in aumento della prestazione è comunque consentita per una quantità annua di ore non superiore al 30% della normale prestazione a tempo parziale."
+          },
+          "transformation": "At most 250 overtime hours in a calendar year, of which the 150 past the first 100 need the worker's consent; elastic hours added up to 30% of the normal annual part-time hours. The hours are paid as worked: a limit passed is a final notice, no amount changes.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-16T22:00:00Z",
+            "verification_status": "verified",
+            "effective_from": "2025-02-21",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-16T22:00:00Z",
+            "review_id": "2026-12-16-ai-edilizia-ance-annual-limits"
+          }
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_hourly",
@@ -5307,6 +5339,54 @@
         ],
         "rechecks": [
           "2026-12-11-ai-edilizia-ance-apprentice-roles"
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-edilizia-ance-annual-limits",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The yearly limits of art. 19 (overtime) and art. 78 (elastic clauses) of the testo coordinato 2025.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          }
+        ],
+        "findings": [
+          "p. 20, art. 19: 250 overtime hours a year, 150 of them with the worker's consent; the 2010 text (p. 39) asked consent for all 250.",
+          "p. 70, art. 78: elastic increase up to 30% of the normal annual part-time hours; the rates of 20% and 10% are unchanged."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.annual_limits"
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-edilizia-ance-annual-limits-recheck",
+        "date": "2026-12-16",
+        "reviewer": "nemotron-3.5-super-vl",
+        "reviewer_kind": "ai",
+        "scope": "The quotes of the yearly limits (art. 19 p. 20, art. 78 p. 70 of the testo coordinato 2025), read again by a model of another family than the one of the entry 2026-12-16-ai-edilizia-ance-annual-limits (claude-opus-5-5).",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          }
+        ],
+        "findings": [
+          "sha256 of the downloaded text matches.",
+          "p. 20 under 'LAVORO STRAORDINARIO, NOTTURNO E FESTIVO' (art. 19): 'Il lavoro straordinario è ammesso nei limiti di 250 ore annuali, di cui 150 con il consenso del lavoratore.' verbatim.",
+          "p. 70, art. 78 continued from p. 69: 'non superiore al 30% della normale prestazione a tempo parziale' verbatim."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements.annual_limits"
+        ],
+        "rechecks": [
+          "2026-12-16-ai-edilizia-ance-annual-limits"
         ]
       }
     ],

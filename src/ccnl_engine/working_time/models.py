@@ -11,6 +11,7 @@ from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.working_time.overlap import rules as overlap
+from ccnl_engine.working_time.overtime.limit.models import AnnualLimits
 from ccnl_engine.working_time.overtime.multiweek import MultiweekExcess
 from ccnl_engine.working_time.overtime.quota import OvertimeExemptQuota
 from ccnl_engine.working_time.overtime.supplementary import SupplementaryExcess
@@ -172,7 +173,8 @@ class TimeSupplements(BaseModel):
     ``supplementary_excess`` the rate of the part-time supplementary hours
     past a share of the agreed annual hours (:class:`SupplementaryExcess`);
     ``multiweek_excess`` the points added to the multi-week premiums past a
-    threshold of hours (:class:`MultiweekExcess`).
+    threshold of hours (:class:`MultiweekExcess`); ``annual_limits`` the
+    yearly limits of the overtime and elastic hours (:class:`AnnualLimits`).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -194,6 +196,7 @@ class TimeSupplements(BaseModel):
     overtime_exempt_quota: OvertimeExemptQuota | None = None
     supplementary_excess: SupplementaryExcess | None = None
     multiweek_excess: MultiweekExcess | None = None
+    annual_limits: AnnualLimits | None = None
 
     @model_validator(mode="after")
     def _distinct_weeks(self) -> Self:
