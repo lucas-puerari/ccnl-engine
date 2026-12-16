@@ -31,9 +31,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | termination_notice |
+| **Limits of this contract** | — |
 
-0 documented simplification(s) and 1 missing feature(s): see [Known simplifications](#known-simplifications).
+0 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2021-12-23 |
-| **Last review** | 2026-12-10 |
+| **Last review** | 2026-12-16 |
 | **Latest salary tranche** | 2028-06-01 |
 
 ## Review history
@@ -69,6 +69,7 @@ l’inquadramento saranno corrispondenti a quella minima contrattuale prevista p
 | 2026-12-10 | claude-opus-5-5 (ai) | The weekly hour thresholds of the overtime bands (total hours already worked in the week, OvertimeEvent.weekly_hours_before) against the signed text. | corrected | Art. 6, Parte prima (pp. 80-81) and Parte terza (p. 91): 'prime due ore 25%, ore successive 30%', with overtime 'contenuto in due ore giornaliere e otto settimanali'. OT_DIURNO_EXTRA had a weekly threshold of 8, which the engine read as 8 hours worked in the week (30% from the first overtime hour). The two hours are daily: the band now has hour_threshold_per_day 2 and no weekly threshold. |
 | 2026-12-10 | claude-opus-5-5 (ai) | The night, holiday and Saturday overtime bands against art. 6 of the signed text. | corrected | Art. 6, Parte prima (PDF pp. 80-81) and Parte terza (p. 91), and the single article of the renewal of 23 December 2021 from 1 January 2022 (p. 14, read by OCR): overtime 25% for the first two hours and 30% after, work between 22 and 6 20% in rotating shifts and 30% outside them, holiday 45% (Parte terza 50%), holiday overtime 55%. No rate for night overtime and no clause on cumulation.<br>OT_NOTTURNO 0.50 had no source in the text (it matches the metalmeccanico table, not this one). Replaced by the overtime premium plus the 22-6 premium, by the turnista column: 55% and 60% past the second daily hour outside shifts, 45% and 50% in rotating shifts. Maintainer decision of 2026-12-06 (general criterion: worker-favourable reading); the reading of the higher premium alone (30%, or 20%) is the alternative, and the combined holiday-overtime row (55% < 25% + 45%) is the counterpoint, recorded in the provenance.<br>OT_FESTIVO 0.55 confirmed and sourced; it now also applies to Sunday overtime (art. 5: the Sundays are festivi), which the engine otherwise paid with the weekday bands.<br>Art. 6 (p. 81; Parte terza p. 91; renewal 2021 pp. 14-15): in a Monday-to-Friday week the Saturday overtime is paid 40% 'per tutte le ore lavorate nella giornata del sabato'. The bundle had no Saturday band, so the engine paid it with the weekday bands (25%): added OT_SABATO 0.40 (saturday kind).<br>Night-holiday overtime has no band (the text prints none); such an event still needs an explicit multiplier. |
 | 2026-12-10 | claude-opus-5-5 (ai) | Whether the coverage notes say that night-holiday overtime is left to the caller. | corrected | Art. 6 (PDF pp. 80-81) prints overtime 25%/30%, 22-6 work 30% (20% in rotating shifts), holiday 45% and holiday overtime 55%, and no row for night holiday overtime. The bundle rightly holds no night_holiday band, but only the review of the overtime rates said so: added an info note on the overtime capability that the text is silent and the caller states the multiplier. |
+| 2026-12-16 | claude-opus-5-5 (ai) | The notice of Parte prima art. 7 (renewal of 10 February 2026) and Parte terza art. 11 (CCNL of 18 May 2017). | corrected | The notice was not encoded; the renewal of 2026 sets the operai notice in working days and the sickness and injury suspend a dismissal notice only. |
 
 ## Salary table
 
@@ -301,6 +302,8 @@ Each simplification below is a model limitation of the registry. An open limitat
      Art. 46 (p. 73) and Allegato 9 art. 9 (p. 120) still date the seniority from the qualification, an older wording; either way no increment accrues during the apprenticeship.
     
     NIGHT HOLIDAY OVERTIME. Art. 6 (Parte prima PDF pp. 80-81, Parte terza p. 91, renewal of 23 December 2021 p. 14) prints rates for overtime, work between 22 and 6, holiday work and holiday overtime, and none for overtime worked at night on a holiday; it says nothing on how the holiday-overtime and the night premiums combine. The text is silent, so the bundle holds no night_holiday overtime band and does not derive one: the caller states the amount the employer applies with OvertimeEvent.multiplier, and an event of that kind without it is rejected (MissingRuleError).
+    
+    TERMINATION NOTICE: Parte prima art. 7 (2026), operai 15, 20, 30 working days; Parte terza art. 11, impiegati and quadri by category and service; Parte seconda (role parte_seconda at 5 and 5S) takes the Parte terza table. Sickness and injury suspend a dismissal notice only. Levels 2 to 5S hold operai and impiegati: Employment.category selects the ladder, and Employment.roles is asked at 5 and 5S. Service under Parte prima counts 50% in Parte seconda and terza: state the seniority start that weighting gives. The working-day indemnity is a 26th (22nd on a five-day week) of the month per day, the CCNL pays the hours missing; the ferie are not moved out of the notice.
     
 
 ## Raw data
