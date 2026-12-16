@@ -55,6 +55,8 @@ class NoticeTerms:
             may not start in, by a CCNL that says so (:mod:`.deferral.rules`).
         ground: The ground of a dismissal, ``None`` when not stated.
         roles: Roles of the worker, ``None`` when not stated.
+        weekly_hours: Contractual weekly hours of the worker, ``None`` when
+            not stated: they select the bands of some hours.
         regime_unknown: Whether the CCNL sets the notice by the employer's
             sub-sector (Servizi ambientali art. 69 c. 4) and the run states
             none.
@@ -88,6 +90,7 @@ class NoticeTerms:
     deferral: tuple[tuple[date, date], ...] = ()
     ground: DismissalGround | None = None
     roles: frozenset[str] | None = None
+    weekly_hours: Decimal | None = None
     regime_unknown: bool = False
 
 
@@ -121,6 +124,7 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
     period = request.employment_period
     name = f"ccnl/{ccnl.meta.ccnl_id}" if ccnl.ruleset is None else ccnl.ruleset.id
     year = ctx.contract.tctx.competence.year
+    hours = request.weekly_hours
     return NoticeTerms(
         rules=rules,
         level=request.level_code,
@@ -149,6 +153,7 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
         deferral=deferral_absences(ctx, rules),
         ground=None if period is None else period.dismissal_ground,
         roles=request.roles,
+        weekly_hours=None if hours is None else hours.value,
         regime_unknown=request.employer.subsector is None
         and work is not None
         and any(r.notice is not None for r in work.subsector_rules.values()),

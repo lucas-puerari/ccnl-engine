@@ -5,6 +5,8 @@ dei contributi obbligatori dovuti per legge, con l'aliquota determinata
 agli effetti del comma 1": the rate of the TFR of the same termination.
 The run takes it from the TFR settlement it taxes, computed or stated by
 the caller; without one it withholds nothing on the indemnity and says so.
+An employer that is not a withholding agent (a household) withholds nothing
+on it either: the worker declares it.
 """
 
 from __future__ import annotations
@@ -24,6 +26,7 @@ from ccnl_engine.ledger.remittance.models import SEVERANCE_WITHHOLDING
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.pay_item.services import _make_entry, _require_resolution
 from ccnl_engine.termination.inputs import TerminationTFREvent
+from ccnl_engine.withholding.agent.rules import not_withholding_agent_decision
 
 if TYPE_CHECKING:
     from ccnl_engine.ledger.models import LedgerEntry
@@ -77,6 +80,7 @@ def notice_tax(
     Returns:
         The tax entry, on the indemnity item, and its decision; an
         ``incomplete`` issue and decision when the run has no TFR rate;
+        a nil decision for an employer that is not a withholding agent;
         nothing without indemnity.
     """
     notices = [i for i in items if i.kind == _KIND]
@@ -84,12 +88,15 @@ def notice_tax(
     if not gross:
         return NoticeTax()
     taxable = gross - apart_inps
-    rate = _rate(ctx, settled_rate)
     inputs: dict[str, Decimal | str] = {
         "indemnity": gross,
         "employee_inps": apart_inps,
         "taxable": taxable,
     }
+    if not ctx.withholding_agent:
+        untaxed = not_withholding_agent_decision(_CAPABILITY, ctx.fiscal_year, inputs)
+        return NoticeTax(decisions=(untaxed,))
+    rate = _rate(ctx, settled_rate)
     if rate is None:
         issue = CalculationIssue(
             code=RATE_UNKNOWN,
