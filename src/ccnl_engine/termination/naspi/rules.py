@@ -30,9 +30,13 @@ from ccnl_engine.employment.period.inputs import (
     TerminationCause,
 )
 from ccnl_engine.pay_item.rounding.policies import money
+from ccnl_engine.termination.naspi.loaders import load_naspi_dismissal_rules
+from ccnl_engine.types import present
 
 if TYPE_CHECKING:
     from ccnl_engine.employment.inputs import Contract
+    from ccnl_engine.period.context.services import RunContext
+    from ccnl_engine.provenance.source.rule.models import RuleProvenance
     from ccnl_engine.termination.naspi.models import NaspiDismissalRules
 
 __all__ = [
@@ -40,6 +44,7 @@ __all__ = [
     "contribution_terms",
     "dismissal_contribution",
     "is_due",
+    "naspi_rules",
     "service_months",
 ]
 
@@ -174,3 +179,31 @@ def case_inputs(case: NaspiCase | CollectiveDismissal | None) -> dict[str, str]:
             "cigs_employer": str(case.cigs_employer).lower(),
         }
     return {"naspi_case": case.value}
+
+
+def naspi_rules(ctx: RunContext) -> tuple[tuple[str, RuleProvenance], ...]:
+    """Return the rules the contribution of the run was computed with.
+
+    Returns:
+        The rate (the 82% of a collective dismissal of an employer owing
+        the CIGS contribution) and the NASpI maximum of the year of the last
+        day, with the multiplier of a collective dismissal without union
+        agreement; empty when the year has none.
+    """
+    period = present(ctx.request.employment_period)  # decided on an end
+    ended_on = present(period.ended_on)
+    rules = load_naspi_dismissal_rules(ended_on.year)
+    if rules is None:
+        return ()
+    name = (
+        f"law/{rules.year}/naspi-dismissal"
+        if rules.ruleset is None
+        else rules.ruleset.id
+    )
+    case = period.naspi_case
+    used = [("rate", rules.rate), ("monthly_maximum", rules.monthly_maximum)]
+    if isinstance(case, CollectiveDismissal) and case.cigs_employer:
+        used[0] = ("collective_rate", rules.collective_rate)
+    if isinstance(case, CollectiveDismissal) and not case.union_agreement:
+        used.append(("no_agreement_multiplier", rules.no_agreement_multiplier))
+    return tuple((f"{name}:{key}", value.provenance) for key, value in used)
