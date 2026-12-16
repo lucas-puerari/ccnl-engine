@@ -575,7 +575,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/contoterzismo-caiagromec",
       "ruleset_version": "2026.2",
-      "source_hash": "b60a1a93fdf3fc15c9db557825240439eb031f157922e767cebbf4229c9905a3",
+      "source_hash": "9d5453569259fc7c391a875ce4395a5df6901b7876852d36f74a288302ad3d88",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/contoterzismo-caiagromec.json.gz"
