@@ -77,14 +77,14 @@ def test_a_band_without_limits_is_the_days_of_the_service() -> None:
     ("day", "counted"),
     [
         (date(2026, 3, 20), (38, False)),  # a month completes
-        (date(2026, 4, 3), (38, True)),  # 14 days past it
+        (date(2026, 4, 3), (38, False)),  # 14 days past it: dropped
         (date(2026, 4, 4), (39, False)),  # 15 days: a whole month
     ],
 )
 def test_a_part_month_of_fifteen_days_is_a_whole_month(
     day: date, counted: tuple[int, bool]
 ) -> None:
-    """From 20 January 2023: the fifteenth day past a month counts it."""
+    """From 20 January 2023: 15 days past a month count it, 14 are dropped."""
     fact = SeniorityFact(
         months=0, as_of=date(2023, 1, 20), source=SenioritySource.EMPLOYER_RECORDS
     )

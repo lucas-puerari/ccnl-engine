@@ -42,8 +42,8 @@ def counted_service(
 
     Returns:
         The completed months and whether the service runs some days past
-        them; a part of at least ``part_month_from_days`` days counts as a
-        further whole month.
+        them; under ``part_month_from_days`` a part of at least those days
+        counts as a further whole month and a shorter one is dropped.
     """
     months = seniority.months_at(day)
     part = seniority.part_month_on(day)
@@ -53,7 +53,7 @@ def counted_service(
     anniversary = add_months(seniority.as_of, months - seniority.months)
     if (day - anniversary).days >= least:
         return months + 1, False
-    return months, part
+    return months, False
 
 
 def per_year(band: NoticeBand, months: int, *, round_up: bool) -> NoticeBand:
