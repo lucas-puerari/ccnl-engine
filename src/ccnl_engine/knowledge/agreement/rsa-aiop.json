@@ -70,7 +70,7 @@
       },
       {
         "kind": "info",
-        "text": "Accordo ponte (Oct 2023) table in force until 31 December 2026: the CCNL of 10 December 2026 (effects from 11 December, art. 4) gives no 2026 table; its art. 54 sets the minimo totale from 1 January 2027 and 1 January 2028. Not modelled from the 2026 CCNL yet: level D4 (assistente infermiere, classification of p. 33, no minimum in art. 54); the collective superminimo of art. 54 (individual, for holders of the 2012 one); the further comporto of a disabled worker (art. 43); the residential reperibilità of art. 60 (79.47 EUR a month, or 6.16 a day when occasional); meal, lodging and split-shift amounts. Modelled from 11 December 2026: the sickness top-up at 90% of the gross pay then 100% of the net pay (art. 43), weekday overtime at 20% (art. 57), the holiday allowance of 17.82 or 8.91 EUR per turn (art. 60, HolidayWorkEvent.service over_half_shift or half_shift, asked when not stated), the indennità di posizione of art. 53 (40 EUR after 5 years in the same company and level, already in art. 48 of 2012, 20 more after 10 and after 20, levels A-E3; Employment.level_started_on) and the pronta disponibilità of art. 58 (17.00 EUR per 12 hours, a shorter turn pro rata plus 10%). (review of 2026-12-16)"
+        "text": "Accordo ponte (Oct 2023) table in force until 31 December 2026: the CCNL of 10 December 2026 (effects from 11 December, art. 4) gives no 2026 table; its art. 54 sets the minimo totale from 1 January 2027 and 1 January 2028. Not modelled from the 2026 CCNL yet: level D4 (assistente infermiere, classification of p. 33, no minimum in art. 54); the collective superminimo of art. 54 (individual, for holders of the 2012 one); the further comporto of a disabled worker (art. 43); meal, lodging and split-shift amounts. Modelled from 11 December 2026: the sickness top-up at 90% of the gross pay then 100% of the net pay (art. 43), weekday overtime at 20% (art. 57), the holiday allowance of 17.82 or 8.91 EUR per turn (art. 60, HolidayWorkEvent.service over_half_shift or half_shift, asked when not stated), the indennità di posizione of art. 53 (40 EUR after 5 years in the same company and level, already in art. 48 of 2012, 20 more after 10 and after 20, levels A-E3; Employment.level_started_on), the pronta disponibilità of art. 58 (17.00 EUR per 12 hours, a shorter turn pro rata plus 10%) and the residential reperibilità of art. 60, already in art. 55 of 2012 (StandbyEvent residential_month at 79.47 EUR, residential_day at 6.16 for up to 10 occasional days a month; beyond 10 days report the month). (review of 2026-12-16)"
       },
       {
         "kind": "simplification",
@@ -5277,7 +5277,7 @@
     "effective_until": null,
     "source": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
     "verification_status": "unverified",
-    "source_hash": "8fbb7edaf31a54c4acd8e3787003dfade2617ae258bcbd98a3ec4c4db5b42c41",
+    "source_hash": "5e6821a50031846850b9a255869ea284c3a45928e29d47dc6b1adead4c5e8306",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6203,6 +6203,162 @@
           "verification_status": "verified",
           "review_id": "2026-12-16-ai-rsa-aiop-standby"
         }
+      },
+      "residential_month_rate": {
+        "periods": [
+          {
+            "valid_from": "2012-04-01",
+            "valid_until": "2026-12-11",
+            "value": "79.47",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "https-acopnazionale-it-wp-content-uploads-2022-03-ccnl-rsa-aiop-2012-pdf",
+                  "title": "CCNL RSA AIOP 2012",
+                  "kind": "associazione",
+                  "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+                  "sha256": "a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919"
+                },
+                "page": "27",
+                "section": "Articolo 55. Indennità",
+                "quote": "Nei casi di servizi residenziali continuativi alle lavoratrici e ai lavoratori cui è richiesta la reperibilità con obbligo di residenza nella struttura secondo un'apposita programmazione, oltre alla normale retribuzione, verrà riconosciuta un'indennità fissa mensile lorda di euro 79,47."
+              },
+              "transformation": "EUR 79.47 a month of programmed standby with the duty to reside in the facility, on top of the pay.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T21:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T21:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-aiop-residential-on-call"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-12-11",
+            "valid_until": null,
+            "value": "79.47",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                  "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                  "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                  "published_on": "2026-12-10"
+                },
+                "page": "39",
+                "section": "Articolo 60. Indennità",
+                "quote": "Nei casi di servizi residenziali continuativi alle lavoratrici e ai lavoratori cui è richiesta la reperibilità con obbligo di residenza nella struttura secondo un'apposita programmazione, oltre alla normale retribuzione, verrà riconosciuta un'indennità fissa mensile lorda di euro 79,47."
+              },
+              "transformation": "EUR 79.47 a month of programmed standby with the duty to reside in the facility, on top of the pay. The CCNL of 10 December 2026 restates it unchanged.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T21:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T21:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-aiop-residential-on-call"
+              }
+            }
+          }
+        ]
+      },
+      "residential_day_rate": {
+        "periods": [
+          {
+            "valid_from": "2012-04-01",
+            "valid_until": "2026-12-11",
+            "value": "6.16",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "https-acopnazionale-it-wp-content-uploads-2022-03-ccnl-rsa-aiop-2012-pdf",
+                  "title": "CCNL RSA AIOP 2012",
+                  "kind": "associazione",
+                  "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+                  "sha256": "a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919"
+                },
+                "page": "27",
+                "section": "Articolo 55. Indennità",
+                "quote": "Nei casi di richiesta di reperibilità con obbligo di residenza nella struttura aventi carattere di occasionalità e per periodi non superiori ai 10 giorni al mese tale indennità verrà sostituita da un'indennità lorda giornaliera di euro 6,16."
+              },
+              "transformation": "EUR 6.16 a day of occasional residential standby, up to 10 days a month; beyond them the month is paid.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T21:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T21:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-aiop-residential-on-call"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-12-11",
+            "valid_until": null,
+            "value": "6.16",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                  "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                  "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                  "published_on": "2026-12-10"
+                },
+                "page": "39",
+                "section": "Articolo 60. Indennità",
+                "quote": "Nei casi di richiesta di reperibilità con obbligo di residenza nella struttura aventi carattere di occasionalità e per periodi non superiori ai 10 giorni al mese tale indennità verrà sostituita da un'indennità lorda giornaliera di euro 6,16."
+              },
+              "transformation": "EUR 6.16 a day of occasional residential standby, up to 10 days a month; beyond them the month is paid. The CCNL of 10 December 2026 restates it unchanged.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T21:00:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T21:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-aiop-residential-on-call"
+              }
+            }
+          }
+        ]
+      },
+      "residential_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+            "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+            "kind": "associazione",
+            "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+            "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+            "published_on": "2026-12-10"
+          },
+          "page": "39",
+          "section": "Articolo 60. Indennità",
+          "quote": "Nei casi di servizi residenziali continuativi alle lavoratrici e ai lavoratori cui è richiesta la reperibilità con obbligo di residenza nella struttura secondo un'apposita programmazione, oltre alla normale retribuzione, verrà riconosciuta un'indennità fissa mensile lorda di euro 79,47."
+        },
+        "transformation": "Art. 60 (art. 55 of 2012): 79.47 a month of programmed residential standby, 6.16 a day of occasional residential standby up to 10 days a month. Paid as standby, in the TFR base as the pronta disponibilità.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-16T21:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T21:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-aiop-residential-on-call"
+        }
       }
     },
     "insured_absence": {
@@ -6567,6 +6723,32 @@
         "findings": [
           "The pronta disponibilità was not encoded: 12.00 euro per 12 hours from 2012 (p. 26), 15.00 from the agreement of 22 October 2013 (AIOP integrated text, p. 63, note 11), 17.00 from 11 December 2026 with a shorter turn paid pro rata plus 10% (p. 38).",
           "The agreement of 22 October 2013 itself was not found; its amount rests on AIOP's integrated text."
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-aiop-residential-on-call",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The residential standby of art. 55 of the CCNL of 2012 and art. 60 of the CCNL of 10 December 2026.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.standby_rules.residential_month_rate",
+          "work_rules.standby_rules.residential_day_rate"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+            "sha256": "a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919"
+          },
+          {
+            "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+            "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9"
+          }
+        ],
+        "findings": [
+          "Art. 55 of 2012 (p. 27) and art. 60 of 2026 (p. 39): the residential standby was not encoded; 79.47 a month, 6.16 a day up to 10 days a month."
         ]
       },
       {
