@@ -175,7 +175,9 @@ the same seven (16 to 24 March) and pays 7/10 of the indemnity. A documented
 absence that suspends the notice moves its end by the working days it takes.
 
 The absences that suspend a notice are the CCNL's `suspended_by`: `sickness`
-(the documented sickness episodes) and `injury` (the work injuries), for the
+(the documented sickness episodes), `injury` (the work injuries), `ferie`
+(the ferie taken) and `unpaid` (the `AbsenceEvent`s of the run: Confimi art.
+68, "le giornate di mancata prestazione"), for the
 causes in `suspended_on` (both by default). AGIDAE art. 87 c. 2 names
 sickness alone, so a work injury does not move its notice; a clause "nel caso
 di licenziamento" leaves a resignation notice alone.
