@@ -7,6 +7,7 @@ from typing import ClassVar, final
 
 from ccnl_engine.balance.cash.models import TaxCashState
 from ccnl_engine.balance.competence.models import EmploymentAccrualState
+from ccnl_engine.balance.termination.models import TerminationState
 from ccnl_engine.calendar.payment.models import PaymentId
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.run.models import PayrollRunId
@@ -65,6 +66,9 @@ class PeriodState:
             run order.  The engine adds the runs a year calculation left out
             (``uncovered_runs``); imported balances and a chain recomputed
             from its start carry none.
+        termination: The runs that settled the TFR and paid the notice
+            indemnity of the employment, which a later run may not pay
+            again.
 
     Raises:
         InvalidInputError: When a field is not of its type, a payment of
@@ -72,12 +76,13 @@ class PeriodState:
             run of :attr:`uncomputed_runs` is closed in :attr:`accrual`.
     """
 
-    SCHEMA_VERSION: ClassVar[int] = 25
+    SCHEMA_VERSION: ClassVar[int] = 26
 
     accrual: EmploymentAccrualState = field(default_factory=EmploymentAccrualState)
     cash: TaxCashState = field(default_factory=TaxCashState)
     history_known: bool = True
     uncomputed_runs: tuple[PayrollRunId, ...] = ()
+    termination: TerminationState = field(default_factory=TerminationState)
 
     def __post_init__(self) -> None:  # noqa: D105
         require_instances(
@@ -85,6 +90,7 @@ class PeriodState:
             (
                 ("accrual", self.accrual, EmploymentAccrualState, False),
                 ("cash", self.cash, TaxCashState, False),
+                ("termination", self.termination, TerminationState, False),
             ),
             feature=_FEATURE,
         )

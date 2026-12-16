@@ -101,9 +101,10 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
     "Employment.weekly_hours": requires_fact(
         "base_salary",
         "employment.weekly_hours",
-        _PENDING,
+        _REPORTED,
         "full time, without a blocker; a domestic CCNL raises "
-        "MissingRequiredFactError without it",
+        "MissingRequiredFactError without it, and a notice set by the "
+        "weekly hours has a missing_fact weekly_hours blocker",
     ),
     "Employment.full_time_weekly_hours": requires_fact(
         "base_salary",
@@ -111,7 +112,8 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
         _REPORTED,
         "unknown full time: with weekly_hours stated the part-time fraction is "
         "undetermined and the run has a missing_fact full_time_weekly_hours "
-        "blocker; without weekly_hours it is not read",
+        "blocker, except on the hourly-paid domestic CCNL, whose 40 hours "
+        "the run takes; without weekly_hours it is not read",
     ),
     "Employment.full_time_week_days": absence_is_fact(
         "the daily divisor of the CCNL absence rule, whatever the week"

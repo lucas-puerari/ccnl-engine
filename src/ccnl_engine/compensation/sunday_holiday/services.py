@@ -43,6 +43,7 @@ from ccnl_engine.compensation.sunday_holiday.rules import (
 )
 from ccnl_engine.compensation.sunday_holiday.supplements import month_supplements
 from ccnl_engine.pay_item.rounding.policies import money
+from ccnl_engine.run.models import RunKind
 
 if TYPE_CHECKING:
     from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
@@ -54,6 +55,10 @@ __all__ = ["CAPABILITY", "CLAUSE_LIMITATION", "SundayHoliday", "sunday_holiday"]
 CLAUSE_LIMITATION = "sunday_holiday_ccnl_clause"
 _ZERO = Decimal(0)
 _MONTHS = 12
+
+
+#: Runs that pay an extra month: the holiday quota is not part of them.
+_EXTRA_MONTHS = frozenset({RunKind.THIRTEENTH, RunKind.FOURTEENTH})
 
 
 def _section(clause: SundayHolidayPay | None, law: str) -> str:
@@ -160,12 +165,24 @@ def _ex_november_fourth(
     return replace(found, limitations=frozenset({CLAUSE_LIMITATION}))
 
 
+def _no_quota(ctx: RunContext) -> bool:
+    """Return whether the run pays no holiday quota at all.
+
+    Returns:
+        True on an extra-month run and for a worker paid the holidays as
+        hours.
+    """
+    return ctx.run_kind in _EXTRA_MONTHS or holidays_by_the_hour(ctx)
+
+
 def sunday_holiday(ctx: RunContext) -> SundayHoliday:
     """Return the further quota of the holidays of the month on a Sunday.
 
     Returns:
-        Nothing without such a holiday, when the CCNL pays none of them in
-        the month, or for a worker whose holidays are paid as hours
+        Nothing on a tredicesima or quattordicesima run (the quota is paid
+        "in aggiunta alla retribuzione mensile", with the payslip of the
+        month, once), without such a holiday, when the CCNL pays none of
+        them in the month, or for a worker whose holidays are paid as hours
         (``holidays_by_the_hour``); the limitation of a holiday the CCNL
         clause is not sourced for (and of a CCNL without a daily divisor the engine
         applies), with a nil decision when nothing is paid; the
@@ -173,7 +190,7 @@ def sunday_holiday(ctx: RunContext) -> SundayHoliday:
         quota; with the pay of 4 November of a CCNL that carries it in a
         month of its own.
     """
-    if holidays_by_the_hour(ctx):
+    if _no_quota(ctx):
         return SundayHoliday()
     rules = ctx.contract.ccnl.work_rules
     clause = clause_of(ctx)
