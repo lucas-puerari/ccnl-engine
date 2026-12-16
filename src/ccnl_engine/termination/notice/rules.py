@@ -13,7 +13,14 @@ if TYPE_CHECKING:
     from ccnl_engine.calendar.holiday.models import NationalHolidays
     from ccnl_engine.termination.notice.models import NoticeBand
 
-__all__ = ["NoticePeriod", "add_months", "first_day", "next_monday", "notice_period"]
+__all__ = [
+    "NoticePeriod",
+    "add_months",
+    "first_day",
+    "half_or_end",
+    "next_monday",
+    "notice_period",
+]
 
 _DAY = timedelta(days=1)
 
@@ -104,6 +111,17 @@ class NoticePeriod:
         return self._counted_from(start)
 
 
+def half_or_end(day: date) -> date:
+    """Return ``day`` if it is the 15th or a month's last day, else the next of them.
+
+    Returns:
+        The 15th of the month up to it, else the month's last day.
+    """
+    if day.day <= 15:
+        return day.replace(day=15)
+    return day.replace(day=calendar.monthrange(day.year, day.month)[1])
+
+
 def next_monday(received_on: date) -> date:
     """Return the first Monday after ``received_on``.
 
@@ -157,7 +175,10 @@ def notice_period(
     days: 60 days on an act of 10 March run from 16 March to 14 May.  A
     CCNL that adds the days up to the 1st or the 16th runs the notice from
     the day after the act to the end of the band counted from that day: 2
-    months on an act of 10 March run from 11 March to 15 May.  A
+    months on an act of 10 March run from 11 March to 15 May.  One that adds
+    the days up to the 15th or the month's end runs the band from that day:
+    4 months on an act of 9 March run from 10 March to 14 July, 3 months on
+    one of 19 March from 20 March to 30 June.  A
     CCNL whose notice starts on the day the act is received counts that day,
     departing from art. 2963: 2 months on an act of 10 March run from 10
     March to 9 May.
@@ -168,6 +189,11 @@ def notice_period(
     if starts is NoticeStart.DAY_AFTER:
         last = add_months(received_on, band.months) + timedelta(days=band.days)
         return NoticePeriod(received_on + _DAY, last, band)
+    if starts is NoticeStart.FIFTEENTH_OR_MONTH_END_WITH_GAP:
+        first = received_on + _DAY
+        anchor = half_or_end(first)
+        last = add_months(anchor - _DAY, band.months) + timedelta(days=band.days)
+        return NoticePeriod(first, last, band, added_days=(anchor - first).days)
     if starts is NoticeStart.FIRST_OR_SIXTEENTH_WITH_GAP:
         anchor = first_day(NoticeStart.FIRST_OR_SIXTEENTH, received_on)
         last = add_months(anchor, band.months) + timedelta(days=band.days) - _DAY

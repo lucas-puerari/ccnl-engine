@@ -93,8 +93,8 @@
         "text": "SICKNESS 2026 (ipotesi of 23 February 2026, art. 45 Chimica - Concia, PDF p. 11, https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf, sha256 25943682585c00199c06bfdc8e6310e32d2d2742e5e61aa766176deca9f5a2c1): 'Per i lavoratori con disabilità certificata ai sensi della Legge n. 68/99 [...] il periodo di conservazione del posto di lavoro, è aumentato di 90 giorni, Durante tale ulteriore periodo di conservazione del posto di lavoro non decorrerà la retribuzione': the further 90 days keep the job and pay nothing, as the days past the comporto, which the engine pays with the INPS share alone. The aspettativa for grave cases (6, from 2026 10 months) is unpaid."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: historical base or OCR clause only: renewal in force in 2026 has not been checked for modifying this notice article; no verified 2026 proposal.",
+        "kind": "info",
+        "text": "TERMINATION NOTICE: art. 62 (Chimica - Concia), operai of levels A to D 6 or 15 working days; impiegati and qualifica speciale by area and service; quadri 4 months; the indemnity in the TFR base. Levels B, C and D hold operai and impiegati: the level's category is the default, an impiegato of B or C, or an operaio of D, states Employment.category. From 23 February 2026 a resignation after certified training paid by the company adds one month (EmploymentPeriod.training_hours above 0; 0 for none or when the company waives it). The apprentice's one month and the other sectors of the unified CCNL (plastica e gomma, abrasivi, vetro, ceramica) are not distinguished.",
         "capability": "termination_notice"
       }
     ]
@@ -289,6 +289,32 @@
           "levels.6.fixed_allowances.0"
         ],
         "independence": "same_process"
+      },
+      {
+        "id": "2026-12-16-ai-chimica-pmi-notice",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The notice of art. 62 of the CCNL text of 2010 (Chimica - Concia) and of the renewal of 23 February 2026.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+            "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/260223_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2026-2028.pdf",
+            "sha256": "eb9c8320d146545d05513d858d6d0afd724e1038aa597e6a6317c313ae313f2b"
+          }
+        ],
+        "findings": [
+          "Art. 62 (p. 261, checked on the page image: IV area 1 1/2, 2, 3 months): the notice was not encoded.",
+          "Renewal of 23 February 2026 (p. 15): one more month on a resignation after certified training paid by the company, now a training extension."
+        ]
       }
     ]
   },
@@ -2271,7 +2297,7 @@
     "effective_until": "2028-12-31",
     "source": "https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "7c03ea724629f43aed05adaeeae492c8874696b80a87f4f3f4f3edce90a51553",
+    "source_hash": "991ef3f79f969452f2e594e736033da593bda0f9e3bee22a6bc4f8849b24cb29",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -3360,6 +3386,252 @@
           "review_id": "2026-12-07-ai-unionchimica-completeness"
         },
         "transformation": "50% of the daily pay of the elements 1)-3) of art. 25 A (minimo, scatti, merit increases; the art. 16 of the text is the former numbering), the monthly pay over 25 (art. 24), for a mission of more than 12 hours, each day of a longer one; 'dopo il primo mese, nella misura del 35% e, dopo il secondo mese, nella misura del 20%' and 20% for habitual travel (discounts 0.30, 0.60, 0.60 of the 50%). Without an overnight stay the table of the level and the case (PDF p. 191) replaces the share. 'L'indennità di cui al punto d) non fa parte della retribuzione a nessun effetto': no TFR. Hours of travel ('Trattamento per il tempo di viaggio'): the hours outside the normal hours at 50% of the normal pay, 'con esclusione di qualsiasi maggiorazione', absorbed on a day paid the indennità ('Il trattamento di cui al punto d) assorbe anche l'eventuale trattamento per il tempo di viaggio'); the hours within the normal hours are the monthly pay. The elemento aggiuntivo ad personam and the indennità di funzione are outside the elements 1)-3)."
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 12,
+          "days": 6,
+          "working_days": true
+        },
+        {
+          "levels": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 15,
+          "working_days": true
+        },
+        {
+          "levels": [
+            "B",
+            "C"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 15
+        },
+        {
+          "levels": [
+            "B",
+            "C"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1
+        },
+        {
+          "levels": [
+            "B",
+            "C"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "D"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1
+        },
+        {
+          "levels": [
+            "D"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "D"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2
+        },
+        {
+          "levels": [
+            "E"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "E"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 2
+        },
+        {
+          "levels": [
+            "E"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 3
+        },
+        {
+          "levels": [
+            "F",
+            "G"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 2
+        },
+        {
+          "levels": [
+            "F",
+            "G"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 3
+        },
+        {
+          "levels": [
+            "F",
+            "G"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 4
+        },
+        {
+          "levels": [
+            "H"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 4
+        }
+      ],
+      "tfr_base": true,
+      "training_extensions": [
+        {
+          "levels": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H"
+          ],
+          "months": 1,
+          "acts_from": "2026-02-23"
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "unionchimica-ccnl-testo-completo-2010",
+            "title": "CCNL Unionchimica Confapi, testo completo 2010",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
+            "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
+          },
+          "page": "261",
+          "section": "Art. 62 - Preavviso, Chimica - Concia e settori accorpati",
+          "quote": "La parte che risolve il rapporto senza l'osservanza dei termini di preavviso di cui alle seguenti lettere A), B), C), D) deve corrispondere all'altra una indennità pari all'importo della retribuzione per il periodo di mancato preavviso."
+        },
+        "transformation": "Art. 62 (PDF p. 261, printed 259), the same terms for either cause; groups of art. 11 (p. 56): A) group 4, operai of A, B, C and D: 6 working days up to one year of uninterrupted service, 15 beyond, on any day; B) group 3, qualifica speciale of D (III area) and C (II area), and C) group 2, impiegati, by service up to 5 years, up to 10 and beyond: V area (F, G) 2, 3, 4 months; IV area (E) 1 1/2, 2, 3; III area (D) 1, 1 1/2, 2; II and I area (C, B) 1/2, 1, 1 1/2; D) group 1, quadri (H): 4 months. The qualifica speciale has the terms of the impiegati of its area, so it takes the impiegato ladder. Renewal of 23 February 2026 (p. 15): a resignation after certified training paid by the company in the 36 months before it adds one month, unless the company waives it.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-16T21:30:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T21:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-chimica-pmi-notice"
+        }
       }
     }
   }

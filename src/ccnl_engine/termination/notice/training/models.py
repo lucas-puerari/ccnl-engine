@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -26,6 +27,9 @@ class TrainingExtension(BaseModel):
             ``None`` for any longer one.
         months: The months added to the notice.
         days: The calendar days added to the notice.
+        acts_from: The first day a resignation must be presented on for
+            the extension to apply (Chimica PMI: the renewal of 23 February
+            2026); ``None`` for any day.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -35,3 +39,4 @@ class TrainingExtension(BaseModel):
     up_to_months: int | None = Field(default=None, ge=0)
     months: int = Field(default=0, ge=0)
     days: int = Field(default=0, ge=0)
+    acts_from: date | None = None

@@ -140,8 +140,8 @@
         }
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: the operative Parte Prima preavviso is six days of contractual weekly working hours, not six calendar days. The cited 2017 text predates the 2021 renewal in JSON.",
+        "kind": "info",
+        "text": "TERMINATION NOTICE: Parte prima art. 7 (2026), operai 15, 20, 30 working days; Parte terza art. 11, impiegati and quadri by category and service; Parte seconda (role parte_seconda at 5 and 5S) takes the Parte terza table. Sickness and injury suspend a dismissal notice only. Levels 2 to 5S hold operai and impiegati: Employment.category selects the ladder, and Employment.roles is asked at 5 and 5S. Service under Parte prima counts 50% in Parte seconda and terza: state the seniority start that weighting gives. The working-day indemnity is a 26th (22nd on a five-day week) of the month per day, the CCNL pays the hours missing; the ferie are not moved out of the notice.",
         "capability": "termination_notice"
       }
     ]
@@ -359,6 +359,31 @@
         ],
         "checked": [
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-orafi-notice",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The notice of Parte prima art. 7 (renewal of 10 February 2026) and Parte terza art. 11 (CCNL of 18 May 2017).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/02/20260210-rinnovo-CCNL-Industria-Orafa-Argentiera_FEDERORAFI-con-copertina.pdf",
+            "sha256": "6d6e945bccd716360debcc1b7519fb79979fb2c2d039e0395a2102adf5b16440"
+          },
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-orafi-argentieri-18-5-2017.pdf",
+            "sha256": "093a8610fb069f16df77cee5fec9e858568f2f3776bcf14013eb4673869dc45b"
+          }
+        ],
+        "findings": [
+          "The notice was not encoded; the renewal of 2026 sets the operai notice in working days and the sickness and injury suspend a dismissal notice only."
         ]
       }
     ]
@@ -2499,7 +2524,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2022/01/20211223-CCNL-Orafi-ipotesi-di-rinnovo-apprendistato-firmato.pdf",
     "verification_status": "unverified",
-    "source_hash": "1c9156e7c4805a370fcc67f95c9776ead850681d238796669287c2dc9b7a0a55",
+    "source_hash": "01de8653e9b5b1c70245bc99c528bf013fd51843ca6a83638f6aca0969764e80",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3336,6 +3361,276 @@
             "verification_status": "verified",
             "review_id": "2026-11-16-ai-orafi-argentieri-industria-federorafi-time-supplements"
           }
+        }
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "2",
+            "3",
+            "4",
+            "5",
+            "5S"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 15,
+          "working_days": true
+        },
+        {
+          "levels": [
+            "2",
+            "3",
+            "4",
+            "5",
+            "5S"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "days": 20,
+          "working_days": true
+        },
+        {
+          "levels": [
+            "2",
+            "3",
+            "4",
+            "5",
+            "5S"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 30,
+          "working_days": true
+        },
+        {
+          "levels": [
+            "5",
+            "5S"
+          ],
+          "roles": [
+            "parte_seconda"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "5",
+            "5S"
+          ],
+          "roles": [
+            "parte_seconda"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 2
+        },
+        {
+          "levels": [
+            "5",
+            "5S"
+          ],
+          "roles": [
+            "parte_seconda"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "days": 15
+        },
+        {
+          "levels": [
+            "2",
+            "3",
+            "4"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1
+        },
+        {
+          "levels": [
+            "2",
+            "3",
+            "4"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "2",
+            "3",
+            "4"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2
+        },
+        {
+          "levels": [
+            "5",
+            "5S"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "5",
+            "5S"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 2
+        },
+        {
+          "levels": [
+            "5",
+            "5S"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "days": 15
+        },
+        {
+          "levels": [
+            "6",
+            "7",
+            "7Q"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 2
+        },
+        {
+          "levels": [
+            "6",
+            "7",
+            "7Q"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 3
+        },
+        {
+          "levels": [
+            "6",
+            "7",
+            "7Q"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 4
+        }
+      ],
+      "suspended_by": [
+        "sickness",
+        "injury"
+      ],
+      "suspended_on": [
+        "dismissal"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "federorafi-rinnovo-2026",
+            "title": "Rinnovo CCNL Industria orafa argentiera (Federorafi), 10 febbraio 2026",
+            "kind": "associazione",
+            "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/02/20260210-rinnovo-CCNL-Industria-Orafa-Argentiera_FEDERORAFI-con-copertina.pdf",
+            "sha256": "6d6e945bccd716360debcc1b7519fb79979fb2c2d039e0395a2102adf5b16440"
+          },
+          "page": "8",
+          "section": "Disciplina speciale Parte prima, art. 7 - Preavviso",
+          "quote": "Anni di Servizio Preavviso / Fino a 5 anni 15 giorni di lavoro / Oltre 5 e fino a 10 anni 20 giorni di lavoro / Oltre 10 anni 30 giorni di lavoro"
+        },
+        "transformation": "Parte prima art. 7 as renewed on 10 February 2026 (p. 8), operai of levels 2 to 5S: 15, 20, 30 working days up to 5 years of service, up to 10 and beyond, for either cause, on any day. Parte terza art. 11 of the CCNL of 18 May 2017 (p. 95), unchanged, impiegati and quadri: categories 2, 3, 4 1, 1 1/2, 2 months; 5 and 5S 1 1/2, 2, 2 1/2; 6 and 7 (7Q with 7) 2, 3, 4. Parte seconda (intermedi of 5 and 5S, role parte_seconda) refers to Parte terza (art. 3, p. 87). Sickness and injury suspend the notice of a dismissal only (2017 pp. 60-61, restated in 2026 p. 9).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-16T21:50:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T21:50:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-orafi-notice"
         }
       }
     }

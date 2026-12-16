@@ -28,6 +28,13 @@ class NoticeStart(StrEnum):
             art. 71: "considerandosi come maggior termine di preavviso i
             giorni eventualmente intercorrenti tra la effettiva
             comunicazione e la metà o la fine del mese").
+        FIFTEENTH_OR_MONTH_END_WITH_GAP: The day after the act is received;
+            the band runs from that day if it is the 15th or the last of a
+            month, else from the next of them, the days before it adding to
+            the notice (Energia e petrolio art. 50: "se la data di
+            decorrenza è diversa dal 15 o dal 30 (o 28 o 31) del mese, i
+            periodi [...] si considerano aumentati di un numero di giorni
+            pari quelli mancanti al 15 o al 30").
     """
 
     DAY_AFTER = "day_after"
@@ -36,6 +43,7 @@ class NoticeStart(StrEnum):
     SAME_DAY = "same_day"
     MONDAY = "monday"
     FIRST_OR_SIXTEENTH_WITH_GAP = "first_or_sixteenth_with_gap"
+    FIFTEENTH_OR_MONTH_END_WITH_GAP = "fifteenth_or_month_end_with_gap"
 
 
 class NoticeAbsence(StrEnum):
