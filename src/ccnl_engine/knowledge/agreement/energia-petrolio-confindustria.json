@@ -117,8 +117,8 @@
         "text": "CREA CONSTANCY: CREA amounts assumed constant throughout 2025-2027 (no source indicates time variation). Values from kitech Jul 2026. CREA is a fixed contractual element (Compenso per Risultato Aziendale Aggiuntivo) set at contract-level; constancy is standard for this type of element."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: the 2025 article adds variable days to dismissal notice when the commencement is not the 15th or end of month; data model cannot express that calendar-date formula.",
+        "kind": "info",
+        "text": "TERMINATION NOTICE: art. 50 by table group and service, halved on resignation; a dismissal adds the days from the start of the notice to the 15th or the month's end, paid a thirtieth of the month each. The notice may not overlap the ferie (art. 50), which the engine does not move.",
         "capability": "termination_notice"
       }
     ]
@@ -6416,7 +6416,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/2025/08/06/tabelle-retributive-ccnl-energia-e-petrolio/",
     "verification_status": "unverified",
-    "source_hash": "afefc915efe718383d5acac985440201ba1b05076d34a0e918766b64d518596b",
+    "source_hash": "2830c0e16baa9cbb2ead0b7993a73d4f30f7c393ef168fc3a9da8e38dcdd05a7",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -7418,6 +7418,550 @@
         },
         "transformation": "One quota = 24% of (minimo + C.R.E.A.) over 21: the quota giornaliera of art. 33 of the 2017 text (CNEL-deposited renewal of 25/01/2017, p. 49, sha256 5153eb22...: 'La quota giornaliera è determinata dividendo la retribuzione stessa per 21'), omitted ('Omissis') and so unchanged in the renewals of 2022 and 2025. Base 'pay' less the EDR IPCA and the quadri function allowance: the minimo and the C.R.E.A. The quotas come from the mission hours (none to 12, one to 36, one more each 24), 1.5 past 15 hours without an overnight stay, at least the nights, one more on part of a day off. Not part of the retribuzione 'ad alcun effetto': no TFR."
       }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "3-1",
+            "3-2",
+            "3-3",
+            "3-4",
+            "2-1",
+            "2-2",
+            "2-3",
+            "2-4",
+            "1-1",
+            "1-2",
+            "1-3",
+            "1-4",
+            "1-5"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 24,
+          "months": 4,
+          "starts": "fifteenth_or_month_end_with_gap"
+        },
+        {
+          "levels": [
+            "3-1",
+            "3-2",
+            "3-3",
+            "3-4",
+            "2-1",
+            "2-2",
+            "2-3",
+            "2-4",
+            "1-1",
+            "1-2",
+            "1-3",
+            "1-4",
+            "1-5"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 24,
+          "months": 2
+        },
+        {
+          "levels": [
+            "3-1",
+            "3-2",
+            "3-3",
+            "3-4",
+            "2-1",
+            "2-2",
+            "2-3",
+            "2-4",
+            "1-1",
+            "1-2",
+            "1-3",
+            "1-4",
+            "1-5"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 4,
+          "starts": "fifteenth_or_month_end_with_gap"
+        },
+        {
+          "levels": [
+            "3-1",
+            "3-2",
+            "3-3",
+            "3-4",
+            "2-1",
+            "2-2",
+            "2-3",
+            "2-4",
+            "1-1",
+            "1-2",
+            "1-3",
+            "1-4",
+            "1-5"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 2
+        },
+        {
+          "levels": [
+            "3-1",
+            "3-2",
+            "3-3",
+            "3-4",
+            "2-1",
+            "2-2",
+            "2-3",
+            "2-4",
+            "1-1",
+            "1-2",
+            "1-3",
+            "1-4",
+            "1-5"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 5,
+          "starts": "fifteenth_or_month_end_with_gap"
+        },
+        {
+          "levels": [
+            "3-1",
+            "3-2",
+            "3-3",
+            "3-4",
+            "2-1",
+            "2-2",
+            "2-3",
+            "2-4",
+            "1-1",
+            "1-2",
+            "1-3",
+            "1-4",
+            "1-5"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 2,
+          "days": 15
+        },
+        {
+          "levels": [
+            "3-1",
+            "3-2",
+            "3-3",
+            "3-4",
+            "2-1",
+            "2-2",
+            "2-3",
+            "2-4",
+            "1-1",
+            "1-2",
+            "1-3",
+            "1-4",
+            "1-5"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 180,
+          "months": 6,
+          "starts": "fifteenth_or_month_end_with_gap"
+        },
+        {
+          "levels": [
+            "3-1",
+            "3-2",
+            "3-3",
+            "3-4",
+            "2-1",
+            "2-2",
+            "2-3",
+            "2-4",
+            "1-1",
+            "1-2",
+            "1-3",
+            "1-4",
+            "1-5"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 180,
+          "months": 3
+        },
+        {
+          "levels": [
+            "3-1",
+            "3-2",
+            "3-3",
+            "3-4",
+            "2-1",
+            "2-2",
+            "2-3",
+            "2-4",
+            "1-1",
+            "1-2",
+            "1-3",
+            "1-4",
+            "1-5"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 8,
+          "starts": "fifteenth_or_month_end_with_gap"
+        },
+        {
+          "levels": [
+            "3-1",
+            "3-2",
+            "3-3",
+            "3-4",
+            "2-1",
+            "2-2",
+            "2-3",
+            "2-4",
+            "1-1",
+            "1-2",
+            "1-3",
+            "1-4",
+            "1-5"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 4
+        },
+        {
+          "levels": [
+            "5-0",
+            "5-1",
+            "5-2",
+            "5-3",
+            "5-4",
+            "4-1",
+            "4-2",
+            "4-3",
+            "4-4"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 24,
+          "months": 3,
+          "starts": "fifteenth_or_month_end_with_gap"
+        },
+        {
+          "levels": [
+            "5-0",
+            "5-1",
+            "5-2",
+            "5-3",
+            "5-4",
+            "4-1",
+            "4-2",
+            "4-3",
+            "4-4"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 24,
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "5-0",
+            "5-1",
+            "5-2",
+            "5-3",
+            "5-4",
+            "4-1",
+            "4-2",
+            "4-3",
+            "4-4"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 3,
+          "starts": "fifteenth_or_month_end_with_gap"
+        },
+        {
+          "levels": [
+            "5-0",
+            "5-1",
+            "5-2",
+            "5-3",
+            "5-4",
+            "4-1",
+            "4-2",
+            "4-3",
+            "4-4"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "5-0",
+            "5-1",
+            "5-2",
+            "5-3",
+            "5-4",
+            "4-1",
+            "4-2",
+            "4-3",
+            "4-4"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 4,
+          "starts": "fifteenth_or_month_end_with_gap"
+        },
+        {
+          "levels": [
+            "5-0",
+            "5-1",
+            "5-2",
+            "5-3",
+            "5-4",
+            "4-1",
+            "4-2",
+            "4-3",
+            "4-4"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 2
+        },
+        {
+          "levels": [
+            "5-0",
+            "5-1",
+            "5-2",
+            "5-3",
+            "5-4",
+            "4-1",
+            "4-2",
+            "4-3",
+            "4-4"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 180,
+          "months": 5,
+          "starts": "fifteenth_or_month_end_with_gap"
+        },
+        {
+          "levels": [
+            "5-0",
+            "5-1",
+            "5-2",
+            "5-3",
+            "5-4",
+            "4-1",
+            "4-2",
+            "4-3",
+            "4-4"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 180,
+          "months": 2,
+          "days": 15
+        },
+        {
+          "levels": [
+            "5-0",
+            "5-1",
+            "5-2",
+            "5-3",
+            "5-4",
+            "4-1",
+            "4-2",
+            "4-3",
+            "4-4"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 6,
+          "starts": "fifteenth_or_month_end_with_gap"
+        },
+        {
+          "levels": [
+            "5-0",
+            "5-1",
+            "5-2",
+            "5-3",
+            "5-4",
+            "4-1",
+            "4-2",
+            "4-3",
+            "4-4"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 3
+        },
+        {
+          "levels": [
+            "6-0"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 24,
+          "days": 14,
+          "starts": "fifteenth_or_month_end_with_gap"
+        },
+        {
+          "levels": [
+            "6-0"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 24,
+          "days": 7
+        },
+        {
+          "levels": [
+            "6-0"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "starts": "fifteenth_or_month_end_with_gap"
+        },
+        {
+          "levels": [
+            "6-0"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 15
+        },
+        {
+          "levels": [
+            "6-0"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 3,
+          "starts": "fifteenth_or_month_end_with_gap"
+        },
+        {
+          "levels": [
+            "6-0"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "6-0"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 180,
+          "months": 4,
+          "starts": "fifteenth_or_month_end_with_gap"
+        },
+        {
+          "levels": [
+            "6-0"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 180,
+          "months": 2
+        },
+        {
+          "levels": [
+            "6-0"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 5,
+          "starts": "fifteenth_or_month_end_with_gap"
+        },
+        {
+          "levels": [
+            "6-0"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 2,
+          "days": 15
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-energia-petrolio-2025-2027",
+            "title": "CCNL Energia e Petrolio 2025-2027, testo definitivo (CNEL)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/239758",
+            "sha256": "129ad0c91a836a05cdcdbcb8a8f1d4a7a920521459adc98f6995bab0c4af12de"
+          },
+          "page": "108-109",
+          "section": "Art. 50 - Preavviso di licenziamento e dimissioni",
+          "quote": "Il periodo di preavviso può decorrere da qualsiasi giorno del mese; tuttavia, nel caso di licenziamento, se la data di decorrenza è diversa dal 15 o dal 30 (o 28 o 31) del mese, i periodi indicati dal secondo comma del presente articolo si considerano aumentati di un numero di giorni pari quelli mancanti al 15 o al 30 (o 28 o 31) del mese."
+        },
+        "transformation": "Art. 50 (pp. 108-109): by the table group and the service up to 2, 5, 10, 15 years and beyond (inclusive ceilings 24, 60, 120, 180 months): groups 1 to 3 (1-1 to 3-4) 4, 4, 5, 6, 8 months; groups 4 and 5 3, 3, 4, 5, 6 months; group 6 two weeks, 1, 3, 4, 5 months; halved on resignation ('ridotti della metà': a half month 15 days, a week 7 days). The notice runs from the day after the act; on a dismissal the months run from that day if it is the 15th or the month's last, else from the next of them, the days missing to it added (fifteenth_or_month_end_with_gap). There is no category table: group 1 holds the quadri.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-16T20:40:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T20:40:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-energia-petrolio-notice"
+        }
+      }
     }
   },
   "verification": {
@@ -7623,6 +8167,31 @@
         ],
         "checked": [
           "work_rules.time_supplements.overtime_bands"
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-energia-petrolio-notice",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The notice of art. 50 of the consolidated CCNL 2025-2027.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/239758",
+            "sha256": "129ad0c91a836a05cdcdbcb8a8f1d4a7a920521459adc98f6995bab0c4af12de"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/energia_petrolio/250416_ENERGIA_RINNOVO%20CCNL%20%202025-2027.pdf",
+            "sha256": "fced86c079a021b7bc66824eba642679a91e4157b58c8295a5432837ba18409e"
+          }
+        ],
+        "findings": [
+          "Art. 50 (pp. 108-109): the notice was not encoded; a dismissal adds the days missing to the 15th or the month's end."
         ]
       }
     ]

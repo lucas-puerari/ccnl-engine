@@ -6,6 +6,8 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from datetime import date
+
     from ccnl_engine.termination.notice.models import NoticeBand
     from ccnl_engine.termination.notice.training.models import TrainingExtension
 
@@ -19,12 +21,14 @@ def extension(
     level: str,
     hours: Decimal,
     months_of_service: int,
+    received_on: date,
 ) -> TrainingExtension | None:
     """Return the extension of ``level`` for ``hours`` of training and a service.
 
     Returns:
-        The first extension of the level whose hours ``hours`` exceed and
-        whose ceiling the service does not exceed; ``None`` without one.
+        The first extension of the level in force on ``received_on`` whose
+        hours ``hours`` exceed and whose ceiling the service does not
+        exceed; ``None`` without one.
     """
     return next(
         (
@@ -33,6 +37,7 @@ def extension(
             if level in e.levels
             and hours > e.more_than_hours
             and (e.up_to_months is None or months_of_service <= e.up_to_months)
+            and (e.acts_from is None or e.acts_from <= received_on)
         ),
         None,
     )

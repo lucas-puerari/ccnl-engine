@@ -31,9 +31,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | termination_notice |
+| **Limits of this contract** | — |
 
-0 documented simplification(s) and 1 missing feature(s): see [Known simplifications](#known-simplifications).
+0 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-02-23 |
-| **Last review** | 2026-12-11 |
+| **Last review** | 2026-12-16 |
 | **Latest salary tranche** | 2028-12-01 |
 
 ## Review history
@@ -64,6 +64,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | Overtime, night, holiday, Sunday, rest-day and shift supplements against the signed text. | corrected | The file had no supplement or overtime band. |
 | 2026-12-07 | claude-opus-5-5 (ai) | Artt. 24, 25, 33, 37, 45 of the testo completo 2010 (Chimica - Concia e Settori accorpati), art. 46 of the renewal of 8 March 2019, art. 45 of the renewal of 5 December 2023 and the ipotesi of 23 February 2026, page images. | corrected | Art. 45: comporto of 215 or 260 working days over the last 1,095 days, paid 100% / 2/3 / 50% in working days; hospital stays out of the comporto up to 65 working days; the 2023 renewal leaves the life-saving therapies out of it. The file held a per-episode comporto of 365 days at 100%.<br>Art. 33: the tredicesima, the only additional month of the chimica-concia pay (art. 25).<br>Art. 46 (2019): the leave by the hour at half the average daily hours, the general criterion of art. 32 c. 1-ter.<br>Art. 17: overtime 10% from 38.5 to 48 weekly hours (from the average week from 1 May 2026), 30% beyond, holiday 50% and 70% past the 48th hour, night 50%, 60% the 49th hour and 75% the next; art. 24 divides the minimo, the scatti and the merit increases by 175. The file held 25%, 35% and 50% read from a secondary site.<br>Art. 37: 50% of the daily pay over 25 past 12 hours away, 35% after a month, 20% after two or for habitual travel, the level table without an overnight stay, travel hours at 50% absorbed by the indennità; coibenti diaria 46.48 / 77.47 from 2024. |
 | 2026-12-11 | coding-agent (ai) | Condition of the AGG_PERSONALE of levels E, F, G. | corrected | Art. 22, PDF p. 156: the elemento aggiuntivo of levels E, F, G became 'elemento aggiuntivo ad personam' from 6 February 1987: paid only to workers in service on that day (in_service_on), no longer to every worker of those levels.<br>The amounts are not on a signed text found; they stay unverified. |
+| 2026-12-16 | claude-opus-5-5 (ai) | The notice of art. 62 of the CCNL text of 2010 (Chimica - Concia) and of the renewal of 23 February 2026. | corrected | Art. 62 (p. 261, checked on the page image: IV area 1 1/2, 2, 3 months): the notice was not encoded.<br>Renewal of 23 February 2026 (p. 15): one more month on a resignation after certified training paid by the company, now a training extension. |
 
 ## Salary table
 
@@ -297,6 +298,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     APPRENTICE SENIORITY (Art. 1 Disciplina dell'apprendistato, p. 4 of the renewal of 26 July 2016): the apprenticeship does not count for the institutes tied to seniority; no increment during it (seniority_increments.apprentice_amount 0.00).
     
     SICKNESS 2026 (ipotesi of 23 February 2026, art. 45 Chimica - Concia, PDF p. 11, https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf, sha256 25943682585c00199c06bfdc8e6310e32d2d2742e5e61aa766176deca9f5a2c1): 'Per i lavoratori con disabilità certificata ai sensi della Legge n. 68/99 [...] il periodo di conservazione del posto di lavoro, è aumentato di 90 giorni, Durante tale ulteriore periodo di conservazione del posto di lavoro non decorrerà la retribuzione': the further 90 days keep the job and pay nothing, as the days past the comporto, which the engine pays with the INPS share alone. The aspettativa for grave cases (6, from 2026 10 months) is unpaid.
+    
+    TERMINATION NOTICE: art. 62 (Chimica - Concia), operai of levels A to D 6 or 15 working days; impiegati and qualifica speciale by area and service; quadri 4 months; the indemnity in the TFR base. Levels B, C and D hold operai and impiegati: the level's category is the default, an impiegato of B or C, or an operaio of D, states Employment.category. From 23 February 2026 a resignation after certified training paid by the company adds one month (EmploymentPeriod.training_hours above 0; 0 for none or when the company waives it). The apprentice's one month and the other sectors of the unified CCNL (plastica e gomma, abrasivi, vetro, ceramica) are not distinguished.
     
 
 ## Raw data
