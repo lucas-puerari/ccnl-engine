@@ -129,7 +129,7 @@ on unverified sources, or be well sourced and not cleared for production.
 | 7 | S025 | [CCNL Area Dirigenza Funzioni Centrali 2022-2024 — ARAN](dirigenza-funzioni-centrali-aran.md) | Pubblica Amministrazione | ~30k | 2025 | ✅ | termination_notice | 3 / 16 / 0 / 0 | 🧪 | ⚙️ |
 | 8 | S125 | [CCNL Area Dirigenza Funzioni Locali 2022-2024 — ARAN](dirigenza-funzioni-locali-aran.md) | Pubblica Amministrazione | ~13k | 2026 | ✅ | termination_notice | 0 / 11 / 0 / 0 | 🧪 | ⚙️ |
 | 9 | S325 | [CCNL Area Dirigenza Istruzione e Ricerca 2022-2024 — ARAN](dirigenza-istruzione-ricerca-aran.md) | Pubblica Amministrazione | ~8k | 2026 | ✅ | termination_notice | 0 / 15 / 0 / 0 | 🧪 | ⚙️ |
-| 10 | F060 | [CCNL Area Legno-Lapidei — Artigianato](legno-lapidei-artigianato-confartigianato.md) | legno arredamento lapidei artigianato | ~95k | 2024 | ✅ | termination_notice | 75 / 3 / 0 / 0 | 🧪 | ⚙️ |
+| 10 | F060 | [CCNL Area Legno-Lapidei — Artigianato](legno-lapidei-artigianato-confartigianato.md) | legno arredamento lapidei artigianato | ~95k | 2024 | ✅ | — | 75 / 3 / 0 / 0 | 🧪 | ⚙️ |
 | 11 | S225 | [CCNL Area Sanità 2022-2024 — ARAN (Dirigenti Medici e Veterinari SSN)](dirigenza-sanitaria-medico-veterinaria-aran.md) | Pubblica Amministrazione | ~100k | 2026 | ✅ | — | 37 / 8 / 0 / 0 | 🧪 | ⚙️ |
 | 12 | S225 | [CCNL Area Sanità 2022-2024 — ARAN (Dirigenti Sanitari: psicologi, farmacisti, biologi, fisici, chimici)](dirigenza-sanitaria-area-sanita-aran.md) | Pubblica Amministrazione | ~37k | 2026 | ✅ | — | 3 / 11 / 0 / 0 | 🧪 | ⚙️ |
 | 13 | V751 | [CCNL Area Tessile-Moda e Chimica-Ceramica — Artigianato](tessile-moda-artigianato-confartigianato.md) | tessile moda chimica ceramica artigianato | ~120k | 2024 | ✅ | termination_notice | 89 / 8 / 0 / 0 | 🧪 | ⚙️ |
@@ -145,7 +145,7 @@ on unverified sources, or be well sourced and not cleared for production.
 | 23 | F032 | [CCNL Cemento, Calce e Gesso — Industria (Federbeton)](cemento-calce-gesso-industria.md) | industria del cemento calce e gesso | ~25k | — | ✅ | — | 66 / 33 / 0 / 0 | 🧪 | ⚙️ |
 | 24 | B122 | [CCNL Ceramica Industria (Confindustria) - Ceramica sanitaria e stoviglieria](ceramica-sanitaria-stoviglieria-confindustria.md) | ceramica | ~23k | — | ✅ | — | 66 / 15 / 0 / 0 | 🧪 | ⚙️ |
 | 25 | B122 | [CCNL Ceramica Industria (Confindustria-Assopiastrelle)](ceramica-industria-confindustria.md) | ceramica | ~23k | — | ✅ | — | 64 / 9 / 0 / 0 | 🧪 | ⚙️ |
-| 26 | B018 | [CCNL Chimica e Affini PMI — Unionchimica Confapi](chimica-affini-pmi-unionchimica.md) | chimica | ~56k | 2026 | ✅ | termination_notice | 55 / 9 / 0 / 0 | 🧪 | ⚙️ |
+| 26 | B018 | [CCNL Chimica e Affini PMI — Unionchimica Confapi](chimica-affini-pmi-unionchimica.md) | chimica | ~56k | 2026 | ✅ | — | 55 / 9 / 0 / 0 | 🧪 | ⚙️ |
 | 27 | S005 | [CCNL Comparto Funzioni Centrali — Triennio 2022-2024](funzioni-centrali-aran.md) | Pubblica Amministrazione — Comparto Funzioni Centrali | ~250k | 2026 | ✅ | — | 52 / 5 / 0 / 0 | 🔍 | 🤖 |
 | 28 | S105 | [CCNL Comparto Funzioni Locali 2022-2024 — ARAN](funzioni-locali-aran.md) | Pubblica Amministrazione | ~400k | 2026 | ✅ | — | 22 / 21 / 0 / 0 | 🔍 | 🤖 |
 | 29 | S305 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN](istruzione-ricerca-aran.md) | Pubblica Amministrazione | ~1,2M | 2026 | ✅ | termination_notice | 60 / 45 / 0 / 0 | 🧪 | ⚙️ |
@@ -167,11 +167,11 @@ on unverified sources, or be well sourced and not cleared for production.
 | 45 | H121 | [CCNL Dipendenti delle Farmacie Private - Farmacie rurali sussidiate](farmacie-rurali-sussidiate-h121.md) | Farmacie private | ~60k | 2021 | ✅ | — | 13 / 42 / 0 / 0 | 🧪 | ⚙️ |
 | 46 | H016 | [CCNL Distribuzione Cooperativa (ANCC-Coop / Confcooperative Consumo)](distribuzione-cooperativa-ancc.md) | distribuzione-cooperativa | ~63k | — | ✅ | — | 27 / 48 / 0 / 0 | 🧪 | ⚙️ |
 | 47 | F018 | [CCNL Edilizia PMI CONFAPI ANIEM](edilizia-pmi-confapi-aniem.md) | Edilizia | ~70000 | 2025 | ✅ | — | 39 / 28 / 0 / 0 | 🧪 | ⚙️ |
-| 48 | F015 | [CCNL Edilizia e Affini Artigianato](edilizia-artigianato-cna.md) | edilizia | ~350k | — | ✅ | termination_notice | 53 / 40 / 0 / 0 | 🧪 | ⚙️ |
+| 48 | F015 | [CCNL Edilizia e Affini Artigianato](edilizia-artigianato-cna.md) | edilizia | ~350k | — | ✅ | — | 53 / 40 / 0 / 0 | 🧪 | ⚙️ |
 | 49 | F016 | [CCNL Edilizia — Cooperative (ANCPL/Legacoop/Confcooperative/AGCI)](edilizia-cooperative-ancpl.md) | Edilizia | ~90000 | 2025 | ✅ | — | 73 / 5 / 0 / 0 | 🧪 | ⚙️ |
 | 50 | F012 | [CCNL Edilizia — Industria (ANCE), impiegati e quadri](edilizia-ance-impiegati.md) | edilizia | — | — | ✅ | termination_notice | 89 / 23 / 0 / 0 | 🏁 | 🤖 |
 | 51 | F012 | [CCNL Edilizia — Industria (ANCE), operai](edilizia-ance.md) | edilizia | ~550k | 2025 | ⚠️ | inps_employer | 50 / 7 / 0 / 0 | 🏁 | 🤖 |
-| 52 | B254 | [CCNL Energia e Petrolio (Confindustria Energia)](energia-petrolio-confindustria.md) | energia | ~38k | — | ✅ | termination_notice | 154 / 31 / 0 / 0 | 🧪 | ⚙️ |
+| 52 | B254 | [CCNL Energia e Petrolio (Confindustria Energia)](energia-petrolio-confindustria.md) | energia | ~38k | — | ✅ | — | 154 / 31 / 0 / 0 | 🧪 | ⚙️ |
 | 53 | G211 | [CCNL Esercizi Cinematografici e Cinema-Teatrali (ANEC)](esercizi-cinematografici-anec.md) | cinema | ~6k | — | ✅ | — | 69 / 10 / 0 / 0 | 🧪 | ⚙️ |
 | 54 | H201 | [CCNL Fiori Freschi Recisi, Verde e Piante Ornamentali (ANCEF)](fiori-recisi-ancef.md) | Fiori recisi, verde e piante ornamentali (import-export) | ~1.3k | 2023 | ✅ | — | 42 / 6 / 0 / 0 | 🧪 | ⚙️ |
 | 55 | T261 | [CCNL Formazione Professionale (CNOS-FAP/CIOFS-FP/FORMA/CNF)](formazione-professionale.md) | formazione professionale | ~19.8k | — | ✅ | — | 3 / 36 / 0 / 0 | 🧪 | ⚙️ |
@@ -203,7 +203,7 @@ on unverified sources, or be well sourced and not cleared for production.
 | 81 | F020 | [CCNL Materiali da Costruzione PMI — Lapidei (CONFAPI ANIEM)](materiali-costruzione-lapidei-confapi.md) | Industria materiali da costruzione — Lapidei piccola industria | ~5000 | 2025 | ✅ | termination_notice | 74 / 10 / 0 / 0 | 🧪 | ⚙️ |
 | 82 | C016 | [CCNL Metalmeccanica - Cooperative](metalmeccanica-cooperative.md) | metalmeccanico cooperativo | ~28k | — | ✅ | — | 52 / 10 / 0 / 0 | 🧪 | ⚙️ |
 | 83 | C030 | [CCNL Metalmeccanica e Installazione di Impianti — Artigianato](metalmeccanico-artigianato.md) | metalmeccanico | ~350k | 2024 | ✅ | termination_notice | 76 / 14 / 0 / 0 | 🧪 | ⚙️ |
-| 84 | C01A | [CCNL Metalmeccanici Piccola Industria (CONFIMI IMPRESA MECCANICA)](metalmeccanico-confimi-pmi.md) | metalmeccanico | ~100k | — | ✅ | termination_notice | 45 / 22 / 0 / 0 | 🧪 | ⚙️ |
+| 84 | C01A | [CCNL Metalmeccanici Piccola Industria (CONFIMI IMPRESA MECCANICA)](metalmeccanico-confimi-pmi.md) | metalmeccanico | ~100k | — | ✅ | — | 45 / 22 / 0 / 0 | 🧪 | ⚙️ |
 | 85 | C018 | [CCNL Metalmeccanici Piccola Industria (Unionmeccanica-Confapi)](metalmeccanico-confapi.md) | metalmeccanico | ~350k | — | ⚠️ | base_salary | 81 / 15 / 0 / 0 | 🔍 | 🤖 |
 | 86 | C011 | [CCNL Metalmeccanici e Installatori di Impianti (Federmeccanica-Assistal)](metalmeccanico-federmeccanica.md) | metalmeccanico | ~1,7M | 2025 | ✅ | — | 92 / 18 / 0 / 0 | 🏁 | 🤖 |
 | 87 | IC36 | [CCNL Noleggio Autobus con Conducente (ANAV)](noleggio-autobus-conducente-anav.md) | Trasporti - Noleggio autobus con conducente | ~5422 | 2025 | ✅ | — | 50 / 34 / 0 / 0 | 🧪 | ⚙️ |
@@ -243,7 +243,7 @@ on unverified sources, or be well sourced and not cleared for production.
 | 121 | H442 | [CCNL per i dipendenti degli studi e delle attività professionali (Confprofessioni)](studi-professionali-confprofessioni.md) | terziario | ~350k | — | ✅ | — | 53 / 3 / 0 / 0 | 🔍 | 🤖 |
 | 122 | K521 | [CCNL per i dipendenti delle imprese artigiane esercenti servizi di pulizia, disinfezione, disinfestazione, derattizzazione e sanificazione](pulizia-artigianato-confartigianato.md) | pulizia artigianato | ~84505 | 2025 | ✅ | termination_notice | 93 / 33 / 0 / 0 | 🧪 | ⚙️ |
 | 123 | D121 | [CCNL per i lavoratori addetti all'industria delle calzature](calzaturiero-assocalzaturifici.md) | industria | ~75k | — | ✅ | termination_notice | 50 / 3 / 0 / 0 | 🧪 | ⚙️ |
-| 124 | C021 | [CCNL per i lavoratori addetti all'industria orafa, argentiera e della gioielleria (Federorafi)](orafi-argentieri-industria-federorafi.md) | industria | ~18k | — | ✅ | termination_notice | 43 / 31 / 0 / 0 | 🧪 | ⚙️ |
+| 124 | C021 | [CCNL per i lavoratori addetti all'industria orafa, argentiera e della gioielleria (Federorafi)](orafi-argentieri-industria-federorafi.md) | industria | ~18k | — | ✅ | — | 43 / 31 / 0 / 0 | 🧪 | ⚙️ |
 | 125 | D111 | [CCNL per i lavoratori addetti alle industrie delle pelli e dei succedanei della pelle (Assopellettieri)](pelli-cuoio-industria-assopellettieri.md) | industria | ~17k | — | ✅ | — | 41 / 2 / 0 / 0 | 🧪 | ⚙️ |
 | 126 | E012 | [CCNL per i lavoratori dell'industria alimentare (Federalimentare)](alimentari-federalimentare.md) | industria | ~145k | — | ✅ | — | 290 / 10 / 0 / 0 | 🔍 | 🤖 |
 | 127 | B101 | [CCNL per i lavoratori dell'industria conciaria (UNIC)](concia-unic.md) | industria | ~22.6k | — | ✅ | — | 68 / 1 / 0 / 0 | 🔍 | 🤖 |
