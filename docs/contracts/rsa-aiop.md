@@ -44,7 +44,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 37 verified / 9 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 61 verified / 9 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -54,7 +54,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|
 | **Last renewal** | 2012-03-22 |
 | **Last review** | 2026-12-16 |
-| **Latest salary tranche** | 2023-10-01 |
+| **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
 
@@ -70,6 +70,7 @@ base previsto per livello, secondo le percentuali della seguente tabella: |
 | 2026-12-04 | claude-opus-5-5 (ai) | Hourly base and divisor, night, holiday and shift supplements, travel allowance, apprentice pay: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: bands[0:night], bands[1:holiday], bands[2:sunday], none.shift_work.<br>Hourly divisor 165 corrected to 173 (art. 51, p. 26); the base is the minimo conglobato of art. 52.<br>Sunday: art. 12 and art. 52 conflict; the file follows the 15% of art. 52.<br>Travel: art. 45 c. 3 leaves the forfait to the employer (employer_discretion).<br>Apprentice pay: art. 23 percentages (80% then 90%) replace the 100% passthrough; 'Dal 13° mese' read as month 19. |
 | 2026-12-05 | claude-opus-5-5 (ai) | Readings the signed text leaves open, settled by the maintainer decisions of 2026-12-05: seniority_premium_2023. | corrected | The service in the Azienda or Gruppo is a fact of the employer: the caller states it as the start of service (maintainer decision of 2026-12-05). |
 | 2026-12-16 | claude-opus-5-5 (ai) | The termination notice of art. 66 and the TFR base of art. 67, from a proposal by gpt-6-sol on the signed text of 10 December 2026, against art. 60 of the CCNL of 2012. | corrected | The quotes match the text layer of the signed PDF (sha256 recorded), p. 40 and p. 5. The proposal applied the new start to every act and listed level D4: the start now applies from 11 December 2026 (starts_from), and D4 is left out because the bundle has no such level and art. 54 gives it no pay. |
+| 2026-12-16 | claude-opus-5-5 (ai) | Arts. 4, 54 and 56 of the signed CCNL of 10 December 2026: the pay tables of 1 January 2027 and 2028 and the hourly divisor. | corrected | The bundle stopped at the 2023 bridge tables, open-ended: art. 54 sets the minimo totale of every level from 1 January 2027 and 1 January 2028 (pp. 36-37); no table applies before 2027.<br>The hourly divisor was 173 of the 2012 CCNL: art. 56 sets 165, in force from 11 December 2026 (art. 4: effects from the day after the signature). |
 
 ## Salary table
 
@@ -77,18 +78,18 @@ Latest effective values per level (monthly gross, EUR).
 
 | Level | Description | Base salary (monthly) | Effective from |
 |---|---|---:|:---:|
-| `H` | Livello H | € 3,294.68 | 2023-10-01 |
-| `G` | Livello G | € 2,749.49 | 2023-10-01 |
-| `F` | Livello F | € 2,095.50 | 2023-10-01 |
-| `E3` | Livello E3 | € 1,806.00 | 2023-10-01 |
-| `E2` | Livello E2 | € 1,746.00 | 2023-10-01 |
-| `E1` | Livello E1 | € 1,550.56 | 2023-10-01 |
-| `D3` | Livello D3 | € 1,496.06 | 2023-10-01 |
-| `D2` | Livello D2 | € 1,463.33 | 2023-10-01 |
-| `D1` | Livello D1 | € 1,419.80 | 2023-10-01 |
-| `C` | Livello C | € 1,419.80 | 2023-10-01 |
-| `B` | Livello B | € 1,311.68 | 2023-10-01 |
-| `A` | Livello A | € 1,223.57 | 2023-10-01 |
+| `H` | Livello H | € 3,624.15 | 2028-01-01 |
+| `G` | Livello G | € 3,024.44 | 2028-01-01 |
+| `F` | Livello F | € 2,305.05 | 2028-01-01 |
+| `E3` | Livello E3 | € 1,986.60 | 2028-01-01 |
+| `E2` | Livello E2 | € 1,920.60 | 2028-01-01 |
+| `E1` | Livello E1 | € 1,705.62 | 2028-01-01 |
+| `D3` | Livello D3 | € 1,645.67 | 2028-01-01 |
+| `D2` | Livello D2 | € 1,609.66 | 2028-01-01 |
+| `D1` | Livello D1 | € 1,561.78 | 2028-01-01 |
+| `C` | Livello C | € 1,561.78 | 2028-01-01 |
+| `B` | Livello B | € 1,442.85 | 2028-01-01 |
+| `A` | Livello A | € 1,345.93 | 2028-01-01 |
 
 ## Seniority increments
 
@@ -294,9 +295,9 @@ Each simplification below is a model limitation of the registry. An open limitat
 | AIOP RSA bridge agreement signed 3 October 2023, ratified 24 October 2023 | associazione | 2023-10-03 | [↗](https://www.aiop.it/Portals/0/documenti/CCNL/Accordo%20ponte%20RSA%202021-2023.pdf) |
 
 ??? note "Coverage notes"
-    CCNL T091 — AIOP RSA. Conglobated. 12 levels: A-B-C-D1-D2-D3-E1-E2-E3-F-G-H. Divisor 173 (art. 51), 13 months. Original 2012 contract, updated by accordo ponte Oct 2023.
+    CCNL T091 — AIOP RSA. Conglobated. 12 levels: A-B-C-D1-D2-D3-E1-E2-E3-F-G-H. Divisor 173 (art. 51 of 2012) until 10 December 2026, 165 from 11 December 2026 (art. 56 of the CCNL of 10 December 2026), 13 months. Original 2012 contract, updated by the accordo ponte of October 2023 and renewed on 10 December 2026.
     
-    Accordo ponte (Oct 2023) expired June 2024. Contract applied in ultrattività pending renewal. Oct 2023 table modeled as current (valid_until null).
+    Accordo ponte (Oct 2023) table in force until 31 December 2026: the CCNL of 10 December 2026 (effects from 11 December, art. 4) gives no 2026 table; its art. 54 sets the minimo totale from 1 January 2027 and 1 January 2028. Not modelled from the 2026 CCNL yet: level D4 (assistente infermiere, classification of p. 33, no minimum in art. 54); the indennità di posizione of art. 53 (40 EUR after 5 years in the same company and level, 20 more after 10 and after 20, levels A-E3), which replaces the single 40 EUR of 2012; the collective superminimo of art. 54 (individual, for holders of the 2012 one); the holiday shift allowance of 17.82 or 8.91 EUR (art. 60) instead of 15%; weekday overtime at 20% (art. 57); the sickness top-up at 90% for days 1-17 and 100% for days 18-180 (art. 43); pronta disponibilità and reperibilità; meal, lodging and split-shift amounts. (review of 2026-12-16)
     
     APPRENTICE SENIORITY (art. 23, PDF p. 11): what the apprenticeship article does not rule follows the rules of the staff hired without a term, so an apprentice accrues the seniority award of art. 48 of the level (40 euro after five years in the same firm and level), which a 36- or 42-month apprenticeship does not reach on its own.
     
