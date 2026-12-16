@@ -1,12 +1,12 @@
 """RSA AIOP, CCNL of 10 December 2026: the rules in force from 11 December.
 
 Level C, 1,419.80 a month by 26: 54.61 a day.  An episode of nine working
-days, three of carenza and six more.  November (2012 rules): carenza at
-50%, 3 x 54.6077 x 0.50 = 81.91; integration to 75%, 6 x 54.6077 x 0.75
-= 245.74.  December (art. 43, p. 30: 90% for days 1-17): 147.44 and
-294.89.  Holiday work: 8 November hours at 15% of 1,419.80 / 173, 9.85;
-from 11 December 17.82 a turn beyond half its hours, 8.91 up to half
-(art. 60, p. 39).
+days, three of carenza and six more, no INPS share without a category.
+November (2012 art. 39 a: "il 100% della retribuzione globale netta"):
+3 x 54.6077 = 163.82 and 6 x 54.6077 = 327.65.  December (art. 43, p. 30:
+90% for days 1-17): 147.44 and 294.89.  Holiday work: 8 November hours
+at 15% of 1,419.80 / 173, 9.85; from 11 December 17.82 a turn beyond half
+its hours, 8.91 up to half (art. 60, p. 39).
 """
 
 from datetime import date
@@ -41,7 +41,7 @@ def _aiop(month: int, *events: object) -> dict[str, Decimal]:
 @pytest.mark.parametrize(
     ("month", "first", "last", "carenza", "integration"),
     [
-        (11, date(2026, 11, 2), date(2026, 11, 11), "81.91", "245.74"),
+        (11, date(2026, 11, 2), date(2026, 11, 11), "163.82", "327.65"),
         (12, date(2026, 12, 14), date(2026, 12, 23), "147.44", "294.89"),
     ],
 )
@@ -167,3 +167,25 @@ def test_the_rules_by_category_and_of_apprentices_change_too() -> None:
     assert found.apprentice_sickness_rules == changed
     assert found.sickness_rules_by_category == {WorkerCategory.IMPIEGATO: changed}
     assert changed.carenza_integration_rate == Decimal("0.9")
+
+
+def test_the_net_cap_and_the_injury_top_up() -> None:
+    """Art. 43: days 18-180 of the net pay, an injury 100% net to day 180."""
+    ccnl = with_sickness_in_force(load_ccnl("rsa-aiop"), PeriodId(year=2026, month=12))
+    work = ccnl.work_rules
+    assert work is not None
+    rules = work.sickness_rules
+    assert rules is not None
+    assert rules.net_basis
+    assert [(b.day_from, b.gross_basis) for b in rules.day_bands] == [
+        (4, True),
+        (18, False),
+    ]
+    assert work.insured_absence is not None
+    injury = work.insured_absence.injury
+    assert injury is not None
+    assert injury.net_basis
+    assert [(b.day_from, b.rate) for b in injury.integration_bands] == [
+        (4, Decimal(1)),
+        (181, Decimal(0)),
+    ]
