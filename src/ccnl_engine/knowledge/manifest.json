@@ -558,7 +558,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/consorzi-di-bonifica-snebi",
       "ruleset_version": "2026.2",
-      "source_hash": "ac375bd2663b6a4983f58f4733e150deb27d773d48edd6db7a703378c7dd10aa",
+      "source_hash": "773d401b9b799e706f756cb03eef15062bc5ddf68a6c1261767c5ae36cf61674",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/consorzi-di-bonifica-snebi.json.gz"
@@ -643,7 +643,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/dirigenza-funzioni-locali-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "bfaf759e0a3c5b8befd80bd1d24fe1fec73c0ce0fb18d660c9945181403578dd",
+      "source_hash": "b3ffc70d10dbd63195951b2a8788b9f92ca9e9c0bbd45b137d80addc396d885c",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/dirigenza-funzioni-locali-aran.json.gz"
@@ -1343,7 +1343,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lavoro-domestico-non-convivente",
       "ruleset_version": "2026.3",
-      "source_hash": "a887a01cb62b680252b55b107ae037b0f150c0eedc972007a3c1c6c2a731784c",
+      "source_hash": "624388ca9b13b13b8e258e2706a84c62e665c518a23b2f40597e07dd613374a1",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/lavoro-domestico-non-convivente.json.gz"
@@ -1394,7 +1394,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/logistica-trasporto-confetra-viaggiante",
       "ruleset_version": "2026.2",
-      "source_hash": "82b1425a900e1d6e46372b0dae946fb210e798ef6fedb9cce1ae2f4c74780f50",
+      "source_hash": "0dc6dee52d47f2f000a54d206a24208cbfe62d3d24aac3c3814918391af98db9",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/logistica-trasporto-confetra-viaggiante.json.gz"
@@ -1411,7 +1411,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/logistica-trasporto-confetra",
       "ruleset_version": "2026.2",
-      "source_hash": "e4d7c1594d4dd1750237202bbf5440ecb53206e3c0f8cd7d50e2aa5250afa88d",
+      "source_hash": "1fd81b79ceca581ed4c16c10e4c16abab5a616555746a2004ac889a324411ac5",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/logistica-trasporto-confetra.json.gz"
@@ -1870,7 +1870,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/rsa-aiop",
       "ruleset_version": "2026.2",
-      "source_hash": "e4e49e26f3dd43771c8ac2e2dfd55d8bacd76876a3be97b38e97fdf4912c9735",
+      "source_hash": "3a3921a883e1bb0eca8c23ffbd6135045c5f058db4f74d99c3b3dd329ec06bfd",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/rsa-aiop.json.gz"
@@ -2040,7 +2040,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tabacco-apti",
       "ruleset_version": "2026.2",
-      "source_hash": "d136ef0bbc5aafcbfdc66c77fbe864abfc19d9ac042fe0b27c9de550f8468cf2",
+      "source_hash": "f061de3560b4ce56f9959bc7da47a40cd1fb266f41ebe2804fa64dba837db19f",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/tabacco-apti.json.gz"

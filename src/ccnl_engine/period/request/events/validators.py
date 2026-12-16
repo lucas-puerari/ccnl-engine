@@ -30,6 +30,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
     from datetime import date
 
+    from ccnl_engine.balance.termination.models import TerminationState
     from ccnl_engine.employment.period.inputs import EmploymentPeriod
 
 __all__ = [
@@ -38,6 +39,7 @@ __all__ = [
     "once_per_employment_errors",
     "paternity_errors",
     "repeated_paternity_errors",
+    "settled_errors",
 ]
 
 #: Events of work done or not done on a day: a day outside the employment
@@ -170,6 +172,29 @@ def once_per_employment_errors(events: Iterable[object]) -> tuple[str, ...]:
                 "state it in one run"
             )
     return tuple(errors)
+
+
+def settled_errors(
+    events: Iterable[object], state: TerminationState
+) -> tuple[str, ...]:
+    """Return why a run states a settlement or a notice a closed run paid.
+
+    Returns:
+        One reason per kind of event the opening state names the run of:
+        the TFR is settled once and the notice indemnity paid once, across
+        the calls of the employment too.
+    """
+    paid = (
+        (TerminationTFREvent, state.tfr_settled_by, "settled the TFR"),
+        (NoticeIndemnityEvent, state.notice_paid_by, "paid the notice indemnity"),
+    )
+    stated = tuple(events)
+    return tuple(
+        f"{kind.__name__} in a run after run {run} {what} of the employment: "
+        "it is paid once"
+        for kind, run, what in paid
+        if run is not None and any(isinstance(e, kind) for e in stated)
+    )
 
 
 def repeated_paternity_errors(events: Iterable[object]) -> tuple[str, ...]:

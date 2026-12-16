@@ -70,7 +70,7 @@
       },
       {
         "kind": "info",
-        "text": "Accordo ponte (Oct 2023) table in force until 31 December 2026: the CCNL of 10 December 2026 (effects from 11 December, art. 4) gives no 2026 table; its art. 54 sets the minimo totale from 1 January 2027 and 1 January 2028. Not modelled from the 2026 CCNL yet: level D4 (assistente infermiere, classification of p. 33, no minimum in art. 54); the indennità di posizione of art. 53 (40 EUR after 5 years in the same company and level, 20 more after 10 and after 20, levels A-E3), which replaces the single 40 EUR of 2012; the collective superminimo of art. 54 (individual, for holders of the 2012 one); the holiday shift allowance of 17.82 or 8.91 EUR (art. 60) instead of 15%; weekday overtime at 20% (art. 57); the sickness top-up at 90% for days 1-17 and 100% for days 18-180 (art. 43); pronta disponibilità and reperibilità; meal, lodging and split-shift amounts. (review of 2026-12-16)"
+        "text": "Accordo ponte (Oct 2023) table in force until 31 December 2026: the CCNL of 10 December 2026 (effects from 11 December, art. 4) gives no 2026 table; its art. 54 sets the minimo totale from 1 January 2027 and 1 January 2028. Not modelled from the 2026 CCNL yet: level D4 (assistente infermiere, classification of p. 33, no minimum in art. 54); the indennità di posizione of art. 53 (40 EUR after 5 years in the same company and level, 20 more after 10 and after 20, levels A-E3), which replaces the single 40 EUR of 2012; the collective superminimo of art. 54 (individual, for holders of the 2012 one); the net-pay cap of the sickness top-up and the further comporto of a disabled worker (art. 43); pronta disponibilità and reperibilità; meal, lodging and split-shift amounts. Modelled from 11 December 2026: the sickness top-up at 90% then 100% (art. 43), weekday overtime at 20% (art. 57), the holiday allowance of 17.82 or 8.91 EUR per turn (art. 60, HolidayWorkEvent.service over_half_shift or half_shift, asked when not stated). (review of 2026-12-16)"
       },
       {
         "kind": "simplification",
@@ -2960,7 +2960,7 @@
     "effective_until": null,
     "source": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
     "verification_status": "unverified",
-    "source_hash": "e4e49e26f3dd43771c8ac2e2dfd55d8bacd76876a3be97b38e97fdf4912c9735",
+    "source_hash": "3a3921a883e1bb0eca8c23ffbd6135045c5f058db4f74d99c3b3dd329ec06bfd",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2978,7 +2978,39 @@
                 "valid_from": "2012-01-01",
                 "value": 0.15,
                 "provenance": null,
-                "valid_until": null
+                "valid_until": "2026-12-11"
+              },
+              {
+                "valid_from": "2026-12-11",
+                "valid_until": null,
+                "value": "0.20",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                      "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                      "kind": "associazione",
+                      "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                      "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                      "published_on": "2026-12-10"
+                    },
+                    "page": "38",
+                    "section": "Art. 57 - Lavoro supplementare e straordinario",
+                    "quote": "Il lavoro straordinario diurno sarà compensato da una quota oraria della retribuzione in atto, come da art. 51, con una maggiorazione del 20%."
+                  },
+                  "transformation": "Weekday daytime overtime: 20% from the effects of the CCNL (art. 4: the day after the signature), 15% before.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T17:00:00Z",
+                    "effective_from": "2026-12-11",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T17:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-2026-rules"
+                  }
+                }
               }
             ]
           },
@@ -3157,14 +3189,20 @@
         },
         {
           "code": "U_HOLIDAY_1",
-          "description": "Lavoro ordinario nelle festività; il lavoro festivo dà inoltre diritto a ore di permesso nella banca ore (art. 15).",
+          "description": "Lavoro ordinario nelle festività; il lavoro festivo dà inoltre diritto a ore di permesso nella banca ore (art. 15). Fino al 10/12/2026: dall'11/12/2026 l'indennità festiva per turno dell'art. 60 del CCNL del 10/12/2026 (U_HOLIDAY_SHIFT).",
           "work": "holiday",
           "rate": {
             "periods": [
               {
                 "valid_from": "2012-04-01",
-                "valid_until": null,
+                "valid_until": "2026-12-11",
                 "value": "0.15"
+              },
+              {
+                "valid_from": "2026-12-11",
+                "valid_until": null,
+                "value": null,
+                "gap_kind": "not_applicable"
               }
             ]
           },
@@ -3193,6 +3231,148 @@
               "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-04-ai-rsa-aiop-time-supplements"
+            }
+          }
+        },
+        {
+          "code": "U_HOLIDAY_SHIFT",
+          "description": "Indennità festiva per turno prestato in giorno festivo oltre la metà dell'orario del turno (art. 60), una per giorno festivo.",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2026-12-11",
+                "valid_until": null,
+                "value": "17.82",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                      "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                      "kind": "associazione",
+                      "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                      "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                      "published_on": "2026-12-10"
+                    },
+                    "page": "39",
+                    "section": "Art. 60 - Indennità, indennità festiva",
+                    "quote": "Per il servizio del turno prestato in giorno festivo compete un'indennità rideterminata in euro 17,82 lorde se le prestazioni fornite sono di durata superiore alla metà dell'orario del turno, ridotta a euro 8,91 lorde se le prestazioni sono di durata pari o inferiore alla metà dell'orario anzidetto, con un minimo di due ore."
+                  },
+                  "transformation": "A fixed 17.82 EUR for each holiday turn worked beyond half its hours (HolidayWorkEvent.service over_half_shift), from the effects of the CCNL (art. 4); it replaces the 15% hourly supplement.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T17:00:00Z",
+                    "effective_from": "2026-12-11",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T17:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-2026-rules"
+                  }
+                }
+              }
+            ]
+          },
+          "per_shift": true,
+          "service": "over_half_shift",
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                "kind": "associazione",
+                "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                "published_on": "2026-12-10"
+              },
+              "page": "39",
+              "section": "Art. 60 - Indennità, indennità festiva",
+              "quote": "Per il servizio del turno prestato in giorno festivo compete un'indennità rideterminata in euro 17,82 lorde se le prestazioni fornite sono di durata superiore alla metà dell'orario del turno, ridotta a euro 8,91 lorde se le prestazioni sono di durata pari o inferiore alla metà dell'orario anzidetto, con un minimo di due ore."
+            },
+            "transformation": "A fixed amount per holiday turn, by the share of the turn worked.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-16T17:00:00Z",
+              "effective_from": "2026-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-16T17:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-16-ai-rsa-aiop-2026-rules"
+            }
+          }
+        },
+        {
+          "code": "U_HOLIDAY_HALF_SHIFT",
+          "description": "Indennità festiva per turno festivo di durata pari o inferiore alla metà dell'orario, minimo due ore (art. 60).",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2026-12-11",
+                "valid_until": null,
+                "value": "8.91",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                      "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                      "kind": "associazione",
+                      "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                      "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                      "published_on": "2026-12-10"
+                    },
+                    "page": "39",
+                    "section": "Art. 60 - Indennità, indennità festiva",
+                    "quote": "Per il servizio del turno prestato in giorno festivo compete un'indennità rideterminata in euro 17,82 lorde se le prestazioni fornite sono di durata superiore alla metà dell'orario del turno, ridotta a euro 8,91 lorde se le prestazioni sono di durata pari o inferiore alla metà dell'orario anzidetto, con un minimo di due ore."
+                  },
+                  "transformation": "8.91 EUR for a holiday turn of at most half its hours, two hours at least: HolidayWorkEvent.service half_shift.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T17:00:00Z",
+                    "effective_from": "2026-12-11",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T17:00:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-2026-rules"
+                  }
+                }
+              }
+            ]
+          },
+          "per_shift": true,
+          "service": "half_shift",
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                "kind": "associazione",
+                "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                "published_on": "2026-12-10"
+              },
+              "page": "39",
+              "section": "Art. 60 - Indennità, indennità festiva",
+              "quote": "Per il servizio del turno prestato in giorno festivo compete un'indennità rideterminata in euro 17,82 lorde se le prestazioni fornite sono di durata superiore alla metà dell'orario del turno, ridotta a euro 8,91 lorde se le prestazioni sono di durata pari o inferiore alla metà dell'orario anzidetto, con un minimo di due ore."
+            },
+            "transformation": "The reduced amount of a holiday turn of at most half its hours.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-16T17:00:00Z",
+              "effective_from": "2026-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-16T17:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-16-ai-rsa-aiop-2026-rules"
             }
           }
         },
@@ -3341,6 +3521,62 @@
           "seniority_months_from": 0,
           "window_months": 48,
           "comporto_days": 365
+        }
+      ],
+      "changes": [
+        {
+          "valid_from": "2026-12-11",
+          "rules": {
+            "carenza_integration_rate": "0.9",
+            "full_pay_integration_rate": "1",
+            "max_duration_days": 180,
+            "day_bands": [
+              {
+                "day_from": 4,
+                "day_until": 18,
+                "integration_rate": "0.9"
+              },
+              {
+                "day_from": 18,
+                "day_until": null,
+                "integration_rate": "1"
+              }
+            ],
+            "comporto_windows": [
+              {
+                "seniority_months_from": 0,
+                "window_months": 48,
+                "comporto_days": 365
+              }
+            ],
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                  "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                  "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                  "published_on": "2026-12-10"
+                },
+                "page": "30",
+                "section": "Art. 43 - Malattia ed infortunio, trattamento economico",
+                "quote": "1. il 90% della normale retribuzione per i giorni dal 1° al 3° (a carico del datore di lavoro) 2. il 90% della normale retribuzione per i giorni dal 4° al 17°; 3. il 100% della normale retribuzione per i giorni dal 18° in poi e fino al 180°;"
+              },
+              "transformation": "From the effects of the CCNL (art. 4, 11 December 2026) the employer tops the INPS indemnity up to 90% of the normal pay for days 1-17 (days 1-3 wholly its own) and to 100% for days 18-180; the comporto stays twelve months in a rolling four years. Not modelled: the cap at the net pay the worker would have had, the 45 or 60 further days of a disabled worker.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T17:00:00Z",
+                "effective_from": "2026-12-11",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T17:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-rsa-aiop-2026-rules"
+              }
+            }
+          }
         }
       ]
     },
@@ -3747,6 +3983,31 @@
         "findings": [
           "The bundle stopped at the 2023 bridge tables, open-ended: art. 54 sets the minimo totale of every level from 1 January 2027 and 1 January 2028 (pp. 36-37); no table applies before 2027.",
           "The hourly divisor was 173 of the 2012 CCNL: art. 56 sets 165, in force from 11 December 2026 (art. 4: effects from the day after the signature)."
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-rsa-aiop-2026-rules",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 43, 57 and 60 of the signed CCNL of 10 December 2026: sickness top-up, weekday overtime and holiday allowance.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.supplement_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+            "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9"
+          }
+        ],
+        "findings": [
+          "Sickness top-up 90% for days 1-17 and 100% for days 18-180 from 11 December 2026 (art. 43, p. 30); the 2012 rules stay for the earlier months.",
+          "Weekday daytime overtime at 20% (art. 57, p. 38), was 15%.",
+          "Holiday allowance of 17.82 or 8.91 EUR per turn (art. 60, p. 39) replaces the 15% hourly supplement."
         ]
       }
     ]

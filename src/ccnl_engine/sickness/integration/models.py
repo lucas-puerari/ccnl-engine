@@ -1,5 +1,6 @@
 """Sickness rule models for CCNL contracts."""
 
+from datetime import date
 from decimal import Decimal
 from typing import Self
 
@@ -167,6 +168,10 @@ class SicknessRules(BaseModel):
             short events of a year (Igiene ambientale art. 43 G), applied
             when the employer states the option; ``None`` for none.
         provenance: Links this rule to its CCNL article.
+        changes: The rules a later agreement puts in force from a date, in
+            date order (RSA AIOP art. 43 of 10 December 2026: 90% and 100%
+            from its effects, 11 December 2026); :meth:`in_force` picks
+            those of a day.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -213,6 +218,19 @@ class SicknessRules(BaseModel):
     holiday: SicknessHoliday | None = None
     short_absence_deductions: ShortSicknessDeductions | None = None
     provenance: RuleProvenance | None = None
+    changes: tuple["SicknessRulesChange", ...] = ()
+
+    def in_force(self, day: date) -> "SicknessRules":
+        """Return the rules in force on ``day``.
+
+        Returns:
+            The rules of the last change from ``day`` or before, else these
+            rules without their changes.
+        """
+        current = next(
+            (c.rules for c in reversed(self.changes) if c.valid_from <= day), None
+        )
+        return current or self.model_copy(update={"changes": ()})
 
     @property
     def counts_the_year(self) -> bool:
@@ -235,6 +253,10 @@ class SicknessRules(BaseModel):
                 "annual cap and reference month"
             )
             raise ValueError(msg)
+        days = [c.valid_from for c in self.changes]
+        if days != sorted(set(days)) or any(c.rules.changes for c in self.changes):
+            msg = "sickness changes are distinct, in date order, and change once"
+            raise ValueError(msg)
         check_windows(self.comporto_windows)
         check_windows(self.comporto_bands)
         check_windows(self.window_alternative)
@@ -255,3 +277,15 @@ class SicknessRules(BaseModel):
             )
             raise ValueError(msg)
         return self
+
+
+class SicknessRulesChange(BaseModel):
+    """The sickness rules a later agreement puts in force from a date."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    valid_from: date
+    rules: SicknessRules
+
+
+SicknessRules.model_rebuild()
