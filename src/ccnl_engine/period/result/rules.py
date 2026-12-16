@@ -1,0 +1,40 @@
+"""The employer cost of a run, read from its ledger."""
+
+from __future__ import annotations
+
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+from ccnl_engine.ledger.models import AccountKind
+from ccnl_engine.pay_item.services import _sum_ledger
+
+if TYPE_CHECKING:
+    from ccnl_engine.ledger.models import LedgerEntry
+
+__all__ = ["employer_cost"]
+
+#: Accounts added to the gross, net of unpaid absences, for the employer cost.
+_EMPLOYER_COST_ACCOUNTS = (
+    AccountKind.NON_CASH_BENEFITS,
+    AccountKind.EMPLOYER_CONTRIBUTIONS,
+    AccountKind.BILATERAL_FUND_EMPLOYER,
+    AccountKind.TFR_ACCRUAL,
+    AccountKind.PENSION_FUND_EMPLOYER,
+    AccountKind.PENSION_FUND_TFR,
+    AccountKind.TFR_TREASURY_FUND,
+)
+
+
+def employer_cost(entries: tuple[LedgerEntry, ...]) -> Decimal:
+    """Return the cost of the run to the employer.
+
+    Returns:
+        The cash earnings net of the employee deductions, plus the employer
+        accounts of :data:`_EMPLOYER_COST_ACCOUNTS`.
+    """
+    cost = _sum_ledger(entries, AccountKind.CASH_EARNINGS) - _sum_ledger(
+        entries, AccountKind.EMPLOYEE_DEDUCTIONS
+    )
+    for account in _EMPLOYER_COST_ACCOUNTS:
+        cost += _sum_ledger(entries, account)
+    return cost

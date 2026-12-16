@@ -20,6 +20,7 @@ from ccnl_engine.termination.notice.deferral.rules import (
     deferral_absences,
     deferred,
     ferie_span,
+    notice_spans,
 )
 from ccnl_engine.termination.notice.models import NoticeBand
 from ccnl_engine.termination.notice.rules import notice_period
@@ -126,10 +127,19 @@ def _ctx(
     events: tuple[object, ...],
     episodes: tuple[object, ...] = (),
     week: int | None = None,
+    ferie: tuple[tuple[date, date], ...] = (),
+    injuries: tuple[tuple[date, date], ...] = (),
 ) -> Any:  # noqa: ANN401
+    accrual = SimpleNamespace(
+        sickness_episodes=episodes, ferie_spans=ferie, injury_spans=injuries
+    )
     return SimpleNamespace(
-        opening=SimpleNamespace(accrual=SimpleNamespace(sickness_episodes=episodes)),
-        request=SimpleNamespace(events=events, full_time_week_days=week),
+        opening=SimpleNamespace(accrual=accrual),
+        request=SimpleNamespace(
+            events=events,
+            full_time_week_days=week,
+            period_id=SimpleNamespace(year=2026, month=3),
+        ),
         repo=bundled_repository(),
     )
 
@@ -169,3 +179,19 @@ def test_no_absence_for_a_ccnl_that_does_not_defer() -> None:
     assert deferral_absences(_ctx((sick,)), plain) == ()
     assert deferral_absences(_ctx((sick,)), None) == ()
     assert notice_period(_BAND, date(2026, 3, 10)).first_day == date(2026, 3, 11)
+
+
+def test_the_absences_of_the_closed_runs_count_for_a_year() -> None:
+    """The ferie and injuries the state keeps defer the notice of a later run.
+
+    A span that ended more than a year before the month of the run is
+    dropped; the spans of the run join those of the state once.
+    """
+    stale = (date(2025, 1, 5), date(2025, 1, 9))
+    kept = (date(2026, 2, 16), date(2026, 2, 17))
+    injury = (date(2026, 2, 2), date(2026, 2, 4))
+    ferie = _ferie(date(2026, 2, 16), "2")
+    ctx = _ctx((ferie,), ferie=(stale, kept), injuries=(injury,))
+
+    assert notice_spans(ctx) == ((kept,), (injury,))
+    assert deferral_absences(ctx, _RULES) == (injury, kept)
