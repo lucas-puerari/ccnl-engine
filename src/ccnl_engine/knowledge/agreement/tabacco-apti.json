@@ -80,8 +80,8 @@
         "text": "EDR 10.33 a month on every level (the elemento distinto della retribuzione of the Protocollo of 31 July 1992, lire 20,000): kept as the salary tables in use show it, but no signed text of the CCNL, of its renewals or of the parties' tables quantifies it, and art. 23 lists only minimo, contingenza and scatti. The EDR is that of the Protocollo interconfederale of 31 July 1992 (lire 20,000, 10,33 euro), as the tables in use show it (maintainer decision of 2026-12-05)."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: 2021 article separates manual and clerical rules; level/category mapping and 2025 renewal not verified.",
+        "kind": "info",
+        "text": "TERMINATION NOTICE: art. 39, operai one week and impiegati 2, 3, 4 months by service, the same on resignation. Level 3B holds impiegati and operai: the worker's category (Employment.category) selects the ladder.",
         "capability": "termination_notice"
       }
     ]
@@ -290,6 +290,28 @@
         "independence": "separate_model",
         "checked": [
           "coverage.notes.edr_unsourced"
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-tabacco-notice",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The notice of art. 39 and the categories of level 3B (art. 12) against the signed CCNL 2021-2024, and the renewal of 2 July 2025 for changes to art. 39.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2023/07/CCNL-Industria-Tabacco-2021-2024.pdf",
+            "sha256": "45297ea8fa28431034b7b1c979f06b02fb69647d01312c5fa596fba53df37ae5"
+          },
+          {
+            "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/Accordo-rinnovo-ccnl-nazionale-tabacco-sciolto-2025-2028-02-07-25.pdf",
+            "sha256": "8e1bf94e59348560f8e0fbd4974a5287b78cf019d0a66bcda3de636f9c8df1d3"
+          }
+        ],
+        "findings": [
+          "Art. 39 (PDF p. 47): operai one week from any day; impiegati 2, 3, 4 months, the same on resignation, from the middle or the end of the month.",
+          "Corrected: level 3B named only impiegato; art. 12 profile B lists operai too, so the level names no category."
         ]
       }
     ]
@@ -1688,7 +1710,7 @@
     {
       "code": "3B",
       "order": 5,
-      "category": "impiegato",
+      "category": null,
       "description": "3a Categoria B — compiti esecutivi tecnici o amministrativi",
       "provenance": {
         "status": "assumed",
@@ -2865,7 +2887,7 @@
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/Accordo-rinnovo-ccnl-nazionale-tabacco-sciolto-2025-2028-02-07-25.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "f061de3560b4ce56f9959bc7da47a40cd1fb266f41ebe2804fa64dba837db19f"
+    "source_hash": "d136ef0bbc5aafcbfdc66c77fbe864abfc19d9ac042fe0b27c9de550f8468cf2"
   },
   "work_rules": {
     "sunday_holidays": {
@@ -3622,6 +3644,110 @@
           "verification_status": "unverified"
         },
         "transformation": "20% of the documented board and lodging of a day with an overnight stay (TravelAllowanceEvent.documented_expenses, maintainer's decision of 2026-11-29); none without an overnight stay. The CCNL says nothing on the TFR: the event states tfr_base."
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "3B",
+            "4A",
+            "4B",
+            "5",
+            "6"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 7,
+          "starts": "day_after"
+        },
+        {
+          "levels": [
+            "1S",
+            "1",
+            "2",
+            "3A",
+            "3B"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "1S",
+            "1",
+            "2",
+            "3A",
+            "3B"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 3,
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "1S",
+            "1",
+            "2",
+            "3A",
+            "3B"
+          ],
+          "categories": [
+            "impiegato",
+            "quadro"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 4
+        }
+      ],
+      "starts": "first_or_sixteenth",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "tabacco-apti-ccnl-2021-2024",
+            "title": "CCNL dipendenti aziende di lavorazione della foglia di tabacco secco allo stato sciolto 2021–2024 (testo FLAI)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2023/07/CCNL-Industria-Tabacco-2021-2024.pdf",
+            "sha256": "45297ea8fa28431034b7b1c979f06b02fb69647d01312c5fa596fba53df37ae5"
+          },
+          "page": "47",
+          "section": "Articolo 39 — PREAVVISO DI LICENZIAMENTO E DI DIMISSIONI PER I LAVORATORI NON IN PROVA; rinnovo 2 luglio 2025 (PDF p. 1–13) non modifica art. 39",
+          "quote": "Il licenziamento dell'operaio fisso non in prova, non effettuato ai sensi dell'articolo 45, o le sue dimissioni potranno aver luogo in qualunque giorno con un preavviso di una settimana. [...] tanto in caso di licenziamento da parte del datore di lavoro, quanto in caso di dimissioni da parte dell'impiegato, sono stabiliti nel modo seguente: mesi 2, 3, 4, rispettivamente per anzianità di servizio fino a 5 anni (sempreché sia stato superato il periodo di prova), da 5 a 10 anni, superiore a 10 anni. I termini di preavviso decorrono dalla metà o dalla fine di ciascun mese."
+        },
+        "transformation": "Art. 39, unchanged by the renewal of 2 July 2025 (its amended articles do not include art. 39): operai of 3B, 4A, 4B, 5 and 6 one calendar week (7 days) from any day, for either cause; impiegati and quadri of 1S, 1, 2, 3A and 3B 2, 3, 4 months up to 5 years, up to 10 and beyond, for either cause, from the middle or the end of the month (first_or_sixteenth). Art. 12 puts impiegati and operai in level 3B (profile B: 'Impiegato amministrativo o tecnico [...]' and 'Operaio responsabile della conduzione dell'impianto della cernita elettronica'), so the level names no category and the worker's category selects the ladder. Art. 12: the quadro takes the rules of the impiegati.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-16T15:20:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T15:20:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-tabacco-notice"
+        }
       }
     }
   }
