@@ -28,6 +28,7 @@ from ccnl_engine.inputs import (
 )
 from ccnl_engine.period.request.events.validators import WORK_DAY_EVENTS, event_errors
 from ccnl_engine.termination.inputs import TerminationTFREvent
+from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
 
 _HIRED = date(2026, 1, 16)
 
@@ -141,7 +142,7 @@ def test_the_refusal_reaches_the_request() -> None:
         _input(_paternity(9, 10), _paternity(10, before=2), month=2)
 
 
-def _year_with(**periods: tuple[PaternityLeaveEvent, ...]) -> CompetenceYearPlan:
+def _year_with(**periods: tuple[WorkEvent, ...]) -> CompetenceYearPlan:
     return CompetenceYearPlan(
         year=2026,
         employment=Employment(
@@ -185,3 +186,70 @@ def test_a_plan_chains_the_parts_of_a_leave_across_months() -> None:
     ))
     _year_with(**{"3": (spanning,), "4": (spanning,)})
     _year_with(**{"1": (_leave(1, 5, 6),), "11": (_leave(11, 2, 3),)})
+
+
+_END = date(2026, 12, 31)
+
+
+def _ended_year(**periods: tuple[WorkEvent, ...]) -> CompetenceYearPlan:
+    return CompetenceYearPlan(
+        year=2026,
+        employment=Employment(
+            ccnl_id="commercio-confcommercio",
+            level_code="4",
+            contract_type=Permanent(),
+            employment_period=EmploymentPeriod(
+                date(2026, 1, 1), _END, TerminationCause.DISMISSAL, False
+            ),
+        ),
+        employer=EmployerProfile(headcount=Headcount(50)),
+        prior_year=PriorYearTaxFacts(employment_income=Decimal(20000)),
+        periods={
+            (int(k) if k.isdigit() else k.replace("_", "-")): PeriodFacts(events=e)
+            for k, e in periods.items()
+        },
+    )
+
+
+_TFR: WorkEvent = TerminationTFREvent(_END, Decimal(1000), Decimal("0.23"))
+_NOTICE: WorkEvent = NoticeIndemnityEvent(date(2026, 12, 30))
+
+
+@pytest.mark.parametrize(
+    ("first", "second", "match"),
+    [
+        (_TFR, _TFR, "2 TerminationTFREvent"),
+        (_TFR, TerminationTFREvent(_END), "2 TerminationTFREvent"),
+        (_NOTICE, _NOTICE, "2 NoticeIndemnityEvent"),
+        (_NOTICE, NoticeIndemnityEvent(date(2026, 12, 1)), "2 NoticeIndemnityEvent"),
+    ],
+)
+def test_a_plan_settles_and_notices_a_termination_once(
+    first: WorkEvent, second: WorkEvent, match: str
+) -> None:
+    """M22, M23: the ordinary run and the thirteenth cannot both state them."""
+    with pytest.raises(InvalidInputError, match=match):
+        _ended_year(**{"12": (first,), "2026_12_thirteenth": (second,)})
+
+
+def test_one_settlement_and_one_notice_pass_in_two_runs() -> None:
+    """A TFR and a notice are different events, each stated once."""
+    _ended_year(**{"12": (_TFR,), "2026_12_thirteenth": (_NOTICE,)})
+
+
+def test_a_run_pays_a_paternity_event_once() -> None:
+    """M24: the same instance or an equal copy twice in one run is refused."""
+    event = _paternity(9, 10)
+    copy = _paternity(9, 10)
+    for events in ((event, event), (event, copy)):
+        assert any("stated twice in one run" in e for e in event_errors(events, None))
+        with pytest.raises(InvalidInputError, match="stated twice in one run"):
+            _input(*events, month=2)
+        with pytest.raises(InvalidInputError, match="stated twice in one run"):
+            _year_with(**{"2": events})
+
+
+def test_a_leave_spanning_two_months_still_repeats_across_runs() -> None:
+    """#2414: the same event in the runs of its two months stays valid."""
+    spanning = PaternityLeaveEvent((date(2026, 3, 31), date(2026, 4, 1)))
+    _year_with(**{"3": (spanning,), "4": (spanning,)})

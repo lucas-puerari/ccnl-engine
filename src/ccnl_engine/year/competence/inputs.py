@@ -27,7 +27,11 @@ from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.irpef.declaration.inputs import PriorYearTaxFacts
 from ccnl_engine.irpef.other_income.inputs import CurrentYearTaxFacts
 from ccnl_engine.period.inputs import PeriodFacts
-from ccnl_engine.period.request.events.validators import paternity_errors
+from ccnl_engine.period.request.events.validators import (
+    once_per_employment_errors,
+    paternity_errors,
+    repeated_paternity_errors,
+)
 from ccnl_engine.run.models import PayrollRun, PayrollRunId
 from ccnl_engine.types import FrozenDict
 from ccnl_engine.validators import (
@@ -188,7 +192,12 @@ class CompetenceYearPlan:
         facts = items_of_type(PeriodFacts, feature=_FEATURE)
         by_run = runs_keyed(self.year, self.periods, "periods", facts)
         object.__setattr__(self, "_facts_by_run", FrozenDict(by_run))
-        parts = paternity_errors(e for f in by_run.values() for e in f.events)
+        stated = tuple(e for f in by_run.values() for e in f.events)
+        parts = (
+            *(p for f in by_run.values() for p in repeated_paternity_errors(f.events)),
+            *paternity_errors(stated),
+            *once_per_employment_errors(stated),
+        )
         if parts:
             raise InvalidInputError(
                 "; ".join(parts), field=f"{_OWNER}.periods", feature=_FEATURE
