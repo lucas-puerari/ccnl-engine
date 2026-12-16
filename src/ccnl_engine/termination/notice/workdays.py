@@ -18,12 +18,12 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.termination.notice.absences import suspended
-from ccnl_engine.termination.notice.models import NoticeStart
 from ccnl_engine.termination.notice.rules import (
     NoticePeriod,
     first_day,
     notice_period,
 )
+from ccnl_engine.termination.notice.types import NoticeStart
 
 if TYPE_CHECKING:
     from datetime import date
@@ -37,6 +37,8 @@ _DAY = timedelta(days=1)
 _MONTH_DAYS = Decimal(30)
 #: Working days of a month on a six-day and on a five-day week.
 _MONTH_WORKING_DAYS = {6: Decimal(26), 5: Decimal(22)}
+#: The days of a six-day week over those of a five-day one of equal hours.
+_SIX_DAY_RATIO = Decimal("1.2")
 
 
 def period_of(
@@ -52,15 +54,20 @@ def period_of(
     Returns:
         :func:`~ccnl_engine.termination.notice.rules.notice_period` for a
         band in calendar time; for one in working days, the period from its
-        first day to the day that completes them; either moved past the
+        first day to the day that completes them (a fraction of a day, on
+        a five-day week of a six-day band, ends on the day it falls in);
+        either moved past the
         ``absences`` that suspend it (:func:`.absences.suspended`).
     """
     if not band.working_days:
         return suspended(notice_period(band, received_on, starts), absences)
     first = first_day(starts, received_on)
     weekdays = 5 if week_days == 5 else 6
+    target = Decimal(band.days)
+    if band.six_day_week and weekdays == 5:
+        target /= _SIX_DAY_RATIO
     day, counted = first - _DAY, 0
-    while counted < band.days:
+    while counted < target:
         day += _DAY
         if day.weekday() < weekdays and not (
             holidays is not None and holidays.is_holiday(day)
@@ -78,12 +85,13 @@ def band_months(band: NoticeBand, week_days: int | None) -> Decimal:
     Returns:
         ``indemnity_months`` when the band states it; for a band in working
         days, its days over the working days of a month of the week (22 on
-        a five-day week, else 26); the months and days of the band, a day a
-        thirtieth, otherwise.
+        a five-day week, else 26; 26 for a six-day band on any week); the
+        months and days of the band, a day a thirtieth, otherwise.
     """
     if band.indemnity_months is not None:
         return band.indemnity_months
     if band.working_days:
-        month = _MONTH_WORKING_DAYS[5 if week_days == 5 else 6]
+        six = band.six_day_week or week_days != 5
+        month = _MONTH_WORKING_DAYS[6 if six else 5]
         return Decimal(band.days) / month
     return Decimal(band.months) + Decimal(band.days) / _MONTH_DAYS
