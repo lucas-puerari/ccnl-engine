@@ -3,8 +3,8 @@
   "provinces": [
     "IT-FI"
   ],
-  "description": "ANCE Firenze: retribuzioni impiegati 2026; solo premio di produzione conglobato. Operai e indennità condizionate non valorizzati.",
-  "checked_on": "2026-12-11",
+  "description": "ANCE Firenze: impiegati 2026 (premio di produzione, mensa e trasporto); operai dal 1 settembre 2026 (indennità territoriale di settore, mensa, trasporto). EVR non valorizzato.",
+  "checked_on": "2026-12-16",
   "sources": [
     {
       "document_id": "ance-firenze-impiegati-2026-02",
@@ -733,7 +733,7 @@
     },
     {
       "code": "evr",
-      "description": "EVR impiegati sospeso: il CCPL precedente è scaduto il 31.12.2023; i valori stampati sono storici (erogazione piena 2024), non paga fissa corrente. Nessun EVR corrente valorizzato.",
+      "description": "EVR impiegati sospeso: il CCPL precedente è scaduto il 31.12.2023; i valori stampati sono storici (erogazione piena 2024), non paga fissa corrente. Nessun EVR corrente valorizzato. Il CCPL 30 luglio 2026 conferma l'EVR al 4% dei minimi di paga base in vigore dal 1 marzo 2026, con verifica dei parametri entro il 31 gennaio di ogni anno; per gli operai è versato tramite la denuncia Cassa Edile con le modalità della GNF. La tabella di settembre 2026 stampa i valori 2024 'invariati' fino alla verifica sui valori 2026: misura e decorrenza correnti non determinabili, dato mancante.",
       "kind": "monthly_allowance",
       "categories": [
         "impiegato",
@@ -776,7 +776,7 @@
     },
     {
       "code": "mensa",
-      "description": "Indennità sostitutiva di mensa condizionata alla mancata disponibilità del pasto caldo; non inclusa nella paga fissa.",
+      "description": "Indennità sostitutiva di mensa impiegati, mensile: 120 EUR nelle tabelle di febbraio e marzo 2026, 140 EUR dal 1 settembre 2026 (tabella di settembre; CCPL 30 luglio 2026, indennità di mensa: 'Tale importo per gli impiegati è pari a €. 140,00 per ogni mese lavorato'). Dovuta quando non ricorrono le condizioni di pasto caldo in cantiere o in trattoria; non inclusa nella paga fissa.",
       "kind": "monthly_allowance",
       "categories": [
         "impiegato",
@@ -786,8 +786,93 @@
         "periods": [
           {
             "valid_from": "2026-02-01",
+            "valid_until": "2026-03-01",
+            "value": "120.00",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ance-firenze-impiegati-2026-02",
+                  "title": "ANCE Firenze: tabella retribuzione mensile impiegati 02 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.ancefirenze.it/wp-content/uploads/2026/07/Tabella-retribuzione-mensile-degli-impiegati-provincia-di-Firenze.pdf",
+                  "sha256": "6c67e1465f27f411b49b40a81f42469842e2932001b168bb915e6cf9562db5cd"
+                },
+                "quote": "7° 1^cat. Super 2.134,71 376,48 533,82 10,33 3.055,34 60 120 78,99",
+                "page": "1",
+                "section": "Impiegati, colonna indennità sostitutiva di mensa"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T23:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-ance-firenze-september",
+                "effective_from": "2026-02-01"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-03-01",
+            "valid_until": "2026-09-01",
+            "value": "120.00",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ance-firenze-impiegati-2026-03",
+                  "title": "ANCE Firenze: tabella retribuzione mensile impiegati 03 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.ancefirenze.it/wp-content/uploads/2026/07/Tabella-della-retribuzione-degli-impiegati-Edili-della-Provincia-di-Firenze-Marzo-2026.pdf",
+                  "sha256": "3ebd6facd15b97cef39eb1062da3a706462e3bffc5e07684d5f90c17170587dd"
+                },
+                "quote": "7° 1^cat. Super 2.234,71 376,48 533,82 10,33 3.155,34 60 120 78,99",
+                "page": "1",
+                "section": "Impiegati, colonna indennità sostitutiva di mensa"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T23:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-ance-firenze-september",
+                "effective_from": "2026-03-01"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-09-01",
             "valid_until": null,
-            "gap_kind": "missing"
+            "value": "140.00",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ance-firenze-impiegati-2026-09",
+                  "title": "ANCE Firenze: tabella retribuzione mensile impiegati 09 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.ancefirenze.it/wp-content/uploads/2026/09/ANCE-Firenze_Tabelle-Retributive-operai-e-impiegati_01092026.pdf",
+                  "sha256": "708481f28852b46bc7caac855998ac9af22cdf45fa0664c32dd5934b6f586d78"
+                },
+                "quote": "7° 1/cat. Super 2.234,71 376,48 533,82 10,33 3.155,34 71 140 78,99",
+                "page": "1 (scanned, OCR)",
+                "section": "Impiegati, colonna indennità sostitutiva di mensa"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T23:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-ance-firenze-september",
+                "effective_from": "2026-09-01"
+              }
+            }
           }
         ]
       },
@@ -819,7 +904,7 @@
     },
     {
       "code": "trasporto",
-      "description": "Indennità di trasporto condizionata al mancato uso di un mezzo aziendale; non inclusa nella paga fissa.",
+      "description": "Indennità di trasporto impiegati, mensile: 60 EUR nelle tabelle di febbraio e marzo 2026, 71 EUR dal 1 settembre 2026 (tabella di settembre; CCPL 30 luglio 2026: '€. 71,00 per ogni mese lavorato per gli impiegati'). Non dovuta quando il tragitto casa-lavoro usa un mezzo aziendale.",
       "kind": "monthly_allowance",
       "categories": [
         "impiegato",
@@ -829,8 +914,93 @@
         "periods": [
           {
             "valid_from": "2026-02-01",
+            "valid_until": "2026-03-01",
+            "value": "60.00",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ance-firenze-impiegati-2026-02",
+                  "title": "ANCE Firenze: tabella retribuzione mensile impiegati 02 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.ancefirenze.it/wp-content/uploads/2026/07/Tabella-retribuzione-mensile-degli-impiegati-provincia-di-Firenze.pdf",
+                  "sha256": "6c67e1465f27f411b49b40a81f42469842e2932001b168bb915e6cf9562db5cd"
+                },
+                "quote": "7° 1^cat. Super 2.134,71 376,48 533,82 10,33 3.055,34 60 120 78,99",
+                "page": "1",
+                "section": "Impiegati, colonna indennità sostitutiva di trasporto"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T23:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-ance-firenze-september",
+                "effective_from": "2026-02-01"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-03-01",
+            "valid_until": "2026-09-01",
+            "value": "60.00",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ance-firenze-impiegati-2026-03",
+                  "title": "ANCE Firenze: tabella retribuzione mensile impiegati 03 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.ancefirenze.it/wp-content/uploads/2026/07/Tabella-della-retribuzione-degli-impiegati-Edili-della-Provincia-di-Firenze-Marzo-2026.pdf",
+                  "sha256": "3ebd6facd15b97cef39eb1062da3a706462e3bffc5e07684d5f90c17170587dd"
+                },
+                "quote": "7° 1^cat. Super 2.234,71 376,48 533,82 10,33 3.155,34 60 120 78,99",
+                "page": "1",
+                "section": "Impiegati, colonna indennità sostitutiva di trasporto"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T23:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-ance-firenze-september",
+                "effective_from": "2026-03-01"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-09-01",
             "valid_until": null,
-            "gap_kind": "missing"
+            "value": "71.00",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ance-firenze-impiegati-2026-09",
+                  "title": "ANCE Firenze: tabella retribuzione mensile impiegati 09 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.ancefirenze.it/wp-content/uploads/2026/09/ANCE-Firenze_Tabelle-Retributive-operai-e-impiegati_01092026.pdf",
+                  "sha256": "708481f28852b46bc7caac855998ac9af22cdf45fa0664c32dd5934b6f586d78"
+                },
+                "quote": "7° 1/cat. Super 2.234,71 376,48 533,82 10,33 3.155,34 71 140 78,99",
+                "page": "1 (scanned, OCR)",
+                "section": "Impiegati, colonna indennità sostitutiva di trasporto"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T23:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-ance-firenze-september",
+                "effective_from": "2026-09-01"
+              }
+            }
           }
         ]
       },
@@ -862,7 +1032,7 @@
     },
     {
       "code": "its",
-      "description": "Operai: la tabella di settembre 2026 riporta indennità territoriale di settore conglobata, ma non è stata ricostruita la decorrenza per febbraio 2026; operai esplicitamente non coperti da questa estrazione.",
+      "description": "Indennità territoriale di settore operai, oraria, dal 1 settembre 2026 (tabella oraria operai di settembre 2026): 1.13, 1.31, 1.46, 1.57 EUR per i livelli 1-4. Febbraio-agosto 2026: nessuna tabella operai pubblicata tra le fonti, dato mancante.",
       "kind": "hourly_allowance",
       "categories": [
         "operaio"
@@ -872,8 +1042,38 @@
           "periods": [
             {
               "valid_from": "2026-02-01",
-              "valid_until": null,
+              "valid_until": "2026-09-01",
               "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": null,
+              "value": "1.13",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-firenze-impiegati-2026-09",
+                    "title": "ANCE Firenze: tabella retribuzione mensile impiegati 09 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.ancefirenze.it/wp-content/uploads/2026/09/ANCE-Firenze_Tabelle-Retributive-operai-e-impiegati_01092026.pdf",
+                    "sha256": "708481f28852b46bc7caac855998ac9af22cdf45fa0664c32dd5934b6f586d78"
+                  },
+                  "quote": "1° Manov. Specializzato 6,46 1,13 2,96 0,06 10,61 0,41 1 0,25",
+                  "page": "2 (scanned, OCR)",
+                  "section": "Operai, colonna inde. Terr. di settore conglobato"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-16T23:30:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-16T23:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-16-ai-ance-firenze-september",
+                  "effective_from": "2026-09-01"
+                }
+              }
             }
           ]
         },
@@ -881,8 +1081,38 @@
           "periods": [
             {
               "valid_from": "2026-02-01",
-              "valid_until": null,
+              "valid_until": "2026-09-01",
               "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": null,
+              "value": "1.31",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-firenze-impiegati-2026-09",
+                    "title": "ANCE Firenze: tabella retribuzione mensile impiegati 09 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.ancefirenze.it/wp-content/uploads/2026/09/ANCE-Firenze_Tabelle-Retributive-operai-e-impiegati_01092026.pdf",
+                    "sha256": "708481f28852b46bc7caac855998ac9af22cdf45fa0664c32dd5934b6f586d78"
+                  },
+                  "quote": "2° Operaio qualificato 7,56 1,31 2,99 0,06 11,92 0,41 1 0,29",
+                  "page": "2 (scanned, OCR)",
+                  "section": "Operai, colonna inde. Terr. di settore conglobato"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-16T23:30:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-16T23:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-16-ai-ance-firenze-september",
+                  "effective_from": "2026-09-01"
+                }
+              }
             }
           ]
         },
@@ -890,8 +1120,38 @@
           "periods": [
             {
               "valid_from": "2026-02-01",
-              "valid_until": null,
+              "valid_until": "2026-09-01",
               "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": null,
+              "value": "1.46",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-firenze-impiegati-2026-09",
+                    "title": "ANCE Firenze: tabella retribuzione mensile impiegati 09 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.ancefirenze.it/wp-content/uploads/2026/09/ANCE-Firenze_Tabelle-Retributive-operai-e-impiegati_01092026.pdf",
+                    "sha256": "708481f28852b46bc7caac855998ac9af22cdf45fa0664c32dd5934b6f586d78"
+                  },
+                  "quote": "3° operaio sepcializzato 8,40 1,46 3 0,06 12,92 0,41 1 0,32",
+                  "page": "2 (scanned, OCR)",
+                  "section": "Operai, colonna inde. Terr. di settore conglobato"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-16T23:30:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-16T23:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-16-ai-ance-firenze-september",
+                  "effective_from": "2026-09-01"
+                }
+              }
             }
           ]
         },
@@ -899,8 +1159,38 @@
           "periods": [
             {
               "valid_from": "2026-02-01",
-              "valid_until": null,
+              "valid_until": "2026-09-01",
               "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": null,
+              "value": "1.57",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ance-firenze-impiegati-2026-09",
+                    "title": "ANCE Firenze: tabella retribuzione mensile impiegati 09 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.ancefirenze.it/wp-content/uploads/2026/09/ANCE-Firenze_Tabelle-Retributive-operai-e-impiegati_01092026.pdf",
+                    "sha256": "708481f28852b46bc7caac855998ac9af22cdf45fa0664c32dd5934b6f586d78"
+                  },
+                  "quote": "4° 4° livello 9,04 1,57 3,01 0,06 13,68 0,41 1 0,35",
+                  "page": "2 (scanned, OCR)",
+                  "section": "Operai, colonna inde. Terr. di settore conglobato"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-16T23:30:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-16T23:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-16-ai-ance-firenze-september",
+                  "effective_from": "2026-09-01"
+                }
+              }
             }
           ]
         }
@@ -933,7 +1223,7 @@
     },
     {
       "code": "evr",
-      "description": "Operai: EVR storico/condizionato, non valorizzato come paga fissa.",
+      "description": "Operai: EVR storico/condizionato, non valorizzato come paga fissa. Il CCPL 30 luglio 2026 conferma l'EVR al 4% dei minimi di paga base in vigore dal 1 marzo 2026, con verifica dei parametri entro il 31 gennaio di ogni anno; per gli operai è versato tramite la denuncia Cassa Edile con le modalità della GNF. La tabella di settembre 2026 stampa i valori 2024 'invariati' fino alla verifica sui valori 2026: misura e decorrenza correnti non determinabili, dato mancante.",
       "kind": "hourly_allowance",
       "categories": [
         "operaio"
@@ -1004,7 +1294,7 @@
     },
     {
       "code": "mensa",
-      "description": "Operai: mensa condizionato, non valorizzato.",
+      "description": "Indennità sostitutiva di mensa operai, 1.00 EUR per ora lavorata dal 1 settembre 2026 (tabella di settembre; CCPL 30 luglio 2026: 'indennità sostitutiva di mensa parì a €. 1,00 per ogni ora lavorata per gli operai'), quando l'azienda non fornisce il pasto caldo. Febbraio-agosto 2026 (CCPL 2022): dato mancante.",
       "kind": "hourly_allowance",
       "categories": [
         "operaio"
@@ -1013,8 +1303,38 @@
         "periods": [
           {
             "valid_from": "2026-02-01",
-            "valid_until": null,
+            "valid_until": "2026-09-01",
             "gap_kind": "missing"
+          },
+          {
+            "valid_from": "2026-09-01",
+            "valid_until": null,
+            "value": "1.00",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ance-firenze-impiegati-2026-09",
+                  "title": "ANCE Firenze: tabella retribuzione mensile impiegati 09 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.ancefirenze.it/wp-content/uploads/2026/09/ANCE-Firenze_Tabelle-Retributive-operai-e-impiegati_01092026.pdf",
+                  "sha256": "708481f28852b46bc7caac855998ac9af22cdf45fa0664c32dd5934b6f586d78"
+                },
+                "quote": "4° 4° livello 9,04 1,57 3,01 0,06 13,68 0,41 1 0,35",
+                "page": "2 (scanned, OCR)",
+                "section": "Operai, colonna indennità sostitutiva di mensa"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T23:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-ance-firenze-september",
+                "effective_from": "2026-09-01"
+              }
+            }
           }
         ]
       },
@@ -1046,7 +1366,7 @@
     },
     {
       "code": "trasporto",
-      "description": "Operai: trasporto condizionato, non valorizzato.",
+      "description": "Indennità di trasporto operai, 0.41 EUR per ora lavorata dal 1 settembre 2026 (tabella di settembre; CCPL 30 luglio 2026: '€. 0,41 per ogni ora lavorata agli operai'), non dovuta con mezzo aziendale. Febbraio-agosto 2026 (CCPL 2022): dato mancante.",
       "kind": "hourly_allowance",
       "categories": [
         "operaio"
@@ -1055,8 +1375,38 @@
         "periods": [
           {
             "valid_from": "2026-02-01",
-            "valid_until": null,
+            "valid_until": "2026-09-01",
             "gap_kind": "missing"
+          },
+          {
+            "valid_from": "2026-09-01",
+            "valid_until": null,
+            "value": "0.41",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ance-firenze-impiegati-2026-09",
+                  "title": "ANCE Firenze: tabella retribuzione mensile impiegati 09 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.ancefirenze.it/wp-content/uploads/2026/09/ANCE-Firenze_Tabelle-Retributive-operai-e-impiegati_01092026.pdf",
+                  "sha256": "708481f28852b46bc7caac855998ac9af22cdf45fa0664c32dd5934b6f586d78"
+                },
+                "quote": "4° 4° livello 9,04 1,57 3,01 0,06 13,68 0,41 1 0,35",
+                "page": "2 (scanned, OCR)",
+                "section": "Operai, colonna indennità sostitutiva di trasporto"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T23:30:00Z",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T23:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-ance-firenze-september",
+                "effective_from": "2026-09-01"
+              }
+            }
           }
         ]
       },
