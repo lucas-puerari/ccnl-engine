@@ -57,6 +57,11 @@ class NoticeBand(BaseModel):
             Federcasse art. 84); empty for any.
         working_days: Whether :attr:`days` are working days of the worker
             (Acconciatura art. 38: "20 giorni lavorativi"), not calendar days.
+        six_day_week: With :attr:`working_days`, the days are those of a
+            six-day week of fixed hours (Alimentari PMI art. 58: "6 giorni
+            (40 ore)"; on five days they are "riproporzionati in ragione del
+            coefficiente 1,2 fermi restando i valori orari"): a five-day week
+            counts the days over 1.2, and the indemnity is the six-day one.
         roles: The worker roles the band is for (Alimentari art. 72: the
             ``intermedio`` of level 2 and 3A); a worker with one of the roles
             some band names takes only those bands, the others the bands
@@ -82,6 +87,7 @@ class NoticeBand(BaseModel):
     hired_from: date | None = None
     hired_until: date | None = None
     working_days: bool = False
+    six_day_week: bool = False
     grounds: tuple[DismissalGround, ...] = ()
     completed_months: bool = False
     roles: tuple[str, ...] = ()
@@ -144,6 +150,9 @@ class NoticeBand(BaseModel):
     def _has_length(self) -> Self:
         if not self.months and not self.days and self.days_per_year is None:
             msg = "a notice band needs months, days or days per year of notice"
+            raise ValueError(msg)
+        if self.six_day_week and not self.working_days:
+            msg = "six_day_week is a count of working days"
             raise ValueError(msg)
         return self
 
