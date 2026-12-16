@@ -142,8 +142,8 @@
         "text": "HOLIDAY WORK OUTSIDE SHIFTS: art. 80 refers the work on the statutory holidays to L. 90/1954 and sets no premium of its own; the shift premiums of art. 83 (role turnista) and the overtime on holidays are modelled."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: the 2026 article has a transitional extra two months for a pre-1994 service cohort; hire-date cohorts cannot be represented.",
+        "kind": "info",
+        "text": "TERMINATION NOTICE: art. 115 by area, function and service, halved on resignation; the norma transitoria by the hire cohort of 31 July 1974 to 30 July 1984. The cohort assumes a continuous service from the hire: a worker with credited or interrupted service has the transitional months only if the hire date falls in the cohort. The extension is for a dismissal under art. 107 l); one under art. 107 e) (dispensa nell'interesse del servizio) takes it too in the model, a reading in favour of the worker.",
         "capability": "termination_notice"
       }
     ]
@@ -448,6 +448,29 @@
           "coverage.notes",
           "contribution/2026/enti-pubblici-economici.json",
           "contribution/2027/enti-pubblici-economici.json"
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-snebi-notice",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The notice of art. 115, its halving on resignation (art. 109) and the norma transitoria, against the coordinated CCNL 2023-2026.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.faicisl.it/attachments/article/2356/FAI%20CISL%20-%20CCNL%20BONIFICA%202023%20-%202026.pdf",
+            "sha256": "8f09770620642bc2d3179029ddacf84f7f5530831c5d5d5d6f854f2fb955c83a"
+          }
+        ],
+        "findings": [
+          "Art. 115 (PDF pp. 106-107): the three ladders by area and function; norma transitoria of two further months for 10 to 20 years of service on 31 July 1994.",
+          "Art. 109 (PDF p. 104): 'rispettando i termini di preavviso di cui al successivo art. 115, ridotti a metà'."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice",
+          "coverage.notes"
         ]
       }
     ]
@@ -5266,7 +5289,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/2026/03/06/ccnl-consorzi-di-bonifica-le-tabelle-retributive-aggiornate/",
     "verification_status": "unverified",
-    "source_hash": "ac375bd2663b6a4983f58f4733e150deb27d773d48edd6db7a703378c7dd10aa",
+    "source_hash": "773d401b9b799e706f756cb03eef15062bc5ddf68a6c1261767c5ae36cf61674",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -5902,6 +5925,535 @@
           "verification_status": "unverified"
         },
         "transformation": "Half day 1.50 without a meal away, whole day 2.00 with one (TravelAllowanceEvent.meals); a missione (art. 3, overnight stay) is refunded on documents or by the 41.32/61.97 forfait, and the meal by the 5.16 forfait: refunds, not pay (maintainer's decision of 2026-11-29), so none. The trasferta is away from the sede and its centro abitato (art. 1); art. 2 excludes trips under 8 km and 4 hours and the vigilanza, custodia and esercizio staff, which the event states by not filing one. The CCNL says nothing on the TFR: the event states tfr_base."
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "AQ162",
+            "AQ164",
+            "AQ185",
+            "AQ187",
+            "A160",
+            "A170",
+            "A184"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 14,
+          "hired_from": "1974-07-31",
+          "hired_until": "1984-07-30"
+        },
+        {
+          "levels": [
+            "A134",
+            "A135",
+            "A157",
+            "A159"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 10,
+          "hired_from": "1974-07-31",
+          "hired_until": "1984-07-30"
+        },
+        {
+          "levels": [
+            "B128",
+            "B128_ex52",
+            "B132",
+            "B132_ex51",
+            "C118",
+            "C122",
+            "C127",
+            "D100",
+            "D104",
+            "D107",
+            "D112",
+            "D115",
+            "D116",
+            "D117"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 8,
+          "hired_from": "1974-07-31",
+          "hired_until": "1984-07-30"
+        },
+        {
+          "levels": [
+            "AQ162",
+            "AQ164",
+            "AQ185",
+            "AQ187",
+            "A160",
+            "A170",
+            "A184"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 4
+        },
+        {
+          "levels": [
+            "AQ162",
+            "AQ164",
+            "AQ185",
+            "AQ187",
+            "A160",
+            "A170",
+            "A184"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 6
+        },
+        {
+          "levels": [
+            "AQ162",
+            "AQ164",
+            "AQ185",
+            "AQ187",
+            "A160",
+            "A170",
+            "A184"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 180,
+          "months": 8
+        },
+        {
+          "levels": [
+            "AQ162",
+            "AQ164",
+            "AQ185",
+            "AQ187",
+            "A160",
+            "A170",
+            "A184"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 240,
+          "months": 10
+        },
+        {
+          "levels": [
+            "AQ162",
+            "AQ164",
+            "AQ185",
+            "AQ187",
+            "A160",
+            "A170",
+            "A184"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 12
+        },
+        {
+          "levels": [
+            "A134",
+            "A135",
+            "A157",
+            "A159"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 2
+        },
+        {
+          "levels": [
+            "A134",
+            "A135",
+            "A157",
+            "A159"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 4
+        },
+        {
+          "levels": [
+            "A134",
+            "A135",
+            "A157",
+            "A159"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 240,
+          "months": 6
+        },
+        {
+          "levels": [
+            "A134",
+            "A135",
+            "A157",
+            "A159"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 8
+        },
+        {
+          "levels": [
+            "B128",
+            "B128_ex52",
+            "B132",
+            "B132_ex51",
+            "C118",
+            "C122",
+            "C127",
+            "D100",
+            "D104",
+            "D107",
+            "D112",
+            "D115",
+            "D116",
+            "D117"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 2
+        },
+        {
+          "levels": [
+            "B128",
+            "B128_ex52",
+            "B132",
+            "B132_ex51",
+            "C118",
+            "C122",
+            "C127",
+            "D100",
+            "D104",
+            "D107",
+            "D112",
+            "D115",
+            "D116",
+            "D117"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 3
+        },
+        {
+          "levels": [
+            "B128",
+            "B128_ex52",
+            "B132",
+            "B132_ex51",
+            "C118",
+            "C122",
+            "C127",
+            "D100",
+            "D104",
+            "D107",
+            "D112",
+            "D115",
+            "D116",
+            "D117"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 240,
+          "months": 4
+        },
+        {
+          "levels": [
+            "B128",
+            "B128_ex52",
+            "B132",
+            "B132_ex51",
+            "C118",
+            "C122",
+            "C127",
+            "D100",
+            "D104",
+            "D107",
+            "D112",
+            "D115",
+            "D116",
+            "D117"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 6
+        },
+        {
+          "levels": [
+            "AQ162",
+            "AQ164",
+            "AQ185",
+            "AQ187",
+            "A160",
+            "A170",
+            "A184"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 2
+        },
+        {
+          "levels": [
+            "AQ162",
+            "AQ164",
+            "AQ185",
+            "AQ187",
+            "A160",
+            "A170",
+            "A184"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 3
+        },
+        {
+          "levels": [
+            "AQ162",
+            "AQ164",
+            "AQ185",
+            "AQ187",
+            "A160",
+            "A170",
+            "A184"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 180,
+          "months": 4
+        },
+        {
+          "levels": [
+            "AQ162",
+            "AQ164",
+            "AQ185",
+            "AQ187",
+            "A160",
+            "A170",
+            "A184"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 240,
+          "months": 5
+        },
+        {
+          "levels": [
+            "AQ162",
+            "AQ164",
+            "AQ185",
+            "AQ187",
+            "A160",
+            "A170",
+            "A184"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 6
+        },
+        {
+          "levels": [
+            "A134",
+            "A135",
+            "A157",
+            "A159"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1
+        },
+        {
+          "levels": [
+            "A134",
+            "A135",
+            "A157",
+            "A159"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 2
+        },
+        {
+          "levels": [
+            "A134",
+            "A135",
+            "A157",
+            "A159"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 240,
+          "months": 3
+        },
+        {
+          "levels": [
+            "A134",
+            "A135",
+            "A157",
+            "A159"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 4
+        },
+        {
+          "levels": [
+            "B128",
+            "B128_ex52",
+            "B132",
+            "B132_ex51",
+            "C118",
+            "C122",
+            "C127",
+            "D100",
+            "D104",
+            "D107",
+            "D112",
+            "D115",
+            "D116",
+            "D117"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1
+        },
+        {
+          "levels": [
+            "B128",
+            "B128_ex52",
+            "B132",
+            "B132_ex51",
+            "C118",
+            "C122",
+            "C127",
+            "D100",
+            "D104",
+            "D107",
+            "D112",
+            "D115",
+            "D116",
+            "D117"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "B128",
+            "B128_ex52",
+            "B132",
+            "B132_ex51",
+            "C118",
+            "C122",
+            "C127",
+            "D100",
+            "D104",
+            "D107",
+            "D112",
+            "D115",
+            "D116",
+            "D117"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 240,
+          "months": 2
+        },
+        {
+          "levels": [
+            "B128",
+            "B128_ex52",
+            "B132",
+            "B132_ex51",
+            "C118",
+            "C122",
+            "C127",
+            "D100",
+            "D104",
+            "D107",
+            "D112",
+            "D115",
+            "D116",
+            "D117"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 3
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-consorzi-bonifica-2023-2026-fai-cisl",
+            "title": "CCNL per i dipendenti dei Consorzi di bonifica e di miglioramento fondiario 2023-2026, testo coordinato con l'accordo del 21 maggio 2025 (FAI CISL)",
+            "kind": "associazione",
+            "url": "https://www.faicisl.it/attachments/article/2356/FAI%20CISL%20-%20CCNL%20BONIFICA%202023%20-%202026.pdf",
+            "published_on": "2025-05-21",
+            "sha256": "8f09770620642bc2d3179029ddacf84f7f5530831c5d5d5d6f854f2fb955c83a"
+          },
+          "page": "104-107",
+          "section": "Artt. 109, 115-116 - Dimissioni, preavviso e indennità sostitutiva",
+          "quote": "Nelle ipotesi di cessazione del rapporto di lavoro, per le cause indicate alle lettere e) ed l) dell'art. 107, è dovuto dal Consorzio il preavviso [...] per il personale appartenente all'area quadri e per gli impiegati direttivi di cui all'area A: a) quattro mesi [...] e) dodici mesi per anzianità superiore a venti anni; per il personale con mansioni di concetto appartenente all'area A: a) due mesi [...] d) otto mesi [...]; per il rimanente personale: a) due mesi [...] d) sei mesi per anzianità superiore a venti anni. [...] Per il personale con rapporto a tempo indeterminato con anzianità di servizio al 31 luglio 1994 superiore a 10 anni e fino a 20 anni, nell'ipotesi di cessazione del rapporto ai sensi della lettera l) dell'art. 107, i termini di preavviso indicati al precedente art. 109 sono prolungati di ulteriori due mesi."
+        },
+        "transformation": "Art. 115: quadri and impiegati direttivi of area A (AQ162, AQ164, AQ185, AQ187, A160, A170, A184) 4, 6, 8, 10, 12 months up to 5, 10, 15, 20 years and beyond; concetto of area A (A134, A135, A157, A159) 2, 4, 6, 8 months up to 5, 10, 20 years and beyond; the rest 2, 3, 4, 6 months. Art. 109: the resignation halves them (1 month and 15 days for 3 months). The norma transitoria adds two months to a dismissal of a worker with 10 to 20 years of service on 31 July 1994: modelled as the cohort hired from 31 July 1974 to 30 July 1984 (hired_from, hired_until), who all have more than 20 years of service in 2026, so 14, 10 and 8 months; the reference to 'art. 109' is read as the terms of art. 115 it follows. No start day is set: the day after the act.",
+        "note": "The cohort assumes a continuous service from the hire: a worker with credited or interrupted service has the transitional months only if the hire date falls in the cohort. The extension is for a dismissal under art. 107 l); one under art. 107 e) (dispensa nell'interesse del servizio) takes it too in the model, a reading in favour of the worker.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-16T14:50:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T14:50:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-snebi-notice"
+        }
       }
     }
   }

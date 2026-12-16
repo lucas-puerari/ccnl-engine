@@ -51,12 +51,14 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-02-23 |
-| **Last review** | — |
+| **Last review** | 2026-12-16 |
 | **Latest salary tranche** | 2024-01-01 |
 
 ## Review history
 
-No review is recorded.
+| Date | Reviewer | Scope | Outcome | Findings |
+|---|---|---|---|---|
+| 2026-12-16 | claude-opus-5-5 (ai) | Art. 16 of the CCNL Area Funzioni Locali of 23 February 2026: notice of RAL and PTA dirigenti and of secretaries. | corrected | The notice was not modelled: the yearly 15-day increment is a finite ladder of nine bands (semester rounding, 4-month cap).<br>The RAL resignation quarter drops the fraction of a day, as the halves of the other CCNL do; the last band is 3 months, not 2 months 30 days. |
 
 ## Salary table
 
