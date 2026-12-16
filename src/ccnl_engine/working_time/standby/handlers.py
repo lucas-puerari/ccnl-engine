@@ -90,7 +90,9 @@ def _turn_pay(
     with rule_scope(ruleset=ruleset, feature=_FEATURE):
         complete_rate = turn_rate.value_at(event.event_date)
     rate = complete_rate / duration
-    multiplier = 1 + rules.short_turn_premium if event.quantity < duration else 1
+    since = rules.short_turn_premium_from
+    short = event.quantity < duration and (since is None or event.event_date >= since)
+    multiplier = 1 + rules.short_turn_premium if short else 1
     return rate, money(rate * event.quantity * multiplier)
 
 
