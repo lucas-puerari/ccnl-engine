@@ -38,6 +38,14 @@ class StandbyKind(StrEnum):
             rest day.
         NIGHT: Night of standby spent at the workplace, paid a flat amount
             each (``StandbyRules.night_rate``).
+        RESIDENTIAL_DAY: Day of occasional standby with the duty to reside
+            in the facility, paid a flat amount each
+            (``StandbyRules.residential_day_rate``; RSA AIOP art. 60: up to
+            10 days a month, beyond them a residential month).
+        RESIDENTIAL_MONTH: Month of programmed standby with the duty to
+            reside in the facility, paid a flat amount
+            (``StandbyRules.residential_month_rate``; RSA AIOP art. 60:
+            "un'indennità fissa mensile lorda di euro 79,47").
     """
 
     HOURS = "hours"
@@ -48,6 +56,8 @@ class StandbyKind(StrEnum):
     WEEK_HOLIDAY = "week_holiday"
     WEEK_HOLIDAY_REST_DAY = "week_holiday_rest_day"
     NIGHT = "night"
+    RESIDENTIAL_DAY = "residential_day"
+    RESIDENTIAL_MONTH = "residential_month"
 
 
 @dataclass(frozen=True)

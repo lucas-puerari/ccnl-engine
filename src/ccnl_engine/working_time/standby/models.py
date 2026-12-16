@@ -1,5 +1,6 @@
 """The CCNL standby (reperibilità) rates and bands."""
 
+from datetime import date
 from decimal import Decimal
 from typing import Self
 
@@ -63,11 +64,22 @@ class StandbyRules(BaseModel):
         turn_hours: Duration of a complete turn in hours.
         minimum_turn_hours: Minimum allowed shorter turn in hours.
         short_turn_premium: Extra share paid on shorter turns pro rata.
+        short_turn_premium_from: First day of a turn the premium applies
+            to; ``None`` for every turn (RSA AIOP art. 58: "maggiorata del
+            10%" only from the CCNL of 10 December 2026).
         night_rate: Flat amount for each night of standby spent at the
             workplace (Cooperative sociali art. 57 b: "un'indennità di 20€
             per ciascuna notte con 7 ore di reperibilità"); ``None`` when
             the CCNL has none.
         night_provenance: Source of :attr:`night_rate`.
+        residential_day_rate: Flat amount for each day of occasional standby
+            with the duty to reside in the facility (RSA AIOP art. 60:
+            "un'indennità lorda giornaliera di euro 6,16"); ``None`` when the
+            CCNL has none.
+        residential_month_rate: Flat amount for each month of programmed
+            standby with the duty to reside in the facility (RSA AIOP art.
+            60: 79.47); ``None`` when the CCNL has none.
+        residential_provenance: Source of the residential rates.
         provenance: Source and status of the rules.
     """
 
@@ -81,8 +93,12 @@ class StandbyRules(BaseModel):
     turn_hours: Decimal | None = Field(default=None, gt=Decimal(0))
     minimum_turn_hours: Decimal | None = Field(default=None, gt=Decimal(0))
     short_turn_premium: Decimal = Field(default=Decimal(0), ge=Decimal(0))
+    short_turn_premium_from: date | None = None
     night_rate: TimeSeries | None = None
     night_provenance: RuleProvenance | None = None
+    residential_day_rate: TimeSeries | None = None
+    residential_month_rate: TimeSeries | None = None
+    residential_provenance: RuleProvenance | None = None
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")

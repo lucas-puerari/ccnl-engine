@@ -19,6 +19,7 @@ from ccnl_engine.working_time.standby.inputs import StandbyKind
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.validity.rules import TimeSeries
+    from ccnl_engine.provenance.source.rule.models import RuleProvenance
     from ccnl_engine.working_time.standby.inputs import StandbyEvent
     from ccnl_engine.working_time.standby.models import (
         StandbyBand,
@@ -90,24 +91,37 @@ def _turn_pay(
     with rule_scope(ruleset=ruleset, feature=_FEATURE):
         complete_rate = turn_rate.value_at(event.event_date)
     rate = complete_rate / duration
-    multiplier = 1 + rules.short_turn_premium if event.quantity < duration else 1
+    since = rules.short_turn_premium_from
+    short = event.quantity < duration and (since is None or event.event_date >= since)
+    multiplier = 1 + rules.short_turn_premium if short else 1
     return rate, money(rate * event.quantity * multiplier)
 
 
-def _night_pay(
+def _flat_pay(
     event: StandbyEvent, rules: StandbyRules, ruleset: str
 ) -> tuple[Decimal, Decimal]:
-    """Return the flat rate of a night at the workplace and the nights' pay.
+    """Return the flat rate of a night or residential day or month and the pay.
 
     Returns:
-        The rate of one night and the rounded pay of the nights.
+        The rate of one unit and the rounded pay of the units.
 
     Raises:
-        MissingRuleError: When the CCNL pays no night of standby or the
-            event states calls.
+        MissingRuleError: When the CCNL pays no flat amount for the kind or
+            the event states calls.
     """
-    if rules.night_rate is None or event.calls:
-        msg = "the CCNL pays no flat amount for a night of standby with no calls"
+    series, what = {
+        StandbyKind.NIGHT: (rules.night_rate, "a night of standby"),
+        StandbyKind.RESIDENTIAL_DAY: (
+            rules.residential_day_rate,
+            "a day of residential standby",
+        ),
+        StandbyKind.RESIDENTIAL_MONTH: (
+            rules.residential_month_rate,
+            "a month of residential standby",
+        ),
+    }[event.kind]
+    if series is None or event.calls:
+        msg = f"the CCNL pays no flat amount for {what} with no calls"
         raise MissingRuleError(
             msg,
             as_of=event.event_date,
@@ -116,8 +130,23 @@ def _night_pay(
             remediation="report the work of a call as overtime with its own event",
         )
     with rule_scope(ruleset=ruleset, feature=_FEATURE):
-        rate = rules.night_rate.value_at(event.event_date)
+        rate = series.value_at(event.event_date)
     return rate, money(rate * event.quantity)
+
+
+_FLAT = frozenset({
+    StandbyKind.NIGHT,
+    StandbyKind.RESIDENTIAL_DAY,
+    StandbyKind.RESIDENTIAL_MONTH,
+})
+
+
+def _provenance(event: StandbyEvent, rules: StandbyRules) -> RuleProvenance | None:
+    if event.kind is StandbyKind.NIGHT:
+        return rules.night_provenance
+    if event.kind in _FLAT:
+        return rules.residential_provenance
+    return rules.provenance
 
 
 def _rules_of(
@@ -179,8 +208,8 @@ def _handle_standby(event: StandbyEvent, ctx: _EventHandlerCtx) -> EventEffect:
     terms = ctx.standby
     rules, band = _rules_of(event, terms)
     terms = present(terms)
-    if event.kind is StandbyKind.NIGHT:
-        rate, standby = _night_pay(event, rules, terms.ruleset)
+    if event.kind in _FLAT:
+        rate, standby = _flat_pay(event, rules, terms.ruleset)
         fee = _ZERO
     elif band is None:
         rate, standby = _turn_pay(event, rules, terms.ruleset)
@@ -188,8 +217,7 @@ def _handle_standby(event: StandbyEvent, ctx: _EventHandlerCtx) -> EventEffect:
     else:
         rate, standby, fee = _band_pay(event, rules, band, terms.ruleset)
     call_pay = money(fee * event.calls)
-    night = event.kind is StandbyKind.NIGHT
-    provenance = rules.night_provenance if night else rules.provenance
+    provenance = _provenance(event, rules)
     gross = standby + call_pay
     resolution = _require_resolution(ctx.resolver, _KIND, ctx.context)
     item = StandbyEarning(

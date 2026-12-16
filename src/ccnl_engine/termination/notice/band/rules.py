@@ -12,7 +12,7 @@ if TYPE_CHECKING:
     from ccnl_engine.employment.period.inputs import DismissalGround, TerminationCause
     from ccnl_engine.termination.notice.models import NoticeBand
 
-__all__ = ["applies", "covers", "fits"]
+__all__ = ["applies", "covers", "fits", "in_force"]
 
 
 def applies(
@@ -77,4 +77,20 @@ def fits(band: NoticeBand, weekly_hours: Decimal | None) -> bool:
         weekly_hours is not None
         and (low is None or weekly_hours >= low)
         and (below is None or weekly_hours < below)
+    )
+
+
+def in_force(band: NoticeBand, received_on: date | None) -> bool:
+    """Return whether the band is for an act received on ``received_on``.
+
+    Returns:
+        ``True`` for a band of any day; else for a known day within it.
+    """
+    first, last = band.acts
+    if first is None and last is None:
+        return True
+    return (
+        received_on is not None
+        and (first is None or first <= received_on)
+        and (last is None or received_on <= last)
     )
