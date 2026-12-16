@@ -109,7 +109,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [carta-cartone-assocarta](../contracts/carta-cartone-assocarta.md) | `carta-grafica` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
 | [ced-assoced](../contracts/ced-assoced.md) | `servizi-professionali` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
 | [cemento-calce-gesso-industria](../contracts/cemento-calce-gesso-industria.md) | `materiali-estrattive` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
-| [ceramica-industria-confindustria](../contracts/ceramica-industria-confindustria.md) | `chimica` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
+| [ceramica-industria-confindustria](../contracts/ceramica-industria-confindustria.md) | `chimica` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
 | [ceramica-sanitaria-stoviglieria-confindustria](../contracts/ceramica-sanitaria-stoviglieria-confindustria.md) | `chimica` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
 | [chimica-affini-pmi-unionchimica](../contracts/chimica-affini-pmi-unionchimica.md) | `chimica` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
 | [chimica-farmaceutica-federchimica](../contracts/chimica-farmaceutica-federchimica.md) | `chimica` | reviewed | — | 1 rows | 1 open requirement; survey missing; 1 outside_input limitation; 1 non-native capability; 3 limitations awaiting publication |
