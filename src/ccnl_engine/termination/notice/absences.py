@@ -15,6 +15,7 @@ from dataclasses import replace
 from datetime import timedelta
 from typing import TYPE_CHECKING
 
+from ccnl_engine.absence.inputs import AbsenceEvent
 from ccnl_engine.sickness.models import SicknessEpisode
 from ccnl_engine.termination.notice.deferral.rules import notice_spans
 from ccnl_engine.termination.notice.rules import NoticePeriod
@@ -38,8 +39,9 @@ def notice_absences(
     """Return the absences that suspend the notice of the run.
 
     Returns:
-        The first and last day of each documented sickness and work injury
-        the CCNL says suspends the notice of ``ended_by``; none otherwise.
+        The first and last day of each documented sickness, work injury,
+        ferie and unpaid absence the CCNL says suspends the notice of
+        ``ended_by``; none otherwise.
     """
     if rules is None or ended_by not in rules.suspended_on:
         return ()
@@ -52,8 +54,17 @@ def notice_absences(
             if isinstance(e, SicknessEpisode)
         )
         spans.update((e.started_on, e.ended_on) for e in episodes.values())
-    if NoticeAbsence.INJURY in rules.suspended_by:
-        spans.update(notice_spans(ctx)[1])
+    kept = {NoticeAbsence.FERIE, NoticeAbsence.INJURY} & set(rules.suspended_by)
+    if kept:
+        ferie, injuries = notice_spans(ctx)
+        spans.update(injuries if NoticeAbsence.INJURY in kept else ())
+        spans.update(ferie if NoticeAbsence.FERIE in kept else ())
+    if NoticeAbsence.UNPAID in rules.suspended_by:
+        spans.update(
+            (e.event_date, e.end_date or e.event_date)
+            for e in ctx.request.events
+            if isinstance(e, AbsenceEvent)
+        )
     return tuple(sorted(spans))
 
 

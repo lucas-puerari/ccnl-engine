@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from ccnl_engine.compensation.element.indemnity import indemnity_allowances
 from ccnl_engine.employer.option.models import SEASONAL, SEASONAL_SEASONAL
@@ -19,7 +19,11 @@ if TYPE_CHECKING:
 
     from ccnl_engine.calendar.holiday.models import NationalHolidays
     from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.employment.period.inputs import DismissalGround, TerminationCause
+    from ccnl_engine.employment.period.inputs import (
+        DismissalGround,
+        EmploymentPeriod,
+        TerminationCause,
+    )
     from ccnl_engine.period.context.services import RunContext
     from ccnl_engine.provenance.source.models import SourceLocation
     from ccnl_engine.seniority.inputs import SeniorityFact
@@ -55,6 +59,8 @@ class NoticeTerms:
             may not start in, by a CCNL that says so (:mod:`.deferral.rules`).
         ground: The ground of a dismissal, ``None`` when not stated.
         roles: Roles of the worker, ``None`` when not stated.
+        training_hours: Hours of the training a longer resignation notice
+            follows (:mod:`.training`), ``None`` when not stated.
         weekly_hours: Contractual weekly hours of the worker, ``None`` when
             not stated: they select the bands of some hours.
         regime_unknown: Whether the CCNL sets the notice by the employer's
@@ -90,6 +96,7 @@ class NoticeTerms:
     deferral: tuple[tuple[date, date], ...] = ()
     ground: DismissalGround | None = None
     roles: frozenset[str] | None = None
+    training_hours: Decimal | None = None
     weekly_hours: Decimal | None = None
     regime_unknown: bool = False
 
@@ -111,6 +118,36 @@ def _seasonal(ctx: RunContext, rules: NoticeRules | None) -> NoticeRules | None:
     return rules.model_copy(update={"bands": rules.seasonal_bands})
 
 
+def _period_terms(period: EmploymentPeriod | None) -> dict[str, Any]:
+    """Return the terms the employment period states, ``None`` without it.
+
+    Returns:
+        The end, its cause, just cause, ground, probation, hire and training.
+    """
+    if period is None:
+        return dict.fromkeys(_PERIOD_TERMS)
+    return {
+        "ended_on": period.ended_on,
+        "ended_by": period.ended_by,
+        "just_cause": period.just_cause,
+        "probation_until": period.probation_until,
+        "hired_on": period.started_on,
+        "ground": period.dismissal_ground,
+        "training_hours": period.training_hours,
+    }
+
+
+_PERIOD_TERMS = (
+    "ended_on",
+    "ended_by",
+    "just_cause",
+    "probation_until",
+    "hired_on",
+    "ground",
+    "training_hours",
+)
+
+
 def notice_terms(ctx: RunContext) -> NoticeTerms:
     """Return the notice terms of the run.
 
@@ -126,12 +163,10 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
     year = ctx.contract.tctx.competence.year
     hours = request.weekly_hours
     return NoticeTerms(
+        **_period_terms(period),
         rules=rules,
         level=request.level_code,
         seniority=request.seniority,
-        ended_on=None if period is None else period.ended_on,
-        ended_by=None if period is None else period.ended_by,
-        just_cause=None if period is None else period.just_cause,
         permanent=isinstance(request.contract_type, Permanent)
         or (
             isinstance(request.contract_type, Apprentice)
@@ -145,15 +180,12 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
         rule_version=str(year) if ccnl.ruleset is None else ccnl.ruleset.version,
         source=None if rules is None else rules.provenance.location,
         category=ctx.worker_category,
-        probation_until=None if period is None else period.probation_until,
-        hired_on=None if period is None else period.started_on,
         week_days=request.full_time_week_days,
         holidays=ctx.repo.load_national_holidays(),
         absences=notice_absences(
             ctx, rules, None if period is None else period.ended_by
         ),
         deferral=deferral_absences(ctx, rules),
-        ground=None if period is None else period.dismissal_ground,
         roles=request.roles,
         weekly_hours=None if hours is None else hours.value,
         regime_unknown=request.employer.subsector is None

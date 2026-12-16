@@ -46,7 +46,8 @@ def _unstated(
 
     The role is asked when a band of the level for ``cause`` is for roles;
     the weekly hours when some band is for some hours; the category when
-    every band of the level for ``cause`` is for some.
+    every band of the level for ``cause`` is for some; the training hours on
+    a resignation the training of the level lengthens.
 
     Returns:
         The ``incomplete`` issue of a CCNL without notice, or of an unstated
@@ -99,6 +100,18 @@ def _unstated(
                 "(Employment.roles), which is not stated"
             ),
             "roles",
+        ),
+        (
+            cause is TerminationCause.RESIGNATION
+            and terms.training_hours is None
+            and any(terms.level in e.levels for e in rules.training_extensions),
+            "notice_training_unknown",
+            (
+                "the CCNL lengthens the resignation notice after the training "
+                "the employer gave (EmploymentPeriod.training_hours), which is "
+                "not stated"
+            ),
+            "training_hours",
         ),
         (
             terms.category is None and _by_category(rules, terms.level, cause),

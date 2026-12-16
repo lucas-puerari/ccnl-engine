@@ -234,13 +234,14 @@ class TestLoadRsaAiop:
         assert ccnl.parameters.hourly_divisor.value_at(date(2026, 1, 1)) == Decimal(173)
 
     def test_t091_no_fixed_allowances_before_bridge_agreement(self) -> None:
-        """Level D2 has no payable fixed allowances before October 2023."""
+        """Before October 2023 level D2 has only the art. 48 position allowance."""
         ccnl = load_ccnl("rsa-aiop")
         lv = next(lv for lv in ccnl.levels if lv.code == "D2")
-        assert all(
-            not allowance.monthly.applies_on(date(2023, 9, 1))
+        assert [
+            allowance.code
             for allowance in lv.fixed_allowances
-        )
+            if allowance.monthly.applies_on(date(2023, 9, 1))
+        ] == ["IND_POSIZIONE_5"]
 
     def test_t091_tax_sector(self) -> None:
         """Tax sector is terziario."""

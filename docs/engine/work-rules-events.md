@@ -149,7 +149,7 @@ level, cause (`dismissal`, `resignation`) and the longest service in months
 each covers, with the months and days of notice and the indemnity owed in
 its place, in monthly pays. The notice runs from the day after the act is
 received (or, where the CCNL says so, from the next 1st or 16th of a month,
-`starts: first_or_sixteenth`, or the next 1st or 15th, `first_or_fifteenth`; with `first_or_sixteenth_with_gap` it runs from the day after the act and the days up to the next 1st or 16th add to the band, and to the indemnity, as ANIEM art. 71 says) and ends as art. 1187 c.c. reads art. 2963 c.c.: on the day of
+`starts: first_or_sixteenth`, or the next 1st or 15th, `first_or_fifteenth`; with `first_or_sixteenth_with_gap` it runs from the day after the act and the days up to the next 1st or 16th add to the band, and to the indemnity, as ANIEM art. 71 says; with `fifteenth_or_month_end_with_gap` the band runs from the 15th or the month's last day on or after the start, the days before it added, as Energia e petrolio art. 50 says of a dismissal) and ends as art. 1187 c.c. reads art. 2963 c.c.: on the day of
 the last month corresponding to the day of receipt (one month on an act of
 28 February ends on 28 March; of 31 January, on 28 February), then the
 days of the band. A start a renewal introduced applies from `starts_from`:
@@ -175,10 +175,19 @@ the same seven (16 to 24 March) and pays 7/10 of the indemnity. A documented
 absence that suspends the notice moves its end by the working days it takes.
 
 The absences that suspend a notice are the CCNL's `suspended_by`: `sickness`
-(the documented sickness episodes) and `injury` (the work injuries), for the
+(the documented sickness episodes), `injury` (the work injuries), `ferie`
+(the ferie taken) and `unpaid` (the `AbsenceEvent`s of the run: Confimi art.
+68, "le giornate di mancata prestazione"), for the
 causes in `suspended_on` (both by default). AGIDAE art. 87 c. 2 names
 sickness alone, so a work injury does not move its notice; a clause "nel caso
 di licenziamento" leaves a resignation notice alone.
+
+A CCNL may lengthen a resignation notice after the training the employer
+gave (`training_extensions`; CED art. 194: by level, the hours of training in
+the 36 months before the resignation, up to 16 or beyond, and the service).
+The hours are `EmploymentPeriod.training_hours` (0 for none, or when the
+employer waives the longer notice); without them a resignation at a level
+the training lengthens raises `notice_training_unknown`.
 
 A band may be for some contractual weekly hours (`weekly_hours_from`,
 `weekly_hours_below`; Lavoro domestico art. 40: 15 and 30 days from 25
