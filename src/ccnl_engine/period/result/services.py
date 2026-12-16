@@ -46,6 +46,7 @@ from ccnl_engine.period.results import PeriodResult
 from ccnl_engine.reconciliation.validators import check_period
 from ccnl_engine.seniority.services import run_seniority
 from ccnl_engine.severance.revaluation.services import tfr_revaluation_issues
+from ccnl_engine.termination.notice.deferral.rules import notice_spans
 from ccnl_engine.variable_pay.benefit.results import BenefitBreakdown
 from ccnl_engine.withholding.cap.services import run_net
 
@@ -124,6 +125,7 @@ def _closing(
             entry_absences=entry_absences(ctx),
             uncomputed=ctx.request.uncovered_runs,
             windows=run_windows(ctx),
+            notice_spans=notice_spans(ctx),
         ),
     )
 
