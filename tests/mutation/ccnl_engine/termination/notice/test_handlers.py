@@ -846,3 +846,119 @@ def test_an_unstated_week_is_noticed_for_working_days(
         (issue,) = found
         assert issue.status.value == "provisional"
         assert "Employment.full_time_week_days" in issue.message
+
+
+def _march(
+    ccnl: str,
+    level: str,
+    category: WorkerCategory,
+    cause: TerminationCause,
+    received: date,
+    ended: date,
+    **employment: object,
+) -> tuple[list[tuple[str, Decimal | None]], list[str]]:
+    """Return the notice decisions and issue codes of a March run.
+
+    Returns:
+        The decisions as reason and amount, and the issue codes.
+    """
+    hired = date(2025, 1, 1)
+    result = PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 3),
+            payment_date=date(2026, 3, 27),
+            employment=Employment(
+                ccnl_id=ccnl,
+                level_code=level,
+                category=category,
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(hired, ended, cause, False),
+                seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+                **employment,  # type: ignore[arg-type]
+            ),
+            employer=EmployerProfile(headcount=Headcount(50)),
+            facts=PeriodFacts(
+                events=(NoticeIndemnityEvent(received),),
+                ordinary_hours_worked=ContributableHours(Decimal(40)),
+            ),
+        )
+    )
+    decisions = [
+        (d.reason_code, d.amount)
+        for d in result.decisions
+        if d.capability == "termination_notice"
+    ]
+    issues = [i.code for i in result.issues if i.capability == "termination_notice"]
+    return decisions, issues
+
+
+@pytest.mark.parametrize("cause", [_D, _R])
+@pytest.mark.parametrize(
+    ("week", "assumed", "owed"),
+    [(None, True, False), (6, False, False), (5, False, True)],
+)
+def test_the_assumed_week_is_flagged_on_every_outcome(
+    cause: TerminationCause, week: int | None, assumed: bool, owed: bool
+) -> None:
+    """M26: ANCE operaio 1, act on 2 March, end on the 10th.
+
+    Six working days end on the 9th on a six-day week, the 10th on a
+    five-day one: one day is left on five days, none on six.  An unstated
+    week counts six, and says so even when nothing is left to pay.
+    """
+    decisions, issues = _march(
+        "edilizia-ance",
+        "1",
+        WorkerCategory.OPERAIO,
+        cause,
+        date(2026, 3, 2),
+        date(2026, 3, 10),
+        full_time_week_days=week,
+    )
+
+    assert ("notice_week_days_assumed" in issues) is assumed
+    if not owed:
+        assert decisions[0] == ("notice_worked", Decimal(0))
+    elif cause is _D:
+        assert decisions[0] == ("notice_indemnity_due", Decimal("74.57"))
+    else:
+        assert issues == ["notice_owed_by_worker"]
+
+
+@pytest.mark.parametrize(
+    ("roles", "decisions", "issues"),
+    [
+        (None, [], ["notice_roles_unknown"]),
+        (frozenset(), [], ["notice_owed_by_worker"]),
+        (frozenset({"qualifica_speciale"}), [("notice_worked", Decimal(0))], []),
+    ],
+)
+def test_a_resignation_asks_the_role_its_band_depends_on(
+    roles: frozenset[str] | None,
+    decisions: list[tuple[str, Decimal]],
+    issues: list[str],
+) -> None:
+    """M27: Ceramica sanitaria C1 resigns on 27 February, leaves on 16 March.
+
+    The qualifica speciale gives a shorter notice than the impiegato: an
+    unstated role is asked, not read as no role.
+    """
+    found = _march(
+        "ceramica-sanitaria-stoviglieria-confindustria",
+        "C1",
+        WorkerCategory.IMPIEGATO,
+        _R,
+        date(2026, 2, 27),
+        date(2026, 3, 16),
+        roles=roles,
+    )
+
+    assert found == (decisions, issues)
+
+
+def test_a_resignation_without_a_service_owes_nothing_known() -> None:
+    """No seniority: the band is unknown, so no debt of the worker is stated."""
+    result = _run(_notice(date(2026, 3, 10)), cause=_R, seniority=False)
+
+    codes = [i.code for i in result.issues if i.capability == "termination_notice"]
+    assert codes == ["notice_seniority_unknown"]

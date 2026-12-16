@@ -36,12 +36,9 @@ from ccnl_engine.pay_item.services import (
 )
 from ccnl_engine.termination.notice.deferral.rules import deferred
 from ccnl_engine.termination.notice.inputs import employer_owes
-from ccnl_engine.termination.notice.selection import NOTICE, _band, _issue
+from ccnl_engine.termination.notice.selection import NOTICE, _band, _issue, _unstated
 from ccnl_engine.termination.notice.workdays import band_months, period_of
-from ccnl_engine.termination.notice.worker import (
-    in_probation,
-    resignation_unworked_days,
-)
+from ccnl_engine.termination.notice.worker import in_probation, resignation_period
 from ccnl_engine.types import present
 
 if TYPE_CHECKING:
@@ -49,6 +46,7 @@ if TYPE_CHECKING:
 
     from ccnl_engine.event.handlers import _EventHandlerCtx
     from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
+    from ccnl_engine.termination.notice.models import NoticeBand
     from ccnl_engine.termination.notice.services import NoticeTerms
 
 __all__ = ["NOTICE", "_handle_notice_indemnity"]
@@ -143,18 +141,55 @@ def _not_owed(
     """Return the effect of a termination whose notice the employer does not owe.
 
     Returns:
-        A resignation without just cause not worked in full: the issue of the
-        indemnity the worker owes; else a nil decision.
+        A resignation without just cause: the issue of the indemnity the
+        worker owes for the unworked days, or of the band the CCNL does not
+        give for the level; worked in full, or another cause, a nil decision.
     """
-    if cause is TerminationCause.RESIGNATION and unworked != 0:
-        days = "" if unworked is None else f" for {unworked} unworked days"
+    if cause is TerminationCause.RESIGNATION and unworked is None:
+        return _issue(
+            "notice_band_missing",
+            f"the CCNL notice has no resignation band for level {terms.level}: "
+            "whether the worker owes an indemnity is not computed",
+        )
+    if cause is TerminationCause.RESIGNATION and unworked:
         return _issue(
             "notice_owed_by_worker",
-            f"a resignation without just cause and notice: the worker owes the "
-            f"indemnity{days} (art. 2118 c.c.), which the engine does not compute",
+            "a resignation without just cause and notice: the worker owes the "
+            f"indemnity for {unworked} unworked days (art. 2118 c.c.), which the "
+            "engine does not compute",
         )
     reason = "notice_worked" if unworked == 0 else "notice_not_owed"
     return EventEffect(decisions=[_decision(terms, reason, _ZERO, inputs)])
+
+
+def _resignation(
+    event: NoticeIndemnityEvent,
+    terms: NoticeTerms,
+    inputs: _Inputs,
+    ended: date,
+    cause: TerminationCause,
+) -> EventEffect:
+    """Return the effect of a termination the employer owes no notice for.
+
+    A resignation first needs the facts its band depends on: a CCNL notice,
+    the service and the role when a resignation band of the level is for
+    roles.
+
+    Returns:
+        The effect of :func:`_not_owed`, with the week issue when the band
+        counts working days on an unstated week.
+    """
+    if cause is TerminationCause.RESIGNATION:
+        missing = _unstated(terms, cause)
+        if missing is not None:
+            return missing
+    period = resignation_period(event, terms)
+    effect = _not_owed(
+        cause, terms, inputs, None if period is None else period.unworked_days(ended)
+    )
+    if period is not None:
+        effect.issues = [*effect.issues, *_week_issues(period.band, terms)]
+    return effect
 
 
 def _handle_notice_indemnity(
@@ -182,8 +217,7 @@ def _handle_notice_indemnity(
             decisions=[_decision(terms, "notice_not_owed_in_probation", _ZERO, inputs)]
         )
     if not employer_owes(cause, just_cause):
-        unworked = resignation_unworked_days(event, terms, ended)
-        return _not_owed(cause, terms, inputs, unworked)
+        return _resignation(event, terms, inputs, ended, cause)
     found = _band(event, terms)
     if isinstance(found, EventEffect):
         return found
@@ -210,12 +244,23 @@ def _handle_notice_indemnity(
         "monthly_pay": monthly,
     }
     if not unworked:
-        return EventEffect(decisions=[_decision(terms, "notice_worked", _ZERO, inputs)])
-    amount = money(monthly * pays * unworked / Decimal(period.counted))
-    effect = _post(amount, terms, inputs, ctx, (), tfr=rules.tfr_base is True)
-    if band.working_days and terms.week_days is None:
-        effect.issues = [*effect.issues, _week_assumed()]
+        effect = EventEffect(
+            decisions=[_decision(terms, "notice_worked", _ZERO, inputs)]
+        )
+    else:
+        amount = money(monthly * pays * unworked / Decimal(period.counted))
+        effect = _post(amount, terms, inputs, ctx, (), tfr=rules.tfr_base is True)
+    effect.issues = [*effect.issues, *_week_issues(band, terms)]
     return effect
+
+
+def _week_issues(band: NoticeBand, terms: NoticeTerms) -> tuple[CalculationIssue, ...]:
+    """Return the week issue of a band in working days on an unstated week.
+
+    Returns:
+        :func:`_week_assumed` when it applies, else nothing.
+    """
+    return (_week_assumed(),) if band.working_days and terms.week_days is None else ()
 
 
 def _week_assumed() -> CalculationIssue:
