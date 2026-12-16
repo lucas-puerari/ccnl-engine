@@ -37,8 +37,8 @@ class TestPeriodState:
         assert state.tax_year is None
 
     def test_schema_version(self) -> None:
-        """Schema 25 keeps the ferie and injury spans a later notice sees."""
-        assert PeriodState.SCHEMA_VERSION == 25
+        """Schema 26 keeps the runs that settled the TFR and paid the notice."""
+        assert PeriodState.SCHEMA_VERSION == 26
 
     def test_tax_year_is_that_of_the_cash_state(self) -> None:
         """The tax year is read from the cash state."""

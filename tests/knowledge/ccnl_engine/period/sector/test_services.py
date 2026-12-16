@@ -45,6 +45,7 @@ from ccnl_engine.inputs import (
     NoPensionFund,
     Permanent,
     PriorYearTaxFacts,
+    TaxSector,
     TerminationCause,
     WeeklyHours,
     WorkerCategory,
@@ -76,6 +77,8 @@ from tests.knowledge.ccnl_engine.period.sector.oracles import (
     FIXED_TERM_YEAR,
     INDUSTRIA_JUNE,
     INDUSTRIA_YEAR,
+    LOGISTICA_JUNE,
+    LOGISTICA_YEAR,
     MID_MONTH_FROM,
     MID_MONTH_UNTIL,
     MID_MONTH_YEAR,
@@ -132,6 +135,7 @@ class Scenario:
     sickness: bool = False
     starts_on: date = date(2026, 1, 1)
     owed_on_extra_months: bool = True
+    inps_sector: TaxSector | None = None
 
 
 _METAL = "metalmeccanico-federmeccanica"
@@ -148,6 +152,7 @@ _CHIMICA = "chimica-farmaceutica-federchimica"
 _TURISMO = "turismo-federalberghi"
 _STUDI = "studi-professionali-confprofessioni"
 _COOP = "cooperative-sociali"
+_LOGISTICA = "logistica-trasporto-confetra"
 #: mètaSalute and the flexible benefits of Federmeccanica are modelled, on
 #: the employer cost only; the scenarios state that the employer pays neither,
 #: as their oracles leave them out.
@@ -164,6 +169,10 @@ _COOP_OWED: frozenset[str] = frozenset()
 #: the scenarios leave the employer's funds unstated, as their oracles leave
 #: the funds out: a missing fact, owed like an open limitation.
 _TURISMO_OWED = frozenset({"contractual_funds"})
+#: Logistica models Sanilog, paid for every permanent worker, and Ebilog, a
+#: contractual fund the scenarios leave unstated, owed on twelve months only
+#: (art. 52 c. 2: "riferita a 12 mensilità") with a worker share.
+_LOGISTICA_OWED = frozenset({"contractual_funds"})
 _CHIMICA_OWED: frozenset[str] = frozenset()
 _ALIMENTARI_OWED = frozenset({"contractual_funds"})
 _DMO_OWED = frozenset({"contractual_funds"})
@@ -287,6 +296,29 @@ SCENARIOS = {
         COOP_SOCIALI_YEAR,
         _COOP_OWED,
         net_pay_reliable=True,
+    ),
+    "logistica-year": Scenario(
+        _LOGISTICA,
+        "3S",
+        WorkerCategory.IMPIEGATO,
+        50,
+        LOGISTICA_YEAR,
+        _LOGISTICA_OWED,
+        net_pay_reliable=False,
+        inps_sector=TaxSector.INDUSTRIA,
+        owed_on_extra_months=False,
+    ),
+    "logistica-june": Scenario(
+        _LOGISTICA,
+        "3S",
+        WorkerCategory.IMPIEGATO,
+        50,
+        LOGISTICA_JUNE,
+        _LOGISTICA_OWED,
+        net_pay_reliable=False,
+        inps_sector=TaxSector.INDUSTRIA,
+        owed_on_extra_months=False,
+        terminated=True,
     ),
     "coop-sociali-june": Scenario(
         _COOP,
@@ -554,6 +586,7 @@ _RESIDUAL_LEAVE_UNPAID: dict[str, str | None] = {
     _FIPE: None,
     _STUDI: None,
     _COOP: None,
+    _LOGISTICA: None,
     _DMO: None,
     _RISTORAZIONE: None,
     _EDIL: "leave_accrual_not_modelled",
@@ -628,6 +661,7 @@ def _year(name: str) -> CompetenceYearResult:
                 inail_rate=InailCoverage.NOT_APPLICABLE,
                 headcount=Headcount(s.headcount),
                 provincial_pay_element=s.provincial_pay_element,
+                inps_sector=s.inps_sector,
                 # Chimica: a premio di partecipazione, no elemento perequativo.
                 second_level_premium=True if s.ccnl == _CHIMICA else None,
                 contractual_funds=frozenset() if s.ccnl == _METAL else None,

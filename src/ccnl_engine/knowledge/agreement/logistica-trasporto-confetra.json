@@ -218,6 +218,11 @@
       {
         "kind": "info",
         "text": "TERZO ELEMENTO (art. 61, p. 86 of the consolidated text of 25 September 2025, sha256 99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24): a further element (EUR 17.52 at the 3rd level) is due only to workers with seniority up to 30 September 1981. A rare historical case, not modelled on the levels: the caller states it as an individual element (general criterion: rare cases through existing inputs)."
+      },
+      {
+        "kind": "info",
+        "text": "PERMITS AT THE DEADLINE: art. 9 c. 14 and art. 14 c. 3 pay the ROL and ex festività not taken in their year 'con la retribuzione in atto al momento della scadenza entro il mese di aprile successivo'. The engine pays them with the April pay of the next year at the hourly quota of that month: when the minimum rises on 1 January the amount is a few cents an hour above the December rate.",
+        "capability": "leave"
       }
     ]
   },
@@ -265,6 +270,68 @@
           }
         }
       ]
+    },
+    "thirteenth_payment_day": {
+      "month": 12,
+      "day": 16,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-logistica-testo-unico-2025",
+            "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+            "kind": "associazione",
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "published_on": "2025-09-25",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          },
+          "page": "41",
+          "section": "Art. 18 c. 1 - Tredicesima mensilità",
+          "quote": "L'azienda corrisponderà una tredicesima mensilità pari alla retribuzione globale mensile del lavoratore del mese di novembre, determinata in base alle voci previste dagli articoli 61 e 74 del presente CCNL. La corresponsione di tale mensilità avverrà normalmente il 16 dicembre."
+        },
+        "transformation": "Paid on 16 December, apart from the ordinary pay of the month.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-16T13:00:00Z",
+          "effective_from": "2025-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T13:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-logistica-leave-and-extra-month-days"
+        }
+      }
+    },
+    "fourteenth_payment_day": {
+      "month": 7,
+      "day": 10,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-logistica-testo-unico-2025",
+            "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+            "kind": "associazione",
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "published_on": "2025-09-25",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          },
+          "page": "42",
+          "section": "Art. 19 c. 2 - Quattordicesima mensilità",
+          "quote": "La corresponsione della suddetta quattordicesima mensilità avverrà entro la prima decade di luglio nella misura della retribuzione globale risultante in vigore al 30 giugno."
+        },
+        "transformation": "Paid on 10 July, the last day of the first decade the clause allows; the base is the pay in force on 30 June.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-16T13:00:00Z",
+          "effective_from": "2025-01-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T13:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-logistica-leave-and-extra-month-days"
+        }
+      }
     },
     "seniority_increments": {
       "cadence_months": 24,
@@ -786,7 +853,8 @@
             }
           },
           "absence_relevant": false,
-          "apprenticeship_pct_relevant": false
+          "apprenticeship_pct_relevant": false,
+          "indemnity_relevant": false
         }
       ],
       "provenance": {
@@ -1003,7 +1071,8 @@
             "transformation": "Paid from January 2022 'per 13 mensilità' with 'nessuna incidenza su alcun istituto contrattuale' (p. 83); the file starts on 1.1.2025. Art. 37 (p. 54) counts it in the TFR base."
           },
           "absence_relevant": false,
-          "apprenticeship_pct_relevant": false
+          "apprenticeship_pct_relevant": false,
+          "indemnity_relevant": false
         },
         {
           "code": "EDR_2011",
@@ -1241,7 +1310,8 @@
             "transformation": "Paid from January 2022 'per 13 mensilità' with 'nessuna incidenza su alcun istituto contrattuale' (p. 83); the file starts on 1.1.2025. Art. 37 (p. 54) counts it in the TFR base."
           },
           "absence_relevant": false,
-          "apprenticeship_pct_relevant": false
+          "apprenticeship_pct_relevant": false,
+          "indemnity_relevant": false
         },
         {
           "code": "EDR_2011",
@@ -1479,7 +1549,8 @@
             "transformation": "Paid from January 2022 'per 13 mensilità' with 'nessuna incidenza su alcun istituto contrattuale' (p. 83); the file starts on 1.1.2025. Art. 37 (p. 54) counts it in the TFR base."
           },
           "absence_relevant": false,
-          "apprenticeship_pct_relevant": false
+          "apprenticeship_pct_relevant": false,
+          "indemnity_relevant": false
         }
       ],
       "provenance": {
@@ -1675,7 +1746,8 @@
             "transformation": "Paid from January 2022 'per 13 mensilità' with 'nessuna incidenza su alcun istituto contrattuale' (p. 83); the file starts on 1.1.2025. Art. 37 (p. 54) counts it in the TFR base."
           },
           "absence_relevant": false,
-          "apprenticeship_pct_relevant": false
+          "apprenticeship_pct_relevant": false,
+          "indemnity_relevant": false
         },
         {
           "code": "EDR_2011",
@@ -1913,7 +1985,8 @@
             "transformation": "Paid from January 2022 'per 13 mensilità' with 'nessuna incidenza su alcun istituto contrattuale' (p. 83); the file starts on 1.1.2025. Art. 37 (p. 54) counts it in the TFR base."
           },
           "absence_relevant": false,
-          "apprenticeship_pct_relevant": false
+          "apprenticeship_pct_relevant": false,
+          "indemnity_relevant": false
         },
         {
           "code": "EDR_2011",
@@ -2151,7 +2224,8 @@
             "transformation": "Paid from January 2022 'per 13 mensilità' with 'nessuna incidenza su alcun istituto contrattuale' (p. 83); the file starts on 1.1.2025. Art. 37 (p. 54) counts it in the TFR base."
           },
           "absence_relevant": false,
-          "apprenticeship_pct_relevant": false
+          "apprenticeship_pct_relevant": false,
+          "indemnity_relevant": false
         },
         {
           "code": "EDR_2011",
@@ -2389,7 +2463,8 @@
             "transformation": "Paid from January 2022 'per 13 mensilità' with 'nessuna incidenza su alcun istituto contrattuale' (p. 83); the file starts on 1.1.2025. Art. 37 (p. 54) counts it in the TFR base."
           },
           "absence_relevant": false,
-          "apprenticeship_pct_relevant": false
+          "apprenticeship_pct_relevant": false,
+          "indemnity_relevant": false
         },
         {
           "code": "EDR_2011",
@@ -2627,7 +2702,8 @@
             "transformation": "Paid from January 2022 'per 13 mensilità' with 'nessuna incidenza su alcun istituto contrattuale' (p. 83); the file starts on 1.1.2025. Art. 37 (p. 54) counts it in the TFR base."
           },
           "absence_relevant": false,
-          "apprenticeship_pct_relevant": false
+          "apprenticeship_pct_relevant": false,
+          "indemnity_relevant": false
         },
         {
           "code": "EDR_2011",
@@ -2904,7 +2980,8 @@
             "transformation": "Paid from January 2022 'per 13 mensilità' with 'nessuna incidenza su alcun istituto contrattuale' (p. 83); the file starts on 1.1.2025. Art. 37 (p. 54) counts it in the TFR base."
           },
           "absence_relevant": false,
-          "apprenticeship_pct_relevant": false
+          "apprenticeship_pct_relevant": false,
+          "indemnity_relevant": false
         },
         {
           "code": "EDR_2011",
@@ -3041,7 +3118,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "e4d7c1594d4dd1750237202bbf5440ecb53206e3c0f8cd7d50e2aa5250afa88d",
+    "source_hash": "4c829a8040ac2ec0480f36a4c343474c50dd2da5eee0f15d6d1951e65145077c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3957,6 +4034,211 @@
           "verified_at": "2026-10-11T19:57:35Z",
           "review_id": "2026-10-11-ai"
         }
+      },
+      "week_days_annual_days": [
+        {
+          "days": 6,
+          "annual_days": "26",
+          "ferie_divisor": "26",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "45, 86",
+              "section": "Art. 24 c. 1 bis; Art. 61 c. 3",
+              "quote": "Il personale non viaggiante il cui orario ordinario di lavoro settimanale è distribuito su 6 giorni avrà diritto ad un periodo di riposo retribuito di 26 giorni lavorativi indipendentemente dall'anzianità di servizio. [...] Per il personale non viaggiante, in caso di orario di lavoro settimanale distribuito su 6 giorni la retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 26."
+            },
+            "transformation": "26 days of ferie on a six-day week, each worth the monthly pay over 26.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-16T14:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-16T14:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-16-ai-logistica-leave-and-extra-month-days"
+            }
+          }
+        }
+      ],
+      "ferie_accrual": {
+        "month_credit": "more_than_half",
+        "half_day_rounding": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "published_on": "2025-09-25",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "45",
+            "section": "Art. 24 cc. 2-3 - Ferie",
+            "quote": "Nell'anno di assunzione ed in quello di cessazione, le frazioni di anno saranno conteggiate per dodicesimi. Le frazioni di mese fino a 15 giorni non saranno conteggiate, mentre saranno considerate mese intero quelle superiori. [...] il conteggio per dodicesimi sarà fatto con arrotondamento alla mezza giornata superiore."
+          },
+          "transformation": "A twelfth of the days for each month of service, a fraction above 15 days a whole month; the days of a year of hire or termination rounded up to the half day.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-16T14:00:00Z",
+            "effective_from": "2025-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-16T14:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-16-ai-logistica-leave-and-extra-month-days"
+          }
+        }
+      },
+      "permits": [
+        {
+          "bucket": "rol",
+          "annual_hours": [
+            {
+              "hours": "40"
+            }
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "28",
+              "section": "Art. 9 c. 14 - Orario di lavoro per il personale non viaggiante",
+              "quote": "vengono riconosciute 40 ore annuali complessive in 5 gruppi di 8 ore ciascuno da usufruire mediante permessi individuali e/o collettivi retribuiti in ragione di anno di servizio o frazione di esso."
+            },
+            "transformation": "40 hours a year, by twelfths of the year of service; the text gives no rule for a fraction of month.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-16T14:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-16T14:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-16-ai-logistica-leave-and-extra-month-days"
+            }
+          }
+        },
+        {
+          "bucket": "ex_festivita",
+          "annual_hours": [
+            {
+              "hours": "32"
+            }
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-logistica-testo-unico-2025",
+                "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+                "kind": "associazione",
+                "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+                "published_on": "2025-09-25",
+                "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+              },
+              "page": "40",
+              "section": "Art. 14 c. 1 - Festività abolite",
+              "quote": "Gruppi di quattro o otto ore di permesso individuale retribuito in sostituzione delle 4 festività abolite dalla legge n. 54/1977, verranno fruiti dai lavoratori in ragione d'anno (1 gennaio - 31 dicembre)."
+            },
+            "transformation": "The 4 abolished holidays at 8 hours each, 32 hours a year, by twelfths of the year.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-16T14:00:00Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-16T14:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-16-ai-logistica-leave-and-extra-month-days"
+            }
+          }
+        }
+      ],
+      "termination": {
+        "ferie_divisor": "22",
+        "permits_hourly": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "published_on": "2025-09-25",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "45, 86",
+            "section": "Art. 24 c. 4; Art. 61 c. 3",
+            "quote": "La risoluzione del rapporto di lavoro, per qualsiasi motivo, non pregiudica il diritto alle ferie e il lavoratore avrà diritto alle stesse o alla indennità sostitutiva per i giorni maturati e non goduti. [...] La retribuzione giornaliera del personale si ottiene dividendo la retribuzione mensile per 22. [...] La retribuzione oraria si ottiene dividendo la retribuzione mensile per 168."
+          },
+          "transformation": "The ferie left are paid at the monthly pay over 22 a day, the permit hours left at the monthly pay over 168 (the hourly divisor).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-16T14:00:00Z",
+            "effective_from": "2025-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-16T14:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-16-ai-logistica-leave-and-extra-month-days"
+          }
+        }
+      },
+      "permit_deadline": {
+        "carry_until_month": 4,
+        "carry_years": 1,
+        "buckets": [
+          "rol",
+          "ex_festivita"
+        ],
+        "carry_fixed": true,
+        "permits_hourly": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-logistica-testo-unico-2025",
+              "title": "CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)",
+              "kind": "associazione",
+              "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+              "published_on": "2025-09-25",
+              "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+            },
+            "page": "28, 40",
+            "section": "Art. 9 c. 14; Art. 14 c. 3",
+            "quote": "Qualora non fruiti entro l'anno di maturazione (1 gennaio - 31 dicembre) decadranno e saranno pagati con la retribuzione in atto al momento della scadenza entro il mese di aprile successivo."
+          },
+          "transformation": "The hours not taken in their year are paid at the hourly quota by April of the next year, with no choice of the employer.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-16T14:00:00Z",
+            "effective_from": "2025-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-16T14:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-16-ai-logistica-leave-and-extra-month-days"
+          }
+        }
       }
     },
     "sickness_rules": {
@@ -4629,7 +4911,7 @@
   },
   "verification": {
     "confidence": "verified",
-    "readiness": "reviewed",
+    "readiness": "production",
     "owner": "maintainer",
     "verified_cases": 2,
     "reviews": [
@@ -5486,6 +5768,64 @@
         ],
         "findings": [
           "The notice held only the dismissal of quadri and impiegati: the halved resignation (c. 1), the six working days of the operai (c. 1 d) and the TFR count of c. 4 were missing; added from the text layer of the signed PDF, pp. 53-54."
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-logistica-leave-and-extra-month-days",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 9 c. 14, 14, 18, 19, 24, 61 c. 3 and the EDR of 18 May 2021 of the signed consolidated text of 25 September 2025, read for the hand oracle of the 3rd level Super.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.thirteenth_payment_day",
+          "parameters.fourteenth_payment_day",
+          "work_rules.leave_rules",
+          "levels[].fixed_allowances[EDR_2021]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The leave accrual was not encoded: the residual ferie, ROL and ex festività were not paid at a termination. Added from arts. 24, 9 c. 14 and 14, with the 1/22 and 1/168 basis of art. 61 c. 3 and the deadline of April of the next year.",
+          "The quattordicesima was paid in June and the tredicesima with the December pay: art. 19 c. 2 pays it by 10 July, art. 18 c. 1 on 16 December.",
+          "The EDR of 18 May 2021 entered the leave and notice indemnities, against \"non avrà incidenza su alcun istituto contrattuale\" (pp. 82-83)."
+        ]
+      },
+      {
+        "id": "2026-12-16-gpt-logistica-recheck",
+        "date": "2026-12-16",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Independent recheck, by a separate model, of every value the same-process reviews of 16 December 2026 checked (notice, payment days of the extra months, leave and permit rules, EDR of 18 May 2021) against the signed consolidated text of 25 September 2025.",
+        "independence": "separate_model",
+        "rechecks": [
+          "2026-12-16-ai-logistica-notice-resignation-operai",
+          "2026-12-16-ai-logistica-leave-and-extra-month-days"
+        ],
+        "checked": [
+          "levels[].fixed_allowances[EDR_2021]",
+          "parameters.fourteenth_payment_day",
+          "parameters.thirteenth_payment_day",
+          "work_rules.leave_rules",
+          "work_rules.notice"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "Art. 36 (pp. 53-54): every dismissal band, the halved resignation of the impiegati, the six working days of the operai, the start on the 1st or the 16th and the TFR count confirmed; the half of 15 days and of a month and 15 days is rounded down to 7 and 22 days, by the decision of 13 December on fractions of a day; the quadri take the rules of the impiegati (L. 190/1985 art. 2 c. 2).",
+          "Arts. 18 c. 1 and 19 c. 2 (pp. 41-42): the tredicesima on 16 December and the quattordicesima by 10 July confirmed.",
+          "Arts. 24, 9 c. 14, 14 and 61 c. 3 (pp. 28, 40, 45, 86): 22 days of ferie (26 on six days), the month credited over 15 days, the half-day rounding, 40 hours of ROL, four ex festività, the 1/22, 1/26 and 1/168 bases confirmed. The permits lapse at the end of their year and are paid 'con la retribuzione in atto al momento della scadenza entro il mese di aprile successivo': the engine pays them with the April pay at its rate, which exceeds the December rate when the minimum rises in January (coverage note).",
+          "EDR of 18 May 2021 (pp. 82-83): the amount of every level, 13 months and no incidence on the contractual institutes confirmed; it stays in the TFR base (art. 37 c. 2, p. 54). Level 6J ends on 1 January 2026 (art. 10, 'passerà al 6° livello'), so its EDR ends with it."
         ]
       }
     ],

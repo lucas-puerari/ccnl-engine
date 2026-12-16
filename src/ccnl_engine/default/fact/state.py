@@ -40,6 +40,10 @@ STATE_DEFAULTS: Mapping[str, FieldDefault] = {
         "a state the caller builds names no run left out of a year; the "
         "engine adds the runs a year calculation could not compute"
     ),
+    "PeriodState.termination": absence_is_fact(
+        "a state the caller builds names no run that settled the TFR or paid "
+        "the notice; the engine records the runs of a termination"
+    ),
     "PeriodState.cash": absence_is_fact(
         "a state built by the caller starts from empty tax accounts; the "
         "opening state of a run is classified on PeriodInput"
