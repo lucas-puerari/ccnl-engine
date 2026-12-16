@@ -11,7 +11,6 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
-from enum import StrEnum
 from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -19,33 +18,10 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.period.inputs import DismissalGround, TerminationCause
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from ccnl_engine.termination.notice.types import NoticeStart
 from ccnl_engine.termination.notice.validators import grows, ladders
 
-__all__ = ["NoticeBand", "NoticeRules", "NoticeStart"]
-
-
-class NoticeStart(StrEnum):
-    """The day the notice of a CCNL starts from.
-
-    Attributes:
-        DAY_AFTER: The day after the act is received.
-        FIRST_OR_SIXTEENTH: The first 1st or 16th of a month after the act
-            is received.
-        FIRST_OR_FIFTEENTH: The first 1st or 15th of a month after the act
-            is received (Grafica editoria Parte III art. 13: "I termini di
-            disdetta decorrono dal 1° o dal 15° di ciascun mese").
-        SAME_DAY: The day the act is received (OOSS: "decorre dal giorno
-            in cui viene comunicata la volontà di recesso").
-        MONDAY: The first Monday after the act is received (Agenzie
-            marittime art. 40: "per il personale con mansioni non
-            impiegatizie dal lunedì").
-    """
-
-    DAY_AFTER = "day_after"
-    FIRST_OR_SIXTEENTH = "first_or_sixteenth"
-    FIRST_OR_FIFTEENTH = "first_or_fifteenth"
-    SAME_DAY = "same_day"
-    MONDAY = "monday"
+__all__ = ["NoticeBand", "NoticeRules"]
 
 
 class NoticeBand(BaseModel):
@@ -85,6 +61,11 @@ class NoticeBand(BaseModel):
             ``intermedio`` of level 2 and 3A); a worker with one of the roles
             some band names takes only those bands, the others the bands
             that name none.
+        weekly_hours_from: Fewest contractual weekly hours of the worker the
+            band is for (Lavoro domestico art. 40: "rapporti non inferiori a
+            25 ore settimanali"); ``None`` for any.
+        weekly_hours_below: The weekly hours the worker's stay below ("per i
+            rapporti inferiori alle 25 ore settimanali"); ``None`` for any.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -103,6 +84,28 @@ class NoticeBand(BaseModel):
     grounds: tuple[DismissalGround, ...] = ()
     completed_months: bool = False
     roles: tuple[str, ...] = ()
+    weekly_hours_from: int | None = Field(default=None, ge=1)
+    weekly_hours_below: int | None = Field(default=None, ge=1)
+
+    @property
+    def hours(self) -> tuple[int | None, int | None]:
+        """The weekly hours of the band, ``(None, None)`` for any."""
+        return self.weekly_hours_from, self.weekly_hours_below
+
+    def fits(self, weekly_hours: Decimal | None) -> bool:
+        """Return whether the band is for a worker of ``weekly_hours``.
+
+        Returns:
+            ``True`` for a band of any hours; else for hours stated within it.
+        """
+        low, below = self.hours
+        if low is None and below is None:
+            return True
+        return (
+            weekly_hours is not None
+            and (low is None or weekly_hours >= low)
+            and (below is None or weekly_hours < below)
+        )
 
     @property
     def cohort(self) -> tuple[date | None, date | None]:
@@ -210,11 +213,14 @@ class NoticeRules(BaseModel):
                 "bands": self.seasonal_bands,
                 "seasonal_bands": (),
             })
-        for level, cause, category, cohort, grounds, roles in ladders(self.bands):
+        for level, cause, category, cohort, grounds, roles, hours in ladders(
+            self.bands
+        ):
             ceilings = [
                 b.up_to_months
                 for b in self.bands
-                if (b.cohort, b.grounds, b.roles) == (cohort, grounds, roles)
+                if (b.cohort, b.grounds, b.roles, b.hours)
+                == (cohort, grounds, roles, hours)
                 and b.applies(
                     level, cause, category, cohort[0] or cohort[1], *grounds[:1]
                 )
@@ -245,6 +251,11 @@ class NoticeRules(BaseModel):
         return frozenset(r for b in self.bands for r in b.roles)
 
     @property
+    def by_hours(self) -> bool:
+        """Whether some band applies only to some weekly hours."""
+        return any(b.hours != (None, None) for b in self.bands)
+
+    @property
     def grounded(self) -> bool:
         """Whether some band applies only to some dismissal grounds."""
         return any(b.grounds for b in self.bands)
@@ -260,12 +271,14 @@ class NoticeRules(BaseModel):
         *,
         part_month: bool = False,
         roles: frozenset[str] = frozenset(),
+        weekly_hours: Decimal | None = None,
     ) -> NoticeBand | None:
         """Return the band of ``level``, ``cause`` and ``category`` for a service.
 
         ``part_month`` tells whether the service runs some days past
         ``months_of_service``; a worker with ``roles`` some band is for takes
-        only those bands.
+        only those bands; a band of some weekly hours is for a worker of
+        ``weekly_hours`` within them.
 
         Returns:
             The first band whose ceiling the service does not exceed;
@@ -280,6 +293,7 @@ class NoticeRules(BaseModel):
                 for b in self.bands
                 if b.applies(level, cause, category, hired_on, ground)
                 and (bool(set(b.roles) & mine) if mine else not b.roles)
+                and b.fits(weekly_hours)
                 and b.covers(months_of_service, part_month=part_month)
             ),
             None,

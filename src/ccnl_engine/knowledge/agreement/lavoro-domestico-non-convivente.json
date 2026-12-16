@@ -192,8 +192,8 @@
         "text": "Art. 34 cc. 3, 4 and 7: the caller states the baby-sitter-under-six, multiple non-self-sufficient persons and valid UNI 11766:2019 certification roles. Hourly allowances use paid hours stated by the caller; certification is EUR 30.27 monthly, without hourly conversion. Individual superminimi or other better treatment must be stated net of any absorption."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: the 2025 article distinguishes weekly-hours bands, dwelling-related roles and a post-maternity dismissal condition; levels, service and cause alone cannot express these. Half of a fifteen-calendar-day resignation period is also not a whole day.",
+        "kind": "info",
+        "text": "TERMINATION NOTICE: art. 40 c. 1 by weekly hours (25 and more, or fewer) and service. Not modelled: the doubled terms of a dismissal before the 31st day after the maternity leave (c. 2), the 30/60 days of a worker housed with the family in a dwelling of the employer (c. 3), and the resignation without notice in the protected period (art. 24 c. 5). The fraction of a month of 15 days or more counted as a whole month (chiarimento a verbale 4) is not applied to the service: a service of 60 months and some days is beyond 5 years.",
         "capability": "termination_notice"
       }
     ]
@@ -1554,7 +1554,7 @@
     "effective_until": null,
     "source": "https://associazionedomina.it/wp-content/uploads/2026/02/TABELLA-minimi-retributivi-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "5cee5ccb5ffe62224e9d6f3730820b9041bad2ffa3b1bdae25845070ff16ce9b",
+    "source_hash": "84daf94fa203ad9933b1faf37c0061d1e52531621f970ec4ed233acee113f3ff",
     "published_at": "2026-10-07",
     "source_type": "commercial_secondary"
   },
@@ -2140,6 +2140,145 @@
           "review_id": "2026-11-15-ai-lavoro-domestico-supplements"
         }
       }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "A",
+            "AS",
+            "B",
+            "BS",
+            "C",
+            "CS",
+            "D",
+            "DS"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "days": 15,
+          "weekly_hours_from": 25
+        },
+        {
+          "levels": [
+            "A",
+            "AS",
+            "B",
+            "BS",
+            "C",
+            "CS",
+            "D",
+            "DS"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "days": 30,
+          "weekly_hours_from": 25
+        },
+        {
+          "levels": [
+            "A",
+            "AS",
+            "B",
+            "BS",
+            "C",
+            "CS",
+            "D",
+            "DS"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 7,
+          "weekly_hours_from": 25
+        },
+        {
+          "levels": [
+            "A",
+            "AS",
+            "B",
+            "BS",
+            "C",
+            "CS",
+            "D",
+            "DS"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "days": 15,
+          "weekly_hours_from": 25
+        },
+        {
+          "levels": [
+            "A",
+            "AS",
+            "B",
+            "BS",
+            "C",
+            "CS",
+            "D",
+            "DS"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 24,
+          "days": 8,
+          "weekly_hours_below": 25
+        },
+        {
+          "levels": [
+            "A",
+            "AS",
+            "B",
+            "BS",
+            "C",
+            "CS",
+            "D",
+            "DS"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 15,
+          "weekly_hours_below": 25
+        }
+      ],
+      "suspended_by_absence": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-lavoro-domestico-2025-10-28",
+            "title": "CCNL sulla disciplina del rapporto di lavoro domestico, 28 ottobre 2025 (testo Assindatcolf)",
+            "kind": "associazione",
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "published_on": "2025-10-28",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          },
+          "page": "45-46",
+          "section": "Art. 40 - Risoluzione del rapporto di lavoro e preavviso",
+          "quote": "per i rapporti non inferiori a 25 ore settimanali: – fino a 5 anni di anzianità presso lo stesso datore di lavoro: 15 giorni di calendario; – oltre i 5 anni di anzianità presso lo stesso datore di lavoro: 30 giorni di calendario. I suddetti termini saranno ridotti del 50% nel caso di dimissioni da parte del lavoratore. Per i rapporti inferiori alle 25 ore settimanali: – fino a 2 anni di anzianità presso lo stesso datore di lavoro: 8 giorni di calendario; – oltre i 2 anni di anzianità presso lo stesso datore di lavoro: 15 giorni di calendario."
+        },
+        "transformation": "Art. 40 c. 1 by the contractual weekly hours (Employment.weekly_hours, already required for these CCNLs): from 25 hours, 15 calendar days up to 60 months of service and 30 beyond on a dismissal; the resignation halves them, 7.5 days rounded down to 7 (maintainer decision of 13 December 2026) and 15. Below 25 hours, 8 days up to 24 months and 15 beyond, for either cause: the halving follows the table of 25 hours and more and is read as limited to it. A day is a thirtieth of the month (chiarimento a verbale 2: 'giorni di calendario' are thirtieths). Art. 27 c. 10 and art. 29 c. 8: sickness, work injury and occupational disease suspend the notice (suspended_by_absence). No start day is set: the day after the act. Art. 41 does not say whether the indemnity is in the TFR base.",
+        "note": "Not modelled: the doubled terms of a dismissal before the 31st day after the maternity leave (c. 2), the 30/60 days of a worker housed with the family in a dwelling of the employer (c. 3), and the resignation without notice in the protected period (art. 24 c. 5). The fraction of a month of 15 days or more counted as a whole month (chiarimento a verbale 4) is not applied to the service: a service of 60 months and some days is beyond 5 years.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-16T14:10:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T14:10:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-domestic-notice"
+        }
+      }
     }
   },
   "verification": {
@@ -2462,6 +2601,29 @@
           "2026-11-15-ai-lavoro-domestico-non-convivente-meal-indennity",
           "2026-11-15-ai-lavoro-domestico-supplements",
           "2026-12-10-ai-lavoro-domestico-non-convivente-overtime-weekly-thresholds"
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-domestic-notice",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The notice of art. 40 c. 1 by weekly hours and service, its halving on resignation, and the suspension by sickness (art. 27 c. 10) and work injury (art. 29 c. 8), against the signed CCNL of 28 October 2025.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          }
+        ],
+        "findings": [
+          "Art. 40 c. 1 (PDF pp. 45-46): 15/30 days from 25 weekly hours, halved on resignation; 8/15 days below 25 hours.",
+          "Art. 27 c. 10: 'La malattia in periodo di prova o di preavviso sospende la decorrenza degli stessi'; art. 29 c. 8: 'L'infortunio e la malattia professionale in periodo di prova o di preavviso sospendono la decorrenza degli stessi'."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice",
+          "coverage.notes"
         ]
       }
     ],

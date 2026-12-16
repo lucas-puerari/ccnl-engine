@@ -34,9 +34,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary, termination_notice |
+| **Limits of this contract** | base_salary |
 
-9 documented simplification(s) and 1 missing feature(s): see [Known simplifications](#known-simplifications).
+9 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-01-01 |
-| **Last review** | 2026-12-13 |
+| **Last review** | 2026-12-16 |
 | **Latest salary tranche** | 2026-01-01 |
 
 ## Review history
@@ -72,6 +72,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-15 | claude-opus-5-5 (ai) | Night, holiday, Sunday-holiday, travel and shift rules of the CCNL of 28 October 2025 (artt. 14 c. 6, 16, 33, 34 c. 2; chiarimenti a verbale 1 and 5) against the Cas.Sa.Colf text; text layer. | corrected | The hourly base of the supplements is the retribuzione globale di fatto, with the board and lodging value (chiarimento 5): verified, with the existing divisor of art. 14 and chiarimento 1.<br>Art. 14 c. 6 pays 20% on ordinary night hours; art. 16 c. 3 pays the holiday hours on top of the day's pay at +60%; art. 16 c. 4 pays 1/26 of the monthly global pay for a holiday on a Sunday, the ex holidays of L. 54/1977 being compensated (c. 5).<br>Art. 33 binds the live-in worker of art. 14 c. 1 only: a diaria of 20% of the daily minimum, none when the hiring letter provides for the travel. No article organises shift work. |
 | 2026-12-05 | claude-opus-5-5 (ai) | The residual part_time_scaling, settled by the maintainer decision of 2026-12-05. | corrected | Fewer agreed weekly hours than 54 proportion Tabella A linearly on the hours, as a part time against the 54-hour full time (maintainer decision of 2026-12-05). |
 | 2026-12-13 | gpt-6-sol (ai) | Independent recheck, by a separate model, of the values the same-process reviews from 24 October 2026 checked. | corrected | - R1 — **MATCH**: 26 days, monthly twelfths, >=15 days, 1/26 daily valuation; termination valuation derived from linked clauses. - R2 — **MATCH**: 2026 H/I/L €138.54/€119.66/€30.27, gates and absorption flags; other fixed allowances also agree. - R3 — **MISMATCH**: `coverage.notes` incorrectly denies automatic offset and asks for already-net individual pay; engine now offsets supplied elements automatically; allowances match. - R4 — **MISMATCH**: recorded DOMINA HTML SHA differs (`0df958…` vs downloaded `5ef688…`); live 2026 band rates and all four quarter examples MATCH. - R5 — **UNVERIFIABLE** against Cas.Sa.Colf PDF (HTTP 526, zero bytes); Assindatcolf corroborates positive clauses but does not conclusively establish negative shift claim or an express travel-TFR rule.<br>Corrected: the note on the allowances of art. 34 now says the engine offsets them against the individual elements the caller states; the DOMINA page hash refreshed (its 2026 examples unchanged). Where the Cas.Sa.Colf PDF was unreachable (HTTP 526), the Assindatcolf edition of the same CCNL confirmed the rates, holidays and allowances. |
+| 2026-12-16 | claude-opus-5-5 (ai) | The notice of art. 40 c. 1 by weekly hours and service, its halving on resignation, and the suspension by sickness (art. 27 c. 10) and work injury (art. 29 c. 8), against the signed CCNL of 28 October 2025. | confirmed | Art. 40 c. 1 (PDF pp. 45-46): 15/30 days from 25 weekly hours, halved on resignation; 8/15 days below 25 hours.<br>Art. 27 c. 10: 'La malattia in periodo di prova o di preavviso sospende la decorrenza degli stessi'; art. 29 c. 8: 'L'infortunio e la malattia professionale in periodo di prova o di preavviso sospendono la decorrenza degli stessi'. |
 
 ## Salary table
 
@@ -343,6 +344,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     SICKNESS (Art. 27): INPS pays no indemnity to domestic workers; the employer pays 50% of the retribuzione globale di fatto up to the third day and 100% from the fourth, for at most 8, 10 or 15 days in the 365 days that end on the sick day, within a comporto of 10, 45 or 180 days, for up to 6 months of seniority, up to 2 years and over 2 years. A sick day is a thirtieth of the monthly pay (chiarimento a verbale 2).
     
     NIGHT WORK (Art. 14 c. 6): ordinary work between 22.00 and 6.00 is paid with a 20% supplement of the hourly retribuzione globale di fatto; the engine takes its amount as a NightShiftEvent stated by the caller. The overtime bands are those of Art. 15 c. 3 (25% by day, 50% by night, 60% on a holiday or Sunday); night overtime on a holiday has no band of its own and a run that states it is rejected.
+    
+    TERMINATION NOTICE: art. 40 c. 1 by weekly hours (25 and more, or fewer) and service. Not modelled: the doubled terms of a dismissal before the 31st day after the maternity leave (c. 2), the 30/60 days of a worker housed with the family in a dwelling of the employer (c. 3), and the resignation without notice in the protected period (art. 24 c. 5). The fraction of a month of 15 days or more counted as a whole month (chiarimento a verbale 4) is not applied to the service: a service of 60 months and some days is beyond 5 years.
     
     REDUCED HOURS UNDER ART. 14 C. 1: a convivente may agree fewer than 54 weekly hours (art. 14 c. 1: 'La durata normale dell'orario di lavoro è quella concordata fra le parti e comunque [...] con un massimo di [...] 54 ore settimanali'). The CCNL gives Tabella A as monthly values and no rule to proportion them to the agreed hours, and since the agreed hours are the normal ones, art. 7 c. 2 D.Lgs. 81/2015 does not settle whether such a convivente is part time against a 54-hour comparator. The engine scales the pay linearly on the full time the employment states. The art. 14 c. 2 regime (levels C, B, B super up to 30 hours, Tabella B) is the separate file lavoro-domestico-convivente-orario-ridotto. Fewer agreed weekly hours than 54 proportion Tabella A linearly on the hours, as a part time against the 54-hour full time (maintainer decision of 2026-12-05).
     

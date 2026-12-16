@@ -58,6 +58,7 @@ def resignation_period(
         terms.hired_on,
         part_month=seniority.part_month_on(event.received_on),
         roles=terms.roles or frozenset(),
+        weekly_hours=terms.weekly_hours,
     )
     if band is None:
         return None
