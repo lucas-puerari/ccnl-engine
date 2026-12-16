@@ -91,3 +91,19 @@ def test_a_closed_year_has_nothing_left() -> None:
     state = year.period_results[-1].closing_state
 
     assert _ENGINE.remaining_payments(plan, state) == ()
+
+
+def test_a_run_of_an_earlier_tax_year_is_not_compared() -> None:
+    """A 2027 state no longer lists the 2026 payments: March may not be checked.
+
+    The calculation does not compute a run of a closed tax year again, so the
+    preview of the 2026 plan has nothing left, whatever its dates.
+    """
+    plan = _plan()
+    year = _ENGINE.calculate_competence_year(plan)
+    december = year.period_results[-1].closing_state
+    state = _ENGINE.calculate_next_period(replace(plan, year=2027), december)
+    moved = replace(plan, payment_dates={3: date(2026, 3, 20)})
+
+    assert state.closing_state.tax_year == 2027
+    assert _ENGINE.remaining_payments(moved, state.closing_state) == ()
