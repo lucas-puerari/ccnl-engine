@@ -20,9 +20,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.decision.models import (
     CalculationDecision,
-    CalculationIssue,
     CalculationStatus,
-    IssueCause,
 )
 from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.errors import InvalidInputError
@@ -36,7 +34,13 @@ from ccnl_engine.pay_item.services import (
 )
 from ccnl_engine.termination.notice.deferral.rules import deferred
 from ccnl_engine.termination.notice.inputs import employer_owes
-from ccnl_engine.termination.notice.selection import NOTICE, _band, _issue, _unstated
+from ccnl_engine.termination.notice.selection import (
+    NOTICE,
+    _band,
+    _issue,
+    _unstated,
+    _week_issues,
+)
 from ccnl_engine.termination.notice.workdays import band_months, period_of
 from ccnl_engine.termination.notice.worker import in_probation, resignation_period
 from ccnl_engine.types import present
@@ -46,7 +50,6 @@ if TYPE_CHECKING:
 
     from ccnl_engine.event.handlers import _EventHandlerCtx
     from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
-    from ccnl_engine.termination.notice.models import NoticeBand
     from ccnl_engine.termination.notice.services import NoticeTerms
 
 __all__ = ["NOTICE", "_handle_notice_indemnity"]
@@ -252,36 +255,6 @@ def _handle_notice_indemnity(
         effect = _post(amount, terms, inputs, ctx, (), tfr=rules.tfr_base is True)
     effect.issues = [*effect.issues, *_week_issues(band, terms)]
     return effect
-
-
-def _week_issues(band: NoticeBand, terms: NoticeTerms) -> tuple[CalculationIssue, ...]:
-    """Return the week issue of a band in working days on an unstated week.
-
-    Returns:
-        :func:`_week_assumed` when it applies, else nothing.
-    """
-    return (_week_assumed(),) if band.working_days and terms.week_days is None else ()
-
-
-def _week_assumed() -> CalculationIssue:
-    """Return the notice that a six-day week was assumed for working days.
-
-    Returns:
-        A provisional issue whose message names
-        ``Employment.full_time_week_days``: the amount stands, and a five-day
-        week would pay the working days over 22, not 26.
-    """
-    return CalculationIssue(
-        code="notice_week_days_assumed",
-        message=(
-            "the notice is in working days and the week is not stated "
-            "(Employment.full_time_week_days): a six-day week is assumed; a "
-            "five-day week pays the working days over 22, not 26"
-        ),
-        status=CalculationStatus.PROVISIONAL,
-        capability=NOTICE,
-        cause=IssueCause.CONDITION,
-    )
 
 
 def _post(
