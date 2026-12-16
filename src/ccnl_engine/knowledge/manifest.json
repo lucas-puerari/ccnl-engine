@@ -558,7 +558,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/consorzi-di-bonifica-snebi",
       "ruleset_version": "2026.2",
-      "source_hash": "ac375bd2663b6a4983f58f4733e150deb27d773d48edd6db7a703378c7dd10aa",
+      "source_hash": "773d401b9b799e706f756cb03eef15062bc5ddf68a6c1261767c5ae36cf61674",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/consorzi-di-bonifica-snebi.json.gz"
@@ -1394,7 +1394,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/logistica-trasporto-confetra-viaggiante",
       "ruleset_version": "2026.2",
-      "source_hash": "82b1425a900e1d6e46372b0dae946fb210e798ef6fedb9cce1ae2f4c74780f50",
+      "source_hash": "0dc6dee52d47f2f000a54d206a24208cbfe62d3d24aac3c3814918391af98db9",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/logistica-trasporto-confetra-viaggiante.json.gz"
@@ -1411,7 +1411,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/logistica-trasporto-confetra",
       "ruleset_version": "2026.2",
-      "source_hash": "e4d7c1594d4dd1750237202bbf5440ecb53206e3c0f8cd7d50e2aa5250afa88d",
+      "source_hash": "1fd81b79ceca581ed4c16c10e4c16abab5a616555746a2004ac889a324411ac5",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/logistica-trasporto-confetra.json.gz"
@@ -1870,7 +1870,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/rsa-aiop",
       "ruleset_version": "2026.2",
-      "source_hash": "3c5bca041600a25794d3ffe80d384bbb01611fbdea4263aac8d13ea99969073d",
+      "source_hash": "e4e49e26f3dd43771c8ac2e2dfd55d8bacd76876a3be97b38e97fdf4912c9735",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/rsa-aiop.json.gz"

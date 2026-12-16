@@ -29,7 +29,12 @@ from typing import final
 
 from ccnl_engine.balance.competence.hours import checked_hours
 from ccnl_engine.balance.competence.order import check_next
-from ccnl_engine.collection.validators import items_of_type, tuple_of
+from ccnl_engine.balance.competence.validators import (
+    Span,
+    checked_episodes,
+    checked_spans,
+    items,
+)
 from ccnl_engine.contribution.base.models import InpsBaseYtd
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.extra_month.balance.models import ExtraMonthWindow, checked_windows
@@ -49,10 +54,6 @@ _SICKNESS = "EmploymentAccrualState.sickness_episodes"
 _TFR = "EmploymentAccrualState.tfr_quotas"
 _ZERO = Decimal(0)
 _EXTRA_MONTHS = frozenset({RunKind.THIRTEENTH, RunKind.FOURTEENTH})
-
-
-def _items[T](value: object, path: str, cls: type[T]) -> tuple[T, ...]:
-    return tuple_of(value, path, items_of_type(cls, feature=_FEATURE), feature=_FEATURE)
 
 
 @final
@@ -98,6 +99,12 @@ class EmploymentAccrualState:
             sick days are read from :attr:`sickness_episodes` too;
             ``entry_absence_hours`` the hours of the absences of hours, as
             ``(day, hours)`` pairs in day order.
+        ferie_spans: First and last day of the ferie the runs processed, in
+            day order, kept for a year: a dismissal notice of a later run
+            may not start in them (FIAVET art. 190 c. 4).
+        injury_spans: First and last day of the work injuries the runs
+            processed, in day order, kept for a year: they defer or suspend
+            a notice of a later run as the CCNL says.
 
     Raises:
         InvalidInputError: When a run id is not a
@@ -118,19 +125,21 @@ class EmploymentAccrualState:
     extra_month_windows_known_from: date | None = None
     entry_absence_days: tuple[date, ...] = ()
     entry_absence_hours: tuple[tuple[date, Decimal], ...] = ()
+    ferie_spans: tuple[Span, ...] = ()
+    injury_spans: tuple[Span, ...] = ()
 
     def __post_init__(self) -> None:  # noqa: D105
-        runs = _items(self.competence_runs, _FIELD, PayrollRunId)
+        runs = items(self.competence_runs, _FIELD, PayrollRunId)
         object.__setattr__(self, "competence_runs", runs)
         for index, run_id in enumerate(runs):
             check_next(runs[:index], run_id)
-        bases = _items(self.inps_bases, _BASES, InpsBaseYtd)
+        bases = items(self.inps_bases, _BASES, InpsBaseYtd)
         object.__setattr__(self, "inps_bases", bases)
         years = [b.year for b in bases]
         if years != sorted(set(years)):
             msg = f"inps_bases must hold one base per year, in year order; got {years}"
             raise InvalidInputError(msg, field=_BASES, feature=_FEATURE)
-        object.__setattr__(self, "sickness_episodes", _episodes(self, _SICKNESS))
+        object.__setattr__(self, "sickness_episodes", checked_episodes(self, _SICKNESS))
         quotas = tfr.checked_quotas(self.tfr_quotas, _TFR, self.tfr_quotas_known_from)
         object.__setattr__(self, "tfr_quotas", quotas)
         require_date(
@@ -142,7 +151,7 @@ class EmploymentAccrualState:
         require_instance(self.leave, LeaveAccount, f"{_STATE}.leave", feature=_FEATURE)
         windows = checked_windows(self, f"{_STATE}.extra_month_windows")
         object.__setattr__(self, "extra_month_windows", windows)
-        days = _items(self.entry_absence_days, f"{_STATE}.entry_absence_days", date)
+        days = items(self.entry_absence_days, f"{_STATE}.entry_absence_days", date)
         if list(days) != sorted(set(days)):
             msg = "entry_absence_days must be distinct days, in day order"
             raise InvalidInputError(
@@ -151,6 +160,9 @@ class EmploymentAccrualState:
         object.__setattr__(self, "entry_absence_days", days)
         hours = checked_hours(self.entry_absence_hours, f"{_STATE}.entry_absence_hours")
         object.__setattr__(self, "entry_absence_hours", hours)
+        for name in ("ferie_spans", "injury_spans"):
+            spans = checked_spans(getattr(self, name), f"{_STATE}.{name}")
+            object.__setattr__(self, name, spans)
 
     def check_next_run(self, run_id: PayrollRunId) -> None:
         """Check that ``run_id`` can close next.
@@ -172,6 +184,7 @@ class EmploymentAccrualState:
         entry_absences: tuple[tuple[date, ...], tuple[tuple[date, Decimal], ...]]
         | None = None,
         windows: tuple[ExtraMonthWindow, ...] | None = None,
+        notice_spans: tuple[tuple[Span, ...], tuple[Span, ...]] | None = None,
     ) -> EmploymentAccrualState:
         """Return the state with ``run_id`` closed and its INPS base added.
 
@@ -189,10 +202,17 @@ class EmploymentAccrualState:
             entry_absences: Entry absence days and hours after the run,
                 ``None`` to keep the state's.
             windows: Extra-month windows after the run, ``None`` to keep them.
+            notice_spans: Ferie and work injury spans after the run,
+                ``None`` to keep the state's.
 
         Returns:
             A new state with ``run_id`` appended; it is validated again.
         """
+        ferie, injuries = (
+            (self.ferie_spans, self.injury_spans)
+            if notice_spans is None
+            else notice_spans
+        )
         days, hours = (
             (self.entry_absence_days, self.entry_absence_hours)
             if entry_absences is None
@@ -218,6 +238,8 @@ class EmploymentAccrualState:
             else windows,
             entry_absence_days=days,
             entry_absence_hours=hours,
+            ferie_spans=ferie,
+            injury_spans=injuries,
         )
 
     def tfr_quota(self, year: int) -> tfr.TfrQuotaYtd | None:
@@ -272,27 +294,3 @@ class EmploymentAccrualState:
             liquidati.
         """
         return tuple(r for r in self.runs_of(year) if r.kind in _EXTRA_MONTHS)
-
-
-def _episodes(state: EmploymentAccrualState, path: str) -> tuple[SicknessEpisode, ...]:
-    """Return the validated sickness episodes of ``state``.
-
-    Returns:
-        The episodes as a tuple.
-
-    Raises:
-        InvalidInputError: When an item is not a sickness episode, two share
-            an id or they are out of start order.
-    """
-    episodes = tuple_of(
-        state.sickness_episodes,
-        path,
-        items_of_type(SicknessEpisode, feature=_FEATURE),
-        feature=_FEATURE,
-    )
-    ids = [e.episode_id for e in episodes]
-    starts = [e.started_on for e in episodes]
-    if len(set(ids)) != len(ids) or starts != sorted(starts):
-        msg = f"sickness episodes must have distinct ids, in start order; got {ids}"
-        raise InvalidInputError(msg, field=path, feature=_FEATURE)
-    return episodes

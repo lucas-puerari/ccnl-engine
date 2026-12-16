@@ -17,7 +17,7 @@ if TYPE_CHECKING:
     from ccnl_engine.termination.notice.models import NoticeBand
     from ccnl_engine.termination.notice.services import NoticeTerms
 
-__all__ = ["NOTICE", "_band", "_issue"]
+__all__ = ["NOTICE", "_band", "_issue", "_unstated", "_week_issues"]
 
 #: Capability of the notice indemnity.
 NOTICE = "termination_notice"
@@ -38,8 +38,12 @@ def _issue(code: str, message: str, *, fact: str | None = None) -> EventEffect:
     )
 
 
-def _unstated(terms: NoticeTerms) -> EventEffect | None:
+def _unstated(
+    terms: NoticeTerms, cause: TerminationCause = TerminationCause.DISMISSAL
+) -> EventEffect | None:
     """Return the issue of a notice the run cannot select a band of, or ``None``.
+
+    The role is asked when a band of the level for ``cause`` is for roles.
 
     Returns:
         The ``incomplete`` issue of a CCNL without notice, or of an unstated
@@ -65,7 +69,9 @@ def _unstated(terms: NoticeTerms) -> EventEffect | None:
             fact="seniority",
         )
     if terms.roles is None and any(
-        terms.level in b.levels for b in terms.rules.bands if b.roles
+        terms.level in b.levels and cause in b.causes
+        for b in terms.rules.bands
+        if b.roles
     ):
         return _issue(
             "notice_roles_unknown",
@@ -115,3 +121,33 @@ def _band(
             "indemnity is not computed",
         )
     return band, months
+
+
+def _week_issues(band: NoticeBand, terms: NoticeTerms) -> tuple[CalculationIssue, ...]:
+    """Return the week issue of a band in working days on an unstated week.
+
+    Returns:
+        :func:`_week_assumed` when it applies, else nothing.
+    """
+    return (_week_assumed(),) if band.working_days and terms.week_days is None else ()
+
+
+def _week_assumed() -> CalculationIssue:
+    """Return the notice that a six-day week was assumed for working days.
+
+    Returns:
+        A provisional issue whose message names
+        ``Employment.full_time_week_days``: the amount stands, and a five-day
+        week would pay the working days over 22, not 26.
+    """
+    return CalculationIssue(
+        code="notice_week_days_assumed",
+        message=(
+            "the notice is in working days and the week is not stated "
+            "(Employment.full_time_week_days): a six-day week is assumed; a "
+            "five-day week pays the working days over 22, not 26"
+        ),
+        status=CalculationStatus.PROVISIONAL,
+        capability=NOTICE,
+        cause=IssueCause.CONDITION,
+    )
