@@ -49,7 +49,6 @@ if TYPE_CHECKING:
 __all__ = [
     "PlannedPayment",
     "PreparedYear",
-    "check_closed_payments",
     "check_opening",
     "prepare_year",
     "tax_year_payments",
@@ -261,42 +260,14 @@ def tax_year_payments(
         if closed.get(payment.run_id) == payment:
             continue
         if payment.run_id in settled:
-            raise InvalidInputError(_closed_otherwise(payment), feature="accrual_state")
+            msg = (
+                f"run '{payment.run_id}' is already closed with another "
+                f"payment than '{payment}': a run is paid once"
+            )
+            raise InvalidInputError(msg, feature="accrual_state")
         pending.append(planned)
     pending.sort(key=lambda p: (p.payment.payment_date, p.payment.run_id.order_key))
     return tuple(pending)
-
-
-def check_closed_payments(
-    payments: Iterable[PlannedPayment], opening: PeriodState
-) -> None:
-    """Refuse a planned payment of a run ``opening`` closed with another one.
-
-    The check :func:`tax_year_payments` makes on each tax year, made on
-    the whole plan for a preview.  A run closed in a tax year before the
-    one of ``opening`` cannot be compared: the state no longer lists its
-    payment, and the calculation does not compute it again.
-
-    Raises:
-        InvalidInputError: When a run is closed in ``opening`` with another
-            payment: paid on another date, or in another tax year.
-    """
-    closed = {p.run_id: p for p in opening.cash.payments}
-    settled = set(opening.accrual.competence_runs)
-    for planned in payments:
-        payment = planned.payment
-        if payment.run_id not in settled or closed.get(payment.run_id) == payment:
-            continue
-        if opening.tax_year is not None and payment.tax_year < opening.tax_year:
-            continue
-        raise InvalidInputError(_closed_otherwise(payment), feature="accrual_state")
-
-
-def _closed_otherwise(payment: PaymentId) -> str:
-    return (
-        f"run '{payment.run_id}' is already closed with another "
-        f"payment than '{payment}': a run is paid once"
-    )
 
 
 def tax_year_schedule(

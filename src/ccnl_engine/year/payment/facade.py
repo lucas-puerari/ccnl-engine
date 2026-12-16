@@ -21,8 +21,9 @@ from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.period.input.services import competence_plan
 from ccnl_engine.validators import require_instance
 from ccnl_engine.year.competence.services import calculate_competence_year
+from ccnl_engine.year.payment.closed.rules import check_closed_payments
 from ccnl_engine.year.payment.order import validate_competence_order
-from ccnl_engine.year.payment.services import check_closed_payments, prepare_year
+from ccnl_engine.year.payment.services import prepare_year
 
 if TYPE_CHECKING:
     from ccnl_engine.assurance.policies import EngineMode
