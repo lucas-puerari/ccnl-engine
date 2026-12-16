@@ -195,6 +195,38 @@
       "employer_cost"
     ]
   },
+  "logistica-year": {
+    "ccnl": "logistica-trasporto-confetra",
+    "cycles": ["ordinary month", "extra month", "conguaglio"],
+    "relationship": "permanent, full time",
+    "variables": [],
+    "thresholds": ["headcount above 15", "holidays on a Saturday or a Sunday", "EDR on thirteen months"],
+    "outputs": [
+      "gross",
+      "employee_contributions",
+      "employer_contributions",
+      "tax",
+      "net",
+      "tfr",
+      "employer_cost"
+    ]
+  },
+  "logistica-june": {
+    "ccnl": "logistica-trasporto-confetra",
+    "cycles": ["ordinary month", "extra month", "termination"],
+    "relationship": "permanent, full time",
+    "variables": [],
+    "thresholds": ["headcount above 15", "residual ferie, ROL and ex festività", "trattamento integrativo and somma esente bands"],
+    "outputs": [
+      "gross",
+      "employee_contributions",
+      "employer_contributions",
+      "tax",
+      "net",
+      "tfr",
+      "employer_cost"
+    ]
+  },
   "turismo-year": {
     "ccnl": "turismo-federalberghi",
     "cycles": ["ordinary month", "extra month", "conguaglio"],

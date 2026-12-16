@@ -1,7 +1,8 @@
 """The input packets of the production CCNLs, replayed through the engine.
 
 Each production CCNL (the three pilots, Ristorazione collettiva, Turismo,
-Pubblici esercizi, the ANCE operai and the Cooperative sociali) has a
+Pubblici esercizi, the ANCE operai, the Cooperative sociali and the
+Logistica Confetra) has a
 packet for each scenario of the minimum set of the validation review, ready
 to hand to a payroll provider.  Until a provider
 computes them they are ``engine_provisional``: valid, covering nothing,
@@ -46,6 +47,7 @@ _PILOTS = (
     "pubblici-esercizi-fipe-angem-ristorazione-collettiva",
     "turismo-federalberghi",
     "pubblici-esercizi-fipe-angem",
+    "logistica-trasporto-confetra",
 )
 _PACKETS: dict[str, dict[str, Any]] = {
     path.stem: json.loads(path.read_text(encoding="utf-8"))

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from calendar import monthrange
+from datetime import date
 from typing import TYPE_CHECKING
 
 from ccnl_engine.employment.apprentice.inputs import Apprentice
@@ -10,8 +12,47 @@ from ccnl_engine.employment.inputs import Permanent
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.employment.category.models import WorkerCategory
+    from ccnl_engine.run.types import PeriodId
 
-__all__ = ["with_sickness_variant"]
+__all__ = ["with_sickness_in_force", "with_sickness_variant"]
+
+
+def with_sickness_in_force(ccnl: CCNL, period_id: PeriodId) -> CCNL:
+    """Return ``ccnl`` with the sickness rules of the month ``period_id``.
+
+    Every rule of the CCNL, general, by category and of the apprentices,
+    becomes the one of its dated changes in force on the last day of the
+    month, so the month an agreement takes effect in has the new rules
+    (:meth:`~ccnl_engine.sickness.integration.models.SicknessRules.in_force`),
+    before the employer's counting and the worker's kind select among them.
+
+    Returns:
+        ``ccnl`` unchanged when no rule has changes, else the copy.
+    """
+    work = ccnl.work_rules
+    if work is None:
+        return ccnl
+    rules, apprentice = work.sickness_rules, work.apprentice_sickness_rules
+    by_category = work.sickness_rules_by_category
+    if not any(
+        r.changes for r in (rules, apprentice, *by_category.values()) if r is not None
+    ):
+        return ccnl
+    day = date(
+        period_id.year,
+        period_id.month,
+        monthrange(period_id.year, period_id.month)[1],
+    )
+    update = {
+        "sickness_rules": None if rules is None else rules.in_force(day),
+        "apprentice_sickness_rules": (
+            None if apprentice is None else apprentice.in_force(day)
+        ),
+        "sickness_rules_by_category": {
+            k: r.in_force(day) for k, r in by_category.items()
+        },
+    }
+    return ccnl.model_copy(update={"work_rules": work.model_copy(update=update)})
 
 
 def with_sickness_variant(

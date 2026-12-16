@@ -250,7 +250,9 @@ multiplied by the months, the cent cut off (INPS circ. 44/2013 par. 2 and
 note 6): 1949.19 EUR for 36 months in 2026. It is owed on a dismissal and
 on a resignation for just cause; a resignation without just cause, a mutual
 agreement, a death and the end of a fixed-term contract owe none (circ.
-44/2013 par. 1). An unstated `ended_by`, or `just_cause` of a resignation,
+44/2013 par. 1). A domestic employment never owes it (INPS circ. 25/2013 p.
+3: "non sia applicabile al rapporto di lavoro domestico"); the household
+funds the NASpI within its hourly contributions. An unstated `ended_by`, or `just_cause` of a resignation,
 is a `missing_fact`; a year without a maximum in the bundle raises
 `naspi_dismissal_rule_missing`. A run of the same employment that closed it
 before keeps the contribution. The cases the request cannot state (the

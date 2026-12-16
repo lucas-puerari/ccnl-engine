@@ -104,8 +104,8 @@
         "text": "CASSA EDILE SUMS IN THE INPS BASE (L. 153/1969 art. 12 c. 6, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1969-04-30;153, Normattiva HTML, sha256 d740720b62ce6a0dffe40f59b044a13a6f3516040cfe532e81436200cad84ca2: 'Le somme a carico del datore di lavoro e del lavoratore versate alle predette casse ad altro titolo sono soggette a contribuzione di previdenza e assistenza nella misura pari al 15 per cento del loro ammontare'): 15% of the employer and worker shares of every BilateralFundEvent of an operaio (the Cassa edile contributions the employer states) joins the INPS base, rounded to the cent on each event (parameters.cassa_edile_inps_base_share); it enters neither the IRPEF nor the TFR base, and the IRPEF base falls by the worker INPS on it. Only the operai are enrolled with the Cassa edile (Art. 73 (CCNL text 2000, PDF p. 80: 'La quota di contribuzione a carico dell'operaio deve essere trattenuta dall'impresa cooperativa sulla retribuzione di ogni singolo periodo di paga per il successivo versamento alla Cassa edile'), in the rules for the operai): an impiegato's BilateralFundEvent, or one of a run that states no category, takes no share. Maintainer decision of 2026-12-08 (general criterion: statutory INPS derivation), the literal reading of edilizia-ance; an event stated with in_cassa_edile_share false takes no share: the caller states so the quote di adesione contrattuale, which the Casse Edili leave out of their 15% (Alessandria, note alla tabella operai of March 2026, p. 1: 'nonché delle quote di adesione contrattuale'; Brescia, contributi of January 2026, p. 2: 'con esclusione di: - quote di adesione contrattuale'), and any line its own Cassa leaves out of its list (user decision of 2026-12-08: each Cassa Edile's own document governs its 15%). The worker's share of a sum in the 15%, withheld from a pay already in the INPS base in full, leaves it and enters at the 15% only (c. 6: 'Le somme a carico del datore di lavoro e del lavoratore versate alle predette casse ad altro titolo'; the Cassa Edile di Vicenza worked payslip of March 2026, p. 1, '( 2.598,58 - 7,89 + 19,84) 2.610,53', https://cevi.it/wp-content/uploads/2026/03/Esempio-di-busta-paga-operaio-dal-01.03.2026.pdf, sha256 848bc922b438de3d122d0a476077672a2309c19b4868fda203209a509d75975f); a sum out of the share keeps the worker's share in the base in full."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: multiple clerical/manual tables and apparently conflicting start statements (mid/end month and day after receipt); cannot encode the full rule without resolving them.",
+        "kind": "info",
+        "text": "TERMINATION NOTICE: arts. 72 and 101, operai 7 or 10 days by service, impiegati by level group and service from the middle or the end of the month with the days before it added, halved on resignation. Levels 1 to 4 hold operai and impiegati: Employment.category selects the ladder. The indemnity pays the notice months and a thirtieth of the month for each added day.",
         "capability": "termination_notice"
       }
     ]
@@ -552,6 +552,31 @@
         "checked": [
           "parameters.cassa_edile_inps_base_share",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-ancpl-notice",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The notice of arts. 72 and 101 of the CCNL text of 2000, unchanged by the renewals to 2025.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+            "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
+          },
+          {
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2025/02/20250221_Verbale-accordo-rinnovo-c-1-1.pdf",
+            "sha256": "f8c32f93abfee56487fc0a7836227c511ff00cd72a5a2ea7f2edc18fa013aa9f"
+          }
+        ],
+        "findings": [
+          "Arts. 72 and 101 (pp. 80, 98-99): the notice was not encoded; the days from the act to the middle or the end of the month add to the months of the impiegati."
         ]
       }
     ]
@@ -3390,7 +3415,7 @@
     "effective_until": null,
     "source": "https://www.studiocani.com/ccnl-edilizia-industria-e-cooperative-aumento-dei-minimi-dal-1-marzo/",
     "verification_status": "unverified",
-    "source_hash": "596eb67fd9942f50648ed023692d6b7812d0cc5d86f813a44353b13b85db83b5",
+    "source_hash": "fe74b8669d9ce527dfcde4fd349192e5d2ea0d8b78d9d41ebae68eaf1627d39d",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -4744,6 +4769,309 @@
             "verification_status": "verified",
             "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-injury"
           }
+        }
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 36,
+          "days": 7,
+          "starts": "day_after"
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 10,
+          "starts": "day_after"
+        },
+        {
+          "levels": [
+            "6",
+            "7",
+            "7Q",
+            "8",
+            "8Q"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 2
+        },
+        {
+          "levels": [
+            "6",
+            "7",
+            "7Q",
+            "8",
+            "8Q"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 3
+        },
+        {
+          "levels": [
+            "6",
+            "7",
+            "7Q",
+            "8",
+            "8Q"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 4
+        },
+        {
+          "levels": [
+            "6",
+            "7",
+            "7Q",
+            "8",
+            "8Q"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1
+        },
+        {
+          "levels": [
+            "6",
+            "7",
+            "7Q",
+            "8",
+            "8Q"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "6",
+            "7",
+            "7Q",
+            "8",
+            "8Q"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 2
+        },
+        {
+          "levels": [
+            "5"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "5"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 2
+        },
+        {
+          "levels": [
+            "5"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 3
+        },
+        {
+          "levels": [
+            "5"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 22
+        },
+        {
+          "levels": [
+            "5"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1
+        },
+        {
+          "levels": [
+            "5"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 1
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 15
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "days": 22
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1
+        }
+      ],
+      "starts": "first_or_sixteenth_with_gap",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "filca-edilicoop-2000",
+            "title": "CCNL cooperative di produzione e lavoro dell'edilizia, testo 2000",
+            "kind": "associazione",
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+            "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
+          },
+          "page": "80, 98-99",
+          "section": "Art. 72 (operai) e art. 101 (impiegati) - Preavviso di licenziamento e dimissioni",
+          "quote": "I termini di cui sopra decorrono dalla metà o dalla fine di ciascun mese considerandosi come maggiore termini di preavviso, i giorni eventualmente intercorrenti tra l'effettiva comunicazione e la metà o la fine del mese. In caso di dimissioni i termini suddetti sono ridotti alla meta."
+        },
+        "transformation": "Art. 72: operai one calendar week up to 3 years of uninterrupted service and 10 calendar days beyond, for either cause, on any day. Art. 101: impiegati of levels 8, 7 and 6 (7Q and 8Q with their level) 2, 3, 4 months up to 5 years, up to 10 and beyond; of level 5 1 1/2, 2, 3; of levels 4 to 1 1, 1 1/2, 2; halved on resignation, a half day rounded down (22 days for 1 1/2 months). The months run from the next 1st or 16th and the days before it add to the notice (first_or_sixteenth_with_gap). The renewals of 2008, 2010 and 21 February 2025 leave arts. 72 and 101 unchanged; the 2025 one runs to 30 June 2028. Levels 1 to 4 hold operai and impiegati, so their bands name the category.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-16T18:20:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T18:20:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-ancpl-notice"
         }
       }
     }

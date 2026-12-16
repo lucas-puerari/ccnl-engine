@@ -287,7 +287,12 @@ def test_apprentice_rates(
 
 
 def test_domestic_hourly_contributions() -> None:
-    """Over 11.70 an hour of effective pay: 0.59 and 1.75 an hour."""
+    """B at 20 of 40 hours: 7.01 x 13 / 12 = 7.59 an hour, the first band.
+
+    The pay is that of the 20 hours (the full time of art. 14 c. 1 lett. b
+    is the CCNL's), so the effective hourly pay is the table rate with the
+    13th, under 9.61: 0.43 and 1.27 an hour.
+    """
     hours = Decimal(86)
     result = regular_period(
         employment=Employment(
@@ -300,9 +305,12 @@ def test_domestic_hourly_contributions() -> None:
         contributable_hours=ContributableHours(hours),
     )
     bands = _inps("lavoro-domestico")["domestic_contributions"]["wage_brackets"]
-    (top,) = [b for b in bands if b["hourly_rate_up_to"] is None]
+    first = min(
+        (b for b in bands if b["hourly_rate_up_to"] is not None),
+        key=lambda b: Decimal(b["hourly_rate_up_to"]),
+    )
 
     assert _actual(result) == (
-        _cents(hours * Decimal(top["employee_per_hour"])),
-        _cents(hours * Decimal(top["employer_per_hour"])),
+        _cents(hours * Decimal(first["employee_per_hour"])),
+        _cents(hours * Decimal(first["employer_per_hour"])),
     )

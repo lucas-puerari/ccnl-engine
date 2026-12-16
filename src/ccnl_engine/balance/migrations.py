@@ -220,6 +220,23 @@ def _no_notice_spans(tree: object) -> object:
     return migrated
 
 
+def _nothing_settled(tree: object) -> object:
+    """Add the termination state of schema 26 to a schema 25 state: none.
+
+    A state of schema 25 kept no run that settled the TFR or paid the notice
+    indemnity: a later run that states either is not refused, as before.
+
+    Returns:
+        A copy of ``tree`` whose termination state names no run.
+    """
+    migrated: Any = copy.deepcopy(tree)
+    migrated["fields"]["termination"] = {
+        "$type": "TerminationState",
+        "fields": {"tfr_settled_by": None, "notice_paid_by": None},
+    }
+    return migrated
+
+
 #: The step from each schema version to the next, keyed by the version it reads.
 #: A bump of :attr:`PeriodState.SCHEMA_VERSION` comes with the step from the previous
 #: one, so a stored state stays readable (a test holds every version from the first).
@@ -235,4 +252,5 @@ STATE_MIGRATIONS: Mapping[int, StateMigration] = MappingProxyType({
     22: _windows_unweighted,
     23: _certificate_length_unknown,
     24: _no_notice_spans,
+    25: _nothing_settled,
 })
