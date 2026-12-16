@@ -205,7 +205,10 @@ without just cause makes the worker owe the unworked days, which the engine
 does not compute (`notice_owed_by_worker`); its resignation band needs the
 same facts as a dismissal (a CCNL notice, the service, the role when a band
 of the level is for roles), else the issue of the missing fact and no debt
-stated. A band in working days on an unstated week
+stated. A level whose every band is for some categories (Tabacco art. 39:
+level 3B holds impiegati and operai) needs the worker's category
+(`Employment.category`); without it the run raises
+`notice_category_unknown`. A band in working days on an unstated week
 (`Employment.full_time_week_days`) counts six days and adds
 `notice_week_days_assumed` to every outcome, `notice_worked` included. The band is that of the service on the
 day of the act; the indemnity is its monthly pays on the monthly pay of
