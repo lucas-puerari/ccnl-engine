@@ -34,9 +34,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | termination_notice |
+| **Limits of this contract** | — |
 
-0 documented simplification(s) and 1 missing feature(s): see [Known simplifications](#known-simplifications).
+0 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-12-17 |
-| **Last review** | 2026-12-11 |
+| **Last review** | 2026-12-16 |
 | **Latest salary tranche** | 2029-12-01 |
 
 ## Review history
@@ -81,6 +81,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-10 | claude-opus-5-5 (ai) | Art. 44 (signed scan of 18 September 2014, p. 26, OCR): the 180 days of integration over the calendar year. | corrected | The integration stopped at day 181 of each illness (tier from month 7 at 0); art. 44: 'Le integrazioni di cui sopra saranno corrisposte per la durata massima di 180 giorni nell'anno solare (1° gennaio — 31 dicembre)'. Now integration_year_days 180: the sick days of every illness of the calendar year are summed, and an illness that crosses 1 January is integrated again in the new year.<br>Comporto unchanged: 274 days of one illness, 304 within 24 months. |
 | 2026-12-11 | ai (ai) | Art. 37 of the 2014 CCNL (PDF p. 22) and the 2022 renewal (PDF pp. 27-28), IND_SPECIALE after 1 December 2024. | confirmed | 2014 p. 22: 'A decorrere dal 1° ottobre 2014 verrà corrisposto a titolo di indennità speciale un importo mensile differenziato per ciascun livello retributivo'. 2022 p. 28 prints '5 88,17' from 1.12.2024, but leaves the other level cells blank: the existing status derived and reparametrisation transformations for levels 1, 2, 3S, 3, 4 and 6 correctly do not claim those values are printed; no value changed. |
 | 2026-12-11 | claude-opus-5-5 (ai) | Documentation correction for the already encoded ex-festivita carry deadline, art. 23, PDF p. 13. | corrected | The source scan's OCR confirms unused permits expire and are paid at the current global remuneration after 30 September of the following year. The existing permit_deadline with carry_fixed already encodes this; only the stale limitation note changed. Rome and extra flexibility hours remain outside that rule. |
+| 2026-12-16 | claude-opus-5-5 (ai) | The notice of arts. 49 and 50 of the CCNL of 2014 and of art. 50 of the renewal of 17 December 2025. | corrected | The notice was not encoded: the operai days change for acts from 1 February 2026, now a band window of the act date.<br>Levels 3 and 4 hold impiegati d'ordine and operai (2025 art. 15: 'lavoratori con mansioni impiegatizie inquadrati al 3° e 4° livello'): their category is now left to the worker. |
 
 ## Salary table
 
@@ -330,6 +331,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     LEAVE (artt. 21, 23, 24, 34 of the 2014 text): 22 days of ferie on five days, 26 on six (Employment.full_time_week_days), in twelfths with the month over 15 days; 32 hours of ex festività (month of 15 days or more), usable until 30 September of the next year and then paid; 16 hours of permits (art. 21), paid when unused. At termination a day of ferie is the monthly pay over 22 (26 on six days), an hour of permits over 173. The 30 September deadline and payment are modelled by leave_rules.permit_deadline.carry_fixed. Still not modelled: the 8 further hours of a flexible week above 40 hours and the 4 compensatory days for Rome.
     
     APPRENTICE SENIORITY (Art. 58 point 7-bis of the renewal of 17 December 2025, p. 5): from 1 January 2026 the apprentices mature the increments at 6 euro each, not scaled by the apprenticeship percentage (seniority_increments.apprentice_amount); none before. The service of the apprentices already employed counts from 1 January 2026 (caller's Employment.seniority); the repricing at qualification follows the level from then.
+    
+    TERMINATION NOTICE: art. 49 (impiegati and 3S, months by service from the middle or the end of the month) and art. 50 (operai, 6/8/10 days for acts to 31 January 2026, 12/16/20 from 1 February 2026). Levels 3 and 4 hold impiegati and operai: Employment.category selects the ladder. An operaio classified at levels 1, 2 or 3S takes the impiegati notice.
     
     INPS RATES: the employer and worker INPS rates of the sector (artigianato) are totals no 2026 INPS or association table confirms: the only component split found is the INPS guide of 2012 and the 2026 totals come from a software house page that does not prove its year. The contributions of every run rest on them. The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json).
     
