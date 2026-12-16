@@ -57,6 +57,14 @@ PERIOD_DEFAULTS: Mapping[str, FieldDefault] = {
         "Federcasse): the notice indemnity has a missing_fact dismissal_ground "
         "blocker",
     ),
+    "EmploymentPeriod.training_hours": requires_fact(
+        "termination_notice",
+        "employment.employment_period.training_hours",
+        _REPORTED,
+        "a resignation under a CCNL that lengthens its notice after the "
+        "training the employer gave (CED, Chimica PMI): the notice has a "
+        "missing_fact training_hours blocker",
+    ),
     "EmploymentPeriod.naspi_case": requires_fact(
         "naspi_dismissal",
         "employment.employment_period.naspi_case",

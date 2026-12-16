@@ -31,9 +31,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | termination_notice |
+| **Limits of this contract** | — |
 
-1 documented simplification(s) and 1 missing feature(s): see [Known simplifications](#known-simplifications).
+1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-04-16 |
-| **Last review** | 2026-12-10 |
+| **Last review** | 2026-12-16 |
 | **Latest salary tranche** | 2027-07-01 |
 
 ## Review history
@@ -66,6 +66,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-04 | claude-opus-5-5 (ai) | Minimi and EDR of every level from July 2025 against the signed text (CNEL 239758), art. 34, pp. 95 and 97, text layer and page images. | corrected | The file kept the January 2025 minimo and the March 2025 EDR after July 2025: each minimo was 7.63 to 13.80 too high and each EDR as much too low, the total unchanged.<br>Minimi and EDR now follow the columns of art. 34 (01.07.2025, 01.12.2025, 01.01.2026, 01.07.2026, 01.07.2027). |
 | 2026-12-04 | claude-opus-5-5 (ai) | Overtime coefficients of art. 28 c. 2 (CNEL 239758, p. 89, text layer). | corrected | Was {'OT_DIURNO': 0.1, 'OT_DIURNO_EXTRA': 0.25, 'OT_NOTTURNO': 0.5, 'OT_FESTIVO': 0.5}; now weekday 10% (37h40'-39h) and 25% (from 39h), night 65%, holiday 60%, Sunday 55%, night holiday 85%.<br>Sunday night overtime (75%) declared as a limitation.<br>Sunday night overtime 75% on the night_sunday work kind (the limitation of #2046 removed). |
 | 2026-12-10 | claude-opus-5-5 (ai) | The weekly hour thresholds of the overtime bands (total hours already worked in the week, OvertimeEvent.weekly_hours_before) against the signed text. | corrected | Art. 28 c. 2 (p. 89): 'Diurno feriale (dalla 37h 40’ alla 39h settimanali) 1,10 Diurno feriale (dalla 39h settimanali) 1,25'. OT_DIURNO_EXTRA had threshold 8 where the engine reads total weekly hours: now 39. |
+| 2026-12-16 | claude-opus-5-5 (ai) | The notice of art. 50 of the consolidated CCNL 2025-2027. | corrected | Art. 50 (pp. 108-109): the notice was not encoded; a dismissal adds the days missing to the 15th or the month's end. |
 
 ## Salary table
 
@@ -308,6 +309,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     C.R.E.A. GROUPS 2-5: amounts assumed constant throughout 2025-2027 CCNL. No published text or renewal announcement indicates a change to these amounts. Values from kitech Jul 2026. In the energia-petrolio sector, the C.R.E.A. is a fixed contractual element rarely changed mid-contract; constancy is consistent with historical pattern.
     
     CREA CONSTANCY: CREA amounts assumed constant throughout 2025-2027 (no source indicates time variation). Values from kitech Jul 2026. CREA is a fixed contractual element (Compenso per Risultato Aziendale Aggiuntivo) set at contract-level; constancy is standard for this type of element.
+    
+    TERMINATION NOTICE: art. 50 by table group and service, halved on resignation; a dismissal adds the days from the start of the notice to the 15th or the month's end, paid a thirtieth of the month each. The notice may not overlap the ferie (art. 50), which the engine does not move.
     
 
 ## Raw data

@@ -53,6 +53,9 @@ _DECLARED_GAPS: dict[tuple[str, SalaryGapKind, date], int] = {
     ("scuole-materne-fism", _NOT_APPLICABLE, date(2025, 9, 1)): 16,
     # The ratified 2023 seniority premium is not in force before October (9 levels).
     ("rsa-aiop", _NOT_APPLICABLE, date(2023, 10, 1)): 9,
+    # Art. 53 CCNL 10.12.2026: the position allowance at 10 and 20 years in
+    # the level from 11 December 2026 (9 levels, 2 steps).
+    ("rsa-aiop", _NOT_APPLICABLE, date(2026, 12, 11)): 18,
     # Art. 159 c. 6 CCNL 18.1.2024: the AFAM position pay from 1 May 2024.
     ("afam-aran", _NOT_APPLICABLE, date(2024, 5, 1)): 1,
     (

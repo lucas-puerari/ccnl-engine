@@ -127,8 +127,8 @@
         "text": "COMPORTO PROLUNGATO (art. 48, CCNL 2021 PDF pp. 172-173, https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf, sha256 53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d; thresholds restated by the ipotesi 6 agosto 2026, PDF pp. 17-18): 'Il lavoratore ha diritto ad un periodo di conservazione del posto, definito comporto prolungato, nei seguenti casi: - evento morboso continuativo con assenza ininterrotta o interrotta da un'unica ripresa del lavoro per un periodo non superiore a 61 giorni di calendario; - quando si siano verificate almeno due malattie comportanti, ciascuna, una assenza continuativa pari o superiore a 91 giorni di calendario; - quando alla scadenza del periodo di comporto breve sia in corso una malattia con prognosi pari o superiore a 91 giorni di calendario.' 274/411/548 days by seniority, over the absences of the three years before the last episode (sickness_rules.cumulation.prolonged). The prognosis of the running illness is read as the days of its episode; the reduced pay (80%) runs to the end of the comporto reached."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: art. 68 expressly suspends notice when work is missed, a suspension the data model cannot say; the cited 2016 agreement predates the later renewals referenced in JSON.",
+        "kind": "info",
+        "text": "TERMINATION NOTICE: art. 68 by level group and service, the indemnity in the monthly pays the article states; the days without work suspend the notice: the documented sickness, work injuries, ferie and the unpaid absences of the run (AbsenceEvent; those of earlier runs are not kept), not other leave. Art. 68 also owes the indemnity to a worker dismissed while suspended (CIG), which the engine does not distinguish.",
         "capability": "termination_notice"
       }
     ]
@@ -325,6 +325,27 @@
         "independence": "same_process",
         "checked": [
           "work_rules.sickness_rules"
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-confimi-notice",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The notice of art. 68 of the CCNL of 7 June 2021, unchanged by the renewals to 2026.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+            "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+          }
+        ],
+        "findings": [
+          "Art. 68 (pp. 214-215): the notice was not encoded; every day without work suspends it, now the sickness, injury, ferie and unpaid absences the engine knows."
         ]
       }
     ]
@@ -2328,7 +2349,7 @@
     "effective_until": null,
     "source": "https://www.fim-cisl.it/2025/10/29/metalmeccanica-piccola-industria-firmato-il-rinnovo-del-ccnl-confimi/",
     "verification_status": "unverified",
-    "source_hash": "26809add50a58aa16494c49b2648bc1b9cbf5c9b8034da9c4bd58043e20fdece",
+    "source_hash": "d5aefbdbb8ed21e97d5d6c49312c499e7a1727219205383d3d00b717987bd2a5",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -3491,6 +3512,170 @@
           "verified_at": "2026-11-28T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-28-ai-metalmeccanico-confimi-pmi-travel"
+        }
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "7",
+            "8",
+            "8Q",
+            "9",
+            "9Q"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 2,
+          "indemnity_months": "2"
+        },
+        {
+          "levels": [
+            "7",
+            "8",
+            "8Q",
+            "9",
+            "9Q"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 3,
+          "indemnity_months": "3"
+        },
+        {
+          "levels": [
+            "7",
+            "8",
+            "8Q",
+            "9",
+            "9Q"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 4,
+          "indemnity_months": "4"
+        },
+        {
+          "levels": [
+            "4",
+            "5",
+            "6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 15,
+          "indemnity_months": "1.5"
+        },
+        {
+          "levels": [
+            "4",
+            "5",
+            "6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 2,
+          "indemnity_months": "2"
+        },
+        {
+          "levels": [
+            "4",
+            "5",
+            "6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "days": 15,
+          "indemnity_months": "2.5"
+        },
+        {
+          "levels": [
+            "2",
+            "3"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 10,
+          "indemnity_months": "0.33"
+        },
+        {
+          "levels": [
+            "2",
+            "3"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "days": 20,
+          "indemnity_months": "0.67"
+        },
+        {
+          "levels": [
+            "2",
+            "3"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 30,
+          "indemnity_months": "1"
+        }
+      ],
+      "suspended_by": [
+        "sickness",
+        "injury",
+        "ferie",
+        "unpaid"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "confimi-meccanica-ccnl-2021-art-68",
+            "title": "CCNL piccola e media industria manifatturiera metalmeccanica e installazione impianti, 7 giugno 2021",
+            "kind": "associazione",
+            "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+            "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d",
+            "published_on": "2021-06-07"
+          },
+          "page": "214-215",
+          "section": "Art. 68 - Preavviso di licenziamento e di dimissioni",
+          "quote": "Nell’ambito dei periodi temporali massimi, di seguito previsti, da intendersi di calendario, le giornate di mancata prestazione determinano la sospensione del periodo di preavviso."
+        },
+        "transformation": "Art. 68 (pp. 214-215), the same table for dismissal and resignation, by service up to five years, up to ten and beyond: levels 7 to 9 (8Q and 9Q with their level) 2, 3, 4 months; levels 4 to 6 1 1/2, 2, 2 1/2 months; levels 2 and 3 10, 20, 30 calendar days. The indemnity is the monthly pays the article states for each (0.33, 0.67 and 1 for levels 2 and 3). The notice runs from the day after the act. The days without work suspend it: the documented sickness, the work injuries, the ferie and the unpaid absences the engine knows (those of earlier runs are not kept). The renewals of 28 October 2025 and 6 August 2026 leave art. 68 unchanged.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-16T20:10:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T20:10:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-confimi-notice"
         }
       }
     }

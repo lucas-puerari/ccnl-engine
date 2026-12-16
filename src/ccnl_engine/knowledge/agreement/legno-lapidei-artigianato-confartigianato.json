@@ -171,8 +171,8 @@
         "text": "TRAVEL DAILY PAY (arts. 48 B d and 48 bis): the 20% is of the \"retribuzione giornaliera\", which the CCNL does not define; the engine takes the monthly pay over 26. The retribuzione giornaliera is the monthly pay over 26 (maintainer decision of 2026-12-05)."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: the sector-specific art. 99 for lapidei operai states 10 *working* days, which cannot be encoded as calendar days. Cited 2014 text predates the 2022 and 2024 sources in JSON; their continuity was not established.",
+        "kind": "info",
+        "text": "TERMINATION NOTICE: wood operai art. 91 (2024), wood impiegati art. 86 (2014), stone art. 99 (2024). Levels B, CS, C, D, E, F and stone 3 to 6 hold operai and impiegati: Employment.category selects the ladder. Art. 91 lists AS and A among the ex operai; AS takes its 2 months whatever the category, A (impiegato by the classification) art. 86.",
         "capability": "termination_notice"
       }
     ]
@@ -568,6 +568,31 @@
         "independence": "separate_model",
         "checked": [
           "coverage.notes.inps_sector_rates_unsourced"
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-legno-lapidei-notice",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The notice of arts. 91 and 99 of the renewal of 5 March 2024 and art. 86 of the CCNL of 2014.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
+            "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/cannata/LAPIDEI/2014_CcnlLegnoLapideiArtigiani.pdf",
+            "sha256": "d5b66672860a63bf6e51adacccf6030ea09ddabaa88fc036f08bbb3bfcbbd6ef"
+          }
+        ],
+        "findings": [
+          "The notice was not encoded; the levels that hold operai and impiegati now take the ladder of the worker's category."
         ]
       }
     ]
@@ -4009,7 +4034,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "925c00d198de0520cbbb7bc60da979a487d8b8fc680994788fad0d7fe82b233b",
+    "source_hash": "78949ed006c9547e65a61d10fb59c29500eab4009a87564e359e573fd5c873eb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4984,6 +5009,329 @@
           "verified_at": "2026-12-04T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-04-ai-legno-lapidei-travel"
+        }
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "AS"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2
+        },
+        {
+          "levels": [
+            "B",
+            "CS"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2
+        },
+        {
+          "levels": [
+            "C",
+            "D",
+            "E"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 1
+        },
+        {
+          "levels": [
+            "F"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 15
+        },
+        {
+          "levels": [
+            "A"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 15,
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "B"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 15,
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "A"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 2,
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "B"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 2,
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "A"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "days": 15,
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "B"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "days": 15,
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "CS",
+            "C",
+            "D",
+            "E"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "CS",
+            "C",
+            "D",
+            "E"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15,
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "CS",
+            "C",
+            "D",
+            "E"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "1",
+            "2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "3",
+            "4"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "3"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2
+        },
+        {
+          "levels": [
+            "4"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2
+        },
+        {
+          "levels": [
+            "5",
+            "6"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 1,
+          "starts": "first_or_sixteenth"
+        },
+        {
+          "levels": [
+            "5"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 1
+        },
+        {
+          "levels": [
+            "6"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 1
+        },
+        {
+          "levels": [
+            "7"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 15,
+          "working_days": true
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "legno-lapidei-artigiani-rinnovo-2024",
+            "title": "Rinnovo CCNL Area Legno-Lapidei artigianato, 5 marzo 2024",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
+            "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+          },
+          "page": "5-6",
+          "section": "Art. 91 (legno, operai) e art. 99 (lapidei) - Preavviso",
+          "quote": "Il licenziamento dell'operaio non in prova e non ai sensi dell'articolo 90 (licenziamento per mancanze) e le dimissioni del lavoratore non in prova potranno aver luogo in qualunque giorno della settimana con un preavviso di:"
+        },
+        "transformation": "Renewal of 5 March 2024, art. 91 (wood, operai, p. 5): AS, B and CS 2 months, C, D and E 1 month, F 15 days, on any day; art. 99 (stone, p. 6): levels 1 to 4 2 months, 5 and 6 1 month, 7 15 working days, the impiegati from the middle or the end of the month. CCNL of 2014, art. 86 (wood, impiegati, p. 69), unchanged: A and B 1 1/2, 2, 2 1/2 months up to 5 years, up to 10 and beyond; CS, C, D and E 1, 1 1/2, 2; from the middle or the end of the month. The same terms for either cause. AS takes the 2 months art. 91 names whatever the category; A is impiegato (classification pp. 20-21), stone 1 and 2 impiegati, stone 7 operai; the other levels hold both, so their bands name the category.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-16T22:10:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T22:10:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-legno-lapidei-notice"
         }
       }
     }

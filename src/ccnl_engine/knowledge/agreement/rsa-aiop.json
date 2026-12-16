@@ -70,7 +70,7 @@
       },
       {
         "kind": "info",
-        "text": "Accordo ponte (Oct 2023) table in force until 31 December 2026: the CCNL of 10 December 2026 (effects from 11 December, art. 4) gives no 2026 table; its art. 54 sets the minimo totale from 1 January 2027 and 1 January 2028. Not modelled from the 2026 CCNL yet: level D4 (assistente infermiere, classification of p. 33, no minimum in art. 54); the indennità di posizione of art. 53 (40 EUR after 5 years in the same company and level, 20 more after 10 and after 20, levels A-E3), which replaces the single 40 EUR of 2012; the collective superminimo of art. 54 (individual, for holders of the 2012 one); the net-pay cap of the sickness top-up and the further comporto of a disabled worker (art. 43); pronta disponibilità and reperibilità; meal, lodging and split-shift amounts. Modelled from 11 December 2026: the sickness top-up at 90% then 100% (art. 43), weekday overtime at 20% (art. 57), the holiday allowance of 17.82 or 8.91 EUR per turn (art. 60, HolidayWorkEvent.service over_half_shift or half_shift, asked when not stated). (review of 2026-12-16)"
+        "text": "Accordo ponte (Oct 2023) table in force until 31 December 2026: the CCNL of 10 December 2026 (effects from 11 December, art. 4) gives no 2026 table; its art. 54 sets the minimo totale from 1 January 2027 and 1 January 2028. Not modelled from the 2026 CCNL yet: level D4 (assistente infermiere, classification of p. 33, no minimum in art. 54); the collective superminimo of art. 54 (individual, for holders of the 2012 one); the further comporto of a disabled worker (art. 43); the residential reperibilità of art. 60 (79.47 EUR a month, or 6.16 a day when occasional); meal, lodging and split-shift amounts. Modelled from 11 December 2026: the sickness top-up at 90% of the gross pay then 100% of the net pay (art. 43), weekday overtime at 20% (art. 57), the holiday allowance of 17.82 or 8.91 EUR per turn (art. 60, HolidayWorkEvent.service over_half_shift or half_shift, asked when not stated), the indennità di posizione of art. 53 (40 EUR after 5 years in the same company and level, already in art. 48 of 2012, 20 more after 10 and after 20, levels A-E3; Employment.level_started_on) and the pronta disponibilità of art. 58 (17.00 EUR per 12 hours, a shorter turn pro rata plus 10%). (review of 2026-12-16)"
       },
       {
         "kind": "simplification",
@@ -102,6 +102,10 @@
         "kind": "info",
         "capability": "termination_notice",
         "text": "TERMINATION NOTICE (art. 66 of the CCNL of 10 December 2026, same lengths as art. 60 of 2012): 15 days of actual work for levels A, B and C, 30 calendar days for the others, dismissal and resignation alike; from the next 16th or 1st for an act received from 11 December 2026, the day after before; the indemnity is in the TFR base (art. 67). Level D4 (assistente infermiere) of art. 45 is not in the bundle: the signed text sets no pay for it."
+      },
+      {
+        "kind": "info",
+        "text": "SICKNESS AND INJURY (art. 39 of 2012, art. 43 of 2026): before 11 December 2026 sickness is topped up to 100% of the net pay up to the 180th day, counted per episode, not over the two years the clause names (repeated episodes are paid more); from 11 December 2026 90% of the gross pay to day 17 and 100% of the net pay from day 18 to day 180, the net cap of the clause. A work injury: full pay up to the INAIL indemnity, then 100% of the net pay up to the 180th day."
       }
     ]
   },
@@ -643,6 +647,263 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "IND_POSIZIONE_5",
+          "description": "Indennità di posizione art. 53, 5 years in the same company and level",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2012-04-01",
+                "valid_until": "2026-12-11",
+                "value": "40.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "https-acopnazionale-it-wp-content-uploads-2022-03-ccnl-rsa-aiop-2012-pdf",
+                      "title": "CCNL RSA AIOP 2012",
+                      "kind": "associazione",
+                      "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+                      "sha256": "a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919"
+                    },
+                    "page": "25",
+                    "section": "Articolo 48. Indennità di posizione",
+                    "quote": "Si conviene che tutti i dipendenti appartenenti ai livelli A, B, C, D1, D2, D3, E1, E2, E3 al compimento del 5° anno di anzianità nella medesima azienda ed al medesimo livello abbiano un assegno lordo ad personam pari a 40,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+                  },
+                  "transformation": "EUR 40.00 a month for 13 months, TFR-relevant, from the completion of 5 years in the same company and level (Employment.level_started_on), for levels A to E3; art. 53 of the CCNL of 10 December 2026 keeps it and adds the steps at 10 and 20 years.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T16:30:00Z",
+                    "effective_from": "2012-04-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T16:30:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+                  }
+                }
+              },
+              {
+                "valid_from": "2026-12-11",
+                "valid_until": null,
+                "value": "40.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                      "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                      "kind": "associazione",
+                      "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                      "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                      "published_on": "2026-12-10"
+                    },
+                    "page": "36",
+                    "section": "Articolo 53. Indennità di posizione",
+                    "quote": "Si conviene che tutti i dipendenti appartenenti ai livelli A, B, C, D1, D2, D3, E1, E2, E3 al compimento del 5° anno di anzianità nella medesima azienda ed al medesimo livello abbiano un assegno lordo ad personam pari a 40,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+                  },
+                  "transformation": "EUR 40.00 a month for 13 months, TFR-relevant, from the completion of 5 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T16:30:00Z",
+                    "effective_from": "2026-12-11",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T16:30:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+                  }
+                }
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "level_service": true,
+          "service_months_threshold": 60,
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                "kind": "associazione",
+                "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                "published_on": "2026-12-10"
+              },
+              "page": "36",
+              "section": "Articolo 53. Indennità di posizione",
+              "quote": "Si conviene che tutti i dipendenti appartenenti ai livelli A, B, C, D1, D2, D3, E1, E2, E3 al compimento del 5° anno di anzianità nella medesima azienda ed al medesimo livello abbiano un assegno lordo ad personam pari a 40,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+            },
+            "transformation": "EUR 40.00 a month for 13 months, TFR-relevant, from the completion of 5 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-16T16:30:00Z",
+              "effective_from": "2026-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-16T16:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+            }
+          }
+        },
+        {
+          "code": "IND_POSIZIONE_10",
+          "description": "Indennità di posizione art. 53, 10 years in the same company and level",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2012-04-01",
+                "valid_until": "2026-12-11",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2026-12-11",
+                "valid_until": null,
+                "value": "20.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                      "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                      "kind": "associazione",
+                      "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                      "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                      "published_on": "2026-12-10"
+                    },
+                    "page": "36",
+                    "section": "Articolo 53. Indennità di posizione",
+                    "quote": "Al compimento del 10° anno di anzianità nella medesima azienda ed al medesimo livello ai dipendenti verrà riconosciuto un ulteriore assegno lordo ad personam pari a 20,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+                  },
+                  "transformation": "EUR 20.00 a month for 13 months, TFR-relevant, from the completion of 10 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T16:30:00Z",
+                    "effective_from": "2026-12-11",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T16:30:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+                  }
+                }
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "level_service": true,
+          "service_months_threshold": 120,
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                "kind": "associazione",
+                "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                "published_on": "2026-12-10"
+              },
+              "page": "36",
+              "section": "Articolo 53. Indennità di posizione",
+              "quote": "Al compimento del 10° anno di anzianità nella medesima azienda ed al medesimo livello ai dipendenti verrà riconosciuto un ulteriore assegno lordo ad personam pari a 20,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+            },
+            "transformation": "EUR 20.00 a month for 13 months, TFR-relevant, from the completion of 10 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-16T16:30:00Z",
+              "effective_from": "2026-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-16T16:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+            }
+          }
+        },
+        {
+          "code": "IND_POSIZIONE_20",
+          "description": "Indennità di posizione art. 53, 20 years in the same company and level",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2012-04-01",
+                "valid_until": "2026-12-11",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2026-12-11",
+                "valid_until": null,
+                "value": "20.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                      "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                      "kind": "associazione",
+                      "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                      "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                      "published_on": "2026-12-10"
+                    },
+                    "page": "36",
+                    "section": "Articolo 53. Indennità di posizione",
+                    "quote": "Al compimento del 20° anno di anzianità nella medesima azienda ed al medesimo livello ai dipendenti verrà riconosciuto un ulteriore assegno lordo ad personam pari a 20,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+                  },
+                  "transformation": "EUR 20.00 a month for 13 months, TFR-relevant, from the completion of 20 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T16:30:00Z",
+                    "effective_from": "2026-12-11",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T16:30:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+                  }
+                }
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "level_service": true,
+          "service_months_threshold": 240,
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                "kind": "associazione",
+                "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                "published_on": "2026-12-10"
+              },
+              "page": "36",
+              "section": "Articolo 53. Indennità di posizione",
+              "quote": "Al compimento del 20° anno di anzianità nella medesima azienda ed al medesimo livello ai dipendenti verrà riconosciuto un ulteriore assegno lordo ad personam pari a 20,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+            },
+            "transformation": "EUR 20.00 a month for 13 months, TFR-relevant, from the completion of 20 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-16T16:30:00Z",
+              "effective_from": "2026-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-16T16:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+            }
+          }
         }
       ],
       "provenance": {
@@ -872,6 +1133,263 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "IND_POSIZIONE_5",
+          "description": "Indennità di posizione art. 53, 5 years in the same company and level",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2012-04-01",
+                "valid_until": "2026-12-11",
+                "value": "40.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "https-acopnazionale-it-wp-content-uploads-2022-03-ccnl-rsa-aiop-2012-pdf",
+                      "title": "CCNL RSA AIOP 2012",
+                      "kind": "associazione",
+                      "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+                      "sha256": "a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919"
+                    },
+                    "page": "25",
+                    "section": "Articolo 48. Indennità di posizione",
+                    "quote": "Si conviene che tutti i dipendenti appartenenti ai livelli A, B, C, D1, D2, D3, E1, E2, E3 al compimento del 5° anno di anzianità nella medesima azienda ed al medesimo livello abbiano un assegno lordo ad personam pari a 40,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+                  },
+                  "transformation": "EUR 40.00 a month for 13 months, TFR-relevant, from the completion of 5 years in the same company and level (Employment.level_started_on), for levels A to E3; art. 53 of the CCNL of 10 December 2026 keeps it and adds the steps at 10 and 20 years.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T16:30:00Z",
+                    "effective_from": "2012-04-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T16:30:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+                  }
+                }
+              },
+              {
+                "valid_from": "2026-12-11",
+                "valid_until": null,
+                "value": "40.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                      "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                      "kind": "associazione",
+                      "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                      "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                      "published_on": "2026-12-10"
+                    },
+                    "page": "36",
+                    "section": "Articolo 53. Indennità di posizione",
+                    "quote": "Si conviene che tutti i dipendenti appartenenti ai livelli A, B, C, D1, D2, D3, E1, E2, E3 al compimento del 5° anno di anzianità nella medesima azienda ed al medesimo livello abbiano un assegno lordo ad personam pari a 40,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+                  },
+                  "transformation": "EUR 40.00 a month for 13 months, TFR-relevant, from the completion of 5 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T16:30:00Z",
+                    "effective_from": "2026-12-11",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T16:30:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+                  }
+                }
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "level_service": true,
+          "service_months_threshold": 60,
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                "kind": "associazione",
+                "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                "published_on": "2026-12-10"
+              },
+              "page": "36",
+              "section": "Articolo 53. Indennità di posizione",
+              "quote": "Si conviene che tutti i dipendenti appartenenti ai livelli A, B, C, D1, D2, D3, E1, E2, E3 al compimento del 5° anno di anzianità nella medesima azienda ed al medesimo livello abbiano un assegno lordo ad personam pari a 40,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+            },
+            "transformation": "EUR 40.00 a month for 13 months, TFR-relevant, from the completion of 5 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-16T16:30:00Z",
+              "effective_from": "2026-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-16T16:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+            }
+          }
+        },
+        {
+          "code": "IND_POSIZIONE_10",
+          "description": "Indennità di posizione art. 53, 10 years in the same company and level",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2012-04-01",
+                "valid_until": "2026-12-11",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2026-12-11",
+                "valid_until": null,
+                "value": "20.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                      "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                      "kind": "associazione",
+                      "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                      "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                      "published_on": "2026-12-10"
+                    },
+                    "page": "36",
+                    "section": "Articolo 53. Indennità di posizione",
+                    "quote": "Al compimento del 10° anno di anzianità nella medesima azienda ed al medesimo livello ai dipendenti verrà riconosciuto un ulteriore assegno lordo ad personam pari a 20,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+                  },
+                  "transformation": "EUR 20.00 a month for 13 months, TFR-relevant, from the completion of 10 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T16:30:00Z",
+                    "effective_from": "2026-12-11",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T16:30:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+                  }
+                }
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "level_service": true,
+          "service_months_threshold": 120,
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                "kind": "associazione",
+                "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                "published_on": "2026-12-10"
+              },
+              "page": "36",
+              "section": "Articolo 53. Indennità di posizione",
+              "quote": "Al compimento del 10° anno di anzianità nella medesima azienda ed al medesimo livello ai dipendenti verrà riconosciuto un ulteriore assegno lordo ad personam pari a 20,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+            },
+            "transformation": "EUR 20.00 a month for 13 months, TFR-relevant, from the completion of 10 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-16T16:30:00Z",
+              "effective_from": "2026-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-16T16:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+            }
+          }
+        },
+        {
+          "code": "IND_POSIZIONE_20",
+          "description": "Indennità di posizione art. 53, 20 years in the same company and level",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2012-04-01",
+                "valid_until": "2026-12-11",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2026-12-11",
+                "valid_until": null,
+                "value": "20.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                      "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                      "kind": "associazione",
+                      "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                      "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                      "published_on": "2026-12-10"
+                    },
+                    "page": "36",
+                    "section": "Articolo 53. Indennità di posizione",
+                    "quote": "Al compimento del 20° anno di anzianità nella medesima azienda ed al medesimo livello ai dipendenti verrà riconosciuto un ulteriore assegno lordo ad personam pari a 20,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+                  },
+                  "transformation": "EUR 20.00 a month for 13 months, TFR-relevant, from the completion of 20 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T16:30:00Z",
+                    "effective_from": "2026-12-11",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T16:30:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+                  }
+                }
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "level_service": true,
+          "service_months_threshold": 240,
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                "kind": "associazione",
+                "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                "published_on": "2026-12-10"
+              },
+              "page": "36",
+              "section": "Articolo 53. Indennità di posizione",
+              "quote": "Al compimento del 20° anno di anzianità nella medesima azienda ed al medesimo livello ai dipendenti verrà riconosciuto un ulteriore assegno lordo ad personam pari a 20,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+            },
+            "transformation": "EUR 20.00 a month for 13 months, TFR-relevant, from the completion of 20 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-16T16:30:00Z",
+              "effective_from": "2026-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-16T16:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+            }
+          }
         }
       ],
       "provenance": {
@@ -1101,6 +1619,263 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "IND_POSIZIONE_5",
+          "description": "Indennità di posizione art. 53, 5 years in the same company and level",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2012-04-01",
+                "valid_until": "2026-12-11",
+                "value": "40.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "https-acopnazionale-it-wp-content-uploads-2022-03-ccnl-rsa-aiop-2012-pdf",
+                      "title": "CCNL RSA AIOP 2012",
+                      "kind": "associazione",
+                      "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+                      "sha256": "a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919"
+                    },
+                    "page": "25",
+                    "section": "Articolo 48. Indennità di posizione",
+                    "quote": "Si conviene che tutti i dipendenti appartenenti ai livelli A, B, C, D1, D2, D3, E1, E2, E3 al compimento del 5° anno di anzianità nella medesima azienda ed al medesimo livello abbiano un assegno lordo ad personam pari a 40,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+                  },
+                  "transformation": "EUR 40.00 a month for 13 months, TFR-relevant, from the completion of 5 years in the same company and level (Employment.level_started_on), for levels A to E3; art. 53 of the CCNL of 10 December 2026 keeps it and adds the steps at 10 and 20 years.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T16:30:00Z",
+                    "effective_from": "2012-04-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T16:30:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+                  }
+                }
+              },
+              {
+                "valid_from": "2026-12-11",
+                "valid_until": null,
+                "value": "40.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                      "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                      "kind": "associazione",
+                      "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                      "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                      "published_on": "2026-12-10"
+                    },
+                    "page": "36",
+                    "section": "Articolo 53. Indennità di posizione",
+                    "quote": "Si conviene che tutti i dipendenti appartenenti ai livelli A, B, C, D1, D2, D3, E1, E2, E3 al compimento del 5° anno di anzianità nella medesima azienda ed al medesimo livello abbiano un assegno lordo ad personam pari a 40,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+                  },
+                  "transformation": "EUR 40.00 a month for 13 months, TFR-relevant, from the completion of 5 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T16:30:00Z",
+                    "effective_from": "2026-12-11",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T16:30:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+                  }
+                }
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "level_service": true,
+          "service_months_threshold": 60,
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                "kind": "associazione",
+                "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                "published_on": "2026-12-10"
+              },
+              "page": "36",
+              "section": "Articolo 53. Indennità di posizione",
+              "quote": "Si conviene che tutti i dipendenti appartenenti ai livelli A, B, C, D1, D2, D3, E1, E2, E3 al compimento del 5° anno di anzianità nella medesima azienda ed al medesimo livello abbiano un assegno lordo ad personam pari a 40,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+            },
+            "transformation": "EUR 40.00 a month for 13 months, TFR-relevant, from the completion of 5 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-16T16:30:00Z",
+              "effective_from": "2026-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-16T16:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+            }
+          }
+        },
+        {
+          "code": "IND_POSIZIONE_10",
+          "description": "Indennità di posizione art. 53, 10 years in the same company and level",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2012-04-01",
+                "valid_until": "2026-12-11",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2026-12-11",
+                "valid_until": null,
+                "value": "20.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                      "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                      "kind": "associazione",
+                      "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                      "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                      "published_on": "2026-12-10"
+                    },
+                    "page": "36",
+                    "section": "Articolo 53. Indennità di posizione",
+                    "quote": "Al compimento del 10° anno di anzianità nella medesima azienda ed al medesimo livello ai dipendenti verrà riconosciuto un ulteriore assegno lordo ad personam pari a 20,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+                  },
+                  "transformation": "EUR 20.00 a month for 13 months, TFR-relevant, from the completion of 10 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T16:30:00Z",
+                    "effective_from": "2026-12-11",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T16:30:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+                  }
+                }
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "level_service": true,
+          "service_months_threshold": 120,
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                "kind": "associazione",
+                "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                "published_on": "2026-12-10"
+              },
+              "page": "36",
+              "section": "Articolo 53. Indennità di posizione",
+              "quote": "Al compimento del 10° anno di anzianità nella medesima azienda ed al medesimo livello ai dipendenti verrà riconosciuto un ulteriore assegno lordo ad personam pari a 20,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+            },
+            "transformation": "EUR 20.00 a month for 13 months, TFR-relevant, from the completion of 10 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-16T16:30:00Z",
+              "effective_from": "2026-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-16T16:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+            }
+          }
+        },
+        {
+          "code": "IND_POSIZIONE_20",
+          "description": "Indennità di posizione art. 53, 20 years in the same company and level",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2012-04-01",
+                "valid_until": "2026-12-11",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2026-12-11",
+                "valid_until": null,
+                "value": "20.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                      "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                      "kind": "associazione",
+                      "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                      "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                      "published_on": "2026-12-10"
+                    },
+                    "page": "36",
+                    "section": "Articolo 53. Indennità di posizione",
+                    "quote": "Al compimento del 20° anno di anzianità nella medesima azienda ed al medesimo livello ai dipendenti verrà riconosciuto un ulteriore assegno lordo ad personam pari a 20,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+                  },
+                  "transformation": "EUR 20.00 a month for 13 months, TFR-relevant, from the completion of 20 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T16:30:00Z",
+                    "effective_from": "2026-12-11",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T16:30:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+                  }
+                }
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "level_service": true,
+          "service_months_threshold": 240,
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                "kind": "associazione",
+                "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                "published_on": "2026-12-10"
+              },
+              "page": "36",
+              "section": "Articolo 53. Indennità di posizione",
+              "quote": "Al compimento del 20° anno di anzianità nella medesima azienda ed al medesimo livello ai dipendenti verrà riconosciuto un ulteriore assegno lordo ad personam pari a 20,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+            },
+            "transformation": "EUR 20.00 a month for 13 months, TFR-relevant, from the completion of 20 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-16T16:30:00Z",
+              "effective_from": "2026-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-16T16:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+            }
+          }
         }
       ],
       "provenance": {
@@ -1330,6 +2105,263 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "IND_POSIZIONE_5",
+          "description": "Indennità di posizione art. 53, 5 years in the same company and level",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2012-04-01",
+                "valid_until": "2026-12-11",
+                "value": "40.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "https-acopnazionale-it-wp-content-uploads-2022-03-ccnl-rsa-aiop-2012-pdf",
+                      "title": "CCNL RSA AIOP 2012",
+                      "kind": "associazione",
+                      "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+                      "sha256": "a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919"
+                    },
+                    "page": "25",
+                    "section": "Articolo 48. Indennità di posizione",
+                    "quote": "Si conviene che tutti i dipendenti appartenenti ai livelli A, B, C, D1, D2, D3, E1, E2, E3 al compimento del 5° anno di anzianità nella medesima azienda ed al medesimo livello abbiano un assegno lordo ad personam pari a 40,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+                  },
+                  "transformation": "EUR 40.00 a month for 13 months, TFR-relevant, from the completion of 5 years in the same company and level (Employment.level_started_on), for levels A to E3; art. 53 of the CCNL of 10 December 2026 keeps it and adds the steps at 10 and 20 years.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T16:30:00Z",
+                    "effective_from": "2012-04-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T16:30:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+                  }
+                }
+              },
+              {
+                "valid_from": "2026-12-11",
+                "valid_until": null,
+                "value": "40.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                      "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                      "kind": "associazione",
+                      "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                      "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                      "published_on": "2026-12-10"
+                    },
+                    "page": "36",
+                    "section": "Articolo 53. Indennità di posizione",
+                    "quote": "Si conviene che tutti i dipendenti appartenenti ai livelli A, B, C, D1, D2, D3, E1, E2, E3 al compimento del 5° anno di anzianità nella medesima azienda ed al medesimo livello abbiano un assegno lordo ad personam pari a 40,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+                  },
+                  "transformation": "EUR 40.00 a month for 13 months, TFR-relevant, from the completion of 5 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T16:30:00Z",
+                    "effective_from": "2026-12-11",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T16:30:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+                  }
+                }
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "level_service": true,
+          "service_months_threshold": 60,
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                "kind": "associazione",
+                "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                "published_on": "2026-12-10"
+              },
+              "page": "36",
+              "section": "Articolo 53. Indennità di posizione",
+              "quote": "Si conviene che tutti i dipendenti appartenenti ai livelli A, B, C, D1, D2, D3, E1, E2, E3 al compimento del 5° anno di anzianità nella medesima azienda ed al medesimo livello abbiano un assegno lordo ad personam pari a 40,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+            },
+            "transformation": "EUR 40.00 a month for 13 months, TFR-relevant, from the completion of 5 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-16T16:30:00Z",
+              "effective_from": "2026-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-16T16:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+            }
+          }
+        },
+        {
+          "code": "IND_POSIZIONE_10",
+          "description": "Indennità di posizione art. 53, 10 years in the same company and level",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2012-04-01",
+                "valid_until": "2026-12-11",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2026-12-11",
+                "valid_until": null,
+                "value": "20.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                      "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                      "kind": "associazione",
+                      "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                      "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                      "published_on": "2026-12-10"
+                    },
+                    "page": "36",
+                    "section": "Articolo 53. Indennità di posizione",
+                    "quote": "Al compimento del 10° anno di anzianità nella medesima azienda ed al medesimo livello ai dipendenti verrà riconosciuto un ulteriore assegno lordo ad personam pari a 20,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+                  },
+                  "transformation": "EUR 20.00 a month for 13 months, TFR-relevant, from the completion of 10 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T16:30:00Z",
+                    "effective_from": "2026-12-11",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T16:30:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+                  }
+                }
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "level_service": true,
+          "service_months_threshold": 120,
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                "kind": "associazione",
+                "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                "published_on": "2026-12-10"
+              },
+              "page": "36",
+              "section": "Articolo 53. Indennità di posizione",
+              "quote": "Al compimento del 10° anno di anzianità nella medesima azienda ed al medesimo livello ai dipendenti verrà riconosciuto un ulteriore assegno lordo ad personam pari a 20,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+            },
+            "transformation": "EUR 20.00 a month for 13 months, TFR-relevant, from the completion of 10 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-16T16:30:00Z",
+              "effective_from": "2026-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-16T16:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+            }
+          }
+        },
+        {
+          "code": "IND_POSIZIONE_20",
+          "description": "Indennità di posizione art. 53, 20 years in the same company and level",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2012-04-01",
+                "valid_until": "2026-12-11",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2026-12-11",
+                "valid_until": null,
+                "value": "20.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                      "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                      "kind": "associazione",
+                      "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                      "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                      "published_on": "2026-12-10"
+                    },
+                    "page": "36",
+                    "section": "Articolo 53. Indennità di posizione",
+                    "quote": "Al compimento del 20° anno di anzianità nella medesima azienda ed al medesimo livello ai dipendenti verrà riconosciuto un ulteriore assegno lordo ad personam pari a 20,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+                  },
+                  "transformation": "EUR 20.00 a month for 13 months, TFR-relevant, from the completion of 20 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T16:30:00Z",
+                    "effective_from": "2026-12-11",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T16:30:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+                  }
+                }
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "level_service": true,
+          "service_months_threshold": 240,
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                "kind": "associazione",
+                "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                "published_on": "2026-12-10"
+              },
+              "page": "36",
+              "section": "Articolo 53. Indennità di posizione",
+              "quote": "Al compimento del 20° anno di anzianità nella medesima azienda ed al medesimo livello ai dipendenti verrà riconosciuto un ulteriore assegno lordo ad personam pari a 20,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+            },
+            "transformation": "EUR 20.00 a month for 13 months, TFR-relevant, from the completion of 20 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-16T16:30:00Z",
+              "effective_from": "2026-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-16T16:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+            }
+          }
         }
       ],
       "provenance": {
@@ -1559,6 +2591,263 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "IND_POSIZIONE_5",
+          "description": "Indennità di posizione art. 53, 5 years in the same company and level",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2012-04-01",
+                "valid_until": "2026-12-11",
+                "value": "40.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "https-acopnazionale-it-wp-content-uploads-2022-03-ccnl-rsa-aiop-2012-pdf",
+                      "title": "CCNL RSA AIOP 2012",
+                      "kind": "associazione",
+                      "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+                      "sha256": "a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919"
+                    },
+                    "page": "25",
+                    "section": "Articolo 48. Indennità di posizione",
+                    "quote": "Si conviene che tutti i dipendenti appartenenti ai livelli A, B, C, D1, D2, D3, E1, E2, E3 al compimento del 5° anno di anzianità nella medesima azienda ed al medesimo livello abbiano un assegno lordo ad personam pari a 40,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+                  },
+                  "transformation": "EUR 40.00 a month for 13 months, TFR-relevant, from the completion of 5 years in the same company and level (Employment.level_started_on), for levels A to E3; art. 53 of the CCNL of 10 December 2026 keeps it and adds the steps at 10 and 20 years.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T16:30:00Z",
+                    "effective_from": "2012-04-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T16:30:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+                  }
+                }
+              },
+              {
+                "valid_from": "2026-12-11",
+                "valid_until": null,
+                "value": "40.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                      "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                      "kind": "associazione",
+                      "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                      "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                      "published_on": "2026-12-10"
+                    },
+                    "page": "36",
+                    "section": "Articolo 53. Indennità di posizione",
+                    "quote": "Si conviene che tutti i dipendenti appartenenti ai livelli A, B, C, D1, D2, D3, E1, E2, E3 al compimento del 5° anno di anzianità nella medesima azienda ed al medesimo livello abbiano un assegno lordo ad personam pari a 40,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+                  },
+                  "transformation": "EUR 40.00 a month for 13 months, TFR-relevant, from the completion of 5 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T16:30:00Z",
+                    "effective_from": "2026-12-11",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T16:30:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+                  }
+                }
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "level_service": true,
+          "service_months_threshold": 60,
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                "kind": "associazione",
+                "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                "published_on": "2026-12-10"
+              },
+              "page": "36",
+              "section": "Articolo 53. Indennità di posizione",
+              "quote": "Si conviene che tutti i dipendenti appartenenti ai livelli A, B, C, D1, D2, D3, E1, E2, E3 al compimento del 5° anno di anzianità nella medesima azienda ed al medesimo livello abbiano un assegno lordo ad personam pari a 40,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+            },
+            "transformation": "EUR 40.00 a month for 13 months, TFR-relevant, from the completion of 5 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-16T16:30:00Z",
+              "effective_from": "2026-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-16T16:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+            }
+          }
+        },
+        {
+          "code": "IND_POSIZIONE_10",
+          "description": "Indennità di posizione art. 53, 10 years in the same company and level",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2012-04-01",
+                "valid_until": "2026-12-11",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2026-12-11",
+                "valid_until": null,
+                "value": "20.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                      "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                      "kind": "associazione",
+                      "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                      "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                      "published_on": "2026-12-10"
+                    },
+                    "page": "36",
+                    "section": "Articolo 53. Indennità di posizione",
+                    "quote": "Al compimento del 10° anno di anzianità nella medesima azienda ed al medesimo livello ai dipendenti verrà riconosciuto un ulteriore assegno lordo ad personam pari a 20,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+                  },
+                  "transformation": "EUR 20.00 a month for 13 months, TFR-relevant, from the completion of 10 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T16:30:00Z",
+                    "effective_from": "2026-12-11",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T16:30:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+                  }
+                }
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "level_service": true,
+          "service_months_threshold": 120,
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                "kind": "associazione",
+                "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                "published_on": "2026-12-10"
+              },
+              "page": "36",
+              "section": "Articolo 53. Indennità di posizione",
+              "quote": "Al compimento del 10° anno di anzianità nella medesima azienda ed al medesimo livello ai dipendenti verrà riconosciuto un ulteriore assegno lordo ad personam pari a 20,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+            },
+            "transformation": "EUR 20.00 a month for 13 months, TFR-relevant, from the completion of 10 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-16T16:30:00Z",
+              "effective_from": "2026-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-16T16:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+            }
+          }
+        },
+        {
+          "code": "IND_POSIZIONE_20",
+          "description": "Indennità di posizione art. 53, 20 years in the same company and level",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2012-04-01",
+                "valid_until": "2026-12-11",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2026-12-11",
+                "valid_until": null,
+                "value": "20.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                      "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                      "kind": "associazione",
+                      "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                      "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                      "published_on": "2026-12-10"
+                    },
+                    "page": "36",
+                    "section": "Articolo 53. Indennità di posizione",
+                    "quote": "Al compimento del 20° anno di anzianità nella medesima azienda ed al medesimo livello ai dipendenti verrà riconosciuto un ulteriore assegno lordo ad personam pari a 20,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+                  },
+                  "transformation": "EUR 20.00 a month for 13 months, TFR-relevant, from the completion of 20 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T16:30:00Z",
+                    "effective_from": "2026-12-11",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T16:30:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+                  }
+                }
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "level_service": true,
+          "service_months_threshold": 240,
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                "kind": "associazione",
+                "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                "published_on": "2026-12-10"
+              },
+              "page": "36",
+              "section": "Articolo 53. Indennità di posizione",
+              "quote": "Al compimento del 20° anno di anzianità nella medesima azienda ed al medesimo livello ai dipendenti verrà riconosciuto un ulteriore assegno lordo ad personam pari a 20,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+            },
+            "transformation": "EUR 20.00 a month for 13 months, TFR-relevant, from the completion of 20 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-16T16:30:00Z",
+              "effective_from": "2026-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-16T16:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+            }
+          }
         }
       ],
       "provenance": {
@@ -1788,6 +3077,263 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "IND_POSIZIONE_5",
+          "description": "Indennità di posizione art. 53, 5 years in the same company and level",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2012-04-01",
+                "valid_until": "2026-12-11",
+                "value": "40.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "https-acopnazionale-it-wp-content-uploads-2022-03-ccnl-rsa-aiop-2012-pdf",
+                      "title": "CCNL RSA AIOP 2012",
+                      "kind": "associazione",
+                      "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+                      "sha256": "a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919"
+                    },
+                    "page": "25",
+                    "section": "Articolo 48. Indennità di posizione",
+                    "quote": "Si conviene che tutti i dipendenti appartenenti ai livelli A, B, C, D1, D2, D3, E1, E2, E3 al compimento del 5° anno di anzianità nella medesima azienda ed al medesimo livello abbiano un assegno lordo ad personam pari a 40,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+                  },
+                  "transformation": "EUR 40.00 a month for 13 months, TFR-relevant, from the completion of 5 years in the same company and level (Employment.level_started_on), for levels A to E3; art. 53 of the CCNL of 10 December 2026 keeps it and adds the steps at 10 and 20 years.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T16:30:00Z",
+                    "effective_from": "2012-04-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T16:30:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+                  }
+                }
+              },
+              {
+                "valid_from": "2026-12-11",
+                "valid_until": null,
+                "value": "40.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                      "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                      "kind": "associazione",
+                      "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                      "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                      "published_on": "2026-12-10"
+                    },
+                    "page": "36",
+                    "section": "Articolo 53. Indennità di posizione",
+                    "quote": "Si conviene che tutti i dipendenti appartenenti ai livelli A, B, C, D1, D2, D3, E1, E2, E3 al compimento del 5° anno di anzianità nella medesima azienda ed al medesimo livello abbiano un assegno lordo ad personam pari a 40,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+                  },
+                  "transformation": "EUR 40.00 a month for 13 months, TFR-relevant, from the completion of 5 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T16:30:00Z",
+                    "effective_from": "2026-12-11",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T16:30:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+                  }
+                }
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "level_service": true,
+          "service_months_threshold": 60,
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                "kind": "associazione",
+                "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                "published_on": "2026-12-10"
+              },
+              "page": "36",
+              "section": "Articolo 53. Indennità di posizione",
+              "quote": "Si conviene che tutti i dipendenti appartenenti ai livelli A, B, C, D1, D2, D3, E1, E2, E3 al compimento del 5° anno di anzianità nella medesima azienda ed al medesimo livello abbiano un assegno lordo ad personam pari a 40,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+            },
+            "transformation": "EUR 40.00 a month for 13 months, TFR-relevant, from the completion of 5 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-16T16:30:00Z",
+              "effective_from": "2026-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-16T16:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+            }
+          }
+        },
+        {
+          "code": "IND_POSIZIONE_10",
+          "description": "Indennità di posizione art. 53, 10 years in the same company and level",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2012-04-01",
+                "valid_until": "2026-12-11",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2026-12-11",
+                "valid_until": null,
+                "value": "20.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                      "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                      "kind": "associazione",
+                      "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                      "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                      "published_on": "2026-12-10"
+                    },
+                    "page": "36",
+                    "section": "Articolo 53. Indennità di posizione",
+                    "quote": "Al compimento del 10° anno di anzianità nella medesima azienda ed al medesimo livello ai dipendenti verrà riconosciuto un ulteriore assegno lordo ad personam pari a 20,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+                  },
+                  "transformation": "EUR 20.00 a month for 13 months, TFR-relevant, from the completion of 10 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T16:30:00Z",
+                    "effective_from": "2026-12-11",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T16:30:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+                  }
+                }
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "level_service": true,
+          "service_months_threshold": 120,
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                "kind": "associazione",
+                "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                "published_on": "2026-12-10"
+              },
+              "page": "36",
+              "section": "Articolo 53. Indennità di posizione",
+              "quote": "Al compimento del 10° anno di anzianità nella medesima azienda ed al medesimo livello ai dipendenti verrà riconosciuto un ulteriore assegno lordo ad personam pari a 20,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+            },
+            "transformation": "EUR 20.00 a month for 13 months, TFR-relevant, from the completion of 10 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-16T16:30:00Z",
+              "effective_from": "2026-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-16T16:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+            }
+          }
+        },
+        {
+          "code": "IND_POSIZIONE_20",
+          "description": "Indennità di posizione art. 53, 20 years in the same company and level",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2012-04-01",
+                "valid_until": "2026-12-11",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2026-12-11",
+                "valid_until": null,
+                "value": "20.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                      "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                      "kind": "associazione",
+                      "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                      "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                      "published_on": "2026-12-10"
+                    },
+                    "page": "36",
+                    "section": "Articolo 53. Indennità di posizione",
+                    "quote": "Al compimento del 20° anno di anzianità nella medesima azienda ed al medesimo livello ai dipendenti verrà riconosciuto un ulteriore assegno lordo ad personam pari a 20,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+                  },
+                  "transformation": "EUR 20.00 a month for 13 months, TFR-relevant, from the completion of 20 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T16:30:00Z",
+                    "effective_from": "2026-12-11",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T16:30:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+                  }
+                }
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "level_service": true,
+          "service_months_threshold": 240,
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                "kind": "associazione",
+                "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                "published_on": "2026-12-10"
+              },
+              "page": "36",
+              "section": "Articolo 53. Indennità di posizione",
+              "quote": "Al compimento del 20° anno di anzianità nella medesima azienda ed al medesimo livello ai dipendenti verrà riconosciuto un ulteriore assegno lordo ad personam pari a 20,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+            },
+            "transformation": "EUR 20.00 a month for 13 months, TFR-relevant, from the completion of 20 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-16T16:30:00Z",
+              "effective_from": "2026-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-16T16:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2017,6 +3563,263 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "IND_POSIZIONE_5",
+          "description": "Indennità di posizione art. 53, 5 years in the same company and level",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2012-04-01",
+                "valid_until": "2026-12-11",
+                "value": "40.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "https-acopnazionale-it-wp-content-uploads-2022-03-ccnl-rsa-aiop-2012-pdf",
+                      "title": "CCNL RSA AIOP 2012",
+                      "kind": "associazione",
+                      "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+                      "sha256": "a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919"
+                    },
+                    "page": "25",
+                    "section": "Articolo 48. Indennità di posizione",
+                    "quote": "Si conviene che tutti i dipendenti appartenenti ai livelli A, B, C, D1, D2, D3, E1, E2, E3 al compimento del 5° anno di anzianità nella medesima azienda ed al medesimo livello abbiano un assegno lordo ad personam pari a 40,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+                  },
+                  "transformation": "EUR 40.00 a month for 13 months, TFR-relevant, from the completion of 5 years in the same company and level (Employment.level_started_on), for levels A to E3; art. 53 of the CCNL of 10 December 2026 keeps it and adds the steps at 10 and 20 years.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T16:30:00Z",
+                    "effective_from": "2012-04-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T16:30:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+                  }
+                }
+              },
+              {
+                "valid_from": "2026-12-11",
+                "valid_until": null,
+                "value": "40.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                      "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                      "kind": "associazione",
+                      "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                      "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                      "published_on": "2026-12-10"
+                    },
+                    "page": "36",
+                    "section": "Articolo 53. Indennità di posizione",
+                    "quote": "Si conviene che tutti i dipendenti appartenenti ai livelli A, B, C, D1, D2, D3, E1, E2, E3 al compimento del 5° anno di anzianità nella medesima azienda ed al medesimo livello abbiano un assegno lordo ad personam pari a 40,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+                  },
+                  "transformation": "EUR 40.00 a month for 13 months, TFR-relevant, from the completion of 5 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T16:30:00Z",
+                    "effective_from": "2026-12-11",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T16:30:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+                  }
+                }
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "level_service": true,
+          "service_months_threshold": 60,
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                "kind": "associazione",
+                "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                "published_on": "2026-12-10"
+              },
+              "page": "36",
+              "section": "Articolo 53. Indennità di posizione",
+              "quote": "Si conviene che tutti i dipendenti appartenenti ai livelli A, B, C, D1, D2, D3, E1, E2, E3 al compimento del 5° anno di anzianità nella medesima azienda ed al medesimo livello abbiano un assegno lordo ad personam pari a 40,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+            },
+            "transformation": "EUR 40.00 a month for 13 months, TFR-relevant, from the completion of 5 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-16T16:30:00Z",
+              "effective_from": "2026-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-16T16:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+            }
+          }
+        },
+        {
+          "code": "IND_POSIZIONE_10",
+          "description": "Indennità di posizione art. 53, 10 years in the same company and level",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2012-04-01",
+                "valid_until": "2026-12-11",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2026-12-11",
+                "valid_until": null,
+                "value": "20.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                      "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                      "kind": "associazione",
+                      "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                      "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                      "published_on": "2026-12-10"
+                    },
+                    "page": "36",
+                    "section": "Articolo 53. Indennità di posizione",
+                    "quote": "Al compimento del 10° anno di anzianità nella medesima azienda ed al medesimo livello ai dipendenti verrà riconosciuto un ulteriore assegno lordo ad personam pari a 20,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+                  },
+                  "transformation": "EUR 20.00 a month for 13 months, TFR-relevant, from the completion of 10 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T16:30:00Z",
+                    "effective_from": "2026-12-11",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T16:30:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+                  }
+                }
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "level_service": true,
+          "service_months_threshold": 120,
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                "kind": "associazione",
+                "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                "published_on": "2026-12-10"
+              },
+              "page": "36",
+              "section": "Articolo 53. Indennità di posizione",
+              "quote": "Al compimento del 10° anno di anzianità nella medesima azienda ed al medesimo livello ai dipendenti verrà riconosciuto un ulteriore assegno lordo ad personam pari a 20,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+            },
+            "transformation": "EUR 20.00 a month for 13 months, TFR-relevant, from the completion of 10 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-16T16:30:00Z",
+              "effective_from": "2026-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-16T16:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+            }
+          }
+        },
+        {
+          "code": "IND_POSIZIONE_20",
+          "description": "Indennità di posizione art. 53, 20 years in the same company and level",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2012-04-01",
+                "valid_until": "2026-12-11",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2026-12-11",
+                "valid_until": null,
+                "value": "20.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                      "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                      "kind": "associazione",
+                      "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                      "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                      "published_on": "2026-12-10"
+                    },
+                    "page": "36",
+                    "section": "Articolo 53. Indennità di posizione",
+                    "quote": "Al compimento del 20° anno di anzianità nella medesima azienda ed al medesimo livello ai dipendenti verrà riconosciuto un ulteriore assegno lordo ad personam pari a 20,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+                  },
+                  "transformation": "EUR 20.00 a month for 13 months, TFR-relevant, from the completion of 20 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T16:30:00Z",
+                    "effective_from": "2026-12-11",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T16:30:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+                  }
+                }
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "level_service": true,
+          "service_months_threshold": 240,
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                "kind": "associazione",
+                "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                "published_on": "2026-12-10"
+              },
+              "page": "36",
+              "section": "Articolo 53. Indennità di posizione",
+              "quote": "Al compimento del 20° anno di anzianità nella medesima azienda ed al medesimo livello ai dipendenti verrà riconosciuto un ulteriore assegno lordo ad personam pari a 20,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+            },
+            "transformation": "EUR 20.00 a month for 13 months, TFR-relevant, from the completion of 20 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-16T16:30:00Z",
+              "effective_from": "2026-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-16T16:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2246,6 +4049,263 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "IND_POSIZIONE_5",
+          "description": "Indennità di posizione art. 53, 5 years in the same company and level",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2012-04-01",
+                "valid_until": "2026-12-11",
+                "value": "40.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "https-acopnazionale-it-wp-content-uploads-2022-03-ccnl-rsa-aiop-2012-pdf",
+                      "title": "CCNL RSA AIOP 2012",
+                      "kind": "associazione",
+                      "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+                      "sha256": "a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919"
+                    },
+                    "page": "25",
+                    "section": "Articolo 48. Indennità di posizione",
+                    "quote": "Si conviene che tutti i dipendenti appartenenti ai livelli A, B, C, D1, D2, D3, E1, E2, E3 al compimento del 5° anno di anzianità nella medesima azienda ed al medesimo livello abbiano un assegno lordo ad personam pari a 40,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+                  },
+                  "transformation": "EUR 40.00 a month for 13 months, TFR-relevant, from the completion of 5 years in the same company and level (Employment.level_started_on), for levels A to E3; art. 53 of the CCNL of 10 December 2026 keeps it and adds the steps at 10 and 20 years.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T16:30:00Z",
+                    "effective_from": "2012-04-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T16:30:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+                  }
+                }
+              },
+              {
+                "valid_from": "2026-12-11",
+                "valid_until": null,
+                "value": "40.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                      "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                      "kind": "associazione",
+                      "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                      "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                      "published_on": "2026-12-10"
+                    },
+                    "page": "36",
+                    "section": "Articolo 53. Indennità di posizione",
+                    "quote": "Si conviene che tutti i dipendenti appartenenti ai livelli A, B, C, D1, D2, D3, E1, E2, E3 al compimento del 5° anno di anzianità nella medesima azienda ed al medesimo livello abbiano un assegno lordo ad personam pari a 40,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+                  },
+                  "transformation": "EUR 40.00 a month for 13 months, TFR-relevant, from the completion of 5 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T16:30:00Z",
+                    "effective_from": "2026-12-11",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T16:30:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+                  }
+                }
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "level_service": true,
+          "service_months_threshold": 60,
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                "kind": "associazione",
+                "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                "published_on": "2026-12-10"
+              },
+              "page": "36",
+              "section": "Articolo 53. Indennità di posizione",
+              "quote": "Si conviene che tutti i dipendenti appartenenti ai livelli A, B, C, D1, D2, D3, E1, E2, E3 al compimento del 5° anno di anzianità nella medesima azienda ed al medesimo livello abbiano un assegno lordo ad personam pari a 40,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+            },
+            "transformation": "EUR 40.00 a month for 13 months, TFR-relevant, from the completion of 5 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-16T16:30:00Z",
+              "effective_from": "2026-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-16T16:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+            }
+          }
+        },
+        {
+          "code": "IND_POSIZIONE_10",
+          "description": "Indennità di posizione art. 53, 10 years in the same company and level",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2012-04-01",
+                "valid_until": "2026-12-11",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2026-12-11",
+                "valid_until": null,
+                "value": "20.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                      "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                      "kind": "associazione",
+                      "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                      "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                      "published_on": "2026-12-10"
+                    },
+                    "page": "36",
+                    "section": "Articolo 53. Indennità di posizione",
+                    "quote": "Al compimento del 10° anno di anzianità nella medesima azienda ed al medesimo livello ai dipendenti verrà riconosciuto un ulteriore assegno lordo ad personam pari a 20,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+                  },
+                  "transformation": "EUR 20.00 a month for 13 months, TFR-relevant, from the completion of 10 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T16:30:00Z",
+                    "effective_from": "2026-12-11",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T16:30:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+                  }
+                }
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "level_service": true,
+          "service_months_threshold": 120,
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                "kind": "associazione",
+                "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                "published_on": "2026-12-10"
+              },
+              "page": "36",
+              "section": "Articolo 53. Indennità di posizione",
+              "quote": "Al compimento del 10° anno di anzianità nella medesima azienda ed al medesimo livello ai dipendenti verrà riconosciuto un ulteriore assegno lordo ad personam pari a 20,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+            },
+            "transformation": "EUR 20.00 a month for 13 months, TFR-relevant, from the completion of 10 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-16T16:30:00Z",
+              "effective_from": "2026-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-16T16:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+            }
+          }
+        },
+        {
+          "code": "IND_POSIZIONE_20",
+          "description": "Indennità di posizione art. 53, 20 years in the same company and level",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2012-04-01",
+                "valid_until": "2026-12-11",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2026-12-11",
+                "valid_until": null,
+                "value": "20.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                      "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                      "kind": "associazione",
+                      "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                      "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                      "published_on": "2026-12-10"
+                    },
+                    "page": "36",
+                    "section": "Articolo 53. Indennità di posizione",
+                    "quote": "Al compimento del 20° anno di anzianità nella medesima azienda ed al medesimo livello ai dipendenti verrà riconosciuto un ulteriore assegno lordo ad personam pari a 20,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+                  },
+                  "transformation": "EUR 20.00 a month for 13 months, TFR-relevant, from the completion of 20 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T16:30:00Z",
+                    "effective_from": "2026-12-11",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T16:30:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+                  }
+                }
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "level_service": true,
+          "service_months_threshold": 240,
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                "kind": "associazione",
+                "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                "published_on": "2026-12-10"
+              },
+              "page": "36",
+              "section": "Articolo 53. Indennità di posizione",
+              "quote": "Al compimento del 20° anno di anzianità nella medesima azienda ed al medesimo livello ai dipendenti verrà riconosciuto un ulteriore assegno lordo ad personam pari a 20,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+            },
+            "transformation": "EUR 20.00 a month for 13 months, TFR-relevant, from the completion of 20 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-16T16:30:00Z",
+              "effective_from": "2026-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-16T16:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2475,6 +4535,263 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "IND_POSIZIONE_5",
+          "description": "Indennità di posizione art. 53, 5 years in the same company and level",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2012-04-01",
+                "valid_until": "2026-12-11",
+                "value": "40.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "https-acopnazionale-it-wp-content-uploads-2022-03-ccnl-rsa-aiop-2012-pdf",
+                      "title": "CCNL RSA AIOP 2012",
+                      "kind": "associazione",
+                      "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+                      "sha256": "a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919"
+                    },
+                    "page": "25",
+                    "section": "Articolo 48. Indennità di posizione",
+                    "quote": "Si conviene che tutti i dipendenti appartenenti ai livelli A, B, C, D1, D2, D3, E1, E2, E3 al compimento del 5° anno di anzianità nella medesima azienda ed al medesimo livello abbiano un assegno lordo ad personam pari a 40,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+                  },
+                  "transformation": "EUR 40.00 a month for 13 months, TFR-relevant, from the completion of 5 years in the same company and level (Employment.level_started_on), for levels A to E3; art. 53 of the CCNL of 10 December 2026 keeps it and adds the steps at 10 and 20 years.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T16:30:00Z",
+                    "effective_from": "2012-04-01",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T16:30:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+                  }
+                }
+              },
+              {
+                "valid_from": "2026-12-11",
+                "valid_until": null,
+                "value": "40.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                      "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                      "kind": "associazione",
+                      "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                      "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                      "published_on": "2026-12-10"
+                    },
+                    "page": "36",
+                    "section": "Articolo 53. Indennità di posizione",
+                    "quote": "Si conviene che tutti i dipendenti appartenenti ai livelli A, B, C, D1, D2, D3, E1, E2, E3 al compimento del 5° anno di anzianità nella medesima azienda ed al medesimo livello abbiano un assegno lordo ad personam pari a 40,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+                  },
+                  "transformation": "EUR 40.00 a month for 13 months, TFR-relevant, from the completion of 5 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T16:30:00Z",
+                    "effective_from": "2026-12-11",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T16:30:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+                  }
+                }
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "level_service": true,
+          "service_months_threshold": 60,
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                "kind": "associazione",
+                "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                "published_on": "2026-12-10"
+              },
+              "page": "36",
+              "section": "Articolo 53. Indennità di posizione",
+              "quote": "Si conviene che tutti i dipendenti appartenenti ai livelli A, B, C, D1, D2, D3, E1, E2, E3 al compimento del 5° anno di anzianità nella medesima azienda ed al medesimo livello abbiano un assegno lordo ad personam pari a 40,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+            },
+            "transformation": "EUR 40.00 a month for 13 months, TFR-relevant, from the completion of 5 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-16T16:30:00Z",
+              "effective_from": "2026-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-16T16:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+            }
+          }
+        },
+        {
+          "code": "IND_POSIZIONE_10",
+          "description": "Indennità di posizione art. 53, 10 years in the same company and level",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2012-04-01",
+                "valid_until": "2026-12-11",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2026-12-11",
+                "valid_until": null,
+                "value": "20.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                      "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                      "kind": "associazione",
+                      "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                      "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                      "published_on": "2026-12-10"
+                    },
+                    "page": "36",
+                    "section": "Articolo 53. Indennità di posizione",
+                    "quote": "Al compimento del 10° anno di anzianità nella medesima azienda ed al medesimo livello ai dipendenti verrà riconosciuto un ulteriore assegno lordo ad personam pari a 20,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+                  },
+                  "transformation": "EUR 20.00 a month for 13 months, TFR-relevant, from the completion of 10 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T16:30:00Z",
+                    "effective_from": "2026-12-11",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T16:30:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+                  }
+                }
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "level_service": true,
+          "service_months_threshold": 120,
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                "kind": "associazione",
+                "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                "published_on": "2026-12-10"
+              },
+              "page": "36",
+              "section": "Articolo 53. Indennità di posizione",
+              "quote": "Al compimento del 10° anno di anzianità nella medesima azienda ed al medesimo livello ai dipendenti verrà riconosciuto un ulteriore assegno lordo ad personam pari a 20,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+            },
+            "transformation": "EUR 20.00 a month for 13 months, TFR-relevant, from the completion of 10 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-16T16:30:00Z",
+              "effective_from": "2026-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-16T16:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+            }
+          }
+        },
+        {
+          "code": "IND_POSIZIONE_20",
+          "description": "Indennità di posizione art. 53, 20 years in the same company and level",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2012-04-01",
+                "valid_until": "2026-12-11",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2026-12-11",
+                "valid_until": null,
+                "value": "20.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                      "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                      "kind": "associazione",
+                      "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                      "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                      "published_on": "2026-12-10"
+                    },
+                    "page": "36",
+                    "section": "Articolo 53. Indennità di posizione",
+                    "quote": "Al compimento del 20° anno di anzianità nella medesima azienda ed al medesimo livello ai dipendenti verrà riconosciuto un ulteriore assegno lordo ad personam pari a 20,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+                  },
+                  "transformation": "EUR 20.00 a month for 13 months, TFR-relevant, from the completion of 20 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-5",
+                    "extraction_timestamp": "2026-12-16T16:30:00Z",
+                    "effective_from": "2026-12-11",
+                    "verified_by": "claude-opus-5-5",
+                    "verified_at": "2026-12-16T16:30:00Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+                  }
+                }
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "level_service": true,
+          "service_months_threshold": 240,
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                "kind": "associazione",
+                "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+                "published_on": "2026-12-10"
+              },
+              "page": "36",
+              "section": "Articolo 53. Indennità di posizione",
+              "quote": "Al compimento del 20° anno di anzianità nella medesima azienda ed al medesimo livello ai dipendenti verrà riconosciuto un ulteriore assegno lordo ad personam pari a 20,00 euro da erogarsi per 13 mensilità ed utile ai fini del trattamento di fine rapporto."
+            },
+            "transformation": "EUR 20.00 a month for 13 months, TFR-relevant, from the completion of 20 years in the same company and level (Employment.level_started_on), for levels A to E3; the three amounts add up (40, 60, 80). The clause takes effect on 11 December 2026 (art. 4 of the renewal).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-16T16:30:00Z",
+              "effective_from": "2026-12-11",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-16T16:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-16-ai-rsa-aiop-position-allowance"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2960,7 +5277,7 @@
     "effective_until": null,
     "source": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
     "verification_status": "unverified",
-    "source_hash": "3a3921a883e1bb0eca8c23ffbd6135045c5f058db4f74d99c3b3dd329ec06bfd",
+    "source_hash": "8fbb7edaf31a54c4acd8e3787003dfade2617ae258bcbd98a3ec4c4db5b42c41",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3495,25 +5812,33 @@
       }
     },
     "sickness_rules": {
-      "carenza_integration_rate": "0.5",
-      "full_pay_integration_rate": "0.75",
+      "carenza_integration_rate": "1",
+      "full_pay_integration_rate": "1",
       "max_duration_days": 180,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
             "document_id": "ccnl-rsa-aiop-2012",
-            "title": "CCNL RSA – AIOP 2012",
-            "kind": "tabella_retributiva",
-            "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf"
+            "title": "1° CCNL personale dipendente delle RSA associate AIOP, 22 marzo 2012",
+            "kind": "associazione",
+            "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+            "sha256": "a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919"
           },
-          "section": "Art. malattia"
+          "page": "20",
+          "section": "Art. 39 - Malattia, infortunio: trattamento economico",
+          "quote": "a) il 100% della retribuzione globale netta sino al 180° giorno di assenza per malattia nell'arco di due anni precedenti ad ogni inizio di malattia, computando altresì la malattia in corso."
         },
+        "transformation": "Until the CCNL of 2026 takes effect (11 December 2026) the employer tops the INPS indemnity up to 100% of the net pay up to the 180th day, from the first day (it advances the INPS indemnity from the first day); the treatment may not exceed the net pay of a worked day. The 180 days are counted per episode, not over the two years before each sickness: repeated episodes are paid more than the clause gives. The earlier record (50% and 75%, derived and unverified) did not match the signed text.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2012-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-16T18:30:00Z",
+          "effective_from": "2012-04-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T18:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-rsa-aiop-net-sickness"
         }
       },
       "comporto_windows": [
@@ -3534,7 +5859,8 @@
               {
                 "day_from": 4,
                 "day_until": 18,
-                "integration_rate": "0.9"
+                "integration_rate": "0.9",
+                "gross_basis": true
               },
               {
                 "day_from": 18,
@@ -3562,23 +5888,25 @@
                 },
                 "page": "30",
                 "section": "Art. 43 - Malattia ed infortunio, trattamento economico",
-                "quote": "1. il 90% della normale retribuzione per i giorni dal 1° al 3° (a carico del datore di lavoro) 2. il 90% della normale retribuzione per i giorni dal 4° al 17°; 3. il 100% della normale retribuzione per i giorni dal 18° in poi e fino al 180°;"
+                "quote": "3. il 100% della normale retribuzione per i giorni dal 18° in poi e fino al 180°; Detto trattamento non deve essere comunque superiore a quello che il lavoratore avrebbe percepito al netto se avesse lavorato."
               },
-              "transformation": "From the effects of the CCNL (art. 4, 11 December 2026) the employer tops the INPS indemnity up to 90% of the normal pay for days 1-17 (days 1-3 wholly its own) and to 100% for days 18-180; the comporto stays twelve months in a rolling four years. Not modelled: the cap at the net pay the worker would have had, the 45 or 60 further days of a disabled worker.",
+              "transformation": "From the effects of the CCNL (art. 4, 11 December 2026) the employer tops the INPS indemnity up to 90% of the normal pay for days 1-17 (days 1-3 wholly its own) and to 100% for days 18-180; the comporto stays twelve months in a rolling four years. The cap at the net pay of a worked day: the INPS indemnity bears no worker contributions, so a 100% gross top-up would pay more than the net; days 18-180 are therefore 100% of the net pay (net basis). On the 90% bands the cap never binds (the INPS share would have to exceed about 99% of the pay), so they stay of the gross pay. Not modelled: the 45 or 60 further days of a disabled worker.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-16T17:00:00Z",
+                "extraction_timestamp": "2026-12-16T18:30:00Z",
                 "effective_from": "2026-12-11",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-16T17:00:00Z",
+                "verified_at": "2026-12-16T18:30:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-12-16-ai-rsa-aiop-2026-rules"
+                "review_id": "2026-12-16-ai-rsa-aiop-net-sickness"
               }
-            }
+            },
+            "net_basis": true
           }
         }
-      ]
+      ],
+      "net_basis": true
     },
     "sunday_holidays": {
       "holidays": [
@@ -3745,6 +6073,179 @@
           "effective_from": "2012-03-22"
         },
         "note": "Not modelled: the dismissal notice counted in the service even when paid in lieu, and the right of the party receiving the act to end the employment at once without indemnity."
+      }
+    },
+    "standby_rules": {
+      "in_tfr_base": true,
+      "turn_rate": {
+        "periods": [
+          {
+            "valid_from": "2012-04-01",
+            "valid_until": "2013-10-22",
+            "value": "12.00",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "https-acopnazionale-it-wp-content-uploads-2022-03-ccnl-rsa-aiop-2012-pdf",
+                  "title": "CCNL RSA AIOP 2012",
+                  "kind": "associazione",
+                  "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+                  "sha256": "a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919"
+                },
+                "page": "26",
+                "section": "Articolo 53. Pronta disponibilità",
+                "quote": "Il servizio di pronta disponibilità di norma va limitato a periodi al di fuori del normale orario di lavoro programmato, ha durata di 12 ore e dà diritto ad un compenso di 12,00 euro lorde per ogni 12 ore."
+              },
+              "transformation": "EUR 12.00 for a turn of 12 hours; a shorter turn, of at least 4 hours, pro rata.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T16:45:00Z",
+                "effective_from": "2012-04-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T16:45:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-rsa-aiop-standby"
+              }
+            }
+          },
+          {
+            "valid_from": "2013-10-22",
+            "valid_until": "2026-12-11",
+            "value": "15.00",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "aiop-rsa-ccnl-2012-integrato",
+                  "title": "1° CCNL RSA AIOP con le integrazioni degli accordi successivi (AIOP)",
+                  "kind": "associazione",
+                  "url": "https://www.aiop.it/Portals/0/documenti/CCNL/ccnl_AiopRSA_v1_0.pdf",
+                  "sha256": "278e7c71b2b22f866dedd0aa4b89357df908966b3ce80d7c39fa58dc39744e4e"
+                },
+                "page": "63",
+                "section": "Articolo 53. Pronta disponibilità, nota 11",
+                "quote": "ha durata di 12 ore e dà diritto ad un compenso di 15,00 euro lorde per ogni 12 ore. [nota 11] Così determinato dall'Accordo del 22/10/2013."
+              },
+              "transformation": "EUR 15.00 for a turn of 12 hours from the agreement of 22 October 2013, as AIOP's own integrated text of the CCNL records it; a shorter turn pro rata.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T16:45:00Z",
+                "effective_from": "2013-10-22",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T16:45:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-rsa-aiop-standby"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-12-11",
+            "valid_until": null,
+            "value": "17.00",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+                  "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+                  "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9"
+                },
+                "page": "38",
+                "section": "Articolo 58. Pronta disponibilità",
+                "quote": "Il servizio di pronta disponibilità di norma va limitato a periodi al di fuori del normale orario di lavoro programmato, ha durata di 12 ore e dà diritto ad un compenso di 17,00 euro lorde per ogni 12 ore. Qualora il turno di pronta disponibilità sia articolato in orari di minore durata, la predetta indennità viene corrisposta proporzionalmente alla durata stessa maggiorata del 10%."
+              },
+              "transformation": "EUR 17.00 for a turn of 12 hours from 11 December 2026 (art. 4); a shorter turn, of at least 4 hours, pro rata plus 10%.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-16T16:45:00Z",
+                "effective_from": "2026-12-11",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-16T16:45:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-16-ai-rsa-aiop-standby"
+              }
+            }
+          }
+        ]
+      },
+      "turn_hours": "12",
+      "minimum_turn_hours": "4",
+      "short_turn_premium": "0.10",
+      "short_turn_premium_from": "2026-12-11",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+            "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+            "kind": "associazione",
+            "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+            "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9"
+          },
+          "page": "38",
+          "section": "Articolo 58. Pronta disponibilità",
+          "quote": "L'articolazione del turno di pronta disponibilità non può avere, comunque, durata inferiore alle 4 ore. In caso di chiamata, l'attività prestata viene computata come lavoro supplementare o straordinario."
+        },
+        "transformation": "Turns of 12 hours, at least 4; the hours of a call are overtime, posted apart. The CCNL does not exclude the pay from the TFR base, so art. 2120 c. 2 c.c. keeps it in.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-16T16:45:00Z",
+          "effective_from": "2012-04-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T16:45:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-rsa-aiop-standby"
+        }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_bands": [
+          {
+            "day_from": 4,
+            "rate": "1"
+          },
+          {
+            "day_from": 181,
+            "rate": "0"
+          }
+        ],
+        "net_basis": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+              "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+              "kind": "associazione",
+              "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+              "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+              "published_on": "2026-12-10"
+            },
+            "page": "30",
+            "section": "Art. 43 - Malattia ed infortunio, trattamento economico",
+            "quote": "Per quanto riguarda l'infortunio il datore di lavoro deve erogare il 100% della retribuzione globale netta sino al 180° giorno di assenza, per infortunio, integrando le eventuali indennità a carico dell'Inail."
+          },
+          "transformation": "A work injury: the employer pays the days INAIL does not (the injury day and the three days after it) in full, and tops the INAIL indemnity up to 100% of the net pay up to the 180th day, nothing after it. The same rule stands in the CCNL of 2012 (art. 39 b, p. 20: 'il 100% della retribuzione globale netta sino al 180° giorno di assenza per infortunio'), so it holds before and after 11 December 2026.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-16T18:30:00Z",
+            "effective_from": "2012-04-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-16T18:30:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-16-ai-rsa-aiop-net-sickness"
+          }
+        }
       }
     }
   },
@@ -4008,6 +6509,92 @@
           "Sickness top-up 90% for days 1-17 and 100% for days 18-180 from 11 December 2026 (art. 43, p. 30); the 2012 rules stay for the earlier months.",
           "Weekday daytime overtime at 20% (art. 57, p. 38), was 15%.",
           "Holiday allowance of 17.82 or 8.91 EUR per turn (art. 60, p. 39) replaces the 15% hourly supplement."
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-rsa-aiop-position-allowance",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 48 of the CCNL RSA AIOP 2012 and art. 53 of the CCNL of 10 December 2026: the position allowance by years in the same company and level.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+            "sha256": "a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919"
+          },
+          {
+            "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+            "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9"
+          }
+        ],
+        "findings": [
+          "Art. 48 of 2012 (p. 25): 40.00 euro at 5 years in the same company and level, for 13 months and TFR-relevant, levels A to E3; it was not encoded.",
+          "Art. 53 of 2026 (p. 36): the same 40.00 at 5 years, 20.00 more at 10 and at 20, from 11 December 2026; not for D4, F, G, H."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "levels[].fixed_allowances[IND_POSIZIONE_5]",
+          "levels[].fixed_allowances[IND_POSIZIONE_10]",
+          "levels[].fixed_allowances[IND_POSIZIONE_20]"
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-rsa-aiop-standby",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The pronta disponibilità of art. 53 of 2012, the agreement of 22 October 2013 as AIOP's integrated text records it, and art. 58 of the CCNL of 10 December 2026.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.standby_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+            "sha256": "a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919"
+          },
+          {
+            "url": "https://www.aiop.it/Portals/0/documenti/CCNL/ccnl_AiopRSA_v1_0.pdf",
+            "sha256": "278e7c71b2b22f866dedd0aa4b89357df908966b3ce80d7c39fa58dc39744e4e"
+          },
+          {
+            "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+            "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9"
+          }
+        ],
+        "findings": [
+          "The pronta disponibilità was not encoded: 12.00 euro per 12 hours from 2012 (p. 26), 15.00 from the agreement of 22 October 2013 (AIOP integrated text, p. 63, note 11), 17.00 from 11 December 2026 with a shorter turn paid pro rata plus 10% (p. 38).",
+          "The agreement of 22 October 2013 itself was not found; its amount rests on AIOP's integrated text."
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-rsa-aiop-net-sickness",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The sickness and injury treatment of art. 39 of the CCNL of 2012 and art. 43 of the CCNL of 10 December 2026.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.insured_absence.injury"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+            "sha256": "a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919"
+          },
+          {
+            "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+            "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9"
+          }
+        ],
+        "findings": [
+          "Art. 39 a of 2012: 100% of the net pay up to the 180th day, where the bundle had 50% and 75% from an unverified record.",
+          "Art. 43 of 2026: the net cap makes days 18-180 100% of the net pay; the 90% bands stay gross.",
+          "Arts. 39 b and 43: the injury top-up to 100% of the net pay up to the 180th day was not encoded."
         ]
       }
     ]

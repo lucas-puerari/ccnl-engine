@@ -902,6 +902,33 @@ def _bank_dismissal(ground: DismissalGround | None) -> PeriodInput:
     return replace(run, employment=employment, facts=PeriodFacts(events=events))
 
 
+def _ced_resignation(hours: Decimal | None) -> PeriodInput:
+    """Return the March run of a CED level 3 resigning on 31 March.
+
+    CED lengthens a resignation notice after training (art. 194).
+
+    Returns:
+        The March run with the notice not given.
+    """
+    period = EmploymentPeriod(
+        date(2025, 1, 1),
+        date(2026, 3, 31),
+        TerminationCause.RESIGNATION,
+        False,
+        training_hours=hours,
+    )
+    run = _march(PeriodState.zero())
+    employment = replace(
+        _EMPLOYMENT,
+        ccnl_id="ced-assoced",
+        level_code="3",
+        category=WorkerCategory.IMPIEGATO,
+        employment_period=period,
+    )
+    events = (NoticeIndemnityEvent(date(2026, 3, 31)),)
+    return replace(run, employment=employment, facts=PeriodFacts(events=events))
+
+
 def _loyalty_dismissal(disciplinary: bool | None) -> PeriodInput:
     """Return a vested clerical loyalty award in an October closing run.
 
@@ -1187,6 +1214,13 @@ def sickness_cases[C](
                 _bank_dismissal(DismissalGround.JUSTIFIED_REASON),
                 _bank_dismissal(None),
                 "dismissal_ground",
+            ),
+        ),
+        "EmploymentPeriod.training_hours": (
+            case(
+                _ced_resignation(Decimal(0)),
+                _ced_resignation(None),
+                "training_hours",
             ),
         ),
         "EmploymentPeriod.permanent_incapacity": (
