@@ -31,9 +31,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | termination_notice |
+| **Limits of this contract** | — |
 
-1 documented simplification(s) and 1 missing feature(s): see [Known simplifications](#known-simplifications).
+1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-09-09 |
-| **Last review** | 2026-12-06 |
+| **Last review** | 2026-12-16 |
 | **Latest salary tranche** | 2025-01-01 |
 
 ## Review history
@@ -70,6 +70,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | Whether the hours of the supplements are paid on top of the monthly pay, against the signed text. | corrected | 4 bands had no hours_paid_apart. |
 | 2026-12-06 | claude-opus-5-5 (ai) | Art. 39 (Fondapi contractual contribution) and art. 52 (parental top-up) of the testo definitivo of 9 September 2025, with art. 24 (hourly quota), the nota a verbale on the Sunday holidays and art. 51, and the Fondapi circolari of 31 January 2022 and 2026, for the limitations contractual_fund_partial and parental_top_up_scope. | corrected | Art. 39 sets a 'contributo mensile': no amount on the extra months, as modelled. No source rules a partial month or part time: closed by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading), the full monthly amount; limitation contractual_fund_partial removed.<br>Art. 52: the pay base ('retribuzione stessa', the INPS base of the 30%), the hourly leave (regulated, priced over 174), the absorption of company treatments and the caller's count of earlier topped-up days are settled by the text and recorded as a source note; the coverage note said the hourly leave took the half-day criterion, while parental_hourly.regulated already excludes it.<br>'Tre mesi' as 90 days of leave: kept, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading).<br>Open: no daily quota of an absence in the CCNL, so the handler posts nothing; parental_top_up_scope narrowed to it. |
 | 2026-12-06 | claude-opus-5-5 (ai) | Art. 17 (flexibility), art. 19 (overtime, festivo and night, Lapidei table), art. 24 (hourly quota), art. 36 (trasferte, Disciplina Lapidei), art. 51 (sickness), art. 39 (Fondapi cohort) and art. 52 of the testo definitivo of 9 September 2025. | corrected | The file held no overtime band: added the art. 19 Lapidei rates (30%, 40% sixth day, 50% festivo, 50% night, 50% night festivo by absorption) and the art. 17 flexibility premium (10%, 15% from 1 July 2026).<br>No trasferta was modelled: added art. 36, 20% of the daily pay a day for a mission over 24 hours, out of the TFR; daily pay over 25 by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading).<br>No daily quota of an absence in the CCNL: monthly over 26 by maintainer decision of 2026-12-06, following the decision of 2026-12-05 for Legno-lapidei artigianato (the daily pay is the monthly pay over 26); the parental leave handler now posts, limitation parental_top_up_scope removed.<br>Art. 39 cohort 'in forza alla data dell'1.1.2022': every worker paid, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading).<br>No sickness rule was modelled: added art. 51 (100% net for 180 days, 50% to the 360th, 180 + 180 over 18 months, restart after 5 months, comporto 426 days over 30 months, serious illnesses +50%); the further half-pay days of a serious illness past day 360 are stated by the caller (rare case). |
+| 2026-12-16 | claude-opus-5-5 (ai) | The notice of art. 69, Disciplina Lapidei, of the CCNL text signed on 9 September 2025. | corrected | Art. 69: the notice was not encoded; operai, intermedi and impiegati share the levels, so the bands name the category or the intermedio role. |
 
 ## Salary table
 
@@ -273,6 +274,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     SIGNATORIES: CONFAPI ANIEM + FILLEA-CGIL + FENEAL-UIL + FILCA-CISL. Testo definitivo signed 9 settembre 2025. Contract period 1.7.2022-30.6.2025.
     
     Art. 32 of the cached materials-construction PDF (pp. 112–114) awards cemento workers a non-recurring seniority payment: operai one listed monthly pay at 15 years, intermedi five-sixths at 15 and 23 years, and clerical staff/managers one month at 15 and 23 years. This agreement file covers lapidei only; these cemento terms must not be applied to its levels.
+    
+    TERMINATION NOTICE: art. 69, Disciplina Lapidei. Operai 7 calendar days; intermedi (Employment.roles intermedio, asked at levels 3 to 6) by level and service, from the middle or the end of the month, halved on resignation; impiegati and quadri by level and service, for either cause. The levels hold every category, so Employment.category is asked. Service before the intermedio qualification counts 50%: state the seniority start that weighting gives. The impiegato may ask to halve a resignation notice: the engine keeps the full term.
     
     OVERTIME AND TRASFERTA (https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf, sha256 8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f): art. 19 (PDF pp. 81-82) pays the lapidei 30% on the hours beyond 40 a week, 40% on the sixth day, 50% on a festivo (Sunday, compensatory rest day, holidays), 50% at night (22-6) and, the higher absorbing the lower, 50% at night on a festivo, on the hourly quota of art. 24 (174); art. 17 (p. 80) pays the hours of a flexible schedule beyond the normal week 10%, 15% from 1 July 2026. Art. 36 and its Disciplina Lapidei (pp. 116-117) pay a mission of more than 24 hours 20% of the daily pay a day, out of the pay to every effect; the daily pay is the monthly over 25 by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading). The daily quota of an absence is the monthly pay over 26, by maintainer decision of 2026-12-06, following the decision of 2026-12-05 for Legno-lapidei artigianato (the daily pay is the monthly pay over 26).
     
