@@ -25,7 +25,6 @@ from ccnl_engine.decision.models import (
 )
 from ccnl_engine.employment.inputs import Apprentice, Permanent
 from ccnl_engine.employment.period.inputs import (
-    CollectiveDismissal,
     TerminationCause,
 )
 from ccnl_engine.ledger.models import AccountKind
@@ -40,7 +39,6 @@ from ccnl_engine.termination.naspi.rules import (
     is_due,
     service_months,
 )
-from ccnl_engine.types import present
 
 if TYPE_CHECKING:
     from datetime import date
@@ -49,7 +47,6 @@ if TYPE_CHECKING:
     from ccnl_engine.ledger.models import LedgerEntry
     from ccnl_engine.pay_item.facade import PayItem
     from ccnl_engine.period.context.services import RunContext
-    from ccnl_engine.provenance.source.rule.models import RuleProvenance
     from ccnl_engine.run.models import PayrollRunId
 
 __all__ = [
@@ -57,7 +54,6 @@ __all__ = [
     "NASPI_DISMISSAL",
     "NaspiDismissal",
     "naspi_dismissal",
-    "naspi_rules",
 ]
 
 #: Capability of the contribution.
@@ -213,7 +209,8 @@ def naspi_dismissal(ctx: RunContext) -> NaspiDismissal:
 
     Returns:
         Nothing for a run that does not close the employment or whose
-        employment an earlier run closed; the item, entry and decision of
+        employment an earlier run closed; the nil decision of a domestic
+        employment, which never owes it; the item, entry and decision of
         the contribution, or the nil decision of an end that owes none;
         an ``incomplete`` issue when the last day, the cause or the just
         cause of a resignation is not stated, or the year has no NASpI
@@ -221,6 +218,13 @@ def naspi_dismissal(ctx: RunContext) -> NaspiDismissal:
     """
     if not ctx.closes_employment:
         return NaspiDismissal()
+    if ctx.contract.year_rules.domestic_contributions is not None:
+        # INPS circ. 25/2013 p. 3: the contribution "non sia applicabile al
+        # rapporto di lavoro domestico, attese le peculiarità di quest'ultimo".
+        domestic: _Inputs = {"employment": "domestic"}
+        return NaspiDismissal(
+            decisions=(_decision(ctx, "not_due", _ZERO, domestic, open_case=False),)
+        )
     found = _ending(ctx)
     if isinstance(found, NaspiDismissal):
         return found
@@ -265,31 +269,3 @@ def naspi_dismissal(ctx: RunContext) -> NaspiDismissal:
         inputs["multiplier"] = times
     amount = dismissal_contribution(rules, months, period.naspi_case)
     return _posted(ctx, amount, inputs, open_case=unstated)
-
-
-def naspi_rules(ctx: RunContext) -> tuple[tuple[str, RuleProvenance], ...]:
-    """Return the rules the contribution of the run was computed with.
-
-    Returns:
-        The rate (the 82% of a collective dismissal of an employer owing
-        the CIGS contribution) and the NASpI maximum of the year of the last
-        day, with the multiplier of a collective dismissal without union
-        agreement; empty when the year has none.
-    """
-    period = present(ctx.request.employment_period)  # decided on an end
-    ended_on = present(period.ended_on)
-    rules = load_naspi_dismissal_rules(ended_on.year)
-    if rules is None:
-        return ()
-    name = (
-        f"law/{rules.year}/naspi-dismissal"
-        if rules.ruleset is None
-        else rules.ruleset.id
-    )
-    case = period.naspi_case
-    used = [("rate", rules.rate), ("monthly_maximum", rules.monthly_maximum)]
-    if isinstance(case, CollectiveDismissal) and case.cigs_employer:
-        used[0] = ("collective_rate", rules.collective_rate)
-    if isinstance(case, CollectiveDismissal) and not case.union_agreement:
-        used.append(("no_agreement_multiplier", rules.no_agreement_multiplier))
-    return tuple((f"{name}:{key}", value.provenance) for key, value in used)

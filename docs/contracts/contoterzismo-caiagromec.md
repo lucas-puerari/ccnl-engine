@@ -31,9 +31,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | termination_notice |
+| **Limits of this contract** | — |
 
-0 documented simplification(s) and 1 missing feature(s): see [Known simplifications](#known-simplifications).
+0 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-06-18 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-12-16 |
 | **Latest salary tranche** | 2027-06-01 |
 
 ## Review history
@@ -64,6 +64,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:sunday], bands[3:night_holiday], none.shift_work.<br>Left out: travel: kind bands applied by hand.<br>Hours paid apart set: ordinary night and Sunday with compensatory rest pay the premium only (hours within the schedule); night holiday paid apart like the holiday ('seconda retribuzione'). The trasferta by distance (art. 25: 16, 28, 38, 44 euro by km) is not held by the travel model. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent). | corrected | Applied: work_rules.sunday_holidays. |
 | 2026-11-28 | claude-opus-5-5 (ai) | The sickness pay and comporto of operai and impiegati, and the trasferta by distance. | corrected | Art. 27 (scanned, PDF pp. 27-28): the bundle integrated nothing; operai 90% for the carenza and 100% to the 180th day with a comporto of 180 days in the calendar year; impiegati full salary 3/5/6 months and half 3/5/6 months by seniority, comporto 6/10/12 months, periods summed over 12 months.<br>Art. 25 (scanned, PDF p. 26): a daily allowance by the kilometres of the trip, 16 / 28 / 38 / 44 euro. |
+| 2026-12-16 | claude-opus-5-5 (ai) | The notice of art. 38 and the categories of levels 2 to 5 (art. 8) against the signed CCNL 2024-2027. | corrected | Art. 38 (p. 37): operai 2 months on dismissal and 1 on resignation; impiegati by level group and service, the same on resignation, from the day of receipt.<br>Corrected: levels 5, 4 and 3 named only operaio and level 2 only impiegato; art. 8 lists both categories in each, so those levels name no category. |
 
 ## Salary table
 
@@ -258,6 +259,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     layer_2 out_of_scope: no apprenticeship tracks modeled. The 2024 CCNL text (Art. 13 and Allegati E/F per CAI Agromec contract structure) references apprendistato professionalizzante but no percentage or under-classification table was found in any primary source (ilccnl.it, redigo.info, lavoro-economia.it). If apprenticeship provisions exist, they require the full CCNL PDF to model correctly.
     
     APPRENTICE INPS RATES (contribution/2026/agricoltura.json): employer 10% plus NASpI 1.61% (INPS circ. 108/2018 par. 3.2, applied to the agricultural contribution by circ. 116/2013 par. 1) plus CISOA 1.50% (circ. 1/2023; 'CIS operai agricoli 1,5000' of circ. 43/2026 allegato 1) = 13.11% (4.61% and 6.11% in the first two years up to nine employees); worker 5.84%.
+    
+    TERMINATION NOTICE: art. 38 for open-ended contracts, operai 2 months on dismissal and 1 on resignation, impiegati 1 to 4 months by level group and service. Levels 2 to 5 hold operai and impiegati: the worker's category (Employment.category) selects the ladder. The notice of fixed-term and seasonal contracts is not encoded.
     
 
 ## Raw data

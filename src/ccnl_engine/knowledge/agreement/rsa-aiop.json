@@ -70,7 +70,7 @@
       },
       {
         "kind": "info",
-        "text": "Accordo ponte (Oct 2023) table in force until 31 December 2026: the CCNL of 10 December 2026 (effects from 11 December, art. 4) gives no 2026 table; its art. 54 sets the minimo totale from 1 January 2027 and 1 January 2028. Not modelled from the 2026 CCNL yet: level D4 (assistente infermiere, classification of p. 33, no minimum in art. 54); the collective superminimo of art. 54 (individual, for holders of the 2012 one); the net-pay cap of the sickness top-up and the further comporto of a disabled worker (art. 43); meal, lodging and split-shift amounts. Modelled from 11 December 2026: the sickness top-up at 90% then 100% (art. 43), weekday overtime at 20% (art. 57), the holiday allowance of 17.82 or 8.91 EUR per turn (art. 60, HolidayWorkEvent.service over_half_shift or half_shift, asked when not stated), the indennità di posizione of art. 53 (40 EUR after 5 years in the same company and level, already in art. 48 of 2012, 20 more after 10 and after 20, levels A-E3; Employment.level_started_on), the pronta disponibilità of art. 58 (17.00 EUR per 12 hours, a shorter turn pro rata plus 10%) and the residential reperibilità of art. 60, already in art. 55 of 2012 (StandbyEvent residential_month at 79.47 EUR, residential_day at 6.16 for up to 10 occasional days a month; beyond 10 days report the month). (review of 2026-12-16)"
+        "text": "Accordo ponte (Oct 2023) table in force until 31 December 2026: the CCNL of 10 December 2026 (effects from 11 December, art. 4) gives no 2026 table; its art. 54 sets the minimo totale from 1 January 2027 and 1 January 2028. Not modelled from the 2026 CCNL yet: level D4 (assistente infermiere, classification of p. 33, no minimum in art. 54); the collective superminimo of art. 54 (individual, for holders of the 2012 one); the further comporto of a disabled worker (art. 43); meal, lodging and split-shift amounts. Modelled from 11 December 2026: the sickness top-up at 90% of the gross pay then 100% of the net pay (art. 43), weekday overtime at 20% (art. 57), the holiday allowance of 17.82 or 8.91 EUR per turn (art. 60, HolidayWorkEvent.service over_half_shift or half_shift, asked when not stated), the indennità di posizione of art. 53 (40 EUR after 5 years in the same company and level, already in art. 48 of 2012, 20 more after 10 and after 20, levels A-E3; Employment.level_started_on), the pronta disponibilità of art. 58 (17.00 EUR per 12 hours, a shorter turn pro rata plus 10%) and the residential reperibilità of art. 60, already in art. 55 of 2012 (StandbyEvent residential_month at 79.47 EUR, residential_day at 6.16 for up to 10 occasional days a month; beyond 10 days report the month). (review of 2026-12-16)"
       },
       {
         "kind": "simplification",
@@ -102,6 +102,10 @@
         "kind": "info",
         "capability": "termination_notice",
         "text": "TERMINATION NOTICE (art. 66 of the CCNL of 10 December 2026, same lengths as art. 60 of 2012): 15 days of actual work for levels A, B and C, 30 calendar days for the others, dismissal and resignation alike; from the next 16th or 1st for an act received from 11 December 2026, the day after before; the indemnity is in the TFR base (art. 67). Level D4 (assistente infermiere) of art. 45 is not in the bundle: the signed text sets no pay for it."
+      },
+      {
+        "kind": "info",
+        "text": "SICKNESS AND INJURY (art. 39 of 2012, art. 43 of 2026): before 11 December 2026 sickness is topped up to 100% of the net pay up to the 180th day, counted per episode, not over the two years the clause names (repeated episodes are paid more); from 11 December 2026 90% of the gross pay to day 17 and 100% of the net pay from day 18 to day 180, the net cap of the clause. A work injury: full pay up to the INAIL indemnity, then 100% of the net pay up to the 180th day."
       }
     ]
   },
@@ -5273,7 +5277,7 @@
     "effective_until": null,
     "source": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
     "verification_status": "unverified",
-    "source_hash": "d96f797f31b764bdaf52075e2527699585376bab2a96564f51bb6d017c3f26ce",
+    "source_hash": "5e6821a50031846850b9a255869ea284c3a45928e29d47dc6b1adead4c5e8306",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5808,25 +5812,33 @@
       }
     },
     "sickness_rules": {
-      "carenza_integration_rate": "0.5",
-      "full_pay_integration_rate": "0.75",
+      "carenza_integration_rate": "1",
+      "full_pay_integration_rate": "1",
       "max_duration_days": 180,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
             "document_id": "ccnl-rsa-aiop-2012",
-            "title": "CCNL RSA – AIOP 2012",
-            "kind": "tabella_retributiva",
-            "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf"
+            "title": "1° CCNL personale dipendente delle RSA associate AIOP, 22 marzo 2012",
+            "kind": "associazione",
+            "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+            "sha256": "a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919"
           },
-          "section": "Art. malattia"
+          "page": "20",
+          "section": "Art. 39 - Malattia, infortunio: trattamento economico",
+          "quote": "a) il 100% della retribuzione globale netta sino al 180° giorno di assenza per malattia nell'arco di due anni precedenti ad ogni inizio di malattia, computando altresì la malattia in corso."
         },
+        "transformation": "Until the CCNL of 2026 takes effect (11 December 2026) the employer tops the INPS indemnity up to 100% of the net pay up to the 180th day, from the first day (it advances the INPS indemnity from the first day); the treatment may not exceed the net pay of a worked day. The 180 days are counted per episode, not over the two years before each sickness: repeated episodes are paid more than the clause gives. The earlier record (50% and 75%, derived and unverified) did not match the signed text.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2012-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-16T18:30:00Z",
+          "effective_from": "2012-04-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T18:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-rsa-aiop-net-sickness"
         }
       },
       "comporto_windows": [
@@ -5847,7 +5859,8 @@
               {
                 "day_from": 4,
                 "day_until": 18,
-                "integration_rate": "0.9"
+                "integration_rate": "0.9",
+                "gross_basis": true
               },
               {
                 "day_from": 18,
@@ -5875,23 +5888,25 @@
                 },
                 "page": "30",
                 "section": "Art. 43 - Malattia ed infortunio, trattamento economico",
-                "quote": "1. il 90% della normale retribuzione per i giorni dal 1° al 3° (a carico del datore di lavoro) 2. il 90% della normale retribuzione per i giorni dal 4° al 17°; 3. il 100% della normale retribuzione per i giorni dal 18° in poi e fino al 180°;"
+                "quote": "3. il 100% della normale retribuzione per i giorni dal 18° in poi e fino al 180°; Detto trattamento non deve essere comunque superiore a quello che il lavoratore avrebbe percepito al netto se avesse lavorato."
               },
-              "transformation": "From the effects of the CCNL (art. 4, 11 December 2026) the employer tops the INPS indemnity up to 90% of the normal pay for days 1-17 (days 1-3 wholly its own) and to 100% for days 18-180; the comporto stays twelve months in a rolling four years. Not modelled: the cap at the net pay the worker would have had, the 45 or 60 further days of a disabled worker.",
+              "transformation": "From the effects of the CCNL (art. 4, 11 December 2026) the employer tops the INPS indemnity up to 90% of the normal pay for days 1-17 (days 1-3 wholly its own) and to 100% for days 18-180; the comporto stays twelve months in a rolling four years. The cap at the net pay of a worked day: the INPS indemnity bears no worker contributions, so a 100% gross top-up would pay more than the net; days 18-180 are therefore 100% of the net pay (net basis). On the 90% bands the cap never binds (the INPS share would have to exceed about 99% of the pay), so they stay of the gross pay. Not modelled: the 45 or 60 further days of a disabled worker.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-16T17:00:00Z",
+                "extraction_timestamp": "2026-12-16T18:30:00Z",
                 "effective_from": "2026-12-11",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-16T17:00:00Z",
+                "verified_at": "2026-12-16T18:30:00Z",
                 "verification_status": "verified",
-                "review_id": "2026-12-16-ai-rsa-aiop-2026-rules"
+                "review_id": "2026-12-16-ai-rsa-aiop-net-sickness"
               }
-            }
+            },
+            "net_basis": true
           }
         }
-      ]
+      ],
+      "net_basis": true
     },
     "sunday_holidays": {
       "holidays": [
@@ -6345,6 +6360,49 @@
           "review_id": "2026-12-16-ai-aiop-residential-on-call"
         }
       }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_bands": [
+          {
+            "day_from": 4,
+            "rate": "1"
+          },
+          {
+            "day_from": 181,
+            "rate": "0"
+          }
+        ],
+        "net_basis": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+              "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+              "kind": "associazione",
+              "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+              "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+              "published_on": "2026-12-10"
+            },
+            "page": "30",
+            "section": "Art. 43 - Malattia ed infortunio, trattamento economico",
+            "quote": "Per quanto riguarda l'infortunio il datore di lavoro deve erogare il 100% della retribuzione globale netta sino al 180° giorno di assenza, per infortunio, integrando le eventuali indennità a carico dell'Inail."
+          },
+          "transformation": "A work injury: the employer pays the days INAIL does not (the injury day and the three days after it) in full, and tops the INAIL indemnity up to 100% of the net pay up to the 180th day, nothing after it. The same rule stands in the CCNL of 2012 (art. 39 b, p. 20: 'il 100% della retribuzione globale netta sino al 180° giorno di assenza per infortunio'), so it holds before and after 11 December 2026.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-16T18:30:00Z",
+            "effective_from": "2012-04-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-16T18:30:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-16-ai-rsa-aiop-net-sickness"
+          }
+        }
+      }
     }
   },
   "verification": {
@@ -6691,6 +6749,34 @@
         ],
         "findings": [
           "Art. 55 of 2012 (p. 27) and art. 60 of 2026 (p. 39): the residential standby was not encoded; 79.47 a month, 6.16 a day up to 10 days a month."
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-rsa-aiop-net-sickness",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The sickness and injury treatment of art. 39 of the CCNL of 2012 and art. 43 of the CCNL of 10 December 2026.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.insured_absence.injury"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
+            "sha256": "a857ab65ee5a6101fb8ae50099804c1229815a1c676b798896a2ea7ed0260919"
+          },
+          {
+            "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+            "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9"
+          }
+        ],
+        "findings": [
+          "Art. 39 a of 2012: 100% of the net pay up to the 180th day, where the bundle had 50% and 75% from an unverified record.",
+          "Art. 43 of 2026: the net cap makes days 18-180 100% of the net pay; the 90% bands stay gross.",
+          "Arts. 39 b and 43: the injury top-up to 100% of the net pay up to the 180th day was not encoded."
         ]
       }
     ]

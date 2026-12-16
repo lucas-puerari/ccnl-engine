@@ -12,7 +12,7 @@ import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.termination.notice.models import NoticeStart
+from ccnl_engine.termination.notice.types import NoticeStart
 
 _RULES = load_ccnl("aziende-termali-federterme").work_rules
 _NOTICE = None if _RULES is None else _RULES.notice
