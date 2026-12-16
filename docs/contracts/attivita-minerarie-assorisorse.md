@@ -31,9 +31,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | termination_notice |
+| **Limits of this contract** | — |
 
-3 documented simplification(s) and 1 missing feature(s): see [Known simplifications](#known-simplifications).
+3 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2022-07-13 |
-| **Last review** | 2026-12-11 |
+| **Last review** | 2026-12-16 |
 | **Latest salary tranche** | 2025-01-01 |
 
 ## Review history
@@ -66,6 +66,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: accrual_fraction_silent. | corrected | A fraction of a month of more than 15 days counts as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule). |
 | 2026-12-06 | claude-opus-5-5 (ai) | The daily quota of 1/25 and the partial month of the operai (art. 9 c. 3-5, art. 10), impiegati (art. 6) and intermedi (art. 8) on the CNEL 605 text. | corrected | The engine had no 25-day rule: a partly employed month, the sick days and an unpaid absence were refused. The text counts daily quotas of presences and absences (art. 9 c. 5) at a 25th (art. 10 c. 2, art. 6 c. 2): now derived on the Mondays to Saturdays, capped at the monthly pay.<br>Operai: past half the month the absent days are deducted (half_month_categories operaio); impiegati and intermedi (art. 8 refers to art. 6 of the impiegati) are paid the days present.<br>The unpaid-absence deduction at a 25th per stated day is supported by art. 9 c. 5 and art. 10 c. 2: a fix, not a side effect. |
 | 2026-12-11 | claude-opus-5-5 (ai) | Art. 40 sickness, CCNL Attività minerarie 2004 coordinated text (CNEL 605); renewals 2008-2025 checked for changes. | confirmed | Full net pay then half, 8/10/12 months over 36 by service; pay restarts after 5 months without sickness, at day 21 of a hospital stay, 12 months after full pay ended. |
+| 2026-12-16 | claude-opus-5-5 (ai) | The termination notice of parte operai art. 20, parte intermedi art. 6 and parte impiegati art. 14, from a proposal by gpt-6-sol on the CNEL text and the renewals to 2025. | confirmed | The quotes and the two tables match the decoded CNEL text (sha256 of the original recorded); the level mapping follows parte comune art. 12. |
 
 ## Salary table
 
@@ -275,6 +276,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     COVERAGE: ~3,000 workers, ~70 enterprises (miniere, cave, saline, metallurgia estrattiva non-ferrosa). INPS code B282 active.
     
     Underground daytime overtime is 30% (art. 24 c. 9 f), not modelled apart: the worker underground states the hours as overtime and the 3 points are paid outside. Rotating shifts on a 7 day cycle take the role turni_7_su_7 (Employment.roles).
+    
+    TERMINATION NOTICE (coordinated text of 2004, unchanged to the renewal of 11 July 2025): operai six working days; intermedi 4B and 6B (levels 4 and 6, role intermedio) 1-2 months and half a month to 1 and a half; quadri and impiegati 1-4 months by level group and service up to 5, 10, over 10 years; resignation at half (half days rounded down); intermedi and impiegati from the next 16th or 1st.
     
     Fraction of a month of the extra-month ratei: art. 11 c. 4 of the operai gives 'tanti 12simi della gratifica natalizia quanto sono i mesi di servizio prestato' without saying when a fraction of a month counts, and the accordo interconfederale of 27 October 1946 (art. 17) is silent too; the apprentices have a clause (n. 10, more than 15 days) the engine does not tell apart. For the operai and an undeclared category the engine default (at least 15 days) applies with a missing source, so a run with a partial month is not payable. A fraction of a month of more than 15 days counts as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule).
     

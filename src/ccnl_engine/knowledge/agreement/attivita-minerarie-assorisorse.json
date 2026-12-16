@@ -106,9 +106,9 @@
         "text": "DAILY QUOTA (CNEL 605, operai art. 9 c. 5 and art. 10 c. 2, impiegati art. 6 c. 2, intermedi art. 8): a day is the monthly pay over 25, counted on the Mondays to Saturdays as the twenty-sixth is, never more than one monthly pay. The engine used to refuse a partly employed month, the sick days and an unpaid absence under this quota; they are now derived from the text: a hire or termination mid-month is paid in daily quotas, the operai deducting the absent days once the days present reach half the month; an unpaid absence of whole days is deducted at a 25th a day ('detrazione ... delle quote giornaliere corrispondenti alle assenze'), a fix of the earlier refusal; the sick days take the same quota."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: the notice is sourced from a locally converted 2004 text; the later renewal is scanned and its continued applicability could not be verified. The dated text is not an established 2026 notice source.",
-        "capability": "termination_notice"
+        "kind": "info",
+        "capability": "termination_notice",
+        "text": "TERMINATION NOTICE (coordinated text of 2004, unchanged to the renewal of 11 July 2025): operai six working days; intermedi 4B and 6B (levels 4 and 6, role intermedio) 1-2 months and half a month to 1 and a half; quadri and impiegati 1-4 months by level group and service up to 5, 10, over 10 years; resignation at half (half days rounded down); intermedi and impiegati from the next 16th or 1st."
       }
     ]
   },
@@ -332,6 +332,27 @@
         ],
         "findings": [
           "Full net pay then half, 8/10/12 months over 36 by service; pay restarts after 5 months without sickness, at day 21 of a hospital stay, 12 months after full pay ended."
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-minerarie-notice",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The termination notice of parte operai art. 20, parte intermedi art. 6 and parte impiegati art. 14, from a proposal by gpt-6-sol on the CNEL text and the renewals to 2025.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/605",
+            "sha256": "b532ac1e5e655c2024a1f27e717280e0670356c19d9274fdd143ea62b77afe25"
+          }
+        ],
+        "findings": [
+          "The quotes and the two tables match the decoded CNEL text (sha256 of the original recorded); the level mapping follows parte comune art. 12."
         ]
       }
     ]
@@ -1943,7 +1964,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/220713_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202022-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "f9a5ae7d4b7af62b768f4f7b0ad705fcb2e391327cd1c6f961d56764469f33f6",
+    "source_hash": "27271289488506df5c400ee39c2ccf09fe9bb97858bc509c8067a859a34f884f",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -2713,6 +2734,596 @@
           "verification_status": "verified",
           "review_id": "2026-12-11-ai-minerarie-sickness"
         }
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 0,
+          "days": 6,
+          "categories": [
+            "operaio"
+          ],
+          "working_days": true,
+          "starts": "day_after"
+        },
+        {
+          "levels": [
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 0,
+          "days": 6,
+          "categories": [
+            "operaio"
+          ],
+          "working_days": true,
+          "starts": "day_after"
+        },
+        {
+          "levels": [
+            "4"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 0,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "4"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 0,
+          "days": 15,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "4"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "4"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 0,
+          "days": 22,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "4"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2,
+          "days": 0,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "4"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1,
+          "days": 0,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "6"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 0,
+          "days": 15,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "6"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 0,
+          "days": 7,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "6"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 0,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "6"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 0,
+          "days": 15,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "6"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 1,
+          "days": 15,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "6"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 0,
+          "days": 22,
+          "roles": [
+            "intermedio"
+          ]
+        },
+        {
+          "levels": [
+            "1S"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 2,
+          "days": 0,
+          "categories": [
+            "quadro"
+          ]
+        },
+        {
+          "levels": [
+            "1S"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 0,
+          "categories": [
+            "quadro"
+          ]
+        },
+        {
+          "levels": [
+            "1S"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 3,
+          "days": 0,
+          "categories": [
+            "quadro"
+          ]
+        },
+        {
+          "levels": [
+            "1S"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15,
+          "categories": [
+            "quadro"
+          ]
+        },
+        {
+          "levels": [
+            "1S"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 4,
+          "days": 0,
+          "categories": [
+            "quadro"
+          ]
+        },
+        {
+          "levels": [
+            "1S"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 2,
+          "days": 0,
+          "categories": [
+            "quadro"
+          ]
+        },
+        {
+          "levels": [
+            "1",
+            "2"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 2,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "1",
+            "2"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "1",
+            "2"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 3,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "1",
+            "2"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "1",
+            "2"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 4,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "1",
+            "2"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 2,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "3",
+            "4",
+            "5"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 15,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "3",
+            "4",
+            "5"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 0,
+          "days": 22,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "3",
+            "4",
+            "5"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 2,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "3",
+            "4",
+            "5"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "3",
+            "4",
+            "5"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 3,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "3",
+            "4",
+            "5"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1,
+          "days": 15,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "6",
+            "7",
+            "8"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "6",
+            "7",
+            "8"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 0,
+          "days": 15,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "6",
+            "7",
+            "8"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "6",
+            "7",
+            "8"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 0,
+          "days": 22,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "6",
+            "7",
+            "8"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "levels": [
+            "6",
+            "7",
+            "8"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1,
+          "days": 0,
+          "categories": [
+            "impiegato"
+          ]
+        }
+      ],
+      "starts": "first_or_sixteenth",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-605-minerarie-2004",
+            "title": "CCNL per le attività minerarie, testo coordinato firmato 6 luglio 2004 (CNEL 605)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/605",
+            "sha256": "b532ac1e5e655c2024a1f27e717280e0670356c19d9274fdd143ea62b77afe25",
+            "published_on": "2004-07-06"
+          },
+          "section": "Parte operai art. 20; Parte intermedi art. 6; Parte impiegati art. 14; Parte comune art. 12",
+          "quote": "La durata del preavviso è pari a sei giorni lavorativi. [...] senza disdetta che decorre dalla metà o dalla fine di ciascun mese [...] Il lavoratore dimissionario è tenuto a dare un preavviso di dimissioni secondo termini ridotti al 50% di quelli previsti per le varie anzianità nel caso di licenziamento. [...] In caso di dimissioni i termini suddetti sono ridotti alla metà."
+        },
+        "transformation": "Coordinated signed text of 6 July 2004 (CNEL 605, plain text, no pages), unchanged by the renewals of 2008, 2013, 2017, 2019, 2022 and 11 July 2025. Operai (levels 5C-8C) six working days for both causes, from any day (the day after). Qualifiche speciali (intermedi) 4B and 6B as levels 4 and 6 with role intermedio: 4B 1, 1 and a half, 2 months, 6B half a month, 1, 1 and a half. Quadri (1S) and impiegati of levels 1-2 2, 3, 4 months, 3-5 1 and a half, 2, 3, 6-8 1, 1 and a half, 2; up to 5 years (60 months), 10 (120), beyond. Resignation at half, a half day rounded down (worker-favourable reading, general criterion of 2026-12-06): half of half a month is 7 days, of a month and a half 22. Intermedi and impiegati from the middle or the end of the month (the next 16th or 1st).",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-16T10:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T17:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-minerarie-notice",
+          "effective_from": "2004-07-06"
+        },
+        "note": "The caller states the service: the 70% count of operaia service before 1 October 1979 (intermedi art. 6 c. 3) and the conventional seniority kept by impiegati (art. 14 c. 9) are applied by stating the converted service. Not modelled: no overlap with ferie, the receiving party ending the employment at once, job-search permits."
       }
     }
   }
