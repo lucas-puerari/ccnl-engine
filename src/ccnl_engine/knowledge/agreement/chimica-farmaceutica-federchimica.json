@@ -322,9 +322,9 @@
         "text": "TRAVEL (art. 25 of the 2006 text): 50% of the daily pay of art. 15 punto 1 (1/25) for each day of a trasferta of more than 12 hours, 35% after the first month and 20% after the second, 20% for a frequent trasferta; without an overnight stay the monthly pay counts net of 232.41 EUR; no TFR; costs refunded apart. The Operatori di Vendita state their diaria."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: historical base or OCR clause only: renewal in force in 2026 has not been checked for modifying this notice article; no verified 2026 proposal.",
-        "capability": "termination_notice"
+        "kind": "info",
+        "capability": "termination_notice",
+        "text": "TERMINATION NOTICE (art. 41 of the coordinated text of 19 July 2018, unchanged by the renewals of 2022 and 2025): operai 15 days; qualifiche speciali (role qualifica_speciale) of category D (C in the Abrasivi) 1, 1.5, 2 months and of category E 1, 1, 1.5; quadri and impiegati A-B 2, 3, 4 months, C-D 1.5, 2, 3, E-F 1, 1.5, 2, up to 5, 10, over 10 years; resignation at half (22.5 days rounded down to 22); from the next 16th or 1st; indemnity in the TFR base. Lubrificanti e GPL: their own chapter XVII table (subsector lubrificanti), 4 service bands up to over 15 years, operai 3 or 2 months."
       }
     ]
   },
@@ -12911,7 +12911,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "bcf0e91075310fb49f8bf9b724d55b691f08654e2b74ba7c511fbb10d848745c",
+    "source_hash": "8361b18be7b424a237685159dda400ee3e4cfd359412aa12bb04355b65145d0a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -14936,7 +14936,1290 @@
               }
             }
           ]
+        },
+        "notice": {
+          "bands": [
+            {
+              "levels": [
+                "Q1",
+                "Q2",
+                "A",
+                "B"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 60,
+              "months": 4,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
+            },
+            {
+              "levels": [
+                "Q1",
+                "Q2",
+                "A",
+                "B"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 120,
+              "months": 5,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
+            },
+            {
+              "levels": [
+                "Q1",
+                "Q2",
+                "A",
+                "B"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 180,
+              "months": 6,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
+            },
+            {
+              "levels": [
+                "Q1",
+                "Q2",
+                "A",
+                "B"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "months": 8,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
+            },
+            {
+              "levels": [
+                "Q1",
+                "Q2",
+                "A",
+                "B"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 60,
+              "months": 2,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
+            },
+            {
+              "levels": [
+                "Q1",
+                "Q2",
+                "A",
+                "B"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 120,
+              "months": 2,
+              "days": 15,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
+            },
+            {
+              "levels": [
+                "Q1",
+                "Q2",
+                "A",
+                "B"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 180,
+              "months": 3,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
+            },
+            {
+              "levels": [
+                "Q1",
+                "Q2",
+                "A",
+                "B"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "months": 4,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
+            },
+            {
+              "levels": [
+                "C",
+                "D",
+                "E"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 60,
+              "months": 3,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
+            },
+            {
+              "levels": [
+                "C",
+                "D",
+                "E"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 120,
+              "months": 4,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
+            },
+            {
+              "levels": [
+                "C",
+                "D",
+                "E"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 180,
+              "months": 5,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
+            },
+            {
+              "levels": [
+                "C",
+                "D",
+                "E"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "months": 6,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
+            },
+            {
+              "levels": [
+                "C",
+                "D",
+                "E"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 60,
+              "months": 1,
+              "days": 15,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
+            },
+            {
+              "levels": [
+                "C",
+                "D",
+                "E"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 120,
+              "months": 2,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
+            },
+            {
+              "levels": [
+                "C",
+                "D",
+                "E"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 180,
+              "months": 2,
+              "days": 15,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
+            },
+            {
+              "levels": [
+                "C",
+                "D",
+                "E"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "months": 3,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
+            },
+            {
+              "levels": [
+                "F",
+                "G",
+                "H"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 60,
+              "months": 2,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
+            },
+            {
+              "levels": [
+                "F",
+                "G",
+                "H"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 120,
+              "months": 3,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
+            },
+            {
+              "levels": [
+                "F",
+                "G",
+                "H"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 180,
+              "months": 4,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
+            },
+            {
+              "levels": [
+                "F",
+                "G",
+                "H"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "months": 5,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
+            },
+            {
+              "levels": [
+                "F",
+                "G",
+                "H"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 60,
+              "months": 1,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
+            },
+            {
+              "levels": [
+                "F",
+                "G",
+                "H"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 120,
+              "months": 1,
+              "days": 15,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
+            },
+            {
+              "levels": [
+                "F",
+                "G",
+                "H"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 180,
+              "months": 2,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
+            },
+            {
+              "levels": [
+                "F",
+                "G",
+                "H"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "months": 2,
+              "days": 15,
+              "categories": [
+                "impiegato",
+                "quadro"
+              ]
+            },
+            {
+              "levels": [
+                "Q1",
+                "Q2",
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G",
+                "H",
+                "I"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 60,
+              "months": 2,
+              "roles": [
+                "qualifica_speciale"
+              ]
+            },
+            {
+              "levels": [
+                "Q1",
+                "Q2",
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G",
+                "H",
+                "I"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 120,
+              "months": 3,
+              "roles": [
+                "qualifica_speciale"
+              ]
+            },
+            {
+              "levels": [
+                "Q1",
+                "Q2",
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G",
+                "H",
+                "I"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "up_to_months": 180,
+              "months": 4,
+              "roles": [
+                "qualifica_speciale"
+              ]
+            },
+            {
+              "levels": [
+                "Q1",
+                "Q2",
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G",
+                "H",
+                "I"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "months": 5,
+              "roles": [
+                "qualifica_speciale"
+              ]
+            },
+            {
+              "levels": [
+                "Q1",
+                "Q2",
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G",
+                "H",
+                "I"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 60,
+              "months": 1,
+              "roles": [
+                "qualifica_speciale"
+              ]
+            },
+            {
+              "levels": [
+                "Q1",
+                "Q2",
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G",
+                "H",
+                "I"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 120,
+              "months": 1,
+              "days": 15,
+              "roles": [
+                "qualifica_speciale"
+              ]
+            },
+            {
+              "levels": [
+                "Q1",
+                "Q2",
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G",
+                "H",
+                "I"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "up_to_months": 180,
+              "months": 2,
+              "roles": [
+                "qualifica_speciale"
+              ]
+            },
+            {
+              "levels": [
+                "Q1",
+                "Q2",
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G",
+                "H",
+                "I"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "months": 2,
+              "days": 15,
+              "roles": [
+                "qualifica_speciale"
+              ]
+            },
+            {
+              "levels": [
+                "D",
+                "E",
+                "F",
+                "G",
+                "H"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "months": 3,
+              "categories": [
+                "operaio"
+              ]
+            },
+            {
+              "levels": [
+                "D",
+                "E",
+                "F",
+                "G",
+                "H"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "months": 1,
+              "days": 15,
+              "categories": [
+                "operaio"
+              ]
+            },
+            {
+              "levels": [
+                "I"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "months": 2,
+              "categories": [
+                "operaio"
+              ]
+            },
+            {
+              "levels": [
+                "I"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "months": 1,
+              "categories": [
+                "operaio"
+              ]
+            }
+          ],
+          "starts": "first_or_sixteenth",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                "kind": "associazione",
+                "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                "published_on": "2018-07-19"
+              },
+              "page": "270-271",
+              "section": "Capitolo XVII, settori Lubrificanti e GPL, art. 41",
+              "quote": "I termini di preavviso per il caso di licenziamento per i quadri, gli impiegati e le qualifiche speciali con anzianità di servizio ininterrotta, una volta superato il periodo di prova, sono stabiliti come segue: a) fino a 5 anni compiuti: 1) mesi 4 di preavviso per i quadri e gli impiegati di livello Q.1, Q.2, A, B [...] Per il caso di dimissioni i termini anzidetti sono ridotti della metà. Il termine di preavviso decorre dal 1° o dal 16 del mese."
+            },
+            "transformation": "Chapter XVII replaces art. 41 for Lubrificanti e GPL (footnote 1 to art. 41, p. 97). Quadri and impiegati of levels Q1, Q2, A, B 4, 5, 6, 8 months; C, D, E 3, 4, 5, 6; F, G, H and the qualifiche speciali (role qualifica_speciale, any level) 2, 3, 4, 5; up to 5 years (60 months), 10 (120), 15 (180), beyond. Operai of levels D to H 3 months, of level I 2 months, with no service ladder. Resignation: half of each term, half of an odd number of months as months and 15 days. From the 1st or the 16th of the month.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-16T09:00:00Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-16T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-16-ai-chimica-notice",
+              "effective_from": "2019-01-01"
+            },
+            "note": "The indemnity is the retribuzione di fatto with production bonus, shift allowance and the 13th and 14th month ratei; the engine pays the monthly pay over the yearly payments, without the production bonus and shift allowance. Not modelled: no overlap with ferie, job-search permits during a dismissal notice, better individual terms kept."
+          }
         }
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "A1",
+            "A2",
+            "A3",
+            "B1",
+            "B2",
+            "C1",
+            "C2",
+            "C3",
+            "D1",
+            "D2",
+            "D3",
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "F"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "days": 15,
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "levels": [
+            "A1",
+            "A2",
+            "A3",
+            "B1",
+            "B2",
+            "C1",
+            "C2",
+            "C3",
+            "D1",
+            "D2",
+            "D3",
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "F"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "days": 15,
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "levels": [
+            "C1",
+            "C2",
+            "C3",
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "roles": [
+            "qualifica_speciale"
+          ]
+        },
+        {
+          "levels": [
+            "C1",
+            "C2",
+            "C3",
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15,
+          "roles": [
+            "qualifica_speciale"
+          ]
+        },
+        {
+          "levels": [
+            "C1",
+            "C2",
+            "C3",
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2,
+          "roles": [
+            "qualifica_speciale"
+          ]
+        },
+        {
+          "levels": [
+            "C1",
+            "C2",
+            "C3",
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 15,
+          "roles": [
+            "qualifica_speciale"
+          ]
+        },
+        {
+          "levels": [
+            "C1",
+            "C2",
+            "C3",
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "days": 22,
+          "roles": [
+            "qualifica_speciale"
+          ]
+        },
+        {
+          "levels": [
+            "C1",
+            "C2",
+            "C3",
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1,
+          "roles": [
+            "qualifica_speciale"
+          ]
+        },
+        {
+          "levels": [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "roles": [
+            "qualifica_speciale"
+          ]
+        },
+        {
+          "levels": [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "roles": [
+            "qualifica_speciale"
+          ]
+        },
+        {
+          "levels": [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 1,
+          "days": 15,
+          "roles": [
+            "qualifica_speciale"
+          ]
+        },
+        {
+          "levels": [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 15,
+          "roles": [
+            "qualifica_speciale"
+          ]
+        },
+        {
+          "levels": [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "days": 15,
+          "roles": [
+            "qualifica_speciale"
+          ]
+        },
+        {
+          "levels": [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "days": 22,
+          "roles": [
+            "qualifica_speciale"
+          ]
+        },
+        {
+          "levels": [
+            "A1",
+            "A2",
+            "A3",
+            "B1",
+            "B2"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 2,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "levels": [
+            "A1",
+            "A2",
+            "A3",
+            "B1",
+            "B2"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 3,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "levels": [
+            "A1",
+            "A2",
+            "A3",
+            "B1",
+            "B2"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 4,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "levels": [
+            "A1",
+            "A2",
+            "A3",
+            "B1",
+            "B2"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "levels": [
+            "A1",
+            "A2",
+            "A3",
+            "B1",
+            "B2"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "levels": [
+            "A1",
+            "A2",
+            "A3",
+            "B1",
+            "B2"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 2,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "levels": [
+            "C1",
+            "C2",
+            "C3",
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 15,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "levels": [
+            "C1",
+            "C2",
+            "C3",
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 2,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "levels": [
+            "C1",
+            "C2",
+            "C3",
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 3,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "levels": [
+            "C1",
+            "C2",
+            "C3",
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 22,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "levels": [
+            "C1",
+            "C2",
+            "C3",
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "levels": [
+            "C1",
+            "C2",
+            "C3",
+            "D1",
+            "D2",
+            "D3"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1,
+          "days": 15,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "levels": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "F"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "levels": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "F"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "levels": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "F"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "levels": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "F"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 15,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "levels": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "F"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "days": 22,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
+        },
+        {
+          "levels": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "F"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
+        }
+      ],
+      "starts": "first_or_sixteenth",
+      "tfr_base": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+            "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+            "kind": "associazione",
+            "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+            "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+            "published_on": "2018-07-19"
+          },
+          "page": "97-98",
+          "section": "Art. 41 (preavviso di licenziamento e di dimissioni)",
+          "quote": "a) Lavoratori operai (Gruppo 4 dell'art. 4) Per il licenziamento o le dimissioni è previsto il termine di preavviso di 15 giorni con decorrenza dalla metà o dalla fine di ciascun mese. [...] In caso di dimissioni i termini di cui sopra sono ridotti alla metà."
+        },
+        "transformation": "Art. 41: operai 15 days for dismissal and resignation; qualifiche speciali (group 3, role qualifica_speciale) of category D, and C in the Abrasivi, 1 month, 1 month and a half, 2 months, of category E 1 month, 1 month, 1 month and a half; quadri and impiegati of categories A-B 2, 3, 4 months, C-D 1 month and a half, 2, 3, E-F 1, 1 and a half, 2; up to 5 years (60 months), up to 10 (120), beyond. Resignation: half the dismissal term for qualifiche speciali, quadri and impiegati; a half day (22.5) rounded down to 22 days (worker-favourable reading, general criterion of 2026-12-06), half of a month and a half as 22 days, of a month as 15 days. From the middle or the end of the month: the next 16th or 1st. Art. 41 puts the indemnity, through the elements of art. 42, in the TFR base. The renewals of 13 June 2022 and 15 April 2025 (1 July 2025 - 30 June 2028) do not rewrite art. 41.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-16T09:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T15:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-chimica-notice",
+          "effective_from": "2019-01-01"
+        },
+        "note": "Qualifiche speciali take the qualifica_speciale role (WorkerCategory has no QS value); a QS of category F has no band. Not modelled: the notice may not coincide with ferie, and the receiving party may end the employment at once."
       }
     }
   },
@@ -15533,6 +16816,33 @@
         ],
         "findings": [
           "Art. 20 punto 4, specificità settoriali Ceramica e Abrasivi: the hourly pay divides the monthly pay by 173; the Abrasivi now use 173 in place of 175."
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-chimica-notice",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The termination notice of art. 41 and of the Lubrificanti e GPL chapter XVII, from a proposal by gpt-6-sol on the coordinated signed text and the renewals of 2022 and 2025.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice",
+          "work_rules.subsector_rules.lubrificanti.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+            "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+            "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+          }
+        ],
+        "findings": [
+          "The tables match the text layer of the coordinated PDF (sha256 recorded), pp. 97-98 and 270-271; the 15 days of the operai apply to the resignation too, the halving only to the other groups.",
+          "The proposal gave the operai one band for both causes; split by cause, and the indemnity of the Lubrificanti noted as larger than the monthly pay."
         ]
       }
     ],
