@@ -102,7 +102,7 @@
       },
       {
         "kind": "info",
-        "text": "TERMINATION NOTICE: art. 32, quadri 4 months and the other workers 2, halved on the resignation of an impiegato. Level 1 holds operai and impiegati: on resignation the worker's category (Employment.category) sets its notice. The quadro who resigns gives the whole 4 months: art. 32 halves only the impiegato's.",
+        "text": "TERMINATION NOTICE: art. 32, quadri 4 months and the other workers 2, halved on the resignation of an impiegato. Level 1 holds operai and impiegati: on resignation the worker's category (Employment.category) sets its notice. The quadro who resigns gives half, 2 months: L. 190/1985 art. 2 c. 2 applies to quadri the rules of the impiegati.",
         "capability": "termination_notice"
       }
     ]
@@ -1643,7 +1643,7 @@
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "a409c44262043f2d4768d533b534f41e8a5af2d0212da6eea028c59725c427cd",
+    "source_hash": "442b7a28420e2ce4ca626f8cd28138169b7ee1647cc0ec8beb381186ce313c3f",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },
@@ -2339,10 +2339,21 @@
             "Q"
           ],
           "causes": [
-            "dismissal",
-            "resignation"
+            "dismissal"
           ],
           "months": 4,
+          "categories": [
+            "quadro"
+          ]
+        },
+        {
+          "levels": [
+            "Q"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 2,
           "categories": [
             "quadro"
           ]
@@ -2427,7 +2438,7 @@
           "section": "Art. 32 - Preavviso; art. 6 classificazione del rinnovo del 18 novembre 2026 (pp. 5-7)",
           "quote": "a) mesi 4 (quattro) per i quadri intermedi; b) mesi 2 (due) per tutti gli altri lavoratori. Il periodo di preavviso decorre dal giorno 1 o dal giorno 16 di ciascun mese. Nel caso di dimissioni da parte dell'impiegato i termini di preavviso sono ridotti alla metà."
         },
-        "transformation": "Art. 32 (scanned, read by OCR and checked on the page image), not replaced by the renewal of 18 November 2026: quadri 4 months and every other worker 2 months, from the 1st or the 16th; the impiegato who resigns gives half, the quadro and the operaio the whole. The notice counts for the TFR (tfr_base). Art. 6 of the renewal calls levels 5 to 2 impiegati and level 1 'lavoratori' (fattorino, addetto alle pulizie, usciere), and the apprenticeship clause names 'operai e impiegati, dei livelli dal 5° al 1°': level 1 names no category, and the worker's category sets its notice on resignation.",
+        "transformation": "Art. 32 (scanned, read by OCR and checked on the page image), not replaced by the renewal of 18 November 2026: quadri 4 months and every other worker 2 months, from the 1st or the 16th; the impiegato who resigns gives half, and so does the quadro (L. 190/1985 art. 2 c. 2: the rules of the impiegati apply to the quadri unless the CCNL says otherwise), the operaio the whole. The notice counts for the TFR (tfr_base). Art. 6 of the renewal calls levels 5 to 2 impiegati and level 1 'lavoratori' (fattorino, addetto alle pulizie, usciere), and the apprenticeship clause names 'operai e impiegati, dei livelli dal 5° al 1°': level 1 names no category, and the worker's category sets its notice on resignation.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",

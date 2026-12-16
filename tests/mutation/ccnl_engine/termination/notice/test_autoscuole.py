@@ -25,7 +25,8 @@ _HIRED = date(2025, 1, 1)
 @pytest.mark.parametrize(
     ("level", "cause", "category", "months"),
     [
-        ("Q", _R, WorkerCategory.QUADRO, 4),
+        ("Q", _D, WorkerCategory.QUADRO, 4),
+        ("Q", _R, WorkerCategory.QUADRO, 2),
         ("3", _D, WorkerCategory.IMPIEGATO, 2),
         ("3", _R, WorkerCategory.IMPIEGATO, 1),
         ("1", _D, None, 2),
@@ -39,7 +40,7 @@ def test_the_months_of_art_32(
     category: WorkerCategory | None,
     months: int,
 ) -> None:
-    """Halved only on the resignation of an impiegato."""
+    """Halved on the resignation of an impiegato or a quadro."""
     work = load_ccnl("autoscuole-unasca").work_rules
     assert work is not None
     assert work.notice is not None
