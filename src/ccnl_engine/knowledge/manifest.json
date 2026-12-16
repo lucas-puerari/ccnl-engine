@@ -252,7 +252,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/autoscuole-unasca",
       "ruleset_version": "2026.1",
-      "source_hash": "6173d21bc92b22455bc51bd36aa2c692329bba076bd192a09158360fc06ca4ac",
+      "source_hash": "a409c44262043f2d4768d533b534f41e8a5af2d0212da6eea028c59725c427cd",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/autoscuole-unasca.json.gz"
