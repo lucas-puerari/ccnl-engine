@@ -21,8 +21,7 @@ from ccnl_engine.termination.notice.absences import suspended
 from ccnl_engine.termination.notice.models import NoticeStart
 from ccnl_engine.termination.notice.rules import (
     NoticePeriod,
-    _first_or_sixteenth,
-    next_monday,
+    first_day,
     notice_period,
 )
 
@@ -58,14 +57,7 @@ def period_of(
     """
     if not band.working_days:
         return suspended(notice_period(band, received_on, starts), absences)
-    if starts is NoticeStart.FIRST_OR_SIXTEENTH:
-        first = _first_or_sixteenth(received_on)
-    elif starts is NoticeStart.SAME_DAY:
-        first = received_on
-    elif starts is NoticeStart.MONDAY:
-        first = next_monday(received_on)
-    else:
-        first = received_on + _DAY
+    first = first_day(starts, received_on)
     weekdays = 5 if week_days == 5 else 6
     day, counted = first - _DAY, 0
     while counted < band.days:

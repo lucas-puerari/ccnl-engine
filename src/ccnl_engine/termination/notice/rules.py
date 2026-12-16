@@ -13,7 +13,7 @@ if TYPE_CHECKING:
     from ccnl_engine.calendar.holiday.models import NationalHolidays
     from ccnl_engine.termination.notice.models import NoticeBand
 
-__all__ = ["NoticePeriod", "next_monday", "notice_period"]
+__all__ = ["NoticePeriod", "first_day", "next_monday", "notice_period"]
 
 _DAY = timedelta(days=1)
 
@@ -105,9 +105,27 @@ def next_monday(received_on: date) -> date:
     return received_on + timedelta(days=7 - received_on.weekday())
 
 
-def _first_or_sixteenth(received_on: date) -> date:
+_MONTH_STARTS = {
+    NoticeStart.FIRST_OR_SIXTEENTH: frozenset({1, 16}),
+    NoticeStart.FIRST_OR_FIFTEENTH: frozenset({1, 15}),
+}
+
+
+def first_day(starts: NoticeStart, received_on: date) -> date:
+    """Return the first day of a notice ``starts`` gives an act of ``received_on``.
+
+    Returns:
+        The day itself for :attr:`NoticeStart.SAME_DAY`; the next Monday,
+        or the next 1st, 15th or 16th of a month the start names; the day
+        after otherwise.
+    """
+    if starts is NoticeStart.SAME_DAY:
+        return received_on
+    if starts is NoticeStart.MONDAY:
+        return next_monday(received_on)
     day = received_on + _DAY
-    while day.day not in {1, 16}:
+    days = _MONTH_STARTS.get(starts)
+    while days is not None and day.day not in days:
         day += _DAY
     return day
 
@@ -126,25 +144,19 @@ def notice_period(
     ending on a holiday (art. 2963 c. 3) concerns the act owed at the
     term, not the length of the notice, and is not applied.
 
-    A CCNL whose notice starts on the 1st or the 16th of a month runs it
-    from the first such day after the act, for its months and days: 60 days
-    on an act of 10 March run from 16 March to 14 May.  A CCNL whose notice
-    starts on the day the act is received counts that day, departing from
-    art. 2963: 2 months on an act of 10 March run from 10 March to 9 May.
+    A CCNL whose notice starts on the 1st or the 16th (or the 15th) of a
+    month runs it from the first such day after the act, for its months and
+    days: 60 days on an act of 10 March run from 16 March to 14 May.  A
+    CCNL whose notice starts on the day the act is received counts that day,
+    departing from art. 2963: 2 months on an act of 10 March run from 10
+    March to 9 May.
 
     Returns:
         The first and last day of notice.
     """
-    if starts is NoticeStart.FIRST_OR_SIXTEENTH:
-        first = _first_or_sixteenth(received_on)
-        last = _add_months(first, band.months) + timedelta(days=band.days) - _DAY
-        return NoticePeriod(first, last, band)
-    if starts is NoticeStart.SAME_DAY:
+    if starts is NoticeStart.DAY_AFTER:
         last = _add_months(received_on, band.months) + timedelta(days=band.days)
-        return NoticePeriod(received_on, last - _DAY, band)
-    if starts is NoticeStart.MONDAY:
-        first = next_monday(received_on)
-        last = _add_months(first, band.months) + timedelta(days=band.days) - _DAY
-        return NoticePeriod(first, last, band)
-    last = _add_months(received_on, band.months) + timedelta(days=band.days)
-    return NoticePeriod(received_on + _DAY, last, band)
+        return NoticePeriod(received_on + _DAY, last, band)
+    first = first_day(starts, received_on)
+    last = _add_months(first, band.months) + timedelta(days=band.days) - _DAY
+    return NoticePeriod(first, last, band)
