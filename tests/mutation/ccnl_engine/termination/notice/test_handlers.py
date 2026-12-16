@@ -998,6 +998,8 @@ def _march(
         The decisions as reason and amount, and the issue codes.
     """
     hired = date(2025, 1, 1)
+    owes = cause in {TerminationCause.DISMISSAL, TerminationCause.RESIGNATION}
+    just = False if owes else None
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, 3),
@@ -1007,7 +1009,7 @@ def _march(
                 level_code=level,
                 category=category,
                 contract_type=Permanent(),
-                employment_period=EmploymentPeriod(hired, ended, cause, False),
+                employment_period=EmploymentPeriod(hired, ended, cause, just),
                 seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
                 **employment,  # type: ignore[arg-type]
             ),
@@ -1127,3 +1129,32 @@ def test_a_gas_acqua_resignation_asks_the_pension_role(
     )
 
     assert found == (decisions, issues)
+
+
+@pytest.mark.parametrize(
+    ("cause", "expected"),
+    [
+        (TerminationCause.RESIGNATION, ([], ["notice_band_missing"])),
+        (
+            TerminationCause.MUTUAL_AGREEMENT,
+            ([("notice_not_owed", Decimal(0))], []),
+        ),
+    ],
+)
+def test_a_ccnl_without_resignation_bands(
+    cause: TerminationCause, expected: tuple[list[object], list[str]]
+) -> None:
+    """Funzioni locali: a band for the dismissal only.
+
+    A resignation cannot tell whether the worker owes an indemnity; a mutual
+    agreement owes no notice to either party.
+    """
+    found = _march(
+        "funzioni-locali-aran",
+        "ISTRUTTORI",
+        WorkerCategory.IMPIEGATO,
+        cause,
+        date(2026, 3, 2),
+        date(2026, 3, 20),
+    )
+    assert found == expected
