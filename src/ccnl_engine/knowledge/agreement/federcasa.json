@@ -105,8 +105,8 @@
         "text": "IVC (art. 4 B cc. 5-8, p. 10): the 50% of c. 7 is modelled from 2025-07-01, six months of vacanza after the expiry of 31/12/2024, as the allowance IVC of each level: stipendio x 2.0% (ISTAT forecast of 12/06/2025, the last available in July 2025) x 50%. One amount until the renewal: the clause has no yearly update, and c. 8 absorbs it from the renewal's effective date. 'Stipendi' is the tabellare only, so no seniority or individual element enters the base. The 30% of c. 6 runs from three months after the expiry or after the platform if later: the platform date is not documented, and UIL FPL (circular 542/25 of 10/07/2025) says the companies pay the IVC from July 2025, so the 30% window before July is not modelled. The IVC is paid from July 2025 at 50%, the practice of the companies the signatory UIL FPL attests (circular 542/25 of 10/07/2025); no 30% window before it (maintainer decision of 2026-12-05)."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: clause found; exact data model proposal withheld pending mapping of category, level, starts, or all page continuations.",
+        "kind": "info",
+        "text": "TERMINATION NOTICE (art. 68 of the CCNL of 6 November 2024): areas C and D 2 months, B 3, A and Q 4, at any service; resignation at half; from the next 1st or 16th.",
         "capability": "termination_notice"
       }
     ]
@@ -263,6 +263,27 @@
         "checked": [
           "coverage.notes.terziario_rates_proxy",
           "coverage.notes.ivc_renewal_gap"
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-federcasa-notice",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The termination notice of art. 68, from a proposal by gpt-6-sol on the signed CCNL of 6 November 2024.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+            "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c"
+          }
+        ],
+        "findings": [
+          "The three terms, the halving and the 1st or 16th start match the page image of p. 56; the area codes follow art. 69."
         ]
       }
     ]
@@ -2370,7 +2391,7 @@
     "effective_until": null,
     "source": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "34eacc48850ee5333ef1e2562ec54ef5816f87907112f22f561e39912f54e0c6",
+    "source_hash": "2be10d27e10bd82d8b7ae11e8b19b4a7a245529a0b0edfe43a5e8e3005ac8129",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2807,6 +2828,120 @@
             "review_id": "2026-11-28-ai-federcasa-capability-basis"
           }
         }
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "C1",
+            "C2",
+            "C3",
+            "Ds",
+            "D1",
+            "D2"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2
+        },
+        {
+          "levels": [
+            "C1",
+            "C2",
+            "C3",
+            "Ds",
+            "D1",
+            "D2"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1
+        },
+        {
+          "levels": [
+            "Bs",
+            "B1",
+            "B2",
+            "B3"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 3
+        },
+        {
+          "levels": [
+            "Bs",
+            "B1",
+            "B2",
+            "B3"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "Q1",
+            "Q2",
+            "As",
+            "A1",
+            "A2",
+            "A3"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 4
+        },
+        {
+          "levels": [
+            "Q1",
+            "Q2",
+            "As",
+            "A1",
+            "A2",
+            "A3"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 2
+        }
+      ],
+      "starts": "first_or_sixteenth",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "federcasa-ccnl-2022-2024",
+            "title": "CCNL dipendenti aziende, società ed enti pubblici economici aderenti a Federcasa 2022-2024 (6 novembre 2024)",
+            "kind": "associazione",
+            "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+            "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c",
+            "published_on": "2024-11-06"
+          },
+          "page": "56",
+          "section": "Art. 68 (termini di preavviso)",
+          "quote": "a) due mesi per dipendenti appartenenti alle aree C e D; b) tre mesi per dipendenti appartenenti all'area B; c) quattro mesi per dipendenti appartenenti alle aree A e Q. 2. In caso di dimissioni del dipendente i termini di cui al comma 1 sono ridotti alla metà. 3. I termini di preavviso decorrono dal primo o dal sedicesimo giorno di ciascun mese."
+        },
+        "transformation": "Art. 68 (scanned signed text, read on the page image of p. 56): areas C and D (C1-C3, Ds, D1, D2) 2 months, area B (Bs, B1-B3) 3 months, areas A and Q (As, A1-A3, Q1, Q2) 4 months, at any length of service; resignation at half: 1 month, 1 month and 15 days, 2 months. From the next 1st or 16th. Art. 69 classifies every worker by area: no category filter. The 2025-2027 renewal was still under negotiation in November 2026.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-16T08:47:30Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T20:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-federcasa-notice",
+          "effective_from": "2024-11-06"
+        },
+        "note": "Art. 68 does not say whether the indemnity is in the TFR base. Not modelled: the consensual early end of c. 6 and the employer's immediate end of a resignation notice of c. 7."
       }
     }
   }

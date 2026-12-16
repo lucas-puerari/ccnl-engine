@@ -34,9 +34,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | termination_notice |
+| **Limits of this contract** | — |
 
-1 documented simplification(s) and 1 missing feature(s): see [Known simplifications](#known-simplifications).
+1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-05-08 |
-| **Last review** | 2026-12-10 |
+| **Last review** | 2026-12-16 |
 | **Latest salary tranche** | 2026-07-01 |
 
 ## Review history
@@ -77,6 +77,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | Ordinary night work of the staff not on shifts (art. 26 c. 4). | corrected | Art. 26 c. 4 (PDF pp. 102-103): 25% on the hourly quota of the individual monthly pay for the ordinary night hours, 22 to 6, of the staff not on shifts; the renewal of 8 May 2025 marks art. 26 'invariato'.<br>Not changed here: the holiday band of 31% is the shift compensation of art. 25; the staff not on shifts has 35% on holiday (art. 26, lavoro festivo c. 1), and the bands carry no shift column for holiday work. |
 | 2026-11-28 | claude-opus-5-5 (ai) | The INPS sector of the gas and water firms, and the holidays falling on a Sunday. | corrected | L. 88/1989 art. 49 c. 1 lett. a: the industria sector by activity; D.Lgs. 148/2015 art. 10 c. 1 lett. a names the production and distribution of energy, water and gas for the CIGO: the industria rates are the law's, not a proxy. The firms of public bodies with wholly public capital (art. 10 lett. l) are outside.<br>Art. 29 c. 4-5 (PDF p. 108) and art. 35 c. 5 (p. 117): a daily quota of the retribuzione globale for a holiday on a Sunday or the fixed rest day, the same for 4 November; daily quota = monthly / 167 x weekly hours / working days. |
 | 2026-12-10 | claude-opus-5-5 (ai) | Ordinary holiday work of the staff on shifts and not on shifts (art. 24 c. 10, art. 26 lavoro festivo c. 1). | corrected | Art. 24 c. 10 (p. 97): 31% for each hour worked on a holiday outside the night hours, only for the worker on shifts; U_HOLIDAY_2 now carries the role turnista.<br>Art. 26, lavoro festivo c. 1 (p. 103): the worker not on shifts is paid only the 35% on the hourly quota of the individual monthly pay for the holiday hours within the normal daily work; new band GA_FESTIVO_ORDINARIO without role. Before this the 31% applied to everyone. |
+| 2026-12-16 | claude-opus-5-5 (ai) | The termination notice of art. 43, from a proposal by gpt-6-sol on the integral text of 8 May 2025 and the signed renewal. | confirmed | The bands, the Quadro term, the 8-day term of the pension-eligible worker, the halving and the start match the text layer of PDF p. 123; art. 44 c. 2 n. 8 puts the indemnity in the TFR base. |
 
 ## Salary table
 
@@ -316,6 +317,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     COMPORTO OF SEVERAL ILLNESSES (Art. 32 c. 3 (text from 8 May 2025), https://www.smatorino.it/wp-content/uploads/2026/08/CCNL-GAS-ACQUA-2025.pdf, sha256 a9bfe082f2d84f22b016c2423c6c041179ca9494b8f5d8dd57449d04b01c3292): 'Cesseranno per l'azienda gli obblighi di cui sopra qualora il lavoratore raggiunga, in complesso, anche in caso di una pluralità di eventi morbosi ed indipendentemente dalla durata dei singoli intervalli, il limite massimo di 18 mesi di assenza, durante l'arco temporale massimo dei 36 mesi consecutivi precedenti l'ultimo evento morboso. I periodi di assenza dovuti a ricovero ospedaliero debitamente certificato non vengono computati nel calcolo del periodo massimo di conservazione del posto.' Modelled as sickness_rules.comporto_windows; 18 months as 548 days, hospital stays left out; the 12 continuous months and the extensions for disability are not modelled.
     
     HOLIDAY WORK (art. 24 c. 10, art. 26 lavoro festivo c. 1): the day holiday hours of a worker on shifts are paid 31% (band U_HOLIDAY_2, role 'turnista'), those of a worker not on shifts 35% within the normal daily work (GA_FESTIVO_ORDINARIO). State Employment.roles: 'turnista' for a shift worker, an empty set otherwise; without roles the holiday hours are blocked as a missing fact.
+    
+    TERMINATION NOTICE (art. 43 of the CCNL of 8 May 2025): levels 1-8 1, 2, 3, 4 months up to 2, 5, 15, over 15 years; Quadro 4 months; resignation at half; 8 calendar days (4 on resignation) for a worker meeting the old-age pension requirements (role old_age_pension_eligible); from the next 16th or 1st; indemnity in the TFR base.
     
 
 ## Raw data

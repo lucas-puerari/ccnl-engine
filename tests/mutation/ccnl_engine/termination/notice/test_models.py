@@ -687,6 +687,52 @@ def test_the_ceramica_industria_notice(
 
 
 @pytest.mark.parametrize(
+    ("ccnl", "level", "cause", "category", "roles", "service", "term"),
+    [
+        ("federcasa", "Bs", _R, None, frozenset(), 10, (1, 15)),
+        ("noleggio-autobus-conducente-anav", "C4", _R, None, frozenset(), 10, (0, 7)),
+        (
+            "occhiali-occhialeria-industria",
+            "4S",
+            _R,
+            None,
+            frozenset({"intermedio"}),
+            60,
+            (0, 7),
+        ),
+        (
+            "occhiali-occhialeria-industria",
+            "4",
+            _D,
+            WorkerCategory.OPERAIO,
+            frozenset(),
+            200,
+            (0, 18),
+        ),
+        ("occhiali-occhialeria-industria", "Q", _R, None, frozenset(), 61, (3, 0)),
+        ("universita-tecnologi-aran", "TECNOLOGO", _R, None, frozenset(), 61, (1, 15)),
+        ("turismo-confesercenti", "6S", _R, None, frozenset(), 61, (0, 20)),
+    ],
+)
+def test_the_resignation_and_role_bands_of_five_ccnls(
+    ccnl: str,
+    level: str,
+    cause: TerminationCause,
+    category: WorkerCategory | None,
+    roles: frozenset[str],
+    service: int,
+    term: tuple[int, int],
+) -> None:
+    """Halved resignations, rounded down; intermedi by role; operai in days."""
+    work = load_ccnl(ccnl).work_rules
+    assert work is not None
+    assert work.notice is not None
+    band = work.notice.band(level, cause, service, category, roles=roles)
+    assert band is not None
+    assert (band.months, band.days) == term
+
+
+@pytest.mark.parametrize(
     ("level", "cause", "service", "days"),
     [
         ("Q", _D, 60, 60),
