@@ -18,8 +18,9 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.period.inputs import DismissalGround, TerminationCause
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.termination.notice.band.rules import applies, covers, fits
-from ccnl_engine.termination.notice.types import NoticeStart
+from ccnl_engine.termination.notice.band.rules import applies, covers, fits, in_force
+from ccnl_engine.termination.notice.training.models import TrainingExtension
+from ccnl_engine.termination.notice.types import NoticeAbsence, NoticeStart
 from ccnl_engine.termination.notice.validators import grows, ladders
 
 __all__ = ["NoticeBand", "NoticeRules"]
@@ -52,6 +53,12 @@ class NoticeBand(BaseModel):
         hired_from: First hire day of the cohort the band applies to,
             inclusive; ``None`` for any earlier hire (Impiegati agricoli art.
             51: the staff "assunto a decorrere dal 7 luglio 2021").
+        acts_from: First day an act must be received on for the band to
+            apply (Pulizia artigianato art. 50: the new operai terms "per i
+            licenziamenti e le dimissioni effettuate a decorrere dal 1°
+            febbraio 2026"); ``None`` for any earlier act.
+        acts_until: Last day of receipt the band applies to, inclusive;
+            ``None`` for any later act.
         hired_until: Last hire day of the cohort, inclusive; ``None`` for any
             later hire.
         grounds: The dismissal grounds the band applies to (ABI allegato 6,
@@ -92,6 +99,8 @@ class NoticeBand(BaseModel):
     starts: NoticeStart | None = None
     hired_from: date | None = None
     hired_until: date | None = None
+    acts_from: date | None = None
+    acts_until: date | None = None
     working_days: bool = False
     six_day_week: bool = False
     grounds: tuple[DismissalGround, ...] = ()
@@ -107,6 +116,11 @@ class NoticeBand(BaseModel):
     def hours(self) -> tuple[int | None, int | None]:
         """The weekly hours of the band, ``(None, None)`` for any."""
         return self.weekly_hours_from, self.weekly_hours_below
+
+    @property
+    def acts(self) -> tuple[date | None, date | None]:
+        """The days of receipt of the band, ``(None, None)`` for any."""
+        return self.acts_from, self.acts_until
 
     @property
     def cohort(self) -> tuple[date | None, date | None]:
@@ -136,9 +150,11 @@ class NoticeRules(BaseModel):
             after, under the text the CCNL replaced (RSA AIOP art. 66: the
             1st or the 16th only from the effect of the CCNL of 10 December
             2026); ``None`` for any act.
-        suspended_by_absence: Whether a documented sickness or work injury
-            keeps the notice from starting and interrupts it (Assofarm art.
-            43 c. 6).
+        suspended_by: The documented absences that keep the notice from
+            starting and interrupt it (Assofarm art. 43 c. 6: sickness and
+            injury); empty when none does.
+        suspended_on: The causes whose notice those absences suspend
+            (Orafi: "nel caso di licenziamento"); both by default.
         start_deferred_on_dismissal: Whether a dismissal notice may not
             start during a documented sickness, work injury or ferie, and
             starts after them instead (FIAVET art. 190 c. 4).
@@ -154,6 +170,9 @@ class NoticeRules(BaseModel):
             year (Assaeroporti art. G38: "computandosi come mese intero la
             frazione di mese pari o superiore ai 15 giorni"); ``None``
             counts the service to the day.
+        training_extensions: What a resignation notice gains after the
+            training the employer gave (CED art. 194), in order: for a
+            level, the most hours first, then by service.
         provenance: Source of the clause.
     """
 
@@ -162,11 +181,16 @@ class NoticeRules(BaseModel):
     bands: tuple[NoticeBand, ...] = Field(min_length=1)
     starts: NoticeStart = NoticeStart.DAY_AFTER
     starts_from: date | None = None
-    suspended_by_absence: bool = False
+    suspended_by: tuple[NoticeAbsence, ...] = ()
+    suspended_on: tuple[TerminationCause, ...] = (
+        TerminationCause.DISMISSAL,
+        TerminationCause.RESIGNATION,
+    )
     start_deferred_on_dismissal: bool = False
     tfr_base: bool | None = None
     seasonal_bands: tuple[NoticeBand, ...] = ()
     part_month_from_days: int | None = Field(default=None, ge=1, le=30)
+    training_extensions: tuple[TrainingExtension, ...] = ()
     provenance: RuleProvenance
 
     @model_validator(mode="after")
@@ -177,14 +201,14 @@ class NoticeRules(BaseModel):
                 "bands": self.seasonal_bands,
                 "seasonal_bands": (),
             })
-        for level, cause, category, cohort, grounds, roles, hours in ladders(
+        for level, cause, category, cohort, grounds, roles, hours, acts in ladders(
             self.bands
         ):
             ceilings = [
                 b.up_to_months
                 for b in self.bands
-                if (b.cohort, b.grounds, b.roles, b.hours)
-                == (cohort, grounds, roles, hours)
+                if (b.cohort, b.grounds, b.roles, b.hours, b.acts)
+                == (cohort, grounds, roles, hours, acts)
                 and applies(
                     b, level, cause, category, cohort[0] or cohort[1], *grounds[:1]
                 )
@@ -236,13 +260,15 @@ class NoticeRules(BaseModel):
         part_month: bool = False,
         roles: frozenset[str] = frozenset(),
         weekly_hours: Decimal | None = None,
+        received_on: date | None = None,
     ) -> NoticeBand | None:
         """Return the band of ``level``, ``cause`` and ``category`` for a service.
 
         ``part_month`` tells whether the service runs some days past
         ``months_of_service``; a worker with ``roles`` some band is for takes
         only those bands; a band of some weekly hours is for a worker of
-        ``weekly_hours`` within them.
+        ``weekly_hours`` within them; a band of some days of receipt is for
+        an act ``received_on`` within them.
 
         Returns:
             The first band whose ceiling the service does not exceed;
@@ -258,6 +284,7 @@ class NoticeRules(BaseModel):
                 if applies(b, level, cause, category, hired_on, ground)
                 and (bool(set(b.roles) & mine) if mine else not b.roles)
                 and fits(b, weekly_hours)
+                and in_force(b, received_on)
                 and covers(b, months_of_service, part_month=part_month)
             ),
             None,

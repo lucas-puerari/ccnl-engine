@@ -165,8 +165,8 @@
         "text": "CASSA EDILE ARTIGIANA SUMS IN THE INPS BASE (L. 153/1969 art. 12 c. 6, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1969-04-30;153, Normattiva HTML, sha256 d740720b62ce6a0dffe40f59b044a13a6f3516040cfe532e81436200cad84ca2: 'Le somme a carico del datore di lavoro e del lavoratore versate alle predette casse ad altro titolo sono soggette a contribuzione di previdenza e assistenza nella misura pari al 15 per cento del loro ammontare'): 15% of the employer and worker shares of every BilateralFundEvent of an operaio (the Cassa Edile Artigiana contributions the employer states) joins the INPS base, rounded to the cent on each event (parameters.cassa_edile_inps_base_share); it enters neither the IRPEF nor the TFR base, and the IRPEF base falls by the worker INPS on it. Only the operai are enrolled with the Cassa Edile Artigiana (Art. 43 (PDF p. 76: 'La quota di contribuzione a carico dell’operaio deve essere trattenuta dal datore di lavoro sulla retribuzione di ogni singolo periodo di paga per il successivo versamento alla Cassa Edile Artigiana'), in the Parte Prima for the operai): an impiegato's BilateralFundEvent, or one of a run that states no category, takes no share. Maintainer decision of 2026-12-08 (general criterion: statutory INPS derivation), the literal reading of edilizia-ance; an event stated with in_cassa_edile_share false takes no share: the caller states so the quote di adesione contrattuale, which the Casse Edili leave out of their 15% (Alessandria, note alla tabella operai of March 2026, p. 1: 'nonché delle quote di adesione contrattuale'; Brescia, contributi of January 2026, p. 2: 'con esclusione di: - quote di adesione contrattuale'), and any line its own Cassa leaves out of its list (user decision of 2026-12-08: each Cassa Edile's own document governs its 15%). The worker's share of a sum in the 15%, withheld from a pay already in the INPS base in full, leaves it and enters at the 15% only (c. 6: 'Le somme a carico del datore di lavoro e del lavoratore versate alle predette casse ad altro titolo'; the Cassa Edile di Vicenza worked payslip of March 2026, p. 1, '( 2.598,58 - 7,89 + 19,84) 2.610,53', https://cevi.it/wp-content/uploads/2026/03/Esempio-di-busta-paga-operaio-dal-01.03.2026.pdf, sha256 848bc922b438de3d122d0a476077672a2309c19b4868fda203209a509d75975f); a sum out of the share keeps the worker's share in the base in full."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: resignation halves a one-and-a-half-month band, leaving a nonintegral calendar-day fraction; the full cause table cannot be safely expressed. Older employment cohorts are also mentioned in the continuation.",
+        "kind": "info",
+        "text": "TERMINATION NOTICE: art. 33 (operai, 7 or 10 working days) and art. 72 (impiegati by level and service, from the middle or the end of the month with the days before it added, halved on resignation). Levels 1 to 5 hold operai and impiegati: the level's category (operaio) is the default, an impiegato states Employment.category. A greater notice ad personam kept from earlier contracts, and the receiving party's right to cut the notice short, are not modelled.",
         "capability": "termination_notice"
       }
     ]
@@ -2989,7 +2989,7 @@
     "effective_until": "2028-09-30",
     "source": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/",
     "verification_status": "unverified",
-    "source_hash": "469943b071ba60c28c0c800a112c29fb8f42547128c89fc2a986a146ffeddf3c",
+    "source_hash": "e511c506c6fffa6ba5821e43b2852d80194d480d43ec2b831a7f3afa61fabc86",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -4494,6 +4494,319 @@
           }
         }
       }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 36,
+          "days": 7,
+          "working_days": true,
+          "starts": "day_after"
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 10,
+          "working_days": true,
+          "starts": "day_after"
+        },
+        {
+          "levels": [
+            "6",
+            "7",
+            "7Q"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 2
+        },
+        {
+          "levels": [
+            "6",
+            "7",
+            "7Q"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 3
+        },
+        {
+          "levels": [
+            "6",
+            "7",
+            "7Q"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 4
+        },
+        {
+          "levels": [
+            "6",
+            "7",
+            "7Q"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1
+        },
+        {
+          "levels": [
+            "6",
+            "7",
+            "7Q"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "6",
+            "7",
+            "7Q"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 2
+        },
+        {
+          "levels": [
+            "4",
+            "5"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "4",
+            "5"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 2
+        },
+        {
+          "levels": [
+            "4",
+            "5"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 3
+        },
+        {
+          "levels": [
+            "4",
+            "5"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 22
+        },
+        {
+          "levels": [
+            "4",
+            "5"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1
+        },
+        {
+          "levels": [
+            "4",
+            "5"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 60,
+          "months": 1
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 15
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "days": 22
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1
+        }
+      ],
+      "starts": "first_or_sixteenth_with_gap",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-edilizia-artigiani-pmi-2025",
+            "title": "CCNL Edilizia artigiani e PMI, testo del 20 maggio 2025",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          },
+          "page": "61, 97-98, 102",
+          "section": "Art. 33 (operai), art. 72 (impiegati), art. 77 (classificazione)",
+          "quote": "I termini di cui sopra decorrono dalla metà o dalla fine di ciascun mese considerandosi come maggior termine di preavviso i giorni eventualmente intercorrenti tra la effettiva comunicazione e la metà o la fine del mese."
+        },
+        "transformation": "Art. 33 (p. 61): operai 7 working days up to three years of uninterrupted service, 10 beyond, for either cause, on any working day. Art. 72 (pp. 97-98), impiegati by service up to 5 years, up to 10 and beyond: 1ª super and 1ª (levels 7 and 6) 2, 3, 4 months; 2ª and technical assistants of the 4th level (levels 5 and 4) 1 1/2, 2, 3; 3ª and 4ª (levels 3 and 2) 1, 1 1/2, 2; halved on resignation, a half day rounded down; the months run from the next 1st or 16th, the days before it added. Art. 77 (p. 102) maps the levels. Level 1 holds the impiegati of 4ª primo impiego, which art. 72 names only up to 5 years ('quinta categoria primo impiego'): they take the 4ª, the reading that favours the worker. The quadri (7Q) take the impiegati of 1ª super (art. 78).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-16T22:30:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T22:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-edilizia-cna-notice"
+        }
+      }
     }
   },
   "verification": {
@@ -5295,6 +5608,27 @@
         "checked": [
           "parameters.cassa_edile_inps_base_share",
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-edilizia-cna-notice",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The notice of arts. 33 and 72 of the CCNL text of 20 May 2025.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          }
+        ],
+        "findings": [
+          "Arts. 33 and 72: the notice was not encoded; levels 1 to 5 hold operai and impiegati, the impiegati of level 6 have the terms of 1ª super."
         ]
       }
     ]

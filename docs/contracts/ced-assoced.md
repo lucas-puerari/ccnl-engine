@@ -31,9 +31,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | termination_notice |
+| **Limits of this contract** | — |
 
-6 documented simplification(s) and 1 missing feature(s): see [Known simplifications](#known-simplifications).
+6 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-07-28 |
-| **Last review** | 2026-12-07 |
+| **Last review** | 2026-12-16 |
 | **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
@@ -79,6 +79,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-28 | claude-opus-5-5 (ai) | The holiday clauses of sickness, injury and maternity against L. 260/1949 as amended by L. 151/2025: open or closed list of festività. | corrected | 4 October covered from 2026 by 4 holiday clauses that name the festività without a closed list. |
 | 2026-12-04 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: bands[0:day_shift], none.night_work; night shift band at the same 15% of art. 111 lett. a.<br>Travel: art. 138 diaria at twice the daily pay over 26, a third less without overnight, 10% less for long missions and habitual travel.<br>Art. 111 lett. b (25% for a fixed night or holiday shift) declared as a limitation: no fact for it. |
 | 2026-12-07 | claude-opus-5-5 (ai) | Art. 147 injury integration, art. 157 holidays in maternity and optional leave, art. 111 lett. b fixed-shift allowance, title XXIII conditional allowances and the INPS sector of the employers. | corrected | Art. 147 integration from the fourth day read as 100% (worker-favourable).<br>The art. 111 lett. b 25% allowance was missing.<br>Software production and data processing are INPS industria (CSC 10635): the employer states its sector. |
+| 2026-12-16 | claude-opus-5-5 (ai) | The notice of arts. 188, 193 and 194 of the CCNL CED as renewed on 28 July 2025. | corrected | Arts. 188, 193 and 194: the notice was not encoded; the resignation notice grows after the training the employer gave, now EmploymentPeriod.training_hours. |
 
 ## Salary table
 
@@ -359,6 +360,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     OVERTIME AND ORDINARY PREMIUMS (stesura 9 March 2022): overtime 15% from the 41st to the 48th weekly hour, 20% beyond, 30% on holidays, 50% at night (24-6), not cumulative (Art. 104); holiday work as holiday overtime (Art. 117); rest-day work the premium of 30% alone (Art. 118); ordinary night work is forbidden outside the shift CED of Title XI (Art. 106). The bands previously had 30% for weekday overtime and no tier beyond the 48th hour.
     
     FUNDS (stesura 9 March 2022): EBCE (art. 221) 8 EUR by the employer and 3 by the worker a month for 14 months, every employee, in full for part time, else an element of 26 EUR for 14 months in the TFR base, not reproportioned; EASI (artt. 266-268) 15 + 2 EUR a month for the permanent workers, the fixed terms of more than 12 months and the apprentices, else an element of 36 EUR for 14 months in the TFR base; pension fund Il Mio Domani (art. 269) 1,55% by the employer and 0,55% by the enrolled worker of the TFR base.
+    
+    TERMINATION NOTICE: arts. 188 and 193, calendar days by level group and service from the 1st or the 16th; art. 194 adds days to a resignation after the training the employer gave in the 36 months before it (EmploymentPeriod.training_hours: 0 for none, unstated asks it). 'A partire dal 5° anno' of art. 194 is read as beyond five years; the Quadri and level 6, not named in art. 194, gain nothing.
     
 
 ## Raw data

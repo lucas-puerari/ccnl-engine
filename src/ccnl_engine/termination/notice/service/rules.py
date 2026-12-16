@@ -22,6 +22,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.termination.notice.rules import add_months
+from ccnl_engine.termination.notice.training.rules import extended, extension
 
 if TYPE_CHECKING:
     from ccnl_engine.employment.period.inputs import DismissalGround
@@ -89,8 +90,10 @@ def service_band(
     The caller has checked that the CCNL states a notice and the service.
 
     Returns:
-        The band, its per-year notice set for the service, ``None`` when
-        no band applies; and the months of service counted.
+        The band, its per-year notice set for the service and, on a
+        resignation, the notice the training of the worker adds
+        (:mod:`..training`); ``None`` when no band applies; and the months
+        of service counted.
     """
     rules, seniority = terms.rules, terms.seniority
     assert rules is not None
@@ -106,7 +109,14 @@ def service_band(
         part_month=part,
         roles=terms.roles or frozenset(),
         weekly_hours=terms.weekly_hours,
+        received_on=day,
     )
     if band is None:
         return None, months
-    return per_year(band, months, round_up=cause is TerminationCause.DISMISSAL), months
+    band = per_year(band, months, round_up=cause is TerminationCause.DISMISSAL)
+    hours = terms.training_hours
+    if cause is TerminationCause.RESIGNATION and hours is not None:
+        added = extension(rules.training_extensions, terms.level, hours, months, day)
+        if added is not None:
+            band = extended(band, added)
+    return band, months

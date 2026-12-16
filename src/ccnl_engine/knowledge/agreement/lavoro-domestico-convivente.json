@@ -1906,7 +1906,7 @@
     "effective_until": null,
     "source": "https://associazionedomina.it/wp-content/uploads/2026/02/TABELLA-minimi-retributivi-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "b9ffecb8ecb6df2c9a29c46ff2779caf28717e331c57c1feabaf4c6f45cb9a93",
+    "source_hash": "cb1845d1ba4b867da93bb3ce15ac3563e807912b75c21210466bbea46b680084",
     "published_at": "2026-10-07",
     "source_type": "commercial_secondary"
   },
@@ -2577,7 +2577,10 @@
           "weekly_hours_below": 25
         }
       ],
-      "suspended_by_absence": true,
+      "suspended_by": [
+        "sickness",
+        "injury"
+      ],
       "provenance": {
         "status": "verified",
         "location": {
@@ -2593,7 +2596,7 @@
           "section": "Art. 40 - Risoluzione del rapporto di lavoro e preavviso",
           "quote": "per i rapporti non inferiori a 25 ore settimanali: – fino a 5 anni di anzianità presso lo stesso datore di lavoro: 15 giorni di calendario; – oltre i 5 anni di anzianità presso lo stesso datore di lavoro: 30 giorni di calendario. I suddetti termini saranno ridotti del 50% nel caso di dimissioni da parte del lavoratore. Per i rapporti inferiori alle 25 ore settimanali: – fino a 2 anni di anzianità presso lo stesso datore di lavoro: 8 giorni di calendario; – oltre i 2 anni di anzianità presso lo stesso datore di lavoro: 15 giorni di calendario."
         },
-        "transformation": "Art. 40 c. 1 by the contractual weekly hours (Employment.weekly_hours, already required for these CCNLs): from 25 hours, 15 calendar days up to 60 months of service and 30 beyond on a dismissal; the resignation halves them, 7.5 days rounded down to 7 (maintainer decision of 13 December 2026) and 15. Below 25 hours, 8 days up to 24 months and 15 beyond, for either cause: the halving follows the table of 25 hours and more and is read as limited to it. A day is a thirtieth of the month (chiarimento a verbale 2: 'giorni di calendario' are thirtieths). Art. 27 c. 10 and art. 29 c. 8: sickness, work injury and occupational disease suspend the notice (suspended_by_absence). No start day is set: the day after the act. Art. 41 does not say whether the indemnity is in the TFR base. Chiarimento a verbale 4 (PDF p. 56): 'le frazioni di mese, quando raggiungono o superano i 15 giorni di calendario, si computano a mese intero', so the service counts a part month of 15 days or more as a whole month and drops a shorter one (part_month_from_days 15).",
+        "transformation": "Art. 40 c. 1 by the contractual weekly hours (Employment.weekly_hours, already required for these CCNLs): from 25 hours, 15 calendar days up to 60 months of service and 30 beyond on a dismissal; the resignation halves them, 7.5 days rounded down to 7 (maintainer decision of 13 December 2026) and 15. Below 25 hours, 8 days up to 24 months and 15 beyond, for either cause: the halving follows the table of 25 hours and more and is read as limited to it. A day is a thirtieth of the month (chiarimento a verbale 2: 'giorni di calendario' are thirtieths). Art. 27 c. 10 and art. 29 c. 8: sickness, work injury and occupational disease suspend the notice (suspended_by). No start day is set: the day after the act. Art. 41 does not say whether the indemnity is in the TFR base. Chiarimento a verbale 4 (PDF p. 56): 'le frazioni di mese, quando raggiungono o superano i 15 giorni di calendario, si computano a mese intero', so the service counts a part month of 15 days or more as a whole month and drops a shorter one (part_month_from_days 15).",
         "note": "Not modelled: the doubled terms of a dismissal before the 31st day after the maternity leave (c. 2), the 30/60 days of a worker housed with the family in a dwelling of the employer (c. 3), and the resignation without notice in the protected period (art. 24 c. 5). The fraction of a month of 15 days or more counted as a whole month (chiarimento a verbale 4) is not applied to the service: a service of 60 months and some days is beyond 5 years.",
         "extraction": {
           "method": "ai",

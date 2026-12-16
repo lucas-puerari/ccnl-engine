@@ -3805,7 +3805,7 @@
     "effective_from": "2022-07-01",
     "source": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
     "verification_status": "unverified",
-    "source_hash": "09e9659823489f4619ea603990feadf166c5bebab06f2933bb8252391ff7aee5",
+    "source_hash": "451540a889817300179d473973b858d748c80764eddd8325917bcafab8b31db2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4640,7 +4640,10 @@
         }
       ],
       "starts": "first_or_sixteenth",
-      "suspended_by_absence": true,
+      "suspended_by": [
+        "sickness",
+        "injury"
+      ],
       "tfr_base": false,
       "provenance": {
         "status": "verified",
@@ -4656,7 +4659,7 @@
           "section": "Art. 43 - Preavviso di licenziamento e di dimissioni e indennità sostitutiva; art. 44 c. 2",
           "quote": "1. In caso di cessazione del rapporto di lavoro a tempo indeterminato, ad eccezione dei casi in cui la vigente normativa non prevede il preavviso, al lavoratore compete il preavviso nelle seguenti misure: Fino a 5 anni di servizio effettivamente compiuto: 1°Q e 1° Super e 1° C e 1° 2 mesi 2° 1 mese 3° e 4° 20 giorni 5° e 6° 15 giorni Da oltre 5 anni fino a 10 anni di servizio effettivamente compiuto: 1°Q e 1° Super e 1° C e 1° 2 mesi 2° 45 giorni di calendario 3° e 4° 1 mese 5° e 6° 20 giorni di calendario Oltre i 10 anni di servizio effettivamente compiuto: 1°Q e 1° Super e 1° C e 1° 2 mesi 2° 2 mesi di calendario 3° e 4° 1 mese 5° e 6° 20 giorni di calendario 2. I periodi di preavviso sopra indicati dovranno essere osservati a favore dell'azienda anche dai lavoratori in caso di dimissioni. [...] 4. I termini di preavviso decorrono: dal 16 del mese, quando la disdetta venga data entro il giorno 15; dal primo giorno del mese successivo, quando la disdetta venga data dopo il giorno 15. [...] 6. Il periodo di preavviso non può avere inizio nel decorso di comprovata malattia od infortunio, e la malattia e l'infortunio inoltre interrompono il periodo di preavviso. [...] art. 44 c. 2: sono escluse dalla quota annua della retribuzione utile ai fini del calcolo del trattamento di fine rapporto [...] l'indennità sostitutiva del preavviso"
         },
-        "transformation": "'Fino a 5 anni [...] compiuto' closes the first band at 60 months, 'fino a 10 anni' the second at 120; equal lengths of consecutive bands are merged. The act by the 15th starts the notice on the 16th, a later one on the 1st of the next month (first_or_sixteenth). Sickness and work injury keep the notice from starting and interrupt it (suspended_by_absence). Art. 44 c. 2 keeps the indemnity out of the TFR. The termination at the end of an apprenticeship's training is not this notice.",
+        "transformation": "'Fino a 5 anni [...] compiuto' closes the first band at 60 months, 'fino a 10 anni' the second at 120; equal lengths of consecutive bands are merged. The act by the 15th starts the notice on the 16th, a later one on the 1st of the next month (first_or_sixteenth). Sickness and work injury keep the notice from starting and interrupt it (suspended_by). Art. 44 c. 2 keeps the indemnity out of the TFR. The termination at the end of an apprenticeship's training is not this notice.",
         "note": "Scanned signed PDF: the quote is read from the OCR of physical pages 31-32, identical to the text layer of the same text published by a municipal pharmacy (sha256 9f5a4695...).",
         "extraction": {
           "method": "ai",
