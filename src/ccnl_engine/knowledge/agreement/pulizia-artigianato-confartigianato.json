@@ -133,8 +133,8 @@
         "text": "APPRENTICE SENIORITY (Art. 58 point 7-bis of the renewal of 17 December 2025, p. 5): from 1 January 2026 the apprentices mature the increments at 6 euro each, not scaled by the apprenticeship percentage (seniority_increments.apprentice_amount); none before. The service of the apprentices already employed counts from 1 January 2026 (caller's Employment.seniority); the repricing at qualification follows the level from then."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: operai in the 2025 Art. 50 map to repository levels 4/5/6 (operaio); older Art. 49 applies to impiegati and 3°S. 2014 Art. 49 (PDF p. 29) has 1½/2/2½ months for levels 1/2/3S and 1/1½/2 months for 3/4, so entire non-integer ladders are omitted; repo classifies level 4 as operaio, so do not also assign the impiegato table to level 4. 2025 Art. 50 note on PDF p. 5 makes the new operaio terms effective for terminations from 1 February 2026; pre-effective-date terms (2014 Art. 50: 6/8/10 days) are not encoded. Any weekday is allowed: day_after is only the closest available start and may differ from same-day commencement. The article does not specify whether days are working/calendar days or whether indemnity includes ratei, or whether indemnity itself enters the TFR base.",
+        "kind": "info",
+        "text": "TERMINATION NOTICE: art. 49 (impiegati and 3S, months by service from the middle or the end of the month) and art. 50 (operai, 6/8/10 days for acts to 31 January 2026, 12/16/20 from 1 February 2026). Levels 3 and 4 hold impiegati and operai: Employment.category selects the ladder. An operaio classified at levels 1, 2 or 3S takes the impiegati notice.",
         "capability": "termination_notice"
       }
     ]
@@ -627,6 +627,33 @@
         ],
         "findings": [
           "The source scan's OCR confirms unused permits expire and are paid at the current global remuneration after 30 September of the following year. The existing permit_deadline with carry_fixed already encodes this; only the stale limitation note changed. Rome and extra flexibility hours remain outside that rule."
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-pulizia-artigianato-notice",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The notice of arts. 49 and 50 of the CCNL of 2014 and of art. 50 of the renewal of 17 December 2025.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice",
+          "levels"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2025/12/Rinnovo-CCNL-servizi-di-pulizie_17.12.2025.pdf",
+            "sha256": "4bef34edad3ebf73772735fb48819b75fdfaf991eb9c53640e492c4f48ca0416"
+          },
+          {
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2014/09/CCNL-Pulizie-18-sette-2014_Firmato-84b.pdf",
+            "sha256": "3b9549505ed29bae42278201160fadfb7427d07ec4113228eeb09aefb33b212e"
+          }
+        ],
+        "findings": [
+          "The notice was not encoded: the operai days change for acts from 1 February 2026, now a band window of the act date.",
+          "Levels 3 and 4 hold impiegati d'ordine and operai (2025 art. 15: 'lavoratori con mansioni impiegatizie inquadrati al 3° e 4° livello'): their category is now left to the worker."
         ]
       }
     ]
@@ -3168,7 +3195,7 @@
       "code": "3",
       "order": 4,
       "description": "Impiegati d'ordine, operai specializzati",
-      "category": "impiegato",
+      "category": null,
       "base_salary": {
         "periods": [
           {
@@ -3760,7 +3787,7 @@
       "code": "4",
       "order": 3,
       "description": "Impiegati d'ordine, operai qualificati",
-      "category": "operaio",
+      "category": null,
       "base_salary": {
         "periods": [
           {
@@ -5541,7 +5568,7 @@
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
     "verification_status": "unverified",
     "published_at": "2026-09-12",
-    "source_hash": "92b0bfab16e3f2ca9673398d71cbd93feaa58df4cd36159649d098bcb9bb7fe6",
+    "source_hash": "8f15a5488802da47278706a20a01aef1a1815912138b873c3e85035121f51af6",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
@@ -6397,6 +6424,233 @@
             "verification_status": "verified",
             "review_id": "2026-11-16-ai-pulizia-artigianato-confartigianato-time-supplements"
           }
+        }
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "1",
+            "2",
+            "3S"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3S"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 2
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "3S"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "days": 15
+        },
+        {
+          "levels": [
+            "3",
+            "4"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1
+        },
+        {
+          "levels": [
+            "3",
+            "4"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "3",
+            "4"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2
+        },
+        {
+          "levels": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 6,
+          "starts": "day_after",
+          "acts_until": "2026-01-31"
+        },
+        {
+          "levels": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "days": 8,
+          "starts": "day_after",
+          "acts_until": "2026-01-31"
+        },
+        {
+          "levels": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 10,
+          "starts": "day_after",
+          "acts_until": "2026-01-31"
+        },
+        {
+          "levels": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 12,
+          "starts": "day_after",
+          "acts_from": "2026-02-01"
+        },
+        {
+          "levels": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "days": 16,
+          "starts": "day_after",
+          "acts_from": "2026-02-01"
+        },
+        {
+          "levels": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 20,
+          "starts": "day_after",
+          "acts_from": "2026-02-01"
+        }
+      ],
+      "starts": "first_or_sixteenth",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "pulizia-artigianato-rinnovo-2025",
+            "title": "Rinnovo CCNL servizi di pulizia artigianato, 17 dicembre 2025",
+            "kind": "associazione",
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2025/12/Rinnovo-CCNL-servizi-di-pulizie_17.12.2025.pdf",
+            "sha256": "4bef34edad3ebf73772735fb48819b75fdfaf991eb9c53640e492c4f48ca0416"
+          },
+          "page": "5",
+          "section": "Art. 50 - Preavviso di licenziamento e di dimissioni - Operai, nota a verbale",
+          "quote": "La modifica inerente al periodo di preavviso prevista nella presente ipotesi di accordo troverà applicazione per i licenziamenti e le dimissioni effettuate a decorrere dal 1° febbraio 2026. Per i licenziamenti e le dimissioni effettuati in data antecedente al 1° febbraio 2026 continuerà a trovare applicazione la previgente disciplina."
+        },
+        "transformation": "Art. 50 of the renewal of 17 December 2025 (p. 5): operai 12, 16, 20 calendar days up to 5 years of service, up to 10 and beyond, for either cause, on any day, for acts from 1 February 2026; the CCNL of 18 September 2014 art. 50 (pp. 29-30), kept for earlier acts: 6, 8, 10 days. Art. 49 of 2014 (p. 29), unchanged since: levels 1, 2 and 3S 1 1/2, 2, 2 1/2 months; impiegati of levels 3 and 4 1, 1 1/2, 2 months; from the middle or the end of the month, for either cause. Levels 3 and 4 hold impiegati d'ordine and operai (art. 15 of 2025 names impiegati of levels 3 and 4), so their bands name the category; 3S is named in art. 49 whatever the category.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-16T17:50:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T17:50:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-pulizia-artigianato-notice"
         }
       }
     }
