@@ -59,7 +59,7 @@ def resignation_unworked_days(
     )
     if band is None:
         return None
-    starts = band.starts or rules.starts
+    starts = rules.start_of(band, event.received_on)
     period = period_of(
         band, event.received_on, starts, terms.week_days, terms.holidays, terms.absences
     )

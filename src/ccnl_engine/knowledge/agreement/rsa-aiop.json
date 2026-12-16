@@ -99,9 +99,9 @@
         "text": "COMPORTO OF SEVERAL ILLNESSES (Malattia - conservazione del posto, PDF p. 39, https://www.aiop.it/Portals/0/documenti/CCNL/ccnl_AiopRSA_v1_0.pdf, sha256 278e7c71b2b22f866dedd0aa4b89357df908966b3ce80d7c39fa58dc39744e4e): 'Il datore di lavoro può recedere dal rapporto allorquando il lavoratore si assenti oltre il limite dei dodici mesi complessivi (sommando tutti gli eventi) nell'arco di un quadriennio mobile.' Modelled as sickness_rules.comporto_windows: 365 days within the 48 months before the day; 12 months as 365 days; the 2 more months of a relapse with a long hospital stay are not modelled."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: a requires 15 days of actual work; model supports calendar days only. Levels A, B, C: both causes omitted because their 15 days are days of actual work, not calendar days; the model has no working-day unit. Remaining levels D1–H map verbatim to the repository level codes. Default day_after is a modelling fallback: art. 60 specifies no commencement day. extra_months_included=false is a fallback, not an explicit exclusion: art. 60 does not specify whether the indemnity includes the thirteenth-month accrual. Art. 61 expressly includes the indemnity in the TFR base. The 3 October 2023 bridge agreement references the 2012 CCNL and amends specified provisions but not art. 60; its rollover and later supersession should be verified before adoption. The downloaded FRG-hosted bridge PDF is a secondary reproduction of a primary agreement.",
-        "capability": "termination_notice"
+        "kind": "info",
+        "capability": "termination_notice",
+        "text": "TERMINATION NOTICE (art. 66 of the CCNL of 10 December 2026, same lengths as art. 60 of 2012): 15 days of actual work for levels A, B and C, 30 calendar days for the others, dismissal and resignation alike; from the next 16th or 1st for an act received from 11 December 2026, the day after before; the indemnity is in the TFR base (art. 67). Level D4 (assistente infermiere) of art. 45 is not in the bundle: the signed text sets no pay for it."
       }
     ]
   },
@@ -2160,7 +2160,7 @@
     "effective_until": null,
     "source": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
     "verification_status": "unverified",
-    "source_hash": "447644ad3d6f0c4f8a622ffb7ee67459b4f51e176a38814659b34489c966964a",
+    "source_hash": "3c5bca041600a25794d3ffe80d384bbb01611fbdea4263aac8d13ea99969073d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2644,6 +2644,72 @@
           }
         }
       }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "A",
+            "B",
+            "C"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 15,
+          "working_days": true
+        },
+        {
+          "levels": [
+            "D1",
+            "D2",
+            "D3",
+            "E1",
+            "E2",
+            "E3",
+            "F",
+            "G",
+            "H"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 30
+        }
+      ],
+      "starts": "first_or_sixteenth",
+      "starts_from": "2026-12-11",
+      "tfr_base": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "aiop-ccnl-rsa-ugl-fials-2026",
+            "title": "CCNL personale delle strutture residenziali e socio-sanitarie associate AIOP (AIOP, UGL Salute, FIALS-CONFSAL), 10 dicembre 2026",
+            "kind": "associazione",
+            "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+            "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9",
+            "published_on": "2026-12-10"
+          },
+          "page": "40",
+          "section": "Art. 66 (preavviso), art. 67 (TFR)",
+          "quote": "Il pre avviso di licenziamento o di dimissioni [...] è fissato nella misura di giorni quindici di lavoro effettivo per i livelli A-B-C e trenta di calendario per tutto il restante personale dipendente. I suddetti termini di pre avviso decorrono dal 16° giorno del mese se il recesso è stato comunicato nei primi 15 giorni del mese ovvero dal 1° giorno del mese successivo"
+        },
+        "transformation": "Art. 66 for dismissal and resignation alike, with no service ladder: 15 days of actual work for levels A, B and C (working_days), 30 calendar days for the others. The notice starts on the next 16th or 1st (first_or_sixteenth) for an act received from 11 December 2026, the day after the signature (art. 4: effects from the day after the stipula); an earlier act starts the day after, as under art. 60 of the CCNL of 2012, which sets the same lengths and no start day. The indemnity is the gross pay of the missing days; art. 67 puts it in the TFR base. Level D4 (assistente infermiere), added by art. 45, is not a level of the bundle: the signed text gives it no pay in art. 54.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-13T10:08:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-rsa-aiop-notice",
+          "effective_from": "2012-03-22"
+        },
+        "note": "Not modelled: the dismissal notice counted in the service even when paid in lieu, and the right of the party receiving the act to end the employment at once without indemnity."
+      }
     }
   },
   "verification": {
@@ -2837,6 +2903,27 @@
         "independence": "separate_model",
         "checked": [
           "coverage.notes.seniority_premium_2023"
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-rsa-aiop-notice",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The termination notice of art. 66 and the TFR base of art. 67, from a proposal by gpt-6-sol on the signed text of 10 December 2026, against art. 60 of the CCNL of 2012.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+            "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9"
+          }
+        ],
+        "findings": [
+          "The quotes match the text layer of the signed PDF (sha256 recorded), p. 40 and p. 5. The proposal applied the new start to every act and listed level D4: the start now applies from 11 December 2026 (starts_from), and D4 is left out because the bundle has no such level and art. 54 gives it no pay."
         ]
       }
     ]

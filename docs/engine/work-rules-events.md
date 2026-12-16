@@ -152,7 +152,9 @@ received (or, where the CCNL says so, from the next 1st or 16th of a month,
 `starts: first_or_sixteenth`) and ends as art. 1187 c.c. reads art. 2963 c.c.: on the day of
 the last month corresponding to the day of receipt (one month on an act of
 28 February ends on 28 March; of 31 January, on 28 February), then the
-days of the band.
+days of the band. A start a renewal introduced applies from `starts_from`:
+an act received earlier starts the day after (RSA AIOP art. 66, from 11
+December 2026).
 
 The service is measured to the day on the day the act is received: a
 service of five years and ten days is beyond a band "up to 5 years"
