@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.compensation.presence.inputs import validate_presence_days
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.extra_month.balance.validators import imported_window_errors
-from ccnl_engine.period.request.events.validators import event_errors
+from ccnl_engine.period.request.events.validators import event_errors, settled_errors
 from ccnl_engine.period.request.meal import validate_meal_days
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.validators import require_decimal
@@ -68,7 +68,9 @@ def check_employment_fit(request: PeriodCalculationRequest) -> None:
     Raises:
         InvalidInputError: When the regular run has no day of employment
             (:func:`employment_gap`), an event does not fit the employment
-            (:func:`~ccnl_engine.period.request.events.validators.event_errors`)
+            (:func:`~ccnl_engine.period.request.events.validators.event_errors`),
+            states a settlement or a notice a closed run paid
+            (:func:`~ccnl_engine.period.request.events.validators.settled_errors`)
             or an imported extra-month window holds more than it could
             (:func:`~ccnl_engine.extra_month.balance.validators.imported_window_errors`).
     """
@@ -76,12 +78,15 @@ def check_employment_fit(request: PeriodCalculationRequest) -> None:
     gap = employment_gap(request.period_id, request.run, period)
     if gap is not None:
         raise InvalidInputError(gap, feature="employment_facts")
-    errors = event_errors(request.events, period)
+    state = request.opening_state
+    errors = (
+        *event_errors(request.events, period),
+        *settled_errors(request.events, state.termination),
+    )
     if errors:
         raise InvalidInputError(
             "; ".join(errors), field="PeriodFacts.events", feature="employment_facts"
         )
-    state = request.opening_state
     imported = imported_window_errors(
         () if state is None else state.accrual.extra_month_windows, period
     )
