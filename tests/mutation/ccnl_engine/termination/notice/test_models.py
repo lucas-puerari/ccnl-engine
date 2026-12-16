@@ -173,6 +173,28 @@ def test_a_notice_from_the_first_or_the_sixteenth(
 
 
 @pytest.mark.parametrize(
+    ("received", "first", "last"),
+    [
+        (date(2026, 3, 10), date(2026, 3, 15), date(2026, 4, 14)),
+        (date(2026, 3, 14), date(2026, 3, 15), date(2026, 4, 14)),
+        (date(2026, 3, 15), date(2026, 4, 1), date(2026, 4, 30)),
+        (date(2026, 3, 16), date(2026, 4, 1), date(2026, 4, 30)),
+        (date(2026, 2, 28), date(2026, 3, 1), date(2026, 3, 31)),
+        (date(2026, 12, 31), date(2027, 1, 1), date(2027, 1, 31)),
+    ],
+)
+def test_a_notice_from_the_first_or_the_fifteenth(
+    received: date, first: date, last: date
+) -> None:
+    """One month from the first 1st or 15th after the act."""
+    period = notice_period(
+        _band(None, months=1, days=0), received, NoticeStart.FIRST_OR_FIFTEENTH
+    )
+
+    assert (period.first_day, period.last_day) == (first, last)
+
+
+@pytest.mark.parametrize(
     ("months", "days", "last", "length"),
     [(2, 0, date(2026, 5, 9), 61), (0, 50, date(2026, 4, 28), 50)],
     ids=["two-months", "fifty-days"],
@@ -662,3 +684,74 @@ def test_the_ceramica_industria_notice(
     assert band is not None
     assert (band.months, band.days) == term
     assert work.notice.band("E1", _D, 10, WorkerCategory.IMPIEGATO) is None
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "level", "cause", "category", "roles", "service", "term"),
+    [
+        ("federcasa", "Bs", _R, None, frozenset(), 10, (1, 15)),
+        ("noleggio-autobus-conducente-anav", "C4", _R, None, frozenset(), 10, (0, 7)),
+        (
+            "occhiali-occhialeria-industria",
+            "4S",
+            _R,
+            None,
+            frozenset({"intermedio"}),
+            60,
+            (0, 7),
+        ),
+        (
+            "occhiali-occhialeria-industria",
+            "4",
+            _D,
+            WorkerCategory.OPERAIO,
+            frozenset(),
+            200,
+            (0, 18),
+        ),
+        ("occhiali-occhialeria-industria", "Q", _R, None, frozenset(), 61, (3, 0)),
+        ("universita-tecnologi-aran", "TECNOLOGO", _R, None, frozenset(), 61, (1, 15)),
+        ("turismo-confesercenti", "6S", _R, None, frozenset(), 61, (0, 20)),
+    ],
+)
+def test_the_resignation_and_role_bands_of_five_ccnls(
+    ccnl: str,
+    level: str,
+    cause: TerminationCause,
+    category: WorkerCategory | None,
+    roles: frozenset[str],
+    service: int,
+    term: tuple[int, int],
+) -> None:
+    """Halved resignations, rounded down; intermedi by role; operai in days."""
+    work = load_ccnl(ccnl).work_rules
+    assert work is not None
+    assert work.notice is not None
+    band = work.notice.band(level, cause, service, category, roles=roles)
+    assert band is not None
+    assert (band.months, band.days) == term
+
+
+@pytest.mark.parametrize(
+    ("level", "cause", "service", "days"),
+    [
+        ("Q", _D, 60, 60),
+        ("1", _R, 61, 90),
+        ("3S", _D, 121, 60),
+        ("4S", _R, 100, 30),
+        ("5", _D, 10, 20),
+        ("6", _R, 200, 20),
+        ("6", _D, 30, 15),
+    ],
+)
+def test_the_distribuzione_cooperativa_notice(
+    level: str, cause: TerminationCause, service: int, days: int
+) -> None:
+    """ANCC art. 200: calendar days by level group, the same for resignation."""
+    work = load_ccnl("distribuzione-cooperativa-ancc").work_rules
+    assert work is not None
+    assert work.notice is not None
+    assert work.notice.tfr_base is False
+    band = work.notice.band(level, cause, service)
+    assert band is not None
+    assert (band.months, band.days) == (0, days)

@@ -711,7 +711,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/distribuzione-cooperativa-ancc",
       "ruleset_version": "2026.2",
-      "source_hash": "71871e250e789ce8835f7a1c67f62d1f1c6bf677f3e0c57715d971ba11f3d191",
+      "source_hash": "fe75f460593c9b58e0e1e8ac2db4b3d30373db64bcf0c26d384f31a85739d2da",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/distribuzione-cooperativa-ancc.json.gz"
@@ -830,7 +830,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/elettrico-elettricita-futura",
       "ruleset_version": "2026.2",
-      "source_hash": "5bd2f6cd46f30f3fabe02b6d28c59e625cfcb9d4925c1683d0d5244e74aedbfa",
+      "source_hash": "4c1c6451003c24e1b2f98bbdcf7dee930bab609fbc9eddcf2c39b33c6adc0d7a",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/elettrico-elettricita-futura.json.gz"
@@ -969,7 +969,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/federcasa",
       "ruleset_version": "2026.2",
-      "source_hash": "34eacc48850ee5333ef1e2562ec54ef5816f87907112f22f561e39912f54e0c6",
+      "source_hash": "2be10d27e10bd82d8b7ae11e8b19b4a7a245529a0b0edfe43a5e8e3005ac8129",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/federcasa.json.gz"
@@ -1088,7 +1088,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/gas-acqua-utilitalia",
       "ruleset_version": "2026.2",
-      "source_hash": "2c5d9fb41b923d2035842461b1300a2dbe903d94d94a0547514a9b19a214d365",
+      "source_hash": "80919db233e386489b3cf4b9ad0afcc8ff9023d89db7b451f627f634db60fd64",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/gas-acqua-utilitalia.json.gz"
@@ -1564,7 +1564,7 @@
       "valid_to": "2026-12-31",
       "ruleset_id": "ccnl/noleggio-autobus-conducente-anav",
       "ruleset_version": "1.0.0",
-      "source_hash": "be7ee9f46f8d33ef02fbc89b98511cd2ce3acaded1460b2c3bdbdd8b8ec337bb",
+      "source_hash": "ae9a7e5af0511f3aaa3e254cd4419b9c3fb8426a91b53e5b913f20f22357e950",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/noleggio-autobus-conducente-anav.json.gz"
@@ -1581,7 +1581,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/occhiali-occhialeria-industria",
       "ruleset_version": "2026.2",
-      "source_hash": "71044e44584d218cb0550229a3840bb820dc1b4942245e4b2676310eec22a096",
+      "source_hash": "d26ef38b3adbea9e8c668788a9d98465049869c76de062f2e6c892d74caad11c",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/occhiali-occhialeria-industria.json.gz"
@@ -2176,7 +2176,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/turismo-confesercenti",
       "ruleset_version": "2026.2",
-      "source_hash": "44cbe79b6d600957ab3dc89bdcffadad3e666ea8942746545d3903e79c7872fd",
+      "source_hash": "29b4c887321a0db5dd2520616476f284908b2e49fb88a98acd6b6edc4c7eeb0e",
       "source_type": "commercial_secondary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/turismo-confesercenti.json.gz"
@@ -2261,7 +2261,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/universita-tecnologi-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "ff89ee288e05bc7374155286b949a120df2e99777f370ede681bd7dbfe9ca14a",
+      "source_hash": "c0bf72c4940db53994af94fbe4035d6381abb148fa533466c96940be8ec003ab",
       "source_type": "official_primary",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/universita-tecnologi-aran.json.gz"

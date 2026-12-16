@@ -88,8 +88,8 @@
         "text": "COMPORTO (Art. 21 cc. 1-2, CCNL 11 febbraio 2025 (CNEL K051), PDF p. 49, https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/K051/221685.pdf, sha256 6e317dea1b74d55618e655abc6477c5e006fbf960c2cacb8dc37ad61218ce8e3): 'il lavoratore, non in prova, ha diritto alla conservazione del posto per un periodo di 12 mesi. Si considera prosecuzione del periodo di malattia quella che intervenga non oltre 30 giorni dalla cessazione della malattia precedente'; 'raggiunga il limite di 18 mesi di assenza [...] entro l'arco massimo di 36 mesi consecutivi. Nel computo dei predetti limiti non si tiene conto dei periodi di degenza ospedaliera'. Modelled as max_duration_days 360 and sickness_rules.comporto_windows (540 days within 36 months, hospital stays left out); months of 30 days as the article states. The 32 months of the named serious illnesses and the apprentice and fixed-term limits are not modelled."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: a separate eight-day notice for old-age pension eligibility overrides service bands; the model has no pension-eligibility condition. The agreement has later renewal material.",
+        "kind": "info",
+        "text": "TERMINATION NOTICE (art. 26 of the CCNL 2025-2027): 1, 3, 4 months up to 2, 10, over 10 years; resignation at half; 8 calendar days (4 on resignation) for a worker meeting the old-age pension requirements (role old_age_pension_eligible); from the next 16th or 1st.",
         "capability": "termination_notice"
       }
     ]
@@ -376,6 +376,27 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.leave_rules.week_days_annual_days"
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-elettrico-notice",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The termination notice of art. 26, from a proposal by gpt-6-sol on the 2025-2027 integral text and the signed CCNL of 11 February 2025.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/elettrico/251223_%20ELETTRICO_CCNL%202025-2027%20-%20TESTO%20INTEGRALE.pdf",
+            "sha256": "ed6009cfc644dddfb5836b427f4c2cbf5bf6d9c0c53bfe90afecaa7a20aebec9"
+          }
+        ],
+        "findings": [
+          "The bands, the 8-day term of the pension-eligible worker, the halving and the start match the text layer of PDF pp. 83-84."
         ]
       }
     ]
@@ -3542,7 +3563,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216334",
     "verification_status": "unverified",
-    "source_hash": "5bd2f6cd46f30f3fabe02b6d28c59e625cfcb9d4925c1683d0d5244e74aedbfa",
+    "source_hash": "4c1c6451003c24e1b2f98bbdcf7dee930bab609fbc9eddcf2c39b33c6adc0d7a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4373,6 +4394,226 @@
           "quote": "Il trattamento spettante ai lavoratori in caso di coincidenza con la domenica delle giornate considerate festive dalla vigente legislazione in materia (legge 27 maggio 1949, n. 260, legge 5 marzo 1977, n. 54, e DPR 28 dicembre 1985, n. 792), nonché della ricorrenza del S. Patrono del luogo dove il dipendente lavora è regolato dalla legge 31 marzo 1954, n. 90, e dagli artt. 1, 3 e 4 dell’Accordo Interconfederale 3 dicembre 1954"
         },
         "transformation": "Every holiday of the law in force (4 October from 2026, L. 151/2025; 4 November, celebrated on the first Sunday of November by L. 54/1977) and the patron, falling on a Sunday, are paid with a daily quota of the retribuzione over 26 (art. 38 c. 2); for a worker resting on another day, on the coincidence with the rest day (on_rest_day). The suppressed holidays coinciding with the rest day are not paid (c. 39): they are not in the list."
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "QS",
+            "Q",
+            "ASS",
+            "AS",
+            "A1S",
+            "A1",
+            "BSS",
+            "BS",
+            "B1S",
+            "B1",
+            "B2S",
+            "B2",
+            "CS",
+            "C1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "days": 8,
+          "roles": [
+            "old_age_pension_eligible"
+          ]
+        },
+        {
+          "levels": [
+            "QS",
+            "Q",
+            "ASS",
+            "AS",
+            "A1S",
+            "A1",
+            "BSS",
+            "BS",
+            "B1S",
+            "B1",
+            "B2S",
+            "B2",
+            "CS",
+            "C1"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "days": 4,
+          "roles": [
+            "old_age_pension_eligible"
+          ]
+        },
+        {
+          "levels": [
+            "QS",
+            "Q",
+            "ASS",
+            "AS",
+            "A1S",
+            "A1",
+            "BSS",
+            "BS",
+            "B1S",
+            "B1",
+            "B2S",
+            "B2",
+            "CS",
+            "C1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 1,
+          "up_to_months": 24
+        },
+        {
+          "levels": [
+            "QS",
+            "Q",
+            "ASS",
+            "AS",
+            "A1S",
+            "A1",
+            "BSS",
+            "BS",
+            "B1S",
+            "B1",
+            "B2S",
+            "B2",
+            "CS",
+            "C1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 3,
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "QS",
+            "Q",
+            "ASS",
+            "AS",
+            "A1S",
+            "A1",
+            "BSS",
+            "BS",
+            "B1S",
+            "B1",
+            "B2S",
+            "B2",
+            "CS",
+            "C1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 4
+        },
+        {
+          "levels": [
+            "QS",
+            "Q",
+            "ASS",
+            "AS",
+            "A1S",
+            "A1",
+            "BSS",
+            "BS",
+            "B1S",
+            "B1",
+            "B2S",
+            "B2",
+            "CS",
+            "C1"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "days": 15,
+          "up_to_months": 24
+        },
+        {
+          "levels": [
+            "QS",
+            "Q",
+            "ASS",
+            "AS",
+            "A1S",
+            "A1",
+            "BSS",
+            "BS",
+            "B1S",
+            "B1",
+            "B2S",
+            "B2",
+            "CS",
+            "C1"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1,
+          "days": 15,
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "QS",
+            "Q",
+            "ASS",
+            "AS",
+            "A1S",
+            "A1",
+            "BSS",
+            "BS",
+            "B1S",
+            "B1",
+            "B2S",
+            "B2",
+            "CS",
+            "C1"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 2
+        }
+      ],
+      "starts": "first_or_sixteenth",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "filctem-ccnl-elettrico-2025-2027",
+            "title": "CCNL settore elettrico 2025-2027, testo integrale (FILCTEM CGIL)",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/elettrico/251223_%20ELETTRICO_CCNL%202025-2027%20-%20TESTO%20INTEGRALE.pdf",
+            "sha256": "ed6009cfc644dddfb5836b427f4c2cbf5bf6d9c0c53bfe90afecaa7a20aebec9",
+            "published_on": "2025-12-23"
+          },
+          "page": "83-84",
+          "section": "Art. 26 (preavviso, trattamento sostitutivo)",
+          "quote": "- mesi 1 per i lavoratori con anzianità fino a 2 anni compiuti; - mesi 3 per i lavoratori con anzianità da 2 a 10 anni compiuti; - mesi 4 per i lavoratori con anzianità oltre i 10 anni compiuti. 2. A partire da gennaio 2023, il preavviso nei confronti dei lavoratori in possesso dei requisiti previsti dalla legge per il pensionamento di vecchiaia è pari ad 8 giorni di calendario. 3. I predetti termini sono ridotti alla metà nel caso in cui il rapporto di lavoro sia risolto dal lavoratore. 4. I termini della disdetta decorrono dalla metà o dalla fine di ciascun mese."
+        },
+        "transformation": "Art. 26: every level 1, 3, 4 months up to 2 completed years (24 months), up to 10 (120), beyond; resignation at half (15 days, 1 month and 15 days, 2 months). From January 2023 a worker meeting the legal requirements of the old-age pension (role old_age_pension_eligible) takes 8 calendar days, 4 on resignation. From the next 16th or 1st. The signed CCNL of 11 February 2025 (CNEL 221685) holds the same article.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-16T09:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T21:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-elettrico-notice",
+          "effective_from": "2025-01-01"
+        },
+        "note": "The caller states the role old_age_pension_eligible, or an empty set of roles, for the notice to be computed. Art. 26 does not say whether the indemnity is in the TFR base. Not modelled: the recipient's early end without indemnity (c. 7); sickness does not interrupt a resignation notice (c. 9), as the default."
       }
     }
   }
