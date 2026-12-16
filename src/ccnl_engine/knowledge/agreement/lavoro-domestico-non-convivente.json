@@ -1894,7 +1894,8 @@
           "verification_status": "verified",
           "review_id": "2026-11-15-ai-lavoro-domestico-supplements"
         }
-      }
+      },
+      "hourly_divisor_weekly_hours": 40
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",

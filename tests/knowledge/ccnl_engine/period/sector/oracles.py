@@ -28,6 +28,9 @@ and a 2025 income of 40,000 EUR (no renewal substitute tax):
   employees, the tranche of June;
 - coop sociali: Cooperative sociali C1, 50 employees, the quattordicesima
   of half a month;
+- logistica: Logistica, Trasporto Merci e Spedizione Confetra 3rd level
+  Super impiegato, 50 employees, fourteen payments and the holidays that
+  fall on a Saturday or a Sunday;
 - edilizia-impiegati: ANCE impiegato of the 3rd level, 30 employees,
   fourteen payments, the EDR outside the TFR and the Prevedi contributo
   contrattuale.
@@ -99,6 +102,9 @@ __all__ = [
     "FIXED_TERM_YEAR",
     "INDUSTRIA_JUNE",
     "INDUSTRIA_YEAR",
+    "LOGISTICA_JUNE",
+    "LOGISTICA_SANILOG",
+    "LOGISTICA_YEAR",
     "MID_MONTH_FROM",
     "MID_MONTH_UNTIL",
     "MID_MONTH_YEAR",
@@ -899,6 +905,111 @@ COOP_SOCIALI_YEAR = sector_year(
 )
 COOP_SOCIALI_JUNE = sector_year(
     _coop_june(), _TERZIARIO, _HALF_YEAR, terminated=True, health=COOP_SANITA
+)
+
+
+# Logistica: Logistica, Trasporto Merci e Spedizione Confetra, 3rd level
+# Super impiegato, 50 employees.
+#
+# Testo unico of the CCNL of 6 December 2024 (verbale of 25 September 2025),
+# sha256 99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24.
+# Left out for a hire on 1 January 2026: the EDR of art. 60 c. 8 and the 5
+# EUR element of the Sezione seconda (workers in service on 26 January
+# 2011), the terzo elemento (art. 61 note, seniority to 1981), the mensa
+# indemnity ("ove esiste"), the scatti (art. 17, the first after two years)
+# and the reduced accrual of art. 4 bis (only under a company agreement).
+# The Sezione prima (ex CCNL autotrasporto, spedizione merci e logistica)
+# applies: its daily pay is the monthly over 22 (art. 61 c. 3), not the
+# 1/26 of the magazzini generali (art. 73 c. 5, Sezione seconda).
+
+#: 3rd level Super from 1 January 2026, minimo plus EPA, p. 80: "3°Super
+#: (+40,00) 1.970,37 30,00 2.000,37 132"; the next tranche is of 1 January
+#: 2027.  The EPA is part of the retribuzione globale (art. 61 c. 1 n. 10).
+_LOGISTICA_3S = Decimal("2000.37")
+#: EDR of the accordo of 18 May 2021, pp. 82-83: "3°Super 10,00", paid
+#: "da gennaio 2022 per 13 mensilità" to every worker, without "incidenza su
+#: alcun istituto contrattuale": on the twelve months and the tredicesima,
+#: not on the quattordicesima, the holiday quota or the leave.  It is in the
+#: TFR base (art. 37 c. 2: "edr ex accordo rinnovo CCNL 18 maggio 2021").
+_LOGISTICA_EDR = Decimal("10.00")
+_LOGISTICA_MONTH = _LOGISTICA_3S + _LOGISTICA_EDR
+#: Quattordicesima (art. 19, pp. 41-42): the retribuzione globale "in vigore
+#: al 30 giugno", for the year from 1 July to 30 June, paid "entro la prima
+#: decade di luglio" (10 July), in twelfths of the months of service: six
+#: for a hire on 1 January.  Tredicesima (art. 18): the November pay, paid
+#: "normalmente il 16 dicembre", with the EDR.  Both in the TFR base (art. 18
+#: c. 3, art. 19 c. 3).
+_LOGISTICA_FOURTEENTH = _cents(_LOGISTICA_3S * 6 / 12)
+#: Sanilog (art. 51 c. 3, p. 63): 150 EUR a year from 2022, employer only,
+#: "per ciascun lavoratore" of a permanent contract, with the 10% INPS
+#: solidarity: 12.50 a month.  Comma 2 limits the benefits, not the
+#: contribution, to the workers "non in prova"; Ebilog (art. 52 c. 2) names
+#: the trial for its own contribution, so the oracle pays Sanilog from the
+#: hire.  Ebilog is a contractual fund the scenario leaves unstated.
+LOGISTICA_SANILOG = HealthFund(Decimal("12.50"))
+#: Art. 60 c. 2 (p. 84): a holiday of letter b) "cadenti di sabato, di
+#: domenica o in altra festività" pays, "in aggiunta alla retribuzione
+#: mensile", "la retribuzione globale di una giornata, calcolata in base ad
+#: un ventiduesimo di quella mensile", with the monthly pay only.  In 2026:
+#: 25 April and 15 August on a Saturday, 4 October (L. 151/2025, a
+#: variation c. 1 takes in) and 1 November on a Sunday, 26 December on a
+#: Saturday.  Easter Monday, 2 June, the patron of Alghero (29 September), 8
+#: and 25 December fall on weekdays; 4 November is no longer a holiday
+#: (art. 60 c. 8).  In the TFR base with the pay it is a day of.
+_LOGISTICA_HOLIDAY = _cents(_LOGISTICA_3S / 22)
+_LOGISTICA_HOLIDAY_MONTHS = frozenset({4, 8, 10, 11, 12})
+
+
+def _logistica_month(month: int, extra: Decimal = _ZERO) -> Pay:
+    holiday = _LOGISTICA_HOLIDAY if month in _LOGISTICA_HOLIDAY_MONTHS else _ZERO
+    gross = _LOGISTICA_MONTH + holiday + extra
+    return Pay(_run(month), gross, gross)
+
+
+def _logistica_year() -> tuple[Pay, ...]:
+    pays = [_logistica_month(m) for m in range(1, 13)]
+    fourteenth = _LOGISTICA_FOURTEENTH
+    pays.insert(6, Pay(_run(6, "fourteenth"), fourteenth, fourteenth))
+    thirteenth = _LOGISTICA_MONTH
+    pays.insert(12, Pay(_run(12, "thirteenth"), thirteenth, thirteenth))
+    return tuple(pays)
+
+
+#: Residual leave at the termination on 30 June: six twelfths of the 22
+#: working days of ferie (art. 24 cc. 1-3, p. 46; the half day rounded up
+#: does not arise), 11 days at the monthly pay over 22 (art. 61 c. 3); six
+#: twelfths of the 40 hours of permessi of art. 9 c. 14 ("in ragione di anno
+#: di servizio o frazione di esso") and of the 32 hours of the 4 abolished
+#: holidays of art. 14, 36 hours at the monthly pay over 168.  Without the
+#: EDR, which has no bearing on them.
+_LOGISTICA_LEAVE = _cents(Decimal(11) * _LOGISTICA_3S / 22) + _cents(
+    Decimal(36) * _LOGISTICA_3S / 168
+)
+
+
+def _logistica_june() -> tuple[Pay, ...]:
+    pays = [_logistica_month(m) for m in range(1, 6)]
+    #: The last month pays six twelfths of the tredicesima, the EDR with it,
+    #: and the quattordicesima of the six months, due on 10 July after the
+    #: end of the employment.
+    thirteenth = _cents(_LOGISTICA_MONTH * 6 / 12)
+    extra = thirteenth + _LOGISTICA_FOURTEENTH + _LOGISTICA_LEAVE
+    return (*pays, _logistica_month(6, extra))
+
+
+LOGISTICA_YEAR = sector_year(
+    _logistica_year(),
+    _INDUSTRIA,
+    _FULL_YEAR,
+    terminated=False,
+    health=LOGISTICA_SANILOG,
+)
+LOGISTICA_JUNE = sector_year(
+    _logistica_june(),
+    _INDUSTRIA,
+    _HALF_YEAR,
+    terminated=True,
+    health=LOGISTICA_SANILOG,
 )
 
 
