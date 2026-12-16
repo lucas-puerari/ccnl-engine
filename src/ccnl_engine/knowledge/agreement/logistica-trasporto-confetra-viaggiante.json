@@ -152,9 +152,9 @@
         "text": "TERZO ELEMENTO (art. 61, p. 86 of the consolidated text of 25 September 2025, sha256 99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24): a further element (EUR 17.52 at the 3rd level) is due only to workers with seniority up to 30 September 1981. A rare historical case, not modelled on the levels: the caller states it as an individual element (general criterion: rare cases through existing inputs)."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: the 2025 article includes six *working* days for operai alongside a different travelling-personnel table; the complete notice rule cannot be expressed as calendar days.",
-        "capability": "termination_notice"
+        "kind": "info",
+        "capability": "termination_notice",
+        "text": "TERMINATION NOTICE (art. 36 of the signed text of 25 September 2025): travelling staff of qualifica 3 20 calendar days, of qualifica 2 15 calendar days, qualifica 1 and riders six working days; from any day, dismissal and resignation alike; counted for the TFR (c. 4)."
       }
     ]
   },
@@ -3557,7 +3557,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "cae1cbb2c8b38f70a6e8d68862f0de8fd1cfe704a80abd1cdfead873a54be9a2",
+    "source_hash": "82b1425a900e1d6e46372b0dae946fb210e798ef6fedb9cce1ae2f4c74780f50",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4694,6 +4694,90 @@
           }
         }
       }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "A3",
+            "B3",
+            "C3"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 20,
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "levels": [
+            "D2",
+            "E2",
+            "F2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 15,
+          "categories": [
+            "operaio"
+          ]
+        },
+        {
+          "levels": [
+            "G1",
+            "H1",
+            "I110",
+            "I116",
+            "L110",
+            "L116",
+            "L119"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 6,
+          "working_days": true,
+          "categories": [
+            "operaio"
+          ]
+        }
+      ],
+      "starts": "day_after",
+      "tfr_base": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "confetra-testo-unico-logistica-2025",
+            "title": "CCNL logistica, trasporto merci e spedizione, testo unico firmato 25 settembre 2025 (Confetra)",
+            "kind": "associazione",
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24",
+            "published_on": "2025-09-25"
+          },
+          "page": "53-54",
+          "section": "Art. 36 (preavviso di licenziamento e di dimissioni)",
+          "quote": "d) Per gli operai non in prova, sei giorni lavorativi, decorrenti da qualsiasi giorno della settimana. e) Per il personale viaggiante non in prova inquadrato alla qualifica 3 parametri A, B, C, venti giorni di calendario decorrenti da qualsiasi giorno della settimana, e per il personale viaggiante non in prova inquadrato alla qualifica 2 parametri D, E, F quindici giorni di calendario"
+        },
+        "transformation": "Art. 36 c. 1 (e): travelling staff of qualifica 3 (A, B, C) 20 calendar days, of qualifica 2 (D, E, F) 15 calendar days; c. 1 (d): the other operai, qualifica 1 (G, H) and the riders (I, L, every parameter), six working days. From any day of the week (the day after the act), the same for dismissal and resignation: the halving and the 1st/16th start are for the impiegati only. Art. 36 c. 4 counts the notice, even when paid in lieu, for the TFR. The renewal of 6 December 2024 does not change art. 36.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-16T10:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T16:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-logistica-viaggiante-notice",
+          "effective_from": "2025-09-25"
+        },
+        "note": "Not modelled: the receiving party may end the employment at once (c. 5); job-search permits during the notice (c. 6)."
+      }
     }
   },
   "verification": {
@@ -5231,6 +5315,27 @@
           "2026-11-10-ai-travelling-injury-holiday",
           "2026-11-10-ai-coincident-holiday-travelling",
           "2026-11-15-ai-logistica-trasporto-confetra-viaggiante-edr-2021"
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-logistica-viaggiante-notice",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The termination notice of art. 36 for the travelling staff, from a proposal by gpt-6-sol on the signed consolidated text.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The quotes match the text layer of the signed PDF (sha256 recorded), pp. 53-54. The proposal left the TFR base unset: c. 4 counts the notice paid in lieu for the TFR."
         ]
       }
     ],

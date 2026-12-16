@@ -39,9 +39,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | termination_notice |
+| **Limits of this contract** | — |
 
-2 documented simplification(s) and 1 missing feature(s): see [Known simplifications](#known-simplifications).
+2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -58,7 +58,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-12-06 |
-| **Last review** | 2026-12-13 |
+| **Last review** | 2026-12-16 |
 | **Latest salary tranche** | 2027-06-01 |
 
 ## Review history
@@ -89,6 +89,7 @@ minimo contrattuale. |
 | 2026-12-06 | claude-opus-5-5 (ai) | The leave ledger of the travelling staff: ferie accrual (art. 24 c. 1-4), the 32 hours of the abolished festivities of art. 14, the 4.5 permit days of art. 11 c. 11, the 10 patron hours of art. 60 c. 7, their lapse and payout (art. 9 c. 14) and the daily and hourly pay of art. 61 c. 3, against the signed testo unico; closes travelling_allowances and patron_permit_accrual. | corrected | The file accrued no leave: ferie, the abolished festivities, the 4.5 days and the patron hours were neither accrued nor paid.<br>Art. 11 c. 11 (p. 32) states no lapse, payout, month fraction or part-time rule for the 4.5 days: lapse with the December pay as art. 9 c. 14, month fraction of art. 24 c. 2, whole days for a part time, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading).<br>Art. 60 c. 7 (p. 85) accrues the 10 hours on the patron day and pays those not taken as art. 9 c. 14 (p. 28): paid with the December pay at the pay in force at the lapse, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading). |
 | 2026-12-07 | claude-opus-5-5 (ai) | The night work of the travelling staff: art. 12 c. 2 and 4, art. 13, art. 16, art. 62 c. 11 and the night clauses of the special sections, against the signed testo unico. | corrected | The file had no night band: the night work was left to the caller. Art. 12 c. 4 excludes the travelling staff from the night maggiorazioni: band VIAG_NOTTE at 0%.<br>Art. 62 c. 11 removes the night part of the art. 13 overtime of a worker on trasferta: the weekend overtime note said a night hour is always night overtime at 50%; corrected. |
 | 2026-12-13 | gpt-6-sol (ai) | Independent recheck, by a separate model, of the values the same-process reviews from 24 October 2026 checked. | corrected | R1 — MATCH: global pay/168, individual increases, 50% Sunday/holiday and 0% ordinary night. R2 — MATCH: apprentice increments at level amounts, biennial up to five (historical eight-increment exception outside apprentice scope). R3 — MATCH: conditional section-two reduced-paid-sickness holiday top-up. R4 — MATCH: legacy-section eligibility and conditional sickness holiday. R5 — MISMATCH: unconditional 100%-net injury to recovery incorrectly applies section-two art. 77 to section-one travelling staff; art. 63 gives 3/5 months full then 5/7 months half. R6 — MATCH for section-one art. 60; MISMATCH if unconditional rule is applied to section-two employers (Saturday/1⁄22 not in art. 71). R7 — MATCH: 2021 EDR level amounts and 13-month non-incidence on contractual institutes.<br>Corrected: the work injury of the travelling staff of section one is the total treatment of art. 63 A 12 (100% then 50% of the gross retribuzione globale, 3+5 or 5+7 months), not the 100% net of art. 77 of section two, which stays for an employer of the legacy section (legacy_section_injury). Kept: the Saturday coincidence and 1/22 of art. 60 (section one) for every employer; section two's art. 71, a day on a Sunday only, is not modelled apart. |
+| 2026-12-16 | claude-opus-5-5 (ai) | The termination notice of art. 36 for the travelling staff, from a proposal by gpt-6-sol on the signed consolidated text. | corrected | The quotes match the text layer of the signed PDF (sha256 recorded), pp. 53-54. The proposal left the TFR base unset: c. 4 counts the notice paid in lieu for the TFR. |
 
 ## Salary table
 
@@ -351,6 +352,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     INPS: meta.inps_sectors lists industria (contribution/2026/industria.json) and terziario (contribution/2026/terziario.json); EmployerProfile.inps_sector chooses, and without it the run reads the industria with a missing_fact inps_sector blocker (see the INPS SECTOR OF THE EMPLOYER note) (review of 2026-10-30)
     
     TERZO ELEMENTO (art. 61, p. 86 of the consolidated text of 25 September 2025, sha256 99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24): a further element (EUR 17.52 at the 3rd level) is due only to workers with seniority up to 30 September 1981. A rare historical case, not modelled on the levels: the caller states it as an individual element (general criterion: rare cases through existing inputs).
+    
+    TERMINATION NOTICE (art. 36 of the signed text of 25 September 2025): travelling staff of qualifica 3 20 calendar days, of qualifica 2 15 calendar days, qualifica 1 and riders six working days; from any day, dismissal and resignation alike; counted for the TFR (c. 4).
     
     Art. 60 c. 7: the employer may replace the patron saint holiday of the travelling staff with 10 hours of paid permits a year, accrued on the day of the holiday (EmployerProfile.options patron_permits = permits; the default is the holiday): the run then pays no coincidence quota on the patron day and accrues the 10 hours on it (EmployerProfile.patron_saint_day) in the permit bucket patrono, within the employment and in proportion to a part time; the worker takes them with LeaveTakenEvent. Art. 60 c. 7 pays the hours not taken within the year as art. 9 c. 14 does (p. 28): they lapse at 31 December and are paid at the pay then in force by the next April; the run pays them at the hourly pay (monthly pay over 168) with the December pay, the pay in force at the lapse (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading): the earliest payment the text allows). A termination before the year end pays the hours left in the closing run.
     
