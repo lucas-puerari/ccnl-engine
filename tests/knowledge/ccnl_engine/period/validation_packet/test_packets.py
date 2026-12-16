@@ -1,7 +1,7 @@
 """The input packets of the production CCNLs, replayed through the engine.
 
 Each production CCNL (the three pilots, Ristorazione collettiva, Turismo,
-Pubblici esercizi and the ANCE operai) has a
+Pubblici esercizi, the ANCE operai and the Cooperative sociali) has a
 packet for each scenario of the minimum set of the validation review, ready
 to hand to a payroll provider.  Until a provider
 computes them they are ``engine_provisional``: valid, covering nothing,
@@ -42,6 +42,7 @@ _PILOTS = (
     "metalmeccanico-federmeccanica",
     "edilizia-ance-impiegati",
     "edilizia-ance",
+    "cooperative-sociali",
     "pubblici-esercizi-fipe-angem-ristorazione-collettiva",
     "turismo-federalberghi",
     "pubblici-esercizi-fipe-angem",

@@ -826,6 +826,11 @@
             "review_id": "2026-11-10-perseo-notional-technologists"
           }
         }
+      },
+      {
+        "kind": "info",
+        "capability": "termination_notice",
+        "text": "TERMINATION NOTICE (art. 43 of the University CCNL of 2008, applied by the sequence of 24 February 2026): 2, 3, 4 months up to 5, 10, over 10 years; resignation at half; from the next 1st or 16th."
       }
     ]
   },
@@ -836,7 +841,7 @@
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "ff89ee288e05bc7374155286b949a120df2e99777f370ede681bd7dbfe9ca14a",
+    "source_hash": "c0bf72c4940db53994af94fbe4035d6381abb148fa533466c96940be8ec003ab",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -1095,6 +1100,98 @@
           "transformation": "The pay of the tecnologo is the tabellare and the performance premiums only: the sequence sets no premium of holiday work, and nothing is owed for it. The performance premiums come from the resources and regulations of each university (an employer fact)."
         }
       }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "TECNOLOGO"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 2,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "TECNOLOGO"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 3,
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "TECNOLOGO"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 4
+        },
+        {
+          "levels": [
+            "TECNOLOGO"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "TECNOLOGO"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1,
+          "days": 15,
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "TECNOLOGO"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 2
+        }
+      ],
+      "starts": "first_or_sixteenth",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "aran-ccnl-universita-2006-2009-rev",
+            "title": "CCNL Università 2006-2009, 16 ottobre 2008 (ARAN, testo revisionato)",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+            "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f",
+            "published_on": "2008-10-16"
+          },
+          "page": "32",
+          "section": "Art. 43 (recesso con preavviso)",
+          "quote": "anni di servizio mesi di preavviso - fino a 5 2 - oltre 5 e fino a 10 3 - oltre 10 4 2. In caso di dimissioni i termini di preavviso sono ridotti della metà. 3. I termini di preavviso decorrono dal primo giorno o dal giorno 16 di ciascun mese."
+        },
+        "transformation": "Art. 43 of the University CCNL, applied to the tecnologi by art. 2 of the CCNL sequence of 24 February 2026 ('Al tecnologo si applica il trattamento giuridico del personale del comparto Istruzione e Ricerca, settore Università') and kept by art. 1 c. 13 of the CCNL of 23 December 2025: 2, 3, 4 months up to 5 years (60 months), over 5 up to 10 (120), over 10; resignation at half: 1 month, 1 month and 15 days, 2 months; from the next 1st or 16th. Not for the automatic termination or the dismissal without notice (c. 1).",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-16T09:00:00Z",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-16T20:20:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-16-ai-tecnologi-notice",
+          "effective_from": "2026-02-24"
+        },
+        "note": "Art. 43 does not say whether the indemnity is in the TFR base. Not modelled: the consensual early end of c. 5."
+      }
     }
   },
   "verification": {
@@ -1210,6 +1307,31 @@
         "checked": [
           "work_rules.leave_rules",
           "work_rules.sickness_rules"
+        ]
+      },
+      {
+        "id": "2026-12-16-ai-tecnologi-notice",
+        "date": "2026-12-16",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The termination notice of art. 43 of the University CCNL, from a proposal by gpt-6-sol on the 2008 text and the tecnologi sequence of 2026.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+            "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f"
+          },
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026_02_24_CIR-TECNOLOGI-SEQ.pdf",
+            "sha256": "9d464fcfabd7c254ab6d9249a4900c3d1b0ed2543752e061b7c34771bad1275c"
+          }
+        ],
+        "findings": [
+          "The bands, the halving and the start match the text layer of p. 32; the 2026 sequence applies the University legal treatment to the tecnologi (art. 2)."
         ]
       }
     ]

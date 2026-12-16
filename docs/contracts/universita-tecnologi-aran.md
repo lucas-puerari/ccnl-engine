@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-07-01 |
-| **Last review** | 2026-11-15 |
+| **Last review** | 2026-12-16 |
 | **Latest salary tranche** | 2027-01-01 |
 
 ## Review history
@@ -65,6 +65,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-10 | claude-opus-5-5 (ai) | Perseo Sirio public employee notional allocations versus run amounts | corrected | The pre-2001 optant's 28.94% TFR share and applicable 1.5% TFS-base increment are notional accounting outside payroll, not cash fund contributions or extra run costs; the ordinary TFR base remains posted. |
 | 2026-11-14 | claude-opus-5-5 (ai) | Struttura della retribuzione of the tecnologi contract of 24 February 2026. | confirmed | The tecnologi have no fixed allowance: tabellare and performance premiums only. |
 | 2026-11-15 | claude-opus-5-5 (ai) | University sections of the CCNL 18.1.2024 (art. 95) and art. 35 of the CCNL Università 2008, against the shared scuola rules. | confirmed | Leave and sickness rules of the university staff match the shared rules. |
+| 2026-12-16 | claude-opus-5-5 (ai) | The termination notice of art. 43 of the University CCNL, from a proposal by gpt-6-sol on the 2008 text and the tecnologi sequence of 2026. | confirmed | The bands, the halving and the start match the text layer of p. 32; the 2026 sequence applies the University legal treatment to the tecnologi (art. 2). |
 
 ## Salary table
 
@@ -238,6 +239,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     SHARED RULES CHECKED: the university staff's leave (CCNL 18.1.2024 art. 95, PDF p. 113: 'La durata delle ferie è di 32 giorni lavorativi', 30 for the first three years, on six working days) and sickness (CCNL Università 16.10.2008 art. 35, PDF p. 28-29, recalled by the 2024 text: 18 months over the three years, 'per i primi 9 mesi di assenza' full pay, 3 months at 90%, 6 months at 50%, further 18 months unpaid in grave cases) are the same as the scuola rules the file uses (https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf sha256 11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d; https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf sha256 53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f). The five-day week (28 days, 26 for new hires) and the 4 days of festività soppresse are not modelled apart.
     
     For public employees hired before 2001 who opt into TFR and join Perseo Sirio, 28.94% of the TFR accrual is allocated notionally by INPS or the public employer (for staff not enrolled with INPS for end-of-service benefits). For those enrolled with INPS for TFS, the additional 1.5% of the TFS contribution base is also accrued notionally by INPS. Neither is a monthly cash fund contribution or extra employer payroll cost. The run posts the ordinary TFR base and accrual, not these outside-run notional allocations; transfer to the fund occurs on termination subject to the continuity condition. Fund information note, public employee schedule p. 3, note (1): 'Le quote di TFR dei dipendenti pubblici non sono versate al fondo ma sono accantonate figurativamente presso:'.
+    
+    TERMINATION NOTICE (art. 43 of the University CCNL of 2008, applied by the sequence of 24 February 2026): 2, 3, 4 months up to 5, 10, over 10 years; resignation at half; from the next 1st or 16th.
     
 
 ## Raw data
