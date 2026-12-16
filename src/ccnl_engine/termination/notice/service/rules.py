@@ -106,6 +106,7 @@ def service_band(
         part_month=part,
         roles=terms.roles or frozenset(),
         weekly_hours=terms.weekly_hours,
+        received_on=day,
     )
     if band is None:
         return None, months
