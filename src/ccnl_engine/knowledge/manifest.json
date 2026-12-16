@@ -1870,7 +1870,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/rsa-aiop",
       "ruleset_version": "2026.2",
-      "source_hash": "098820a61cdffd5b98004a28bf503b97f18e189ccdbd9878bff24f8aaf2db631",
+      "source_hash": "8fbb7edaf31a54c4acd8e3787003dfade2617ae258bcbd98a3ec4c4db5b42c41",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/rsa-aiop.json.gz"
