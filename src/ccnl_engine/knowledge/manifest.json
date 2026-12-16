@@ -1632,7 +1632,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/orafi-argentieri-industria-federorafi",
       "ruleset_version": "2026.2",
-      "source_hash": "1c9156e7c4805a370fcc67f95c9776ead850681d238796669287c2dc9b7a0a55",
+      "source_hash": "01de8653e9b5b1c70245bc99c528bf013fd51843ca6a83638f6aca0969764e80",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/orafi-argentieri-industria-federorafi.json.gz"
