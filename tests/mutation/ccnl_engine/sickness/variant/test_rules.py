@@ -187,3 +187,40 @@ def test_the_rules_of_a_level(
         if cumulation is None
         else [b.seniority_months_from for b in cumulation.bands]
     ) == months_from
+
+
+_COMMERCIO = load_ccnl("commercio-confcommercio")
+
+
+def _injury_rate(ccnl: CCNL) -> Decimal | None:
+    assert ccnl.work_rules is not None
+    insured = ccnl.work_rules.insured_absence
+    assert insured is not None
+    assert insured.injury is not None
+    return insured.injury.carenza_rate
+
+
+@pytest.mark.parametrize(
+    ("level", "carenza"), [("OV1", Decimal(1)), ("4", Decimal("0.60")), (None, None)]
+)
+def test_a_level_with_injury_rules_takes_them(
+    level: str | None, carenza: Decimal | None
+) -> None:
+    """Commercio OV1 takes the art. 12 injury, level 4 keeps art. 193."""
+    ccnl = with_sickness_variant(
+        _COMMERCIO, WorkerCategory.IMPIEGATO, Permanent(), level
+    )
+    expected = Decimal("0.60") if carenza is None else carenza
+    assert _injury_rate(ccnl) == expected
+
+
+def test_injury_rules_by_level_need_the_insured_absence() -> None:
+    """With no insured-absence rules there is no injury to replace."""
+    work = _COMMERCIO.work_rules
+    assert work is not None
+    bare = _COMMERCIO.model_copy(
+        update={"work_rules": work.model_copy(update={"insured_absence": None})}
+    )
+    ccnl = with_sickness_variant(bare, WorkerCategory.IMPIEGATO, Permanent(), "OV1")
+    assert ccnl.work_rules is not None
+    assert ccnl.work_rules.insured_absence is None
