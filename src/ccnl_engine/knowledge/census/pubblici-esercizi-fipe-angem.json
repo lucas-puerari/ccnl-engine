@@ -1067,9 +1067,11 @@
       "discriminant": "compulsory",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.insured_absence.maternity",
       "calculation": "src/ccnl_engine: maternity",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Reconcile text, bundle numeric values, eligibility and computation; collect variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fipe_maternity_text.py::test_the_top_up_of_art_200"
+      ],
+      "remediation": "Recheck the linked test against art. 200 when the text changes"
     },
     {
       "id": "meal_benefit_annex_c_contribution",
