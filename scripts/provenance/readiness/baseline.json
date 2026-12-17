@@ -4,9 +4,7 @@
     "commercio-confcommercio": [
       "employee_contributions",
       "employer_contributions",
-      "employer_cost",
-      "net",
-      "tax"
+      "employer_cost"
     ],
     "cooperative-sociali": [
       "employee_contributions",
