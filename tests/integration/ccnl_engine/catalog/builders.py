@@ -4,6 +4,9 @@
 tests can check that a run and the catalog fail closed without one.
 :class:`SyntheticCcnlRepository` holds one CCNL the bundle does not, so
 tests can check that the engine reads the injected repository only.
+:class:`PromotedRepository` reads the named CCNLs as ``production``: no
+bundled CCNL is production until it is complete, so the tests of the paying
+path of ``operational`` mode promote one.
 """
 
 from __future__ import annotations
@@ -14,6 +17,7 @@ from ccnl_engine.catalog.loaders import contract_summary, load_ccnl
 from ccnl_engine.period.repositories import (
     BundledKnowledgeRepository,
 )
+from ccnl_engine.provenance.ruleset.models import RulesetReadiness
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
@@ -24,6 +28,7 @@ __all__ = [
     "SYNTHETIC_CNEL_CODE",
     "SYNTHETIC_ID",
     "AnonymousCcnlRepository",
+    "PromotedRepository",
     "SyntheticCcnlRepository",
 ]
 
@@ -45,6 +50,29 @@ class AnonymousCcnlRepository(BundledKnowledgeRepository):
             The CCNL.
         """
         return super().load_ccnl(ccnl_id).model_copy(update={"ruleset": None})
+
+
+class PromotedRepository(BundledKnowledgeRepository):
+    """Bundled rules whose named CCNLs read as ``production``."""
+
+    def __init__(self, *ccnl_ids: str) -> None:
+        """Read the bundle, the CCNLs ``ccnl_ids`` as production."""
+        super().__init__()
+        self._promoted = frozenset(ccnl_ids)
+
+    def load_ccnl(self, ccnl_id: str) -> CCNL:
+        """Return the bundled CCNL, ``production`` when it is named.
+
+        Returns:
+            The CCNL.
+        """
+        ccnl = super().load_ccnl(ccnl_id)
+        if ccnl_id not in self._promoted:
+            return ccnl
+        verification = ccnl.verification.model_copy(
+            update={"readiness": RulesetReadiness.PRODUCTION}
+        )
+        return ccnl.model_copy(update={"verification": verification})
 
 
 def _synthetic_ccnl() -> CCNL:
