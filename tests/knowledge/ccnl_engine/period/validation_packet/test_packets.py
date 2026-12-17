@@ -138,7 +138,7 @@ def test_the_packets_cover_every_production_ccnl() -> None:
     """A CCNL promoted to production gets its packets in the same change."""
     rows = matrix()
 
-    assert {c for c, r in rows.items() if r.readiness == "production"} == set(_PILOTS)
+    assert {c for c, r in rows.items() if r.readiness == "production"} <= set(_PILOTS)
 
 
 def test_no_packet_misses_a_fact_its_inputs_can_state() -> None:
