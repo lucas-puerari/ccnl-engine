@@ -11,6 +11,8 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+import pytest
+
 from ccnl_engine.apprenticeship.models import ApprenticeshipPercentage
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employment.category.models import WorkerCategory
@@ -69,6 +71,7 @@ def test_without_a_subsector_the_tessile_rules_hold() -> None:
     ]
 
 
+@pytest.mark.census("pubblici-esercizi-fipe-angem")
 def test_the_balneari_take_their_sickness_and_divisor() -> None:
     """Pubblici esercizi arts. 245, 250: 28% over INPS; operai over 190."""
     fipe = load_ccnl("pubblici-esercizi-fipe-angem")
