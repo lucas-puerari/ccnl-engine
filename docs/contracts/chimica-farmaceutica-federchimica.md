@@ -32,8 +32,8 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Core payroll path** | ⚠️ |
-| **Limits of this contract** | base_salary |
+| **Core payroll path** | ✅ |
+| **Limits of this contract** | — |
 
 14 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
@@ -198,12 +198,12 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved: term bands, disability increase, therapy cap, hospital stays per event and the restart of an exhausted treatment (review of 2026-12-07).
 
-!!! warning "chimica-farmaceutica-federchimica/other_sector_tables · base_salary · impact yes · open"
-    OTHER SECTORS: published Federchimica TEM tables for Fibre (p. 1), Abrasivi (p. 2), Lubrificanti e GPL (p. 2): July 2024 available/acquired/validated; July 2025 available/acquired/validated; December 2025 available/acquired/validated; July 2026 available/acquired/validated. Fibre keeps its July 2024 historical row. Abrasivi has its own C3, no A2/A3/E4. Lubrificanti/GPL has Q1, Q2, A-I and no IPO. Ceramica remains without a sourced table. For Fibre the chimica EDR, apprenticeship minimo and elemento perequativo remain as previously modelled. Abrasivi hourly divisor 173 (2006 text) and Lubrificanti/GPL quattordicesima are NOT modelled; these sector-specific rules require further implementation and verification.
+!!! note "chimica-farmaceutica-federchimica/other_sector_tables · base_salary · impact yes · resolved"
+    OTHER SECTORS: published Federchimica TEM tables for Fibre (p. 1), Abrasivi (p. 2), Lubrificanti e GPL (p. 2): July 2024 available/acquired/validated; July 2025 available/acquired/validated; December 2025 available/acquired/validated; July 2026 available/acquired/validated. Fibre keeps its July 2024 historical row. Abrasivi has its own C3, no A2/A3/E4. Lubrificanti/GPL has Q1, Q2, A-I and no IPO. Ceramica is not a sector of this CCNL: the signed renewals of 13 June 2022 and 15 April 2025 (p. 1) cover 'L'INDUSTRIA CHIMICA, CHIMICO-FARMACEUTICA, DELLE FIBRE CHIMICHE E DEI SETTORI ABRASIVI, LUBRIFICANTI E GPL'; ceramics workers fall under the Confindustria Ceramica CCNL (ceramica-industria-confindustria, ceramica-sanitaria-stoviglieria-confindustria in the bundle). For Fibre the chimica EDR, apprenticeship minimo and elemento perequativo remain as previously modelled. The Abrasivi hourly divisor 173 (2006 text) and the Lubrificanti/GPL quattordicesima are modelled (subsector_rules).
 
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
-    **Remediation:** Source Ceramica (sector outside the bundle) and review other sector-specific allowances and apprenticeship rules; the Abrasivi hourly divisor 173 is modelled (subsector_rules.abrasivi.hourly_divisor_by_category).
+    **Remediation:** Resolved: Ceramica is outside the scope of the signed renewals (2022 and 2025, p. 1) and has CCNLs of its own in the bundle; Abrasivi divisor 173 and Lubrificanti/GPL quattordicesima modelled.
 
 !!! note "chimica-farmaceutica-federchimica/lubrificanti_fourteenth_month · base_salary · impact yes · resolved"
     LUBRIFICANTI/GPL FOURTEENTH MONTH (Capitolo XIV, art. 21 of the 2006 text): 'alla fine del mese di giugno una quattordicesima mensilità', accrued from 1 July to 30 June: modelled as fourteen monthly payments for the sub-sector lubrificanti (work_rules.subsector_rules.lubrificanti.additional_months).
