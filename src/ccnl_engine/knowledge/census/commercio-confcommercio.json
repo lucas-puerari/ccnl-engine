@@ -538,9 +538,9 @@
       "discriminant": "the trieste gorizia clauses of the text",
       "rule": "ccnl/commercio-confcommercio:inps_employer",
       "calculation": "inps_employer",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Allegato 4 for trieste gorizia and add its scenario"
+      "remediation": "Allegato 4 point 1 (PDF p. 289): 'le aziende verseranno i contributi, nelle misure di legge, all'INPS che corrisponderà ai lavoratori le prestazioni economiche secondo le vigenti disposizioni': the statutory INPS rates every Commercio run applies, with no rate of the CCNL; the integration of point 2 is the row sickness_trieste_gorizia"
     },
     {
       "id": "leave_agenti_immobiliari",
