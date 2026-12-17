@@ -55,7 +55,7 @@ class StandbyRules(BaseModel):
         bands: Bands of levels with their rates; a level in none is not
             entitled.
         hourly_divisor: Hours the ``worked_day`` rate is divided by for an
-            hour of standby.
+            hour of standby; ``None`` where the CCNL pays by the day only.
         call_fee: Amount for each call followed by an intervention.
         in_tfr_base: Whether the standby pay enters the TFR base (art. 2120
             c. 2 c.c. lets the CCNL exclude it).
@@ -111,13 +111,8 @@ class StandbyRules(BaseModel):
         Raises:
             ValueError: If a non-turn ruleset lacks a band, divisor or call fee.
         """
-        if self.turn_rate is None and (
-            not self.bands or self.hourly_divisor is None or self.call_fee is None
-        ):
-            msg = (
-                "standby rules without turn_rate require bands, "
-                "hourly_divisor and call_fee"
-            )
+        if self.turn_rate is None and (not self.bands or self.call_fee is None):
+            msg = "standby rules without turn_rate require bands and call_fee"
             raise ValueError(msg)
         return self
 
