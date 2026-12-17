@@ -62,9 +62,11 @@
       "discriminant": "Employment.contract_type apprentice",
       "rule": "ccnl/commercio-confcommercio:assistance_contribution",
       "calculation": "assistance_contribution",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 57 and confirm the reading for apprentice"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_apprentice_text.py::test_the_fondo_est_of_art_57"
+      ],
+      "remediation": "Recheck the linked test against arts. 57 and 106 when the text changes"
     },
     {
       "id": "assistance_contribution_est",
@@ -144,9 +146,11 @@
       "discriminant": "Employment.contract_type apprentice",
       "rule": "ccnl/commercio-confcommercio:base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 54; Art. 70; Allegato apprendistato n. 1; Allegato apprendistato n. 4 – Protocollo agenzie di scommesse – Art. 4; A and confirm the reading for apprentice"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_apprentice_text.py::test_the_tracks_of_arts_54_and_65"
+      ],
+      "remediation": "Recheck the linked test against arts. 54 and 65 when the text changes"
     },
     {
       "id": "base_salary_lavoro_agile",
@@ -1075,9 +1079,11 @@
       "discriminant": "Employment.contract_type apprentice",
       "rule": "ccnl/commercio-confcommercio:sickness",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 55; Allegato apprendistato n. 5 – Protocollo revisione legale e contabile – Art. 5 and confirm the reading for apprentice"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_commercio_apprentice_text.py::test_the_sickness_of_art_55"
+      ],
+      "remediation": "Recheck the linked test against art. 55 when the text changes"
     },
     {
       "id": "sickness_operatori_vendita",
