@@ -745,9 +745,13 @@
       "discriminant": "all",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#parameters.health_funds",
       "calculation": "src/ccnl_engine: health_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Model the one-off enrolment fee (Fondo Est art. 186 c. 3-4: 15 EUR full time, 8 EUR part time; Qu.A.S. art. 153 c. 3: 340 EUR), the only part not computed: the monthly and annual contributions are checked by tests/knowledge/ccnl_engine/fund/test_fipe_funds_text.py"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_enrolment_fee_text.py::test_the_fondo_est_fee_of_art_186[full-time]",
+        "tests/knowledge/ccnl_engine/fund/test_enrolment_fee_text.py::test_the_fondo_est_fee_of_art_186[hired-before]",
+        "tests/knowledge/ccnl_engine/fund/test_enrolment_fee_text.py::test_the_fondo_est_fee_of_art_186[part-time]"
+      ],
+      "remediation": "Recheck the linked tests against art. 186 when the text changes"
     },
     {
       "id": "health_fund_nonpayment_renewal_16",
@@ -777,9 +781,11 @@
       "discriminant": "quadri_quas",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:health_fund",
       "calculation": "health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model the one-off enrolment fee (Fondo Est art. 186 c. 3-4: 15 EUR full time, 8 EUR part time; Qu.A.S. art. 153 c. 3: 340 EUR), the only part not computed: the monthly and annual contributions are checked by tests/knowledge/ccnl_engine/fund/test_fipe_funds_text.py"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_enrolment_fee_text.py::test_the_quas_fee_of_art_153"
+      ],
+      "remediation": "Recheck the linked test against art. 153 when the text changes; a quadro promoted after the hiring owes the fee in the month of the promotion, which the caller posts"
     },
     {
       "id": "health_fund_quadri_renewal_2025_2026",
