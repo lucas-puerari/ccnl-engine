@@ -77,11 +77,17 @@
         "section": "Art. 106 (PDF p. 102)"
       },
       "discriminant": "the est clauses of the text",
-      "rule": "ccnl/commercio-confcommercio:assistance_contribution",
+      "rule": "ccnl/commercio-confcommercio:parameters.health_funds",
       "calculation": "assistance_contribution",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 106 for est and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_commercio_fondo_est_text.py::test_a_quadro_or_fixed_term_worker_is_not_enrolled[fixed_term]",
+        "tests/knowledge/ccnl_engine/fund/test_commercio_fondo_est_text.py::test_a_quadro_or_fixed_term_worker_is_not_enrolled[quadro]",
+        "tests/knowledge/ccnl_engine/fund/test_commercio_fondo_est_text.py::test_the_omitted_quota_pays_16_euro_on_14_months[march]",
+        "tests/knowledge/ccnl_engine/fund/test_commercio_fondo_est_text.py::test_the_omitted_quota_pays_16_euro_on_14_months[thirteenth]",
+        "tests/knowledge/ccnl_engine/fund/test_commercio_fondo_est_text.py::test_the_quota_of_a_permanent_worker"
+      ],
+      "remediation": "Recheck the linked tests against art. 106 when the text changes or the Fondo EST quota is renewed. The one-off quota of 30 EUR is due since 1 March 2011 only from an employer enrolling its workers in the fund for the first time, a fact of the employer outside the run: the employer posts it"
     },
     {
       "id": "assistance_contribution_lazio",
