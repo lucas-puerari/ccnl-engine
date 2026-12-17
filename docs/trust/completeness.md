@@ -106,7 +106,7 @@ Capabilities a caller value may replace are not counted as gaps when the engine 
 | [bancari-abi](../contracts/bancari-abi.md) | `credito` | exploratory | 2026-03-31 | 0 rows | survey missing; 3 limitations awaiting publication |
 | [bcc-credito-cooperativo](../contracts/bcc-credito-cooperativo.md) | `credito` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
 | [calzaturiero-assocalzaturifici](../contracts/calzaturiero-assocalzaturifici.md) | `pelli-calzature` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
-| [carta-cartone-assocarta](../contracts/carta-cartone-assocarta.md) | `carta-grafica` | exploratory | — | 0 rows | survey missing; 1 non-native capability; 3 limitations awaiting publication |
+| [carta-cartone-assocarta](../contracts/carta-cartone-assocarta.md) | `carta-grafica` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
 | [ced-assoced](../contracts/ced-assoced.md) | `servizi-professionali` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
 | [cemento-calce-gesso-industria](../contracts/cemento-calce-gesso-industria.md) | `materiali-estrattive` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
 | [ceramica-industria-confindustria](../contracts/ceramica-industria-confindustria.md) | `chimica` | exploratory | — | 0 rows | survey missing; 3 limitations awaiting publication |
