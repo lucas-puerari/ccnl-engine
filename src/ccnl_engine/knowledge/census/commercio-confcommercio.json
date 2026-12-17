@@ -668,9 +668,12 @@
       "discriminant": "the madri clauses of the text",
       "rule": "ccnl/commercio-confcommercio:maternity_leave",
       "calculation": "maternity_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 201; Art. 204 for madri and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_commercio_maternity_text.py::test_the_maternity_top_up_of_art_201",
+        "tests/knowledge/ccnl_engine/absence/test_commercio_mothers_text.py::test_the_maternity_leave_counts_for_leave_and_extra_months"
+      ],
+      "remediation": "Recheck the linked tests against arts. 201 and 204; the permits accrue in maternity from 1 March 2026 only, the engine accrues them earlier too when the text changes"
     },
     {
       "id": "meal_indennity_all",
@@ -735,9 +738,11 @@
       "discriminant": "the genitori clauses of the text",
       "rule": "ccnl/commercio-confcommercio:nursing_rests",
       "calculation": "nursing_rests",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 203 for genitori and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_commercio_mothers_text.py::test_the_daily_rests_of_art_203"
+      ],
+      "remediation": "Recheck the linked tests against art. 203; the leave for a sick child (unpaid) is not a pay item when the text changes"
     },
     {
       "id": "overtime_agenti_immobiliari",
@@ -894,9 +899,11 @@
       "discriminant": "the genitori clauses of the text",
       "rule": "ccnl/commercio-confcommercio:parental_leave",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 202 for genitori and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_commercio_parental_text.py::test_the_parental_leave_reduces_neither_extra_month_nor_leave"
+      ],
+      "remediation": "Recheck the linked tests against art. 202 when the text changes"
     },
     {
       "id": "parental_leave_part_time",
