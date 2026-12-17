@@ -4380,7 +4380,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "fb07ee5f26ea20af8e71d6197ac602c674bb331df7ebd767b233fea6502e4092",
+    "source_hash": "7ea45cb6435ec94efc9dd752d72797c62243b65b1b1c279d103219c5feeac147",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5941,6 +5941,41 @@
             "resignation"
           ],
           "days": 15
+        },
+        {
+          "levels": [
+            "OV1",
+            "OV2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "days": 30
+        },
+        {
+          "levels": [
+            "OV1",
+            "OV2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "days": 45
+        },
+        {
+          "levels": [
+            "OV1",
+            "OV2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 60
         }
       ],
       "starts": "first_or_sixteenth",
@@ -5960,7 +5995,7 @@
           "section": "Artt. 247 (termini di preavviso in caso di licenziamento), 248 (indennità sostitutiva), 249 (trattamento di fine rapporto), 254 (dimissioni e preavviso)",
           "quote": "I termini di preavviso, a decorrere dal primo o dal sedicesimo giorno di ciascun mese, sono i seguenti [...] una indennità equivalente all'importo della retribuzione di fatto di cui all'art. 208 corrispondente al periodo di cui all'articolo precedente, comprensiva dei ratei di 13a e 14a mensilità [...] sono escluse dalla quota annua della retribuzione utile ai fini del calcolo del trattamento di fine rapporto [...] l'indennità sostitutiva del preavviso, di cui agli artt. 200, 248, 251 e 252"
         },
-        "transformation": "Art. 247 for dismissal and art. 254 for resignation, in calendar days, by 'fino a cinque anni di servizio compiuti' (up to 60 months), 'oltre i cinque anni e fino a dieci' (up to 120) and 'oltre i dieci anni'; level groups Quadri and I, II and III, IV and V, VI and VII. The indemnity of art. 248 is the pay of the calendar days of notice with the ratei of the 13th and 14th; art. 249 leaves it out of the TFR base.",
+        "transformation": "Art. 247 for dismissal and art. 254 for resignation, in calendar days, by 'fino a cinque anni di servizio compiuti' (up to 60 months), 'oltre i cinque anni e fino a dieci' (up to 120) and 'oltre i dieci anni'; level groups Quadri and I, II and III, IV and V, VI and VII. The indemnity of art. 248 is the pay of the calendar days of notice with the ratei of the 13th and 14th; art. 249 leaves it out of the TFR base. Operatori di vendita (Protocollo aggiuntivo art. 19, 2026 text PDF p. 504): 'a) fino a 5 anni di servizio compiuti: 30 giorni; b) oltre 5 anni e fino a 10 anni di servizio compiuti: 45 giorni; c) oltre 10 anni di servizio compiuti: 60 giorni', for dismissal and resignation, 'dalla fine o dalla metà di ciascun mese' (the start of art. 251, first_or_sixteenth): bands of levels OV1 and OV2.",
         "note": "Art. 209 refers the monthly pay to all the days of the calendar month and art. 210 sets the daily quota at 1/26 'in tutti i casi': which of the two measures the calendar days of the notice is not stated; a calendar day of notice is paid at a thirtieth of the monthly pay (maintainer decision of 2026-11-15). Art. 254 lets the employer withhold the indemnity of a resignation without notice 'dalle competenze nette'.",
         "extraction": {
           "method": "ai",
@@ -7356,6 +7391,27 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.travel_allowance"
+        ]
+      },
+      {
+        "id": "2026-12-17-ai-commercio-confcommercio-sales-operators-notice",
+        "date": "2026-12-17",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The notice of the operatori di vendita (Protocollo aggiuntivo art. 19 of the signed 2026 text, PDF p. 504) against the notice bands, for the census row termination_notice_operatori_vendita.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "Added: the notice bands had no row for levels OV1 and OV2; art. 19 of the protocol sets 30, 45 and 60 days by 5 and 10 years of service, for dismissal and resignation, from the end or the middle of the month."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.notice.bands"
         ]
       },
       {

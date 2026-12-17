@@ -163,9 +163,11 @@
       "discriminant": "the lavoro agile clauses of the text",
       "rule": "ccnl/commercio-confcommercio:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Appendice 9 – Protocollo nazionale lavoro agile – Art. 9 for lavoro agile and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_tranches_text.py::test_the_paga_base_of_tables_i_and_l[4-amounts3]"
+      ],
+      "remediation": "Appendice 9 art. 9 gives the agile worker the pay of the same duties in the premises: the engine has no rule of its own for the mode and pays the tables. Recheck the linked test when the text changes"
     },
     {
       "id": "base_salary_operatori_vendita",
@@ -210,9 +212,11 @@
       "discriminant": "the telework clauses of the text",
       "rule": "ccnl/commercio-confcommercio:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Allegato 8 / Art. 4; Allegato 8 / Art. 6 for telework and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_tranches_text.py::test_the_paga_base_of_tables_i_and_l[4-amounts3]"
+      ],
+      "remediation": "Allegato 8 art. 4 pays the teleworker the pay of the contract: the engine has no rule of its own for the mode and pays the tables. Recheck the linked test when the text changes"
     },
     {
       "id": "bilateral_funds_all",
@@ -789,9 +793,9 @@
       "discriminant": "the lavoro agile clauses of the text",
       "rule": "ccnl/commercio-confcommercio:overtime",
       "calculation": "overtime",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Appendice 9 – Protocollo nazionale lavoro agile – Art. 3 for lavoro agile and add its scenario"
+      "remediation": "Appendice 9 art. 3 c. 4: 'durante le giornate in cui la prestazione lavorativa viene svolta in modalità agile non possono essere di norma previste e autorizzate prestazioni di lavoro straordinario', unless a collective agreement says otherwise; overtime authorised by such an agreement is paid as any overtime"
     },
     {
       "id": "overtime_part_time",
@@ -1025,9 +1029,11 @@
       "discriminant": "the operatori vendita clauses of the text",
       "rule": "ccnl/commercio-confcommercio:seniority",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Protocollo aggiuntivo 1 – Operatori di vendita – Art. 14 for operatori vendita and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_commercio_sales_operators_notice_text.py::test_the_seniority_steps_of_art_14"
+      ],
+      "remediation": "Recheck the linked test against art. 14 of the protocol when the text changes"
     },
     {
       "id": "sickness_agenzie_scommesse",
@@ -1340,9 +1346,22 @@
       "discriminant": "the operatori vendita clauses of the text",
       "rule": "ccnl/commercio-confcommercio:termination_notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Protocollo aggiuntivo 1 – Operatori di vendita – Art. 19; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 21 for operatori vendita and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_commercio_sales_operators_notice_text.py::test_the_notice_of_art_19[120-45-OV1-dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_commercio_sales_operators_notice_text.py::test_the_notice_of_art_19[120-45-OV1-resignation]",
+        "tests/knowledge/ccnl_engine/termination/test_commercio_sales_operators_notice_text.py::test_the_notice_of_art_19[120-45-OV2-dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_commercio_sales_operators_notice_text.py::test_the_notice_of_art_19[120-45-OV2-resignation]",
+        "tests/knowledge/ccnl_engine/termination/test_commercio_sales_operators_notice_text.py::test_the_notice_of_art_19[121-60-OV1-dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_commercio_sales_operators_notice_text.py::test_the_notice_of_art_19[121-60-OV1-resignation]",
+        "tests/knowledge/ccnl_engine/termination/test_commercio_sales_operators_notice_text.py::test_the_notice_of_art_19[121-60-OV2-dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_commercio_sales_operators_notice_text.py::test_the_notice_of_art_19[121-60-OV2-resignation]",
+        "tests/knowledge/ccnl_engine/termination/test_commercio_sales_operators_notice_text.py::test_the_notice_of_art_19[60-30-OV1-dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_commercio_sales_operators_notice_text.py::test_the_notice_of_art_19[60-30-OV1-resignation]",
+        "tests/knowledge/ccnl_engine/termination/test_commercio_sales_operators_notice_text.py::test_the_notice_of_art_19[60-30-OV2-dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_commercio_sales_operators_notice_text.py::test_the_notice_of_art_19[60-30-OV2-resignation]"
+      ],
+      "remediation": "Recheck the linked test against art. 19 of the protocol when the text changes"
     },
     {
       "id": "termination_notice_part_time",
@@ -1480,18 +1499,21 @@
       "variant": "all",
       "source": {
         "document_id": "confcommercio-tds-2026",
-        "section": "Art. 201; Art. 204 (PDF p. 216)"
+        "section": "Art. 253 (PDF p. 245)"
       },
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:tfr",
       "calculation": "tfr",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/severance/test_commercio_tfr_text.py::test_the_tfr_base_of_art_253[month]",
+        "tests/knowledge/ccnl_engine/severance/test_commercio_tfr_text.py::test_the_tfr_base_of_art_253[overtime]",
+        "tests/knowledge/ccnl_engine/severance/test_commercio_tfr_text.py::test_the_tfr_base_of_art_253[paternity]",
         "tests/mutation/ccnl_engine/pension_fund/services/test_tfr_only.py::test_half_the_tfr_to_the_fund",
         "tests/mutation/ccnl_engine/pension_fund/services/test_tfr_only.py::test_no_contribution_and_the_tfr_paid",
         "tests/mutation/ccnl_engine/termination/notice/test_handlers.py::test_commercio_pays_the_days_with_the_extra_months_out_of_the_tfr"
       ],
-      "remediation": "Confirm the reading of Art. 201; Art. 204 against the linked scenarios for all"
+      "remediation": "Recheck the linked test against art. 253 when the text changes"
     },
     {
       "id": "travel_allowance_agenti_immobiliari",
@@ -1614,9 +1636,9 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:una_tantum",
       "calculation": "una_tantum",
-      "state": "unverified",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 217; Allegato 23 and confirm the reading for all"
+      "remediation": "Model the una tantum of the 2024 renewal (art. 217 of the 2026 text, PDF pp. 227-228): 350 EUR at level IV, reparametrised, in two rates of 175 with the pay of July 2024 and July 2025, to the workers in force on 22 March 2024, in proportion to the service from 1 January 2022 to 31 March 2023 (15 quotas), outside every institute including the TFR"
     },
     {
       "id": "welfare_lavoro_agile",
@@ -1629,9 +1651,11 @@
       "discriminant": "the lavoro agile clauses of the text",
       "rule": "ccnl/commercio-confcommercio:welfare",
       "calculation": "welfare",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Appendice 9 – Protocollo nazionale lavoro agile – Art. 9 for lavoro agile and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/fund/health/test_services_turismo_fipe.py::test_commercio_fondo_est_carries_the_solidarity_contribution"
+      ],
+      "remediation": "Appendice 9 art. 9 gives the agile worker the same welfare and bilateral benefits: the engine has no rule of its own for the mode. Recheck the linked test when the text changes"
     },
     {
       "id": "welfare_quadri",
@@ -1849,9 +1873,11 @@
       "discriminant": "the lavoro agile clauses of the text",
       "rule": "ccnl/commercio-confcommercio:workplace_injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Appendice 9 – Protocollo nazionale lavoro agile – Art. 7 for lavoro agile and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_commercio_injury_text.py::test_the_measures_of_art_193[False-expected0]"
+      ],
+      "remediation": "Appendice 9 art. 7 keeps the INAIL cover of law for the agile worker: the engine has no rule of its own for the mode and applies art. 193. Recheck the linked test when the text changes"
     },
     {
       "id": "workplace_injury_operatori_vendita",
