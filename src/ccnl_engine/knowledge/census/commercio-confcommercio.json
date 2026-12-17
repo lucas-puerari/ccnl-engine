@@ -1029,9 +1029,11 @@
       "discriminant": "the operatori vendita clauses of the text",
       "rule": "ccnl/commercio-confcommercio:seniority",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Protocollo aggiuntivo 1 – Operatori di vendita – Art. 14 for operatori vendita and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_commercio_sales_operators_notice_text.py::test_the_seniority_steps_of_art_14"
+      ],
+      "remediation": "Recheck the linked test against art. 14 of the protocol when the text changes"
     },
     {
       "id": "sickness_agenzie_scommesse",
@@ -1340,9 +1342,22 @@
       "discriminant": "the operatori vendita clauses of the text",
       "rule": "ccnl/commercio-confcommercio:termination_notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Protocollo aggiuntivo 1 – Operatori di vendita – Art. 19; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 21 for operatori vendita and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_commercio_sales_operators_notice_text.py::test_the_notice_of_art_19[120-45-OV1-dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_commercio_sales_operators_notice_text.py::test_the_notice_of_art_19[120-45-OV1-resignation]",
+        "tests/knowledge/ccnl_engine/termination/test_commercio_sales_operators_notice_text.py::test_the_notice_of_art_19[120-45-OV2-dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_commercio_sales_operators_notice_text.py::test_the_notice_of_art_19[120-45-OV2-resignation]",
+        "tests/knowledge/ccnl_engine/termination/test_commercio_sales_operators_notice_text.py::test_the_notice_of_art_19[121-60-OV1-dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_commercio_sales_operators_notice_text.py::test_the_notice_of_art_19[121-60-OV1-resignation]",
+        "tests/knowledge/ccnl_engine/termination/test_commercio_sales_operators_notice_text.py::test_the_notice_of_art_19[121-60-OV2-dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_commercio_sales_operators_notice_text.py::test_the_notice_of_art_19[121-60-OV2-resignation]",
+        "tests/knowledge/ccnl_engine/termination/test_commercio_sales_operators_notice_text.py::test_the_notice_of_art_19[60-30-OV1-dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_commercio_sales_operators_notice_text.py::test_the_notice_of_art_19[60-30-OV1-resignation]",
+        "tests/knowledge/ccnl_engine/termination/test_commercio_sales_operators_notice_text.py::test_the_notice_of_art_19[60-30-OV2-dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_commercio_sales_operators_notice_text.py::test_the_notice_of_art_19[60-30-OV2-resignation]"
+      ],
+      "remediation": "Recheck the linked test against art. 19 of the protocol when the text changes"
     },
     {
       "id": "termination_notice_part_time",
