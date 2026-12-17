@@ -249,7 +249,7 @@
       },
       {
         "kind": "simplification",
-        "text": "OTHER SECTORS: published Federchimica TEM tables for Fibre (p. 1), Abrasivi (p. 2), Lubrificanti e GPL (p. 2): July 2024 available/acquired/validated; July 2025 available/acquired/validated; December 2025 available/acquired/validated; July 2026 available/acquired/validated. Fibre keeps its July 2024 historical row. Abrasivi has its own C3, no A2/A3/E4. Lubrificanti/GPL has Q1, Q2, A-I and no IPO. Ceramica remains without a sourced table. For Fibre the chimica EDR, apprenticeship minimo and elemento perequativo remain as previously modelled. Abrasivi hourly divisor 173 (2006 text) and Lubrificanti/GPL quattordicesima are NOT modelled; these sector-specific rules require further implementation and verification.",
+        "text": "OTHER SECTORS: published Federchimica TEM tables for Fibre (p. 1), Abrasivi (p. 2), Lubrificanti e GPL (p. 2): July 2024 available/acquired/validated; July 2025 available/acquired/validated; December 2025 available/acquired/validated; July 2026 available/acquired/validated. Fibre keeps its July 2024 historical row. Abrasivi has its own C3, no A2/A3/E4. Lubrificanti/GPL has Q1, Q2, A-I and no IPO. Ceramica is not a sector of this CCNL: the signed renewals of 13 June 2022 and 15 April 2025 (p. 1) cover 'L'INDUSTRIA CHIMICA, CHIMICO-FARMACEUTICA, DELLE FIBRE CHIMICHE E DEI SETTORI ABRASIVI, LUBRIFICANTI E GPL'; ceramics workers fall under the Confindustria Ceramica CCNL (ceramica-industria-confindustria, ceramica-sanitaria-stoviglieria-confindustria in the bundle). For Fibre the chimica EDR, apprenticeship minimo and elemento perequativo remain as previously modelled. The Abrasivi hourly divisor 173 (2006 text) and the Lubrificanti/GPL quattordicesima are modelled (subsector_rules).",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -257,8 +257,8 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Source Ceramica (sector outside the bundle) and review other sector-specific allowances and apprenticeship rules; the Abrasivi hourly divisor 173 is modelled (subsector_rules.abrasivi.hourly_divisor_by_category).",
-          "status": "open"
+          "remediation": "Resolved: Ceramica is outside the scope of the signed renewals (2022 and 2025, p. 1) and has CCNLs of its own in the bundle; Abrasivi divisor 173 and Lubrificanti/GPL quattordicesima modelled.",
+          "status": "resolved"
         }
       },
       {
@@ -12911,7 +12911,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "8361b18be7b424a237685159dda400ee3e4cfd359412aa12bb04355b65145d0a",
+    "source_hash": "ef4727155b47cbceaca643cf1187ea9f64d5270c4183d8714e15313848eab0a4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
