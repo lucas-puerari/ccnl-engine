@@ -455,9 +455,9 @@
       "discriminant": "the operatori vendita clauses of the text",
       "rule": "ccnl/commercio-confcommercio:fringe_benefit",
       "calculation": "fringe_benefit",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Protocollo aggiuntivo 1 – Operatori di vendita – Art. 18 for operatori vendita and add its scenario"
+      "remediation": "Protocollo 1 art. 18 (PDF p. 504): the employer bears 80% of the repair costs of the car the operatore di vendita uses for work, up to 3,000 EUR a claim, the worker the first 130 EUR. A refund of a cost the worker bore for the employer, through an insurance or directly, not pay: no run posts it"
     },
     {
       "id": "hardship_allowance_cassieri",
@@ -1216,9 +1216,9 @@
       "discriminant": "the operatori vendita clauses of the text",
       "rule": "ccnl/commercio-confcommercio:special_supplement",
       "calculation": "special_supplement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Protocollo aggiuntivo 1 – Operatori di vendita – Art. 28 for operatori vendita and add its scenario"
+      "remediation": "Protocollo 1 art. 28 (PDF p. 510): the elemento economico di garanzia of the operatori di vendita (I categoria 76 or 85 EUR, II categoria 63 or 71, by the size of the firm) follows the principles of art. 13, paid once 'con la retribuzione di novembre 2017' for 1 January 2015 to 31 October 2017: a payment before the declared window (2026-2027), owed by no run the engine computes"
     },
     {
       "id": "special_supplement_quadri",
