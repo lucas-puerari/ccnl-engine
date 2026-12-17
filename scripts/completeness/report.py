@@ -848,6 +848,36 @@ def _window_lines(report: Report) -> list[str]:
     ]
 
 
+def survey_regressions(
+    report: Report, *, update: bool, baseline: Path | None = None
+) -> set[str]:
+    """Return the CCNLs missing a survey outside the baseline.
+
+    With ``update`` the baseline (``SURVEY_BASELINE`` unless given) first
+    shrinks to the CCNLs still missing one.
+
+    Returns:
+        The slugs of the regressions.
+    """
+    baseline = SURVEY_BASELINE if baseline is None else baseline
+    missing = {
+        row.ccnl_id for row in report.rows if "survey missing" in row.survey_errors
+    }
+    if update:
+        previous = (
+            set(json.loads(baseline.read_text("utf-8")))
+            if baseline.exists()
+            else missing
+        )
+        baseline.write_text(
+            json.dumps(sorted(previous & missing), indent=2) + "\n", encoding="utf-8"
+        )
+    allowed = (
+        set(json.loads(baseline.read_text("utf-8"))) if baseline.exists() else set()
+    )
+    return missing - allowed
+
+
 def main(argv: list[str] | None = None) -> int:
     """Write the page, or check it with ``--check`` or ``--strict``.
 
@@ -866,23 +896,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
     report = build_report()
-    baseline = SURVEY_BASELINE
-    missing = {
-        row.ccnl_id for row in report.rows if "survey missing" in row.survey_errors
-    }
-    if args.update_survey_baseline:
-        previous = (
-            set(json.loads(baseline.read_text("utf-8")))
-            if baseline.exists()
-            else missing
-        )
-        baseline.write_text(
-            json.dumps(sorted(previous & missing), indent=2) + "\n", encoding="utf-8"
-        )
-    allowed = (
-        set(json.loads(baseline.read_text("utf-8"))) if baseline.exists() else set()
-    )
-    regressions = missing - allowed
+    regressions = survey_regressions(report, update=args.update_survey_baseline)
     for error in sorted(regressions):
         print(f"survey regression: {error} missing outside baseline")
     for error in report.census_errors:
