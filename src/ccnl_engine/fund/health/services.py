@@ -35,6 +35,7 @@ from ccnl_engine.fund.health.default import (
     idle_notice,
     unknown_issue,
 )
+from ccnl_engine.fund.health.enrolment.rules import enrolment_fee
 from ccnl_engine.fund.health.rules import (
     cassa_edile_inps_delta,
     excluded,
@@ -243,6 +244,7 @@ def _paid(ctx: RunContext, fund: ContractualFund) -> ExtraMonthSettlement:
     employer_share = fund.reduced_employer if reduced else None
     employee_share = fund.reduced_employee if reduced else None
     employer = _monthly(ctx, fund, employer_share or fund.employer, share=share)
+    employer += enrolment_fee(fund, ctx)
     employee = _monthly(ctx, fund, employee_share or fund.employee, share=share)
     if ctx.proration.idle:  # owed for the month, no pay to withhold the share
         employee = _ZERO
