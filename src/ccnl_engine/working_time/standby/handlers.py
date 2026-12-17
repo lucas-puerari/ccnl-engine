@@ -188,13 +188,22 @@ def _band_pay(
     Returns:
         The rate of the kind (per hour over the divisor), the standby pay
         and the fee of each call.
+
+    Raises:
+        MissingRuleError: When the event counts hours and the CCNL pays by
+            the day only (no ``hourly_divisor``).
     """
     call_fee = present(rules.call_fee)
     with rule_scope(ruleset=ruleset, feature=_FEATURE):
         rate = _series(band.rates, event.kind).value_at(event.event_date)
         fee = call_fee.value_at(event.event_date)
     if event.kind is StandbyKind.HOURS:
-        rate /= present(rules.hourly_divisor)
+        if rules.hourly_divisor is None:
+            msg = "the CCNL pays standby by the day only: state days, not hours"
+            raise MissingRuleError(
+                msg, as_of=event.event_date, feature=_FEATURE, ruleset=ruleset
+            )
+        rate /= rules.hourly_divisor
     return rate, money(rate * event.quantity), fee
 
 

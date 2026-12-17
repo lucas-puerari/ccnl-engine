@@ -90,7 +90,7 @@ def test_unknown_roles_leave_the_band_open() -> None:
 def test_a_band_of_roles_only_needs_one_of_them() -> None:
     """Without a plain band, a worker holding no role has none."""
     only_role = tuple(
-        b for b in _bands() if b.code not in {"TDS_DOMENICA", "TDS_DOMENICA_SCOMMESSE"}
+        b for b in _bands() if b.code not in {"TDS_DOMENICA", "TDS_DOMENICA_20"}
     )
 
     with pytest.raises(MissingRuleError, match="only for the roles"):
