@@ -118,22 +118,22 @@ def _not_production(ccnl_id: str) -> frozenset[Blocker]:
     return frozenset({("ruleset_not_production", "", f"ccnl/{ccnl_id}")})
 
 
-#: Blockers of each pilot that no fact of the base case clears.  A pilot
-#: without a ``verified`` reference case is ``reviewed``, not production,
-#: so operational mode does not pay it until an independent output backs it.
+#: Blockers of each pilot that no fact of the base case clears.  A pilot that
+#: is not complete in the completeness report is ``reviewed``, not
+#: production, so operational mode does not pay it: today every pilot.
 _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
     "chimica-farmaceutica-federchimica": _not_production(
         "chimica-farmaceutica-federchimica"
     ),
-    "turismo-federalberghi": frozenset(),
-    "pubblici-esercizi-fipe-angem": frozenset(),
+    "turismo-federalberghi": _not_production("turismo-federalberghi"),
+    "pubblici-esercizi-fipe-angem": _not_production("pubblici-esercizi-fipe-angem"),
     "terziario-confesercenti": _not_production("terziario-confesercenti"),
     "metalmeccanico-confapi": _not_production("metalmeccanico-confapi"),
-    "metalmeccanico-federmeccanica": frozenset(),
+    "metalmeccanico-federmeccanica": _not_production("metalmeccanico-federmeccanica"),
     "studi-professionali-confprofessioni": _not_production(
         "studi-professionali-confprofessioni"
     ),
-    "commercio-confcommercio": frozenset(),
+    "commercio-confcommercio": _not_production("commercio-confcommercio"),
 }
 #: Pilots whose renewal increment cannot be measured at the middle level:
 #: the CCNL does not list its renewal (``parameters.renewals``) or the
