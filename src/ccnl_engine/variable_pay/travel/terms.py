@@ -137,13 +137,15 @@ class TravelTerms:
             ``True`` without sub-sectors, categories and roles, else whether
             the employer's sub-sector and the worker's category are among
             them and the worker holds one of the roles; ``False`` for a
-            worker holding a role whose allowance absorbs the diaria.
+            worker holding a role whose allowance absorbs the diaria or of a
+            level whose diaria is agreed (``agreed_levels``).
 
         Raises:
             MissingRuleError: When the allowance is of some sub-sectors,
                 categories or roles and the employer's or worker's is unknown.
         """
-        if not self.in_subsector(rules, day):
+        level = None if self.hourly is None else self.hourly.level_code
+        if not self.in_subsector(rules, day) or level in rules.agreed_levels:
             return False
         if rules.categories and self.category is None:
             msg = "the CCNL pays the trasferta to some categories only: state it"

@@ -50,10 +50,10 @@ def travel_subsector_issue(ctx: RunContext) -> CalculationIssue | None:
 
     Returns:
         A provisional notice that does not block the payment when the run
-        prices a trasferta from the CCNL and either the employer's sector
-        agrees its diaria (:func:`_agreed_issue`) or the CCNL pays the
-        trasferta of some sub-sectors apart (``by_subsector``) and the
-        employer states none; else ``None``.
+        prices a trasferta from the CCNL and either the worker's level or
+        the employer's sector agrees its diaria (:func:`_agreed_issue`) or
+        the CCNL pays the trasferta of some sub-sectors apart
+        (``by_subsector``) and the employer states none; else ``None``.
     """
     work = ctx.contract.ccnl.work_rules
     rules = None if work is None else work.travel_allowance
@@ -64,8 +64,10 @@ def travel_subsector_issue(ctx: RunContext) -> CalculationIssue | None:
     if rules is None or not priced:
         return None
     subsector = ctx.request.employer.subsector
+    if ctx.request.level_code in rules.agreed_levels:
+        return _agreed_issue("the worker's level")
     if rules.others_agreed and subsector not in rules.subsectors:
-        return _agreed_issue()
+        return _agreed_issue("the employer's sector")
     if not rules.by_subsector or subsector is not None:
         return None
     others = ", ".join(sorted(rules.by_subsector))
@@ -83,21 +85,22 @@ def travel_subsector_issue(ctx: RunContext) -> CalculationIssue | None:
     )
 
 
-def _agreed_issue() -> CalculationIssue:
-    """Return the notice of a diaria the employer's sector agrees locally.
+def _agreed_issue(whose: str) -> CalculationIssue:
+    """Return the notice of a diaria agreed outside the CCNL.
 
     Returns:
         The notice that the trasferta was paid no diaria: the CCNL leaves
-        its amount to company or territorial agreement, which the caller
-        states as ``TravelAllowanceEvent.daily_amount``.
+        the amount of ``whose`` diaria to an agreement, company, territorial
+        or individual, which the caller states as
+        ``TravelAllowanceEvent.daily_amount``.
     """
     return CalculationIssue(
         code="travel_diaria_agreed",
         capability="travel_allowance",
         message=(
-            "the CCNL leaves the diaria of the employer's sector to company or "
-            "territorial agreement: the trasferta is paid no diaria; state the "
-            "agreed amount as TravelAllowanceEvent.daily_amount"
+            f"the CCNL leaves the diaria of {whose} to an agreement: the "
+            "trasferta is paid no diaria; state the agreed amount as "
+            "TravelAllowanceEvent.daily_amount"
         ),
         status=CalculationStatus.PROVISIONAL,
         cause=IssueCause.CONDITION,
