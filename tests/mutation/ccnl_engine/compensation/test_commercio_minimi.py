@@ -57,8 +57,13 @@ def test_each_tranche_of_the_signed_table(
         assert salary.value_at(start - timedelta(days=1)) == previous
 
 
+@pytest.mark.census("commercio-confcommercio")
 def test_the_other_elements_of_quadro_and_level_seven() -> None:
-    """The "Altri el." column: 260.76 for the quadro, 5.16 for level VII."""
+    """The "Altri el." column: 260.76 for the quadro, 5.16 for level VII.
+
+    The quadri's indennità di funzione of art. 132 (2026 text, PDF p. 169):
+    51.65 + 77.47 + 51.65 + 70 + 10, the tables of PDF pp. 484-488 at 260.76.
+    """
     day = _TRANCHES[-1]
 
     assert _allowance("Q", "IND_FUNZIONE", day) == Decimal("260.76")
