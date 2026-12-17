@@ -92,11 +92,17 @@
         "section": "Art. 108 (PDF p. 105)"
       },
       "discriminant": "the lazio clauses of the text",
-      "rule": "ccnl/commercio-confcommercio:assistance_contribution",
+      "rule": "ccnl/commercio-confcommercio:parameters.health_funds",
       "calculation": "assistance_contribution",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 108 for lazio and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_commercio_sanimpresa_text.py::test_the_quota_of_the_work_in_lazio[rome_paid]",
+        "tests/knowledge/ccnl_engine/fund/test_commercio_sanimpresa_text.py::test_the_quota_of_the_work_in_lazio[latina_omitted]",
+        "tests/knowledge/ccnl_engine/fund/test_commercio_sanimpresa_text.py::test_the_quota_of_the_work_in_lazio[milan]",
+        "tests/knowledge/ccnl_engine/fund/test_commercio_sanimpresa_text.py::test_the_element_is_paid_on_the_extra_months",
+        "tests/knowledge/ccnl_engine/fund/test_commercio_sanimpresa_text.py::test_an_unstated_province_posts_nothing_with_a_notice"
+      ],
+      "remediation": "Recheck the linked tests against art. 108 and the Fondo Est circular on the Lazio quota when either changes; the work province stands for the seat of the firm"
     },
     {
       "id": "assistance_contribution_quadri",

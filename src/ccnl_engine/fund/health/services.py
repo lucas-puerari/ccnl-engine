@@ -31,8 +31,7 @@ from ccnl_engine.fund.health.default import (
     CAPABILITY,
     FACT,
     by_default,
-    default_notice,
-    idle_notice,
+    fund_notices,
     unknown_issue,
 )
 from ccnl_engine.fund.health.enrolment.rules import enrolment_fee
@@ -112,7 +111,7 @@ def contractual_funds(ctx: RunContext) -> FundOutcome:
             f.code for f in funds if not _a_choice(f)
         )
         outcome = with_opt_ins(ctx, funds, paid, _post)
-    notice = (*default_notice(funds, stated), *idle_notice(funds, ctx.proration.idle))
+    notice = fund_notices(ctx, funds, stated)
     return replace(outcome, issues=(*outcome.issues, *notice))
 
 

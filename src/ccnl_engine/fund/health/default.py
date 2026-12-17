@@ -4,7 +4,9 @@ A fund with an elemento distinto, or one way of a group, is a choice the
 employer states (``EmployerProfile.contractual_funds``): left unstated, it
 is a missing fact.  A fund ``default_paid`` is posted when the employer
 states no funds, with a notice that does not block the run, and only when
-named once the employer states them.
+named once the employer states them.  A fund of named provinces is
+posted only when the work province is one of them; an unstated province
+posts none, with a notice that does not block the run.
 """
 
 from __future__ import annotations
@@ -19,14 +21,17 @@ from ccnl_engine.decision.models import (
 
 if TYPE_CHECKING:
     from ccnl_engine.fund.health.models import ContractualFund
+    from ccnl_engine.period.context.services import RunContext
 
 __all__ = [
     "BY_DEFAULT",
     "CAPABILITY",
     "FACT",
     "IDLE_SHARE",
+    "PROVINCE_UNSTATED",
     "by_default",
     "default_notice",
+    "fund_notices",
     "idle_notice",
     "unknown_issue",
 ]
@@ -39,6 +44,8 @@ FACT = "contractual_funds"
 BY_DEFAULT = "contractual_funds_by_default"
 #: Code of the notice of a worker's share not withheld in a month not worked.
 IDLE_SHARE = "contractual_fund_share_not_withheld"
+#: Code of the notice of a fund of named provinces, the work province unstated.
+PROVINCE_UNSTATED = "contractual_fund_province_unknown"
 
 _Funds = tuple["ContractualFund", ...]
 
@@ -79,6 +86,56 @@ def default_notice(
             status=CalculationStatus.PROVISIONAL,
             cause=IssueCause.RULE,
             fact=FACT,
+            capability=CAPABILITY,
+            blocks=False,
+        ),
+    )
+
+
+def fund_notices(
+    ctx: RunContext, funds: _Funds, stated: frozenset[str] | None
+) -> tuple[CalculationIssue, ...]:
+    """Return the notices of the funds of the run.
+
+    Returns:
+        Those of :func:`default_notice`, :func:`idle_notice` and
+        :func:`province_notice`.
+    """
+    return (
+        *default_notice(funds, stated),
+        *idle_notice(funds, ctx.proration.idle),
+        *province_notice(
+            ctx.contract.ccnl.parameters.health_funds, ctx.request.work_province
+        ),
+    )
+
+
+def province_notice(
+    funds: _Funds, province: str | None
+) -> tuple[CalculationIssue, ...]:
+    """Return the notice of the funds of named provinces, the province unstated.
+
+    Commercio art. 108 and the Lazio integrativo of 9 December 2024 add the
+    Sanimpresa quota to the Fondo Est one for the work in Lazio only.
+
+    Returns:
+        A provisional, non-blocking notice naming the funds not posted when
+        ``PeriodFacts.work_province`` is not stated; nothing otherwise.
+    """
+    named = [f.code for f in funds if f.provinces is not None]
+    if province is not None or not named:
+        return ()
+    return (
+        CalculationIssue(
+            code=PROVINCE_UNSTATED,
+            message=(
+                f"the funds {', '.join(named)} are owed only in some provinces "
+                "and the work province is not stated: they are not posted; "
+                "state PeriodFacts.work_province"
+            ),
+            status=CalculationStatus.PROVISIONAL,
+            cause=IssueCause.RULE,
+            fact="work_province",
             capability=CAPABILITY,
             blocks=False,
         ),
