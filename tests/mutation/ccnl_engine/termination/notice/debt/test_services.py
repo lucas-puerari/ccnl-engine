@@ -17,7 +17,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
@@ -41,9 +41,13 @@ from ccnl_engine.inputs import (
     SenioritySource,
     TerminationCause,
 )
-from ccnl_engine.termination.notice.debt.services import owed_by_worker
+from ccnl_engine.termination.notice.debt.services import (
+    owed_by_worker,
+    withhold_worker_debt,
+)
 
 if TYPE_CHECKING:
+    from ccnl_engine.period.context.services import RunContext
     from ccnl_engine.period.results import PeriodResult
 
 _ENDED = date(2026, 1, 31)
@@ -140,6 +144,17 @@ def test_what_the_net_does_not_cover_is_reported() -> None:
     (issue,) = (i for i in result.issues if i.code == "notice_worker_debt_residual")
     assert issue.status is CalculationStatus.PROVISIONAL
     assert "1786.04" in issue.message
+
+
+def test_a_net_of_zero_withholds_nothing() -> None:
+    """No line and the whole debt reported; the context is never read."""
+    items, entries, issues = withhold_worker_debt(
+        cast("RunContext", None), (), Decimal(5)
+    )
+
+    assert (items, entries) == ((), ())
+    assert [i.code for i in issues] == ["notice_worker_debt_residual"]
+    assert "owes 5 " in issues[0].message
 
 
 def test_owed_by_worker_sums_the_withheld_decisions_only() -> None:

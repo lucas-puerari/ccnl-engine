@@ -859,7 +859,11 @@ def _hourly_topup(prior: Decimal | None) -> PeriodInput:
     )
 
 
-def _notice(cause: TerminationCause | None, just: bool | None) -> PeriodInput:
+def _notice(
+    cause: TerminationCause | None,
+    just: bool | None,
+    withheld: bool | None = None,
+) -> PeriodInput:
     """Return the March run of a C3 whose employment ends on 31 March.
 
     The act is received on 20 March; who owes the notice depends on how the
@@ -871,8 +875,8 @@ def _notice(cause: TerminationCause | None, just: bool | None) -> PeriodInput:
     period = EmploymentPeriod(date(2025, 1, 1), date(2026, 3, 31), cause, just)
     run = _march(PeriodState.zero())
     employment = replace(_EMPLOYMENT, employment_period=period)
-    events = (NoticeIndemnityEvent(date(2026, 3, 20)),)
-    return replace(run, employment=employment, facts=PeriodFacts(events=events))
+    act = NoticeIndemnityEvent(date(2026, 3, 20), withheld_from_worker=withheld)
+    return replace(run, employment=employment, facts=PeriodFacts(events=(act,)))
 
 
 def _bank_dismissal(ground: DismissalGround | None) -> PeriodInput:
@@ -1193,6 +1197,13 @@ def sickness_cases[C](
                 _notice(TerminationCause.DISMISSAL, False),
                 _notice(None, None),
                 "ended_by",
+            ),
+        ),
+        "NoticeIndemnityEvent.withheld_from_worker": (
+            case(
+                _notice(TerminationCause.RESIGNATION, False, True),
+                _notice(TerminationCause.RESIGNATION, False, None),
+                "withheld_from_worker",
             ),
         ),
         "EmploymentPeriod.just_cause": (
