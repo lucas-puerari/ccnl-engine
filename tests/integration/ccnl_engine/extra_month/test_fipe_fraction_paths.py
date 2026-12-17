@@ -82,6 +82,7 @@ def test_two_fractions_make_one_rateo_on_every_path(days: int, october: bool) ->
     assert [r.period_gross for r in paths(plan)] == [Decimal("705.29")] * 4
 
 
+@pytest.mark.census("pubblici-esercizi-fipe-angem")
 @pytest.mark.parametrize(
     ("changes", "each"),
     [((), Decimal("137.72")), (_half_from(2), Decimal("103.29"))],
