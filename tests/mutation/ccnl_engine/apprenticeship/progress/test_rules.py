@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.apprenticeship.progress import in_second_half, request_half
+from ccnl_engine.apprenticeship.progress.rules import in_second_half, request_half
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employment.apprentice.inputs import Apprentice, ApprenticeshipProgramme
 from ccnl_engine.employment.inputs import Permanent

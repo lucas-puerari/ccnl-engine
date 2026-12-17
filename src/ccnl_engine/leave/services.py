@@ -24,7 +24,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.inputs import AbsenceEvent
 from ccnl_engine.absence.insured.extraordinary.inputs import ExtraordinaryLeaveEvent
-from ccnl_engine.apprenticeship.progress import request_half
+from ccnl_engine.apprenticeship.progress.rules import request_half
 from ccnl_engine.compensation.element.indemnity import indemnity_allowances
 from ccnl_engine.compensation.presence.rules import ferie_day_rate
 from ccnl_engine.decision.models import (
