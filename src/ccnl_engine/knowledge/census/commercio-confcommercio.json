@@ -468,9 +468,12 @@
       "discriminant": "the cassieri clauses of the text",
       "rule": "ccnl/commercio-confcommercio:hardship_allowance",
       "calculation": "hardship_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 222 for cassieri and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_cash_allowance_text.py::test_the_cash_allowance_of_art_222[cashier]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_cash_allowance_text.py::test_the_cash_allowance_of_art_222[no-role]"
+      ],
+      "remediation": "Recheck the linked test against art. 222 when the text changes"
     },
     {
       "id": "holiday_work_agenti_immobiliari",
@@ -1809,9 +1812,11 @@
       "discriminant": "the operatori vendita clauses of the text",
       "rule": "ccnl/commercio-confcommercio:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Protocollo aggiuntivo 1 – Operatori di vendita – Art. 1 for operatori vendita and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_cash_allowance_text.py::test_the_sales_operators_are_impiegati_of_two_levels"
+      ],
+      "remediation": "Recheck the linked test against protocol 1 art. 1 when the text changes"
     },
     {
       "id": "worker_category_quadri",
