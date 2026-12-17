@@ -1,0 +1,108 @@
+"""The quota una tantum of the health funds, in the month of hiring.
+
+- Pubblici esercizi FIPE art. 186 c. 3-4 (renewal 2024, p. 17): Fondo Est,
+  "una quota una tantum pari a quindici euro per ciascun iscritto" for a
+  full-time worker, "otto euro" for a part-timer, on top of the 12 EUR of
+  the month; art. 153 c. 3: Qu.A.S., "La quota costitutiva una tantum è
+  fissata in euro 340,00", on top of 380 / 12 = 31.67 in 2026.
+- Commercio art. 107 (2026 text, PDF p. 103): Qu.A.S., 247.90 EUR "da
+  corrispondere una sola volta all'atto dell'iscrizione", 38 more from
+  2009: 285.90 on top of 390 / 12 = 32.50; the worker 56 / 12 = 4.67.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine import (
+    EmployerProfile,
+    Employment,
+    Headcount,
+    PayrollEngine,
+    PayrollRun,
+    PeriodInput,
+)
+from ccnl_engine.employment.fact.inputs import WeeklyHours
+from ccnl_engine.inputs import (
+    EmploymentPeriod,
+    NoPensionFund,
+    Permanent,
+    SeniorityFact,
+    SenioritySource,
+)
+
+_FIPE = "pubblici-esercizi-fipe-angem"
+_COMMERCIO = "commercio-confcommercio"
+
+
+def _employer_share(
+    ccnl_id: str, level: str, hired: date, fund: str, hours: int | None = None
+) -> dict[str, Decimal]:
+    weekly = None if hours is None else WeeklyHours(Decimal(hours))
+    result = PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 6),
+            payment_date=date(2026, 6, 27),
+            employment=Employment(
+                ccnl_id=ccnl_id,
+                level_code=level,
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(hired, None),
+                seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+                pension_fund=NoPensionFund(),
+                weekly_hours=weekly,
+                full_time_weekly_hours=WeeklyHours(Decimal(40)),
+            ),
+            employer=EmployerProfile(
+                headcount=Headcount(20), contractual_funds=frozenset({fund, "ebt"})
+            ),
+        )
+    )
+    prefix = f"{fund}_2026-06-regular_"
+    return {
+        e.entry_id.removeprefix(prefix): e.amount
+        for e in result.ledger_entries
+        if e.entry_id.startswith(prefix)
+    }
+
+
+@pytest.mark.census("pubblici-esercizi-fipe-angem")
+@pytest.mark.parametrize(
+    ("hired", "hours", "employer"),
+    [
+        (date(2026, 6, 1), None, Decimal("27.00")),
+        (date(2026, 6, 10), 20, Decimal("20.00")),
+        (date(2026, 5, 4), None, Decimal("12.00")),
+    ],
+    ids=["full-time", "part-time", "hired-before"],
+)
+def test_the_fondo_est_fee_of_art_186(
+    hired: date, hours: int | None, employer: Decimal
+) -> None:
+    """15 EUR, 8 for a part-timer, in the month of hiring only."""
+    shares = _employer_share(_FIPE, "4", hired, "fondo_est", hours)
+
+    assert shares["er"] == employer
+
+
+@pytest.mark.census("pubblici-esercizi-fipe-angem")
+def test_the_quas_fee_of_art_153() -> None:
+    """340 EUR on top of the twelfth of 380."""
+    shares = _employer_share(_FIPE, "Qa", date(2026, 6, 1), "quas")
+
+    assert shares["er"] == Decimal("371.67")
+
+
+@pytest.mark.census("commercio-confcommercio")
+def test_the_quas_fee_of_art_107() -> None:
+    """285.90 EUR on top of the twelfth of 390; 56 / 12 of the worker."""
+    shares = _employer_share(_COMMERCIO, "Q", date(2026, 6, 1), "quas")
+
+    assert shares == {
+        "er": Decimal("318.40"),
+        "solidarity": Decimal("31.84"),
+        "emp": Decimal("4.67"),
+    }

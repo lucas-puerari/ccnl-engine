@@ -558,7 +558,28 @@
             "page": "17",
             "quote": "(5) A decorrere dal 1° febbraio 2018, per il finanziamento del fondo è dovuto un contributo pari a 11,00 euro mensili, per dodici mensilità, a carico del datore di lavoro. A decorrere dal 1° gennaio 2019, per il finanziamento del fondo è dovuto un contributo pari a 12,00 euro mensili, per dodici mensilità, a carico del datore di lavoro. A decorrere dal 1° gennaio 2027, il contributo obbligatorio a favore del Fondo è incrementato di tre euro mensili a carico del datore di lavoro. [...] (12) L'azienda che ometta il versamento delle suddette quote è tenuta ad erogare al lavoratore un elemento distinto della retribuzione non assorbibile di importo pari ad euro 16,00 lordi, da corrispondere per 14 mensilità e che rientra nella retribuzione, di cui all'articolo 157, fermo restando il diritto del lavoratore al risarcimento del maggior danno subito."
           },
-          "note": "No worker share in this CCNL (unlike TDS). Alternative valid_from = CCNL 2018 signature (exact start not stated in the clause)."
+          "note": "No worker share in this CCNL (unlike TDS). Alternative valid_from = CCNL 2018 signature (exact start not stated in the clause).",
+          "transformation": "Art. 186 c. 3-4 (renewal p. 17): 'All'atto dell'iscrizione è dovuta al fondo una quota una tantum pari a quindici euro per ciascun iscritto a carico del datore di lavoro' for a full-time worker, 'una quota di iscrizione pari a otto euro' for a part-timer: enrolment_fee, charged in the month of hiring."
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2018-02-08",
+                "valid_until": null,
+                "value": "15.00"
+              }
+            ]
+          },
+          "part_time": {
+            "periods": [
+              {
+                "valid_from": "2018-02-08",
+                "valid_until": null,
+                "value": "8.00"
+              }
+            ]
+          }
         }
       },
       {
@@ -616,7 +637,18 @@
             "quote": "(2) La relativa quota contributiva annua è fissata in euro 340,00 a carico dell'azienda e in euro 50,00 a carico del dipendente. (3) La quota costitutiva una tantum è fissata in euro 340,00 a carico dell'azienda."
           },
           "transformation": "Also: CCNL Pubblici Esercizi FIPE, accordo di rinnovo 5 giugno 2024 (scansione firmata), p. 15: A decorrere dal 1° gennaio 2025, il contributo obbligatorio annuo a favore della cassa è incrementato di euro 20,00 € a carico del datore di lavoro a favore della categoria dei Quadri. A decorrere dal 1° gennaio 2026, il contributo obbligatorio annuo a favore della cassa è incrementato di euro 20,00 € a carico del datore di lavoro a favore della categoria dei Quadri.",
-          "note": "Not in the repo coverage note. 340 valid_from set to CCNL 2018 start; it predates it."
+          "note": "Not in the repo coverage note. 340 valid_from set to CCNL 2018 start; it predates it. The quota costitutiva una tantum of c. 3 is enrolment_fee, charged in the month of hiring."
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2018-02-08",
+                "valid_until": null,
+                "value": "340.00"
+              }
+            ]
+          }
         }
       }
     ],
@@ -4395,7 +4427,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "95bd4e54e05533d58bebb0854d0eff481c26ff680bc829005e6c21b963f6ef5d",
+    "source_hash": "b050194b49efddb198e837fd094fe788b2ded2cc45199ce6129a9d3c8ffe20b7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
