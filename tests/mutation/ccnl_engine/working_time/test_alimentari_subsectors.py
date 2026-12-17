@@ -131,9 +131,9 @@ def test_a_sub_sector_of_another_ccnl_is_refused() -> None:
 
 
 def test_a_ccnl_without_sub_sectors_is_unchanged() -> None:
-    """Commercio names none: the CCNL comes back as it is."""
-    commercio = load_ccnl("commercio-confcommercio")
-    assert with_subsector(commercio, None, _IMPIEGATO) == (commercio, False)
+    """Tabacco names none: the CCNL comes back as it is."""
+    tabacco = load_ccnl("tabacco-apti")
+    assert with_subsector(tabacco, None, _IMPIEGATO) == (tabacco, False)
 
 
 def test_a_table_by_category_needs_the_category() -> None:

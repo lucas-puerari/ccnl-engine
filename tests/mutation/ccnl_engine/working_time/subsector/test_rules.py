@@ -93,8 +93,8 @@ def test_an_unknown_level_is_left_to_the_level_lookup() -> None:
 
 def test_without_subsector_levels_the_ccnl_is_unchanged() -> None:
     """No sub-sector level and no table of the run: the same CCNL."""
-    commercio = load_ccnl("commercio-confcommercio")
-    assert with_subsector(commercio, None, None, level_code="4") == (commercio, False)
+    tabacco = load_ccnl("tabacco-apti")
+    assert with_subsector(tabacco, None, None, level_code="4A") == (tabacco, False)
 
 
 def _works(ccnl: CCNL) -> dict[str, Decimal | None]:
