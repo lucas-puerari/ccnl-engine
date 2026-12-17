@@ -621,11 +621,17 @@
         "section": "Protocollo aggiuntivo 1 – Operatori di vendita – Art. 5; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 6 (PDF p. 494)"
       },
       "discriminant": "the operatori vendita clauses of the text",
-      "rule": "ccnl/commercio-confcommercio:leave",
+      "rule": "ccnl/commercio-confcommercio:work_rules.leave_rules_by_level",
       "calculation": "leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Protocollo aggiuntivo 1 – Operatori di vendita – Art. 5; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 6 for operatori vendita and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_commercio_sales_operators_leave_text.py::test_a_new_level_4_hire_accrues_no_rol",
+        "tests/knowledge/ccnl_engine/leave/test_commercio_sales_operators_leave_text.py::test_a_new_sales_operator_accrues_the_four_holidays[OV1]",
+        "tests/knowledge/ccnl_engine/leave/test_commercio_sales_operators_leave_text.py::test_a_new_sales_operator_accrues_the_four_holidays[OV2]",
+        "tests/knowledge/ccnl_engine/leave/test_commercio_sales_operators_leave_text.py::test_a_new_sales_operator_accrues_the_nine_days[OV1]",
+        "tests/knowledge/ccnl_engine/leave/test_commercio_sales_operators_leave_text.py::test_a_new_sales_operator_accrues_the_nine_days[OV2]"
+      ],
+      "remediation": "Recheck the linked tests against art. 6 of the protocol when the text changes. The licence of art. 5 in place of the weekly rest not taken away from home is a day off the employer grants, paid as a working day: no payroll item of its own"
     },
     {
       "id": "leave_part_time",

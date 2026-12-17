@@ -66,9 +66,10 @@ def with_sickness_variant(
 ) -> CCNL:
     """Return ``ccnl`` with the sickness and leave rules of the worker's kind.
 
-    The leave rules of the worker's category in ``leave_rules_by_category``
-    replace ``leave_rules``, the injury rules of the worker's level in
-    ``injury_rules_by_level`` those of ``insured_absence``.
+    The leave rules of the worker's level in ``leave_rules_by_level``, else
+    of the category in ``leave_rules_by_category``, replace ``leave_rules``;
+    the injury rules of the level in ``injury_rules_by_level`` those of
+    ``insured_absence``.
 
     An apprentice takes ``apprentice_sickness_rules``, else the rules of
     the worker's level in ``sickness_rules_by_level``, else those of the
@@ -80,14 +81,12 @@ def with_sickness_variant(
         ``ccnl`` unchanged, or a copy whose ``sickness_rules`` are the rules
         of the worker's kind.
     """
-    ccnl = _with_injury_of_level(ccnl, level_code)
+    ccnl = _with_leave_of_kind(
+        _with_injury_of_level(ccnl, level_code), category, level_code
+    )
     work = ccnl.work_rules
     if work is None:
         return ccnl
-    leave = None if category is None else work.leave_rules_by_category.get(category)
-    if leave is not None:
-        work = work.model_copy(update={"leave_rules": leave})
-        ccnl = ccnl.model_copy(update={"work_rules": work})
     rules = None
     if isinstance(contract_type, Apprentice):
         rules = work.apprentice_sickness_rules
@@ -120,3 +119,25 @@ def _with_injury_of_level(ccnl: CCNL, level_code: str | None) -> CCNL:
     insured = work.insured_absence.model_copy(update={"injury": injury})
     work = work.model_copy(update={"insured_absence": insured})
     return ccnl.model_copy(update={"work_rules": work})
+
+
+def _with_leave_of_kind(
+    ccnl: CCNL, category: WorkerCategory | None, level_code: str | None
+) -> CCNL:
+    """Return ``ccnl`` with the leave rules of the level, else of the category.
+
+    Returns:
+        ``ccnl`` unchanged, or a copy whose ``leave_rules`` are the entry of
+        ``leave_rules_by_level`` or ``leave_rules_by_category``.
+    """
+    work = ccnl.work_rules
+    if work is None:
+        return ccnl
+    leave = None if level_code is None else work.leave_rules_by_level.get(level_code)
+    if leave is None and category is not None:
+        leave = work.leave_rules_by_category.get(category)
+    if leave is None:
+        return ccnl
+    return ccnl.model_copy(
+        update={"work_rules": work.model_copy(update={"leave_rules": leave})}
+    )

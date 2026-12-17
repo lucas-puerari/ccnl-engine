@@ -140,16 +140,15 @@ class CCNLWorkRules(BaseModel):
     ``apprentice_sickness_rules`` hold the sickness rules of the workers a
     CCNL treats apart (Tabacco art. 34: the impiegati; Commercio, operatori
     di vendita art. 12: levels OV1 and OV2; Alimentari art. 21: the
-    apprentices), in place of ``sickness_rules``
-    (:mod:`ccnl_engine.sickness.variant`), ``injury_rules_by_level`` the
-    injury rules of a level in place of ``insured_absence.injury`` (the same
-    art. 12); ``leave_rules_by_category`` the leave rules of a category
-    (Pelli art. 94: the impiegati's fifth week).
+    apprentices), in place of ``sickness_rules``; ``injury_rules_by_level`` and
+    ``leave_rules_by_level`` the injury and leave rules of a level (the same
+    protocol, arts. 12 and 6); ``leave_rules_by_category`` the leave rules of
+    a category (Pelli art. 94: the impiegati's fifth week).
     ``commission_levels`` names the levels paid partly by commission (their
     extra months hold the commission average), ``commission_guarantee`` their
     monthly minimum (Commercio art. 217); ``intermittent_availability`` the
-    availability allowance of the lavoro intermittente; ``capability_basis``
-    the capabilities whose amount the CCNL hands to the employer.
+    lavoro intermittente allowance; ``capability_basis`` the capabilities
+    whose amount the CCNL hands to the employer.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -160,6 +159,7 @@ class CCNLWorkRules(BaseModel):
     leave_rules_by_category: Mapping[WorkerCategory, LeaveRules] = Field(
         default_factory=dict
     )
+    leave_rules_by_level: Mapping[str, LeaveRules] = Field(default_factory=dict)
     sickness_rules: SicknessRules | None = None
     sickness_rules_by_category: Mapping[WorkerCategory, SicknessRules] = Field(
         default_factory=dict

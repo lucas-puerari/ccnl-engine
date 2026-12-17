@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-03-22 |
-| **Last review** | 2026-12-17 |
+| **Last review** | 2026-12-18 |
 | **Latest salary tranche** | 2027-02-01 |
 
 ## Review history
@@ -106,6 +106,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-17 | claude-opus-5-5 (ai) | The reperibilità and the levels of the attività ausiliarie della sosta e parcheggi (Protocollo aggiuntivo 3, arts. 1 and 2 of the signed 2026 text, PDF pp. 519-520) and the TFR base of art. 253 (PDF pp. 245-246). | corrected | Added: the CCNL had no reperibilità; protocol 3 art. 2 pays 7.75 a weekday and 10.33 a holiday or rest day to the parking employers' staff: subsector_rules.sosta_parcheggi.standby_rules.<br>Confirmed: art. 1 places the parking profiles on levels 1 to 6 of the general classification.<br>Added: protocol 3 art. 3 pays ordinary Sunday work 20%, as the betting agencies: the band TDS_DOMENICA_20 (formerly TDS_DOMENICA_SCOMMESSE) names sosta_parcheggi too. |
 | 2026-12-17 | claude-opus-5-5 (ai) | The paid aspettativa of the serious illnesses (arts. 196-197 of the signed 2026 text, PDF pp. 210-211) against the sickness rules. | corrected | Added: an illness with life-saving therapies stopped at 180 days; art. 197 pays the first 60 days of the art. 196 aspettativa at the art. 191 n. 3 lett. b rate (100%): comporto band of 180 days, 240 for a serious illness, and days 181-240 at 100%. |
 | 2026-12-17 | claude-opus-5-5 (ai) | The work injury of the operatori di vendita, protocol art. 12 of the 2026 text. | confirmed | Art. 12 (PDF pp. 497-498) names 'infortunio o malattia' in its first sentence and the Chiarimento a verbale makes the treatment inclusive of the INAIL indemnity; the bands follow the table of the sickness rules of the same levels. |
+| 2026-12-18 | claude-opus-5-5 (ai) | The paid permits of the operatori di vendita, protocol art. 6 of the 2026 text. | confirmed | Art. 6 (PDF pp. 493-494): four days for the abolished holidays and nine more days a year, with no threshold of headcount and no ramp; the week of art. 4 is of five days. |
 
 ## Salary table
 
