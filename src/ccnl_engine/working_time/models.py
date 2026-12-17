@@ -89,6 +89,8 @@ class OvertimeBand(BaseModel):
     ``role``, to an ``Employment.roles`` code, replacing the general band;
     ``occasional`` to occasional overtime (``OvertimeEvent.non_occasional``
     false) when ``True``, to the other when ``False``, to all when ``None``.
+    ``hour_paid`` false pays the premium alone, not the hour (Commercio art.
+    149 with art. 129: the quadri's overtime earns no special pay).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -110,6 +112,7 @@ class OvertimeBand(BaseModel):
     hour_base: HourlyBaseMethod | None = None
     shift_workers: bool | None = None
     occasional: bool | None = None
+    hour_paid: bool = True
     provenance: RuleProvenance | None = None
 
 

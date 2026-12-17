@@ -219,7 +219,7 @@ def resolve_overtime_rate(
     band, supplement = (None, None) if base is None else base
     if event.multiplier is not None:
         return OvertimeRate(event.multiplier, False, band, supplement, tiers)
-    paid = Decimal(event.kind not in PREMIUM_ONLY)
+    paid = Decimal(event.kind not in PREMIUM_ONLY and (band is None or band.hour_paid))
     position = tier_position(event, matching)
     if position is not None:
         multiplier, slices = weekly_rate(event, matching, position)
