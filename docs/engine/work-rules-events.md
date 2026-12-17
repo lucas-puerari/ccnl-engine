@@ -221,8 +221,14 @@ when the employer owes it, by how the employment ends
 not stated): a dismissal without just cause
 or a death (art. 2118 c.c.), a resignation for just cause (art. 2119 c. 1).
 A dismissal for just cause and a mutual agreement owe none; a resignation
-without just cause makes the worker owe the unworked days, which the engine
-does not compute (`notice_owed_by_worker`); its resignation band needs the
+without just cause makes the worker owe the unworked days at the measure of
+the indemnity: the employer states whether it withholds them
+(`NoticeIndemnityEvent.withheld_from_worker`, else `notice_owed_by_worker`
+names the fact), and the run then takes them off the net pay left after every
+other line, the TFR settled included, without moving the INPS base, the
+IRPEF taxable income or the TFR accrued (a provisional decision: no INPS or
+Agenzia delle Entrate text rules on it); what the net does not cover is
+reported (`notice_worker_debt_residual`); its resignation band needs the
 same facts as a dismissal (a CCNL notice, the service, the role when a band
 of the level is for roles), else the issue of the missing fact and no debt
 stated. A level whose every band is for some categories (Tabacco art. 39:
