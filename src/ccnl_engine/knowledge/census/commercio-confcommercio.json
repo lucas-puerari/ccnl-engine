@@ -410,9 +410,9 @@
       "discriminant": "Employment.weekly_hours",
       "rule": "ccnl/commercio-confcommercio:disability_permits",
       "calculation": "disability_permits",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 85 and confirm the reading for part time"
+      "remediation": "Art. 85: the parents of a worker with a serious handicap have priority when they ask for part time. A priority of the request, with no amount; the hours of the part time granted are the caller's Employment.weekly_hours"
     },
     {
       "id": "extraordinary_leave_all",
@@ -923,9 +923,9 @@
       "discriminant": "Employment.weekly_hours",
       "rule": "ccnl/commercio-confcommercio:parental_leave",
       "calculation": "parental_leave",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 102 and confirm the reading for part time"
+      "remediation": "Art. 102: the employer accepts, within 3% of the workforce, the temporary part time of a parent until the child is three. A right to the transformation, with no amount; the hours granted are the caller's Employment.weekly_hours"
     },
     {
       "id": "paternity_leave_all",
@@ -1645,9 +1645,12 @@
       "discriminant": "Employment.category quadro",
       "rule": "ccnl/commercio-confcommercio:travel_allowance",
       "calculation": "travel_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 130 and confirm the reading for quadri"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_quadri_text.py::test_the_residual_notice_of_art_130_pays_the_diaria[True-229.56]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_quadri_text.py::test_the_residual_notice_of_art_130_pays_the_diaria[False-153.04]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 130 and 183 when the text changes. The residual notice days are a TravelAllowanceEvent at the CCNL diaria; the rent difference of c. 2 (up to 12 months, a fact of the two leases) is an amount the caller posts as a BonusEvent"
     },
     {
       "id": "travel_allowance_telelavoro",
@@ -1722,9 +1725,9 @@
       "discriminant": "Employment.category quadro",
       "rule": "ccnl/commercio-confcommercio:welfare",
       "calculation": "welfare",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 128 and confirm the reading for quadri"
+      "remediation": "Art. 128: the employer insures the quadri for legal costs and civil liability through a policy; the CCNL sets no amount owed to the worker in pay, and the premium is paid to the insurer. A taxable share of the premium, if any, is a fringe benefit the caller states as a FringeEvent"
     },
     {
       "id": "worker_category_agenti_immobiliari",
@@ -1866,9 +1869,9 @@
       "discriminant": "Employment.category quadro",
       "rule": "ccnl/commercio-confcommercio:worker_category",
       "calculation": "worker_category",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 127 and confirm the reading for quadri"
+      "remediation": "Art. 127: the assignment to the duties of quadro becomes definitive after six months, unless it replaces an absent worker. The level is a fact the caller states (Employment.level_code) and the engine pays the level stated; it does not track the months of higher duties"
     },
     {
       "id": "worker_category_servizi_professionali_ict",
