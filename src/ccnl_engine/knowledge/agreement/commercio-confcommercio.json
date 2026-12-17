@@ -4380,7 +4380,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "feb5e659e525bc979ca78dadaba65a11306392bf8a2221155405158536c18e62",
+    "source_hash": "5fe1d5c3eb5670208ce0b6fbb528892f56556eec4c5c2d1f4d381ec436c2cc26",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4892,6 +4892,266 @@
               "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-04-ai-commercio-confcommercio-supplementare"
+            }
+          }
+        },
+        {
+          "code": "OT_DIURNO_FIMAA",
+          "description": "Agenti immobiliari: weekday overtime 15% (FIMAA art. 8)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-03-22",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "subsectors": [
+            "agenti_immobiliari"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "confcommercio-ccnl-tds-2026",
+                "title": "CCNL Terziario Distribuzione e Servizi, edizione Confcommercio 2026 (Allegato apprendistato n. 1, accordo 31 ottobre 2024)",
+                "kind": "associazione",
+                "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+                "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+              },
+              "page": "529",
+              "section": "Protocollo aggiuntivo agenti immobiliari FIMAA, Art. 7 - Lavoro straordinario; Art. 8 - Maggiorazione del lavoro straordinario",
+              "quote": "1. 15% (quindici per cento) per le ore di lavoro eccedenti l'orario di lavoro settimanale [...] 2. 30% [...] nei giorni festivi; 3. 30% [...] la notte, intendendosi per tali quelle effettuate dalle ore 22 alle ore 6 del mattino; 4. 50% [...] notturno festivo."
+            },
+            "transformation": "Protocollo aggiuntivo per le agenzie immobiliari FIMAA art. 8 (2026 text, PDF p. 529), for the employers of sub-sector agenti_immobiliari in place of the general bands with the same terms (art. 7: straordinario over the weekly schedule of art. 4, 40 hours): 15% for every weekday hour over the weekly schedule, with no higher step past 48 hours; 30% on a holiday and, as a giorno festivo, on Sunday; 30% at night (22-6) where the general rule pays 50%; 50% on a holiday or Sunday night. The hour is paid with the premium ('la quota oraria della retribuzione ... con le seguenti maggiorazioni'). Art. 8 names no exception for the quadri of art. 1, so the worker-favourable reading pays them as the other levels in place of art. 149. Ordinary night work is left to company agreements (art. 6) and Sunday work in tourist localities has its own 10% (art. 3): both outside these bands.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-17T00:00:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-17-ai-commercio-confcommercio-fimaa-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_DIURNO_EXTRA_FIMAA",
+          "description": "Agenti immobiliari: weekday overtime past 48 hours, still 15% (FIMAA art. 8)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-03-22",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "hour_threshold_per_week": 48,
+          "subsectors": [
+            "agenti_immobiliari"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "confcommercio-ccnl-tds-2026",
+                "title": "CCNL Terziario Distribuzione e Servizi, edizione Confcommercio 2026 (Allegato apprendistato n. 1, accordo 31 ottobre 2024)",
+                "kind": "associazione",
+                "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+                "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+              },
+              "page": "529",
+              "section": "Protocollo aggiuntivo agenti immobiliari FIMAA, Art. 7 - Lavoro straordinario; Art. 8 - Maggiorazione del lavoro straordinario",
+              "quote": "1. 15% (quindici per cento) per le ore di lavoro eccedenti l'orario di lavoro settimanale [...] 2. 30% [...] nei giorni festivi; 3. 30% [...] la notte, intendendosi per tali quelle effettuate dalle ore 22 alle ore 6 del mattino; 4. 50% [...] notturno festivo."
+            },
+            "transformation": "Protocollo aggiuntivo per le agenzie immobiliari FIMAA art. 8 (2026 text, PDF p. 529), for the employers of sub-sector agenti_immobiliari in place of the general bands with the same terms (art. 7: straordinario over the weekly schedule of art. 4, 40 hours): 15% for every weekday hour over the weekly schedule, with no higher step past 48 hours; 30% on a holiday and, as a giorno festivo, on Sunday; 30% at night (22-6) where the general rule pays 50%; 50% on a holiday or Sunday night. The hour is paid with the premium ('la quota oraria della retribuzione ... con le seguenti maggiorazioni'). Art. 8 names no exception for the quadri of art. 1, so the worker-favourable reading pays them as the other levels in place of art. 149. Ordinary night work is left to company agreements (art. 6) and Sunday work in tourist localities has its own 10% (art. 3): both outside these bands.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-17T00:00:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-17-ai-commercio-confcommercio-fimaa-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_FIMAA",
+          "description": "Agenti immobiliari: night overtime 30% (FIMAA art. 8)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-03-22",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "subsectors": [
+            "agenti_immobiliari"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "confcommercio-ccnl-tds-2026",
+                "title": "CCNL Terziario Distribuzione e Servizi, edizione Confcommercio 2026 (Allegato apprendistato n. 1, accordo 31 ottobre 2024)",
+                "kind": "associazione",
+                "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+                "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+              },
+              "page": "529",
+              "section": "Protocollo aggiuntivo agenti immobiliari FIMAA, Art. 7 - Lavoro straordinario; Art. 8 - Maggiorazione del lavoro straordinario",
+              "quote": "1. 15% (quindici per cento) per le ore di lavoro eccedenti l'orario di lavoro settimanale [...] 2. 30% [...] nei giorni festivi; 3. 30% [...] la notte, intendendosi per tali quelle effettuate dalle ore 22 alle ore 6 del mattino; 4. 50% [...] notturno festivo."
+            },
+            "transformation": "Protocollo aggiuntivo per le agenzie immobiliari FIMAA art. 8 (2026 text, PDF p. 529), for the employers of sub-sector agenti_immobiliari in place of the general bands with the same terms (art. 7: straordinario over the weekly schedule of art. 4, 40 hours): 15% for every weekday hour over the weekly schedule, with no higher step past 48 hours; 30% on a holiday and, as a giorno festivo, on Sunday; 30% at night (22-6) where the general rule pays 50%; 50% on a holiday or Sunday night. The hour is paid with the premium ('la quota oraria della retribuzione ... con le seguenti maggiorazioni'). Art. 8 names no exception for the quadri of art. 1, so the worker-favourable reading pays them as the other levels in place of art. 149. Ordinary night work is left to company agreements (art. 6) and Sunday work in tourist localities has its own 10% (art. 3): both outside these bands.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-17T00:00:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-17-ai-commercio-confcommercio-fimaa-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_FESTIVO_FIMAA",
+          "description": "Agenti immobiliari: holiday overtime 30% (FIMAA art. 8)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-03-22",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday"
+          ],
+          "subsectors": [
+            "agenti_immobiliari"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "confcommercio-ccnl-tds-2026",
+                "title": "CCNL Terziario Distribuzione e Servizi, edizione Confcommercio 2026 (Allegato apprendistato n. 1, accordo 31 ottobre 2024)",
+                "kind": "associazione",
+                "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+                "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+              },
+              "page": "529",
+              "section": "Protocollo aggiuntivo agenti immobiliari FIMAA, Art. 7 - Lavoro straordinario; Art. 8 - Maggiorazione del lavoro straordinario",
+              "quote": "1. 15% (quindici per cento) per le ore di lavoro eccedenti l'orario di lavoro settimanale [...] 2. 30% [...] nei giorni festivi; 3. 30% [...] la notte, intendendosi per tali quelle effettuate dalle ore 22 alle ore 6 del mattino; 4. 50% [...] notturno festivo."
+            },
+            "transformation": "Protocollo aggiuntivo per le agenzie immobiliari FIMAA art. 8 (2026 text, PDF p. 529), for the employers of sub-sector agenti_immobiliari in place of the general bands with the same terms (art. 7: straordinario over the weekly schedule of art. 4, 40 hours): 15% for every weekday hour over the weekly schedule, with no higher step past 48 hours; 30% on a holiday and, as a giorno festivo, on Sunday; 30% at night (22-6) where the general rule pays 50%; 50% on a holiday or Sunday night. The hour is paid with the premium ('la quota oraria della retribuzione ... con le seguenti maggiorazioni'). Art. 8 names no exception for the quadri of art. 1, so the worker-favourable reading pays them as the other levels in place of art. 149. Ordinary night work is left to company agreements (art. 6) and Sunday work in tourist localities has its own 10% (art. 3): both outside these bands.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-17T00:00:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-17-ai-commercio-confcommercio-fimaa-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_DOMENICA_FIMAA",
+          "description": "Agenti immobiliari: Sunday overtime 30% (FIMAA art. 8)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-03-22",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "sunday"
+          ],
+          "subsectors": [
+            "agenti_immobiliari"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "confcommercio-ccnl-tds-2026",
+                "title": "CCNL Terziario Distribuzione e Servizi, edizione Confcommercio 2026 (Allegato apprendistato n. 1, accordo 31 ottobre 2024)",
+                "kind": "associazione",
+                "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+                "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+              },
+              "page": "529",
+              "section": "Protocollo aggiuntivo agenti immobiliari FIMAA, Art. 7 - Lavoro straordinario; Art. 8 - Maggiorazione del lavoro straordinario",
+              "quote": "1. 15% (quindici per cento) per le ore di lavoro eccedenti l'orario di lavoro settimanale [...] 2. 30% [...] nei giorni festivi; 3. 30% [...] la notte, intendendosi per tali quelle effettuate dalle ore 22 alle ore 6 del mattino; 4. 50% [...] notturno festivo."
+            },
+            "transformation": "Protocollo aggiuntivo per le agenzie immobiliari FIMAA art. 8 (2026 text, PDF p. 529), for the employers of sub-sector agenti_immobiliari in place of the general bands with the same terms (art. 7: straordinario over the weekly schedule of art. 4, 40 hours): 15% for every weekday hour over the weekly schedule, with no higher step past 48 hours; 30% on a holiday and, as a giorno festivo, on Sunday; 30% at night (22-6) where the general rule pays 50%; 50% on a holiday or Sunday night. The hour is paid with the premium ('la quota oraria della retribuzione ... con le seguenti maggiorazioni'). Art. 8 names no exception for the quadri of art. 1, so the worker-favourable reading pays them as the other levels in place of art. 149. Ordinary night work is left to company agreements (art. 6) and Sunday work in tourist localities has its own 10% (art. 3): both outside these bands.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-17T00:00:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-17-ai-commercio-confcommercio-fimaa-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO_FIMAA",
+          "description": "Agenti immobiliari: holiday or Sunday night overtime 50% (FIMAA art. 8)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-03-22",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday",
+            "night_sunday"
+          ],
+          "subsectors": [
+            "agenti_immobiliari"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "confcommercio-ccnl-tds-2026",
+                "title": "CCNL Terziario Distribuzione e Servizi, edizione Confcommercio 2026 (Allegato apprendistato n. 1, accordo 31 ottobre 2024)",
+                "kind": "associazione",
+                "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+                "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+              },
+              "page": "529",
+              "section": "Protocollo aggiuntivo agenti immobiliari FIMAA, Art. 7 - Lavoro straordinario; Art. 8 - Maggiorazione del lavoro straordinario",
+              "quote": "1. 15% (quindici per cento) per le ore di lavoro eccedenti l'orario di lavoro settimanale [...] 2. 30% [...] nei giorni festivi; 3. 30% [...] la notte, intendendosi per tali quelle effettuate dalle ore 22 alle ore 6 del mattino; 4. 50% [...] notturno festivo."
+            },
+            "transformation": "Protocollo aggiuntivo per le agenzie immobiliari FIMAA art. 8 (2026 text, PDF p. 529), for the employers of sub-sector agenti_immobiliari in place of the general bands with the same terms (art. 7: straordinario over the weekly schedule of art. 4, 40 hours): 15% for every weekday hour over the weekly schedule, with no higher step past 48 hours; 30% on a holiday and, as a giorno festivo, on Sunday; 30% at night (22-6) where the general rule pays 50%; 50% on a holiday or Sunday night. The hour is paid with the premium ('la quota oraria della retribuzione ... con le seguenti maggiorazioni'). Art. 8 names no exception for the quadri of art. 1, so the worker-favourable reading pays them as the other levels in place of art. 149. Ordinary night work is left to company agreements (art. 6) and Sunday work in tourist localities has its own 10% (art. 3): both outside these bands.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-17T00:00:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-17-ai-commercio-confcommercio-fimaa-overtime"
             }
           }
         }
@@ -7474,6 +7734,27 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.sickness_rules_by_level"
+        ]
+      },
+      {
+        "id": "2026-12-17-ai-commercio-confcommercio-fimaa-overtime",
+        "date": "2026-12-17",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The overtime of the agenti immobiliari (Protocollo aggiuntivo FIMAA arts. 4-8 of the signed 2026 text, PDF pp. 526-529) against the overtime bands, for the census rows overtime, holiday_work and night_work of agenti_immobiliari.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "Added: an employer of the agenti immobiliari took the general overtime (15% then 20% past 48 hours, night 50%, quadri unpaid on weekdays); FIMAA art. 8 pays 15%, 30% on holidays, 30% at night, 50% at night on a holiday: bands of sub-sector agenti_immobiliari replacing the general ones."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
         ]
       },
       {
