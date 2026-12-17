@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-03-22 |
-| **Last review** | 2026-12-10 |
+| **Last review** | 2026-12-17 |
 | **Latest salary tranche** | 2027-02-01 |
 
 ## Review history
@@ -92,6 +92,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: sickness_net_basis, apprentice_hospital_share. | corrected | The net pay the sickness integration refers to is read as the gross daily quota with the INPS indemnity grossed up by the worker's INPS rate, IRPEF left out (maintainer decision of 2026-12-05).<br>The 60% of the gross pay on the days of a hospital stay is paid on top of the INPS indemnity ('oltre a quanto previsto dalla legislazione vigente', maintainer decision of 2026-12-05). |
 | 2026-12-05 | claude-opus-5-5 (ai) | The residual ov_company_premium, settled by the maintainer decision of 2026-12-05. | corrected | The premium is not paid: its base, the minimi of art. 38 CCNL 5 March 1975, no longer exists in the texts in force; a firm that pays it states it as an individual element (maintainer decision of 2026-12-05). |
 | 2026-12-10 | claude-opus-5-5 (ai) | Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed. | corrected | The note named the engine limitation dual_apprenticeship_contributions, resolved: it now states the INPS contributions the engine applies to first- and third-level apprentices (INPS circ. 108/2018 par. 3.4).<br>The notice note named the resolved limitation notice_indemnity_day_measure: a calendar day is a thirtieth of the monthly pay (decision of 2026-11-15).<br>The sickness note called sickness_net_basis an open limitation; the decision of 2026-12-05 settled it.<br>The operatori di vendita levels called commission pay unmodelled; it is BonusEvent 'commission' with work_rules.commission_guarantee. The protocol travel reimbursements stay unmodelled (art. 179 excludes the operatori di vendita from the diaria).<br>A separate session checked the reworded texts against the bundle data and the engine code on the same day: all true; its two precisions (the small-firm first-level rates, the note the net-basis decision points to) applied. |
+| 2026-12-17 | claude-opus-5-5 (ai) | Injury integration (art. 193 of the signed 2026 text, PDF p. 211) against the file, for the census rows of workplace_injury. | corrected | Added: the apprentice measures of 80% and 90% for points 2) and 3); the file paid an apprentice the 90% and 100% of the other workers. |
 
 ## Salary table
 
