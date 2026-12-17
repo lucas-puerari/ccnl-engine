@@ -856,9 +856,11 @@
       "discriminant": "ordinary",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.time_supplements.supplement_bands",
       "calculation": "src/ccnl_engine: holiday_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_supplements_text.py::test_the_supplements_of_the_text[holiday]"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes"
     },
     {
       "id": "injury_employer_full_wage",
@@ -886,9 +888,11 @@
       "discriminant": "general",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.insured_absence.injury",
       "calculation": "src/ccnl_engine: injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fipe_injury_text.py::test_the_injury_of_arts_191_and_193"
+      ],
+      "remediation": "Recheck the linked test against arts. 191 and 193 when the text changes; the full pay of the day of the injury is the row injury_employer_full_wage"
     },
     {
       "id": "leave_election_officers",
@@ -916,9 +920,12 @@
       "discriminant": "ex_festivita",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.leave_rules.permits",
       "calculation": "src/ccnl_engine: leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test. Candidate tests (unmarked): test_the_ex_festivita_are_due_from_the_hire"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_fipe_leave_text.py::test_the_reduction_of_art_114[None-rol0]",
+        "tests/mutation/ccnl_engine/leave/test_fipe_balneari_seasonal.py::test_the_ex_festivita_are_due_from_the_hire"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes"
     },
     {
       "id": "leave_ferie",
@@ -931,9 +938,11 @@
       "discriminant": "ferie",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.leave_rules",
       "calculation": "src/ccnl_engine: leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_fipe_leave_text.py::test_the_ferie_of_art_134"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes"
     },
     {
       "id": "leave_job_search_notice",
@@ -1006,9 +1015,16 @@
       "discriminant": "rol_balneari",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.leave_rules.permits",
       "calculation": "src/ccnl_engine: leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test. Candidate tests (unmarked): test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on5-stabilimenti_balneari-76]"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_fipe_leave_text.py::test_the_reduction_of_art_114[stabilimenti_balneari-rol1]",
+        "tests/mutation/ccnl_engine/leave/test_fipe_balneari_seasonal.py::test_a_seasonal_or_peak_fixed_term_is_spared_the_ramp[stabilimenti_balneari-76]",
+        "tests/mutation/ccnl_engine/leave/test_fipe_balneari_seasonal.py::test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on3-stabilimenti_balneari-0]",
+        "tests/mutation/ccnl_engine/leave/test_fipe_balneari_seasonal.py::test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on4-stabilimenti_balneari-38]",
+        "tests/mutation/ccnl_engine/leave/test_fipe_balneari_seasonal.py::test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on5-stabilimenti_balneari-76]",
+        "tests/mutation/ccnl_engine/leave/test_fipe_balneari_seasonal.py::test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on6-stabilimenti_balneari-76]"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes"
     },
     {
       "id": "leave_rol_general",
@@ -1021,9 +1037,15 @@
       "discriminant": "rol_general",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.leave_rules.permits",
       "calculation": "src/ccnl_engine: leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_fipe_leave_text.py::test_the_reduction_of_art_114[None-rol0]",
+        "tests/mutation/ccnl_engine/leave/test_fipe_balneari_seasonal.py::test_a_seasonal_or_peak_fixed_term_is_spared_the_ramp[None-72]",
+        "tests/mutation/ccnl_engine/leave/test_fipe_balneari_seasonal.py::test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on0-None-0]",
+        "tests/mutation/ccnl_engine/leave/test_fipe_balneari_seasonal.py::test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on1-None-36]",
+        "tests/mutation/ccnl_engine/leave/test_fipe_balneari_seasonal.py::test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on2-None-72]"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes"
     },
     {
       "id": "maternity_2018_topup",
@@ -1171,9 +1193,11 @@
       "discriminant": "ordinary",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.time_supplements.supplement_bands",
       "calculation": "src/ccnl_engine: night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_supplements_text.py::test_the_supplements_of_the_text[night]"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes"
     },
     {
       "id": "overtime_alberghi_diurni",
@@ -1216,9 +1240,12 @@
       "discriminant": "day_night",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_supplements_text.py::test_the_supplements_of_the_text[night-overtime]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_supplements_text.py::test_the_supplements_of_the_text[overtime]"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes"
     },
     {
       "id": "overtime_seasonal_compensatory_rest",
@@ -1508,9 +1535,11 @@
       "discriminant": "rest_elsewhere",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.time_supplements.supplement_bands",
       "calculation": "src/ccnl_engine: sunday_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_supplements_text.py::test_the_supplements_of_the_text[sunday]"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes"
     },
     {
       "id": "temporary_work_balneari_extra_20_percent",

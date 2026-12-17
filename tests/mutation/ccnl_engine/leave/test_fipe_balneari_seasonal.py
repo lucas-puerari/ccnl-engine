@@ -75,6 +75,7 @@ def _year_balance(
     return balance
 
 
+@pytest.mark.census("pubblici-esercizi-fipe-angem")
 @pytest.mark.parametrize(
     ("hired_on", "subsector", "hours"),
     [
@@ -96,6 +97,7 @@ def test_the_ramp_of_the_generalita_and_of_the_balneari(
     assert balance.exact
 
 
+@pytest.mark.census("pubblici-esercizi-fipe-angem")
 def test_the_ex_festivita_are_due_from_the_hire() -> None:
     """The 32 hours of c. 4 for the first two years too: 32 + 38 = 70."""
     hired = date(2023, 12, 1)
@@ -104,6 +106,7 @@ def test_the_ex_festivita_are_due_from_the_hire() -> None:
     assert ex.accrued + rol.accrued == Decimal(70)
 
 
+@pytest.mark.census("pubblici-esercizi-fipe-angem")
 @pytest.mark.parametrize(("subsector", "hours"), [(None, "72"), (_BALNEARI, "76")])
 def test_a_seasonal_or_peak_fixed_term_is_spared_the_ramp(
     subsector: str | None, hours: str
