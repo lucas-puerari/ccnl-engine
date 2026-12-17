@@ -481,9 +481,12 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:holiday_work",
       "calculation": "holiday_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 149; Art. 152; Art. 158 and confirm the reading for all"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_supplements_text.py::test_the_overtime_of_arts_97_and_152[OT_FESTIVO-0.30-None]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_supplements_text.py::test_the_supplements_of_arts_154_and_155[TDS_FESTIVO-0.30-True]"
+      ],
+      "remediation": "Recheck the linked supplements test against arts. 152 and 155 when the text changes"
     },
     {
       "id": "inail_lavoro_agile",
@@ -680,9 +683,12 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:night_work",
       "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 149; Art. 152; Art. 154 and confirm the reading for all"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_supplements_text.py::test_the_overtime_of_arts_97_and_152[OT_NOTTURNO-0.50-None]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_supplements_text.py::test_the_supplements_of_arts_154_and_155[TDS_NOTTURNO-0.15-False]"
+      ],
+      "remediation": "Recheck the linked supplements test against arts. 152 and 154 when the text changes"
     },
     {
       "id": "nursing_rests_genitori",
@@ -725,13 +731,16 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:overtime",
       "calculation": "overtime",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_supplements_text.py::test_the_overtime_of_arts_97_and_152[OT_DIURNO-0.15-None]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_supplements_text.py::test_the_overtime_of_arts_97_and_152[OT_DIURNO_EXTRA-0.20-48]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_supplements_text.py::test_the_overtime_of_arts_97_and_152[OT_NOTTURNO-0.50-None]",
         "tests/knowledge/ccnl_engine/period/services/test_metamorphic_events.py::test_more_overtime_never_lowers_the_gross_taxable_or_cost[commercio-confcommercio]",
         "tests/knowledge/ccnl_engine/period/services/test_metamorphic_events.py::test_overtime_split_in_two_posts_what_it_posts_whole[commercio-confcommercio]",
         "tests/mutation/ccnl_engine/compensation/individual/test_overtime_pilots.py::test_overtime_counts_the_superminimo_as_the_ccnl_says[commercio-confcommercio-4-24.39-26.77]"
       ],
-      "remediation": "Confirm the reading of Art. 134; Art. 137; Art. 138; Art. 140; Art. 141; Art. 142; Art. 144; Art. 147; Art. 149; Art. 151; Art. 152; Art. 238 against the linked scenarios for all"
+      "remediation": "Recheck the linked supplements test against art. 152 when the text changes"
     },
     {
       "id": "overtime_lavoratori_discontinui",
@@ -774,9 +783,11 @@
       "discriminant": "Employment.weekly_hours",
       "rule": "ccnl/commercio-confcommercio:overtime",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 96; Art. 97 and confirm the reading for part time"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_supplements_text.py::test_the_overtime_of_arts_97_and_152[OT_SUPPLEMENTARE_PT-0.35-None]"
+      ],
+      "remediation": "Recheck the linked supplements test against art. 97 when the text changes"
     },
     {
       "id": "overtime_quadri",
@@ -898,13 +909,14 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:pension_fund_contribution",
       "calculation": "pension_fund_contribution",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_commercio_fonte_text.py::test_the_rates_of_art_109",
         "tests/mutation/ccnl_engine/pension_fund/services/test_enrolment.py::TestNotEnrolled::test_ccnl_without_fund_data_still_needs_the_enrolment",
         "tests/mutation/ccnl_engine/pension_fund/services/test_tfr_only.py::test_half_the_tfr_to_the_fund",
         "tests/mutation/ccnl_engine/pension_fund/services/test_tfr_only.py::test_no_contribution_and_the_tfr_paid"
       ],
-      "remediation": "Confirm the reading of Art. 109 against the linked scenarios for all"
+      "remediation": "Recheck the linked Fon.Te. test against art. 109 when the text changes"
     },
     {
       "id": "pension_fund_contribution_apprentice",
@@ -917,9 +929,11 @@
       "discriminant": "Employment.contract_type apprentice",
       "rule": "ccnl/commercio-confcommercio:pension_fund_contribution",
       "calculation": "pension_fund_contribution",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 58 and confirm the reading for apprentice"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_commercio_fonte_text.py::test_the_apprentice_rate_of_art_58"
+      ],
+      "remediation": "Recheck the linked Fon.Te. test against art. 58 when the text changes"
     },
     {
       "id": "seniority_agenzie_scommesse",
