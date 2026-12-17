@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -31,6 +31,7 @@ from ccnl_engine.tax_credit.somma_esente.services import (
     SommaEsentePosting,
     resolve_somma_esente,
 )
+from ccnl_engine.termination.notice.debt.services import withhold_worker_debt
 from ccnl_engine.withholding.assistance.services import Form730Postings, settle_form730
 from ccnl_engine.withholding.cap.services import cap_withholding, run_net
 from ccnl_engine.withholding.deferral.services import (
@@ -220,6 +221,7 @@ def post_run(
     ctx: RunContext,
     amounts: _PeriodAmounts,
     other_entries: tuple[LedgerEntry, ...],
+    worker_debt: Decimal = Decimal(0),
 ) -> RunPostings:
     """Cap the withholding to the pay left and post the base lines of the run.
 
@@ -229,7 +231,8 @@ def post_run(
     request the IRPEF shortfall of the conguaglio is deferred to the next
     year, and the IRPEF an earlier conguaglio deferred is withheld from the
     pay left after every other line.  The personal withholdings come last,
-    on the net pay of the run.
+    on the net pay of the run, and after them the notice indemnity a
+    resigning worker owes (``worker_debt``).
 
     Returns:
         The capped amounts, the base pay items and every ledger entry.
@@ -257,6 +260,15 @@ def post_run(
     form730 = settle_form730(ctx, run_net(all_entries))
     all_entries += form730.entries
     personal = post_personal_withholdings(ctx, all_entries)
+    debt_items, debt_entries, debt_issues = withhold_worker_debt(
+        ctx, all_entries + personal.entries, worker_debt
+    )
+    personal = replace(
+        personal,
+        items=personal.items + debt_items,
+        entries=personal.entries + debt_entries,
+        issues=personal.issues + debt_issues,
+    )
     return RunPostings(
         amounts,
         pay_items + items + deferred.items + form730.items + personal.items,
