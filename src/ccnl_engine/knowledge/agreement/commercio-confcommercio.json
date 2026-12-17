@@ -4380,7 +4380,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "a960f89e8b9c2c4c2492abf4b3204b4db6b8bfecd02053d16bc9b56f002b0bf9",
+    "source_hash": "5d886a301d889b11589108604c8552e206c83910b149f21f9ecbcd1ab6024629",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5286,8 +5286,8 @@
           }
         },
         {
-          "code": "TDS_DOMENICA_SCOMMESSE",
-          "description": "Agenzie di scommesse: ordinary Sunday work 20% (protocol art. 8)",
+          "code": "TDS_DOMENICA_20",
+          "description": "Agenzie di scommesse and sosta e parcheggi: ordinary Sunday work 20% (protocol 2 art. 8, protocol 3 art. 3)",
           "work": "sunday",
           "rate": {
             "periods": [
@@ -5300,7 +5300,8 @@
           },
           "hours_paid_apart": false,
           "subsectors": [
-            "agenzie_scommesse"
+            "agenzie_scommesse",
+            "sosta_parcheggi"
           ],
           "provenance": {
             "status": "derived",
@@ -5312,17 +5313,17 @@
                 "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
                 "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
               },
-              "page": "513",
-              "section": "Protocollo aggiuntivo agenzie di scommesse, Art. 8 - Lavoro ordinario domenicale",
+              "page": "513, 520",
+              "section": "Protocollo aggiuntivo agenzie di scommesse, Art. 8; Protocollo aggiuntivo sosta e parcheggi, Art. 3 - Lavoro ordinario domenicale",
               "quote": "verrà corrisposta per ciascuna ora di lavoro ordinario effettivamente prestato di domenica la sola maggiorazione del 20% (venti per cento) della quota oraria della normale retribuzione"
             },
-            "transformation": "For the employers of sub-sector agenzie_scommesse, in place of the 30% of art. 153 (TDS_DOMENICA, same terms): each ordinary hour worked on a Sunday by a worker whose weekly rest falls on another day takes the 20% alone, on the hourly normale retribuzione (the art. 193 of the 2008 text cited is the general hourly quota).",
+            "transformation": "For the employers of sub-sectors agenzie_scommesse and sosta_parcheggi (the two articles have the same words), in place of the 30% of art. 153 (TDS_DOMENICA, same terms): each ordinary hour worked on a Sunday by a worker whose weekly rest falls on another day takes the 20% alone, on the hourly normale retribuzione (the art. 193 of the 2008 text cited is the general hourly quota).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-12-17T00:00:00",
               "verification_status": "verified",
-              "review_id": "2026-12-17-ai-commercio-confcommercio-betting-sunday"
+              "review_id": "2026-12-17-ai-commercio-confcommercio-parking-standby"
             }
           }
         },
@@ -6791,6 +6792,117 @@
           }
         }
       }
+    },
+    "subsector_rules": {
+      "sosta_parcheggi": {
+        "standby_rules": {
+          "bands": [
+            {
+              "levels": [
+                "Q",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "OV1",
+                "OV2"
+              ],
+              "rates": {
+                "worked_day": {
+                  "periods": [
+                    {
+                      "valid_from": "2001-01-01",
+                      "valid_until": null,
+                      "value": "7.75"
+                    }
+                  ]
+                },
+                "rest_day": {
+                  "periods": [
+                    {
+                      "valid_from": "2001-01-01",
+                      "valid_until": null,
+                      "value": "10.33"
+                    }
+                  ]
+                },
+                "holiday": {
+                  "periods": [
+                    {
+                      "valid_from": "2001-01-01",
+                      "valid_until": null,
+                      "value": "10.33"
+                    }
+                  ]
+                },
+                "week": {
+                  "periods": [
+                    {
+                      "valid_from": "2001-01-01",
+                      "valid_until": null,
+                      "value": "46.50"
+                    }
+                  ]
+                },
+                "week_holiday": {
+                  "periods": [
+                    {
+                      "valid_from": "2001-01-01",
+                      "valid_until": null,
+                      "value": "49.08"
+                    }
+                  ]
+                },
+                "week_holiday_rest_day": {
+                  "periods": [
+                    {
+                      "valid_from": "2001-01-01",
+                      "valid_until": null,
+                      "value": "51.66"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "call_fee": {
+            "periods": [
+              {
+                "valid_from": "2001-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "in_tfr_base": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "confcommercio-ccnl-tds-2026",
+                "title": "CCNL Terziario Distribuzione e Servizi, edizione Confcommercio 2026 (Allegato apprendistato n. 1, accordo 31 ottobre 2024)",
+                "kind": "associazione",
+                "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+                "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+              },
+              "page": "520",
+              "section": "Protocollo aggiuntivo attività ausiliarie della sosta e parcheggi, Art. 2 - Reperibilità",
+              "quote": "euro 7.75 per ogni giornata feriale di reperibilità; euro 10.33 per ogni giornata festiva, o di riposo legale, di reperibilità. Il tempo di effettivo intervento sarà retribuito come lavoro straordinario"
+            },
+            "transformation": "For the employers of sub-sector sosta_parcheggi only (the only reperibilità of the CCNL), every level: 7.75 a weekday of standby, 10.33 a holiday or legal rest day, from 1 January 2001 (the protocol's start). The article pays by day only: a week is the sum of its days, 6 weekdays 46.50, 5 weekdays and a holiday 49.08, 4 weekdays, a holiday and a rest day 51.66. The interventions are overtime the caller states: no fee per call (call_fee 0); the article pays no hour of standby (no hourly_divisor). In the TFR base: art. 253 does not exclude it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-17T00:00:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-17-ai-commercio-confcommercio-parking-standby"
+            }
+          }
+        }
+      }
     }
   },
   "verification": {
@@ -7799,6 +7911,30 @@
         "independence": "separate_model",
         "checked": [
           "levels"
+        ]
+      },
+      {
+        "id": "2026-12-17-ai-commercio-confcommercio-parking-standby",
+        "date": "2026-12-17",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The reperibilità and the levels of the attività ausiliarie della sosta e parcheggi (Protocollo aggiuntivo 3, arts. 1 and 2 of the signed 2026 text, PDF pp. 519-520) and the TFR base of art. 253 (PDF pp. 245-246).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "Added: the CCNL had no reperibilità; protocol 3 art. 2 pays 7.75 a weekday and 10.33 a holiday or rest day to the parking employers' staff: subsector_rules.sosta_parcheggi.standby_rules.",
+          "Confirmed: art. 1 places the parking profiles on levels 1 to 6 of the general classification.",
+          "Added: protocol 3 art. 3 pays ordinary Sunday work 20%, as the betting agencies: the band TDS_DOMENICA_20 (formerly TDS_DOMENICA_SCOMMESSE) names sosta_parcheggi too."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.subsector_rules",
+          "work_rules.time_supplements.supplement_bands"
         ]
       }
     ],

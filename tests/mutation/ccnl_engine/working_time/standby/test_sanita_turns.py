@@ -139,9 +139,12 @@ def test_rates_begin_day_after_signing() -> None:
     assert (standby_pay, night_pay) == (Decimal("21.69"), Decimal("21.92"))
 
 
-@pytest.mark.parametrize("missing", ["bands", "hourly_divisor", "call_fee"])
+@pytest.mark.parametrize("missing", ["bands", "call_fee"])
 def test_non_turn_rules_require_all_legacy_rate_inputs(missing: str) -> None:
-    """A legacy band must be complete before paying any turn (e.g. EUR 21.69)."""
+    """A legacy band must have its bands and call fee (e.g. EUR 21.69).
+
+    The hourly divisor may be missing: the CCNL then pays by the day only.
+    """
     data = {
         "in_tfr_base": False,
         "bands": [{"levels": ["D"], "rates": _legacy_rates()}],
@@ -150,7 +153,7 @@ def test_non_turn_rules_require_all_legacy_rate_inputs(missing: str) -> None:
     }
     data.pop(missing)
     with pytest.raises(
-        ValueError, match="without turn_rate require bands, hourly_divisor and call_fee"
+        ValueError, match="without turn_rate require bands and call_fee"
     ):
         StandbyRules.model_validate(data)
 

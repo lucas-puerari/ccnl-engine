@@ -1225,9 +1225,15 @@
       "discriminant": "the sosta parcheggi clauses of the text",
       "rule": "ccnl/commercio-confcommercio:standby",
       "calculation": "standby",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Protocollo aggiuntivo 3 – Attività ausiliarie della sosta e parcheggi – Art. 2 for sosta parcheggi and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_commercio_parking_standby_text.py::test_the_standby_of_art_2[1-week_holiday_rest_day-1-0-51.66]",
+        "tests/knowledge/ccnl_engine/working_time/test_commercio_parking_standby_text.py::test_the_standby_of_art_2[3-week-1-0-46.50]",
+        "tests/knowledge/ccnl_engine/working_time/test_commercio_parking_standby_text.py::test_the_standby_of_art_2[4-rest_day-1-2-10.33]",
+        "tests/knowledge/ccnl_engine/working_time/test_commercio_parking_standby_text.py::test_the_standby_of_art_2[5-worked_day-3-0-23.25]",
+        "tests/knowledge/ccnl_engine/working_time/test_commercio_parking_standby_text.py::test_the_standby_of_art_2[6-holiday-2-0-20.66]"
+      ],
+      "remediation": "Recheck the linked test against protocol 3 art. 2 when the text changes"
     },
     {
       "id": "sunday_holiday_agenti_immobiliari",
@@ -1326,9 +1332,11 @@
       "discriminant": "the sosta parcheggi clauses of the text",
       "rule": "ccnl/commercio-confcommercio:sunday_holiday",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Protocollo aggiuntivo 3 – Attività ausiliarie della sosta e parcheggi – Art. 3 for sosta parcheggi and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_commercio_parking_standby_text.py::test_the_ordinary_sunday_work_of_art_3"
+      ],
+      "remediation": "Recheck the linked test against protocol 3 art. 3 when the text changes"
     },
     {
       "id": "termination_notice_all",
@@ -1859,9 +1867,11 @@
       "discriminant": "the sosta parcheggi clauses of the text",
       "rule": "ccnl/commercio-confcommercio:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Protocollo aggiuntivo 3 – Attività ausiliarie della sosta e parcheggi – Art. 1 for sosta parcheggi and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_commercio_parking_standby_text.py::test_the_parking_profiles_are_on_the_levels_of_the_ccnl"
+      ],
+      "remediation": "Recheck the linked test against protocol 3 art. 1 when the text changes"
     },
     {
       "id": "workplace_injury_all",
