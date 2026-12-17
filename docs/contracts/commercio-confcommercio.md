@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 102 verified / 4 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 102 verified / 9 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🏁 Production | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -100,6 +100,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-17 | claude-opus-5-5 (ai) | The trasferta of the operatori di vendita and of the agenti immobiliari against art. 183 of the signed 2026 text (PDF p. 202), art. 11 of the operatori di vendita protocol (PDF p. 496) and art. 2 of the FIMAA protocol (PDF p. 525). | corrected | Corrected: levels OV1 and OV2 were paid the art. 183 diaria, twice the daily pay, which excludes the operatori di vendita; their diaria fissa is agreed (protocol art. 11): agreed_levels.<br>Confirmed: art. 183 of the 2026 text keeps the diaria, the third less without overnight stay and the 10% less for long or habitual missions of art. 179 of the 2019 text; the agenti immobiliari take it (FIMAA art. 2 refers to Capo VII). |
 | 2026-12-17 | claude-opus-5-5 (ai) | The notice of the operatori di vendita (Protocollo aggiuntivo art. 19 of the signed 2026 text, PDF p. 504) against the notice bands, for the census row termination_notice_operatori_vendita. | corrected | Added: the notice bands had no row for levels OV1 and OV2; art. 19 of the protocol sets 30, 45 and 60 days by 5 and 10 years of service, for dismissal and resignation, from the end or the middle of the month. |
 | 2026-12-17 | claude-opus-5-5 (ai) | The sickness of the operatori di vendita (Protocollo aggiuntivo art. 12 of the signed 2026 text, PDF pp. 496-497) against the sickness rules, for the census row sickness_operatori_vendita. | corrected | Added: levels OV1 and OV2 took the general rules of art. 191 (2026 text) (net basis, 75% from the 4th to the 20th day, 180 days in the calendar year); art. 12 of the protocol pays full and half pay by seniority over 12 or 18 consecutive months, as work_rules.sickness_rules_by_level. |
+| 2026-12-17 | claude-opus-5-5 (ai) | The overtime of the agenti immobiliari (Protocollo aggiuntivo FIMAA arts. 4-8 of the signed 2026 text, PDF pp. 526-529) against the overtime bands, for the census rows overtime, holiday_work and night_work of agenti_immobiliari. | corrected | Added: an employer of the agenti immobiliari took the general overtime (15% then 20% past 48 hours, night 50%, quadri unpaid on weekdays); FIMAA art. 8 pays 15%, 30% on holidays, 30% at night, 50% at night on a holiday: bands of sub-sector agenti_immobiliari replacing the general ones. |
 
 ## Salary table
 

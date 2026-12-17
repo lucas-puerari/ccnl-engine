@@ -483,9 +483,11 @@
       "discriminant": "the agenti immobiliari clauses of the text",
       "rule": "ccnl/commercio-confcommercio:holiday_work",
       "calculation": "holiday_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Protocollo aggiuntivo 4 – Agenti immobiliari FIMAA – Art. 8 for agenti immobiliari and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_fimaa_overtime_text.py::test_the_overtime_of_art_8[4-holiday-day1-multiplier1]"
+      ],
+      "remediation": "Recheck the linked test against FIMAA art. 8 when the text changes"
     },
     {
       "id": "holiday_work_all",
@@ -693,9 +695,13 @@
       "discriminant": "the agenti immobiliari clauses of the text",
       "rule": "ccnl/commercio-confcommercio:night_work",
       "calculation": "night_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Protocollo aggiuntivo 4 – Agenti immobiliari FIMAA – Art. 8 for agenti immobiliari and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_fimaa_overtime_text.py::test_the_overtime_of_art_8[4-night-day3-multiplier3]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_fimaa_overtime_text.py::test_the_overtime_of_art_8[4-night_holiday-day4-multiplier4]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_fimaa_overtime_text.py::test_the_overtime_of_art_8[4-night_sunday-day5-multiplier5]"
+      ],
+      "remediation": "Recheck the linked test against FIMAA art. 8; ordinary night work is left to company agreements (art. 6) when the text changes"
     },
     {
       "id": "night_work_all",
@@ -741,9 +747,14 @@
       "discriminant": "the agenti immobiliari clauses of the text",
       "rule": "ccnl/commercio-confcommercio:overtime",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Protocollo aggiuntivo 4 – Agenti immobiliari FIMAA – Art. 5; Protocollo aggiuntivo 4 – Agenti immobiliari FIMAA – Art. 7 for agenti immobiliari and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_fimaa_overtime_text.py::test_the_overtime_of_art_8[4-sunday-day2-multiplier2]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_fimaa_overtime_text.py::test_the_overtime_of_art_8[4-weekday-day0-multiplier0]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_fimaa_overtime_text.py::test_the_overtime_of_art_8[Q-sunday-day7-multiplier7]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_fimaa_overtime_text.py::test_the_overtime_of_art_8[Q-weekday-day6-multiplier6]"
+      ],
+      "remediation": "Recheck the linked test against FIMAA arts. 5, 7 and 8; the hours past the flexible schedule of art. 5 are the overtime the caller states when the text changes"
     },
     {
       "id": "overtime_all",
