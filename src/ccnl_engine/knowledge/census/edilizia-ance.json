@@ -337,7 +337,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/apprenticeship/test_ance_dual_provincial.py::test_the_diploma_apprentice_weighs_its_and_evr[2]"
       ],
-      "remediation": "",
+      "remediation": "Recheck the linked tests against Art. 92 primo livello diploma when the text changes",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -359,7 +359,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/apprenticeship/test_ance_dual_provincial.py::test_the_qualifica_apprentice_takes_the_level_one_amounts"
       ],
-      "remediation": "",
+      "remediation": "Recheck the linked tests against Art. 92 primo livello qualifica when the text changes",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -401,7 +401,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/apprenticeship/test_ance_professional_provincial.py::test_the_apprentice_takes_the_percentage_on_the_hourly_its_and_evr"
       ],
-      "remediation": "",
+      "remediation": "Recheck the linked tests against Art. 92 apprendistato professionalizzante when the text changes",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -503,7 +503,7 @@
       "scenarios": [
         "tests/mutation/ccnl_engine/compensation/hourly/test_ance_discontinuous.py::test_the_row_b_pays_208ths_and_96_holiday_hours"
       ],
-      "remediation": "",
+      "remediation": "Recheck the linked tests against Art. 6 operai discontinui tabella b when the text changes",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -525,7 +525,7 @@
       "scenarios": [
         "tests/mutation/ccnl_engine/compensation/hourly/test_ance_discontinuous.py::test_the_row_c_pays_its_own_minimum_and_edr"
       ],
-      "remediation": "",
+      "remediation": "Recheck the linked tests against Art. 6 operai discontinui tabella c when the text changes",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -767,7 +767,7 @@
       "scenarios": [
         "tests/mutation/ccnl_engine/compensation/test_edilizia_minimi.py::test_each_tranche_of_the_national_table[1-monthly0-hourly0]"
       ],
-      "remediation": "",
+      "remediation": "Recheck the linked tests against Allegato A minimi orari operai livello 1 when the text changes",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -789,7 +789,7 @@
       "scenarios": [
         "tests/mutation/ccnl_engine/compensation/test_edilizia_minimi.py::test_each_tranche_of_the_national_table[2-monthly1-hourly1]"
       ],
-      "remediation": "",
+      "remediation": "Recheck the linked tests against Allegato A minimi orari operai livello 2 when the text changes",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -811,7 +811,7 @@
       "scenarios": [
         "tests/mutation/ccnl_engine/compensation/test_edilizia_minimi.py::test_each_tranche_of_the_national_table[3-monthly2-hourly2]"
       ],
-      "remediation": "",
+      "remediation": "Recheck the linked tests against Allegato A minimi orari operai livello 3 when the text changes",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -833,7 +833,7 @@
       "scenarios": [
         "tests/mutation/ccnl_engine/compensation/test_edilizia_minimi.py::test_each_tranche_of_the_national_table[4-monthly3-hourly3]"
       ],
-      "remediation": "",
+      "remediation": "Recheck the linked tests against Allegato A minimi orari operai livello 4 when the text changes",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -2915,7 +2915,7 @@
       "scenarios": [
         "tests/mutation/ccnl_engine/working_time/test_night_holiday_premiums.py::test_the_night_holiday_premium[edilizia-ance-2-roles0-None-None-ANCE_FESTIVO_NOTTURNO-42.17]"
       ],
-      "remediation": "",
+      "remediation": "Recheck the linked tests against Art. 19 lavoro notturno festivo when the text changes",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -4799,7 +4799,7 @@
         "tests/mutation/ccnl_engine/sickness/integration/test_ance_hourly.py::test_hourly_employer_sickness_episode[10-waiting1-integration1]",
         "tests/mutation/ccnl_engine/sickness/integration/test_ance_hourly.py::test_hourly_employer_sickness_episode[30-waiting2-integration2]"
       ],
-      "remediation": "",
+      "remediation": "Recheck the linked tests against Art. 26 malattia operaio when the text changes",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -5341,7 +5341,7 @@
       "scenarios": [
         "tests/mutation/ccnl_engine/termination/notice/test_handlers.py::test_an_edilizia_operaio_has_ten_working_days"
       ],
-      "remediation": "",
+      "remediation": "Recheck the linked tests against Art. 32 preavviso operaio when the text changes",
       "origin": "text",
       "links": {
         "limitations": [],
