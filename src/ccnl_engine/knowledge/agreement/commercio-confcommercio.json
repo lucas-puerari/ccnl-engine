@@ -4380,7 +4380,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "e242e8a78ca2a055fcf8be7fead66aac2eca7aabe0c2fe4f44852711e4d7d465",
+    "source_hash": "11c4af0ce5c0f8a44690bea8718d92a7ec9db41746fa013a92b9f8a0d48412bb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5286,8 +5286,8 @@
           }
         },
         {
-          "code": "TDS_DOMENICA_SCOMMESSE",
-          "description": "Agenzie di scommesse: ordinary Sunday work 20% (protocol art. 8)",
+          "code": "TDS_DOMENICA_20",
+          "description": "Agenzie di scommesse and sosta e parcheggi: ordinary Sunday work 20% (protocol 2 art. 8, protocol 3 art. 3)",
           "work": "sunday",
           "rate": {
             "periods": [
@@ -5300,7 +5300,8 @@
           },
           "hours_paid_apart": false,
           "subsectors": [
-            "agenzie_scommesse"
+            "agenzie_scommesse",
+            "sosta_parcheggi"
           ],
           "provenance": {
             "status": "derived",
@@ -5312,17 +5313,17 @@
                 "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
                 "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
               },
-              "page": "513",
-              "section": "Protocollo aggiuntivo agenzie di scommesse, Art. 8 - Lavoro ordinario domenicale",
+              "page": "513, 520",
+              "section": "Protocollo aggiuntivo agenzie di scommesse, Art. 8; Protocollo aggiuntivo sosta e parcheggi, Art. 3 - Lavoro ordinario domenicale",
               "quote": "verrà corrisposta per ciascuna ora di lavoro ordinario effettivamente prestato di domenica la sola maggiorazione del 20% (venti per cento) della quota oraria della normale retribuzione"
             },
-            "transformation": "For the employers of sub-sector agenzie_scommesse, in place of the 30% of art. 153 (TDS_DOMENICA, same terms): each ordinary hour worked on a Sunday by a worker whose weekly rest falls on another day takes the 20% alone, on the hourly normale retribuzione (the art. 193 of the 2008 text cited is the general hourly quota).",
+            "transformation": "For the employers of sub-sectors agenzie_scommesse and sosta_parcheggi (the two articles have the same words), in place of the 30% of art. 153 (TDS_DOMENICA, same terms): each ordinary hour worked on a Sunday by a worker whose weekly rest falls on another day takes the 20% alone, on the hourly normale retribuzione (the art. 193 of the 2008 text cited is the general hourly quota).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
               "extraction_timestamp": "2026-12-17T00:00:00",
               "verification_status": "verified",
-              "review_id": "2026-12-17-ai-commercio-confcommercio-betting-sunday"
+              "review_id": "2026-12-17-ai-commercio-confcommercio-parking-standby"
             }
           }
         },
@@ -7905,11 +7906,13 @@
         ],
         "findings": [
           "Added: the CCNL had no reperibilità; protocol 3 art. 2 pays 7.75 a weekday and 10.33 a holiday or rest day to the parking employers' staff: subsector_rules.sosta_parcheggi.standby_rules.",
-          "Confirmed: art. 1 places the parking profiles on levels 1 to 6 of the general classification."
+          "Confirmed: art. 1 places the parking profiles on levels 1 to 6 of the general classification.",
+          "Added: protocol 3 art. 3 pays ordinary Sunday work 20%, as the betting agencies: the band TDS_DOMENICA_20 (formerly TDS_DOMENICA_SCOMMESSE) names sosta_parcheggi too."
         ],
         "independence": "separate_model",
         "checked": [
-          "work_rules.subsector_rules"
+          "work_rules.subsector_rules",
+          "work_rules.time_supplements.supplement_bands"
         ]
       }
     ],

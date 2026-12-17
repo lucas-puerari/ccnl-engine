@@ -5,7 +5,8 @@ per ogni giornata festiva, o di riposo legale"; the interventions are paid
 as overtime.  It is the only reperibilità of the CCNL: an employer stating
 no sub-sector has none.  The article pays by the day: a week is the sum of
 its days, an hour of standby has no rate.  Art. 1 places the parking
-profiles on levels 1 to 6.
+profiles on levels 1 to 6.  Art. 3 (PDF p. 520): ordinary Sunday work
+takes "la sola maggiorazione del 20%", as at the betting agencies.
 """
 
 from __future__ import annotations
@@ -27,6 +28,7 @@ from ccnl_engine.period.services import (
     calculate_period,
 )
 from ccnl_engine.run.types import PeriodId
+from ccnl_engine.working_time.subsector.rules import with_subsector
 
 _DAY = date(2026, 3, 10)
 
@@ -94,3 +96,20 @@ def test_the_parking_profiles_are_on_the_levels_of_the_ccnl() -> None:
 
     assert {"1", "2", "3", "4", "5", "6"} <= set(codes)
     assert not any("sosta" in code.lower() for code in codes)
+
+
+@pytest.mark.census("commercio-confcommercio")
+def test_the_ordinary_sunday_work_of_art_3() -> None:
+    """20% in place of the 30% of art. 156; the fuel stations keep 10%."""
+    ccnl, _ = with_subsector(
+        load_ccnl("commercio-confcommercio"), "sosta_parcheggi", None, level_code="5"
+    )
+    work = ccnl.work_rules
+    assert work is not None
+    assert work.time_supplements is not None
+
+    assert {
+        band.role: band.rate.value_at(_DAY)
+        for band in work.time_supplements.supplement_bands
+        if band.work.value == "sunday"
+    } == {None: Decimal("0.20"), "impianto_carburante_autostradale": Decimal("0.10")}
