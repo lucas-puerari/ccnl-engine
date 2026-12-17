@@ -448,6 +448,16 @@
           "periods": [
             {
               "valid_from": "2025-02-01",
+              "valid_until": "2026-01-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-06-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-06-01",
               "valid_until": null,
               "gap_kind": "missing"
             }
@@ -457,6 +467,16 @@
           "periods": [
             {
               "valid_from": "2025-02-01",
+              "valid_until": "2026-01-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-06-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-06-01",
               "valid_until": null,
               "gap_kind": "missing"
             }

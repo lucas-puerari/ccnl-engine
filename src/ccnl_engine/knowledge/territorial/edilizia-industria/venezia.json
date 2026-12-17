@@ -562,6 +562,41 @@
           "periods": [
             {
               "valid_from": "2025-02-01",
+              "valid_until": "2025-03-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2025-04-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2026-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-05-01",
+              "valid_until": "2027-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-04-01",
+              "valid_until": "2027-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2027-05-01",
+              "valid_until": "2028-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2028-04-01",
               "valid_until": null,
               "gap_kind": "missing"
             }
@@ -571,6 +606,41 @@
           "periods": [
             {
               "valid_from": "2025-02-01",
+              "valid_until": "2025-03-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2025-04-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": "2026-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": "2026-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-05-01",
+              "valid_until": "2027-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2027-04-01",
+              "valid_until": "2027-05-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2027-05-01",
+              "valid_until": "2028-04-01",
+              "gap_kind": "not_applicable"
+            },
+            {
+              "valid_from": "2028-04-01",
               "valid_until": null,
               "gap_kind": "missing"
             }
