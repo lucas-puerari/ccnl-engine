@@ -546,9 +546,9 @@
       "discriminant": "the trieste gorizia clauses of the text",
       "rule": "ccnl/commercio-confcommercio:inps_employer",
       "calculation": "inps_employer",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Allegato 4 for trieste gorizia and add its scenario"
+      "remediation": "Allegato 4 point 1 (PDF p. 289): 'le aziende verseranno i contributi, nelle misure di legge, all'INPS che corrisponderà ai lavoratori le prestazioni economiche secondo le vigenti disposizioni': the statutory INPS rates every Commercio run applies, with no rate of the CCNL; the integration of point 2 is the row sickness_trieste_gorizia"
     },
     {
       "id": "leave_agenti_immobiliari",
@@ -1515,9 +1515,9 @@
       "discriminant": "the pre 1982 clauses of the text",
       "rule": "ccnl/commercio-confcommercio:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Allegato 7 for pre 1982 and add its scenario"
+      "remediation": "Allegato 7 (PDF p. 296) reprints art. 97 of the CCNL of 17 December 1979, the indennità di anzianità by days per year of service. L. 297/1982 art. 5 froze it on 31 May 1982 and made it the first share of the TFR, revalued since: it is part of the TFR fund at 31 December the caller states (Employment.tfr_fund), and no run computes it again"
     },
     {
       "id": "territorial_supplement_all",
@@ -1543,11 +1543,17 @@
         "section": "Art. 210; Art. 218; Art. 219 (PDF p. 225)"
       },
       "discriminant": "the province clauses of the text",
-      "rule": "ccnl/commercio-confcommercio:territorial_supplement",
-      "calculation": "territorial_supplement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 210; Art. 218; Art. 219 for province and add its scenario"
+      "rule": "src/ccnl_engine/knowledge/agreement/commercio-confcommercio.json#levels.fixed_allowances.TERZO_ELEMENTO_NAZIONALE",
+      "calculation": "src/ccnl_engine/compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_third_element_text.py::test_a_provincial_element_replaces_it",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_third_element_text.py::test_an_unknown_province_leaves_it_out_and_says_so",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_third_element_text.py::test_the_national_element_where_no_provincial_one_is_in_force[4-524.22]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_third_element_text.py::test_the_national_element_where_no_provincial_one_is_in_force[7-517.51]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_third_element_text.py::test_the_national_element_where_no_provincial_one_is_in_force[Q-540.37]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 210, 218 and 219 when the text changes. The frozen provincial terzi elementi of art. 218 are not printed in the CCNL: the caller states that one is in force (EmployerProfile.provincial_pay_element) and posts its amount as an individual element"
     },
     {
       "id": "tfr_all",
