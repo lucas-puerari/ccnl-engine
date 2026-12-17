@@ -180,11 +180,20 @@
         "section": "Protocollo aggiuntivo 1 – Operatori di vendita – Art. 11; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 15; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 16; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 17; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 29 (PDF p. 497"
       },
       "discriminant": "the operatori vendita clauses of the text",
-      "rule": "ccnl/commercio-confcommercio:base_salary",
+      "rule": "ccnl/commercio-confcommercio:levels",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Protocollo aggiuntivo 1 – Operatori di vendita – Art. 11; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 15; Prot for operatori vendita and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_sales_operators_tables_text.py::test_the_paga_base_of_each_table[tab_g]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_sales_operators_tables_text.py::test_the_paga_base_of_each_table[tab_h]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_sales_operators_tables_text.py::test_the_paga_base_of_each_table[tab_i]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_sales_operators_tables_text.py::test_the_paga_base_of_each_table[tab_l]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_sales_operators_tables_text.py::test_the_paga_base_of_each_table[tab_m]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_sales_operators_tables_text.py::test_the_contingenza_of_each_category[OV1-530.04]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_sales_operators_tables_text.py::test_the_contingenza_of_each_category[OV2-526.11]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_sales_operators_tables_text.py::test_the_two_categories_are_commission_levels"
+      ],
+      "remediation": "Recheck the linked tests against the tables of the operatori di vendita and arts. 15 and 29 when the text changes. Art. 16 (commissions on business gone to good end) is the caller's variable pay; art. 17 (twelfths of the extra months during sickness and injury within the comporto): a sickness or injury never suspends the accrual, only an absence stated with suspends_accrual does; the 50% of the diaria of art. 11 is the row travel_allowance_operatori_vendita"
     },
     {
       "id": "base_salary_part_time",
