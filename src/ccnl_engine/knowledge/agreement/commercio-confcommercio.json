@@ -4372,7 +4372,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "73c453de0b90cb035e0bff8a152b02d1eede98726d930e98f5f07f1dc7d7c80d",
+    "source_hash": "1dca15f594c2d37b9fc805f12b0f66d3582ebaf3e197794241df8a5922dc1b55",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5716,7 +5716,7 @@
             "section": "Protocollo aggiuntivo per operatori di vendita, Art. 12 - Trattamento economico di malattia e infortunio",
             "quote": "a) Fino a 6 anni 8 5 3 b) Oltre 6 anni 12 8 4"
           },
-          "transformation": "Art. 12 of the protocol, in place of the general sickness rules for levels OV1 and OV2: to the worker 'non in prova', up to 6 years of uninterrupted seniority 8 months of comporto, 5 of full pay and 3 of half pay; over 6 years 12, 8 and 4; the employer's duties end when the worker reaches those limits 'in complesso, durante 12 mesi consecutivi' (a) or '18 mesi consecutivi' (b), 'anche in caso di diverse malattie'. Months as calendar days by the convention of the bundle (5 = 152, 8 = 243, 12 = 365); full pay as 100% of the gross pay with INPS ('retribuzione di fatto'), half pay as 50%, the waiting days paid in full; 'oltre 6 anni' from the 73rd month. Art. 12 pays from the first day and names no reduction for repeated events, so the art. 191 cut of the waiting days (2026 text) after the third event in the year (carenza_by_event) is not carried over, the worker-favourable reading. The holidays during sickness as the general rule (the general rule, which the protocol does not derogate).",
+          "transformation": "Art. 12 of the protocol, in place of the general sickness rules for levels OV1 and OV2: to the worker 'non in prova', up to 6 years of uninterrupted seniority 8 months of comporto, 5 of full pay and 3 of half pay; over 6 years 12, 8 and 4; the employer's duties end when the worker reaches those limits 'in complesso, durante 12 mesi consecutivi' (a) or '18 mesi consecutivi' (b), 'anche in caso di diverse malattie'. Months as calendar days by the convention of the bundle (5 = 152, 8 = 243, 12 = 365); full pay as 100% of the gross pay with INPS ('retribuzione di fatto'), half pay as 50%, the waiting days paid in full; 'oltre 6 anni' from the 73rd month. Art. 12 pays from the first day and names no reduction for repeated events, so the art. 191 cut of the waiting days (2026 text) after the third event in the year (carenza_by_event) is not carried over, the worker-favourable reading. The holidays during sickness keep the general rule, which the protocol does not derogate.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -5807,7 +5807,7 @@
             "section": "Protocollo aggiuntivo per operatori di vendita, Art. 12 - Trattamento economico di malattia e infortunio",
             "quote": "a) Fino a 6 anni 8 5 3 b) Oltre 6 anni 12 8 4"
           },
-          "transformation": "Art. 12 of the protocol, in place of the general sickness rules for levels OV1 and OV2: to the worker 'non in prova', up to 6 years of uninterrupted seniority 8 months of comporto, 5 of full pay and 3 of half pay; over 6 years 12, 8 and 4; the employer's duties end when the worker reaches those limits 'in complesso, durante 12 mesi consecutivi' (a) or '18 mesi consecutivi' (b), 'anche in caso di diverse malattie'. Months as calendar days by the convention of the bundle (5 = 152, 8 = 243, 12 = 365); full pay as 100% of the gross pay with INPS ('retribuzione di fatto'), half pay as 50%, the waiting days paid in full; 'oltre 6 anni' from the 73rd month. Art. 12 pays from the first day and names no reduction for repeated events, so the art. 191 cut of the waiting days (2026 text) after the third event in the year (carenza_by_event) is not carried over, the worker-favourable reading. The holidays during sickness as the general rule (the general rule, which the protocol does not derogate).",
+          "transformation": "Art. 12 of the protocol, in place of the general sickness rules for levels OV1 and OV2: to the worker 'non in prova', up to 6 years of uninterrupted seniority 8 months of comporto, 5 of full pay and 3 of half pay; over 6 years 12, 8 and 4; the employer's duties end when the worker reaches those limits 'in complesso, durante 12 mesi consecutivi' (a) or '18 mesi consecutivi' (b), 'anche in caso di diverse malattie'. Months as calendar days by the convention of the bundle (5 = 152, 8 = 243, 12 = 365); full pay as 100% of the gross pay with INPS ('retribuzione di fatto'), half pay as 50%, the waiting days paid in full; 'oltre 6 anni' from the 73rd month. Art. 12 pays from the first day and names no reduction for repeated events, so the art. 191 cut of the waiting days (2026 text) after the third event in the year (carenza_by_event) is not carried over, the worker-favourable reading. The holidays during sickness keep the general rule, which the protocol does not derogate.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",

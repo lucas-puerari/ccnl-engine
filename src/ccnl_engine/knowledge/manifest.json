@@ -490,7 +490,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/commercio-confcommercio",
       "ruleset_version": "2026.2",
-      "source_hash": "73c453de0b90cb035e0bff8a152b02d1eede98726d930e98f5f07f1dc7d7c80d",
+      "source_hash": "1dca15f594c2d37b9fc805f12b0f66d3582ebaf3e197794241df8a5922dc1b55",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/commercio-confcommercio.json.gz"
