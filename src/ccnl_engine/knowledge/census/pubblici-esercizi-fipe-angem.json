@@ -73,9 +73,11 @@
       "discriminant": "daily_divisor",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.absence_rules",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_text.py::test_the_divisors_of_arts_159_and_160"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes"
     },
     {
       "id": "base_salary_general_levels",
@@ -103,9 +105,11 @@
       "discriminant": "hourly_divisor",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.time_supplements",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_text.py::test_the_divisors_of_arts_159_and_160"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes"
     },
     {
       "id": "base_salary_maitre_percentage",
@@ -673,9 +677,13 @@
       "discriminant": "all",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#parameters.additional_months",
       "calculation": "src/ccnl_engine: fourteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test. Candidate tests (unmarked): test_a_parental_march_takes_its_rateo_of_the_fourteenth_on_every_path[pubblici-esercizi-fipe-angem-funds1-gross1]"
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/extra_month/test_fipe_fraction_paths.py::test_ten_and_ten_days_settle_one_rateo_on_both_paths[full-time]",
+        "tests/integration/ccnl_engine/extra_month/test_fipe_fraction_paths.py::test_ten_and_ten_days_settle_one_rateo_on_both_paths[half-from-february]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_text.py::test_the_extra_months_of_arts_183_and_184"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes"
     },
     {
       "id": "fourteenth_month_renewal_parental_leave",
@@ -1405,9 +1413,13 @@
       "discriminant": "all_levels",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#parameters.seniority_increments",
       "calculation": "src/ccnl_engine: seniority_increments",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_text.py::test_the_scatti_of_art_182[4-hired0-amount0]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_text.py::test_the_scatti_of_art_182[4-hired1-amount1]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_text.py::test_the_scatti_of_art_182[7-hired2-amount2]"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes"
     },
     {
       "id": "seniority_increments_catering_historical_supplement",
@@ -1480,9 +1492,12 @@
       "discriminant": "general",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.sickness_rules",
       "calculation": "src/ccnl_engine: sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check carenza duration and INPS interaction against the scanned clause, engine and a specific collected scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_fipe_sickness_text.py::test_the_comporto_of_art_194",
+        "tests/knowledge/ccnl_engine/sickness/test_fipe_sickness_text.py::test_the_measures_of_art_190"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes"
     },
     {
       "id": "sickness_inps_employer_topup",
@@ -1587,9 +1602,11 @@
       "discriminant": "all",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.notice",
       "calculation": "src/ccnl_engine: termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_text.py::test_the_notice_of_art_208"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes"
     },
     {
       "id": "termination_notice_apprentice",
@@ -1677,9 +1694,13 @@
       "discriminant": "all",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#parameters.additional_months",
       "calculation": "src/ccnl_engine: thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test. Candidate tests (unmarked): test_two_fractions_make_one_rateo_on_every_path[no-change-10]"
+      "state": "implemented",
+      "scenarios": [
+        "tests/integration/ccnl_engine/extra_month/test_fipe_fraction_paths.py::test_ten_and_ten_days_settle_one_rateo_on_both_paths[full-time]",
+        "tests/integration/ccnl_engine/extra_month/test_fipe_fraction_paths.py::test_ten_and_ten_days_settle_one_rateo_on_both_paths[half-from-february]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_text.py::test_the_extra_months_of_arts_183_and_184"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes"
     },
     {
       "id": "thirteenth_month_maternity_2018_20_percent",
