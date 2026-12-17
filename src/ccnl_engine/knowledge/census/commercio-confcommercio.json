@@ -159,9 +159,11 @@
       "discriminant": "the lavoro agile clauses of the text",
       "rule": "ccnl/commercio-confcommercio:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Appendice 9 – Protocollo nazionale lavoro agile – Art. 9 for lavoro agile and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_tranches_text.py::test_the_paga_base_of_tables_i_and_l[4-amounts3]"
+      ],
+      "remediation": "Appendice 9 art. 9 gives the agile worker the pay of the same duties in the premises: the engine has no rule of its own for the mode and pays the tables. Recheck the linked test when the text changes"
     },
     {
       "id": "base_salary_operatori_vendita",
@@ -206,9 +208,11 @@
       "discriminant": "the telework clauses of the text",
       "rule": "ccnl/commercio-confcommercio:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Allegato 8 / Art. 4; Allegato 8 / Art. 6 for telework and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_tranches_text.py::test_the_paga_base_of_tables_i_and_l[4-amounts3]"
+      ],
+      "remediation": "Allegato 8 art. 4 pays the teleworker the pay of the contract: the engine has no rule of its own for the mode and pays the tables. Recheck the linked test when the text changes"
     },
     {
       "id": "bilateral_funds_all",
@@ -781,9 +785,9 @@
       "discriminant": "the lavoro agile clauses of the text",
       "rule": "ccnl/commercio-confcommercio:overtime",
       "calculation": "overtime",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Appendice 9 – Protocollo nazionale lavoro agile – Art. 3 for lavoro agile and add its scenario"
+      "remediation": "Appendice 9 art. 3 c. 4: 'durante le giornate in cui la prestazione lavorativa viene svolta in modalità agile non possono essere di norma previste e autorizzate prestazioni di lavoro straordinario', unless a collective agreement says otherwise; overtime authorised by such an agreement is paid as any overtime"
     },
     {
       "id": "overtime_part_time",
@@ -1603,9 +1607,11 @@
       "discriminant": "the lavoro agile clauses of the text",
       "rule": "ccnl/commercio-confcommercio:welfare",
       "calculation": "welfare",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Appendice 9 – Protocollo nazionale lavoro agile – Art. 9 for lavoro agile and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/fund/health/test_services_turismo_fipe.py::test_commercio_fondo_est_carries_the_solidarity_contribution"
+      ],
+      "remediation": "Appendice 9 art. 9 gives the agile worker the same welfare and bilateral benefits: the engine has no rule of its own for the mode. Recheck the linked test when the text changes"
     },
     {
       "id": "welfare_quadri",
@@ -1821,9 +1827,11 @@
       "discriminant": "the lavoro agile clauses of the text",
       "rule": "ccnl/commercio-confcommercio:workplace_injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Appendice 9 – Protocollo nazionale lavoro agile – Art. 7 for lavoro agile and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_commercio_injury_text.py::test_the_measures_of_art_193[False-expected0]"
+      ],
+      "remediation": "Appendice 9 art. 7 keeps the INAIL cover of law for the agile worker: the engine has no rule of its own for the mode and applies art. 193. Recheck the linked test when the text changes"
     },
     {
       "id": "workplace_injury_operatori_vendita",
