@@ -48,7 +48,8 @@ class OvertimeEvent:
         hourly_rate: Base hourly rate in EUR, above 0; ``None`` derives it
             from the CCNL hourly base (the run is rejected without one).
         multiplier: Overtime multiplier applied to the hourly rate (e.g.
-            ``1.25`` for 25% supplement).  Must be > 0.  ``None`` (the
+            ``1.25`` for 25% supplement), at least 0 (Commercio art. 149: the
+            quadri's weekday overtime earns nothing).  ``None`` (the
             default) derives it from the CCNL band of ``kind`` as
             ``1 + band``; the run is rejected when the CCNL has no single
             percentage band for it.  An explicit value prevails over the
@@ -110,14 +111,20 @@ class OvertimeEvent:
             positive=True,
             maximum=_HOURS_IN_A_MONTH,
         )
-        for name in ("hourly_rate", "multiplier"):
-            require_decimal(
-                getattr(self, name),
-                f"OvertimeEvent.{name}",
-                feature=feature,
-                positive=True,
-                optional=True,
-            )
+        require_decimal(
+            self.hourly_rate,
+            "OvertimeEvent.hourly_rate",
+            feature=feature,
+            positive=True,
+            optional=True,
+        )
+        require_decimal(
+            self.multiplier,
+            "OvertimeEvent.multiplier",
+            feature=feature,
+            minimum=Decimal(0),
+            optional=True,
+        )
         for name in (
             "weekly_hours_before",
             "exempt_quota_hours_before",
