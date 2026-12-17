@@ -64,6 +64,15 @@ def test_every_production_ccnl_has_a_packet_for_every_scenario() -> None:
 _PROVIDED = {
     "commercio-confcommercio_ordinary_month": ("gross", "net", "tax", "tfr"),
     "cooperative-sociali_ordinary_month": ("gross", "net", "tax", "tfr"),
+    "logistica-trasporto-confetra_ordinary_month": (
+        "employee_contributions",
+        "employer_contributions",
+        "employer_cost",
+        "gross",
+        "net",
+        "tax",
+        "tfr",
+    ),
     "metalmeccanico-federmeccanica_ordinary_month": (
         "base_salary",
         "employee_contributions",

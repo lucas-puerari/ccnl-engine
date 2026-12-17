@@ -29,15 +29,6 @@
       "tax",
       "tfr"
     ],
-    "logistica-trasporto-confetra": [
-      "employee_contributions",
-      "employer_contributions",
-      "employer_cost",
-      "gross",
-      "net",
-      "tax",
-      "tfr"
-    ],
     "metalmeccanico-federmeccanica": [
       "employer_contributions",
       "employer_cost"
