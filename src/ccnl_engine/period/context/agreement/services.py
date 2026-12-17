@@ -33,10 +33,7 @@ from ccnl_engine.period.context.agreement.elements import with_pay_elements
 from ccnl_engine.period.context.agreement.hire_day import from_the_hire_day
 from ccnl_engine.period.context.agreement.sector import with_employer_sector
 from ccnl_engine.sickness.counting.rules import with_window_counting
-from ccnl_engine.sickness.variant.rules import (
-    with_sickness_in_force,
-    with_sickness_variant,
-)
+from ccnl_engine.sickness.variant import rules as sickness_variant
 from ccnl_engine.types import present
 from ccnl_engine.working_time.flat_pay.rules import flat_pay_divisor
 from ccnl_engine.working_time.rota.rules import with_rota
@@ -146,15 +143,17 @@ def load_contract(
         ccnl.meta.ccnl_id, ccnl.parameters.employer_options, request.employer.options
     )
     ccnl, sector_unknown = with_employer_sector(ccnl, request.employer.inps_sector)
-    ccnl = with_sickness_in_force(ccnl, period_id)
-    ccnl = with_window_counting(ccnl, request.employer.sickness_window_counting)
+    ccnl = with_window_counting(
+        sickness_variant.with_sickness_in_force(ccnl, period_id),
+        request.employer.sickness_window_counting,
+    )
     ccnl, subsector_unknown = with_subsector(
         ccnl,
         request.employer.subsector,
         _category(ccnl, request),
         level_code=request.level_code,
     )
-    ccnl = with_sickness_variant(
+    ccnl = sickness_variant.with_sickness_variant(
         ccnl, _category(ccnl, request), request.contract_type, request.level_code
     )
     ccnl = with_category_months(ccnl, _category(ccnl, request))

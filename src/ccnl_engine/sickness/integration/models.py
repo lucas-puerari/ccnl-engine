@@ -28,6 +28,8 @@ from ccnl_engine.sickness.integration.tier import SicknessTier
 from ccnl_engine.sickness.short.models import ShortSicknessDeductions
 
 _ONE = Decimal(1)
+#: The default comporto of one illness; another one is a rule of the episode.
+_DEFAULT_MAX_DAYS = 180
 
 
 class SicknessRules(BaseModel):
@@ -196,7 +198,7 @@ class SicknessRules(BaseModel):
     disabled_comporto_days: int | None = Field(default=None, ge=1)
     carenza_min_days: int | None = Field(default=None, ge=1)
     carenza_first_day_min_days: int | None = Field(default=None, ge=1)
-    max_duration_days: int = Field(default=180, ge=1)
+    max_duration_days: int = Field(default=_DEFAULT_MAX_DAYS, ge=1)
     cumulation: SicknessCumulation | None = None
     net_basis: bool = False
     apprentices_excluded: bool = False
@@ -268,7 +270,7 @@ class SicknessRules(BaseModel):
             or self.comporto_windows
             or self.comporto_bands
             or self.carenza_by_event is not None
-            or "max_duration_days" in self.model_fields_set
+            or self.max_duration_days != _DEFAULT_MAX_DAYS
         )
         if self.cumulation is not None and per_episode:
             msg = (
