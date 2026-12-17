@@ -32,6 +32,7 @@ from ccnl_engine.pay_item.services import (
     _require_resolution,
     _treatment_from_resolution,
 )
+from ccnl_engine.termination.notice.debt.rules import worker_debt_effect
 from ccnl_engine.termination.notice.deferral.rules import deferred
 from ccnl_engine.termination.notice.inputs import employer_owes
 from ccnl_engine.termination.notice.selection import (
@@ -144,22 +145,14 @@ def _not_owed(
     """Return the effect of a termination whose notice the employer does not owe.
 
     Returns:
-        A resignation without just cause: the issue of the indemnity the
-        worker owes for the unworked days, or of the band the CCNL does not
-        give for the level; worked in full, or another cause, a nil decision.
+        A resignation without the band of the level: its issue; worked in
+        full, or another cause, a nil decision.
     """
     if cause is TerminationCause.RESIGNATION and unworked is None:
         return _issue(
             "notice_band_missing",
             f"the CCNL notice has no resignation band for level {terms.level}: "
             "whether the worker owes an indemnity is not computed",
-        )
-    if cause is TerminationCause.RESIGNATION and unworked:
-        return _issue(
-            "notice_owed_by_worker",
-            "a resignation without just cause and notice: the worker owes the "
-            f"indemnity for {unworked} unworked days (art. 2118 c.c.), which the "
-            "engine does not compute",
         )
     reason = "notice_worked" if unworked == 0 else "notice_not_owed"
     return EventEffect(decisions=[_decision(terms, reason, _ZERO, inputs)])
@@ -179,17 +172,20 @@ def _resignation(
     roles.
 
     Returns:
-        The effect of :func:`_not_owed`, with the week issue when the band
-        counts working days on an unstated week.
+        The debt of the worker (:func:`worker_debt_effect`) on a resignation
+        with a band, else the effect of :func:`_not_owed`, with the week
+        issue when the band counts working days on an unstated week.
     """
     if cause is TerminationCause.RESIGNATION:
         missing = _unstated(terms, cause)
         if missing is not None:
             return missing
     period = resignation_period(event, terms)
-    effect = _not_owed(
-        cause, terms, inputs, None if period is None else period.unworked_days(ended)
-    )
+    if cause is TerminationCause.RESIGNATION and period is not None:
+        effect = worker_debt_effect(event, terms, inputs, period, ended)
+    else:
+        unworked = None if period is None else period.unworked_days(ended)
+        effect = _not_owed(cause, terms, inputs, unworked)
     if period is not None:
         effect.issues = [*effect.issues, *_week_issues(period.band, terms)]
     return effect
