@@ -490,7 +490,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/commercio-confcommercio",
       "ruleset_version": "2026.2",
-      "source_hash": "37e2b6fd174656670d22eb0df2b7bd5d3feebee7ecd4182ad15663323e292e68",
+      "source_hash": "c9bbff440ce6029fbc8fde45bcde6951330b228f9de16a1844eac09c22985e59",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/commercio-confcommercio.json.gz"
@@ -2961,7 +2961,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "ad14a6c3610a32c0db187d700bb9e9a54041ef662988d735b499239333dd5f12",
+      "source_hash": "d7083b1c900f86de425f9e61c2ee116dd160309c3b3b49b2644ffc9b645af01d",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/commercio-confcommercio.json.gz",

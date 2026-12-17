@@ -1310,12 +1310,10 @@ def _commercio_june() -> tuple[Pay, ...]:
         Decimal(16) * _commercio(6) / 168
     )
     june = (
-        _commercio(6)
-        + _twelfths(_COMMERCIO_UNTIL_OCTOBER, 6)
-        + _COMMERCIO_FOURTEENTH
-        + leave
+        _commercio(6) + _twelfths(_COMMERCIO_UNTIL_OCTOBER, 6) + _COMMERCIO_FOURTEENTH
     )
-    return (*pays, Pay(_run(6), june, june))
+    #: The leave indemnity is out of the TFR base (art. 253 of the 2026 text).
+    return (*pays, Pay(_run(6), june + leave, june))
 
 
 COMMERCIO_YEAR = sector_year(
