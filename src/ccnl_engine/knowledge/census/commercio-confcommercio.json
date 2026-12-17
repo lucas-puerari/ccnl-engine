@@ -585,9 +585,11 @@
       "discriminant": "Employment.contract_type apprentice",
       "rule": "ccnl/commercio-confcommercio:leave",
       "calculation": "leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 53 and confirm the reading for apprentice"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_commercio_apprentice_leave_text.py::test_the_apprentice_permits_of_art_53"
+      ],
+      "remediation": "Recheck the linked test against art. 53 when the text changes"
     },
     {
       "id": "leave_operatori_vendita",

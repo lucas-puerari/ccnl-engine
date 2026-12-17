@@ -24,6 +24,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.inputs import AbsenceEvent
 from ccnl_engine.absence.insured.extraordinary.inputs import ExtraordinaryLeaveEvent
+from ccnl_engine.apprenticeship.progress.rules import request_half
 from ccnl_engine.compensation.element.indemnity import indemnity_allowances
 from ccnl_engine.compensation.presence.rules import ferie_day_rate
 from ccnl_engine.decision.models import (
@@ -145,6 +146,7 @@ def _accrual_facts(ctx: RunContext) -> AccrualFacts:
         seasonal_term=request.contract_type.seasonal_or_peak
         if isinstance(request.contract_type, FixedTerm)
         else False,
+        apprentice_half=request_half(ctx.contract.ccnl, request),
         patron=patron_permit_day(
             ctx.contract.ccnl.parameters.employer_options,
             request.employer,
