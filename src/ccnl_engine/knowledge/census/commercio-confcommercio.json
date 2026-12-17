@@ -1535,11 +1535,17 @@
         "section": "Art. 210; Art. 218; Art. 219 (PDF p. 225)"
       },
       "discriminant": "the province clauses of the text",
-      "rule": "ccnl/commercio-confcommercio:territorial_supplement",
-      "calculation": "territorial_supplement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 210; Art. 218; Art. 219 for province and add its scenario"
+      "rule": "src/ccnl_engine/knowledge/agreement/commercio-confcommercio.json#levels.fixed_allowances.TERZO_ELEMENTO_NAZIONALE",
+      "calculation": "src/ccnl_engine/compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_third_element_text.py::test_a_provincial_element_replaces_it",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_third_element_text.py::test_an_unknown_province_leaves_it_out_and_says_so",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_third_element_text.py::test_the_national_element_where_no_provincial_one_is_in_force[4-524.22]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_third_element_text.py::test_the_national_element_where_no_provincial_one_is_in_force[7-517.51]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_third_element_text.py::test_the_national_element_where_no_provincial_one_is_in_force[Q-540.37]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 210, 218 and 219 when the text changes. The frozen provincial terzi elementi of art. 218 are not printed in the CCNL: the caller states that one is in force (EmployerProfile.provincial_pay_element) and posts its amount as an individual element"
     },
     {
       "id": "tfr_all",
