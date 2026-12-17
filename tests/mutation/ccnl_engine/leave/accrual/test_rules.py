@@ -302,3 +302,32 @@ def test_entry_ramp_starts_at_zero() -> None:
             annual_hours=(PermitHours(hours=Decimal(40)),),
             entry_ramp=steps,
         )
+
+
+@pytest.mark.parametrize(
+    ("half", "hours"),
+    [(False, Decimal(0)), (True, Decimal(36)), (None, Decimal(0))],
+)
+def test_apprentice_shares_replace_the_ramp(half: bool | None, hours: Decimal) -> None:
+    """Commercio art. 53: none in the first half, 50% of 72 in the second.
+
+    A worker who is no apprentice (``None``) keeps the ramp of 2011: hired
+    in July 2024, nothing yet.
+    """
+    rol = _ROL.model_copy(update={"apprentice_shares": (Decimal(0), Decimal("0.5"))})
+    rules = _RULES.model_copy(update={"permits": (rol,)})
+    facts = _facts(hired_on=date(2024, 7, 1), apprentice_half=half)
+    account = accrue_month(LeaveAccount(), rules, facts)
+    (balance,) = [b for b in account.balances if b.bucket is LeaveBucket.ROL]
+
+    assert (balance.accrued_twelfths, balance.exact) == (hours, True)
+
+
+def test_apprentice_shares_are_shares() -> None:
+    """Each share is between 0 and 1."""
+    with pytest.raises(ValidationError):
+        PermitRules(
+            bucket=LeaveBucket.ROL,
+            annual_hours=(PermitHours(hours=Decimal(40)),),
+            apprentice_shares=(Decimal(0), Decimal(2)),
+        )

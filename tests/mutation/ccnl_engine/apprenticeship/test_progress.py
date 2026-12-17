@@ -1,0 +1,69 @@
+"""Which half of the apprenticeship an apprentice is in."""
+
+from __future__ import annotations
+
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
+
+import pytest
+
+from ccnl_engine.apprenticeship.progress import in_second_half, request_half
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.employment.apprentice.inputs import Apprentice, ApprenticeshipProgramme
+from ccnl_engine.employment.inputs import Permanent
+
+if TYPE_CHECKING:
+    from ccnl_engine.period.requests import PeriodCalculationRequest
+
+_COMMERCIO = load_ccnl("commercio-confcommercio")
+
+
+@pytest.mark.parametrize(
+    ("level", "track", "months", "expected"),
+    [
+        ("4", "livelli_2_5", 17, False),
+        ("4", "livelli_2_5", 18, True),
+        ("6", "livello_6", 11, False),
+        ("6", "livello_6", 12, True),
+        ("4", "tabella_b_42_mesi", 20, False),
+        ("4", "tabella_b_42_mesi", 21, True),
+    ],
+)
+def test_half_of_the_track(
+    level: str, track: str, months: int, *, expected: bool
+) -> None:
+    """36 months for levels II-V, 24 for VI, 42 for the Tabella B of IV."""
+    contract = Apprentice(months_elapsed=months, track=track)
+
+    assert in_second_half(_COMMERCIO, level, contract) is expected
+
+
+def test_a_percentage_track_has_no_half() -> None:
+    """A track paid as a share of the destination has no half to read."""
+    ccnl = load_ccnl("tessile-moda-artigianato-confartigianato")
+    track = next(t for t in ccnl.apprenticeship if t.type == "percentage")
+    contract = Apprentice(months_elapsed=10, track=track.name)
+
+    assert in_second_half(ccnl, track.destination_levels[0], contract) is None
+
+
+@pytest.mark.parametrize(
+    "contract",
+    [
+        Permanent(),
+        Apprentice(months_elapsed=20, programme=ApprenticeshipProgramme.FIRST_LEVEL),
+    ],
+)
+def test_no_half_for_other_contracts(contract: object) -> None:
+    """A permanent worker, or a first-level apprentice paid on its hours."""
+    request = SimpleNamespace(contract_type=contract, level_code="4", category=None)
+
+    assert request_half(_COMMERCIO, cast("PeriodCalculationRequest", request)) is None
+
+
+def test_a_professionalising_apprentice_has_a_half() -> None:
+    """The request of an apprentice to level IV after 20 months."""
+    contract = Apprentice(months_elapsed=20, track="livelli_2_5")
+    request = SimpleNamespace(contract_type=contract, level_code="4", category=None)
+
+    assert request_half(_COMMERCIO, cast("PeriodCalculationRequest", request)) is True

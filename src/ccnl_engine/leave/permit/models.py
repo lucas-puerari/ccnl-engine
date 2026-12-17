@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import date  # noqa: TC003
 from decimal import Decimal
-from typing import Self
+from typing import Annotated, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -22,6 +22,8 @@ __all__ = [
 ]
 
 _ZERO = Decimal(0)
+#: A share of the yearly hours, from 0 to 1.
+_Share = Annotated[Decimal, Field(ge=_ZERO, le=Decimal(1))]
 
 
 class PermitHours(BaseModel):
@@ -68,6 +70,10 @@ class PermitRules(BaseModel):
             in place of :attr:`ramp` (Studi Art. 91 c.4: the contratto di
             reimpiego of art. 56, 50% from the sixth month, 75% from the
             twelfth to the eighteenth, 100% after); empty when none.
+        apprentice_shares: Shares of the hours of a professionalising
+            apprentice in the first and in the second half of the
+            apprenticeship, in place of :attr:`ramp` (Commercio art. 53: 50%
+            from half the length, 100% from its end); ``None`` when none.
         day_hours: Hours that make one day when the text pays the hours left
             by the day (Studi Art. 98: the retribuzione normale giornaliera
             of each of the four festività of 8 hours): at the end of the
@@ -96,6 +102,7 @@ class PermitRules(BaseModel):
     month_credit: MonthCredit | None = None
     ramp: NewHireRamp | None = None
     entry_ramp: tuple[RampStep, ...] = ()
+    apprentice_shares: tuple[_Share, _Share] | None = None
     day_hours: Decimal | None = Field(default=None, gt=_ZERO)
     week_absorption: tuple[WeekAbsorption, ...] = ()
     extra_hours: tuple[PermitExtraHours, ...] = ()
