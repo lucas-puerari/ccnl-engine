@@ -189,9 +189,11 @@
       "discriminant": "Employment.weekly_hours",
       "rule": "ccnl/commercio-confcommercio:base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 84; Art. 86; Art. 88; Art. 90; Art. 91; Art. 99 and confirm the reading for part time"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_commercio_part_time_text.py::test_pay_and_hourly_quota_of_arts_88_and_91"
+      ],
+      "remediation": "Recheck the linked test against arts. 88 and 91 when the text changes"
     },
     {
       "id": "base_salary_telework",
@@ -619,9 +621,11 @@
       "discriminant": "Employment.weekly_hours",
       "rule": "ccnl/commercio-confcommercio:leave",
       "calculation": "leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 93; Art. 94 and confirm the reading for part time"
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/leave/test_services.py::test_part_time_and_suspended_days_in_the_accrual"
+      ],
+      "remediation": "Recheck the linked test against arts. 93 and 94 when the text changes"
     },
     {
       "id": "maternity_leave_all",
@@ -813,9 +817,14 @@
       "discriminant": "Employment.category quadro",
       "rule": "ccnl/commercio-confcommercio:overtime",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 129 and confirm the reading for quadri"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_quadri_overtime_text.py::test_the_overtime_of_the_quadri[Q-holiday-day2-multiplier2]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_quadri_overtime_text.py::test_the_overtime_of_the_quadri[Q-night-day3-multiplier3]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_quadri_overtime_text.py::test_the_overtime_of_the_quadri[Q-sunday-day1-multiplier1]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_quadri_overtime_text.py::test_the_overtime_of_the_quadri[Q-weekday-day0-multiplier0]"
+      ],
+      "remediation": "Recheck the linked test against arts. 129 and 149 when the text changes"
     },
     {
       "id": "overtime_sosta_parcheggi",
@@ -1267,9 +1276,11 @@
       "discriminant": "Employment.weekly_hours",
       "rule": "ccnl/commercio-confcommercio:sunday_holiday",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 92 and confirm the reading for part time"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_commercio_part_time_text.py::test_sunday_holiday_of_art_92"
+      ],
+      "remediation": "Recheck the linked test against art. 92 when the text changes"
     },
     {
       "id": "sunday_holiday_sosta_parcheggi",
@@ -1334,9 +1345,11 @@
       "discriminant": "Employment.weekly_hours",
       "rule": "ccnl/commercio-confcommercio:termination_notice",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 100 and confirm the reading for part time"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_commercio_part_time_text.py::test_notice_of_art_100"
+      ],
+      "remediation": "Recheck the linked test against art. 100 when the text changes"
     },
     {
       "id": "termination_residual_leave_agenzie_scommesse",

@@ -239,15 +239,27 @@ def test_bilateral_fund_negative_employer_amount_raises() -> None:
         )
 
 
-def test_overtime_zero_multiplier_raises() -> None:
-    """OvertimeEvent with multiplier=0 must raise InvalidInputError."""
+def test_overtime_negative_multiplier_raises() -> None:
+    """OvertimeEvent with a negative multiplier must raise InvalidInputError."""
     with pytest.raises(InvalidInputError):
         OvertimeEvent(
             event_date=date(_YEAR, 1, 15),
             hours=Decimal(2),
             hourly_rate=Decimal("15.00"),
-            multiplier=Decimal(0),
+            multiplier=Decimal("-0.01"),
         )
+
+
+def test_overtime_zero_multiplier_is_hours_that_earn_nothing() -> None:
+    """A multiplier of 0: the hours earn nothing (Commercio art. 149)."""
+    event = OvertimeEvent(
+        event_date=date(_YEAR, 1, 15),
+        hours=Decimal(2),
+        hourly_rate=Decimal("15.00"),
+        multiplier=Decimal(0),
+    )
+
+    assert event.multiplier == Decimal(0)
 
 
 def test_absence_negative_hourly_rate_raises() -> None:
