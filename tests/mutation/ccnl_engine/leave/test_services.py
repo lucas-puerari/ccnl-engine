@@ -335,8 +335,12 @@ def test_turismo_ex_festivita_is_inside_the_pool(engine: PayrollEngine) -> None:
     assert _decision(may, "leave") == ("incomplete", "leave_bucket_not_modelled")
 
 
+@pytest.mark.census("commercio-confcommercio")
 def test_part_time_and_suspended_days_in_the_accrual(engine: PayrollEngine) -> None:
     """Commercio at 20 of 40 hours, two days of aspettativa in February.
+
+    Art. 94 (PDF p. 95): the 26 days of ferie in full; art. 93: the permit
+    hours in proportion to the hours (art. 88).
 
     January: ex festività 32 x 0.5 / 12 = 1.3333 hours, ferie 26 / 12 days.
     February is not served whole: the ex festività (whole months only)
