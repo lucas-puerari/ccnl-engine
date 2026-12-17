@@ -293,6 +293,24 @@
               }
             }
           ]
+        },
+        "D1": {
+          "periods": [
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "D2": {
+          "periods": [
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
         }
       },
       "provenance": {
@@ -1068,6 +1086,24 @@
                   "effective_from": "2026-09-01"
                 }
               }
+            }
+          ]
+        },
+        "D1": {
+          "periods": [
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "D2": {
+          "periods": [
+            {
+              "valid_from": "2026-04-01",
+              "valid_until": null,
+              "gap_kind": "missing"
             }
           ]
         }

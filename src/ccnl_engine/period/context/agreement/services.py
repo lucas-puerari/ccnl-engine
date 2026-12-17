@@ -41,7 +41,7 @@ from ccnl_engine.types import present
 from ccnl_engine.working_time.flat_pay.rules import flat_pay_divisor
 from ccnl_engine.working_time.rota.rules import with_rota
 from ccnl_engine.working_time.subsector.rules import with_subsector
-from ccnl_engine.working_time.week.rules import with_week_days, with_week_divisor
+from ccnl_engine.working_time.week import rules as week
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL, TaxSector
@@ -129,12 +129,13 @@ def load_contract(
             or the employer states an option the CCNL does not offer.
     """
     period_id = request.period_id
+    base = week.with_level_divisor(
+        resolve_ccnl(repo, request.ccnl_id), request.level_code
+    )
     ccnl = with_rota(
-        with_week_days(
-            with_week_divisor(
-                flat_pay_divisor(
-                    resolve_ccnl(repo, request.ccnl_id), request.weekly_hours
-                ),
+        week.with_week_days(
+            week.with_week_divisor(
+                flat_pay_divisor(base, request.weekly_hours),
                 request.full_time_weekly_hours,
             ),
             request.full_time_week_days,

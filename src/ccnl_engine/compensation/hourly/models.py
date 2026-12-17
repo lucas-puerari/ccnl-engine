@@ -162,6 +162,9 @@ class HourlyPay(BaseModel):
         percentages: Percentages of the hourly elements on the same hours.
         holiday_hours: Hours paid per caller-stated eligible holiday, separately
             from hours actually worked.  ``None`` when no rule is encoded.
+        holiday_hours_by_level: Hours of a holiday for the levels that differ
+            (Edilizia ANCE art. 17: "Per gli addetti ai lavori discontinui o di
+            semplice attesa o custodia [...] è pari a 9,6 ore").
         holiday_provenance: Source of the holiday treatment.
         minimum_service_hours: Hours a service paid by a selected rate is
             paid at least, each service apart (Turismo art. 155 c. 3: "rapportato
@@ -188,6 +191,7 @@ class HourlyPay(BaseModel):
     rates: tuple[HourlyRate, ...] = ()
     percentages: tuple[HourlyPercentage, ...] = ()
     holiday_hours: Decimal | None = Field(default=None, gt=0)
+    holiday_hours_by_level: dict[str, Decimal] = Field(default_factory=dict)
     holiday_provenance: RuleProvenance | None = None
     minimum_service_hours: Decimal | None = Field(default=None, gt=0)
     minimum_service_provenance: RuleProvenance | None = None
@@ -200,6 +204,11 @@ class HourlyPay(BaseModel):
     def _check_codes(self) -> Self:
         if (self.holiday_hours is None) != (self.holiday_provenance is None):
             msg = "holiday hours require their own provenance"
+            raise ValueError(msg)
+        if self.holiday_hours_by_level and (
+            self.holiday_hours is None or min(self.holiday_hours_by_level.values()) <= 0
+        ):
+            msg = "holiday hours by level need positive hours and holiday_hours"
             raise ValueError(msg)
         if (self.minimum_service_hours is None) != (
             self.minimum_service_provenance is None
@@ -218,3 +227,13 @@ class HourlyPay(BaseModel):
             msg = f"hourly_pay percentages repeat a code: {codes}"
             raise ValueError(msg)
         return self
+
+    def holiday_hours_of(self, level_code: str | None) -> Decimal | None:
+        """Return the hours of a holiday for ``level_code``.
+
+        Returns:
+            The level's own hours, else ``holiday_hours``.
+        """
+        if level_code is not None and level_code in self.holiday_hours_by_level:
+            return self.holiday_hours_by_level[level_code]
+        return self.holiday_hours
