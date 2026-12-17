@@ -79,6 +79,7 @@ def _employer(result: PeriodResult) -> Decimal:
     return _total(result, "sickness_item")
 
 
+@pytest.mark.census("pubblici-esercizi-fipe-angem")
 @pytest.mark.parametrize("subsector", ["stabilimenti_balneari", "alberghi_diurni"])
 def test_the_share_needs_the_recognition(subsector: str) -> None:
     """Recognized: carenza and 28%; not recognized: the carenza alone."""
@@ -100,6 +101,7 @@ def test_the_generalita_does_not_ask_for_the_recognition() -> None:
     assert _employer(_run(None, None)) == _employer(_run(False, None))
 
 
+@pytest.mark.census("pubblici-esercizi-fipe-angem")
 def test_the_share_makes_up_no_inps_shortfall() -> None:
     """Art. 250 c. 3: a lower INPS indemnity leaves the 28% of the pay whole."""
     full = _run(True, "stabilimenti_balneari")

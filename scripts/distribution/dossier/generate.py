@@ -12,7 +12,7 @@ person reads, both attached to the GitHub release so they outlive the CI:
 - mutation: the score of the full campaign on the same commit, refused
   when it measured another commit or another perimeter;
 - evidence: the ``(ccnl, output, independence)`` coverage of each
-  ``production`` CCNL, the baselines and exceptions still open, the
+  ``reviewed`` or ``production`` CCNL, the baselines and exceptions still open, the
   deadlines of the next 60 days and the staleness of the bundle;
 - known differences: every divergence closed as an accepted variance, with
   its owner and review date;
@@ -126,7 +126,10 @@ def mutation(record: Json, commit: str) -> Json:
 
 
 def evidence() -> Json:
-    """Return the per-output coverage of each production CCNL and what is open.
+    """Return the per-output coverage of each candidate CCNL and what is open.
+
+    The candidates are the ``reviewed`` and ``production`` CCNLs: none is
+    production until it is complete, and a reviewed one is a candidate.
 
     Returns:
         Coverage, baselines, deadlines and staleness.
@@ -140,7 +143,7 @@ def evidence() -> Json:
             for output in AXES
         }
         for ccnl, row in rows.items()
-        if row.readiness == "production"
+        if row.readiness in {"reviewed", "production"}
     }
     readiness = {
         level: {ccnl: sorted(axes) for ccnl, axes in gaps.items()}
@@ -149,7 +152,7 @@ def evidence() -> Json:
     weak = json.loads((ROOT / "scripts/provenance/baseline.json").read_text("utf-8"))
     today = datetime.now(tz=UTC).date()
     return {
-        "production_coverage": coverage,
+        "candidate_coverage": coverage,
         "readiness_baseline": readiness,
         "weak_rules_baseline": sum(len(v) for v in weak["weak_rules"].values()),
         "open_limitations_baseline": sum(
@@ -265,7 +268,7 @@ def render(dossier: Json) -> str:
     signed = len(dossier["sign_off"]["human_signed_off"])
     coverage = [
         f"| `{ccnl}` | " + " | ".join(cov[a] or "-" for a in AXES) + " |"
-        for ccnl, cov in sorted(ev["production_coverage"].items())
+        for ccnl, cov in sorted(ev["candidate_coverage"].items())
     ]
     lines = [
         f"# Validation dossier {ident['version']}",
@@ -290,7 +293,7 @@ def render(dossier: Json) -> str:
             "equivalent mutants classified."
         ),
         "",
-        "## Coverage of the production CCNLs",
+        "## Coverage of the reviewed and production CCNLs",
         "",
         "| CCNL | " + " | ".join(AXES) + " |",
         "|---|" + "---|" * len(AXES),

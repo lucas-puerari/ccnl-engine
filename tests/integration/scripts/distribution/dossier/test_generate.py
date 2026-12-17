@@ -53,7 +53,7 @@ def test_the_dossier_gathers_every_section() -> None:
     assert dossier["identity"]["commit"] == _head()
     assert len(dossier["identity"]["uv_lock_sha256"]) == 64
     assert dossier["mutation"]["perimeter"] == list(source_paths())
-    coverage = dossier["evidence"]["production_coverage"]
+    coverage = dossier["evidence"]["candidate_coverage"]
     assert coverage["metalmeccanico-federmeccanica"]["base_salary"] == (
         "provider output"
     )
