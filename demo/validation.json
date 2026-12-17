@@ -164,11 +164,30 @@
       ]
     },
     "logistica-trasporto-confetra": {
-      "scenarios": [],
-      "covered": [
-        "base_salary"
+      "scenarios": [
+        {
+          "scenario": "ordinary_month",
+          "level": "3S",
+          "period": "2026-03",
+          "provider": "PagheOpen 02.80.34",
+          "matched": [
+            "gross",
+            "employee_contributions"
+          ],
+          "explained": [
+            "employer_contributions",
+            "tax",
+            "net",
+            "tfr",
+            "employer_cost"
+          ],
+          "not_compared": [
+            "base_salary"
+          ]
+        }
       ],
-      "uncovered": [
+      "covered": [
+        "base_salary",
         "gross",
         "employee_contributions",
         "employer_contributions",
@@ -176,7 +195,8 @@
         "net",
         "tfr",
         "employer_cost"
-      ]
+      ],
+      "uncovered": []
     },
     "metalmeccanico-federmeccanica": {
       "scenarios": [

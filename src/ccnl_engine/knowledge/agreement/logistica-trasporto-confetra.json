@@ -661,7 +661,7 @@
             "section": "Art. 52 cc. 2-3 - Ebilog",
             "quote": "specifica contribuzione mensile (riferita a 12 mensilità) di 2 euro a carico delle imprese per ciascun lavoratore in forza, non in prova, e di 0,50 euro a carico dei lavoratori [...] incrementata, a partire dal 1° gennaio 2022, di 1,5 euro a solo carico aziendale. [...] non versano il relativo contributo all’Ente Bilaterale (2 euro, incrementati a 3,5 euro [...]) [...] (EAR, “elemento aggiuntivo della retribuzione”) pari ad Euro 8 mensili per dodici mensilità."
           },
-          "transformation": "EUR 3.50 a month from the employer and 0.50 from the worker, on 12 months, for each worker in force; an employer outside the signatory associations that does not pay owes the worker an EAR of EUR 8 a month on 12 months. Whether the EAR enters the TFR the text does not say: it is kept out.",
+          "transformation": "EUR 3.50 a month from the employer and 0.50 from the worker, on 12 months, for each worker in force; an employer outside the signatory associations that does not pay owes the worker an EAR of EUR 8 a month on 12 months. The EAR is kept out of the TFR: Art. 37 c. 2 (p. 54) lists 'tassativamente' the elements of the TFR base, and the EAR is not among them.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -3118,7 +3118,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "4c829a8040ac2ec0480f36a4c343474c50dd2da5eee0f15d6d1951e65145077c",
+    "source_hash": "eb80b5b961b595a231f83ec0525f6996bdc7f4547ee74b15fff17155a7a2710a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

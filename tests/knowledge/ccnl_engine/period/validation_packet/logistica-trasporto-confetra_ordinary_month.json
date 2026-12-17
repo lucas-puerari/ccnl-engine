@@ -1,16 +1,16 @@
 {
-  "_description": "logistica-trasporto-confetra impiegato level 3S, 2026: Ordinary month, full time. Input packet for a payroll provider.",
+  "_description": "logistica-trasporto-confetra impiegato level 3S, 2026: Ordinary month, full time, compared with an independent payroll program on synthetic data.",
   "artifact": {
-    "id": "engine-provisional/logistica-trasporto-confetra/ordinary_month",
-    "kind": "engine_provisional",
-    "sha256": null
+    "id": "pagheopen-02.80.34/logistica-trasporto-confetra/3S-2026-03",
+    "kind": "provider_output",
+    "sha256": "9512fccf8c1510bcce91094da00200f3002177a3cbefd67ff2c5611d3a876656"
   },
   "provenance": {
-    "source": "Input packet written for an independent payroll provider; the values are computed by ccnl-engine while no provider output exists.",
-    "obtained_on": "2026-12-13",
-    "independence": "None yet: the values are an output of this engine, so the packet covers no output until a provider computes the same inputs.",
+    "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, contract detail 88 (Autotrasporto merci e logistica), level 3S, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
+    "obtained_on": "2026-12-17",
+    "independence": "Independent software with its own CCNL, INPS and tax tables, not derived from ccnl-engine; INPS on its own industry row (employee 9.49%, employer 29.06%), chosen by content. Entered by hand as facts of the case: the EDR of the renewal of 18 May 2021, 10.00 (missing from the provider table), and the EAR of art. 52 c. 3, 8.00, owed by an employer that does not pay Ebilog. The provider does not know Sanilog.",
     "anonymisation": "Synthetic worker and employer: no personal data.",
-    "retention": "Kept in the repository under its licence."
+    "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
   },
   "inputs": {
     "scenario": "ordinary_month",
@@ -51,7 +51,8 @@
       "perimeter": "Paga base (minimo tabellare) of the month, before any other element",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "pending",
+      "explanation": "The provider payslip has one daily line for the whole monthly pay (91.74409 x 22), no base salary of its own."
     },
     {
       "output": "gross",
@@ -59,7 +60,8 @@
       "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "match",
+      "explanation": "Single daily line 91.74409 x 22 = 2018.37: minimum 1970.37 and EPA 30.00 (our total minimum 2000.37), EDR 2021 10.00 and EAR 8.00 entered by hand."
     },
     {
       "output": "employee_contributions",
@@ -67,7 +69,8 @@
       "perimeter": "INPS contributions withheld from the worker in the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "match",
+      "explanation": "Provider 191.5082 on its own industry row (9.49%)."
     },
     {
       "output": "employer_contributions",
@@ -75,7 +78,8 @@
       "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "explained_difference",
+      "explanation": "Provider 586.43 on its own industry row (29.06%), equal to the engine's INPS on the pay. The engine adds 1.25, the 10% INPS solidarity contribution (art. 9-bis D.L. 103/1991) on the 12.50 Sanilog employer contribution of art. 51 (150 euro a year): the provider does not know Sanilog."
     },
     {
       "output": "tax",
@@ -83,7 +87,8 @@
       "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "explained_difference",
+      "explanation": "PagheOpen 148.67 against 148.60, both on the taxable 1826.86 (gross tax 420.18, ulteriore detrazione 1,000 x 31/365 = 84.93). Both measure the art. 13 TUIR work deduction on a presumed annual income, 31/365 of it in March. PagheOpen presumes 14 x 1826.86 = 25,576.07: deduction 2,196.82, 186.58 in March. The engine presumes 25,566.59 from its own year, the tredicesima (2010.37) and the quattordicesima (2000.37) without the EAR, paid 'per dodici mensilità' (art. 52 c. 3): deduction 2,197.65, 186.65 in March. 0.07."
     },
     {
       "output": "net",
@@ -91,7 +96,8 @@
       "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "explained_difference",
+      "explanation": "PagheOpen 1678.19 against 1678.26: the 0.07 of the tax output. Gross and INPS are equal."
     },
     {
       "output": "tfr",
@@ -99,7 +105,8 @@
       "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "explained_difference",
+      "explanation": "PagheOpen 139.419 on the whole 2018.37 against 138.83: the engine leaves the EAR of 8.00 out of the TFR base, 2010.37 / 13.5 - 0.5% x 2018.37 = 138.83. Art. 37 c. 2 of the testo unico (p. 54) lists 'tassativamente' the elements of the TFR base, and the EAR is not among them; the provider counts the item entered by hand."
     },
     {
       "output": "employer_cost",
@@ -107,18 +114,51 @@
       "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "explained_difference",
+      "explanation": "Provider total by components 2744.22 = gross 2018.37 + INPS 586.43 + TFR 139.42, no funds. Engine 2757.38 = 2018.37 + 587.68 + 138.83 + Sanilog 12.50: 13.16 = Sanilog 12.50 and its solidarity 1.25, which the provider does not know, less the 0.59 of the EAR in the provider's TFR (art. 37 c. 2)."
     }
   ],
   "review": {
     "reviewer": "claude-opus-5-5",
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "owner": "maintainer",
-    "review_by": "2027-06-16",
-    "rewritten_because": "first engine values of the logistica-trasporto-confetra packets, on its promotion to production"
+    "review_by": "2027-06-17"
   },
   "versions": {
     "engine": "0.6.0",
-    "bundle": "bundled"
+    "bundle": "bundled",
+    "provider": "PagheOpen 02.80.34"
+  },
+  "provider_status": "reconciled",
+  "provider": {
+    "totals": {
+      "gross": "2018.37",
+      "employee_contributions": "191.51"
+    },
+    "pending": [
+      "base_salary"
+    ],
+    "progressivi": {
+      "opening": "zero_balances_at_january",
+      "jan_feb": "January and February computed in PagheOpen with the same inputs",
+      "march": "compared run"
+    },
+    "excluded_items": [
+      "no Sanilog in the provider",
+      "no INAIL in the provider payslip"
+    ],
+    "perimeter": {
+      "gross": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "employee_contributions": "INPS contributions withheld from the worker in the run"
+    },
+    "tolerances": {
+      "gross": "0.01",
+      "employee_contributions": "0.01"
+    },
+    "date": "2026-12-17",
+    "reason": "Same synthetic inputs computed by an independent payroll program",
+    "closure_evidence": "Gross and employee INPS equal; employer INPS equal on the pay, the engine adding the Sanilog solidarity; TFR differs by the EAR the CCNL leaves out (art. 37 c. 2); tax and net by 0.07, the provider presuming fourteen whole months",
+    "artifact_sha256": "9512fccf8c1510bcce91094da00200f3002177a3cbefd67ff2c5611d3a876656",
+    "provider_version": "PagheOpen 02.80.34"
   }
 }
