@@ -75,7 +75,7 @@ def test_bundled_missing_notes_and_limitations() -> None:
     assert limited == {
         "assicurazioni-ania": [],
         "tessile-smi": ["termination_notice"],
-        "funivie-anef": ["termination_notice"],
+        "funivie-anef": [],
     }
 
 
