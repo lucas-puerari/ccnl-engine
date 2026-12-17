@@ -1507,9 +1507,9 @@
       "discriminant": "the pre 1982 clauses of the text",
       "rule": "ccnl/commercio-confcommercio:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Allegato 7 for pre 1982 and add its scenario"
+      "remediation": "Allegato 7 (PDF p. 296) reprints art. 97 of the CCNL of 17 December 1979, the indennità di anzianità by days per year of service. L. 297/1982 art. 5 froze it on 31 May 1982 and made it the first share of the TFR, revalued since: it is part of the TFR fund at 31 December the caller states (Employment.tfr_fund), and no run computes it again"
     },
     {
       "id": "territorial_supplement_all",
