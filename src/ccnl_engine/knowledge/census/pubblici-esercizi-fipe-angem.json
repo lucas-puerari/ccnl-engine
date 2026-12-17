@@ -838,9 +838,11 @@
       "discriminant": "ordinary",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.time_supplements.supplement_bands",
       "calculation": "src/ccnl_engine: holiday_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_supplements_text.py::test_the_supplements_of_the_text[holiday]"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes"
     },
     {
       "id": "injury_employer_full_wage",
@@ -1173,9 +1175,11 @@
       "discriminant": "ordinary",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.time_supplements.supplement_bands",
       "calculation": "src/ccnl_engine: night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_supplements_text.py::test_the_supplements_of_the_text[night]"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes"
     },
     {
       "id": "overtime_alberghi_diurni",
@@ -1218,9 +1222,12 @@
       "discriminant": "day_night",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_supplements_text.py::test_the_supplements_of_the_text[night-overtime]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_supplements_text.py::test_the_supplements_of_the_text[overtime]"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes"
     },
     {
       "id": "overtime_seasonal_compensatory_rest",
@@ -1503,9 +1510,11 @@
       "discriminant": "rest_elsewhere",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.time_supplements.supplement_bands",
       "calculation": "src/ccnl_engine: sunday_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_supplements_text.py::test_the_supplements_of_the_text[sunday]"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes"
     },
     {
       "id": "temporary_work_balneari_extra_20_percent",
