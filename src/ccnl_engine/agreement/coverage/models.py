@@ -1,15 +1,11 @@
 """Coverage of a CCNL: coverage notes, work rules and rule series in time.
 
-A run reads the base salary of its level on the competence date, then the
-other series of the level and of the CCNL on the same date.  Each of them
-must therefore cover the dates of the pay table it applies to: from the
-first base salary value of the level (of any level, for a CCNL-wide
-series).  A range the bundle has no value for is declared with a gap
-period (:class:`~ccnl_engine.agreement.validity.rules.SalaryGapKind`),
-never left out.
-
-The hourly divisor is not required: a run reads it only for a domestic
-CCNL, and the bundle invariants already forbid a gap in it.
+A run reads the base salary of its level, then the other series of the
+level and of the CCNL, on the competence date: each covers the dates of its
+pay table, from the first base salary value of the level (of any level, for
+a CCNL-wide series), a range with no value declared as a gap period
+(:class:`~ccnl_engine.agreement.validity.rules.SalaryGapKind`).  The hourly
+divisor is not required: only a domestic CCNL reads it, with no gap.
 """
 
 from __future__ import annotations
@@ -19,6 +15,7 @@ from typing import TYPE_CHECKING, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from ccnl_engine.absence.insured.injury_models import InjuryRules
 from ccnl_engine.absence.insured.models import InsuredAbsenceRules
 from ccnl_engine.absence.insured.parental.hourly.models import ParentalHourlyClause
 from ccnl_engine.absence.models import AbsenceRules
@@ -144,8 +141,10 @@ class CCNLWorkRules(BaseModel):
     CCNL treats apart (Tabacco art. 34: the impiegati; Commercio, operatori
     di vendita art. 12: levels OV1 and OV2; Alimentari art. 21: the
     apprentices), in place of ``sickness_rules``
-    (:mod:`ccnl_engine.sickness.variant`); ``leave_rules_by_category`` the
-    leave rules of a category (Pelli art. 94: the impiegati's fifth week).
+    (:mod:`ccnl_engine.sickness.variant`), ``injury_rules_by_level`` the
+    injury rules of a level in place of ``insured_absence.injury`` (the same
+    art. 12); ``leave_rules_by_category`` the leave rules of a category
+    (Pelli art. 94: the impiegati's fifth week).
     ``commission_levels`` names the levels paid partly by commission (their
     extra months hold the commission average), ``commission_guarantee`` their
     monthly minimum (Commercio art. 217); ``intermittent_availability`` the
@@ -166,6 +165,7 @@ class CCNLWorkRules(BaseModel):
         default_factory=dict
     )
     sickness_rules_by_level: Mapping[str, SicknessRules] = Field(default_factory=dict)
+    injury_rules_by_level: Mapping[str, InjuryRules] = Field(default_factory=dict)
     apprentice_sickness_rules: SicknessRules | None = None
     subsector_rules: dict[str, SubsectorRules] = Field(default_factory=dict)
     insured_absence: InsuredAbsenceRules | None = None

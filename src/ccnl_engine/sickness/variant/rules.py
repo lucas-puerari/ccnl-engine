@@ -67,7 +67,8 @@ def with_sickness_variant(
     """Return ``ccnl`` with the sickness and leave rules of the worker's kind.
 
     The leave rules of the worker's category in ``leave_rules_by_category``
-    replace ``leave_rules``.
+    replace ``leave_rules``, the injury rules of the worker's level in
+    ``injury_rules_by_level`` those of ``insured_absence``.
 
     An apprentice takes ``apprentice_sickness_rules``, else the rules of
     the worker's level in ``sickness_rules_by_level``, else those of the
@@ -79,6 +80,7 @@ def with_sickness_variant(
         ``ccnl`` unchanged, or a copy whose ``sickness_rules`` are the rules
         of the worker's kind.
     """
+    ccnl = _with_injury_of_level(ccnl, level_code)
     work = ccnl.work_rules
     if work is None:
         return ccnl
@@ -100,3 +102,21 @@ def with_sickness_variant(
     return ccnl.model_copy(
         update={"work_rules": work.model_copy(update={"sickness_rules": rules})}
     )
+
+
+def _with_injury_of_level(ccnl: CCNL, level_code: str | None) -> CCNL:
+    """Return ``ccnl`` with the injury rules of the level, when it has some.
+
+    Returns:
+        ``ccnl`` unchanged, or a copy whose ``insured_absence.injury`` is
+        the entry of ``injury_rules_by_level`` of the level.
+    """
+    work = ccnl.work_rules
+    if work is None or work.insured_absence is None or level_code is None:
+        return ccnl
+    injury = work.injury_rules_by_level.get(level_code)
+    if injury is None:
+        return ccnl
+    insured = work.insured_absence.model_copy(update={"injury": injury})
+    work = work.model_copy(update={"insured_absence": insured})
+    return ccnl.model_copy(update={"work_rules": work})
