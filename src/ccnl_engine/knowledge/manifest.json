@@ -2961,7 +2961,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "1bc8e8cdec54c957734f6138dad2588d4eb5bfec6a5b92936af40c5b3d8eaf70",
+      "source_hash": "7c4495aebd5428e2aa098e06a03d9d3aeee311b0059551f179445c81a946d290",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/commercio-confcommercio.json.gz",

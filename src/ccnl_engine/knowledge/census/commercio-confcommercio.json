@@ -225,9 +225,11 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:bilateral_funds",
       "calculation": "bilateral_funds",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 24 and confirm the reading for all"
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/fund/health/test_services_turismo_fipe.py::test_commercio_13th_pays_the_ebt_and_both_elements"
+      ],
+      "remediation": "Recheck the linked test against art. 24 when the text changes"
     },
     {
       "id": "board_lodging_all",
@@ -385,9 +387,11 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:disability_permits",
       "calculation": "disability_permits",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 180 and confirm the reading for all"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_commercio_inps_leave_text.py::test_the_permits_of_art_180"
+      ],
+      "remediation": "Recheck the linked test against art. 180 when the text changes"
     },
     {
       "id": "disability_permits_part_time",
@@ -852,13 +856,14 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:parental_leave",
       "calculation": "parental_leave",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_commercio_parental_text.py::test_the_parental_leave_reduces_neither_extra_month_nor_leave",
         "tests/mutation/ccnl_engine/absence/insured/parental/hourly/test_clause.py::test_a_silent_ccnl_applies_the_criterion",
         "tests/mutation/ccnl_engine/absence/insured/parental/hourly/test_clause.py::test_no_hourly_leave_on_a_day_of_nursing_rest",
         "tests/mutation/ccnl_engine/absence/insured/parental/hourly/test_clause.py::test_the_run_makes_the_days_with_the_ccnl_hours"
       ],
-      "remediation": "Confirm the reading of Art. 180 against the linked scenarios for all"
+      "remediation": "Recheck the linked test against art. 202 when the text changes"
     },
     {
       "id": "parental_leave_genitori",
@@ -901,9 +906,11 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:paternity_leave",
       "calculation": "paternity_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 201 and confirm the reading for all"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_commercio_inps_leave_text.py::test_the_ten_days_paid_by_inps"
+      ],
+      "remediation": "Recheck the linked test against art. 201 when the text changes"
     },
     {
       "id": "pension_fund_contribution_aderenti_fondo",
@@ -1177,9 +1184,11 @@
       "discriminant": "Employment.category quadro",
       "rule": "ccnl/commercio-confcommercio:special_supplement",
       "calculation": "special_supplement",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 132 and confirm the reading for quadri"
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_commercio_minimi.py::test_the_other_elements_of_quadro_and_level_seven"
+      ],
+      "remediation": "Recheck the linked test against art. 132 when the text changes"
     },
     {
       "id": "standby_sosta_parcheggi",
