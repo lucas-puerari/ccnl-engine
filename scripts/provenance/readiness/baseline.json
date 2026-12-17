@@ -9,11 +9,7 @@
     "cooperative-sociali": [
       "employee_contributions",
       "employer_contributions",
-      "employer_cost",
-      "gross",
-      "net",
-      "tax",
-      "tfr"
+      "employer_cost"
     ],
     "edilizia-ance": [
       "employee_contributions",

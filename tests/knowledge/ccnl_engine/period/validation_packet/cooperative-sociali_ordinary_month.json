@@ -1,16 +1,16 @@
 {
-  "_description": "cooperative-sociali impiegato level C1, 2026: Ordinary month, full time. Input packet for a payroll provider.",
+  "_description": "cooperative-sociali impiegato level C1, 2026: Ordinary month, full time, compared with an independent payroll program on synthetic data.",
   "artifact": {
-    "id": "engine-provisional/cooperative-sociali/ordinary_month",
-    "kind": "engine_provisional",
-    "sha256": null
+    "id": "pagheopen-02.80.34/cooperative-sociali/C1-2026-03",
+    "kind": "provider_output",
+    "sha256": "2f513fac20bba1b6faa4742ff1dbb154e6f1ef3b7a4c14aee08c18cbcf65aac2"
   },
   "provenance": {
-    "source": "Input packet written for an independent payroll provider; the values are computed by ccnl-engine while no provider output exists.",
-    "obtained_on": "2026-12-13",
-    "independence": "None yet: the values are an output of this engine, so the packet covers no output until a provider computes the same inputs.",
+    "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, contract detail 1058 (CCNL cooperative del settore socio sanitario assistenziale educativo), level C1, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
+    "obtained_on": "2026-12-17",
+    "independence": "Independent software with its own CCNL and tax tables, not derived from ccnl-engine. PagheOpen has no INPS row for this case, so the run used the rate row entered from the INPS circular, the source the engine reads, for the Commercio packet (employee 9.7567%): the INPS totals are not counted. Gross, TFR, IRPEF and net are its own.",
     "anonymisation": "Synthetic worker and employer: no personal data.",
-    "retention": "Kept in the repository under its licence."
+    "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
   },
   "inputs": {
     "scenario": "ordinary_month",
@@ -51,7 +51,8 @@
       "perimeter": "Paga base (minimo tabellare) of the month, before any other element",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "pending",
+      "explanation": "The provider payslip has one daily line for the whole monthly pay (59.43115 x 26), no base salary of its own."
     },
     {
       "output": "gross",
@@ -59,7 +60,8 @@
       "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "match",
+      "explanation": "Single daily line 59.43115 x 26 = 1545.21, the minimum of level C1 from October 2025."
     },
     {
       "output": "employee_contributions",
@@ -67,7 +69,8 @@
       "perimeter": "INPS contributions withheld from the worker in the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "pending",
+      "explanation": "Provider 150.74 computed on a rate row taken from the INPS circular the engine reads, not on a provider row: not independent."
     },
     {
       "output": "employer_contributions",
@@ -75,7 +78,8 @@
       "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "pending",
+      "explanation": "Provider 465.25 computed on a rate row taken from the INPS circular the engine reads, and without INAIL: not independent."
     },
     {
       "output": "tax",
@@ -83,7 +87,8 @@
       "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "explained_difference",
+      "explanation": "PagheOpen 92.60 against 87.19, both on the taxable 1394.47 (gross tax 320.73). Both measure the art. 13 TUIR work deduction on a presumed annual income, 31/365 of it in March. PagheOpen presumes 14 monthly pays, 1394.47 x 14 = 19,522.57: deduction 2,686.04, 228.13 in March. The engine presumes 13.5, the half quattordicesima of art. 79bis of the CCNL ('per un importo pari alla metà di una retribuzione mensile', from 1 January 2025), 1394.47 x 13.5 = 18,825.13: deduction 2,749.78, 233.54 in March. The 5.41 is the provider's whole quattordicesima."
     },
     {
       "output": "net",
@@ -91,7 +96,8 @@
       "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "explained_difference",
+      "explanation": "PagheOpen 1379.96 against 1374.21: 5.75 = 11.16 - 5.41. IRPEF 5.41 lower in the engine (tax output). The somma esente of art. 1 c. 4 L. 207/2024 is 4.8% in both (presumed income between 15,000 and 20,000): the engine pays it on the employment income of the period, 1394.47 x 4.8% = 66.93; PagheOpen on 14/12 of it, 78.09. Gross and INPS are equal."
     },
     {
       "output": "tfr",
@@ -99,7 +105,8 @@
       "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "match",
+      "explanation": "1545.21 / 13.5 - 0.5% x 1545.21 = 106.735 before rounding (art. 2120 c.c., INPS adjustment of art. 3 L. 297/1982); within tolerance."
     },
     {
       "output": "employer_cost",
@@ -107,18 +114,54 @@
       "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending"
+      "result": "pending",
+      "explanation": "No provider total: PagheOpen does not compute INAIL in the payslip and the INPS rate row is not independent."
     }
   ],
   "review": {
     "reviewer": "claude-opus-5-5",
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "owner": "maintainer",
-    "review_by": "2027-06-16",
-    "rewritten_because": "first engine values of the cooperative-sociali packets, on its promotion to production"
+    "review_by": "2027-06-17"
   },
   "versions": {
     "engine": "0.6.0",
-    "bundle": "bundled"
+    "bundle": "bundled",
+    "provider": "PagheOpen 02.80.34"
+  },
+  "provider_status": "reconciled",
+  "provider": {
+    "totals": {
+      "gross": "1545.21",
+      "tfr": "106.73"
+    },
+    "pending": [
+      "base_salary",
+      "employee_contributions",
+      "employer_contributions",
+      "employer_cost"
+    ],
+    "progressivi": {
+      "opening": "zero_balances_at_january",
+      "jan_feb": "January and February computed in PagheOpen with the same inputs",
+      "march": "compared run"
+    },
+    "excluded_items": [
+      "INPS totals computed on a rate row taken from the engine's source",
+      "no employer cost total in the provider"
+    ],
+    "perimeter": {
+      "gross": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "tfr": "TFR accrued in the run, kept by the employer or paid to a fund"
+    },
+    "tolerances": {
+      "gross": "0.01",
+      "tfr": "0.01"
+    },
+    "date": "2026-12-17",
+    "reason": "Same synthetic inputs computed by an independent payroll program",
+    "closure_evidence": "Gross equal, TFR within 0.01; tax and net differ by the provider's whole quattordicesima in the presumed income (art. 79bis CCNL: half a monthly pay) and its somma esente on 14/12 of the period income",
+    "artifact_sha256": "2f513fac20bba1b6faa4742ff1dbb154e6f1ef3b7a4c14aee08c18cbcf65aac2",
+    "provider_version": "PagheOpen 02.80.34"
   }
 }
