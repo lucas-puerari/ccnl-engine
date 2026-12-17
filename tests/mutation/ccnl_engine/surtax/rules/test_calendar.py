@@ -102,6 +102,7 @@ def test_known_surtax_tables_are_withheld() -> None:
         employer=_FUNDS_STATED,
         regione="IT-45",
         comune_belfiore="F257",
+        work_province="IT-MO",
         opening_state=opening_with_2025_surtax("IT-45", "F257"),
         current_year=employment_only(),
     )
@@ -131,6 +132,7 @@ def test_unknown_surtax_tables_make_the_result_not_final() -> None:
         employer=_FUNDS_STATED,
         regione="IT-99",
         comune_belfiore="Z999",
+        work_province="IT-MI",
         opening_state=fresh_tax_year(),
         current_year=employment_only(),
     )

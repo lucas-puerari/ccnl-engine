@@ -55,7 +55,7 @@ def test_federmeccanica_models_its_health_fund_and_benefits() -> None:
 
 
 def test_commercio_models_its_funds() -> None:
-    """The four funds of commercio are rules, not an open limitation."""
+    """The five funds of commercio are rules, not an open limitation."""
     ccnl = load_ccnl("commercio-confcommercio")
     variants = {n.limitation.variant for n in ccnl.coverage.notes if n.limitation}
 
@@ -64,5 +64,6 @@ def test_commercio_models_its_funds() -> None:
         "fondo_est",
         "quas",
         "quadrifor",
+        "sanimpresa",
     }
     assert "health_and_bilateral_funds" not in variants

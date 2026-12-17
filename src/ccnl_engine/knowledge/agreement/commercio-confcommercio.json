@@ -731,6 +731,81 @@
         }
       },
       {
+        "code": "sanimpresa",
+        "description": "Sanimpresa, assistenza sanitaria integrativa del Lazio, Art. 108 and integrativo Lazio 9 dicembre 2024",
+        "levels": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "permanent_only": true,
+        "apprentices_permanent": true,
+        "provinces": [
+          "IT-FR",
+          "IT-LT",
+          "IT-RI",
+          "IT-RM",
+          "IT-VT"
+        ],
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "14.0"
+              }
+            ]
+          }
+        },
+        "solidarity_rate": "0.1",
+        "alternative": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "19.0"
+              }
+            ]
+          }
+        },
+        "alternative_extra_months": true,
+        "alternative_tfr": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "fondoest-circolare-1-2025",
+              "title": "Fondo Est, Circolare 1/25 del 10 aprile 2025, Modifica contribuzione ordinaria mensile (allegato: quote in regime di armonizzazione con Sanimpresa)",
+              "kind": "associazione",
+              "url": "https://www.fondoest.it/public/uploads/2025-04-10/Circolare%20n.%201-25.pdf",
+              "sha256": "cb3ecdc5d8254b24a2d8e853b7a015389fc69d2cbc4faa37a0de98faa6a94f45",
+              "published_on": "2025-04-10"
+            },
+            "page": "1-2",
+            "section": "Allegato, Quote contributive Fondo Est in regime di armonizzazione con Sanimpresa",
+            "quote": "Ccnl Terziario, Distribuzione e Servizi – codice Cnel H011 dal 01.04.2025 Fondo Est Sanimpresa Totale € 13 a carico dell'azienda e € 2 euro a carico del lavoratore (part time e full time) € 14 € € 29"
+          },
+          "transformation": "The Lazio integrativo of 9 December 2024 (art. 1: the firms with 'sede legale od operativa nel territorio della Regione Lazio'; art. 4: the payment to Sanimpresa 'per ogni lavoratore dipendente' raised by 3 euro a month from 1 January 2025) and the circular, which collects the Sanimpresa quota with Fondo Est: 14 euro a month of the employer from 1 January 2025 ('l'aumento della quota mensile Sanimpresa dagli attuali 11 euro a 14 euro a dipendente'), on top of the Fondo Est shares, full and part time alike. The workers are those of Fondo Est, with whom it is collected: levels 1 to 7, permanent and apprentices. The work province stands for the seat of the firm: a run in a province of Lazio. Art. 108 of the 2026 text (PDF p. 105): the employer that omits it pays 'un elemento distinto della retribuzione non assorbibile di importo pari ad un dodicesimo della quota annua dovuta dall'azienda a Sanimpresa incrementato di euro 5,00 da corrispondere per quattordici mensilità, che rientra nella retribuzione di fatto': 14 * 12 / 12 + 5 = 19.00 for 14 months, in the TFR base. 10% INPS solidarity contribution on the employer share, as for Fondo Est.",
+          "note": "Not modelled: a first enrolment fee of Sanimpresa, not found. Earlier shares (11 euro to 31 December 2024) lie before the declared window.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-17T23:30:00Z",
+            "effective_from": "2025-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-17T23:59:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-17-ai-commercio-confcommercio-sanimpresa"
+          }
+        }
+      },
+      {
         "code": "quas",
         "description": "Cassa Qu.A.S., assistenza sanitaria quadri, Art. 105",
         "levels": [
@@ -4396,7 +4471,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "bd591699aa252db7b63ef1c502cd7deb8eb4850f34b22847a270650ba5a8ded0",
+    "source_hash": "36ef3b5711b23fc8ec27384e3f935a0cc023971ca87c251b15a549c87ada5db4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7987,6 +8062,32 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.sickness_rules"
+        ]
+      },
+      {
+        "id": "2026-12-17-ai-commercio-confcommercio-sanimpresa",
+        "date": "2026-12-17",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The Sanimpresa quota of the work in Lazio (art. 108 of the 2026 text, Lazio integrativo of 9 December 2024, Fondo Est circular 1/25), from a proposal by gpt-6-sol.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.fondoest.it/public/uploads/2025-04-10/Circolare%20n.%201-25.pdf",
+            "sha256": "cb3ecdc5d8254b24a2d8e853b7a015389fc69d2cbc4faa37a0de98faa6a94f45"
+          },
+          {
+            "url": "https://cms.confcommercioroma.it/wp-content/uploads/2024/12/CIR-TERZIARIO-CON-ACCORDI-REGIONALI-1.pdf",
+            "sha256": "5dc906d49d6fe6fa2e7c990f47952ba5d01bf2dc216394c6236a7df3137aba44"
+          }
+        ],
+        "findings": [
+          "The circular's table lists Sanimpresa 14 euro beside the Fondo Est 13 + 2 for H011 from 1 April 2025, 14 from 1 January 2025; the integrativo's 288 euro a year is not the Sanimpresa quota alone and is not used.",
+          "Art. 108 (PDF p. 105) sets the elemento distinto of an employer that omits it."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds"
         ]
       },
       {
