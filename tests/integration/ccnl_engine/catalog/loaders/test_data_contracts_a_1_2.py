@@ -39,10 +39,14 @@ class TestLoadEdiliziaAnce:
         assert ccnl.meta.tax_sector == TaxSector.EDILIZIA
 
     def test_edilizia_has_four_operai_levels(self) -> None:
-        """The operai file holds levels 1-4, in order."""
+        """Levels 1-4 in order, the discontinuous rows D2 and D1 apart."""
         ccnl = load_ccnl("edilizia-ance")
         by_order = sorted(ccnl.levels, key=lambda lv: lv.order)
-        assert [lv.code for lv in by_order] == ["1", "2", "3", "4"]
+        assert [lv.code for lv in by_order if lv.ladder is None] == ["1", "2", "3", "4"]
+        assert [lv.code for lv in by_order if lv.ladder == "discontinui"] == [
+            "D2",
+            "D1",
+        ]
 
     def test_edilizia_level3_salary(self) -> None:
         """Level 3 paga base: EUR 1387.56 from 2025-02-01, 1452.56 from 2026-03-01."""
@@ -63,11 +67,17 @@ class TestLoadEdiliziaAnce:
         assert ccnl.parameters.hourly_divisor.periods[0].value == Decimal(173)
 
     def test_edilizia_contingenza_and_edr(self) -> None:
-        """Every operai level carries the contingenza, the EDR and the caposquadra."""
+        """Every operai level carries the contingenza, the EDR and the caposquadra.
+
+        The discontinuous rows D1 and D2 have no caposquadra.
+        """
         ccnl = load_ccnl("edilizia-ance")
         for level in ccnl.levels:
             codes = [a.code for a in level.fixed_allowances]
-            assert codes == ["CONTINGENZA", "EDR", "CAPOSQUADRA"], level.code
+            expected = ["CONTINGENZA", "EDR"]
+            if level.ladder is None:
+                expected.append("CAPOSQUADRA")
+            assert codes == expected, level.code
 
     def test_edilizia_operai_have_no_scatti(self) -> None:
         """Operai accrue no seniority increments."""

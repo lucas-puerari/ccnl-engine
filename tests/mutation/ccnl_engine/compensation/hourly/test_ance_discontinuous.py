@@ -6,7 +6,9 @@ divisor 208 of art. 11; the holiday pays 9.6 hours (art. 17), so 201.6
 hours: D1 5.81 x 201.6 = 1,171.30, the ex contingenza 512.87 / 208 x 201.6
 = 497.09, the EDR 10.33 / 208 x 201.6 = 10.01; D2 5.17 x 201.6 = 1,042.27,
 its EDR 8.26 / 208 x 201.6 = 8.01.  Prevedi takes 0.0570 an hour of the
-row b): 192 x 0.0570 = 10.94, 11 to the euro.
+row b): 192 x 0.0570 = 10.94, 11 to the euro.  The Milan table of March
+2026 prices the ITS of the "guardiano, fattorino" at 1.04 and the EVR at
+0.22 an hour, on the 192 hours worked: 199.68 and 42.24.
 """
 
 from __future__ import annotations
@@ -98,7 +100,9 @@ def test_the_row_b_pays_208ths_and_96_holiday_hours() -> None:
     assert items["allowance_CONTINGENZA_"] == Decimal("497.09")
     assert items["allowance_EDR_"] == Decimal("10.01")
     assert items["pension_fund_employer_"] == Decimal(11)
-    assert "territorial_value_missing" in issues
+    assert items["allowance_its_"] == Decimal("199.68")
+    assert items["allowance_evr_"] == Decimal("42.24")
+    assert "territorial_value_missing" not in issues
 
 
 def test_the_row_c_pays_its_own_minimum_and_edr() -> None:
@@ -111,11 +115,11 @@ def test_the_row_c_pays_its_own_minimum_and_edr() -> None:
 
 
 def test_a_short_illness_pays_the_riposi_on_208ths() -> None:
-    """Monday 13 to Wednesday 15 April: 24 hours at 5.81 + 2.465721.
+    """Monday 13 to Wednesday 15 April: 24 hours at 5.81 + 2.465721 + 1.04.
 
-    8.275721 x 24 = 198.62: 4.95% = 9.83 in cash, 18.5% = 36.74.
+    9.315721 x 24 = 223.58: 4.95% = 11.07 in cash, 18.5% = 41.36.
     """
     items, _ = _run("D1", 168, sick=True)
 
-    assert items["_evt0_riposi_annui_sickness0"] == Decimal("9.83")
-    assert items["_evt0_cassa_edile_sickness0"] == Decimal("36.74")
+    assert items["_evt0_riposi_annui_sickness0"] == Decimal("11.07")
+    assert items["_evt0_cassa_edile_sickness0"] == Decimal("41.36")

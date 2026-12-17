@@ -207,6 +207,10 @@
         "kind": "info",
         "capability": "overtime",
         "text": "PART TIME (Art. 78, PDF pp. 105-106): the supplementary hours of a horizontal part-time worker up to 40 a week take 20% on top of the hour (OT_SUPPLEMENTARE, OvertimeKind.SUPPLEMENTARY). For the operai the compensation 'avrà incidenza su tutti gli istituti retributivi legali e contrattuali, indiretti e differiti, compresi le contribuzioni e gli accantonamenti in Cassa Edile': each supplementary hour counts 1.20 hours in the bases of the 4.95% riposi and of the 18.5% Cassa Edile accrual and its compensation enters the TFR (parameters.hourly_pay.supplementary_factor), the text prevailing on the normal hours of Art. 18. For the impiegati (edilizia-ance-impiegati) the 20% is on the Art. 44 elements 1-5, 8 and 9 (coordinated text of 2025, p. 69: element 6 is abrogated, so the 2010 list '1,2,3,4,5,6,8 e 9' pays the same), all-inclusive and out of the TFR. Elastic clauses: 20% on the hours added (OT_ELASTICA_AUMENTO, elastica_aumento), flexible clauses 10% on the hours moved (OT_CLAUSOLA_FLESSIBILE, elastica_collocazione, premium only). Yearly limits (work_rules.time_supplements.annual_limits, testo coordinato 2025): overtime up to 250 hours a year, the 150 past the first 100 with the worker's consent (art. 19, p. 20), and elastic hours up to 30% of the normal annual part-time hours (art. 78, p. 70). The hours are paid as worked; given OvertimeEvent.annual_overtime_hours_before, or for elastic hours yearly_overtime_hours_before and agreed_annual_hours, a run past a limit carries a final non-blocking notice (overtime_worker_consent_needed, overtime_annual_limit_passed, elastic_annual_limit_passed)."
+      },
+      {
+        "kind": "info",
+        "text": "OPERAI DISCONTINUI (art. 6, 11, 17; 2010 text pp. 28, 31, 37): the rows b) and c) of table A are the levels D1 and D2, on a ladder of their own, with the hourly divisor 208, the ex contingenza at 1/208 and 9.6 hours a holiday; the night guard keeps the 8% of art. 19 n. 7 (role guardiano). A discontinuous worker paid on the row a) of a level (art. 11: contingenza at 1/173) is that level. The APE of the rows b) and c), 90% and 80% of the hourly amount of the operaio comune (2010 text p. 156), is paid by the Cassa Edile, not by the employer. The provincial ITS and EVR of D1 and D2 are missing where the bundle does not yet read the rows of the Cassa Edile table (Milan has them)."
       }
     ]
   },
@@ -2623,18 +2627,17 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "ance-minimi-ccnl-2025-02-21",
-                "title": "ANCE, CCNL 21 febbraio 2025 - Nuovi minimi di paga base e di stipendio (01/02/2025, 01/03/2026, 01/03/2027)",
+                "document_id": "cape-brescia-retribuzioni-2026-03",
+                "title": "CAPE Cassa Edile Brescia: retribuzioni operai e impiegati in vigore dal 1 marzo 2026",
                 "kind": "tabella_retributiva",
-                "url": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
-                "published_on": "2025-02-21",
-                "sha256": "d01c1635bf8f5185043f6c5509f0c829fb58bdb1d9ef2943f554d825f60d1710"
+                "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2026/07/2026-03.pdf",
+                "sha256": "f38a6155158a79bdd3bfc6f0acd4d8abbd2cde6f4f257627f50956e3b9e73722"
               },
               "page": "1",
-              "section": "Nuovi minimi di paga base oraria - operai",
-              "quote": "c) Custodi, portinai, guardiani con alloggio 4,94 5,17 5,40"
+              "section": "Op. discontinui - CCNL 18/06/2008",
+              "quote": "D2 Con alloggio (80%) 5,17 2,47 0,95 0,04 8,63 80% operaio comune"
             },
-            "transformation": "The national text sets no EDR for the row c; the Cassa Edile tables of Brescia (D2 0,04) and Bari (D2 0,03, D1 0,04) price it at 80% of 10,33/208, rounded and truncated: 8,26 a month.",
+            "transformation": "The national text sets no EDR for the row c). The Cassa Edile table of Brescia prints 0,04 EUR an hour for D2, 80% of the 0,05 of D1 (10,33/208 = 0,0497); 80% of 10,33 a month is 8,26.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -3106,7 +3109,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "6b2b9350a05a13e1608f0efe1367ddc8f92151a9fe9707b487e9d908378540cd",
+    "source_hash": "7c87a2420b02b4427df6c1d32f651776fea792af0af6ea53d0ae577d10e29584",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
