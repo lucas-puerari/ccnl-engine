@@ -27,6 +27,7 @@ from ccnl_engine.provenance.ruleset.models import RulesetReadiness
 from ccnl_engine.run.types import PeriodId
 from tests.integration.ccnl_engine.catalog.builders import (
     AnonymousCcnlRepository,
+    PromotedRepository,
 )
 
 if TYPE_CHECKING:
@@ -63,7 +64,7 @@ def test_each_ruleset_is_tagged_by_the_loader_that_read_it() -> None:
 
     assert kinds["ccnl/metalmeccanico-federmeccanica"] == (
         RulesetKind.CCNL,
-        RulesetReadiness.PRODUCTION,
+        RulesetReadiness.REVIEWED,
     )
     assert kinds["tax/2026/industria"] == (RulesetKind.TAX, None)
     assert kinds["inps/2026/industria"] == (RulesetKind.INPS, None)
@@ -114,11 +115,11 @@ def test_a_year_without_somma_esente_reports_no_somma_ruleset() -> None:
     assert "tax/2026/somma-esente" not in without
 
 
-class _ReviewDueRepository(BundledKnowledgeRepository):
-    """Bundled rules whose CCNL records another review date."""
+class _ReviewDueRepository(PromotedRepository):
+    """Bundled rules whose CCNL, read as production, records another review date."""
 
     def __init__(self, review_due: date) -> None:
-        super().__init__()
+        super().__init__(_METALMECCANICO)
         self._review_due = review_due
 
     def load_ccnl(self, ccnl_id: str) -> CCNL:
@@ -165,12 +166,17 @@ def test_a_review_due_on_or_after_the_payment_keeps_the_tier(review_due: date) -
 
 
 def test_no_bundled_production_ccnl_is_past_its_review_date_in_2026() -> None:
-    """Every production CCNL records a review date later than 2026."""
+    """Every candidate for production records a review date later than 2026.
+
+    A ``reviewed`` CCNL is monitored from the start, so the check covers it
+    with the ``production`` ones (none today: none is complete yet).
+    """
     repo = BundledKnowledgeRepository()
+    tiers = {RulesetReadiness.REVIEWED, RulesetReadiness.PRODUCTION}
     production = [
         inspect_ruleset(repo, summary.ccnl_id)
         for summary in list_contracts(repo)
-        if summary.readiness is RulesetReadiness.PRODUCTION
+        if summary.readiness in tiers
     ]
 
     assert production

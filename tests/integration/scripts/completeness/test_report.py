@@ -611,3 +611,29 @@ def test_a_limitation_before_the_window_is_not_open_work() -> None:
     )
     assert not report.before_window(later)
     assert report.still_open(later, _TODAY)
+
+
+@pytest.mark.parametrize(
+    ("readiness", "change", "errors"),
+    [
+        ("production", {"weak_rules": 1}, ["x: production while not complete"]),
+        ("production", {}, []),
+        ("production", {"residuals": ("x/a",)}, []),
+        ("reviewed", {"weak_rules": 1}, []),
+    ],
+    ids=["production-open", "production-complete", "residuals-only", "reviewed"],
+)
+def test_a_production_ccnl_must_be_complete(
+    readiness: str, change: dict[str, object], errors: list[str]
+) -> None:
+    """Only a complete CCNL, declared residuals aside, may be production."""
+    row = replace(_COMPLETE, readiness=readiness, **change)  # type: ignore[arg-type]
+    found = report.Report(
+        rows=(row,),
+        weak_rules=0,
+        open_limitations=0,
+        monetary_limitations=0,
+        window=report.Window.of((2026,)),
+    ).unready_production
+
+    assert [e.split(" (")[0] for e in found] == errors

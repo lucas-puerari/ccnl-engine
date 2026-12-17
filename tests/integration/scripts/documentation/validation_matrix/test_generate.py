@@ -30,12 +30,16 @@ def test_the_page_is_up_to_date() -> None:
 
 
 def test_every_production_ccnl_is_listed_with_evidence() -> None:
-    """A production CCNL always has a reference case, so it has evidence."""
+    """A production CCNL always has a reference case, so it has evidence.
+
+    None is production until it is complete; Metalmeccanico, the anchor of
+    the promotion, keeps its evidence as a reviewed CCNL.
+    """
     rows = matrix()
     production = [c for c, r in rows.items() if r.readiness == "production"]
 
-    assert production
     assert all(rows[c].has_evidence for c in production)
+    assert rows["metalmeccanico-federmeccanica"].has_evidence
 
 
 def test_the_independence_of_each_kind_of_evidence_is_kept_apart() -> None:
