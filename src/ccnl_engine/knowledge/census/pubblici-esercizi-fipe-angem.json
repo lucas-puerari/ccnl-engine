@@ -90,9 +90,14 @@
       "discriminant": "general_levels",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#levels[*].base_salary",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Reconcile text, bundle numeric values, eligibility and computation; collect variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_tables_text.py::test_the_totals_of_art_161[2024-06-01]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_tables_text.py::test_the_totals_of_art_161[2026-06-01]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_tables_text.py::test_the_totals_of_art_161[2027-06-01]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_tables_text.py::test_the_totals_of_art_161[2027-12-01]"
+      ],
+      "remediation": "Recheck the linked tests against the pay tables when the text changes"
     },
     {
       "id": "base_salary_hourly_divisor",
@@ -182,9 +187,11 @@
       "discriminant": "quadri_allowance",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#levels",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_tables_text.py::test_the_function_allowance_of_art_154"
+      ],
+      "remediation": "Recheck the linked tests against the pay tables when the text changes"
     },
     {
       "id": "base_salary_service_banquets",
@@ -287,9 +294,12 @@
       "discriminant": "small_firms",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#levels",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_tables_text.py::test_the_aziende_minori_of_art_162[2024-06-01]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_tables_text.py::test_the_aziende_minori_of_art_162[2025-06-01]"
+      ],
+      "remediation": "Recheck the linked tests against the pay tables when the text changes"
     },
     {
       "id": "base_salary_small_firms_renewal_table",
