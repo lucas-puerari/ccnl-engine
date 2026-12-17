@@ -490,7 +490,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/commercio-confcommercio",
       "ruleset_version": "2026.2",
-      "source_hash": "6f28f10f0aaccec732bad4bf7a569158b6de2b8915cb3e7654b70a3b59076f45",
+      "source_hash": "877435e4d92647a8e2ccec3b5c0c1725d21232fc183375fbf73b8a4a76c9f37f",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/commercio-confcommercio.json.gz"
@@ -1785,7 +1785,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pubblici-esercizi-fipe-angem",
       "ruleset_version": "2026.2",
-      "source_hash": "b050194b49efddb198e837fd094fe788b2ded2cc45199ce6129a9d3c8ffe20b7",
+      "source_hash": "c0082fcd3c2bc9bd043d1009070ae22ca186546a57250a9f85df067483946c62",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/pubblici-esercizi-fipe-angem.json.gz"
