@@ -33,9 +33,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | termination_notice |
+| **Limits of this contract** | — |
 
-1 documented simplification(s) and 1 missing feature(s): see [Known simplifications](#known-simplifications).
+1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-02-10 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-12-17 |
 | **Latest salary tranche** | 2028-09-01 |
 
 ## Review history
@@ -65,6 +65,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:rest_day], bands[3:sunday], bands[4:day_shift], bands[5:night_shift].<br>Left out: travel: kind expenses_only applied by hand. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Holidays falling on a Sunday: the clause located in the cited file by sha256 (or the law where the CCNL is silent). | corrected | Applied: work_rules.sunday_holidays. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Arts. 49 and 100 bis of the CCNL of 2021 (CNEL 138131) against the signed ipotesi of 10/02/2026 (CNEL 246200), read in full by sha256, and the unitary communiqué. | confirmed | The EMC stays in the minimi: no clause of the renewal absorbs it. The residual is resolved. |
+| 2026-12-17 | claude-opus-5-5 (ai) | Art. 31 and art. 95 of the 2021 text (IPSOA reproduction) by sha256; the ipotesi of 10 February 2026 (CNEL 246200) by OCR, for work_rules.notice. | corrected | Art. 31 bands encoded as derived: the full text is a third-party reproduction, the 2026 renewal an ipotesi that leaves arts. 31 and 95 unchanged. |
 
 ## Salary table
 
@@ -307,6 +308,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     INPS: reuses 2026-industria.json (Confindustria/CIGO). Assocarta is a Confindustria federation; CIGO applicable per D.Lgs. 148/2015.
     
     APPRENTICE SENIORITY (Art. 18 e), p. 13 of the CCNL 28 July 2021): the seniority for the aumenti periodici runs from the conversion of the apprenticeship; no increment during it (seniority_increments.apprentice_amount 0.00).
+    
+    TERMINATION NOTICE (art. 31, derived): groups A (with Q by art. 95), B, C, D-E by service up to or over 5 years, from the 1st or the 15th of the month, in the TFR base. Read from an IPSOA reproduction of the 2021 text; the 2026 ipotesi does not amend it. Derived until the signed text (maintainer decision of 2026-12-17).
     
 
 ## Raw data
