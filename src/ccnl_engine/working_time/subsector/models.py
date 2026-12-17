@@ -19,6 +19,7 @@ from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.sickness.integration.models import SicknessRules
 from ccnl_engine.termination.notice.models import NoticeRules
 from ccnl_engine.working_time.models import TimeSupplements
+from ccnl_engine.working_time.standby.models import StandbyRules
 from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
 
 __all__ = ["SubsectorRules"]
@@ -56,6 +57,9 @@ class SubsectorRules(BaseModel):
         additional_months: The monthly payments of the sub-sector, in place
             of the CCNL's (Chimica, Lubrificanti e GPL art. 52: a
             quattordicesima at the end of June).
+        standby_rules: The reperibilità of the sub-sector, in place of the
+            CCNL's (Commercio, sosta e parcheggi protocol art. 2: the only
+            standby of the CCNL).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -77,3 +81,4 @@ class SubsectorRules(BaseModel):
     )
     notice: NoticeRules | None = None
     additional_months: TimeSeries | None = None
+    standby_rules: StandbyRules | None = None

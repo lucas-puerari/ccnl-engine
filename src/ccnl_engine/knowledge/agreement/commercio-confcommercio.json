@@ -4380,7 +4380,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "7ea45cb6435ec94efc9dd752d72797c62243b65b1b1c279d103219c5feeac147",
+    "source_hash": "be83a470306f40df6160c0b7e28c073a3bfd96eff1f3ad549939a5a8e74a0dcc",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6490,6 +6490,117 @@
           }
         }
       }
+    },
+    "subsector_rules": {
+      "sosta_parcheggi": {
+        "standby_rules": {
+          "bands": [
+            {
+              "levels": [
+                "Q",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "OV1",
+                "OV2"
+              ],
+              "rates": {
+                "worked_day": {
+                  "periods": [
+                    {
+                      "valid_from": "2001-01-01",
+                      "valid_until": null,
+                      "value": "7.75"
+                    }
+                  ]
+                },
+                "rest_day": {
+                  "periods": [
+                    {
+                      "valid_from": "2001-01-01",
+                      "valid_until": null,
+                      "value": "10.33"
+                    }
+                  ]
+                },
+                "holiday": {
+                  "periods": [
+                    {
+                      "valid_from": "2001-01-01",
+                      "valid_until": null,
+                      "value": "10.33"
+                    }
+                  ]
+                },
+                "week": {
+                  "periods": [
+                    {
+                      "valid_from": "2001-01-01",
+                      "valid_until": null,
+                      "value": "46.50"
+                    }
+                  ]
+                },
+                "week_holiday": {
+                  "periods": [
+                    {
+                      "valid_from": "2001-01-01",
+                      "valid_until": null,
+                      "value": "49.08"
+                    }
+                  ]
+                },
+                "week_holiday_rest_day": {
+                  "periods": [
+                    {
+                      "valid_from": "2001-01-01",
+                      "valid_until": null,
+                      "value": "51.66"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "call_fee": {
+            "periods": [
+              {
+                "valid_from": "2001-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "in_tfr_base": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "confcommercio-ccnl-tds-2026",
+                "title": "CCNL Terziario Distribuzione e Servizi, edizione Confcommercio 2026 (Allegato apprendistato n. 1, accordo 31 ottobre 2024)",
+                "kind": "associazione",
+                "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+                "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+              },
+              "page": "520",
+              "section": "Protocollo aggiuntivo attività ausiliarie della sosta e parcheggi, Art. 2 - Reperibilità",
+              "quote": "euro 7.75 per ogni giornata feriale di reperibilità; euro 10.33 per ogni giornata festiva, o di riposo legale, di reperibilità. Il tempo di effettivo intervento sarà retribuito come lavoro straordinario"
+            },
+            "transformation": "For the employers of sub-sector sosta_parcheggi only (the only reperibilità of the CCNL), every level: 7.75 a weekday of standby, 10.33 a holiday or legal rest day, from 1 January 2001 (the protocol's start). The article pays by day only: a week is the sum of its days, 6 weekdays 46.50, 5 weekdays and a holiday 49.08, 4 weekdays, a holiday and a rest day 51.66. The interventions are overtime the caller states: no fee per call (call_fee 0); the article pays no hour of standby (no hourly_divisor). In the TFR base: art. 253 does not exclude it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-17T00:00:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-17-ai-commercio-confcommercio-parking-standby"
+            }
+          }
+        }
+      }
     }
   },
   "verification": {
@@ -7433,6 +7544,28 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.sickness_rules_by_level"
+        ]
+      },
+      {
+        "id": "2026-12-17-ai-commercio-confcommercio-parking-standby",
+        "date": "2026-12-17",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The reperibilità and the levels of the attività ausiliarie della sosta e parcheggi (Protocollo aggiuntivo 3, arts. 1 and 2 of the signed 2026 text, PDF pp. 519-520) and the TFR base of art. 253 (PDF pp. 245-246).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "Added: the CCNL had no reperibilità; protocol 3 art. 2 pays 7.75 a weekday and 10.33 a holiday or rest day to the parking employers' staff: subsector_rules.sosta_parcheggi.standby_rules.",
+          "Confirmed: art. 1 places the parking profiles on levels 1 to 6 of the general classification."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.subsector_rules"
         ]
       }
     ],
