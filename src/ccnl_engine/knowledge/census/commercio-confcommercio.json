@@ -1786,12 +1786,12 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:worker_category",
       "calculation": "worker_category",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/period/services/test_execution_traces.py::TestWorkerCategoryDecision::test_category_fixed_by_level",
-        "tests/integration/ccnl_engine/period/services/test_execution_traces.py::TestWorkerCategoryDecision::test_no_category_used_takes_no_decision"
+        "tests/knowledge/ccnl_engine/employment/change/test_configuration_level_and_category.py::test_a_promotion_on_16_march_pays_each_level_for_its_days",
+        "tests/knowledge/ccnl_engine/employment/change/test_configuration_level_and_category.py::test_the_months_around_the_promotion_pay_one_level_each"
       ],
-      "remediation": "Confirm the reading of Art. 115; Art. 119; Art. 120; Art. 121 against the linked scenarios for all"
+      "remediation": "Recheck the linked tests against arts. 119 and 121 when the text changes. Arts. 115 and 120 place a job at a level, which the employer states (Employment.level_code). Art. 119: higher duties pay the level of the activity, an EmploymentChange of level from the day they start; the assignment becomes definitive after 3 to 6 months, a fact of the employer. Art. 121: a promotion pays the new level; the pay above the new minimum stays as an individual element (assegno ad personam) the employer states on the runs after the promotion"
     },
     {
       "id": "worker_category_apprentice",
@@ -1819,9 +1819,9 @@
       "discriminant": "the distribuzione farmaco clauses of the text",
       "rule": "ccnl/commercio-confcommercio:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Art. 116 for distribuzione farmaco and add its scenario"
+      "remediation": "Art. 116 (PDF p. 124): a job profile (\"Allestitore di commissioni nei magazzini d'ingrosso medicinali\") placed at level V. The employer states the level of the worker (Employment.level_code); the profile sets no pay rule of its own"
     },
     {
       "id": "worker_category_fixed_term",
@@ -1849,9 +1849,9 @@
       "discriminant": "the ict clauses of the text",
       "rule": "ccnl/commercio-confcommercio:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Art. 118 for ict and add its scenario"
+      "remediation": "Art. 118 (PDF pp. 147-162): the e-CF profiles of the ICT companies, each with its level. The employer states the level (Employment.level_code); the matrix sets no pay rule of its own"
     },
     {
       "id": "worker_category_operatori_vendita",
@@ -1896,9 +1896,9 @@
       "discriminant": "the servizi professionali ict clauses of the text",
       "rule": "ccnl/commercio-confcommercio:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Art. 117 for servizi professionali ict and add its scenario"
+      "remediation": "Art. 117 (PDF pp. 123-147): job titles of the professional services and ICT, each with its level. The employer states the level (Employment.level_code); the tables set no pay rule of their own"
     },
     {
       "id": "worker_category_sosta_parcheggi",
