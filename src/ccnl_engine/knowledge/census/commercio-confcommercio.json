@@ -109,9 +109,11 @@
       "discriminant": "Employment.category quadro",
       "rule": "ccnl/commercio-confcommercio:assistance_contribution",
       "calculation": "assistance_contribution",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 107 and confirm the reading for quadri"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_enrolment_fee_text.py::test_the_quas_fee_of_art_107"
+      ],
+      "remediation": "Recheck the linked test against art. 107 when the text changes; a quadro promoted after the hiring owes the fee in the month of the promotion, which the caller posts"
     },
     {
       "id": "base_salary_all",

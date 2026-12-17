@@ -796,7 +796,23 @@
             "page": "18",
             "quote": "A decorrere dal 1° giugno 2011 il contributo obbligatorio annuo a favore della Cassa è pari a euro 350,00 a carico del datore di lavoro e di euro 56,00 a carico del lavoratore appartenente alla categoria dei Quadri. A decorrere dal 1° gennaio 2025 il contributo obbligatorio annuo a favore della Cassa è incrementato di euro 20,00 a carico del datore di lavoro a favore della categoria dei Quadri. A decorrere dal 1° gennaio 2026 il contributo obbligatorio annuo a favore della Cassa è incrementato di euro 20,00 a carico del datore di lavoro a favore della categoria dei Quadri. [...] L'azienda che ometta il versamento dei suddetti contributi obbligatori è tenuta ad erogare al lavoratore un elemento distinto della retribuzione non assorbibile di importo pari ad euro 37,00 lordi, da corrispondere per 14 mensilità e che rientra nella retribuzione di fatto, di cui all'art. 208."
           },
-          "note": "Annual amounts charged a twelfth a month; the payment schedule of the Cassa regulation was not read. The enrolment fee is not modelled."
+          "note": "Annual amounts charged a twelfth a month; the payment schedule of the Cassa regulation was not read. Art. 107 of the 2026 text (PDF p. 103): 'un contributo di euro 247,90 da corrispondere una sola volta all'atto dell'iscrizione' from 1989, 'A decorrere dal 1° gennaio 2009 il contributo obbligatorio da corrispondere una sola volta all'atto dell'iscrizione ed il contributo annuo a favore della Cassa sono incrementati ciascuno di euro 38,00': enrolment_fee 285.90, charged in the month of hiring. The 30 EUR una tantum of the Fondo EST (art. 106) is owed since 1 March 2011 only by an employer enrolling its workers for the first time, a fact of the employer the engine does not ask: not modelled."
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "1989-01-01",
+                "valid_until": "2009-01-01",
+                "value": "247.90"
+              },
+              {
+                "valid_from": "2009-01-01",
+                "valid_until": null,
+                "value": "285.90"
+              }
+            ]
+          }
         }
       },
       {
@@ -4380,7 +4396,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "e76c5d8a26d24ffedb408f77fb24df9a26cad4aa09a2bc16f3ac742d91ea5864",
+    "source_hash": "6f28f10f0aaccec732bad4bf7a569158b6de2b8915cb3e7654b70a3b59076f45",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
