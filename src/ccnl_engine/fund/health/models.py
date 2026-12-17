@@ -103,6 +103,8 @@ class ContractualFund(BaseModel):
             covered (FASDA: 50% of the 38-hour week).
         excludes_probation: Whether a month that starts within the periodo
             di prova (``EmploymentPeriod.probation_until``) is not covered.
+        provinces: Work provinces the fund covers alone, ISO 3166-2:IT codes
+            (Commercio, Sanimpresa: Lazio); ``None`` for every province.
         group: Funds that are alternative ways to meet the same obligation
             (e.g. the EBM contribution of a firm with or without an internal
             RLS) share a group: the employer names the one it pays; naming
@@ -112,8 +114,7 @@ class ContractualFund(BaseModel):
             table lists it apart from the paga base (Commercio Art. 23,
             "paga base e contingenza").
         rate_base: ``minimum`` reads the rate on the base salary and the
-            ``rate_allowances``; ``monthly_pay`` on the whole monthly pay
-            of the run, seniority and every cash allowance included
+            ``rate_allowances``; ``monthly_pay`` on the whole pay of the run
             (Agenti immobiliari: the EBNAIP QSC on the "retribuzione").
         employer: Employer share a month.
         reduced_employer: Employer share of a part-timer working at most
@@ -125,13 +126,11 @@ class ContractualFund(BaseModel):
             ``reduced_up_to_weekly_hours`` a week, when the fund sets one
             (Multiservizi art. 66: ONBSI 0.25 EUR each below 20 hours).
         extra_months: Whether the shares are due on the extra months too.
-        employee_deductible: Whether the worker share leaves the IRPEF base
-            (a health fund of TUIR art. 51 c. 2 lett. a).
-        inps_base_share: Share of the employer and worker shares that enters
-            the INPS base of the worker (a Cassa Edile fund, L. 153/1969
-            art. 12 c. 6: 15%), the worker share leaving the base in full
-            (:func:`~ccnl_engine.fund.health.rules.cassa_edile_inps_delta`);
-            zero for none.
+        employee_deductible: Whether the worker share leaves the IRPEF base.
+        inps_base_share: Share of the shares that enters the INPS base of
+            the worker (a Cassa Edile fund, L. 153/1969 art. 12 c. 6: 15%),
+            the worker share leaving the base in full
+            (:func:`~ccnl_engine.fund.health.rules.cassa_edile_inps_delta`).
         solidarity_rate: INPS solidarity contribution the employer owes on
             its share (10% for a health fund, L. 166/1991 art. 9-bis).
         default_paid: Whether the fund is paid when the employer states no
@@ -198,6 +197,7 @@ class ContractualFund(BaseModel):
     fixed_term_months_in_year: bool = False
     minimum_weekly_hours: Decimal | None = Field(default=None, gt=0)
     excludes_probation: bool = False
+    provinces: frozenset[str] | None = None
     group: str | None = None
     rate_allowances: frozenset[str] = frozenset()
     rate_base: Literal["minimum", "monthly_pay"] = "minimum"

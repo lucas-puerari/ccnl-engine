@@ -88,7 +88,8 @@ def event_cassa_share(ctx: RunContext) -> Decimal:
 def excluded(fund: ContractualFund, ctx: RunContext) -> bool:
     """Return whether the fund leaves the worker of the run out.
 
-    A permanent-only fund leaves out the other contracts; a fixed term
+    A permanent-only fund leaves out the other contracts, a fund of named
+    ``provinces`` the work elsewhere or unstated; a fixed term
     whose stated end comes before ``minimum_fixed_term_months``, a
     part-timer below ``minimum_weekly_hours`` and, for a fund that
     ``excludes_probation``, a month starting within the probation are left
@@ -101,6 +102,8 @@ def excluded(fund: ContractualFund, ctx: RunContext) -> bool:
     """
     request = ctx.request
     if fund.excludes_contract(request.contract_type):
+        return True
+    if fund.provinces is not None and request.work_province not in fund.provinces:
         return True
     hours, minimum = request.weekly_hours, fund.minimum_weekly_hours
     if minimum is not None and hours is not None and Decimal(hours.value) < minimum:
