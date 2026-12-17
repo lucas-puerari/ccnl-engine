@@ -32,9 +32,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Core payroll path** | ✅ |
-| **Limits of this contract** | termination_notice |
+| **Limits of this contract** | — |
 
-1 documented simplification(s) and 1 missing feature(s): see [Known simplifications](#known-simplifications).
+1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-05-16 |
-| **Last review** | 2026-11-28 |
+| **Last review** | 2026-12-17 |
 | **Latest salary tranche** | 2028-03-01 |
 
 ## Review history
@@ -66,6 +66,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 14 monthly pays. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[0:night], bands[1:holiday], bands[2:rest_day], none.shift_work.<br>Left out: bands[3:sunday]: more sunday bands the engine cannot tell apart; bands[4:sunday]: more sunday bands the engine cannot tell apart; travel: kind expenses_only applied by hand. |
 | 2026-11-28 | claude-opus-5-5 (ai) | Arts. 14, 18 and 26 of the CCNL of 6 June 2019 (CNEL 105982, text layer) by sha256; the renewal of 19 July 2022 (CNEL 153559, OCR) does not amend them. | corrected | Night and holiday bands computed; the holidays on the rest day and 4 November. |
+| 2026-12-17 | claude-opus-5-5 (ai) | Art. 34 of the coordinated text (p. 34) by sha256 and art. 10 of RDL 13 novembre 1924 n. 1825 on Normattiva, for work_rules.notice. | corrected | Art. 34 c. 1 bands encoded; the RDL art. 10 terms added for dismissed impiegati and quadri by the worker-favourable reading the maintainer chose on 2026-12-17; the c. 2 exemption left to the caller. |
 
 ## Salary table
 
@@ -294,6 +295,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     Apprenticeship destinations limited to levels 1-6. Level 1S excluded: Quadro status per L. 190/1985 is a person-status designation acquired through individual deed, not a contractually defined apprenticeship destination.
     
     APPRENTICE SENIORITY (Art. 11 c. 13, p. 20 of the CCNL Impianti a fune, testo unico coordinato, https://www.fitcisl.org/wp-content/uploads/2025/10/CCNL-Impianti-a-Fune-testo-unico-coordinato.pdf, sha256 24f5d87b3468ae8a25bb494f42cf3431764d1740e4cf4b5b3525c573cee62482): 'L’intero periodo di apprendistato professionalizzante è utile ai fini della maturazione dell’anzianità aziendale, anche con riferimento agli aumenti periodici di anzianità che saranno corrisposti nelle misure previste dal livello di appartenenza': seniority_increments.apprentice_level_amount.
+    
+    TERMINATION NOTICE (art. 34, derived): the CCNL bands of 60, 30 and 15 days, and for a dismissed impiegato or quadro the longer RDL 1825/1924 art. 10 terms by category and service, levels I super-I, II-III and IV-VII read as its three categories (maintainer decision of 2026-12-17, until the legal check). A dismissal needs Employment.category. The art. 34 c. 2 exemption of a resignation during a protected absence is the caller's: state NoticeIndemnityEvent.withheld_from_worker False.
     
 
 ## Raw data

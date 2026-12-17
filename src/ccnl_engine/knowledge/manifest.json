@@ -1037,7 +1037,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/funivie-anef",
       "ruleset_version": "2026.2",
-      "source_hash": "6925b23182d32bb744d8222f3bd162235f6de1406ab5c720bb37575cf3f64b7e",
+      "source_hash": "3bf7f6d1be4ce8d3876d928bed17916ec8c2369ad2bd8fe1af20dbee36578d8f",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/funivie-anef.json.gz"
