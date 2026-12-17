@@ -5,7 +5,7 @@ probation the employment states (``EmploymentPeriod.probation_until``) ends
 it without notice (art. 2096 c.c.).  A resignation without just cause owes
 the notice to the employer: worked in full it settles nothing, so only the
 unworked days of the notice of the CCNL band make the worker owe the
-indemnity (art. 2118 c.c.), which the engine does not withhold.
+indemnity (art. 2118 c.c.): :mod:`~ccnl_engine.termination.notice.debt`.
 """
 
 from __future__ import annotations

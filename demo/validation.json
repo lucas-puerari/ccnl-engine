@@ -47,17 +47,38 @@
       ]
     },
     "cooperative-sociali": {
-      "scenarios": [],
-      "covered": [
-        "base_salary"
+      "scenarios": [
+        {
+          "scenario": "ordinary_month",
+          "level": "C1",
+          "period": "2026-03",
+          "provider": "PagheOpen 02.80.34",
+          "matched": [
+            "gross",
+            "tfr"
+          ],
+          "explained": [
+            "tax",
+            "net"
+          ],
+          "not_compared": [
+            "base_salary",
+            "employee_contributions",
+            "employer_contributions",
+            "employer_cost"
+          ]
+        }
       ],
-      "uncovered": [
+      "covered": [
+        "base_salary",
         "gross",
-        "employee_contributions",
-        "employer_contributions",
         "tax",
         "net",
-        "tfr",
+        "tfr"
+      ],
+      "uncovered": [
+        "employee_contributions",
+        "employer_contributions",
         "employer_cost"
       ]
     },

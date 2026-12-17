@@ -9,8 +9,9 @@ on a resignation for just cause (art. 2119 c. 1).  A dismissal for just
 cause and a mutual agreement owe none: the run records a nil decision.  No
 notice is owed during a trial period (art. 2096 c.c.): an act received on
 or before ``EmploymentPeriod.probation_until`` records a nil decision.  A
-resignation without just cause makes the worker owe the indemnity, which
-the engine does not compute (an ``incomplete`` issue).
+resignation without just cause makes the worker owe the indemnity: the
+employer states whether it withholds it from the final pay
+(``NoticeIndemnityEvent.withheld_from_worker``).
 """
 
 from __future__ import annotations
@@ -20,7 +21,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.validators import require_date
+from ccnl_engine.validators import require_bool, require_date
 
 if TYPE_CHECKING:
     from datetime import date
@@ -44,17 +45,29 @@ class NoticeIndemnityEvent:
     Attributes:
         received_on: Day the act of dismissal or resignation was received,
             or the day of death; the notice runs from the day after.
+        withheld_from_worker: On a resignation without just cause and
+            without the notice worked, whether the employer withholds the
+            indemnity the worker owes (art. 2118 c.c.) from the final pay;
+            ``None`` when not stated.
 
     Raises:
-        InvalidInputError: When ``received_on`` is not a date.
+        InvalidInputError: When ``received_on`` is not a date or
+            ``withheld_from_worker`` is neither a bool nor ``None``.
     """
 
     received_on: date
+    withheld_from_worker: bool | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         require_date(
             self.received_on, "NoticeIndemnityEvent.received_on", feature=_NOTICE
         )
+        if self.withheld_from_worker is not None:
+            require_bool(
+                self.withheld_from_worker,
+                "NoticeIndemnityEvent.withheld_from_worker",
+                feature=_NOTICE,
+            )
 
     @property
     def event_date(self) -> date:

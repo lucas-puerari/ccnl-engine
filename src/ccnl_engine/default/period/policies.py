@@ -25,6 +25,14 @@ PERIOD_DEFAULTS: Mapping[str, FieldDefault] = {
         "indemnity and the NASpI contribution have a missing_fact ended_by "
         "blocker",
     ),
+    "NoticeIndemnityEvent.withheld_from_worker": requires_fact(
+        "termination_notice",
+        "event.withheld_from_worker",
+        _REPORTED,
+        "a resignation without just cause and without the notice worked: "
+        "the indemnity the worker owes has a missing_fact "
+        "withheld_from_worker blocker",
+    ),
     "EmploymentPeriod.just_cause": requires_fact(
         "termination_notice",
         "employment.employment_period.just_cause",
