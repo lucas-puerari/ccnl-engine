@@ -565,7 +565,7 @@
       "calculation": "leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 4; Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 5 for agenzie scommesse and add its scenario"
+      "remediation": "Model Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 4; Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 5 for agenzie scommesse and add its scenario (the clauses of the workers hired before 1 January 2000: needs the hire date against that cohort)"
     },
     {
       "id": "leave_all",
@@ -992,7 +992,7 @@
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 6 for agenzie scommesse and add its scenario"
+      "remediation": "Model Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 6 for agenzie scommesse and add its scenario (the clauses of the workers hired before 1 January 2000: needs the hire date against that cohort)"
     },
     {
       "id": "seniority_all",
@@ -1059,7 +1059,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 9 for agenzie scommesse and add its scenario"
+      "remediation": "Model Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 9 for agenzie scommesse and add its scenario (the clauses of the workers hired before 1 January 2000: needs the hire date against that cohort)"
     },
     {
       "id": "sickness_all",
@@ -1177,7 +1177,7 @@
       "calculation": "special_supplement",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 4; Protocollo aggiuntivo 2 – Agenzie di scommesse – Nota a verbale for agenzie scommesse and add its scenario"
+      "remediation": "Model Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 4; Protocollo aggiuntivo 2 – Agenzie di scommesse – Nota a verbale for agenzie scommesse and add its scenario (the clauses of the workers hired before 1 January 2000: needs the hire date against that cohort)"
     },
     {
       "id": "special_supplement_operatori_vendita",
@@ -1252,9 +1252,12 @@
       "discriminant": "the agenzie scommesse clauses of the text",
       "rule": "ccnl/commercio-confcommercio:sunday_holiday",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 8 for agenzie scommesse and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_betting_text.py::test_the_ordinary_sunday_work_of_art_8[None-0.30]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_betting_text.py::test_the_ordinary_sunday_work_of_art_8[agenzie_scommesse-0.20]"
+      ],
+      "remediation": "Recheck the linked test against protocol 2 art. 8 when the text changes"
     },
     {
       "id": "sunday_holiday_all",
@@ -1711,9 +1714,11 @@
       "discriminant": "the agenzie scommesse clauses of the text",
       "rule": "ccnl/commercio-confcommercio:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Protocollo aggiuntivo 2 – Agenzie di scommesse – Art. 1 for agenzie scommesse and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_betting_text.py::test_the_betting_profiles_are_on_the_levels_of_the_ccnl"
+      ],
+      "remediation": "Recheck the linked test against protocol 2 art. 1 when the text changes"
     },
     {
       "id": "worker_category_all",
