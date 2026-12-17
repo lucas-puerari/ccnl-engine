@@ -847,9 +847,13 @@
       "discriminant": "rest_day",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.sunday_holidays",
       "calculation": "src/ccnl_engine: holiday_pay",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_holiday_rest_text.py::test_a_day_of_pay_for_the_festivita_on_the_rest[april-sunday-rest]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_holiday_rest_text.py::test_a_day_of_pay_for_the_festivita_on_the_rest[easter-monday-rest]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_holiday_rest_text.py::test_a_day_of_pay_for_the_festivita_on_the_rest[november-sunday]"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes"
     },
     {
       "id": "holiday_work_alberghi_diurni",
@@ -1109,9 +1113,11 @@
       "discriminant": "compulsory",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.insured_absence.maternity",
       "calculation": "src/ccnl_engine: maternity",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Reconcile text, bundle numeric values, eligibility and computation; collect variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fipe_maternity_text.py::test_the_top_up_of_art_200"
+      ],
+      "remediation": "Recheck the linked test against art. 200 when the text changes"
     },
     {
       "id": "meal_benefit_annex_c_contribution",
@@ -1508,9 +1514,12 @@
       "discriminant": "alberghi_diurni",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.subsector_rules.alberghi_diurni",
       "calculation": "src/ccnl_engine: sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test. Candidate tests (unmarked): test_the_share_needs_the_recognition[alberghi_diurni]"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_fipe_sickness_text.py::test_the_sections_of_arts_250_and_266[alberghi_diurni]",
+        "tests/mutation/ccnl_engine/sickness/test_fipe_balneari_recognition.py::test_the_share_needs_the_recognition[alberghi_diurni]"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes"
     },
     {
       "id": "sickness_balneari",
@@ -1523,9 +1532,13 @@
       "discriminant": "balneari",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.subsector_rules.stabilimenti_balneari",
       "calculation": "src/ccnl_engine: sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test. Candidate tests (unmarked): test_the_share_needs_the_recognition[stabilimenti_balneari]"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_fipe_sickness_text.py::test_the_sections_of_arts_250_and_266[stabilimenti_balneari]",
+        "tests/mutation/ccnl_engine/sickness/test_fipe_balneari_recognition.py::test_the_share_makes_up_no_inps_shortfall",
+        "tests/mutation/ccnl_engine/sickness/test_fipe_balneari_recognition.py::test_the_share_needs_the_recognition[stabilimenti_balneari]"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes"
     },
     {
       "id": "sickness_general",
@@ -2104,9 +2117,11 @@
       "discriminant": "balneari_non_impiegati",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.subsector_rules.stabilimenti_balneari",
       "calculation": "src/ccnl_engine: working_time",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test. Candidate tests (unmarked): test_the_balneari_take_their_sickness_and_divisor"
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/subsector/test_rules_sector.py::test_the_balneari_take_their_sickness_and_divisor"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes"
     },
     {
       "id": "working_time_multiperiod",
@@ -2134,9 +2149,12 @@
       "discriminant": "weekly",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#parameters.hourly_divisor",
       "calculation": "src/ccnl_engine: working_time",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_text.py::test_the_divisors_of_arts_159_and_160",
+        "tests/mutation/ccnl_engine/working_time/subsector/test_rules_sector.py::test_the_balneari_take_their_sickness_and_divisor"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes"
     }
   ]
 }

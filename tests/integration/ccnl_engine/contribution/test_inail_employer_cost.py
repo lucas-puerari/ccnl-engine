@@ -6,6 +6,8 @@ The ordinary month of the Metalmeccanico Federmeccanica validation packet
 The base of the premium is the gross of the run, 2,158.26: at 9.5 per mille
 the premium is 20.50, the whole difference between the two employer costs.
 A missing rate blocks the employer cost only: the net pay stays payable.
+No bundled CCNL is production until it is complete, so the repository reads
+Federmeccanica as production: the readiness blocker would hide the INAIL one.
 """
 
 from __future__ import annotations
@@ -21,6 +23,7 @@ from ccnl_engine import CompetenceYearPlan, PayrollEngine
 from ccnl_engine.inputs import InailCoverage, InpsBaseYtd, OpeningBalances
 from ccnl_engine.interchange.result.serializers import result_to_json
 from ccnl_engine.results import BlockerCode, ResultTotal
+from tests.integration.ccnl_engine.catalog.builders import PromotedRepository
 from tests.knowledge.ccnl_engine.period.services.test_observed_replay import (
     _request,
 )
@@ -29,7 +32,9 @@ from tests.knowledge.ccnl_engine.period.validation_packet.runner import FOLDER
 if TYPE_CHECKING:
     from ccnl_engine import PeriodResult
 
-_ENGINE = PayrollEngine.bundled(mode="operational")
+_ENGINE = PayrollEngine(
+    repository=PromotedRepository("metalmeccanico-federmeccanica"), mode="operational"
+)
 _PACKET = FOLDER / "metalmeccanico-federmeccanica_ordinary_month.json"
 _WITHOUT_PREMIUM = Decimal("2948.76")
 _WITH_PREMIUM = Decimal("2969.26")
