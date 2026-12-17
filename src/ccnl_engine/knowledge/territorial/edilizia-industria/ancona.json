@@ -321,6 +321,24 @@
               "gap_kind": "missing"
             }
           ]
+        },
+        "D1": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "D2": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
         }
       },
       "provenance": {

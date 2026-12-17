@@ -120,7 +120,7 @@
       {
         "kind": "info",
         "capability": "holiday_work",
-        "text": "HOLIDAYS (Art. 17 point 3): eight hours of the Art. 24 point 3 elements for each holiday the caller states (PeriodFacts.paid_holiday_days), on a Sunday too, with the 4.95% and the 18.5% on them; horizontal part time scales the hours by the agreed weekly hours. The 4 November of the operai (Art. 17: 8 hours) is one more paid holiday the caller states in November. The 9.6 hours of the discontinuous workers (Art. 17: 'pari a 9,6 ore', a category the engine does not pay apart, hourly divisor 208), whose extra 1.6 hours the caller adds to the hours of the month, and the placement of the holidays in a vertical or mixed part-time week are stated by the caller through the paid holiday days (general criterion of 2026-12-06: rare cases through the closest existing input)."
+        "text": "HOLIDAYS (Art. 17 point 3): eight hours of the Art. 24 point 3 elements for each holiday the caller states (PeriodFacts.paid_holiday_days), on a Sunday too, with the 4.95% and the 18.5% on them; horizontal part time scales the hours by the agreed weekly hours. The 4 November of the operai (Art. 17: 8 hours) is one more paid holiday the caller states in November. The 9.6 hours of the discontinuous workers (Art. 17: 'pari a 9,6 ore') are paid to the levels D1 and D2 (holiday_hours_by_level, hourly divisor 208); the 9.6 hours of a discontinuous worker paid on the row a) of a level, whose extra 1.6 hours the caller adds to the hours of the month, and the placement of the holidays in a vertical or mixed part-time week are stated by the caller through the paid holiday days (general criterion of 2026-12-06: rare cases through the closest existing input)."
       },
       {
         "kind": "info",
@@ -207,6 +207,10 @@
         "kind": "info",
         "capability": "overtime",
         "text": "PART TIME (Art. 78, PDF pp. 105-106): the supplementary hours of a horizontal part-time worker up to 40 a week take 20% on top of the hour (OT_SUPPLEMENTARE, OvertimeKind.SUPPLEMENTARY). For the operai the compensation 'avrà incidenza su tutti gli istituti retributivi legali e contrattuali, indiretti e differiti, compresi le contribuzioni e gli accantonamenti in Cassa Edile': each supplementary hour counts 1.20 hours in the bases of the 4.95% riposi and of the 18.5% Cassa Edile accrual and its compensation enters the TFR (parameters.hourly_pay.supplementary_factor), the text prevailing on the normal hours of Art. 18. For the impiegati (edilizia-ance-impiegati) the 20% is on the Art. 44 elements 1-5, 8 and 9 (coordinated text of 2025, p. 69: element 6 is abrogated, so the 2010 list '1,2,3,4,5,6,8 e 9' pays the same), all-inclusive and out of the TFR. Elastic clauses: 20% on the hours added (OT_ELASTICA_AUMENTO, elastica_aumento), flexible clauses 10% on the hours moved (OT_CLAUSOLA_FLESSIBILE, elastica_collocazione, premium only). Yearly limits (work_rules.time_supplements.annual_limits, testo coordinato 2025): overtime up to 250 hours a year, the 150 past the first 100 with the worker's consent (art. 19, p. 20), and elastic hours up to 30% of the normal annual part-time hours (art. 78, p. 70). The hours are paid as worked; given OvertimeEvent.annual_overtime_hours_before, or for elastic hours yearly_overtime_hours_before and agreed_annual_hours, a run past a limit carries a final non-blocking notice (overtime_worker_consent_needed, overtime_annual_limit_passed, elastic_annual_limit_passed)."
+      },
+      {
+        "kind": "info",
+        "text": "OPERAI DISCONTINUI (art. 6, 11, 17; 2010 text pp. 28, 31, 37): the rows b) and c) of table A are the levels D1 and D2, on a ladder of their own, with the hourly divisor 208, the ex contingenza at 1/208 and 9.6 hours a holiday; the night guard keeps the 8% of art. 19 n. 7 (role guardiano). A discontinuous worker paid on the row a) of a level (art. 11: contingenza at 1/173) is that level. The APE of the rows b) and c), 90% and 80% of the hourly amount of the operaio comune (2010 text p. 156), is paid by the Cassa Edile, not by the employer. The provincial ITS and EVR of D1 and D2 are missing where the bundle does not yet read the rows of the Cassa Edile table (Milan has them)."
       }
     ]
   },
@@ -418,7 +422,7 @@
           "quote": "Il contributo contrattuale è un versamento mensile al Fondo Prevedi a carico del datore di lavoro, che varia da 10 a 20 euro per ogni mese intero di lavoro a seconda della qualifica e del livello di inquadramento del lavoratore edile (applicato anche per 13° e 14° mensilità). Contributo contrattuale in vigore dal 1 ottobre 2019: 7 20,00; 6 18,00; 5 15,00; 4 14,00; 3 13,00; 2 11,70; 1 10,00; Apprendisti 10,00; Operai - contributo contrattuale orario: a) Operai di produzione Operaio di quarto livello 0,0959; Operaio specializzato 0,0890; Operaio qualificato 0,0801; Operaio comune 0,0685; c) Apprendisti 0,0700. * Il contributo complessivo di ciascun operaio è dato dal contributo orario moltiplicato per il numero di ore lavorate nel mese e viene arrotondato all'euro.",
           "page": "2"
         },
-        "transformation": "The operai pay the hourly amount of their level times the ordinary hours actually worked in the month (PeriodFacts.ordinary_hours_worked; the CNCE vademecum leaves out sickness, cassa integrazione and the other hours not worked), rounded to the euro, and nothing on extra months; apprentices 0.0700 per hour. Accordo of 4 July 2025: from October 2025 owed only when the employment lasts more than three months. The custodi and the operai discontinui of the table are not levels of the bundle.",
+        "transformation": "The operai pay the hourly amount of their level times the ordinary hours actually worked in the month (PeriodFacts.ordinary_hours_worked; the CNCE vademecum leaves out sickness, cassa integrazione and the other hours not worked), rounded to the euro, and nothing on extra months; apprentices 0.0700 per hour. Accordo of 4 July 2025: from October 2025 owed only when the employment lasts more than three months. The discontinuous rows D1 and D2 take the 0.0570 of the row 'b) Custodi, guardiani, portinai, fattorini, uscieri e inservienti' (p. 2): the table has no row of its own for the custodi with lodging (art. 6 table c), who are custodi.",
         "note": "Derived: the hourly amounts and the apprentice amounts are printed only in the Prevedi Scheda (a fund document, not a signatory text). The monthly amounts are the 8 EUR a month at parameter 100 of the verbale of 1 July 2014 (CNEL F012 deposit 92945, scan, p. 20) plus the 2 EUR at parameter 100 from 1 October 2019 of the verbale of 18 July 2018 (CNEL deposit 92946, scan, p. 25), times the Art. 77 parameters (100/117/130/140/150/180/200): every monthly amount matches. The CNCE vademecum of 2015 (Comunicazione 559, sha256 712a4a9c469f7e9790d96a59373f90366e87bd2082f84ce2eee7015603257a02) predates the 2019 increase (apprentice operai 0,05 per hour then). Accordo of 4 July 2025 (sha256 1032c48b677856db1393189f84c855e0cda4bf5514e3af5b3a6792fed55fd257): owed only for employments longer than three months from October 2025.",
         "extraction": {
           "method": "ai",
@@ -462,6 +466,24 @@
               "valid_from": "2019-10-01",
               "valid_until": null,
               "value": "0.0959"
+            }
+          ]
+        },
+        "D1": {
+          "periods": [
+            {
+              "valid_from": "2019-10-01",
+              "valid_until": null,
+              "value": "0.0570"
+            }
+          ]
+        },
+        "D2": {
+          "periods": [
+            {
+              "valid_from": "2019-10-01",
+              "valid_until": null,
+              "value": "0.0570"
             }
           ]
         }
@@ -550,9 +572,9 @@
           },
           "page": "37-38, 27, 104",
           "section": "Art. 17(3) Festività; Art. 18 Accantonamenti; Art. 5 B Riposi annui; Art. 78 Lavoro a tempo parziale",
-          "quote": "Per le festività di cui al punto 3), il trattamento economico è corrisposto dall’impresa all’operaio nella misura di otto ore degli elementi della retribuzione di cui al punto 4) dell’art. 24. [...] Il trattamento economico per le festività di cui al punto 3) è dovuto anche nel caso in cui tali festività coincidano con il sabato o la domenica. [p. 104] La retribuzione diretta ed indiretta, nonché tutti gli istituti contrattuali, saranno proporzionati all’orario di lavoro concordato, con riferimento al trattamento contrattuale dei lavoratori a tempo pieno."
+          "quote": "Per le festività di cui al punto 3), il trattamento economico è corrisposto dall’impresa all’operaio nella misura di otto ore degli elementi della retribuzione di cui al punto 4) dell’art. 24. [...] Il trattamento economico per le festività di cui al punto 3) è dovuto anche nel caso in cui tali festività coincidano con il sabato o la domenica. [p. 104] La retribuzione diretta ed indiretta, nonché tutti gli istituti contrattuali, saranno proporzionati all’orario di lavoro concordato, con riferimento al trattamento contrattuale dei lavoratori a tempo pieno. [p. 37] Per gli addetti ai lavori discontinui o di semplice attesa o custodia il trattamento economico per le festività è pari a 9,6 ore."
         },
-        "transformation": "For each eligible holiday stated by the caller, pay eight hourly quotas of the ordinary pay chain separately from hours actually worked; include this treatment in the existing 4.95% riposi and 18.5% Cassa Edile bases under Arts. 5 B and 18. Under Art. 78, multiply the holiday hours by agreed weekly hours divided by full-time weekly hours, just as for the hourly divisor, so the resulting pay is proportional. An absent count is reported as missing, not interpreted as zero. The caller resolves eligibility and local holidays; no dates are inferred. Eight hours is the measure of the ordinary operai (Art. 17 point 3); for the discontinuous operai it is 9.6 hours, the extra 1.6 hours stated by the caller with the hours of the month; the 4 November (8 hours) is one more stated holiday.",
+        "transformation": "For each eligible holiday stated by the caller, pay eight hourly quotas of the ordinary pay chain separately from hours actually worked; include this treatment in the existing 4.95% riposi and 18.5% Cassa Edile bases under Arts. 5 B and 18. Under Art. 78, multiply the holiday hours by agreed weekly hours divided by full-time weekly hours, just as for the hourly divisor, so the resulting pay is proportional. An absent count is reported as missing, not interpreted as zero. The caller resolves eligibility and local holidays; no dates are inferred. Eight hours is the measure of the ordinary operai (Art. 17 point 3); for the discontinuous operai it is 9.6 hours, paid to the levels D1 and D2 and, for a discontinuous worker on the row a), the extra 1.6 hours stated by the caller with the hours of the month; the 4 November (8 hours) is one more stated holiday.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -842,7 +864,7 @@
           "quote": "contrattuali si determina dividendo per 173 i minimi tabellari della classificazione. L’ammontare così ottenuto verrà moltiplicato per le ore lavorate e per quelle"
         },
         "transformation": "The operai are paid by the hour: the monthly elements (minimo, ex contingenza, EDR) over the hourly divisor 173 times PeriodFacts.ordinary_hours_worked. The ferie and the riposi permits are not paid as days of the month: the 18.5% of Art. 18 and the 4.95% of Art. 5 cover them. Apprentices are paid their reduced hourly elements (Art. 92); a part-time operaio the hourly elements of the level on the hours worked.",
-        "note": "The hours 'dovute dal datore di lavoro a norma di legge e di contratto' (the festività of Art. 17 point 3, 8 hours of the point 4 elements) are paid as holiday_hours (holiday_provenance). The 9.6 hours of the operai on discontinuous work or simple waiting and custody (Art. 17) and the 8 hours of the abolished 4 November are stated by the caller: the extra 1.6 hours added to the hours of the month, the 4 November as one more holiday in November (coverage note on holidays).",
+        "note": "The hours 'dovute dal datore di lavoro a norma di legge e di contratto' (the festività of Art. 17 point 3, 8 hours of the point 4 elements) are paid as holiday_hours (holiday_provenance). The 9.6 hours of the operai on discontinuous work or simple waiting and custody (Art. 17) are paid to the levels D1 and D2; for a discontinuous worker on the row a) of a level they, and the 8 hours of the abolished 4 November are stated by the caller: the extra 1.6 hours added to the hours of the month, the 4 November as one more holiday in November (coverage note on holidays).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -1166,6 +1188,10 @@
             "review_id": "2026-12-07-ai-edilizia-ance-hardship"
           }
         }
+      },
+      "holiday_hours_by_level": {
+        "D1": "9.6",
+        "D2": "9.6"
       }
     },
     "territorial_conditions": [
@@ -2398,6 +2424,517 @@
           "review_id": "2026-10-13-ai-production"
         }
       }
+    },
+    {
+      "code": "D2",
+      "order": 5,
+      "description": "Custodi, guardiani e portinai con alloggio (lavori discontinui, art. 6 e tabella allegato A lettera c): paga base oraria 5,17 EUR dal 1 marzo 2026, divisore 208, 9,6 ore per festività",
+      "base_salary": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2026-03-01",
+            "value": "1027.52",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ance-minimi-ccnl-2025-02-21",
+                  "title": "ANCE, CCNL 21 febbraio 2025 - Nuovi minimi di paga base e di stipendio (01/02/2025, 01/03/2026, 01/03/2027)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
+                  "published_on": "2025-02-21",
+                  "sha256": "d01c1635bf8f5185043f6c5509f0c829fb58bdb1d9ef2943f554d825f60d1710"
+                },
+                "page": "1",
+                "section": "Nuovi minimi di paga base oraria - operai",
+                "quote": "c) Custodi, portinai, guardiani con alloggio 4,94 5,17 5,40"
+              },
+              "transformation": "Hourly minimum 4.94 times the divisor 208 of art. 11.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-17T09:30:00Z",
+                "effective_from": "2025-02-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-17T09:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-17-ai-edilizia-ance-discontinuous"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-03-01",
+            "valid_until": "2027-03-01",
+            "value": "1075.36",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ance-minimi-ccnl-2025-02-21",
+                  "title": "ANCE, CCNL 21 febbraio 2025 - Nuovi minimi di paga base e di stipendio (01/02/2025, 01/03/2026, 01/03/2027)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
+                  "published_on": "2025-02-21",
+                  "sha256": "d01c1635bf8f5185043f6c5509f0c829fb58bdb1d9ef2943f554d825f60d1710"
+                },
+                "page": "1",
+                "section": "Nuovi minimi di paga base oraria - operai",
+                "quote": "c) Custodi, portinai, guardiani con alloggio 4,94 5,17 5,40"
+              },
+              "transformation": "Hourly minimum 5.17 times the divisor 208 of art. 11.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-17T09:30:00Z",
+                "effective_from": "2026-03-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-17T09:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-17-ai-edilizia-ance-discontinuous"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-03-01",
+            "valid_until": null,
+            "value": "1123.20",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ance-minimi-ccnl-2025-02-21",
+                  "title": "ANCE, CCNL 21 febbraio 2025 - Nuovi minimi di paga base e di stipendio (01/02/2025, 01/03/2026, 01/03/2027)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
+                  "published_on": "2025-02-21",
+                  "sha256": "d01c1635bf8f5185043f6c5509f0c829fb58bdb1d9ef2943f554d825f60d1710"
+                },
+                "page": "1",
+                "section": "Nuovi minimi di paga base oraria - operai",
+                "quote": "c) Custodi, portinai, guardiani con alloggio 4,94 5,17 5,40"
+              },
+              "transformation": "Hourly minimum 5.40 times the divisor 208 of art. 11.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-17T09:30:00Z",
+                "effective_from": "2027-03-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-17T09:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-17-ai-edilizia-ance-discontinuous"
+              }
+            }
+          }
+        ]
+      },
+      "hourly_divisor": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": null,
+            "value": "208",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-edilizia-industria-2010-fillea",
+                  "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                  "published_on": "2010-04-19",
+                  "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+                },
+                "page": "31",
+                "section": "Art. 11 Retribuzione oraria",
+                "quote": "a 1/208 dell’ex indennità di contingenza mensile; per gli operai discontinui retribuiti con il minimo di paga base oraria di cui alla lettera a) [...] il valore orario dell’ex indennità di contingenza è ragguagliato a 1/173"
+              },
+              "transformation": "The monthly elements of a worker paid on the table rows b) and c) are divided by 208 (48 weekly hours); the rows are hourly, so the monthly base is the hourly minimum times 208.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-17T09:30:00Z",
+                "effective_from": "2025-02-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-17T09:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-17-ai-edilizia-ance-discontinuous"
+              }
+            }
+          }
+        ]
+      },
+      "category": "operaio",
+      "fixed_allowances": [
+        {
+          "code": "CONTINGENZA",
+          "description": "Ex indennità di contingenza (congelata dal Protocollo 31 luglio 1992)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "512.87"
+              }
+            ]
+          },
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ance-sassari-tabella-2025-02",
+                "title": "ANCE Centro Nord Sardegna, Tabella retributiva CCNL industria, provincia di Sassari, decorrenza 1 febbraio 2025",
+                "kind": "tabella_retributiva",
+                "url": "https://ance.it/wp-content/uploads/allegati/Tabella_retribuzioni_Edili_SS_-_OT_-_Decorrenza_1_febbraio_2025.pdf",
+                "published_on": "2025-02-28",
+                "sha256": "b681a3f867cd31d4cef09e5234d85a2b6f183a72c66054ed6ff8bd326d88f715"
+              },
+              "page": "1",
+              "section": "Tabella n. 2/2025 impiegati, row 2) Contingenza",
+              "quote": "2) Contingenza 512,87 516,43 519,16 521,25 523,35 529,63 533,82"
+            },
+            "transformation": "Frozen national element (Protocollo 31 luglio 1992), not tabulated in the CCNL text: read from the ANCE provincial tables, the same in the ANCE Sassari table of 1 February 2025 (row 'Contingenza', impiegati by level; the operai row gives the hourly quota, the amount over 173) and in the ANCE Ragusa table of 1 March 2026. Art. 92 includes it in the base of the apprenticeship percentages.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-10-13T07:47:58Z",
+              "effective_from": "2025-02-01",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-10-15T08:50:45Z",
+              "review_id": "2026-10-15-ai-elements"
+            }
+          }
+        },
+        {
+          "code": "EDR",
+          "description": "Elemento distinto della retribuzione (Protocollo 31 luglio 1992) (80% for the row c: the provincial tables print 0,04 or 0,03 EUR an hour, 80% of 10,33/208)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "8.26"
+              }
+            ]
+          },
+          "tfr_relevant": false,
+          "apprenticeship_pct_relevant": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cape-brescia-retribuzioni-2026-03",
+                "title": "CAPE Cassa Edile Brescia: retribuzioni operai e impiegati in vigore dal 1 marzo 2026",
+                "kind": "tabella_retributiva",
+                "url": "https://www.cassaedilebrescia.it/wp-content/uploads/2026/07/2026-03.pdf",
+                "sha256": "f38a6155158a79bdd3bfc6f0acd4d8abbd2cde6f4f257627f50956e3b9e73722"
+              },
+              "page": "1",
+              "section": "Op. discontinui - CCNL 18/06/2008",
+              "quote": "D2 Con alloggio (80%) 5,17 2,47 0,95 0,04 8,63 80% operaio comune"
+            },
+            "transformation": "The national text sets no EDR for the row c). The Cassa Edile table of Brescia prints 0,04 EUR an hour for D2, 80% of the 0,05 of D1 (10,33/208 = 0,0497); 80% of 10,33 a month is 8,26.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-12-17T09:30:00Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-17T09:30:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-17-ai-edilizia-ance-discontinuous"
+            }
+          }
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-edilizia-industria-2010-fillea",
+            "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+            "published_on": "2010-04-19",
+            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+          },
+          "page": "28",
+          "section": "Art. 6 Orario di lavoro per gli addetti a lavori discontinui",
+          "quote": "custodi, guardiani, portinai, fattorini, uscieri ed inservienti per i quali valgono i minimi di paga base oraria di cui alla lettera b) [...] custodi, guardiani e portinai con alloggio [...] per i quali valgono i minimi di paga base oraria di cui alla lettera c)"
+        },
+        "transformation": "A tariff row of the discontinuous duties of art. 6, not a level of the art. 77 classification: the other discontinuous workers take the row a) of their level.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-17T09:30:00Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-17T09:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-17-ai-edilizia-ance-discontinuous"
+        }
+      },
+      "ladder": "discontinui"
+    },
+    {
+      "code": "D1",
+      "order": 6,
+      "description": "Custodi, guardiani, portinai, fattorini, uscieri e inservienti (lavori discontinui, art. 6 e tabella allegato A lettera b): paga base oraria 5,81 EUR dal 1 marzo 2026, divisore 208, 9,6 ore per festività",
+      "base_salary": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2026-03-01",
+            "value": "1154.40",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ance-minimi-ccnl-2025-02-21",
+                  "title": "ANCE, CCNL 21 febbraio 2025 - Nuovi minimi di paga base e di stipendio (01/02/2025, 01/03/2026, 01/03/2027)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
+                  "published_on": "2025-02-21",
+                  "sha256": "d01c1635bf8f5185043f6c5509f0c829fb58bdb1d9ef2943f554d825f60d1710"
+                },
+                "page": "1",
+                "section": "Nuovi minimi di paga base oraria - operai",
+                "quote": "b) Custodi, guardiani, portinai, fattorini, uscieri e inservienti 5,55 5,81 6,07"
+              },
+              "transformation": "Hourly minimum 5.55 times the divisor 208 of art. 11.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-17T09:30:00Z",
+                "effective_from": "2025-02-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-17T09:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-17-ai-edilizia-ance-discontinuous"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-03-01",
+            "valid_until": "2027-03-01",
+            "value": "1208.48",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ance-minimi-ccnl-2025-02-21",
+                  "title": "ANCE, CCNL 21 febbraio 2025 - Nuovi minimi di paga base e di stipendio (01/02/2025, 01/03/2026, 01/03/2027)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
+                  "published_on": "2025-02-21",
+                  "sha256": "d01c1635bf8f5185043f6c5509f0c829fb58bdb1d9ef2943f554d825f60d1710"
+                },
+                "page": "1",
+                "section": "Nuovi minimi di paga base oraria - operai",
+                "quote": "b) Custodi, guardiani, portinai, fattorini, uscieri e inservienti 5,55 5,81 6,07"
+              },
+              "transformation": "Hourly minimum 5.81 times the divisor 208 of art. 11.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-17T09:30:00Z",
+                "effective_from": "2026-03-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-17T09:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-17-ai-edilizia-ance-discontinuous"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-03-01",
+            "valid_until": null,
+            "value": "1262.56",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ance-minimi-ccnl-2025-02-21",
+                  "title": "ANCE, CCNL 21 febbraio 2025 - Nuovi minimi di paga base e di stipendio (01/02/2025, 01/03/2026, 01/03/2027)",
+                  "kind": "tabella_retributiva",
+                  "url": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
+                  "published_on": "2025-02-21",
+                  "sha256": "d01c1635bf8f5185043f6c5509f0c829fb58bdb1d9ef2943f554d825f60d1710"
+                },
+                "page": "1",
+                "section": "Nuovi minimi di paga base oraria - operai",
+                "quote": "b) Custodi, guardiani, portinai, fattorini, uscieri e inservienti 5,55 5,81 6,07"
+              },
+              "transformation": "Hourly minimum 6.07 times the divisor 208 of art. 11.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-17T09:30:00Z",
+                "effective_from": "2027-03-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-17T09:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-17-ai-edilizia-ance-discontinuous"
+              }
+            }
+          }
+        ]
+      },
+      "hourly_divisor": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": null,
+            "value": "208",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-edilizia-industria-2010-fillea",
+                  "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+                  "published_on": "2010-04-19",
+                  "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+                },
+                "page": "31",
+                "section": "Art. 11 Retribuzione oraria",
+                "quote": "a 1/208 dell’ex indennità di contingenza mensile; per gli operai discontinui retribuiti con il minimo di paga base oraria di cui alla lettera a) [...] il valore orario dell’ex indennità di contingenza è ragguagliato a 1/173"
+              },
+              "transformation": "The monthly elements of a worker paid on the table rows b) and c) are divided by 208 (48 weekly hours); the rows are hourly, so the monthly base is the hourly minimum times 208.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-17T09:30:00Z",
+                "effective_from": "2025-02-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-17T09:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-17-ai-edilizia-ance-discontinuous"
+              }
+            }
+          }
+        ]
+      },
+      "category": "operaio",
+      "fixed_allowances": [
+        {
+          "code": "CONTINGENZA",
+          "description": "Ex indennità di contingenza (congelata dal Protocollo 31 luglio 1992)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "512.87"
+              }
+            ]
+          },
+          "tfr_relevant": true,
+          "apprenticeship_pct_relevant": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ance-sassari-tabella-2025-02",
+                "title": "ANCE Centro Nord Sardegna, Tabella retributiva CCNL industria, provincia di Sassari, decorrenza 1 febbraio 2025",
+                "kind": "tabella_retributiva",
+                "url": "https://ance.it/wp-content/uploads/allegati/Tabella_retribuzioni_Edili_SS_-_OT_-_Decorrenza_1_febbraio_2025.pdf",
+                "published_on": "2025-02-28",
+                "sha256": "b681a3f867cd31d4cef09e5234d85a2b6f183a72c66054ed6ff8bd326d88f715"
+              },
+              "page": "1",
+              "section": "Tabella n. 2/2025 impiegati, row 2) Contingenza",
+              "quote": "2) Contingenza 512,87 516,43 519,16 521,25 523,35 529,63 533,82"
+            },
+            "transformation": "Frozen national element (Protocollo 31 luglio 1992), not tabulated in the CCNL text: read from the ANCE provincial tables, the same in the ANCE Sassari table of 1 February 2025 (row 'Contingenza', impiegati by level; the operai row gives the hourly quota, the amount over 173) and in the ANCE Ragusa table of 1 March 2026. Art. 92 includes it in the base of the apprenticeship percentages.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-10-13T07:47:58Z",
+              "effective_from": "2025-02-01",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-10-15T08:50:45Z",
+              "review_id": "2026-10-15-ai-elements"
+            }
+          }
+        },
+        {
+          "code": "EDR",
+          "description": "Elemento distinto della retribuzione (Protocollo 31 luglio 1992)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "10.33"
+              }
+            ]
+          },
+          "tfr_relevant": false,
+          "apprenticeship_pct_relevant": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ance-sassari-tabella-2025-02",
+                "title": "ANCE Centro Nord Sardegna, Tabella retributiva CCNL industria, provincia di Sassari, decorrenza 1 febbraio 2025",
+                "kind": "tabella_retributiva",
+                "url": "https://ance.it/wp-content/uploads/allegati/Tabella_retribuzioni_Edili_SS_-_OT_-_Decorrenza_1_febbraio_2025.pdf",
+                "published_on": "2025-02-28",
+                "sha256": "b681a3f867cd31d4cef09e5234d85a2b6f183a72c66054ed6ff8bd326d88f715"
+              },
+              "page": "1",
+              "section": "Tabella n. 2/2025 impiegati, row 3) E.D.R.",
+              "quote": "3) E.D.R. 10,33 10,33 10,33 10,33 10,33 10,33 10,33"
+            },
+            "transformation": "Frozen national element of EUR 10.33 a month, read from the ANCE provincial tables (Sassari 1 February 2025, Ragusa 1 March 2026). Outside the TFR base: it is not among the elements Art. 33 (operai) and Art. 72 (impiegati) list 'esclusivamente'. Art. 92 includes the EDR in the base of the apprenticeship percentages.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-10-13T07:47:58Z",
+              "effective_from": "2025-02-01",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-10-15T08:50:45Z",
+              "review_id": "2026-10-15-ai-elements"
+            }
+          }
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-edilizia-industria-2010-fillea",
+            "title": "CCNL 19 aprile 2010 per i dipendenti delle imprese edili ed affini, testo completo (FILLEA CGIL)",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+            "published_on": "2010-04-19",
+            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+          },
+          "page": "28",
+          "section": "Art. 6 Orario di lavoro per gli addetti a lavori discontinui",
+          "quote": "custodi, guardiani, portinai, fattorini, uscieri ed inservienti per i quali valgono i minimi di paga base oraria di cui alla lettera b) [...] custodi, guardiani e portinai con alloggio [...] per i quali valgono i minimi di paga base oraria di cui alla lettera c)"
+        },
+        "transformation": "A tariff row of the discontinuous duties of art. 6, not a level of the art. 77 classification: the other discontinuous workers take the row a) of their level.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-17T09:30:00Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-17T09:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-17-ai-edilizia-ance-discontinuous"
+        }
+      },
+      "ladder": "discontinui"
     }
   ],
   "apprenticeship": [
@@ -2572,7 +3109,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "554039c7929be78e92e8009aadab288bff1d5486b3db7f7f43680402e05c8cb5",
+    "source_hash": "7c87a2420b02b4427df6c1d32f651776fea792af0af6ea53d0ae577d10e29584",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3519,7 +4056,7 @@
           "section": "Art. 26 Trattamento in caso di malattia (operai)",
           "quote": "In caso di malattia, l’operaio non in prova ha diritto alla conservazione del posto per un periodo di nove mesi consecutivi (pari a 270 giorni di calendario), senza interruzione dell’anzianità. L’operaio con un’anzianità superiore a tre anni e mezzo ha diritto alla conservazione del posto per un periodo di dodici mesi consecutivi (pari a 365 giorni di calendario), senza interruzione dell’anzianità. Nel caso di più malattie o ricadute nella stessa malattia, l’operaio ha diritto alla conservazione del posto per un periodo massimo complessivo di nove mesi nell’arco di 20 mesi consecutivi. L’operaio con un’anzianità superiore a tre anni e mezzo ha diritto alla conservazione del posto per un periodo massimo complessivo di 12 mesi nell’arco di 24 mesi consecutivi. [...] Durante l’assenza dal lavoro per malattia l’impresa, entro i limiti della conservazione del posto di cui al presente articolo, è tenuta ad erogare mensilmente all’operaio e all’apprendista non in prova un trattamento economico giornaliero pari all’importo che risulta moltiplicando le quote orarie sottoindicate della retribuzione costituita dal minimo di paga base, dall’elemento economico territoriale (in vigore fino al 31 dicembre 2010), dalla indennità territoriale di settore e dall’ex indennità di contingenza, per il numero di ore corrispondente alla divisione per sei dell’orario contrattuale settimanale in vigore nella circoscrizione durante l’assenza per malattia. [...] a) per il 1°, 2° e 3° giorno nel caso la malattia superi 6 giorni: 0,5495; b) per il 1°, 2° e 3° giorno nel caso la malattia superi 12 giorni: 1,0495; c) dal 4° al 20° giorno, per le giornate indennizzate dall’INPS: 0,3795; d) dal 21° al 180° giorno, per le giornate indennizzate dall’INPS: 0,1565; e) dal 181° giorno al compimento del 365° giorno, per le sole giornate non indennizzate dall’INPS: 0,5495. [...] Il trattamento economico giornaliero come sopra determinato è corrisposto dall’impresa all’operaio per sei giorni la settimana escluse le festività. [...] Durante l’assenza dal lavoro per malattia l’impresa, entro i limiti della conservazione del posto di cui al presente articolo, è tenuta ad erogare mensilmente all’operaio e all’apprendista non in prova un trattamento economico giornaliero pari all’importo che risulta moltiplicando le quote orarie sottoindicate della retribuzione costituita dal minimo di paga base, dall’elemento economico territoriale (in vigore fino al 31 dicembre 2010), dalla indennità territoriale di settore e dall’ex indennità di contingenza"
         },
-        "transformation": "Direct employer coefficients on the hourly minimum, ex contingenza and the indennità territoriale di settore of the provincial table (its, paid by the hour), excluding EDR, times one sixth of contracted weekly hours. Art. 5 (PDF p. 26) sets the standard 40-hour week. Waiting days 1-3: 0 up to 6 days, 0.5495 above 6, 1.0495 above 12; INPS-covered days 4-20: 0.3795, days 21-180: 0.1565; days 181-365 without INPS: 0.5495. Six payable days weekly excluding holidays; direct employer payment independent of the INPS indemnity; zero target rates retain day segmentation without treating the employer coefficients as combined INPS targets. Comporto: the sick days of every illness within the 20 months that end on the day, at most 270 (nine months, the CCNL's own 270 calendar days), and within 24 months at most 365 past three and a half years of seniority; the band from 42 completed months reads 'superiore a tre anni e mezzo' as three and a half completed years. The comporto of one illness (270 and 365 days) is held by the same windows. Read on 2026-10-31. The treatment is reduced by 1/173 for each hour of unjustified absence, subject to the disciplinary measures of Art. 99, in the calendar month before the illness (Art. 26, PDF p. 51; coordinated text of 2025, pp. 31-32: 'ridotto di 1/173 per ogni ora di assenza ingiustificata'): SicknessEpisode.unjustified_absence_hours_before. The 1/208 of the discontinuous operai concerns a category the bundle does not pay apart. The higher comporto applies from 42 completed months of seniority: 'superiore a tre anni e mezzo' is one day past 42 months, a day the completed months of the request cannot tell apart (maintainer decision of 2026-12-13, general criterion: worker-favourable reading).",
+        "transformation": "Direct employer coefficients on the hourly minimum, ex contingenza and the indennità territoriale di settore of the provincial table (its, paid by the hour), excluding EDR, times one sixth of contracted weekly hours. Art. 5 (PDF p. 26) sets the standard 40-hour week. Waiting days 1-3: 0 up to 6 days, 0.5495 above 6, 1.0495 above 12; INPS-covered days 4-20: 0.3795, days 21-180: 0.1565; days 181-365 without INPS: 0.5495. Six payable days weekly excluding holidays; direct employer payment independent of the INPS indemnity; zero target rates retain day segmentation without treating the employer coefficients as combined INPS targets. Comporto: the sick days of every illness within the 20 months that end on the day, at most 270 (nine months, the CCNL's own 270 calendar days), and within 24 months at most 365 past three and a half years of seniority; the band from 42 completed months reads 'superiore a tre anni e mezzo' as three and a half completed years. The comporto of one illness (270 and 365 days) is held by the same windows. Read on 2026-10-31. The treatment is reduced by 1/173 for each hour of unjustified absence, subject to the disciplinary measures of Art. 99, in the calendar month before the illness (Art. 26, PDF p. 51; coordinated text of 2025, pp. 31-32: 'ridotto di 1/173 per ogni ora di assenza ingiustificata'): SicknessEpisode.unjustified_absence_hours_before. The 1/208 of the discontinuous operai of the rows b) and c) is the hourly divisor of the levels D1 and D2. The higher comporto applies from 42 completed months of seniority: 'superiore a tre anni e mezzo' is one day past 42 months, a day the completed months of the request cannot tell apart (maintainer decision of 2026-12-13, general criterion: worker-favourable reading).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -4294,7 +4831,7 @@
           }
         ],
         "findings": [
-          "Horizontal part-time holiday hours are proportional to agreed weekly hours; unknown eligible days cannot mean zero. Vertical or mixed holiday placement and discontinuous work remain unresolved."
+          "Horizontal part-time holiday hours are proportional to agreed weekly hours; unknown eligible days cannot mean zero. Vertical or mixed holiday placement and discontinuous work on the row a) of a level remain unresolved."
         ],
         "checked": [
           "parameters.hourly_pay.holiday_hours",
@@ -5420,6 +5957,68 @@
         "checked": [
           "coverage.notes[12]",
           "coverage.notes[16]"
+        ]
+      },
+      {
+        "id": "2026-12-17-ai-edilizia-ance-discontinuous",
+        "date": "2026-12-17",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The operai discontinui of art. 6 (tables b and c): minimums of the ANCE table of 21 February 2025, divisor 208 of art. 11, 9.6 holiday hours of art. 17.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
+            "sha256": "d01c1635bf8f5185043f6c5509f0c829fb58bdb1d9ef2943f554d825f60d1710"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+          }
+        ],
+        "findings": [
+          "ANCE table p. 1: b) 5,55, 5,81, 6,07 and c) 4,94, 5,17, 5,40 EUR an hour from 1 February 2025, 1 March 2026, 1 March 2027.",
+          "2010 text p. 28 art. 6: 48 weekly hours on average, rows b) and c); p. 31 art. 11: contingenza at 1/208, at 1/173 for the discontinuous paid on the row a); p. 37 art. 17: 9,6 holiday hours.",
+          "Cassa Edile tables of Bari (1 March 2026), Brescia and Vicenza print the same hourly minimums and contingenza 2,47 (512,87/208)."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "levels[D1]",
+          "levels[D2]",
+          "parameters.hourly_pay.holiday_hours_by_level"
+        ]
+      },
+      {
+        "id": "2026-12-17-ai-edilizia-ance-discontinuous-recheck",
+        "date": "2026-12-17",
+        "reviewer": "nemotron-3.5-super-vl",
+        "reviewer_kind": "ai",
+        "scope": "The minimums of the rows b) and c), the 48 hours of art. 6, the 1/208 of art. 11 and the 9.6 holiday hours of art. 17, read again by a model of another family than the one of the entry 2026-12-17-ai-edilizia-ance-discontinuous (claude-opus-5-5).",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
+            "sha256": "d01c1635bf8f5185043f6c5509f0c829fb58bdb1d9ef2943f554d825f60d1710"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+          }
+        ],
+        "findings": [
+          "sha256 of both documents match.",
+          "ANCE table: b) 5,55 5,81 6,07 and c) 4,94 5,17 5,40 under 01/02/2025, 01/03/2026, 01/03/2027, verbatim.",
+          "2010 text p. 28 '48 ore settimanali medie annue', p. 31 'a 1/208 dell'ex indennità di contingenza mensile', p. 37 '9,6 ore', verbatim.",
+          "5,81 x 208 = 1208,48; 5,17 x 208 = 1075,36; 512,87 / 208 = 2,4657."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "levels[D1]",
+          "levels[D2]",
+          "parameters.hourly_pay.holiday_hours_by_level"
+        ],
+        "rechecks": [
+          "2026-12-17-ai-edilizia-ance-discontinuous"
         ]
       }
     ],

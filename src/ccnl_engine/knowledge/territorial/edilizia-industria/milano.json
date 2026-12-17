@@ -294,6 +294,134 @@
               }
             }
           ]
+        },
+        "D1": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-03-01",
+              "value": "1.04",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-01",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+                    "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+                  },
+                  "quote": "- guardiano, fattorino 5,55 1,04 2,52 9,11 0,45 1,69 0,22 11,47",
+                  "page": "3",
+                  "section": "Operai, column 2"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-17T10:30:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-17T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-17-ai-edilizia-milano-discontinuous",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.04",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-03",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria dal 1 marzo 2026 (seconda tranche CCNL, EVR)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/03/2026_02_Paghe_SECONDA-TRANCHE-CCNL_SI-EVR_Sito-Cassa-Edile-MUT.pdf",
+                    "sha256": "e5e5d153b1345ddabf9248bc4488388e3773c01362ec30d25c25c59b916b338b"
+                  },
+                  "quote": "GUARDIANO, FATTORINO - 1° LIVELLO 5,81 1,04 2,52 9,37 0,46 1,73 0,22 11,78 0,0570",
+                  "page": "1",
+                  "section": "Operai, column 2"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-17T10:30:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-17T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-17-ai-edilizia-milano-discontinuous",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
+        },
+        "D2": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-03-01",
+              "value": "0.93",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-01",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+                    "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+                  },
+                  "quote": "- guardiano con alloggio 4,94 0,93 2,51 8,38 0,41 1,55 0,20 10,54",
+                  "page": "3",
+                  "section": "Operai, column 2"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-17T10:30:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-17T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-17-ai-edilizia-milano-discontinuous",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "0.93",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-03",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria dal 1 marzo 2026 (seconda tranche CCNL, EVR)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/03/2026_02_Paghe_SECONDA-TRANCHE-CCNL_SI-EVR_Sito-Cassa-Edile-MUT.pdf",
+                    "sha256": "e5e5d153b1345ddabf9248bc4488388e3773c01362ec30d25c25c59b916b338b"
+                  },
+                  "quote": "GUARDIANO CON ALLOGGIO - 1° LIVELLO 5,17 0,93 2,51 8,61 0,43 1,59 0,20 10,83 0,0570",
+                  "page": "1",
+                  "section": "Operai, column 2"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-17T10:30:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-17T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-17-ai-edilizia-milano-discontinuous",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            }
+          ]
         }
       },
       "percentage_base": true,
@@ -597,6 +725,144 @@
                   "verified_at": "2026-12-05T12:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-05-ai-edilizia-provincial-tables",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "D1": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-03-01",
+              "value": "0.22",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-01",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+                    "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+                  },
+                  "quote": "- guardiano, fattorino 5,55 1,04 2,52 9,11 0,45 1,69 0,22 11,47",
+                  "page": "3",
+                  "section": "Operai, column 7"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-17T10:30:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-17T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-17-ai-edilizia-milano-discontinuous",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2027-01-01",
+              "value": "0.22",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-03",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria dal 1 marzo 2026 (seconda tranche CCNL, EVR)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/03/2026_02_Paghe_SECONDA-TRANCHE-CCNL_SI-EVR_Sito-Cassa-Edile-MUT.pdf",
+                    "sha256": "e5e5d153b1345ddabf9248bc4488388e3773c01362ec30d25c25c59b916b338b"
+                  },
+                  "quote": "GUARDIANO, FATTORINO - 1° LIVELLO 5,81 1,04 2,52 9,37 0,46 1,73 0,22 11,78 0,0570",
+                  "page": "1",
+                  "section": "Operai, column 7"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-17T10:30:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-17T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-17-ai-edilizia-milano-discontinuous",
+                  "effective_from": "2026-03-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "D2": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-03-01",
+              "value": "0.20",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-01",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria gennaio 2026 (1 bis, EVR dal 1 gennaio 2026)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/02/2026_01bis_Paghe_SI-EVR.pdf",
+                    "sha256": "0d6dcb79cc4c20c908ddcad55b608d479cc31ff4f564639b54e9d14a580a04f4"
+                  },
+                  "quote": "- guardiano con alloggio 4,94 0,93 2,51 8,38 0,41 1,55 0,20 10,54",
+                  "page": "3",
+                  "section": "Operai, column 7"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-17T10:30:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-17T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-17-ai-edilizia-milano-discontinuous",
+                  "effective_from": "2026-01-01"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": "2027-01-01",
+              "value": "0.20",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-milano-paghe-2026-03",
+                    "title": "Cassa Edile di Milano, Lodi, Monza e Brianza: paghe industria dal 1 marzo 2026 (seconda tranche CCNL, EVR)",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilemilano.it/wp-content/uploads/2026/03/2026_02_Paghe_SECONDA-TRANCHE-CCNL_SI-EVR_Sito-Cassa-Edile-MUT.pdf",
+                    "sha256": "e5e5d153b1345ddabf9248bc4488388e3773c01362ec30d25c25c59b916b338b"
+                  },
+                  "quote": "GUARDIANO CON ALLOGGIO - 1° LIVELLO 5,17 0,93 2,51 8,61 0,43 1,59 0,20 10,83 0,0570",
+                  "page": "1",
+                  "section": "Operai, column 7"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-12-17T10:30:00Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-17T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-17-ai-edilizia-milano-discontinuous",
                   "effective_from": "2026-03-01"
                 }
               }

@@ -93,7 +93,8 @@ def paid_holiday_hours(
     if holidays is None or spec.holiday_hours is None:
         return None, ()
     provenance = present(spec.holiday_provenance)
-    hours = Decimal(holidays.value) * spec.holiday_hours * ratio
+    per_day = present(spec.holiday_hours_of(request.level_code))
+    hours = Decimal(holidays.value) * per_day * ratio
     return hours, ((f"{name}:hourly_pay.holiday_hours", provenance),)
 
 

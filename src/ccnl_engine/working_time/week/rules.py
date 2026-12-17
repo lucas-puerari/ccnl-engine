@@ -7,7 +7,10 @@ cui durata normale di lavoro è di 40 ore settimanali; 182, [...] di 42 ore;
 che di fatto", is then the monthly pay over the divisor of the worker's
 normal week: :func:`with_week_divisor` swaps it into the CCNL of the run,
 so the overtime, the supplements, the permits and the absences read the
-same divisor.
+same divisor.  A level with a divisor of its own (Edilizia ANCE art. 11: the
+operai discontinui of the art. 6 tables b) and c), "1/208 dell'ex indennità di
+contingenza mensile") takes the place of the CCNL divisor in the same way
+(:func:`with_level_divisor`).
 
 A CCNL may also set the daily divisor by the working days of the full-time
 week (Pulizia artigianato art. 34: 22 "nel caso di settimana corta", 26
@@ -28,7 +31,7 @@ if TYPE_CHECKING:
     from ccnl_engine.employment.fact.inputs import WeeklyHours
     from ccnl_engine.leave.models import LeaveRules, WeekDaysLeave
 
-__all__ = ["with_week_days", "with_week_divisor"]
+__all__ = ["with_level_divisor", "with_week_days", "with_week_divisor"]
 
 
 class _OfDays(Protocol):
@@ -182,3 +185,17 @@ def _of_days[T: _OfDays](items: tuple[T, ...], days: int) -> T | None:
         The first item whose ``days`` is ``days``, ``None`` if none.
     """
     return next((item for item in items if item.days == days), None)
+
+
+def with_level_divisor(ccnl: CCNL, level_code: str | None) -> CCNL:
+    """Return ``ccnl`` with the hourly divisor of the worker's level.
+
+    Returns:
+        ``ccnl`` whose ``parameters.hourly_divisor`` is the level's own, when
+        the level sets one; ``ccnl`` unchanged otherwise.
+    """
+    level = next((lv for lv in ccnl.levels if lv.code == level_code), None)
+    if level is None or level.hourly_divisor is None:
+        return ccnl
+    params = ccnl.parameters.model_copy(update={"hourly_divisor": level.hourly_divisor})
+    return ccnl.model_copy(update={"parameters": params})
