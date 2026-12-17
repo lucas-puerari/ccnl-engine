@@ -122,7 +122,7 @@ def test_a_later_band_may_keep_the_comporto() -> None:
     "per_episode",
     [
         {"tiers": (SicknessTier(month_from=1, integration_rate=_ONE),)},
-        {"max_duration_days": 180},
+        {"max_duration_days": 181},
     ],
     ids=["tiers", "max_duration_days"],
 )
@@ -138,10 +138,14 @@ def test_a_rule_counts_one_way(per_episode: dict[str, object]) -> None:
 
 
 def test_a_cumulated_rule_keeps_the_default_comporto_unread() -> None:
-    """Without an explicit max_duration_days the cumulation is accepted."""
+    """The default max_duration_days, stated or not, is accepted.
+
+    A dump states every field: the rule must validate again from it.
+    """
     rules = SicknessRules(
         carenza_integration_rate=_ONE,
         full_pay_integration_rate=_ONE,
         cumulation=_cumulation(),
     )
     assert rules.cumulation is not None
+    assert SicknessRules.model_validate_json(rules.model_dump_json()) == rules

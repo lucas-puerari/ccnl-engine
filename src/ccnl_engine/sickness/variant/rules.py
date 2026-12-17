@@ -33,10 +33,12 @@ def with_sickness_in_force(ccnl: CCNL, period_id: PeriodId) -> CCNL:
     if work is None:
         return ccnl
     rules, apprentice = work.sickness_rules, work.apprentice_sickness_rules
-    by_category = work.sickness_rules_by_category
-    if not any(
-        r.changes for r in (rules, apprentice, *by_category.values()) if r is not None
-    ):
+    by_category, by_level = (
+        work.sickness_rules_by_category,
+        work.sickness_rules_by_level,
+    )
+    every = (rules, apprentice, *by_category.values(), *by_level.values())
+    if not any(r.changes for r in every if r is not None):
         return ccnl
     day = date(
         period_id.year,
@@ -51,12 +53,16 @@ def with_sickness_in_force(ccnl: CCNL, period_id: PeriodId) -> CCNL:
         "sickness_rules_by_category": {
             k: r.in_force(day) for k, r in by_category.items()
         },
+        "sickness_rules_by_level": {k: r.in_force(day) for k, r in by_level.items()},
     }
     return ccnl.model_copy(update={"work_rules": work.model_copy(update=update)})
 
 
 def with_sickness_variant(
-    ccnl: CCNL, category: WorkerCategory | None, contract_type: object
+    ccnl: CCNL,
+    category: WorkerCategory | None,
+    contract_type: object,
+    level_code: str | None = None,
 ) -> CCNL:
     """Return ``ccnl`` with the sickness and leave rules of the worker's kind.
 
@@ -64,8 +70,9 @@ def with_sickness_variant(
     replace ``leave_rules``.
 
     An apprentice takes ``apprentice_sickness_rules``, else the rules of
-    the worker's category in ``sickness_rules_by_category`` (a permanent
-    contract only, when the rules say so); a worker of no such kind keeps
+    the worker's level in ``sickness_rules_by_level``, else those of the
+    category in ``sickness_rules_by_category`` (a permanent contract only,
+    when the rules say so); a worker of no such kind keeps
     ``sickness_rules``.
 
     Returns:
@@ -82,6 +89,8 @@ def with_sickness_variant(
     rules = None
     if isinstance(contract_type, Apprentice):
         rules = work.apprentice_sickness_rules
+    if rules is None and level_code is not None:
+        rules = work.sickness_rules_by_level.get(level_code)
     if rules is None and category is not None:
         rules = work.sickness_rules_by_category.get(category)
         if rules is not None and rules.permanent_only:

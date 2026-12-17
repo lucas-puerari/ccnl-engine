@@ -1100,9 +1100,13 @@
       "discriminant": "the operatori vendita clauses of the text",
       "rule": "ccnl/commercio-confcommercio:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Protocollo aggiuntivo 1 – Operatori di vendita – Art. 12 for operatori vendita and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_sales_operators_sickness_text.py::test_the_pay_of_art_12[after_150_days]",
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_sales_operators_sickness_text.py::test_the_pay_of_art_12[fresh]",
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_sales_operators_sickness_text.py::test_the_pay_of_art_12[over_six_years]"
+      ],
+      "remediation": "Recheck the linked test against art. 12 of the protocol when the text changes"
     },
     {
       "id": "sickness_part_time",
