@@ -1504,9 +1504,14 @@
       "discriminant": "the agenti immobiliari clauses of the text",
       "rule": "ccnl/commercio-confcommercio:travel_allowance",
       "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Protocollo aggiuntivo 4 – Agenti immobiliari FIMAA – Art. 2 for agenti immobiliari and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_travel_text.py::test_the_agenti_immobiliari_take_the_diaria_of_art_183[Q-229.56]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_travel_text.py::test_the_agenti_immobiliari_take_the_diaria_of_art_183[2-171.81]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_travel_text.py::test_the_agenti_immobiliari_take_the_diaria_of_art_183[4-137.05]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_travel_text.py::test_the_agenti_immobiliari_take_the_diaria_of_art_183[5-127.54]"
+      ],
+      "remediation": "Recheck the linked test against FIMAA art. 2 and art. 183 when the text changes"
     },
     {
       "id": "travel_allowance_all",
@@ -1551,7 +1556,7 @@
       "calculation": "travel_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Protocollo aggiuntivo 1 – Operatori di vendita – Art. 5; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 10; Proto for operatori vendita and add its scenario"
+      "remediation": "Model the transfer diaria of art. 10 (10 or 20 days plus one per child) and the 2/5 indemnity for the days not travelled of art. 11; the diaria fissa itself is the caller's (agreed_levels)"
     },
     {
       "id": "travel_allowance_quadri",
@@ -1654,9 +1659,11 @@
       "discriminant": "the agenti immobiliari clauses of the text",
       "rule": "ccnl/commercio-confcommercio:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Protocollo aggiuntivo 4 – Agenti immobiliari FIMAA – Art. 1 for agenti immobiliari and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_commercio_travel_text.py::test_the_fimaa_profiles_are_on_the_levels_of_the_ccnl"
+      ],
+      "remediation": "Recheck the linked test against FIMAA art. 1 when the text changes"
     },
     {
       "id": "worker_category_agenzie_scommesse",
