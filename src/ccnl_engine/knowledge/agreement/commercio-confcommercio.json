@@ -4380,7 +4380,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "147dbf8f4c4e9924720b46011575f431fb69192aa14ca507a8cac4b17f2d23be",
+    "source_hash": "8ddccfb6c9b0d3650ae4c864bb1195fae02d92612cafc7236b1d1af46d8df0c3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6159,6 +6159,10 @@
         "divisor": "26",
         "no_overnight_discount": "0.3333333333"
       },
+      "agreed_levels": [
+        "OV1",
+        "OV2"
+      ],
       "provenance": {
         "status": "verified",
         "location": {
@@ -6173,7 +6177,7 @@
           "section": "Art. 179 cc. 2-5",
           "quote": "In tal caso al personale – fatta eccezione per gli operatori di vendita – compete: 1) il rimborso delle spese effettive di viaggio; 2) il rimborso delle spese effettive per il trasporto del bagaglio; 3) il rimborso delle spese postali, telegrafiche ed altre, sostenute in esecuzione del mandato nell’interesse dell’azienda; 4) una diaria non inferiore al doppio della quota giornaliera della retribuzione di fatto di cui all’art. 208; qualora non vi sia pernottamento fuori sede la diaria verrà ridotta di un terzo. Per le missioni di durata superiore al mese verrà corrisposta una diaria ridotta del 10%. Analogamente si procederà quando le attribuzioni del lavoratore comportino viaggi abituali. In luogo delle diarie di cui al n. 4) del secondo comma, nonché della diaria di cui al terzo comma del presente articolo, il datore di lavoro ha facoltà di corrispondere il rimborso a piè di lista delle spese di vitto e alloggio, con trattamento uniforme per tutto il personale. Per brevi trasferte in località vicine verrà rimborsata la spesa effettiva del viaggio e quella di soggiorno."
         },
-        "transformation": "Each day of trasferta is paid at least twice the daily quota of the retribuzione di fatto of art. 208 (the monthly pay over 26): the engine pays that floor on the minimo, the seniority and the cash allowances; individual elements the worker states are not in it. A third less on a day without an overnight stay away; 10% less on a mission over a month or for a worker whose duties carry habitual travel. The employer may refund meals and lodging at cost instead (a piè di lista): then no diaria event is stated. The CCNL states no TFR rule for the diaria: the event states it.",
+        "transformation": "Each day of trasferta is paid at least twice the daily quota of the retribuzione di fatto of art. 208 (the monthly pay over 26): the engine pays that floor on the minimo, the seniority and the cash allowances; individual elements the worker states are not in it. A third less on a day without an overnight stay away; 10% less on a mission over a month or for a worker whose duties carry habitual travel. The employer may refund meals and lodging at cost instead (a piè di lista): then no diaria event is stated. The CCNL states no TFR rule for the diaria: the event states it. The operatori di vendita are left out of the diaria ('fatta eccezione per gli operatori di vendita', art. 183 of the 2026 text): their diaria fissa is the one agreed with the worker (Protocollo aggiuntivo per operatori di vendita art. 11, PDF p. 496), so levels OV1 and OV2 are paid the diaria the event states and none without it, with a notice (agreed_levels).",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -7146,6 +7150,28 @@
           "parameters.health_funds.1.apprentices_permanent",
           "parameters.health_funds.1.employer",
           "parameters.health_funds.1.employee"
+        ]
+      },
+      {
+        "id": "2026-12-17-ai-commercio-confcommercio-sales-operators-travel",
+        "date": "2026-12-17",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The trasferta of the operatori di vendita and of the agenti immobiliari against art. 183 of the signed 2026 text (PDF p. 202), art. 11 of the operatori di vendita protocol (PDF p. 496) and art. 2 of the FIMAA protocol (PDF p. 525).",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "Corrected: levels OV1 and OV2 were paid the art. 183 diaria, twice the daily pay, which excludes the operatori di vendita; their diaria fissa is agreed (protocol art. 11): agreed_levels.",
+          "Confirmed: art. 183 of the 2026 text keeps the diaria, the third less without overnight stay and the 10% less for long or habitual missions of art. 179 of the 2019 text; the agenti immobiliari take it (FIMAA art. 2 refers to Capo VII)."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.travel_allowance"
         ]
       }
     ],

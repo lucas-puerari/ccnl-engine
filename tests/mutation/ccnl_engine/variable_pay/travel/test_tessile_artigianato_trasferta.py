@@ -164,6 +164,7 @@ def test_an_agreed_diaria_is_the_callers(subsector: str | None, level: str) -> N
     assert _daily(unpriced) == Decimal(0)
     (notice,) = (i for i in unpriced.issues if i.code == "travel_diaria_agreed")
     assert not notice.blocks
+    assert "the diaria of the employer's sector to an agreement" in notice.message
     assert notice.capability == "travel_allowance"
     assert _daily(priced) == Decimal(30)
     assert "travel_diaria_agreed" not in _codes(priced)
