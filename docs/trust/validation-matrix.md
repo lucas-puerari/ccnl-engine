@@ -30,6 +30,7 @@ output, or list what it still misses at each level in
 | CCNL | Level | Scenario | Compared with | Totals matched | Difference explained | Not compared |
 |---|---|---|---|---|---|---|
 | `commercio-confcommercio` | 4 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34 | gross, tfr | tax, net | base_salary, employee_contributions, employer_contributions, employer_cost |
+| `logistica-trasporto-confetra` | 3S | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34 | gross, employee_contributions | employer_contributions, tax, net, tfr, employer_cost | base_salary |
 | `metalmeccanico-federmeccanica` | C3 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34 | base_salary, gross, employee_contributions, tax, net, tfr | — | employer_contributions, employer_cost |
 | `metalmeccanico-federmeccanica` | C3 | termination, 2026-04, synthetic inputs | PagheOpen 02.80.34 | base_salary | gross, employee_contributions, tax, net, tfr | employer_contributions, employer_cost |
 
@@ -41,13 +42,13 @@ Totals matched against any independent output (provider packets, real payslips, 
 - `edilizia-ance`: base_salary
 - `funzioni-locali-aran`: base_salary
 - `industria-turistica-federturismo`: base_salary
-- `logistica-trasporto-confetra`: base_salary
+- `logistica-trasporto-confetra`: base_salary, gross, employee_contributions, employer_contributions, tax, net, tfr, employer_cost
 - `metalmeccanico-federmeccanica`: base_salary, gross, employee_contributions, tax, net, tfr
 - `pubblici-esercizi-fipe-angem-ristorazione-collettiva`: base_salary
 - `pubblici-esercizi-fipe-angem`: base_salary
 - `turismo-federalberghi`: base_salary
 
-Employer cost has no independent comparison for `commercio-confcommercio`, `cooperative-sociali`, `edilizia-ance`, `edilizia-ance-impiegati`, `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica`, `pubblici-esercizi-fipe-angem`, `pubblici-esercizi-fipe-angem-ristorazione-collettiva`, `turismo-federalberghi` among the `production` CCNLs.
+Employer cost has no independent comparison for `commercio-confcommercio`, `cooperative-sociali`, `edilizia-ance`, `edilizia-ance-impiegati`, `metalmeccanico-federmeccanica`, `pubblici-esercizi-fipe-angem`, `pubblici-esercizi-fipe-angem-ristorazione-collettiva`, `turismo-federalberghi` among the `production` CCNLs.
 
 Proof of each total of the `production` CCNLs: `independent` (a provider output matched it), `explained` (a provider packet explained the difference), `hand oracle`, `source-linked`, or a dash for none.
 
@@ -57,13 +58,13 @@ Proof of each total of the `production` CCNLs: `independent` (a provider output 
 | `cooperative-sociali` | independent | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle |
 | `edilizia-ance` | independent | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle |
 | `edilizia-ance-impiegati` | independent | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle |
-| `logistica-trasporto-confetra` | independent | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle |
+| `logistica-trasporto-confetra` | independent | independent | independent | independent | independent | independent | independent | independent |
 | `metalmeccanico-federmeccanica` | independent | independent | independent | hand oracle | independent | independent | independent | hand oracle |
 | `pubblici-esercizi-fipe-angem` | independent | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle |
 | `pubblici-esercizi-fipe-angem-ristorazione-collettiva` | independent | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle |
 | `turismo-federalberghi` | independent | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle | hand oracle |
 
-Totals with an independent match: 18 of 72; net 2 of 9; employer cost 0 of 9.
+Totals with an independent match: 25 of 72; net 3 of 9; employer cost 1 of 9.
 
 <!-- validation-summary:end -->
 
@@ -90,7 +91,7 @@ Totals with an independent match: 18 of 72; net 2 of 9; employer cost 0 of 9.
 | `lavoro-domestico-convivente` | reviewed | primary | ordinary month | permanent, full time | — | — | base_salary (source-linked), gross (source-linked) | fixed_allowances (source-linked) | — | match | 2026-12-16 | 2027-01-31 |
 | `lavoro-domestico-non-convivente` | reviewed | primary | ordinary month | permanent, full time | — | — | base_salary (source-linked), gross (source-linked) | fixed_allowances (source-linked) | — | match | 2026-12-16 | 2027-01-31 |
 | `logistica-trasporto-confetra-viaggiante` | reviewed | primary | ordinary month | permanent, full time | — | — | base_salary (source-linked), gross (source-linked) | fixed_allowances (source-linked) | — | match | 2026-12-16 | 2027-06-01 |
-| `logistica-trasporto-confetra` | production | payslip or official example, primary | conguaglio, extra month, ordinary month, termination | permanent, full time | — | EDR on thirteen months, headcount above 15, holidays on a Saturday or a Sunday, residual ferie, ROL and ex festività, trattamento integrativo and somma esente bands | base_salary (provider output), employee_contributions (hand oracle), employer_contributions (hand oracle), employer_cost (hand oracle), gross (hand oracle), net (hand oracle), tax (hand oracle), tfr (hand oracle) | fixed_allowances (provider output) | — | blocker, explained variance, match | 2026-12-16 | 2027-06-01 |
+| `logistica-trasporto-confetra` | production | payslip or official example, primary, validation packet | conguaglio, extra month, ordinary month, termination | permanent, full time | — | EDR on thirteen months, headcount above 15, holidays on a Saturday or a Sunday, residual ferie, ROL and ex festività, trattamento integrativo and somma esente bands | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | fixed_allowances (provider output) | — | blocker, explained variance, match | 2026-12-16 | 2027-06-01 |
 | `metalmeccanico-confapi` | reviewed | primary | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount 16-50, minimo tranche of June, trattamento integrativo and somma esente bands | base_salary (source-linked), employee_contributions (hand oracle), employer_contributions (hand oracle), employer_cost (hand oracle), gross (hand oracle), net (hand oracle), tax (hand oracle), tfr (hand oracle) | — | — | match | 2026-12-13 | 2027-05-01 |
 | `metalmeccanico-federmeccanica` | production | payslip or official example, primary, real payslip, validation packet | conguaglio, extra month, ordinary month, partial month, termination | apprentice, full time, fixed term, full time, permanent, full time, permanent, hours not stated, permanent, part time | overtime, sickness | extra-month ratei above 15 days, headcount 16-50, headcount 50, minimo tranche of June, trattamento integrativo and somma esente bands | base_salary (provider output), employee_contributions (provider output), employer_contributions (hand oracle), employer_cost (hand oracle), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | — | employee_inps_rate (provider output) | match | 2026-12-10 | 2027-06-01 |
 | `multiservizi-anip` | exploratory | primary | ordinary month | permanent, full time | — | — | — | fixed_allowances (source-linked) | — | match | 2026-12-13 | — |
