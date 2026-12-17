@@ -1,5 +1,2046 @@
 {
   "schema_version": 1,
   "ccnl_id": "pubblici-esercizi-fipe-angem",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "base_salary_balneari_low_categories",
+      "institute": "base_salary",
+      "variant": "balneari_low_categories",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 249"
+      },
+      "discriminant": "balneari_low_categories",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule and input facts for base_salary/balneari_low_categories; collect a specific test."
+    },
+    {
+      "id": "base_salary_catering_transfer_guarantee",
+      "institute": "base_salary",
+      "variant": "catering_transfer_guarantee",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 230"
+      },
+      "discriminant": "catering_transfer_guarantee",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/catering_transfer_guarantee per Articolo 230, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_collective_catering",
+      "institute": "base_salary",
+      "variant": "collective_catering",
+      "source": {
+        "document_id": "fipe-accordo-integrativo-2024-06-26",
+        "section": "Livello"
+      },
+      "discriminant": "collective_catering",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use the separate catering sibling and verify September tranche dates."
+    },
+    {
+      "id": "base_salary_contingency",
+      "institute": "base_salary",
+      "variant": "contingency",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 163"
+      },
+      "discriminant": "contingency",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/contingency per Articolo 163, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_daily_divisor",
+      "institute": "base_salary",
+      "variant": "daily_divisor",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 159"
+      },
+      "discriminant": "daily_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_general_levels",
+      "institute": "base_salary",
+      "variant": "general_levels",
+      "source": {
+        "document_id": "fipe-accordo-integrativo-2024-06-26",
+        "section": "Livello"
+      },
+      "discriminant": "general_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Reconcile text, bundle numeric values, eligibility and computation; collect variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_hourly_divisor",
+      "institute": "base_salary",
+      "variant": "hourly_divisor",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 160"
+      },
+      "discriminant": "hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_maitre_percentage",
+      "institute": "base_salary",
+      "variant": "maitre_percentage",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 175"
+      },
+      "discriminant": "maitre_percentage",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule and input facts for base_salary/maitre_percentage; collect a specific test."
+    },
+    {
+      "id": "base_salary_night_venues_service",
+      "institute": "base_salary",
+      "variant": "night_venues_service",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 270"
+      },
+      "discriminant": "night_venues_service",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/night_venues_service per Articolo 270, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_percentualist_fixed_pay_option",
+      "institute": "base_salary",
+      "variant": "percentualist_fixed_pay_option",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 176"
+      },
+      "discriminant": "percentualist_fixed_pay_option",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/percentualist_fixed_pay_option per Articolo 176, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_percentualist_indirect_pay",
+      "institute": "base_salary",
+      "variant": "percentualist_indirect_pay",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 179"
+      },
+      "discriminant": "percentualist_indirect_pay",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/percentualist_indirect_pay per Articolo 179, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_quadri_allowance",
+      "institute": "base_salary",
+      "variant": "quadri_allowance",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 154"
+      },
+      "discriminant": "quadri_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#levels",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_service_banquets",
+      "institute": "base_salary",
+      "variant": "service_banquets",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 170"
+      },
+      "discriminant": "service_banquets",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/service_banquets per Articolo 170, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_service_bar",
+      "institute": "base_salary",
+      "variant": "service_bar",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 169"
+      },
+      "discriminant": "service_bar",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/service_bar per Articolo 169, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_service_family",
+      "institute": "base_salary",
+      "variant": "service_family",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 173"
+      },
+      "discriminant": "service_family",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/service_family per Articolo 173, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_service_local_agreements",
+      "institute": "base_salary",
+      "variant": "service_local_agreements",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 174"
+      },
+      "discriminant": "service_local_agreements",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/service_local_agreements per Articolo 174, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_service_percentage",
+      "institute": "base_salary",
+      "variant": "service_percentage",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 167"
+      },
+      "discriminant": "service_percentage",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule and input facts for base_salary/service_percentage; collect a specific test."
+    },
+    {
+      "id": "base_salary_service_restaurant",
+      "institute": "base_salary",
+      "variant": "service_restaurant",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 168"
+      },
+      "discriminant": "service_restaurant",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/service_restaurant per Articolo 168, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_small_firms",
+      "institute": "base_salary",
+      "variant": "small_firms",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 162"
+      },
+      "discriminant": "small_firms",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#levels",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+    },
+    {
+      "id": "base_salary_small_firms_renewal_table",
+      "institute": "base_salary",
+      "variant": "small_firms_renewal_table",
+      "source": {
+        "document_id": "fipe-accordo-integrativo-2024-06-26",
+        "section": "Articolo 161"
+      },
+      "discriminant": "small_firms_renewal_table",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/small_firms_renewal_table per Articolo 161, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_third_elements",
+      "institute": "base_salary",
+      "variant": "third_elements",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 165"
+      },
+      "discriminant": "third_elements",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement base_salary/third_elements per Articolo 165, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "bilateral_funds_nonpayment_indemnity",
+      "institute": "bilateral_funds",
+      "variant": "nonpayment_indemnity",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 24"
+      },
+      "discriminant": "nonpayment_indemnity",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "elemento distinto dello 0,60% in caso di mancato versamento; implement eligibility and calculation, add a collected variant-specific test."
+    },
+    {
+      "id": "bilateral_funds_territorial",
+      "institute": "bilateral_funds",
+      "variant": "territorial",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 24"
+      },
+      "discriminant": "territorial",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule and input facts for bilateral_funds/territorial; collect a specific test."
+    },
+    {
+      "id": "bilateral_income_support_crisis",
+      "institute": "bilateral_income_support",
+      "variant": "crisis",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 21"
+      },
+      "discriminant": "crisis",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:bilateral_income_support",
+      "calculation": "bilateral_income_support",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "sostegno in crisi/sospensione, almeno 20% dell’indennità di disoccupazione; implement eligibility and calculation, add a collected variant-specific test."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 11"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:bonus_pdr",
+      "calculation": "bonus_pdr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule and input facts for bonus_pdr/company; collect a specific test."
+    },
+    {
+      "id": "company_supplement_catering_transfer",
+      "institute": "company_supplement",
+      "variant": "catering_transfer",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 232"
+      },
+      "discriminant": "catering_transfer",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:company_supplement",
+      "calculation": "company_supplement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement company_supplement/catering_transfer per Articolo 232, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "company_supplement_company",
+      "institute": "company_supplement",
+      "variant": "company",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 18"
+      },
+      "discriminant": "company",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:company_supplement",
+      "calculation": "company_supplement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule and input facts for company_supplement/company; collect a specific test."
+    },
+    {
+      "id": "equalisation_element_company_2027",
+      "institute": "equalisation_element",
+      "variant": "company_2027",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 13"
+      },
+      "discriminant": "company_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#parameters.equalisation_element",
+      "calculation": "src/ccnl_engine: equalisation_element",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+    },
+    {
+      "id": "equalisation_element_fallback_2021",
+      "institute": "equalisation_element",
+      "variant": "fallback_2021",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 13"
+      },
+      "discriminant": "fallback_2021",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "importo lordo novembre 2021 se nessun accordo entro 31 ottobre 2020; implement eligibility and calculation, add a collected variant-specific test."
+    },
+    {
+      "id": "equalisation_element_renewal_2027",
+      "institute": "equalisation_element",
+      "variant": "renewal_2027",
+      "source": {
+        "document_id": "fipe-renewal-2024",
+        "section": "Art. 13"
+      },
+      "discriminant": "renewal_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#parameters.equalisation_element",
+      "calculation": "src/ccnl_engine: equalisation_element",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Reconcile text, bundle numeric values, eligibility and computation; collect variant-specific pytest node."
+    },
+    {
+      "id": "equalisation_element_renewal_welfare_2027",
+      "institute": "equalisation_element",
+      "variant": "renewal_welfare_2027",
+      "source": {
+        "document_id": "fipe-renewal-2024-06-05",
+        "section": "Art. 13"
+      },
+      "discriminant": "renewal_welfare_2027",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement equalisation_element/renewal_welfare_2027 per Art. 13; collect a specific pytest node."
+    },
+    {
+      "id": "equalisation_element_welfare_2021",
+      "institute": "equalisation_element",
+      "variant": "welfare_2021",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 13"
+      },
+      "discriminant": "welfare_2021",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "alternativa concordata di welfare 140 euro; implement eligibility and calculation, add a collected variant-specific test."
+    },
+    {
+      "id": "extraordinary_leave_family",
+      "institute": "extraordinary_leave",
+      "variant": "family",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 139"
+      },
+      "discriminant": "family",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:extraordinary_leave",
+      "calculation": "extraordinary_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule and input facts for extraordinary_leave/family; collect a specific test."
+    },
+    {
+      "id": "extraordinary_leave_student",
+      "institute": "extraordinary_leave",
+      "variant": "student",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 142"
+      },
+      "discriminant": "student",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:extraordinary_leave",
+      "calculation": "extraordinary_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule and input facts for extraordinary_leave/student; collect a specific test."
+    },
+    {
+      "id": "fixed_term_alberghi_diurni_caution_withholding",
+      "institute": "fixed_term",
+      "variant": "alberghi_diurni_caution_withholding",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 256"
+      },
+      "discriminant": "alberghi_diurni_caution_withholding",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:fixed_term",
+      "calculation": "fixed_term",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_term/alberghi_diurni_caution_withholding per Articolo 256; collect a specific pytest node."
+    },
+    {
+      "id": "fixed_term_alberghi_diurni_early_closure",
+      "institute": "fixed_term",
+      "variant": "alberghi_diurni_early_closure",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 255"
+      },
+      "discriminant": "alberghi_diurni_early_closure",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:fixed_term",
+      "calculation": "fixed_term",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_term/alberghi_diurni_early_closure per Articolo 255, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "fixed_term_alberghi_diurni_early_termination",
+      "institute": "fixed_term",
+      "variant": "alberghi_diurni_early_termination",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 256"
+      },
+      "discriminant": "alberghi_diurni_early_termination",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:fixed_term",
+      "calculation": "fixed_term",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_term/alberghi_diurni_early_termination per Articolo 256, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "fixed_term_balneari_caution_withholding",
+      "institute": "fixed_term",
+      "variant": "balneari_caution_withholding",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 242"
+      },
+      "discriminant": "balneari_caution_withholding",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:fixed_term",
+      "calculation": "fixed_term",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_term/balneari_caution_withholding per Articolo 242; collect a specific pytest node."
+    },
+    {
+      "id": "fixed_term_balneari_early_closure",
+      "institute": "fixed_term",
+      "variant": "balneari_early_closure",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 241"
+      },
+      "discriminant": "balneari_early_closure",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:fixed_term",
+      "calculation": "fixed_term",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_term/balneari_early_closure per Articolo 241, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "fixed_term_balneari_early_termination",
+      "institute": "fixed_term",
+      "variant": "balneari_early_termination",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 242"
+      },
+      "discriminant": "balneari_early_termination",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:fixed_term",
+      "calculation": "fixed_term",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fixed_term/balneari_early_termination per Articolo 242, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "fixed_term_seasonal",
+      "institute": "fixed_term",
+      "variant": "seasonal",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 95"
+      },
+      "discriminant": "seasonal",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:fixed_term",
+      "calculation": "fixed_term",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule and input facts for fixed_term/seasonal; collect a specific test."
+    },
+    {
+      "id": "fixed_term_seasonal_caution_withholding",
+      "institute": "fixed_term",
+      "variant": "seasonal_caution_withholding",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 97"
+      },
+      "discriminant": "seasonal_caution_withholding",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:fixed_term",
+      "calculation": "fixed_term",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Territorially defined cautionary withholding, maximum 50% of seasonal supplement and repayable on contractual completion. Implement and collect a variant-specific test."
+    },
+    {
+      "id": "fixed_term_seasonal_early_closure",
+      "institute": "fixed_term",
+      "variant": "seasonal_early_closure",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 96"
+      },
+      "discriminant": "seasonal_early_closure",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:fixed_term",
+      "calculation": "fixed_term",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Seasonal closure: half remaining contractual wage absent equivalent replacement work. Implement and collect a variant-specific test."
+    },
+    {
+      "id": "fixed_term_seasonal_early_termination",
+      "institute": "fixed_term",
+      "variant": "seasonal_early_termination",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 97"
+      },
+      "discriminant": "seasonal_early_termination",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:fixed_term",
+      "calculation": "fixed_term",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Unjustified premature fixed-term termination: remaining agreed wage absent equivalent replacement work. Implement and collect a variant-specific test."
+    },
+    {
+      "id": "fourteenth_month_all",
+      "institute": "fourteenth_month",
+      "variant": "all",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 184"
+      },
+      "discriminant": "all",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test. Candidate tests (unmarked): test_a_parental_march_takes_its_rateo_of_the_fourteenth_on_every_path[pubblici-esercizi-fipe-angem-funds1-gross1]"
+    },
+    {
+      "id": "fourteenth_month_renewal_parental_leave",
+      "institute": "fourteenth_month",
+      "variant": "renewal_parental_leave",
+      "source": {
+        "document_id": "fipe-renewal-2024-06-05",
+        "section": "Articolo 184"
+      },
+      "discriminant": "renewal_parental_leave",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:fourteenth_month",
+      "calculation": "fourteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement fourteenth_month/renewal_parental_leave per Articolo 184, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "health_fund_all",
+      "institute": "health_fund",
+      "variant": "all",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 186"
+      },
+      "discriminant": "all",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: health_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+    },
+    {
+      "id": "health_fund_nonpayment_renewal_16",
+      "institute": "health_fund",
+      "variant": "nonpayment_renewal_16",
+      "source": {
+        "document_id": "fipe-renewal-2024-06-05",
+        "section": "Articolo 186"
+      },
+      "discriminant": "nonpayment_renewal_16",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/nonpayment_renewal_16 per Articolo 186; collect a specific pytest node."
+    },
+    {
+      "id": "health_fund_quadri_quas",
+      "institute": "health_fund",
+      "variant": "quadri_quas",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 153"
+      },
+      "discriminant": "quadri_quas",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/quadri_quas per Articolo 153; collect a specific pytest node."
+    },
+    {
+      "id": "health_fund_quadri_renewal_2025_2026",
+      "institute": "health_fund",
+      "variant": "quadri_renewal_2025_2026",
+      "source": {
+        "document_id": "fipe-renewal-2024-06-05",
+        "section": "Articolo 153"
+      },
+      "discriminant": "quadri_renewal_2025_2026",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/quadri_renewal_2025_2026 per Articolo 153; collect a specific pytest node."
+    },
+    {
+      "id": "health_fund_renewal_fondest_2027",
+      "institute": "health_fund",
+      "variant": "renewal_fondest_2027",
+      "source": {
+        "document_id": "fipe-renewal-2024-06-05",
+        "section": "Articolo 186"
+      },
+      "discriminant": "renewal_fondest_2027",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement health_fund/renewal_fondest_2027 per Articolo 186; collect a specific pytest node."
+    },
+    {
+      "id": "holiday_pay_november_fourth",
+      "institute": "holiday_pay",
+      "variant": "november_fourth",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 133"
+      },
+      "discriminant": "november_fourth",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:holiday_pay",
+      "calculation": "holiday_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test holiday_pay/november_fourth with article 133 eligibility, amount and input facts; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "holiday_pay_rest_day",
+      "institute": "holiday_pay",
+      "variant": "rest_day",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 131"
+      },
+      "discriminant": "rest_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: holiday_pay",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+    },
+    {
+      "id": "holiday_work_alberghi_diurni",
+      "institute": "holiday_work",
+      "variant": "alberghi_diurni",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 264"
+      },
+      "discriminant": "alberghi_diurni",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:holiday_work",
+      "calculation": "holiday_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement holiday_work/alberghi_diurni per Articolo 264, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "holiday_work_balneari",
+      "institute": "holiday_work",
+      "variant": "balneari",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 247"
+      },
+      "discriminant": "balneari",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:holiday_work",
+      "calculation": "holiday_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement holiday_work/balneari per Articolo 247, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "holiday_work_ordinary",
+      "institute": "holiday_work",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 132"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: holiday_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+    },
+    {
+      "id": "injury_employer_full_wage",
+      "institute": "injury",
+      "variant": "employer_full_wage",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 191"
+      },
+      "discriminant": "employer_full_wage",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:injury",
+      "calculation": "injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement injury/employer_full_wage per Articolo 191, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "injury_general",
+      "institute": "injury",
+      "variant": "general",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 191"
+      },
+      "discriminant": "general",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+    },
+    {
+      "id": "leave_election_officers",
+      "institute": "leave",
+      "variant": "election_officers",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 140"
+      },
+      "discriminant": "election_officers",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:leave",
+      "calculation": "leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement leave/election_officers per Articolo 140, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "leave_ex_festivita",
+      "institute": "leave",
+      "variant": "ex_festivita",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 114"
+      },
+      "discriminant": "ex_festivita",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.leave_rules.permits",
+      "calculation": "src/ccnl_engine: leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test. Candidate tests (unmarked): test_the_ex_festivita_are_due_from_the_hire"
+    },
+    {
+      "id": "leave_ferie",
+      "institute": "leave",
+      "variant": "ferie",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 134"
+      },
+      "discriminant": "ferie",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.leave_rules",
+      "calculation": "src/ccnl_engine: leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+    },
+    {
+      "id": "leave_job_search_notice",
+      "institute": "leave",
+      "variant": "job_search_notice",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 208"
+      },
+      "discriminant": "job_search_notice",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:leave",
+      "calculation": "leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement leave/job_search_notice per Articolo 208, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "leave_marriage",
+      "institute": "leave",
+      "variant": "marriage",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 138"
+      },
+      "discriminant": "marriage",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:leave",
+      "calculation": "leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule and input facts for leave/marriage; collect a specific test."
+    },
+    {
+      "id": "leave_percentualist_paid_permits",
+      "institute": "leave",
+      "variant": "percentualist_paid_permits",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 141"
+      },
+      "discriminant": "percentualist_paid_permits",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:leave",
+      "calculation": "leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement leave/percentualist_paid_permits per Articolo 141, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "leave_renewal_fractional_months",
+      "institute": "leave",
+      "variant": "renewal_fractional_months",
+      "source": {
+        "document_id": "fipe-renewal-2024-06-05",
+        "section": "Articolo 135"
+      },
+      "discriminant": "renewal_fractional_months",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:leave",
+      "calculation": "leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement leave/renewal_fractional_months per Articolo 135, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "leave_rol_balneari",
+      "institute": "leave",
+      "variant": "rol_balneari",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 114"
+      },
+      "discriminant": "rol_balneari",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.leave_rules.permits",
+      "calculation": "src/ccnl_engine: leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test. Candidate tests (unmarked): test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on5-stabilimenti_balneari-76]"
+    },
+    {
+      "id": "leave_rol_general",
+      "institute": "leave",
+      "variant": "rol_general",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 114"
+      },
+      "discriminant": "rol_general",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.leave_rules.permits",
+      "calculation": "src/ccnl_engine: leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+    },
+    {
+      "id": "maternity_2018_topup",
+      "institute": "maternity",
+      "variant": "topup_2018",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 200"
+      },
+      "discriminant": "2018_topup",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:maternity",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement maternity/2018_topup per Articolo 200, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "maternity_compulsory",
+      "institute": "maternity",
+      "variant": "compulsory",
+      "source": {
+        "document_id": "fipe-renewal-2024",
+        "section": "Articolo 200"
+      },
+      "discriminant": "compulsory",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.insured_absence.maternity",
+      "calculation": "src/ccnl_engine: maternity",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Reconcile text, bundle numeric values, eligibility and computation; collect variant-specific pytest node."
+    },
+    {
+      "id": "meal_benefit_annex_c_contribution",
+      "institute": "meal_benefit",
+      "variant": "annex_c_contribution",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Allegato C"
+      },
+      "discriminant": "annex_c_contribution",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:meal_benefit",
+      "calculation": "meal_benefit",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement meal_benefit/annex_c_contribution per Allegato C, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "meal_benefit_annex_c_price",
+      "institute": "meal_benefit",
+      "variant": "annex_c_price",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Allegato C"
+      },
+      "discriminant": "annex_c_price",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:meal_benefit",
+      "calculation": "meal_benefit",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement meal_benefit/annex_c_price per Allegato C; collect a specific pytest node."
+    },
+    {
+      "id": "meal_benefit_coffee_break",
+      "institute": "meal_benefit",
+      "variant": "coffee_break",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 150"
+      },
+      "discriminant": "coffee_break",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:meal_benefit",
+      "calculation": "meal_benefit",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement meal_benefit/coffee_break per Articolo 150; collect a specific pytest node."
+    },
+    {
+      "id": "meal_benefit_daily_meals",
+      "institute": "meal_benefit",
+      "variant": "daily_meals",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 151"
+      },
+      "discriminant": "daily_meals",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:meal_benefit",
+      "calculation": "meal_benefit",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement meal_benefit/daily_meals per Articolo 151, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "night_work_alberghi_diurni",
+      "institute": "night_work",
+      "variant": "alberghi_diurni",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 261"
+      },
+      "discriminant": "alberghi_diurni",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:night_work",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule and input facts for night_work/alberghi_diurni; collect a specific test."
+    },
+    {
+      "id": "night_work_alberghi_diurni_23_to_24",
+      "institute": "night_work",
+      "variant": "alberghi_diurni_23_to_24",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 262"
+      },
+      "discriminant": "alberghi_diurni_23_to_24",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:night_work",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement night_work/alberghi_diurni_23_to_24 per Articolo 262, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "night_work_night_worker_23_to_24",
+      "institute": "night_work",
+      "variant": "night_worker_23_to_24",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 123"
+      },
+      "discriminant": "night_worker_23_to_24",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:night_work",
+      "calculation": "night_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test night_work/night_worker_23_to_24 with article 123 eligibility, amount and input facts; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "night_work_ordinary",
+      "institute": "night_work",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 124"
+      },
+      "discriminant": "ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+    },
+    {
+      "id": "overtime_alberghi_diurni",
+      "institute": "overtime",
+      "variant": "alberghi_diurni",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 263"
+      },
+      "discriminant": "alberghi_diurni",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule and input facts for overtime/alberghi_diurni; collect a specific test."
+    },
+    {
+      "id": "overtime_balneari_day_night",
+      "institute": "overtime",
+      "variant": "balneari_day_night",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 246"
+      },
+      "discriminant": "balneari_day_night",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement overtime/balneari_day_night per Articolo 246, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "overtime_day_night",
+      "institute": "overtime",
+      "variant": "day_night",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 126"
+      },
+      "discriminant": "day_night",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+    },
+    {
+      "id": "overtime_seasonal_compensatory_rest",
+      "institute": "overtime",
+      "variant": "seasonal_compensatory_rest",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 127"
+      },
+      "discriminant": "seasonal_compensatory_rest",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test overtime/seasonal_compensatory_rest with article 127 eligibility, amount and input facts; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "parental_leave_hourly",
+      "institute": "parental_leave",
+      "variant": "hourly",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 201"
+      },
+      "discriminant": "hourly",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.parental_hourly",
+      "calculation": "src/ccnl_engine: parental_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+    },
+    {
+      "id": "parental_leave_paid_daily_breaks",
+      "institute": "parental_leave",
+      "variant": "paid_daily_breaks",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 202"
+      },
+      "discriminant": "paid_daily_breaks",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement parental_leave/paid_daily_breaks per Articolo 202, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "parental_leave_renewal_indemnity",
+      "institute": "parental_leave",
+      "variant": "renewal_indemnity",
+      "source": {
+        "document_id": "fipe-renewal-2024-06-05",
+        "section": "Articolo 201"
+      },
+      "discriminant": "renewal_indemnity",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement parental_leave/renewal_indemnity per Articolo 201, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "part_time_elastic_annual_indemnity",
+      "institute": "part_time",
+      "variant": "elastic_annual_indemnity",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 83"
+      },
+      "discriminant": "elastic_annual_indemnity",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Alternative to elastic 1.5% premiums: annual indemnity at least €120 in monthly instalments. Implement and collect a variant-specific test."
+    },
+    {
+      "id": "part_time_elastic_hours",
+      "institute": "part_time",
+      "variant": "elastic_hours",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 82"
+      },
+      "discriminant": "elastic_hours",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule and input facts for part_time/elastic_hours; collect a specific test."
+    },
+    {
+      "id": "part_time_supplementary_ratei",
+      "institute": "part_time",
+      "variant": "supplementary_ratei",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 79"
+      },
+      "discriminant": "supplementary_ratei",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Supplementary hours: 30% flat conguaglio for thirteenth, fourteenth, holiday pay and TFR. Implement and collect a variant-specific test."
+    },
+    {
+      "id": "part_time_weekend",
+      "institute": "part_time",
+      "variant": "weekend",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 84"
+      },
+      "discriminant": "weekend",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule and input facts for part_time/weekend; collect a specific test."
+    },
+    {
+      "id": "pension_fund_employer_contribution",
+      "institute": "pension_fund",
+      "variant": "employer_contribution",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 185"
+      },
+      "discriminant": "employer_contribution",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pension_fund/employer_contribution per Articolo 185, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "pension_fund_fonte",
+      "institute": "pension_fund",
+      "variant": "fonte",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 185"
+      },
+      "discriminant": "fonte",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+    },
+    {
+      "id": "pension_fund_renewal_fixed_term",
+      "institute": "pension_fund",
+      "variant": "renewal_fixed_term",
+      "source": {
+        "document_id": "fipe-renewal-2024-06-05",
+        "section": "Articolo 185"
+      },
+      "discriminant": "renewal_fixed_term",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:pension_fund",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pension_fund/renewal_fixed_term per Articolo 185, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "seniority_increments_all_levels",
+      "institute": "seniority_increments",
+      "variant": "all_levels",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 182"
+      },
+      "discriminant": "all_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#parameters.seniority_increments",
+      "calculation": "src/ccnl_engine: seniority_increments",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+    },
+    {
+      "id": "seniority_increments_catering_historical_supplement",
+      "institute": "seniority_increments",
+      "variant": "catering_historical_supplement",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Allegato F"
+      },
+      "discriminant": "catering_historical_supplement",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:seniority_increments",
+      "calculation": "seniority_increments",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority_increments/catering_historical_supplement per Allegato F, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "seniority_increments_quadriennial",
+      "institute": "seniority_increments",
+      "variant": "quadriennial",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 182"
+      },
+      "discriminant": "quadriennial",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:seniority_increments",
+      "calculation": "seniority_increments",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement seniority_increments/quadriennial per Articolo 182, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "sickness_alberghi_diurni",
+      "institute": "sickness",
+      "variant": "alberghi_diurni",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 266"
+      },
+      "discriminant": "alberghi_diurni",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.subsector_rules.alberghi_diurni",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test. Candidate tests (unmarked): test_the_share_needs_the_recognition[alberghi_diurni]"
+    },
+    {
+      "id": "sickness_balneari",
+      "institute": "sickness",
+      "variant": "balneari",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 250"
+      },
+      "discriminant": "balneari",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.subsector_rules.stabilimenti_balneari",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test. Candidate tests (unmarked): test_the_share_needs_the_recognition[stabilimenti_balneari]"
+    },
+    {
+      "id": "sickness_general",
+      "institute": "sickness",
+      "variant": "general",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 190"
+      },
+      "discriminant": "general",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check carenza duration and INPS interaction against the scanned clause, engine and a specific collected scenario."
+    },
+    {
+      "id": "sickness_inps_employer_topup",
+      "institute": "sickness",
+      "variant": "inps_employer_topup",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 190"
+      },
+      "discriminant": "inps_employer_topup",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement sickness/inps_employer_topup per Articolo 190, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "sunday_work_rest_elsewhere",
+      "institute": "sunday_work",
+      "variant": "rest_elsewhere",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 130"
+      },
+      "discriminant": "rest_elsewhere",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: sunday_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+    },
+    {
+      "id": "temporary_work_balneari_extra_20_percent",
+      "institute": "temporary_work",
+      "variant": "balneari_extra_20_percent",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 164"
+      },
+      "discriminant": "balneari_extra_20_percent",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:temporary_work",
+      "calculation": "temporary_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement temporary_work/balneari_extra_20_percent per Articolo 164, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "temporary_work_extra_hourly_rate",
+      "institute": "temporary_work",
+      "variant": "extra_hourly_rate",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 164"
+      },
+      "discriminant": "extra_hourly_rate",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:temporary_work",
+      "calculation": "temporary_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement temporary_work/extra_hourly_rate per Articolo 164, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "temporary_work_extra_surroga",
+      "institute": "temporary_work",
+      "variant": "extra_surroga",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 104"
+      },
+      "discriminant": "extra_surroga",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:temporary_work",
+      "calculation": "temporary_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule and input facts for temporary_work/extra_surroga; collect a specific test."
+    },
+    {
+      "id": "temporary_work_renewal_extra_hourly",
+      "institute": "temporary_work",
+      "variant": "renewal_extra_hourly",
+      "source": {
+        "document_id": "fipe-accordo-integrativo-2024-06-26",
+        "section": "Articolo 164"
+      },
+      "discriminant": "renewal_extra_hourly",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:temporary_work",
+      "calculation": "temporary_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement temporary_work/renewal_extra_hourly per Articolo 164, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "termination_notice_all",
+      "institute": "termination_notice",
+      "variant": "all",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 208"
+      },
+      "discriminant": "all",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_apprentice",
+      "institute": "termination_notice",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 60"
+      },
+      "discriminant": "apprentice",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "30-day apprentice notice and article 209 substitute indemnity at end of apprenticeship. Implement and collect a variant-specific test."
+    },
+    {
+      "id": "termination_notice_indemnity",
+      "institute": "termination_notice",
+      "variant": "indemnity",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 209"
+      },
+      "discriminant": "indemnity",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+    },
+    {
+      "id": "termination_pay_contract_catering_change",
+      "institute": "termination_pay",
+      "variant": "contract_catering_change",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 238"
+      },
+      "discriminant": "contract_catering_change",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:termination_pay",
+      "calculation": "termination_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule and input facts for termination_pay/contract_catering_change; collect a specific test."
+    },
+    {
+      "id": "termination_pay_seniority_exclusion_2018_2021",
+      "institute": "termination_pay",
+      "variant": "seniority_exclusion_2018_2021",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 217"
+      },
+      "discriminant": "seniority_exclusion_2018_2021",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:termination_pay",
+      "calculation": "termination_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement termination_pay/seniority_exclusion_2018_2021 per Articolo 217, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "termination_pay_tfr",
+      "institute": "termination_pay",
+      "variant": "tfr",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 217"
+      },
+      "discriminant": "tfr",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:termination_pay",
+      "calculation": "termination_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule and input facts for termination_pay/tfr; collect a specific test."
+    },
+    {
+      "id": "thirteenth_month_all",
+      "institute": "thirteenth_month",
+      "variant": "all",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 183"
+      },
+      "discriminant": "all",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test. Candidate tests (unmarked): test_two_fractions_make_one_rateo_on_every_path[no-change-10]"
+    },
+    {
+      "id": "thirteenth_month_maternity_2018_20_percent",
+      "institute": "thirteenth_month",
+      "variant": "maternity_2018_20_percent",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 183"
+      },
+      "discriminant": "maternity_2018_20_percent",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement thirteenth_month/maternity_2018_20_percent per Articolo 183, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "thirteenth_month_renewal_parental_leave",
+      "institute": "thirteenth_month",
+      "variant": "renewal_parental_leave",
+      "source": {
+        "document_id": "fipe-renewal-2024-06-05",
+        "section": "Articolo 183"
+      },
+      "discriminant": "renewal_parental_leave",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement thirteenth_month/renewal_parental_leave per Articolo 183, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "training_fund_quadrifor",
+      "institute": "training_fund",
+      "variant": "quadrifor",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 155"
+      },
+      "discriminant": "quadrifor",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:training_fund",
+      "calculation": "training_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement training_fund/quadrifor per Articolo 155, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "travel_reimbursement_alberghi_diurni_return",
+      "institute": "travel_reimbursement",
+      "variant": "alberghi_diurni_return",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 254"
+      },
+      "discriminant": "alberghi_diurni_return",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:travel_reimbursement",
+      "calculation": "travel_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement travel_reimbursement/alberghi_diurni_return per Articolo 254, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "travel_reimbursement_balneari_return",
+      "institute": "travel_reimbursement",
+      "variant": "balneari_return",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 240"
+      },
+      "discriminant": "balneari_return",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:travel_reimbursement",
+      "calculation": "travel_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement travel_reimbursement/balneari_return per Articolo 240, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "travel_reimbursement_holiday_recall",
+      "institute": "travel_reimbursement",
+      "variant": "holiday_recall",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 135"
+      },
+      "discriminant": "holiday_recall",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:travel_reimbursement",
+      "calculation": "travel_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test travel_reimbursement/holiday_recall with article 135 eligibility, amount and input facts; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "travel_reimbursement_probation_out_of_province",
+      "institute": "travel_reimbursement",
+      "variant": "probation_out_of_province",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 110"
+      },
+      "discriminant": "probation_out_of_province",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:travel_reimbursement",
+      "calculation": "travel_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test travel_reimbursement/probation_out_of_province with article 110 eligibility, amount and input facts; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "travel_reimbursement_seasonal_return",
+      "institute": "travel_reimbursement",
+      "variant": "seasonal_return",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 97"
+      },
+      "discriminant": "seasonal_return",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:travel_reimbursement",
+      "calculation": "travel_reimbursement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reimburse return fare on specified dismissals during probation/early termination. Implement and collect a variant-specific test."
+    },
+    {
+      "id": "union_contributions_covelco",
+      "institute": "union_contributions",
+      "variant": "covelco",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 40"
+      },
+      "discriminant": "covelco",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:union_contributions",
+      "calculation": "union_contributions",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "trattenuta 0,10% salvo rifiuto scritto art. 41; implement eligibility and calculation, add a collected variant-specific test."
+    },
+    {
+      "id": "union_contributions_membership",
+      "institute": "union_contributions",
+      "variant": "membership",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 53"
+      },
+      "discriminant": "membership",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:union_contributions",
+      "calculation": "union_contributions",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "trattenuta sindacale su delega almeno 1% paga base e contingenza; implement eligibility and calculation, add a collected variant-specific test."
+    },
+    {
+      "id": "union_leave_annex_m_representatives",
+      "institute": "union_leave",
+      "variant": "annex_m_representatives",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Allegato M, articolo 23"
+      },
+      "discriminant": "annex_m_representatives",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/annex_m_representatives per Allegato M, articolo 23, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "union_leave_annex_m_rsa",
+      "institute": "union_leave",
+      "variant": "annex_m_rsa",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Allegato M, articolo 24"
+      },
+      "discriminant": "annex_m_rsa",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/annex_m_rsa per Allegato M, articolo 24; collect a specific pytest node."
+    },
+    {
+      "id": "union_leave_assembly_paid",
+      "institute": "union_leave",
+      "variant": "assembly_paid",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 49"
+      },
+      "discriminant": "assembly_paid",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "dieci ore annue di assemblea normalmente retribuite; implement eligibility and calculation, add a collected variant-specific test."
+    },
+    {
+      "id": "union_leave_representatives_paid",
+      "institute": "union_leave",
+      "variant": "representatives_paid",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 45"
+      },
+      "discriminant": "representatives_paid",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "permessi retribuiti per rappresentanti RSU e dirigenti; implement eligibility and calculation, add a collected variant-specific test."
+    },
+    {
+      "id": "union_leave_rsa_paid",
+      "institute": "union_leave",
+      "variant": "rsa_paid",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 46"
+      },
+      "discriminant": "rsa_paid",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "permessi retribuiti rappresentanti RSA; implement eligibility and calculation, add a collected variant-specific test."
+    },
+    {
+      "id": "union_leave_violence_assembly",
+      "institute": "union_leave",
+      "variant": "violence_assembly",
+      "source": {
+        "document_id": "fipe-renewal-2024-06-05",
+        "section": "Rinnovo, assemblea"
+      },
+      "discriminant": "violence_assembly",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement union_leave/violence_assembly per Rinnovo, assemblea, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "work_clothing_uniforms",
+      "institute": "work_clothing",
+      "variant": "uniforms",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 148"
+      },
+      "discriminant": "uniforms",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:work_clothing",
+      "calculation": "work_clothing",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement work_clothing/uniforms per Articolo 148, including eligibility and amount; collect a variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_apprentice",
+      "institute": "worker_category",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 68"
+      },
+      "discriminant": "apprentice",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#apprenticeship",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test. Candidate tests (unmarked): test_the_fourth_year_is_paid_at_95_percent[3-professionalizzante_48_mesi-47-0.95-pubblici-esercizi-fipe-angem]"
+    },
+    {
+      "id": "worker_category_apprentice_training_paid",
+      "institute": "worker_category",
+      "variant": "apprentice_training_paid",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 65"
+      },
+      "discriminant": "apprentice_training_paid",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay apprentice training outside work shift, excluded from working-hours count. Implement and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_educational_apprentice",
+      "institute": "worker_category",
+      "variant": "educational_apprentice",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 75"
+      },
+      "discriminant": "educational_apprentice",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Educational apprenticeship paid 50%, 50%, 65%, 70% for extra-curricular employer hours; higher education instead follows article 68. Implement and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_higher_duties",
+      "institute": "worker_category",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 58"
+      },
+      "discriminant": "higher_duties",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay higher-level remuneration during assignment, subject to replacement and three-month permanent assignment rule. Implement and collect a variant-specific test."
+    },
+    {
+      "id": "worker_category_renewal_level6_to_6s",
+      "institute": "worker_category",
+      "variant": "renewal_level6_to_6s",
+      "source": {
+        "document_id": "fipe-renewal-2024-06-05",
+        "section": "Articolo 54"
+      },
+      "discriminant": "renewal_level6_to_6s",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement worker_category/renewal_level6_to_6s per Articolo 54; collect a specific pytest node."
+    },
+    {
+      "id": "worker_category_seasonal_apprentice",
+      "institute": "worker_category",
+      "variant": "seasonal_apprentice",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 74"
+      },
+      "discriminant": "seasonal_apprentice",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:worker_category",
+      "calculation": "worker_category",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule and input facts for worker_category/seasonal_apprentice; collect a specific test."
+    },
+    {
+      "id": "working_time_balneari_non_impiegati",
+      "institute": "working_time",
+      "variant": "balneari_non_impiegati",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 245"
+      },
+      "discriminant": "balneari_non_impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.subsector_rules.stabilimenti_balneari",
+      "calculation": "src/ccnl_engine: working_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test. Candidate tests (unmarked): test_the_balneari_take_their_sickness_and_divisor"
+    },
+    {
+      "id": "working_time_multiperiod",
+      "institute": "working_time",
+      "variant": "multiperiod",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 117"
+      },
+      "discriminant": "multiperiod",
+      "rule": "ccnl/pubblici-esercizi-fipe-angem:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test working_time/multiperiod with article 117 eligibility, amount and input facts; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "working_time_weekly",
+      "institute": "working_time",
+      "variant": "weekly",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 111"
+      },
+      "discriminant": "weekly",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: working_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+    }
+  ]
 }
