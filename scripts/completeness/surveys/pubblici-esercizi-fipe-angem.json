@@ -1,0 +1,2883 @@
+{
+  "ccnl_id": "pubblici-esercizi-fipe-angem",
+  "texts": [
+    {
+      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+      "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85",
+      "version": "CCNL 8 febbraio 2018",
+      "signed_on": "2018-02-08"
+    },
+    {
+      "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+      "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43",
+      "version": "Rinnovo sottoscritto 5 giugno 2024",
+      "signed_on": "2024-06-05"
+    },
+    {
+      "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+      "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922",
+      "version": "Accordo integrativo e tabelle 26 giugno 2024",
+      "signed_on": "2024-06-26"
+    },
+    {
+      "url": "https://www.fipe.it/wp-content/uploads/2021/12/CCNL-FIPE-FIRMATO-completo-low.pdf",
+      "sha256": "fd96943d477e6cfee703c130723cdf61bf39935d3deef58791032616f9ef9520",
+      "version": "CCNL FIPE 2018, altra riproduzione",
+      "signed_on": "2018-02-08"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "bonus_pdr",
+      "variant": "company",
+      "clause": "Articolo 11",
+      "text": 0,
+      "page": 27,
+      "quote": "Articolo 11 —- Premio di risultato\n\n(1) L'erogazione di elementi economici ulteriori rispetto a quanto già\nprevisto dal presente Contratto è prev",
+      "requirement_ids": [
+        "bonus_pdr_company"
+      ]
+    },
+    {
+      "id": "equalisation_element",
+      "variant": "company_2027",
+      "clause": "Articolo 13",
+      "text": 0,
+      "page": 28,
+      "quote": "Articolo 13 — Effettività della diffusione della contrattazione di secondo\n\nlivello\n\n(1) Le parti concordano di istituire un premio di risultato",
+      "requirement_ids": [
+        "equalisation_element_company_2027"
+      ]
+    },
+    {
+      "id": "company_supplement",
+      "variant": "company",
+      "clause": "Articolo 18",
+      "text": 0,
+      "page": 34,
+      "quote": "Articolo 18 Retribuzione onnicomprensiva\n\n(1) Tenuto conto delle peculiari caratteristiche del mercato del lavoro del\nSettore, con particolare ri",
+      "requirement_ids": [
+        "company_supplement_company"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "territorial",
+      "clause": "Articolo 24",
+      "text": 0,
+      "page": 40,
+      "quote": "Articolo 24 - Finanziamento\n\n(1) AI fine di assicurare operatività all'Ente Bilaterale Nazionale ed agli Enti\n\nBilaterali Territoriali, costituit",
+      "requirement_ids": [
+        "bilateral_funds_territorial"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice",
+      "clause": "Articolo 68",
+      "text": 0,
+      "page": 74,
+      "quote": "Articolo 68 — Retribuzione\n\n(1) La retribuzione degli apprendisti è determinata con riferimento alla\nnormale-retribuzione -dei-lavoratori- qualif",
+      "requirement_ids": [
+        "worker_category_apprentice"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "seasonal_apprentice",
+      "clause": "Articolo 74",
+      "text": 0,
+      "page": 76,
+      "quote": "Articolo 74 — Apprendistato in cicli stagionali\n\n(1) Fermo restando il limite massimo di durata previsto dal presente\ncontratto, ai sensi e per g",
+      "requirement_ids": [
+        "worker_category_seasonal_apprentice"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "elastic_hours",
+      "clause": "Articolo 82",
+      "text": 0,
+      "page": 81,
+      "quote": "Articolo 82 - Clausole elastiche\n\n(1) Nell'ambito della contrattazione di secondo livello, territoriale\naziendale, le parti stipulanti il present",
+      "requirement_ids": [
+        "part_time_elastic_hours"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "weekend",
+      "clause": "Articolo 84",
+      "text": 0,
+      "page": 82,
+      "quote": "Articolo 84 - Part time weekend\n\n(1) Possono essere stipulati contratti di lavoro a tempo parziale della durata di\nalmeno otto ore settimanali, p",
+      "requirement_ids": [
+        "part_time_weekend"
+      ]
+    },
+    {
+      "id": "fixed_term",
+      "variant": "seasonal",
+      "clause": "Articolo 95",
+      "text": 0,
+      "page": 87,
+      "quote": "Articolo 95 - Maggiorazione contratti a termine in aziende di stagione\n\n(1) Ferme restando le condizioni di miglior favore in atto per effetto de",
+      "requirement_ids": [
+        "fixed_term_seasonal"
+      ]
+    },
+    {
+      "id": "temporary_work",
+      "variant": "extra_surroga",
+      "clause": "Articolo 104",
+      "text": 0,
+      "page": 90,
+      "quote": "Articolo 104 -— Lavoro extra e di surroga\n\n(1) Sono speciali servizi, in occasione dei quali è consentita l'assunzione\ndiretta di manodopera per",
+      "requirement_ids": [
+        "temporary_work_extra_surroga"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "weekly",
+      "clause": "Articolo 111",
+      "text": 0,
+      "page": 93,
+      "quote": "Articolo 111 Orario normale settimanale\n\n(1) La normale durata del lavoro settimanale effettivo è fissata in 40 ore,\nsalvo quanto diversamente st",
+      "requirement_ids": [
+        "working_time_weekly"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "rol_general",
+      "clause": "Articolo 114",
+      "text": 0,
+      "page": 94,
+      "quote": "Articolo 114- Riduzione dell’orario\n\n(1) Ferma restando la durata dell'orario settimanale normale prevista\ndall'articolo -109;-viene»concordata-u",
+      "requirement_ids": [
+        "leave_rol_general"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "rol_balneari",
+      "clause": "Articolo 114",
+      "text": 0,
+      "page": 94,
+      "quote": "Articolo 114- Riduzione dell’orario\n\n(1) Ferma restando la durata dell'orario settimanale normale prevista\ndall'articolo -109;-viene»concordata-u",
+      "requirement_ids": [
+        "leave_rol_balneari"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "ex_festivita",
+      "clause": "Articolo 114",
+      "text": 0,
+      "page": 94,
+      "quote": "Articolo 114- Riduzione dell’orario\n\n(1) Ferma restando la durata dell'orario settimanale normale prevista\ndall'articolo -109;-viene»concordata-u",
+      "requirement_ids": [
+        "leave_ex_festivita"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "ordinary",
+      "clause": "Articolo 124",
+      "text": 0,
+      "page": 99,
+      "quote": "Articolo 124 - Maggiorazione per lavero notturno\n\n(1) Le ore di lavoro nottumo svolto dalle ore ventiquattro alle ore sei\nverranno retribuite con",
+      "requirement_ids": [
+        "night_work_ordinary"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "day_night",
+      "clause": "Articolo 126",
+      "text": 0,
+      "page": 99,
+      "quote": "Articolo 126 - Maggiorazione per lavoro straordinario\n\n(1) II lavoro straordinario è compensato con la retribuzione ragguagliata ad\nore maggiorat",
+      "requirement_ids": [
+        "overtime_day_night"
+      ]
+    },
+    {
+      "id": "sunday_work",
+      "variant": "rest_elsewhere",
+      "clause": "Articolo 130",
+      "text": 0,
+      "page": 101,
+      "quote": "Articolo 130 — Lavoro domenicale\n\n(1) A partire dal 1° gennaio 1991, ai lavoratori che, ai sensi della legge 22\nfebbraio 1934, n. 370, godano del",
+      "requirement_ids": [
+        "sunday_work_rest_elsewhere"
+      ]
+    },
+    {
+      "id": "holiday_pay",
+      "variant": "rest_day",
+      "clause": "Articolo 131",
+      "text": 0,
+      "page": 102,
+      "quote": "Articolo 131 - Festività\n\n(1) Le festività per le quali viene stabilito il trattamento economico di cui al\npresente articolo sono le seguenti:\n\nF",
+      "requirement_ids": [
+        "holiday_pay_rest_day"
+      ]
+    },
+    {
+      "id": "holiday_work",
+      "variant": "ordinary",
+      "clause": "Articolo 132",
+      "text": 0,
+      "page": 103,
+      "quote": "Articolo 132 — Maggiorazione per festività\n\n(1) AI personale che presta la propria opera nelle festività di cui al presente\narticolo è dovuta, ol",
+      "requirement_ids": [
+        "holiday_work_ordinary"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "ferie",
+      "clause": "Articolo 134",
+      "text": 0,
+      "page": 104,
+      "quote": "Articolo 134 — Determinazione del periodo di ferie\n\n(1) Tutto il personale ha diritto ad un periodo di ferie nelle misura di ventisei\ngiorni. A t",
+      "requirement_ids": [
+        "leave_ferie"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "marriage",
+      "clause": "Articolo 138",
+      "text": 0,
+      "page": 106,
+      "quote": "Articolo 138 — Congedo per matrimonio\n\n(1) 11 personale, che non sia în periodo di prova, ha diritto ad un congedo\nstraordinario retribuito di qu",
+      "requirement_ids": [
+        "leave_marriage"
+      ]
+    },
+    {
+      "id": "extraordinary_leave",
+      "variant": "family",
+      "clause": "Articolo 139",
+      "text": 0,
+      "page": 106,
+      "quote": "Articolo 139 - Congedo per motivi familiari\n\n(1) In caso di comprovata disgrazia a familiari legati da stretto vincolo di\nparentela o di affinità",
+      "requirement_ids": [
+        "extraordinary_leave_family"
+      ]
+    },
+    {
+      "id": "extraordinary_leave",
+      "variant": "student",
+      "clause": "Articolo 142",
+      "text": 0,
+      "page": 108,
+      "quote": "Articolo 142- Permessi per lavoratori studenti (diritto allo studio)\n\n(1) Al fine di contribuire al miglioramento culturale e professionale dei\nl",
+      "requirement_ids": [
+        "extraordinary_leave_student"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "quadri_allowance",
+      "clause": "Articolo 154",
+      "text": 0,
+      "page": 114,
+      "quote": "Articolo 154 — Indennità di funzione\n\n(1) Ai Quadri è riconosciuta una indennità di funzione mensile, assorbibile\nfino a concorrenza dai trattame",
+      "requirement_ids": [
+        "base_salary_quadri_allowance"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "daily_divisor",
+      "clause": "Articolo 159",
+      "text": 0,
+      "page": 116,
+      "quote": "Articolo 159- Determinazione della retribuzione giornaliera\n\n(1) La retribuzione giornaliera si ottiene dividendo la retribuzione mensile\nper ven",
+      "requirement_ids": [
+        "base_salary_daily_divisor"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "hourly_divisor",
+      "clause": "Articolo 160",
+      "text": 0,
+      "page": 116,
+      "quote": "Articolo 160 - Determinazione della retribuzione oraria\n\n(1) La retribuzione oraria si ottiene dividendo la retribuzione per:\n\n- 190 per il perso",
+      "requirement_ids": [
+        "base_salary_hourly_divisor"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "small_firms",
+      "clause": "Articolo 162",
+      "text": 0,
+      "page": 118,
+      "quote": "articolo 162\n\n@) Per gli apprendisti si fa rinvio a quanto previsto dall’articolo 68 del\npresente contratto.\n\nArticolo 162 — Paga base nazionale",
+      "requirement_ids": [
+        "base_salary_small_firms"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "service_percentage",
+      "clause": "Articolo 167",
+      "text": 0,
+      "page": 120,
+      "quote": "Articolo 167 — Percentuale di servizio\n\n(1) La percentuale di servizio dovrà essere corrisposta entro i limiti minimi e\nmassimi stabiliti negli a",
+      "requirement_ids": [
+        "base_salary_service_percentage"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "maitre_percentage",
+      "clause": "Articolo 175",
+      "text": 0,
+      "page": 123,
+      "quote": "Articolo 175 - Trattamento economico maitres e capi camerieri percentualisti\n\n(1) Ai maitres o capi camerieri oltre alla percentuale di servizio",
+      "requirement_ids": [
+        "base_salary_maitre_percentage"
+      ]
+    },
+    {
+      "id": "seniority_increments",
+      "variant": "all_levels",
+      "clause": "Articolo 182",
+      "text": 0,
+      "page": 126,
+      "quote": "Articolo 182- Scatti di anzianità\n\n(1) A tutto il personale verranno riconosciuti sei scatti per l'anzianità di\nservizio prestata senza interruzi",
+      "requirement_ids": [
+        "seniority_increments_all_levels"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "all",
+      "clause": "Articolo 183",
+      "text": 0,
+      "page": 127,
+      "quote": "Articolo 183 — Tredicesima mensilità\n\n(1) Salvo quanto previsto dagli articoli 167 e seguenti, in occasione delle\nricorrenze natalizie a tutto il",
+      "requirement_ids": [
+        "thirteenth_month_all"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "all",
+      "clause": "Articolo 184",
+      "text": 0,
+      "page": 128,
+      "quote": "Articolo 184- Quattordicesima mensilità\n\n(1) Salvo quanto previsto dagli articoli 167 e seguentia tutto il personale sarà\ncorrisposta una mensili",
+      "requirement_ids": [
+        "fourteenth_month_all"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "fonte",
+      "clause": "Articolo 185",
+      "text": 0,
+      "page": 128,
+      "quote": "Articolo 185 - Previdenza complementare\n\n126",
+      "requirement_ids": [
+        "pension_fund_fonte"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "all",
+      "clause": "Articolo 186",
+      "text": 0,
+      "page": 129,
+      "quote": "Articolo 186 — Assistenza sanitaria integrativa\n\n(1) Fipe, Filcams, Fisascat e Uiltucs ritenendo strategico ampliare la gamma\ndegli istituti di w",
+      "requirement_ids": [
+        "health_fund_all"
+      ]
+    },
+    {
+      "id": "injury",
+      "variant": "general",
+      "clause": "Articolo 191",
+      "text": 0,
+      "page": 134,
+      "quote": "Articolo 191- Infortunio\n\n(1) Il datore di lavoro è tenuto ad assicurare presso l'INAIL il personale\nsoggetto all'obbligo assicurativo contro gli",
+      "requirement_ids": [
+        "injury_general"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "hourly",
+      "clause": "Articolo 201",
+      "text": 0,
+      "page": 141,
+      "quote": "Articolo 201 - Congedo parentale\n\n(1) Nei primi 12 ami di vita del figlio, ciascun genitore ha diritto di astenersi\ndal lavoro (congedo parentale",
+      "requirement_ids": [
+        "parental_leave_hourly"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "all",
+      "clause": "Articolo 208",
+      "text": 0,
+      "page": 143,
+      "quote": "articolo 208.\nCAPO II - PREAVVISO\nArticolo 208 - Preavviso\n(1) Tanto per il caso di licenziamento quanto per quello di dimissioni i\n\ntermini di p",
+      "requirement_ids": [
+        "termination_notice_all"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "indemnity",
+      "clause": "Articolo 209",
+      "text": 0,
+      "page": 144,
+      "quote": "Articolo 209 — Indennità sostitutiva del preavviso\n\n(1) Il datore di lavoro, in luogo del preavviso, potrà dare al personale\nlicenziato, per l'in",
+      "requirement_ids": [
+        "termination_notice_indemnity"
+      ]
+    },
+    {
+      "id": "termination_pay",
+      "variant": "tfr",
+      "clause": "Articolo 217",
+      "text": 0,
+      "page": 148,
+      "quote": "Articolo 217- Trattamento di fine rapporto\n\n(1) In ogni caso di cessazione del rapporto di lavoro il prestatore di lavoro ha\ndiritto ad un tratta",
+      "requirement_ids": [
+        "termination_pay_tfr"
+      ]
+    },
+    {
+      "id": "termination_pay",
+      "variant": "contract_catering_change",
+      "clause": "Articolo 238",
+      "text": 0,
+      "page": 161,
+      "quote": "Articolo 238 - Anzianità di servizio e trattamenti di fine rapporto\n\n(1) In relazione al Decreto del Ministero dei Trasporti del 22 giugno 1971,",
+      "requirement_ids": [
+        "termination_pay_contract_catering_change"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "balneari_non_impiegati",
+      "clause": "Articolo 245",
+      "text": 0,
+      "page": 166,
+      "quote": "Articolo 245 — Distribuzione dell’orario di lavoro\n\n(1) In deroga a quanto previsto dall'articolo 111 la durata normale del lavoro\nsettimanale ef",
+      "requirement_ids": [
+        "working_time_balneari_non_impiegati"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "balneari_low_categories",
+      "clause": "Articolo 249",
+      "text": 0,
+      "page": 167,
+      "quote": "Articolo 249 — Retribuzioni stabilimenti balneari Ill e IV categoria\n\n(1) Resta confermata l'applicazione della riduzione prevista dall’articolo",
+      "requirement_ids": [
+        "base_salary_balneari_low_categories"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "general",
+      "clause": "Articolo 190",
+      "text": 0,
+      "page": 133,
+      "quote": "Articolo 190 - Prestazioni",
+      "requirement_ids": [
+        "sickness_general"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "balneari",
+      "clause": "Articolo 250",
+      "text": 0,
+      "page": 167,
+      "quote": "Articolo 250 - Malattia\n\n(1) Durante il periodo di malattia il lavoratore avrà diritto, alle normali\nscadenze dei periodi di paga:\n\n2) ad una ind",
+      "requirement_ids": [
+        "sickness_balneari"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "alberghi_diurni",
+      "clause": "Articolo 261",
+      "text": 0,
+      "page": 174,
+      "quote": "Articolo 261- Maggiorazione per lavoro notturno\n\n(1) Le ore di lavoro notturno svolto dalle ore ventiquattro alle ore sei\nverranno retribuite con",
+      "requirement_ids": [
+        "night_work_alberghi_diurni"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "alberghi_diurni",
+      "clause": "Articolo 263",
+      "text": 0,
+      "page": 175,
+      "quote": "Articolo 263 - Maggiorazione per lavoro straordinario\n\n(1) Il lavoro straordinario è compensato con la retribuzione ragguagliata ad\nore maggiorat",
+      "requirement_ids": [
+        "overtime_alberghi_diurni"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "alberghi_diurni",
+      "clause": "Articolo 266",
+      "text": 0,
+      "page": 175,
+      "quote": "Articolo 266 - Malattia\n\n(1) Durante il periodo di malattia il lavoratore avrà diritto, alle normali\nscadenze dei periodi di paga:\n\na) ad una ind",
+      "requirement_ids": [
+        "sickness_alberghi_diurni"
+      ]
+    },
+    {
+      "id": "equalisation_element",
+      "variant": "renewal_2027",
+      "clause": "Art. 13",
+      "text": 1,
+      "page": 7,
+      "quote": "Art. 13 Effettività della diffusione della contrattazione di secondo livello\n\n(8) Il premio è assorbito, sino a concorrenza, da ogni trattamento econo",
+      "requirement_ids": [
+        "equalisation_element_renewal_2027"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "compulsory",
+      "clause": "Articolo 200",
+      "text": 1,
+      "page": 21,
+      "quote": "Articolo 200 — Integrazione congedo di maternità\n(1) Durante il congedo di maternità (astensione obbligatoria) la lavoratrice ha diritto, per un\n|) pe",
+      "requirement_ids": [
+        "maternity_compulsory"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "general_levels",
+      "clause": "Livello",
+      "text": 2,
+      "page": 1,
+      "quote": "Livello   paga base     giu-24           giu-25              giu-26           giu-27            dic-27            Aumento totale",
+      "requirement_ids": [
+        "base_salary_general_levels"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "collective_catering",
+      "clause": "Livello",
+      "text": 2,
+      "page": 3,
+      "quote": "Livello   Contingenza                   Paga Base giu-24                       Totale giu-24\n Qa              542,70 €                       1.788,71",
+      "requirement_ids": [
+        "base_salary_collective_catering"
+      ]
+    },
+    {
+      "id": "equalisation_element",
+      "variant": "fallback_2021",
+      "clause": "Articolo 13",
+      "text": 0,
+      "page": 29,
+      "quote": "Qualora, nonostante la presentazione di una piattaforma integrativa",
+      "requirement_ids": [
+        "equalisation_element_fallback_2021"
+      ]
+    },
+    {
+      "id": "equalisation_element",
+      "variant": "welfare_2021",
+      "clause": "Articolo 13",
+      "text": 0,
+      "page": 29,
+      "quote": "In alternativa, alle modalità e alle somme descritte al comma 10",
+      "requirement_ids": [
+        "equalisation_element_welfare_2021"
+      ]
+    },
+    {
+      "id": "bilateral_income_support",
+      "variant": "crisis",
+      "clause": "Articolo 21",
+      "text": 0,
+      "page": 37,
+      "quote": "Il 30% della quota contrattuale di servizio",
+      "requirement_ids": [
+        "bilateral_income_support_crisis"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "nonpayment_indemnity",
+      "clause": "Articolo 24",
+      "text": 0,
+      "page": 40,
+      "quote": "Conseguentemente l’azienda che ometta",
+      "requirement_ids": [
+        "bilateral_funds_nonpayment_indemnity"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "representatives_paid",
+      "clause": "Articolo 45",
+      "text": 0,
+      "page": 53,
+      "quote": "Articolo 45- Permessi sindacali retribuiti",
+      "requirement_ids": [
+        "union_leave_representatives_paid"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "rsa_paid",
+      "clause": "Articolo 46",
+      "text": 0,
+      "page": 54,
+      "quote": "Articolo 46 - Rappresentanze sindacali aziendali",
+      "requirement_ids": [
+        "union_leave_rsa_paid"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "assembly_paid",
+      "clause": "Articolo 49",
+      "text": 0,
+      "page": 55,
+      "quote": "I lavoratori hanno anche diritto a partecipare alle assemblee",
+      "requirement_ids": [
+        "union_leave_assembly_paid"
+      ]
+    },
+    {
+      "id": "union_contributions",
+      "variant": "covelco",
+      "clause": "Articolo 40",
+      "text": 0,
+      "page": 51,
+      "quote": "Articolo 40 - Aliquota",
+      "requirement_ids": [
+        "union_contributions_covelco"
+      ]
+    },
+    {
+      "id": "union_contributions",
+      "variant": "membership",
+      "clause": "Articolo 53",
+      "text": 0,
+      "page": 56,
+      "quote": "Articolo 53 — Contributi associativi",
+      "requirement_ids": [
+        "union_contributions_membership"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "higher_duties",
+      "clause": "Articolo 58",
+      "text": 0,
+      "page": 67,
+      "quote": "prestatore ha diritto al trattamento",
+      "requirement_ids": [
+        "worker_category_higher_duties"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "apprentice",
+      "clause": "Articolo 60",
+      "text": 0,
+      "page": 70,
+      "quote": "con-un-preavviso-di",
+      "requirement_ids": [
+        "termination_notice_apprentice"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_training_paid",
+      "clause": "Articolo 65",
+      "text": 0,
+      "page": 72,
+      "quote": "le ore di formazione saranno retribuite",
+      "requirement_ids": [
+        "worker_category_apprentice_training_paid"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "educational_apprentice",
+      "clause": "Articolo 75",
+      "text": 0,
+      "page": 77,
+      "quote": "- 1° anno: 50%",
+      "requirement_ids": [
+        "worker_category_educational_apprentice"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "supplementary_ratei",
+      "clause": "Articolo 79",
+      "text": 0,
+      "page": 80,
+      "quote": "maggiorazione percentuale del trenta per cento",
+      "requirement_ids": [
+        "part_time_supplementary_ratei"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "elastic_annual_indemnity",
+      "clause": "Articolo 83",
+      "text": 0,
+      "page": 81,
+      "quote": "almeno 120 euro non cumulabili",
+      "requirement_ids": [
+        "part_time_elastic_annual_indemnity"
+      ]
+    },
+    {
+      "id": "fixed_term",
+      "variant": "seasonal_early_closure",
+      "clause": "Articolo 96",
+      "text": 0,
+      "page": 88,
+      "quote": "un indennizzo pari alla metà della retribuzione",
+      "requirement_ids": [
+        "fixed_term_seasonal_early_closure"
+      ]
+    },
+    {
+      "id": "fixed_term",
+      "variant": "seasonal_early_termination",
+      "clause": "Articolo 97",
+      "text": 0,
+      "page": 88,
+      "quote": "una indennità pari all’ammontare della retribuzione",
+      "requirement_ids": [
+        "fixed_term_seasonal_early_termination"
+      ]
+    },
+    {
+      "id": "fixed_term",
+      "variant": "seasonal_caution_withholding",
+      "clause": "Articolo 97",
+      "text": 0,
+      "page": 88,
+      "quote": "una trattenuta sulla retribuzione",
+      "requirement_ids": [
+        "fixed_term_seasonal_caution_withholding"
+      ]
+    },
+    {
+      "id": "travel_reimbursement",
+      "variant": "seasonal_return",
+      "clause": "Articolo 97",
+      "text": 0,
+      "page": 88,
+      "quote": "Il rimborso del biglietto di ritorno",
+      "requirement_ids": [
+        "travel_reimbursement_seasonal_return"
+      ]
+    },
+    {
+      "id": "travel_reimbursement",
+      "variant": "probation_out_of_province",
+      "clause": "Articolo 110",
+      "text": 0,
+      "page": 93,
+      "quote": "rimborsare l'importo del",
+      "requirement_ids": [
+        "travel_reimbursement_probation_out_of_province"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "multiperiod",
+      "clause": "Articolo 117",
+      "text": 0,
+      "page": 96,
+      "quote": "per un massimo di 20 settimane",
+      "requirement_ids": [
+        "working_time_multiperiod"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "night_worker_23_to_24",
+      "clause": "Articolo 123",
+      "text": 0,
+      "page": 98,
+      "quote": "dalle ore 23:00 alle ore 6:00",
+      "requirement_ids": [
+        "night_work_night_worker_23_to_24"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "seasonal_compensatory_rest",
+      "clause": "Articolo 127",
+      "text": 0,
+      "page": 100,
+      "quote": "al godimento di riposi",
+      "requirement_ids": [
+        "overtime_seasonal_compensatory_rest"
+      ]
+    },
+    {
+      "id": "holiday_pay",
+      "variant": "november_fourth",
+      "clause": "Articolo 133",
+      "text": 0,
+      "page": 103,
+      "quote": "Articolo 133 — IV novembre",
+      "requirement_ids": [
+        "holiday_pay_november_fourth"
+      ]
+    },
+    {
+      "id": "travel_reimbursement",
+      "variant": "holiday_recall",
+      "clause": "Articolo 135",
+      "text": 0,
+      "page": 105,
+      "quote": "fermo restando il diritto del lavoratore",
+      "requirement_ids": [
+        "travel_reimbursement_holiday_recall"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "election_officers",
+      "clause": "Articolo 140",
+      "text": 0,
+      "page": 107,
+      "quote": "funzioni presso gli uffici elettorali",
+      "requirement_ids": [
+        "leave_election_officers"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "percentualist_paid_permits",
+      "clause": "Articolo 141",
+      "text": 0,
+      "page": 108,
+      "quote": "trattamento per i permessi individuali",
+      "requirement_ids": [
+        "leave_percentualist_paid_permits"
+      ]
+    },
+    {
+      "id": "work_clothing",
+      "variant": "uniforms",
+      "clause": "Articolo 148",
+      "text": 0,
+      "page": 113,
+      "quote": "Corredo e abiti di servizio",
+      "requirement_ids": [
+        "work_clothing_uniforms"
+      ]
+    },
+    {
+      "id": "meal_benefit",
+      "variant": "daily_meals",
+      "clause": "Articolo 151",
+      "text": 0,
+      "page": 114,
+      "quote": "somministrazione di pasti giornalieri",
+      "requirement_ids": [
+        "meal_benefit_daily_meals"
+      ]
+    },
+    {
+      "id": "training_fund",
+      "variant": "quadrifor",
+      "clause": "Articolo 155",
+      "text": 0,
+      "page": 115,
+      "quote": "Il contributo annuo a favore di Quadrifor è pari a euro 75,00",
+      "requirement_ids": [
+        "training_fund_quadrifor"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "contingency",
+      "clause": "Articolo 163",
+      "text": 0,
+      "page": 119,
+      "quote": "valore di contingenza",
+      "requirement_ids": [
+        "base_salary_contingency"
+      ]
+    },
+    {
+      "id": "temporary_work",
+      "variant": "extra_hourly_rate",
+      "clause": "Articolo 164",
+      "text": 0,
+      "page": 119,
+      "quote": "Retribuzione dei lavoratori extra e di surroga",
+      "requirement_ids": [
+        "temporary_work_extra_hourly_rate"
+      ]
+    },
+    {
+      "id": "temporary_work",
+      "variant": "balneari_extra_20_percent",
+      "clause": "Articolo 164",
+      "text": 0,
+      "page": 120,
+      "quote": "ha diritto alla retribuzione maggiorata\ndel 20 per cento.",
+      "requirement_ids": [
+        "temporary_work_balneari_extra_20_percent"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "third_elements",
+      "clause": "Articolo 165",
+      "text": 0,
+      "page": 120,
+      "quote": "Terzi elementi",
+      "requirement_ids": [
+        "base_salary_third_elements"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "service_restaurant",
+      "clause": "Articolo 168",
+      "text": 0,
+      "page": 121,
+      "quote": "negli esercizi extra dal 12 al 15 per cento",
+      "requirement_ids": [
+        "base_salary_service_restaurant"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "service_bar",
+      "clause": "Articolo 169",
+      "text": 0,
+      "page": 121,
+      "quote": "Percentuale di servizio bar",
+      "requirement_ids": [
+        "base_salary_service_bar"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "service_banquets",
+      "clause": "Articolo 170",
+      "text": 0,
+      "page": 121,
+      "quote": "Percentuale di servizio banchetti",
+      "requirement_ids": [
+        "base_salary_service_banquets"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "service_family",
+      "clause": "Articolo 173",
+      "text": 0,
+      "page": 123,
+      "quote": "Percentuale per familiari",
+      "requirement_ids": [
+        "base_salary_service_family"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "service_local_agreements",
+      "clause": "Articolo 174",
+      "text": 0,
+      "page": 123,
+      "quote": "Percentuali di servizio accordi provinciali",
+      "requirement_ids": [
+        "base_salary_service_local_agreements"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "percentualist_fixed_pay_option",
+      "clause": "Articolo 176",
+      "text": 0,
+      "page": 124,
+      "quote": "Facoltà di opzione",
+      "requirement_ids": [
+        "base_salary_percentualist_fixed_pay_option"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "percentualist_indirect_pay",
+      "clause": "Articolo 179",
+      "text": 0,
+      "page": 125,
+      "quote": "Liquidazione trattamenti normativi ai percentualisti",
+      "requirement_ids": [
+        "base_salary_percentualist_indirect_pay"
+      ]
+    },
+    {
+      "id": "seniority_increments",
+      "variant": "quadriennial",
+      "clause": "Articolo 182",
+      "text": 0,
+      "page": 127,
+      "quote": "quadriennio",
+      "requirement_ids": [
+        "seniority_increments_quadriennial"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "maternity_2018_20_percent",
+      "clause": "Articolo 183",
+      "text": 0,
+      "page": 128,
+      "quote": "20% della gratifica",
+      "requirement_ids": [
+        "thirteenth_month_maternity_2018_20_percent"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "employer_contribution",
+      "clause": "Articolo 185",
+      "text": 0,
+      "page": 129,
+      "quote": "Fon.Te.",
+      "requirement_ids": [
+        "pension_fund_employer_contribution"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "inps_employer_topup",
+      "clause": "Articolo 190",
+      "text": 0,
+      "page": 134,
+      "quote": "aliquota aggiuntiva dello 0,77%",
+      "requirement_ids": [
+        "sickness_inps_employer_topup"
+      ]
+    },
+    {
+      "id": "injury",
+      "variant": "employer_full_wage",
+      "clause": "Articolo 191",
+      "text": 0,
+      "page": 135,
+      "quote": "cento per cento della retribuzione",
+      "requirement_ids": [
+        "injury_employer_full_wage"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "topup_2018",
+      "clause": "Articolo 200",
+      "text": 0,
+      "page": 140,
+      "quote": "Integrazione congedo di maternità",
+      "requirement_ids": [
+        "maternity_2018_topup"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "paid_daily_breaks",
+      "clause": "Articolo 202",
+      "text": 0,
+      "page": 141,
+      "quote": "Riposi giornalieri",
+      "requirement_ids": [
+        "parental_leave_paid_daily_breaks"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "job_search_notice",
+      "clause": "Articolo 208",
+      "text": 0,
+      "page": 144,
+      "quote": "due ore giornaliere",
+      "requirement_ids": [
+        "leave_job_search_notice"
+      ]
+    },
+    {
+      "id": "termination_pay",
+      "variant": "seniority_exclusion_2018_2021",
+      "clause": "Articolo 217",
+      "text": 0,
+      "page": 149,
+      "quote": "è escluso dalla quota\n\nannua della retribuzione utile ai fini del calcolo del trattamento di fine",
+      "requirement_ids": [
+        "termination_pay_seniority_exclusion_2018_2021"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "catering_transfer_guarantee",
+      "clause": "Articolo 230",
+      "text": 0,
+      "page": 156,
+      "quote": "garanzie retributive",
+      "requirement_ids": [
+        "base_salary_catering_transfer_guarantee"
+      ]
+    },
+    {
+      "id": "company_supplement",
+      "variant": "catering_transfer",
+      "clause": "Articolo 232",
+      "text": 0,
+      "page": 157,
+      "quote": "Trattamenti salariali integrativi",
+      "requirement_ids": [
+        "company_supplement_catering_transfer"
+      ]
+    },
+    {
+      "id": "fixed_term",
+      "variant": "balneari_early_closure",
+      "clause": "Articolo 241",
+      "text": 0,
+      "page": 165,
+      "quote": "Cessazione anticipata dell’attività",
+      "requirement_ids": [
+        "fixed_term_balneari_early_closure"
+      ]
+    },
+    {
+      "id": "fixed_term",
+      "variant": "balneari_early_termination",
+      "clause": "Articolo 242",
+      "text": 0,
+      "page": 166,
+      "quote": "pari all'ammontare della retribuzione",
+      "requirement_ids": [
+        "fixed_term_balneari_early_termination"
+      ]
+    },
+    {
+      "id": "travel_reimbursement",
+      "variant": "balneari_return",
+      "clause": "Articolo 240",
+      "text": 0,
+      "page": 165,
+      "quote": "Il rimborso del biglietto di ritorno spetterà al personale",
+      "requirement_ids": [
+        "travel_reimbursement_balneari_return"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "balneari_day_night",
+      "clause": "Articolo 246",
+      "text": 0,
+      "page": 167,
+      "quote": "30 per cento se diurno",
+      "requirement_ids": [
+        "overtime_balneari_day_night"
+      ]
+    },
+    {
+      "id": "holiday_work",
+      "variant": "balneari",
+      "clause": "Articolo 247",
+      "text": 0,
+      "page": 167,
+      "quote": "Maggiorazioni per festività",
+      "requirement_ids": [
+        "holiday_work_balneari"
+      ]
+    },
+    {
+      "id": "travel_reimbursement",
+      "variant": "alberghi_diurni_return",
+      "clause": "Articolo 254",
+      "text": 0,
+      "page": 173,
+      "quote": "rimborso del biglietto di ritorno",
+      "requirement_ids": [
+        "travel_reimbursement_alberghi_diurni_return"
+      ]
+    },
+    {
+      "id": "fixed_term",
+      "variant": "alberghi_diurni_early_closure",
+      "clause": "Articolo 255",
+      "text": 0,
+      "page": 173,
+      "quote": "Cessazione anticipata dell’attività",
+      "requirement_ids": [
+        "fixed_term_alberghi_diurni_early_closure"
+      ]
+    },
+    {
+      "id": "fixed_term",
+      "variant": "alberghi_diurni_early_termination",
+      "clause": "Articolo 256",
+      "text": 0,
+      "page": 173,
+      "quote": "Risoluzione anticipata",
+      "requirement_ids": [
+        "fixed_term_alberghi_diurni_early_termination"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "alberghi_diurni_23_to_24",
+      "clause": "Articolo 262",
+      "text": 0,
+      "page": 175,
+      "quote": "dalle ore 23:00 alle ore 6:00",
+      "requirement_ids": [
+        "night_work_alberghi_diurni_23_to_24"
+      ]
+    },
+    {
+      "id": "holiday_work",
+      "variant": "alberghi_diurni",
+      "clause": "Articolo 264",
+      "text": 0,
+      "page": 175,
+      "quote": "Maggiorazione per festività",
+      "requirement_ids": [
+        "holiday_work_alberghi_diurni"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "night_venues_service",
+      "clause": "Articolo 270",
+      "text": 0,
+      "page": 178,
+      "quote": "percentuale sarà del 16 per cento",
+      "requirement_ids": [
+        "base_salary_night_venues_service"
+      ]
+    },
+    {
+      "id": "meal_benefit",
+      "variant": "annex_c_contribution",
+      "clause": "Allegato C",
+      "text": 0,
+      "page": 201,
+      "quote": "Ogni pasto deve essere composto",
+      "requirement_ids": [
+        "meal_benefit_annex_c_contribution"
+      ]
+    },
+    {
+      "id": "seniority_increments",
+      "variant": "catering_historical_supplement",
+      "clause": "Allegato F",
+      "text": 0,
+      "page": 210,
+      "quote": "indennità supplementare",
+      "requirement_ids": [
+        "seniority_increments_catering_historical_supplement"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "annex_m_representatives",
+      "clause": "Allegato M, articolo 23",
+      "text": 0,
+      "page": 234,
+      "quote": "Articolo 23 - Permessi sindacali",
+      "requirement_ids": [
+        "union_leave_annex_m_representatives"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "violence_assembly",
+      "clause": "Rinnovo, assemblea",
+      "text": 1,
+      "page": 7,
+      "quote": "un'ora di assemblea retribuita",
+      "requirement_ids": [
+        "union_leave_violence_assembly"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "renewal_fractional_months",
+      "clause": "Articolo 135",
+      "text": 1,
+      "page": 15,
+      "quote": "le frazioni di mese saranno cumulate.",
+      "requirement_ids": [
+        "leave_renewal_fractional_months"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "renewal_parental_leave",
+      "clause": "Articolo 183",
+      "text": 1,
+      "page": 17,
+      "quote": "integrale maturazione e corresponsione della tredicesi",
+      "requirement_ids": [
+        "thirteenth_month_renewal_parental_leave"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "renewal_parental_leave",
+      "clause": "Articolo 184",
+      "text": 1,
+      "page": 17,
+      "quote": "Quattordicesima mensilità",
+      "requirement_ids": [
+        "fourteenth_month_renewal_parental_leave"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "renewal_fixed_term",
+      "clause": "Articolo 185",
+      "text": 1,
+      "page": 18,
+      "quote": "E’ consentita l'iscrizione di lavoratori dipendenti assunti con contratto a tempo determinato",
+      "requirement_ids": [
+        "pension_fund_renewal_fixed_term"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "renewal_indemnity",
+      "clause": "Articolo 201",
+      "text": 1,
+      "page": 20,
+      "quote": "ulteriore periodo indennizzabile",
+      "requirement_ids": [
+        "parental_leave_renewal_indemnity"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "small_firms_renewal_table",
+      "clause": "Articolo 161",
+      "text": 2,
+      "page": 5,
+      "quote": "Paga base ridotta",
+      "requirement_ids": [
+        "base_salary_small_firms_renewal_table"
+      ]
+    },
+    {
+      "id": "temporary_work",
+      "variant": "renewal_extra_hourly",
+      "clause": "Articolo 164",
+      "text": 2,
+      "page": 7,
+      "quote": "La retribuzione dei lavoratori extra e di surroga di cui all’art. 164 e, in particolare, il compenso orario",
+      "requirement_ids": [
+        "temporary_work_renewal_extra_hourly"
+      ]
+    },
+    {
+      "id": "meal_benefit",
+      "variant": "coffee_break",
+      "clause": "Articolo 150",
+      "text": 0,
+      "page": 113,
+      "quote": "almeno\nuna refezione di cafè, latte e brioche",
+      "requirement_ids": [
+        "meal_benefit_coffee_break"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "quadri_quas",
+      "clause": "Articolo 153",
+      "text": 0,
+      "page": 114,
+      "quote": "quota contributiva annua è fissata in euro 340,00 a carico",
+      "requirement_ids": [
+        "health_fund_quadri_quas"
+      ]
+    },
+    {
+      "id": "fixed_term",
+      "variant": "balneari_caution_withholding",
+      "clause": "Articolo 242",
+      "text": 0,
+      "page": 166,
+      "quote": "facoltà di-effettuare-una--trattenuta--sulla-retribuzione",
+      "requirement_ids": [
+        "fixed_term_balneari_caution_withholding"
+      ]
+    },
+    {
+      "id": "fixed_term",
+      "variant": "alberghi_diurni_caution_withholding",
+      "clause": "Articolo 256",
+      "text": 0,
+      "page": 173,
+      "quote": "Risoluzione anticipata del contratto a termine",
+      "requirement_ids": [
+        "fixed_term_alberghi_diurni_caution_withholding"
+      ]
+    },
+    {
+      "id": "meal_benefit",
+      "variant": "annex_c_price",
+      "clause": "Allegato C",
+      "text": 0,
+      "page": 201,
+      "quote": "è di euro\n0,85",
+      "requirement_ids": [
+        "meal_benefit_annex_c_price"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "annex_m_rsa",
+      "clause": "Allegato M, articolo 24",
+      "text": 0,
+      "page": 234,
+      "quote": "permessi\nretribuiti.",
+      "requirement_ids": [
+        "union_leave_annex_m_rsa"
+      ]
+    },
+    {
+      "id": "equalisation_element",
+      "variant": "renewal_welfare_2027",
+      "clause": "Art. 13",
+      "text": 1,
+      "page": 7,
+      "quote": "la somma di euro 140,00 a strumenti di welfare",
+      "requirement_ids": [
+        "equalisation_element_renewal_welfare_2027"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "renewal_level6_to_6s",
+      "clause": "Articolo 54",
+      "text": 1,
+      "page": 14,
+      "quote": "passaggio automatico al sesto livello super",
+      "requirement_ids": [
+        "worker_category_renewal_level6_to_6s"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "quadri_renewal_2025_2026",
+      "clause": "Articolo 153",
+      "text": 1,
+      "page": 15,
+      "quote": "incrementato di euro 20,00 € a carico del datore di lavoro",
+      "requirement_ids": [
+        "health_fund_quadri_renewal_2025_2026"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "renewal_fondest_2027",
+      "clause": "Articolo 186",
+      "text": 1,
+      "page": 17,
+      "quote": "incrementato di tre euro mensili a carico del datore di lavoro",
+      "requirement_ids": [
+        "health_fund_renewal_fondest_2027"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "nonpayment_renewal_16",
+      "clause": "Articolo 186",
+      "text": 1,
+      "page": 18,
+      "quote": "importo pari ad euro 16,00 lordi",
+      "requirement_ids": [
+        "health_fund_nonpayment_renewal_16"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "article_2",
+      "clause": "Articolo 2",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 19,
+      "quote": "Articolo 2 — Inscindibilità delle norme contrattuali\n\n(1) Il presente Contratto Collettivo Nazionale di Lavoro disciplina in manie"
+    },
+    {
+      "institute": "article_3",
+      "clause": "Articolo 3",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 20,
+      "quote": "Articolo 3 — Servizi in comune\n\n(1) Laddove si riscontri la sussistenza di servizi organizzati in comune da più\nunità aziendali av"
+    },
+    {
+      "institute": "article_7",
+      "clause": "Articolo 7",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 22,
+      "quote": "Articolo 7 — Pari opportunità\n\n(1) Le parti convengono sulla opportunità di realizzare, in attuazione delle\ndisposizioni legislati"
+    },
+    {
+      "institute": "article_8",
+      "clause": "Articolo 8",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 24,
+      "quote": "Articolo 8 — Contrasto alle molestie sessuali e violenza nei luoghi di lavoro\n\n(1) Le Parti ritengono inaccettabile ogni atto che"
+    },
+    {
+      "institute": "article_9",
+      "clause": "Articolo 9",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 25,
+      "quote": "Articolo 9 — Politiche attive del lavoro\n\n(1) Le parti, tenuto conto delle continue evoluzioni e dei cambiamenti delle\nleggi che p"
+    },
+    {
+      "institute": "article_19",
+      "clause": "Articolo 19",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 35,
+      "quote": "Articolo 19 - Archivio dei contratti\n\n(1) I contratti integrativi territoriali saranno depositati, entro quindici giorni\ndalla sti"
+    },
+    {
+      "institute": "article_25",
+      "clause": "Articolo 25",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 41,
+      "quote": "Articolo 25 — Conciliazione delle controversie\n\n(1) Eventuali controversie inerenti l’oggetio del presente capo potranno\nessere de"
+    },
+    {
+      "institute": "article_28",
+      "clause": "Articolo 28",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 43,
+      "quote": "Articolo 28 — Sicurezza sul lavoro\n\n(1) È costituita una commissione tecnica che esaminerà - anche avvalendosi\ndel supporto dell'E"
+    },
+    {
+      "institute": "article_29",
+      "clause": "Articolo 29",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 43,
+      "quote": "Articolo 29 — Composizione della commissione paritetica nazionale\n\n(1) La Commissione Paritetica Nazionale dovrà essere costituita"
+    },
+    {
+      "institute": "article_30",
+      "clause": "Articolo 30",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 44,
+      "quote": "Articolo 30 — Compiti della commissione paritetica nazionale\n\n(1) La Commissione paritetica nazionale ha il compito di salvaguarda"
+    },
+    {
+      "institute": "article_31",
+      "clause": "Articolo 31",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 44,
+      "quote": "Articolo 31 — Commissioni paritetiche territoriali"
+    },
+    {
+      "institute": "article_32",
+      "clause": "Articolo 32",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 45,
+      "quote": "Articolo 32 - Procedure per la composizione delle controversie collettive\n\n(1) Fatte salve le diverse procedure previste in relazi"
+    },
+    {
+      "institute": "article_33",
+      "clause": "Articolo 33",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 46,
+      "quote": "articolo 33. In tali\ncontesti si terrà periodicamente una valutazione dell’andamento delle attività\ndi conciliazione, monitorando"
+    },
+    {
+      "institute": "article_34",
+      "clause": "Articolo 34",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 47,
+      "quote": "Articolo 34 — Collegio arbitrale\n\n(1) Ove il tentativo di conciliazione di cui all’articolo 410 del codice di\nA procedura civile ©"
+    },
+    {
+      "institute": "article_48",
+      "clause": "Articolo 48",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 55,
+      "quote": "Articolo 48 — Diritto di affissione\n\n(1) E' consentito ai Sindacati provinciali di categoria aderenti alle\nOrganizzazioni firmatar"
+    },
+    {
+      "institute": "article_50",
+      "clause": "Articolo 50",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 55,
+      "quote": "Articolo 50 - Referendum\n\n(1) Il datore di lavoro deve consentire, nelle aziende con più di quindici\ndipendenti, lo svolgimento fu"
+    },
+    {
+      "institute": "article_63",
+      "clause": "Articolo 63",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 71,
+      "quote": "Articolo 63 - Obblighi del datore di lavoro\n(1) Il datore di lavoro ha l'obbligo:\n\n2) di impartire o di fare impartire nella sua i"
+    },
+    {
+      "institute": "article_64",
+      "clause": "Articolo 64",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 71,
+      "quote": "Articolo 64 — Obblighi dell’apprendista\n\n(1) L'apprendista deve:\na) seguire le istruzioni del datore di lavoro o della persona da"
+    },
+    {
+      "institute": "article_73",
+      "clause": "Articolo 73",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 76,
+      "quote": "Articolo 73- Durata della formazione\n\n(1) Ai sensi e per gli effetti dell'articolo 44, comma 2 del decreto legislativo\nn. 81 del 2"
+    },
+    {
+      "institute": "article_92",
+      "clause": "Articolo 92",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 86,
+      "quote": "Articolo92 - Comunicazioni\n\n(1) In coerenza con lo spirito del presente accordo e con i compiti attribuiti al\nsistema degli enti b"
+    },
+    {
+      "institute": "article_93",
+      "clause": "Articolo 93",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 86,
+      "quote": "Articolo93 — Diritto di precedenza\n\n(1) I lavoratori che abbiano prestato attività lavorativa con contratto a tempo\ndeterminato ne"
+    },
+    {
+      "institute": "article_106",
+      "clause": "Articolo 106",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 91,
+      "quote": "Articolo 106 — Lavoro agile\n\n(1) Con riferimento al lavoro agile di cui alla Legge 81/2017, le Parti\navvieranno il confronto entro"
+    },
+    {
+      "institute": "article_107",
+      "clause": "Articolo 107",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 91,
+      "quote": "Articolo 107 - Telelavoro\n\n(1) In relazione alla disciplina del telelavoro nel settore Turismo, le parti\nconcordano nel fare rifer"
+    },
+    {
+      "institute": "article_108",
+      "clause": "Articolo 108",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 91,
+      "quote": "Articolo 108- Quote di riserva\n\n(1) Ai sensi del terzo comma dell'articolo 4 bis del decreto legislativo 21\naprile 2000, n. 181 e"
+    },
+    {
+      "institute": "article_109",
+      "clause": "Articolo 109",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 92,
+      "quote": "Articolo 109 - Assunzione\n\n(1) Ai sensi e per gli effetti dell'articolo 1 del decreto legislativo 26 maggio\n1997, n. 152 e success"
+    },
+    {
+      "institute": "article_112",
+      "clause": "Articolo 112",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 93,
+      "quote": "Articolo 112 - Durata massima dell’orario di lavoro\n\n(1) Il periodo di cui ai commi 3 e 4 dell’articolo 4 del decreto 8 aprile 200"
+    },
+    {
+      "institute": "article_113",
+      "clause": "Articolo 113",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 94,
+      "quote": "Articolo 113 — Riposo giornaliero\n\n(1) Ai sensi e per gli effetti del comma 1 dell’articolo 17 del decreto 8 aprile\n2003, n. 66, i"
+    },
+    {
+      "institute": "article_143",
+      "clause": "Articolo 143",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 109,
+      "quote": "Articolo 143 — Doveri del lavoratore\n\n(1) Il lavoratore deve tenere un contegno rispondente ai doveri inerenti\nall'esplicazione de"
+    },
+    {
+      "institute": "article_144",
+      "clause": "Articolo 144",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 110,
+      "quote": "Articolo 144 — Sanzioni disciplinari\n\n(1) Le inadempienze del personale potranno essere sanzionate in rapporto alla\nrelativa gravi"
+    },
+    {
+      "institute": "article_145",
+      "clause": "Articolo 145",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 112,
+      "quote": "Articolo 145 — Assenze non giustificate\n\n(1) Salvo i casi di legittimo impedimento, di cui sempre incombe al\ndipendente l'onere de"
+    },
+    {
+      "institute": "article_146",
+      "clause": "Articolo 146",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 112,
+      "quote": "Articolo 146 — Divieto di accettazione delle mance\n\n(1) Le mance sono vietate. Il personale che comunque le solleciti potrà essere"
+    },
+    {
+      "institute": "article_189",
+      "clause": "Articolo 189",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 133,
+      "quote": "Articolo 189 — Visite di controllo\n\n(1) Il lavoratore assente per malattia è tenuto a rispettare scrupolosamente le\nprescrizioni m"
+    },
+    {
+      "institute": "article_195",
+      "clause": "Articolo 195",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 136,
+      "quote": "Articolo 195 — Aspettativa generica\n\n(1) Nei confronti dei lavoratori ammalati e infortunati sul lavoro la\nconservazione del posto"
+    },
+    {
+      "institute": "article_214",
+      "clause": "Articolo 214",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 147,
+      "quote": "Articolo 214 — Licenziamento simulato\n\n(1) Il licenziamento del lavoratore seguito da una nuova assunzione presso la\nstessa ditta"
+    },
+    {
+      "institute": "article_215",
+      "clause": "Articolo 215",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 147,
+      "quote": "Articolo 215— Licenziamento discriminatorio\n\n(1) Il licenziamento determinato da ragioni discriminatorie ai sensi\ndell'articolo 4"
+    },
+    {
+      "institute": "article_219",
+      "clause": "Articolo 219",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 149,
+      "quote": "Articolo 219- Restituzione dei documenti di lavoro\n\n(1) L'azienda riconsegnerà al lavoratore ogni documento di sua pertinenza\nentr"
+    },
+    {
+      "institute": "article_221",
+      "clause": "Articolo 221",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 150,
+      "quote": "Articolo 221 — Procedure per il rinnovo del CCONL\n\n(1) La piattaforma per il rinnovo del presente Contratto sarà presentata in\ntem"
+    },
+    {
+      "institute": "article_234",
+      "clause": "Articolo 234",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 157,
+      "quote": "Articolo 234 — Sciopero nelle mense ospedaliere\n\n(1) Le Parti, allo scopo di contemperare l'esercizio del diritto di sciopero con"
+    },
+    {
+      "institute": "article_235",
+      "clause": "Articolo 235",
+      "reason": "Organizational, procedural or conduct rule without a separately quantified positive payroll entitlement; related paid leave or wage treatment, if any, requires separate review.",
+      "text": 0,
+      "page": 158,
+      "quote": "Articolo 235 — Confronto settoriale\n\n(1) Le Parti, tenuto conto delle specificità della ristorazione collettiva e della\nopportunit"
+    },
+    {
+      "institute": "article_4",
+      "clause": "Articolo 4",
+      "reason": "Information sharing only; no individual wage or payment.",
+      "text": 0,
+      "page": 21,
+      "quote": "Articolo 4 — Livello nazionale"
+    },
+    {
+      "institute": "article_5",
+      "clause": "Articolo 5",
+      "reason": "Territorial information exchange only.",
+      "text": 0,
+      "page": 21,
+      "quote": "Articolo 5 — Livello territoriale"
+    },
+    {
+      "institute": "article_6",
+      "clause": "Articolo 6",
+      "reason": "Company information exchange only.",
+      "text": 0,
+      "page": 21,
+      "quote": "Articolo 6 — Livello aziendale"
+    },
+    {
+      "institute": "article_10",
+      "clause": "Articolo 10",
+      "reason": "Bargaining procedure, not itself a separately calculated entitlement.",
+      "text": 0,
+      "page": 25,
+      "quote": "Articolo 10 — Contrattazione integrativa A"
+    },
+    {
+      "institute": "article_12",
+      "clause": "Articolo 12",
+      "reason": "Indicators for locally negotiated bonus; no independent payment.",
+      "text": 0,
+      "page": 27,
+      "quote": "Articolo 12 - Indicatori"
+    },
+    {
+      "institute": "article_14",
+      "clause": "Articolo 14",
+      "reason": "Delegates terms to second-level agreements; no independent payable amount.",
+      "text": 0,
+      "page": 30,
+      "quote": "Articolo 14 — Materie della contrattazione"
+    },
+    {
+      "institute": "article_15",
+      "clause": "Articolo 15",
+      "reason": "Enables future sectoral agreements only.",
+      "text": 0,
+      "page": 34,
+      "quote": "Articolo 15 — Accordi di comparto"
+    },
+    {
+      "institute": "article_16",
+      "clause": "Articolo 16",
+      "reason": "Promises negotiation of offshore catering terms; no present payment.",
+      "text": 0,
+      "page": 34,
+      "quote": "Articolo 16 — Accordi servizi di ristorazione sulle piattaforme petrolifere"
+    },
+    {
+      "institute": "article_17",
+      "clause": "Articolo 17",
+      "reason": "Promises future derogation rules; no present payment.",
+      "text": 0,
+      "page": 34,
+      "quote": "Articolo 17 — Derogabilità"
+    },
+    {
+      "institute": "article_20",
+      "clause": "Articolo 20",
+      "reason": "Defines bilateral body duties; income support separately inventoried under article 21.",
+      "text": 0,
+      "page": 35,
+      "quote": "Articolo 20- Ente bilaterale nazionale unitario del settore Turismo"
+    },
+    {
+      "institute": "article_22",
+      "clause": "Articolo 22",
+      "reason": "Defines organization and duties of territorial bodies; article 21 covers support.",
+      "text": 0,
+      "page": 38,
+      "quote": "Articolo 22 - Enti Bilaterali Territoriali (EBT)"
+    },
+    {
+      "institute": "article_23",
+      "clause": "Articolo 23",
+      "reason": "Defines service centre organization and tasks; no distinct wage.",
+      "text": 0,
+      "page": 39,
+      "quote": "Articolo 23 — Centri di servizio"
+    },
+    {
+      "institute": "article_26",
+      "clause": "Articolo 26",
+      "reason": "Professional training policy; no separately payable worker entitlement.",
+      "text": 0,
+      "page": 41,
+      "quote": "Articolo 26 — Formazione professionale"
+    },
+    {
+      "institute": "article_27",
+      "clause": "Articolo 27",
+      "reason": "Referral to training fund For.Te.; no separately payable wage.",
+      "text": 0,
+      "page": 42,
+      "quote": "Articolo 27 — Formazione continua"
+    },
+    {
+      "institute": "article_35",
+      "clause": "Articolo 35",
+      "reason": "Disciplinary conciliation procedure; no independent payroll entitlement.",
+      "text": 0,
+      "page": 49,
+      "quote": "Articolo 35 - Procedure di conciliazione ed arbitrato relative alle sanzioni"
+    },
+    {
+      "institute": "article_36",
+      "clause": "Articolo 36",
+      "reason": "Dismissal arbitration and legal remedy, not ordinary contractual payroll calculation.",
+      "text": 0,
+      "page": 49,
+      "quote": "Articolo 36 — Procedure di conciliazione ed arbitrato relative ai licenziamenti"
+    },
+    {
+      "institute": "article_37",
+      "clause": "Articolo 37",
+      "reason": "Financing of commissions, not a separate worker wage.",
+      "text": 0,
+      "page": 50,
+      "quote": "Articolo 37 — Funzionamento delle commissioni paritetiche"
+    },
+    {
+      "institute": "article_39",
+      "clause": "Articolo 39",
+      "reason": "Collection convention for union levy separately recorded in article 40.",
+      "text": 0,
+      "page": 51,
+      "quote": "Articolo 39 - Convenzione"
+    },
+    {
+      "institute": "article_41",
+      "clause": "Articolo 41",
+      "reason": "Collection and opt-out for article 40 levy; reflected in union_contributions/covelco.",
+      "text": 0,
+      "page": 51,
+      "quote": "Articolo 41 — Modalità di riscossione"
+    },
+    {
+      "institute": "article_42",
+      "clause": "Articolo 42",
+      "reason": "Remittance procedure for levy already inventoried.",
+      "text": 0,
+      "page": 52,
+      "quote": "Articolo 42 — Modalità di versamento"
+    },
+    {
+      "institute": "article_43",
+      "clause": "Articolo 43",
+      "reason": "Designation and protection of union delegates, not a separately paid entitlement.",
+      "text": 0,
+      "page": 52,
+      "quote": "Articolo 43 — Delegato aziendale"
+    },
+    {
+      "institute": "article_44",
+      "clause": "Articolo 44",
+      "reason": "Defines union officers; paid leave separately inventoried under articles 45 and 46.",
+      "text": 0,
+      "page": 52,
+      "quote": "Articolo 44 — Dirigenti sindacali"
+    },
+    {
+      "institute": "article_47",
+      "clause": "Articolo 47",
+      "reason": "Expressly unpaid union leave, no positive payroll entitlement.",
+      "text": 0,
+      "page": 54,
+      "quote": "Articolo 47 — Permessi sindacali non retribuiti"
+    },
+    {
+      "institute": "article_51",
+      "clause": "Articolo 51",
+      "reason": "Cross-reference to statute for union activities, no independent payment.",
+      "text": 0,
+      "page": 56,
+      "quote": "Articolo 51 — Norme generali"
+    },
+    {
+      "institute": "article_52",
+      "clause": "Articolo 52",
+      "reason": "Transitional representation procedure, no independent payment.",
+      "text": 0,
+      "page": 56,
+      "quote": "Articolo 52-- Norma transitoria"
+    },
+    {
+      "institute": "article_55",
+      "clause": "Articolo 55",
+      "reason": "Only regulates headcount/qualification of commis; no separate payroll amount.",
+      "text": 0,
+      "page": 66,
+      "quote": "Articolo 55 — Disposizioni applicative"
+    },
+    {
+      "institute": "article_56",
+      "clause": "Articolo 56",
+      "reason": "Establishes a classification study commission, not individual pay.",
+      "text": 0,
+      "page": 66,
+      "quote": "Articolo 56 — Valorizzazione della professionalità"
+    },
+    {
+      "institute": "article_57",
+      "clause": "Articolo 57",
+      "reason": "Classification routing; wage amounts defined by classification and salary tables.",
+      "text": 0,
+      "page": 66,
+      "quote": "Articolo 57- Inquadramento Î\\"
+    },
+    {
+      "institute": "article_59",
+      "clause": "Articolo 59",
+      "reason": "Classification criterion for mixed duties; no distinct additional wage.",
+      "text": 0,
+      "page": 67,
+      "quote": "Articolo 59 — Mansioni promiscue"
+    },
+    {
+      "institute": "article_61",
+      "clause": "Articolo 61",
+      "reason": "General apprenticeship training framework; pay in article 68 and training in article 65.",
+      "text": 0,
+      "page": 70,
+      "quote": "Articolo 61 — Apprendistato professionalizzante"
+    },
+    {
+      "institute": "article_62",
+      "clause": "Articolo 62",
+      "reason": "Limits number of apprentices, not pay rate.",
+      "text": 0,
+      "page": 70,
+      "quote": "Articolo 62- Numero di apprendisti"
+    },
+    {
+      "institute": "article_66",
+      "clause": "Articolo 66",
+      "reason": "Individual training plan and monitoring, not independently paid.",
+      "text": 0,
+      "page": 73,
+      "quote": "Articolo 66 — Piano formativo"
+    },
+    {
+      "institute": "article_67",
+      "clause": "Articolo 67",
+      "reason": "Training profiles, no distinct wage.",
+      "text": 0,
+      "page": 73,
+      "quote": "Articolo 67- Profili formativi"
+    },
+    {
+      "institute": "article_69",
+      "clause": "Articolo 69",
+      "reason": "Apprentice eligibility for health fund already covered in health_fund/all.",
+      "text": 0,
+      "page": 74,
+      "quote": "Articolo 69 — Assistenza sanitaria integrativa"
+    },
+    {
+      "institute": "article_70",
+      "clause": "Articolo 70",
+      "reason": "Apprentice eligibility for pension fund already covered in pension_fund/fonte.",
+      "text": 0,
+      "page": 74,
+      "quote": "Articolo 70 — Previdenza complementare"
+    },
+    {
+      "institute": "article_71",
+      "clause": "Articolo 71",
+      "reason": "Apprentices receive same normative treatment as qualified staff unless otherwise specified; no separate pay formula.",
+      "text": 0,
+      "page": 75,
+      "quote": "Articolo 71 — Trattamenti normativi"
+    },
+    {
+      "institute": "article_76",
+      "clause": "Articolo 76",
+      "reason": "Regional agreements for training; no independent pay.",
+      "text": 0,
+      "page": 78,
+      "quote": "Articolo 76 — Intese con le regioni e con le province autonome"
+    },
+    {
+      "institute": "article_77",
+      "clause": "Articolo 77",
+      "reason": "Part-time definition; proportional pay provision separately in article 78.",
+      "text": 0,
+      "page": 78,
+      "quote": "Articolo 77 — Lavoro a tempo parziale"
+    },
+    {
+      "institute": "article_78",
+      "clause": "Articolo 78",
+      "reason": "Proportional remuneration and hours minima; no independent additional pay beyond base pay pro-rating.",
+      "text": 0,
+      "page": 79,
+      "quote": "Articolo 78- Instaurazione del rapporto"
+    },
+    {
+      "institute": "article_80",
+      "clause": "Articolo 80",
+      "reason": "Joint examination of supplemental work, no separate payment.",
+      "text": 0,
+      "page": 80,
+      "quote": "Articolo 80 — Esame congiunto"
+    },
+    {
+      "institute": "article_81",
+      "clause": "Articolo 81",
+      "reason": "Savings for better existing conditions, not a separately quantified entitlement.",
+      "text": 0,
+      "page": 80,
+      "quote": "Articolo 81 - Condizioni di miglior favore"
+    },
+    {
+      "institute": "article_86",
+      "clause": "Articolo 86",
+      "reason": "Numerical fixed-term hiring cap; no wage formula.",
+      "text": 0,
+      "page": 83,
+      "quote": "Articolo 86 — Limiti quantitativi"
+    },
+    {
+      "institute": "article_87",
+      "clause": "Articolo 87",
+      "reason": "New-activity hiring duration only.",
+      "text": 0,
+      "page": 84,
+      "quote": "Articolo 87 — Nuove attività"
+    },
+    {
+      "institute": "article_88",
+      "clause": "Articolo 88",
+      "reason": "Replacement/overlap hiring rule, no distinct wage.",
+      "text": 0,
+      "page": 84,
+      "quote": "Articolo 88 -- Sostituzione e affiancamento"
+    },
+    {
+      "institute": "article_89",
+      "clause": "Articolo 89",
+      "reason": "Defines seasonal employers, not pay; premium in article 95.",
+      "text": 0,
+      "page": 85,
+      "quote": "Articolo 89 - Stagionalità"
+    },
+    {
+      "institute": "article_90",
+      "clause": "Articolo 90",
+      "reason": "Hiring for peaks, not separate wage.",
+      "text": 0,
+      "page": 85,
+      "quote": "Articolo 90 — Intensificazioni dell’attività lavorativa in determinati periodi"
+    },
+    {
+      "institute": "article_91",
+      "clause": "Articolo 91",
+      "reason": "Fixed-term force majeure hiring, not a wage.",
+      "text": 0,
+      "page": 86,
+      "quote": "Articolo 91 — Cause di forza maggiore"
+    },
+    {
+      "institute": "article_94",
+      "clause": "Articolo 94",
+      "reason": "Fixed-term succession procedure, not pay.",
+      "text": 0,
+      "page": 87,
+      "quote": "Articolo 94- Disciplina della successione dei contratti"
+    },
+    {
+      "institute": "article_99",
+      "clause": "Articolo 99",
+      "reason": "Vacancy notice, not wage.",
+      "text": 0,
+      "page": 88,
+      "quote": "Articolo 99 - Informazioni"
+    },
+    {
+      "institute": "article_100",
+      "clause": "Articolo 100",
+      "reason": "Training initiative, not wage.",
+      "text": 0,
+      "page": 89,
+      "quote": "Articolo 100 Formazione"
+    },
+    {
+      "institute": "article_101",
+      "clause": "Articolo 101",
+      "reason": "Agency worker hiring cap, not pay.",
+      "text": 0,
+      "page": 89,
+      "quote": "Articolo 101 — Casi di ricorso"
+    },
+    {
+      "institute": "article_102",
+      "clause": "Articolo 102",
+      "reason": "Agency work communications, no payment.",
+      "text": 0,
+      "page": 89,
+      "quote": "Articolo 102 - Comunicazioni"
+    },
+    {
+      "institute": "article_103",
+      "clause": "Articolo 103",
+      "reason": "Training planning, no independent pay.",
+      "text": 0,
+      "page": 90,
+      "quote": "Articolo 103 — Formazione"
+    },
+    {
+      "institute": "article_105",
+      "clause": "Articolo 105",
+      "reason": "Student wages delegated to local bargaining; no national amount.",
+      "text": 0,
+      "page": 91,
+      "quote": "Articolo 105 — Lavoratori studenti"
+    },
+    {
+      "institute": "article_115",
+      "clause": "Articolo 115",
+      "reason": "Daily scheduling, no separate wage.",
+      "text": 0,
+      "page": 95,
+      "quote": "Articolo 115 — Ripartizione dell’orario di lavoro giornaliero"
+    },
+    {
+      "institute": "article_116",
+      "clause": "Articolo 116",
+      "reason": "Weekly scheduling, no separate wage.",
+      "text": 0,
+      "page": 96,
+      "quote": "Articolo 116- Distribuzione dell’orario settimanale"
+    },
+    {
+      "institute": "article_118",
+      "clause": "Articolo 118",
+      "reason": "Delegation of part-time scheduling, no national rate.",
+      "text": 0,
+      "page": 97,
+      "quote": "Articolo 118 — Part time e orario multi periodale"
+    },
+    {
+      "institute": "article_119",
+      "clause": "Articolo 119",
+      "reason": "Minor work-hour limits, no separate wage.",
+      "text": 0,
+      "page": 97,
+      "quote": "Articolo 119 — Orario di lavoro dei minori"
+    },
+    {
+      "institute": "article_120",
+      "clause": "Articolo 120",
+      "reason": "Minor rest rule, no separate wage.",
+      "text": 0,
+      "page": 97,
+      "quote": "Articolo 120 - Riposo dei minori"
+    },
+    {
+      "institute": "article_121",
+      "clause": "Articolo 121",
+      "reason": "Recovery of lost hours, no additional wage.",
+      "text": 0,
+      "page": 98,
+      "quote": "Articolo 121 - Recuperi"
+    },
+    {
+      "institute": "article_122",
+      "clause": "Articolo 122",
+      "reason": "Meal interval timing, no independent wage.",
+      "text": 0,
+      "page": 98,
+      "quote": "Articolo 122- Intervallo per la consumazione dei pasti"
+    },
+    {
+      "institute": "article_128",
+      "clause": "Articolo 128",
+      "reason": "Weekly rest duration only.",
+      "text": 0,
+      "page": 100,
+      "quote": "Articolo 128 - Riposo settimanale"
+    },
+    {
+      "institute": "article_129",
+      "clause": "Articolo 129",
+      "reason": "Weekly rest scheduling; Sunday premium separately inventoried.",
+      "text": 0,
+      "page": 100,
+      "quote": "Articolo 129 — Modalità di godimento del riposo settimanale VÀ"
+    },
+    {
+      "institute": "article_136",
+      "clause": "Articolo 136",
+      "reason": "Family reunification using existing leave, no new allowance.",
+      "text": 0,
+      "page": 105,
+      "quote": "Articolo 136 - Ricongiungimento familiare"
+    },
+    {
+      "institute": "article_147",
+      "clause": "Articolo 147",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 112,
+      "quote": "Articolo 147 — Consegne e rotture"
+    },
+    {
+      "institute": "article_155",
+      "clause": "Articolo 155",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 114,
+      "quote": "Articolo 155 - Formazione ed aggiornamento"
+    },
+    {
+      "institute": "article_156",
+      "clause": "Articolo 156",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 115,
+      "quote": "Articolo 156 — Responsabilità civile"
+    },
+    {
+      "institute": "article_157",
+      "clause": "Articolo 157",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 116,
+      "quote": "Articolo 157 - Elementi della retribuzione"
+    },
+    {
+      "institute": "article_158",
+      "clause": "Articolo 158",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 116,
+      "quote": "Articolo 158 - Competenza della contrattazione collettiva"
+    },
+    {
+      "institute": "article_161",
+      "clause": "Articolo 161",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 116,
+      "quote": "Articolo 161 — Paga base nazionale"
+    },
+    {
+      "institute": "article_163",
+      "clause": "Articolo 163",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 118,
+      "quote": "Articolo 163"
+    },
+    {
+      "institute": "article_166",
+      "clause": "Articolo 166",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 120,
+      "quote": "Articolo 166 — Indennità di contingenza"
+    },
+    {
+      "institute": "article_171",
+      "clause": "Articolo 171",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 122,
+      "quote": "Articolo 171- Sistemi di calcolo percentuale"
+    },
+    {
+      "institute": "article_172",
+      "clause": "Articolo 172",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 123,
+      "quote": "Articolo 172 — Disposizioni varie"
+    },
+    {
+      "institute": "article_177",
+      "clause": "Articolo 177",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 125,
+      "quote": "Articolo 177 — Sistemi di retribuzione — Disposizioni varie"
+    },
+    {
+      "institute": "article_178",
+      "clause": "Articolo 178",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 125,
+      "quote": "Articolo 178 - Mensilità supplementari"
+    },
+    {
+      "institute": "article_180",
+      "clause": "Articolo 180",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 126,
+      "quote": "Articolo 180 — Corresponsione della retribuzione"
+    },
+    {
+      "institute": "article_187",
+      "clause": "Articolo 187",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 132,
+      "quote": "Articolo 187- Definizione"
+    },
+    {
+      "institute": "article_188",
+      "clause": "Articolo 188",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 132,
+      "quote": "Articolo 188 - Adempimenti"
+    },
+    {
+      "institute": "article_192",
+      "clause": "Articolo 192",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 135,
+      "quote": "Articolo 192 — Divieto di cumulo"
+    },
+    {
+      "institute": "article_194",
+      "clause": "Articolo 194",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 136,
+      "quote": "Articolo 194 — Conservazione del posto"
+    },
+    {
+      "institute": "article_196",
+      "clause": "Articolo 196",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 136,
+      "quote": "Articolo 196 - Malattie oncologiche"
+    },
+    {
+      "institute": "article_197",
+      "clause": "Articolo 197",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 137,
+      "quote": "Articolo 197 — Rinvio ad altre disposizioni"
+    },
+    {
+      "institute": "article_198",
+      "clause": "Articolo 198",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 137,
+      "quote": "Articolo 198-- Lavoratori affetti da tubercolosi"
+    },
+    {
+      "institute": "article_199",
+      "clause": "Articolo 199",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 138,
+      "quote": "Articolo 199--Tutela della genitorialità"
+    },
+    {
+      "institute": "article_203",
+      "clause": "Articolo 203",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 141,
+      "quote": "Articolo 203 - Congedo per la malattia del figlio"
+    },
+    {
+      "institute": "article_204",
+      "clause": "Articolo 204",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 142,
+      "quote": "Articolo 204 — Part time post partum"
+    },
+    {
+      "institute": "article_206",
+      "clause": "Articolo 206",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 143,
+      "quote": "Articolo 206 — Ulteriori ipotesi di part time"
+    },
+    {
+      "institute": "article_207",
+      "clause": "Articolo 207",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 143,
+      "quote": "Articolo 207 - Recesso"
+    },
+    {
+      "institute": "article_210",
+      "clause": "Articolo 210",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 145,
+      "quote": "Articolo 210 - Dimissioni"
+    },
+    {
+      "institute": "article_211",
+      "clause": "Articolo 211",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 145,
+      "quote": "Articolo 211 — Giusta causa"
+    },
+    {
+      "institute": "article_212",
+      "clause": "Articolo 212",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 145,
+      "quote": "Articolo 212 - Matrimonio"
+    },
+    {
+      "institute": "article_216",
+      "clause": "Articolo 216",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 148,
+      "quote": "Articolo 216 - Matrimonio"
+    },
+    {
+      "institute": "article_218",
+      "clause": "Articolo 218",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 149,
+      "quote": "Articolo 218 - Modalità di corresponsione del trattamento di fine rapporto"
+    },
+    {
+      "institute": "article_220",
+      "clause": "Articolo 220",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 150,
+      "quote": "Articolo 220- Decorrenza e durata"
+    },
+    {
+      "institute": "article_222",
+      "clause": "Articolo 222",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 153,
+      "quote": "Articolo 222 — Disposizioni generali"
+    },
+    {
+      "institute": "article_226",
+      "clause": "Articolo 226",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 154,
+      "quote": "Articolo 226 - Cambi di gestione - assunzioni"
+    },
+    {
+      "institute": "article_227",
+      "clause": "Articolo 227",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 155,
+      "quote": "Articolo 227 - Cambi di gestione - riorganizzazione"
+    },
+    {
+      "institute": "article_228",
+      "clause": "Articolo 228",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 155,
+      "quote": "Articolo 228 - Cambi di gestione — possibilità di reimpiego"
+    },
+    {
+      "institute": "article_229",
+      "clause": "Articolo 229",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 155,
+      "quote": "Articolo 229 — Cambi di gestione - condizioni"
+    },
+    {
+      "institute": "article_231",
+      "clause": "Articolo 231",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 156,
+      "quote": "Articolo 231 - Cambi di gestione — clausola di salvaguardia"
+    },
+    {
+      "institute": "article_233",
+      "clause": "Articolo 233",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 157,
+      "quote": "Articolo 233 - Cambi di gestione — centri di cottura e centri di produzione"
+    },
+    {
+      "institute": "article_236",
+      "clause": "Articolo 236",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 159,
+      "quote": "Articolo 236 — Subentro în rapporti di concessione/subconcessione o"
+    },
+    {
+      "institute": "article_237",
+      "clause": "Articolo 237",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 160,
+      "quote": "Articolo 237 — Ristoranti e buffets di stazione"
+    },
+    {
+      "institute": "article_239",
+      "clause": "Articolo 239",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 162,
+      "quote": "Articolo 239 — Classificazione del personale"
+    },
+    {
+      "institute": "article_240",
+      "clause": "Articolo 240",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 165,
+      "quote": "Articolo 240 - Disciplina"
+    },
+    {
+      "institute": "article_243",
+      "clause": "Articolo 243",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 166,
+      "quote": "Articolo 243 — Trattamenti retributivi e normativi"
+    },
+    {
+      "institute": "article_244",
+      "clause": "Articolo 244",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 166,
+      "quote": "Articolo 244 — Personale retribuito in percentuale"
+    },
+    {
+      "institute": "article_246",
+      "clause": "Articolo 246",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 166,
+      "quote": "Articolo 246 - Maggiorazioni per lavoro straordinario"
+    },
+    {
+      "institute": "article_251",
+      "clause": "Articolo 251",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 168,
+      "quote": "Articolo 251 - Infortunio"
+    },
+    {
+      "institute": "article_252",
+      "clause": "Articolo 252",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 169,
+      "quote": "Articolo 252 - Funzionamento"
+    },
+    {
+      "institute": "article_253",
+      "clause": "Articolo 253",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 170,
+      "quote": "Articolo 253 — Classificazione del personale"
+    },
+    {
+      "institute": "article_257",
+      "clause": "Articolo 257",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 174,
+      "quote": "Articolo 257 — Trattamenti retributivi"
+    },
+    {
+      "institute": "article_258",
+      "clause": "Articolo 258",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 174,
+      "quote": "Articolo 258 — Personale retribuito in percentuale"
+    },
+    {
+      "institute": "article_259",
+      "clause": "Articolo 259",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 174,
+      "quote": "Articolo 259 — Distribuzione dell’orario di lavoro settimanale"
+    },
+    {
+      "institute": "article_260",
+      "clause": "Articolo 260",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 174,
+      "quote": "Articolo 260 — Distribuzione dell’orario di lavoro giornaliero"
+    },
+    {
+      "institute": "article_262",
+      "clause": "Articolo 262",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 174,
+      "quote": "Articolo 262 -- Lavoratori notturni"
+    },
+    {
+      "institute": "article_265",
+      "clause": "Articolo 265",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 175,
+      "quote": "Articolo 265 — Terzi elementi"
+    },
+    {
+      "institute": "article_267",
+      "clause": "Articolo 267",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 176,
+      "quote": "Articolo 267 - Infortunio"
+    },
+    {
+      "institute": "article_268",
+      "clause": "Articolo 268",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 176,
+      "quote": "Articolo 268- Funzionamento"
+    },
+    {
+      "institute": "article_269",
+      "clause": "Articolo 269",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 178,
+      "quote": "Articolo 269 - Locali notturni"
+    },
+    {
+      "institute": "article_271",
+      "clause": "Articolo 271",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 178,
+      "quote": "Articolo 271 - Ulteriori disposizioni"
+    },
+    {
+      "institute": "article_1",
+      "clause": "Articolo 1",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 221,
+      "quote": "Articolo 1"
+    },
+    {
+      "institute": "article_274",
+      "clause": "Articolo 274",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 0,
+      "page": 267,
+      "quote": "Art.274-275"
+    },
+    {
+      "institute": "renewal_article_1",
+      "clause": "Articolo 1",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 1,
+      "page": 3,
+      "quote": "Art. 1- Sfera d'applicazione"
+    },
+    {
+      "institute": "renewal_article_79",
+      "clause": "Articolo 79",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 1,
+      "page": 14,
+      "quote": "Art. 79 - Caratteristiche del rapporto"
+    },
+    {
+      "institute": "renewal_article_114",
+      "clause": "Articolo 114",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 1,
+      "page": 15,
+      "quote": "Articolo 114 — Riduzione dell'orario"
+    },
+    {
+      "institute": "renewal_article_161",
+      "clause": "Articolo 161",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 1,
+      "page": 16,
+      "quote": "Articolo 161 — Paga base nazionale"
+    },
+    {
+      "institute": "renewal_article_199",
+      "clause": "Articolo 199",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 1,
+      "page": 18,
+      "quote": "Articolo 199"
+    },
+    {
+      "institute": "renewal_article_202",
+      "clause": "Articolo 202",
+      "reason": "No separately quantified new payroll entitlement in this provision: it concerns procedure, organization, classification, or statutory reference; any paid component is recorded as a separate institute where applicable.",
+      "text": 1,
+      "page": 22,
+      "quote": "Articolo 202 — Riposi giornalieri"
+    }
+  ],
+  "perimeter_verified": true,
+  "perimeter_reason": "text 0: 286/286 pages read; text 1: 23/23 pages read; text 2: 8/8 pages read; text 3: 281/281 pages read; cached page text inspected in source order; text 3 is an alternate reproduction of the 2018 agreement."
+}
