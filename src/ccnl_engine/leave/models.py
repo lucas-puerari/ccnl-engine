@@ -97,6 +97,9 @@ class LeaveTermination(BaseModel):
             paid at the hourly quota of the monthly pay (the monthly pay
             over the hourly divisor of the CCNL).  ``False`` when the text
             read gives no basis for them: they are not paid.
+        tfr_base: Whether the indemnity enters the TFR base by the CCNL
+            (Commercio art. 253 leaves out the "indennità sostitutiva di
+            ferie"); ``None`` follows the policy of the pay item.
         provenance: Source of the basis.
     """
 
@@ -104,7 +107,16 @@ class LeaveTermination(BaseModel):
 
     ferie_divisor: Decimal | None = Field(default=None, gt=_ZERO)
     permits_hourly: bool
+    tfr_base: bool | None = None
     provenance: RuleProvenance | None = None
+
+    def in_tfr(self, *, policy: bool) -> bool:
+        """Return whether the indemnity enters the TFR base.
+
+        Returns:
+            The CCNL's ``tfr_base`` when it states one, else ``policy``.
+        """
+        return policy if self.tfr_base is None else self.tfr_base
 
 
 class WeekDaysPermit(BaseModel):
@@ -263,3 +275,16 @@ class LeaveRules(BaseModel):
         """
         days = {t.annual_days for t in self.entitlement_tiers if t.in_force(day)}
         return len(days | {self.default_annual_days}) > 1
+
+    def settlement_in_tfr(self, *, policy: bool) -> bool:
+        """Return whether the indemnity for the leave left enters the TFR base.
+
+        Returns:
+            The rule of :attr:`termination` when the CCNL states one, else
+            ``policy``, the treatment of the pay item.
+        """
+        return (
+            policy
+            if self.termination is None
+            else self.termination.in_tfr(policy=policy)
+        )
