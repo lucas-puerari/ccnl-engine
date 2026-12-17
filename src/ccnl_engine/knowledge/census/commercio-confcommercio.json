@@ -1503,9 +1503,12 @@
       "discriminant": "the operatori vendita clauses of the text",
       "rule": "ccnl/commercio-confcommercio:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Protocollo aggiuntivo 1 – Operatori di vendita – Art. 9; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 20 for operatori vendita and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/severance/test_commercio_sales_operators_tfr_text.py::test_the_tfr_net_of_the_employer_policy_is_paid[OV1]",
+        "tests/knowledge/ccnl_engine/severance/test_commercio_sales_operators_tfr_text.py::test_the_tfr_net_of_the_employer_policy_is_paid[OV2]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 9 and 20 of the protocol when the text changes. Art. 20: the deduction of what an employer policy pays on dismissal rests on facts outside the run, so the employer states the TFR net of it (TerminationTFREvent.amount). Art. 9: compulsory military service is suspended since 1 January 2005 (art. 1929 D.Lgs. 66/2010), no run has it"
     },
     {
       "id": "termination_tfr_pre_1982",
