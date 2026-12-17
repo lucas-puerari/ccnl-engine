@@ -48,11 +48,10 @@ class OvertimeEvent:
         hourly_rate: Base hourly rate in EUR, above 0; ``None`` derives it
             from the CCNL hourly base (the run is rejected without one).
         multiplier: Overtime multiplier applied to the hourly rate (e.g.
-            ``1.25`` for 25% supplement).  Must be > 0.  ``None`` (the
-            default) derives it from the CCNL band of ``kind`` as
-            ``1 + band``; the run is rejected when the CCNL has no single
-            percentage band for it.  An explicit value prevails over the
-            CCNL band.
+            ``1.25`` for 25% supplement), at least 0 (Commercio art. 149).
+            ``None`` derives it from the CCNL band of ``kind`` as ``1 +
+            band``; the run is rejected when the CCNL has no single
+            percentage band for it.  An explicit value prevails.
         kind: When the hours were worked, selecting the CCNL band.
         non_occasional: Whether the overtime is worked 'a titolo non
             occasionale', which a CCNL may count in the TFR (operai agricoli
@@ -115,7 +114,8 @@ class OvertimeEvent:
                 getattr(self, name),
                 f"OvertimeEvent.{name}",
                 feature=feature,
-                positive=True,
+                minimum=Decimal(0),
+                positive=name == "hourly_rate",
                 optional=True,
             )
         for name in (

@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 101 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 102 verified / 4 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🏁 Production | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -95,6 +95,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-17 | claude-opus-5-5 (ai) | Injury integration (art. 193 of the signed 2026 text, PDF p. 211) against the file, for the census rows of workplace_injury. | corrected | Added: the apprentice measures of 80% and 90% for points 2) and 3); the file paid an apprentice the 90% and 100% of the other workers. |
 | 2026-12-17 | claude-opus-5-5 (ai) | The exclusions from the TFR base of art. 253 of the signed 2026 text (PDF pp. 246-247) against the treatment of each pay item, for the census rows of termination_tfr. | corrected | Corrected: the indemnity for the ferie left entered the TFR base by the general policy; art. 253 excludes it. The other exclusions (overtime, holiday work, notice indemnity, non-continuous travel) already held. |
 | 2026-12-17 | claude-opus-5-5 (ai) | The permits of an apprentice (art. 53 of the signed 2026 text, PDF p. 75) against the leave rules, for the census row leave_apprentice. | corrected | Added: an apprentice accrues the further ROL hours at 0 in the first half of the apprenticeship and 50% in the second (art. 53); the file applied the ramp of art. 161 for the hires after 1 March 2011 (0 for 24 months, 50% to 48). |
+| 2026-12-17 | claude-opus-5-5 (ai) | The overtime of the quadri (arts. 129 and 149 of the signed 2026 text, PDF pp. 168 and 176) against the overtime bands, for the census row overtime_quadri. | corrected | Corrected: the quadri were paid weekday overtime at the hour and 15% and Sunday overtime at the hour and 30%; art. 149, applied by art. 129, pays them nothing for the hours past the normal ones but the 30% alone on Sunday hours. |
 | 2026-12-17 | claude-opus-5-5 (ai) | The Fondo EST of an apprentice (arts. 57 and 106 of the signed 2026 text, PDF pp. 75 and 101) against the health funds, for the census row assistance_contribution_apprentice. | corrected | Corrected: the fund covered permanent workers only and left the apprentices out; art. 57 enrols them, so an apprentice counts as permanent. Checked unchanged: 13 EUR a month of the employer (10 + 3 from 1 April 2025), 2 EUR of the worker, quadri excluded (art. 107), 16 EUR element on 14 months when unpaid. |
 
 ## Salary table

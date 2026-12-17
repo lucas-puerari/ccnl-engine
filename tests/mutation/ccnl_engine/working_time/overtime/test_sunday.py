@@ -3,7 +3,8 @@
 - commercio-confcommercio and terziario-confesercenti (art. 149) and
   dmo-federdistribuzione (art. 132 c. 2): "le ore straordinarie di lavoro
   prestato nei giorni festivi o la domenica" are paid 30%, the OT_FESTIVO
-  band, also when the weekly rest falls on another day;
+  band (Commercio's OT_DOMENICA, the quadri apart), also when the weekly
+  rest falls on another day (level code 4);
 - metalmeccanico-federmeccanica has no Sunday band: Sunday overtime of a
   worker who rests on another day is straordinario diurno, OT_DIURNO.
 """
@@ -28,7 +29,7 @@ _SUNDAY = date(2026, 3, 8)
 @pytest.mark.parametrize(
     ("slug", "code", "multiplier"),
     [
-        ("commercio-confcommercio", "OT_FESTIVO", "1.30"),
+        ("commercio-confcommercio", "OT_DOMENICA", "1.30"),
         ("terziario-confesercenti", "OT_FESTIVO", "1.3"),
         ("dmo-federdistribuzione", "OT_FESTIVO", "1.30"),
         ("metalmeccanico-federmeccanica", "OT_DIURNO", None),
@@ -40,7 +41,8 @@ def test_sunday_band(slug: str, code: str, multiplier: str | None) -> None:
     event = OvertimeEvent(
         _SUNDAY, Decimal(4), Decimal("12.00"), None, OvertimeKind.SUNDAY
     )
-    rate = resolve_overtime_rate(event, CCNLOvertimeBands.of(load_ccnl(slug), 2026))
+    bands = CCNLOvertimeBands.of(load_ccnl(slug), 2026, "4")
+    rate = resolve_overtime_rate(event, bands)
 
     assert rate.band is not None
     assert rate.band.code == code
