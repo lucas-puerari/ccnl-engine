@@ -61,11 +61,15 @@ def ramp_factor(
     """Return the share of the yearly hours a ramp leaves, and whether exact.
 
     Returns:
-        The step of the entry ramp of a worker on the entry pay, else of the
+        The share of the half of an apprentice's apprenticeship, else the
+        step of the entry ramp of a worker on the entry pay, else of the
         new-hire ramp that reaches the worker (its first step, inexactly,
         without a hire date; inexactly when an unknown seasonal term could
         spare it), else 1.
     """
+    shares = permit.apprentice_shares
+    if shares is not None and facts.apprentice_half is not None:
+        return shares[int(facts.apprentice_half)], True
     if facts.entry_pay and permit.entry_ramp:
         return step_share(permit.entry_ramp, months), months is not None
     ramp = permit.ramp

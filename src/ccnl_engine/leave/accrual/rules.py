@@ -93,6 +93,8 @@ class AccrualFacts:
             (Pubblici esercizi artt. 89-90), ``None`` when not known.
         patron: The patron day of an employer that replaced that holiday
             with permits, ``None`` when it keeps the holiday.
+        apprentice_half: Whether an apprentice has served half the
+            apprenticeship; ``None`` for any other worker.
     """
 
     year: int
@@ -110,6 +112,7 @@ class AccrualFacts:
     entry_pay: bool = False
     seasonal_term: bool | None = False
     patron: PatronDay | None = None
+    apprentice_half: bool | None = None
 
     @property
     def last_day(self) -> date:
