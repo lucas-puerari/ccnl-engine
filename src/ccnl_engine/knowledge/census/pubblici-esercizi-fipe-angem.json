@@ -342,9 +342,11 @@
       "discriminant": "nonpayment_indemnity",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:bilateral_funds",
       "calculation": "bilateral_funds",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "elemento distinto dello 0,60% in caso di mancato versamento; implement eligibility and calculation, add a collected variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_fipe_funds_text.py::test_the_elements_of_an_employer_that_does_not_pay"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes"
     },
     {
       "id": "bilateral_funds_territorial",
@@ -357,9 +359,12 @@
       "discriminant": "territorial",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:bilateral_funds",
       "calculation": "bilateral_funds",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule and input facts for bilateral_funds/territorial; collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_fipe_funds_text.py::test_the_ebt_and_the_fondo_est[2026]",
+        "tests/knowledge/ccnl_engine/fund/test_fipe_funds_text.py::test_the_ebt_and_the_fondo_est[2027]"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes"
     },
     {
       "id": "bilateral_income_support_crisis",
@@ -740,9 +745,11 @@
       "discriminant": "nonpayment_renewal_16",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:health_fund",
       "calculation": "health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement health_fund/nonpayment_renewal_16 per Articolo 186; collect a specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_fipe_funds_text.py::test_the_elements_of_an_employer_that_does_not_pay"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes"
     },
     {
       "id": "health_fund_quadri_quas",
@@ -772,9 +779,11 @@
       "discriminant": "quadri_renewal_2025_2026",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:health_fund",
       "calculation": "health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement health_fund/quadri_renewal_2025_2026 per Articolo 153; collect a specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_fipe_funds_text.py::test_the_quas_of_the_quadri"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes"
     },
     {
       "id": "health_fund_renewal_fondest_2027",
@@ -787,9 +796,11 @@
       "discriminant": "renewal_fondest_2027",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:health_fund",
       "calculation": "health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement health_fund/renewal_fondest_2027 per Articolo 186; collect a specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_fipe_funds_text.py::test_the_ebt_and_the_fondo_est[2027]"
+      ],
+      "remediation": "Recheck the linked tests against the article when the text changes"
     },
     {
       "id": "holiday_pay_november_fourth",
