@@ -363,7 +363,7 @@
         "tests/mutation/ccnl_engine/fund/health/test_services_turismo_fipe.py::test_commercio_quadro_pays_quas_and_quadrifor_a_twelfth_a_month",
         "tests/mutation/ccnl_engine/fund/health/test_services_turismo_fipe.py::test_commercio_quadro_without_quas_owes_37_eur"
       ],
-      "remediation": ""
+      "remediation": "Recheck the linked fund tests against art. 111 when the text changes"
     },
     {
       "id": "disability_permits_all",
@@ -1018,7 +1018,7 @@
         "tests/knowledge/ccnl_engine/sickness/test_coverage.py::test_cover[terziario-impiegato-commercio-confcommercio-True]",
         "tests/knowledge/ccnl_engine/sickness/test_coverage.py::test_cover[terziario-operaio-commercio-confcommercio-True]"
       ],
-      "remediation": ""
+      "remediation": "Recheck the linked sickness test against arts. 190 and 191 when the text changes"
     },
     {
       "id": "sickness_apprentice",
@@ -1267,7 +1267,7 @@
         "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_calendar_day_tables_of_the_terziario[commercio-confcommercio-1-61-90-60]",
         "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_calendar_day_tables_of_the_terziario[commercio-confcommercio-2-121-60-45]"
       ],
-      "remediation": ""
+      "remediation": "Recheck the linked tables test against arts. 251 and 256 when the text changes"
     },
     {
       "id": "termination_notice_operatori_vendita",
