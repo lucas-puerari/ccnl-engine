@@ -19,6 +19,7 @@ from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.employment.apprentice.inputs import Apprentice
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.inputs import FixedTerm, Permanent
+from ccnl_engine.fund.health.enrolment.models import EnrolmentFee
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = [
@@ -81,8 +82,7 @@ class ContractualFund(BaseModel):
     """A fund the CCNL owes for every worker it covers.
 
     Attributes:
-        code: Stable code the employer names in
-            ``EmployerProfile.contractual_funds`` (e.g. ``"fondo_est"``).
+        code: Code the employer names in ``EmployerProfile.contractual_funds``.
         description: Name and article of the fund.
         categories: Worker categories it covers, ``None`` for all.
         levels: Level codes it covers, ``None`` for all.
@@ -171,6 +171,7 @@ class ContractualFund(BaseModel):
             year, and one dismissed owes in the month of leaving the
             instalments not yet charged (FIA regulation 2025 arts. 6, 11,
             15).
+        enrolment_fee: Quota una tantum at the enrolment (``enrolment.rules``).
         welfare: Whether the employer amount is a welfare benefit made
             available to the worker (goods and services, outside the pay)
             rather than a contribution to a fund.
@@ -220,6 +221,7 @@ class ContractualFund(BaseModel):
     charged_in_month: TimeSeries | None = None
     charged_in_months: frozenset[int] = frozenset()
     enrolment_twelfths: bool = False
+    enrolment_fee: EnrolmentFee | None = None
     welfare: bool = False
     opt_in_from: date | None = None
     provenance: RuleProvenance
