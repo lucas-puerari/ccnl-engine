@@ -4481,7 +4481,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "347a936b384dcae3cce5945dd3f0a2d5fc245fabfe20083b233fe2ffd1fa5e24",
+      "source_hash": "6b06ee7019adf976be6cf26e7362b1081bf89e42ed3a1e5029a74b05f64476e3",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/pubblici-esercizi-fipe-angem.json.gz",

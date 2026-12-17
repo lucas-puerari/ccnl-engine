@@ -868,9 +868,11 @@
       "discriminant": "general",
       "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem.json#work_rules.insured_absence.injury",
       "calculation": "src/ccnl_engine: injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check all values and conditions against signed text, engine path, and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fipe_injury_text.py::test_the_injury_of_arts_191_and_193"
+      ],
+      "remediation": "Recheck the linked test against arts. 191 and 193 when the text changes; the full pay of the day of the injury is the row injury_employer_full_wage"
     },
     {
       "id": "leave_election_officers",
