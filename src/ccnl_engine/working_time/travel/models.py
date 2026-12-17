@@ -190,6 +190,10 @@ class CcnlTravelAllowance(BaseModel):
             determinarsi direttamente o, in difetto, dalle Organizzazioni
             territoriali"): an event of theirs without ``daily_amount`` is
             paid none, with a notice that does not block the payment.
+        agreed_levels: The levels whose diaria is the individual agreement's,
+            outside the CCNL's (Commercio art. 183, "fatta eccezione per gli
+            operatori di vendita", whose diaria fissa is agreed): an event of
+            theirs without ``daily_amount`` is paid none, with the same notice.
         provenance: Source and status of the amounts.
     """
 
@@ -232,6 +236,7 @@ class CcnlTravelAllowance(BaseModel):
     mission_days_from: int | None = Field(default=None, ge=2)
     subsectors: tuple[str, ...] = ()
     others_agreed: bool = False
+    agreed_levels: tuple[str, ...] = ()
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")
