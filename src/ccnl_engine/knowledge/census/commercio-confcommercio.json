@@ -1145,9 +1145,16 @@
       "discriminant": "the patologie gravi clauses of the text",
       "rule": "ccnl/commercio-confcommercio:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 197 for patologie gravi and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_serious_illness_text.py::test_the_sixty_paid_days_of_art_197[False-180-False-1]",
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_serious_illness_text.py::test_the_sixty_paid_days_of_art_197[False-181-True-1]",
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_serious_illness_text.py::test_the_sixty_paid_days_of_art_197[True-181-False-1]",
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_serious_illness_text.py::test_the_sixty_paid_days_of_art_197[True-240-False-1]",
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_serious_illness_text.py::test_the_sixty_paid_days_of_art_197[True-241-True-1]",
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_serious_illness_text.py::test_the_sixty_paid_days_of_art_197[True-4-False-0.75]"
+      ],
+      "remediation": "Recheck the linked test against arts. 196-197 when the text changes"
     },
     {
       "id": "sickness_trieste_gorizia",

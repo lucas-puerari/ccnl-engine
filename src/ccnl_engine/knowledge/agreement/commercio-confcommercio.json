@@ -4380,7 +4380,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "5fe1d5c3eb5670208ce0b6fbb528892f56556eec4c5c2d1f4d381ec436c2cc26",
+    "source_hash": "a96067f5292d3038f46a17ec38d12913eda8254d82f81bd90c73122e74e4d65e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5860,7 +5860,6 @@
     "sickness_rules": {
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
-      "max_duration_days": 180,
       "net_basis": true,
       "apprentices_excluded": true,
       "provenance": {
@@ -5888,7 +5887,7 @@
           "verified_at": "2026-10-11T18:00:00Z",
           "review_id": "2026-10-11-ai"
         },
-        "transformation": "Art. 187 b): 100% for the three days of carenza, 75% for days 4-20 and 100% from day 21, stored as day_bands of the episode; the carenza at 66%, 50% and 0% from the third event of the calendar year as carenza_by_event; comporto of 180 days in the calendar year (Art. 186) as max_duration_days counted over the year. The measures are of the 'retribuzione giornaliera netta' (net_basis): the INPS share, free of contributions, is grossed up by the worker's INPS rate before the company tops it up to the measure, so that the worker's pay net of contributions reaches it; the company owes apprentices no integration and no carenza (apprentices_excluded).",
+        "transformation": "Art. 187 b): 100% for the three days of carenza, 75% for days 4-20 and 100% from day 21, stored as day_bands of the episode; the carenza at 66%, 50% and 0% from the third event of the calendar year as carenza_by_event; comporto of 180 days in the calendar year (Art. 186) as max_duration_days counted over the year. The measures are of the 'retribuzione giornaliera netta' (net_basis): the INPS share, free of contributions, is grossed up by the worker's INPS rate before the company tops it up to the measure, so that the worker's pay net of contributions reaches it; the company owes apprentices no integration and no carenza (apprentices_excluded). Arts. 196-197 of the 2026 text (PDF pp. 210-211): a worker with a 'patologia grave e continuativa che comporti terapie salvavita' may extend the 180 days with an aspettativa, whose first 60 days are paid as art. 191 n. 3 lett. b (100% of the net pay): an episode with serious_illness keeps its job and is paid days 181-240 at 100% (comporto_bands serious_comporto_days 240, serious_day_bands); the rest of the aspettativa, up to 12 months, is unpaid. The 180 days stay those of the calendar year (comporto_calendar_year), now as the band's comporto_days.",
         "note": "Net basis, p. 177: '100% (cento per cento) per i giorni dal 21° in poi della retribuzione giornaliera netta cui il lavoratore avrebbe avuto diritto in caso di normale svolgimento del rapporto. Per retribuzione giornaliera si intende la quota giornaliera della retribuzione di fatto di cui all'art.208.' Apprentices, p. 178: 'Le indennità a carico del datore di lavoro non sono dovute nei casi di cui ai successivi artt. 189 e 195 né agli apprendisti.' The CCNL does not say how the net pay is computed: the gross-up of the INPS indemnity by the worker's contributions ('lordizzazione') is the payroll practice described by the Ordine dei Consulenti del Lavoro di Salerno (https://www.ordineconsulentilavorosalerno.it/files/2021/06/slides_zinno.pdf, 'la somma a carico dell'INAIL dev'essere aumentata dei contributi INPS'), not a norm; the maintainer decision of 2026-12-05 adopts it, IRPEF left out (note SICKNESS, Art. 187). Quotes read on 2026-10-10."
       },
       "day_bands": [
@@ -5904,6 +5903,20 @@
         }
       ],
       "comporto_calendar_year": true,
+      "comporto_bands": [
+        {
+          "seniority_months_from": 0,
+          "comporto_days": 180,
+          "serious_comporto_days": 240
+        }
+      ],
+      "serious_day_bands": [
+        {
+          "day_from": 181,
+          "day_until": 241,
+          "integration_rate": "1"
+        }
+      ],
       "holiday": {
         "rate": "1",
         "gross_basis": true,
@@ -7777,6 +7790,27 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.time_supplements.supplement_bands"
+        ]
+      },
+      {
+        "id": "2026-12-17-ai-commercio-confcommercio-serious-illness",
+        "date": "2026-12-17",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The paid aspettativa of the serious illnesses (arts. 196-197 of the signed 2026 text, PDF pp. 210-211) against the sickness rules.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "Added: an illness with life-saving therapies stopped at 180 days; art. 197 pays the first 60 days of the art. 196 aspettativa at the art. 191 n. 3 lett. b rate (100%): comporto band of 180 days, 240 for a serious illness, and days 181-240 at 100%."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sickness_rules"
         ]
       }
     ],
