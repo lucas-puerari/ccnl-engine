@@ -358,12 +358,12 @@
       "discriminant": "Employment.category quadro",
       "rule": "ccnl/commercio-confcommercio:contractual_funds",
       "calculation": "contractual_funds",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
         "tests/mutation/ccnl_engine/fund/health/test_services_turismo_fipe.py::test_commercio_quadro_pays_quas_and_quadrifor_a_twelfth_a_month",
         "tests/mutation/ccnl_engine/fund/health/test_services_turismo_fipe.py::test_commercio_quadro_without_quas_owes_37_eur"
       ],
-      "remediation": "Confirm the reading of Art. 111 against the linked scenarios for quadri"
+      "remediation": "Recheck the linked fund tests against art. 111 when the text changes"
     },
     {
       "id": "disability_permits_all",
@@ -1009,13 +1009,16 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:sickness",
       "calculation": "sickness",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_sickness_text.py::test_the_carenza_by_event_of_art_191",
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_sickness_text.py::test_the_comporto_of_art_190",
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_sickness_text.py::test_the_measures_of_art_191",
         "tests/knowledge/ccnl_engine/sickness/test_coverage.py::test_cover[terziario-dirigente-commercio-confcommercio-False]",
         "tests/knowledge/ccnl_engine/sickness/test_coverage.py::test_cover[terziario-impiegato-commercio-confcommercio-True]",
         "tests/knowledge/ccnl_engine/sickness/test_coverage.py::test_cover[terziario-operaio-commercio-confcommercio-True]"
       ],
-      "remediation": "Confirm the reading of Art. 190; Art. 191; Dichiarazione a verbale n. 1 (Art. 191); Art. 194; Art. 195; Art. 196; Art. 199 against the linked scenarios for all"
+      "remediation": "Recheck the linked sickness test against arts. 190 and 191 when the text changes"
     },
     {
       "id": "sickness_apprentice",
@@ -1255,13 +1258,16 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:termination_notice",
       "calculation": "termination_notice",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_commercio_notice_text.py::test_the_tables_of_arts_251_and_256[dismissal-Q-60-60]",
+        "tests/knowledge/ccnl_engine/termination/test_commercio_notice_text.py::test_the_tables_of_arts_251_and_256[resignation-7-121-15]",
+        "tests/knowledge/ccnl_engine/termination/test_commercio_notice_text.py::test_the_terms_run_from_the_first_or_the_sixteenth",
         "tests/mutation/ccnl_engine/termination/notice/test_handlers.py::test_commercio_pays_the_days_with_the_extra_months_out_of_the_tfr",
         "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_calendar_day_tables_of_the_terziario[commercio-confcommercio-1-61-90-60]",
         "tests/mutation/ccnl_engine/termination/test_notice.py::test_the_calendar_day_tables_of_the_terziario[commercio-confcommercio-2-121-60-45]"
       ],
-      "remediation": "Confirm the reading of Art. 190; Art. 204; Art. 245; Art. 246; Art. 251; Art. 252; Art. 254; Art. 256; Art. 257; Art. 258; Allegato 6 / Art. 10 against the linked scenarios for all"
+      "remediation": "Recheck the linked tables test against arts. 251 and 256 when the text changes"
     },
     {
       "id": "termination_notice_operatori_vendita",
