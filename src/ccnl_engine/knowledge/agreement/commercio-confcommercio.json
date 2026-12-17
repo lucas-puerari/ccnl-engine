@@ -977,6 +977,115 @@
           "quote": "IV 1122,46 524,22 1646,68"
         }
       }
+    ],
+    "una_tantum": [
+      {
+        "code": "UT_2024_2025",
+        "covers_from": "2022-01-01",
+        "covers_until": "2023-03-31",
+        "month_min_days": 15,
+        "in_service_on": "2024-03-22",
+        "apprentice_pay_level": true,
+        "period_reductions": true,
+        "installments": [
+          {
+            "paid_in": "2024-07-01",
+            "amounts": {
+              "Q": "303.81",
+              "1": "273.67",
+              "2": "236.73",
+              "3": "202.34",
+              "4": "175.00",
+              "5": "158.11",
+              "6": "141.95",
+              "7": "121.53",
+              "OV1": "165.20",
+              "OV2": "138.69"
+            }
+          },
+          {
+            "paid_in": "2025-07-01",
+            "amounts": {
+              "Q": "303.81",
+              "1": "273.67",
+              "2": "236.73",
+              "3": "202.34",
+              "4": "175.00",
+              "5": "158.11",
+              "6": "141.95",
+              "7": "121.53",
+              "OV1": "165.20",
+              "OV2": "138.69"
+            }
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "confcommercio-tds-2026",
+              "title": "CCNL Terziario Distribuzione e Servizi, testo 2026 (Confcommercio)",
+              "kind": "associazione",
+              "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+              "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+            },
+            "page": "229",
+            "section": "Art. 217, Importo forfettario aggiuntivo \"una tantum\"",
+            "quote": "esclusivamente a favore dei lavoratori in forza alla data di sottoscrizione del presente accordo, la corresponsione di un importo forfettario aggiuntivo \"una tantum\" pari ad euro 350 sul IV livello lordi, riparametrato sugli altri livelli di inquadramento. [...] verrà erogato in due rate, la prima rata di 175 euro con la retribuzione di luglio 2024, la seconda rata di 175 euro con la retribuzione di luglio 2025. Agli apprendisti in forza alla data di sottoscrizione del presente accordo sarà erogato a titolo di \"una tantum\" l'importo di cui sopra in misura riproporzionata in base al trattamento economico di cui al CCNL 30 luglio 2019 con le medesime decorrenze sopra stabilite."
+          },
+          "transformation": "Two installments, with the pay of July 2024 and of July 2025, of the per-level amounts of the table on PDF p. 230 (Quadro 303.81, I 273.67, II 236.73, III 202.34, IV 175.00, V 158.11, VI 141.95, VII 121.53, operatori di vendita I categoria 165.20, II categoria 138.69, each rate), to the workers in force on 22 March 2024, the day of signature of the renewal. An apprentice is owed the amount of the level the apprenticeship pays in the run of the installment (apprentice_pay_level), the table being reparametrated by level: the una tantum 'riproporzionata in base al trattamento economico'. Same clause and table as Terziario Confesercenti of the same day."
+        },
+        "readings": {
+          "months": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "confcommercio-tds-2026",
+                "title": "CCNL Terziario Distribuzione e Servizi, testo 2026 (Confcommercio)",
+                "kind": "associazione",
+                "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+                "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+              },
+              "page": "229",
+              "section": "Art. 217 and Art. 208 (PDF p. 222)",
+              "quote": "Ai soli fini del computo tale importo, suddivisibile in 15 quote mensili, o frazioni, verrà determinato in proporzione alla durata del rapporto ed all'effettivo servizio prestato nel periodo che va dal 1° gennaio 2022 al 31 marzo 2023."
+            },
+            "transformation": "Fifteen monthly quotas of the service from 1 January 2022 to 31 March 2023; art. 208 counts 'come mese intero le frazioni di mese superiori o uguali a 15 giorni' for every contractual effect but the scatti: month_min_days 15. A hire or a termination within the period is read on the employment period; the months lost to unpaid absences, suspensions and agreed reductions the caller states (Employment.una_tantum_reduced_months)."
+          },
+          "part_time": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "confcommercio-tds-2026",
+                "title": "CCNL Terziario Distribuzione e Servizi, testo 2026 (Confcommercio)",
+                "kind": "associazione",
+                "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+                "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+              },
+              "page": "229",
+              "section": "Art. 217, Importo forfettario aggiuntivo \"una tantum\"",
+              "quote": "L'importo forfettario aggiuntivo \"una tantum\" sarà inoltre ridotto proporzionalmente per i casi di assenze o aspettative non retribuite, part-time, sospensioni e/o riduzioni dell'orario di lavoro concordate con accordo sindacale, instaurazioni e cessazioni di rapporti di lavoro durante il periodo di cui al comma 2 del presente articolo."
+            },
+            "transformation": "The part time reduces it by its share of the hours in the months of the covered period, not by the hours of the run of the installment: the caller states it with the other reductions as full-time months lost (half of a month at half time is 0.5), and the engine does not apply the ratio of the hours of the run (period_reductions)."
+          },
+          "taxation": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "confcommercio-tds-2026",
+                "title": "CCNL Terziario Distribuzione e Servizi, testo 2026 (Confcommercio)",
+                "kind": "associazione",
+                "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+                "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+              },
+              "page": "229",
+              "section": "Art. 217, Importo forfettario aggiuntivo \"una tantum\"",
+              "quote": "L'importo forfettario aggiuntivo \"una tantum\" sopra indicato non sarà utile ai fini del computo di alcun istituto contrattuale, ivi incluso il t.f.r."
+            },
+            "transformation": "The una tantum settles the pay of the vacancy measured on the months from 1 January 2022 to 31 March 2023, all of years before the payments of 2024 and 2025: arrears of earlier years taxed apart (art. 17 c. 1 lett. b TUIR). It enters no contractual institute, the TFR included."
+          }
+        }
+      }
     ]
   },
   "levels": [
@@ -4471,7 +4580,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "e24942891149d14478248c4bf62ce61e6d469bd399c6937f3c2fa6bd67650783",
+    "source_hash": "e520dbcdebc169d70f02ef9cbc852c8eec59528a84b021e94fa15a5d02e8a3af",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
