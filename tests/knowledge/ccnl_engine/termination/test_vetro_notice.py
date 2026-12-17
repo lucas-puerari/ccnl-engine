@@ -33,6 +33,8 @@ _QS = frozenset({"qualifica_speciale"})
         ("D", WorkerCategory.OPERAIO, frozenset(), _R, 84, (0, 16, True)),
         ("C", None, _QS, _D, 144, (2, 0, False)),
         ("C", None, _QS, _R, 144, (1, 0, False)),
+        ("E", WorkerCategory.OPERAIO, _QS, _D, 36, (0, 15, False)),
+        ("D", WorkerCategory.IMPIEGATO, _QS, _R, 36, (0, 15, False)),
         ("E2", WorkerCategory.IMPIEGATO, frozenset(), _D, 36, (1, 15, False)),
         ("E2", WorkerCategory.IMPIEGATO, frozenset(), _R, 36, (0, 22, False)),
         ("A", WorkerCategory.QUADRO, frozenset(), _D, 132, (4, 0, False)),
