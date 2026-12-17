@@ -1711,11 +1711,21 @@
         "section": "Art. 217; Allegato 23 (PDF p. 229)"
       },
       "discriminant": "",
-      "rule": "ccnl/commercio-confcommercio:una_tantum",
-      "calculation": "una_tantum",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model the una tantum of the 2024 renewal (art. 217 of the 2026 text, PDF pp. 227-228): 350 EUR at level IV, reparametrised, in two rates of 175 with the pay of July 2024 and July 2025, to the workers in force on 22 March 2024, in proportion to the service from 1 January 2022 to 31 March 2023 (15 quotas), outside every institute including the TFR"
+      "rule": "src/ccnl_engine/knowledge/agreement/commercio-confcommercio.json#parameters.una_tantum",
+      "calculation": "src/ccnl_engine/compensation/una_tantum/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_una_tantum_text.py::test_each_rate_of_the_table[4-175.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_una_tantum_text.py::test_each_rate_of_the_table[7-121.53]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_una_tantum_text.py::test_each_rate_of_the_table[OV1-165.20]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_una_tantum_text.py::test_each_rate_of_the_table[Q-303.81]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_una_tantum_text.py::test_the_fifteen_quotas[after]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_una_tantum_text.py::test_the_fifteen_quotas[fifteen-days]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_una_tantum_text.py::test_the_fifteen_quotas[fourteen-days]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_una_tantum_text.py::test_the_fifteen_quotas[hired-january]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_una_tantum_text.py::test_the_fifteen_quotas[months-lost]"
+      ],
+      "remediation": "Recheck the linked tests against art. 217 and its table when the text changes; the apprentice share follows the level the apprenticeship pays in the run (apprentice_pay_level), as for Terziario Confesercenti"
     },
     {
       "id": "welfare_lavoro_agile",
