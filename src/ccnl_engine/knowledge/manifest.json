@@ -490,7 +490,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/commercio-confcommercio",
       "ruleset_version": "2026.2",
-      "source_hash": "e76c5d8a26d24ffedb408f77fb24df9a26cad4aa09a2bc16f3ac742d91ea5864",
+      "source_hash": "2770376d82a1a5dfe7587cd54bf42a3edece53c320e7c7300d038f26ab736dfa",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/commercio-confcommercio.json.gz"
@@ -609,7 +609,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/cooperative-sociali",
       "ruleset_version": "2026.2",
-      "source_hash": "30b00334d8ba39ee8234952ee95d06b46708ef039a5b5e606f10e8310165d3f9",
+      "source_hash": "a7e34a01cabfe8f02f22d76678630301570a17f5726ef39c5c2856d9ccbb8e97",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/cooperative-sociali.json.gz"
@@ -745,7 +745,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/edilizia-ance-impiegati",
       "ruleset_version": "2026.2",
-      "source_hash": "760acde0ae0f972fc1dcc281cb606fec42195eedc399101cba68fff99d473c0a",
+      "source_hash": "2a77f804564bd639f458c0f9b63de49116bc3fa337c348c9c2f282791a4813b9",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/edilizia-ance-impiegati.json.gz"
@@ -762,7 +762,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/edilizia-ance",
       "ruleset_version": "2026.2",
-      "source_hash": "7c87a2420b02b4427df6c1d32f651776fea792af0af6ea53d0ae577d10e29584",
+      "source_hash": "a26191db88ff8a82bd19a39e0e023dcd3d91189ff082706ef4870aee2365f3dd",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/edilizia-ance.json.gz"
@@ -1411,7 +1411,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/logistica-trasporto-confetra",
       "ruleset_version": "2026.2",
-      "source_hash": "eb80b5b961b595a231f83ec0525f6996bdc7f4547ee74b15fff17155a7a2710a",
+      "source_hash": "b91917e2289f490e51856683bdbd12ae319675a9892c74662b4a7a1e36eb926e",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/logistica-trasporto-confetra.json.gz"
@@ -1530,7 +1530,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-federmeccanica",
       "ruleset_version": "2026.3",
-      "source_hash": "7107af92ec611f6dba5fd939839cb015c50549e8383d57ecba560b1373289183",
+      "source_hash": "0a6be44e0bc3b50e1cce3e9f91a2d8eaabde9a8bf12184c39e9552c3fb7bece4",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/metalmeccanico-federmeccanica.json.gz"
@@ -1768,7 +1768,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva",
       "ruleset_version": "2026.2",
-      "source_hash": "67a1cd3d241d5d482e0ca35eb278ed9b29cdbc40109fe5fcce9b030cf5ea9e73",
+      "source_hash": "3be4671c7359b3559b583689473230e8bd9db0964be3c05de9817a949c78e3c7",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json.gz"
@@ -1785,7 +1785,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pubblici-esercizi-fipe-angem",
       "ruleset_version": "2026.2",
-      "source_hash": "95bd4e54e05533d58bebb0854d0eff481c26ff680bc829005e6c21b963f6ef5d",
+      "source_hash": "32c7e5ade9d2770e43c6bbb9620d670d4a946c32e0c536b0406f2aaa54454c7e",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/pubblici-esercizi-fipe-angem.json.gz"
@@ -2210,7 +2210,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/turismo-federalberghi",
       "ruleset_version": "2026.2",
-      "source_hash": "dccdc0382a5656825995b7ac950811a243930230bceac139bcf0cd86cfcf16ec",
+      "source_hash": "c0a709af3d12c6037a8343b9f4d71570c3194327ae6562006b39e3f94fb98bb2",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/turismo-federalberghi.json.gz"

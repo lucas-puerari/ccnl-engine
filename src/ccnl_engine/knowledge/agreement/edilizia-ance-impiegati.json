@@ -4930,7 +4930,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "760acde0ae0f972fc1dcc281cb606fec42195eedc399101cba68fff99d473c0a",
+    "source_hash": "2a77f804564bd639f458c0f9b63de49116bc3fa337c348c9c2f282791a4813b9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5842,7 +5842,7 @@
   },
   "verification": {
     "confidence": "verified",
-    "readiness": "production",
+    "readiness": "reviewed",
     "verified_cases": 1,
     "reviews": [
       {

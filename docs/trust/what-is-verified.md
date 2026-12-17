@@ -11,7 +11,7 @@ layer explicit so you know which questions you can answer and which you cannot.
 
 ## Layer 2 : Source correctness
 
-**The modelled rules correspond to the current authoritative sources.** A bug-free implementation of an outdated table is still source-incorrect. Only CCNL rulesets carry a [readiness tier](#ruleset-readiness); tax, INPS and surtax rules report per-rule [provenance](provenance.md). The bundle has <!-- trust:readiness-production -->9<!-- /trust:readiness-production --> production CCNL rulesets and <!-- trust:rules-verified -->8290<!-- /trust:rules-verified --> verified payable rules. In simulation mode the tier is reported, not enforced; in operational mode a CCNL below production blocks payability.
+**The modelled rules correspond to the current authoritative sources.** A bug-free implementation of an outdated table is still source-incorrect. Only CCNL rulesets carry a [readiness tier](#ruleset-readiness); tax, INPS and surtax rules report per-rule [provenance](provenance.md). The bundle has <!-- trust:readiness-production -->0<!-- /trust:readiness-production --> production CCNL rulesets and <!-- trust:rules-verified -->8290<!-- /trust:rules-verified --> verified payable rules. In simulation mode the tier is reported, not enforced; in operational mode a CCNL below production blocks payability.
 
 ---
 
@@ -84,7 +84,11 @@ any context where the user cannot see the readiness tier.
 
 Full review: all L1 and L2 values verified, at least one `verified`
 reference case from an independent source (official payslip or regulatory
-document, anonymised), an owner role assigned, and a review date.
+document, anonymised), an owner role assigned, a review date, and a complete
+model in the [completeness report](completeness.md): every clause of the
+census read from the text and closed. No CCNL meets the last condition yet,
+so none is `production`: the nine promoted before it went back to
+`reviewed` on 17 December 2026.
 
 **Safe for:** operational flows that gate payment on `is_payable` and show
 the readiness and review date next to the figures; a second opinion next to
@@ -107,13 +111,13 @@ it drifts):
 | Readiness | CCNL rulesets |
 |---|---:|
 | `exploratory` | 113 |
-| `reviewed` | 14 |
-| `production` | 9 |
+| `reviewed` | 23 |
+| `production` | 0 |
 
 <!-- /trust:readiness-table -->
 
-The <!-- trust:readiness-reviewed -->14<!-- /trust:readiness-reviewed -->
-`reviewed` rulesets: <!-- trust:readiness-reviewed-list -->`alimentari-federalimentare`, `chimica-farmaceutica-federchimica`, `concia-unic`, `dmo-federdistribuzione`, `funzioni-centrali-aran`, `funzioni-locali-aran`, `lavoro-domestico-convivente`, `lavoro-domestico-convivente-orario-ridotto`, `lavoro-domestico-non-convivente`, `logistica-trasporto-confetra-viaggiante`, `metalmeccanico-confapi`, `sanita-aran`, `studi-professionali-confprofessioni`, `terziario-confesercenti`<!-- /trust:readiness-reviewed-list -->.
+The <!-- trust:readiness-reviewed -->23<!-- /trust:readiness-reviewed -->
+`reviewed` rulesets: <!-- trust:readiness-reviewed-list -->`alimentari-federalimentare`, `chimica-farmaceutica-federchimica`, `commercio-confcommercio`, `concia-unic`, `cooperative-sociali`, `dmo-federdistribuzione`, `edilizia-ance`, `edilizia-ance-impiegati`, `funzioni-centrali-aran`, `funzioni-locali-aran`, `lavoro-domestico-convivente`, `lavoro-domestico-convivente-orario-ridotto`, `lavoro-domestico-non-convivente`, `logistica-trasporto-confetra`, `logistica-trasporto-confetra-viaggiante`, `metalmeccanico-confapi`, `metalmeccanico-federmeccanica`, `pubblici-esercizi-fipe-angem`, `pubblici-esercizi-fipe-angem-ristorazione-collettiva`, `sanita-aran`, `studi-professionali-confprofessioni`, `terziario-confesercenti`, `turismo-federalberghi`<!-- /trust:readiness-reviewed-list -->.
 Each [contract page](../contracts/index.md) shows its own tier.
 
 In October 2026 fifteen rulesets `reviewed` on a file-level review were
@@ -123,9 +127,9 @@ file-level review that promoted them; a ruleset returns to `reviewed` once its w
 confidence is `verified`, as the ones listed above did.
 
 `reviewed` records a file-level review, not a per-value one. Of the `reviewed`
-rulesets, <!-- trust:reviewed-with-reviewer -->14<!-- /trust:reviewed-with-reviewer -->
+rulesets, <!-- trust:reviewed-with-reviewer -->23<!-- /trust:reviewed-with-reviewer -->
 hold an entry in the review log, and
-<!-- trust:reviewed-confidence-verified -->14<!-- /trust:reviewed-confidence-verified -->
+<!-- trust:reviewed-confidence-verified -->23<!-- /trust:reviewed-confidence-verified -->
 set `verification.confidence = "verified"` (the [promotion criteria](../contributing/quality-and-review.md#promotion-criteria)).
 A per-value review is recorded only by the provenance status `verified` of a
 payable rule, and <!-- trust:rules-verified -->8290<!-- /trust:rules-verified -->
@@ -290,24 +294,24 @@ total. A match for one scenario does not validate another.
 
 | Variant | Evidence today | Scope |
 |---|---|---|
-| Ordinary month, full time | Hand oracles on every production CCNL; real payslips pin the base salary | In scope |
-| Extra month (tredicesima, quattordicesima) | Hand oracles on every production CCNL | In scope |
+| Ordinary month, full time | Hand oracles on every CCNL once production; real payslips pin the base salary | In scope |
+| Extra month (tredicesima, quattordicesima) | Hand oracles on the CCNLs once production | In scope |
 | Annual conguaglio | Hand oracles; one real conguaglio checks two rule functions | In scope, compared on the totals of December |
 | Termination | Hand oracles; TFR of an employment started before 2001 blocks | In scope from 2001 hires |
-| Part time | Hand oracles on metalmeccanico-federmeccanica only; two real part-time payslips are not replayable | Out of scope until a public output covers a production CCNL other than metalmeccanico |
+| Part time | Hand oracles on metalmeccanico-federmeccanica only; two real part-time payslips are not replayable | Out of scope until a public output covers a CCNL other than metalmeccanico |
 | Apprenticeship | Hand oracles on metalmeccanico-federmeccanica only; the TFR guarantee fund compensation is an open limitation with a monetary impact | Out of scope |
 | Fixed term | Hand oracles on metalmeccanico-federmeccanica only | Out of scope |
 | Hire or termination mid-month | Hand oracles on metalmeccanico-federmeccanica only | Out of scope |
-| Sickness | Hand oracles on metalmeccanico-federmeccanica only; open limitations on every production CCNL | Out of scope (see below) |
+| Sickness | Hand oracles on metalmeccanico-federmeccanica only; open limitations on the CCNLs once production | Out of scope (see below) |
 | Maternity | Unit-level pilots only, no scenario and no replayed payslip | Out of scope |
 | Several regions or comuni | Every validation packet uses one region and one comune | Out of scope |
 
 ### Sickness limitations
 
 One limitation of `knowledge/limitation/engine.json` keeps sickness out of
-scope on the production CCNLs:
+scope on the CCNLs once production:
 
-- `sickness_cumulation_window`: covers five of the six production CCNLs
+- `sickness_cumulation_window`: covers five of the six CCNLs that were production before 24 October 2026
   and closes with the comporto window of each CCNL sourced in its file.
 
 The INPS share is computed on the INPS daily base the episode states

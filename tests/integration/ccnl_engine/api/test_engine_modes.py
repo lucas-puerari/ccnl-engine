@@ -29,6 +29,7 @@ from ccnl_engine import (
 from ccnl_engine.catalog import RulesetKind, RulesetReadiness
 from ccnl_engine.inputs import EngineMode, Permanent, TaxSector, WorkerCategory
 from ccnl_engine.results import BlockerCode
+from tests.integration.ccnl_engine.catalog.builders import PromotedRepository
 from tests.knowledge.ccnl_engine.period.builders import (
     CONCIA_D2,
     competence_year,
@@ -158,20 +159,25 @@ def test_a_reviewed_ccnl_is_payable_only_in_simulation() -> None:
 
 
 def test_a_production_ccnl_pays_its_net_and_its_employer_cost() -> None:
-    """Metalmeccanico C3 is production and a fully stated run is payable.
+    """Metalmeccanico C3 read as production: a fully stated run is payable.
 
-    Its L2 rules (INPS of industria, apprentices, TFR) were verified for
-    2026 and a real payslip (p23) is its reference case.  mètaSalute and the
-    flexible benefits the employer owes for every worker are modelled
-    (``parameters.health_funds``), so the employer cost is complete too.
+    No bundled CCNL is production until it is complete, so the repository
+    promotes it.  Its L2 rules (INPS of industria, apprentices, TFR) were
+    verified for 2026 and a real payslip (p23) is its reference case.
+    mètaSalute and the flexible benefits the employer owes for every worker
+    are modelled (``parameters.health_funds``), so the employer cost is
+    complete too.
     """
+    engine = PayrollEngine(
+        repository=PromotedRepository(_METALMECCANICO), mode="operational"
+    )
     employment = replace(
         CONCIA_D2,
         ccnl_id=_METALMECCANICO,
         level_code="C3",
         category=WorkerCategory.OPERAIO,
     )
-    result = _OPERATIONAL.calculate_period(regular_run(1, employment=employment))
+    result = engine.calculate_period(regular_run(1, employment=employment))
     (ccnl,) = [r for r in result.rulesets if r.kind is RulesetKind.CCNL]
 
     assert ccnl.readiness is RulesetReadiness.PRODUCTION

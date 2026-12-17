@@ -7,9 +7,9 @@ impact, none whose fact has no input (``outside_input``), and no capability
 the engine leaves to the caller or does not compute
 (:mod:`scripts.completeness.accepted` lists the ones that are not gaps).
 Readiness, the review of the sources, and the comparison with real
-payslips are separate axes:
-the report shows readiness for reference only and never derives one from
-the other.
+payslips are separate axes, with one bound: a ``production`` CCNL must be
+complete (or complete except declared residuals), and ``--check`` fails one
+that is not.  The report never derives a readiness from completeness.
 
 A requirement row is open when it is seeded (carried over from a limitation
 or a weak rule, not yet read from the text), when its rule is ``absent`` or
@@ -665,6 +665,20 @@ class Report:
         return tuple(row for row in self.rows if row.complete_except_residuals)
 
     @property
+    def unready_production(self) -> tuple[str, ...]:
+        """The ``production`` CCNLs with open work, each as an error message.
+
+        A CCNL is cleared for ``production`` only once nothing the model owes
+        it is open: complete, or complete except declared residuals.
+        """
+        return tuple(
+            f"{row.ccnl_id}: production while not complete ({row.status})"
+            for row in self.rows
+            if row.readiness == "production"
+            and not (row.complete or row.complete_except_residuals)
+        )
+
+    @property
     def census_errors(self) -> tuple[str, ...]:
         """Every census error, prefixed by its CCNL."""
         return tuple(f"{r.ccnl_id}/{e}" for r in self.rows for e in r.census_errors)
@@ -741,9 +755,10 @@ A CCNL whose only remaining limitations are declared residuals
 practice and the signed text found no source and no statutory default)
 is *complete except declared residuals*: no open work is left, but the
 runs those residuals concern stay not payable, so it is not complete.
-Completeness is not readiness and not external validation: readiness is
-shown for reference only, and
-[the validation matrix](validation-matrix.md) tracks the comparisons.
+Completeness is not readiness and not external validation, but it bounds
+readiness: a `production` CCNL must be complete or complete except declared
+residuals, and `scripts/completeness/report.py --check` fails one that is
+not. [The validation matrix](validation-matrix.md) tracks the comparisons.
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 """
@@ -837,7 +852,8 @@ def main(argv: list[str] | None = None) -> int:
     """Write the page, or check it with ``--check`` or ``--strict``.
 
     Returns:
-        ``0`` on success; ``1`` on drift, on a census error, or with
+        ``0`` on success; ``1`` on drift, on a census error, on a
+        ``production`` CCNL that is not complete, or with
         ``--strict`` while a CCNL has open work (declared residuals aside).
     """
     parser = argparse.ArgumentParser(description=__doc__)
@@ -871,8 +887,11 @@ def main(argv: list[str] | None = None) -> int:
         print(f"survey regression: {error} missing outside baseline")
     for error in report.census_errors:
         print(f"census error: {error}")
+    for error in report.unready_production:
+        print(f"readiness error: {error}")
     text = render(report)
-    status = 1 if report.census_errors or regressions else 0
+    failed = report.census_errors or report.unready_production or regressions
+    status = 1 if failed else 0
     if args.check:
         if not OUTPUT.is_file() or OUTPUT.read_text("utf-8") != text:
             print(f"FAIL: {OUTPUT.relative_to(ROOT)} is out of date: run {__file__}")

@@ -106,10 +106,9 @@ def test_the_baseline_only_shrinks() -> None:
 
 
 def test_the_bundle_meets_its_baseline() -> None:
-    """Every production CCNL of the bundle covers its outputs or lists them."""
+    """Every production CCNL of the bundle covers its outputs or lists them.
+
+    None is production until it is complete, so the baseline lists none.
+    """
     assert readiness_errors() == []
-    assert "metalmeccanico-federmeccanica" not in load_baseline()["any"]
-    assert (
-        "employer_cost"
-        in (load_baseline()["provider output"]["metalmeccanico-federmeccanica"])
-    )
+    assert load_baseline() == {"any": {}, "provider output": {}}

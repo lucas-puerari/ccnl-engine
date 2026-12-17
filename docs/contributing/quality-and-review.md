@@ -269,6 +269,15 @@ A reviewer, a person or an AI model, must:
 
 In addition to the `reviewed` criteria:
 
+0. The CCNL must be complete in the [completeness report](../trust/completeness.md):
+   its census read from the text, every requirement row closed, no weak
+   payable rule and no open limitation, declared residuals aside.
+   `scripts/completeness/report.py --check` fails a `production` CCNL that
+   is not. The nine CCNLs promoted before this rule went back to
+   `reviewed` on 17 December 2026, when no CCNL was complete yet: the
+   promotion had checked the tables, the reference case and the totals of
+   an ordinary month, not every clause of the text.
+
 1. All L2 values (INPS sector, apprenticeship rules, TFR) must be verified
    against primary sources.
 2. At least one reference case must exist in `tests/knowledge/ccnl_engine/period/reference_case/`
