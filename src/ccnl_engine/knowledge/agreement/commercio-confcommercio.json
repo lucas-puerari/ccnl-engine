@@ -4380,7 +4380,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "11c4af0ce5c0f8a44690bea8718d92a7ec9db41746fa013a92b9f8a0d48412bb",
+    "source_hash": "5d886a301d889b11589108604c8552e206c83910b149f21f9ecbcd1ab6024629",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7889,6 +7889,28 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.time_supplements.supplement_bands"
+        ]
+      },
+      {
+        "id": "2026-12-17-ai-commercio-confcommercio-cash-allowance",
+        "date": "2026-12-17",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The cash allowance (art. 222 of the signed 2026 text, PDF pp. 230-231, with arts. 210 and 216) and the sales operators' levels (protocol 1 art. 1, PDF p. 491) against IND_CASSA and levels OV1 and OV2.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "Confirmed: IND_CASSA is 5% of the paga base nazionale conglobata alone (art. 210 lists the contingenza apart), for the role cassiere; level 4 62.87 from November 2025. Art. 222 of 2026 is art. 218 of 2019, same words.",
+          "Confirmed: OV1 and OV2 are the operatori di vendita of 1a and 2a categoria."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "levels"
         ]
       },
       {
