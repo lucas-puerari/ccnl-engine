@@ -1,5 +1,1836 @@
 {
   "schema_version": 1,
   "ccnl_id": "turismo-federalberghi",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_ordinary",
+      "institute": "annual_leave",
+      "variant": "ordinary",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 129"
+      },
+      "discriminant": "ordinary",
+      "rule": "work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify entitlement and weekly schedule. Candidate tests (unmarked): test_turismo_oracle_accrual_balance_and_payout"
+    },
+    {
+      "id": "annual_leave_parental_accrual",
+      "institute": "annual_leave",
+      "variant": "parental_accrual",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 130 comma 9 (2024)"
+      },
+      "discriminant": "parental_accrual",
+      "rule": "ccnl/turismo-federalberghi:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Do not deduct maternity, paternity and parental leave from holiday-service seniority."
+    },
+    {
+      "id": "annual_leave_recall_expenses",
+      "institute": "annual_leave",
+      "variant": "recall_expenses",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 130 comma 13"
+      },
+      "discriminant": "employer recalled employee from approved holiday",
+      "rule": "ccnl/turismo-federalberghi:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reimburse documented costs of early return and later resumption of leave, retaining unused leave balance."
+    },
+    {
+      "id": "apprenticeship_2012_notice_at_training_end",
+      "institute": "apprenticeship",
+      "variant": "notice_at_training_end_2012",
+      "source": {
+        "document_id": "accordo-apprendistato-turismo-2012",
+        "section": "Art. 1 comma 4 (2012)"
+      },
+      "discriminant": "2012_notice_at_training_end",
+      "rule": "ccnl/turismo-federalberghi:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "At end of training require thirty days notice or substitute indemnity under art. 188."
+    },
+    {
+      "id": "apprenticeship_artisan_fourth_level_42_months",
+      "institute": "apprenticeship",
+      "variant": "artisan_fourth_level_42_months",
+      "source": {
+        "document_id": "accordo-apprendistato-turismo-2012",
+        "section": "Allegato 4 (2012)"
+      },
+      "discriminant": "artisan_fourth_level_42_months",
+      "rule": "ccnl/turismo-federalberghi:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check specific fourth-level artisan-equivalent qualification list and 42-month maximum against subsequent 2014 reductions and current law."
+    },
+    {
+      "id": "apprenticeship_artisan_like_profiles",
+      "institute": "apprenticeship",
+      "variant": "artisan_like_profiles",
+      "source": {
+        "document_id": "accordo-apprendistato-turismo-2012",
+        "section": "Art. 13 comma 2; Allegato 4"
+      },
+      "discriminant": "artisan_like_profiles",
+      "rule": "apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Confirm each Annex 4 profile and 2014 conditional reduction. Candidate tests (unmarked): test_every_level_and_artisan_profile_has_distinct_maximum[turismo-federalberghi]"
+    },
+    {
+      "id": "apprenticeship_conditional_reduction",
+      "institute": "apprenticeship",
+      "variant": "conditional_reduction",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-2018-20gen",
+        "section": "Art. 14 bis"
+      },
+      "discriminant": "conditional_reduction",
+      "rule": "apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test conditions and selection as well as numeric duration. Candidate tests (unmarked): test_level_six_base_and_conditional_maxima[turismo-federalberghi]"
+    },
+    {
+      "id": "apprenticeship_historical_2010_duration",
+      "institute": "apprenticeship",
+      "variant": "historical_2010_duration",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 54"
+      },
+      "discriminant": "historical final-level durations before 2012 apprenticeship agreement",
+      "rule": "ccnl/turismo-federalberghi:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify 2010 temporal validity and model 48 months levels 2–4, 36 months levels 5/6S, 24 months level 6; territorial overrides possible."
+    },
+    {
+      "id": "apprenticeship_off_shift_training_paid",
+      "institute": "apprenticeship",
+      "variant": "off_shift_training_paid",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 59 comma 5"
+      },
+      "discriminant": "mandatory apprentice training outside scheduled shift",
+      "rule": "ccnl/turismo-federalberghi:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay training hours outside shift, without counting them in working-time total; check later agreements."
+    },
+    {
+      "id": "apprenticeship_pay_progression",
+      "institute": "apprenticeship",
+      "variant": "pay_progression",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 58"
+      },
+      "discriminant": "pay_progression",
+      "rule": "apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect pay progression by apprenticeship year."
+    },
+    {
+      "id": "apprenticeship_professionalising_2012_yearly_pay",
+      "institute": "apprenticeship",
+      "variant": "professionalising_2012_yearly_pay",
+      "source": {
+        "document_id": "accordo-apprendistato-turismo-2012",
+        "section": "Art. 9 commi 1–4 (2012)"
+      },
+      "discriminant": "professionalising_2012_yearly_pay",
+      "rule": "ccnl/turismo-federalberghi:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply apprenticeship pay at 80/85/90/95% of corresponding qualified worker by year, with net cap and early-confirmation rule."
+    },
+    {
+      "id": "apprenticeship_professionalising_level_6",
+      "institute": "apprenticeship",
+      "variant": "professionalising_level_6",
+      "source": {
+        "document_id": "accordo-apprendistato-turismo-2012",
+        "section": "Art. 13 comma 1"
+      },
+      "discriminant": "professionalising_level_6",
+      "rule": "apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Confirm the reading of Art. 13 comma 1 against the text and link a marked test. Candidate tests (unmarked): test_level_six_base_and_conditional_maxima[turismo-federalberghi]"
+    },
+    {
+      "id": "base_salary_historical_2010_levels",
+      "institute": "base_salary",
+      "variant": "historical_2010_levels",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 152 commi 1–5"
+      },
+      "discriminant": "2010–2013 level and contract increase date",
+      "rule": "ccnl/turismo-federalberghi:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Transcribe historically effective base-salary table from image; implement staged increases with date/cohort restrictions and non-hotel exclusions; check bundle first."
+    },
+    {
+      "id": "base_salary_historical_2010_small_hotels",
+      "institute": "base_salary",
+      "variant": "historical_2010_small_hotels",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 222"
+      },
+      "discriminant": "one/two-star hotel, pension or inn under historical 2010 schedule",
+      "rule": "ccnl/turismo-federalberghi:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply level-specific historic reductions from art. 222; exempt level-five cooks, waiters and bartenders; check with bundle's newer small-hotel rates."
+    },
+    {
+      "id": "base_salary_legacy_2016",
+      "institute": "base_salary",
+      "variant": "legacy_2016",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-2018-20gen",
+        "section": "Art. 152"
+      },
+      "discriminant": "legacy_2016",
+      "rule": "parameters.renewals",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a 2016 scenario; historical table is not exercised by 2026 tests."
+    },
+    {
+      "id": "base_salary_legacy_2016_small_hotels",
+      "institute": "base_salary",
+      "variant": "legacy_2016_small_hotels",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-2018-20gen",
+        "section": "Art. 152 comma 2 (2014)"
+      },
+      "discriminant": "legacy_2016_small_hotels",
+      "rule": "ccnl/turismo-federalberghi:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Separate 2014–16 reduced scale for 1–2 star hotels; excludes level-5 cooks, waiters and bartenders and B&B/affittacamere."
+    },
+    {
+      "id": "base_salary_ordinary_levels",
+      "institute": "base_salary",
+      "variant": "ordinary_levels",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 152"
+      },
+      "discriminant": "ordinary_levels",
+      "rule": "levels[].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Confirm the reading of Art. 152 against the text and link a marked test. Candidate tests (unmarked): test_every_payment_matches_the_oracle[turismo-june]"
+    },
+    {
+      "id": "base_salary_small_hotels",
+      "institute": "base_salary",
+      "variant": "small_hotels",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 152 comma 2"
+      },
+      "discriminant": "small_hotels",
+      "rule": "levels[].base_salary; small-hotels bundle",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Confirm the reading of Art. 152 comma 2 against the text and link a marked test. Candidate tests (unmarked): test_the_small_hotels_pay_the_lower_table[4-1688.98-1695.69], test_the_small_hotels_pay_the_lower_table[7-1407.44-1412.60]"
+    },
+    {
+      "id": "bilateral_funds_employer_nonpayment_060_edr",
+      "institute": "bilateral_funds",
+      "variant": "employer_nonpayment_060_edr",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 23 commi 3–4 (2024)"
+      },
+      "discriminant": "employer_nonpayment_060_edr",
+      "rule": "ccnl/turismo-federalberghi:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model 0.60% non-absorbable EDR on 14 months including TFR when employer omits bilateral contribution; service-loss liability persists."
+    },
+    {
+      "id": "bilateral_funds_historical_2010_split",
+      "institute": "bilateral_funds",
+      "variant": "historical_2010_split",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 23 comma 1"
+      },
+      "discriminant": "2010 bilateral-fund contribution on base plus contingency for fourteen instalments",
+      "rule": "ccnl/turismo-federalberghi:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle effective periods; implement 0.20% employee and 0.20% employer share on base plus contingency across fourteen instalments if absent."
+    },
+    {
+      "id": "bilateral_funds_territorial",
+      "institute": "bilateral_funds",
+      "variant": "territorial",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 23"
+      },
+      "discriminant": "territorial",
+      "rule": "parameters.employer_funds",
+      "calculation": "bilateral_funds",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare fund rate and territorial conditions."
+    },
+    {
+      "id": "bilateral_income_support_crisis_suspension_topup",
+      "institute": "bilateral_income_support",
+      "variant": "crisis_suspension_topup",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 19 commi 1–3"
+      },
+      "discriminant": "crisis or restructuring suspension, local bilateral regulation, INPS unemployment benefit",
+      "rule": "ccnl/turismo-federalberghi:bilateral_income_support",
+      "calculation": "bilateral_income_support",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Collect territorial bilateral fund rules; model minimum 20% INPS unemployment allowance top-up and verify eligibility and historical applicability."
+    },
+    {
+      "id": "classification_pay_higher_duties",
+      "institute": "classification_pay",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 51 comma 2"
+      },
+      "discriminant": "higher_duties",
+      "rule": "ccnl/turismo-federalberghi:classification_pay",
+      "calculation": "classification_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay higher-duty rate and handle reassignment after six months."
+    },
+    {
+      "id": "contract_increase_modulation_territorial_crisis_agreement",
+      "institute": "contract_increase_modulation",
+      "variant": "territorial_crisis_agreement",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 15"
+      },
+      "discriminant": "qualifying crisis territory and signed territorial/national agreement",
+      "rule": "ccnl/turismo-federalberghi:contract_increase_modulation",
+      "calculation": "contract_increase_modulation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Collect qualifying signed territorial crisis agreement and model alternative scheduling of contract wage increases."
+    },
+    {
+      "id": "daily_hourly_divisors_forty_hour_week",
+      "institute": "daily_hourly_divisors",
+      "variant": "forty_hour_week",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Artt. 150–151"
+      },
+      "discriminant": "forty_hour_week",
+      "rule": "parameters.hourly_divisor",
+      "calculation": "daily_hourly_divisors",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect scenario testing 26/172 with supplements."
+    },
+    {
+      "id": "entry_level_pay_inexperienced_over_apprentice_age",
+      "institute": "entry_level_pay",
+      "variant": "inexperienced_over_apprentice_age",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 95"
+      },
+      "discriminant": "new permanent hire without industry experience and above apprenticeship age",
+      "rule": "ccnl/turismo-federalberghi:entry_level_pay",
+      "calculation": "entry_level_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply one lower pay level for first twelve months and then actual classification; determine historical validity and legal constraints."
+    },
+    {
+      "id": "equalisation_element_integrative_2024_2027_standard_award",
+      "institute": "equalisation_element",
+      "variant": "integrative_2024_2027_standard_award",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 13 commi 1–9 (2024)"
+      },
+      "discriminant": "integrative_2024_2027_standard_award",
+      "rule": "ccnl/turismo-federalberghi:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model continuing level-based result award, six-month enrollment, actual days, part-time and post-July-2024 absorption."
+    },
+    {
+      "id": "equalisation_element_legacy_march_2016",
+      "institute": "equalisation_element",
+      "variant": "legacy_march_2016",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-2018-20gen",
+        "section": "Art. 13 commi 4-9"
+      },
+      "discriminant": "legacy_march_2016",
+      "rule": "ccnl/turismo-federalberghi:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model historical award, qualification, attendance, part-time and absorption."
+    },
+    {
+      "id": "equalisation_element_legacy_march_2016_failed_bargaining",
+      "institute": "equalisation_element",
+      "variant": "legacy_march_2016_failed_bargaining",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-2018-20gen",
+        "section": "Art. 13 comma 10 (2014)"
+      },
+      "discriminant": "legacy_march_2016_failed_bargaining",
+      "rule": "ccnl/turismo-federalberghi:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Historical fallback award when a second-level bargaining proposal failed by 31 January 2016, with its own reduced level-based amounts."
+    },
+    {
+      "id": "equalisation_element_legacy_october_2012",
+      "institute": "equalisation_element",
+      "variant": "legacy_october_2012",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 13 commi 1–11"
+      },
+      "discriminant": "2012 qualification, integrative-contract coverage, duration, part-time and absorption",
+      "rule": "ccnl/turismo-federalberghi:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model October 2012 historical award and fallback: levels A/B €279 or €166, 1–3 €237 or €141, 4–5 €210 or €125, 6S–7 €168 or €100; six-month registration, days worked 2010–2012, part-time and absorption; verify date typo on OCR p.54."
+    },
+    {
+      "id": "equalisation_element_part_time",
+      "institute": "equalisation_element",
+      "variant": "part_time",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 13 comma 6"
+      },
+      "discriminant": "part_time",
+      "rule": "parameters.equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Confirm calculation for part-time and days actually worked. Candidate tests (unmarked): test_stated_facts_pay_the_element[turismo-federalberghi-alberghi-minori]"
+    },
+    {
+      "id": "equalisation_element_qualified_november_2027",
+      "institute": "equalisation_element",
+      "variant": "qualified_november_2027",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 13 commi 5–14"
+      },
+      "discriminant": "qualified_november_2027",
+      "rule": "parameters.equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Confirm platform, exemption, worked-day numerator and absorption independently. Candidate tests (unmarked): test_stated_facts_pay_the_element[turismo-federalberghi]"
+    },
+    {
+      "id": "equalisation_element_territorial_minimum",
+      "institute": "equalisation_element",
+      "variant": "territorial_minimum",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-2018-20gen",
+        "section": "Art. 13 comma 11"
+      },
+      "discriminant": "territorial_minimum",
+      "rule": "ccnl/turismo-federalberghi:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement higher floor linked to applicable territorial agreement."
+    },
+    {
+      "id": "equalisation_element_welfare_140_alternative",
+      "institute": "equalisation_element",
+      "variant": "welfare_140_alternative",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 13 comma 11 (2024)"
+      },
+      "discriminant": "welfare_140_alternative",
+      "rule": "ccnl/turismo-federalberghi:equalisation_element",
+      "calculation": "equalisation_element",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model negotiated €140 welfare alternative to default fallback, pro-rata part-time and Fon.Te option."
+    },
+    {
+      "id": "extra_staff_pay_legacy_2014_2016_daily_table",
+      "institute": "extra_staff_pay",
+      "variant": "legacy_2014_2016_daily_table",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-2018-20gen",
+        "section": "Art. 155 comma 3 (2014)"
+      },
+      "discriminant": "legacy_2014_2016_daily_table",
+      "rule": "ccnl/turismo-federalberghi:extra_staff_pay",
+      "calculation": "extra_staff_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model historical daily extra-staff rates by level and five 2014–16 effective dates."
+    },
+    {
+      "id": "fourteenth_month_daily_26ths_fraction_2024",
+      "institute": "fourteenth_month",
+      "variant": "daily_26ths_fraction_2024",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 161 comma 4 (2024)"
+      },
+      "discriminant": "daily_26ths_fraction_2024",
+      "rule": "ccnl/turismo-federalberghi:fourteenth_month",
+      "calculation": "fourteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue July 14th for partial months by worked days in 26ths of monthly installment."
+    },
+    {
+      "id": "fourteenth_month_maternity_paternity",
+      "institute": "fourteenth_month",
+      "variant": "maternity_paternity",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 161 comma 6"
+      },
+      "discriminant": "maternity_paternity",
+      "rule": "parameters.additional_months",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect maternity and paternity extra-month scenarios."
+    },
+    {
+      "id": "fourteenth_month_ordinary_july_payment",
+      "institute": "fourteenth_month",
+      "variant": "ordinary_july_payment",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 161"
+      },
+      "discriminant": "service in twelve months before 1 July",
+      "rule": "ccnl/turismo-federalberghi:fourteenth_month",
+      "calculation": "fourteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify engine then pay one monthly salary based on 30 June remuneration in July, with pro-rata months and 15-day remainder threshold."
+    },
+    {
+      "id": "fourteenth_month_parental_before_dec_2027",
+      "institute": "fourteenth_month",
+      "variant": "parental_before_dec_2027",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 161 comma 6"
+      },
+      "discriminant": "parental_before_dec_2027",
+      "rule": "parameters.parental_leave_accrual",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect parental-leave scenario across December 2027."
+    },
+    {
+      "id": "health_funds_employer_nonpayment_allowance",
+      "institute": "health_funds",
+      "variant": "employer_nonpayment_allowance",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 163 comma 10"
+      },
+      "discriminant": "employer_nonpayment_allowance",
+      "rule": "parameters.health_funds",
+      "calculation": "health_funds",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle FAST alternative €14 and health services are present; verify conditional omission, 14 payments, TFR inclusion, effective date and scenario."
+    },
+    {
+      "id": "health_funds_fast_2014_2015_monthly",
+      "institute": "health_funds",
+      "variant": "fast_2014_2015_monthly",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-2018-20gen",
+        "section": "Assistenza sanitaria integrativa comma 3 (2014)"
+      },
+      "discriminant": "fast_2014_2015_monthly",
+      "rule": "ccnl/turismo-federalberghi:health_funds",
+      "calculation": "health_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model €10 employer plus €1 employee monthly from July 2014, €10 plus €2 from July 2015."
+    },
+    {
+      "id": "health_funds_fast_2014_joining_fee",
+      "institute": "health_funds",
+      "variant": "fast_2014_joining_fee",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-2018-20gen",
+        "section": "Assistenza sanitaria integrativa comma 2 (2014)"
+      },
+      "discriminant": "fast_2014_joining_fee",
+      "rule": "ccnl/turismo-federalberghi:health_funds",
+      "calculation": "health_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model €15 employer-paid initial FAST registration fee from July 2014."
+    },
+    {
+      "id": "health_funds_fast_fixed_term_voluntary",
+      "institute": "health_funds",
+      "variant": "fast_fixed_term_voluntary",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-2018-20gen",
+        "section": "Assistenza sanitaria integrativa comma 6 (2014)"
+      },
+      "discriminant": "fast_fixed_term_voluntary",
+      "rule": "ccnl/turismo-federalberghi:health_funds",
+      "calculation": "health_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Allow written enrollment at hiring for fixed-term hires over three months and employee-funded nonworking periods."
+    },
+    {
+      "id": "health_funds_historical_fast_2008",
+      "institute": "health_funds",
+      "variant": "historical_fast_2008",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Arts. 163–165"
+      },
+      "discriminant": "non-quadro hotel staff full or part-time and historical health-fund effective date",
+      "rule": "ccnl/turismo-federalberghi:health_funds",
+      "calculation": "health_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check bundle: historical €10 employer per month from July 2008 for FAST, joining fees €15/€8 and employee-paid nonworking fixed-term periods."
+    },
+    {
+      "id": "health_funds_historical_quas_quadro",
+      "institute": "health_funds",
+      "variant": "historical_quas_quadro",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 144"
+      },
+      "discriminant": "quadro health fund registration from 2008 and one-time joining fee from 2009",
+      "rule": "ccnl/turismo-federalberghi:health_funds",
+      "calculation": "health_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify bundle historical dates and QUAS registration: €340 yearly employer and €50 employee, plus €340 joining employer."
+    },
+    {
+      "id": "health_funds_hotel",
+      "institute": "health_funds",
+      "variant": "hotel",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 163"
+      },
+      "discriminant": "hotel",
+      "rule": "parameters.health_funds",
+      "calculation": "health_funds",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Compare rate, worker share and accrual dates."
+    },
+    {
+      "id": "health_funds_quas_2025_2026_quadro",
+      "institute": "health_funds",
+      "variant": "quas_2025_2026_quadro",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 144 comma 2 (2024)"
+      },
+      "discriminant": "quas_2025_2026_quadro",
+      "rule": "ccnl/turismo-federalberghi:health_funds",
+      "calculation": "health_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Update QUAS annual employer amounts to €360 in 2025 and €380 in 2026; employee €50."
+    },
+    {
+      "id": "holiday_work_hotel_ordinary",
+      "institute": "holiday_work",
+      "variant": "hotel_ordinary",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 220"
+      },
+      "discriminant": "hotel_ordinary",
+      "rule": "work_rules.time_supplements.supplement_bands",
+      "calculation": "holiday_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test worked holiday as distinct from holiday on weekly rest."
+    },
+    {
+      "id": "hotel_injury_uninsured_clerical",
+      "institute": "hotel_injury",
+      "variant": "uninsured_clerical",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 229"
+      },
+      "discriminant": "uninsured_clerical",
+      "rule": "ccnl/turismo-federalberghi:hotel_injury",
+      "calculation": "hotel_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model special disability/death indemnity for uninsured hotel clerical staff; check OCR amounts."
+    },
+    {
+      "id": "hourly_pay_extras_four_hour_minimum",
+      "institute": "hourly_pay",
+      "variant": "extras_four_hour_minimum",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 155 comma 3"
+      },
+      "discriminant": "extras_four_hour_minimum",
+      "rule": "parameters.hourly_pay.minimum_service_hours",
+      "calculation": "hourly_pay",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Confirm the reading of Art. 155 comma 3 against the text and link a marked test. Candidate tests (unmarked): test_a_short_service_is_paid_four_hours[turismo-federalberghi]"
+    },
+    {
+      "id": "hourly_pay_extras_table",
+      "institute": "hourly_pay",
+      "variant": "extras_table",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 155 comma 3"
+      },
+      "discriminant": "extras_table",
+      "rule": "parameters.hourly_pay.rates",
+      "calculation": "hourly_pay",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify every rate, profile and tranche, not only one selected test. Candidate tests (unmarked): test_five_hours_of_a_caller_selected_extra[turismo-federalberghi]"
+    },
+    {
+      "id": "hourly_pay_extras_territorial",
+      "institute": "hourly_pay",
+      "variant": "extras_territorial",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 155"
+      },
+      "discriminant": "extras_territorial",
+      "rule": "parameters.hourly_pay",
+      "calculation": "hourly_pay",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Obtain applicable territorial hourly amounts. Candidate tests (unmarked): test_territorial_elements_add_to_the_national_rate[turismo-federalberghi]"
+    },
+    {
+      "id": "insured_absence_maternity",
+      "institute": "insured_absence",
+      "variant": "maternity",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 179"
+      },
+      "discriminant": "maternity",
+      "rule": "work_rules.insured_absence.maternity",
+      "calculation": "insured_absence",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify statutory indemnity and employer top-up."
+    },
+    {
+      "id": "insured_absence_work_injury",
+      "institute": "insured_absence",
+      "variant": "work_injury",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 170"
+      },
+      "discriminant": "work_injury",
+      "rule": "work_rules.insured_absence.injury",
+      "calculation": "insured_absence",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify first days and statutory offsets."
+    },
+    {
+      "id": "job_sharing_pay_actual_work_proportion",
+      "institute": "job_sharing_pay",
+      "variant": "actual_work_proportion",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 96 comma 3"
+      },
+      "discriminant": "multiple employees sharing one obligation; actual time contributed by each",
+      "rule": "ccnl/turismo-federalberghi:job_sharing_pay",
+      "calculation": "job_sharing_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model individual share based on hours actually worked in a historical job-sharing contract; verify later legal validity."
+    },
+    {
+      "id": "joint_commission_contribution_historical_hotel",
+      "institute": "joint_commission_contribution",
+      "variant": "historical_hotel",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Arts. 244–247"
+      },
+      "discriminant": "hotel employee and employer joint-commission contribution",
+      "rule": "ccnl/turismo-federalberghi:joint_commission_contribution",
+      "calculation": "joint_commission_contribution",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Confirm contribution collection and historical dates; account for 0.10% each party on paid salary, distinct from bilateral 0.20%."
+    },
+    {
+      "id": "joint_commission_contribution_local_hotel_optional",
+      "institute": "joint_commission_contribution",
+      "variant": "local_hotel_optional",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Arts. 248–249"
+      },
+      "discriminant": "provincial agreement providing supplementary hotel commission levy and no worker opt-out",
+      "rule": "ccnl/turismo-federalberghi:joint_commission_contribution",
+      "calculation": "joint_commission_contribution",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Collect territorial agreements and model additional locally set levy; honour employee written opt-out where provided."
+    },
+    {
+      "id": "leave_accrual_hotel_partial_month",
+      "institute": "leave_accrual",
+      "variant": "hotel_partial_month",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 225"
+      },
+      "discriminant": "hotel_partial_month",
+      "rule": "parameters.accrual_rule",
+      "calculation": "leave_accrual",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify all 26ths including mid-month absence and termination. Candidate tests (unmarked): test_turismo_oracle_accrual_balance_and_payout"
+    },
+    {
+      "id": "legacy_seniority_award_pre_1986_cohort",
+      "institute": "legacy_seniority_award",
+      "variant": "pre_1986_cohort",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 227"
+      },
+      "discriminant": "pre_1986_cohort",
+      "rule": "ccnl/turismo-federalberghi:legacy_seniority_award",
+      "calculation": "legacy_seniority_award",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Recover Annex G rates; model entitlement of workers in service on 31 May 1986."
+    },
+    {
+      "id": "maternity_mandatory_five_month_net_topup",
+      "institute": "maternity",
+      "variant": "mandatory_five_month_net_topup",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 179"
+      },
+      "discriminant": "mandatory maternity leave beginning after August 2003",
+      "rule": "ccnl/turismo-federalberghi:maternity",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay employer supplement to INPS 80% so net daily ordinary wage reaches 100% for five months; distinguish seasonal direct-INPS payment."
+    },
+    {
+      "id": "meal_lodging_historical_2014_breakfast",
+      "institute": "meal_lodging",
+      "variant": "historical_2014_breakfast",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-2018-20gen",
+        "section": "Allegato D/1"
+      },
+      "discriminant": "historical_2014_breakfast",
+      "rule": "ccnl/turismo-federalberghi:meal_lodging",
+      "calculation": "meal_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement €0.16 breakfast deduction from February 2014."
+    },
+    {
+      "id": "meal_lodging_historical_2014_lunch",
+      "institute": "meal_lodging",
+      "variant": "historical_2014_lunch",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-2018-20gen",
+        "section": "Allegato D/1"
+      },
+      "discriminant": "historical_2014_lunch",
+      "rule": "ccnl/turismo-federalberghi:meal_lodging",
+      "calculation": "meal_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement €0.90 lunch deduction from February 2014."
+    },
+    {
+      "id": "meal_lodging_historical_2014_overnight",
+      "institute": "meal_lodging",
+      "variant": "historical_2014_overnight",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-2018-20gen",
+        "section": "Allegato D/1"
+      },
+      "discriminant": "historical_2014_overnight",
+      "rule": "ccnl/turismo-federalberghi:meal_lodging",
+      "calculation": "meal_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement €1.00 overnight deduction from February 2014."
+    },
+    {
+      "id": "meal_lodging_historical_2014_provincial_cap",
+      "institute": "meal_lodging",
+      "variant": "historical_2014_provincial_cap",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-2018-20gen",
+        "section": "Allegato D/1 nota a verbale (2014)"
+      },
+      "discriminant": "historical_2014_provincial_cap",
+      "rule": "ccnl/turismo-federalberghi:meal_lodging",
+      "calculation": "meal_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model provincial rates above national rates and maximum 2014 uplift of €0.10 lunch, €0.02 breakfast and €0.15 overnight."
+    },
+    {
+      "id": "meal_lodging_hotel_breakfast",
+      "institute": "meal_lodging",
+      "variant": "hotel_breakfast",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Allegato 1 lettera d"
+      },
+      "discriminant": "hotel_breakfast",
+      "rule": "ccnl/turismo-federalberghi:meal_lodging",
+      "calculation": "meal_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement deduction of €0.19 per breakfast from January 2026."
+    },
+    {
+      "id": "meal_lodging_hotel_lunch",
+      "institute": "meal_lodging",
+      "variant": "hotel_lunch",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Allegato 1 lettera d"
+      },
+      "discriminant": "hotel_lunch",
+      "rule": "ccnl/turismo-federalberghi:meal_lodging",
+      "calculation": "meal_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement deduction of €1.05 per lunch from January 2026, conditional on worker use."
+    },
+    {
+      "id": "meal_lodging_hotel_overnight",
+      "institute": "meal_lodging",
+      "variant": "hotel_overnight",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Allegato 1 lettera d"
+      },
+      "discriminant": "hotel_overnight",
+      "rule": "ccnl/turismo-federalberghi:meal_lodging",
+      "calculation": "meal_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement deduction of €1.17 per overnight stay from January 2026."
+    },
+    {
+      "id": "meal_lodging_territorial_higher_existing_price",
+      "institute": "meal_lodging",
+      "variant": "territorial_higher_existing_price",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Allegato 1 nota a verbale"
+      },
+      "discriminant": "territorial_higher_existing_price",
+      "rule": "ccnl/turismo-federalberghi:meal_lodging",
+      "calculation": "meal_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement territorial prior-price adjustment of up to €0.20 lunch, €0.03 breakfast, €0.17 overnight in 2026."
+    },
+    {
+      "id": "monthly_all_inclusive_pay_territorial_seasonal",
+      "institute": "monthly_all_inclusive_pay",
+      "variant": "territorial_seasonal",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 16"
+      },
+      "discriminant": "territorial agreement enabling monthly settlement of deferred pay and other items, excluding TFR",
+      "rule": "ccnl/turismo-federalberghi:monthly_all_inclusive_pay",
+      "calculation": "monthly_all_inclusive_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Collect applicable territorial agreement; allocate deferred salary monthly without forfait overtime; exclude TFR."
+    },
+    {
+      "id": "night_work_hotel_ordinary",
+      "institute": "night_work",
+      "variant": "hotel_ordinary",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 216"
+      },
+      "discriminant": "hotel_ordinary",
+      "rule": "work_rules.time_supplements.supplement_bands",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test time band, worker qualification and rate."
+    },
+    {
+      "id": "nursing_breaks_first_year_paid",
+      "institute": "nursing_breaks",
+      "variant": "first_year_paid",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 181"
+      },
+      "discriminant": "parent within infant's first year and normal daily schedule",
+      "rule": "ccnl/turismo-federalberghi:nursing_breaks",
+      "calculation": "nursing_breaks",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay two one-hour nursing breaks daily (one if shift under six hours), with half-hour on-site alternatives and INPS-funded employer advance."
+    },
+    {
+      "id": "one_time_award_legacy_2007_2008",
+      "institute": "one_time_award",
+      "variant": "legacy_2007_2008",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 153"
+      },
+      "discriminant": "in service 1 July 2007 and qualifying 2006–2007 gap service",
+      "rule": "ccnl/turismo-federalberghi:one_time_award",
+      "calculation": "one_time_award",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model level-dependent 2007/2008 lump sums, 18-month pro rata, unpaid periods, part-time and restaurant exclusion; verify OCR values."
+    },
+    {
+      "id": "outsourced_hotel_cleaning_pay_existing_worker_floor",
+      "institute": "outsourced_hotel_cleaning_pay",
+      "variant": "existing_worker_floor",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 97 commi 5–6"
+      },
+      "discriminant": "existing permanent hotel-cleaning/room-preparation employee transferring by agreed outsourcing",
+      "rule": "ccnl/turismo-federalberghi:outsourced_hotel_cleaning_pay",
+      "calculation": "outsourced_hotel_cleaning_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model preserved aggregate contractual pay and welfare at matching duties/hours upon qualifying transfer and later contractor change; collect transfer agreement."
+    },
+    {
+      "id": "outsourced_hotel_cleaning_pay_subsequent_appalto_six_month_floor",
+      "institute": "outsourced_hotel_cleaning_pay",
+      "variant": "subsequent_appalto_six_month_floor",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 97 commi 6–7 (2024)"
+      },
+      "discriminant": "subsequent_appalto_six_month_floor",
+      "rule": "ccnl/turismo-federalberghi:outsourced_hotel_cleaning_pay",
+      "calculation": "outsourced_hotel_cleaning_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply hotel contractor pay/health/board floor on successive contract changes when worker had six months stable assignment; excludes holiday villages/open-air complexes."
+    },
+    {
+      "id": "overtime_hotel_ordinary",
+      "institute": "overtime",
+      "variant": "hotel_ordinary",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 219"
+      },
+      "discriminant": "hotel_ordinary",
+      "rule": "work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Test ordinary hotel overtime rate and interaction with night work."
+    },
+    {
+      "id": "paid_assembly_union_ten_hours",
+      "institute": "paid_assembly",
+      "variant": "union_ten_hours",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 43 comma 3"
+      },
+      "discriminant": "union assembly during work at establishment with over fifteen employees",
+      "rule": "ccnl/turismo-federalberghi:paid_assembly",
+      "calculation": "paid_assembly",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement up to ten paid hours per year for union assemblies and employer-size threshold."
+    },
+    {
+      "id": "paid_leave_family_emergency",
+      "institute": "paid_leave",
+      "variant": "family_emergency",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 134"
+      },
+      "discriminant": "family_emergency",
+      "rule": "ccnl/turismo-federalberghi:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model paid family/emergency leave up to five calendar days."
+    },
+    {
+      "id": "paid_leave_marriage",
+      "institute": "paid_leave",
+      "variant": "marriage",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 133"
+      },
+      "discriminant": "marriage",
+      "rule": "ccnl/turismo-federalberghi:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model 15 calendar days paid marriage leave; seasonal exception."
+    },
+    {
+      "id": "paid_permits_election_board",
+      "institute": "paid_permits",
+      "variant": "election_board",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 135"
+      },
+      "discriminant": "election office service or list representative",
+      "rule": "ccnl/turismo-federalberghi:paid_permits",
+      "calculation": "paid_permits",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Treat election operation days as actual work for contractual accrual and pay; verify statutory offsets."
+    },
+    {
+      "id": "paid_permits_parental_accrual",
+      "institute": "paid_permits",
+      "variant": "parental_accrual",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 111 comma 9 (2024)"
+      },
+      "discriminant": "parental_accrual",
+      "rule": "ccnl/turismo-federalberghi:paid_permits",
+      "calculation": "paid_permits",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Preserve accrual of paid leave permits during maternity, paternity and parental leave."
+    },
+    {
+      "id": "paid_permits_rol_and_ex_holidays",
+      "institute": "paid_permits",
+      "variant": "rol_and_ex_holidays",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 111"
+      },
+      "discriminant": "rol_and_ex_holidays",
+      "rule": "work_rules.leave_rules.permits",
+      "calculation": "paid_permits",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify each bucket, hiring cohort and new-hire ramp. Candidate tests (unmarked): test_turismo_ex_festivita_is_inside_the_pool"
+    },
+    {
+      "id": "paid_permits_study_150_hours_triennium",
+      "institute": "paid_permits",
+      "variant": "study_150_hours_triennium",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 136"
+      },
+      "discriminant": "eligible enrolled employee at employer with at least fifty employees",
+      "rule": "ccnl/turismo-federalberghi:paid_permits",
+      "calculation": "paid_permits",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay up to 150 study-leave hours per employee per three years subject to employer pool, 2% concurrency and course attendance."
+    },
+    {
+      "id": "paid_permits_union_officers",
+      "institute": "paid_permits",
+      "variant": "union_officers",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 40"
+      },
+      "discriminant": "union_officers",
+      "rule": "ccnl/turismo-federalberghi:paid_permits",
+      "calculation": "paid_permits",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model paid union representation leave within article limits."
+    },
+    {
+      "id": "parental_leave_hourly",
+      "institute": "parental_leave",
+      "variant": "hourly",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 180 comma 4"
+      },
+      "discriminant": "hourly",
+      "rule": "work_rules.parental_hourly",
+      "calculation": "parental_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect hourly leave usage and pay calculation."
+    },
+    {
+      "id": "parental_resignation_father_notice_indemnity",
+      "institute": "parental_resignation",
+      "variant": "father_notice_indemnity",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 178 comma 5 (2024)"
+      },
+      "discriminant": "father_notice_indemnity",
+      "rule": "ccnl/turismo-federalberghi:parental_resignation",
+      "calculation": "parental_resignation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "On protected-period resignation recognize father/other adoptive parent TFR and substitute notice pay under stated conditions."
+    },
+    {
+      "id": "part_time_additional_hours",
+      "institute": "part_time",
+      "variant": "additional_hours",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 75"
+      },
+      "discriminant": "additional_hours",
+      "rule": "ccnl/turismo-federalberghi:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model supplementary hours with contractual limits and applicable rate."
+    },
+    {
+      "id": "part_time_elastic_hours_premium",
+      "institute": "part_time",
+      "variant": "elastic_hours_premium",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 75"
+      },
+      "discriminant": "elastic_hours_premium",
+      "rule": "ccnl/turismo-federalberghi:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply premium and annual 30% ceiling for elastic part-time hours."
+    },
+    {
+      "id": "part_time_flexible_elastic_annual_indemnity",
+      "institute": "part_time",
+      "variant": "flexible_elastic_annual_indemnity",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 76 comma 2"
+      },
+      "discriminant": "flexible_elastic_annual_indemnity",
+      "rule": "ccnl/turismo-federalberghi:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model elected alternative annual indemnity to hourly premium."
+    },
+    {
+      "id": "part_time_flexible_hours_premium",
+      "institute": "part_time",
+      "variant": "flexible_hours_premium",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 74 comma 3"
+      },
+      "discriminant": "flexible_hours_premium",
+      "rule": "ccnl/turismo-federalberghi:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate premium for changed placement of ordinary part-time hours."
+    },
+    {
+      "id": "part_time_supplemental_hours_accrual_30pct",
+      "institute": "part_time",
+      "variant": "supplemental_hours_accrual_30pct",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 70 comma 5"
+      },
+      "discriminant": "supplementary hours whose related leave, bonus and TFR accrual is settled by lump percentage",
+      "rule": "ccnl/turismo-federalberghi:part_time",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model 30% flat supplement on supplemental-hours compensation in settlement of thirteenth, fourteenth, leave and TFR; check double counting and later changes."
+    },
+    {
+      "id": "paternity_leave_mandatory_ten_days_inps_100pct",
+      "institute": "paternity_leave",
+      "variant": "mandatory_ten_days_inps_100pct",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 178 comma 2 lettera c (2024)"
+      },
+      "discriminant": "mandatory_ten_days_inps_100pct",
+      "rule": "ccnl/turismo-federalberghi:paternity_leave",
+      "calculation": "paternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model 10 working days mandatory father leave, 20 in multiple birth, INPS 100% wage advanced by employer."
+    },
+    {
+      "id": "probation_travel_outside_province_dismissal",
+      "institute": "probation_travel",
+      "variant": "outside_province_dismissal",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 107 comma 7"
+      },
+      "discriminant": "recruited outside province and dismissed during or at end of trial",
+      "rule": "ccnl/turismo-federalberghi:probation_travel",
+      "calculation": "probation_travel",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reimburse outbound and return travel to place of origin for qualifying trial-period dismissal."
+    },
+    {
+      "id": "quadri_allowance_level_a",
+      "institute": "quadri_allowance",
+      "variant": "level_a",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 145"
+      },
+      "discriminant": "level_a",
+      "rule": "levels[].fixed_allowances",
+      "calculation": "quadri_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Confirm the reading of Art. 145 against the text and link a marked test. Candidate tests (unmarked): test_quadri_allowance_absorbs_individual_treatments[A-None-75.00-turismo-federalberghi]"
+    },
+    {
+      "id": "quadri_allowance_level_b",
+      "institute": "quadri_allowance",
+      "variant": "level_b",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 145"
+      },
+      "discriminant": "level_b",
+      "rule": "levels[].fixed_allowances",
+      "calculation": "quadri_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Confirm the reading of Art. 145 against the text and link a marked test. Candidate tests (unmarked): test_quadri_allowance_absorbs_individual_treatments[B-90.00-0.00-turismo-federalberghi]"
+    },
+    {
+      "id": "quadri_allowance_twelve_month_element",
+      "institute": "quadri_allowance",
+      "variant": "twelve_month_element",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 145"
+      },
+      "discriminant": "twelve_month_element",
+      "rule": "levels[].fixed_allowances",
+      "calculation": "quadri_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Extra-month absorption follows a maintainer decision, not express contractual wording. Candidate tests (unmarked): test_twelve_month_element_leaves_the_extra_month_whole[run0-turismo-federalberghi]"
+    },
+    {
+      "id": "result_bonus_integrative_performance",
+      "institute": "result_bonus",
+      "variant": "integrative_performance",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 11"
+      },
+      "discriminant": "integrative_performance",
+      "rule": "ccnl/turismo-federalberghi:result_bonus",
+      "calculation": "result_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Load the applicable second-level agreement and its objective/variable award."
+    },
+    {
+      "id": "seasonal_hotel_travel_ticket",
+      "institute": "seasonal_hotel",
+      "variant": "travel_ticket",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 212"
+      },
+      "discriminant": "travel_ticket",
+      "rule": "ccnl/turismo-federalberghi:seasonal_hotel",
+      "calculation": "seasonal_hotel",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reimburse eligible seasonal travel tickets and conditional return fare."
+    },
+    {
+      "id": "seasonal_hotel_unjustified_early_dismissal",
+      "institute": "seasonal_hotel",
+      "variant": "unjustified_early_dismissal",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 211"
+      },
+      "discriminant": "unjustified_early_dismissal",
+      "rule": "ccnl/turismo-federalberghi:seasonal_hotel",
+      "calculation": "seasonal_hotel",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate wages through end of agreed season net of amounts received."
+    },
+    {
+      "id": "seasonal_overtime_compensatory_rest_contract_extension",
+      "institute": "seasonal_overtime",
+      "variant": "compensatory_rest_contract_extension",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 123"
+      },
+      "discriminant": "seasonal employee electing compensatory rest instead of overtime pay",
+      "rule": "ccnl/turismo-federalberghi:seasonal_overtime",
+      "calculation": "seasonal_overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Extend fixed-term contract for equivalent rest, accrue proportional thirteenth/fourteenth/leave for extended days but not TFR; honour written opt-out."
+    },
+    {
+      "id": "seasonal_supplement_seasonal_hotel",
+      "institute": "seasonal_supplement",
+      "variant": "seasonal_hotel",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 209 commi 1–3"
+      },
+      "discriminant": "seasonal_hotel",
+      "rule": "ccnl/turismo-federalberghi:seasonal_supplement",
+      "calculation": "seasonal_supplement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Load the applicable territorial seasonal premium and model season length, short-season and annually open seaside employers."
+    },
+    {
+      "id": "seniority_increments_ordinary_levels",
+      "institute": "seniority_increments",
+      "variant": "ordinary_levels",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 158"
+      },
+      "discriminant": "ordinary_levels",
+      "rule": "parameters.seniority_increments",
+      "calculation": "seniority_increments",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect exact level-by-level step tests."
+    },
+    {
+      "id": "severance_hotel_tfr_accrual",
+      "institute": "severance",
+      "variant": "hotel_tfr_accrual",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 196"
+      },
+      "discriminant": "hotel_tfr_accrual",
+      "rule": "ccnl/turismo-federalberghi:severance",
+      "calculation": "severance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute monthly severance accrual with partial-month threshold and historic changes."
+    },
+    {
+      "id": "sickness_hotel_disease_bands",
+      "institute": "sickness",
+      "variant": "hotel_disease_bands",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 228"
+      },
+      "discriminant": "hotel_disease_bands",
+      "rule": "work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify gross-to-net basis, statutory offset, carenza, day 21 and 180-day cap."
+    },
+    {
+      "id": "sunday_holidays_holiday_on_rest_day",
+      "institute": "sunday_holidays",
+      "variant": "holiday_on_rest_day",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 127 comma 4"
+      },
+      "discriminant": "holiday_on_rest_day",
+      "rule": "work_rules.sunday_holidays",
+      "calculation": "sunday_holidays",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Rest-day tests collected for federturismo only; add Federalberghi scenario."
+    },
+    {
+      "id": "sunday_holidays_maternity_holiday_topup",
+      "institute": "sunday_holidays",
+      "variant": "maternity_holiday_topup",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 127 comma 5"
+      },
+      "discriminant": "public holiday during mandatory maternity leave",
+      "rule": "ccnl/turismo-federalberghi:sunday_holidays",
+      "calculation": "sunday_holidays",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model employer supplementary holiday allowance on top of INPS indemnity during mandatory maternity leave."
+    },
+    {
+      "id": "sunday_holidays_november_fourth",
+      "institute": "sunday_holidays",
+      "variant": "november_fourth",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 128"
+      },
+      "discriminant": "work, rest or sick leave on 4 November",
+      "rule": "ccnl/turismo-federalberghi:sunday_holidays",
+      "calculation": "sunday_holidays",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add hours worked with no holiday premium or compensatory rest; pay one day if weekly rest; top up illness/maternity benefits to daily salary."
+    },
+    {
+      "id": "sunday_holidays_sunday_ordinary_ten_percent",
+      "institute": "sunday_holidays",
+      "variant": "sunday_ordinary_ten_percent",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 126"
+      },
+      "discriminant": "ordinary Sunday work when weekly rest is on another day",
+      "rule": "ccnl/turismo-federalberghi:sunday_holidays",
+      "calculation": "sunday_holidays",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay fixed 10% of hourly base and contingency for actual ordinary Sunday hours; check whether bundle already includes this before upgrading."
+    },
+    {
+      "id": "supplementary_pension_fonte_contributions",
+      "institute": "supplementary_pension",
+      "variant": "fonte_contributions",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 162"
+      },
+      "discriminant": "fonte_contributions",
+      "rule": "parameters.employer_funds",
+      "calculation": "pension_fund",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle has FONTE 0.55% employer/employee and pension-fund computation path; verify enrollment, TFR portion, one-time subscription and scenario."
+    },
+    {
+      "id": "termination_notice_ordinary_all_levels",
+      "institute": "termination_notice",
+      "variant": "ordinary_all_levels",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 187"
+      },
+      "discriminant": "ordinary_all_levels",
+      "rule": "work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Confirm the reading of Art. 187 against the text and link a marked test. Candidate tests (unmarked): test_the_tables_alike_for_either_cause[dismissal-turismo-federalberghi-A-60-4-0-4]"
+    },
+    {
+      "id": "termination_notice_pay_in_lieu",
+      "institute": "termination_notice",
+      "variant": "pay_in_lieu",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 188"
+      },
+      "discriminant": "pay_in_lieu",
+      "rule": "ccnl/turismo-federalberghi:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Calculate wage in lieu of notice or deduction on resignation without notice."
+    },
+    {
+      "id": "termination_notice_seasonal_hotel_open_ended",
+      "institute": "termination_notice",
+      "variant": "seasonal_hotel_open_ended",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 210"
+      },
+      "discriminant": "seasonal_hotel_open_ended",
+      "rule": "ccnl/turismo-federalberghi:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add seasonal-hotel discriminator and fifteen-day notice computation."
+    },
+    {
+      "id": "thirteenth_month_daily_26ths_fraction_2024",
+      "institute": "thirteenth_month",
+      "variant": "daily_26ths_fraction_2024",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 160 comma 2 (2024)"
+      },
+      "discriminant": "daily_26ths_fraction_2024",
+      "rule": "ccnl/turismo-federalberghi:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue 13th for partial months by worked days in 26ths of monthly installment."
+    },
+    {
+      "id": "thirteenth_month_ordinary_accrual",
+      "institute": "thirteenth_month",
+      "variant": "ordinary_accrual",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 160"
+      },
+      "discriminant": "Christmas bonus, partial service and unpaid absence",
+      "rule": "ccnl/turismo-federalberghi:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify engine then model one monthly salary at Christmas, pro rata with 15-day rounding, maternity 20% limitation and unpaid absence."
+    },
+    {
+      "id": "thirteenth_month_parental_and_maternity",
+      "institute": "thirteenth_month",
+      "variant": "parental_and_maternity",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 160 comma 4"
+      },
+      "discriminant": "parental_and_maternity",
+      "rule": "parameters.additional_months",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect leave-specific accrual and settlement scenario."
+    },
+    {
+      "id": "training_fund_historical_quadrifor_quadro",
+      "institute": "training_fund",
+      "variant": "historical_quadrifor_quadro",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 146"
+      },
+      "discriminant": "quadro and convention triggering Quadrifor contribution",
+      "rule": "ccnl/turismo-federalberghi:training_fund",
+      "calculation": "training_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Confirm effective date via Quadrifor convention then model annual €50 employer and €25 employee contribution."
+    },
+    {
+      "id": "union_dues_voluntary_one_percent",
+      "institute": "union_dues",
+      "variant": "voluntary_one_percent",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 47"
+      },
+      "discriminant": "signed employee deduction mandate",
+      "rule": "ccnl/turismo-federalberghi:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Collect signed mandate; deduct 1% of base plus contingency across fourteen instalments; verify historical scope."
+    },
+    {
+      "id": "violence_protection_leave_paid_extension",
+      "institute": "violence_protection_leave",
+      "variant": "paid_extension",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 177 bis comma 7"
+      },
+      "discriminant": "paid_extension",
+      "rule": "ccnl/turismo-federalberghi:violence_protection_leave",
+      "calculation": "violence_protection_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model employer-paid three-month extension on qualifying request."
+    },
+    {
+      "id": "violence_protection_leave_paid_first_three_months",
+      "institute": "violence_protection_leave",
+      "variant": "paid_first_three_months",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 177 bis commi 2-6"
+      },
+      "discriminant": "paid_first_three_months",
+      "rule": "ccnl/turismo-federalberghi:violence_protection_leave",
+      "calculation": "violence_protection_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model fixed-continuous salary, accrual and INPS advance for first three months."
+    },
+    {
+      "id": "work_injury_ordinary_first_three_days",
+      "institute": "work_injury",
+      "variant": "ordinary_first_three_days",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 170 comma 3"
+      },
+      "discriminant": "insured worker with occupational injury",
+      "rule": "ccnl/turismo-federalberghi:work_injury",
+      "calculation": "work_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay full salary on injury day and 60% of ordinary daily pay for next three waiting days, unless sector rule supersedes."
+    },
+    {
+      "id": "working_time_average_flexibility",
+      "institute": "working_time",
+      "variant": "average_flexibility",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-2018-20gen",
+        "section": "Art. 114 bis (2014)"
+      },
+      "discriminant": "average_flexibility",
+      "rule": "ccnl/turismo-federalberghi:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model flex-bank weekly compensation and corresponding additional leave."
+    },
+    {
+      "id": "working_time_historical_2010_annual_bank_leave",
+      "institute": "working_time",
+      "variant": "historical_2010_annual_bank_leave",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 115 commi 5–9"
+      },
+      "discriminant": "signed annual work-hour bank agreement",
+      "rule": "ccnl/turismo-federalberghi:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Collect local agreement; model 128 annual permit hours and overtime premium/compensatory rest for hours exceeding annual average."
+    },
+    {
+      "id": "working_time_historical_2010_extended_flex_leave",
+      "institute": "working_time",
+      "variant": "historical_2010_extended_flex_leave",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 114 commi 5, 8"
+      },
+      "discriminant": "extended 12/24-week flexibility or two-week averaging",
+      "rule": "ccnl/turismo-federalberghi:working_time",
+      "calculation": "working_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Compute 116 annual paid-permit hours in extended schedule or one extra hour per qualifying fortnight; check overlap with 2014 reform."
+    }
+  ]
 }
