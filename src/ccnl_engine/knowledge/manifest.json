@@ -354,7 +354,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/carta-cartone-assocarta",
       "ruleset_version": "2026.2",
-      "source_hash": "28747ff05eb9dc3c1465ecb0e57668ff46bbdfc3089161dc9613541d1b00a639",
+      "source_hash": "a892aa3684321893d9879e0117ffd725063da1d1ae79abc6cc64c9845d5bb65f",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/carta-cartone-assocarta.json.gz"
@@ -2278,7 +2278,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/vetro-meccanizzato-assovetro",
       "ruleset_version": "2026.2",
-      "source_hash": "6b8e26b4a3008836d15219c932e448d2b9841188713ce1fa219095751ebfc9a7",
+      "source_hash": "6fbe747e11ad6050a496fd00173f0b4af69d31297206e539a918b72aceac4166",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/vetro-meccanizzato-assovetro.json.gz"
