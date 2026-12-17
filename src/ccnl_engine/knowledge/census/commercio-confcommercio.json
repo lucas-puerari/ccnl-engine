@@ -122,13 +122,16 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
         "tests/integration/ccnl_engine/api/test_termination_payment_date.py::test_facts_of_an_extra_month_paid_after_the_termination_are_rejected",
         "tests/integration/ccnl_engine/api/test_termination_payment_date.py::test_facts_of_an_extra_month_paid_before_the_termination_are_kept",
-        "tests/integration/ccnl_engine/extra_month/test_chain_matches_plan.py::test_the_chained_fourteenth_reads_the_suspended_month"
+        "tests/integration/ccnl_engine/extra_month/test_chain_matches_plan.py::test_the_chained_fourteenth_reads_the_suspended_month",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_tranches_text.py::test_the_paga_base_of_tables_i_and_l[4-amounts3]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_tranches_text.py::test_the_paga_base_of_tables_i_and_l[Q-amounts9]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_tranches_text.py::test_the_tranches_of_art_217[4-tranches3]"
       ],
-      "remediation": "Confirm the reading of Art. 24; Art. 119; Art. 120; Art. 121; Art. 124; Art. 201; Art. 202; Art. 203; Art. 210; Art. 211; Art. 212; Art. 213; A against the linked scenarios for all"
+      "remediation": "Recheck the linked test against art. 217 and the tables when the text changes"
     },
     {
       "id": "base_salary_apprentice",
@@ -627,9 +630,11 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:maternity_leave",
       "calculation": "maternity_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 201 and confirm the reading for all"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_commercio_maternity_text.py::test_the_maternity_top_up_of_art_201"
+      ],
+      "remediation": "Recheck the linked test against art. 201 when the text changes"
     },
     {
       "id": "maternity_leave_madri",
