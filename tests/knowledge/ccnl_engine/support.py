@@ -82,6 +82,7 @@ def regular_period(
     current_year: CurrentYearTaxFacts | None = None,
     ordinary_hours_worked: ContributableHours | None = None,
     engine: PayrollEngine | None = None,
+    work_province: str | None = None,
 ) -> PeriodResult:
     """Compute one regular payroll run through the public facade.
 
@@ -93,7 +94,8 @@ def regular_period(
     whose TFR
     accrues in the company, not enrolled in a pension fund.  ``prior_year`` defaults to
     :data:`~tests.integration.ccnl_engine.irpef.declaration.builders.RENEWAL_WAIVED`.
-    ``engine`` replaces the bundled one (:data:`ENGINE`).
+    ``engine`` replaces the bundled one (:data:`ENGINE`); ``work_province``
+    is the province of work, unstated by default.
 
     Returns:
         The engine result for the requested run.
@@ -120,6 +122,7 @@ def regular_period(
                 events=events,
                 regione=regione,
                 comune_belfiore=comune_belfiore,
+                work_province=work_province,
             ),
             prior_year=prior_year,
             opening_state=opening_state or PeriodState.zero(),
