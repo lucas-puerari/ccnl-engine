@@ -36,6 +36,7 @@ from ccnl_engine.period.step.services import (
     run_tfr_settlement,
 )
 from ccnl_engine.surtax.jurisdiction.services import with_domicile_region
+from ccnl_engine.termination.notice.debt.services import owed_by_worker
 
 if TYPE_CHECKING:
     from ccnl_engine.pay_item.policies import PolicyResolver
@@ -96,6 +97,7 @@ def calculate_period(
         ctx,
         amounts.amounts,
         events.entries + recoveries.somma.entries + recoveries.carried.entries,
+        owed_by_worker(events.totals.decisions),
     )
     result = assemble_result(
         ctx, events, amounts, recoveries, posted, decisions, bundle_version

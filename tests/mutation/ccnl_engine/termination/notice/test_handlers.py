@@ -439,7 +439,7 @@ def test_the_cause_decides_who_owes(
 @pytest.mark.parametrize(
     ("kwargs", "event", "code", "cause"),
     [
-        ({"cause": _R}, _notice(date(2026, 3, 10)), "notice_owed_by_worker", "rule"),
+        ({"cause": _R}, _notice(date(2026, 3, 10)), "notice_owed_by_worker", "fact"),
         ({"cause": None}, _notice(date(2026, 3, 10)), "notice_cause_unknown", "fact"),
         (
             {"just": None},
