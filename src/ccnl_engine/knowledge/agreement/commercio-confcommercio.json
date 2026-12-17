@@ -4471,7 +4471,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "933802bb622ee6acbd1deb96d307275311cc1fee8e5f320fbcd78c281e809f72",
+    "source_hash": "ed284f819d385ede6cddb7850d428f1666bd29ee1fac8f1677f1b47f62b65e12",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8082,6 +8082,10 @@
         "findings": [
           "The circular's table lists Sanimpresa 14 euro beside the Fondo Est 13 + 2 for H011 from 1 April 2025, 14 from 1 January 2025; the integrativo's 288 euro a year is not the Sanimpresa quota alone and is not used.",
           "Art. 108 (PDF p. 105) sets the elemento distinto of an employer that omits it."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds"
         ]
       }
     ],

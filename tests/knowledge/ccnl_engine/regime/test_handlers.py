@@ -166,6 +166,7 @@ def _period(
         regione=REGIONE,
         comune_belfiore=COMUNE_BELFIORE,
         current_year=employment_only(),
+        work_province="IT-SS",
     )
 
 
