@@ -4372,7 +4372,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "37e2b6fd174656670d22eb0df2b7bd5d3feebee7ecd4182ad15663323e292e68",
+    "source_hash": "dbbf1daf6274063b107a520183e777ec2d85b2bcb09584590a3da9558e8e3639",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5313,6 +5313,7 @@
       "termination": {
         "ferie_divisor": "26",
         "permits_hourly": true,
+        "tfr_base": false,
         "provenance": {
           "status": "verified",
           "location": {
@@ -5336,9 +5337,9 @@
             "effective_from": "1993-11-01",
             "verified_by": "claude-opus-5-5",
             "verified_at": "2026-10-31T15:00:00Z",
-            "review_id": "2026-10-31-ai-leave-termination"
+            "review_id": "2026-12-17-ai-commercio-confcommercio-leave-tfr"
           },
-          "transformation": "Ferie: residual days x monthly pay / 26, as quoted. Permits: residual hours x monthly pay / the hourly divisor of the file (168, Art. 211 quota oraria). The text pays the permits not taken at the deadline with the retribuzione di fatto of Art. 208 (Art. 158: 'I permessi non fruiti entro l’anno di maturazione decadranno e saranno pagati con la retribuzione di fatto di cui all’art. 208'); paying the residual hours at the end of the employment at the same hourly quota is the reading adopted, not a clause on termination. The monthly pay is the CCNL pay chain of the level (paga base, contingenza, scatti, CCNL allowances): an individual superminimo of the retribuzione di fatto is not an input."
+          "transformation": "Ferie: residual days x monthly pay / 26, as quoted. Permits: residual hours x monthly pay / the hourly divisor of the file (168, Art. 211 quota oraria). The text pays the permits not taken at the deadline with the retribuzione di fatto of Art. 208 (Art. 158: 'I permessi non fruiti entro l’anno di maturazione decadranno e saranno pagati con la retribuzione di fatto di cui all’art. 208'); paying the residual hours at the end of the employment at the same hourly quota is the reading adopted, not a clause on termination. The monthly pay is the CCNL pay chain of the level (paga base, contingenza, scatti, CCNL allowances): an individual superminimo of the retribuzione di fatto is not an input. The indemnity stays out of the TFR base (tfr_base false): art. 253 of the 2026 text (PDF p. 246) excludes from the yearly pay of the TFR 'l'indennità sostitutiva di ferie di cui all'art. 162'."
         }
       },
       "permit_deadline": {
@@ -6849,6 +6850,27 @@
           "The sickness note called sickness_net_basis an open limitation; the decision of 2026-12-05 settled it.",
           "The operatori di vendita levels called commission pay unmodelled; it is BonusEvent 'commission' with work_rules.commission_guarantee. The protocol travel reimbursements stay unmodelled (art. 179 excludes the operatori di vendita from the diaria).",
           "A separate session checked the reworded texts against the bundle data and the engine code on the same day: all true; its two precisions (the small-firm first-level rates, the note the net-basis decision points to) applied."
+        ]
+      },
+      {
+        "id": "2026-12-17-ai-commercio-confcommercio-leave-tfr",
+        "date": "2026-12-17",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The exclusions from the TFR base of art. 253 of the signed 2026 text (PDF pp. 246-247) against the treatment of each pay item, for the census rows of termination_tfr.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "Corrected: the indemnity for the ferie left entered the TFR base by the general policy; art. 253 excludes it. The other exclusions (overtime, holiday work, notice indemnity, non-continuous travel) already held."
+        ],
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.leave_rules.termination.tfr_base"
         ]
       }
     ],

@@ -295,6 +295,6 @@ def settle_leave(account: LeaveAccount, terms: SettlementTerms) -> LeaveSettleme
         items=tuple(items),
         entries=tuple(entries),
         inps_base=total if treatment.inps else _ZERO,
-        tfr_base=total if treatment.tfr else _ZERO,
+        tfr_base=total if rules.settlement_in_tfr(policy=treatment.tfr) else _ZERO,
         irpef_base=total if treatment.irpef else _ZERO,
     )

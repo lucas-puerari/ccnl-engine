@@ -1340,13 +1340,14 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
+        "tests/mutation/ccnl_engine/leave/settlement/test_services.py::test_commercio_leaves_the_indemnity_out_of_the_tfr",
         "tests/mutation/ccnl_engine/pension_fund/services/test_tfr_only.py::test_half_the_tfr_to_the_fund",
         "tests/mutation/ccnl_engine/pension_fund/services/test_tfr_only.py::test_no_contribution_and_the_tfr_paid",
         "tests/mutation/ccnl_engine/termination/notice/test_handlers.py::test_commercio_pays_the_days_with_the_extra_months_out_of_the_tfr"
       ],
-      "remediation": "Confirm the reading of Art. 253; Art. 254; Art. 255; Allegato 5 against the linked scenarios for all"
+      "remediation": "Recheck the exclusions of art. 253 against the pay item treatments when the text changes"
     },
     {
       "id": "termination_tfr_operatori_vendita",

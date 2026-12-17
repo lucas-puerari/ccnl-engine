@@ -80,6 +80,40 @@ def _account(*, exact: bool = True, known: bool = True) -> LeaveAccount:
     )
 
 
+@pytest.mark.parametrize(
+    ("tfr_base", "expected"),
+    [(None, Decimal("913.65")), (True, Decimal("913.65")), (False, _ZERO)],
+)
+def test_the_ccnl_may_leave_the_indemnity_out_of_the_tfr(
+    tfr_base: bool | None, expected: Decimal
+) -> None:
+    """Commercio art. 253: no TFR on the indemnity; the other bases stay."""
+    termination = LeaveTermination(
+        ferie_divisor=Decimal(26), permits_hourly=True, tfr_base=tfr_base
+    )
+    rules = _RULES.model_copy(update={"termination": termination})
+
+    settlement = settle_leave(_account(), _terms(rules))
+
+    assert settlement.tfr_base == expected
+    assert settlement.inps_base == settlement.irpef_base == Decimal("913.65")
+
+
+@pytest.mark.census("commercio-confcommercio")
+def test_commercio_leaves_the_indemnity_out_of_the_tfr() -> None:
+    """The bundled Commercio rule of art. 253."""
+    work = load_ccnl("commercio-confcommercio").work_rules
+    rules = None if work is None else work.leave_rules
+
+    assert rules is not None
+    assert rules.settlement_in_tfr(policy=True) is False
+    assert _RULES.settlement_in_tfr(policy=True) is True
+    assert (
+        LeaveRules(default_annual_days=Decimal(26)).settlement_in_tfr(policy=False)
+        is False
+    )
+
+
 def test_residual_is_paid_and_settled() -> None:
     """140/12 days at 1,783.75 / 26 and 128/12 hours at 1,783.75 / 168."""
     settlement = settle_leave(_account(), _terms())
