@@ -898,13 +898,14 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:pension_fund_contribution",
       "calculation": "pension_fund_contribution",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_commercio_fonte_text.py::test_the_rates_of_art_109",
         "tests/mutation/ccnl_engine/pension_fund/services/test_enrolment.py::TestNotEnrolled::test_ccnl_without_fund_data_still_needs_the_enrolment",
         "tests/mutation/ccnl_engine/pension_fund/services/test_tfr_only.py::test_half_the_tfr_to_the_fund",
         "tests/mutation/ccnl_engine/pension_fund/services/test_tfr_only.py::test_no_contribution_and_the_tfr_paid"
       ],
-      "remediation": "Confirm the reading of Art. 109 against the linked scenarios for all"
+      "remediation": "Recheck the linked Fon.Te. test against art. 109 when the text changes"
     },
     {
       "id": "pension_fund_contribution_apprentice",
@@ -917,9 +918,11 @@
       "discriminant": "Employment.contract_type apprentice",
       "rule": "ccnl/commercio-confcommercio:pension_fund_contribution",
       "calculation": "pension_fund_contribution",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 58 and confirm the reading for apprentice"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_commercio_fonte_text.py::test_the_apprentice_rate_of_art_58"
+      ],
+      "remediation": "Recheck the linked Fon.Te. test against art. 58 when the text changes"
     },
     {
       "id": "seniority_agenzie_scommesse",
