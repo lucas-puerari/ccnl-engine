@@ -947,11 +947,14 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:seniority",
       "calculation": "seniority",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_commercio_seniority_text.py::test_ten_triennial_scatti",
+        "tests/knowledge/ccnl_engine/seniority/test_commercio_seniority_text.py::test_the_amount_of_each_level[1-24.84]",
+        "tests/knowledge/ccnl_engine/seniority/test_commercio_seniority_text.py::test_the_amount_of_each_level[2-22.83]",
         "tests/mutation/ccnl_engine/seniority/promotion/test_pilots.py::test_the_earlier_increments_keep_the_old_level_until_the_next[commercio-confcommercio-4-3-kept2]"
       ],
-      "remediation": "Confirm the reading of Art. 207; Art. 208; Art. 209; Art. 210 against the linked scenarios for all"
+      "remediation": "Recheck the linked seniority test against art. 209 when the text changes"
     },
     {
       "id": "seniority_apprentice",
@@ -1756,12 +1759,14 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:workplace_injury",
       "calculation": "workplace_injury",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_commercio_injury_text.py::test_the_measures_of_art_193[False-expected0]",
+        "tests/knowledge/ccnl_engine/absence/test_commercio_injury_text.py::test_the_measures_of_art_193[True-expected1]",
         "tests/mutation/ccnl_engine/absence/insured/test_injury_holiday.py::test_confcommercio_injury_holiday_reaches_gross_quota",
         "tests/mutation/ccnl_engine/absence/insured/test_injury_holiday.py::test_confcommercio_march_injury_patron_requires_employer_date"
       ],
-      "remediation": "Confirm the reading of Art. 192; Art. 193; Art. 194; Art. 195; Art. 198 against the linked scenarios for all"
+      "remediation": "Recheck the linked injury test against art. 193 when the text changes"
     },
     {
       "id": "workplace_injury_lavoro_agile",
