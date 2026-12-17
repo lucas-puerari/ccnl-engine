@@ -113,8 +113,8 @@
         "text": "APPRENTICE SENIORITY (Art. 18 e), p. 13 of the CCNL 28 July 2021): the seniority for the aumenti periodici runs from the conversion of the apprenticeship; no increment during it (seniority_increments.apprentice_amount 0.00)."
       },
       {
-        "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: notice begins on the 1st or 15th, unlike the data model's 1st or 16th; later renewal also not verified.",
+        "kind": "info",
+        "text": "TERMINATION NOTICE (art. 31, derived): groups A (with Q by art. 95), B, C, D-E by service up to or over 5 years, from the 1st or the 15th of the month, in the TFR base. Read from an IPSOA reproduction of the 2021 text; the 2026 ipotesi does not amend it. Derived until the signed text (maintainer decision of 2026-12-17).",
         "capability": "termination_notice"
       }
     ]
@@ -268,6 +268,31 @@
         "checked": [
           "coverage.notes",
           "levels"
+        ]
+      },
+      {
+        "id": "2026-12-17-ai-assocarta-notice",
+        "date": "2026-12-17",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 31 and art. 95 of the 2021 text (IPSOA reproduction) by sha256; the ipotesi of 10 February 2026 (CNEL 246200) by OCR, for work_rules.notice.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.pisacaneboxes.com/wp-content/uploads/2022/02/ccnl-carta-industria2022.pdf",
+            "sha256": "fb3e0cce00ffb6d13a42dd60ead6658f609ff475cb60ed43e8edc76695239a77"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246200",
+            "sha256": "6568c6dfcab1f25d26ad8659399fbc6db25068588ad0649674dbbed38a37b26c"
+          }
+        ],
+        "findings": [
+          "Art. 31 bands encoded as derived: the full text is a third-party reproduction, the 2026 renewal an ipotesi that leaves arts. 31 and 95 unchanged."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
         ]
       }
     ]
@@ -2960,7 +2985,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138131",
     "verification_status": "unverified",
-    "source_hash": "28747ff05eb9dc3c1465ecb0e57668ff46bbdfc3089161dc9613541d1b00a639",
+    "source_hash": "a892aa3684321893d9879e0117ffd725063da1d1ae79abc6cc64c9845d5bb65f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3536,6 +3561,134 @@
           "effective_from": "2021-01-01",
           "verification_status": "unverified"
         }
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "Q",
+            "AS",
+            "A"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 2,
+          "days": 15
+        },
+        {
+          "levels": [
+            "Q",
+            "AS",
+            "A"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 3,
+          "days": 15
+        },
+        {
+          "levels": [
+            "B1",
+            "B2S",
+            "B2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "B1",
+            "B2S",
+            "B2"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "days": 0
+        },
+        {
+          "levels": [
+            "C1S",
+            "C1",
+            "C2",
+            "C3"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 1,
+          "days": 0
+        },
+        {
+          "levels": [
+            "C1S",
+            "C1",
+            "C2",
+            "C3"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "D1",
+            "D2",
+            "E"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 0,
+          "days": 14
+        }
+      ],
+      "starts": "first_or_fifteenth",
+      "tfr_base": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-carta-industria2022-pisacaneboxes",
+            "title": "CARTA - Aziende industriali del 28/07/2021 - CCNL (IPSOA reproduction hosted by Pisacane Boxes)",
+            "kind": "altro",
+            "url": "https://www.pisacaneboxes.com/wp-content/uploads/2022/02/ccnl-carta-industria2022.pdf",
+            "sha256": "fb3e0cce00ffb6d13a42dd60ead6658f609ff475cb60ed43e8edc76695239a77",
+            "published_on": "2022-02-08"
+          },
+          "page": "41",
+          "section": "Art. 31, Preavviso di licenziamento e di dimissioni; Art. 95 (quadri), p. 91",
+          "quote": "a) per i dipendenti che, avendo superato il periodo di prova non hanno superato i 5 anni di servizio: 1) mesi 2 e 15 giorni per i dipendenti del Gruppo A; 2) mesi 1 e 15 giorni per i dipendenti del Gruppo B; 3) mesi 1 per i dipendenti del Gruppo C; 4) settimane 2 per i dipendenti dei Gruppi D ed E. [...] I termini di disdetta decorrono dal giorno 1 o 15 di ciascun mese."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-17T17:00:00Z",
+          "effective_from": "2021-07-28",
+          "verification_status": "unverified",
+          "review_id": "2026-12-17-ai-assocarta-notice"
+        },
+        "transformation": "Art. 31, common to dismissal and resignation: up to 5 years of service ('non hanno superato i 5 anni', 60 months inclusive) 2 months 15 days for group A, 1 month 15 days for B, 1 month for C, 2 weeks (14 calendar days) for D and E; over 5 years 3 months 15 days, 2 months, 1 month 15 days and 2 weeks. Group A holds AS and A, and art. 95 gives the quadri the rules of group A; the S levels follow their base group. The terms run from the 1st or the 15th of each month; the notice worked or paid enters the TFR base ('viene computata nella retribuzione annua ai fini del trattamento di fine rapporto'). The text is an IPSOA reproduction, not the signed instrument; the ipotesi of 10 February 2026 (CNEL 246200, OCR of the 8 pages) does not amend arts. 31 and 95 but applies only after the definitive signature. Maintainer decision of 2026-12-17: use the text as derived until the signed one.",
+        "note": "Not modelled: the dismissed worker's right to leave early without owing the rest, and the paid leave to look for work during a worked notice."
       }
     }
   }
