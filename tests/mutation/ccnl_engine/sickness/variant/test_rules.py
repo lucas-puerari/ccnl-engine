@@ -156,3 +156,34 @@ def test_a_terziario_apprentice_takes_the_sixty_percent(slug: str) -> None:
     assert not rules.apprentices_excluded
     assert rules.comporto_calendar_year
     assert rules.max_duration_days == 180
+
+
+_COMMERCIO = load_ccnl("commercio-confcommercio")
+
+
+@pytest.mark.parametrize(
+    ("level", "contract", "months_from"),
+    [
+        ("OV1", Permanent(), [0, 73]),
+        ("OV2", Permanent(), [0, 73]),
+        ("4", Permanent(), None),
+        ("OV1", Apprentice(months_elapsed=3), None),
+    ],
+)
+def test_the_rules_of_a_level(
+    level: str, contract: object, months_from: list[int] | None
+) -> None:
+    """Commercio's operatori di vendita take their own rules.
+
+    Level 4 keeps the general rule; an apprentice takes the apprentice's.
+    """
+    rules = _rules(
+        with_sickness_variant(_COMMERCIO, WorkerCategory.IMPIEGATO, contract, level)
+    )
+    cumulation = rules.cumulation
+
+    assert (
+        None
+        if cumulation is None
+        else [b.seniority_months_from for b in cumulation.bands]
+    ) == months_from

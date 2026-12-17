@@ -146,17 +146,17 @@ def load_contract(
         ccnl.meta.ccnl_id, ccnl.parameters.employer_options, request.employer.options
     )
     ccnl, sector_unknown = with_employer_sector(ccnl, request.employer.inps_sector)
-    ccnl = with_window_counting(
-        with_sickness_in_force(ccnl, period_id),
-        request.employer.sickness_window_counting,
-    )
+    ccnl = with_sickness_in_force(ccnl, period_id)
+    ccnl = with_window_counting(ccnl, request.employer.sickness_window_counting)
     ccnl, subsector_unknown = with_subsector(
         ccnl,
         request.employer.subsector,
         _category(ccnl, request),
         level_code=request.level_code,
     )
-    ccnl = with_sickness_variant(ccnl, _category(ccnl, request), request.contract_type)
+    ccnl = with_sickness_variant(
+        ccnl, _category(ccnl, request), request.contract_type, request.level_code
+    )
     ccnl = with_category_months(ccnl, _category(ccnl, request))
     ccnl = with_hire_cohort(
         ccnl, request.employment_period, request.seniority, period_id

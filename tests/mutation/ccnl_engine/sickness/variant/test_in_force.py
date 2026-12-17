@@ -143,7 +143,7 @@ def test_a_ccnl_without_rules_or_changes_is_kept() -> None:
 
 
 def test_the_rules_by_category_and_of_apprentices_change_too() -> None:
-    """Every rule of the CCNL takes the change of the month."""
+    """Every rule of the CCNL takes the change of the month, by level too."""
     ccnl = load_ccnl("rsa-aiop")
     work = ccnl.work_rules
     assert work is not None
@@ -155,6 +155,7 @@ def test_the_rules_by_category_and_of_apprentices_change_too() -> None:
                 update={
                     "apprentice_sickness_rules": general,
                     "sickness_rules_by_category": {WorkerCategory.IMPIEGATO: general},
+                    "sickness_rules_by_level": {"A": general},
                 }
             )
         }
@@ -166,6 +167,7 @@ def test_the_rules_by_category_and_of_apprentices_change_too() -> None:
     assert found.sickness_rules == changed
     assert found.apprentice_sickness_rules == changed
     assert found.sickness_rules_by_category == {WorkerCategory.IMPIEGATO: changed}
+    assert found.sickness_rules_by_level == {"A": changed}
     assert changed.carenza_integration_rate == Decimal("0.9")
 
 
