@@ -74,7 +74,10 @@ class AbsenceRules(BaseModel):
     month of at least half its payable days is paid the monthly pay less
     the quotas of the days not covered (Attività minerarie operai art. 9
     c. 5), the others being paid the quotas of the days covered;
-    ``paid_reasons`` the absences of a reason the employer pays a share of.
+    ``paid_reasons`` the absences of a reason the employer pays a share of;
+    ``hours_at_hourly_quota`` whether a daily rule deducts an absence of
+    hours (a late arrival) at the hourly quota of the hourly base
+    (Commercio arts. 215 and 240: "le spettanze corrispondenti al ritardo").
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -85,3 +88,4 @@ class AbsenceRules(BaseModel):
     week_days_methods: tuple[WeekDaysMethod, ...] = ()
     half_month_categories: tuple[WorkerCategory, ...] = ()
     paid_reasons: tuple[PaidAbsence, ...] = ()
+    hours_at_hourly_quota: bool = False

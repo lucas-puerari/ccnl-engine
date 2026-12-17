@@ -4396,7 +4396,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "877435e4d92647a8e2ccec3b5c0c1725d21232fc183375fbf73b8a4a76c9f37f",
+    "source_hash": "bd591699aa252db7b63ef1c502cd7deb8eb4850f34b22847a270650ba5a8ded0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5434,6 +5434,7 @@
     "absence_rules": {
       "daily_divisor_method": "by_26",
       "daily_hours": null,
+      "hours_at_hourly_quota": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -5458,7 +5459,8 @@
           "verified_by": "claude-opus-5-5",
           "verified_at": "2026-10-11T18:00:00Z",
           "review_id": "2026-10-11-ai"
-        }
+        },
+        "transformation": "A late arrival, an absence of hours: the 2026 text, art. 240 (PDF p. 239), 'sarà operata una trattenuta, che dovrà figurare sul prospetto paga, di importo pari alle spettanze corrispondenti al ritardo', read at the quota oraria of art. 215 (PDF p. 227), the monthly pay divided by 168 for the 40-hour week; an absence of whole days keeps the 26th of art. 214, as art. 239 deducts 'tante quote giornaliere della retribuzione di fatto'."
       }
     },
     "leave_rules": {
@@ -7985,6 +7987,27 @@
         "independence": "separate_model",
         "checked": [
           "work_rules.sickness_rules"
+        ]
+      },
+      {
+        "id": "2026-12-18-ai-commercio-confcommercio-late-arrival",
+        "date": "2026-12-18",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The deduction of a late arrival, arts. 215, 239 and 240 of the 2026 text.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          }
+        ],
+        "findings": [
+          "Art. 240: a late arrival is deducted at the pay of the time lost; art. 215 sets the hourly quota at 1/168 for the 40-hour week; art. 239: an unjustified absence deducts a daily quota (1/26, art. 214) per day."
         ]
       }
     ],

@@ -24,11 +24,18 @@ _DAY = date(2026, 3, 16)
 _CHAIN = MonthlyPayChain(base=Decimal("1680.00"), seniority=Decimal(0), allowances=())
 
 
-def _with_method(method: DailyDivisorMethod) -> CCNL:
+def _with_method(
+    method: DailyDivisorMethod, *, hours_at_hourly_quota: bool = False
+) -> CCNL:
     rules = _COMMERCIO.work_rules
     assert rules is not None
     assert rules.absence_rules is not None
-    absence = rules.absence_rules.model_copy(update={"daily_divisor_method": method})
+    absence = rules.absence_rules.model_copy(
+        update={
+            "daily_divisor_method": method,
+            "hours_at_hourly_quota": hours_at_hourly_quota,
+        }
+    )
     work = rules.model_copy(update={"absence_rules": absence})
     return _COMMERCIO.model_copy(update={"work_rules": work})
 
@@ -56,9 +63,33 @@ def test_an_hourly_rule_deducts_the_hours() -> None:
 def test_a_daily_rule_needs_the_working_days() -> None:
     """by_26 without working_days: the caller states the rate."""
     with pytest.raises(InvalidInputError, match="working_days is not stated") as error:
-        resolve_absence(_absence(), _terms())
+        resolve_absence(_absence(), _terms(_with_method(DailyDivisorMethod.BY_26)))
 
     assert error.value.field == "AbsenceEvent.working_days"
+
+
+@pytest.mark.parametrize("part_time", [False, True])
+def test_a_daily_rule_may_deduct_hours_at_the_hourly_quota(part_time: bool) -> None:
+    """by_26 deducting hours at the hourly quota: 4 h x 1680 / 168."""
+    ccnl = _with_method(DailyDivisorMethod.BY_26, hours_at_hourly_quota=True)
+
+    quota = resolve_absence(_absence(), _terms(ccnl, part_time=part_time))
+
+    assert (quota.amount, quota.divisor, quota.units) == (
+        Decimal("40.00"),
+        Decimal(168),
+        Decimal(4),
+    )
+    assert quota.method is DailyDivisorMethod.BY_26
+
+
+def test_the_hourly_quota_leaves_stated_days_at_the_daily_quota() -> None:
+    """Stated working days keep the 26th: 1 day x 1680 / 26."""
+    ccnl = _with_method(DailyDivisorMethod.BY_26, hours_at_hourly_quota=True)
+
+    quota = resolve_absence(_absence(working_days=1), _terms(ccnl))
+
+    assert (quota.amount, quota.divisor) == (Decimal("64.62"), Decimal(26))
 
 
 def test_a_part_time_day_is_not_a_26th() -> None:

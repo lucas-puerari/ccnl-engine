@@ -15,11 +15,11 @@
       "calculation": "absence",
       "state": "unverified",
       "scenarios": [
-        "tests/mutation/ccnl_engine/absence/insured/parental/hourly/test_clause.py::test_a_silent_ccnl_applies_the_criterion",
-        "tests/mutation/ccnl_engine/absence/insured/parental/hourly/test_clause.py::test_no_hourly_leave_on_a_day_of_nursing_rest",
-        "tests/mutation/ccnl_engine/absence/insured/parental/hourly/test_clause.py::test_the_run_makes_the_days_with_the_ccnl_hours"
+        "tests/knowledge/ccnl_engine/absence/test_commercio_absence_deduction_text.py::test_a_late_arrival_deducts_the_hourly_quota",
+        "tests/knowledge/ccnl_engine/absence/test_commercio_absence_deduction_text.py::test_an_unjustified_absence_deducts_daily_quotas[1-68.61]",
+        "tests/knowledge/ccnl_engine/absence/test_commercio_absence_deduction_text.py::test_an_unjustified_absence_deducts_daily_quotas[10-686.06]"
       ],
-      "remediation": "Confirm the reading of Art. 181; Art. 182; Art. 206; Art. 232; Art. 239; Art. 240; Art. 242 against the linked scenarios for all"
+      "remediation": "Arts. 239, 240 and 242 point 4 are tested (daily quota 1/26, hourly quota 1/168). Art. 181 and 206 post nothing (compulsory service suspended since 2005; an employer suspension keeps the full pay), art. 232 is an AbsenceEvent with no_pay_due and suspends_accrual. Open: the fine of art. 242 point 3 (up to 4 hours of pay), which has no input yet, and the military recall of art. 182 (pay imputed to the TFR base)"
     },
     {
       "id": "absence_operatori_vendita",
