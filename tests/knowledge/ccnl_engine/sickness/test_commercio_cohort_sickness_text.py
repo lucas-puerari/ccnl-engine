@@ -19,6 +19,9 @@ the comporto.  The general rule of arts. 190-191: 75% on days 4 to 20, the
 job kept for 180 days.  In the betting cohort every day up to 304 is at
 100% of the net pay; in Trieste and Gorizia every day up to 180 at 100% of
 the gross pay; in Trieste with the longer service days 181 to 270 at 50%.
+A documented serious illness keeps the 60 days at 100% of art. 197 (days
+181 to 240) in both provinces: point 3 keeps a better treatment, so in
+Trieste the 50% runs on days 241 to 270 only.
 """
 
 from __future__ import annotations
@@ -87,18 +90,22 @@ def _rules(hired: date, subsector: str | None, province: str | None) -> Sickness
     return work.sickness_rules
 
 
-def _days(rules: SicknessRules) -> list[tuple[int, Decimal, bool]]:
-    """Return the rate of each day of ``_DAYS`` and whether it is past the comporto.
+def _days(
+    rules: SicknessRules,
+    episode: SicknessEpisode = _EPISODE,
+    days: tuple[int, ...] = _DAYS,
+) -> list[tuple[int, Decimal, bool]]:
+    """Return the rate of each of ``days`` and whether it is past the comporto.
 
     Returns:
         ``(day, rate, beyond_comporto)`` of each day.
     """
     treatment = SickPayRules(load_sick_pay_rates(), True, rules).treatment(
-        _EPISODE, SicknessHistory(())
+        episode, SicknessHistory(())
     )
     rows = []
-    for index in _DAYS:
-        day = treatment(index, _EPISODE.started_on + timedelta(days=index - 1))
+    for index in days:
+        day = treatment(index, episode.started_on + timedelta(days=index - 1))
         rows.append((index, day.rate, day.beyond_comporto))
     return rows
 
@@ -173,3 +180,40 @@ def test_the_sickness_of_allegato_4(
 
     assert _days(rules) == days
     assert rules.net_basis is net
+
+
+@pytest.mark.census("commercio-confcommercio")
+@pytest.mark.parametrize(
+    ("province", "days"),
+    [
+        (
+            "IT-TS",
+            [
+                (200, Decimal(1), False),
+                (240, Decimal(1), False),
+                (250, Decimal("0.5"), False),
+                (270, Decimal("0.5"), False),
+                (271, Decimal("0.5"), True),
+            ],
+        ),
+        (
+            "IT-GO",
+            [
+                (200, Decimal(1), False),
+                (240, Decimal(1), False),
+                (250, Decimal(1), True),
+                (270, Decimal(1), True),
+                (271, Decimal(1), True),
+            ],
+        ),
+    ],
+    ids=["trieste-1966", "gorizia-1966"],
+)
+def test_a_serious_illness_keeps_the_sixty_days_of_art_197(
+    province: str, days: list[tuple[int, Decimal, bool]]
+) -> None:
+    """Days 181-240 at 100% (art. 197), then Trieste's 50% to day 270."""
+    episode = replace(_EPISODE, serious_illness=True)
+    rules = _rules(date(1966, 9, 30), None, province)
+
+    assert _days(rules, episode, (200, 240, 250, 270, 271)) == days

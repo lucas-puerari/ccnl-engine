@@ -4580,7 +4580,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "d24dec565943439acb6750661993da617d7f70167aaad816ff9fa40334e91854",
+    "source_hash": "3969ffa9f2e7355e9d7d7d418a69611ee5c6ed3d85e9197bdc5ae6ba247b94f7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7781,7 +7781,7 @@
               "section": "Protocollo aggiuntivo 4 - Agenti immobiliari FIMAA - Art. 5 - Flessibilità dell'orario",
               "quote": "Ai lavoratori cui si applicherà il criterio previsto al punto 1) verrà riconosciuto un incremento del monte ore annuo dei permessi retribuiti di cui all’art.161 del CCNL Terziario pari a 45 (quarantacinque) minuti per ciascuna settimana di superamento dell’orario settimanale contrattuale."
             },
-            "transformation": "For the employers of the agenti immobiliari FIMAA (EmployerProfile.subsector agenti_immobiliari): a week of the programme of flexibility (FlexibilityWeekEvent) over the 40 hours of art. 2 earns 45 minutes of paid permit up to 44 hours (point 1) and 70 minutes up to 48 (point 2: 'pari a 70 (settanta) minuti per ciascuna settimana'); the week is paid as the normal one ('percepiranno la retribuzione relativa all'orario settimanale contrattuale'). The hours not taken are paid 'con la maggiorazione prevista per le ore di straordinario' (the 15% of art. 8, band OT_DIURNO_FIMAA) 'entro e non oltre il sesto mese successivo a quello corrispondente al termine del programma annuale di flessibilità' (payout_months_after 6), the programme year starting in EmployerProfile.flexibility_programme_month. A week over 48 hours is beyond the regime and earns nothing.",
+            "transformation": "For the employers of the agenti immobiliari FIMAA (EmployerProfile.subsector agenti_immobiliari): a week of the programme of flexibility (FlexibilityWeekEvent) over the 40 hours of art. 2 earns 45 minutes of paid permit up to 44 hours (point 1) and 70 minutes up to 48 (point 2: 'pari a 70 (settanta) minuti per ciascuna settimana'); the week is paid as the normal one ('percepiranno la retribuzione relativa all'orario settimanale contrattuale'). The hours not taken are paid 'con la maggiorazione prevista per le ore di straordinario' (the 15% of art. 8, band OT_DIURNO_FIMAA) 'entro e non oltre il sesto mese successivo a quello corrispondente al termine del programma annuale di flessibilità' (payout_months_after 6), the programme year starting in EmployerProfile.flexibility_programme_month. A week over 48 hours is beyond the regime and earns nothing. Simplification: the clause sets the permit by the regime of the programme (point 1, up to 44 hours: 45 minutes for each week over the contractual hours; point 2, up to 48: 70 minutes), not by the hours of the week; no input states the regime, so the engine reads it from the hours worked, and a week of 41 to 44 hours under a programme of point 2 is credited 45 minutes where the clause owes 70.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -8139,7 +8139,7 @@
               "section": "Allegato 4 - Trattamento di malattia nelle province di Trieste e Gorizia, punti 2 e 3",
               "quote": "per i dipendenti da aziende commerciali operanti nella provincia di Trieste con anzianità di lavoro superiore a 10 anni alla data del 1° ottobre 1976, i datori di lavoro si impegnano al mantenimento del miglior trattamento in atto (50% della retribuzione dal 181° al 270° giorno di malattia)."
             },
-            "transformation": "Point 2 tops the INPS indemnity up to 100% of the gross pay on every sick day up to the comporto of art. 186 (180 days in the calendar year), the carenza included and with no reduction from the third event. Point 3, for a worker in the province of Trieste with more than ten years of service on 1 October 1976 (hired by 30 September 1966): 50% of the pay from the 181st to the 270th day, which the employer pays alone past the INPS days, the job kept for those days (comporto 270). The days are those of the illness (day_bands of the episode), so a later illness of the same year starts again at 100%: the worker-favourable side of the count of art. 186.",
+            "transformation": "Point 2 tops the INPS indemnity up to 100% of the gross pay on every sick day up to the comporto of art. 186 (180 days in the calendar year), the carenza included and with no reduction from the third event. Point 3, for a worker in the province of Trieste with more than ten years of service on 1 October 1976 (hired by 30 September 1966): 50% of the pay from the 181st to the 270th day, which the employer pays alone past the INPS days, the job kept for those days (comporto 270). A documented serious illness keeps the 100% of days 181 to 240 of art. 197 (serious_day_bands), then 50% to day 270: point 3 keeps a better treatment, never a worse one. The days are those of the illness (day_bands of the episode), so a later illness of the same year starts again at 100%: the worker-favourable side of the count of art. 186.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -8156,6 +8156,13 @@
               "day_from": 181,
               "day_until": null,
               "integration_rate": "0.5"
+            }
+          ],
+          "serious_day_bands": [
+            {
+              "day_from": 181,
+              "day_until": 241,
+              "integration_rate": "1"
             }
           ],
           "comporto_calendar_year": true,
@@ -9543,7 +9550,8 @@
         "findings": [
           "Allegato 4 point 2 (PDF p. 289): the employer tops the INPS indemnity up to 100% of the pay for the workers in service on 1 October 1976; those hired later have the national rules in full. Read as 100% of the gross pay on every day of the comporto of art. 190, carenza included.",
           "Point 3: in the province of Trieste, with more than ten years of service on 1 October 1976 (hired by 30 September 1966), 50% of the pay from the 181st to the 270th day of sickness, the job kept for those days.",
-          "Point 1 (contributions at the statutory INPS rates) sets no rate of the CCNL: row inps_employer_trieste_gorizia."
+          "Point 1 (contributions at the statutory INPS rates) sets no rate of the CCNL: row inps_employer_trieste_gorizia.",
+          "A documented serious illness keeps the 100% of days 181 to 240 of art. 197 in both cohorts; in Trieste the 50% of point 3 runs on the days after them, to day 270."
         ]
       },
       {
@@ -9564,7 +9572,8 @@
           }
         ],
         "findings": [
-          "Art. 5 (PDF pp. 528-529): a programme may raise the week to 44 hours (point 1) or 48 (point 2) for up to 24 weeks; each week over the 40 contractual hours adds 45 or 70 minutes to the paid permits of art. 161, the week paid as the contractual one; the hours not taken are paid with the overtime premium (art. 8: 15%) within the sixth month after the end of the programme."
+          "Art. 5 (PDF pp. 528-529): a programme may raise the week to 44 hours (point 1) or 48 (point 2) for up to 24 weeks; each week over the 40 contractual hours adds 45 or 70 minutes to the paid permits of art. 161, the week paid as the contractual one; the hours not taken are paid with the overtime premium (art. 8: 15%) within the sixth month after the end of the programme.",
+          "The permit follows the regime of the programme, not the hours of the week; no input states the regime, so a week of 41 to 44 hours under a programme of point 2 is credited 45 minutes instead of 70 (recorded in the transformation and in the census row)."
         ]
       }
     ],

@@ -589,7 +589,7 @@
         "tests/knowledge/ccnl_engine/leave/test_commercio_fimaa_flexibility_text.py::test_the_hours_left_are_paid_as_overtime_six_months_later",
         "tests/knowledge/ccnl_engine/leave/test_commercio_fimaa_flexibility_text.py::test_the_weeks_of_a_fimaa_agency"
       ],
-      "remediation": "Recheck the linked tests against protocol 4 art. 5 when the text changes"
+      "remediation": "Recheck the linked tests against protocol 4 art. 5 when the text changes. Simplification: the clause sets the permit by the regime of the programme (point 1, up to 44 hours: 45 minutes a week over the contractual hours; point 2, up to 48: 70 minutes), the engine by the hours of the week, as no input states the regime: a week of 41 to 44 hours under a programme of point 2 is credited 45 minutes where the clause owes 70. Remediation: an employer option naming the regime (EmployerProfile.options), unstated paying the 70 minutes of point 2 with a notice"
     },
     {
       "id": "leave_agenzie_scommesse",
@@ -1264,13 +1264,15 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_cohort_sickness_text.py::test_a_serious_illness_keeps_the_sixty_days_of_art_197[gorizia-1966]",
+        "tests/knowledge/ccnl_engine/sickness/test_commercio_cohort_sickness_text.py::test_a_serious_illness_keeps_the_sixty_days_of_art_197[trieste-1966]",
         "tests/knowledge/ccnl_engine/sickness/test_commercio_cohort_sickness_text.py::test_the_sickness_of_allegato_4[gorizia-1966]",
         "tests/knowledge/ccnl_engine/sickness/test_commercio_cohort_sickness_text.py::test_the_sickness_of_allegato_4[gorizia-1976]",
         "tests/knowledge/ccnl_engine/sickness/test_commercio_cohort_sickness_text.py::test_the_sickness_of_allegato_4[trieste-1966]",
         "tests/knowledge/ccnl_engine/sickness/test_commercio_cohort_sickness_text.py::test_the_sickness_of_allegato_4[trieste-1977]",
         "tests/knowledge/ccnl_engine/sickness/test_commercio_cohort_sickness_text.py::test_the_sickness_of_allegato_4[udine]"
       ],
-      "remediation": "Recheck the linked tests against Allegato 4 when the text changes. '100% della retribuzione' read on the gross pay (worker-favourable against the net of art. 191); the 181st to 270th day of point 3 counted on the illness, a later illness of the same year starting again at 100%"
+      "remediation": "Recheck the linked tests against Allegato 4 when the text changes. '100% della retribuzione' read on the gross pay (worker-favourable against the net of art. 191); the 181st to 270th day of point 3 counted on the illness, a later illness of the same year starting again at 100%. A documented serious illness keeps the 100% of days 181 to 240 of art. 197 in both cohorts"
     },
     {
       "id": "special_supplement_agenzie_scommesse",
