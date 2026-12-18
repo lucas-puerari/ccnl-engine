@@ -16,6 +16,8 @@ from ccnl_engine.apprenticeship.rules import _apprentice_chain
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employment.inputs import Apprentice
 
+pytestmark = pytest.mark.census("istituzioni-servizi-socio-assistenziali-anaste")
+
 
 def _rate(level: str, months: int) -> Decimal | None:
     ccnl = load_ccnl("istituzioni-servizi-socio-assistenziali-anaste")

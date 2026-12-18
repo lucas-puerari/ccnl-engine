@@ -3821,7 +3821,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "dc51905996b46ad07d311f38961782682ca8ccd2e4268f8c246966117937e490",
+      "source_hash": "d40cad2d82a30f998562e18715ea3699e659610d4d575a10b182384c6e2d93cb",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/istituzioni-servizi-socio-assistenziali-anaste.json.gz",
