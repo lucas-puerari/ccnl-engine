@@ -75,9 +75,11 @@
       "discriminant": "artisan_fourth_level_42_months",
       "rule": "ccnl/turismo-federalberghi:apprenticeship",
       "calculation": "apprenticeship",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle implements it at apprenticeship[4].maximum_months (Matches 42 months for artisan-like level 4.): link a test that checks it against text 3, p. 42 and confirm the reading"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_federalberghi_durations.py::test_every_level_and_artisan_profile_has_distinct_maximum[turismo-federalberghi]"
+      ],
+      "remediation": "Recheck the linked tests against art. 13 of the apprenticeship agreement of 17 April 2012 (PDF p. 7: 36 months, 24 for level 6), its Annex 4 (p. 42: artisan-like profiles 48 months at levels 2-3, 42 at level 4) and art. 14 bis of the 2014 renewal (p. 12: 46, 40, 34, 22 under one of the stated learning conditions) when the text changes"
     },
     {
       "id": "apprenticeship_artisan_like_profiles",
@@ -90,9 +92,11 @@
       "discriminant": "artisan_like_profiles",
       "rule": "apprenticeship",
       "calculation": "apprenticeship",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Confirm each Annex 4 profile and 2014 conditional reduction. Candidate tests (unmarked): test_every_level_and_artisan_profile_has_distinct_maximum[turismo-federalberghi]"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_federalberghi_durations.py::test_every_level_and_artisan_profile_has_distinct_maximum[turismo-federalberghi]"
+      ],
+      "remediation": "Recheck the linked tests against art. 13 of the apprenticeship agreement of 17 April 2012 (PDF p. 7: 36 months, 24 for level 6), its Annex 4 (p. 42: artisan-like profiles 48 months at levels 2-3, 42 at level 4) and art. 14 bis of the 2014 renewal (p. 12: 46, 40, 34, 22 under one of the stated learning conditions) when the text changes"
     },
     {
       "id": "apprenticeship_conditional_reduction",
@@ -105,9 +109,12 @@
       "discriminant": "conditional_reduction",
       "rule": "apprenticeship",
       "calculation": "apprenticeship",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Test conditions and selection as well as numeric duration. Candidate tests (unmarked): test_level_six_base_and_conditional_maxima[turismo-federalberghi]"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_federalberghi_durations.py::test_level_six_base_and_conditional_maxima[turismo-federalberghi]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_federalberghi_durations.py::test_every_level_and_artisan_profile_has_distinct_maximum[turismo-federalberghi]"
+      ],
+      "remediation": "Recheck the linked tests against art. 13 of the apprenticeship agreement of 17 April 2012 (PDF p. 7: 36 months, 24 for level 6), its Annex 4 (p. 42: artisan-like profiles 48 months at levels 2-3, 42 at level 4) and art. 14 bis of the 2014 renewal (p. 12: 46, 40, 34, 22 under one of the stated learning conditions) when the text changes"
     },
     {
       "id": "apprenticeship_historical_2010_duration",
@@ -180,9 +187,11 @@
       "discriminant": "professionalising_level_6",
       "rule": "apprenticeship",
       "calculation": "apprenticeship",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Confirm the reading of Art. 13 comma 1 against the text and link a marked test. Candidate tests (unmarked): test_level_six_base_and_conditional_maxima[turismo-federalberghi]"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_federalberghi_durations.py::test_level_six_base_and_conditional_maxima[turismo-federalberghi]"
+      ],
+      "remediation": "Recheck the linked tests against art. 13 of the apprenticeship agreement of 17 April 2012 (PDF p. 7: 36 months, 24 for level 6), its Annex 4 (p. 42: artisan-like profiles 48 months at levels 2-3, 42 at level 4) and art. 14 bis of the 2014 renewal (p. 12: 46, 40, 34, 22 under one of the stated learning conditions) when the text changes"
     },
     {
       "id": "base_salary_historical_2010_levels",
