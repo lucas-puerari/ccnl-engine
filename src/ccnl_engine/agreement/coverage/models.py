@@ -21,6 +21,7 @@ from ccnl_engine.absence.insured.parental.hourly.models import ParentalHourlyCla
 from ccnl_engine.absence.models import AbsenceRules
 from ccnl_engine.agreement.coverage.basis import CapabilityBasis
 from ccnl_engine.agreement.types import NoteKind
+from ccnl_engine.compensation.board.price.models import BoardPrices
 from ccnl_engine.compensation.legacy_holiday.models import LegacyHolidayPayment
 from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
 from ccnl_engine.employment.category.models import WorkerCategory
@@ -148,7 +149,8 @@ class CCNLWorkRules(BaseModel):
     extra months hold the commission average), ``commission_guarantee`` their
     monthly minimum (Commercio art. 217); ``intermittent_availability`` the
     lavoro intermittente allowance; ``capability_basis`` the capabilities
-    whose amount the CCNL hands to the employer.
+    whose amount the CCNL hands to the employer; ``board_prices`` the price
+    of the meals and lodging the worker takes.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -179,6 +181,7 @@ class CCNLWorkRules(BaseModel):
     commission_levels: CommissionLevels | None = None
     commission_guarantee: CommissionGuarantee | None = None
     intermittent_availability: IntermittentAvailability | None = None
+    board_prices: BoardPrices | None = None
 
 
 class CCNLCoverage(BaseModel):
@@ -268,11 +271,8 @@ def _level_series(
         path = f"levels[{code}].fixed_allowances[{allowance.code}].monthly"
         yield path, start, allowance.monthly
     if code in increments.amount_by_level:
-        yield (
-            f"{prefix}.amount_by_level[{code}]",
-            start,
-            increments.amount_by_level[code],
-        )
+        path = f"{prefix}.amount_by_level[{code}]"
+        yield path, start, increments.amount_by_level[code]
     for category, amounts in increments.amount_by_level_by_category.items():
         if code in amounts:
             path = f"{prefix}.amount_by_level_by_category[{category}][{code}]"

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ccnl_engine.default.event.board.policies import BOARD_DEFAULTS
 from ccnl_engine.default.event.fund import FUND_DEFAULTS
 from ccnl_engine.default.event.hardship import HARDSHIP_DEFAULTS
 from ccnl_engine.default.event.overtime import OVERTIME_DEFAULTS
@@ -21,7 +22,6 @@ __all__ = ["EVENT_DEFAULTS"]
 
 _SERVICE = "chooses the band of a CCNL whose bands differ by the service"
 
-#: Classification of each defaulted field of the work events.
 _FROM_CCNL = (
     "the value the CCNL sets, derived from its sourced rule; where the CCNL "
     "sets none the engine applies, the event is rejected"
@@ -165,9 +165,7 @@ EVENT_DEFAULTS: Mapping[str, FieldDefault] = {
     "SickLeaveEvent.waiting_period_days": absence_is_fact(
         "no waiting day is deducted from the caller-supplied amount"
     ),
-    "SicknessEpisode.relapse_of": absence_is_fact(
-        "a new episode; a relapse is stated by the medical certificate"
-    ),
+    "SicknessEpisode.relapse_of": absence_is_fact("a new episode, not a relapse"),
     "StandbyEvent.calls": absence_is_fact(
         "no call followed by an intervention; each is a fact of the standby log"
     ),
@@ -180,6 +178,7 @@ EVENT_DEFAULTS: Mapping[str, FieldDefault] = {
         "c. 1 TUIR)"
     ),
     **TRAVEL_DEFAULTS,
+    **BOARD_DEFAULTS,
     **FUND_DEFAULTS,
     **HARDSHIP_DEFAULTS,
     "SicknessEpisode.hospital_stays": requires_fact(

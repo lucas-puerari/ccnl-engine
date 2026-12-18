@@ -1160,9 +1160,11 @@
       "discriminant": "annex_c_price",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:meal_benefit",
       "calculation": "meal_benefit",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement meal_benefit/annex_c_price per Allegato C; collect a specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/board/price/test_board_price.py::test_the_fipe_meal_or_the_local_price"
+      ],
+      "remediation": "Recheck work_rules.board_prices.meal against Allegato C c. 2 (p. 201: 0.85 plus four increases of 0.20, 1.65 from 2021) at the next renewal"
     },
     {
       "id": "meal_benefit_coffee_break",

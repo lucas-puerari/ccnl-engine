@@ -1043,9 +1043,11 @@
       "discriminant": "hotel_breakfast",
       "rule": "ccnl/turismo-federalberghi:meal_lodging",
       "calculation": "meal_lodging",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement deduction of €0.19 per breakfast from January 2026."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/board/price/test_board_price.py::test_the_turismo_board_comes_off_the_net_only"
+      ],
+      "remediation": "Recheck work_rules.board_prices.breakfast against Allegato 1 lett. d (renewal of 5 July 2024, p. 58: 0.17, 0.19 from 1/1/2026) at the next renewal"
     },
     {
       "id": "meal_lodging_hotel_lunch",
@@ -1058,9 +1060,11 @@
       "discriminant": "hotel_lunch",
       "rule": "ccnl/turismo-federalberghi:meal_lodging",
       "calculation": "meal_lodging",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement deduction of €1.05 per lunch from January 2026, conditional on worker use."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/board/price/test_board_price.py::test_the_turismo_board_comes_off_the_net_only"
+      ],
+      "remediation": "Recheck work_rules.board_prices.meal against Allegato 1 lett. d (renewal of 5 July 2024, p. 58: 0.95, 1.05 from 1/1/2026) at the next renewal"
     },
     {
       "id": "meal_lodging_hotel_overnight",
@@ -1073,9 +1077,11 @@
       "discriminant": "hotel_overnight",
       "rule": "ccnl/turismo-federalberghi:meal_lodging",
       "calculation": "meal_lodging",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement deduction of €1.17 per overnight stay from January 2026."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/board/price/test_board_price.py::test_the_turismo_board_comes_off_the_net_only"
+      ],
+      "remediation": "Recheck work_rules.board_prices.overnight against Allegato 1 lett. d (renewal of 5 July 2024, p. 58: 1.09, 1.17 from 1/1/2026) at the next renewal"
     },
     {
       "id": "meal_lodging_territorial_higher_existing_price",
@@ -1088,9 +1094,11 @@
       "discriminant": "territorial_higher_existing_price",
       "rule": "ccnl/turismo-federalberghi:meal_lodging",
       "calculation": "meal_lodging",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement territorial prior-price adjustment of up to €0.20 lunch, €0.03 breakfast, €0.17 overnight in 2026."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/board/price/test_board_price.py::test_a_higher_provincial_price_stands_in_for_the_ccnl_one"
+      ],
+      "remediation": "The provincial price is a caller value (BoardTakenEvent.meal_price, breakfast_price, overnight_price), reported as caller-supplied; recheck the nota a verbale of Allegato 1 at the next renewal"
     },
     {
       "id": "monthly_all_inclusive_pay_territorial_seasonal",

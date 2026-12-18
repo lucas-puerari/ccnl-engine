@@ -6,6 +6,7 @@ from dataclasses import dataclass, field, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.board.price.services import withhold_board
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.irpef.prior.rules import taken_in_now
 from ccnl_engine.ledger.models import AccountKind
@@ -222,6 +223,7 @@ def post_run(
     amounts: _PeriodAmounts,
     other_entries: tuple[LedgerEntry, ...],
     worker_debt: Decimal = Decimal(0),
+    board: Decimal = Decimal(0),
 ) -> RunPostings:
     """Cap the withholding to the pay left and post the base lines of the run.
 
@@ -232,7 +234,8 @@ def post_run(
     year, and the IRPEF an earlier conguaglio deferred is withheld from the
     pay left after every other line.  The personal withholdings come last,
     on the net pay of the run, and after them the notice indemnity a
-    resigning worker owes (``worker_debt``).
+    resigning worker owes (``worker_debt``) and the price of the board the
+    worker took (``board``).
 
     Returns:
         The capped amounts, the base pay items and every ledger entry.
@@ -263,11 +266,14 @@ def post_run(
     debt_items, debt_entries, debt_issues = withhold_worker_debt(
         ctx, all_entries + personal.entries, worker_debt
     )
+    board_items, board_entries, board_issues = withhold_board(
+        ctx, all_entries + personal.entries + debt_entries, board
+    )
     personal = replace(
         personal,
-        items=personal.items + debt_items,
-        entries=personal.entries + debt_entries,
-        issues=personal.issues + debt_issues,
+        items=personal.items + debt_items + board_items,
+        entries=personal.entries + debt_entries + board_entries,
+        issues=personal.issues + debt_issues + board_issues,
     )
     return RunPostings(
         amounts,
