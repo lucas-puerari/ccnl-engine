@@ -4981,7 +4981,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "496fa2eeb5079c132e4c47d09e0f3e5e4e5f738ffcaa13e534eaf9d273b38bbc",
+      "source_hash": "ab21023e18571007bbdb08188141d82bf9fc99645471e518731b25c66c1f821c",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/turismo-federalberghi.json.gz",
