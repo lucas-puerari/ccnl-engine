@@ -956,9 +956,9 @@
       "discriminant": "election_officers",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:leave",
       "calculation": "leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement leave/election_officers per Articolo 140, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "Art. 140 cc. 1-2 (PDF p. 107), restating art. 11 of law 53/1990: the days of absence 'sono considerati, a tutti gli effetti, giorni di attività lavorativa': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own (as Turismo arts. 133-134)"
     },
     {
       "id": "leave_ex_festivita",
@@ -1235,9 +1235,9 @@
       "discriminant": "night_worker_23_to_24",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:night_work",
       "calculation": "night_work",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement and test night_work/night_worker_23_to_24 with article 123 eligibility, amount and input facts; collect an exact variant-specific pytest node."
+      "remediation": "Art. 123 c. 2 (PDF p. 98): 'Per i lavoratori notturni, le maggiorazioni per lavoro notturno sono applicate per le ore di lavoro svolte dalle ore 23:00 alle ore 6:00': the rate is the 25% of art. 124 (band FIPE_NOTTURNO); the clause only widens which hours are night hours for a night worker. The caller states the night hours of each NightShiftEvent (the engine reads no clock times), so a night worker's hour from 23 to 24 is posted as a night hour and pays the same band: nothing of its own to compute"
     },
     {
       "id": "night_work_ordinary",
