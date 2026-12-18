@@ -358,9 +358,11 @@
       "discriminant": "absent_hours_divisor_173",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.hourly_divisor.periods;work_rules.absence_rules",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has matching documented values for the cited subset; verify complete variant coverage and collect a variant-specific pytest node before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_hourly_base_text.py::test_unpaid_hours_are_deducted_over_173"
+      ],
+      "remediation": "Recheck the linked full-run test against art. 51 lettera A b) (PDF p. 117) when the text changes"
     },
     {
       "id": "base_salary_contingency_and_edr",
@@ -1771,9 +1773,11 @@
       "discriminant": "hourly_base_173",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements.hourly_base_method",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has matching documented values for the cited subset; verify complete variant coverage and collect a variant-specific pytest node before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_alimentari_hourly_base_text.py::test_overtime_takes_the_quota_over_173"
+      ],
+      "remediation": "Recheck the linked full-run test against art. 31 (PDF p. 85) when the text changes"
     },
     {
       "id": "overtime_meat_slaughter_50",
