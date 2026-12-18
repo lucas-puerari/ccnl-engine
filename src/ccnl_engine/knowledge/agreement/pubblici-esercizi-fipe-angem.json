@@ -73,7 +73,7 @@
       },
       {
         "kind": "simplification",
-        "text": "APPRENTICESHIP (CCNL 8 February 2018, arts. 68 and 72, PDF pp. 74-75, read on the signed scan): the professionalizzante apprentice is paid 80%, 85% and 90% of the qualified pay of the level in the first three years (art. 68 c. 1). Durations (art. 72 c. 1): 36 months for levels 2, 3, 4, 5 and 6s, 24 months for level 6. Level 1, level 7 and the quadri are not apprenticeship destinations. Art. 75 (apprenticeship for qualification or diploma) is out of scope.",
+        "text": "APPRENTICESHIP (CCNL 8 February 2018, arts. 68 and 72, PDF pp. 74-75, read on the signed scan): the professionalizzante apprentice is paid 80%, 85% and 90% of the qualified pay of the level in the first three years (art. 68 c. 1). Durations (art. 72 c. 1): 36 months for levels 2, 3, 4, 5 and 6s, 24 months for level 6. Level 1, level 7 and the quadri are not apprenticeship destinations. Art. 75 (PDF p. 77): the first-level apprentice (qualifica, diploma) is paid 50%, 50%, 65% and 70% of the qualified pay on the work hours beyond the training plan, 10% on the training at the employer, nothing on the school hours (dual_apprenticeship primo_livello); the third-level apprentice takes the percentages of art. 68 on the work hours (alta_formazione_ricerca). Art. 74 (PDF p. 76): a seasonal path is paid by the year of the path from the first hire, 95% in the fourth annualità (track professionalizzante_stagionale).",
         "capability": "base_salary",
         "monetary_impact": "no"
       },
@@ -4483,6 +4483,196 @@
           "effective_from": "2018-02-08"
         }
       }
+    },
+    {
+      "type": "percentage",
+      "name": "professionalizzante_stagionale",
+      "destination_levels": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6s",
+        "6"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "percentage": "0.80"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "percentage": "0.85"
+        },
+        {
+          "months_from": 24,
+          "months_until": 36,
+          "percentage": "0.90"
+        },
+        {
+          "months_from": 36,
+          "months_until": null,
+          "percentage": "0.95"
+        }
+      ],
+      "named_only": true,
+      "description": "Apprenticeship in seasonal cycles (art. 74): several fixed-term contracts, the last starting within 48 months of the first hire. Apprentice.months_elapsed counts the calendar months since the first seasonal hire, the gaps between seasons included: each year of the path is an annualità of art. 68 c. 1.",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fipe-ccnl-2018-02-08",
+            "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "published_on": "2018-02-08",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          "page": "74, 76",
+          "section": "Art. 68 c. 1; Art. 74 cc. 1 and 3",
+          "quote": "primo anno 80% - secondo anno 85% - terzo anno 90% - quarto anno 95% La retribuzione degli apprendisti al 95% si applica nei casi in cui la durata massima del contratto di apprendistato professionalizzante sia superiore a 36 mesi e per la quarta annualità dei percorsi di apprendistato in cicli stagionali. [...] è consentito articolare lo svolgimento dell'apprendistato in più stagioni attraverso più rapporti a tempo determinato, l'ultimo dei quali dovrà comunque avere inizio entro quarantotto mesi consecutivi di calendario dalla data di prima assunzione. [...] Sono utili ai fini del computo della durata dell'apprendistato stagionale anche le prestazioni di breve durata eventualmente rese nell'intervallo tra una stagione e l'altra."
+        },
+        "transformation": "Seasonal path of any apprenticeship level (2 to 6): 80%, 85% and 90% in the first three annualità and 95% in the fourth, which art. 68 c. 1 grants to the seasonal cycles whatever the maximum duration of the level; the last contract starts within 48 months, so no fifth annualità. 'anno' is read as the year of the path from the first hire, the seasons and the gaps between them counted (worker-favourable reading: a reading by months of service alone would hold the second season at 80%). Selected by Apprentice.track, the contract being a fixed term (Apprentice.fixed_term).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T09:00:00Z",
+          "effective_from": "2018-02-08",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T09:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-apprenticeship-arts-74-75"
+        }
+      }
+    }
+  ],
+  "dual_apprenticeship": [
+    {
+      "name": "primo_livello",
+      "programme": "first_level",
+      "destination_levels": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6s",
+        "6"
+      ],
+      "periods": [
+        {
+          "work_rate": "0.50",
+          "months_until": 12
+        },
+        {
+          "work_rate": "0.50",
+          "months_from": 12,
+          "months_until": 24
+        },
+        {
+          "work_rate": "0.65",
+          "months_from": 24,
+          "months_until": 36
+        },
+        {
+          "work_rate": "0.70",
+          "months_from": 36
+        }
+      ],
+      "company_training_rate": "0.10",
+      "company_training_on": "reference",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fipe-ccnl-2018-02-08",
+            "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "published_on": "2018-02-08",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          "page": "77",
+          "section": "Art. 75 cc. 1 and 4",
+          "quote": "Per i soli apprendisti assunti ai sensi dell'art. 41, comma 2 del decreto legislativo n. 81/2015, fermo restando quanto previsto dall'art. 43, comma 7, del medesimo decreto per le ore di formazione svolte nella istituzione formativa e per le ore di formazione svolte presso il datore di lavoro contenute nel piano curriculare, la retribuzione per le ore svolte presso il datore di lavoro, eccedenti quelle contenute nel predetto piano di formazione, è stabilita in misura percentuale rispetto a quella corrisposta ai lavoratori qualificati di pari livello, secondo le seguenti misure: - 1° anno: 50%; - 2° anno: 50%; - 3° anno: 65%; - 4° anno: 70% La retribuzione degli apprendisti al 70% si applica nei casi in cui la durata massima del contratto di apprendistato sia superiore a 36 mesi. [...] L'inquadramento finale nei livelli A, B, 1, potrà essere stipulato unicamente il contratto di apprendistato di alta formazione"
+        },
+        "transformation": "Work hours: by year of the apprenticeship contract, 50% (months 0-23), 65% (24-35), 70% (36 on, only a programme longer than 36 months reaches it) of the pay of the destination level (the qualified worker of the same level). Training at the employer: 10% of the same pay, the statutory share of D.Lgs. 81/2015 art. 43 c. 7 the clause keeps ('fermo restando'); school hours unpaid. Destinations: the apprenticeship levels 2 to 6 of art. 72, the quadri and level 1 being reserved to the alta formazione (c. 4). 'anno' is read as the year of the contract.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T09:00:00Z",
+          "effective_from": "2018-02-08",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T09:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-apprenticeship-arts-74-75"
+        }
+      }
+    },
+    {
+      "name": "alta_formazione_ricerca",
+      "programme": "third_level",
+      "destination_levels": [
+        "Qa",
+        "Qb",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6s",
+        "6"
+      ],
+      "periods": [
+        {
+          "work_rate": "0.80",
+          "months_until": 12
+        },
+        {
+          "work_rate": "0.85",
+          "months_from": 12,
+          "months_until": 24
+        },
+        {
+          "work_rate": "0.90",
+          "months_from": 24,
+          "months_until": 36
+        },
+        {
+          "work_rate": "0.95",
+          "months_from": 36
+        }
+      ],
+      "company_training_rate": "0.10",
+      "company_training_on": "reference",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fipe-ccnl-2018-02-08",
+            "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "published_on": "2018-02-08",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          "page": "74, 77",
+          "section": "Art. 75 cc. 3-4; Art. 68 c. 1",
+          "quote": "Per gli apprendisti assunti ai sensi dell'art. 41, comma 2, lettera c), del decreto legislativo n. 81/2015, fermo restando quanto previsto dall'art. 45, comma 3, del medesimo decreto per le ore di formazione svolte nell'istituzione formativa e per le ore di formazione contenute nel piano curriculare e svolte presso il datore di lavoro, si applica - anche ai fini della retribuzione delle ore eccedenti quelle contenute nel piano di formazione curriculare - quanto previsto per l'apprendistato professionalizzante all'articolo 68 [...] primo anno 80% - secondo anno 85% - terzo anno 90% - quarto anno 95%"
+        },
+        "transformation": "Work hours: the percentages of art. 68 c. 1 by year of the contract, 80%, 85%, 90% and 95% (the fourth year only for a programme longer than 36 months), of the pay of the destination level; training at the employer 10% of the same pay (D.Lgs. 81/2015 art. 45 c. 3, kept by the clause); school hours unpaid. Every level is a destination, the quadri and level 1 included (c. 4).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T09:00:00Z",
+          "effective_from": "2018-02-08",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T09:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-apprenticeship-arts-74-75"
+        }
+      }
     }
   ],
   "ruleset": {
@@ -4492,7 +4682,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "8a03c751a5febca23686a7282278000648f6bed51e93fbe5b7262f90761a3692",
+    "source_hash": "f62219524c580e2f95eb2ea5ca4f0cb9acf9ffc2e7d8fca8d434b14df6206cf1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6651,6 +6841,30 @@
         ],
         "findings": [
           "Art. 60 c. 4 (PDF p. 70) sets 30 days of notice from the end of the apprenticeship for either party; the clause is the 2018 text, unchanged by the 2024 renewal."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-apprenticeship-arts-74-75",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The pay of the first- and third-level apprentices (art. 75) and of the apprenticeship in seasonal cycles (arts. 68 and 74)",
+        "independence": "same_process",
+        "checked": [
+          "dual_apprenticeship",
+          "apprenticeship.professionalizzante_stagionale"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "Art. 75 c. 1 (PDF p. 77) pays the hours at the employer beyond the training plan of a first-level apprentice 50%, 50%, 65% and 70% of the qualified worker of the same level, the 70% only for programmes longer than 36 months, and keeps art. 43 c. 7 D.Lgs. 81/2015 for the training hours (10% at the employer, school hours unpaid).",
+          "Art. 75 c. 3 sends the third-level apprentice to the percentages of art. 68, c. 4 reserves the final levels A, B and 1 to the alta formazione.",
+          "Art. 68 c. 1 (PDF p. 74) grants 95% to the fourth annualità of the seasonal paths; art. 74 cc. 1 and 3 (PDF p. 76) spread the apprenticeship over several fixed-term contracts within 48 months from the first hire and count the short work between seasons. The year of the path is read from the first hire, the gaps included (worker-favourable reading)."
         ]
       }
     ],

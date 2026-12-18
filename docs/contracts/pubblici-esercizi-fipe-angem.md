@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-06-26 |
-| **Last review** | 2026-12-18 |
+| **Last review** | 2026-12-19 |
 | **Latest salary tranche** | 2027-12-01 |
 
 ## Review history
@@ -88,6 +88,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-18 | claude-opus-5-5 (ai) | Art. 79 c. 5 supplementary hours of part-time workers | confirmed | Art. 79 c. 5 (PDF p. 80) applies a flat 30% to the pay of the supplementary hours for the thirteenth, fourteenth, ferie and TFR; the renewal of 5 June 2024 (p. 14) adds only c. 6 on consolidating continuous supplementary work. |
 | 2026-12-18 | claude-opus-5-5 (ai) | Arts. 82-83 elastic clauses of part-time workers | confirmed | Art. 82 cc. 6-7 (PDF pp. 81-82): moved hours take 1.5% of the hourly quota, added hours 30% + 1.5%; art. 83 c. 1 keeps both premiums out of every other institute; the renewal of 5 June 2024 does not touch arts. 82-83. |
 | 2026-12-18 | claude-opus-5-5 (ai) | The notice of a withdrawal at the end of an apprenticeship | confirmed | Art. 60 c. 4 (PDF p. 70) sets 30 days of notice from the end of the apprenticeship for either party; the clause is the 2018 text, unchanged by the 2024 renewal. |
+| 2026-12-19 | claude-opus-5-5 (ai) | The pay of the first- and third-level apprentices (art. 75) and of the apprenticeship in seasonal cycles (arts. 68 and 74) | confirmed | Art. 75 c. 1 (PDF p. 77) pays the hours at the employer beyond the training plan of a first-level apprentice 50%, 50%, 65% and 70% of the qualified worker of the same level, the 70% only for programmes longer than 36 months, and keeps art. 43 c. 7 D.Lgs. 81/2015 for the training hours (10% at the employer, school hours unpaid).<br>Art. 75 c. 3 sends the third-level apprentice to the percentages of art. 68, c. 4 reserves the final levels A, B and 1 to the alta formazione.<br>Art. 68 c. 1 (PDF p. 74) grants 95% to the fourth annualità of the seasonal paths; art. 74 cc. 1 and 3 (PDF p. 76) spread the apprenticeship over several fixed-term contracts within 48 months from the first hire and count the short work between seasons. The year of the path is read from the first hire, the gaps included (worker-favourable reading). |
 
 ## Salary table
 
@@ -141,6 +142,10 @@ percentage: 1.00
 **professionalizzante_42_mesi** (type: `percentage`)  
 Destination levels: `4`  
 percentage: 1.00
+
+**professionalizzante_stagionale** (type: `percentage`)  
+Destination levels: `2`, `3`, `4`, `5`, `6s`, `6`  
+percentage: 0.95
 
 ## Known simplifications
 
@@ -306,7 +311,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     SALARY MODEL: the contractual pay structure provides for a separate national base pay and contingenza. For engine purposes they are consolidated into base_salary (monthly total per tranche). The totals are read in the accordo integrativo of 26 June 2024 (pp. 1-2), the same as the FIPE pay tables. fixed_allowances models the function allowance for quadri: Qa=75 EUR and Qb=70 EUR, from Art. 154 of the CCNL of 8 February 2018 (CCNL 2024-2027).
 
 !!! note ""
-    APPRENTICESHIP (CCNL 8 February 2018, arts. 68 and 72, PDF pp. 74-75, read on the signed scan): the professionalizzante apprentice is paid 80%, 85% and 90% of the qualified pay of the level in the first three years (art. 68 c. 1). Durations (art. 72 c. 1): 36 months for levels 2, 3, 4, 5 and 6s, 24 months for level 6. Level 1, level 7 and the quadri are not apprenticeship destinations. Art. 75 (apprenticeship for qualification or diploma) is out of scope.
+    APPRENTICESHIP (CCNL 8 February 2018, arts. 68 and 72, PDF pp. 74-75, read on the signed scan): the professionalizzante apprentice is paid 80%, 85% and 90% of the qualified pay of the level in the first three years (art. 68 c. 1). Durations (art. 72 c. 1): 36 months for levels 2, 3, 4, 5 and 6s, 24 months for level 6. Level 1, level 7 and the quadri are not apprenticeship destinations. Art. 75 (PDF p. 77): the first-level apprentice (qualifica, diploma) is paid 50%, 50%, 65% and 70% of the qualified pay on the work hours beyond the training plan, 10% on the training at the employer, nothing on the school hours (dual_apprenticeship primo_livello); the third-level apprentice takes the percentages of art. 68 on the work hours (alta_formazione_ricerca). Art. 74 (PDF p. 76): a seasonal path is paid by the year of the path from the first hire, 95% in the fourth annualità (track professionalizzante_stagionale).
 
 ## Sources
 

@@ -316,9 +316,13 @@
       "discriminant": "small_firms_renewal_table",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/small_firms_renewal_table per Articolo 161, including eligibility and amount; collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_tables_text.py::test_the_aziende_minori_renewal_tranches[2026-06-01]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_tables_text.py::test_the_aziende_minori_renewal_tranches[2027-06-01]",
+        "tests/knowledge/ccnl_engine/compensation/test_fipe_pay_tables_text.py::test_the_aziende_minori_renewal_tranches[2027-12-01]"
+      ],
+      "remediation": "Recheck the linked tests against the reduced tables of the aziende minori (accordo integrativo of 26 June 2024, pp. 5-6) when the text changes"
     },
     {
       "id": "base_salary_third_elements",
@@ -1366,9 +1370,11 @@
       "discriminant": "renewal_indemnity",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:parental_leave",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement parental_leave/renewal_indemnity per Articolo 201, including eligibility and amount; collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fipe_parental_indemnity_text.py::test_the_parental_month_takes_the_statutory_indemnity_only"
+      ],
+      "remediation": "The quoted indemnity is art. 199 cc. 2 d), 9 and 12 of the 2024 renewal (pp. 19-21), which restate D.Lgs. 151/2001 art. 34 as of June 2024 and owe no employer indemnity: the run pays the statutory one of the run date. Recheck the linked test when the text or art. 34 changes"
     },
     {
       "id": "part_time_elastic_annual_indemnity",
@@ -1483,7 +1489,7 @@
       "calculation": "pension_fund",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement pension_fund/renewal_fixed_term per Articolo 185, including eligibility and amount; collect a variant-specific pytest node."
+      "remediation": "Mislabelled: the 2024 renewal does not touch art. 185 (Fon.Te.); the quoted text is art. 186 c. 8 (p. 18), Fondo Est: 'E' consentita l'iscrizione di lavoratori dipendenti assunti con contratto a tempo determinato di durata iniziale superiore a tre mesi, a condizione che il lavoratore ne faccia richiesta [...] assumendo a proprio carico l'intero onere relativo ai periodi dell'anno non lavorati ed autorizzando la trattenuta del relativo importo dalle competenze di fine rapporto'. Implement in health_funds: an opt-in coverage of the fixed terms whose stated initial term exceeds three months (Employment.fund_opt_ins; minimum_fixed_term_months counts whole months, 'superiore a tre mesi' needs a strict bound), the monthly 12 EUR (15 EUR from 2027) and the enrolment fee of c. 3-4 by the employer on the months worked, and the worker's share of the unworked months of the year withheld from the final settlement, which has no engine home yet; collect a test of each"
     },
     {
       "id": "seniority_increments_all_levels",
@@ -1830,7 +1836,7 @@
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/extra_month/parental/test_turismo_fourteenth.py::test_a_month_of_parental_leave_takes_a_twelfth_of_the_fourteenth[pubblici-esercizi-fipe-angem-2026-1692.69-1551.63]"
+        "tests/knowledge/ccnl_engine/absence/test_fipe_parental_indemnity_text.py::test_the_parental_month_keeps_the_whole_thirteenth"
       ],
       "remediation": "Recheck parameters.parental_leave_accrual against arts. 183 c. 4 and 184 c. 6 (tredicesima from the signature, quattordicesima from 1 December 2027) at the next renewal"
     },
@@ -2095,7 +2101,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Pay apprentice training outside work shift, excluded from working-hours count. Implement and collect a variant-specific test."
+      "remediation": "Art. 65 c. 3 (PDF p. 72): 'Qualora l'attività formativa si svolga al di fuori del turno di lavoro, le ore di formazione saranno retribuite, fermo restando che le stesse non rientrano nel computo dell'orario di lavoro.' The hours are paid at the ordinary hourly pay (art. 160) without a premium and outside the working time: the engine has no event for paid hours that are not working time (an OvertimeEvent would count them toward the overtime limits and the tourism overtime benefit). Add a paid-training-hours fact or event kind outside the overtime counts, paid at the hourly base of art. 160, and collect a test"
     },
     {
       "id": "worker_category_educational_apprentice",
@@ -2108,9 +2114,12 @@
       "discriminant": "educational_apprentice",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Educational apprenticeship paid 50%, 50%, 65%, 70% for extra-curricular employer hours; higher education instead follows article 68. Implement and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_fipe_dual_and_seasonal_text.py::test_the_dual_apprentice_weighs_the_hours_of_art_75[first-level-third-year]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_fipe_dual_and_seasonal_text.py::test_the_dual_apprentice_weighs_the_hours_of_art_75[third-level-second-year]"
+      ],
+      "remediation": "Recheck the linked tests against art. 75 cc. 1-4 (PDF p. 77) and art. 68 c. 1 when the text changes"
     },
     {
       "id": "worker_category_higher_duties",
@@ -2140,9 +2149,9 @@
       "discriminant": "renewal_level6_to_6s",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement worker_category/renewal_level6_to_6s per Articolo 54; collect a specific pytest node."
+      "remediation": "Art. 54 of the 2024 renewal (pp. 13-14): the 6S profile 'addetto servizi mensa con almeno 15 mesi di anzianità nel settore' and the transitional passage of the level-6 staff 'con anzianità di settore pari o superiore a 12 mesi' grandfather the one-year rule of the same mensa profile in the 2018 text (PDF p. 64: 'addetto servizi mensa [...] attrezzature della mensa, che abbia compiuto un anno di anzianità nel settore'). The profile works in the mense of the ristorazione collettiva (art. 1 c. 1 par. II), which runs on the ccnl_id pubblici-esercizi-fipe-angem-ristorazione-collettiva; this ccnl_id covers the pubblici esercizi. Pointer: worker_category_catering_level_six_cohort of that census. Every passage of the transitional clause falls by mid-2025, before the 2026-2027 window"
     },
     {
       "id": "worker_category_seasonal_apprentice",
@@ -2155,9 +2164,12 @@
       "discriminant": "seasonal_apprentice",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement rule and input facts for worker_category/seasonal_apprentice; collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_fipe_dual_and_seasonal_text.py::test_the_seasonal_path_pays_by_the_year_of_art_74[fourth-season]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_fipe_dual_and_seasonal_text.py::test_the_seasonal_path_pays_by_the_year_of_art_74[second-season]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 68 c. 1 and 74 (PDF pp. 74 and 76) when the text changes; the year of the path counts from the first hire, the gaps between seasons included (worker-favourable reading)"
     },
     {
       "id": "working_time_balneari_non_impiegati",
