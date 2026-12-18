@@ -4761,7 +4761,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "cf2f6f338c7aee62e1dabb017c8e75cfb39cb20c34d7ac22d52a72016bc23ed3",
+      "source_hash": "361f173608e676e720df4db3d74425e849077fcd26d12da355b10cd7ae40a5af",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/studi-professionali-confprofessioni.json.gz",
