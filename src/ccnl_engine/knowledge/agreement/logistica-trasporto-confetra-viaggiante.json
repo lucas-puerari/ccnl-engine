@@ -3620,7 +3620,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "e8815e21e1dd6a41190d76d780faf5ca45caf8111a9cc38e9ea25c1459f97bce",
+    "source_hash": "3fe3b8e40cd2040ad51ca06c13fdcb4cc3798401405f36a03e564a57ba1df235",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5486,6 +5486,27 @@
         "findings": [
           "Sanilog left the apprentices out: art. 51 c. 2 covers the permanent workers 'ivi compreso l'apprendistato'.",
           "Sanilog and Ebilog were charged in the probation: art. 51 c. 2 covers the workers 'non in prova' and art. 52 c. 2 funds Ebilog 'per ciascun lavoratore in forza, non in prova'."
+        ]
+      },
+      {
+        "id": "2026-12-18-ai-logistica-travel-six-hours",
+        "date": "2026-12-18",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Art. 62 c. 8 of the signed consolidated text of 25 September 2025, read on the page image: the first band of the travelling staff's trasferta.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.travel"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          }
+        ],
+        "findings": [
+          "The first trasferta band paid at exactly six hours away: art. 62 c. 8 pays it only past six hours, so the band now starts after the sixth hour (hours_from_exclusive)."
         ]
       }
     ],

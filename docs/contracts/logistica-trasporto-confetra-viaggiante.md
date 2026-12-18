@@ -92,6 +92,7 @@ minimo contrattuale. |
 | 2026-12-16 | claude-opus-5-5 (ai) | The termination notice of art. 36 for the travelling staff, from a proposal by gpt-6-sol on the signed consolidated text. | corrected | The quotes match the text layer of the signed PDF (sha256 recorded), pp. 53-54. The proposal left the TFR base unset: c. 4 counts the notice paid in lieu for the TFR. |
 | 2026-12-16 | claude-opus-5-5 (ai) | Arts. 18 and 19 of the signed consolidated text of 25 September 2025, common to the travelling staff. | corrected | The quattordicesima was paid in June and the tredicesima with the December pay: art. 19 c. 2 pays it by 10 July, art. 18 c. 1 on 16 December. |
 | 2026-12-18 | claude-opus-5-5 (ai) | Arts. 51 and 52 of the signed consolidated text of 25 September 2025 (pp. 64-65), read on the page images: Sanilog, Ebilog and the EAR. | corrected | Sanilog left the apprentices out: art. 51 c. 2 covers the permanent workers 'ivi compreso l'apprendistato'.<br>Sanilog and Ebilog were charged in the probation: art. 51 c. 2 covers the workers 'non in prova' and art. 52 c. 2 funds Ebilog 'per ciascun lavoratore in forza, non in prova'. |
+| 2026-12-18 | claude-opus-5-5 (ai) | Art. 62 c. 8 of the signed consolidated text of 25 September 2025, read on the page image: the first band of the travelling staff's trasferta. | corrected | The first trasferta band paid at exactly six hours away: art. 62 c. 8 pays it only past six hours, so the band now starts after the sixth hour (hours_from_exclusive). |
 
 ## Salary table
 
