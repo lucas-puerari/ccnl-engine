@@ -100,6 +100,7 @@ def _alimentari(premium: bool | None, year: int) -> list[Decimal]:
     return [i.amount for i in result.pay_items if "MANCATA_CONTRATTAZIONE" in i.item_id]
 
 
+@pytest.mark.census("alimentari-federalimentare")
 @pytest.mark.parametrize(
     ("premium", "year", "amount"),
     [(False, 2027, "39.42"), (True, 2027, None), (False, 2026, None)],
