@@ -85,6 +85,7 @@ def _amount(result: PeriodResult, prefix: str) -> Decimal:
     return next(i.amount for i in result.pay_items if i.item_id.startswith(prefix))
 
 
+@pytest.mark.census("autoferrotranvieri-internavigatori")
 @pytest.mark.parametrize("level", ["100", "250"])
 def test_without_a_company_agreement_2026_pays_20(level: str) -> None:
     """No choice stated: the default no_agreement, 20 EUR, with a notice."""
@@ -94,6 +95,7 @@ def test_without_a_company_agreement_2026_pays_20(level: str) -> None:
     assert _notices(result) == [(CalculationStatus.PROVISIONAL, False)]
 
 
+@pytest.mark.census("autoferrotranvieri-internavigatori")
 @pytest.mark.parametrize("level", ["100", "250"])
 def test_with_the_company_agreement_2026_pays_40(level: str) -> None:
     """The stated agreement pays the whole 40 EUR and no notice."""

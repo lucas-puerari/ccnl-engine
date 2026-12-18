@@ -1,5 +1,1866 @@
 {
   "schema_version": 1,
   "ccnl_id": "studi-professionali-confprofessioni",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_abolished_festivities_32",
+      "institute": "annual_leave",
+      "variant": "abolished_festivities_32",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 98"
+      },
+      "discriminant": "abolished_festivities_32",
+      "rule": "ccnl/studi-professionali-confprofessioni:annual_leave",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 32 hours annual ex-holiday permits and cash-out at normal daily wage."
+    },
+    {
+      "id": "annual_leave_days_26_or_22",
+      "institute": "annual_leave",
+      "variant": "days_26_or_22",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 99"
+      },
+      "discriminant": "days_26_or_22",
+      "rule": "ccnl/studi-professionali-confprofessioni:annual_leave",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 26 days six-day week / 22 days short week with normal actual pay and termination prorating."
+    },
+    {
+      "id": "annual_leave_flexible_hours_30_60",
+      "institute": "annual_leave",
+      "variant": "flexible_hours_30_60",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 92"
+      },
+      "discriminant": "flexible_hours_30_60",
+      "rule": "ccnl/studi-professionali-confprofessioni:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement flexible-week 30-minute extra permit up to 44 hours, 60 minutes 44-48 hours and cash-out at overtime premium."
+    },
+    {
+      "id": "annual_leave_new_hire_ramp",
+      "institute": "annual_leave",
+      "variant": "new_hire_ramp",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 91"
+      },
+      "discriminant": "new_hire_ramp",
+      "rule": "ccnl/studi-professionali-confprofessioni:annual_leave",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify new hire 0% initially, 50%, 75%, then 100% permit accrual and reemployment alternative."
+    },
+    {
+      "id": "annual_leave_paid_permits_five_and_six_days",
+      "institute": "annual_leave",
+      "variant": "paid_permits_five_and_six_days",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 91"
+      },
+      "discriminant": "paid_permits_five_and_six_days",
+      "rule": "ccnl/studi-professionali-confprofessioni:annual_leave",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 40 hours annually five-day and 66 hours six-day; pay remaining accrued hours at deadline."
+    },
+    {
+      "id": "annual_leave_part_time",
+      "institute": "annual_leave",
+      "variant": "part_time",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 49"
+      },
+      "discriminant": "part_time",
+      "rule": "ccnl/studi-professionali-confprofessioni:annual_leave",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 26 days/22 short week with pay pro-rated against ordinary service."
+    },
+    {
+      "id": "annual_leave_prevention_paid_day",
+      "institute": "annual_leave",
+      "variant": "prevention_paid_day",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 16 bis"
+      },
+      "discriminant": "prevention_paid_day",
+      "rule": "ccnl/studi-professionali-confprofessioni:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid prevention day on proof and refund of prevention costs if not enrolled; no cash-out."
+    },
+    {
+      "id": "annual_leave_recall_reimbursement",
+      "institute": "annual_leave",
+      "variant": "recall_reimbursement",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 101"
+      },
+      "discriminant": "recall_reimbursement",
+      "rule": "ccnl/studi-professionali-confprofessioni:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement documented travel expenses of recall from annual leave and remaining leave days."
+    },
+    {
+      "id": "apprenticeship_absence_extension",
+      "institute": "apprenticeship",
+      "variant": "absence_extension",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 28"
+      },
+      "discriminant": "absence_extension",
+      "rule": "ccnl/studi-professionali-confprofessioni:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify apprenticeship length extends on qualifying absences exceeding 30 calendar days with a test."
+    },
+    {
+      "id": "apprenticeship_alta_formazione_40_50_60",
+      "institute": "apprenticeship",
+      "variant": "alta_formazione_40_50_60",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2026-testo-ufficiale",
+        "section": "Allegato B tabella 4"
+      },
+      "discriminant": "alta_formazione_40_50_60",
+      "rule": "ccnl/studi-professionali-confprofessioni:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 40%, 50%, 60% minimum for university/research track."
+    },
+    {
+      "id": "apprenticeship_alta_formazione_eligibility",
+      "institute": "apprenticeship",
+      "variant": "alta_formazione_eligibility",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 31"
+      },
+      "discriminant": "alta_formazione_eligibility",
+      "rule": "ccnl/studi-professionali-confprofessioni:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify eligible grades for higher-education apprenticeship and applicable percentage pay."
+    },
+    {
+      "id": "apprenticeship_alta_formazione_ricerca",
+      "institute": "apprenticeship",
+      "variant": "alta_formazione_ricerca",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2026-04-10",
+        "section": "Articolo 31"
+      },
+      "discriminant": "alta_formazione_ricerca",
+      "rule": "ccnl/studi-professionali-confprofessioni:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify that the research and higher-education track covers both on-site training and external educational periods."
+    },
+    {
+      "id": "apprenticeship_dual_to_professional_conversion",
+      "institute": "apprenticeship",
+      "variant": "dual_to_professional_conversion",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 29"
+      },
+      "discriminant": "dual_to_professional_conversion",
+      "rule": "ccnl/studi-professionali-confprofessioni:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the five-year maximum on conversion of dual apprenticeship to professional apprenticeship."
+    },
+    {
+      "id": "apprenticeship_part_time_minimum_60",
+      "institute": "apprenticeship",
+      "variant": "part_time_minimum_60",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 28"
+      },
+      "discriminant": "part_time_minimum_60",
+      "rule": "ccnl/studi-professionali-confprofessioni:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Validate apprentice part-time rate at least 60%; preserve training time."
+    },
+    {
+      "id": "apprenticeship_praticantato",
+      "institute": "apprenticeship",
+      "variant": "praticantato",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 32"
+      },
+      "discriminant": "praticantato",
+      "rule": "ccnl/studi-professionali-confprofessioni:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify professional-practice apprenticeship duration and percentage pay."
+    },
+    {
+      "id": "apprenticeship_professionalizzante_30_36",
+      "institute": "apprenticeship",
+      "variant": "professionalizzante_30_36",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 30"
+      },
+      "discriminant": "professionalizzante_30_36",
+      "rule": "ccnl/studi-professionali-confprofessioni:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify duration and level V exclusion against Annex B with a collected test."
+    },
+    {
+      "id": "apprenticeship_professionalizzante_70_85_93",
+      "institute": "apprenticeship",
+      "variant": "professionalizzante_70_85_93",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2026-testo-ufficiale",
+        "section": "Allegato B tabella 3"
+      },
+      "discriminant": "professionalizzante_70_85_93",
+      "rule": "ccnl/studi-professionali-confprofessioni:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 70%, 85%, 93% monthly minima after 12/24 months, durations 30/36."
+    },
+    {
+      "id": "apprenticeship_proportional_pay",
+      "institute": "apprenticeship",
+      "variant": "proportional_pay",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 28"
+      },
+      "discriminant": "proportional_pay",
+      "rule": "ccnl/studi-professionali-confprofessioni:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify banded percentages in Annex B using a collected exact test."
+    },
+    {
+      "id": "apprenticeship_qualification_track_45_55_65",
+      "institute": "apprenticeship",
+      "variant": "qualification_track_45_55_65",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2026-testo-ufficiale",
+        "section": "Allegato B tabella 1"
+      },
+      "discriminant": "qualification_track_45_55_65",
+      "rule": "ccnl/studi-professionali-confprofessioni:apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify first-level apprentice 45%, 55%, 65% after 12/24 months against destination level."
+    },
+    {
+      "id": "base_salary_40_hour_week",
+      "institute": "base_salary",
+      "variant": "forty_hour_week",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2026-04-10",
+        "section": "Articolo 90"
+      },
+      "discriminant": "40_hour_week",
+      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the ordinary 40-hour workweek for salary and overtime thresholds."
+    },
+    {
+      "id": "base_salary_accrual_fraction_15_day",
+      "institute": "base_salary",
+      "variant": "accrual_fraction_15_day",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2026-04-10",
+        "section": "Articoli 130 e 137"
+      },
+      "discriminant": "accrual_fraction_15_day",
+      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement a full month for fractions of 15 days or more when prorating contractual accruals; distinguish from the daily 26th divisor."
+    },
+    {
+      "id": "base_salary_agile_equal_pay",
+      "institute": "base_salary",
+      "variant": "agile_equal_pay",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 83"
+      },
+      "discriminant": "agile_equal_pay",
+      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect test for agile-worker ordinary pay."
+    },
+    {
+      "id": "base_salary_aso_progression",
+      "institute": "base_salary",
+      "variant": "aso_progression",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 24"
+      },
+      "discriminant": "aso_progression",
+      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement ASO level progression after 24 months relevant duties, with profile history."
+    },
+    {
+      "id": "base_salary_classification_areas_and_levels",
+      "institute": "base_salary",
+      "variant": "classification_areas_and_levels",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 24"
+      },
+      "discriminant": "classification_areas_and_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle contains eight salary levels; collect a specific test for mappings of all five area profiles to levels."
+    },
+    {
+      "id": "base_salary_consolidated_contingency",
+      "institute": "base_salary",
+      "variant": "consolidated_contingency",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 138"
+      },
+      "discriminant": "consolidated_contingency",
+      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify included contingency/EDR not paid again."
+    },
+    {
+      "id": "base_salary_criminal_case_unpaid_suspension",
+      "institute": "base_salary",
+      "variant": "criminal_case_unpaid_suspension",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2026-04-10",
+        "section": "Articolo 157"
+      },
+      "discriminant": "criminal_case_unpaid_suspension",
+      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement unpaid criminal-proceeding suspension and exclusion of suspended time from seniority, subject to conviction and reinstatement conditions."
+    },
+    {
+      "id": "base_salary_cso_level_iv",
+      "institute": "base_salary",
+      "variant": "cso_level_iv",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2026-testo-ufficiale",
+        "section": "Allegato F"
+      },
+      "discriminant": "cso_level_iv",
+      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify CSO is classified IV per Art 24 page 55 and applies ordinary level IV minimum; training 90 hours is not extra pay."
+    },
+    {
+      "id": "base_salary_divisors_26_170",
+      "institute": "base_salary",
+      "variant": "divisors_26_170",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 137"
+      },
+      "discriminant": "divisors_26_170",
+      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify daily divisor 26 and hourly divisor 170 on actual pay."
+    },
+    {
+      "id": "base_salary_employer_suspension",
+      "institute": "base_salary",
+      "variant": "employer_suspension",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 128"
+      },
+      "discriminant": "employer_suspension",
+      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement full ordinary salary on employer-caused suspension, excluding force majeure."
+    },
+    {
+      "id": "base_salary_fixed_term_pro_rata",
+      "institute": "base_salary",
+      "variant": "fixed_term_pro_rata",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 52"
+      },
+      "discriminant": "fixed_term_pro_rata",
+      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify fixed-term employees accrue proportional contractual pay and compatible benefits."
+    },
+    {
+      "id": "base_salary_fixed_term_probation_half",
+      "institute": "base_salary",
+      "variant": "fixed_term_probation_half",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 52"
+      },
+      "discriminant": "fixed_term_probation_half",
+      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify halved probation for first fixed-term employment under six months."
+    },
+    {
+      "id": "base_salary_fourteen_salary_installments",
+      "institute": "base_salary",
+      "variant": "fourteen_salary_installments",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 135"
+      },
+      "discriminant": "fourteen_salary_installments",
+      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify annual wage basis consists of fourteen monthly installments."
+    },
+    {
+      "id": "base_salary_higher_duty_and_ad_personam",
+      "institute": "base_salary",
+      "variant": "higher_duty_and_ad_personam",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 133"
+      },
+      "discriminant": "higher_duty_and_ad_personam",
+      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement higher-level promotion preserving existing excess as non-seniority-absorbable personal allowance."
+    },
+    {
+      "id": "base_salary_intermittent_hourly",
+      "institute": "base_salary",
+      "variant": "intermittent_hourly",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 58"
+      },
+      "discriminant": "intermittent_hourly",
+      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify intermittent hourly wage divisor 170 and eligible category."
+    },
+    {
+      "id": "base_salary_medical_assistant_progression",
+      "institute": "base_salary",
+      "variant": "medical_assistant_progression",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 24"
+      },
+      "discriminant": "medical_assistant_progression",
+      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement medical assistant progression subject to training and 3 months relevant duties; map to IV super minimum."
+    },
+    {
+      "id": "base_salary_normal_wage_components",
+      "institute": "base_salary",
+      "variant": "normal_wage_components",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 135"
+      },
+      "discriminant": "normal_wage_components",
+      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify recurring wage components and exclusion of expenses, overtime and one-time payments."
+    },
+    {
+      "id": "base_salary_part_time_divisors",
+      "institute": "base_salary",
+      "variant": "part_time_divisors",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articoli 44-45"
+      },
+      "discriminant": "part_time_divisors",
+      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify hourly divisor 170 and daily divisor 26 for part-timers."
+    },
+    {
+      "id": "base_salary_part_time_headcount",
+      "institute": "base_salary",
+      "variant": "part_time_headcount",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 37"
+      },
+      "discriminant": "part_time_headcount",
+      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify part-time proportional headcount where thresholds affect entitlements."
+    },
+    {
+      "id": "base_salary_part_time_pro_rata",
+      "institute": "base_salary",
+      "variant": "part_time_pro_rata",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 36"
+      },
+      "discriminant": "part_time_pro_rata",
+      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify pro-rata ordinary pay test."
+    },
+    {
+      "id": "base_salary_probation_minimum",
+      "institute": "base_salary",
+      "variant": "probation_minimum",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 26"
+      },
+      "discriminant": "probation_minimum",
+      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify probation minimum follows ordinary level minima with a collected test."
+    },
+    {
+      "id": "base_salary_telework_equal_pay",
+      "institute": "base_salary",
+      "variant": "telework_equal_pay",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 62"
+      },
+      "discriminant": "telework_equal_pay",
+      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect test for teleworker ordinary pay."
+    },
+    {
+      "id": "base_salary_tranche_2024_03",
+      "institute": "base_salary",
+      "variant": "tranche_2024_03",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 140"
+      },
+      "discriminant": "tranche_2024_03",
+      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify March 2024 minimum rates by grade and their effective date."
+    },
+    {
+      "id": "base_salary_tranche_2024_10",
+      "institute": "base_salary",
+      "variant": "tranche_2024_10",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 140"
+      },
+      "discriminant": "tranche_2024_10",
+      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify October 2024 minimum rates by grade and their effective date; printed Confedertecnica totals disagree with sum of parts."
+    },
+    {
+      "id": "base_salary_tranche_2025_10",
+      "institute": "base_salary",
+      "variant": "tranche_2025_10",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 140"
+      },
+      "discriminant": "tranche_2025_10",
+      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify all eight October 2025 minimum values against /levels/*/base_salary/periods and collected test."
+    },
+    {
+      "id": "base_salary_tranche_2026_12",
+      "institute": "base_salary",
+      "variant": "tranche_2026_12",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 140"
+      },
+      "discriminant": "tranche_2026_12",
+      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify all eight December 2026 minimum values against /levels/*/base_salary/periods and collected test."
+    },
+    {
+      "id": "base_salary_unjustified_absence_deduction",
+      "institute": "base_salary",
+      "variant": "unjustified_absence_deduction",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 108"
+      },
+      "discriminant": "unjustified_absence_deduction",
+      "rule": "ccnl/studi-professionali-confprofessioni:base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify daily pay deduction per unjustified absence and workdays."
+    },
+    {
+      "id": "bilateral_funds_cadiprof_enrolment",
+      "institute": "bilateral_funds",
+      "variant": "cadiprof_enrolment",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 16"
+      },
+      "discriminant": "cadiprof_enrolment",
+      "rule": "ccnl/studi-professionali-confprofessioni:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement the one-off EUR 24 employer enrolment on a beneficiary event."
+    },
+    {
+      "id": "bilateral_funds_full_part_time",
+      "institute": "bilateral_funds",
+      "variant": "full_part_time",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 13"
+      },
+      "discriminant": "full_part_time",
+      "rule": "ccnl/studi-professionali-confprofessioni:bilateral_funds",
+      "calculation": "bilateral_funds",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify no part-time proration of 29 EUR contributions nor 43 EUR substitute; deduplicate multiple part-time relationships."
+    },
+    {
+      "id": "bilateral_funds_monthly_contribution",
+      "institute": "bilateral_funds",
+      "variant": "monthly_contribution",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 13"
+      },
+      "discriminant": "monthly_contribution",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#parameters",
+      "calculation": "src/ccnl_engine: bilateral_funds",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 29 EUR monthly, 12 months, employer 27 EUR and worker 2 EUR (CADIPROF 20; EBIPRO 7+2) with a collected test."
+    },
+    {
+      "id": "bilateral_funds_non_adherent_compensation",
+      "institute": "bilateral_funds",
+      "variant": "non_adherent_compensation",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 13"
+      },
+      "discriminant": "non_adherent_compensation",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#parameters",
+      "calculation": "src/ccnl_engine: bilateral_funds",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify the 43 EUR for 14 months, full amount for part time, inclusion in deferred pay and TFR, and reimbursement of equivalent benefit with collected tests."
+    },
+    {
+      "id": "disability_leave_parental_inps_hours_days_and_extension",
+      "institute": "disability_leave",
+      "variant": "parental_inps_hours_days_and_extension",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2026-04-10",
+        "section": "Articolo 104"
+      },
+      "discriminant": "parental_inps_hours_days_and_extension",
+      "rule": "ccnl/studi-professionali-confprofessioni:disability_leave",
+      "calculation": "disability_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement INPS-paid disability caregiving leave: 30% extended parental leave, two (or one) paid hours daily before age three, or three paid days per month thereafter, with eligibility and offset."
+    },
+    {
+      "id": "disability_leave_statutory_allowances",
+      "institute": "disability_leave",
+      "variant": "statutory_allowances",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2026-04-10",
+        "section": "Articolo 104"
+      },
+      "discriminant": "statutory_allowances",
+      "rule": "ccnl/studi-professionali-confprofessioni:disability_leave",
+      "calculation": "disability_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify INPS-funded monthly disability-care leave and statutory eligibility including adoptive parents."
+    },
+    {
+      "id": "disciplinary_deduction_late_and_fine",
+      "institute": "disciplinary_deduction",
+      "variant": "late_and_fine",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articoli 155-157"
+      },
+      "discriminant": "late_and_fine",
+      "rule": "ccnl/studi-professionali-confprofessioni:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement authorized lateness deduction and discretionary disciplinary fine, subject to procedural validation."
+    },
+    {
+      "id": "domestic_violence_leave_employer_extended_90_days",
+      "institute": "domestic_violence_leave",
+      "variant": "employer_extended_90_days",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 19 ter"
+      },
+      "discriminant": "employer_extended_90_days",
+      "rule": "ccnl/studi-professionali-confprofessioni:domestic_violence_leave",
+      "calculation": "domestic_violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement extra 90 paid days employer-funded subject to eligibility and request."
+    },
+    {
+      "id": "domestic_violence_leave_statutory_90_days",
+      "institute": "domestic_violence_leave",
+      "variant": "statutory_90_days",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 19 ter"
+      },
+      "discriminant": "statutory_90_days",
+      "rule": "ccnl/studi-professionali-confprofessioni:domestic_violence_leave",
+      "calculation": "domestic_violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 90 workdays INPS advance and setoff, accrual of leave extra months and TFR."
+    },
+    {
+      "id": "entry_pay_reemployment_over_50",
+      "institute": "entry_pay",
+      "variant": "reemployment_over_50",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 56"
+      },
+      "discriminant": "reemployment_over_50",
+      "rule": "ccnl/studi-professionali-confprofessioni:entry_pay",
+      "calculation": "entry_pay",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify eligible age/unemployment and level reduction schedule, level V exclusion."
+    },
+    {
+      "id": "fixed_allowance_confedertecnica_legacy",
+      "institute": "fixed_allowance",
+      "variant": "confedertecnica_legacy",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 141"
+      },
+      "discriminant": "confedertecnica_legacy",
+      "rule": "ccnl/studi-professionali-confprofessioni:fixed_allowance",
+      "calculation": "fixed_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify allowance for pre-2004 Confedertecnica cohort only, 42.35/102.53/110.40. Printed combined totals for pre-Dec 2026 differ from arithmetic (level 2 +€0.06, 3S +€0.10); resolve the conflict before claiming implemented."
+    },
+    {
+      "id": "fourteenth_month_annual",
+      "institute": "fourteenth_month",
+      "variant": "annual",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 143"
+      },
+      "discriminant": "annual",
+      "rule": "ccnl/studi-professionali-confprofessioni:fourteenth_month",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify June extra month, twelfths and deduction of prior 14th month."
+    },
+    {
+      "id": "fourteenth_month_part_time",
+      "institute": "fourteenth_month",
+      "variant": "part_time",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 46"
+      },
+      "discriminant": "part_time",
+      "rule": "ccnl/studi-professionali-confprofessioni:fourteenth_month",
+      "calculation": "fourteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify twelfths on varying part-time schedule."
+    },
+    {
+      "id": "intermittent_availability_cancellation_day",
+      "institute": "intermittent_availability",
+      "variant": "cancellation_day",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 58"
+      },
+      "discriminant": "cancellation_day",
+      "rule": "ccnl/studi-professionali-confprofessioni:intermittent_availability",
+      "calculation": "intermittent_availability",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement at least one full day of pay on late cancellation of intermittent shift."
+    },
+    {
+      "id": "intermittent_availability_minimum_30",
+      "institute": "intermittent_availability",
+      "variant": "minimum_30",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 58"
+      },
+      "discriminant": "minimum_30",
+      "rule": "ccnl/studi-professionali-confprofessioni:intermittent_availability",
+      "calculation": "intermittent_availability",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify availability pay 30% of normal wage plus extra-month accruals."
+    },
+    {
+      "id": "maternity_adoption_equal_treatment",
+      "institute": "maternity",
+      "variant": "adoption_equal_treatment",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2026-04-10",
+        "section": "Articolo 111"
+      },
+      "discriminant": "adoption_equal_treatment",
+      "rule": "ccnl/studi-professionali-confprofessioni:maternity",
+      "calculation": "maternity",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify maternity economic entitlement for adoption and fostering."
+    },
+    {
+      "id": "maternity_holiday_top_up",
+      "institute": "maternity",
+      "variant": "holiday_top_up",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 110"
+      },
+      "discriminant": "holiday_top_up",
+      "rule": "ccnl/studi-professionali-confprofessioni:maternity",
+      "calculation": "maternity",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 100% festive daily pay during compulsory maternity/paternity, including superminimi."
+    },
+    {
+      "id": "maternity_paternal_substitute",
+      "institute": "maternity",
+      "variant": "paternal_substitute",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2026-04-10",
+        "section": "Articolo 113"
+      },
+      "discriminant": "paternal_substitute",
+      "rule": "ccnl/studi-professionali-confprofessioni:maternity",
+      "calculation": "maternity",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify paternal substitute maternity indemnity and employer top-up on maternal death, grave illness, abandonment or sole custody."
+    },
+    {
+      "id": "maternity_statutory_80_percent",
+      "institute": "maternity",
+      "variant": "statutory_80_percent",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 113"
+      },
+      "discriminant": "statutory_80_percent",
+      "rule": "ccnl/studi-professionali-confprofessioni:maternity",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement INPS 80% statutory advance and contribution offset as component of employer 90% top-up; validate current statutes."
+    },
+    {
+      "id": "maternity_top_up_90_percent_2025",
+      "institute": "maternity",
+      "variant": "top_up_90_percent_2025",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 113"
+      },
+      "discriminant": "top_up_90_percent_2025",
+      "rule": "ccnl/studi-professionali-confprofessioni:maternity",
+      "calculation": "maternity",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify employer top-up to 90% gross monthly wage for events from January 2025, subject to INPS greater amount."
+    },
+    {
+      "id": "night_work_regular_night_30",
+      "institute": "night_work",
+      "variant": "regular_night_30",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 95"
+      },
+      "discriminant": "regular_night_30",
+      "rule": "ccnl/studi-professionali-confprofessioni:night_work",
+      "calculation": "night_work",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 30% night-work rate 22:00-06:00."
+    },
+    {
+      "id": "nursing_break_father_two_hours_inps",
+      "institute": "nursing_break",
+      "variant": "father_two_hours_inps",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 113"
+      },
+      "discriminant": "father_two_hours_inps",
+      "rule": "ccnl/studi-professionali-confprofessioni:nursing_break",
+      "calculation": "nursing_break",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement father nursing breaks under qualifying conditions with INPS indemnity and employer advance."
+    },
+    {
+      "id": "nursing_break_two_hours_inps",
+      "institute": "nursing_break",
+      "variant": "two_hours_inps",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 113"
+      },
+      "discriminant": "two_hours_inps",
+      "rule": "ccnl/studi-professionali-confprofessioni:nursing_break",
+      "calculation": "nursing_break",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement INPS-funded nursing-break indemnity, employer advance and offset, including multiple births."
+    },
+    {
+      "id": "overtime_festive_night_50",
+      "institute": "overtime",
+      "variant": "festive_night_50",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 95"
+      },
+      "discriminant": "festive_night_50",
+      "rule": "ccnl/studi-professionali-confprofessioni:overtime",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 50% combined festive night overtime, not cumulative."
+    },
+    {
+      "id": "overtime_flexible_hours_cashout",
+      "institute": "overtime",
+      "variant": "flexible_hours_cashout",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2026-04-10",
+        "section": "Articolo 92"
+      },
+      "discriminant": "flexible_hours_cashout",
+      "rule": "ccnl/studi-professionali-confprofessioni:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement flex-time unused-permit cash-out with overtime premium within six months."
+    },
+    {
+      "id": "overtime_flexible_time_10",
+      "institute": "overtime",
+      "variant": "flexible_time_10",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 40"
+      },
+      "discriminant": "flexible_time_10",
+      "rule": "ccnl/studi-professionali-confprofessioni:overtime",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 10% of actual hourly wage on rescheduled elastic-clause hours with collected test."
+    },
+    {
+      "id": "overtime_holiday_30",
+      "institute": "overtime",
+      "variant": "holiday_30",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 95"
+      },
+      "discriminant": "holiday_30",
+      "rule": "ccnl/studi-professionali-confprofessioni:overtime",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 30% festive overtime."
+    },
+    {
+      "id": "overtime_ordinary_15",
+      "institute": "overtime",
+      "variant": "ordinary_15",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 95"
+      },
+      "discriminant": "ordinary_15",
+      "rule": "ccnl/studi-professionali-confprofessioni:overtime",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 15% premium on normal hourly wage including superminimi."
+    },
+    {
+      "id": "overtime_supplementary_40",
+      "institute": "overtime",
+      "variant": "supplementary_40",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 42"
+      },
+      "discriminant": "supplementary_40",
+      "rule": "ccnl/studi-professionali-confprofessioni:overtime",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 40% actual hourly rate and exclusion from deferred institutes/TFR with collected test."
+    },
+    {
+      "id": "paid_leave_birth_bereavement_3",
+      "institute": "paid_leave",
+      "variant": "birth_bereavement_3",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 102"
+      },
+      "discriminant": "birth_bereavement_3",
+      "rule": "ccnl/studi-professionali-confprofessioni:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 3 workdays at normal pay for birth or family bereavement."
+    },
+    {
+      "id": "paid_leave_blood_donation_24h",
+      "institute": "paid_leave",
+      "variant": "blood_donation_24h",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 105"
+      },
+      "discriminant": "blood_donation_24h",
+      "rule": "ccnl/studi-professionali-confprofessioni:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 24-hour rest and normal pay on blood donation."
+    },
+    {
+      "id": "paid_leave_family_illness_3",
+      "institute": "paid_leave",
+      "variant": "family_illness_3",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 103"
+      },
+      "discriminant": "family_illness_3",
+      "rule": "ccnl/studi-professionali-confprofessioni:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 3 paid workdays yearly for serious family illness with eligibility."
+    },
+    {
+      "id": "paid_leave_marriage_15",
+      "institute": "paid_leave",
+      "variant": "marriage_15",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 102"
+      },
+      "discriminant": "marriage_15",
+      "rule": "ccnl/studi-professionali-confprofessioni:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 15 calendar days paid marriage/civil-union leave."
+    },
+    {
+      "id": "paid_leave_medical_training_40",
+      "institute": "paid_leave",
+      "variant": "medical_training_40",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 109"
+      },
+      "discriminant": "medical_training_40",
+      "rule": "ccnl/studi-professionali-confprofessioni:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 40 paid annual ECM leave hours for qualifying medical staff."
+    },
+    {
+      "id": "paid_leave_prenatal_visits",
+      "institute": "paid_leave",
+      "variant": "prenatal_visits",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 110"
+      },
+      "discriminant": "prenatal_visits",
+      "rule": "ccnl/studi-professionali-confprofessioni:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid prenatal visits on medical documentation and scheduled work hours."
+    },
+    {
+      "id": "paid_leave_rls_training_32_and_refresh",
+      "institute": "paid_leave",
+      "variant": "rls_training_32_and_refresh",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2026-testo-ufficiale",
+        "section": "Allegato E paragrafo 4b"
+      },
+      "discriminant": "rls_training_32_and_refresh",
+      "rule": "ccnl/studi-professionali-confprofessioni:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid RLS training time 32 hours initial, 4 hours yearly headcount 15-50, 8 hours above 50; separate from RLS activity permits."
+    },
+    {
+      "id": "paid_leave_rsa_hours",
+      "institute": "paid_leave",
+      "variant": "rsa_hours",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2026-testo-ufficiale",
+        "section": "Allegato C articolo 3"
+      },
+      "discriminant": "rsa_hours",
+      "rule": "ccnl/studi-professionali-confprofessioni:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement RSA paid union leave 12 hours monthly large units or 1.5 hours annually per employee in small units."
+    },
+    {
+      "id": "paid_leave_rsu_hours",
+      "institute": "paid_leave",
+      "variant": "rsu_hours",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2026-testo-ufficiale",
+        "section": "Allegato C articolo 7"
+      },
+      "discriminant": "rsu_hours",
+      "rule": "ccnl/studi-professionali-confprofessioni:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement RSU paid union leave per election/headcount and statutory scope."
+    },
+    {
+      "id": "paid_leave_study_40_and_exams",
+      "institute": "paid_leave",
+      "variant": "study_40_and_exams",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 109"
+      },
+      "discriminant": "study_40_and_exams",
+      "rule": "ccnl/studi-professionali-confprofessioni:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 40 paid annual study hours and exam day plus two preceding days."
+    },
+    {
+      "id": "paid_leave_union_assembly_12",
+      "institute": "paid_leave",
+      "variant": "union_assembly_12",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2026-testo-ufficiale",
+        "section": "Allegato C articolo 10"
+      },
+      "discriminant": "union_assembly_12",
+      "rule": "ccnl/studi-professionali-confprofessioni:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 12 hours per worker annually for assemblies at normal actual wage."
+    },
+    {
+      "id": "paid_leave_union_general_8",
+      "institute": "paid_leave",
+      "variant": "union_general_8",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2026-testo-ufficiale",
+        "section": "Allegato C articolo 1"
+      },
+      "discriminant": "union_general_8",
+      "rule": "ccnl/studi-professionali-confprofessioni:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 8 hours annually union activity, of which six subject to regional terms, two for CCNL/union online access."
+    },
+    {
+      "id": "paid_leave_union_officer_75_130",
+      "institute": "paid_leave",
+      "variant": "union_officer_75_130",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2026-testo-ufficiale",
+        "section": "Allegato C articolo 2"
+      },
+      "discriminant": "union_officer_75_130",
+      "rule": "ccnl/studi-professionali-confprofessioni:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement paid union leader leave 75 hours annually, 130 total if serving multiple committees."
+    },
+    {
+      "id": "parental_leave_hourly_divisor_174",
+      "institute": "parental_leave",
+      "variant": "hourly_divisor_174",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 114"
+      },
+      "discriminant": "hourly_divisor_174",
+      "rule": "ccnl/studi-professionali-confprofessioni:parental_leave",
+      "calculation": "parental_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify monthly 174-hour divisor for parental hourly leave and half-day minimum."
+    },
+    {
+      "id": "parental_leave_single_parent_duration",
+      "institute": "parental_leave",
+      "variant": "single_parent_duration",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 113"
+      },
+      "discriminant": "single_parent_duration",
+      "rule": "ccnl/studi-professionali-confprofessioni:parental_leave",
+      "calculation": "parental_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify single-parent duration and paid parental leave entitlement against current statutory law."
+    },
+    {
+      "id": "parental_leave_statutory_bands",
+      "institute": "parental_leave",
+      "variant": "statutory_bands",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 113"
+      },
+      "discriminant": "statutory_bands",
+      "rule": "ccnl/studi-professionali-confprofessioni:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement INPS advance, 30% baseline and statutory enhanced bands applicable to 2026 after checking legislative changes."
+    },
+    {
+      "id": "paternity_leave_adoption_equal_treatment",
+      "institute": "paternity_leave",
+      "variant": "adoption_equal_treatment",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2026-04-10",
+        "section": "Articolo 111"
+      },
+      "discriminant": "adoption_equal_treatment",
+      "rule": "ccnl/studi-professionali-confprofessioni:paternity_leave",
+      "calculation": "paternity_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify mandatory paternity entitlement after adoption or fostering."
+    },
+    {
+      "id": "paternity_leave_mandatory_10_or_20",
+      "institute": "paternity_leave",
+      "variant": "mandatory_10_or_20",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 113"
+      },
+      "discriminant": "mandatory_10_or_20",
+      "rule": "ccnl/studi-professionali-confprofessioni:paternity_leave",
+      "calculation": "paternity_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 10 or 20 days and full INPS reimbursement; quote is table excerpt."
+    },
+    {
+      "id": "safety_fund_not_applicable_with_internal_rls",
+      "institute": "safety_fund",
+      "variant": "not_applicable_with_internal_rls",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2026-testo-ufficiale",
+        "section": "Allegato E paragrafo 7"
+      },
+      "discriminant": "not_applicable_with_internal_rls",
+      "rule": "ccnl/studi-professionali-confprofessioni:safety_fund",
+      "calculation": "safety_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement conditional exemption from two-hour-per-worker safety fund on elected internal RLS and equivalent territorial systems."
+    },
+    {
+      "id": "safety_fund_rlst_2_work_hours_per_year",
+      "institute": "safety_fund",
+      "variant": "rlst_2_work_hours_per_year",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2026-testo-ufficiale",
+        "section": "Allegato E paragrafo 7"
+      },
+      "discriminant": "rlst_2_work_hours_per_year",
+      "rule": "ccnl/studi-professionali-confprofessioni:safety_fund",
+      "calculation": "safety_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement employer fund contribution equal to two annual working hours per employee when internal RLS not elected, subject to statutory/territorial applicability."
+    },
+    {
+      "id": "seniority_apprentice_start",
+      "institute": "seniority",
+      "variant": "apprentice_start",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 129"
+      },
+      "discriminant": "apprentice_start",
+      "rule": "ccnl/studi-professionali-confprofessioni:seniority",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify apprentice seniority accrues from hiring for triennial raises."
+    },
+    {
+      "id": "seniority_eight_triennial",
+      "institute": "seniority",
+      "variant": "eight_triennial",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 134"
+      },
+      "discriminant": "eight_triennial",
+      "rule": "ccnl/studi-professionali-confprofessioni:seniority",
+      "calculation": "seniority",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify level amounts Q30 I26 II23 III S22 III22 IV S20 IV20 V20 and 8 increments every 3 years."
+    },
+    {
+      "id": "seniority_veteran_credit",
+      "institute": "seniority",
+      "variant": "veteran_credit",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 131"
+      },
+      "discriminant": "veteran_credit",
+      "rule": "ccnl/studi-professionali-confprofessioni:seniority",
+      "calculation": "seniority",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement qualifying war-service conventional tenure for termination notice and TFR, up to 36 months."
+    },
+    {
+      "id": "sickness_apprentice_equal_treatment",
+      "institute": "sickness",
+      "variant": "apprentice_equal_treatment",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 28"
+      },
+      "discriminant": "apprentice_equal_treatment",
+      "rule": "ccnl/studi-professionali-confprofessioni:sickness",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify apprentice sick pay and injury equals regular workers using collected tests."
+    },
+    {
+      "id": "sickness_bands_100_75_100",
+      "institute": "sickness",
+      "variant": "bands_100_75_100",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 121"
+      },
+      "discriminant": "bands_100_75_100",
+      "rule": "ccnl/studi-professionali-confprofessioni:sickness",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify salary bands and INPS advance, including trial and no top-up if INPS denies."
+    },
+    {
+      "id": "sickness_holiday_100",
+      "institute": "sickness",
+      "variant": "holiday_100",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 124"
+      },
+      "discriminant": "holiday_100",
+      "rule": "ccnl/studi-professionali-confprofessioni:sickness",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify holiday falling in sickness reaches full salary."
+    },
+    {
+      "id": "sickness_interrupts_holiday",
+      "institute": "sickness",
+      "variant": "interrupts_holiday",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 99, comma 2"
+      },
+      "discriminant": "interrupts_holiday",
+      "rule": "ccnl/studi-professionali-confprofessioni:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement interruption of booked annual leave upon duly notified and certified sickness, preserving the unused leave days."
+    },
+    {
+      "id": "sickness_rolling_comporto_180_and_270",
+      "institute": "sickness",
+      "variant": "rolling_comporto_180_and_270",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 120"
+      },
+      "discriminant": "rolling_comporto_180_and_270",
+      "rule": "ccnl/studi-professionali-confprofessioni:sickness",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 180 rolling-day comporto plus 90 for listed serious illnesses, exclusion of day hospital and life-saving therapy."
+    },
+    {
+      "id": "sickness_severe_100_70",
+      "institute": "sickness",
+      "variant": "severe_100_70",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 121"
+      },
+      "discriminant": "severe_100_70",
+      "rule": "ccnl/studi-professionali-confprofessioni:sickness",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify severe disease extra 90 days pay 100% months 7-8 then 70% month 9."
+    },
+    {
+      "id": "sunday_holiday_holiday_work",
+      "institute": "sunday_holiday",
+      "variant": "holiday_work",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 97"
+      },
+      "discriminant": "holiday_work",
+      "rule": "ccnl/studi-professionali-confprofessioni:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 30% festive work premium and only premium for compensatory weekly-rest work."
+    },
+    {
+      "id": "sunday_holiday_part_time_sunday",
+      "institute": "sunday_holiday",
+      "variant": "part_time_sunday",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 47"
+      },
+      "discriminant": "part_time_sunday",
+      "rule": "ccnl/studi-professionali-confprofessioni:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify an additional daily rate for public holiday coinciding with Sunday part-time."
+    },
+    {
+      "id": "sunday_holiday_sunday_coincidence",
+      "institute": "sunday_holiday",
+      "variant": "sunday_coincidence",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 97"
+      },
+      "discriminant": "sunday_coincidence",
+      "rule": "ccnl/studi-professionali-confprofessioni:sunday_holiday",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 1 extra daily pay on holiday falling on Sunday or another holiday, including accessories."
+    },
+    {
+      "id": "supplementary_pension_fonte",
+      "institute": "supplementary_pension",
+      "variant": "fonte",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 18"
+      },
+      "discriminant": "fonte",
+      "rule": "ccnl/studi-professionali-confprofessioni:supplementary_pension",
+      "calculation": "supplementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement FON.TE. employer 1.55% and employee minimum 0.55% of TFR base with eligibility and TFR allocation."
+    },
+    {
+      "id": "termination_notice_dismissal_and_resignation",
+      "institute": "termination_notice",
+      "variant": "dismissal_and_resignation",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 146"
+      },
+      "discriminant": "dismissal_and_resignation",
+      "rule": "ccnl/studi-professionali-confprofessioni:termination_notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify all levels/tenure notice tables, separate resignation and dismissal, effective 1st/16th, pay in lieu includes both extra months."
+    },
+    {
+      "id": "termination_notice_parental_resignation",
+      "institute": "termination_notice",
+      "variant": "parental_resignation",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 110"
+      },
+      "discriminant": "parental_resignation",
+      "rule": "ccnl/studi-professionali-confprofessioni:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement pay in lieu for qualifying resignation during maternity/paternity protected period."
+    },
+    {
+      "id": "termination_notice_part_time",
+      "institute": "termination_notice",
+      "variant": "part_time",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 50"
+      },
+      "discriminant": "part_time",
+      "rule": "ccnl/studi-professionali-confprofessioni:termination_notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify notice full-time calendar days regardless of part-time hours."
+    },
+    {
+      "id": "termination_tfr_apprentice_trial",
+      "institute": "termination_tfr",
+      "variant": "apprentice_trial",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2026-04-10",
+        "section": "Articolo 28"
+      },
+      "discriminant": "apprentice_trial",
+      "rule": "ccnl/studi-professionali-confprofessioni:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify TFR accrual even when apprentice trial ends without notice."
+    },
+    {
+      "id": "termination_tfr_included_components",
+      "institute": "termination_tfr",
+      "variant": "included_components",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 148"
+      },
+      "discriminant": "included_components",
+      "rule": "ccnl/studi-professionali-confprofessioni:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify TFR base includes level pay, increments, ad personam, superminimi, extra months, recurring allowances; excludes supplementary hours."
+    },
+    {
+      "id": "termination_tfr_military_service_credit",
+      "institute": "termination_tfr",
+      "variant": "military_service_credit",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2026-04-10",
+        "section": "Articolo 148"
+      },
+      "discriminant": "military_service_credit",
+      "rule": "ccnl/studi-professionali-confprofessioni:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Credit ordinary deemed wages during compulsory military service to the TFR base and count qualifying time to workplace closure; exclude excess voluntary service."
+    },
+    {
+      "id": "termination_tfr_payment_deadline_interest_and_advance",
+      "institute": "termination_tfr",
+      "variant": "payment_deadline_interest_and_advance",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articoli 149-150"
+      },
+      "discriminant": "payment_deadline_interest_and_advance",
+      "rule": "ccnl/studi-professionali-confprofessioni:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement 30-day payment deadline and late interest 2 points above discount; advance at most 70% after eight years and eligibility."
+    },
+    {
+      "id": "termination_tfr_probation_accrual",
+      "institute": "termination_tfr",
+      "variant": "probation_accrual",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 26"
+      },
+      "discriminant": "probation_accrual",
+      "rule": "ccnl/studi-professionali-confprofessioni:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect test for TFR and accrued extra months/holiday on trial-period termination."
+    },
+    {
+      "id": "termination_tfr_resignation",
+      "institute": "termination_tfr",
+      "variant": "resignation",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 151"
+      },
+      "discriminant": "resignation",
+      "rule": "ccnl/studi-professionali-confprofessioni:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify TFR on voluntary resignation as well as employer termination."
+    },
+    {
+      "id": "thirteenth_month_annual",
+      "institute": "thirteenth_month",
+      "variant": "annual",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 142"
+      },
+      "discriminant": "annual",
+      "rule": "ccnl/studi-professionali-confprofessioni:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify December extra month, twelfths and leave accrual."
+    },
+    {
+      "id": "thirteenth_month_part_time",
+      "institute": "thirteenth_month",
+      "variant": "part_time",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 46"
+      },
+      "discriminant": "part_time",
+      "rule": "ccnl/studi-professionali-confprofessioni:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify twelfths on varying part-time schedule and seniority increments."
+    },
+    {
+      "id": "transfer_allowance_family_and_nonfamily",
+      "institute": "transfer_allowance",
+      "variant": "family_and_nonfamily",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 116"
+      },
+      "discriminant": "family_and_nonfamily",
+      "rule": "ccnl/studi-professionali-confprofessioni:transfer_allowance",
+      "calculation": "transfer_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement relocation documented expenses, employee and dependent per diems, children 3/5 and max six months rent."
+    },
+    {
+      "id": "travel_allowance_diaria_15_30",
+      "institute": "travel_allowance",
+      "variant": "diaria_15_30",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 115"
+      },
+      "discriminant": "diaria_15_30",
+      "rule": "ccnl/studi-professionali-confprofessioni:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify EUR 15/EUR 30 daily allowances, 10% reduction after month and for habitual trips, actual expense reimbursement."
+    },
+    {
+      "id": "travel_allowance_documented_reimbursement",
+      "institute": "travel_allowance",
+      "variant": "documented_reimbursement",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 115"
+      },
+      "discriminant": "documented_reimbursement",
+      "rule": "ccnl/studi-professionali-confprofessioni:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement documented mission travel, baggage, accommodation and meals expenses and ACI mileage."
+    },
+    {
+      "id": "workplace_injury_holiday_100",
+      "institute": "workplace_injury",
+      "variant": "holiday_100",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 124"
+      },
+      "discriminant": "holiday_100",
+      "rule": "ccnl/studi-professionali-confprofessioni:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify 100% daily normal pay on a holiday falling in INAIL injury."
+    },
+    {
+      "id": "workplace_injury_initial_60_then_75",
+      "institute": "workplace_injury",
+      "variant": "initial_60_then_75",
+      "source": {
+        "document_id": "ccnl-studi-professionali-2024-02-16",
+        "section": "Articolo 123"
+      },
+      "discriminant": "initial_60_then_75",
+      "rule": "ccnl/studi-professionali-confprofessioni:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Verify accident day 100%, 3-day 60%, thereafter top-up to 75% INAIL basis, apprentice eligibility."
+    }
+  ]
 }

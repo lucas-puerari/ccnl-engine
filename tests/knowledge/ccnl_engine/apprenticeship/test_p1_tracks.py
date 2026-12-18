@@ -42,6 +42,7 @@ def test_sanita_privata_tracks(name: str, expected: list[tuple[int, str]]) -> No
     assert track == [(m, Decimal(p)) for m, p in expected]
 
 
+@pytest.mark.census("logistica-trasporto-confetra")
 def test_logistica_tabella_b() -> None:
     """90%, 95%, then 100%."""
     track = _track("logistica-trasporto-confetra", "profili_artigiani")
