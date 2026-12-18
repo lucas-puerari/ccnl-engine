@@ -658,9 +658,12 @@
       "discriminant": "fast_2014_joining_fee",
       "rule": "ccnl/turismo-federalberghi:health_funds",
       "calculation": "health_funds",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model €15 employer-paid initial FAST registration fee from July 2014."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_enrolment_fee_text.py::test_the_fast_fee_of_art_163[hired-before]",
+        "tests/knowledge/ccnl_engine/fund/test_enrolment_fee_text.py::test_the_fast_fee_of_art_163[hired-in-june]"
+      ],
+      "remediation": "Recheck the linked test against art. 163 c. 5 (ipotesi 5 luglio 2024, p. 47) when the text changes"
     },
     {
       "id": "health_funds_fast_fixed_term_voluntary",
