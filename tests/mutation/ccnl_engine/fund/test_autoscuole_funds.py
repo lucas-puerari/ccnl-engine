@@ -12,6 +12,8 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine import (
     EmployerProfile,
     Employment,
@@ -68,6 +70,7 @@ def _elements(result: PeriodResult) -> dict[str, Decimal]:
     }
 
 
+@pytest.mark.census("autoscuole-unasca")
 def test_both_funds_paid_post_their_shares() -> None:
     """Employer 15 + 2, worker 2, solidarity 10% of the 15."""
     result = _run(_BOTH)
@@ -81,6 +84,7 @@ def test_both_funds_paid_post_their_shares() -> None:
     assert not _elements(result)
 
 
+@pytest.mark.census("autoscuole-unasca")
 def test_unpaid_funds_owe_their_elements() -> None:
     """16 EUR for Fondo EST and 3 EUR for the ente bilaterale."""
     result = _run(frozenset())
@@ -92,6 +96,7 @@ def test_unpaid_funds_owe_their_elements() -> None:
     assert _posted(result, AccountKind.BILATERAL_FUND_EMPLOYER) == 0
 
 
+@pytest.mark.census("autoscuole-unasca")
 def test_only_the_fondo_est_element_is_due_on_the_fourteenth() -> None:
     """16 EUR 'per 14 mensilità'; the 3 EUR are 'per 12 mensilità'."""
     result = _run(frozenset(), fourteenth=True)

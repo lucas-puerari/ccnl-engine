@@ -7,6 +7,8 @@ Autoscuole Unasca, Agenti Immobilari Fiaip.
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine.agreement.facade import TaxSector
 from ccnl_engine.apprenticeship.models import (
     ApprenticeshipUnderClassification,
@@ -177,6 +179,7 @@ class TestLoadAziendeTermaliFederterme:
         assert si.maximum_count == 5
 
 
+@pytest.mark.census("autoscuole-unasca")
 class TestLoadAutoscuoleUnasca:
     """Unit tests for CCNL Autoscuole UNASCA/CONFARCA (IC91)."""
 
