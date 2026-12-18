@@ -21,6 +21,8 @@ from ccnl_engine.compensation.models import Allowance
 from ccnl_engine.inputs import EmploymentPeriod, Permanent, WorkerCategory
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 
+pytestmark = pytest.mark.census("istituzioni-servizi-socio-assistenziali-anaste")
+
 
 @pytest.mark.parametrize(
     ("excess", "expected"),
