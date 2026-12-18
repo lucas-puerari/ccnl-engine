@@ -1066,14 +1066,16 @@ _TURISMO_LEAVE = _cents(Decimal(13) * _TURISMO_FROM_MAY / 26) + _cents(
 
 def _turismo_june() -> tuple[Pay, ...]:
     pays = [Pay(_run(m), _turismo(m), _turismo(m)) for m in range(1, 6)]
-    #: Six twelfths of the tredicesima are paid with the last month.
-    june = _TURISMO_FROM_MAY + _cents(_TURISMO_FROM_MAY * 6 / 12) + _TURISMO_LEAVE
-    fourteenth = _TURISMO_FOURTEENTH
-    return (
-        *pays,
-        Pay(_run(6), june, june),
-        Pay(_run(6, "fourteenth"), fourteenth, fourteenth),
+    #: Six twelfths of the tredicesima are paid with the last month; so is
+    #: the quattordicesima, due with the pay of July (art. 161 c. 2) after
+    #: the employment ends: six twelfths of the pay in force on 30 June.
+    june = (
+        _TURISMO_FROM_MAY
+        + _cents(_TURISMO_FROM_MAY * 6 / 12)
+        + _TURISMO_LEAVE
+        + _TURISMO_FOURTEENTH
     )
+    return (*pays, Pay(_run(6), june, june))
 
 
 #: Art. 127 c. 4 pays one day of a holiday on the rest day (Sunday unless

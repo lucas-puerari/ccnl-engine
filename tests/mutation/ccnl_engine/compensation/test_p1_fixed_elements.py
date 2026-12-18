@@ -41,6 +41,7 @@ def test_artisan_apprentices_accrue_ten_euro_from_2025() -> None:
     assert amount.value_at(date(2025, 1, 1)) == Decimal("10.00")
 
 
+@pytest.mark.census("logistica-trasporto-confetra")
 @pytest.mark.parametrize(
     ("level", "edr_2021", "edr_2011"),
     [("Q", "12.80", "12.89"), ("3S", "10.00", "10.00"), ("6", "8.26", "8.26")],

@@ -1668,6 +1668,36 @@
           "review_id": "2026-12-07-ai-turismo-federalberghi-parental-fourteenth"
         }
       }
+    },
+    "fourteenth_payment_day": {
+      "month": 7,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-turismo-2024-07-05",
+            "title": "Ipotesi di accordo 5 luglio 2024 per il rinnovo del CCNL Turismo (Federalberghi, Faita, Confcommercio, Filcams, Fisascat, UILTuCS), scansione firmata, copia Federalberghi",
+            "kind": "associazione",
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "published_on": "2024-07-05",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          },
+          "page": "46",
+          "section": "Art. 161 cc. 1-2 - Quattordicesima mensilità (testo sostituito dall'accordo 5 luglio 2024)",
+          "quote": "A tutto il personale sarà corrisposta una mensilità della retribuzione in atto al 30 giugno di ciascun anno [...] (2) La quattordicesima mensilità dovrà essere corrisposta con la retribuzione del mese di luglio."
+        },
+        "transformation": "Paid with the ordinary pay of July, on the day of that payslip (day null); the extra month keeps June as its competence and the pay in force on 30 June as its base (c. 1).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-18T12:00:00Z",
+          "effective_from": "2024-07-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-18T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-18-ai-turismo-federalberghi-fourteenth-july"
+        }
+      }
     }
   },
   "levels": [
@@ -4818,7 +4848,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "bd7532f3d9fc95080e26dc4fa9b8e13a1f796b77cad466c269e2c564e3fac71f",
+    "source_hash": "e13db53d67e7a78b70419f6519eb39063e47f4d7b069cdc25206493bc5da76b4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5077,6 +5107,138 @@
               "extraction_timestamp": "2026-10-13T07:33:05Z",
               "effective_from": "2010-01-01",
               "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "OT_SUPPLEMENTARE_PT",
+          "description": "Lavoro supplementare a tempo parziale: 30% forfettario per gratifiche, ferie e TFR (art. 70 c. 5)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2010-02-20",
+                "value": "0.30",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-turismo-2010",
+                "title": "CCNL Turismo 20 febbraio 2010, testo firmato (UILTuCS)",
+                "kind": "associazione",
+                "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+                "published_on": "2010-02-20",
+                "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+              },
+              "page": "97",
+              "section": "Articolo 70 - Caratteristiche del rapporto",
+              "quote": "il conguaglio relativo alla gratifica natalizia, alla gratifica di ferie, alla retribuzione del periodo di ferie ed al trattamento di fine rapporto avverrà, in via forfetaria, applicando al compenso per il lavoro supplementare la maggiorazione percentuale del trenta per cento"
+            },
+            "transformation": "Part-time supplementary hours paid at the hourly pay plus the flat 30% of art. 70 c. 5 (OCR of the scan).",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-18T00:00:00Z",
+              "effective_from": "2010-02-20",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-18T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-18-ai-turismo-federalberghi-part-time-clauses"
+            }
+          }
+        },
+        {
+          "code": "OT_CLAUSOLA_FLESSIBILE",
+          "description": "Part-time hours moved under a flexible clause: 1.5% of the hourly quota (art. 74 c. 3)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2010-02-20",
+                "value": "0.015",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-turismo-2010",
+                "title": "CCNL Turismo 20 febbraio 2010, testo firmato (UILTuCS)",
+                "kind": "associazione",
+                "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+                "published_on": "2010-02-20",
+                "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+              },
+              "page": "98",
+              "section": "Articolo 74 - Disciplina delle clausole flessibili",
+              "quote": "Le ore di lavoro ordinarie, richieste a seguito dell'applicazione di clausole flessibili verranno retribuite, per le sole ore in cui la variazione stessa viene effettuata, in misura non inferiore alla sola maggiorazione dell'1,5% da calcolare sulla quota oraria della retribuzione"
+            },
+            "transformation": "Hours moved under the clause are already in the pay (OvertimeKind.ELASTIC_PLACEMENT, premium only): 1.5% of the hourly quota; the scan's OCR reads '1,52%', art. 76 c. 2 names 'le maggiorazioni dell'1,5% previste dai precedenti articoli 74 e 75'.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-18T00:00:00Z",
+              "effective_from": "2010-02-20",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-18T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-18-ai-turismo-federalberghi-part-time-clauses"
+            }
+          }
+        },
+        {
+          "code": "OT_CLAUSOLA_ELASTICA",
+          "description": "Part-time hours added under an elastic clause: the hour plus 31.5% (art. 75 c. 2)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2010-02-20",
+                "value": "0.315",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-turismo-2010",
+                "title": "CCNL Turismo 20 febbraio 2010, testo firmato (UILTuCS)",
+                "kind": "associazione",
+                "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+                "published_on": "2010-02-20",
+                "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+              },
+              "page": "98-99",
+              "section": "Articolo 75 - Disciplina delle clausole elastiche",
+              "quote": "verranno retribuite con la quota oraria della retribuzione e la maggiorazione forfetariamente e convenzionalmente determinata almeno nella misura del 31,5% (30% + 1,5%) da calcolare sulla quota oraria della retribuzione"
+            },
+            "transformation": "Added hours paid at the hourly quota plus 31.5% (OvertimeKind.ELASTIC_INCREASE). Art. 76 c. 1 keeps the premiums of arts. 74-75 out of every other institute.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-18T00:00:00Z",
+              "effective_from": "2010-02-20",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-18T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-18-ai-turismo-federalberghi-part-time-clauses"
             }
           }
         }
@@ -6461,6 +6623,29 @@
         ],
         "findings": [
           "Art. 126 c. 1 (2010 scan pp. 121-122): 10% of the hourly paga base and contingenza for each ordinary hour worked on a Sunday by a worker resting on another day. Art. 152 (agreement of 5 July 2024, p. 42): the paga base nazionale is conglobata, the contingenza merged in it. No later renewal read replaces art. 126."
+        ]
+      },
+      {
+        "id": "2026-12-18-ai-turismo-federalberghi-part-time-clauses",
+        "date": "2026-12-18",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 70 and 73-76 part-time supplementary, flexible and elastic hours",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands.OT_SUPPLEMENTARE_PT",
+          "work_rules.time_supplements.overtime_bands.OT_CLAUSOLA_FLESSIBILE",
+          "work_rules.time_supplements.overtime_bands.OT_CLAUSOLA_ELASTICA"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          }
+        ],
+        "findings": [
+          "Art. 70 c. 5 (PDF p. 97): flat 30% on the pay of supplementary hours; art. 74 c. 3 (p. 98): 1.5% alone on moved hours; art. 75 c. 2 (pp. 98-99): the hour plus 31.5% on added hours; art. 76 c. 1 keeps the premiums out of every other institute. The renewals of 2014 and 2024 read do not replace arts. 70-76."
         ]
       }
     ],

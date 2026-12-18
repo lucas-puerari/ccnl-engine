@@ -289,6 +289,7 @@ _TURISMO_TAKEN: Final = {
 }
 
 
+@pytest.mark.census("turismo-federalberghi")
 def test_turismo_oracle_accrual_balance_and_payout(engine: PayrollEngine) -> None:
     """Turismo level 4, hired 1 January 2026, ended 31 October 2026.
 
@@ -324,6 +325,7 @@ def test_turismo_oracle_accrual_balance_and_payout(engine: PayrollEngine) -> Non
     assert [b.residual for b in october.leave_balances] == [Decimal(0)] * 2
 
 
+@pytest.mark.census("turismo-federalberghi")
 def test_turismo_ex_festivita_is_inside_the_pool(engine: PayrollEngine) -> None:
     """Hours taken as ex festività are not a bucket of Turismo: not decided."""
     taken = {

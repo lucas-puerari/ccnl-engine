@@ -47,6 +47,7 @@ def _supplement(kind: HolidayWorkKind) -> tuple[Decimal, Decimal]:
     return decision.amount, result.period_gross
 
 
+@pytest.mark.census("logistica-trasporto-confetra")
 @pytest.mark.parametrize(
     ("kind", "rate"),
     [(HolidayWorkKind.SUNDAY, "0.20"), (HolidayWorkKind.NIGHT_SUNDAY, "0.50")],
