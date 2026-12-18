@@ -4852,9 +4852,11 @@
       "discriminant": "operai_100_net",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has matching documented values for the cited subset; verify complete variant coverage and collect a variant-specific pytest node before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_alimentari_injury_text.py::test_the_injury_reaches_the_whole_net_pay"
+      ],
+      "remediation": "Recheck the linked full-run test against art. 48 (PDF p. 114) when the text changes"
     },
     {
       "id": "workplace_injury_salesman_death_38000_disability_48000",
