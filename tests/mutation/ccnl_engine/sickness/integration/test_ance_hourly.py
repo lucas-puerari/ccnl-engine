@@ -45,6 +45,7 @@ from tests.integration.ccnl_engine.sickness.builders import sickness_episode
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 
 
+@pytest.mark.census("edilizia-ance")
 @pytest.mark.parametrize(
     ("days", "waiting", "integration"),
     [

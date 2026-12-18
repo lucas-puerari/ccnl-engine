@@ -92,6 +92,7 @@ def _run(
     return items, frozenset(i.code for i in result.issues)
 
 
+@pytest.mark.census("edilizia-ance")
 def test_the_row_b_pays_208ths_and_96_holiday_hours() -> None:
     """D1: the hourly minimum of the row b), 9.6 hours for the holiday."""
     items, issues = _run("D1", 192)
@@ -105,6 +106,7 @@ def test_the_row_b_pays_208ths_and_96_holiday_hours() -> None:
     assert "territorial_value_missing" not in issues
 
 
+@pytest.mark.census("edilizia-ance")
 def test_the_row_c_pays_its_own_minimum_and_edr() -> None:
     """D2: the row c) of the custodi with lodging, the EDR at 80%."""
     items, _ = _run("D2", 192)
