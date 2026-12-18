@@ -7,6 +7,7 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.loyalty.cause.rules import _cause_settlement, _missing
 from ccnl_engine.compensation.loyalty.rules import (
     LoyaltySettlement,
     _award_amount,
@@ -14,9 +15,7 @@ from ccnl_engine.compensation.loyalty.rules import (
 )
 from ccnl_engine.decision.models import (
     CalculationDecision,
-    CalculationIssue,
     CalculationStatus,
-    IssueCause,
 )
 from ccnl_engine.decision.rules import _ccnl_rule
 from ccnl_engine.employment.period.inputs import TerminationCause
@@ -80,30 +79,7 @@ def _closes(ctx: RunContext, day: date) -> bool:
     return regular not in ctx.request.opening_state.accrual.competence_runs
 
 
-def _missing(fact: str) -> LoyaltySettlement:
-    """Flag a missing closing-run fact without guessing an award.
-
-    Returns:
-        An incomplete settlement naming the missing fact.
-    """
-    return LoyaltySettlement(
-        issues=(
-            CalculationIssue(
-                code=f"loyalty_{fact}_unknown",
-                message=(
-                    "the loyalty award at the end of the employment needs "
-                    f"EmploymentPeriod.{fact}, which is not stated"
-                ),
-                capability="base_salary",
-                status=CalculationStatus.INCOMPLETE,
-                fact=fact,
-                cause=IssueCause.FACT,
-            ),
-        )
-    )
-
-
-def dismissal_award(  # noqa: PLR0911
+def dismissal_award(
     ctx: RunContext, clause: LoyaltyPremium, period: EmploymentPeriod
 ) -> LoyaltySettlement:
     """Pay full-month twelfths after a vested anniversary on dismissal only.
@@ -124,14 +100,9 @@ def dismissal_award(  # noqa: PLR0911
     months = _months_since(previous, ended)
     if previous < qualified or months <= 0:
         return LoyaltySettlement()
-    if period.ended_by is None:
-        return _missing("ended_by")
-    if period.ended_by is not TerminationCause.DISMISSAL:
-        return LoyaltySettlement()
-    if period.disciplinary_dismissal is None:
-        return _missing("disciplinary_dismissal")
-    if period.disciplinary_dismissal:
-        return LoyaltySettlement()
+    settled = _cause_settlement(period)
+    if settled is not None:
+        return settled
     full = _award_amount(ctx, clause, ended)
     if full is None:
         return LoyaltySettlement()
