@@ -10,6 +10,7 @@ from pydantic import ValidationError
 
 from ccnl_engine.absence.insured.base.rules import run_daily_base
 from ccnl_engine.absence.insured.days.rules import deducted_days
+from ccnl_engine.absence.insured.injury_integration import tops_up
 from ccnl_engine.absence.insured.injury_pay import injury_pay
 from ccnl_engine.absence.insured.loaders import load_insured_absence_rates
 from ccnl_engine.absence.insured.models import InjuryIntegrationBand, InjuryRules
@@ -180,10 +181,25 @@ def test_the_top_up_follows_the_bands_of_the_days() -> None:
 
 
 def test_a_band_at_zero_ends_the_top_up() -> None:
-    """100% from day 4 to day 9 only: 600.00 less the INAIL share of 8 days."""
+    """100% from day 4 to day 9 only: 600.00 less the INAIL share of those 6.
+
+    INAIL pays days 4 to 11 (6-13 March), 554.91 for 8 days; the top-up
+    runs on days 4 to 9, so only 6 of them are set against it: 600.00 less
+    6 x 554.91 / 8 = 416.18, 183.82.  Days 10 and 11 keep their indemnity
+    and take nothing from the days before.
+    """
     indemnity, integration = _injured(date(2026, 3, 13), _banded((4, "1"), (10, "0")))
 
-    assert (indemnity, integration) == (Decimal("554.91"), Decimal("45.09"))
+    assert (indemnity, integration) == (Decimal("554.91"), Decimal("183.82"))
+
+
+def test_the_days_before_the_first_band_still_count() -> None:
+    """A day before the first band is not a day the top-up has ended."""
+    rules = _banded((10, "1"), (20, "0"))
+
+    assert tops_up(rules, date(2026, 3, 2), date(2026, 3, 8)) is True
+    assert tops_up(rules, date(2026, 3, 2), date(2026, 3, 12)) is True
+    assert tops_up(rules, date(2026, 3, 2), date(2026, 3, 22)) is False
 
 
 def test_a_rate_and_bands_are_rejected_together() -> None:
