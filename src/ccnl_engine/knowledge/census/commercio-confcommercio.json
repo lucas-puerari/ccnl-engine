@@ -1303,9 +1303,13 @@
       "discriminant": "the agenti immobiliari clauses of the text",
       "rule": "ccnl/commercio-confcommercio:sunday_holiday",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Protocollo aggiuntivo 4 – Agenti immobiliari FIMAA – Art. 3 for agenti immobiliari and add its scenario"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_fimaa_sunday_text.py::test_the_sunday_of_an_estate_agent[tourist-locality]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_fimaa_sunday_text.py::test_the_sunday_of_an_estate_agent[elsewhere]",
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_fimaa_sunday_text.py::test_another_employer_keeps_the_thirty_percent"
+      ],
+      "remediation": "Recheck the linked tests against protocol 4 art. 3 when the text changes"
     },
     {
       "id": "sunday_holiday_agenzie_scommesse",
