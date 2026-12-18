@@ -3341,7 +3341,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "60e68c2bfdeec25d8cf4eaefc525101a747caff6470b85d921fc983189106751",
+      "source_hash": "5556398fe46cd3ee40a7b504db4da69652e5f1081f42a33a9db338724d9eca0d",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/edilizia-cooperative-ancpl.json.gz",
