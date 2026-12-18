@@ -4041,7 +4041,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "89f685d0ca0e5e2492d36202e4b517fd55553687c0af37a31df820b905a9a354",
+      "source_hash": "ac4dc834ed7d803d9bf7be6903f4e6f2dc50393c7c0c3b38d905f0cc19e9f9b5",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/logistica-trasporto-confetra.json.gz",
