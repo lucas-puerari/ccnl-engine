@@ -274,9 +274,12 @@
       "discriminant": "monthly_composition (contract worker facts)",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements.hourly_base_method",
       "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements.hourly_base_method but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_travelling_hourly_base_text.py::test_the_quota_counts_the_listed_elements[hired-2026]",
+        "tests/knowledge/ccnl_engine/working_time/test_logistica_travelling_hourly_base_text.py::test_the_quota_counts_the_listed_elements[in-service-before-2011]"
+      ],
+      "remediation": "Recheck the list of art. 61 c. 1 and the EDR clauses (pp. 83, 85) at the next renewal."
     },
     {
       "id": "base_salary_new_licensed_driver",
