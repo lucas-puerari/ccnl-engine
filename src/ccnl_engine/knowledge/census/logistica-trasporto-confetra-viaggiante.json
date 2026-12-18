@@ -1244,9 +1244,12 @@
       "discriminant": "drivers (contract worker facts)",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.seniority_increments",
       "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.seniority_increments but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_logistica_seniority_text.py::test_five_biennial_scatti[logistica-trasporto-confetra-viaggiante]",
+        "tests/knowledge/ccnl_engine/seniority/test_logistica_seniority_text.py::test_the_amount_of_each_level[logistica-trasporto-confetra-viaggiante-C3]"
+      ],
+      "remediation": "Recheck the art. 17 table at the next renewal"
     },
     {
       "id": "seniority_fixed_term_conversion",
