@@ -40,6 +40,7 @@ from ccnl_engine.event.facade import (
 from ccnl_engine.event.types import WORK_EVENT_TYPES
 from ccnl_engine.events import (
     BoardLodgingEvent,
+    BoardTakenEvent,
     DisabilityPermitEvent,
     ExtraordinaryLeaveEvent,
     FlexibilityWeekEvent,
@@ -362,3 +363,17 @@ def test_every_public_event_is_classified() -> None:
     """
     assert set(_RULES).isdisjoint(_FACTS_ONLY)
     assert set(WORK_EVENT_TYPES) == set(_RULES) | _FACTS_ONLY
+
+
+def test_a_local_board_price_is_a_caller_value() -> None:
+    """The stated meal price stands for the CCNL one; the CCNL price does not."""
+    decisions = caller_supplied_decisions(
+        (
+            BoardTakenEvent(_DAY, meals=2, breakfasts=3, meal_price=Decimal(2)),
+            BoardTakenEvent(_DAY, meals=5),
+        ),
+        _CCNL,
+    )
+
+    assert caller_supplied_fields(decisions) == {"board_price": ("meal_price",)}
+    assert decisions[0].amount == Decimal("4.00")

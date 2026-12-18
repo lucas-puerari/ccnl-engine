@@ -22,6 +22,7 @@ from functools import cache
 from typing import TYPE_CHECKING
 
 from ccnl_engine.assurance.policies import EngineMode
+from ccnl_engine.compensation.board.price.services import board_due
 from ccnl_engine.pay_item.loaders import load_policy_resolver
 from ccnl_engine.period.context.request.services import build_context
 from ccnl_engine.period.posting.services import post_run, run_credits
@@ -98,6 +99,7 @@ def calculate_period(
         amounts.amounts,
         events.entries + recoveries.somma.entries + recoveries.carried.entries,
         owed_by_worker(events.totals.decisions),
+        board_due(events.totals.decisions),
     )
     result = assemble_result(
         ctx, events, amounts, recoveries, posted, decisions, bundle_version

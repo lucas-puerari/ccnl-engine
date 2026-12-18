@@ -17,6 +17,7 @@ from ccnl_engine.absence.insured.parental.hourly.models import ParentalHourlyCla
 from ccnl_engine.absence.models import AbsenceRules
 from ccnl_engine.agreement.coverage.basis import CapabilityBasis
 from ccnl_engine.agreement.types import NoteKind
+from ccnl_engine.compensation.board.price.models import BoardPrices
 from ccnl_engine.compensation.legacy_holiday.models import LegacyHolidayPayment
 from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
 from ccnl_engine.employment.category.models import WorkerCategory
@@ -137,7 +138,8 @@ class CCNLWorkRules(BaseModel):
     extra months hold the commission average), ``commission_guarantee`` their
     monthly minimum (Commercio art. 217); ``intermittent_availability`` the
     lavoro intermittente allowance; ``capability_basis`` the capabilities
-    whose amount the CCNL hands to the employer; ``union_dues`` the share of
+    whose amount the CCNL hands to the employer; ``board_prices`` the price
+    of the meals and lodging the worker takes; ``union_dues`` the share of
     the base salary withheld on a signed delegation.
     """
 
@@ -169,6 +171,7 @@ class CCNLWorkRules(BaseModel):
     commission_levels: CommissionLevels | None = None
     commission_guarantee: CommissionGuarantee | None = None
     intermittent_availability: IntermittentAvailability | None = None
+    board_prices: BoardPrices | None = None
     union_dues: UnionDues | None = None
 
 
