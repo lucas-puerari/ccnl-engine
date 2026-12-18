@@ -47,7 +47,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted annual_leave_sickness_interrupt rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 135 comma 14 (\"interrompe il decorso delle ferie.\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.leave_rules.ferie_accrual (art. 135 c.9 records accrual, not interruption); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "annual_leave_twenty_six_days",
@@ -67,7 +67,7 @@
     {
       "id": "base_salary_2018_tranches",
       "institute": "base_salary",
-      "variant": "y2018_tranches",
+      "variant": "historical_2018_tranches",
       "source": {
         "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
         "section": "Articolo 161, tabella gennaio 2018 - dicembre 2021"
@@ -92,7 +92,7 @@
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted base_salary_catering_transfer_guarantee rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 230 (\"pari a quelle già percepite da ogni singolo lavoratore\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary (national salary, not preservation of individual pay on takeover); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "base_salary_collective_catering_2026",
@@ -212,7 +212,7 @@
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted base_salary_qualification_apprentice rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 75 (\"- 1° anno: 50%;\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#apprenticeship (professionalizzante only; art. 75 qualification track is expressly excluded); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "bilateral_funds_employee_employer",
@@ -257,7 +257,7 @@
       "calculation": "board_lodging",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted board_lodging_meal rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 151 (\"provvederanno alla somministrazione di pasti giornalieri ai propri dipendenti,\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters (no meal-in-kind rule); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "board_lodging_meal_price_2026",
@@ -272,7 +272,7 @@
       "calculation": "board_lodging",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted board_lodging_meal_price_2026 rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Allegato C, punti 1-3 (\"è di euro 0,85.\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters (no Allegato C meal deduction); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "bonus_pdr_company",
@@ -287,7 +287,7 @@
       "calculation": "bonus_pdr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted bonus_pdr_company rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 11 (\"Gli importi dei nuovi elementi economici integrativi di cui al presente\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.equalisation_element (2027 fallback only, not a company PDR); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "civic_leave_election",
@@ -302,7 +302,7 @@
       "calculation": "civic_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the civic_leave/election values and conditions to the bundle, implement an engine path and add a contract-specific payroll test."
+      "remediation": "Articolo 140 (\"coloro che adempiono funzioni presso gli uffici elettorali\"): No matching clause value/condition in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json; Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "company_supplement_catering_territorial",
@@ -317,7 +317,7 @@
       "calculation": "company_supplement",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted company_supplement_catering_territorial rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 232 (\"con accordi provinciali/territoriali\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary (national amounts only); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "company_supplement_provincial_third_element",
@@ -332,7 +332,7 @@
       "calculation": "company_supplement",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted company_supplement_provincial_third_element rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 165 (\"l'eventuale terzo elemento provinciale e/o l'eventuale terzo\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary (national amounts only); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "company_supplement_territorial",
@@ -347,7 +347,7 @@
       "calculation": "company_supplement",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted company_supplement_territorial rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 18 (\"Articolo 18- Retribuzione onnicomprensiva\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary (national amounts only); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "damage_recovery_proven_loss",
@@ -362,7 +362,7 @@
       "calculation": "damage_recovery",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted damage_recovery_proven_loss rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 147 (\"Le trattenute saranno effettuate posteriormente all'accertamento del danno.\"): No matching clause value/condition in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json; Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "disciplinary_fine_three_hours",
@@ -377,7 +377,7 @@
       "calculation": "disciplinary_fine",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted disciplinary_fine_three_hours rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 144 (\"multa non superiore all'importo di tre ore di lavoro;\"): No matching clause value/condition in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json; Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "disciplinary_fine_unjustified_absence",
@@ -392,7 +392,7 @@
       "calculation": "disciplinary_fine",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted disciplinary_fine_unjustified_absence rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 145 (\"una multa non eccedente l'importo del cinque per cento della retribuzione non\"): No matching clause value/condition in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json; Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "equalisation_element_company",
@@ -454,7 +454,7 @@
       "calculation": "extra_work",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted extra_work_service rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 164 (\"4 13,80 14,09 14,38 14,59 14,88\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary (ordinary monthly, not extra-service tariff); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "extra_work_service_2026_2027",
@@ -469,7 +469,7 @@
       "calculation": "extra_work",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted extra_work_service_2026_2027 rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 164 (\"4 14,88 € 15,60 € 16,17 € 16,74 € 17,17 € 17,75 €\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary (ordinary monthly, not extra-service tariff); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "family_leave_bereavement",
@@ -484,7 +484,7 @@
       "calculation": "family_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted family_leave_bereavement rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 139 (\"un congedo straordinario retribuito\"): No matching clause value/condition in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json; Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "family_leave_emergencies",
@@ -499,7 +499,7 @@
       "calculation": "family_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the family_leave/emergencies values and conditions to the bundle, implement an engine path and add a contract-specific payroll test."
+      "remediation": "Articolo 139 comma 4 (\"congedi retribuiti deducibili dalle ferie annuali\"): No matching clause value/condition in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json; Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "fixed_allowances_quadri",
@@ -529,7 +529,7 @@
       "calculation": "fixed_term",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted fixed_term_early_closure rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 96 (\"un indennizzo pari alla metà della retribuzione\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.notice (ordinary termination only); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "fixed_term_early_termination",
@@ -544,7 +544,7 @@
       "calculation": "fixed_term",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted fixed_term_early_termination rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 97 (\"il personale avrà diritto ad una indennità pari all’ammontare della retribuzione\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.notice (ordinary termination only); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "fixed_term_proportional_accrual",
@@ -555,11 +555,11 @@
         "section": "Articolo 85 comma 5"
       },
       "discriminant": "proportional_accrual",
-      "rule": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva:fixed_term",
+      "rule": "src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.leave_rules.ferie_accrual; src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.accrual_rule; src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.additional_months; src/ccnl_engine/leave/services.py; src/ccnl_engine/extra_month/services.py",
       "calculation": "fixed_term",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Add the quoted fixed_term_proportional_accrual rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Art. 85 c.5: ferie and both extra months accrue proportionally during fixed-term employment. The bundle contains their entitlements/accrual rules, and the leave/extra-month engines process employment periods; collect a contract-specific test of a short fixed term asserting all three balances/payments (none of the collected tests/integration/ccnl_engine/extra_month/test_fipe_fraction_paths.py nodes tests this CCNL with a fixed term)."
     },
     {
       "id": "fourteenth_month_excludes_seniority",
@@ -679,7 +679,7 @@
       "calculation": "marriage_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted marriage_leave_paid rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 138 (\"retribuito di quindici giorni di calendario per contrarre\"): No matching clause value/condition in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json; Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "maternity_leave_net_topup",
@@ -694,7 +694,7 @@
       "calculation": "maternity_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted maternity_leave_net_topup rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 200, rinnovo 2024 (\"cento per cento della retribuzione giornaliera netta\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.absence_rules (daily divisor only; no maternity integration); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "night_work_night_worker_window",
@@ -709,7 +709,7 @@
       "calculation": "night_work",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted night_work_night_worker_window rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 123 (\"Il periodo notturno comprende l’intervallo tra le ore 23:00 e le ore 6:00\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements.supplement_bands (00:00–06:00 premium; not 23:00–06:00 night-worker classification); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "night_work_ordinary",
@@ -754,7 +754,7 @@
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted overtime_multiperiod_threshold rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 117 comma 8 (\"esso decorre dalla prima ora successiva all'orario definito\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements.overtime_bands (rates, not multiperiod threshold); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "overtime_seasonal_compensatory_rest",
@@ -769,7 +769,7 @@
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted overtime_seasonal_compensatory_rest rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 127 (\"al godimento di riposi compensativi di pari durata\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements.overtime_bands (rates, not compensatory rest); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "paid_leave_accrual_ramp",
@@ -799,7 +799,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted paid_leave_cashout rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 114 comma 12 (\"I permessi non goduti entro settembre dell’anno\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.leave_rules (termination settlement only; no permit_deadline); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "paid_leave_proration",
@@ -846,7 +846,7 @@
       "calculation": "parental_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the parental_leave/income_test values and conditions to the bundle, implement an engine path and add a contract-specific payroll test."
+      "remediation": "Articolo 199, rinnovo 2024 (\"reddito individuale\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.parental_hourly (hourly scaling only); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "parental_leave_maternity_paternity",
@@ -861,7 +861,7 @@
       "calculation": "parental_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the parental_leave/maternity_paternity values and conditions to the bundle, implement an engine path and add a contract-specific payroll test."
+      "remediation": "Articolo 199, rinnovo 2024 (\"astensione obbligatoria dal lavoro della lavoratrice\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.parental_leave_accrual (fourteenth accrual only, not maternity/paternity indemnity); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "parental_leave_nursing_breaks",
@@ -876,7 +876,7 @@
       "calculation": "parental_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted parental_leave_nursing_breaks rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 202 (\"un'indennità pari all'intero ammontare della retribuzione relativa ai riposi medesimi.\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.parental_hourly (parental leave, not paid nursing breaks); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "parental_leave_paternity_compulsory",
@@ -891,7 +891,7 @@
       "calculation": "parental_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the parental_leave/paternity_compulsory values and conditions to the bundle, implement an engine path and add a contract-specific payroll test."
+      "remediation": "Articolo 199, rinnovo 2024 (\"dieci giorni lavorativi\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.parental_leave_accrual (extra-month accrual only, not the ten-day paternity entitlement); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "part_time_elastic_annual_allowance",
@@ -906,7 +906,7 @@
       "calculation": "part_time",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted part_time_elastic_annual_allowance rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 83 comma 2 (\"un’indennità annuale in ogni caso pari ad almeno 120 euro\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary (no elastic allowance); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "part_time_elastic_increase",
@@ -921,7 +921,7 @@
       "calculation": "part_time",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted part_time_elastic_increase rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 82 comma 7 (\"maggiorazione del 30% + 1,5% da calcolare sulla quota oraria della\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary (no elastic supplement); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "part_time_elastic_location",
@@ -936,7 +936,7 @@
       "calculation": "part_time",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted part_time_elastic_location rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 82 comma 6 (\"maggiorazione dell’1,5% da calcolare sulla quota oraria della retribuzione.\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary (no elastic location supplement); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "part_time_proportional",
@@ -966,7 +966,7 @@
       "calculation": "part_time",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted part_time_supplemental_accrual rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 79 commi 4-5 (\"applicando al compenso per il lavoro supplementare la maggiorazione percentuale del trenta per cento.\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].base_salary (no 30% supplementary-work accrual); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "part_time_weekend",
@@ -981,7 +981,7 @@
       "calculation": "part_time",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the part_time/weekend values and conditions to the bundle, implement an engine path and add a contract-specific payroll test."
+      "remediation": "Articolo 84 (\"almeno otto ore settimanali\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements (no eight-hour minimum weekend contract); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "pension_fund_fonte",
@@ -1011,7 +1011,7 @@
       "calculation": "protected_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted protected_leave_violence_extra_ninety rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Congedi per le donne vittime di violenza di genere (\"pari al 100% della retribuzione di fatto.\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.absence_rules (daily divisor only, no protected leave); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "safety_leave_representatives",
@@ -1026,7 +1026,7 @@
       "calculation": "safety_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted safety_leave_representatives rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Allegato N punto 4 bis (\"- 30 ore annue nelle aziende o unità produttive da 16 a 30 dipendenti;\"): No matching clause value/condition in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json; Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "safety_leave_small_employer",
@@ -1041,7 +1041,7 @@
       "calculation": "safety_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted safety_leave_small_employer rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Allegato N punto 6 bis (\"- 12 ore annue in aziende fino a 5 dipendenti;\"): No matching clause value/condition in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json; Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "safety_leave_training_additional",
@@ -1056,7 +1056,7 @@
       "calculation": "safety_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted safety_leave_training_additional rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Allegato N punto 10 (\"permessi retribuiti aggiuntivi rispetto a quelli già previsti\"): No matching clause value/condition in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json; Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "seniority_catering_transfer",
@@ -1071,7 +1071,7 @@
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted seniority_catering_transfer rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 230 comma 2 (\"l'intero periodo di servizio prestato senza interruzione presso la gestione\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.seniority_increments (seniority-based raises, not preserved service at takeover); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "seniority_level_amount",
@@ -1146,7 +1146,7 @@
       "calculation": "study_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the study_leave/company_over_fifty values and conditions to the bundle, implement an engine path and add a contract-specific payroll test."
+      "remediation": "Articolo 142 comma 9 (\"cinquanta dipendenti\"): No matching clause value/condition in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json; Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "study_leave_paid",
@@ -1161,7 +1161,7 @@
       "calculation": "study_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted study_leave_paid rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 142 (\"centocinquanta ore pro capite in un triennio\"): No matching clause value/condition in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json; Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "sunday_holiday_holiday_not_worked",
@@ -1238,7 +1238,7 @@
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted termination_notice_apprentice_end rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 60 comma 4 (\"con-un-preavviso-di-\"): No matching clause value/condition in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json; Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "termination_notice_parental_resignation",
@@ -1253,7 +1253,7 @@
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted termination_notice_parental_resignation rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 199 comma 5, rinnovo 2024 (\"una indennità pari a quella spettante in caso di preavviso\"): No matching clause value/condition in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json; Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "termination_notice_resignation_early_release",
@@ -1268,7 +1268,7 @@
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the termination_notice/resignation_early_release values and conditions to the bundle, implement an engine path and add a contract-specific payroll test."
+      "remediation": "Articolo 210 comma 3 (\"indennità relativa al periodo di anticipata risoluzione\"): No matching clause value/condition in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json; Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "termination_notice_service_bands",
@@ -1373,7 +1373,7 @@
       "calculation": "training_fund",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted training_fund_quadrifor rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 155 (\"euro 50,00 a carico dell’azienda ed euro 25,00 a carico del Quadro.\"): No matching clause value/condition in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json; Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "training_pay_apprentice_outside_shift",
@@ -1388,7 +1388,7 @@
       "calculation": "training_pay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted training_pay_apprentice_outside_shift rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 65 comma 3 (\"le ore di formazione saranno retribuite, fermo restando che le stesse\"): No matching clause value/condition in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json; Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "union_deductions_covelco_employee",
@@ -1418,7 +1418,7 @@
       "calculation": "union_deductions",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted union_deductions_membership rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 53 (\"L'Azienda provvederà alla trattenuta del contributo associativo sindacale.\"): No matching clause value/condition in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json; Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "union_leave_assembly",
@@ -1433,7 +1433,7 @@
       "calculation": "union_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted union_leave_assembly rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 49 (\"I lavoratori hanno anche diritto a partecipare alle assemblee durante\"): No matching clause value/condition in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json; Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "union_leave_representatives",
@@ -1448,7 +1448,7 @@
       "calculation": "union_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted union_leave_representatives rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 45 (\"Articolo 45— Permessi sindacali retribuiti\"): No matching clause value/condition in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json; Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "union_leave_rsa",
@@ -1463,7 +1463,7 @@
       "calculation": "union_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add an unpaid union-leave deduction/absence rule for the collective catering CCNL and test it; representative paid leave (art. 45) is not this clause."
+      "remediation": "Articolo 47 (\"permessi non retribuiti\"): No matching clause value/condition in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json; Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "union_leave_violence_assembly",
@@ -1478,7 +1478,7 @@
       "calculation": "union_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted union_leave_violence_assembly rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 8 (\"Si prevede un'ora di assemblea retribuita\"): No matching clause value/condition in src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json; Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "work_schedule_forty_hours",
@@ -1508,7 +1508,7 @@
       "calculation": "work_schedule",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the work_schedule/multiperiod values and conditions to the bundle, implement an engine path and add a contract-specific payroll test."
+      "remediation": "Articolo 117 (\"48 ore settimanali\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.time_supplements.hourly_divisor_weekly_hours (standard week only); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "worker_category_catering_level_six_cohort",
@@ -1523,7 +1523,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted worker_category_catering_level_six_cohort rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 54, rinnovo 2024 (\"addetto servizi mensa con meno di 15 mesi di anzianità nel settore;\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].code (6/6s exist, no 15-month cohort transition); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "worker_category_collective_catering_levels",
@@ -1538,7 +1538,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted worker_category_collective_catering_levels rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 54, pp. 58-66 (\"addetto servizi mensa intendendosi per tale il lavoratore con mansioni\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].code (codes only, no catering occupational mapping); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "worker_category_higher_education_apprentice",
@@ -1553,7 +1553,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the higher-education apprentice category/level constraint and pay selection to the CCNL bundle and engine and test this contract."
+      "remediation": "Articolo 76 comma 4 (\"apprendistato di alta formazione\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#apprenticeship (professionalizzante tracks only); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "worker_category_levels_updated",
@@ -1568,7 +1568,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted worker_category_levels_updated rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 54, rinnovo 2024 (\"- Direttore servizio mensa o capo impianto mensa;\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].code (pay codes only, no job/profile classification); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "worker_category_quadri",
@@ -1613,7 +1613,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted worker_category_superior_duties rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 58 (\"Nel caso di assegnazione a mansioni superiori il prestatore ha diritto al trattamento\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#levels[].code (no superior-duties reassignment rule); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "workplace_injury_full_topup",
@@ -1628,7 +1628,7 @@
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted workplace_injury_full_topup rule and values to this CCNL bundle, wire the corresponding engine calculation and add a contract-specific test; no matching bundle value and engine path were found."
+      "remediation": "Articolo 191 comma 4 (\"fino a raggiungere il cento per cento della retribuzione\"): Closest bundle field src/ccnl_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#work_rules.sickness_rules.full_pay_integration_rate (sickness at 0.8, not injury top-up to 1.0); it does not encode this variant. Add the clause-specific condition and amount/duration to this CCNL bundle, connect it to the relevant engine calculation, and collect a test for this exact CCNL and variant. Generic pay/absence paths do not establish this clause."
     },
     {
       "id": "workplace_injury_waiting_period",
