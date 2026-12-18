@@ -1668,6 +1668,36 @@
           "review_id": "2026-12-07-ai-turismo-federalberghi-parental-fourteenth"
         }
       }
+    },
+    "fourteenth_payment_day": {
+      "month": 7,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-turismo-2024-07-05",
+            "title": "Ipotesi di accordo 5 luglio 2024 per il rinnovo del CCNL Turismo (Federalberghi, Faita, Confcommercio, Filcams, Fisascat, UILTuCS), scansione firmata, copia Federalberghi",
+            "kind": "associazione",
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "published_on": "2024-07-05",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          },
+          "page": "46",
+          "section": "Art. 161 cc. 1-2 - Quattordicesima mensilità (testo sostituito dall'accordo 5 luglio 2024)",
+          "quote": "A tutto il personale sarà corrisposta una mensilità della retribuzione in atto al 30 giugno di ciascun anno [...] (2) La quattordicesima mensilità dovrà essere corrisposta con la retribuzione del mese di luglio."
+        },
+        "transformation": "Paid with the ordinary pay of July, on the day of that payslip (day null); the extra month keeps June as its competence and the pay in force on 30 June as its base (c. 1).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-18T12:00:00Z",
+          "effective_from": "2024-07-01",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-18T12:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-18-ai-turismo-federalberghi-fourteenth-july"
+        }
+      }
     }
   },
   "levels": [
@@ -4818,7 +4848,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "3c579715e7fd9b3c26e8818a1b3091c57febf44a6ec304f4dc6b34e8090eb077",
+    "source_hash": "f4fa65ef4379c0a9d30ed5caa97021bf810c522504b968134175ba2527766cf5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -2210,7 +2210,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/turismo-federalberghi",
       "ruleset_version": "2026.2",
-      "source_hash": "3c579715e7fd9b3c26e8818a1b3091c57febf44a6ec304f4dc6b34e8090eb077",
+      "source_hash": "f4fa65ef4379c0a9d30ed5caa97021bf810c522504b968134175ba2527766cf5",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/turismo-federalberghi.json.gz"
@@ -4981,7 +4981,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "fee9238ab41743da385e0632031069f7a610e43bbba1237de085a66354631dfa",
+      "source_hash": "8fd994fc95e3cae8eec897282df0e2b5f02622653e4a6ea355ac3dc05f753bbf",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/turismo-federalberghi.json.gz",
