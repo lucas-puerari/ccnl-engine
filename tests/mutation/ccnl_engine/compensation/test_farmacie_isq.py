@@ -28,6 +28,8 @@ from ccnl_engine.inputs import (
     SenioritySource,
 )
 
+pytestmark = pytest.mark.census("farmacie-private-h121")
+
 
 def _isq(hired: date, seniority: SeniorityFact | None = None) -> dict[str, Decimal]:
     result = PayrollEngine.bundled().calculate_period(

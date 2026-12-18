@@ -34,6 +34,9 @@ from ccnl_engine.inputs import (
 from ccnl_engine.period.facts.inputs import PeriodFacts
 from ccnl_engine.working_time.inputs import NightShiftEvent
 
+pytestmark = pytest.mark.census("farmacie-private-h121")
+
+
 _HIRED = date(2024, 1, 1)
 
 
