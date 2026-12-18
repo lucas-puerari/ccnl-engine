@@ -154,6 +154,9 @@ class Employment:
             gives a run on a public-administration CCNL a ``missing_fact`` blocker.
         individual_elements: Pay above the CCNL minimum, each with its code.
         personal_withholdings: Garnishments and salary assignments notified.
+        union_dues_from: First month of the union delegation the worker signed:
+            the runs from it withhold the union dues of the CCNL.  ``None``: no
+            delegation.
         fund_opt_ins: Funds whose optional worker share the worker pays (FASA,
             FIA unless waived in writing); empty for none, ``None`` unknown.
         tax_returns: The 730-4 statements the payslips settle.
@@ -203,6 +206,7 @@ class Employment:
     public_end_of_service: PublicEndOfService | None = None
     individual_elements: tuple[IndividualElement, ...] = ()
     personal_withholdings: tuple[PersonalWithholding, ...] = ()
+    union_dues_from: date | None = None
     tax_returns: tuple[Form730Settlement, ...] = ()
     contribution_exemption: ContributionExemption | None = None
     mothers_exemption: MothersExemption | None = None
@@ -232,19 +236,13 @@ class Employment:
                 codes = frozenset_of(codes, path, _role, feature=FEATURE)
                 object.__setattr__(self, name, codes)
         object.__setattr__(self, "category", parse_worker_category(self.category))
-        if self.sector is not None:
-            sector = parse_enum(
-                self.sector, EmploymentSector, "Employment.sector", feature=FEATURE
-            )
-            object.__setattr__(self, "sector", sector)
-        if self.public_end_of_service is not None:
-            regime = parse_enum(
-                self.public_end_of_service,
-                PublicEndOfService,
-                "Employment.public_end_of_service",
-                feature=FEATURE,
-            )
-            object.__setattr__(self, "public_end_of_service", regime)
+        for name, kind in (
+            ("sector", EmploymentSector),
+            ("public_end_of_service", PublicEndOfService),
+        ):
+            if (value := getattr(self, name)) is not None:
+                parsed = parse_enum(value, kind, f"Employment.{name}", feature=FEATURE)
+                object.__setattr__(self, name, parsed)
         hours = check_pattern_hours(self.weekly_hours, self.work_pattern)
         object.__setattr__(self, "weekly_hours", hours)
         check_within_full_time(hours, self.full_time_weekly_hours)

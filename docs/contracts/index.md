@@ -31,7 +31,7 @@ on unverified sources, or be well sourced and not cleared for production.
   verified / derived / assumed / missing.
 - **Readiness:** the review tier of the contract ruleset.
 
-**Core payroll path: computed on every run of every contract** (32):
+**Core payroll path: computed on every run of every contract** (33):
 
 - ✅ `base_salary` (native)
 - ✅ `seniority` (native)
@@ -42,6 +42,7 @@ on unverified sources, or be well sourced and not cleared for production.
 - ✅ `contribution_exemption` (native)
 - ✅ `fiscal_adjustment` (native)
 - ✅ `una_tantum` (native)
+- ✅ `union_dues` (native)
 - ✅ `personal_withholdings` (native)
 - ✅ `additional_irpef_base` (native)
 - ✅ `tfr` (native)

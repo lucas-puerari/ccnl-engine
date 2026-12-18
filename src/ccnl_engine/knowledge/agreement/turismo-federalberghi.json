@@ -4848,7 +4848,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "42a4c67ec7623b02327bfa7ad0fad802da86ad24a8a28cf7fccd831ff394ea4b",
+    "source_hash": "daf1b11c8677b57834fd68a0124b76c8841061a6f9ab75887a4874d673883213",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6290,6 +6290,47 @@
           }
         ]
       }
+    },
+    "union_dues": {
+      "rate": {
+        "periods": [
+          {
+            "valid_from": "2010-02-20",
+            "valid_until": null,
+            "value": "0.01",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-turismo-2010",
+                  "title": "CCNL Turismo 20 febbraio 2010, testo firmato (UILTuCS)",
+                  "kind": "associazione",
+                  "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+                  "published_on": "2010-02-20",
+                  "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+                },
+                "page": "82",
+                "section": "Art. 47 c. 1 (Contributi associativi), parte generale",
+                "quote": "nella misura dell'uno per cento della paga base e contingenza in atto al 1° gennaio di ciascun anno e per quattordici mensilità"
+              },
+              "transformation": "1% of the paga base with the contingenza (the bundle base salary, conglobata since art. 152 of 2024) in force on 1 January, on the 14 payments.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-12-18T14:00:00Z",
+                "effective_from": "2010-02-20",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-18T14:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-18-ai"
+              },
+              "note": "The 2010 text is a scan: the quote is read on the page image. The renewals of 2014 and 2024 do not amend art. 47."
+            }
+          }
+        ]
+      },
+      "reference": "january",
+      "payments": 14
     }
   },
   "verification": {
