@@ -1,5 +1,9 @@
 """The separate tax of the notice indemnity of a run (art. 19 c. 2 TUIR).
 
+The pay left to the term of a fixed-term contract ended early is taxed with
+it, the same way: an indemnity received once on the end of the employment
+(art. 17 c. 1 lett. a TUIR).
+
 The indemnity is taxed apart "per il loro ammontare complessivo, al netto
 dei contributi obbligatori dovuti per legge, con l'aliquota determinata
 agli effetti del comma 1": the rate of the TFR of the same termination.
@@ -36,6 +40,8 @@ if TYPE_CHECKING:
 __all__ = ["RATE_UNKNOWN", "NoticeTax", "notice_tax"]
 
 _KIND = "notice_indemnity_item"
+#: The items taxed apart at the TFR rate: the notice and the fixed-term ones.
+_KINDS = frozenset({_KIND, "fixed_term_indemnity_item"})
 _CAPABILITY = "termination_notice"
 #: Issue of an indemnity the run cannot tax: no TFR rate in the run.
 RATE_UNKNOWN = "notice_indemnity_tax_rate_unknown"
@@ -83,7 +89,7 @@ def notice_tax(
         a nil decision for an employer that is not a withholding agent;
         nothing without indemnity.
     """
-    notices = [i for i in items if i.kind == _KIND]
+    notices = [i for i in items if i.kind in _KINDS]
     gross = sum((i.amount for i in notices), _ZERO)
     if not gross:
         return NoticeTax()
@@ -114,11 +120,12 @@ def notice_tax(
         )
         return NoticeTax(decisions=(decision,), issues=(issue,))
     tax = money(max(taxable, _ZERO) * rate)
-    resolution = _require_resolution(ctx.resolver, _KIND, ctx.policy_context)
+    kind = notices[0].kind
+    resolution = _require_resolution(ctx.resolver, kind, ctx.policy_context)
     entry = _make_entry(
         f"notice_tax_{ctx.run_id}",
         notices[0].item_id,
-        _KIND,
+        kind,
         ctx.cp,
         ctx.contract.tctx.payment,
         AccountKind.SEPARATE_TAX,

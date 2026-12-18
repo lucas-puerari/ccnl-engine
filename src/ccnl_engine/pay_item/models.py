@@ -21,6 +21,7 @@ __all__ = [
     "EmployerContributionItem",
     "ExtraMonthEarning",
     "FixedAllowanceEarning",
+    "FixedTermIndemnityItem",
     "FringeBenefitItem",
     "HourlyPercentageEarning",
     "LeaveSettlementItem",
@@ -263,6 +264,12 @@ class NoticeIndemnityItem(_PayItemBase):
     kind: Literal["notice_indemnity_item"] = "notice_indemnity_item"
 
 
+class FixedTermIndemnityItem(_PayItemBase):
+    """Pay left to the term of a fixed-term contract ended before it."""
+
+    kind: Literal["fixed_term_indemnity_item"] = "fixed_term_indemnity_item"
+
+
 class TfrAccrualItem(_PayItemBase):
     """TFR accrual for the period (quota TFR maturata)."""
 
@@ -316,6 +323,7 @@ PayItem = Annotated[
     | EmployeeWithholdingItem
     | EmployerContributionItem
     | NoticeIndemnityItem
+    | FixedTermIndemnityItem
     | TfrAccrualItem
     | TfrSettlementItem
     | TaxCreditItem

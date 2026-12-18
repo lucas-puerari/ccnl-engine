@@ -1,0 +1,90 @@
+"""The share of the pay left to the term a fixed-term contract ended early owes.
+
+Turismo art. 211 c. 1 and Pubblici esercizi art. 97 c. 1 owe the whole pay
+from the day after the last day of the employment to the agreed term on a
+dismissal without just cause: the dismissal of a fixed-term contract before
+its term needs a just cause (art. 2119 c.c.), so any other is unjustified.
+Pubblici esercizi art. 96 c. 1 owes half of it when the employer of a
+seasonal business closes early or reduces the staff for just cause; the
+other dismissals for just cause (the worker's fault) and every other end
+owe nothing.
+
+The pay left is the months and days from the day after the end to the term,
+a day a thirtieth of a month, as the indemnity of a notice not given counts
+a band of months and days (:func:`~ccnl_engine.termination.notice.workdays.
+band_months`).  Art. 96 reads "la metà della retribuzione che essi avrebbero
+dovuto percepire per effetto del contratto a termine": the pay the closure
+takes away, the one left to the term, as art. 97 counts it.  Half of the
+pay of the whole contract would pay more for a closure for just cause on
+the last week than art. 97 pays for an unjustified one.
+"""
+
+from __future__ import annotations
+
+from datetime import timedelta
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+from ccnl_engine.employment.period.causes import DismissalGround, TerminationCause
+from ccnl_engine.termination.notice.rules import add_months
+
+if TYPE_CHECKING:
+    from datetime import date
+
+    from ccnl_engine.termination.notice.fixed_term.models import FixedTermEnd
+
+__all__ = ["CLOSURE_GROUNDS", "months_left", "owed_share"]
+
+_DAY = timedelta(days=1)
+_MONTH_DAYS = Decimal(30)
+_WHOLE = Decimal(1)
+#: The grounds of a dismissal for just cause that art. 96 pays half for: the
+#: early closure of the business and the reduction of its staff.
+CLOSURE_GROUNDS = frozenset({DismissalGround.CLOSURE, DismissalGround.JUSTIFIED_REASON})
+
+
+def months_left(ended_on: date, term_ends_on: date) -> Decimal:
+    """Return the monthly pays from the day after ``ended_on`` to the term.
+
+    Returns:
+        The whole calendar months from the day after ``ended_on`` that end
+        by ``term_ends_on``, and the days left after them, a day a thirtieth;
+        zero when the employment ends on or after the term.
+    """
+    first = ended_on + _DAY
+    if first > term_ends_on:
+        return Decimal(0)
+    months = 0
+    while add_months(first, months + 1) - _DAY <= term_ends_on:
+        months += 1
+    days = (term_ends_on - add_months(first, months)).days + 1
+    return Decimal(months) + Decimal(days) / _MONTH_DAYS
+
+
+def owed_share(
+    rule: FixedTermEnd,
+    cause: TerminationCause,
+    just_cause: bool | None,
+    ground: DismissalGround | None,
+    *,
+    seasonal_business: bool,
+) -> Decimal | None:
+    """Return the share of the pay left the end of the contract owes.
+
+    Returns:
+        The whole pay on a dismissal without just cause; the closure share
+        of ``rule`` on a dismissal for just cause on a closure ground by a
+        seasonal business; ``None`` when nothing is owed.
+    """
+    if cause is not TerminationCause.DISMISSAL:
+        return None
+    if just_cause is False:
+        return _WHOLE
+    if (
+        rule.closure_share is not None
+        and just_cause
+        and seasonal_business
+        and ground in CLOSURE_GROUNDS
+    ):
+        return rule.closure_share
+    return None

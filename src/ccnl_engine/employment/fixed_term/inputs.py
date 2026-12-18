@@ -11,10 +11,11 @@ are facts of the contract the caller states.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from datetime import date
 from enum import StrEnum
 from typing import Literal
 
-from ccnl_engine.validators import parse_enum, require_bool, require_int
+from ccnl_engine.validators import parse_enum, require_bool, require_date, require_int
 
 __all__ = ["FixedTerm", "NaspiExclusion"]
 
@@ -99,10 +100,16 @@ class FixedTerm:
             short contract by it (Chimica art. 40 B-C: up to 9 months, 1,
             2 and 3 years).  ``None`` means not known: a sickness episode
             such a CCNL scales raises ``MissingRequiredFactError``.
+        term_ends_on: Last day of the term agreed in the contract ("termine
+            del periodo di ingaggio"), for a CCNL that pays the remaining
+            pay of a contract ended before it (Turismo art. 211, Pubblici
+            esercizi arts. 96-97).  ``None`` means not known: the run of
+            such an end has a ``missing_fact`` blocker.
 
     Raises:
         InvalidInputError: When ``renewals`` or ``qualifying_years`` is not
             a non-negative int, ``planned_months`` not a positive int,
+            ``term_ends_on`` not a date,
             ``naspi_exclusion`` names no exclusion or ``peak_period`` is not
             a bool.
     """
@@ -112,6 +119,7 @@ class FixedTerm:
     qualifying_years: int | None = None
     peak_period: bool | None = None
     planned_months: int | None = None
+    term_ends_on: date | None = None
     type: Literal["fixed_term"] = field(default="fixed_term", init=False)
 
     def __post_init__(self) -> None:  # noqa: D105
@@ -128,6 +136,12 @@ class FixedTerm:
             "FixedTerm.planned_months",
             feature="sickness",
             minimum=1,
+            optional=True,
+        )
+        require_date(
+            self.term_ends_on,
+            "FixedTerm.term_ends_on",
+            feature="termination_notice",
             optional=True,
         )
         if self.naspi_exclusion is not None:

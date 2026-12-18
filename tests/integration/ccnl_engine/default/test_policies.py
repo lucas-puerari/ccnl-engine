@@ -199,6 +199,12 @@ _NOT_EXERCISED: dict[str, str] = {
         "MissingRequiredFactError without it: no result to compare; "
         "tests/mutation/ccnl_engine/sickness/test_chimica_fixed_term.py shows it"
     ),
+    "FixedTerm.term_ends_on": (
+        "read only on the early end of a fixed-term contract of a CCNL that "
+        "pays the pay left to the term, which no registry pair reaches; "
+        "tests/knowledge/ccnl_engine/termination/test_fixed_term_end_text.py "
+        "shows its missing_fact issue"
+    ),
     "FixedTerm.qualifying_years": (
         "an OTD run from 2027 raises MissingRequiredFactError without it: no "
         "result to compare; "

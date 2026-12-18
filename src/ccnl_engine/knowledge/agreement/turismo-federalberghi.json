@@ -4882,7 +4882,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "6718409dbaae7e4d646c23a3ae637ba413c7865888df11afc348e4348e06b497",
+    "source_hash": "511b7aba6c7f1ae9c5c5f89b4f18b5b186747e925be679325f98d4234a77558b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5983,6 +5983,34 @@
         }
       ],
       "apprentice_end_days": 30,
+      "fixed_term_end": {
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-turismo-2010",
+              "title": "CCNL Turismo 20 febbraio 2010, testo firmato (UILTuCS)",
+              "kind": "associazione",
+              "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+              "published_on": "2010-02-20",
+              "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+            },
+            "page": "180, 199",
+            "section": "Art. 211 c. 1 (aziende alberghiere) and art. 262 c. 1 (complessi turistico-ricettivi dell'aria aperta) - Indennizzi",
+            "quote": "(1) Nel contratto a tempo determinato o di stagione, ove il dipendente venga licenziato senza giustificato motivo o per effetto di chiusura dell'azienda per colpa e fatto dell'imprenditore, durante il periodo di stagione, avrà diritto ad un indennizzo pari all'ammontare della retribuzione che gli sarebbe spettata dal giorno del licenziamento al termine del periodo di ingaggio, meno le somme già percepite."
+          },
+          "transformation": "A fixed-term contract (seasonal or not: 'a tempo determinato o di stagione') ended by a dismissal without just cause before its term (FixedTerm.term_ends_on) pays the pay left from the day after the last day to the term: the monthly pay of the notice indemnity with the rateo of the extra months, times the months and days left, a day a thirtieth. The pay of the days worked is already paid, so 'meno le somme già percepite' takes nothing more off. A closure by the employer's fault is a dismissal without just cause. A closure for just cause (force majeure, art. 213) is left to the local organisations and owes nothing here (no closure_share). C. 2 (the worker who leaves owes the employer the same) is not modelled.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T10:00:00Z",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T10:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-turismo-federalberghi-fixed-term-end"
+          }
+        }
+      },
       "provenance": {
         "status": "verified",
         "location": {
@@ -7020,6 +7048,27 @@
         ],
         "findings": [
           "Accordo apprendistato 2012 art. 1 c. 4 (p. 2) sets 30 days of notice from the end of the training for the party that withdraws."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-turismo-federalberghi-fixed-term-end",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The pay left to the term of a fixed-term contract ended early, arts. 211 and 262",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice.fixed_term_end"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          }
+        ],
+        "findings": [
+          "Art. 211 c. 1 (p. 180, aziende alberghiere) and art. 262 c. 1 (p. 199, complessi all'aria aperta), read on the page text, owe a fixed-term worker dismissed without just cause, or by a closure by the employer's fault, the pay from the dismissal to the end of the engagement, less the sums already received; nothing for a closure for just cause (art. 213 leaves force majeure to the local organisations)."
         ]
       }
     ],

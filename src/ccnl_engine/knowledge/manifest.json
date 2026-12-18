@@ -1785,7 +1785,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pubblici-esercizi-fipe-angem",
       "ruleset_version": "2026.2",
-      "source_hash": "8a03c751a5febca23686a7282278000648f6bed51e93fbe5b7262f90761a3692",
+      "source_hash": "68be12a3b539abe79a4a09b0acb2ebb311e4ae10e16eb1ce7234cd12d00b71be",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/pubblici-esercizi-fipe-angem.json.gz"
@@ -2210,7 +2210,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/turismo-federalberghi",
       "ruleset_version": "2026.2",
-      "source_hash": "6718409dbaae7e4d646c23a3ae637ba413c7865888df11afc348e4348e06b497",
+      "source_hash": "511b7aba6c7f1ae9c5c5f89b4f18b5b186747e925be679325f98d4234a77558b",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/turismo-federalberghi.json.gz"
@@ -5613,7 +5613,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "8ab054c9a4a1418a4b39e27a04d271c0776cc202c3f275e989c0ee5835911ce6",
+      "source_hash": "29e28cc3d144e2a821599b3a9126857befe29f528df5f77ff1f721487538da82",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "pay_item/italy.json.gz",

@@ -411,6 +411,20 @@
     "legal_basis": "Art. 2118 c. 2 and 2121 c.c.; art. 17 c. 1 lett. a) TUIR ('comprese l'indennità di preavviso') and art. 19 c. 2 TUIR (net of the compulsory contributions, at the TFR rate); art. 12 c. 4 lett. b) L. 153/1969 as replaced by art. 6 D.Lgs. 314/1997 ('fatta salva l'imponibilità dell'indennità sostitutiva del preavviso'); TFR base under the open limitation notice_indemnity_tfr"
   },
   {
+    "policy_id": "it/earning/fixed_term_indemnity",
+    "policy_version": "2026.1",
+    "kinds": [
+      "fixed_term_indemnity_item"
+    ],
+    "effective_from": "2000-01-01",
+    "effective_until": null,
+    "tax": "separate",
+    "contribution": "included",
+    "tfr": "excluded",
+    "cost": "employee_cash",
+    "legal_basis": "CCNL Turismo 2010 art. 211 c. 1 and CCNL Pubblici esercizi 2018 arts. 96-97 c. 1 (the pay left to the term of a fixed-term contract ended early); art. 17 c. 1 lett. a) TUIR ('altre indennità e somme percepite una volta tanto in dipendenza della cessazione dei predetti rapporti') and art. 19 c. 2 TUIR (net of the compulsory contributions, at the TFR rate); art. 12 L. 153/1969 as replaced by art. 6 D.Lgs. 314/1997 (a sum received in relation to the employment, not among the exclusions of c. 4); out of the TFR base, pay for work not done (Cass. 19 January 2023 n. 1581 on the notice indemnity)"
+  },
+  {
     "policy_id": "it/leave/settlement",
     "policy_version": "2026.1",
     "kinds": [

@@ -866,6 +866,39 @@
           },
           "transformation": "Cash by default (c. 10), maintainer decision of 2026-12-07 (pay by default with a non-blocking notice): the presentation of a platform and the absence of an agreement by 31 October 2026 are facts of the firm; welfare (c. 11) after a company or territorial agreement; not_due without a platform."
         }
+      },
+      "seasonal_business": {
+        "choices": [
+          "ordinary",
+          "seasonal"
+        ],
+        "default": "ordinary",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fipe-ccnl-2018-02-08",
+              "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+              "published_on": "2018-02-08",
+              "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+            },
+            "page": "85",
+            "section": "Titolo IV, Capo IV, Art. 89 c. 1 - Stagionalità",
+            "quote": "(1) Si considerano aziende di stagione quelle che osservano, nel corso dell'anno, uno o più periodi di chiusura al pubblico, nel rispetto delle vigenti disposizioni in materia."
+          },
+          "transformation": "A business with one or more periods of closing to the public in the year is a seasonal business ('seasonal'): the half pay left of art. 96 c. 1 is owed only by it. The ordinary business is the default; the notice of art. 208 has no seasonal schedule, so the option changes nothing else.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T10:00:00Z",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T10:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-seasonal-business"
+          }
+        }
       }
     }
   },
@@ -4492,7 +4525,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "8a03c751a5febca23686a7282278000648f6bed51e93fbe5b7262f90761a3692",
+    "source_hash": "68be12a3b539abe79a4a09b0acb2ebb311e4ae10e16eb1ce7234cd12d00b71be",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5506,6 +5539,35 @@
         }
       ],
       "apprentice_end_days": 30,
+      "fixed_term_end": {
+        "closure_share": "0.5",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fipe-ccnl-2018-02-08",
+              "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+              "published_on": "2018-02-08",
+              "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+            },
+            "page": "87-88",
+            "section": "Titolo IV, Capo IV, Art. 96 c. 1 - Cessazione anticipata dell'attività nelle aziende di stagione; Art. 97 c. 1 - Risoluzione anticipata del contratto a termine in aziende di stagione",
+            "quote": "Articolo 96 (1) Qualora il datore di lavoro, per giusta causa, sia costretto a chiudere anticipatamente l'esercizio o a ridurre il personale, competerà ai dipendenti un indennizzo pari alla metà della retribuzione che essi avrebbero dovuto percepire per effetto del contratto a termine, a meno che non provveda ad altra analoga occupazione per uguale durata e medesima retribuzione. [...] Articolo 97 (1) Nel caso di ingiustificata risoluzione anticipata del contratto a termine, il personale avrà diritto ad una indennità pari all'ammontare della retribuzione che avrebbe percepito dalla data di risoluzione fino al termine stabilito, a meno che il datore di lavoro non provveda ad altra analoga occupazione per uguale e medesima retribuzione."
+          },
+          "transformation": "Art. 97 c. 1: a fixed-term contract ended by a dismissal without just cause before its term (FixedTerm.term_ends_on) pays the pay left from the day after the last day to the term: the monthly pay of the notice indemnity with the rateo of the extra months, times the months and days left, a day a thirtieth; read for every fixed-term contract (worker-favourable: the civil law owes the same damages). Art. 96 c. 1: a seasonal business (option seasonal_business 'seasonal', art. 89 c. 1) that closes early or reduces the staff for just cause (a dismissal with just cause on the ground closure or justified_reason) pays half of the same pay left (closure_share 0.5): the pay 'che essi avrebbero dovuto percepire per effetto del contratto a termine' is the pay the closure takes away, as art. 97 counts it; half of the pay of the whole contract would pay a closure for just cause in the last week more than art. 97 pays an unjustified one. Another like occupation for the same time and pay owes nothing: the employer states no event. Art. 96 c. 2 (epidemics, left to the unions) is not modelled.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-19T10:00:00Z",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-19T10:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-fixed-term-end"
+          }
+        }
+      },
       "provenance": {
         "status": "verified",
         "location": {
@@ -6651,6 +6713,48 @@
         ],
         "findings": [
           "Art. 60 c. 4 (PDF p. 70) sets 30 days of notice from the end of the apprenticeship for either party; the clause is the 2018 text, unchanged by the 2024 renewal."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-fixed-term-end",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The pay left to the term of a fixed-term contract ended early, arts. 96-97",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice.fixed_term_end"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "Art. 96 c. 1 and art. 97 c. 1 (PDF pp. 87-88), read on the page text: the whole pay from the end to the agreed term on an unjustified early end, half of it when a seasonal business closes or reduces the staff for just cause, nothing when the employer gives another like occupation; the 2024 renewal does not replace arts. 95-97."
+        ]
+      },
+      {
+        "id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-seasonal-business",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The seasonal business of art. 89 c. 1",
+        "independence": "same_process",
+        "checked": [
+          "parameters.employer_options.seasonal_business"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "Art. 89 c. 1 (PDF p. 85) defines the aziende di stagione as those with one or more periods of closing to the public in the year."
         ]
       }
     ],
