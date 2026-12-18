@@ -22,6 +22,9 @@ from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
 from ccnl_engine.working_time.travel.quotas import short_mission
 from tests.mutation.ccnl_engine.variable_pay.travel.test_handlers import _run
 
+pytestmark = pytest.mark.census("scuole-private-agidae")
+
+
 _DAY = date(2026, 3, 10)
 _AGIDAE = ("scuole-private-agidae", "L4")
 

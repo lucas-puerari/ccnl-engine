@@ -1,5 +1,1490 @@
 {
   "schema_version": 1,
   "ccnl_id": "scuole-private-agidae",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_fraction_more_than_15",
+      "institute": "annual_leave",
+      "variant": "fraction_more_than_15",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 56.5"
+      },
+      "discriminant": "fraction_more_than_15",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#parameters.accrual_rule",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node proving the quoted provision and check its values against parameters.accrual_rule."
+    },
+    {
+      "id": "annual_leave_rls_course_hours_excess",
+      "institute": "annual_leave",
+      "variant": "rls_course_hours_excess",
+      "source": {
+        "document_id": "agidae-ccnl-2022-02-08",
+        "section": "Allegato 2"
+      },
+      "discriminant": "rls_course_hours_excess",
+      "rule": "ccnl/scuole-private-agidae:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "annual_leave_shared",
+      "institute": "annual_leave",
+      "variant": "shared",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "artt. 56-58"
+      },
+      "discriminant": "shared",
+      "rule": "ccnl/scuole-private-agidae:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add eligibility and amount, then collect an AGIDAE-specific pytest scenario."
+    },
+    {
+      "id": "annual_leave_teacher_extra_twenty_six_days",
+      "institute": "annual_leave",
+      "variant": "teacher_extra_twenty_six_days",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 49.25"
+      },
+      "discriminant": "teacher_extra_twenty_six_days",
+      "rule": "ccnl/scuole-private-agidae:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "annual_leave_thirty_three_days",
+      "institute": "annual_leave",
+      "variant": "thirty_three_days",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 56.1"
+      },
+      "discriminant": "thirty_three_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#work_rules.leave_rules",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node proving the quoted provision and check its values against work_rules.leave_rules."
+    },
+    {
+      "id": "apprenticeship_ata_after_month_12_full",
+      "institute": "apprenticeship",
+      "variant": "ata_after_month_12_full",
+      "source": {
+        "document_id": "agidae-ccnl-2022-02-08",
+        "section": "Allegato 4 §13"
+      },
+      "discriminant": "ata_after_month_12_full",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#apprenticeship[*].periods",
+      "calculation": "apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_agidae_source_gap.py::test_eligible_ata_apprentice_pay[12-1.00-L1-None-tabellare0]"
+      ],
+      "remediation": "Recheck the collected test on renewal."
+    },
+    {
+      "id": "apprenticeship_ata_first_year_90_percent",
+      "institute": "apprenticeship",
+      "variant": "ata_first_year_90_percent",
+      "source": {
+        "document_id": "agidae-ccnl-2022-02-08",
+        "section": "Allegato 4 §13"
+      },
+      "discriminant": "ata_first_year_90_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#apprenticeship[*].periods",
+      "calculation": "apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_agidae_source_gap.py::test_eligible_ata_apprentice_pay[10-0.90-L1-None-tabellare0]"
+      ],
+      "remediation": "Recheck the collected test on renewal."
+    },
+    {
+      "id": "apprenticeship_ata_l1_24_l2_l4_36_months",
+      "institute": "apprenticeship",
+      "variant": "ata_l1_24_l2_l4_36_months",
+      "source": {
+        "document_id": "agidae-ccnl-2022-02-08",
+        "section": "Allegato 4 §8"
+      },
+      "discriminant": "ata_l1_24_l2_l4_36_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#apprenticeship[*].maximum_months",
+      "calculation": "apprenticeship",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node proving the quoted provision and check its values against apprenticeship[*].maximum_months."
+    },
+    {
+      "id": "base_salary_daily_divisor_26",
+      "institute": "base_salary",
+      "variant": "daily_divisor_26",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 38"
+      },
+      "discriminant": "daily_divisor_26",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#work_rules.absence_rules.daily_divisor_method",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node proving the quoted provision and check its values against work_rules.absence_rules.daily_divisor_method."
+    },
+    {
+      "id": "base_salary_hourly_divisors_profiles",
+      "institute": "base_salary",
+      "variant": "hourly_divisors_profiles",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 38"
+      },
+      "discriminant": "hourly_divisors_profiles",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#parameters.hourly_divisor",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Only 164 (38h) is stored: missing profile-specific 160/147/139/134/130/104/95/78 divisors and a profile-aware test."
+    },
+    {
+      "id": "base_salary_legacy_ex_category",
+      "institute": "base_salary",
+      "variant": "legacy_ex_category",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 30"
+      },
+      "discriminant": "legacy_ex_category",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#levels[*].fixed_allowances",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node proving the quoted provision and check its values against levels[*].fixed_allowances."
+    },
+    {
+      "id": "base_salary_legacy_teacher_1981",
+      "institute": "base_salary",
+      "variant": "legacy_teacher_1981",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Norme transitorie"
+      },
+      "discriminant": "legacy_teacher_1981",
+      "rule": "ccnl/scuole-private-agidae:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "base_salary_six_levels_2024_2025",
+      "institute": "base_salary",
+      "variant": "six_levels_2024_2025",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 30"
+      },
+      "discriminant": "six_levels_2024_2025",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node proving the quoted provision and check its values against levels[*].base_salary."
+    },
+    {
+      "id": "base_salary_six_levels_2026_2027",
+      "institute": "base_salary",
+      "variant": "six_levels_2026_2027",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 16; rinnovo economico 2026"
+      },
+      "discriminant": "six_levels_2026_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Obtain signed 19 May 2026 economic renewal and pay tables, compare every 2026–2027 tranche with levels[*].base_salary, and collect tranche-specific pytest nodes."
+    },
+    {
+      "id": "board_lodging_convitto_night_watch_two_hours",
+      "institute": "board_lodging",
+      "variant": "convitto_night_watch_two_hours",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 29.7"
+      },
+      "discriminant": "convitto_night_watch_two_hours",
+      "rule": "ccnl/scuole-private-agidae:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "board_lodging_supervised_meal_free",
+      "institute": "board_lodging",
+      "variant": "supervised_meal_free",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 55"
+      },
+      "discriminant": "supervised_meal_free",
+      "rule": "ccnl/scuole-private-agidae:board_lodging",
+      "calculation": "board_lodging",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "bonus_pap_ata_points_150_180_220",
+      "institute": "bonus_pap",
+      "variant": "ata_points_150_180_220",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 35"
+      },
+      "discriminant": "ata_points_150_180_220",
+      "rule": "ccnl/scuole-private-agidae:bonus_pap",
+      "calculation": "bonus_pap",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "bonus_pap_teacher_points_150_180_220",
+      "institute": "bonus_pap",
+      "variant": "teacher_points_150_180_220",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 35"
+      },
+      "discriminant": "teacher_points_150_180_220",
+      "rule": "ccnl/scuole-private-agidae:bonus_pap",
+      "calculation": "bonus_pap",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "bonus_poc_three_year_100_percent",
+      "institute": "bonus_poc",
+      "variant": "three_year_100_percent",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 35"
+      },
+      "discriminant": "three_year_100_percent",
+      "rule": "ccnl/scuole-private-agidae:bonus_poc",
+      "calculation": "bonus_poc",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "complementary_pension_previfonder_employer_2_percent",
+      "institute": "complementary_pension",
+      "variant": "previfonder_employer_2_percent",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 34 B"
+      },
+      "discriminant": "previfonder_employer_2_percent",
+      "rule": "ccnl/scuole-private-agidae:complementary_pension",
+      "calculation": "complementary_pension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "disciplinary_deduction_fine_up_to_three_hours",
+      "institute": "disciplinary_deduction",
+      "variant": "fine_up_to_three_hours",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 76"
+      },
+      "discriminant": "fine_up_to_three_hours",
+      "rule": "ccnl/scuole-private-agidae:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "disciplinary_deduction_suspension_three_days",
+      "institute": "disciplinary_deduction",
+      "variant": "suspension_three_days",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 76"
+      },
+      "discriminant": "suspension_three_days",
+      "rule": "ccnl/scuole-private-agidae:disciplinary_deduction",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "exam_allowance_lower_secondary_30_daily",
+      "institute": "exam_allowance",
+      "variant": "lower_secondary_30_daily",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 47.1"
+      },
+      "discriminant": "lower_secondary_30_daily",
+      "rule": "ccnl/scuole-private-agidae:exam_allowance",
+      "calculation": "exam_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "extra_hours_substituting",
+      "institute": "extra_hours",
+      "variant": "substituting",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "artt. 46-49"
+      },
+      "discriminant": "substituting",
+      "rule": "ccnl/scuole-private-agidae:extra_hours",
+      "calculation": "extra_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add eligibility and amount, then collect an AGIDAE-specific pytest scenario."
+    },
+    {
+      "id": "extraordinary_leave_no_accrual",
+      "institute": "extraordinary_leave",
+      "variant": "no_accrual",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "artt. 69-70"
+      },
+      "discriminant": "no_accrual",
+      "rule": "ccnl/scuole-private-agidae:extraordinary_leave",
+      "calculation": "extraordinary_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add eligibility and amount, then collect an AGIDAE-specific pytest scenario."
+    },
+    {
+      "id": "fixed_term_equal_treatment_holiday_thirteenth_tfr",
+      "institute": "fixed_term_equal_treatment",
+      "variant": "holiday_thirteenth_tfr",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 23.6"
+      },
+      "discriminant": "holiday_thirteenth_tfr",
+      "rule": "ccnl/scuole-private-agidae:fixed_term_equal_treatment",
+      "calculation": "fixed_term_equal_treatment",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "fixed_term_extension_first_ten_days_20_later_40",
+      "institute": "fixed_term_extension",
+      "variant": "first_ten_days_20_later_40",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 23.3"
+      },
+      "discriminant": "first_ten_days_20_later_40",
+      "rule": "ccnl/scuole-private-agidae:fixed_term_extension",
+      "calculation": "fixed_term_extension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "force_majeure_full_pay",
+      "institute": "force_majeure",
+      "variant": "full_pay",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "art. 49"
+      },
+      "discriminant": "full_pay",
+      "rule": "ccnl/scuole-private-agidae:force_majeure",
+      "calculation": "force_majeure",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add eligibility and amount, then collect an AGIDAE-specific pytest scenario."
+    },
+    {
+      "id": "function_allowance_apprentice_tutor_60",
+      "institute": "function_allowance",
+      "variant": "apprentice_tutor_60",
+      "source": {
+        "document_id": "agidae-ccnl-2022-02-08",
+        "section": "Allegato 4 §7"
+      },
+      "discriminant": "apprentice_tutor_60",
+      "rule": "ccnl/scuole-private-agidae:function_allowance",
+      "calculation": "function_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "function_allowance_vice_coordinator_hourly",
+      "institute": "function_allowance",
+      "variant": "vice_coordinator_hourly",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 37"
+      },
+      "discriminant": "vice_coordinator_hourly",
+      "rule": "ccnl/scuole-private-agidae:function_allowance",
+      "calculation": "function_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "health_fund_asi_7_monthly",
+      "institute": "health_fund",
+      "variant": "asi_7_monthly",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 34 A"
+      },
+      "discriminant": "asi_7_monthly",
+      "rule": "ccnl/scuole-private-agidae:health_fund",
+      "calculation": "health_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "higher_duties_temporary",
+      "institute": "higher_duties",
+      "variant": "temporary",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "artt. 43-45"
+      },
+      "discriminant": "temporary",
+      "rule": "ccnl/scuole-private-agidae:higher_duties",
+      "calculation": "higher_duties",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add eligibility and amount, then collect an AGIDAE-specific pytest scenario."
+    },
+    {
+      "id": "intermittent_availability_twenty_percent_monthly",
+      "institute": "intermittent_availability",
+      "variant": "twenty_percent_monthly",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 27.8"
+      },
+      "discriminant": "twenty_percent_monthly",
+      "rule": "ccnl/scuole-private-agidae:intermittent_availability",
+      "calculation": "intermittent_availability",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "intermittent_work_no_pay_without_availability",
+      "institute": "intermittent_work",
+      "variant": "no_pay_without_availability",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 27"
+      },
+      "discriminant": "no_pay_without_availability",
+      "rule": "ccnl/scuole-private-agidae:intermittent_work",
+      "calculation": "intermittent_work",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "marriage_leave_fifteen_calendar_days",
+      "institute": "marriage_leave",
+      "variant": "fifteen_calendar_days",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 66"
+      },
+      "discriminant": "fifteen_calendar_days",
+      "rule": "ccnl/scuole-private-agidae:marriage_leave",
+      "calculation": "marriage_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "maternity_full_net_2026",
+      "institute": "maternity",
+      "variant": "full_net_2026",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 67.2a"
+      },
+      "discriminant": "full_net_2026",
+      "rule": "ccnl/scuole-private-agidae:maternity",
+      "calculation": "maternity",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "military_leave_ordinary_pay",
+      "institute": "military_leave",
+      "variant": "ordinary_pay",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "artt. 64-69"
+      },
+      "discriminant": "ordinary_pay",
+      "rule": "ccnl/scuole-private-agidae:military_leave",
+      "calculation": "military_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add eligibility and amount, then collect an AGIDAE-specific pytest scenario."
+    },
+    {
+      "id": "mixed_duties_ata_and_other",
+      "institute": "mixed_duties",
+      "variant": "ata_and_other",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "artt. 43-45"
+      },
+      "discriminant": "ata_and_other",
+      "rule": "ccnl/scuole-private-agidae:mixed_duties",
+      "calculation": "mixed_duties",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add eligibility and amount, then collect an AGIDAE-specific pytest scenario."
+    },
+    {
+      "id": "night_work_night_15_tabular_plus_legacy",
+      "institute": "night_work",
+      "variant": "night_15_tabular_plus_legacy",
+      "source": {
+        "document_id": "agidae-ccnl-2022-02-08",
+        "section": "Art. 52.1"
+      },
+      "discriminant": "night_15_tabular_plus_legacy",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "night_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_supplement_batch_five.py::test_the_supplement_on_the_hourly_base[scuole-private-agidae-L3-event4-night_work-12.94]"
+      ],
+      "remediation": "Recheck the collected test on renewal."
+    },
+    {
+      "id": "nursing_breaks_statutory",
+      "institute": "nursing_breaks",
+      "variant": "statutory",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "allegato 6"
+      },
+      "discriminant": "statutory",
+      "rule": "ccnl/scuole-private-agidae:nursing_breaks",
+      "calculation": "nursing_breaks",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add eligibility and amount, then collect an AGIDAE-specific pytest scenario."
+    },
+    {
+      "id": "overtime_ata_day_35",
+      "institute": "overtime",
+      "variant": "ata_day_35",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 52.10"
+      },
+      "discriminant": "ata_day_35",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node proving the quoted provision and check its values against work_rules.time_supplements.overtime_bands."
+    },
+    {
+      "id": "overtime_ata_holiday_50",
+      "institute": "overtime",
+      "variant": "ata_holiday_50",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 52.10"
+      },
+      "discriminant": "ata_holiday_50",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node proving the quoted provision and check its values against work_rules.time_supplements.overtime_bands."
+    },
+    {
+      "id": "overtime_ata_night_40",
+      "institute": "overtime",
+      "variant": "ata_night_40",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 52.10"
+      },
+      "discriminant": "ata_night_40",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node proving the quoted provision and check its values against work_rules.time_supplements.overtime_bands."
+    },
+    {
+      "id": "overtime_ata_night_holiday_60",
+      "institute": "overtime",
+      "variant": "ata_night_holiday_60",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 52.10"
+      },
+      "discriminant": "ata_night_holiday_60",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node proving the quoted provision and check its values against work_rules.time_supplements.overtime_bands."
+    },
+    {
+      "id": "overtime_teacher_excess_over_limits_15",
+      "institute": "overtime",
+      "variant": "teacher_excess_over_limits_15",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 49.15"
+      },
+      "discriminant": "teacher_excess_over_limits_15",
+      "rule": "ccnl/scuole-private-agidae:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "overtime_teacher_fifty_hours_extra_june",
+      "institute": "overtime",
+      "variant": "teacher_fifty_hours_extra_june",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 49.21"
+      },
+      "discriminant": "teacher_fifty_hours_extra_june",
+      "rule": "ccnl/scuole-private-agidae:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "overtime_teacher_seventy_hours_august",
+      "institute": "overtime",
+      "variant": "teacher_seventy_hours_august",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 49.26"
+      },
+      "discriminant": "teacher_seventy_hours_august",
+      "rule": "ccnl/scuole-private-agidae:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "paid_leave_apprentice_training",
+      "institute": "paid_leave",
+      "variant": "apprentice_training",
+      "source": {
+        "document_id": "agidae-ccnl-2022-02-08",
+        "section": "allegato 4"
+      },
+      "discriminant": "apprentice_training",
+      "rule": "ccnl/scuole-private-agidae:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add eligibility and amount, then collect an AGIDAE-specific pytest scenario."
+    },
+    {
+      "id": "paid_leave_exams_medical_election",
+      "institute": "paid_leave",
+      "variant": "exams_medical_election",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "artt. 58-62"
+      },
+      "discriminant": "exams_medical_election",
+      "rule": "ccnl/scuole-private-agidae:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add eligibility and amount, then collect an AGIDAE-specific pytest scenario."
+    },
+    {
+      "id": "paid_leave_family_ten_days",
+      "institute": "paid_leave",
+      "variant": "family_ten_days",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 58"
+      },
+      "discriminant": "family_ten_days",
+      "rule": "ccnl/scuole-private-agidae:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "paid_leave_invalid_thirty_days",
+      "institute": "paid_leave",
+      "variant": "invalid_thirty_days",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 65"
+      },
+      "discriminant": "invalid_thirty_days",
+      "rule": "ccnl/scuole-private-agidae:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "paid_leave_medical_ten_hours",
+      "institute": "paid_leave",
+      "variant": "medical_ten_hours",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 59"
+      },
+      "discriminant": "medical_ten_hours",
+      "rule": "ccnl/scuole-private-agidae:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "paid_leave_study_150_hours",
+      "institute": "paid_leave",
+      "variant": "study_150_hours",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 72"
+      },
+      "discriminant": "study_150_hours",
+      "rule": "ccnl/scuole-private-agidae:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "paid_leave_teacher_legacy_26_hours",
+      "institute": "paid_leave",
+      "variant": "teacher_legacy_26_hours",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 49.8"
+      },
+      "discriminant": "teacher_legacy_26_hours",
+      "rule": "ccnl/scuole-private-agidae:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "parental_leave_accrual",
+      "institute": "parental_leave",
+      "variant": "accrual",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "allegato 6"
+      },
+      "discriminant": "accrual",
+      "rule": "ccnl/scuole-private-agidae:parental_leave",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add eligibility and amount, then collect an AGIDAE-specific pytest scenario."
+    },
+    {
+      "id": "parental_leave_ata_half_daily_hours",
+      "institute": "parental_leave",
+      "variant": "ata_half_daily_hours",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 67.2b"
+      },
+      "discriminant": "ata_half_daily_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#work_rules.parental_hourly",
+      "calculation": "parental_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node proving the quoted provision and check its values against work_rules.parental_hourly."
+    },
+    {
+      "id": "part_time_elastic_hours_20_percent",
+      "institute": "part_time",
+      "variant": "elastic_hours_20_percent",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 24 C"
+      },
+      "discriminant": "elastic_hours_20_percent",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#work_rules.time_supplements",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "part_time_profile_hours",
+      "institute": "part_time",
+      "variant": "profile_hours",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "art. 49"
+      },
+      "discriminant": "profile_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#levels",
+      "calculation": "part_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The bundle provides a related value but not proof of the complete clause; collect a specific AGIDAE pytest node and verify the quoted conditions."
+    },
+    {
+      "id": "part_time_proportional_profiles",
+      "institute": "part_time",
+      "variant": "proportional_profiles",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 49"
+      },
+      "discriminant": "proportional_profiles",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#levels",
+      "calculation": "part_time",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Level schedules provide a salary base; implement/test proportional part-time profile-specific hours for this CCNL."
+    },
+    {
+      "id": "part_time_supplementary_ordinary",
+      "institute": "part_time",
+      "variant": "supplementary_ordinary",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 24 B"
+      },
+      "discriminant": "supplementary_ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#work_rules.time_supplements",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "prenatal_leave_paid",
+      "institute": "prenatal_leave",
+      "variant": "paid",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "allegato 6"
+      },
+      "discriminant": "paid",
+      "rule": "ccnl/scuole-private-agidae:prenatal_leave",
+      "calculation": "prenatal_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add eligibility and amount, then collect an AGIDAE-specific pytest scenario."
+    },
+    {
+      "id": "probation_accrual_all",
+      "institute": "probation_accrual",
+      "variant": "all",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "artt. 22-23"
+      },
+      "discriminant": "all",
+      "rule": "ccnl/scuole-private-agidae:probation_accrual",
+      "calculation": "probation_accrual",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add eligibility and amount, then collect an AGIDAE-specific pytest scenario."
+    },
+    {
+      "id": "second_level_pay_institution",
+      "institute": "second_level_pay",
+      "variant": "institution",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "artt. 13-16"
+      },
+      "discriminant": "institution",
+      "rule": "ccnl/scuole-private-agidae:second_level_pay",
+      "calculation": "second_level_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add eligibility and amount, then collect an AGIDAE-specific pytest scenario."
+    },
+    {
+      "id": "second_level_pay_regional_result_pay",
+      "institute": "second_level_pay",
+      "variant": "regional_result_pay",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 13"
+      },
+      "discriminant": "regional_result_pay",
+      "rule": "ccnl/scuole-private-agidae:second_level_pay",
+      "calculation": "second_level_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "seniority_frozen_2005",
+      "institute": "seniority",
+      "variant": "frozen_2005",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 32"
+      },
+      "discriminant": "frozen_2005",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/individual/test_historical_balances.py::test_worker_balance_in_regular_month_and_thirteenth[scuole-private-agidae-L1-frozen_seniority-True-hire_date2]"
+      ],
+      "remediation": "Recheck the collected test on renewal."
+    },
+    {
+      "id": "sickness_comporto_365_days_three_years",
+      "institute": "sickness",
+      "variant": "comporto_365_days_three_years",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 62 A"
+      },
+      "discriminant": "comporto_365_days_three_years",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#work_rules.sickness_rules.comporto_windows",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node proving the quoted provision and check its values against work_rules.sickness_rules.comporto_windows."
+    },
+    {
+      "id": "sickness_full_net_180_calendar_year",
+      "institute": "sickness",
+      "variant": "full_net_180_calendar_year",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 62 B"
+      },
+      "discriminant": "full_net_180_calendar_year",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "180 days and rate 1 are stored; missing net-pay/INPS offset calculation and an AGIDAE net-180 test."
+    },
+    {
+      "id": "sickness_lifesaving_excluded_full_pay",
+      "institute": "sickness",
+      "variant": "lifesaving_excluded_full_pay",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 62 B.5"
+      },
+      "discriminant": "lifesaving_excluded_full_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Ordinary 180-day sickness rule is stored, but no lifesaving-day exclusion or full-pay treatment; implement those and test this CCNL."
+    },
+    {
+      "id": "sunday_holiday_civil_holiday_on_sunday",
+      "institute": "sunday_holiday",
+      "variant": "civil_holiday_on_sunday",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 52.12"
+      },
+      "discriminant": "civil_holiday_on_sunday",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#work_rules.sunday_holidays",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node proving the quoted provision and check its values against work_rules.sunday_holidays."
+    },
+    {
+      "id": "sunday_holiday_sunday_and_holiday_daily_26",
+      "institute": "sunday_holiday",
+      "variant": "sunday_and_holiday_daily_26",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 52.3-4"
+      },
+      "discriminant": "sunday_and_holiday_daily_26",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Sunday and holiday 1/26 bands are stored; collect an exact AGIDAE test of both daily payments and compare monthly global pay base."
+    },
+    {
+      "id": "sunday_holiday_turnista_15_and_rest",
+      "institute": "sunday_holiday",
+      "variant": "turnista_15_and_rest",
+      "source": {
+        "document_id": "agidae-ccnl-2022-02-08",
+        "section": "Art. 52.5"
+      },
+      "discriminant": "turnista_15_and_rest",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "sunday_holiday",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "15% holiday-compensatory-rest band is stored; test turnista eligibility, rest and cumulation with the daily supplement for AGIDAE."
+    },
+    {
+      "id": "survivor_payment_two_months",
+      "institute": "survivor_payment",
+      "variant": "two_months",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 89"
+      },
+      "discriminant": "two_months",
+      "rule": "ccnl/scuole-private-agidae:survivor_payment",
+      "calculation": "survivor_payment",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "termination_notice_indemnity_and_leave",
+      "institute": "termination_notice",
+      "variant": "indemnity_and_leave",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "artt. 87-90"
+      },
+      "discriminant": "indemnity_and_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The bundle provides a related value but not proof of the complete clause; collect a specific AGIDAE pytest node and verify the quoted conditions."
+    },
+    {
+      "id": "termination_notice_job_search_fifteen_hours",
+      "institute": "termination_notice",
+      "variant": "job_search_fifteen_hours",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 87.7"
+      },
+      "discriminant": "job_search_fifteen_hours",
+      "rule": "ccnl/scuole-private-agidae:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "termination_notice_levels_four_to_six_two_months",
+      "institute": "termination_notice",
+      "variant": "levels_four_to_six_two_months",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 87.3"
+      },
+      "discriminant": "levels_four_to_six_two_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node proving the quoted provision and check its values against work_rules.notice.bands."
+    },
+    {
+      "id": "termination_notice_levels_one_to_three_one_month",
+      "institute": "termination_notice",
+      "variant": "levels_one_to_three_one_month",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 87.3"
+      },
+      "discriminant": "levels_one_to_three_one_month",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node proving the quoted provision and check its values against work_rules.notice.bands."
+    },
+    {
+      "id": "termination_notice_maternity_resignation",
+      "institute": "termination_notice",
+      "variant": "maternity_resignation",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "allegato 6"
+      },
+      "discriminant": "maternity_resignation",
+      "rule": "ccnl/scuole-private-agidae:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add eligibility and amount, then collect an AGIDAE-specific pytest scenario."
+    },
+    {
+      "id": "termination_notice_school_closure_four_months",
+      "institute": "termination_notice",
+      "variant": "school_closure_four_months",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 87.3"
+      },
+      "discriminant": "school_closure_four_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/test_suspension_kinds.py::test_the_closure_of_the_school_brings_four_months"
+      ],
+      "remediation": "Recheck the collected test on renewal."
+    },
+    {
+      "id": "termination_notice_sickness_interrupts",
+      "institute": "termination_notice",
+      "variant": "sickness_interrupts",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 87.2"
+      },
+      "discriminant": "sickness_interrupts",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#work_rules.notice.suspended_by",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/termination/notice/test_suspension_kinds.py::test_a_sickness_moves_the_notice"
+      ],
+      "remediation": "Recheck the collected test on renewal."
+    },
+    {
+      "id": "termination_tfr_advance_eight_years_70_percent",
+      "institute": "termination_tfr",
+      "variant": "advance_eight_years_70_percent",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 90.6"
+      },
+      "discriminant": "advance_eight_years_70_percent",
+      "rule": "ccnl/scuole-private-agidae:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "termination_tfr_annual_revaluation",
+      "institute": "termination_tfr",
+      "variant": "annual_revaluation",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 90.4"
+      },
+      "discriminant": "annual_revaluation",
+      "rule": "ccnl/scuole-private-agidae:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "termination_tfr_fractions_at_least_15",
+      "institute": "termination_tfr",
+      "variant": "fractions_at_least_15",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 90.2"
+      },
+      "discriminant": "fractions_at_least_15",
+      "rule": "ccnl/scuole-private-agidae:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "termination_tfr_yearly_divide_13_5",
+      "institute": "termination_tfr",
+      "variant": "yearly_divide_13_5",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 90.2"
+      },
+      "discriminant": "yearly_divide_13_5",
+      "rule": "ccnl/scuole-private-agidae:termination_tfr",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "thirteenth_month_december_more_than_15_days",
+      "institute": "thirteenth_month",
+      "variant": "december_more_than_15_days",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 33"
+      },
+      "discriminant": "december_more_than_15_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#parameters.accrual_rule",
+      "calculation": "thirteenth_month",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node proving the quoted provision and check its values against parameters.accrual_rule."
+    },
+    {
+      "id": "thirteenth_month_weighted_part_time_change",
+      "institute": "thirteenth_month",
+      "variant": "weighted_part_time_change",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 33"
+      },
+      "discriminant": "weighted_part_time_change",
+      "rule": "ccnl/scuole-private-agidae:thirteenth_month",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "time_bank_annual_residual_payment",
+      "institute": "time_bank",
+      "variant": "annual_residual_payment",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 53"
+      },
+      "discriminant": "annual_residual_payment",
+      "rule": "ccnl/scuole-private-agidae:time_bank",
+      "calculation": "time_bank",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "time_bank_paid_premium",
+      "institute": "time_bank",
+      "variant": "paid_premium",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "artt. 52-56"
+      },
+      "discriminant": "paid_premium",
+      "rule": "ccnl/scuole-private-agidae:time_bank",
+      "calculation": "time_bank",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The overtime bands do not encode payment of the premium when hours are banked; implement the monthly banked-hours premium and collect an AGIDAE test."
+    },
+    {
+      "id": "travel_allowance_multi_day_50",
+      "institute": "travel_allowance",
+      "variant": "multi_day_50",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 36"
+      },
+      "discriminant": "multi_day_50",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#work_rules.travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_agidae_mission_days.py::test_fifty_euros_a_day_of_a_mission_of_several_days[three-days]"
+      ],
+      "remediation": "Recheck the collected test on renewal."
+    },
+    {
+      "id": "travel_allowance_rls_training_mileage",
+      "institute": "travel_allowance",
+      "variant": "rls_training_mileage",
+      "source": {
+        "document_id": "agidae-ccnl-2022-02-08",
+        "section": "Allegato 2"
+      },
+      "discriminant": "rls_training_mileage",
+      "rule": "ccnl/scuole-private-agidae:travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "union_dues_delegated",
+      "institute": "union_dues",
+      "variant": "delegated",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "artt. 11-13"
+      },
+      "discriminant": "delegated",
+      "rule": "ccnl/scuole-private-agidae:union_dues",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add eligibility and amount, then collect an AGIDAE-specific pytest scenario."
+    },
+    {
+      "id": "union_leave_assembly_ten_hours",
+      "institute": "union_leave",
+      "variant": "assembly_ten_hours",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 8"
+      },
+      "discriminant": "assembly_ten_hours",
+      "rule": "ccnl/scuole-private-agidae:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "union_leave_rls_12_18_24_hours",
+      "institute": "union_leave",
+      "variant": "rls_12_18_24_hours",
+      "source": {
+        "document_id": "agidae-ccnl-2022-02-08",
+        "section": "Allegato 1"
+      },
+      "discriminant": "rls_12_18_24_hours",
+      "rule": "ccnl/scuole-private-agidae:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "union_leave_rls_course_32_hours",
+      "institute": "union_leave",
+      "variant": "rls_course_32_hours",
+      "source": {
+        "document_id": "agidae-ccnl-2022-02-08",
+        "section": "Allegato 2"
+      },
+      "discriminant": "rls_course_32_hours",
+      "rule": "ccnl/scuole-private-agidae:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "union_leave_rsa_twenty_quadrimester",
+      "institute": "union_leave",
+      "variant": "rsa_twenty_quadrimester",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 7"
+      },
+      "discriminant": "rsa_twenty_quadrimester",
+      "rule": "ccnl/scuole-private-agidae:union_leave",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    },
+    {
+      "id": "union_strike_hourly_deduction",
+      "institute": "union_strike",
+      "variant": "hourly_deduction",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "artt. 29-30"
+      },
+      "discriminant": "hourly_deduction",
+      "rule": "ccnl/scuole-private-agidae:union_strike",
+      "calculation": "union_strike",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add eligibility and amount, then collect an AGIDAE-specific pytest scenario."
+    },
+    {
+      "id": "violence_leave_three_months",
+      "institute": "violence_leave",
+      "variant": "three_months",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "artt. 69-70"
+      },
+      "discriminant": "three_months",
+      "rule": "ccnl/scuole-private-agidae:violence_leave",
+      "calculation": "violence_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add eligibility and amount, then collect an AGIDAE-specific pytest scenario."
+    },
+    {
+      "id": "worker_category_ata_teacher_director",
+      "institute": "worker_category",
+      "variant": "ata_teacher_director",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 41"
+      },
+      "discriminant": "ata_teacher_director",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#levels[*].code",
+      "calculation": "worker_category",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Collect a variant-specific pytest node proving the quoted provision and check its values against levels[*].code."
+    },
+    {
+      "id": "workplace_injury_full_pay_180",
+      "institute": "workplace_injury",
+      "variant": "full_pay_180",
+      "source": {
+        "document_id": "agidae-ccnl-2024-07-03",
+        "section": "Art. 63.5"
+      },
+      "discriminant": "full_pay_180",
+      "rule": "ccnl/scuole-private-agidae:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+    }
+  ]
 }

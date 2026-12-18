@@ -40,6 +40,9 @@ from ccnl_engine.termination.notice.types import NoticeAbsence
 if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
 
+pytestmark = pytest.mark.census("scuole-private-agidae")
+
+
 _CCNL = "scuole-private-agidae"
 _HIRED = date(2023, 1, 1)
 _SPAN = (date(2026, 3, 20), date(2026, 3, 24))
