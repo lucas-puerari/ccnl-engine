@@ -373,9 +373,11 @@
       "discriminant": "contingency_and_edr",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#levels[*].fixed_allowances[code=CONTINGENZA,EDR]",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has matching documented values for the cited subset; verify complete variant coverage and collect a variant-specific pytest node before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_alimentari_wage_tables_text.py::test_the_contingency_and_edr"
+      ],
+      "remediation": "Recheck every value of the linked table test against art. 52 (PDF p. 121) when the text changes"
     },
     {
       "id": "base_salary_levels_2026_2027",
@@ -388,9 +390,12 @@
       "discriminant": "levels_2026_2027",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#levels[*].base_salary.periods",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has matching documented values for the cited subset; verify complete variant coverage and collect a variant-specific pytest node before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_alimentari_wage_tables_text.py::test_the_minimum_table[2026]",
+        "tests/knowledge/ccnl_engine/compensation/test_alimentari_wage_tables_text.py::test_the_minimum_table[2027]"
+      ],
+      "remediation": "Recheck every value of the linked table test against art. 51 lettera A (PDF p. 116) when the text changes"
     },
     {
       "id": "base_salary_oil_hour_divisor_175_day_25",
@@ -478,9 +483,12 @@
       "discriminant": "sales_representatives_2026_2027",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#levels[2,3].base_salary.periods",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has matching documented values for the cited subset; verify complete variant coverage and collect a variant-specific pytest node before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_alimentari_wage_tables_text.py::test_the_minimum_table[2026]",
+        "tests/knowledge/ccnl_engine/compensation/test_alimentari_wage_tables_text.py::test_the_minimum_table[2027]"
+      ],
+      "remediation": "Recheck every value of the linked table test against the viaggiatori o piazzisti table of art. 51 lettera A (PDF p. 116), whose categories I and II carry the minima of levels 2 and 3 (parametri 165 and 130) when the text changes"
     },
     {
       "id": "base_salary_salesman_minimum",
@@ -2666,9 +2674,12 @@
       "discriminant": "iar_levels_2027",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#levels[*].fixed_allowances[code=IAR]",
       "calculation": "salary_increment",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has matching documented values for the cited subset; verify complete variant coverage and collect a variant-specific pytest node before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_alimentari_wage_tables_text.py::test_the_iar_table[from-december-2023]",
+        "tests/knowledge/ccnl_engine/compensation/test_alimentari_wage_tables_text.py::test_the_iar_table[from-september-2027]"
+      ],
+      "remediation": "Recheck every value of the linked table test against art. 51 lettera D (PDF p. 118) when the text changes"
     },
     {
       "id": "sales_commission_indirect_and_post_termination",
@@ -2741,9 +2752,11 @@
       "discriminant": "five_biennial_steps",
       "rule": "src/ccnl_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.seniority_increments",
       "calculation": "seniority",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has matching documented values for the cited subset; verify complete variant coverage and collect a variant-specific pytest node before marking implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_alimentari_wage_tables_text.py::test_five_biennial_steps"
+      ],
+      "remediation": "Recheck every value of the linked table test against art. 53 (PDF p. 122) when the text changes"
     },
     {
       "id": "seniority_oil_five_steps_level_specific",
