@@ -17,6 +17,8 @@ from ccnl_engine.termination.notice.types import NoticeStart
 _D, _R = TerminationCause.DISMISSAL, TerminationCause.RESIGNATION
 _O, _I = WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO
 
+pytestmark = pytest.mark.census("edilizia-artigianato-cna")
+
 
 @pytest.mark.parametrize(
     ("level", "category", "cause", "months", "expected"),

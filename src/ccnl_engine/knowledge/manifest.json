@@ -3321,7 +3321,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "00eff749151002ce340eed3878e331e4e743f429d9ef2d93c7af794357019f1f",
+      "source_hash": "958c96fd720d3550b3bebda748befcbec179a0d314c996dc54371904b57e177f",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/edilizia-artigianato-cna.json.gz",
