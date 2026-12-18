@@ -1723,9 +1723,13 @@
       "discriminant": "fonte_contributions",
       "rule": "parameters.employer_funds",
       "calculation": "pension_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has FONTE 0.55% employer/employee and pension-fund computation path; verify enrollment, TFR portion, one-time subscription and scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_turismo_fonte_text.py::test_the_fonte_contributions[minimum]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_turismo_fonte_text.py::test_the_fonte_contributions[raised-to-2]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_turismo_fonte_text.py::test_a_share_below_the_minimum_is_refused"
+      ],
+      "remediation": "Recheck the linked tests against art. 162 c. 4-6 and the Fon.Te. table when either changes; the one-off enrolment fee (15.50) is not modelled"
     },
     {
       "id": "termination_notice_ordinary_all_levels",
