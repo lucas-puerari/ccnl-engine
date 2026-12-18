@@ -44,6 +44,7 @@ def _request(*events: object) -> PeriodCalculationRequest:
 _EPISODE = sickness_episode("c", date(2026, 3, 2), date(2026, 3, 13))
 
 
+@pytest.mark.census("cooperative-sociali")
 @pytest.mark.parametrize(
     ("period", "expected"),
     [
@@ -72,6 +73,7 @@ def test_the_prova_has_the_inps_share_alone(
     assert _sick(result) == {k: Decimal(v) for k, v in expected.items()}
 
 
+@pytest.mark.census("cooperative-sociali")
 def test_the_titled_educatore_track_pays_ninety_percent_from_month_13() -> None:
     """Month 13 of the 24-month track: 1,555.05."""
     request = replace(

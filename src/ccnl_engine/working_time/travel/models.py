@@ -171,6 +171,11 @@ class CcnlTravelAllowance(BaseModel):
             (``EmployerProfile.subsector``) in place of this one
             (Autoferrotranvieri: the rail and navigation services, the ANAV
             companies); an employer stating none takes this one.
+        by_role: The allowance of the holders of a role
+            (``Employment.roles``) in place of this one (Commercio art. 185:
+            the "addetti al trasporto delle merci a mezzo autocarri e
+            autotreni", a share of the daily pay by the hours away); a worker
+            whose roles are unknown or hold none of them takes this one.
         outside_municipality_only: Whether only a trasferta outside the
             comune of the place of work is paid the allowance (Quadri e
             impiegati agricoli art. 38: "in caso di trasferta al di fuori
@@ -232,6 +237,7 @@ class CcnlTravelAllowance(BaseModel):
     legacy_section: CcnlTravelAllowance | None = None
     by_category: dict[WorkerCategory, CcnlTravelAllowance] = Field(default_factory=dict)
     by_subsector: dict[str, CcnlTravelAllowance] = Field(default_factory=dict)
+    by_role: dict[str, CcnlTravelAllowance] = Field(default_factory=dict)
     outside_municipality_only: bool = False
     mission_days_from: int | None = Field(default=None, ge=2)
     subsectors: tuple[str, ...] = ()

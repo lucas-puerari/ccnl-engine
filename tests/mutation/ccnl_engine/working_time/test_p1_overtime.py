@@ -22,6 +22,7 @@ def _variants(slug: str) -> set[str]:
     return {n.limitation.variant for n in ccnl.coverage.notes if n.limitation}
 
 
+@pytest.mark.census("sanita-privata-aiop-aris")
 @pytest.mark.parametrize(
     ("code", "rate"),
     [

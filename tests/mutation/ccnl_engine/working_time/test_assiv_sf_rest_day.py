@@ -150,6 +150,7 @@ def test_the_recovery_must_be_stated() -> None:
     assert error.value.field == "HolidayWorkEvent.service"
 
 
+@pytest.mark.census("vigilanza-privata-assiv")
 @pytest.mark.parametrize(
     ("service", "band", "amount"),
     [

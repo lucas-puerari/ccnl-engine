@@ -53,6 +53,7 @@ def _overtime(kind: OvertimeKind) -> tuple[Decimal | None, object]:
     return decision.amount, decision.inputs["band_code"]
 
 
+@pytest.mark.census("multiservizi-anip")
 @pytest.mark.parametrize(
     ("kind", "amount", "band"),
     [
