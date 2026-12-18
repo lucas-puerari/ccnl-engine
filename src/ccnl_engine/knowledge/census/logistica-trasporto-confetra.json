@@ -229,9 +229,11 @@
       "discriminant": "ebilog",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules",
       "calculation": "src/ccnl_engine: bilateral_funds",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the actual Ebilog contributions (employer €3.50 and worker €0.50 monthly) in engine output, not merely a health-fund record; collect an exact contribution test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_logistica_funds_text.py::test_ebilog_and_its_ear[logistica-trasporto-confetra]"
+      ],
+      "remediation": "Recheck arts. 51 and 52 at the next renewal"
     },
     {
       "id": "board_lodging_free_employer_required",
@@ -379,9 +381,11 @@
       "discriminant": "ear_non_bilateral",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules",
       "calculation": "src/ccnl_engine: fixed_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules: match all amounts, scope and dates against text 0 p. 65; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_logistica_funds_text.py::test_ebilog_and_its_ear[logistica-trasporto-confetra]"
+      ],
+      "remediation": "Recheck arts. 51 and 52 at the next renewal"
     },
     {
       "id": "fixed_allowance_edr_2011_cohort",
@@ -539,9 +543,12 @@
       "discriminant": "sanilog",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.health_funds",
       "calculation": "src/ccnl_engine: healthcare_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#parameters.health_funds needs an exact collected node testing the actual contribution/notice amount and eligibility against text, not just a declared limitation or the absence of an impiegato rule."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_logistica_funds_text.py::test_sanilog_is_150_a_year_from_the_employer[logistica-trasporto-confetra]",
+        "tests/knowledge/ccnl_engine/fund/test_logistica_funds_text.py::test_sanilog_charges_a_twelfth_a_month[logistica-trasporto-confetra-permanent]"
+      ],
+      "remediation": "Recheck arts. 51 and 52 at the next renewal"
     },
     {
       "id": "maternity_section_one",

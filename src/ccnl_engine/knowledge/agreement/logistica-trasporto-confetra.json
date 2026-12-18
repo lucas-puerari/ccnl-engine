@@ -570,6 +570,7 @@
         "code": "sanilog",
         "description": "Sanilog, assistenza sanitaria integrativa, Art. 51",
         "permanent_only": true,
+        "apprentices_permanent": true,
         "employer": {
           "annual": {
             "periods": [
@@ -601,12 +602,11 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-05T19:00:00Z",
-            "effective_from": "2025-01-01",
+            "extraction_timestamp": "2026-12-18T22:00:00Z",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-05T19:00:00Z",
+            "verified_at": "2026-12-18T22:00:00Z",
             "verification_status": "verified",
-            "review_id": "2026-11-05-ai-contractual-funds"
+            "review_id": "2026-12-18-ai-logistica-sanilog-apprentices"
           }
         }
       },
@@ -3118,7 +3118,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "099a6099e1cecadaf029b9cdec34311c215b1fe14070d2208a5ae7b54b9d5b8f",
+    "source_hash": "3d6e81bba9f719b592e5a2f0112b6bfd1a69d01123ffbb3ea6060305ff3eb7a7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

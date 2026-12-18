@@ -90,9 +90,11 @@
       "discriminant": "bilateral_nonmember_ear (contract worker facts)",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.health_funds",
       "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.health_funds but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_logistica_funds_text.py::test_ebilog_and_its_ear[logistica-trasporto-confetra-viaggiante]"
+      ],
+      "remediation": "Recheck arts. 51 and 52 at the next renewal"
     },
     {
       "id": "base_salary_daily_divisor",
@@ -424,9 +426,11 @@
       "discriminant": "ebilog (contract worker facts)",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.health_funds",
       "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.health_funds but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_logistica_funds_text.py::test_ebilog_and_its_ear[logistica-trasporto-confetra-viaggiante]"
+      ],
+      "remediation": "Recheck arts. 51 and 52 at the next renewal"
     },
     {
       "id": "board_lodging_employer_required",
@@ -593,9 +597,13 @@
       "discriminant": "sanilog (contract worker facts)",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.health_funds",
       "calculation": "src/ccnl_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.health_funds but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_logistica_funds_text.py::test_sanilog_is_150_a_year_from_the_employer[logistica-trasporto-confetra-viaggiante]",
+        "tests/knowledge/ccnl_engine/fund/test_logistica_funds_text.py::test_sanilog_charges_a_twelfth_a_month[logistica-trasporto-confetra-viaggiante-permanent]",
+        "tests/knowledge/ccnl_engine/fund/test_logistica_funds_text.py::test_sanilog_charges_a_twelfth_a_month[logistica-trasporto-confetra-viaggiante-apprentice]"
+      ],
+      "remediation": "Recheck arts. 51 and 52 at the next renewal"
     },
     {
       "id": "maternity_leave_topup",
