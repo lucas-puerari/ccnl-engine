@@ -11,11 +11,13 @@
         "section": "Art. 10"
       },
       "discriminant": "anzianita_5_16_22",
-      "rule": "ccnl/metalmeccanica-cooperative:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.leave_rules.entitlement_tiers",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement annual_leave/anzianita_5_16_22 from Art. 10 with applicable inputs and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_metalcoop_leave_seniority_text.py::test_the_seniority_tiers_of_art_10"
+      ],
+      "remediation": "Recheck art. 10 at the next renewal."
     },
     {
       "id": "annual_leave_apprendista_primo_livello",
@@ -101,11 +103,13 @@
         "section": "Art. 10"
       },
       "discriminant": "quattro_settimane",
-      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.leave_rules.default_annual_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.leave_rules.entitlement_tiers",
       "calculation": "src/ccnl_engine: annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle value/rule exists, but no collected test proves this exact CCNL and clause with all quoted values and boundaries; collect a clause-specific scenario (and complete missing conditions if needed)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_metalcoop_leave_seniority_text.py::test_the_seniority_tiers_of_art_10"
+      ],
+      "remediation": "Recheck art. 10 at the next renewal."
     },
     {
       "id": "annual_leave_sospensione_malattia",

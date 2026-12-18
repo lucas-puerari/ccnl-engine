@@ -318,6 +318,27 @@
         "findings": [
           "The quotas stopped at June 2024 (49.68 / 12.89 / 23.90). The CCNL of 22 July 2025 (p. 41) sets 50.67 / 13.15 / 24.38 from 1 June 2025; the verbale of 23 June 2026 (p. 2) sets 51.68 / 13.40 / 24.86 from 1 June 2026. The verbale restates the 2025 meal and overnight as 13.14 and 24.37: the signed CCNL values are kept."
         ]
+      },
+      {
+        "id": "2026-12-19-ai-metalcoop-leave-seniority",
+        "date": "2026-12-19",
+        "reviewer": "claude-opus-5-5",
+        "reviewer_kind": "ai",
+        "scope": "The ferie of art. 10 of the CCNL of 22 July 2025 (p. 103).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.entitlement_tiers"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/242519",
+            "sha256": "bde3a8cd131000a533e4457dad53ee9ce94d6d17f67e26e1f7cffb32eb07081b"
+          }
+        ],
+        "findings": [
+          "Every worker had 20 days from a secondary page. Art. 10 adds 1 day after 5 years of service, 2 after 16 and 5 after 22: 21, 22 and 25 days on a five-day week."
+        ]
       }
     ]
   },
@@ -2041,7 +2062,7 @@
     "effective_until": null,
     "source": "https://geps.it/rinnovo-ccnl-metalmeccanica-cooperative-2025-2028-10377/",
     "verification_status": "unverified",
-    "source_hash": "cb8bea6dc4e9f755987c3afaa42f1881e7e3802f4042cadb650cc657d4ba21f9",
+    "source_hash": "37d4e54878a8284d0e28913d7862b85b0d9adebbe7bbb7ad6313826dbe1c6512",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2828,24 +2849,44 @@
         {
           "service_months_min": 0,
           "annual_days": "20"
+        },
+        {
+          "service_months_min": 60,
+          "annual_days": "21"
+        },
+        {
+          "service_months_min": 192,
+          "annual_days": "22"
+        },
+        {
+          "service_months_min": 264,
+          "annual_days": "25"
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-metalmeccanica-cooperative-2024",
-            "title": "CCNL Metalmeccanica Cooperative (Legacooproduzione) 2024-2028",
-            "kind": "tabella_retributiva",
-            "url": "https://geps.it/rinnovo-ccnl-metalmeccanica-cooperative-2025-2028-10377/"
+            "document_id": "cnel-242519",
+            "title": "CCNL Metalmeccanica cooperative, sottoscritto 22 luglio 2025",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/242519",
+            "sha256": "bde3a8cd131000a533e4457dad53ee9ce94d6d17f67e26e1f7cffb32eb07081b"
           },
-          "section": "Art. ferie — 20 giorni lavorativi (4 settimane)"
+          "page": "103",
+          "section": "Disciplina generale, Sezione terza, Art. 10 - Ferie",
+          "quote": "I lavoratori maturano per ogni anno di servizio un periodo di ferie retribuito pari a 4 settimane. Salvo quanto previsto dalla successiva Norma transitoria 1, i lavoratori che maturano un’anzianità di servizio hanno diritto a un giorno di ferie aggiuntivo per i lavoratori con più di 5 anni di anzianità, un ulteriore giorno di ferie aggiuntivo - 2 complessivi - per i lavoratori con più di 16 anni di anzianità, tre ulteriori giorni di ferie aggiuntivi - 5 complessivi - per i lavoratori con più di 22 anni di anzianità rispetto alla misura di cui al comma precedente."
         },
+        "transformation": "Days of a five-day week: 20, 21 from 5 years of service, 22 from 16, 25 from 22. Norma transitoria 1 (p. 104) counts the seniority of the workers in force on 31 December 2007 under the Disciplina speciale, Parte prima, from 1 January 2008: a historical case the caller states through the seniority date (general criterion of 2026-12-06 on rare cases).",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2024-11-01"
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-12-19T00:00:00Z",
+          "effective_from": "2025-07-22",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-12-19T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-19-ai-metalcoop-leave-seniority"
         }
       }
     },
