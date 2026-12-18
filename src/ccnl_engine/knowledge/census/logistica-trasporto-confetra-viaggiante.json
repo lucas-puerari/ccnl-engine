@@ -1,5 +1,2066 @@
 {
   "schema_version": 1,
   "ccnl_id": "logistica-trasporto-confetra-viaggiante",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "annual_leave_drivers",
+      "institute": "annual_leave",
+      "variant": "drivers",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 24 c. 1"
+      },
+      "discriminant": "drivers (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.leave_rules.default_annual_days",
+      "calculation": "src/ccnl_engine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/leave/test_logistica_travel_permits.py::test_a_month_accrues_the_ferie_and_the_permit_days_not_the_patron[options0]"
+      ],
+      "remediation": "Recheck the linked test against the signed text after a renewal."
+    },
+    {
+      "id": "base_salary_apprentice_gh_rider",
+      "institute": "base_salary",
+      "variant": "apprentice_gh_rider",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 57 Tabella A"
+      },
+      "discriminant": "apprentice_gh_rider (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#apprenticeship",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#apprenticeship but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+    },
+    {
+      "id": "base_salary_apprentice_q3_q2",
+      "institute": "base_salary",
+      "variant": "apprentice_q3_q2",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 57 Tabella B"
+      },
+      "discriminant": "apprentice_q3_q2 (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#apprenticeship",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#apprenticeship but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+    },
+    {
+      "id": "base_salary_artisan_nonmember_2022",
+      "institute": "base_salary",
+      "variant": "artisan_nonmember_2022",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Artigiana Accordo 17 dicembre 2021"
+      },
+      "discriminant": "artisan_nonmember_2022 (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for base_salary_artisan_nonmember_2022 in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_artisan_reinsertion_over_29",
+      "institute": "base_salary",
+      "variant": "artisan_reinsertion_over_29",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Artigiana Art. 5"
+      },
+      "discriminant": "artisan_reinsertion_over_29 (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for base_salary_artisan_reinsertion_over_29 in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_bilateral_nonmember_ear",
+      "institute": "base_salary",
+      "variant": "bilateral_nonmember_ear",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 52 c. 3"
+      },
+      "discriminant": "bilateral_nonmember_ear (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.health_funds but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+    },
+    {
+      "id": "base_salary_daily_divisor",
+      "institute": "base_salary",
+      "variant": "daily_divisor",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 61 c. 3"
+      },
+      "discriminant": "daily_divisor (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.absence_rules.daily_divisor_method",
+      "calculation": "src/ccnl_engine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/leave/test_logistica_travel_permits.py::test_the_closing_run_pays_ferie_rounded_days_and_hours"
+      ],
+      "remediation": "Recheck the linked test against the signed text after a renewal."
+    },
+    {
+      "id": "base_salary_drivers_2025_2026_2027",
+      "institute": "base_salary",
+      "variant": "drivers_2025_2026_2027",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Tabelle minimi personale viaggiante"
+      },
+      "discriminant": "drivers_2025_2026_2027 (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#levels[*].base_salary but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+    },
+    {
+      "id": "base_salary_drivers_june_2027",
+      "institute": "base_salary",
+      "variant": "drivers_june_2027",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Tabelle minimi 1.6.2027"
+      },
+      "discriminant": "drivers_june_2027 (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#levels[*].base_salary but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+    },
+    {
+      "id": "base_salary_edr_2011",
+      "institute": "base_salary",
+      "variant": "edr_2011",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 60 c. 8"
+      },
+      "discriminant": "edr_2011 (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#levels[*].fixed_elements",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#levels[*].fixed_elements but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+    },
+    {
+      "id": "base_salary_edr_2021",
+      "institute": "base_salary",
+      "variant": "edr_2021",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "EDR ex accordo 18 maggio 2021"
+      },
+      "discriminant": "edr_2021 (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#levels[*].fixed_elements",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#levels[*].fixed_elements but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+    },
+    {
+      "id": "base_salary_fixed_term_overrun",
+      "institute": "base_salary",
+      "variant": "fixed_term_overrun",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 55 c. 11"
+      },
+      "discriminant": "fixed_term_overrun (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for base_salary_fixed_term_overrun in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_higher_duties",
+      "institute": "base_salary",
+      "variant": "higher_duties",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 7 c. 2-3"
+      },
+      "discriminant": "higher_duties (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for base_salary_higher_duties in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_hourly_divisor",
+      "institute": "base_salary",
+      "variant": "hourly_divisor",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 13 c. 8"
+      },
+      "discriminant": "hourly_divisor (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.hourly_divisor but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+    },
+    {
+      "id": "base_salary_interruption",
+      "institute": "base_salary",
+      "variant": "interruption",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 23"
+      },
+      "discriminant": "interruption (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for base_salary_interruption in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_licence_suspension",
+      "institute": "base_salary",
+      "variant": "licence_suspension",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 31"
+      },
+      "discriminant": "licence_suspension (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for base_salary_licence_suspension in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_monthly_composition",
+      "institute": "base_salary",
+      "variant": "monthly_composition",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 61 c. 1"
+      },
+      "discriminant": "monthly_composition (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements.hourly_base_method",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements.hourly_base_method but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+    },
+    {
+      "id": "base_salary_new_licensed_driver",
+      "institute": "base_salary",
+      "variant": "new_licensed_driver",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 11 ter"
+      },
+      "discriminant": "new_licensed_driver (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for base_salary_new_licensed_driver in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_part_time_pro_rata",
+      "institute": "base_salary",
+      "variant": "part_time_pro_rata",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 56 c. 19"
+      },
+      "discriminant": "part_time_pro_rata (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for base_salary_part_time_pro_rata in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_platform_rider_hourly",
+      "institute": "base_salary",
+      "variant": "platform_rider_hourly",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Protocollo rider 2 novembre 2020 c. 2"
+      },
+      "discriminant": "platform_rider_hourly (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for base_salary_platform_rider_hourly in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_probation",
+      "institute": "base_salary",
+      "variant": "probation",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 5 c. 5-6"
+      },
+      "discriminant": "probation (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for base_salary_probation in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_rider_cohorts",
+      "institute": "base_salary",
+      "variant": "rider_cohorts",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 6 Rider"
+      },
+      "discriminant": "rider_cohorts (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#levels[*].base_salary but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+    },
+    {
+      "id": "base_salary_rider_minimum_hours",
+      "institute": "base_salary",
+      "variant": "rider_minimum_hours",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 11 sexies c. 4"
+      },
+      "discriminant": "rider_minimum_hours (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for base_salary_rider_minimum_hours in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_sanarti_nonregistration",
+      "institute": "base_salary",
+      "variant": "sanarti_nonregistration",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Artigiana Art. 2"
+      },
+      "discriminant": "sanarti_nonregistration (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for base_salary_sanarti_nonregistration in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "base_salary_third_element_1981",
+      "institute": "base_salary",
+      "variant": "third_element_1981",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 61 c. 1"
+      },
+      "discriminant": "third_element_1981 (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for base_salary_third_element_1981 in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "bilateral_funds_artisan_2022",
+      "institute": "bilateral_funds",
+      "variant": "artisan_2022",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Artigiana Accordo 17 dicembre 2021"
+      },
+      "discriminant": "artisan_2022 (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for bilateral_funds_artisan_2022 in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "bilateral_funds_artisan_fsba",
+      "institute": "bilateral_funds",
+      "variant": "artisan_fsba",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Artigiana Art. 1"
+      },
+      "discriminant": "artisan_fsba (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for bilateral_funds_artisan_fsba in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "bilateral_funds_ebilog",
+      "institute": "bilateral_funds",
+      "variant": "ebilog",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 52 c. 2"
+      },
+      "discriminant": "ebilog (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.health_funds but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+    },
+    {
+      "id": "board_lodging_employer_required",
+      "institute": "board_lodging",
+      "variant": "employer_required",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 28"
+      },
+      "discriminant": "employer_required (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for board_lodging_employer_required in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "bonus_pdr_company",
+      "institute": "bonus_pdr",
+      "variant": "company",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 38 c. 4"
+      },
+      "discriminant": "company (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for bonus_pdr_company in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "bonus_pdr_cooperative_leave_swap",
+      "institute": "bonus_pdr",
+      "variant": "cooperative_leave_swap",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Accordo cooperative 30 maggio 2019 c. 2"
+      },
+      "discriminant": "cooperative_leave_swap (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for bonus_pdr_cooperative_leave_swap in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "cash_handling_other_workers",
+      "institute": "cash_handling",
+      "variant": "other_workers",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 15 c. 2"
+      },
+      "discriminant": "other_workers (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for cash_handling_other_workers in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "damage_deduction_agreed_75",
+      "institute": "damage_deduction",
+      "variant": "agreed_75",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 32 B c. 13"
+      },
+      "discriminant": "agreed_75 (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for damage_deduction_agreed_75 in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "damage_deduction_vehicle_weight",
+      "institute": "damage_deduction",
+      "variant": "vehicle_weight",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 32 B c. 2"
+      },
+      "discriminant": "vehicle_weight (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for damage_deduction_vehicle_weight in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "equalisation_element_no_agreement",
+      "institute": "equalisation_element",
+      "variant": "no_agreement",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 38 c. 5"
+      },
+      "discriminant": "no_agreement (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for equalisation_element_no_agreement in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "fourteenth_month_all",
+      "institute": "fourteenth_month",
+      "variant": "all",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 19"
+      },
+      "discriminant": "all (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.additional_months but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+    },
+    {
+      "id": "fourteenth_month_artisan_monthly",
+      "institute": "fourteenth_month",
+      "variant": "artisan_monthly",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Artigiana Art. 8"
+      },
+      "discriminant": "artisan_monthly (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for fourteenth_month_artisan_monthly in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "health_fund_sanarti",
+      "institute": "health_fund",
+      "variant": "sanarti",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Artigiana Art. 2"
+      },
+      "discriminant": "sanarti (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for health_fund_sanarti in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "health_fund_sanilog",
+      "institute": "health_fund",
+      "variant": "sanilog",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 51 c. 3"
+      },
+      "discriminant": "sanilog (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.health_funds but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+    },
+    {
+      "id": "maternity_leave_topup",
+      "institute": "maternity",
+      "variant": "leave_topup",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 64 c. 1 b"
+      },
+      "discriminant": "leave_topup (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for maternity_leave_topup in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "meal_voucher_g_municipal",
+      "institute": "meal_voucher",
+      "variant": "g_municipal",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 11 quinquies c. 7"
+      },
+      "discriminant": "g_municipal (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for meal_voucher_g_municipal in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "night_work_platform_rider",
+      "institute": "night_work",
+      "variant": "platform_rider",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Protocollo rider 2 novembre 2020 c. 2"
+      },
+      "discriminant": "platform_rider (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for night_work_platform_rider in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "night_work_travel_night_allowance",
+      "institute": "night_work",
+      "variant": "travel_night_allowance",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 16"
+      },
+      "discriminant": "travel_night_allowance (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.travel_allowance.night_allowance",
+      "calculation": "src/ccnl_engine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_logistica_night_overlap.py::test_the_night_allowance_on_the_night_hours[night-overlap]"
+      ],
+      "remediation": "Recheck the linked test against the signed text after a renewal."
+    },
+    {
+      "id": "night_work_travelling_night_defined",
+      "institute": "night_work",
+      "variant": "travelling_night_defined",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 12 c. 2"
+      },
+      "discriminant": "travelling_night_defined (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_logistica_hourly_base.py::test_the_travelling_staff_take_no_night_maggiorazione"
+      ],
+      "remediation": "Recheck the linked test against the signed text after a renewal."
+    },
+    {
+      "id": "on_call_emergency_driver",
+      "institute": "on_call",
+      "variant": "emergency_driver",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 67"
+      },
+      "discriminant": "emergency_driver (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for on_call_emergency_driver in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "overtime_availability_half",
+      "institute": "overtime",
+      "variant": "availability_half",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 11 c. 3"
+      },
+      "discriminant": "availability_half (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for overtime_availability_half in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "overtime_collective_flat",
+      "institute": "overtime",
+      "variant": "collective_flat",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 11 c. 8"
+      },
+      "discriminant": "collective_flat (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for overtime_collective_flat in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "overtime_cooperative_quarter",
+      "institute": "overtime",
+      "variant": "cooperative_quarter",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Sezione III Art. 9-11"
+      },
+      "discriminant": "cooperative_quarter (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for overtime_cooperative_quarter in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "overtime_flat_bands",
+      "institute": "overtime",
+      "variant": "flat_bands",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Allegato linee guida C"
+      },
+      "discriminant": "flat_bands (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for overtime_flat_bands in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "overtime_flat_hours",
+      "institute": "overtime",
+      "variant": "flat_hours",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Allegato linee guida B"
+      },
+      "discriminant": "flat_hours (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for overtime_flat_hours in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "overtime_flat_trip",
+      "institute": "overtime",
+      "variant": "flat_trip",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Allegato linee guida A"
+      },
+      "discriminant": "flat_trip (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for overtime_flat_trip in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "overtime_night_holiday",
+      "institute": "overtime",
+      "variant": "night_holiday",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 13 c. 6"
+      },
+      "discriminant": "night_holiday (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements.overtime_bands but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+    },
+    {
+      "id": "overtime_saturday_sunday_driver",
+      "institute": "overtime",
+      "variant": "saturday_sunday_driver",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 13 c. 6"
+      },
+      "discriminant": "saturday_sunday_driver (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements.overtime_bands but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+    },
+    {
+      "id": "overtime_weekday_day",
+      "institute": "overtime",
+      "variant": "weekday_day",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 13 c. 6"
+      },
+      "discriminant": "weekday_day (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements.overtime_bands but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+    },
+    {
+      "id": "paid_leave_abolished_holidays",
+      "institute": "paid_leave",
+      "variant": "abolished_holidays",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 14"
+      },
+      "discriminant": "abolished_holidays (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.leave_rules.permits",
+      "calculation": "src/ccnl_engine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/leave/test_logistica_travel_permits.py::test_december_pays_the_days_and_hours_left_of_the_year"
+      ],
+      "remediation": "Recheck the linked test against the signed text after a renewal."
+    },
+    {
+      "id": "paid_leave_bereavement",
+      "institute": "paid_leave",
+      "variant": "bereavement",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 20 c. 4"
+      },
+      "discriminant": "bereavement (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for paid_leave_bereavement in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_birth_marriage",
+      "institute": "paid_leave",
+      "variant": "birth_marriage",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 20 c. 7-8"
+      },
+      "discriminant": "birth_marriage (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for paid_leave_birth_marriage in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_cooperative_hourly_accrual",
+      "institute": "paid_leave",
+      "variant": "cooperative_hourly_accrual",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Sezione III Art. 61"
+      },
+      "discriminant": "cooperative_hourly_accrual (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for paid_leave_cooperative_hourly_accrual in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_donated",
+      "institute": "paid_leave",
+      "variant": "donated",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 24 bis"
+      },
+      "discriminant": "donated (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for paid_leave_donated in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_drivers_annual",
+      "institute": "paid_leave",
+      "variant": "drivers_annual",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 11 c. 11"
+      },
+      "discriminant": "drivers_annual (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.leave_rules.permits",
+      "calculation": "src/ccnl_engine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/leave/test_logistica_travel_permits.py::test_a_month_accrues_the_ferie_and_the_permit_days_not_the_patron[options0]"
+      ],
+      "remediation": "Recheck the linked test against the signed text after a renewal."
+    },
+    {
+      "id": "paid_leave_family_illness",
+      "institute": "paid_leave",
+      "variant": "family_illness",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 20 c. 5"
+      },
+      "discriminant": "family_illness (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for paid_leave_family_illness in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_gender_violence",
+      "institute": "paid_leave",
+      "variant": "gender_violence",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 48 c. 7"
+      },
+      "discriminant": "gender_violence (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for paid_leave_gender_violence in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_medical",
+      "institute": "paid_leave",
+      "variant": "medical",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 20 c. 3"
+      },
+      "discriminant": "medical (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for paid_leave_medical in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_new_hire",
+      "institute": "paid_leave",
+      "variant": "new_hire",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 4 bis c. 3"
+      },
+      "discriminant": "new_hire (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for paid_leave_new_hire in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_notice_job_search",
+      "institute": "paid_leave",
+      "variant": "notice_job_search",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 36 c. 6"
+      },
+      "discriminant": "notice_job_search (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for paid_leave_notice_job_search in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_patron_substitute",
+      "institute": "paid_leave",
+      "variant": "patron_substitute",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 60 c. 7"
+      },
+      "discriminant": "patron_substitute (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.leave_rules.permits",
+      "calculation": "src/ccnl_engine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/leave/test_logistica_travel_permits.py::test_the_patron_day_accrues_the_ten_hours_at_once"
+      ],
+      "remediation": "Recheck the linked test against the signed text after a renewal."
+    },
+    {
+      "id": "paid_leave_study",
+      "institute": "paid_leave",
+      "variant": "study",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 22 c. 3"
+      },
+      "discriminant": "study (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for paid_leave_study in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_time_bank",
+      "institute": "paid_leave",
+      "variant": "time_bank",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 13 Banca ore"
+      },
+      "discriminant": "time_bank (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for paid_leave_time_bank in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_union_over_15",
+      "institute": "paid_leave",
+      "variant": "union_over_15",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 41 parte I"
+      },
+      "discriminant": "union_over_15 (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for paid_leave_union_over_15 in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "paid_leave_union_under_15",
+      "institute": "paid_leave",
+      "variant": "union_under_15",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 41 parte II"
+      },
+      "discriminant": "union_under_15 (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for paid_leave_union_under_15 in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "part_time_artisan_exception",
+      "institute": "part_time",
+      "variant": "artisan_exception",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Artigiana Art. 11"
+      },
+      "discriminant": "artisan_exception (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for part_time_artisan_exception in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "part_time_elastic_15",
+      "institute": "part_time",
+      "variant": "elastic_15",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 56 c. 13"
+      },
+      "discriminant": "elastic_15 (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+    },
+    {
+      "id": "part_time_rider_minimum",
+      "institute": "part_time",
+      "variant": "rider_minimum",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 56 c. 4"
+      },
+      "discriminant": "rider_minimum (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for part_time_rider_minimum in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "part_time_supplement_18",
+      "institute": "part_time",
+      "variant": "supplement_18",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 56 c. 16"
+      },
+      "discriminant": "supplement_18 (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for part_time_supplement_18 in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "part_time_supplement_overcap_40",
+      "institute": "part_time",
+      "variant": "supplement_overcap_40",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 56 c. 17"
+      },
+      "discriminant": "supplement_overcap_40 (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for part_time_supplement_overcap_40 in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "pension_fund_cooperative_drivers",
+      "institute": "pension_fund",
+      "variant": "cooperative_drivers",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Cooperative Art. 50"
+      },
+      "discriminant": "cooperative_drivers (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for pension_fund_cooperative_drivers in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "pension_fund_priamo",
+      "institute": "pension_fund",
+      "variant": "priamo",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 50"
+      },
+      "discriminant": "priamo (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for pension_fund_priamo in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "reimbursement_mission",
+      "institute": "reimbursement",
+      "variant": "mission",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 62 c. 1"
+      },
+      "discriminant": "mission (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for reimbursement_mission in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "reimbursement_own_vehicle",
+      "institute": "reimbursement",
+      "variant": "own_vehicle",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 28"
+      },
+      "discriminant": "own_vehicle (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for reimbursement_own_vehicle in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "reimbursement_transfer_expenses",
+      "institute": "reimbursement",
+      "variant": "transfer_expenses",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 33 c. 3"
+      },
+      "discriminant": "transfer_expenses (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for reimbursement_transfer_expenses in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "relocation_family_lump",
+      "institute": "relocation",
+      "variant": "family_lump",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 33 c. 4"
+      },
+      "discriminant": "family_lump (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for relocation_family_lump in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "seniority_drivers",
+      "institute": "seniority",
+      "variant": "drivers",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 17"
+      },
+      "discriminant": "drivers (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.seniority_increments",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.seniority_increments but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+    },
+    {
+      "id": "seniority_fixed_term_conversion",
+      "institute": "seniority",
+      "variant": "fixed_term_conversion",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 55 c. 19"
+      },
+      "discriminant": "fixed_term_conversion (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for seniority_fixed_term_conversion in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "seniority_new_hire",
+      "institute": "seniority",
+      "variant": "new_hire",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 4 bis c. 3"
+      },
+      "discriminant": "new_hire (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for seniority_new_hire in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "seniority_part_time_conversion",
+      "institute": "seniority",
+      "variant": "part_time_conversion",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 56 c. 28"
+      },
+      "discriminant": "part_time_conversion (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for seniority_part_time_conversion in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "seniority_pre_2000",
+      "institute": "seniority",
+      "variant": "pre_2000",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 17 norme transitorie"
+      },
+      "discriminant": "pre_2000 (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for seniority_pre_2000 in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "seniority_subcontract_continuity",
+      "institute": "seniority",
+      "variant": "subcontract_continuity",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 42 c. 9"
+      },
+      "discriminant": "subcontract_continuity (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for seniority_subcontract_continuity in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "sickness_apprentice",
+      "institute": "sickness",
+      "variant": "apprentice",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 57 c. 13"
+      },
+      "discriminant": "apprentice (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for sickness_apprentice in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "sickness_cooperative_comporto",
+      "institute": "sickness",
+      "variant": "cooperative_comporto",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Sezione III Art. 63 c. 11"
+      },
+      "discriminant": "cooperative_comporto (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for sickness_cooperative_comporto in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "sickness_cooperative_events",
+      "institute": "sickness",
+      "variant": "cooperative_events",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Cooperative Art. 63 A c. 14"
+      },
+      "discriminant": "cooperative_events (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for sickness_cooperative_events in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "sickness_cooperative_member",
+      "institute": "sickness",
+      "variant": "cooperative_member",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Sezione III Art. 63"
+      },
+      "discriminant": "cooperative_member (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for sickness_cooperative_member in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "sickness_fixed_term_pro_rata",
+      "institute": "sickness",
+      "variant": "fixed_term_pro_rata",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 55 c. 15"
+      },
+      "discriminant": "fixed_term_pro_rata (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for sickness_fixed_term_pro_rata in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "sickness_junior_seniority",
+      "institute": "sickness",
+      "variant": "junior_seniority",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 63 A c. 12"
+      },
+      "discriminant": "junior_seniority (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.sickness_rules.cumulation",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.sickness_rules.cumulation but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+    },
+    {
+      "id": "sickness_recurrent_pre_rest",
+      "institute": "sickness",
+      "variant": "recurrent_pre_rest",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 54 bis c. 4"
+      },
+      "discriminant": "recurrent_pre_rest (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for sickness_recurrent_pre_rest in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "sickness_senior_seniority",
+      "institute": "sickness",
+      "variant": "senior_seniority",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 63 A c. 12"
+      },
+      "discriminant": "senior_seniority (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.sickness_rules.cumulation",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.sickness_rules.cumulation but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+    },
+    {
+      "id": "sickness_serious_disease",
+      "institute": "sickness",
+      "variant": "serious_disease",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 63 A c. 12"
+      },
+      "discriminant": "serious_disease (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.sickness_rules.cumulation",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.sickness_rules.cumulation but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+    },
+    {
+      "id": "sickness_thermal_cures",
+      "institute": "sickness",
+      "variant": "thermal_cures",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 63 E c. 1"
+      },
+      "discriminant": "thermal_cures (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for sickness_thermal_cures in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "special_transport_substitute_9_8",
+      "institute": "special_transport",
+      "variant": "substitute_9_8",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 45 c. 2"
+      },
+      "discriminant": "substitute_9_8 (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for special_transport_substitute_9_8 in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "sunday_holiday_changed_rest",
+      "institute": "sunday_holiday",
+      "variant": "changed_rest",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 10 c. 3"
+      },
+      "discriminant": "changed_rest (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for sunday_holiday_changed_rest in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "sunday_holiday_coincident",
+      "institute": "sunday_holiday",
+      "variant": "coincident",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 60 c. 2"
+      },
+      "discriminant": "coincident (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_coincident.py::test_coincident_days_not_weekday[logistica-trasporto-confetra-viaggiante-C3-monthly1-sunday-2027-12-25,2027-12-26-quota1]"
+      ],
+      "remediation": "Recheck the linked test against the signed text after a renewal."
+    },
+    {
+      "id": "sunday_holiday_travelling_50",
+      "institute": "sunday_holiday",
+      "variant": "travelling_50",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 12 c. 4"
+      },
+      "discriminant": "travelling_50 (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/working_time/test_logistica_hourly_base.py::test_the_travelling_staff_take_half_on_sunday_and_holidays[sunday]"
+      ],
+      "remediation": "Recheck the linked test against the signed text after a renewal."
+    },
+    {
+      "id": "termination_notice_artisan_fixed_term",
+      "institute": "termination_notice",
+      "variant": "artisan_fixed_term",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Artigiana Art. 6 F"
+      },
+      "discriminant": "artisan_fixed_term (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for termination_notice_artisan_fixed_term in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "termination_notice_probation",
+      "institute": "termination_notice",
+      "variant": "probation",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 5 c. 4"
+      },
+      "discriminant": "probation (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for termination_notice_probation in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "termination_notice_travelling_q1",
+      "institute": "termination_notice",
+      "variant": "travelling_q1",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 36 c. 1 d"
+      },
+      "discriminant": "travelling_q1 (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.notice.bands but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+    },
+    {
+      "id": "termination_notice_travelling_q2",
+      "institute": "termination_notice",
+      "variant": "travelling_q2",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 36 c. 1 e"
+      },
+      "discriminant": "travelling_q2 (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.notice.bands but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+    },
+    {
+      "id": "termination_notice_travelling_q3",
+      "institute": "termination_notice",
+      "variant": "travelling_q3",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 36 c. 1 e"
+      },
+      "discriminant": "travelling_q3 (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.notice.bands but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+    },
+    {
+      "id": "termination_tfr_included_items",
+      "institute": "termination_tfr",
+      "variant": "included_items",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 37 c. 2"
+      },
+      "discriminant": "included_items (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.travel_allowance.tfr_base",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.travel_allowance.tfr_base but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+    },
+    {
+      "id": "termination_tfr_late_interest",
+      "institute": "termination_tfr",
+      "variant": "late_interest",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 43 c. 7"
+      },
+      "discriminant": "late_interest (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for termination_tfr_late_interest in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "termination_tfr_pre_1982",
+      "institute": "termination_tfr",
+      "variant": "pre_1982",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 37 transitorio"
+      },
+      "discriminant": "pre_1982 (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for termination_tfr_pre_1982 in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "thirteenth_month_all",
+      "institute": "thirteenth_month",
+      "variant": "all",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 18"
+      },
+      "discriminant": "all (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#parameters.additional_months but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+    },
+    {
+      "id": "thirteenth_month_artisan_monthly",
+      "institute": "thirteenth_month",
+      "variant": "artisan_monthly",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Artigiana Art. 8"
+      },
+      "discriminant": "artisan_monthly (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for thirteenth_month_artisan_monthly in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "travel_allowance_cooperative_regulation",
+      "institute": "travel_allowance",
+      "variant": "cooperative_regulation",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Sezione III Art. 62"
+      },
+      "discriminant": "cooperative_regulation (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for travel_allowance_cooperative_regulation in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "travel_allowance_domestic",
+      "institute": "travel_allowance",
+      "variant": "domestic",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 62 c. 3"
+      },
+      "discriminant": "domestic (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.travel_allowance.bands",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.travel_allowance.bands but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+    },
+    {
+      "id": "travel_allowance_flat_hours",
+      "institute": "travel_allowance",
+      "variant": "flat_hours",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Allegato linee guida B"
+      },
+      "discriminant": "flat_hours (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for travel_allowance_flat_hours in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "travel_allowance_flat_trip",
+      "institute": "travel_allowance",
+      "variant": "flat_trip",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Allegato linee guida A"
+      },
+      "discriminant": "flat_trip (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for travel_allowance_flat_trip in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "travel_allowance_foreign",
+      "institute": "travel_allowance",
+      "variant": "foreign",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 62 c. 3"
+      },
+      "discriminant": "foreign (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.travel_allowance.bands",
+      "calculation": "src/ccnl_engine",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Bundle computes this rule at src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.travel_allowance.bands but no collected test specific to this variant proves the signed values; collect a contract-specific test."
+    },
+    {
+      "id": "travel_allowance_g_outside_municipality",
+      "institute": "travel_allowance",
+      "variant": "g_outside_municipality",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 11 quinquies c. 7"
+      },
+      "discriminant": "g_outside_municipality (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for travel_allowance_g_outside_municipality in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "travel_allowance_rider_excluded",
+      "institute": "travel_allowance",
+      "variant": "rider_excluded",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 6 Rider"
+      },
+      "discriminant": "rider_excluded (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for travel_allowance_rider_excluded in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "travel_allowance_waiting",
+      "institute": "travel_allowance",
+      "variant": "waiting",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 11 c. 2"
+      },
+      "discriminant": "waiting (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for travel_allowance_waiting in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "union_dues_delegated",
+      "institute": "union_dues",
+      "variant": "delegated",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 41 parte III"
+      },
+      "discriminant": "delegated (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for union_dues_delegated in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "unpaid_leave_addiction",
+      "institute": "unpaid_leave",
+      "variant": "addiction",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 54 c. 2"
+      },
+      "discriminant": "addiction (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for unpaid_leave_addiction in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "unpaid_leave_family",
+      "institute": "unpaid_leave",
+      "variant": "family",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 21 c. 4"
+      },
+      "discriminant": "family (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for unpaid_leave_family in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "unpaid_leave_rehab",
+      "institute": "unpaid_leave",
+      "variant": "rehab",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 26 c. 3"
+      },
+      "discriminant": "rehab (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for unpaid_leave_rehab in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "wage_guarantee_delayed_renewal",
+      "institute": "wage_guarantee",
+      "variant": "delayed_renewal",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Premessa"
+      },
+      "discriminant": "renewal timing and prior-year inflation (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for wage_guarantee_delayed_renewal in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "work_flexibility_extra_17",
+      "institute": "work_flexibility",
+      "variant": "extra_17",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 59 c. 4"
+      },
+      "discriminant": "extra_17 (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for work_flexibility_extra_17 in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_apprentice_drivers",
+      "institute": "worker_category",
+      "variant": "apprentice_drivers",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 57 c. 6"
+      },
+      "discriminant": "apprentice_drivers (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for worker_category_apprentice_drivers in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_driver_classes",
+      "institute": "worker_category",
+      "variant": "driver_classes",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 6"
+      },
+      "discriminant": "driver_classes (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for worker_category_driver_classes in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "worker_category_fixed_term_pro_rata",
+      "institute": "worker_category",
+      "variant": "fixed_term_pro_rata",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 55 c. 14"
+      },
+      "discriminant": "fixed_term_pro_rata (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for worker_category_fixed_term_pro_rata in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "working_hours_cooperative_monthly",
+      "institute": "working_hours",
+      "variant": "cooperative_monthly",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Sezione III Art. 9-11"
+      },
+      "discriminant": "cooperative_monthly (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for working_hours_cooperative_monthly in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "working_hours_discontinuous_47",
+      "institute": "working_hours",
+      "variant": "discontinuous_47",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 11 bis c. 1"
+      },
+      "discriminant": "discontinuous_47 (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for working_hours_discontinuous_47 in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "working_hours_driver_time",
+      "institute": "working_hours",
+      "variant": "driver_time",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 11 c. 1-2"
+      },
+      "discriminant": "driver_time (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for working_hours_driver_time in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "working_hours_driver_weekly",
+      "institute": "working_hours",
+      "variant": "driver_weekly",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 11 c. 1"
+      },
+      "discriminant": "driver_weekly (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for working_hours_driver_weekly in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "working_hours_gh_discontinuous",
+      "institute": "working_hours",
+      "variant": "gh_discontinuous",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 11 quinquies c. 2"
+      },
+      "discriminant": "gh_discontinuous (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for working_hours_gh_discontinuous in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "working_hours_rider",
+      "institute": "working_hours",
+      "variant": "rider",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 11 sexies c. 3"
+      },
+      "discriminant": "rider (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for working_hours_rider in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "workplace_injury_cooperative_steps",
+      "institute": "workplace_injury",
+      "variant": "cooperative_steps",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Cooperative Art. 63 B c. 5"
+      },
+      "discriminant": "cooperative_steps (contract worker facts)",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement rule, eligibility and amount for workplace_injury_cooperative_steps in the viaggiante bundle and calculation pipeline; collect an exact variant-specific pytest node."
+    },
+    {
+      "id": "workplace_injury_integration",
+      "institute": "workplace_injury",
+      "variant": "integration",
+      "source": {
+        "document_id": "confetra-com-wp-content-uploads-nuovo-testo-unico-del-ccnl-logistica-trasporto-e",
+        "section": "Art. 63 B c. 5 bis"
+      },
+      "discriminant": "integration (contract worker facts)",
+      "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra-viaggiante.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/absence/insured/test_viaggiante_injury_section.py::test_section_one_tops_up_to_the_gross_section_two_to_the_net"
+      ],
+      "remediation": "Recheck the linked test against the signed text after a renewal."
+    }
+  ]
 }

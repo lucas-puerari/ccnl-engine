@@ -58,6 +58,7 @@ def _night(hours: str, overlap: bool | None) -> object:
     return decision.inputs["night_allowance"]
 
 
+@pytest.mark.census("logistica-trasporto-confetra-viaggiante")
 @pytest.mark.parametrize(
     ("hours", "overlap", "night"),
     [

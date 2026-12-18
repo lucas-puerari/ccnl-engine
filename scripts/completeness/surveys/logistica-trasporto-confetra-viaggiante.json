@@ -1,0 +1,1591 @@
+{
+  "ccnl_id": "logistica-trasporto-confetra-viaggiante",
+  "texts": [
+    {
+      "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+      "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24",
+      "version": "CCNL 6 dicembre 2024, testo unico sottoscritto 25 settembre 2025",
+      "signed_on": "2025-09-25"
+    },
+    {
+      "url": "https://legacoop.coop/wp-content/uploads/2024/12/Circolare-rinnovo-ccnl-merci-e-logistica-6-dicembre-.pdf",
+      "sha256": "0b6b2976de111eccf3efa24a4ebf46126f6924cfa0ccabc6b9ba8b0a0c8509d6",
+      "version": "Circolare rinnovo 19 dicembre 2024 (documento esplicativo)",
+      "signed_on": "2024-12-19"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "wage_guarantee",
+      "variant": "delayed_renewal",
+      "clause": "Premessa - copertura economica",
+      "text": 0,
+      "page": 8,
+      "quote": "in caso di ritardato rinnovo del CCNL, dalla data di scadenza del contratto precedente, sarà erogata una copertura economica che le parti individuano essere pari al 40% dell’inflazione, riferita all’anno precedente",
+      "requirement_ids": [
+        "wage_guarantee_delayed_renewal"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "new_hire",
+      "clause": "Art. 4 bis c. 3",
+      "text": 0,
+      "page": 16,
+      "quote": "durante il primo anno di assunzione sarà riconosciuta una maturazione del 30% pari a 12 ore di ROL ed ex festività pari ad 1 giornata e di 1,5 giornate di permessi per il personale viaggiante;",
+      "requirement_ids": [
+        "paid_leave_new_hire"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "new_hire",
+      "clause": "Art. 4 bis c. 3",
+      "text": 0,
+      "page": 16,
+      "quote": "I trattamenti relativi a quanto stabilito dall’art. 17 troveranno applicazione e conseguente maturazione a decorrere dal 4° anno di assunzione.",
+      "requirement_ids": [
+        "seniority_new_hire"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "probation",
+      "clause": "Art. 5 c. 4",
+      "text": 0,
+      "page": 16,
+      "quote": "Durante il periodo di prova la risoluzione del rapporto di lavoro potrà avere luogo da ciascuna delle due parti, in qualsiasi momento, senza preavviso, né diritto alla relativa indennità sostitutiva.",
+      "requirement_ids": [
+        "termination_notice_probation"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "probation",
+      "clause": "Art. 5 c. 5-6",
+      "text": 0,
+      "page": 16,
+      "quote": "Qualora il licenziamento avvenga oltre i termini predetti,",
+      "requirement_ids": [
+        "base_salary_probation"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "driver_classes",
+      "clause": "Art. 6",
+      "text": 0,
+      "page": 26,
+      "quote": "Conducenti che utilizzano autocarri isolati per i quali è previsto il possesso della patente C dotati di apparato cronotachigrafo che svolgono attività di guida e le operazioni accessorie ai trasporti, nei confronti dei quali trovano applicazione le disposizioni di cui all’art 11 bis.",
+      "requirement_ids": [
+        "worker_category_driver_classes"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "rider_cohorts",
+      "clause": "Art. 6 Rider",
+      "text": 0,
+      "page": 26,
+      "quote": "Lettera I: Operai - Personale viaggiante che utilizza cicli - parametro 110 che trascorsi 6 mesi passerà al parametro 116;",
+      "requirement_ids": [
+        "base_salary_rider_cohorts"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "rider_excluded",
+      "clause": "Art. 6 Rider",
+      "text": 0,
+      "page": 26,
+      "quote": "Rider: Lavoratori adibiti ad attività di logistica distributiva, comprese le operazioni accessorie ai trasporti, attraverso l’utilizzo di cicli, ciclomotori e motocicli ai quali non spetta l’indennità di trasferta di cui",
+      "requirement_ids": [
+        "travel_allowance_rider_excluded"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "higher_duties",
+      "clause": "Art. 7 c. 2-3",
+      "text": 0,
+      "page": 27,
+      "quote": "Al lavoratore che sia destinato a compiere mansioni rientranti nel livello superiore al suo, dovrà essere corrisposto, in aggiunta, un compenso non inferiore alla differenza tra le retribuzioni contrattuali dei due livelli, composte dai minimi conglobati dei due livelli.",
+      "requirement_ids": [
+        "base_salary_higher_duties"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "changed_rest",
+      "clause": "Art. 10 c. 3",
+      "text": 0,
+      "page": 30,
+      "quote": "In caso di modificazioni dei turni di riposo, il lavoratore sarà preavvisato entro il terzo giorno precedente a quello fissato per il riposo stesso, con diritto, in difetto - per il giorno in cui avrebbe dovuto avere il riposo - ad una maggiorazione del 40%.",
+      "requirement_ids": [
+        "sunday_holiday_changed_rest"
+      ]
+    },
+    {
+      "id": "working_hours",
+      "variant": "driver_weekly",
+      "clause": "Art. 11 c. 1",
+      "text": 0,
+      "page": 30,
+      "quote": "L’orario di lavoro ordinario settimanale dei conducenti è di 39 ore.",
+      "requirement_ids": [
+        "working_hours_driver_weekly"
+      ]
+    },
+    {
+      "id": "working_hours",
+      "variant": "driver_time",
+      "clause": "Art. 11 c. 1-2",
+      "text": 0,
+      "page": 31,
+      "quote": "La durata media della settimana lavorativa non può superare le 48 ore.",
+      "requirement_ids": [
+        "working_hours_driver_time"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "waiting",
+      "clause": "Art. 11 c. 2",
+      "text": 0,
+      "page": 31,
+      "quote": "In tali casi il lavoratore mobile ha diritto alla sola indennità di trasferta con esclusione dei casi in cui tali periodi siano fruiti presso la residenza del lavoratore.",
+      "requirement_ids": [
+        "travel_allowance_waiting"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "availability_half",
+      "clause": "Art. 11 c. 3",
+      "text": 0,
+      "page": 31,
+      "quote": "I seguenti periodi si calcolano, ai soli fini retributivi, in ragione del 50% della loro durata per la sola parte che eccede il limite dell’orario ordinario e non concorrono al computo del lavoro straordinario:",
+      "requirement_ids": [
+        "overtime_availability_half"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "collective_flat",
+      "clause": "Art. 11 c. 8",
+      "text": 0,
+      "page": 31,
+      "quote": "Ferma restando la durata del lavoro contrattuale, l’eventuale maggior durata dell’orario di lavoro è retribuita con le maggiorazioni previste per il lavoro straordinario con una delle seguenti modalità:",
+      "requirement_ids": [
+        "overtime_collective_flat"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "drivers_annual",
+      "clause": "Art. 11 c. 11",
+      "text": 0,
+      "page": 32,
+      "quote": "al personale viaggiante sono riconosciute, a decorrere dall’1 luglio 2000, 4,5 giornate di permesso retribuito in ragione di anno di servizio o frazione di esso.",
+      "requirement_ids": [
+        "paid_leave_drivers_annual"
+      ]
+    },
+    {
+      "id": "working_hours",
+      "variant": "discontinuous_47",
+      "clause": "Art. 11 bis c. 1",
+      "text": 0,
+      "page": 33,
+      "quote": "il limite dell’orario ordinario di lavoro è di 47 ore settimanali.",
+      "requirement_ids": [
+        "working_hours_discontinuous_47"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "new_licensed_driver",
+      "clause": "Art. 11 ter",
+      "text": 0,
+      "page": 34,
+      "quote": "90% della retribuzione tabellare per il primo anno",
+      "requirement_ids": [
+        "base_salary_new_licensed_driver"
+      ]
+    },
+    {
+      "id": "working_hours",
+      "variant": "gh_discontinuous",
+      "clause": "Art. 11 quinquies c. 2",
+      "text": 0,
+      "page": 36,
+      "quote": "Tale limite sarà di 43 ore settimanali a partire dal 1° giugno 2025 e di 42 ore settimanali a partire dal 1° gennaio 2026.",
+      "requirement_ids": [
+        "working_hours_gh_discontinuous"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "g_outside_municipality",
+      "clause": "Art. 11 quinquies c. 7",
+      "text": 0,
+      "page": 36,
+      "quote": "le modalità di erogazione e gli importi di una specifica indennità ai sensi di quanto disposto dall’art. 51 c.5 del TUIR il cui valore non potrà essere inferiore a 13 €.",
+      "requirement_ids": [
+        "travel_allowance_g_outside_municipality"
+      ]
+    },
+    {
+      "id": "meal_voucher",
+      "variant": "g_municipal",
+      "clause": "Art. 11 quinquies c. 7",
+      "text": 0,
+      "page": 36,
+      "quote": "sarà prevista l’erogazione di un buono pasto del valore minimo di 8 €.",
+      "requirement_ids": [
+        "meal_voucher_g_municipal"
+      ]
+    },
+    {
+      "id": "working_hours",
+      "variant": "rider",
+      "clause": "Art. 11 sexies c. 3",
+      "text": 0,
+      "page": 37,
+      "quote": "L’orario ordinario di lavoro pari a 39 ore settimanali è distribuibile sino ad un massimo di 6 giorni nell’arco della settimana ed è conguagliabile nell’arco di 4 settimane.",
+      "requirement_ids": [
+        "working_hours_rider"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "rider_minimum_hours",
+      "clause": "Art. 11 sexies c. 4",
+      "text": 0,
+      "page": 37,
+      "quote": "L’orario giornaliero, e la conseguente retribuzione, quale risultante di una o più riprese, non potrà essere inferiore alle 2 ore complessive.",
+      "requirement_ids": [
+        "base_salary_rider_minimum_hours"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "travelling_50",
+      "clause": "Art. 12 c. 4",
+      "text": 0,
+      "page": 38,
+      "quote": "per il personale viaggiante il lavoro prestato di domenica e/o festivi è maggiorato del 50%.",
+      "requirement_ids": [
+        "sunday_holiday_travelling_50"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "travelling_night_defined",
+      "clause": "Art. 12 c. 2",
+      "text": 0,
+      "page": 38,
+      "quote": "È considerato lavoro notturno quello compiuto dalle ore 22,00 alle 6,00.",
+      "requirement_ids": [
+        "night_work_travelling_night_defined"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "weekday_day",
+      "clause": "Art. 13 c. 6",
+      "text": 0,
+      "page": 38,
+      "quote": "lavoro straordinario feriale diurno: maggiorazione 30%;",
+      "requirement_ids": [
+        "overtime_weekday_day"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "night_holiday",
+      "clause": "Art. 13 c. 6",
+      "text": 0,
+      "page": 39,
+      "quote": "lavoro straordinario festivo notturno: maggiorazione 75%.",
+      "requirement_ids": [
+        "overtime_night_holiday"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "saturday_sunday_driver",
+      "clause": "Art. 13 c. 6",
+      "text": 0,
+      "page": 39,
+      "quote": "per il personale viaggiante la prestazione lavorativa effettuata di sabato e di domenica, oltre l’orario ordinario di lavoro, è remunerata con la maggiorazione del 30%.",
+      "requirement_ids": [
+        "overtime_saturday_sunday_driver"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "hourly_divisor",
+      "clause": "Art. 13 c. 8",
+      "text": 0,
+      "page": 39,
+      "quote": "per la determinazione della retribuzione oraria, si divide la retribuzione mensile per 168.",
+      "requirement_ids": [
+        "base_salary_hourly_divisor"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "time_bank",
+      "clause": "Art. 13 Banca ore",
+      "text": 0,
+      "page": 39,
+      "quote": "Le ore che confluiranno nella banca ore saranno compensate, con la retribuzione del mese successivo a quello di effettuazione, con la sola maggiorazione per lavoro straordinario.",
+      "requirement_ids": [
+        "paid_leave_time_bank"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "abolished_holidays",
+      "clause": "Art. 14",
+      "text": 0,
+      "page": 40,
+      "quote": "I permessi non usufruiti entro l'anno di maturazione decadranno",
+      "requirement_ids": [
+        "paid_leave_abolished_holidays"
+      ]
+    },
+    {
+      "id": "cash_handling",
+      "variant": "other_workers",
+      "clause": "Art. 15 c. 2",
+      "text": 0,
+      "page": 40,
+      "quote": "verrà corrisposta",
+      "requirement_ids": [
+        "cash_handling_other_workers"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "travel_night_allowance",
+      "clause": "Art. 16",
+      "text": 0,
+      "page": 40,
+      "quote": "euro 0,93",
+      "requirement_ids": [
+        "night_work_travel_night_allowance"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "drivers",
+      "clause": "Art. 17",
+      "text": 0,
+      "page": 41,
+      "quote": "di merito sarà corrisposto al compimento di ogni biennio di anzianità e fino ad un massimo di 5 bienni, un",
+      "requirement_ids": [
+        "seniority_drivers"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "pre_2000",
+      "clause": "Art. 17 norme transitorie",
+      "text": 0,
+      "page": 41,
+      "quote": "Per i lavoratori assunti prima dell’1 giugno 2000 il numero di scatti è pari a 8.",
+      "requirement_ids": [
+        "seniority_pre_2000"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "all",
+      "clause": "Art. 18",
+      "text": 0,
+      "page": 41,
+      "quote": "La corresponsione di tale mensilità avverrà normalmente il 16 dicembre.",
+      "requirement_ids": [
+        "thirteenth_month_all"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "all",
+      "clause": "Art. 19",
+      "text": 0,
+      "page": 42,
+      "quote": "La corresponsione della suddetta quattordicesima mensilità avverrà entro la prima decade di luglio nella misura della retribuzione globale risultante in vigore al 30 giugno.",
+      "requirement_ids": [
+        "fourteenth_month_all"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "medical",
+      "clause": "Art. 20 c. 3",
+      "text": 0,
+      "page": 42,
+      "quote": "Dieci delle suddette ore verranno retribuite in caso di esami clinici, visite ed interventi specialistici.",
+      "requirement_ids": [
+        "paid_leave_medical"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "bereavement",
+      "clause": "Art. 20 c. 4",
+      "text": 0,
+      "page": 42,
+      "quote": "Tali permessi saranno fruiti nella misura minima di 3 giorni lavorativi all'anno",
+      "requirement_ids": [
+        "paid_leave_bereavement"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "family_illness",
+      "clause": "Art. 20 c. 5",
+      "text": 0,
+      "page": 42,
+      "quote": "nella misura minima di 5 giorni lavorativi all'anno.",
+      "requirement_ids": [
+        "paid_leave_family_illness"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "birth_marriage",
+      "clause": "Art. 20 c. 7-8",
+      "text": 0,
+      "page": 43,
+      "quote": "Ai lavoratori sarà concesso un permesso di giorni 15 di calendario, con decorrenza della retribuzione, per contrarre matrimonio.",
+      "requirement_ids": [
+        "paid_leave_birth_marriage"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "family",
+      "clause": "Art. 21 c. 4",
+      "text": 0,
+      "page": 43,
+      "quote": "Durante il periodo di assenza per congedo di cui al presente articolo, il lavoratore ha diritto alla conservazione del posto; non ha diritto a retribuzione alcuna e gli è interdetto lo svolgimento di qualsiasi attività lavorativa.",
+      "requirement_ids": [
+        "unpaid_leave_family"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "study",
+      "clause": "Art. 22 c. 3",
+      "text": 0,
+      "page": 44,
+      "quote": "I lavoratori studenti, compresi quelli universitari, hanno inoltre diritto a 30 ore annue di permessi retribuiti.",
+      "requirement_ids": [
+        "paid_leave_study"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "interruption",
+      "clause": "Art. 23",
+      "text": 0,
+      "page": 45,
+      "quote": "per le ore perdute, ma passate a disposizione dell'azienda,",
+      "requirement_ids": [
+        "base_salary_interruption"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "drivers",
+      "clause": "Art. 24 c. 1",
+      "text": 0,
+      "page": 45,
+      "quote": "ad un periodo di riposo retribuito pari a 22 giorni lavorativi",
+      "requirement_ids": [
+        "annual_leave_drivers"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "donated",
+      "clause": "Art. 24 bis",
+      "text": 0,
+      "page": 46,
+      "quote": "Su base volontaria ed a titolo gratuito, il dipendente può cedere, in tutto o in parte, ad altro",
+      "requirement_ids": [
+        "paid_leave_donated"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "rehab",
+      "clause": "Art. 26 c. 3",
+      "text": 0,
+      "page": 47,
+      "quote": "Pertanto durante i suddetti periodi non decorrerà retribuzione, né si avrà decorrenza di anzianità di servizio per alcun istituto di legge e/o di contratto.",
+      "requirement_ids": [
+        "unpaid_leave_rehab"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "employer_required",
+      "clause": "Art. 28",
+      "text": 0,
+      "page": 47,
+      "quote": "la concessione dell'alloggio sarà gratuita.",
+      "requirement_ids": [
+        "board_lodging_employer_required"
+      ]
+    },
+    {
+      "id": "reimbursement",
+      "variant": "own_vehicle",
+      "clause": "Art. 28",
+      "text": 0,
+      "page": 47,
+      "quote": "una indennità mensile o, in alternativa, il rimborso chilometrico",
+      "requirement_ids": [
+        "reimbursement_own_vehicle"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "licence_suspension",
+      "clause": "Art. 31",
+      "text": 0,
+      "page": 49,
+      "quote": "avrà diritto alla conservazione del posto per un periodo di sei mesi",
+      "requirement_ids": [
+        "base_salary_licence_suspension"
+      ]
+    },
+    {
+      "id": "damage_deduction",
+      "variant": "vehicle_weight",
+      "clause": "Art. 32 B c. 2",
+      "text": 0,
+      "page": 50,
+      "quote": "saranno trattenuti con rate mensili, esposte in busta paga, la cui somma non dovrà superare 1/5 della retribuzione base lorda mensile;",
+      "requirement_ids": [
+        "damage_deduction_vehicle_weight"
+      ]
+    },
+    {
+      "id": "damage_deduction",
+      "variant": "agreed_75",
+      "clause": "Art. 32 B c. 13",
+      "text": 0,
+      "page": 51,
+      "quote": "In tal caso l’importo addebitato al lavoratore sarà limitato al 75% dell’importo del danno.",
+      "requirement_ids": [
+        "damage_deduction_agreed_75"
+      ]
+    },
+    {
+      "id": "relocation",
+      "variant": "family_lump",
+      "clause": "Art. 33 c. 4",
+      "text": 0,
+      "page": 52,
+      "quote": "È inoltre dovuta la diaria, una tantum, nella misura di una intera retribuzione globale mensile,",
+      "requirement_ids": [
+        "relocation_family_lump"
+      ]
+    },
+    {
+      "id": "reimbursement",
+      "variant": "transfer_expenses",
+      "clause": "Art. 33 c. 3",
+      "text": 0,
+      "page": 52,
+      "quote": "Al lavoratore che venga trasferito sarà corrisposto il rimborso delle spese di viaggio e di trasporto per sé, per le persone di famiglia e per gli effetti familiari (mobilia, bagagli, ecc.).",
+      "requirement_ids": [
+        "reimbursement_transfer_expenses"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "travelling_q3",
+      "clause": "Art. 36 c. 1 e",
+      "text": 0,
+      "page": 53,
+      "quote": "venti giorni di calendario",
+      "requirement_ids": [
+        "termination_notice_travelling_q3"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "travelling_q2",
+      "clause": "Art. 36 c. 1 e",
+      "text": 0,
+      "page": 53,
+      "quote": "per il personale viaggiante non in prova inquadrato alla qualifica 2 parametri D, E, F quindici giorni di calendario",
+      "requirement_ids": [
+        "termination_notice_travelling_q2"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "travelling_q1",
+      "clause": "Art. 36 c. 1 d",
+      "text": 0,
+      "page": 53,
+      "quote": "Per gli operai non in prova, sei giorni lavorativi, decorrenti da qualsiasi giorno della settimana.",
+      "requirement_ids": [
+        "termination_notice_travelling_q1"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "notice_job_search",
+      "clause": "Art. 36 c. 6",
+      "text": 0,
+      "page": 54,
+      "quote": "Durante la decorrenza del preavviso il lavoratore ha diritto di ottenere permessi (retribuiti nel caso di licenziamento) in ragione di 2 ore giornaliere o di 12 ore settimanali per la ricerca di altra occupazione.",
+      "requirement_ids": [
+        "paid_leave_notice_job_search"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "included_items",
+      "clause": "Art. 37 c. 2",
+      "text": 0,
+      "page": 54,
+      "quote": "La retribuzione annua da prendere in considerazione agli effetti del T.F.R. è quella composta tassativamente dai seguenti elementi:",
+      "requirement_ids": [
+        "termination_tfr_included_items"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "pre_1982",
+      "clause": "Art. 37 transitorio",
+      "text": 0,
+      "page": 54,
+      "quote": "Per l'anzianità maturata fino al 31 maggio 1982",
+      "requirement_ids": [
+        "termination_tfr_pre_1982"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "company",
+      "clause": "Art. 38 c. 4",
+      "text": 0,
+      "page": 56,
+      "quote": "Gli importi di tali erogazioni sono variabili e non predeterminabili.",
+      "requirement_ids": [
+        "bonus_pdr_company"
+      ]
+    },
+    {
+      "id": "equalisation_element",
+      "variant": "no_agreement",
+      "clause": "Art. 38 c. 5",
+      "text": 0,
+      "page": 56,
+      "quote": "ai lavoratori interessati sarà corrisposto a titolo di elemento perequativo",
+      "requirement_ids": [
+        "equalisation_element_no_agreement"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "union_over_15",
+      "clause": "Art. 41 parte I",
+      "text": 0,
+      "page": 57,
+      "quote": "permessi retribuiti fino a 24 giornate annue.",
+      "requirement_ids": [
+        "paid_leave_union_over_15"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "union_under_15",
+      "clause": "Art. 41 parte II",
+      "text": 0,
+      "page": 58,
+      "quote": "otto ore annue retribuite",
+      "requirement_ids": [
+        "paid_leave_union_under_15"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "delegated",
+      "clause": "Art. 41 parte III",
+      "text": 0,
+      "page": 58,
+      "quote": "l’importo percentuale della trattenuta che non potrà essere inferiore all’1% del minimo tabellare conglobato.",
+      "requirement_ids": [
+        "union_dues_delegated"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "subcontract_continuity",
+      "clause": "Art. 42 c. 9",
+      "text": 0,
+      "page": 60,
+      "quote": "mantenendo l’anzianità pregressa e tutti i trattamenti salariali ed i diritti normativi,",
+      "requirement_ids": [
+        "seniority_subcontract_continuity"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "late_interest",
+      "clause": "Art. 43 c. 7",
+      "text": 0,
+      "page": 60,
+      "quote": "decorreranno di diritto gli interessi nella misura pari al tasso ufficiale di sconto maggiorato di due punti.",
+      "requirement_ids": [
+        "termination_tfr_late_interest"
+      ]
+    },
+    {
+      "id": "special_transport",
+      "variant": "substitute_9_8",
+      "clause": "Art. 45 c. 2",
+      "text": 0,
+      "page": 61,
+      "quote": "le imprese di detti settori corrisponderanno una indennità sostitutiva nella misura del 9,80% del minimo contrattuale conglobato.",
+      "requirement_ids": [
+        "special_transport_substitute_9_8"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "gender_violence",
+      "clause": "Art. 48 c. 7",
+      "text": 0,
+      "page": 63,
+      "quote": "Il periodo di congedo, retribuito con un’indennità corrispondente all’ultima retribuzione (con riferimento alle voci fisse e continuative), è coperto da contribuzione figurativa ed è computato ai fini dell’anzianità di servizio a tutti gli effetti.",
+      "requirement_ids": [
+        "paid_leave_gender_violence"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "priamo",
+      "clause": "Art. 50",
+      "text": 0,
+      "page": 64,
+      "quote": "1% a carico del lavoratore, calcolato sugli elementi della retribuzione mensile di cui al punto precedente.",
+      "requirement_ids": [
+        "pension_fund_priamo"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "sanilog",
+      "clause": "Art. 51 c. 3",
+      "text": 0,
+      "page": 64,
+      "quote": "La suddetta quota è incrementata, a partire dal 1° gennaio 2022, di 30 euro annuali.",
+      "requirement_ids": [
+        "health_fund_sanilog"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "ebilog",
+      "clause": "Art. 52 c. 2",
+      "text": 0,
+      "page": 65,
+      "quote": "La suddetta quota è incrementata, a partire dal 1° gennaio 2022, di 1,5 euro a solo carico aziendale.",
+      "requirement_ids": [
+        "bilateral_funds_ebilog"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "bilateral_nonmember_ear",
+      "clause": "Art. 52 c. 3",
+      "text": 0,
+      "page": 65,
+      "quote": "devono erogare una quota di retribuzione ad ogni singolo lavoratore (EAR, “elemento aggiuntivo della retribuzione”) pari ad Euro 8 mensili per dodici mensilità.",
+      "requirement_ids": [
+        "base_salary_bilateral_nonmember_ear"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "addiction",
+      "clause": "Art. 54 c. 2",
+      "text": 0,
+      "page": 65,
+      "quote": "aspettativa non retribuita, senza corresponsione della retribuzione",
+      "requirement_ids": [
+        "unpaid_leave_addiction"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "recurrent_pre_rest",
+      "clause": "Art. 54 bis c. 4",
+      "text": 0,
+      "page": 66,
+      "quote": "per il quarto evento di malattia che inizia il giorno precedente o successivo a giornate non lavorative, l’integrazione a carico dell’azienda sarà del 75%;",
+      "requirement_ids": [
+        "sickness_recurrent_pre_rest"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "fixed_term_overrun",
+      "clause": "Art. 55 c. 11",
+      "text": 0,
+      "page": 68,
+      "quote": "una maggiorazione del 20% della retribuzione globale per ogni giorno di continuazione del rapporto fino al decimo giorno successivo e del 40% per ciascun giorno ulteriore fino al ventesimo giorno successivo.",
+      "requirement_ids": [
+        "base_salary_fixed_term_overrun"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "fixed_term_pro_rata",
+      "clause": "Art. 55 c. 14",
+      "text": 0,
+      "page": 68,
+      "quote": "Al prestatore di lavoro con contratto a tempo determinato spettano le ferie",
+      "requirement_ids": [
+        "worker_category_fixed_term_pro_rata"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "fixed_term_pro_rata",
+      "clause": "Art. 55 c. 15",
+      "text": 0,
+      "page": 69,
+      "quote": "Al lavoratore assunto con contratto a tempo determinato viene garantito un trattamento di malattia o infortunio pari a quello spettante al personale a tempo indeterminato, rapportato in funzione della durata del rapporto di lavoro.",
+      "requirement_ids": [
+        "sickness_fixed_term_pro_rata"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "fixed_term_conversion",
+      "clause": "Art. 55 c. 19",
+      "text": 0,
+      "page": 69,
+      "quote": "il periodo di servizio prestato a tempo determinato è utile ai fini del computo della anzianità di servizio.",
+      "requirement_ids": [
+        "seniority_fixed_term_conversion"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "rider_minimum",
+      "clause": "Art. 56 c. 4",
+      "text": 0,
+      "page": 70,
+      "quote": "Per il personale viaggiante con parametro I, L (Rider) la durata della prestazione a tempo parziale non potrà essere inferiore a 10 ore settimanali con una prestazione giornaliera minima di 2 ore.",
+      "requirement_ids": [
+        "part_time_rider_minimum"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "elastic_15",
+      "clause": "Art. 56 c. 13",
+      "text": 0,
+      "page": 70,
+      "quote": "maggiorata del 15% comprensivo",
+      "requirement_ids": [
+        "part_time_elastic_15"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "supplement_18",
+      "clause": "Art. 56 c. 16",
+      "text": 0,
+      "page": 71,
+      "quote": "Le prestazioni di lavoro supplementare saranno retribuite con la maggiorazione comprensiva degli istituti legali e contrattuali del 18% della quota oraria della retribuzione globale",
+      "requirement_ids": [
+        "part_time_supplement_18"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "supplement_overcap_40",
+      "clause": "Art. 56 c. 17",
+      "text": 0,
+      "page": 71,
+      "quote": "si darà luogo alla corresponsione della maggiorazione oraria comprensiva degli istituti legali e contrattuali del 40%.",
+      "requirement_ids": [
+        "part_time_supplement_overcap_40"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "part_time_pro_rata",
+      "clause": "Art. 56 c. 19",
+      "text": 0,
+      "page": 71,
+      "quote": "Il personale a tempo parziale è compensato in base alla retribuzione stabilita per il personale a tempo pieno, riproporzionata in funzione della ridotta durata della prestazione lavorativa.",
+      "requirement_ids": [
+        "base_salary_part_time_pro_rata"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "part_time_conversion",
+      "clause": "Art. 56 c. 28",
+      "text": 0,
+      "page": 72,
+      "quote": "I periodi di servizio prestati a tempo pieno vengono computati per intero.",
+      "requirement_ids": [
+        "seniority_part_time_conversion"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "apprentice_drivers",
+      "clause": "Art. 57 c. 6",
+      "text": 0,
+      "page": 72,
+      "quote": "il personale viaggiante classificato ai parametri retributivi dalla lettera A alla lettera L.",
+      "requirement_ids": [
+        "worker_category_apprentice_drivers"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "apprentice",
+      "clause": "Art. 57 c. 13",
+      "text": 0,
+      "page": 73,
+      "quote": "Per quanto concerne il trattamento di malattia e infortunio per il personale assunto con contratto di apprendistato professionalizzante è confermata la normativa di cui agli articoli 63 e 77.",
+      "requirement_ids": [
+        "sickness_apprentice"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_q3_q2",
+      "clause": "Art. 57 Tabella B",
+      "text": 0,
+      "page": 75,
+      "quote": "Autisti classificati al parametro A3, B3, C3                    90%       95%   100%    100%    100%",
+      "requirement_ids": [
+        "base_salary_apprentice_q3_q2"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "apprentice_gh_rider",
+      "clause": "Art. 57 Tabella A",
+      "text": 0,
+      "page": 75,
+      "quote": "Personale viaggiante classificato al parametro I, L                 100%             100%             100%",
+      "requirement_ids": [
+        "base_salary_apprentice_gh_rider"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "drivers_2025_2026_2027",
+      "clause": "Tabelle minimi personale viaggiante",
+      "text": 0,
+      "page": 81,
+      "quote": "C3                    (+40,15) 1.971,61               50,00      2.021,61     133,5",
+      "requirement_ids": [
+        "base_salary_drivers_2025_2026_2027"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "drivers_june_2027",
+      "clause": "Tabelle minimi 1.6.2027",
+      "text": 0,
+      "page": 82,
+      "quote": "B3                      (+10,00) 1.980,37             (+40,00) 120,00        2.100,37       133,0",
+      "requirement_ids": [
+        "base_salary_drivers_june_2027"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "edr_2021",
+      "clause": "EDR ex accordo 18 maggio 2021",
+      "text": 0,
+      "page": 83,
+      "quote": "L’EDR, così come sopra riparametrato, sarà erogato da gennaio 2022 per 13 mensilità e non avrà incidenza su",
+      "requirement_ids": [
+        "base_salary_edr_2021"
+      ]
+    },
+    {
+      "id": "work_flexibility",
+      "variant": "extra_17",
+      "clause": "Art. 59 c. 4",
+      "text": 0,
+      "page": 84,
+      "quote": "per ogni ora prestata oltre il normale orario, ferma restando la compensazione di cui al precedente comma, verrà corrisposta una quota pari al 17% della paga oraria globale",
+      "requirement_ids": [
+        "work_flexibility_extra_17"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "coincident",
+      "clause": "Art. 60 c. 2",
+      "text": 0,
+      "page": 85,
+      "quote": "è dovuta, in aggiunta alla retribuzione mensile, la retribuzione globale di una giornata, calcolata in base ad un ventiduesimo di quella mensile.",
+      "requirement_ids": [
+        "sunday_holiday_coincident"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "patron_substitute",
+      "clause": "Art. 60 c. 7",
+      "text": 0,
+      "page": 85,
+      "quote": "E’ facoltà dell’azienda sostituire per il personale viaggiante la festività del Santo Patrono del luogo dove si trova la sede, filiale o agenzia presso la quale il lavoratore presta la sua opera con 10 ore di permessi",
+      "requirement_ids": [
+        "paid_leave_patron_substitute"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "edr_2011",
+      "clause": "Art. 60 c. 8",
+      "text": 0,
+      "page": 85,
+      "quote": "ai lavoratori in servizio alla data del 26 gennaio 2011 è riconosciuto un elemento distinto della retribuzione non riassorbibile pari a 10 euro al 3° Super da riparametrare",
+      "requirement_ids": [
+        "base_salary_edr_2011"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "monthly_composition",
+      "clause": "Art. 61 c. 1",
+      "text": 0,
+      "page": 85,
+      "quote": "La retribuzione globale mensile dei lavoratori è composta da:",
+      "requirement_ids": [
+        "base_salary_monthly_composition"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "daily_divisor",
+      "clause": "Art. 61 c. 3",
+      "text": 0,
+      "page": 86,
+      "quote": "La retribuzione giornaliera del personale si ottiene dividendo la retribuzione mensile per 22.",
+      "requirement_ids": [
+        "base_salary_daily_divisor"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "third_element_1981",
+      "clause": "Art. 61 c. 1",
+      "text": 0,
+      "page": 86,
+      "quote": "eventuale terzo elemento, per i dipendenti con anzianità fino al 30 settembre 1981 come da nota in",
+      "requirement_ids": [
+        "base_salary_third_element_1981"
+      ]
+    },
+    {
+      "id": "reimbursement",
+      "variant": "mission",
+      "clause": "Art. 62 c. 1",
+      "text": 0,
+      "page": 86,
+      "quote": "il rimborso delle normali spese di vitto e alloggio nei seguenti limiti massimi in vigore dall’1.9.2007:",
+      "requirement_ids": [
+        "reimbursement_mission"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "domestic",
+      "clause": "Art. 62 c. 3",
+      "text": 0,
+      "page": 87,
+      "quote": "dalle 6 alle 12 ore                      23,80",
+      "requirement_ids": [
+        "travel_allowance_domestic"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "foreign",
+      "clause": "Art. 62 c. 3",
+      "text": 0,
+      "page": 87,
+      "quote": "dalle 18 alle 24 ore                      62,49",
+      "requirement_ids": [
+        "travel_allowance_foreign"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "junior_seniority",
+      "clause": "Art. 63 A c. 12",
+      "text": 0,
+      "page": 88,
+      "quote": "per 3 mesi e della metà di essa per altri 5 mesi",
+      "requirement_ids": [
+        "sickness_junior_seniority"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "senior_seniority",
+      "clause": "Art. 63 A c. 12",
+      "text": 0,
+      "page": 88,
+      "quote": "per 5 mesi e della metà di essa per altri 7",
+      "requirement_ids": [
+        "sickness_senior_seniority"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "serious_disease",
+      "clause": "Art. 63 A c. 12",
+      "text": 0,
+      "page": 88,
+      "quote": "il trattamento complessivo di cui al presente comma verrà garantito con la corresponsione dell’intera",
+      "requirement_ids": [
+        "sickness_serious_disease"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "integration",
+      "clause": "Art. 63 B c. 5 bis",
+      "text": 0,
+      "page": 89,
+      "quote": "Durante il periodo di infortunio o malattia professionale l’Azienda riconoscerà al lavoratore il trattamento complessivo di cui comma 12 della precedente lettera A).",
+      "requirement_ids": [
+        "workplace_injury_integration"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "thermal_cures",
+      "clause": "Art. 63 E c. 1",
+      "text": 0,
+      "page": 89,
+      "quote": "per un massimo di 2 settimane) sarà applicato per ogni giornata di assenza il trattamento economico di malattia di cui al comma 12 delle \"Disposizioni normative ed economiche\" del presente articolo nella misura del 90% della retribuzione.",
+      "requirement_ids": [
+        "sickness_thermal_cures"
+      ]
+    },
+    {
+      "id": "maternity",
+      "variant": "leave_topup",
+      "clause": "Art. 64 c. 1 b",
+      "text": 0,
+      "page": 90,
+      "quote": "per i primi 5 mesi della sua assenza ed il 50% di essa per il 6° mese.",
+      "requirement_ids": [
+        "maternity_leave_topup"
+      ]
+    },
+    {
+      "id": "on_call",
+      "variant": "emergency_driver",
+      "clause": "Art. 67",
+      "text": 0,
+      "page": 91,
+      "quote": "Ad eccezione del personale viaggiante di cui agli artt. 11 e 11bis del presente CCNL che non sia impiegato in servizi di pubblica utilità ed emergenza,",
+      "requirement_ids": [
+        "on_call_emergency_driver"
+      ]
+    },
+    {
+      "id": "working_hours",
+      "variant": "cooperative_monthly",
+      "clause": "Sezione III Art. 9-11",
+      "text": 0,
+      "page": 97,
+      "quote": "non si darà luogo a compensi aggiuntivi.",
+      "requirement_ids": [
+        "working_hours_cooperative_monthly"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "cooperative_quarter",
+      "clause": "Sezione III Art. 9-11",
+      "text": 0,
+      "page": 98,
+      "quote": "le ore eccedenti le 504 nel trimestre saranno pagate con la retribuzione ordinaria maggiorata del 30%.",
+      "requirement_ids": [
+        "overtime_cooperative_quarter"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "cooperative_hourly_accrual",
+      "clause": "Sezione III Art. 61",
+      "text": 0,
+      "page": 98,
+      "quote": "le ferie e gli istituti differiti relativi a permessi, ROL, ex festività retribuite, 13ª mensilità, 14ª mensilità, TFR, matureranno per ogni ora comunque giustificata",
+      "requirement_ids": [
+        "paid_leave_cooperative_hourly_accrual"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "cooperative_regulation",
+      "clause": "Sezione III Art. 62",
+      "text": 0,
+      "page": 98,
+      "quote": "garantendo, comunque, rimborsi spese non inferiori a quanto effettivamente sostenuto dal socio, nei tetti massimi stabiliti dai regolamenti interni.",
+      "requirement_ids": [
+        "travel_allowance_cooperative_regulation"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "cooperative_member",
+      "clause": "Sezione III Art. 63",
+      "text": 0,
+      "page": 99,
+      "quote": "A far data dal 1° gennaio 2025 troverà quindi applicazione la seguente disciplina.",
+      "requirement_ids": [
+        "sickness_cooperative_member"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "cooperative_comporto",
+      "clause": "Sezione III Art. 63 c. 11",
+      "text": 0,
+      "page": 100,
+      "quote": "I soci lavoratori non in prova hanno diritto alla conservazione del posto per 365 giorni di calendario nell’arco di 30 mesi consecutivi.",
+      "requirement_ids": [
+        "sickness_cooperative_comporto"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "cooperative_events",
+      "clause": "Cooperative Art. 63 A c. 14",
+      "text": 0,
+      "page": 101,
+      "quote": "per il primo evento un’integrazione dell’indennità a carico di INPS del 100% della retribuzione giornaliera",
+      "requirement_ids": [
+        "sickness_cooperative_events"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "cooperative_steps",
+      "clause": "Cooperative Art. 63 B c. 5",
+      "text": 0,
+      "page": 101,
+      "quote": "dal 2 al 4 giorno successivi a quello dell’infortunio; il 90% della retribuzione giornaliera",
+      "requirement_ids": [
+        "workplace_injury_cooperative_steps"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "cooperative_drivers",
+      "clause": "Cooperative Art. 50",
+      "text": 0,
+      "page": 102,
+      "quote": "il contributo a carico del datore di lavoro è aumentato di 0,5% rispetto a quanto previsto all’art.50 della parte generale del presente CCNL.",
+      "requirement_ids": [
+        "pension_fund_cooperative_drivers"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "artisan_fsba",
+      "clause": "Artigiana Art. 1",
+      "text": 0,
+      "page": 104,
+      "quote": "FSBA 0,45% + 0,15% della retribuzione imponibile previdenziale.",
+      "requirement_ids": [
+        "bilateral_funds_artisan_fsba"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "artisan_2022",
+      "clause": "Artigiana Accordo 17 dicembre 2021",
+      "text": 0,
+      "page": 106,
+      "quote": "la quota di contribuzione mensile alla Bilateralità viene stabilita in cifra fissa pari ad euro 11,65",
+      "requirement_ids": [
+        "bilateral_funds_artisan_2022"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "artisan_nonmember_2022",
+      "clause": "Artigiana Accordo 17 dicembre 2021",
+      "text": 0,
+      "page": 106,
+      "quote": "dovranno erogare a ciascun lavoratore un importo forfetario pari a € 30 lordi mensili per 13 mensilità",
+      "requirement_ids": [
+        "base_salary_artisan_nonmember_2022"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "sanarti",
+      "clause": "Artigiana Art. 2",
+      "text": 0,
+      "page": 107,
+      "quote": "Il contributo pari a € 10.42 mensili per 12 mensilità è versato al Fondo",
+      "requirement_ids": [
+        "health_fund_sanarti"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "sanarti_nonregistration",
+      "clause": "Artigiana Art. 2",
+      "text": 0,
+      "page": 107,
+      "quote": "pari a 25€ lordi mensili per 14 mensilità",
+      "requirement_ids": [
+        "base_salary_sanarti_nonregistration"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "artisan_reinsertion_over_29",
+      "clause": "Artigiana Art. 5",
+      "text": 0,
+      "page": 108,
+      "quote": "Nei primi 5 anni di rapporto la retribuzione sarà calcolata applicando le seguenti percentuali riferite al livello di inquadramento:",
+      "requirement_ids": [
+        "base_salary_artisan_reinsertion_over_29"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "artisan_fixed_term",
+      "clause": "Artigiana Art. 6 F",
+      "text": 0,
+      "page": 110,
+      "quote": "il lavoratore con contratto di lavoro a tempo determinato dovrà rispettare un preavviso di 20 giorni di calendario",
+      "requirement_ids": [
+        "termination_notice_artisan_fixed_term"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "artisan_monthly",
+      "clause": "Artigiana Art. 8",
+      "text": 0,
+      "page": 111,
+      "quote": "potranno erogare mensilmente i ratei relativi alle predette mensilità supplementari.",
+      "requirement_ids": [
+        "thirteenth_month_artisan_monthly"
+      ]
+    },
+    {
+      "id": "fourteenth_month",
+      "variant": "artisan_monthly",
+      "clause": "Artigiana Art. 8",
+      "text": 0,
+      "page": 111,
+      "quote": "potranno erogare mensilmente i ratei relativi alle predette mensilità supplementari.",
+      "requirement_ids": [
+        "fourteenth_month_artisan_monthly"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "artisan_exception",
+      "clause": "Artigiana Art. 11",
+      "text": 0,
+      "page": 111,
+      "quote": "un (1) solo lavoratore/lavoratrice con contratto di lavoro part-time di durata settimanale non inferiore a",
+      "requirement_ids": [
+        "part_time_artisan_exception"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "flat_trip",
+      "clause": "Allegato linee guida A",
+      "text": 0,
+      "page": 116,
+      "quote": "i compensi relativi allo straordinario e alla indennità di trasferta debbono essere definiti separatamente",
+      "requirement_ids": [
+        "overtime_flat_trip"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "flat_trip",
+      "clause": "Allegato linee guida A",
+      "text": 0,
+      "page": 116,
+      "quote": "L’importo giornaliero può essere:",
+      "requirement_ids": [
+        "travel_allowance_flat_trip"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "flat_hours",
+      "clause": "Allegato linee guida B",
+      "text": 0,
+      "page": 117,
+      "quote": "La prestazione lavorativa mensile che, applicando le tabelle ed i criteri di cui sopra, risulterà in eccedenza",
+      "requirement_ids": [
+        "overtime_flat_hours"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "flat_hours",
+      "clause": "Allegato linee guida B",
+      "text": 0,
+      "page": 117,
+      "quote": "Analoghi criteri valgono per la determinazione delle diarie di trasferta;",
+      "requirement_ids": [
+        "travel_allowance_flat_hours"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "flat_bands",
+      "clause": "Allegato linee guida C",
+      "text": 0,
+      "page": 117,
+      "quote": "un compenso per un numero predeterminato di ore di straordinario",
+      "requirement_ids": [
+        "overtime_flat_bands"
+      ]
+    },
+    {
+      "id": "bonus_pdr",
+      "variant": "cooperative_leave_swap",
+      "clause": "Accordo cooperative 30 maggio 2019 c. 2",
+      "text": 0,
+      "page": 120,
+      "quote": "le ore di permesso relative a ROL, ex festività e festività cadenti di sabato/domenica, potranno essere sostituite",
+      "requirement_ids": [
+        "bonus_pdr_cooperative_leave_swap"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "platform_rider_hourly",
+      "clause": "Protocollo rider 2 novembre 2020 c. 2",
+      "text": 0,
+      "page": 133,
+      "quote": "non potranno essere retribuiti in base alle consegne effettuate",
+      "requirement_ids": [
+        "base_salary_platform_rider_hourly"
+      ]
+    },
+    {
+      "id": "night_work",
+      "variant": "platform_rider",
+      "clause": "Protocollo rider 2 novembre 2020 c. 2",
+      "text": 0,
+      "page": 133,
+      "quote": "le indennità integrative del compenso mensile",
+      "requirement_ids": [
+        "night_work_platform_rider"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "institute": "ice_after_2024",
+      "clause": "Circolare rinnovo 19 dicembre 2024",
+      "text": 1,
+      "page": 1,
+      "quote": "Con il 1° gennaio 2025 e l’erogazione della prima tranche di aumenti cesserà di essere corrisposta",
+      "reason": "ICE ceased January 2025 and is not owed during 2026–2027."
+    },
+    {
+      "institute": "non_travelling_classification",
+      "clause": "Art. 6",
+      "text": 0,
+      "page": 17,
+      "quote": "Quadri – parametro 169",
+      "reason": "Non-travelling roles belong outside the viaggiante bundle; not a travelling-driver payroll variant."
+    },
+    {
+      "institute": "non_travelling_schedule",
+      "clause": "Art. 9",
+      "text": 0,
+      "page": 27,
+      "quote": "Art. 9 - Orario di lavoro per il personale non viaggiante - Flessibilità",
+      "reason": "Article expressly concerns non-travelling employees; do not copy its Saturday premium into this bundle."
+    },
+    {
+      "institute": "old_ice",
+      "clause": "Tabelle minimi",
+      "text": 0,
+      "page": 82,
+      "quote": "A decorrere dall’1 gennaio 2025 cesserà di essere corrisposta l’ICE",
+      "reason": "Expired before 2026."
+    },
+    {
+      "institute": "obsolete_2014_leave_monetisation",
+      "clause": "Art. 11 norma transitoria",
+      "text": 0,
+      "page": 33,
+      "quote": "Per gli anni 2014 e 2015",
+      "reason": "Explicitly limited to 2014 and 2015."
+    },
+    {
+      "institute": "old_warehouse_severance",
+      "clause": "Appendice sezione seconda",
+      "text": 0,
+      "page": 129,
+      "quote": "PRECEDENTE NORMATIVA SULL’INDENNITA’ DI ANZIANITA’",
+      "reason": "Historic magazzini generali/industria del freddo provisions, not the travelling staff covered by this bundle."
+    },
+    {
+      "institute": "satellite_control_notice",
+      "clause": "Allegato comunicazione",
+      "text": 0,
+      "page": 122,
+      "quote": "COMUNICAZIONE SULLA INSTALLAZIONE DI SISTEMI",
+      "reason": "Privacy and equipment notice, not a payroll entitlement."
+    },
+    {
+      "institute": "training_curriculum",
+      "clause": "Art. 57 profili formativi",
+      "text": 0,
+      "page": 77,
+      "quote": "Autisti di mezzi di trasporto - Addetti alla distribuzione delle merci",
+      "reason": "Descriptions of apprentice training content, not additional pay."
+    },
+    {
+      "institute": "union_information",
+      "clause": "Capitolo I",
+      "text": 0,
+      "page": 11,
+      "quote": "Informazione",
+      "reason": "Union reporting and consultation process, not an employee amount."
+    }
+  ],
+  "perimeter_verified": true,
+  "perimeter_reason": "Read all 137 PDF pages of signed 2025 testo unico and 14 pages of explanatory 2024 circular; travelling staff, riders, cooperative and artisan variants distinguished, historic and non-travelling sections excluded."
+}
