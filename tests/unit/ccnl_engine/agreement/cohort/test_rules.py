@@ -111,7 +111,9 @@ def test_the_cohort_increments_only_when_they_pay_more(
     """26 years: level 5 6 x 43.90 > 8 x 20.30; level 1 6 x 30.99 < 8 x 24.84."""
     hired = date(1999, 12, 31)
     fact = SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS)
-    request = _request(hired, "agenzie_scommesse", level_code, seniority=fact)
+    request = _request(
+        hired, "agenzie_scommesse", level_code=level_code, seniority=fact
+    )
     ccnl = with_cohorts(_CCNL, request, PeriodId(2026, 1))
 
     expected = (
