@@ -47,9 +47,9 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:assistance_contribution",
       "calculation": "assistance_contribution",
-      "state": "unverified",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 259 and confirm the reading for all"
+      "remediation": "Art. 259: employers and workers pay contributi di assistenza contrattuale collected through an INPS-type institute (L. 311/1973); the annual measures are left to separate agreements and regulations, not in the sources. The engine computes nothing: obtain the agreement fixing the rates and model it as a contractual fund"
     },
     {
       "id": "assistance_contribution_apprentice",
@@ -349,9 +349,9 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:contract_renewal_arrears",
       "calculation": "contract_renewal_arrears",
-      "state": "unverified",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 4 and confirm the reading for all"
+      "remediation": "Art. 4: without a renewal, six months after the expiry (31 March 2027) or after the platform, an indennità di vacanza contrattuale for fourteen months: 30% of the forecast IPCA net of imported energy on the minimi and the ex contingenza, renewed year by year, absorbable only by advances on future increases. The engine has no vacancy element; it cannot arise before 1 October 2027"
     },
     {
       "id": "contractual_funds_all",
@@ -364,13 +364,13 @@
       "discriminant": "",
       "rule": "ccnl/commercio-confcommercio:contractual_funds",
       "calculation": "contractual_funds",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
         "tests/mutation/ccnl_engine/fund/health/test_run.py::test_one_calculation_feeds_every_step",
         "tests/mutation/ccnl_engine/fund/health/test_services_turismo_fipe.py::test_commercio_13th_pays_the_ebt_and_both_elements",
         "tests/mutation/ccnl_engine/fund/health/test_services_turismo_fipe.py::test_commercio_fondo_est_carries_the_solidarity_contribution"
       ],
-      "remediation": "Confirm the reading of Art. 110; Art. 178 against the linked scenarios for all"
+      "remediation": "Read against the text: art. 110 names For.Te. as the interprofessional fund the firm may join for the statutory 0.30% (L. 388/2000 art. 118), with no contractual amount; art. 178 favours training of the executive staff, with no amount. Neither posts to the pay; the linked tests cover the contractual funds that do (EBT, Fondo Est). Recheck when the text changes"
     },
     {
       "id": "contractual_funds_apprentice",
@@ -1183,9 +1183,27 @@
       "discriminant": "Employment.weekly_hours",
       "rule": "ccnl/commercio-confcommercio:sickness",
       "calculation": "sickness",
-      "state": "unverified",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_commercio_part_time_absence_text.py::test_a_half_time_worker_takes_half_of_every_amount[sickness]",
+        "tests/knowledge/ccnl_engine/absence/test_commercio_part_time_absence_text.py::test_the_horizontal_comporto_is_180_days"
+      ],
+      "remediation": "Recheck the linked tests against arts. 88-90 (PDF p. 94) when the text changes; the vertical and mixed part time is sickness_part_time_vertical"
+    },
+    {
+      "id": "sickness_part_time_vertical",
+      "institute": "sickness",
+      "variant": "part_time_vertical",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 89 (PDF p. 94)"
+      },
+      "discriminant": "Employment.work_pattern",
+      "rule": "ccnl/commercio-confcommercio:sickness",
+      "calculation": "sickness",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 89; Art. 103 and confirm the reading for part time"
+      "remediation": "Art. 89: in a vertical or mixed part time the post is kept for at most half the working days agreed in the calendar year. The engine applies the 180 calendar days of art. 190: it should count the agreed days from WorkPattern and the sick working days against half of them"
     },
     {
       "id": "sickness_patologie_gravi",
@@ -2050,9 +2068,11 @@
       "discriminant": "Employment.weekly_hours",
       "rule": "ccnl/commercio-confcommercio:workplace_injury",
       "calculation": "workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Link an exact scenario that exercises Art. 89 and confirm the reading for part time"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_commercio_part_time_absence_text.py::test_a_half_time_worker_takes_half_of_every_amount[injury]"
+      ],
+      "remediation": "Recheck the linked test against arts. 88-90 and 192 (PDF pp. 94 and 209) when the text changes; the injury comporto of 180 days (art. 192, dichiarazione a verbale) is not modelled for any worker"
     }
   ]
 }
