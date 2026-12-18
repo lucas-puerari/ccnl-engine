@@ -838,9 +838,11 @@
       "discriminant": "extras_territorial",
       "rule": "parameters.hourly_pay",
       "calculation": "hourly_pay",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Obtain applicable territorial hourly amounts. Candidate tests (unmarked): test_territorial_elements_add_to_the_national_rate[turismo-federalberghi]"
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/hourly/test_extras_services.py::test_territorial_elements_add_to_the_national_rate[turismo-federalberghi]"
+      ],
+      "remediation": "Recheck the linked test against art. 155 when the text changes. Art. 155 c. 1 leaves the pay of the extra to territorial bargaining and c. 3 sets the national rate 'in mancanza', saving better conditions: the caller states in PeriodFacts.hourly_pay_elements what the territorial or better rate adds to the national one; a territorial rate below the national one cannot be stated (the input is not negative)"
     },
     {
       "id": "insured_absence_maternity",
@@ -1518,9 +1520,12 @@
       "discriminant": "twelve_month_element",
       "rule": "levels[].fixed_allowances",
       "calculation": "quadri_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Extra-month absorption follows a maintainer decision, not express contractual wording. Candidate tests (unmarked): test_twelve_month_element_leaves_the_extra_month_whole[run0-turismo-federalberghi]"
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_federalberghi_quadri_extra_months.py::test_twelve_month_element_leaves_the_extra_month_whole[run0-turismo-federalberghi]",
+        "tests/mutation/ccnl_engine/compensation/test_federalberghi_quadri_extra_months.py::test_twelve_month_element_leaves_the_extra_month_whole[run1-turismo-federalberghi]"
+      ],
+      "remediation": "Recheck the linked tests against art. 145 when the text changes; the extra months keep the allowance whole by the maintainer decision of 2026-12-07 (worker-favourable reading), the text being silent on absorption in the extra months"
     },
     {
       "id": "result_bonus_integrative_performance",
