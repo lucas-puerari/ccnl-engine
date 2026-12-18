@@ -1897,9 +1897,13 @@
       "discriminant": "covelco",
       "rule": "ccnl/pubblici-esercizi-fipe-angem:union_contributions",
       "calculation": "union_contributions",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "trattenuta 0,10% salvo rifiuto scritto art. 41; implement eligibility and calculation, add a collected variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_fipe_covelco_text.py::test_a_worker_who_refused_pays_nothing",
+        "tests/knowledge/ccnl_engine/fund/test_fipe_covelco_text.py::test_the_worker_pays_a_tenth_of_a_percent[fourteenth]",
+        "tests/knowledge/ccnl_engine/fund/test_fipe_covelco_text.py::test_the_worker_pays_a_tenth_of_a_percent[june]"
+      ],
+      "remediation": "Recheck the linked tests against arts. 38-42 (2018 text, pp. 51-52) when the text changes. The employer names covelco for each worker who did not refuse in writing; whether the INPS convention of art. 39 still collects it in 2026 is not confirmed by an independent source"
     },
     {
       "id": "union_contributions_membership",
