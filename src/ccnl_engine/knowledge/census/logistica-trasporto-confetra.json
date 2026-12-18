@@ -564,12 +564,9 @@
       "discriminant": "section_one",
       "rule": "src/ccnl_engine/knowledge/agreement/logistica-trasporto-confetra.json#work_rules.insured_absence.maternity",
       "calculation": "src/ccnl_engine: maternity",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_logistica_maternity_text.py::test_five_months_in_full_and_half_the_sixth[logistica-trasporto-confetra]",
-        "tests/knowledge/ccnl_engine/leave/test_logistica_maternity_text.py::test_inps_and_the_top_up_make_the_monthly_pay[logistica-trasporto-confetra]"
-      ],
-      "remediation": "Recheck art. 64 at the next renewal"
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Art. 64 c. 1 b) tops up 'con gli stessi criteri previsti dal precedente art. 63': art. 63 A c. 14 (p. 88) subtracts 'unicamente la parte di indennità afferente la normale retribuzione globale mensile [...] aumentata figurativamente dell'incidenza contributiva a carico del dipendente'. The engine subtracts the whole INPS indemnity, ratei of the 13th and 14th included, with no gross-up, so it tops up a little less than the text. Bands tested in tests/knowledge/ccnl_engine/leave/test_logistica_maternity_text.py; implement when the integration can exclude the ratei share and gross it up."
     },
     {
       "id": "meal_allowance_warehouse_six_cents",

@@ -8,7 +8,10 @@ travelling staff as the rest.  The month counts 30 days: 150 days in full,
 30 at half.
 
 A leave from 1 January 2026: in March INPS and the top-up make the whole
-monthly pay (minimo, EPA and scatti).
+monthly pay (minimo, EPA and scatti).  The top-up follows the criteria of art.
+63 A c. 14 ("unicamente la parte di indennità afferente la normale
+retribuzione globale mensile", grossed up): the engine subtracts the whole
+indemnity, so the census rows stay unverified.
 """
 
 from __future__ import annotations
